@@ -1,7 +1,7 @@
 /* Avatar — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web avatar.
-   Sizes and font scales match Uber Base. */
+   Visual design for avatar.
+   Sizes and font scales are defined below. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
@@ -34,8 +34,8 @@
   background-color: var(--color-background-inverse);
 }
 
-/* ─── Sizes — matches Uber Base exactly ──────────────────────────────────────
-   scale1000 = 32px default, but Base Web uses these named sizes:
+/* ─── Sizes ──────────────────────────────────────────────────────────────────
+   scale1000 = 32px default, with these named sizes:
    xsmall:  24px  LabelXSmall (12px)
    small:   36px  LabelMedium (16px)
    medium:  48px  HeadingXSmall (20px)

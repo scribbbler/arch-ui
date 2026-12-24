@@ -3,7 +3,7 @@ body {
   font-family: var(--typography-family-sans);
 }
 
-/* Constrain story preview width — matches Base Web's centered layout */
+/* Constrain story preview width — centered layout */
 .arch-storybook-container {
   min-width: 320px;
   max-width: 600px;

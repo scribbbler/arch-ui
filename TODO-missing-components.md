@@ -1,6 +1,6 @@
-# Missing Components — Uber Base Components Not in Arch UI
+# Missing Components — Not Yet in Arch UI
 
-These components exist in Uber Base / Base Web but are not yet implemented in Arch UI.
+These common design system components are not yet implemented in Arch UI.
 They are candidates for Phase 5 (Composite Components) or future releases.
 
 ## High Priority (commonly used)
@@ -42,4 +42,4 @@ They are candidates for Phase 5 (Composite Components) or future releases.
 ## Notes
 - Components marked [v0.2] in the plan: Combobox/Autocomplete, DatePicker, TimePicker, DataTable, CommandPalette, NavigationBar, SideNavigation, TreeView, DragAndDropList, Rating, InlineEdit, Tour
 - ColorPicker is explicitly deferred until demand warrants it
-- Some Uber Base components map to existing Arch components with different names (e.g., their "Check" = our "Checkbox", their "Switch" = our "Toggle")
+- Some common components already exist in Arch under different names (e.g., "Check" = "Checkbox", "Switch" = "Toggle")

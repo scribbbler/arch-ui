@@ -1,8 +1,8 @@
 /* Icon — arch-ui component styles
-   Aligned with Uber Base Web icon visual design.
+   Visual design for icon.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Base — Base Web: display inline-block, fill & color = currentColor ─────── */
+/* ─── Base — display inline-block, fill & color = currentColor ───────────────── */
 
 .arch-icon {
   display: inline-block;
@@ -19,7 +19,7 @@
   color: currentColor;
 }
 
-/* ─── Sizes — Base Web default: scale600 = 16px ──────────────────────────────── */
+/* ─── Sizes — default: scale600 = 16px ───────────────────────────────────────── */
 
 .arch-icon--xs {
   width: var(--spacing-12);

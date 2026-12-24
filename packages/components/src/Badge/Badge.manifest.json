@@ -36,7 +36,7 @@
     "content": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "Content to display inside the badge. Alternative to children (Base Web pattern). When both content and children are provided, content takes precedence."
+      "description": "Content to display inside the badge. Alternative to children. When both content and children are provided, content takes precedence."
     },
     "children": {
       "type": "ReactNode",

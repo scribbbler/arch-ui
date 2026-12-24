@@ -11,7 +11,7 @@
   width: 100%;
 }
 
-/* ─── Input — mirrors Base Web Input root: 2px border, muted bg ─────────────── */
+/* ─── Input — same base as Input: 2px border, muted bg ──────────────────────── */
 
 .arch-timezone-picker__input {
   display: block;
@@ -74,7 +74,7 @@
   color: var(--color-text-disabled);
 }
 
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
+/* ─── Sizes — text field container spacing ───────────────────────────────────
    compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
    default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge

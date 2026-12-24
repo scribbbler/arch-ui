@@ -1,5 +1,5 @@
 /* ProgressSteps — arch-ui component styles
-   Aligned with Uber Base Web progress-steps visual design.
+   Visual design for progress-steps.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 

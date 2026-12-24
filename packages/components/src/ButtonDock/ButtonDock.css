@@ -1,6 +1,6 @@
 /* ButtonDock — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Base Web ButtonDock: column layout with container queries for wide viewports. */
+   ButtonDock: column layout with container queries for wide viewports. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 

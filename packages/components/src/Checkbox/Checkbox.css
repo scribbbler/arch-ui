@@ -1,6 +1,6 @@
 /* Checkbox — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web checkbox/styled-components visual design. */
+   Visual design for checkbox. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
@@ -62,7 +62,7 @@
     border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
     background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
 
-  /* Margin matching Base Web Checkmark: scale0 = 2px on all sides */
+  /* Margin: scale0 = 2px on all sides */
   margin: var(--spacing-2);
 
   /* Pseudo-element space for checkmark/dash */
@@ -158,7 +158,7 @@
   outline-offset: var(--spacing-0);
 }
 
-/* ─── Hover (non-disabled) — Base Web: tickFillHover / tickFillSelectedHover ── */
+/* ─── Hover (non-disabled) — tickFillHover / tickFillSelectedHover ──────────── */
 
 .arch-checkbox:not(.arch-checkbox--disabled):hover .arch-checkbox__box {
   border-color: var(--color-action-primary-hover);

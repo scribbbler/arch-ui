@@ -1,5 +1,5 @@
 /* Spinner — arch-ui component styles
-   Aligned with Uber Base Web spinner visual design.
+   Visual design for spinner.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
@@ -27,7 +27,7 @@
   cursor: wait;
 }
 
-/* ─── Sizes — Base Web: small=24px/2px, medium=28px/4px, large=32px/8px ─────── */
+/* ─── Sizes — small=24px/2px, medium=28px/4px, large=32px/8px ───────────────── */
 
 .arch-spinner--sm {
   inline-size: var(--spacing-24);

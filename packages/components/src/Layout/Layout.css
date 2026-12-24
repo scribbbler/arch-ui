@@ -1,8 +1,8 @@
 /* Layout — arch-ui component styles
-   Aligned with Uber Base Web layout-grid visual design.
+   Visual design for layout-grid.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Grid Wrapper — Base Web: auto margin, max-width for fixed behavior ────── */
+/* ─── Grid Wrapper — auto margin, max-width for fixed behavior ──────────────── */
 
 .arch-layout-grid-wrapper {
   margin: auto;
@@ -12,7 +12,7 @@
   max-width: var(--arch-layout-grid-max-width, none);
 }
 
-/* ─── Grid — Base Web: flex-wrap, box-sizing, responsive gutters/margins ────── */
+/* ─── Grid — flex-wrap, box-sizing, responsive gutters/margins ──────────────── */
 
 .arch-layout-grid {
   box-sizing: border-box;
@@ -20,7 +20,7 @@
   flex-wrap: wrap;
 }
 
-/* ─── Cell — Base Web: box-sizing, width computed from span/columns ──────────── */
+/* ─── Cell — box-sizing, width computed from span/columns ────────────────────── */
 
 .arch-layout-grid__cell {
   box-sizing: border-box;

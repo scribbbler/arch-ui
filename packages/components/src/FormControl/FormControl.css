@@ -1,6 +1,6 @@
 /* FormControl — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web form-control/styled-components visual design.
+   Visual design for form-control.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── FormControl wrapper ────────────────────────────────────────────────────── */

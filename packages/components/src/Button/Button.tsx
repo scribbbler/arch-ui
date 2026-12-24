@@ -15,7 +15,7 @@ export type ButtonKind =
 export type ButtonSize = 'mini' | 'compact' | 'default' | 'large';
 export type ButtonShape = 'default' | 'pill' | 'round' | 'circle' | 'square';
 
-/** Enum-like constants matching Base Web exports. */
+/** Enum-like constants for button props. */
 export const KIND = {
   primary: 'primary',
   secondary: 'secondary',

@@ -1,6 +1,6 @@
 /* AvatarGroup — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web avatar group.
+   Visual design for avatar group.
    Sizes match Avatar: xsmall=24, small=36, medium=48, large=64, xlarge=80, xxlarge=112 */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */

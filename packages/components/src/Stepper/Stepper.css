@@ -1,6 +1,6 @@
 /* Stepper — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Base Web Stepper layout. */
+   Stepper layout. */
 
 /* ─── Container ─────────────────────────────────────────────────────────────── */
 

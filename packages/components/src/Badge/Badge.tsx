@@ -23,7 +23,7 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 
    * The parent element must have position: relative.
    */
   placement?: BadgePlacement;
-  /** Content to display inside the badge. Alternative to children (Base Web pattern). */
+  /** Content to display inside the badge. Alternative to children. */
   content?: React.ReactNode;
   /** Label content displayed inside the badge. */
   children?: React.ReactNode;

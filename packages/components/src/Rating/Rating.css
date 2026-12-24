@@ -1,5 +1,5 @@
 /* Rating — arch-ui component styles
-   Aligned with Uber Base Web rating visual design.
+   Visual design for rating.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
@@ -16,7 +16,7 @@
   outline: none;
 }
 
-/* ─── Star item — Base Web: inline-block, margin-right=scale300 (8px) ────────── */
+/* ─── Star item — inline-block, margin-right=scale300 (8px) ──────────────────── */
 
 .arch-rating__star {
   display: inline-block;
@@ -36,7 +36,7 @@
   margin-inline-end: 0;
 }
 
-/* Focus — Base Web: 3px solid borderAccent, offset 2px */
+/* Focus — 3px solid borderAccent, offset 2px */
 .arch-rating__star:focus-visible {
   outline: var(--spacing-4) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
@@ -47,17 +47,17 @@
   color: var(--color-border-strong);
 }
 
-/* Filled star — Base Web: borderSelected */
+/* Filled star — borderSelected */
 .arch-rating__star--filled {
   color: var(--color-border-strong);
 }
 
-/* Inactive star — Base Web: ratingInactiveFill */
+/* Inactive star — ratingInactiveFill */
 .arch-rating__star:not(.arch-rating__star--filled) {
   color: var(--color-text-subtle);
 }
 
-/* Selected state — Base Web: scale(1.35) */
+/* Selected state — scale(1.35) */
 .arch-rating__star--selected {
   transform: scale(1.35);
 }
@@ -81,7 +81,7 @@
   color: var(--color-border-strong);
 }
 
-/* ─── Emoticon variant — Base Web: margin-right=scale300, scale(1.1) on select ─ */
+/* ─── Emoticon variant — margin-right=scale300, scale(1.1) on select ─────────── */
 
 .arch-rating__emoticon {
   display: inline-block;

@@ -1,5 +1,5 @@
 /* Datepicker — arch-ui component styles
-   Aligned with Uber Base Web datepicker visual design.
+   Visual design for datepicker.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
@@ -39,7 +39,7 @@
   inline-size: 100%;
 }
 
-/* ─── Input trigger — mirrors Base Web Input root: 2px border, muted bg ────── */
+/* ─── Input trigger — same base as Input: 2px border, muted bg ─────────────── */
 
 .arch-datepicker__input {
   display: block;
@@ -102,7 +102,7 @@
   color: var(--color-text-disabled);
 }
 
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
+/* ─── Sizes — text field container spacing ───────────────────────────────────
    compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
    default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
@@ -129,7 +129,7 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-/* ─── Calendar root — Base Web: radius400, padding=scale500 (12px) ──────────── */
+/* ─── Calendar root — radius400, padding=scale500 (12px) ────────────────────── */
 
 .arch-datepicker__popover {
   position: absolute;
@@ -159,7 +159,7 @@
   flex-direction: column;
 }
 
-/* ─── Calendar header — Base Web: grid layout, minHeight ────────────────────── */
+/* ─── Calendar header — grid layout, minHeight ──────────────────────────────── */
 
 .arch-datepicker__header {
   display: grid;
@@ -185,7 +185,7 @@
   min-block-size: calc(var(--spacing-24) + var(--spacing-2));
 }
 
-/* ─── Month/year select button — Base Web: transparent bg, flex, label font ── */
+/* ─── Month/year select button — transparent bg, flex, label font ──────────── */
 
 .arch-datepicker__header-label {
   display: flex;
@@ -213,7 +213,7 @@
   margin-inline-start: var(--spacing-12);
 }
 
-/* ─── Nav buttons — Base Web: 48px square, transparent bg, centered ──────────── */
+/* ─── Nav buttons — 48px square, transparent bg, centered ────────────────────── */
 
 .arch-datepicker__nav-btn {
   display: flex;
@@ -259,7 +259,7 @@
   background-color: var(--color-background-default);
 }
 
-/* ─── Weekday header — Base Web: LabelMedium, contentTertiary ────────────────── */
+/* ─── Weekday header — LabelMedium, contentTertiary ──────────────────────────── */
 
 .arch-datepicker__weekday {
   box-sizing: border-box;
@@ -301,7 +301,7 @@
   inline-size: 100%;
 }
 
-/* ─── Day cell — Base Web: 56px wide, padded, relative, transform for stacking  */
+/* ─── Day cell — 56px wide, padded, relative, transform for stacking  */
 
 .arch-datepicker__day {
   box-sizing: border-box;
@@ -330,7 +330,7 @@
   line-height: var(--spacing-24);
 }
 
-/* Day circle pseudo-element — Base Web: ::after for selected/highlighted circle */
+/* Day circle pseudo-element — ::after for selected/highlighted circle */
 .arch-datepicker__day::after {
   content: '';
   box-sizing: border-box;
@@ -351,7 +351,7 @@
   inset-inline-start: var(--spacing-6);
 }
 
-/* Focus — Base Web: 3px borderAccent box-shadow */
+/* Focus — 3px borderAccent box-shadow */
 .arch-datepicker__day:focus-visible::after {
   box-shadow: 0 0 0 var(--spacing-4) var(--color-border-focus);
 }
@@ -361,7 +361,7 @@
   background-color: transparent;
 }
 
-/* Selected — Base Web: borderSelected border, selected bg */
+/* Selected — borderSelected border, selected bg */
 .arch-datepicker__day--selected {
   color: var(--color-text-default);
 }
@@ -381,7 +381,7 @@
   font-weight: var(--typography-weight-bold);
 }
 
-/* Outside month — Base Web: calendarForegroundDisabled */
+/* Outside month — calendarForegroundDisabled */
 .arch-datepicker__day--outside {
   color: var(--color-text-disabled);
 }

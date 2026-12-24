@@ -1,5 +1,5 @@
 /* Button — arch-ui component styles
-   Spacing matches Base Web sizing scale exactly. */
+   Spacing follows the sizing scale. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
@@ -51,7 +51,7 @@
   .arch-button { transition: none; }
 }
 
-/* ─── Focus — double border pattern (Base Web) ─────────────────────────────── */
+/* ─── Focus — double border pattern ────────────────────────────────────────── */
 
 .arch-button:focus-visible {
   box-shadow:
@@ -73,7 +73,7 @@
   color: var(--color-text-disabled);
 }
 
-/* ─── Sizes — matches Base Web scale exactly ─────────────────────────────────
+/* ─── Sizes ──────────────────────────────────────────────────────────────────
    mini/xSmall: paddingY=6   paddingX=8   minH=28  font=LabelXSmall
    compact/small: paddingY=10  paddingX=12  minH=36  font=LabelSmall
    default/medium: paddingY=14  paddingX=16  minH=48  font=LabelMedium
@@ -260,7 +260,7 @@
   flex-shrink: 0;
 }
 
-/* Spinner sizes per button size — matches Base Web */
+/* Spinner sizes per button size */
 .arch-button--mini .arch-button__spinner,
 .arch-button--xsmall .arch-button__spinner {
   inline-size: var(--spacing-12);
@@ -301,7 +301,7 @@
   color: inherit;
 }
 
-/* Enhancer gap — Base Web uses marginLeft/Right: scale300 (8px) */
+/* Enhancer gap — uses marginLeft/Right: scale300 (8px) */
 .arch-button__enhancer--start {
   margin-inline-end: var(--spacing-8);
 }
@@ -310,7 +310,7 @@
   margin-inline-start: var(--spacing-8);
 }
 
-/* Icon sizes per button size — matches Base Web getArtworkSize */
+/* Icon sizes per button size */
 .arch-button--mini .arch-button__enhancer svg { width: var(--spacing-12); height: var(--spacing-12); }
 .arch-button--compact .arch-button__enhancer svg { width: var(--spacing-16); height: var(--spacing-16); }
 .arch-button--default .arch-button__enhancer svg { width: var(--spacing-20); height: var(--spacing-20); }
@@ -346,7 +346,7 @@
   border-radius: var(--radius-component-sm);
 }
 
-/* Lock circle/square to exact dimensions per size — matches Base Web */
+/* Lock circle/square to exact dimensions per size */
 .arch-button--mini.arch-button--shape-circle,
 .arch-button--mini.arch-button--shape-square {
   inline-size: var(--spacing-28);

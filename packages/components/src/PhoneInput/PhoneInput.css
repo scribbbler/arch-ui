@@ -1,6 +1,6 @@
 /* PhoneInput — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web phone-input/styled-components visual design.
+   Visual design for phone-input.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper — flex row layout ──────────────────────────────────────────────── */
@@ -21,7 +21,7 @@
   border-inline-end: none;
 }
 
-/* Size-based widths matching Base Web (50/60/70/80px) */
+/* Size-based widths (50/60/70/80px) */
 .arch-phone-input--mini .arch-phone-input__country-btn {
   width: var(--spacing-48);
   min-block-size: var(--spacing-28);
@@ -49,7 +49,7 @@
   align-items: center;
 }
 
-/* Size-based flag font sizes matching Base Web */
+/* Size-based flag font sizes */
 .arch-phone-input--mini .arch-phone-input__flag {
   font-size: var(--spacing-20);
 }
@@ -109,7 +109,7 @@
   margin-inline-start: auto;
 }
 
-/* ─── Phone number input — mirrors Base Web Input root ───────────────────────── */
+/* ─── Phone number input — same base as Input ────────────────────────────────── */
 
 .arch-phone-input__input {
   /* Layout */
@@ -206,7 +206,7 @@
   color: var(--color-text-disabled);
 }
 
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
+/* ─── Sizes — text field container spacing ───────────────────────────────────
    mini:    paddingBlock=4   paddingInline=16  font=ParagraphXSmall
    compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
    default: paddingBlock=12  paddingInline=16  font=ParagraphMedium

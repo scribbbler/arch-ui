@@ -1,6 +1,6 @@
 /* TableSemantic — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web table-semantic. */
+   Visual design for table-semantic. */
 
 /* ─── Wrapper ───────────────────────────────────────────────────────────────── */
 
@@ -99,7 +99,7 @@
   border-block-end: none;
 }
 
-/* ─── Sizes — match Base Web sizeToCellPadding ───────────────────────────────── */
+/* ─── Sizes — cell padding per size ──────────────────────────────────────────── */
 
 .arch-table-semantic--compact th,
 .arch-table-semantic--compact td {

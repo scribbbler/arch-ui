@@ -1,5 +1,5 @@
 /* Input — arch-ui component styles
-   Matches Uber Base Web text field states exactly.
+   Text field states.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
@@ -128,7 +128,7 @@
   cursor: default;
 }
 
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
+/* ─── Sizes — text field container spacing ───────────────────────────────────
    small:   paddingBlock=8   paddingInline=16  font=ParagraphSmall
    medium:  paddingBlock=12  paddingInline=16  font=ParagraphMedium
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge

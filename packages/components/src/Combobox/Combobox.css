@@ -1,6 +1,6 @@
 /* Combobox — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web combobox/styled-components visual design.
+   Visual design for combobox.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Root container ─────────────────────────────────────────────────────────── */
@@ -214,7 +214,7 @@
   color: var(--color-text-subtle);
 }
 
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
+/* ─── Sizes — text field container spacing ───────────────────────────────────
    mini:    paddingBlock=4   paddingInline=16  font=ParagraphXSmall
    compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
    default: paddingBlock=12  paddingInline=16  font=ParagraphMedium

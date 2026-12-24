@@ -114,7 +114,7 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
  * ListItem
  *
  * A rich list row with optional artwork on the left, content in the middle,
- * and an endEnhancer on the right. Matches Base Web ListItem pattern.
+ * and an endEnhancer on the right.
  *
  * @example
  * <ListItem

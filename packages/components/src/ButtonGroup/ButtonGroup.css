@@ -1,6 +1,6 @@
 /* ButtonGroup — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Base Web ButtonGroup layout: flex with gap, optional wrap/padding. */
+   ButtonGroup layout: flex with gap, optional wrap/padding. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
@@ -10,7 +10,7 @@
   row-gap: var(--spacing-8);
 }
 
-/* ─── Size-specific row-gap — Base Web uses smaller gap for mini/xSmall ────── */
+/* ─── Size-specific row-gap — uses smaller gap for mini/xSmall ─────────────── */
 
 .arch-button-group--mini {
   row-gap: var(--spacing-12);
@@ -37,7 +37,7 @@
   display: none;
 }
 
-/* ─── Padding variants — Base Web PADDING.default uses scale600 (16px) ────── */
+/* ─── Padding variants — PADDING.default uses scale600 (16px) ─────────────── */
 
 .arch-button-group--padded {
   padding-inline: var(--spacing-16);

@@ -1,9 +1,9 @@
 /* Skeleton — arch-ui component styles
-   Aligned with Uber Base Web skeleton visual design.
+   Visual design for skeleton.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
-/* ─── Shimmer keyframe — Base Web uses 100% to 0% backgroundPosition ────────── */
+/* ─── Shimmer keyframe — uses 100% to 0% backgroundPosition ─────────────────── */
 
 @keyframes arch-skeleton-shimmer {
   0% {
@@ -22,7 +22,7 @@
   overflow: hidden;
 }
 
-/* ─── Animated (shimmer) — Base Web uses backgroundTertiary gradient ─────────── */
+/* ─── Animated (shimmer) — uses backgroundTertiary gradient ──────────────────── */
 
 .arch-skeleton--animated {
   background-image: linear-gradient(

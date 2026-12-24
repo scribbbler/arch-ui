@@ -1,6 +1,6 @@
 /* Radio — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web radio/styled-components visual design. */
+   Visual design for radio. */
 
 /* ─── Radio group root ───────────────────────────────────────────────────────── */
 
@@ -65,7 +65,7 @@
   background-color: var(--color-border-default);
   vertical-align: middle;
 
-  /* Margin matching Base Web: scale0 = 2px on all sides */
+  /* Margin: scale0 = 2px on all sides */
   margin: var(--spacing-2);
 
   transition:

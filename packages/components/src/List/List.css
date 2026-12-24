@@ -1,7 +1,7 @@
 /* List — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web list.
-   Matches Base Web ListItem pattern: artwork | content | endEnhancer */
+   Visual design for list.
+   ListItem pattern: artwork | content | endEnhancer */
 
 /* ─── List container ─────────────────────────────────────────────────────────── */
 

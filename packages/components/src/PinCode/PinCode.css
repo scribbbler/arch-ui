@@ -1,6 +1,6 @@
 /* PinCode — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web pin-code/styled-components visual design.
+   Visual design for pin-code.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Container ─────────────────────────────────────────────────────────────── */
@@ -18,7 +18,7 @@
   box-sizing: border-box;
   text-align: center;
 
-  /* Appearance — mirrors Base Web Input root: transparent border, subtle bg */
+  /* Appearance — same base as Input: transparent border, subtle bg */
   appearance: none;
   background-color: var(--color-background-subtle);
   border: var(--border-width-medium) solid transparent;
@@ -35,7 +35,7 @@
   margin: 0;
   outline: none;
 
-  /* Gap between pins: 8px (scale300) margin-right per Base Web */
+  /* Gap between pins: 8px (scale300) margin-right */
   margin-inline-end: var(--spacing-8);
 
   transition:
@@ -103,7 +103,7 @@
   color: var(--color-text-disabled);
 }
 
-/* ─── Sizes — square inputs matching Base Web pin-code scale ────────────────
+/* ─── Sizes — square inputs ─────────────────────────────────────────────────
    mini:    32px (scale1000)
    compact: 36px (scale1200)
    default: 48px (scale1600)

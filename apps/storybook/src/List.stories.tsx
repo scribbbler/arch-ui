@@ -30,7 +30,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/* ─── Rich ListItem (Base Web pattern) ───────────────────────────────────────── */
+/* ─── Rich ListItem ──────────────────────────────────────────────────────────── */
 
 export const Default: Story = {
   render: () => (

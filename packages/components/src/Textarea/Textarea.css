@@ -1,6 +1,6 @@
 /* Textarea — arch-ui component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web textarea visual design. */
+   Visual design for textarea. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
@@ -127,7 +127,7 @@
   cursor: default;
 }
 
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
+/* ─── Sizes — text field container spacing ───────────────────────────────────
    xs:      paddingBlock=4   paddingInline=16  font=ParagraphXSmall
    sm:      paddingBlock=8   paddingInline=16  font=ParagraphSmall
    md:      paddingBlock=12  paddingInline=16  font=ParagraphMedium
