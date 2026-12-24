@@ -1,6 +1,7 @@
-import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import React, { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { ButtonTimed } from './ButtonTimed';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -93,5 +94,183 @@ describe('ButtonTimed — disabled', () => {
   it('applies disabled class when disabled', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} disabled>Go</ButtonTimed>);
     expect(screen.getByRole('button')).toHaveClass('arch-button-timed--disabled');
+  });
+});
+
+/* ─── Countdown ──────────────────────────────────────────────────────────────── */
+
+describe('ButtonTimed — countdown', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+  const getButton = () => screen.getByRole('button');
+  const getOverlay = () =>
+    getButton().querySelector<HTMLElement>('.arch-button-timed__progress') as HTMLElement;
+  const getProgress = () => Number(getOverlay().style.getPropertyValue('--arch-button-timed-progress'));
+
+  it('separates the label and the time in the accessible name', () => {
+    render(<ButtonTimed initialTime={15} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    expect(getButton()).toHaveAccessibleName('Undo (15s)');
+  });
+
+  it('hides the overlay from assistive technology', () => {
+    render(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    expect(getOverlay()).toHaveAttribute('aria-hidden', 'true');
+    expect(getOverlay()).toBeEmptyDOMElement();
+  });
+
+  it('runs the overlay for initialTime and steps its progress with the number', () => {
+    render(<ButtonTimed initialTime={4} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    expect(getOverlay()).toHaveClass('arch-button-timed__progress--running');
+    expect(getOverlay().style.getPropertyValue('--arch-button-timed-duration')).toBe('4s');
+    [1, 0.75, 0.5, 0.25, 0].forEach((progress, second) => {
+      expect(getProgress()).toBe(progress);
+      expect(screen.getByText(`(${4 - second}s)`)).toBeInTheDocument();
+      advance(1000);
+    });
+  });
+
+  it('calls onTimeout once at zero and never calls onClick', () => {
+    const onTimeout = vi.fn();
+    const onClick = vi.fn();
+    const props = { initialTime: 2, onTimeout, onClick };
+    const { rerender } = render(<StrictMode><ButtonTimed {...props}>Undo</ButtonTimed></StrictMode>);
+    advance(1999);
+    expect(onTimeout).not.toHaveBeenCalled();
+    advance(1);
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+
+    rerender(<StrictMode><ButtonTimed {...props} disabled>Undo</ButtonTimed></StrictMode>);
+    rerender(<StrictMode><ButtonTimed {...props}>Undo</ButtonTimed></StrictMode>);
+    advance(5000);
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('keeps counting after a click', () => {
+    const onClick = vi.fn();
+    render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} onClick={onClick}>Undo</ButtonTimed>);
+    fireEvent.click(getButton());
+    advance(1000);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('(4s)')).toBeInTheDocument();
+  });
+
+  it('pauses while disabled and resumes from the same part-second', () => {
+    const onTimeout = vi.fn();
+    const { rerender } = render(<ButtonTimed initialTime={3} onTimeout={onTimeout}>Undo</ButtonTimed>);
+    const overlay = getOverlay();
+    advance(1600);
+    rerender(<ButtonTimed initialTime={3} onTimeout={onTimeout} disabled>Undo</ButtonTimed>);
+    expect(overlay).not.toHaveClass('arch-button-timed__progress--running');
+    advance(10000);
+    expect(screen.getByText('(2s)')).toBeInTheDocument();
+
+    rerender(<ButtonTimed initialTime={3} onTimeout={onTimeout}>Undo</ButtonTimed>);
+    expect(getOverlay()).toBe(overlay);
+    expect(overlay).toHaveClass('arch-button-timed__progress--running');
+    advance(399);
+    expect(screen.getByText('(2s)')).toBeInTheDocument();
+    advance(1);
+    expect(screen.getByText('(1s)')).toBeInTheDocument();
+    advance(1000);
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts a started second in full', () => {
+    render(<ButtonTimed initialTime={2.5} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    expect(screen.getByText('(3s)')).toBeInTheDocument();
+    advance(500);
+    expect(screen.getByText('(2s)')).toBeInTheDocument();
+  });
+
+  it('does not skip a second when a timer runs late', () => {
+    render(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    const now = performance.now();
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(now + 1020);
+    advance(1000);
+    clock.mockRestore();
+    expect(screen.getByText('(4s)')).toBeInTheDocument();
+  });
+
+  it('calls onTimeout straight away when initialTime is 0', () => {
+    const onTimeout = vi.fn();
+    render(<ButtonTimed initialTime={0} onTimeout={onTimeout}>Undo</ButtonTimed>);
+    advance(0);
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits for enabling when it starts disabled', () => {
+    const { rerender } = render(<ButtonTimed initialTime={3} onTimeout={vi.fn()} disabled>Undo</ButtonTimed>);
+    advance(5000);
+    expect(screen.getByText('(3s)')).toBeInTheDocument();
+    rerender(<ButtonTimed initialTime={3} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    advance(1000);
+    expect(screen.getByText('(2s)')).toBeInTheDocument();
+  });
+
+  it('restarts the number and the overlay when initialTime changes', () => {
+    const onTimeout = vi.fn();
+    const { rerender } = render(<ButtonTimed initialTime={5} onTimeout={onTimeout}>Undo</ButtonTimed>);
+    const overlay = getOverlay();
+    advance(2500);
+    rerender(<ButtonTimed initialTime={8} onTimeout={onTimeout}>Undo</ButtonTimed>);
+    expect(screen.getByText('(8s)')).toBeInTheDocument();
+    expect(getOverlay()).not.toBe(overlay);
+    expect(getProgress()).toBe(1);
+    advance(7999);
+    expect(onTimeout).not.toHaveBeenCalled();
+    advance(1);
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts again from a new initialTime after finishing', () => {
+    const onTimeout = vi.fn();
+    const { rerender } = render(<ButtonTimed initialTime={1} onTimeout={onTimeout}>Undo</ButtonTimed>);
+    advance(1000);
+    rerender(<ButtonTimed initialTime={2} onTimeout={onTimeout}>Undo</ButtonTimed>);
+    advance(2000);
+    expect(onTimeout).toHaveBeenCalledTimes(2);
+  });
+
+  it('is not disturbed by re-renders and calls the latest onTimeout', () => {
+    const first = vi.fn();
+    const latest = vi.fn();
+    const { rerender } = render(<ButtonTimed initialTime={2} onTimeout={first}>Undo</ButtonTimed>);
+    const overlay = getOverlay();
+    advance(700);
+    rerender(<ButtonTimed initialTime={2} onTimeout={latest} kind="secondary">Undo</ButtonTimed>);
+    expect(getOverlay()).toBe(overlay);
+    advance(1300);
+    expect(first).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves the overlay animation to the elapsed time every second', () => {
+    const animation = { currentTime: 0 };
+    // jsdom has no Web Animations API.
+    Object.assign(HTMLElement.prototype, { getAnimations: () => [animation] });
+    const { rerender } = render(<ButtonTimed initialTime={3} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    advance(1000);
+    expect(animation.currentTime).toBe(1000);
+    advance(500);
+    rerender(<ButtonTimed initialTime={3} onTimeout={vi.fn()} disabled>Undo</ButtonTimed>);
+    advance(5000);
+    rerender(<ButtonTimed initialTime={3} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    expect(animation.currentTime).toBe(1500);
+    advance(1500);
+    expect(animation.currentTime).toBe(3000);
+    Reflect.deleteProperty(HTMLElement.prototype, 'getAnimations');
+  });
+
+  it('holds the overlay still in server-rendered HTML', () => {
+    const html = renderToString(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Undo</ButtonTimed>);
+    expect(html).toContain('arch-button-timed__progress');
+    expect(html).not.toContain('--running');
   });
 });

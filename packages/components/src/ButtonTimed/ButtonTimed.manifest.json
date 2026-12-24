@@ -1,43 +1,49 @@
 {
   "name": "ButtonTimed",
   "version": "1.0.0",
-  "description": "A button with a built-in countdown timer that displays remaining seconds (e.g. 'Undo (5s)') and automatically triggers a callback when the timer reaches zero. Extends the base Button component's visual styles.",
+  "description": "A Button with a built-in countdown. It shows the seconds left after the label (e.g. 'Undo (15s)'), with an overlay that shrinks as time runs out, and calls onTimeout once when the countdown reaches zero.",
   "status": "stable",
   "accessibility": {
     "role": "button",
-    "keyboardInteraction": ["Enter", "Space"],
-    "ariaAttributes": ["aria-live", "aria-disabled"],
+    "keyboardInteraction": [
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-live"
+    ],
     "notes": [
-      "The countdown text is announced via aria-live='polite' on the timer region.",
-      "Focus indicator uses var(--color-border-focus) via :focus-visible.",
-      "When the timer reaches zero, onTimeout is called automatically.",
-      "The button remains interactive during countdown — clicking it triggers onClick.",
-      "Disabled state prevents both interaction and countdown."
+      "The seconds left are part of the button's accessible name and sit in an aria-live='polite' region that updates every second.",
+      "The progress overlay is decorative and hidden from assistive technology with aria-hidden.",
+      "The focus ring uses var(--color-border-focus) via :focus-visible, and the overlay never covers it.",
+      "With prefers-reduced-motion, the overlay steps once per second instead of moving smoothly.",
+      "disabled uses the native attribute, so the button can't be focused or clicked while the countdown is paused.",
+      "There is no built-in way to extend or turn off the time limit. Provide one in the surrounding interface (WCAG 2.2.1)."
     ]
   },
   "props": {
     "initialTime": {
       "type": "number",
-      "description": "Countdown duration in seconds."
+      "description": "Countdown duration in seconds. Changing it restarts the countdown from the new value."
     },
     "onTimeout": {
       "type": "() => void",
-      "description": "Called when the countdown reaches zero."
+      "description": "Called once when the countdown reaches zero. onClick is not called at zero, so do any automatic action here."
     },
     "kind": {
-      "type": "ButtonKind",
+      "type": "'primary' | 'secondary' | 'tertiary' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
       "default": "primary",
-      "description": "Visual style inherited from Button."
+      "description": "Visual style. Same as the matching Button kind. Button's minimal kind is not supported."
     },
     "size": {
-      "type": "ButtonSize",
+      "type": "'mini' | 'compact' | 'default' | 'large'",
       "default": "default",
-      "description": "Size inherited from Button."
+      "description": "Size. Same heights, padding, and text as Button."
     },
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the button and pauses the countdown."
+      "description": "Disables the button, pauses the countdown, and hides the overlay. Enabling it again resumes from the same point."
     },
     "className": {
       "type": "string",
@@ -46,34 +52,33 @@
     },
     "children": {
       "type": "ReactNode",
-      "description": "Button label content. Countdown text is appended automatically."
+      "description": "Button label. The seconds left are added after it."
+    },
+    "onClick": {
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "description": "Called when the user activates the button. It doesn't stop the countdown: unmount or disable the button if onTimeout should no longer run."
     }
   },
   "usage": {
     "do": [
-      "Use for undo actions, auto-dismiss confirmations, or timed operations.",
-      "Keep initialTime short (3-10 seconds) to avoid user frustration.",
-      "Provide clear label text so the user understands what will happen on timeout."
+      "Use for optional actions with a time limit, such as undo.",
+      "Set initialTime to at least 15 seconds so people have time to read and respond.",
+      "Use a label that makes clear what happens at zero.",
+      "Remove or disable the button in onClick if onTimeout should not run afterwards."
     ],
     "dont": [
-      "Do not use for primary actions that require deliberate user confirmation.",
-      "Do not set initialTime to 0 or negative values.",
-      "Do not use for long countdowns — consider a ProgressBar instead."
+      "Do not use for actions that need deliberate confirmation.",
+      "Do not set initialTime to 0 or a negative value. onTimeout runs immediately.",
+      "Do not expect onClick to run when the countdown reaches zero."
     ]
   },
   "tokens": [
-    "color-background-primary",
-    "color-text-inverse",
-    "color-text-subtle",
+    "color-background-overlay",
+    "color-text-default",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
+    "spacing-2",
+    "radius-component-sm",
     "radius-component-md",
-    "typography-scale-text-sm",
-    "border-width-medium",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "typography-weight-regular"
   ]
 }

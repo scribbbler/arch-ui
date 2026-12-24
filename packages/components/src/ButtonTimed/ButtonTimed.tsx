@@ -1,4 +1,5 @@
-import React, { forwardRef, useState, useEffect, useRef, useCallback } from 'react';
+import React, { forwardRef, useState, useEffect, useRef } from 'react';
+import { Button } from '../Button';
 import './ButtonTimed.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -14,15 +15,15 @@ export type ButtonTimedKind =
 export type ButtonTimedSize = 'mini' | 'compact' | 'default' | 'large';
 
 export interface ButtonTimedProps {
-  /** Countdown duration in seconds. */
+  /** Countdown duration in seconds. Changing it restarts the countdown. */
   initialTime: number;
-  /** Called when the countdown reaches zero. */
+  /** Called once when the countdown reaches zero. */
   onTimeout: () => void;
   /** Visual style. Defaults to 'primary'. */
   kind?: ButtonTimedKind;
   /** Size. Defaults to 'default'. */
   size?: ButtonTimedSize;
-  /** Disables the button and pauses the countdown. */
+  /** Disables the button and pauses the countdown. Enabling it resumes from the same point. */
   disabled?: boolean;
   /** Additional class names. */
   className?: string;
@@ -50,20 +51,23 @@ const sizeClassMap: Record<ButtonTimedSize, string> = {
   large: 'arch-button-timed--large',
 };
 
+/** Whole seconds to display. A started second counts in full. */
+const toSeconds = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
  * ButtonTimed
  *
- * A button with a built-in countdown timer. Displays the remaining seconds
- * alongside the children label and auto-triggers onTimeout when the timer
- * reaches zero.
+ * A Button with a built-in countdown. Shows the seconds left after the label,
+ * with an overlay that shrinks as time runs out, and calls onTimeout once when
+ * the countdown reaches zero.
  *
  * @example
- * <ButtonTimed initialTime={5} onTimeout={handleUndo} onClick={handleCancel}>
+ * <ButtonTimed initialTime={15} onTimeout={handleDismiss} onClick={handleUndo}>
  *   Undo
  * </ButtonTimed>
- * // Renders: "Undo (5s)" → "Undo (4s)" → ... → triggers onTimeout
+ * // Renders: "Undo (15s)" → "Undo (14s)" → ... → calls onTimeout
  */
 const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function ButtonTimed(
   {
@@ -78,42 +82,71 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
   },
   ref
 ) {
-  const [remaining, setRemaining] = useState(initialTime);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [remaining, setRemaining] = useState(() => toSeconds(initialTime * 1000));
+  const [started, setStarted] = useState(false);
+  const [previousTime, setPreviousTime] = useState(initialTime);
+  const msLeftRef = useRef(0);
+  const finishedRef = useRef(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const onTimeoutRef = useRef(onTimeout);
+
+  if (initialTime !== previousTime) {
+    setPreviousTime(initialTime);
+    setRemaining(toSeconds(initialTime * 1000));
+  }
 
   /* Keep callback ref fresh without restarting timer */
   useEffect(() => {
     onTimeoutRef.current = onTimeout;
   }, [onTimeout]);
 
-  const clearTimer = useCallback(() => {
-    if (intervalRef.current !== null) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-  }, []);
-
-  /* Start / stop the countdown */
+  /* Reset the countdown. Must stay above the effect that runs it. */
   useEffect(() => {
-    if (disabled) {
-      clearTimer();
-      return;
-    }
+    msLeftRef.current = initialTime * 1000;
+    finishedRef.current = false;
+    /* Holds the overlay still in server-rendered HTML until the timer runs. */
+    setStarted(true);
+  }, [initialTime]);
 
-    intervalRef.current = setInterval(() => {
-      setRemaining((prev) => {
-        if (prev <= 1) {
-          clearTimer();
-          onTimeoutRef.current();
-          return 0;
-        }
-        return prev - 1;
+  /* Run the countdown. Measures elapsed time, so it stays in step with the
+     overlay when timers are late, and keeps part-seconds when paused. */
+  useEffect(() => {
+    if (disabled || finishedRef.current) return;
+
+    const startedAt = performance.now();
+    const msAtStart = msLeftRef.current;
+    const getMsLeft = () => msAtStart - (performance.now() - startedAt);
+    let timer: ReturnType<typeof setTimeout>;
+
+    /* A browser can start the animation late, such as in a background tab. */
+    const syncOverlay = (msLeft: number) => {
+      progressRef.current?.getAnimations?.({ subtree: true }).forEach((animation) => {
+        animation.currentTime = initialTime * 1000 - Math.max(0, msLeft);
       });
-    }, 1000);
+    };
 
-    return clearTimer;
-  }, [disabled, clearTimer]);
+    const schedule = (msLeft: number) => {
+      timer = setTimeout(tick, msLeft > 0 ? msLeft % 1000 || 1000 : 0);
+    };
+    const tick = () => {
+      const msLeft = getMsLeft();
+      setRemaining(toSeconds(msLeft));
+      syncOverlay(msLeft);
+      if (msLeft > 0) {
+        schedule(msLeft);
+        return;
+      }
+      finishedRef.current = true;
+      onTimeoutRef.current();
+    };
+    syncOverlay(msAtStart);
+    schedule(msAtStart);
+
+    return () => {
+      clearTimeout(timer);
+      msLeftRef.current = getMsLeft();
+    };
+  }, [disabled, initialTime]);
 
   const classes = [
     'arch-button-timed',
@@ -125,19 +158,40 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
     .filter(Boolean)
     .join(' ');
 
+  const progressClasses = [
+    'arch-button-timed__progress',
+    started && !disabled && 'arch-button-timed__progress--running',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const progressVars = {
+    '--arch-button-timed-duration': `${initialTime}s`,
+    '--arch-button-timed-progress': remaining / (toSeconds(initialTime * 1000) || 1),
+  } as React.CSSProperties;
+
   return (
-    <button
+    <Button
       ref={ref}
-      type="button"
+      kind={kind}
+      size={size}
       className={classes}
       disabled={disabled}
       onClick={onClick}
     >
-      <span className="arch-button-timed__label">{children}</span>
+      {/* The key restarts the overlay animation when initialTime changes. */}
+      <span
+        key={initialTime}
+        ref={progressRef}
+        className={progressClasses}
+        style={progressVars}
+        aria-hidden="true"
+      />
+      <span className="arch-button-timed__label">{children}</span>{' '}
       <span className="arch-button-timed__timer" aria-live="polite">
         ({remaining}s)
       </span>
-    </button>
+    </Button>
   );
 });
 

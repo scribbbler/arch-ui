@@ -1,7 +1,7 @@
 ---
 sidebar_label: Timed button
 title: "Timed button"
-description: "Timed buttons are used as a variation of our rectangle buttons. The main difference is that, unlike standard ones, timed buttons auto-advance the user after a finite amount of time (usually a few seconds)."
+description: "A button with a built-in countdown. It shows the seconds left and runs a callback when time is up."
 eyebrow: "BUTTONS"
 status: "Draft"
 hide_title: true
@@ -11,22 +11,15 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
+import { ButtonTimed } from '../../../../packages/components/src/ButtonTimed';
 
 <PageHeader />
 
 <Tabs>
 <TabItem value="usage" label="Usage" default>
 
-<div className="doc-hero doc-hero--dark">
-  <div style={{width: '280px', background: '#fff', borderRadius: '16px', padding: '24px', textAlign: 'center'}}>
-    <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '8px'}}>Confirm action</div>
-    <div style={{fontSize: '13px', color: '#727272', marginBottom: '20px'}}>This action will proceed automatically when the timer expires.</div>
-    <div style={{background: '#000', color: '#fff', borderRadius: '8px', padding: '14px', fontSize: '14px', fontWeight: 600, position: 'relative', overflow: 'hidden'}}>
-      Confirm (0:10)
-      <div style={{position: 'absolute', left: 0, bottom: 0, height: '3px', width: '60%', background: 'rgba(255,255,255,0.3)', borderRadius: '0 2px 2px 0'}} />
-    </div>
-    <div style={{fontSize: '14px', color: '#282828', marginTop: '12px', cursor: 'pointer'}}>No thanks</div>
-  </div>
+<div className="doc-hero">
+  <ButtonTimed initialTime={60} onTimeout={() => {}}>Continue</ButtonTimed>
 </div>
 
 **Common alternative names**
@@ -37,51 +30,16 @@ Timer button, countdown button, offer button, auto-advance timer
 
 ## Anatomy
 
-The timed button closely follows the anatomy of a standard Arch UI rectangle button. The two main differences are that the timed button includes a second label for the timer and an overlay to indicate timer progress. All of the elements below are required. An optional leading and trailing icon can be added as well.
+A timed button is a rectangle [button](/components/button) with two additions: the time left and an overlay that shows it visually.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <div style={{background: '#000', color: '#fff', borderRadius: '8px', padding: '14px 48px', fontSize: '14px', fontWeight: 600, position: 'relative', overflow: 'hidden'}}>
-      Label (0:00)
-      <div style={{position: 'absolute', left: 0, bottom: 0, height: '3px', width: '40%', background: 'rgba(255,255,255,0.3)'}} />
-    </div>
-    <div style={{position: 'absolute', top: '-24px', left: '30%', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Label<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', top: '-24px', right: '15%', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Timer<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-24px', left: '-20px', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Timer progress<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-24px', right: '-30px', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Base container<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-  </div>
-</div>
+| Part | Description |
+|---|---|
+| **Container** | Same shape, sizes, and colors as a button. |
+| **Label** | Says what the button does. |
+| **Timer** | Seconds left, in parentheses after the label, such as "(15s)". |
+| **Progress overlay** | Tints the whole button at the start, then shrinks to nothing at zero. It shrinks toward the left edge, or the right edge in right-to-left layouts. |
 
-### Iconography
-
-Icons can be placed in leading, trailing, or both positions.
-
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '80px 16px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#000', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '13px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span>&#9829;</span> Label (0:00)
-      </div>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 600, marginTop: '8px'}}>Leading</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '80px 16px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#000', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '13px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'}}>
-        Label (0:00) <span>&#8594;</span>
-      </div>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 600, marginTop: '8px'}}>Trailing</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '80px 16px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#000', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '13px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span>&#9829;</span> Label (0:00) <span>&#8594;</span>
-      </div>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 600, marginTop: '8px'}}>Leading and trailing</div>
-  </div>
-</div>
+There are no icon, loading, or shape options.
 
 ---
 
@@ -145,28 +103,33 @@ We highly encourage thinking about ways to enable users to set their preferences
 
 | State | Description |
 |---|---|
-| **Preloading** | An interim state when the content within the element is being loaded. Uses a placeholder component. |
-| **Enabled** | The timed button is counting down right away in the enabled state before a user interacts with it. |
-| **Pressed / Mousedown** | Text and icons use inverse primary. Container uses inverse primary + 20% white overlay. |
-| **Focus** | Text and icons use inverse primary. Container uses inverse primary. Outline: 3px focus border. |
-| **Disabled** | Text and icons use disabled content color. Container uses disabled background. |
-| **Loading** | Container uses inverse primary. Spinner matches icon size for large button. |
+| **Enabled** | The countdown starts as soon as the button appears. |
+| **Hover** | Container uses the hover color for its kind. The countdown continues. |
+| **Pressed** | Container uses the pressed color for its kind. The countdown continues. |
+| **Focus** | 2px ring inside the edge plus a 2px ring outside it, for keyboard focus. Stays while the button is hovered or pressed, and the overlay never covers it. |
+| **Disabled** | Container and text use the disabled colors. The countdown pauses and the overlay is hidden. Both continue from the same point when the button is enabled again. |
+| **Finished** | Shows "(0s)" with no overlay. The button can still be clicked, so remove or disable it if it no longer applies. |
 
 ---
 
 ### Moving forward/backward in the flow
 
-When a user navigates forward through a timed flow, the timer begins immediately. If a user navigates backward to a previous step, the timer should reset to its original duration.
+When a user navigates forward through a timed flow, the timer begins immediately. If a user navigates backward to a previous step, the timer should reset to its original duration. The component does this when it's removed and shown again, or when `initialTime` changes.
 
 ---
 
 ### Proactive versus timeout interaction
 
-Users can tap or click a timed button or do nothing as the timer completes. Both result in the timed button's action being executed.
+Clicking the button and running out of time are separate events, and each has its own callback.
 
-**Proactive**: If a user wants to proactively choose the auto-advance action before the timer ends, they can tap the button at any point during the countdown.
+**Proactive**: Clicking calls `onClick`. It doesn't stop the countdown, so remove or disable the button if the timeout should no longer happen.
 
-**Timeout**: If a user does not interact with the timed button, the action will be executed automatically when the countdown reaches zero.
+**Timeout**: Reaching zero calls `onTimeout` once. It doesn't call `onClick`. If time running out should do the same thing as a click, pass the same function to both.
+
+<div className="docs-callout docs-callout--warning">
+  <strong>The timeout happens without the user doing anything.</strong><br/>
+  Don't use it to start something people can't undo, such as a payment or a deletion.
+</div>
 
 ---
 
@@ -188,27 +151,33 @@ When using timed buttons, ensure that the larger UI presentation layer they are 
 
 <Guidance.Grid>
   <Guidance.Do description="Keep the button and its container on screen for at least 15 to 20 seconds to ensure users have enough time to read and process.">
-    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '14px', fontWeight: 600, textAlign: 'center', width: '180px'}}>Continue (18)</div>
+    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '14px', fontWeight: 600, textAlign: 'center', width: '180px'}}>Continue (18s)</div>
   </Guidance.Do>
-  <Guidance.Dont description="A timer under 10 seconds is too short and will most likely cause errors and frustration.">
-    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '14px', fontWeight: 600, textAlign: 'center', width: '180px'}}>Continue (7)</div>
+  <Guidance.Dont description="A timer under 15 seconds is too short and will most likely cause errors and frustration.">
+    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '14px', fontWeight: 600, textAlign: 'center', width: '180px'}}>Continue (7s)</div>
   </Guidance.Dont>
 </Guidance.Grid>
 
+#### Reduced motion
+
+The overlay normally shrinks smoothly. When the user's system asks for reduced motion, it steps once per second, together with the number.
+
 #### Timing presets
+
+These are recommended values for `initialTime`. The component doesn't enforce them.
 
 | Preset | Time | Note |
 |---|---|---|
 | Short | 30 sec | Give the user 30 seconds to read your content and make an informed decision. |
 | Medium | 45 sec | Give the user 45 seconds to read your content and make an informed decision. |
 | Long | 75 sec | Give the user 75 seconds to read your content and make an informed decision. |
-| Custom | 8 sec &le; custom | You can set a custom duration of the timer, with an absolute minimum of 15 seconds, to ensure most users can make an informed decision and read through the content. |
+| Custom | 15 sec or more | Set your own duration, with an absolute minimum of 15 seconds, to ensure most users can make an informed decision and read through the content. |
 
 ---
 
 ### Breakpoints
 
-Timed buttons should follow the same button breakpoint rules defined in the Button documentation: full-width on mobile, content-width or full-width on desktop depending on the layout context.
+Timed buttons should follow the same button breakpoint rules defined in the Button documentation: full-width on mobile, content-width or full-width on desktop depending on the layout context. There is no full-width prop, so set the width with `className`.
 
 ---
 
@@ -222,52 +191,36 @@ Timed buttons should follow the same button breakpoint rules defined in the Butt
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-<h2>Metrics</h2>
+<h2>Sizes</h2>
 
-| Property | Value |
-|---|---|
-| Corner radius | 8px (`--radius-component-medium`) |
-| Padding (horizontal) | 16px (`--spacing-component-large`) |
-| Padding (vertical) | 16px (`--spacing-component-large`) |
-| Text alignment | Centre-aligned |
-| Timer progress height | 3px, bottom-aligned |
+Sizes match [Button](/components/button).
+
+| Size | Minimum height | Padding (vertical) | Padding (horizontal) | Corner radius |
+|---|---|---|---|---|
+| `mini` | `--spacing-28` | `--spacing-6` | `--spacing-8` | `--radius-component-sm` |
+| `compact` | `--spacing-36` | `--spacing-10` | `--spacing-12` | `--radius-component-sm` |
+| `default` | `--spacing-48` | `--spacing-14` | `--spacing-16` | `--radius-component-md` |
+| `large` | `--spacing-56` | `--spacing-16` | `--spacing-20` | `--radius-component-md` |
 
 <h2>Type and color</h2>
 
 | Element | Token |
 |---|---|
-| Label text | `label-large` / `--color-content-inverse-primary` |
-| Container (enabled) | `--color-background-inverse-primary` |
-| Container (pressed) | `--color-background-inverse-primary` + 20% `--color-background-primary` overlay |
-| Container (disabled) | `--color-background-state-disabled` |
-| Text (disabled) | `--color-content-state-disabled` |
-| Timer progress bar | `--color-background-primary` at 20% opacity |
+| Container and label | The button colors for its kind, such as `--color-action-primary` and `--color-action-primary-text` |
+| Label (`secondary`, pressed) | `--color-text-default` |
+| Label weight | `--typography-weight-medium` |
+| Timer weight | `--typography-weight-regular` |
+| Overlay (`primary`, `dangerPrimary`) | `--color-background-overlay` |
+| Overlay (other kinds) | `--color-background-overlay` at a quarter strength |
+| Container (disabled) | `--color-background-disabled` |
+| Text (disabled) | `--color-text-disabled` |
+| Focus ring | `--color-border-focus` |
 
 <h2>Screen readers</h2>
 
-### VoiceOver
-
-By using the "Updates frequently" trait, VoiceOver will continuously announce the remaining time, increasing announcement frequency as the timer gets closer to 0.
-
-| Property | Value |
-|---|---|
-| **Voiced preview** | "Label, [time] seconds remaining, Button." |
-| Label | Button label text |
-| Value | `[time] seconds remaining` |
-| Trait | Button, Updates frequently |
-| Hint | n/a |
-
----
-
-### TalkBack
-
-| Property | Value |
-|---|---|
-| **Voiced preview** | "Label, Button. Tap to accept" |
-| contentDescription | Button label text |
-| Role | Button |
-| Action | Tap to accept |
-
+- The time left is part of the button's name, such as "Undo (15s)".
+- The time sits in an `aria-live="polite"` region that changes every second. This can be a lot to listen to, and the frequency can't be changed.
+- The overlay is hidden from screen readers.
 
 </TabItem>
 <TabItem value="content" label="Content">
@@ -277,82 +230,111 @@ Content guidelines coming soon.
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 
-Status & changelog coming soon.
+<h3>Unreleased</h3>
+
+- Fixed the overlay, which now shrinks as the countdown runs
+- Fixed label and timer contrast over the overlay
+- Fixed the button missing the base button styles, so its height, corners, and font now match Button
+- Fixed pausing, which now keeps the part of a second already elapsed
+- Changing `initialTime` now restarts the countdown
+- `initialTime={0}` now calls `onTimeout` immediately
+- The label and timer now sit inside Button's label element, so CSS selectors that expect them as direct children of the button no longer match
+- Fixed the focus ring disappearing when the button is hovered or pressed
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Expected props
+<h2>Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` |  | Button label text |
-| `duration` | `number` | `30` | Countdown duration in seconds (minimum 15) |
-| `onTimeout` | `() => void` |  | Callback when the timer reaches zero |
-| `onClick` | `() => void` |  | Callback when the user clicks before timeout |
-| `onCancel` | `() => void` |  | Callback when the user cancels (if cancel is available) |
-| `kind` | `'primary' \| 'secondary'` | `'primary'` | Visual hierarchy |
-| `disabled` | `boolean` | `false` | Disable the button and stop the timer |
-| `loading` | `boolean` | `false` | Show loading spinner, pause timer |
-| `startEnhancer` | `ReactNode` |  | Leading icon |
-| `endEnhancer` | `ReactNode` |  | Trailing icon |
-| `size` | `'default' \| 'large' \| 'compact'` | `'default'` | Button size |
-| `autoStart` | `boolean` | `true` | Start countdown immediately on mount |
+| `initialTime` | `number` | Required | Countdown duration in seconds. Use 15 or more. Changing it restarts the countdown. `0` calls `onTimeout` immediately. |
+| `onTimeout` | `() => void` | Required | Called once when the countdown reaches zero. |
+| `onClick` | `MouseEventHandler` |  | Called when the user activates the button. Doesn't stop the countdown. |
+| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style. `minimal` isn't supported. |
+| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Button size. |
+| `disabled` | `boolean` | `false` | Disables the button and pauses the countdown. |
+| `className` | `string` |  | Extra class names for the button. |
+| `children` | `ReactNode` |  | Button label. |
 
----
+Other props, such as `aria-label`, aren't passed to the button. A `ref` points to the `<button>` element.
 
-## Basic usage
+<h2>Basic use</h2>
+
+The countdown starts as soon as the button renders. This example removes the button after a click, which also stops the countdown.
 
 ```jsx
-import { TimedButton } from "@arch-ui/components";
+import { useState } from 'react';
+import { ButtonTimed } from '@arch-ui/components';
 
-<TimedButton
-  duration={30}
-  onTimeout={() => handleAutoAdvance()}
-  onClick={() => handleConfirm()}
->
-  Confirm
-</TimedButton>
+function UndoArchive({ onUndo }) {
+  const [isVisible, setIsVisible] = useState(true);
+
+  if (!isVisible) return null;
+
+  return (
+    <ButtonTimed
+      initialTime={15}
+      onTimeout={() => setIsVisible(false)}
+      onClick={() => {
+        setIsVisible(false);
+        onUndo();
+      }}
+    >
+      Undo
+    </ButtonTimed>
+  );
+}
 ```
 
----
+<h2>Pausing and adding time</h2>
 
-## With icons
+Set `disabled` to pause. Change `initialTime` to restart with a new duration.
 
 ```jsx
-import { TimedButton } from "@arch-ui/components";
-import { CheckIcon, ArrowRightIcon } from "@arch-ui/icons";
+import { useState } from 'react';
+import { Button, ButtonTimed } from '@arch-ui/components';
 
-<TimedButton
-  duration={30}
-  startEnhancer={<CheckIcon size={20} />}
-  endEnhancer={<ArrowRightIcon size={20} />}
-  onTimeout={() => handleAutoAdvance()}
->
-  Accept offer
-</TimedButton>
+function ContinueStep({ onContinue }) {
+  const [seconds, setSeconds] = useState(30);
+  const [isPaused, setIsPaused] = useState(false);
+
+  return (
+    <>
+      <ButtonTimed
+        initialTime={seconds}
+        disabled={isPaused}
+        onTimeout={onContinue}
+        onClick={onContinue}
+      >
+        Continue
+      </ButtonTimed>
+      <Button kind="tertiary" onClick={() => setIsPaused(!isPaused)}>
+        {isPaused ? 'Resume' : 'Pause'}
+      </Button>
+      <Button kind="tertiary" onClick={() => setSeconds(seconds + 30)}>
+        Restart with more time
+      </Button>
+    </>
+  );
+}
 ```
 
----
+`onContinue` should move to the next step and remove the button. Otherwise it runs once for the click and again at zero.
 
-## Keyboard interaction
+<h2>Keyboard interaction</h2>
 
 | Key | Action |
 |---|---|
-| `Enter` / `Space` | Trigger the button action immediately (proactive) |
-| `Escape` | Cancel the timer if a cancel handler is provided |
-| `Tab` | Move focus to the next focusable element |
+| `Enter` / `Space` | Calls `onClick` |
+| `Tab` | Moves focus to the next focusable element |
 
----
+A disabled timed button can't be focused.
 
-## Accessibility implementation
+<h2>Accessibility</h2>
 
-- The countdown text must be announced to screen readers via `aria-live="polite"` at regular intervals (every 5 seconds for longer timers, every second for the last 3 seconds).
-- The button must include `role="timer"` on the countdown element.
-- Users must be able to extend or disable timers via preferences (WCAG 2.2.1 Timing Adjustable).
-- The timer progress overlay is purely decorative. The numerical countdown is the accessible indicator.
+- Give people a way to extend or turn off the time limit ([WCAG 2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)). The component doesn't include one.
+- Don't rely on the overlay to show time. The number is the accessible indicator.
 
 </TabItem>
 </Tabs>
