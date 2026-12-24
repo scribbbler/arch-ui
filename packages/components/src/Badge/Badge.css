@@ -123,6 +123,8 @@
 /* ─── Dot mode ───────────────────────────────────────────────────────────────── */
 
 .arch-badge--dot {
+  /* Matches the height, so a dot without a label is a circle. */
+  min-inline-size: var(--spacing-20);
   padding: var(--spacing-4);
 }
 

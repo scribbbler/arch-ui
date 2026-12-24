@@ -62,6 +62,8 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
 
   const classes = [
     'arch-badge',
+    'arch-badge--pill',
+    'arch-badge--secondary',
     `arch-badge--${variant}`,
     `arch-badge--${size}`,
     dot && 'arch-badge--dot',

@@ -21,7 +21,7 @@
     "size": {
       "type": "'sm' | 'md'",
       "default": "md",
-      "description": "Controls the padding and font size of the badge."
+      "description": "Controls the font size of the badge. Height and padding are the same for both sizes."
     },
     "dot": {
       "type": "boolean",
@@ -83,12 +83,15 @@
     "color-feedback-warning-text",
     "color-feedback-danger-bg",
     "color-feedback-danger-text",
-    "spacing-component-xs",
-    "spacing-inline-xs",
+    "spacing-4",
+    "spacing-6",
+    "spacing-8",
+    "spacing-20",
     "radius-component-full",
-    "typography-scale-text-xs",
-    "typography-scale-text-sm",
-    "typography-weight-medium",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
     "z-raised"
   ]
 }
