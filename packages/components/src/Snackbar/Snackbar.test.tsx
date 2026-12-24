@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
@@ -114,6 +114,127 @@ describe('SnackbarProvider + useSnackbar', () => {
       'useSnackbar must be used within a SnackbarProvider'
     );
     spy.mockRestore();
+  });
+});
+
+/* ─── Timers ─────────────────────────────────────────────────────────────────── */
+
+describe('Snackbar — timers', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const advance = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+  const click = (name: string) => act(() => { screen.getByRole('button', { name }).click(); });
+  const getSnackbar = (message: string) =>
+    screen.queryByText(message)?.closest('.arch-snackbar') ?? null;
+
+  function Triggers({ onAction }: { onAction?: () => void }) {
+    const { snackbar } = useSnackbar();
+    return (
+      <>
+        <button type="button" onClick={() => snackbar({ message: 'First', autoHideDuration: 1000, actionLabel: 'Undo', onAction })}>Add first</button>
+        <button type="button" onClick={() => snackbar({ message: 'Second', autoHideDuration: 1000 })}>Add second</button>
+        <button type="button" onClick={() => snackbar({ message: 'Fixed', autoHideDuration: 0 })}>Add fixed</button>
+      </>
+    );
+  }
+
+  const renderSnackbars = (onAction?: () => void) =>
+    render(
+      <SnackbarProvider>
+        <Triggers onAction={onAction} />
+      </SnackbarProvider>
+    );
+
+  it('closes each snackbar on its own schedule when another is added', () => {
+    renderSnackbars();
+    click('Add first');
+    advance(700);
+    click('Add second');
+    advance(299);
+    expect(getSnackbar('First')).not.toHaveClass('arch-snackbar--exiting');
+    advance(1);
+    expect(getSnackbar('First')).toHaveClass('arch-snackbar--exiting');
+    advance(200);
+    expect(getSnackbar('First')).toBeNull();
+    expect(getSnackbar('Second')).not.toHaveClass('arch-snackbar--exiting');
+    advance(500);
+    expect(getSnackbar('Second')).toHaveClass('arch-snackbar--exiting');
+    advance(200);
+    expect(getSnackbar('Second')).toBeNull();
+  });
+
+  it('removes a closing snackbar on time when another is added during its exit', () => {
+    renderSnackbars();
+    click('Add first');
+    advance(1100);
+    expect(getSnackbar('First')).toHaveClass('arch-snackbar--exiting');
+    click('Add second');
+    advance(100);
+    expect(getSnackbar('First')).toBeNull();
+    expect(getSnackbar('Second')).not.toBeNull();
+  });
+
+  it('calls the latest onClose once when it re-renders during its exit', () => {
+    const first = vi.fn();
+    const latest = vi.fn();
+    const { rerender } = render(<Snackbar message="M" autoHideDuration={1000} onClose={first} />);
+    advance(1100);
+    rerender(<Snackbar message="M" autoHideDuration={2000} onClose={latest} />);
+    advance(99);
+    expect(latest).not.toHaveBeenCalled();
+    advance(1);
+    expect(latest).toHaveBeenCalledOnce();
+    advance(5000);
+    expect(latest).toHaveBeenCalledOnce();
+    expect(first).not.toHaveBeenCalled();
+  });
+
+  it('does not call onClose after it is removed', () => {
+    const onClose = vi.fn();
+    const { unmount } = render(<Snackbar message="M" autoHideDuration={1000} onClose={onClose} />);
+    advance(1100);
+    unmount();
+    advance(1000);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('works in StrictMode', () => {
+    const onClose = vi.fn();
+    render(
+      <React.StrictMode>
+        <Snackbar message="M" autoHideDuration={1000} onClose={onClose} />
+      </React.StrictMode>
+    );
+    advance(1200);
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('runs the action without closing or changing the schedule', () => {
+    const onAction = vi.fn();
+    renderSnackbars(onAction);
+    click('Add first');
+    advance(500);
+    click('Undo');
+    expect(onAction).toHaveBeenCalledOnce();
+    advance(499);
+    expect(getSnackbar('First')).not.toHaveClass('arch-snackbar--exiting');
+    advance(201);
+    expect(getSnackbar('First')).toBeNull();
+  });
+
+  it('keeps a snackbar with autoHideDuration 0 when others come and go', () => {
+    renderSnackbars();
+    click('Add fixed');
+    click('Add first');
+    advance(30000);
+    expect(getSnackbar('First')).toBeNull();
+    expect(getSnackbar('Fixed')).not.toHaveClass('arch-snackbar--exiting');
   });
 });
 

@@ -74,26 +74,39 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
   ref
 ) {
   const [exiting, setExiting] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onCloseRef = useRef(onClose);
   const exitDuration = 200;
 
-  const dismiss = useCallback(() => {
-    setExiting(true);
-    timerRef.current = setTimeout(() => {
-      onClose();
-    }, exitDuration);
+  /* Keep callback ref fresh without restarting timers */
+  useEffect(() => {
+    onCloseRef.current = onClose;
   }, [onClose]);
+
+  /* The exit has its own timer, so nothing that restarts the auto-dismiss
+     timer can stop a closing snackbar from being removed. */
+  const dismiss = useCallback(() => {
+    if (exitTimerRef.current !== null) return;
+    setExiting(true);
+    exitTimerRef.current = setTimeout(() => {
+      onCloseRef.current();
+    }, exitDuration);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (exitTimerRef.current !== null) {
+        clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = null;
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     if (autoHideDuration === 0) return;
     const id = setTimeout(dismiss, autoHideDuration);
-    timerRef.current = id;
-    return () => {
-      clearTimeout(id);
-      if (timerRef.current !== null) {
-        clearTimeout(timerRef.current);
-      }
-    };
+    return () => clearTimeout(id);
   }, [autoHideDuration, dismiss]);
 
   const ariaLive = variant === 'error' ? 'assertive' : 'polite';
