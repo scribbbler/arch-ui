@@ -51,8 +51,8 @@
     ]
   },
   "tokens": [
-    "color-background-muted",
-    "color-text-default",
+    "color-background-inverse",
+    "color-text-inverse",
     "radius-component-full",
     "radius-component-md",
     "typography-scale-text-xs",

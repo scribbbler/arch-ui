@@ -60,6 +60,7 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
     'arch-avatar',
     `arch-avatar--${size}`,
     `arch-avatar--${shape}`,
+    !showImage && 'arch-avatar--fallback',
     className,
   ]
     .filter(Boolean)
