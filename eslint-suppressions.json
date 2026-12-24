@@ -1,0 +1,566 @@
+{
+  "apps/docs/docusaurus.config.js": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 3
+    }
+  },
+  "apps/docs/src/components/ColorPalette.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/Accordion.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/Breadcrumbs.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/ButtonTimed.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 2
+    }
+  },
+  "apps/storybook/src/CheckboxV2.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/Combobox.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/DataTable.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/FileUploaderBasic.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/MapMarker.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/MessageCard.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/Notification.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/RadioV2.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/SystemBanner.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/TagGroup.stories.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/storybook/src/Toast.stories.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Alert/Alert.css": {
+    "arch/no-hardcoded-values": {
+      "count": 3
+    }
+  },
+  "packages/components/src/AppShell/AppShell.css": {
+    "arch/no-physical-properties": {
+      "count": 1
+    },
+    "arch/no-unknown-token": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Avatar/Avatar.css": {
+    "arch/no-hardcoded-values": {
+      "count": 6
+    },
+    "arch/no-unknown-token": {
+      "count": 2
+    }
+  },
+  "packages/components/src/AvatarGroup/AvatarGroup.css": {
+    "arch/no-unknown-token": {
+      "count": 4
+    }
+  },
+  "packages/components/src/Banner/Banner.css": {
+    "arch/no-hardcoded-values": {
+      "count": 9
+    }
+  },
+  "packages/components/src/BottomNavigation/BottomNavigation.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "packages/components/src/Box/Box.css": {
+    "arch/no-unknown-token": {
+      "count": 10
+    }
+  },
+  "packages/components/src/ButtonGroup/ButtonGroup.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/ButtonGroup/ButtonGroup.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Card/Card.css": {
+    "arch/no-physical-properties": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Card/Card.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    }
+  },
+  "packages/components/src/CheckboxGroup/CheckboxGroup.test.tsx": {
+    "arch/no-direct-component-import": {
+      "count": 1
+    }
+  },
+  "packages/components/src/CheckboxV2/CheckboxV2.css": {
+    "arch/no-hardcoded-values": {
+      "count": 5
+    }
+  },
+  "packages/components/src/CheckboxV2/CheckboxV2.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Code/Code.css": {
+    "arch/no-unknown-token": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Code/Code.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "packages/components/src/Combobox/Combobox.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/DataTable/DataTable.css": {
+    "arch/no-unknown-token": {
+      "count": 1
+    }
+  },
+  "packages/components/src/DataTable/DataTable.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "packages/components/src/DataTable/DataTable.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Datepicker/Datepicker.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/Dialog/Dialog.css": {
+    "arch/no-hardcoded-values": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Dialog/Dialog.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Display/Display.css": {
+    "arch/no-unknown-token": {
+      "count": 5
+    }
+  },
+  "packages/components/src/Divider/Divider.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Divider/Divider.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "packages/components/src/DndList/DndList.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/Drawer/Drawer.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/FileUpload/FileUpload.css": {
+    "arch/no-hardcoded-values": {
+      "count": 3
+    }
+  },
+  "packages/components/src/FileUpload/FileUpload.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "packages/components/src/FileUploaderBasic/FileUploaderBasic.css": {
+    "arch/no-hardcoded-values": {
+      "count": 6
+    }
+  },
+  "packages/components/src/FileUploaderBasic/FileUploaderBasic.test.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "packages/components/src/Grid/Grid.css": {
+    "arch/no-unknown-token": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Grid/Grid.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Heading/Heading.css": {
+    "arch/no-unknown-token": {
+      "count": 5
+    }
+  },
+  "packages/components/src/Inline/Inline.css": {
+    "arch/no-unknown-token": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Input/Input.css": {
+    "arch/no-hardcoded-values": {
+      "count": 8
+    }
+  },
+  "packages/components/src/Label/Label.css": {
+    "arch/no-unknown-token": {
+      "count": 5
+    }
+  },
+  "packages/components/src/Link/Link.css": {
+    "arch/no-hardcoded-values": {
+      "count": 2
+    },
+    "arch/no-unknown-token": {
+      "count": 4
+    }
+  },
+  "packages/components/src/Link/Link.test.tsx": {
+    "arch/no-inline-style": {
+      "count": 1
+    }
+  },
+  "packages/components/src/List/List.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Locale/LocaleProvider.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 4
+    }
+  },
+  "packages/components/src/Locale/index.ts": {
+    "arch/manifest-required": {
+      "count": 1
+    }
+  },
+  "packages/components/src/MapMarker/MapMarker.css": {
+    "arch/no-physical-properties": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Menu/Menu.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 4
+    }
+  },
+  "packages/components/src/MobileHeader/MobileHeader.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Modal/Modal.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/Notification/Notification.css": {
+    "arch/no-hardcoded-values": {
+      "count": 2
+    }
+  },
+  "packages/components/src/PageControl/PageControl.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Pagination/Pagination.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Paragraph/Paragraph.css": {
+    "arch/no-unknown-token": {
+      "count": 5
+    }
+  },
+  "packages/components/src/PaymentCard/PaymentCard.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/PhoneInput/PhoneInput.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/PhoneInput/PhoneInput.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "packages/components/src/PinCode/PinCode.css": {
+    "arch/no-hardcoded-values": {
+      "count": 8
+    }
+  },
+  "packages/components/src/Popover/Popover.css": {
+    "arch/no-hardcoded-values": {
+      "count": 2
+    }
+  },
+  "packages/components/src/Popover/Popover.tsx": {
+    "arch/no-inline-style": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Radio/Radio.test.tsx": {
+    "arch/no-direct-component-import": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Radio/Radio.tsx": {
+    "arch/no-direct-component-import": {
+      "count": 1
+    }
+  },
+  "packages/components/src/RadioGroup/RadioGroup.test.tsx": {
+    "arch/no-direct-component-import": {
+      "count": 1
+    }
+  },
+  "packages/components/src/RadioV2/RadioV2.css": {
+    "arch/no-hardcoded-values": {
+      "count": 5
+    }
+  },
+  "packages/components/src/RadioV2/RadioV2.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Rating/Rating.css": {
+    "arch/no-hardcoded-values": {
+      "count": 4
+    }
+  },
+  "packages/components/src/SegmentedControl/SegmentedControl.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Select/Select.css": {
+    "arch/no-hardcoded-values": {
+      "count": 10
+    },
+    "arch/no-physical-properties": {
+      "count": 2
+    }
+  },
+  "packages/components/src/Sheet/Sheet.css": {
+    "arch/no-hardcoded-values": {
+      "count": 2
+    }
+  },
+  "packages/components/src/Sheet/Sheet.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/SideNavigation/SideNavigation.css": {
+    "arch/no-unknown-token": {
+      "count": 1
+    }
+  },
+  "packages/components/src/SideNavigation/SideNavigation.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/SideNavigation/SideNavigation.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "packages/components/src/SkipNav/SkipNav.css": {
+    "arch/no-hardcoded-values": {
+      "count": 5
+    }
+  },
+  "packages/components/src/Slider/Slider.css": {
+    "arch/no-physical-properties": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Snackbar/Snackbar.css": {
+    "arch/no-hardcoded-values": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Stack/Stack.css": {
+    "arch/no-unknown-token": {
+      "count": 1
+    }
+  },
+  "packages/components/src/SystemBanner/SystemBanner.css": {
+    "arch/no-hardcoded-values": {
+      "count": 3
+    }
+  },
+  "packages/components/src/TableGrid/TableGrid.css": {
+    "arch/no-unknown-token": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Tabs/Tabs.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Textarea/Textarea.css": {
+    "arch/no-hardcoded-values": {
+      "count": 5
+    }
+  },
+  "packages/components/src/Theme/Theme.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Theme/index.ts": {
+    "arch/manifest-required": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Timepicker/Timepicker.css": {
+    "arch/no-hardcoded-values": {
+      "count": 6
+    }
+  },
+  "packages/components/src/TimezonePicker/TimezonePicker.css": {
+    "arch/no-hardcoded-values": {
+      "count": 6
+    }
+  },
+  "packages/components/src/Toast/Toast.css": {
+    "arch/no-hardcoded-values": {
+      "count": 3
+    }
+  },
+  "packages/components/src/Toggle/Toggle.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Tooltip/Tooltip.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/Tooltip/Tooltip.tsx": {
+    "arch/no-inline-style": {
+      "count": 1
+    }
+  },
+  "packages/components/src/TreeView/TreeView.css": {
+    "arch/no-hardcoded-values": {
+      "count": 1
+    }
+  },
+  "packages/components/src/TreeView/TreeView.test.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/TreeView/TreeView.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "packages/components/src/VisuallyHidden/VisuallyHidden.css": {
+    "arch/no-hardcoded-values": {
+      "count": 3
+    }
+  },
+  "packages/eslint-plugin-arch/src/rules/no-hardcoded-values.ts": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "packages/icons/scripts/generate.ts": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  }
+}

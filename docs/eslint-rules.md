@@ -137,3 +137,10 @@ module.exports = {
 Lint runs in CI before tests. A lint failure blocks the PR. There are no warnings — everything is an error. Warnings accumulate and get ignored.
 
 Claude Code: if a lint rule fires, fix the root cause. Do not add `eslint-disable` comments unless there is a documented exception in this file. Adding an undocumented disable comment is a policy violation.
+
+### Baseline of existing errors
+
+Errors that existed on 2026-12-24 are recorded in `eslint-suppressions.json` at the repo root (see `decisions/0011-use-eslint-suppressions-baseline.md`). Lint fails only on errors beyond that baseline.
+
+- After fixing a baselined error, run `pnpm exec eslint . --prune-suppressions` and commit the smaller file. Lint fails until you do.
+- Never add entries to make new code pass. Do not run `--suppress-all` or `--suppress-rule`; fix the root cause instead.
