@@ -10,15 +10,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const avatars = (size: AvatarSize = 'medium') => (
-  <>
-    <Avatar name="Alice Smith" src="https://i.pravatar.cc/150?u=alice" size={size} />
-    <Avatar name="Bob Jones" size={size} />
-    <Avatar name="Carol White" src="https://i.pravatar.cc/150?u=carol" size={size} />
-    <Avatar name="Dan Brown" size={size} />
-    <Avatar name="Eve Davis" size={size} />
-  </>
-);
+// An array, not a fragment: AvatarGroup counts and overlaps its direct children.
+const avatars = (size: AvatarSize) => [
+  <Avatar key="alice" name="Alice Smith" src="https://i.pravatar.cc/150?u=alice" size={size} />,
+  <Avatar key="bob" name="Bob Jones" size={size} />,
+  <Avatar key="carol" name="Carol White" src="https://i.pravatar.cc/150?u=carol" size={size} />,
+  <Avatar key="dan" name="Dan Brown" size={size} />,
+  <Avatar key="eve" name="Eve Davis" size={size} />,
+];
 
 export const Default: Story = {
   render: () => <AvatarGroup size="medium">{avatars('medium')}</AvatarGroup>,
