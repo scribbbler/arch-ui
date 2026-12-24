@@ -1,159 +1,282 @@
 {
   "name": "Button",
   "version": "1.0.0",
-  "description": "A polymorphic button component supporting multiple variants, sizes, and states including loading. Always renders a <button> element by default, but accepts an `as` prop to render as any element type (e.g., an anchor for link-styled buttons).",
+  "description": "A button that lets people take an action. Supports seven kinds, four sizes, five shapes, start and end icons, and selected, disabled, and loading states. Renders a <button> by default, or another element or component through the `as` prop.",
+  "category": "action",
   "status": "stable",
   "anatomy": {
-    "description": "A button is composed of a label with optional leading and trailing icons. For icon-only buttons, use shape 'circle' or 'square' with leftIcon and no children.",
+    "description": "A container holding a label, an icon, or both. For icon-only buttons, use shape 'circle' or 'square' with startEnhancer, no children, and an aria-label.",
     "parts": [
-      { "name": "leftIcon", "description": "Optional icon before the label", "required": false },
-      { "name": "label", "description": "Text content via children", "required": true },
-      { "name": "rightIcon", "description": "Optional icon after the label", "required": false }
+      {
+        "name": "startEnhancer",
+        "description": "Optional icon before the label. Hidden from assistive technology.",
+        "required": false
+      },
+      {
+        "name": "label",
+        "description": "Text passed as children. Leave it out only for icon-only buttons with an aria-label.",
+        "required": false
+      },
+      {
+        "name": "endEnhancer",
+        "description": "Optional icon after the label. Hidden from assistive technology.",
+        "required": false
+      },
+      {
+        "name": "spinner",
+        "description": "Shown above the label while isLoading is true. Replaces both enhancers.",
+        "required": false
+      }
     ]
   },
   "accessibility": {
     "role": "button",
-    "keyboardInteraction": ["Enter", "Space"],
-    "ariaAttributes": ["aria-disabled", "aria-busy"],
+    "keyboardInteraction": [
+      "Tab — moves focus to the button; native disabled and loading buttons are skipped",
+      "Enter — activates the button, or follows the link when as=\"a\"",
+      "Space — activates the button; does not activate a link when as=\"a\""
+    ],
+    "ariaAttributes": [
+      "aria-label (icon-only buttons, passed by the consumer)",
+      "aria-busy",
+      "aria-pressed",
+      "aria-disabled"
+    ],
     "notes": [
-      "When loading, aria-busy is set to true and the button is disabled.",
-      "Disabled state uses both the disabled attribute and aria-disabled for maximum compatibility.",
-      "Focus indicator uses a 2px outline with a 2px offset using var(--color-border-focus).",
-      "When loadingText is provided, it replaces the visible label during loading for screen reader clarity."
+      "Icon-only buttons need an aria-label that describes the action, not the picture.",
+      "startEnhancer and endEnhancer are wrapped in aria-hidden, so they must not carry meaning on their own.",
+      "isLoading sets aria-busy=\"true\" and disables the button.",
+      "A focused button loses keyboard focus when loading disables it. Move focus somewhere sensible when the action finishes, or announce the result in a live region.",
+      "isSelected sets aria-pressed=\"true\". The attribute is left out when the button is not selected.",
+      "A native button uses the disabled attribute. aria-disabled=\"true\" is set only when `as` renders something else.",
+      "With as=\"a\" the role is link. aria-disabled does not stop the keyboard from following the href, so avoid disabled links.",
+      "aria-busy, aria-disabled, and aria-pressed are controlled by the component; values passed by the consumer are ignored.",
+      "Keyboard focus shows a 2px inset ring plus a 2px outer ring using var(--color-border-focus). The ring stays while the button is hovered or pressed. In the dark theme it matches the hover background of primary and selected secondary, so there it only makes the button look slightly larger.",
+      "mini and compact are below the 44px touch target guideline. Add spacing around them or use a larger size for touch.",
+      "With reduced motion on, state transitions are removed and the spinner stops turning and dims."
     ]
   },
   "props": {
-    "variant": {
-      "type": "'primary' | 'secondary' | 'ghost' | 'destructive' | 'link'",
+    "kind": {
+      "type": "'primary' | 'secondary' | 'tertiary' | 'minimal' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
       "default": "primary",
-      "description": "Visual style of the button. Maps directly to action color tokens."
+      "description": "Visual style and emphasis."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
-      "description": "Size of the button, controlling padding and font-size. xs is a compact size for dense UIs."
+      "type": "'mini' | 'compact' | 'default' | 'large'",
+      "default": "default",
+      "description": "Controls height, padding, font, and icon size."
     },
     "shape": {
-      "type": "'default' | 'pill' | 'circle' | 'square'",
+      "type": "'default' | 'pill' | 'round' | 'circle' | 'square'",
       "default": "default",
-      "description": "Shape of the button. pill uses full radius. circle and square use equal aspect ratio (ideal for icon-only buttons)."
+      "description": "Corner radius. pill and round look the same. circle and square have fixed equal width and height and suit icon-only buttons."
     },
     "isSelected": {
       "type": "boolean",
-      "default": false,
-      "description": "Indicates the button is in a selected/pressed state. Useful for toggle button groups. Sets aria-pressed."
+      "default": "false",
+      "description": "Applies the selected style and sets aria-pressed=\"true\". Styled for primary, secondary, tertiary, and dangerPrimary only. Use tertiary or secondary for toggles."
     },
     "disabled": {
       "type": "boolean",
-      "default": false,
-      "description": "Disables the button. Applies reduced opacity and prevents interaction."
+      "default": "false",
+      "description": "Prevents interaction and applies the disabled background and text colors."
     },
-    "loading": {
+    "isLoading": {
       "type": "boolean",
-      "default": false,
-      "description": "Shows a loading spinner and disables the button. Sets aria-busy=true."
+      "default": "false",
+      "description": "Shows a spinner, hides the enhancers, disables the button, and sets aria-busy=\"true\"."
     },
     "loadingText": {
       "type": "string",
       "default": "undefined",
-      "description": "Optional text to display while loading. Replaces children visually and for screen readers."
+      "description": "Text that replaces the label while isLoading is true. Without it, the label stays."
     },
-    "leftIcon": {
+    "startEnhancer": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "Icon rendered to the inline-start of the label."
+      "description": "Icon before the label. SVG icons are sized to match the button size."
     },
-    "rightIcon": {
+    "endEnhancer": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "Icon rendered to the inline-end of the label."
+      "description": "Icon after the label. SVG icons are sized to match the button size."
     },
     "fullWidth": {
       "type": "boolean",
-      "default": false,
-      "description": "When true, the button stretches to fill its container width."
-    },
-    "as": {
-      "type": "ElementType",
-      "default": "button",
-      "description": "The HTML element or React component to render. Use 'a' for link-styled buttons."
+      "default": "false",
+      "description": "Stretches the button to the width of its container."
     },
     "type": {
       "type": "'button' | 'submit' | 'reset'",
       "default": "button",
-      "description": "The HTML button type attribute. Defaults to 'button' to avoid accidental form submissions."
+      "description": "HTML button type. Applied only when a native button is rendered."
+    },
+    "as": {
+      "type": "ElementType",
+      "default": "button",
+      "description": "Element or component to render. Use 'a' with href for a link that looks like a button."
     },
     "onClick": {
       "type": "(event: React.MouseEvent) => void",
       "default": "undefined",
-      "description": "Click event handler."
+      "description": "Click handler. Not called while disabled or loading."
     },
     "children": {
       "type": "ReactNode",
-      "description": "Button label content."
+      "description": "Button label."
     },
     "className": {
       "type": "string",
       "default": "undefined",
-      "description": "Additional CSS class names to apply."
+      "description": "Additional CSS class names for the root element."
+    },
+    "ref": {
+      "type": "Ref",
+      "default": "undefined",
+      "description": "Points to the root element."
     }
   },
   "variants": {
-    "primary": "High-emphasis action. Use for the single most important action on a page or in a section.",
-    "secondary": "Medium-emphasis action. Use for secondary or alternative actions.",
-    "ghost": "Low-emphasis action. Use for tertiary actions that should not compete visually.",
-    "destructive": "Destructive action. Use for delete, remove, or irreversible operations. Always confirm intent before triggering.",
-    "link": "Inline-style action. Looks like a text link but behaves as a button."
+    "primary": "Highest emphasis. The one main action in a view, dialog, or form.",
+    "secondary": "Medium emphasis. The default choice for most actions, including those inside lists and cards.",
+    "tertiary": "Low emphasis, with no container until hovered or pressed. Suits cancel, skip, and close.",
+    "minimal": "Lowest emphasis. No container in any enabled state and no inline padding, so it lines up with nearby text. Has no selected style.",
+    "dangerPrimary": "Confirms an action that is hard to undo. Use it inside a confirmation dialog.",
+    "dangerSecondary": "Starts an action that is hard to undo, before a confirmation step. Has no selected style.",
+    "dangerTertiary": "Low-emphasis start for an action that is hard to undo, such as in table rows. Has no selected style."
+  },
+  "sizes": {
+    "mini": "28px min height, 12px text and icon. For dense layouts; below the 44px touch target.",
+    "compact": "36px min height, 14px text, 16px icon. For dense layouts; below the 44px touch target.",
+    "default": "48px min height, 16px text, 20px icon.",
+    "large": "56px min height, 18px text, 24px icon."
+  },
+  "states": {
+    "enabled": "Base colors for the kind.",
+    "hover": "The kind's hover color, on devices that support hover. minimal changes text color only.",
+    "pressed": "The kind's pressed color. minimal changes text color only.",
+    "focus": "2px inset ring plus 2px outer ring on keyboard focus. Stays while hovered or pressed. In the dark theme it matches the hover background of primary and selected secondary, so there it only makes the button look slightly larger.",
+    "disabled": "Disabled background and text colors, the same for every kind, selected or not.",
+    "loading": "Disabled colors and a spinner above the label. A labelled button gets taller while loading.",
+    "selected": "primary, tertiary, and dangerPrimary use their pressed color as background. secondary uses the primary background, including on hover and press. primary, secondary, and dangerPrimary use inverse text; on secondary at rest in the dark theme it is 4.17:1. Other kinds have no selected style."
   },
   "usage": {
     "do": [
-      "Use a single primary button per section or dialog.",
-      "Provide loadingText when the loading state needs a descriptive label.",
-      "Use the `as` prop with an anchor element when navigating, so keyboard and screen reader behaviour is correct.",
-      "Pair leftIcon or rightIcon with concise label text."
+      "Use one primary button per view, dialog, or form, for the main action.",
+      "Use secondary for most other actions, and tertiary or minimal for low-emphasis ones such as cancel.",
+      "Start an action that is hard to undo with dangerSecondary, then confirm it in a dialog with dangerPrimary.",
+      "Write labels of 1 to 3 words in sentence case that start with a verb, with no end punctuation.",
+      "Leave room for longer translations. Labels stay on one line and overflow when they do not fit.",
+      "Use a verb and its inverse for opposite actions, such as Keep project and Delete project.",
+      "Provide loadingText that says what is happening, such as Saving….",
+      "Use a link, or as=\"a\" with href, to go to another page.",
+      "Use fullWidth on narrow screens and in narrow containers, and content width elsewhere."
     ],
-    "dont": [
-      "Do not use more than one primary button in the same visual group.",
-      "Do not disable a button without explaining why (use a tooltip or adjacent helper text).",
-      "Do not use the link variant for navigation outside the current context — use a real anchor.",
-      "Do not nest interactive elements inside a button."
+    "doNot": [
+      "Do not use danger kinds for actions that are easy to reverse, such as cancel or log out.",
+      "Do not disable a button when it can stay enabled and show an error. If it must be disabled, explain why nearby.",
+      "Do not use minimal, dangerSecondary, or dangerTertiary for toggles. They have no selected style.",
+      "Do not label opposite actions Yes and No.",
+      "Do not use an icon-only button without an aria-label.",
+      "Do not put links, inputs, or other buttons inside a button.",
+      "Do not stretch pill or round buttons to full width.",
+      "Do not build a set of options from separate toggles; use ButtonGroup."
     ]
   },
+  "examples": [
+    {
+      "title": "Main action",
+      "code": "<Button onClick={handleSave}>Save changes</Button>"
+    },
+    {
+      "title": "With an icon",
+      "code": "<Button kind=\"secondary\" startEnhancer={<PlusIcon />}>Add item</Button>"
+    },
+    {
+      "title": "Icon only",
+      "code": "<Button shape=\"circle\" startEnhancer={<PlusIcon />} aria-label=\"Add item\" />"
+    },
+    {
+      "title": "Loading",
+      "code": "<Button isLoading={isSaving} loadingText=\"Saving…\" onClick={handleSave}>Save</Button>"
+    },
+    {
+      "title": "Toggle",
+      "code": "<Button kind=\"tertiary\" isSelected={isMuted} onClick={toggleMute}>Mute</Button>"
+    },
+    {
+      "title": "Link",
+      "code": "<Button as=\"a\" href=\"/profile\" kind=\"secondary\">View profile</Button>"
+    },
+    {
+      "title": "Form submit",
+      "code": "<Button type=\"submit\">Create account</Button>"
+    },
+    {
+      "title": "Confirm a deletion",
+      "code": "<Button kind=\"dangerPrimary\" onClick={handleDelete}>Delete project</Button>"
+    }
+  ],
+  "relatedComponents": [
+    "ButtonGroup",
+    "ButtonDock",
+    "ButtonTimed",
+    "Link",
+    "Toggle",
+    "SegmentedControl"
+  ],
   "tokens": [
+    "spacing-inline-md",
+    "typography-weight-medium",
+    "radius-component-md",
+    "motion-duration-fast",
+    "motion-easing-linear",
+    "spacing-36",
+    "spacing-2",
+    "color-border-focus",
+    "color-background-disabled",
+    "color-text-disabled",
+    "spacing-6",
+    "spacing-8",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-line-height",
+    "spacing-28",
+    "radius-component-sm",
+    "spacing-10",
+    "spacing-12",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "spacing-14",
+    "spacing-16",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "spacing-48",
+    "spacing-20",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
+    "spacing-56",
     "color-action-primary",
+    "color-action-primary-text",
     "color-action-primary-hover",
     "color-action-primary-active",
-    "color-action-primary-text",
     "color-action-secondary",
+    "color-action-secondary-text",
     "color-action-secondary-hover",
     "color-action-secondary-active",
-    "color-action-secondary-text",
-    "color-action-ghost",
+    "color-action-ghost-text",
     "color-action-ghost-hover",
     "color-action-ghost-active",
-    "color-action-ghost-text",
+    "color-text-default",
+    "color-text-subtle",
+    "color-text-inverse",
     "color-action-destructive",
+    "color-action-destructive-text",
     "color-action-destructive-hover",
     "color-action-destructive-active",
-    "color-action-destructive-text",
-    "color-text-link",
-    "color-text-link-hover",
-    "color-border-focus",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-component-lg",
-    "radius-component-sm",
-    "radius-component-md",
-    "radius-component-full",
-    "typography-scale-text-xs-font-size",
-    "typography-scale-text-xs-line-height",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "typography-scale-text-lg",
-    "typography-weight-medium",
-    "typography-weight-semibold",
-    "motion-duration-fast",
-    "motion-easing-default"
+    "color-feedback-danger-bg",
+    "color-feedback-danger-text",
+    "radius-full",
+    "spacing-24"
   ]
 }

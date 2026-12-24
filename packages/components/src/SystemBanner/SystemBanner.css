@@ -88,14 +88,6 @@
   border-end-end-radius: var(--radius-component-md);
 }
 
-.arch-system-banner__close:hover {
-  box-shadow: inset 999px 999px 0 var(--color-background-subtle);
-}
-
-.arch-system-banner__close:active {
-  box-shadow: inset 999px 999px 0 var(--color-background-muted);
-}
-
 .arch-system-banner__close:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: 2px;

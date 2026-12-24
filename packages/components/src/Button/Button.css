@@ -52,6 +52,8 @@
 }
 
 /* ─── Focus — double border pattern ────────────────────────────────────────── */
+/* Only the focus ring uses box-shadow. Hover and pressed styles change
+   background-color, so they never replace the ring. */
 
 .arch-button:focus-visible {
   box-shadow:
@@ -62,16 +64,6 @@
 /* ─── Full width ─────────────────────────────────────────────────────────────── */
 
 .arch-button--full-width { width: 100%; }
-
-/* ─── Disabled ───────────────────────────────────────────────────────────────── */
-
-.arch-button:disabled,
-.arch-button[aria-disabled="true"] {
-  cursor: not-allowed;
-  pointer-events: none;
-  background-color: var(--color-background-disabled);
-  color: var(--color-text-disabled);
-}
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────
    mini/xSmall: paddingY=6   paddingX=8   minH=28  font=LabelXSmall
@@ -123,12 +115,12 @@
 
 @media (hover: hover) {
   .arch-button--primary:hover:not(:disabled):not([aria-disabled="true"]) {
-    box-shadow: inset 999px 999px 0 var(--color-action-primary-hover);
+    background-color: var(--color-action-primary-hover);
   }
 }
 
 .arch-button--primary:active:not(:disabled):not([aria-disabled="true"]) {
-  box-shadow: inset 999px 999px 0 var(--color-action-primary-active);
+  background-color: var(--color-action-primary-active);
 }
 
 /* ─── Kind: secondary ───────────────────────────────────────────────────────── */
@@ -140,12 +132,12 @@
 
 @media (hover: hover) {
   .arch-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-    box-shadow: inset 999px 999px 0 var(--color-action-secondary-hover);
+    background-color: var(--color-action-secondary-hover);
   }
 }
 
 .arch-button--secondary:active:not(:disabled):not([aria-disabled="true"]) {
-  box-shadow: inset 999px 999px 0 var(--color-action-secondary-active);
+  background-color: var(--color-action-secondary-active);
 }
 
 /* ─── Kind: tertiary ────────────────────────────────────────────────────────── */
@@ -157,12 +149,12 @@
 
 @media (hover: hover) {
   .arch-button--tertiary:hover:not(:disabled):not([aria-disabled="true"]) {
-    box-shadow: inset 999px 999px 0 var(--color-action-ghost-hover);
+    background-color: var(--color-action-ghost-hover);
   }
 }
 
 .arch-button--tertiary:active:not(:disabled):not([aria-disabled="true"]) {
-  box-shadow: inset 999px 999px 0 var(--color-action-ghost-active);
+  background-color: var(--color-action-ghost-active);
 }
 
 /* ─── Kind: minimal — transparent, no hover background ─────────────────────── */
@@ -192,12 +184,12 @@
 
 @media (hover: hover) {
   .arch-button--danger-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-    box-shadow: inset 999px 999px 0 var(--color-action-destructive-hover);
+    background-color: var(--color-action-destructive-hover);
   }
 }
 
 .arch-button--danger-primary:active:not(:disabled):not([aria-disabled="true"]) {
-  box-shadow: inset 999px 999px 0 var(--color-action-destructive-active);
+  background-color: var(--color-action-destructive-active);
 }
 
 /* ─── Kind: dangerSecondary ─────────────────────────────────────────────────── */
@@ -209,13 +201,13 @@
 
 @media (hover: hover) {
   .arch-button--danger-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-    box-shadow: inset 999px 999px 0 var(--color-action-destructive);
+    background-color: var(--color-action-destructive);
     color: var(--color-action-destructive-text);
   }
 }
 
 .arch-button--danger-secondary:active:not(:disabled):not([aria-disabled="true"]) {
-  box-shadow: inset 999px 999px 0 var(--color-action-destructive-active);
+  background-color: var(--color-action-destructive-active);
   color: var(--color-action-destructive-text);
 }
 
@@ -228,12 +220,12 @@
 
 @media (hover: hover) {
   .arch-button--danger-tertiary:hover:not(:disabled):not([aria-disabled="true"]) {
-    box-shadow: inset 999px 999px 0 var(--color-feedback-danger-bg);
+    background-color: var(--color-feedback-danger-bg);
   }
 }
 
 .arch-button--danger-tertiary:active:not(:disabled):not([aria-disabled="true"]) {
-  box-shadow: inset 999px 999px 0 var(--color-action-destructive);
+  background-color: var(--color-action-destructive);
   color: var(--color-action-destructive-text);
 }
 
@@ -372,17 +364,46 @@
 }
 
 /* ─── Selected ───────────────────────────────────────────────────────────────── */
+/* Text uses the inverse color, which switches with the theme, because the
+   hover and active backgrounds are light in the dark theme. */
 
 .arch-button--selected.arch-button--primary {
   background-color: var(--color-action-primary-active);
+  color: var(--color-text-inverse);
 }
+
 .arch-button--selected.arch-button--secondary {
   background-color: var(--color-action-primary);
-  color: var(--color-action-primary-text);
+  color: var(--color-text-inverse);
 }
+
+@media (hover: hover) {
+  .arch-button--selected.arch-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-action-primary-hover);
+  }
+}
+
+.arch-button--selected.arch-button--secondary:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--color-action-primary-active);
+}
+
 .arch-button--selected.arch-button--tertiary {
   background-color: var(--color-action-ghost-active);
 }
+
 .arch-button--selected.arch-button--danger-primary {
   background-color: var(--color-action-destructive-active);
+  color: var(--color-text-inverse);
+}
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Keep this block last: it has the same specificity as the selected styles, so
+   it only overrides them by coming after them. */
+
+.arch-button:disabled,
+.arch-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  pointer-events: none;
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
 }
