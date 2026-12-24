@@ -127,16 +127,36 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   const mergedLabels = { ...DEFAULT_TOAST_LABELS, dismiss: locale.toast.close, ...labels };
   const [exiting, setExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onCloseRef = useRef(onClose);
   const remainingRef = useRef(duration);
   const startTimeRef = useRef(Date.now());
   const exitDuration = 200; // ms — matches motion-duration-fast approximately
 
-  const dismiss = useCallback(() => {
-    setExiting(true);
-    timerRef.current = setTimeout(() => {
-      onClose();
-    }, exitDuration);
+  /* Keep callback ref fresh without restarting timers */
+  useEffect(() => {
+    onCloseRef.current = onClose;
   }, [onClose]);
+
+  /* The exit has its own timer, so nothing that restarts or pauses the
+     auto-dismiss timer can stop a closing toast from being removed. */
+  const dismiss = useCallback(() => {
+    if (exitTimerRef.current !== null) return;
+    setExiting(true);
+    exitTimerRef.current = setTimeout(() => {
+      onCloseRef.current();
+    }, exitDuration);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (exitTimerRef.current !== null) {
+        clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = null;
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     if (duration === 0) return;

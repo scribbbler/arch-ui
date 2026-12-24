@@ -73,7 +73,6 @@
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
-  opacity: 0;
   transition:
     opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Toast, ToastProvider, useToast } from './Toast';
@@ -168,6 +168,141 @@ describe('useToast — auto-dismiss', () => {
     act(() => { vi.advanceTimersByTime(30000); });
 
     expect(screen.getByText('Persistent')).toBeInTheDocument();
+  });
+});
+
+/* ─── Timers ─────────────────────────────────────────────────────────────────── */
+
+describe('Toast — timers', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const advance = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+  const getToast = (title: string) => screen.queryByText(title)?.closest('.arch-toast') ?? null;
+
+  function renderToasts() {
+    render(
+      <ToastProvider>
+        <Triggers />
+      </ToastProvider>
+    );
+    return (name: string) => act(() => { screen.getByRole('button', { name }).click(); });
+  }
+
+  function Triggers() {
+    const { toast } = useToast();
+    return (
+      <>
+        <button type="button" onClick={() => toast({ title: 'First', duration: 1000 })}>Add first</button>
+        <button type="button" onClick={() => toast({ title: 'Second', duration: 1000 })}>Add second</button>
+        <button type="button" onClick={() => toast({ title: 'Fixed', duration: 0 })}>Add fixed</button>
+      </>
+    );
+  }
+
+  it('closes each toast on its own schedule when another is added', () => {
+    const click = renderToasts();
+    click('Add first');
+    advance(800);
+    click('Add second');
+    advance(199);
+    expect(getToast('First')).not.toHaveClass('arch-toast--exiting');
+    advance(1);
+    expect(getToast('First')).toHaveClass('arch-toast--exiting');
+    advance(200);
+    expect(getToast('First')).toBeNull();
+    expect(getToast('Second')).not.toHaveClass('arch-toast--exiting');
+    advance(600);
+    expect(getToast('Second')).toHaveClass('arch-toast--exiting');
+    advance(200);
+    expect(getToast('Second')).toBeNull();
+  });
+
+  it('removes a closing toast when another is added during its exit', () => {
+    const click = renderToasts();
+    click('Add first');
+    advance(1100);
+    expect(getToast('First')).toHaveClass('arch-toast--exiting');
+    click('Add second');
+    advance(100);
+    expect(getToast('First')).toBeNull();
+    expect(getToast('Second')).not.toBeNull();
+  });
+
+  it('removes a manually closed toast when another is added during its exit', () => {
+    const click = renderToasts();
+    click('Add first');
+    click('Close');
+    advance(100);
+    click('Add second');
+    advance(100);
+    expect(getToast('First')).toBeNull();
+  });
+
+  it('removes a closing toast when the pointer enters and leaves during its exit', () => {
+    const click = renderToasts();
+    click('Add first');
+    advance(1100);
+    const toast = getToast('First') as Element;
+    fireEvent.mouseEnter(toast);
+    fireEvent.mouseLeave(toast);
+    advance(100);
+    expect(getToast('First')).toBeNull();
+  });
+
+  it('stays paused on hover when another toast is added, then finishes its time', () => {
+    const click = renderToasts();
+    click('Add first');
+    advance(400);
+    fireEvent.mouseEnter(getToast('First') as Element);
+    click('Add fixed');
+    advance(5000);
+    expect(getToast('First')).not.toHaveClass('arch-toast--exiting');
+    fireEvent.mouseLeave(getToast('First') as Element);
+    advance(599);
+    expect(getToast('First')).not.toHaveClass('arch-toast--exiting');
+    advance(1);
+    expect(getToast('First')).toHaveClass('arch-toast--exiting');
+    advance(200);
+    expect(getToast('First')).toBeNull();
+    expect(getToast('Fixed')).not.toBeNull();
+  });
+
+  it('calls the latest onClose, once', () => {
+    const first = vi.fn();
+    const latest = vi.fn();
+    const { rerender } = render(<Toast title="T" duration={1000} onClose={first} />);
+    advance(1100);
+    rerender(<Toast title="T" duration={1000} onClose={latest} />);
+    act(() => { screen.getByRole('button', { name: 'Close' }).click(); });
+    advance(2000);
+    expect(first).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledOnce();
+  });
+
+  it('does not call onClose after it is removed', () => {
+    const onClose = vi.fn();
+    const { unmount } = render(<Toast title="T" duration={0} onClose={onClose} />);
+    act(() => { screen.getByRole('button', { name: 'Close' }).click(); });
+    unmount();
+    advance(1000);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('works in StrictMode', () => {
+    const onClose = vi.fn();
+    render(
+      <React.StrictMode>
+        <Toast title="T" duration={1000} onClose={onClose} />
+      </React.StrictMode>
+    );
+    advance(1200);
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });
 
