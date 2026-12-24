@@ -21,7 +21,7 @@
   padding-inline: var(--spacing-16);
   background-color: var(--color-background-muted);
   font-weight: var(--typography-weight-semibold);
-  font-size: var(--typography-scale-text-sm);
+  font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-subtle);
   border-block-end: var(--border-width-default) solid var(--color-border-default);
 }
@@ -31,7 +31,7 @@
 .arch-table-grid__cell {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);
-  font-size: var(--typography-scale-text-sm);
+  font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   border-block-end: var(--border-width-default) solid var(--color-border-subtle);
 }

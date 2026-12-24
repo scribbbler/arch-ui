@@ -129,7 +129,7 @@
   border: none;
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-12);
-  font-size: var(--typography-scale-text-sm);
+  font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   cursor: pointer;
   text-align: start;
@@ -146,12 +146,12 @@
 }
 
 .arch-timepicker__option--selected {
-  background-color: var(--color-background-primary);
+  background-color: var(--color-action-primary);
   color: var(--color-text-inverse);
 }
 
 .arch-timepicker__option--selected:hover {
-  background-color: var(--color-background-primary);
+  background-color: var(--color-action-primary);
 }
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */

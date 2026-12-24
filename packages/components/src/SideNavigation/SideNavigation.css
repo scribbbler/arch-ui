@@ -169,7 +169,7 @@
   flex-shrink: 0;
   padding-block: var(--spacing-2);
   padding-inline: var(--spacing-8);
-  font-size: var(--typography-scale-text-xs);
+  font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-weight-medium);
   background-color: var(--color-background-muted);
   border-radius: var(--radius-component-full);

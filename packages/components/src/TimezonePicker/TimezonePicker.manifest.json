@@ -63,7 +63,7 @@
   "tokens": [
     "color-background-default",
     "color-background-muted",
-    "color-background-primary",
+    "color-action-primary",
     "color-background-disabled",
     "color-border-default",
     "color-border-subtle",
@@ -78,7 +78,12 @@
     "spacing-16",
     "radius-component-md",
     "shadow-sm",
-    "typography-scale-text-sm",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
     "border-width-default"
   ]
 }

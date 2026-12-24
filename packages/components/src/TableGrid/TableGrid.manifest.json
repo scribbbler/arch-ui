@@ -55,7 +55,7 @@
     "spacing-8",
     "spacing-12",
     "spacing-16",
-    "typography-scale-text-sm",
+    "typography-scale-paragraph-small-font-size",
     "border-width-default"
   ]
 }

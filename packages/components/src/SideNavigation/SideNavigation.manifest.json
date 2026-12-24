@@ -50,7 +50,6 @@
   "tokens": [
     "color-background-default",
     "color-background-muted",
-    "color-background-primary",
     "color-text-default",
     "color-text-subtle",
     "color-text-inverse",
@@ -61,6 +60,9 @@
     "spacing-12",
     "spacing-16",
     "radius-component-md",
-    "typography-scale-text-sm"
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size"
   ]
 }

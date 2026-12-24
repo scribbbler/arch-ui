@@ -131,7 +131,7 @@
   border: none;
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-12);
-  font-size: var(--typography-scale-text-sm);
+  font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   cursor: pointer;
   text-align: start;
@@ -148,17 +148,17 @@
 }
 
 .arch-timezone-picker__option--selected {
-  background-color: var(--color-background-primary);
+  background-color: var(--color-action-primary);
   color: var(--color-text-inverse);
 }
 
 .arch-timezone-picker__option--selected:hover {
-  background-color: var(--color-background-primary);
+  background-color: var(--color-action-primary);
 }
 
 .arch-timezone-picker__offset {
   color: var(--color-text-subtle);
-  font-size: var(--typography-scale-text-sm);
+  font-size: var(--typography-scale-paragraph-small-font-size);
 }
 
 .arch-timezone-picker__option--selected .arch-timezone-picker__offset {
@@ -170,7 +170,7 @@
 .arch-timezone-picker__empty {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-12);
-  font-size: var(--typography-scale-text-sm);
+  font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-subtle);
 }
 

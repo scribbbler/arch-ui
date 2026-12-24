@@ -158,7 +158,7 @@
 /* ─── Description ────────────────────────────────────────────────────────────── */
 
 .arch-radio-v2__description {
-  font-size: var(--typography-scale-text-sm);
+  font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-weight-regular);
   color: var(--color-text-subtle);
   line-height: 1.5;

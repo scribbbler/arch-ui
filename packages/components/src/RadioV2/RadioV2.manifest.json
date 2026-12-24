@@ -89,7 +89,8 @@
     "spacing-8",
     "border-width-default",
     "border-width-medium",
-    "typography-scale-text-sm",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-small-font-size",
     "typography-weight-regular",
     "motion-duration-fast",
     "motion-semantic-easing-default"
