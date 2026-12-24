@@ -56,6 +56,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0009 | `0009-use-labels-prop-for-internationalisation.md` | Use a `labels` prop for component string internationalisation | Accepted |
 | 0010 | `0010-use-full-word-tshirt-sizing.md` | Use full-word t-shirt sizing for token names | Accepted |
 | 0011 | `0011-use-eslint-suppressions-baseline.md` | Use an ESLint suppressions file to baseline existing lint errors | Proposed |
+| 0012 | `0012-use-ci-generated-visual-baselines.md` | Generate visual regression baselines in CI and commit them | Proposed |
 
 ---
 

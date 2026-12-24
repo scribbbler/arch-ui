@@ -3,6 +3,10 @@ dist/
 storybook-static/
 .docusaurus/
 test-results/
+playwright-report/
+# Only Linux baselines, generated in CI, are committed
+apps/storybook/visual-tests/__snapshots__/darwin/
+apps/storybook/visual-tests/__snapshots__/win32/
 build/
 !packages/tokens/build/
 *.tsbuildinfo
