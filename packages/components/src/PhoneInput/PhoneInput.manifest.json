@@ -1,7 +1,7 @@
 {
   "name": "PhoneInput",
   "version": "1.0.0",
-  "description": "A phone number input with a country code button. The button shows the dial code and opens a list of 245 countries and territories to search by name or dial code. The number accepts digits only, with inputMode='tel'.",
+  "description": "A phone number input with a country code button. The button shows the dial code and opens a list of 243 countries and territories to search by name or dial code. The number accepts digits only, with inputMode='tel'.",
   "status": "stable",
   "accessibility": {
     "role": "group",

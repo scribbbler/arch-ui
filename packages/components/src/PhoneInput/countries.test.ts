@@ -5,9 +5,9 @@ const codes = (search: string) => searchCountries(search).map(({ code }) => code
 
 describe('Country data', () => {
   it('has each country once, in the order of its name', () => {
-    expect(COUNTRIES).toHaveLength(245);
-    expect(new Set(COUNTRIES.map(({ code }) => code)).size).toBe(245);
-    expect(new Set(COUNTRIES.map(({ name }) => name)).size).toBe(245);
+    expect(COUNTRIES).toHaveLength(243);
+    expect(new Set(COUNTRIES.map(({ code }) => code)).size).toBe(243);
+    expect(new Set(COUNTRIES.map(({ name }) => name)).size).toBe(243);
     const names = COUNTRIES.map(({ name }) => name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')));
   });
@@ -30,7 +30,7 @@ describe('Country data', () => {
 
 describe('Searching countries', () => {
   it('finds every country without a search', () => {
-    expect(searchCountries('  ')).toHaveLength(245);
+    expect(searchCountries('  ')).toHaveLength(243);
   });
 
   it('finds a part of a name, and puts names that start with it first', () => {

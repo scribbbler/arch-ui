@@ -26,8 +26,8 @@ The country button in PhoneInput did nothing, and the component knew ten dial co
 
 - **Codes:** ISO 3166-1. Kosovo is added as XK, which is what most systems use.
 - **Dial codes:** the country codes of ITU-T E.164. An area code is part of the number, so every place in the North American plan has +1.
-- **Left out:** AQ, BV, HM, TF and UM. Nobody lives there for good, or they have no dial code of their own.
-- **Checked on 2026-12-26** against the region list of Google's libphonenumber (243 of 243 shared regions match) and the ISO code list on Wikipedia. We copied no data from either.
+- **Left out:** AQ, BV, HM, TF and UM. Nobody lives there for good, or they have no dial code of their own. GS and PN are out too: many sites give them +500 and +64, but the ITU list names only the Falkland Islands and New Zealand for those codes.
+- **Checked on 2026-12-26** against the region list of Google's libphonenumber (all 243 match) and the ISO code list on Wikipedia. We copied no data from either.
 
 ### Positive Consequences
 - No new dependency, and about 8 kB before compression

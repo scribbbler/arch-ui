@@ -33,7 +33,7 @@ describe('Country menu — opening', () => {
     expect(search()).toHaveFocus();
     expect(activeRow()).toBe('India +91');
     expect(screen.getByRole('option', { selected: true })).toHaveTextContent('India +91');
-    expect(rows()).toHaveLength(245);
+    expect(rows()).toHaveLength(243);
   });
 
   it.each(['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}'])('opens with "%s"', async (key) => {
@@ -246,7 +246,7 @@ describe('Country menu — accessibility', () => {
     expect(search()).not.toHaveAccessibleDescription('Help');
   });
 
-  /* Checking all 245 rows takes long, so this looks at a few, and at none. */
+  /* Checking all 243 rows takes long, so this looks at a few, and at none. */
   it.each(['united', 'zzz'])('passes axe while searching for "%s"', async (text) => {
     const { user, container } = await openMenu();
     await user.keyboard(text);

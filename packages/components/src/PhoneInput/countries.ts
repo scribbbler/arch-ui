@@ -3,7 +3,8 @@
    their own row. An area code is part of the number, so the Bahamas have +1 and not +1 242.
 
    Left out: the five ISO entries without people who live there or a dial code of their own (AQ, BV,
-   HM, TF and UM). Kosovo is in, as XK: it has a dial code, but no official ISO code. */
+   HM, TF and UM), and two whose code the ITU doesn't confirm (GS and PN). Kosovo is in, as XK: it
+   has a dial code, but no official ISO code. */
 
 export interface Country {
   /** ISO 3166-1 two-letter code. */
@@ -186,7 +187,6 @@ const ROWS: [code: string, name: string, digits: string][] = [
   ['PY', 'Paraguay', '595'],
   ['PE', 'Peru', '51'],
   ['PH', 'Philippines', '63'],
-  ['PN', 'Pitcairn Islands', '64'],
   ['PL', 'Poland', '48'],
   ['PT', 'Portugal', '351'],
   ['PR', 'Puerto Rico', '1'],
@@ -217,7 +217,6 @@ const ROWS: [code: string, name: string, digits: string][] = [
   ['SB', 'Solomon Islands', '677'],
   ['SO', 'Somalia', '252'],
   ['ZA', 'South Africa', '27'],
-  ['GS', 'South Georgia and the South Sandwich Islands', '500'],
   ['KR', 'South Korea', '82'],
   ['SS', 'South Sudan', '211'],
   ['ES', 'Spain', '34'],
