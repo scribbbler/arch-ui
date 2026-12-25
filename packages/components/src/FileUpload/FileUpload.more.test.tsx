@@ -4,6 +4,7 @@ import { act, createEvent, fireEvent, render, screen, waitFor, within } from '@t
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { FormControl, FormErrorMessage, FormLabel } from '../FormControl';
 import { fitsAccept, formatSize } from './checkFiles';
 import {
@@ -138,6 +139,13 @@ describe('list of files', () => {
       'mug.pngWaiting',
     ]);
     expect(screen.getByRole('progressbar', { name: 'Uploading cup.png' })).toHaveAttribute('aria-valuenow', '40');
+  });
+
+  it('has the filled triangle of every other error next to a file that failed', () => {
+    render(show());
+    const icon = screen.getByText('You went offline.').previousElementSibling;
+    const { container } = render(<WarningIcon filled />);
+    expect(icon?.innerHTML).toBe(container.querySelector('svg')?.innerHTML);
   });
 
   it('retries and removes one file', async () => {

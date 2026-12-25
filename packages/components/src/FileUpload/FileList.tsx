@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { DraftIcon } from '@superuikit/icons/DraftIcon';
-import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { ProgressBar } from '../ProgressBar';
@@ -147,7 +147,7 @@ export function FileList({
               <div className="superui-file-upload__item-row">
                 <span className="superui-file-upload__item-status">
                   {status === 'done' && <CheckCircleIcon filled />}
-                  {status === 'failed' && <ErrorIcon filled />}
+                  {status === 'failed' && <WarningIcon filled />}
                   <span>
                     {words}
                     {item.size !== undefined && status !== 'failed' && ` · ${formatSize(item.size)}`}
