@@ -1,0 +1,170 @@
+---
+sidebar_label: Typing format
+title: "Typing format"
+description: "Help people type things that have a fixed shape, like a date or a class code."
+keywords: [input mask, useInputMask, format, date]
+eyebrow: "INPUT AND SELECTION"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import { useInputMask } from '../../../../packages/components/src/input-mask';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+export const Masked = ({label, mask, help, start}) => {
+  const { field } = useInputMask({ mask, defaultValue: start });
+  return (
+    <FormControl>
+      <FormLabel>{label}</FormLabel>
+      <Input {...field} />
+      <FormHelperText>{help}</FormHelperText>
+    </FormControl>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Masked label="Date of your first class" mask="00/00/0000" help="Day, month and year, like 04/09/2027." /></Demo>
+
+Type eight digits and the slashes appear by themselves. People can also type the slashes, paste a date, or fix a digit in the middle.
+
+## Pick it when
+
+- Every answer has the same number of letters or digits.
+- People copy it from somewhere, like a card, a letter or a ticket.
+
+<Demo><Masked label="Class code" mask="aa-0000" help="Two letters and four digits, like KS-2041. It's on your ticket." start="ks20" /></Demo>
+
+### When something else fits better
+
+| People type | Use |
+|-------------|-----|
+| A date they need to look up | [Date picker](/components/date-picker) |
+| A phone number | [Phone input](/components/phone-input) |
+| A card number | [Payment card](/components/payment-card) |
+| Names, addresses, prices | A plain [input](/components/input). These come in every shape. |
+
+## Watch out for
+
+- **It doesn't check the answer.** 39/19/2027 has the right shape, but it isn't a date. Check it, and say what's wrong.
+- **Undo may not work.** Browsers lose track of earlier edits when a field formats itself.
+- **Shapes differ by country.** Some people write the month first. Always show an example.
+
+## Make it work for everyone
+
+A screen reader doesn't read the shape aloud. Write it below the field, with an example.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| DD/MM/YYYY | Day, month and year, like 04/09/2027 |
+| Invalid format | Enter all 8 digits of the date |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { FormControl, FormHelperText, FormLabel, Input, useInputMask } from '@superuikit/components';
+
+export function FirstClass() {
+  const [date, setDate] = useState(''); // '04092027'
+  const { field } = useInputMask({ mask: '00/00/0000', value: date, onChange: setDate });
+
+  return (
+    <FormControl>
+      <FormLabel>Date of your first class</FormLabel>
+      <Input {...field} />
+      <FormHelperText>Day, month and year, like 04/09/2027.</FormHelperText>
+    </FormControl>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use `useInputMask` on a text field. Spread `field` last.
+- Always write the format in `FormHelperText`.
+- Always check the value yourself. `isComplete` only says that every place is filled.
+- Save the plain value, and format it with `applyMask` when you show it.
+- Never use it with `type="email"` or `type="number"`. Browsers don't say where the cursor is there.
+
+<h2 id="names">Names in code</h2>
+
+| In the mask | People type |
+|-------------|-------------|
+| `0` | A digit |
+| `a` | A letter |
+| `*` | A letter or a digit |
+| `\\0`, `\\a`, `\\*` | Nothing. The character is added as it is. |
+| Anything else | Nothing. It is added for them. |
+
+<h2 id="examples">Examples</h2>
+
+<h3>A format that depends on what was typed</h3>
+
+```tsx
+useInputMask({ mask: (plain) => (plain.startsWith('3') ? '0000 000000' : '0000 0000 0000') });
+```
+
+<h3>Without a field</h3>
+
+```tsx
+import { applyMask, isMaskComplete, removeMask } from '@superuikit/components';
+
+applyMask('04092027', '00/00/0000'); // '04/09/2027'
+removeMask('04/09/2027', '00/00/0000'); // '04092027'
+isMaskComplete('0409', '00/00/0000'); // false
+```
+
+<h2 id="props">Props</h2>
+
+What `useInputMask` takes:
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `mask` | `string \| (plain: string) => string` | Required | The format |
+| `value` | `string` | | Plain text, kept by your app |
+| `defaultValue` | `string` | `''` | Plain text to start with |
+| `onChange` | `(value: string) => void` | | Gets the plain text |
+
+What it gives back:
+
+| Name | Type | Description |
+|------|------|-------------|
+| `field` | `{ value, onChange, inputMode? }` | Spread it on the field. `inputMode` is `numeric` when the mask has only digits. |
+| `value` | `string` | Plain text |
+| `isComplete` | `boolean` | Every place is filled |
+
+<h2 id="limits">Known limits</h2>
+
+- **Undo:** browsers forget earlier edits when a script changes the text.
+- **Full field:** a typed character is ignored. A longer pasted text is cut.
+- **Cursor:** Backspace first steps over a character that the mask added, then deletes.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- It stays a normal text field. Its value is the formatted text.
+- Arabic, Persian, Hindi and full-width digits become 0 to 9.
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>
