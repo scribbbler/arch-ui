@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { accentFromColor, accentToCSS } from './accent-from-color.mjs';
-import { contrast, distance, parse, toHex, toOklch } from './color.mjs';
+import { contrast, distance, parse, seenWith, toHex, toOklch } from './color.mjs';
 
 /* These read the committed build, so they also fail when someone forgets to rebuild. */
 const read = (path) => readFileSync(new URL(`../build/${path}`, import.meta.url), 'utf8');
@@ -151,4 +151,24 @@ test('a brand color becomes a full accent that can be read', () => {
   }
   const names = [...accentToCSS(accentFromColor('#7A1FA2')).matchAll(/--([\w-]+):/g)].map((match) => match[1]).sort();
   assert.deepEqual(names, [...rule('[data-accent="black"]').keys()].sort());
+});
+
+test('chart colors stay apart with common kinds of color blindness, in light and dark', () => {
+  const hexOf = (name, theme) => (theme === 'dark' && tokens[name].dark?.hex) || tokens[name].hex;
+  const far = (names, theme, kind) =>
+    Math.min(...names.flatMap((a, i) => names.slice(i + 1).map((b) => {
+      const [x, y] = [a, b].map((name) => hexOf(name, theme)).map((hex) => (kind ? seenWith(hex, kind) : hex));
+      return distance(x, y);
+    })));
+  const categories = Array.from({ length: 8 }, (_, i) => `color-chart-category-${i + 1}`);
+  const steps = Array.from({ length: 5 }, (_, i) => `color-chart-scale-${i + 1}`);
+  const ways = ['color-chart-above', 'color-chart-below'];
+  for (const theme of ['light', 'dark']) {
+    assert.ok(far(categories, theme) >= 0.15, `${theme}: every two groups, ${far(categories, theme)}`);
+    for (const kind of ['protan', 'deutan', 'tritan']) {
+      assert.ok(far(categories, theme, kind) >= 0.075, `${theme} ${kind}: every two groups, ${far(categories, theme, kind)}`);
+      assert.ok(far(ways, theme, kind) >= 0.2, `${theme} ${kind}: up and down, ${far(ways, theme, kind)}`);
+    }
+    for (let i = 1; i < steps.length; i++) assert.ok(far(steps.slice(i - 1, i + 1), theme) >= 0.06, `${theme}: scale step ${i}`);
+  }
 });

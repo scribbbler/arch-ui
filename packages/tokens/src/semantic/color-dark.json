@@ -373,6 +373,88 @@
         "$value": "{color.gray-dark.400}",
         "$type": "color"
       }
+    },
+    "chart": {
+      "category": {
+        "1": {
+          "$value": "{color.gray-dark.900}",
+          "$type": "color"
+        },
+        "2": {
+          "$value": "{color.blue.400}",
+          "$type": "color"
+        },
+        "3": {
+          "$value": "{color.orange.500}",
+          "$type": "color"
+        },
+        "4": {
+          "$value": "{color.teal.600}",
+          "$type": "color"
+        },
+        "5": {
+          "$value": "{color.purple.500}",
+          "$type": "color"
+        },
+        "6": {
+          "$value": "{color.yellow.300}",
+          "$type": "color"
+        },
+        "7": {
+          "$value": "{color.green.300}",
+          "$type": "color"
+        },
+        "8": {
+          "$value": "{color.magenta.400}",
+          "$type": "color"
+        }
+      },
+      "scale": {
+        "1": {
+          "$value": "{color.gray-dark.600}",
+          "$type": "color"
+        },
+        "2": {
+          "$value": "{color.gray-dark.700}",
+          "$type": "color"
+        },
+        "3": {
+          "$value": "{color.gray-dark.800}",
+          "$type": "color"
+        },
+        "4": {
+          "$value": "{color.gray-dark.900}",
+          "$type": "color"
+        },
+        "5": {
+          "$value": "{color.white}",
+          "$type": "color"
+        }
+      },
+      "above-strong": {
+        "$value": "{color.blue.300}",
+        "$type": "color"
+      },
+      "above": {
+        "$value": "{color.blue.400}",
+        "$type": "color"
+      },
+      "middle": {
+        "$value": "{color.gray-dark.600}",
+        "$type": "color"
+      },
+      "below": {
+        "$value": "{color.orange.500}",
+        "$type": "color"
+      },
+      "below-strong": {
+        "$value": "{color.orange.300}",
+        "$type": "color"
+      },
+      "rest": {
+        "$value": "{color.gray-dark.600}",
+        "$type": "color"
+      }
     }
   }
 }

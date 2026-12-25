@@ -108,3 +108,16 @@ export const distance = (a, b) => {
   const [x, y] = [parse(a), parse(b)].map(({ rgb }) => rgbToOklab(rgb));
   return Math.hypot(...x.map((v, i) => v - y[i]));
 };
+
+/* Machado, Oliveira and Fernandes (2009), at full strength: no red, green or blue cones. For linear RGB. */
+const VISION = {
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+};
+/** What someone with this kind of colour blindness sees, as hex. */
+export const seenWith = (input, kind) => {
+  const linear = parse(input).rgb.map(toLinear);
+  const pair = (c) => Math.round(clamp(toGamma(clamp(c))) * 255).toString(16).padStart(2, '0');
+  return `#${VISION[kind].map((row) => pair(row[0] * linear[0] + row[1] * linear[1] + row[2] * linear[2])).join('')}`;
+};

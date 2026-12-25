@@ -43,6 +43,8 @@ const page = [...surfaces, 'color.background.subtle'];
 const on = (backs, front, target, use) => backs.map((back) => ({ front, back: [back].flat(), target, use }));
 const P = 'color.';
 const hover = P + 'background.hover', active = P + 'background.active', progress = P + 'background.progress';
+const chartColors = ['category', 'scale'].flatMap((n) => Object.keys(base).filter((key) => key.startsWith(`${P}chart.${n}.`)))
+  .map((key) => key.replace(`${P}chart.`, '')).concat('above-strong', 'above', 'middle', 'below', 'below-strong', 'rest');
 /* [front, backgrounds, target]. Main text 7, accents, status and other text 4.5, icons, outlines and focus rings 3.
    A background with several parts is painted in that order: fill first, then the see-through layer. */
 const pairs = [
@@ -70,6 +72,7 @@ const pairs = [
   ...on([[surfaces[0], progress], [surfaces[1], progress]], P + 'action.ghost-text', 4.5, 'timed button, tertiary'),
   ...on([[P + 'action.destructive', progress]], P + 'action.destructive-text', 4.5, 'timed button, delete'),
   ...on([[P + 'action.secondary', progress], [surfaces[0], progress], [surfaces[1], progress]], P + 'action.destructive-quiet-text', 4.5, 'timed button, quiet delete'),
+  ...chartColors.flatMap((n) => on(page, `${P}chart.${n}`, 3, 'chart')),
   ...on(page, P + 'icon.default', 3, 'icon'), ...on(page, P + 'icon.subtle', 3, 'quiet icon'),
 ];
 const blackPairs = on([P + 'accent.fill', [P + 'accent.fill', P + 'accent.layer-hover'], [P + 'accent.fill', P + 'accent.layer-active']], P + 'accent.fill-text', 7, 'main button, black accent');

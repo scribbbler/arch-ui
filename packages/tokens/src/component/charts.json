@@ -1,0 +1,157 @@
+{
+  "chart": {
+    "single": {
+      "$value": "{color.accent.border}",
+      "$type": "color",
+      "$description": "A chart with one group of numbers. Follows the accent"
+    },
+    "text": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "value-text": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "grid": {
+      "$value": "{color.border.subtle}",
+      "$type": "color"
+    },
+    "baseline": {
+      "$value": "{color.border.strong}",
+      "$type": "color",
+      "$description": "The line at zero"
+    },
+    "pointer-line": {
+      "$value": "{color.border.control}",
+      "$type": "color",
+      "$description": "The line that follows the pointer"
+    },
+    "surface": {
+      "$value": "{color.background.default}",
+      "$type": "color",
+      "$description": "Gaps between shapes, and the pattern on them"
+    },
+    "pattern-opacity": {
+      "$value": "{opacity.faint}",
+      "$type": "number"
+    },
+    "area-opacity": {
+      "$value": "{opacity.wash}",
+      "$type": "number",
+      "$description": "Fill under a line"
+    },
+    "line-width": {
+      "$value": "{border.width.strong}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{border.width.strong}",
+      "$type": "dimension",
+      "$description": "Space between shapes that touch"
+    },
+    "bar-radius": {
+      "$value": "{radius.component.sm}",
+      "$type": "dimension"
+    },
+    "bar-max-size": {
+      "$value": "{size.slot.xsmall}",
+      "$type": "dimension",
+      "$description": "Thickest a bar gets"
+    },
+    "row-size": {
+      "$value": "{size.slot.xsmall}",
+      "$type": "dimension",
+      "$description": "Height of a row of sideways bars"
+    },
+    "dot-size": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
+    },
+    "height-small": {
+      "$value": "{size.column.small}",
+      "$type": "dimension"
+    },
+    "height-medium": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
+    "height-large": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    },
+    "pie-size-small": {
+      "$value": "{size.column.small}",
+      "$type": "dimension"
+    },
+    "pie-size-medium": {
+      "$value": "{size.column.medium}",
+      "$type": "dimension"
+    },
+    "pie-size-large": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
+    "sparkline-width": {
+      "$value": "{size.slot.xxlarge}",
+      "$type": "dimension"
+    },
+    "sparkline-height": {
+      "$value": "{size.icon.large}",
+      "$type": "dimension"
+    },
+    "details-bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "details-radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "details-shadow": {
+      "$value": "{shadow.component.md}",
+      "$type": "shadow"
+    },
+    "details-max-width": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
+    "table-max-height": {
+      "$value": "{size.overlay.small}",
+      "$type": "dimension"
+    },
+    "pattern-width": {
+      "$value": "{border.width.default}",
+      "$type": "dimension"
+    },
+    "bubble-opacity": {
+      "$value": "{opacity.strong}",
+      "$type": "number",
+      "$description": "Bubbles, so that one behind another still shows"
+    },
+    "loading-opacity": {
+      "$value": "{opacity.muted}",
+      "$type": "number",
+      "$description": "The old picture while new numbers load"
+    },
+    "layer-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color",
+      "$description": "Laid over the chosen bar"
+    },
+    "empty": {
+      "$value": "{color.background.track}",
+      "$type": "color",
+      "$description": "A donut without any amounts"
+    },
+    "halo-width": {
+      "$value": "{size.mark.xsmall}",
+      "$type": "dimension",
+      "$description": "Clear edge around a number on the picture"
+    },
+    "pattern-dot-size": {
+      "$value": "{border.width.strong}",
+      "$type": "dimension"
+    }
+  }
+}

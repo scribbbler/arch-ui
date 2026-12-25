@@ -695,6 +695,105 @@
         "$type": "color",
         "$description": "Thick outline of a field while someone types in it"
       }
+    },
+    "chart": {
+      "category": {
+        "1": {
+          "$value": "{color.black}",
+          "$type": "color",
+          "$description": "First of 8 colors that tell groups apart. Use them in this order"
+        },
+        "2": {
+          "$value": "{color.blue.700}",
+          "$type": "color"
+        },
+        "3": {
+          "$value": "{color.orange.500}",
+          "$type": "color"
+        },
+        "4": {
+          "$value": "{color.teal.800}",
+          "$type": "color"
+        },
+        "5": {
+          "$value": "{color.purple.500}",
+          "$type": "color"
+        },
+        "6": {
+          "$value": "{color.yellow.700}",
+          "$type": "color"
+        },
+        "7": {
+          "$value": "{color.green.500}",
+          "$type": "color"
+        },
+        "8": {
+          "$value": "{color.magenta.700}",
+          "$type": "color"
+        }
+      },
+      "scale": {
+        "1": {
+          "$value": "{color.gray.500}",
+          "$type": "color",
+          "$description": "Least of 5 steps from less to more. Each step stands out more from the page"
+        },
+        "2": {
+          "$value": "{color.gray.600}",
+          "$type": "color"
+        },
+        "3": {
+          "$value": "{color.gray.800}",
+          "$type": "color"
+        },
+        "4": {
+          "$value": "{color.gray.900}",
+          "$type": "color"
+        },
+        "5": {
+          "$value": "{color.black}",
+          "$type": "color"
+        }
+      },
+      "above-strong": {
+        "$value": "{color.blue.800}",
+        "$type": "color",
+        "$description": "Far above zero",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "above": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$description": "Above zero, or an increase"
+      },
+      "middle": {
+        "$value": "{color.gray.500}",
+        "$type": "color",
+        "$description": "Close to zero, between above and below",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "below": {
+        "$value": "{color.orange.500}",
+        "$type": "color",
+        "$description": "Below zero, or a decrease"
+      },
+      "below-strong": {
+        "$value": "{color.orange.800}",
+        "$type": "color",
+        "$description": "Far below zero",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "rest": {
+        "$value": "{color.gray.500}",
+        "$type": "color",
+        "$description": "Everything after the eighth group"
+      }
     }
   }
 }

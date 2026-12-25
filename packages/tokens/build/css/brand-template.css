@@ -144,6 +144,22 @@
   /* --color-field-label: var(--color-text-default); */
   /* --color-field-icon: var(--color-icon-default); */
   /* --color-field-border-typing: var(--color-accent-border); */
+  /* --color-chart-category-1: #000000; */
+  /* --color-chart-category-2: #175bcc; */
+  /* --color-chart-category-3: #e65300; */
+  /* --color-chart-category-4: #1a535a; */
+  /* --color-chart-category-5: #a964f7; */
+  /* --color-chart-category-6: #845201; */
+  /* --color-chart-category-7: #009a51; */
+  /* --color-chart-category-8: #a91a90; */
+  /* --color-chart-scale-1: #868686; */
+  /* --color-chart-scale-2: #727272; */
+  /* --color-chart-scale-3: #4b4b4b; */
+  /* --color-chart-scale-4: #282828; */
+  /* --color-chart-scale-5: #000000; */
+  /* --color-chart-above: #276ef1; */
+  /* --color-chart-below: #e65300; */
+  /* --color-chart-rest: #868686; */
   /* --motion-semantic-duration-fast: var(--motion-duration-fast); */
   /* --motion-semantic-duration-normal: var(--motion-duration-normal); */
   /* --motion-semantic-duration-slow: var(--motion-duration-slow); */
@@ -157,6 +173,9 @@
   /* --motion-semantic-delay-long: var(--motion-delay-long); */
   /* --motion-semantic-delay-hold: var(--motion-delay-longer); */
   /* --opacity-faint: var(--opacity-25); */
+  /* --opacity-wash: var(--opacity-10); */
+  /* --opacity-muted: var(--opacity-60); */
+  /* --opacity-strong: var(--opacity-80); */
   /* --radius-component-sm: var(--radius-sm); */
   /* --radius-component-md: var(--radius-md); */
   /* --radius-component-lg: var(--radius-lg); */
@@ -432,6 +451,22 @@
   /* --color-field-border: #5d5d5d; */
   /* --color-field-border-readonly: #484848; */
   /* --color-field-text-disabled: #5d5d5d; */
+  /* --color-chart-category-1: #dedede; */
+  /* --color-chart-category-2: #6daafb; */
+  /* --color-chart-category-3: #e65300; */
+  /* --color-chart-category-4: #007f8c; */
+  /* --color-chart-category-5: #a964f7; */
+  /* --color-chart-category-6: #f6bc2f; */
+  /* --color-chart-category-7: #7fd99a; */
+  /* --color-chart-category-8: #f877d2; */
+  /* --color-chart-scale-1: #8c8c8c; */
+  /* --color-chart-scale-2: #ababab; */
+  /* --color-chart-scale-3: #c4c4c4; */
+  /* --color-chart-scale-4: #dedede; */
+  /* --color-chart-scale-5: #ffffff; */
+  /* --color-chart-above: #6daafb; */
+  /* --color-chart-below: #e65300; */
+  /* --color-chart-rest: #8c8c8c; */
 }
 
 /* Compact density */

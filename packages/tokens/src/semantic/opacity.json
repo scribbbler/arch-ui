@@ -4,6 +4,21 @@
       "$value": "{opacity.25}",
       "$type": "number",
       "$description": "Faint copy of a colour, such as the ring behind a button spinner"
+    },
+    "wash": {
+      "$value": "{opacity.10}",
+      "$type": "number",
+      "$description": "The lightest tint of a colour, such as the area under a line in a chart"
+    },
+    "muted": {
+      "$value": "{opacity.60}",
+      "$type": "number",
+      "$description": "Something that is there, but not the point right now"
+    },
+    "strong": {
+      "$value": "{opacity.80}",
+      "$type": "number",
+      "$description": "Almost solid, so what lies behind still shows"
     }
   }
 }
