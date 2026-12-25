@@ -325,7 +325,7 @@ export const componentCategories: ComponentCategory[] = [
     title: 'Data and tables',
     href: '/components/table',
     image: '/img/components/data_tables.png',
-    members: ['table', 'data-table'],
+    members: ['table', 'data-table', 'table-data', 'long-list'],
     descriptionOverride:
       'Structured views for browsing, sorting, and comparing tabular data.',
   },

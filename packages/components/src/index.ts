@@ -413,3 +413,13 @@ export {
   type TableSort,
   type UseTableDataOptions,
 } from "./table-data";
+
+// --- Windowing ---
+export { useWindowing } from './windowing';
+export type {
+  UseWindowingOptions,
+  Windowing,
+  WindowAlign,
+  WindowItemProps,
+  WindowPart,
+} from './windowing';

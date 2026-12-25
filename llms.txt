@@ -129,6 +129,7 @@ Tooltip — Non-interactive supplementary content shown on hover and focus.
 Tour — Shows people around a page in a few short steps, or gives one tip. The page stays usable.
 TreeView — A hierarchical tree structure component with expand/collapse functionality.
 VisuallyHidden — Hides content visually while keeping it accessible to screen readers.
+Windowing — The useWindowing hook. Keeps a list or table of thousands fast by drawing only the rows near what people see.
 
 ## Components — beta
 (none)

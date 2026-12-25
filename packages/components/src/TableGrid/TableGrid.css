@@ -111,3 +111,13 @@
 .superui-table-grid--lines-none .superui-table-grid__header {
   border-block-end: none;
 }
+
+/* ─── Print ──────────────────────────────────────────────────────────────── */
+
+/* Paper doesn't scroll, so nothing may be hidden. */
+@media print {
+  .superui-table-grid--limited {
+    max-block-size: none;
+    overflow: visible;
+  }
+}

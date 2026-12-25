@@ -172,3 +172,13 @@
 .superui-table-semantic--hoverable tbody tr:hover {
   background-color: var(--color-background-muted);
 }
+
+/* ─── Print ──────────────────────────────────────────────────────────────── */
+
+/* Paper doesn't scroll, so nothing may be hidden. */
+@media print {
+  .superui-table-semantic__wrapper--limited {
+    max-block-size: none;
+    overflow: visible;
+  }
+}

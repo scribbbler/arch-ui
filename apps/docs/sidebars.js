@@ -207,7 +207,9 @@ const sidebars = {
       items: [
         'components/charts',
         'components/data-table',
+        'components/long-list',
         'components/table',
+        'components/table-data',
       ],
     },
   ],

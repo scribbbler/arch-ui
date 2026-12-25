@@ -1,0 +1,163 @@
+---
+sidebar_label: Long list
+title: "Long list"
+description: "Keep a list of thousands quick to scroll."
+keywords: [virtual list, virtualized, windowing, infinite list, big data]
+eyebrow: "DATA AND TABLES"
+status: "Draft"
+hide_title: true
+---
+
+import { useRef } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { useWindowing } from '../../../../packages/components/src/windowing';
+import { Button } from '../../../../packages/components/src/Button';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const names = ['Tenmoku', 'Shino', 'Celadon', 'Ash', 'Oribe', 'Chun'];
+export const notes = ['Runs a little.', 'Keep it off the foot of the pot. It runs a lot in a hot firing, and it sticks to the shelf.', ''];
+
+export const Tests = () => {
+  const frame = useRef(null);
+  const list = useRef(null);
+  const { parts, getItemProps, scrollToIndex } = useWindowing({ count: 10000, scrollRef: frame, listRef: list, itemSize: 48, hasChangingSizes: true });
+  return (
+    <div style={{margin: 'var(--spacing-component-lg) 0'}}>
+      <div ref={frame} role="region" aria-label="Glaze tests" tabIndex={0} style={{height: '320px', overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>
+        <ul ref={list} style={{margin: 0, padding: 0, listStyle: 'none'}}>
+          {parts.map((part) => part.type === 'gap'
+            ? <li key={part.key} aria-hidden="true" style={{height: part.size, margin: 0}} />
+            : <li key={part.key} {...getItemProps(part.index)} style={{margin: 0, padding: 'var(--spacing-component-md) var(--spacing-component-lg)', borderBottom: 'var(--border-width-default) solid var(--color-border-subtle)'}}>
+                Test {part.index + 1}: {names[part.index % 6]}. {notes[part.index % 3]}
+              </li>)}
+        </ul>
+      </div>
+      <div style={{marginTop: 'var(--spacing-component-md)'}}>
+        <Button kind="secondary" size="compact" onClick={() => scrollToIndex(4999, { align: 'start' })}>Go to test 5,000</Button>
+      </div>
+    </div>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Tests />
+
+This list has 10,000 glaze tests. The browser only draws the ones near what you see, so it stays quick.
+
+## When to use it
+
+| How many | Do this |
+|----------|---------|
+| **Up to 200** | Show them all. |
+| **More than 200** | Use this, or split them into pages. |
+| **People look for one of them** | Add a search field first. That helps more than speed. |
+
+A [data table](/components/data-table) does this by itself.
+
+## Make it helpful
+
+- **People can make text bigger.** Rows can grow, and the list keeps their place.
+- **Print shows every row,** not just the ones on screen.
+- **Focus stays put.** When someone scrolls away from a button and presses Tab, they go on from that button.
+
+## Watch out for
+
+- **Find in the browser misses rows.** It only sees what is drawn. Always offer your own search.
+- **A long list hides what comes after it.** Don't put a footer or a button below one that fills the page.
+
+## Make it work for everyone
+
+- Screen readers hear "3 of 10,000", not "3 of 30".
+- People can scroll the list with the arrow keys.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useRef, type CSSProperties } from 'react';
+import { useWindowing } from '@superuikit/components';
+
+export function Glazes({ names }: { names: string[] }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const { parts, getItemProps } = useWindowing({ count: names.length, scrollRef, listRef, itemSize: 44 });
+
+  return (
+    <div ref={scrollRef} className="glazes" role="region" aria-label="Glazes" tabIndex={0}>
+      <ul ref={listRef}>
+        {parts.map((part) =>
+          part.type === 'gap' ? (
+            <li key={part.key} aria-hidden="true" className="gap" style={{ '--gap': `${part.size}px` } as CSSProperties} />
+          ) : (
+            <li key={part.key} {...getItemProps(part.index)}>{names[part.index]}</li>
+          )
+        )}
+      </ul>
+    </div>
+  );
+}
+```
+
+```css
+.glazes { block-size: 320px; overflow: auto; }
+.glazes ul { margin: 0; padding: 0; list-style: none; }
+.glazes li { box-sizing: border-box; block-size: 44px; }
+.glazes .gap { block-size: var(--gap); }
+
+@media print {
+  .glazes { block-size: auto; overflow: visible; }
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Give the element that scrolls a height.
+- Give every part its `key`, and every item its `getItemProps`.
+- Set `hasChangingSizes` when text can wrap. `itemSize` is then only a first guess.
+- Use padding inside items, not margins between them. Margins are not measured.
+- Pass `getItemKey` when items can move, or be added at the top.
+- In a table, set `headerRows`, and put `aria-rowcount` on the table yourself.
+- Let the frame grow for print, as in the example.
+
+<h2 id="props">Props</h2>
+
+| Option | Type | Default | Description |
+|------|------|---------|-------------|
+| `count` | `number` | Required | How many items there are |
+| `scrollRef` | `RefObject` | Required | The element that scrolls |
+| `listRef` | `RefObject` | Required | The element around the items |
+| `itemSize` | `number \| (index) => number` | Required | How tall an item is, in pixels |
+| `hasChangingSizes` | `boolean` | `false` | Measures each item |
+| `getItemKey` | `(index) => string \| number` | The place | Names an item |
+| `overscan` | `number` | `8` | Extra items above and below |
+| `initialCount` | `number` | `20` | Items to draw on a server. A list this short is always drawn whole. |
+| `headerRows` | `number` | | For table rows. Adds `aria-rowindex`. |
+| `isDisabled` | `boolean` | `false` | Draws every item |
+
+It returns `parts`, `getItemProps(index)`, `isDrawingAll`, and `scrollToIndex(index, { align })`. `align` is `'nearest'`, `'start'`, `'center'`, or `'end'`.
+
+<h2 id="limits">Known limits</h2>
+
+- A browser can't draw an element taller than about 16 million pixels. With rows of 40px, that is 400,000 rows.
+- It works up and down, not sideways.
+- When `itemSize` is a function, sizes are read again only when `count` or `getItemKey` changes.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- Items get `aria-posinset` and `aria-setsize`, or `aria-rowindex` in a table.
+- The item with focus stays drawn, with one on each side.
+- A screen reader can only jump between the items that are drawn.
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>

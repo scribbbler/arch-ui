@@ -1,0 +1,44 @@
+{
+  "name": "Windowing",
+  "version": "1.0.0",
+  "description": "Keeps a list or table of thousands fast by drawing only the rows near what people see. Use the useWindowing hook for your own long list. DataTable uses it by itself.",
+  "category": "utility",
+  "status": "stable",
+  "accessibility": {
+    "notes": [
+      "Each item says its place in the whole list, with aria-posinset and aria-setsize, or with aria-rowindex in a table. For a table, set aria-rowcount yourself.",
+      "The item with focus stays drawn when it scrolls away, with one on each side, so Tab goes to the right place.",
+      "Draws every item for print.",
+      "Find in the browser only finds items that are drawn. Offer a search field with a long list."
+    ]
+  },
+  "props": {
+    "count": { "type": "number", "required": true, "description": "How many items the list has." },
+    "scrollRef": { "type": "RefObject<HTMLElement>", "required": true, "description": "The element that scrolls. It needs a height." },
+    "listRef": { "type": "RefObject<HTMLElement>", "required": true, "description": "The element around the items, such as the <ul> or <tbody>." },
+    "itemSize": { "type": "number | (index) => number", "required": true, "description": "How tall one item is, in pixels. With hasChangingSizes, a guess is enough." },
+    "hasChangingSizes": { "type": "boolean", "default": "false", "description": "Measures each item it draws. Set it when text can wrap, or items differ." },
+    "getItemKey": { "type": "(index) => string | number", "description": "Names an item, so its size stays with it when items move. Defaults to its place." },
+    "overscan": { "type": "number", "default": "8", "description": "Extra items to draw above and below what people see." },
+    "initialCount": { "type": "number", "default": "20", "description": "Items to draw on a server. A list this short is always drawn whole." },
+    "headerRows": { "type": "number", "description": "For table rows: how many rows the header has. Each row then gets aria-rowindex." },
+    "isDisabled": { "type": "boolean", "default": "false", "description": "Draws every item." }
+  },
+  "usage": {
+    "do": [
+      "Use it from about 200 items.",
+      "Set hasChangingSizes when text can wrap. People can also make text bigger.",
+      "Offer a search field, because find in the browser misses items that are not drawn."
+    ],
+    "doNot": [
+      "Do not use it for a short list. It adds work and brings nothing.",
+      "Do not use margins between items when sizes change. Use padding inside each item, because margins are not measured."
+    ]
+  },
+  "examples": [
+    { "title": "A long list", "code": "const { parts, getItemProps } = useWindowing({ count: names.length, scrollRef, listRef, itemSize: 44 });" },
+    { "title": "Go to an item", "code": "scrollToIndex(1200, { align: 'center' })" }
+  ],
+  "relatedComponents": ["DataTable", "Table", "List"],
+  "tokens": []
+}
