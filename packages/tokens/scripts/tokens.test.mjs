@@ -134,6 +134,7 @@ test('colors survive a trip through OKLCH', () => {
   for (const color of ['#276EF1', '#DE1135', '#0E8345', '#161616', '#FFFFFF']) assert.equal(toHex(toOklch(color)), color);
   assert.throws(() => parse('not a color'));
   assert.equal(toHex('hsl(210 80 40)'), toHex('hsl(210, 80%, 40%)'));
+  for (const color of ['hsl(210 80% 40%)', 'hsl(-150 80% 40%)', 'hsl(-510deg 80% 40%)', 'hsl(570 80% 40%)']) assert.equal(toHex(color), '#1466B8', color);
   assert.throws(() => parse('hsl(0.5turn 80% 40%)'));
 });
 

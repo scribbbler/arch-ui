@@ -11,6 +11,8 @@
 - `data-theme`, `data-accent` and `data-density` work on the page or on any section, and can be nested.
 - `ThemeProvider` takes `accent` and `density`. It now always writes `data-theme`, and sets the font of its section.
 - `createTheme`: `primaryColor` sets the whole accent, in light and dark: main buttons, checked controls, links, outlines, focus rings and progress. Your exact color is the fill, and the label is white or black, whichever can be read. It keeps the color in nested sections.
+  - Use a solid hex, `rgb()`, `hsl()` or `oklch()` color. With a color name, `var()`, `color-mix()` or a see-through color, also set `primaryColorText`: the label can't be worked out, and hover and pressed get no steps of their own.
+  - A very dark or very light color is kept exactly too, so checked boxes and buttons can be hard to see on a page of the same tone. Check both light and dark.
 - `createTheme` sets the font through the new tokens. It no longer sets `typography-family-sans`, `typography-family-mono` or `color-background-primary`. In your own styles use `typography-family-body` and `typography-family-code`.
 - Dialogs, menus and other content in a `Portal` keep the theme, accent and density of the section they came from.
 - `components` now depends on `@superuikit/tokens`. The same code makes an accent from one color outside React: `@superuikit/tokens/accent`.

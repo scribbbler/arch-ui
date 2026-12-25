@@ -75,7 +75,7 @@ export function parse(input) {
   if (match[1].startsWith('rgb')) return { rgb: parts.slice(0, 3).map((p) => clamp(number(p, 255) / 255)), alpha };
   if (match[1] === 'oklch') return { ...oklchToRgb(number(parts[0]), number(parts[1], 0.4), number(parts[2])), alpha };
   const [h, s, l] = [number(parts[0]), ...parts.slice(1, 3).map((p) => number(p.endsWith('%') ? p : `${p}%`))];
-  const f = (n) => { const k = (n + h / 30) % 12; return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  const f = (n) => { const k = (n + (((h % 360) + 360) % 360) / 30) % 12; return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
   return { rgb: [f(0), f(8), f(4)], alpha };
 }
 

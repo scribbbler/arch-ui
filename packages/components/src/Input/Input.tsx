@@ -146,7 +146,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   /* ── Preloading: render skeleton instead of input ─────────────────────── */
   if (preloading) {
     return (
-      <div className={['superui-input-wrapper', className].filter(Boolean).join(' ')}>
+      <div className={['superui-input-wrapper superui-input-wrapper--preloading', className].filter(Boolean).join(' ')}>
         <Skeleton width="100%" height={skeletonHeights[size]} />
       </div>
     );

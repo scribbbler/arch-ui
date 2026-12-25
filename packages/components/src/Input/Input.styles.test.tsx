@@ -67,6 +67,15 @@ describe('Input styles', () => {
     }
   });
 
+  it.each(['xs', 'sm', 'md', 'lg'] as const)('has a skeleton as tall as the %s field', (size) => {
+    const height = resolveStyle(renderField({ size }), 'block-size');
+    const { container } = render(<Input aria-label="Field" size={size} preloading />);
+    const wrapper = container.firstElementChild as HTMLElement;
+    expect((wrapper.firstElementChild as HTMLElement).style.blockSize).toBe(height);
+    /* On a line of text, an empty box leaves a gap below it. */
+    expect(resolveStyle(wrapper, 'display')).toBe('flex');
+  });
+
   it('fades the text and hides the outline when disabled', () => {
     const field = renderField({ disabled: true, positive: true });
     expect(resolveStyle(field, 'border-color')).toBe('var(--color-field-border-disabled)');

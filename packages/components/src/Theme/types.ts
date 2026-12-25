@@ -10,8 +10,12 @@ export interface ThemePrimitives {
   /**
    * One color for main buttons, checked controls, links, focus rings and progress.
    * Give a solid hex, rgb(), hsl() or oklch() color, and the label and the other
-   * steps are worked out so they can be read. With any other color, also set
-   * `primaryColorText` and check the contrast yourself.
+   * steps are worked out so they can be read. A color name, var(), color-mix() or a
+   * see-through color can't be read here, so also set `primaryColorText` and check the
+   * contrast yourself.
+   *
+   * The color is kept exactly. A very dark or very light one can make checked controls
+   * and buttons hard to see on a page of the same tone, so check both light and dark.
    */
   primaryColor?: string;
   primaryColorHover?: string;
