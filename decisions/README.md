@@ -88,6 +88,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0041 | `0041-update-an-open-message-in-place.md` | Update an open message in place | Proposed |
 | 0042 | `0042-let-people-bring-their-own-colors.md` | Let people bring their own colors and photos | Proposed |
 | 0043 | `0043-use-one-set-of-screen-sizes.md` | Use one set of screen sizes for props | Proposed |
+| 0044 | `0044-put-the-providers-in-one-wrapper.md` | Put the providers in one wrapper, and warn about pale themes | Proposed |
 
 0013 is reserved for the Vercel record.
 

@@ -1,6 +1,7 @@
 declare const process: { env: { NODE_ENV?: string } };
 
-const isDevelopment = () => {
+/** Not in production, and not where nobody can tell. */
+export const isDevelopment = () => {
   try {
     /* A bundler swaps this for a string. Without one there is no `process` in a browser. */
     return process.env.NODE_ENV !== 'production';

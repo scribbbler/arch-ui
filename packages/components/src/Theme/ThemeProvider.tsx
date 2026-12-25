@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useEffect, useMemo } from 'react';
+import React, { createContext, useContext, useCallback, useEffect, useMemo, useRef } from 'react';
 import type { Accent, Density, Theme } from './types';
 import { themeToStyleVars } from './createTheme';
+import { useThemeContrastCheck } from './useThemeContrastCheck';
 import { useFieldFocusTracking } from '../field-focus/fieldFocus';
 import './Theme.css';
 
@@ -90,6 +91,11 @@ export function ThemeProvider({
     return () => undo.forEach((restore) => restore());
   }, [applyToRoot, colorScheme, accent, density, vars]);
 
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const getElement = useCallback(() => (applyToRoot ? document.documentElement : wrapperRef.current), [applyToRoot]);
+  /* After the effect above, which puts the values on the page. */
+  useThemeContrastCheck(theme, accent, getElement);
+
   if (applyToRoot) {
     return (
       <ThemeContext.Provider value={theme}>
@@ -102,6 +108,7 @@ export function ThemeProvider({
     <ThemeContext.Provider value={theme}>
       <ThemeSectionContext.Provider value={section}>
         <div
+          ref={wrapperRef}
           style={vars as React.CSSProperties}
           data-theme={colorScheme}
           data-accent={accent}

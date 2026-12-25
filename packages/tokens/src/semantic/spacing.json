@@ -14,10 +14,7 @@
       },
       "content-gap": {
         "$value": "{spacing.24}",
-        "$type": "dimension",
-        "$extensions": {
-          "superui.unused-by-components": true
-        }
+        "$type": "dimension"
       },
       "edge": {
         "$value": "{spacing.40}",

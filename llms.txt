@@ -17,7 +17,7 @@ Import @superuikit/tokens/css, then @superuikit/tokens/brand-template. Override 
 Set dir="rtl" on the html element. All components use CSS logical properties and respond automatically.
 
 ## Dark mode
-Set data-theme="dark" on the html element or any container, or wrap a section in ThemeProvider.
+Set data-theme="dark" on the html element or any container, or wrap a section in ThemeProvider. For a whole React app, use AppProvider.
 
 ## Accent and density
 Set data-accent to black (default), blue, purple, magenta, teal, or green. Set data-density to comfortable (default) or compact. Both work on the html element, on any container, and as the accent and density props of ThemeProvider.
@@ -37,6 +37,7 @@ Announcer — Says a short update to people who use a screen reader, with announ
 AppNavBar — Top-level application navigation bar with a second level, a menu for phones and a menu for the person who is signed in.
 AppShell — A layout wrapper that provides a sticky sidebar and main content structure.
 AspectRatioBox — A container that maintains a fixed aspect ratio regardless of its content.
+AppProvider — One wrapper around an app for theme, accent, density, words and layers. Use ThemeProvider for one section.
 Avatar — A person's picture, or their initials, or an icon when there is no name.
 AvatarGroup — Wraps multiple Avatar components in a horizontal stack with overlap and overflow count.
 Badge — An inline label for status, count, or categorical information. max cuts large numbers, label gives them words.

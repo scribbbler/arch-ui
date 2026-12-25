@@ -603,6 +603,9 @@ export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./a
 // --- Locale ---
 export { LocaleProvider, LocaleContext, useLocale, en_US, type Locale, type LocaleProviderProps } from "./Locale";
 
+// --- App wrapper ---
+export { AppProvider, type AppProviderProps } from "./AppProvider";
+
 // --- Theme ---
 export {
   ThemeProvider,

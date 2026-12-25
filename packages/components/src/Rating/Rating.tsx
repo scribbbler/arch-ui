@@ -171,6 +171,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       'superui-rating__star',
       filled || isAlmostFull ? 'superui-rating__star--filled' : '',
       isHalf ? 'superui-rating__star--half' : '',
+      isFace ? 'superui-rating__star--face' : '',
       readOnly ? 'superui-rating__star--readonly' : '',
     ]
       .filter(Boolean)
