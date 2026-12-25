@@ -68,10 +68,7 @@ for (const story of stories) {
     // Storybook sets one of these classes when a story has rendered or failed.
     await expect(page.locator('body')).toHaveClass(/sb-show-(main|errordisplay|nopreview)/);
     await expect(page.locator('body')).toHaveClass(/sb-show-main/);
-    await expect(page.locator('html')).toHaveAttribute(
-      'data-theme',
-      theme === 'dark' ? 'dark' : '',
-    );
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
     // Let timers that position overlays run, by the same amount every time.
     await page.clock.runFor(100);
