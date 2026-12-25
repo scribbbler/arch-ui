@@ -261,7 +261,15 @@ export { CheckboxV2, type CheckboxV2Props } from "./CheckboxV2";
 export { RadioV2, type RadioV2Props } from "./RadioV2";
 
 // --- Data Display ---
-export { DataTable, type DataTableProps, type DataTableColumn } from "./DataTable";
+export {
+  DataTable,
+  type DataTableProps,
+  type DataTableColumn,
+  type DataTableLabels,
+  type DataTableLines,
+  type DataTableSelection,
+  type DataTableSize,
+} from "./DataTable";
 export {
   TableGrid,
   TableGridRow,

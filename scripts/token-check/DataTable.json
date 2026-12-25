@@ -1,0 +1,9 @@
+{
+  "allow": {
+    "ColumnEdge.tsx |  | MAX_WIDTH | raw size in code | 1200": "The widest people can drag a column. A limit on behavior, not a style.",
+    "DataTableRows.tsx |  | ROW_HEIGHTS.sm | raw size in code | 37": "A first guess at the height of a row, for scrolling. Each row is measured when it's drawn.",
+    "DataTableRows.tsx |  | ROW_HEIGHTS.md | raw size in code | 45": "A first guess at the height of a row, for scrolling. Each row is measured when it's drawn.",
+    "DataTableRows.tsx |  | ROW_HEIGHTS.lg | raw size in code | 53": "A first guess at the height of a row, for scrolling. Each row is measured when it's drawn.",
+    "useColumnWidths.ts |  | MIN_COLUMN_WIDTH | raw size in code | 64": "The narrowest people can drag a column. A limit on behavior, not a style."
+  }
+}

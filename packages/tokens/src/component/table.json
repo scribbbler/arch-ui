@@ -71,6 +71,10 @@
     "padding-y-large": {
       "$value": "{spacing.cell.padding-y-large}",
       "$type": "dimension"
+    },
+    "match": {
+      "$value": "{color.background.selected}",
+      "$type": "color"
     }
   }
 }

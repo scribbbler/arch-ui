@@ -974,6 +974,7 @@ export const tokens = {
   "tableMarker": "var(--table-marker)",
   "tableMarkerWidth": "var(--table-marker-width)",
   "tablePaddingYLarge": "var(--table-padding-y-large)",
+  "tableMatch": "var(--table-match)",
   "tabsHeight": "var(--tabs-height)",
   "tabsPaddingX": "var(--tabs-padding-x)",
   "tabsGap": "var(--tabs-gap)",

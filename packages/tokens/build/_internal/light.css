@@ -968,6 +968,7 @@
   --table-marker: var(--color-border-selected);
   --table-marker-width: var(--size-mark-xsmall);
   --table-padding-y-large: var(--spacing-cell-padding-y-large);
+  --table-match: var(--color-background-selected);
   --tabs-height: var(--size-control-medium);
   --tabs-padding-x: var(--spacing-component-md);
   --tabs-gap: var(--spacing-component-sm);

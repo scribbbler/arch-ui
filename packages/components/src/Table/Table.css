@@ -235,11 +235,16 @@
 .superui-table--pinned-header > .superui-thead {
   position: sticky;
   inset-block-start: 0;
-  z-index: var(--z-semantic-raised);
+  z-index: var(--z-semantic-sticky);
 }
 
 .superui-table--pinned-header > .superui-thead > .superui-tr > .superui-th {
   background-color: var(--color-background-default);
+}
+
+/* Layers stay inside the frame. */
+.superui-table-wrapper:has(> :is(.superui-table--pinned-header, .superui-table--pinned-column)) {
+  isolation: isolate;
 }
 
 /* So a row that gets focus isn't left under the header. */
@@ -256,6 +261,7 @@
 .superui-table--pinned-column > * > .superui-tr > :first-child {
   position: sticky;
   inset-inline-start: 0;
+  z-index: var(--z-semantic-raised);
   border-inline-end: var(--border-width-divider) solid var(--table-divider);
   background-color: var(--color-background-default);
 }
