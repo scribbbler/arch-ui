@@ -323,3 +323,63 @@ describe('RadioGroup — arrow keys without a ref object or onChange', () => {
     expect(screen.getByRole('radio', { name: 'Banana' })).toHaveFocus();
   });
 });
+
+/* ─── Other controls in an option ────────────────────────────────────────────── */
+
+describe('RadioGroup — arrow keys in other controls', () => {
+  const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+
+  it('leaves the arrow keys to a text field in an option', () => {
+    const onChange = vi.fn();
+    render(
+      <RadioGroup legend="Reason" name="reason" value="other" onChange={onChange}>
+        <Radio value="price">Price</Radio>
+        <Radio value="other">Other</Radio>
+        <input type="text" aria-label="Your reason" defaultValue="Too big" />
+      </RadioGroup>
+    );
+    const field = screen.getByRole('textbox');
+    field.focus();
+    for (const key of ARROWS) {
+      /* fireEvent returns false when something called preventDefault. */
+      expect(fireEvent.keyDown(field, { key }), key).toBe(true);
+    }
+    expect(field).toHaveFocus();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('leaves them to radios that are not its own', () => {
+    const onChange = vi.fn();
+    render(
+      <RadioGroup legend="Plan" name="plan" value="a" onChange={onChange}>
+        <Radio value="a">A</Radio>
+        <Radio value="b">B</Radio>
+        <input type="radio" name="else" aria-label="Else" />
+      </RadioGroup>
+    );
+    expect(fireEvent.keyDown(screen.getByRole('radio', { name: 'Else' }), { key: 'ArrowDown' })).toBe(true);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'A' }), { key: 'ArrowUp' });
+    expect(onChange).toHaveBeenLastCalledWith('b');
+  });
+
+  it('keeps a group inside an option apart', () => {
+    const outer = vi.fn();
+    const inner = vi.fn();
+    render(
+      <RadioGroup legend="Delivery" name="delivery" value="home" onChange={outer}>
+        <Radio value="home">Home</Radio>
+        <RadioGroup legend="Day" name="day" value="today" onChange={inner}>
+          <Radio value="today">Today</Radio>
+          <Radio value="tomorrow">Tomorrow</Radio>
+        </RadioGroup>
+        <Radio value="shop">Shop</Radio>
+      </RadioGroup>
+    );
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Today' }), { key: 'ArrowDown' });
+    expect(inner).toHaveBeenCalledWith('tomorrow');
+    expect(outer).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Home' }), { key: 'ArrowDown' });
+    expect(outer).toHaveBeenCalledWith('shop');
+  });
+});

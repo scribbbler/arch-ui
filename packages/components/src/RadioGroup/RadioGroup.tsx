@@ -103,12 +103,15 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
         );
         if (!isArrow) return;
 
-        e.preventDefault();
-
+        /* An option can hold other controls, such as a text field or another group. Their
+           arrow keys are theirs. */
+        const group = e.currentTarget;
         const radios = Array.from(
-          e.currentTarget.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)')
-        );
-        if (radios.length === 0) return;
+          group.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)')
+        ).filter((radio) => radio.name === name && radio.closest('[role="radiogroup"]') === group);
+        if (!radios.includes(e.target as HTMLInputElement)) return;
+
+        e.preventDefault();
 
         const currentIndex = radios.findIndex((r) => r.checked);
         const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight';
@@ -129,7 +132,7 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
         nextRadio.focus();
         onChange(nextRadio.value);
       },
-      [onChange]
+      [name, onChange]
     );
 
     const fieldsetClasses = ['superui-radio-group', className]
