@@ -5,12 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "generic",
-    "ariaAttributes": ["aria-label"],
+    "ariaAttributes": [
+      "aria-label"
+    ],
     "notes": [
       "When dot=true and no children are provided, aria-label is required to convey meaning to screen readers.",
       "The dot element is aria-hidden when children are present alongside it.",
-      "Badge is a presentational element — do not rely on colour alone to convey information."
-    ]
+      "Badge is a presentational element — do not rely on colour alone to convey information.",
+      "A number alone says little. Give it words with label."
+    ],
+    "keyboardInteraction": []
   },
   "props": {
     "variant": {
@@ -42,15 +46,37 @@
       "type": "ReactNode",
       "description": "Label content displayed inside the badge."
     },
-    "className": {
-      "type": "string",
-      "default": "undefined",
-      "description": "Additional CSS class names to apply to the root element."
-    },
     "aria-label": {
       "type": "string",
       "default": "undefined",
       "description": "Required when dot=true and no children are provided, to give screen readers a textual description."
+    },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "default": "soft",
+      "description": "'soft' is a light fill, 'strong' a dark one that stands out."
+    },
+    "max": {
+      "type": "number",
+      "description": "The highest number to show. With 99, 120 becomes \"99+\"."
+    },
+    "label": {
+      "type": "string",
+      "description": "What screen readers hear instead of the number, such as \"3 unread messages\". It should say the whole number, also when max cuts it."
+    },
+    "anchorShape": {
+      "type": "'square' | 'circle'",
+      "default": "square",
+      "description": "What the badge sits on, with placement. On a 'circle', such as an Avatar, a corner badge moves in to touch its edge."
+    },
+    "offset": {
+      "type": "[number, number]",
+      "description": "Moves a placed badge by this many pixels: outward, then down. Negative numbers move it the other way."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names to apply to the root element."
     }
   },
   "variants": {
@@ -64,7 +90,8 @@
     "do": [
       "Use badge to communicate status inline with related content.",
       "Provide aria-label when using dot=true without children.",
-      "Pair badge with adjacent text so colour is not the only information carrier."
+      "Pair badge with adjacent text so colour is not the only information carrier.",
+      "Use label for every number, such as \"3 unread messages\"."
     ],
     "dont": [
       "Do not use badge as a standalone interactive element.",
@@ -73,13 +100,22 @@
     ]
   },
   "tokens": [
-    "badge-bg-primary",
+    "badge-bg-danger-strong",
+    "badge-bg-info-strong",
+    "badge-bg-neutral-strong",
+    "badge-bg-success-strong",
+    "badge-bg-warning-strong",
     "badge-dot-size",
     "badge-height",
     "badge-padding-x",
     "badge-radius",
-    "badge-text-primary",
+    "badge-text-danger-strong",
+    "badge-text-info-strong",
+    "badge-text-neutral-strong",
+    "badge-text-success-strong",
+    "badge-text-warning-strong",
     "badge-weight",
+    "border-width-default",
     "color-background-default",
     "color-background-muted",
     "color-feedback-danger-bg",
@@ -91,7 +127,6 @@
     "color-feedback-warning-bg",
     "color-feedback-warning-text",
     "color-text-default",
-    "color-text-inverse",
     "radius-component-full",
     "radius-component-md",
     "size-mark-small",

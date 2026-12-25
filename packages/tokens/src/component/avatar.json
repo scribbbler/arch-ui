@@ -27,6 +27,34 @@
     "size-xxlarge": {
       "$value": "{size.media.xxlarge}",
       "$type": "dimension"
+    },
+    "bg-1": {
+      "$value": "{color.person.blue}",
+      "$type": "color"
+    },
+    "bg-2": {
+      "$value": "{color.person.teal}",
+      "$type": "color"
+    },
+    "bg-3": {
+      "$value": "{color.person.green}",
+      "$type": "color"
+    },
+    "bg-4": {
+      "$value": "{color.person.purple}",
+      "$type": "color"
+    },
+    "bg-5": {
+      "$value": "{color.person.magenta}",
+      "$type": "color"
+    },
+    "bg-6": {
+      "$value": "{color.person.orange}",
+      "$type": "color"
+    },
+    "text-colored": {
+      "$value": "{color.person.text}",
+      "$type": "color"
     }
   }
 }

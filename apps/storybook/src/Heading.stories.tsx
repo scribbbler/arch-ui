@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Heading } from '@superuikit/components';
+import { Heading, HeadingSection } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Heading',
@@ -46,4 +46,18 @@ export const CustomSize: Story = {
     size: 'xxlarge',
     children: 'h3 with xxlarge size (40px)',
   },
+};
+
+export const LevelByNesting: Story = {
+  render: () => (
+    <>
+      <Heading id="studio">Kiln Street (h1)</Heading>
+      <HeadingSection>
+        <Heading>Classes (h2)</Heading>
+        <HeadingSection>
+          <Heading>Wheel throwing (h3)</Heading>
+        </HeadingSection>
+      </HeadingSection>
+    </>
+  ),
 };

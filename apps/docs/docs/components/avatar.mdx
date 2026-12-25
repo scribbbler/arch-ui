@@ -1,7 +1,8 @@
 ---
 sidebar_label: Avatar
 title: "Avatar"
-description: "Displays a user's profile image with a graceful initials fallback when no image is available."
+description: "A small picture of a person, or their initials."
+keywords: [profile picture, user, initials]
 eyebrow: "CONTENT DISPLAY"
 status: "Draft"
 hide_title: true
@@ -11,159 +12,134 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Avatar } from '../../../../packages/components/src/Avatar';
 import PageHeader from '@site/src/components/PageHeader';
-import { PersonIcon } from '@superuikit/icons/PersonIcon';
-import { SentimentSatisfiedIcon } from '@superuikit/icons/SentimentSatisfiedIcon';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Row = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+);
+
+export const people = ['Ada Park', 'Bo Lindqvist', 'Chen Wei', 'Dina Osei', 'Eli Romero', 'Fay Novak', 'Hana Berg'];
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '16px', alignItems: 'center'}}>
-    <Avatar name="John Doe" src="https://i.pravatar.cc/150?img=3" size="large" />
-    <Avatar name="Jane Smith" size="large" />
-    <Avatar name="Bob Wilson" size="large" />
-  </div>
-</div>
+<Demo><Row><Avatar name="Ada Park" src="/img/components/studio-shelf.svg" /><Avatar name="Bo Lindqvist" /><Avatar /></Row></Demo>
 
-**Common alternative names**
+A small picture of a person. If there is no picture, their initials show. If there is no name either, an icon does.
 
-Profile image, User icon, Thumbnail
+## Pick a kind
 
----
+| Kind | Choose it when |
+|------|----------------|
+| **Round** | It's a person. |
+| **Square** | It's a team, a shop or a place. |
 
-## Anatomy
+### Tell people apart
 
-An avatar displays a user representation inside a circular container. The content changes depending on whether an asset (photo) is available.
+In a list with many initials, give each person a color. The same person always gets the same one.
 
-<div style={{color: '#DE1135', fontSize: '16px', fontWeight: 700, borderBottom: '2px solid #DE1135', paddingBottom: '4px', marginTop: '24px', marginBottom: '16px'}}>Asset added</div>
+<Demo><Row>{people.map((name) => <Avatar key={name} name={name} isColored />)}</Row></Demo>
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '0 0 24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <Avatar name="Alex Brown" src="https://i.pravatar.cc/150?img=3" size="large" />
-    <div style={{position: 'absolute', top: '-28px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Circle container<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-28px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Photo<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
-  </div>
-</div>
-</div>
+### When something else fits better
 
-<div style={{color: '#DE1135', fontSize: '16px', fontWeight: 700, borderBottom: '2px solid #DE1135', paddingBottom: '4px', marginBottom: '16px'}}>No asset added (fallback)</div>
+| You want to | Use |
+|-------------|-----|
+| Show that someone is online | A [Badge](/components/badge) on the avatar |
+| Show a product | [Card](/components/card) |
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '0 0 24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center'}}>Background fill<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  <div style={{display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px', alignItems: 'end'}}>
-    <div style={{textAlign: 'center'}}>
-      <div style={{margin: '0 auto', width: 'fit-content'}}><Avatar name="Alex Brown" size="large" /></div>
-      <div style={{marginTop: '8px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Letters<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
-    </div>
-    <div style={{textAlign: 'center'}}>
-      <div style={{width: '56px', height: '56px', borderRadius: '50%', background: '#727272', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto'}}><span style={{color: '#fff', fontSize: '22px'}}><PersonIcon filled /></span></div>
-      <div style={{marginTop: '8px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Vector<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-    </div>
-    <div style={{textAlign: 'center'}}>
-      <div style={{width: '56px', height: '56px', borderRadius: '50%', background: '#E2E2E2', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto'}}><span style={{fontSize: '22px'}}><SentimentSatisfiedIcon /></span></div>
-      <div style={{marginTop: '8px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Icon<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-    </div>
-    <div style={{textAlign: 'center'}}>
-      <div style={{position: 'relative', width: 'fit-content', margin: '0 auto'}}>
-        <Avatar name="Alex Brown" size="large" />
-        <div style={{position: 'absolute', bottom: '-2px', right: '-2px', width: '18px', height: '18px', background: '#166C3B', borderRadius: '50%', border: '2px solid #fff'}}></div>
-      </div>
-      <div style={{marginTop: '8px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Badge<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-    </div>
-  </div>
-</div>
-</div>
+## Make it helpful
 
-Usage guidelines coming soon.
+Write the name next to the picture when there is room. Two people can have the same initials.
+
+## Watch out for
+
+- **Colors with a meaning.** They are picked from the name, so don't use them for teams or roles.
+- **Tiny pictures.** Below 36px, nobody recognizes a face.
+
+## Make it work for everyone
+
+A screen reader reads the name. If the name is also written next to it, people hear it twice, so hide the picture from them.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import '@superuikit/tokens/css';
 import { Avatar } from '@superuikit/components';
 
-// With an image
-<Avatar src="/images/jane.jpg" name="Jane Doe" />
-
-// Initials fallback (no src)
-<Avatar name="John Smith" />
+export function Teacher({ name, photo }: { name: string; photo?: string }) {
+  return (
+    <div>
+      <Avatar name={name} src={photo} isColored aria-hidden="true" />
+      {name}
+    </div>
+  );
+}
 ```
 
-### Sizes
+<h2 id="rules">Rules</h2>
 
-Six sizes are available, from compact UI elements to large profile displays.
+- Always give the `name` when you know it.
+- Add `aria-hidden="true"` when the name is written next to it.
+- Never set the size with a style. Use `size`.
 
-```jsx
-<Avatar name="AB" size="xsmall" />   {/* 24px */}
-<Avatar name="AB" size="small" />    {/* 36px */}
-<Avatar name="AB" size="medium" />   {/* 48px -- default */}
-<Avatar name="AB" size="large" />    {/* 64px */}
-<Avatar name="AB" size="xlarge" />   {/* 80px */}
-<Avatar name="AB" size="xxlarge" />  {/* 112px */}
-```
-
----
-
-### Shapes
-
-```jsx
-<Avatar name="Jane Doe" shape="circle" />  {/* default */}
-<Avatar name="Jane Doe" shape="square" />
-```
-
----
-
-### Image error fallback
-
-When the `src` image fails to load, the component automatically falls back to displaying the user's initials. No extra handling is needed.
-
-```jsx
-<Avatar src="/broken-link.jpg" name="Jane Doe" />
-{/* Renders "JD" initials */}
-```
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `src` | `string` | -- | URL of the avatar image. Falls back to initials when absent or on error. |
-| `name` | `string` | **required** | Full name. Drives alt text and initials. |
-| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge' \| 'xxlarge'` | `'medium'` | Rendered size. |
-| `shape` | `'circle' \| 'square'` | `'circle'` | Shape of the avatar. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `src` | `string` |  | URL of the avatar image. When absent or on load failure, initials are shown. |
+| `name` | `string` |  | Full name of the person. Drives the text for screen readers and the initials. Without it, an icon of a person shows. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge' \| 'xxlarge'` | `'medium'` | Controls the rendered dimensions via CSS custom properties. |
+| `shape` | `'circle' \| 'square'` | `'circle'` | Circle uses radius-component-full; square uses radius-component-md. |
+| `isColored` | `boolean` | `false` | Gives each person one of six background colors, picked from the name. The same name always gets the same one. The color has no meaning. |
+| `labels` | `Partial<AvatarLabels>` |  | Replaces the built-in word: noName. |
+| `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
----
+Other HTML attributes go to the root element.
 
-## Accessibility
+<h2 id="sizes">Sizes</h2>
 
-- When an image is displayed, the `<img>` element carries `alt={name}`.
-- When initials are shown instead, the root `<span>` gets `role="img"` and `aria-label={name}` so screen readers announce the person's name.
-- The initials text is marked `aria-hidden="true"` since the label already conveys the information.
+| Size | Pixels |
+|------|--------|
+| `xsmall` | 24 |
+| `small` | 36 |
+| `medium` | 48 |
+| `large` | 64 |
+| `xlarge` | 80 |
+| `xxlarge` | 112 |
+
+<h2 id="limits">Known limits</h2>
+
+- Initials come from the first two words of the name. For names in some languages that isn't right.
+- There are six colors, so two people can share one.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- With a picture, the name is its `alt`. Without one, the root is an image named after the person.
+- White initials have at least 4.5:1 contrast on every color.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `avatar-size-medium` and others | Size |
+| `avatar-radius` | Corners of the round shape |
+| `avatar-bg-1` to `avatar-bg-6` | The six colors |
+| `avatar-text-colored` | Initials on them |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- `name` is optional, and an icon shows without it
+- Added `isColored` and `labels`
 
 </TabItem>
 </Tabs>

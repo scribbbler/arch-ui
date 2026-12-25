@@ -210,7 +210,8 @@ describe('High contrast mode', () => {
   it('shows the item of a DndList that is being dragged', () => {
     render(<DndList items={options} onChange={noop} />);
     const [item, other] = screen.getAllByRole('listitem');
-    fireEvent.dragStart(item, { dataTransfer: { setData: noop, setDragImage: noop } });
+    /* jsdom has no PointerEvent with a pointer type, so this picks it up with the keyboard. */
+    fireEvent.click(item.querySelector('button') as HTMLButtonElement, { detail: 0 });
     const resolve = createResolver('DndList');
     expect(resolve(item, 'outline').toLowerCase()).toBe('var(--border-width-strong) solid highlight');
     expect(resolve(item, 'border-color').toLowerCase()).toBe('highlight');

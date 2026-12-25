@@ -160,6 +160,13 @@
   /* --color-chart-above: #276ef1; */
   /* --color-chart-below: #e65300; */
   /* --color-chart-rest: #868686; */
+  /* --color-person-blue: #276ef1; */
+  /* --color-person-teal: #007f8c; */
+  /* --color-person-green: #0e8345; */
+  /* --color-person-purple: #944de7; */
+  /* --color-person-magenta: #ca26a5; */
+  /* --color-person-orange: #c54600; */
+  /* --color-person-text: #ffffff; */
   /* --motion-semantic-duration-fast: var(--motion-duration-fast); */
   /* --motion-semantic-duration-normal: var(--motion-duration-normal); */
   /* --motion-semantic-duration-slow: var(--motion-duration-slow); */

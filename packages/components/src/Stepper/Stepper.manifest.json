@@ -5,18 +5,31 @@
   "status": "stable",
   "accessibility": {
     "role": "group",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter/Space on buttons"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter/Space on buttons",
+      "ArrowUp",
+      "ArrowDown",
+      "PageUp",
+      "PageDown",
+      "Home",
+      "End",
+      "Escape (with isEditable)"
+    ],
     "ariaAttributes": [
       "aria-label (on container)",
       "aria-label (on buttons)",
-      "aria-live (on value display)"
+      "aria-live (on value display)",
+      "aria-valuenow, aria-valuemin, aria-valuemax, aria-valuetext, aria-invalid (with isEditable)"
     ],
     "notes": [
-      "Container has role='group' with aria-label='Stepper'.",
       "Minus button is disabled when value <= min, plus button is disabled when value >= max.",
       "Value display uses aria-live='polite' so screen readers announce changes.",
       "Each button has a descriptive aria-label ('Decrease value', 'Increase value').",
-      "The focus ring uses var(--color-border-focus) and sits inside the outline, so it is never cut off."
+      "The focus ring uses var(--color-border-focus) and sits inside the outline, so it is never cut off.",
+      "The container has role='group'. Name it with aria-label or aria-labelledby.",
+      "With isEditable, the value is a field with role='spinbutton'. When a number is changed to fit, screen readers hear why."
     ]
   },
   "props": {
@@ -55,6 +68,23 @@
       "default": false,
       "description": "Disables both increment and decrement buttons."
     },
+    "isEditable": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed."
+    },
+    "formatValue": {
+      "type": "(value: number) => string",
+      "description": "How the value is written, such as \"1 h 30 min\" for 90. While people type, they see the number."
+    },
+    "labels": {
+      "type": "Partial<StepperLabels>",
+      "description": "Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What the number is for, such as \"Bowls\"."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -65,37 +95,41 @@
     "do": [
       "Use for numeric values that change in fixed increments (quantity selectors, settings).",
       "Provide min and max constraints when the value has logical bounds.",
-      "Use a visible label adjacent to the Stepper to clarify what the value represents."
+      "Use a visible label adjacent to the Stepper to clarify what the value represents.",
+      "Turn on isEditable when people may want a number far from the start."
     ],
     "dont": [
-      "Do not use for free-form numeric input — use Input with type='number' instead.",
       "Do not use for very large ranges — consider Slider for continuous ranges.",
       "Do not omit a label — if a visible label is not possible, provide aria-label on the container."
     ]
   },
   "tokens": [
     "border-width-control",
+    "border-width-focus",
+    "border-width-strong",
+    "color-border-focus",
+    "color-field-border-danger",
+    "color-field-border-typing",
+    "color-field-text-disabled",
+    "color-text-default",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-slot-large",
+    "size-slot-medium",
+    "size-slot-small",
+    "size-slot-xsmall",
+    "spacing-component-sm",
     "stepper-border",
     "stepper-radius",
-    "size-control-medium",
-    "size-control-xsmall",
-    "size-control-small",
-    "size-control-large",
-    "border-width-focus",
-    "color-border-focus",
-    "color-text-default",
-    "spacing-component-sm",
-    "size-slot-xsmall",
-    "typography-scale-paragraph-xsmall-font-size",
-    "typography-scale-paragraph-xsmall-line-height",
-    "size-slot-small",
-    "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height",
-    "size-slot-medium",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
-    "size-slot-large",
-    "typography-scale-paragraph-large-font-size",
-    "typography-scale-paragraph-large-line-height"
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

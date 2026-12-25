@@ -13,7 +13,16 @@ export interface AccordionItem {
   disabled?: boolean;
 }
 
+export type AccordionSize = 'default' | 'compact';
+export type AccordionVariant = 'default' | 'inset';
+
 export interface AccordionProps {
+  /** 'compact' has smaller text and less space, for settings and side panels. Defaults to 'default'. */
+  size?: AccordionSize;
+  /** 'inset' draws one box with round corners around the sections. Defaults to 'default'. */
+  variant?: AccordionVariant;
+  /** The heading level of the titles in the page outline. Defaults to 3. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Array of accordion sections. */
   items: AccordionItem[];
   /** When true, multiple sections may be open at the same time. Defaults to false. */
@@ -46,7 +55,17 @@ export interface AccordionProps {
  * />
  */
 const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
-  { items, allowMultiple = false, defaultExpanded = [], disabled = false, onChange, className },
+  {
+    items,
+    allowMultiple = false,
+    defaultExpanded = [],
+    disabled = false,
+    onChange,
+    size = 'default',
+    variant = 'default',
+    headingLevel = 3,
+    className,
+  },
   ref
 ) {
   const uid = useId();
@@ -99,7 +118,15 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     [items.length]
   );
 
-  const classes = ['superui-accordion', disabled ? 'superui-accordion--disabled' : '', className].filter(Boolean).join(' ');
+  const Heading = `h${headingLevel}` as const;
+
+  const classes = [
+    'superui-accordion',
+    size === 'compact' && 'superui-accordion--compact',
+    variant === 'inset' && 'superui-accordion--inset',
+    disabled ? 'superui-accordion--disabled' : '',
+    className,
+  ].filter(Boolean).join(' ');
 
   return (
     <div ref={ref} className={classes}>
@@ -111,7 +138,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
 
         return (
           <div key={index} className={`superui-accordion__item${isItemDisabled ? ' superui-accordion__item--disabled' : ''}`}>
-            <h3 className="superui-accordion__header">
+            <Heading className="superui-accordion__header">
               <button
                 id={triggerId}
                 ref={(el) => {
@@ -132,7 +159,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                   <KeyboardArrowDownIcon className="superui-accordion__arrow" />
                 </span>
               </button>
-            </h3>
+            </Heading>
             <div
               id={panelId}
               role="region"

@@ -7,7 +7,7 @@ export { Grid, type GridProps } from "./Grid";
 export { VisuallyHidden, type VisuallyHiddenProps } from "./VisuallyHidden";
 export { SkipNav, type SkipNavProps } from "./SkipNav";
 export { Display, type DisplayProps } from "./Display";
-export { Heading, type HeadingProps } from "./Heading";
+export { Heading, HeadingSection, type HeadingProps, type HeadingSectionProps } from "./Heading";
 export { Label, type LabelProps } from "./Label";
 export { Paragraph, type ParagraphProps } from "./Paragraph";
 export { Code, type CodeProps } from "./Code";
@@ -99,9 +99,9 @@ export {
   type ProgressStep,
   type ProgressStepsOrientation,
 } from "./ProgressSteps";
-export { Badge, type BadgeProps, type BadgeVariant, type BadgeSize, type BadgePlacement } from "./Badge";
+export { Badge, type BadgeProps, type BadgeVariant, type BadgeSize, type BadgeEmphasis, type BadgePlacement } from "./Badge";
 export { Tag, type TagProps, type TagVariant, type TagSize, type TagEmphasis, type TagLabels } from "./Tag";
-export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape } from "./Avatar";
+export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape, type AvatarLabels } from "./Avatar";
 export { AvatarGroup, type AvatarGroupProps, type AvatarGroupSize } from "./AvatarGroup";
 export { Divider, type DividerProps, type DividerOrientation } from "./Divider";
 export { Portal, type PortalProps } from "./Portal";
@@ -145,6 +145,8 @@ export {
   Accordion,
   type AccordionProps,
   type AccordionItem,
+  type AccordionSize,
+  type AccordionVariant,
 } from "./Accordion";
 export {
   Card,
@@ -225,7 +227,7 @@ export {
   type ToastPosition,
   type ToastProviderProps,
 } from "./Toast";
-export { Stepper, type StepperProps, type StepperSize } from "./Stepper";
+export { Stepper, type StepperProps, type StepperSize, type StepperLabels } from "./Stepper";
 export { PinCode, type PinCodeProps, type PinCodeSize, type PinCodeLabels } from "./PinCode";
 export {
   Combobox,
@@ -302,8 +304,8 @@ export {
 } from "./TimezonePicker";
 
 // --- Data Entry ---
-export { Rating, type RatingProps, type RatingSize } from "./Rating";
-export { DndList, type DndListProps, type DndItem } from "./DndList";
+export { Rating, type RatingProps, type RatingSize, type RatingIcon, type RatingLabels } from "./Rating";
+export { DndList, type DndListProps, type DndItem, type DndListLabels } from "./DndList";
 export { FileUploaderBasic, type FileUploaderBasicProps } from "./FileUploaderBasic";
 export { CheckboxV2, type CheckboxV2Props } from "./CheckboxV2";
 export { RadioV2, type RadioV2Props } from "./RadioV2";

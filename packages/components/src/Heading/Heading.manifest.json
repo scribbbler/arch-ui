@@ -7,9 +7,8 @@
   "props": {
     "level": {
       "type": "1 | 2 | 3 | 4 | 5 | 6",
-      "description": "Semantic heading level. Controls the rendered HTML element (h1-h6). Does not control visual size.",
-      "required": false,
-      "default": 1
+      "default": "1",
+      "description": "Semantic heading level. Controls the HTML element. Without it: 1, and one more for every HeadingSection around it."
     },
     "size": {
       "type": "'xxlarge' | 'xlarge' | 'large' | 'medium' | 'small' | 'xsmall'",
@@ -27,6 +26,10 @@
       "description": "Heading content.",
       "required": false
     },
+    "id": {
+      "type": "string",
+      "description": "For links to this heading, and for aria-labelledby. Other HTML attributes are passed on too."
+    },
     "className": {
       "type": "string",
       "description": "Additional CSS class names.",
@@ -38,7 +41,8 @@
       "Use Heading for page and section titles",
       "Always choose a level that reflects document outline order — do not skip heading levels",
       "Use the size prop to achieve the desired visual scale independently of document structure",
-      "Pass semantic token names as the color prop value"
+      "Pass semantic token names as the color prop value",
+      "Use HeadingSection around parts that move between pages, so their headings always get the right level."
     ],
     "doNot": [
       "Do not use Heading for body text — use the Text component instead",
@@ -47,7 +51,11 @@
     ]
   },
   "accessibility": {
-    "notes": "Heading level directly controls the h1-h6 element. Ensure headings follow a logical document outline. Do not skip levels (e.g. h1 → h3) as this confuses screen reader users navigating by heading."
+    "notes": [
+      "Heading level directly controls the h1-h6 element. Ensure headings follow a logical document outline. Do not skip levels (e.g. h1 → h3) as this confuses screen reader users navigating by heading."
+    ],
+    "keyboardInteraction": [],
+    "ariaAttributes": []
   },
   "tokens": {
     "used": [
@@ -78,5 +86,8 @@
       "color-text-default",
       "heading-family"
     ]
+  },
+  "subcomponents": {
+    "HeadingSection": "Headings inside it are one level lower. It adds no element of its own. Props: children."
   }
 }

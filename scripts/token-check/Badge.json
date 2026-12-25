@@ -1,5 +1,6 @@
 {
   "allow": {
-    "Badge.css | .superui-badge--hint-dot | border | wrong purpose | var(--color-background-default)": "The ring is the page colour, so the dot looks cut out of what it sits on."
+    "Badge.css | .superui-badge--hint-dot | border | wrong purpose | var(--color-background-default)": "The ring is the page colour, so the dot looks cut out of what it sits on.",
+    "Badge.css | .superui-badge--on-circle | --superui-badge-inset | raw share | 15%": "Where a line from the middle of a circle to the corner crosses its edge. It is geometry, the same at every size."
   }
 }

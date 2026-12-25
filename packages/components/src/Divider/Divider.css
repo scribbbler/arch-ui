@@ -7,16 +7,10 @@
 .superui-divider--horizontal {
   display: block;
   border: none;
-  border-block-start: var(--divider-width) solid var(--divider-color);
+  border-block-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
   block-size: 0;
   inline-size: 100%;
   margin-block: var(--spacing-component-sm);
-}
-
-/* ─── Horizontal module size (thicker divider) ───────────────────────────────── */
-
-.superui-divider--module {
-  border-block-start-width: var(--divider-width-strong);
 }
 
 /* ─── Vertical ───────────────────────────────────────────────────────────────── */
@@ -24,7 +18,7 @@
 .superui-divider--vertical {
   display: inline-block;
   border: none;
-  border-inline-start: var(--divider-width) solid var(--divider-color);
+  border-inline-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
   inline-size: 0;
   block-size: var(--size-text-height);
   margin-inline: var(--spacing-component-sm);
@@ -46,7 +40,7 @@
   flex: 1;
   block-size: 0;
   border: none;
-  border-block-start: var(--divider-width) solid var(--divider-color);
+  border-block-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
 }
 
 .superui-divider__label {
@@ -56,4 +50,10 @@
   font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-subtle);
   white-space: nowrap;
+}
+
+/* ─── Thick ──────────────────────────────────────────────────────────────────── */
+
+.superui-divider--module {
+  --superui-divider-width: var(--divider-width-strong);
 }

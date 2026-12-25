@@ -37,3 +37,9 @@ export const WithLabel: Story = {
 export const WithLongLabel: Story = {
   args: { label: 'continue with' },
 };
+
+export const Thick: Story = { args: { weight: 'thick' } };
+
+export const ThickWithLabel: Story = { args: { weight: 'thick', label: 'Older pieces' } };
+
+export const Decorative: Story = { args: { isDecorative: true } };

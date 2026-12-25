@@ -101,11 +101,11 @@ describe('DndList — removable', () => {
 /* ─── Draggable attribute ────────────────────────────────────────────────────── */
 
 describe('DndList — draggable', () => {
-  it('each item is draggable', () => {
+  it('does not use the drag feature of the browser, which has no touch', () => {
     render(<DndList items={items} />);
     const listItems = screen.getAllByRole('listitem');
     listItems.forEach((item) => {
-      expect(item).toHaveAttribute('draggable', 'true');
+      expect(item).not.toHaveAttribute('draggable');
     });
   });
 });

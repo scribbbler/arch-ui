@@ -101,3 +101,47 @@
   line-height: var(--typography-line-height-single);
   text-transform: uppercase;
 }
+
+.superui-avatar__icon {
+  inline-size: 60%;
+  block-size: 60%;
+}
+
+/* ─── One color per person ───────────────────────────────────────────────────── */
+
+.superui-avatar--color-1 {
+  background-color: var(--avatar-bg-1);
+}
+
+.superui-avatar--color-2 {
+  background-color: var(--avatar-bg-2);
+}
+
+.superui-avatar--color-3 {
+  background-color: var(--avatar-bg-3);
+}
+
+.superui-avatar--color-4 {
+  background-color: var(--avatar-bg-4);
+}
+
+.superui-avatar--color-5 {
+  background-color: var(--avatar-bg-5);
+}
+
+.superui-avatar--color-6 {
+  background-color: var(--avatar-bg-6);
+}
+
+[class*="superui-avatar--color-"] > .superui-avatar__initials {
+  color: var(--avatar-text-colored);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. */
+
+@media (forced-colors: active) {
+  .superui-avatar--fallback {
+    border: var(--border-width-default) solid;
+  }
+}

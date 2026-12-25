@@ -5,14 +5,27 @@
   "status": "stable",
   "accessibility": {
     "role": "none",
-    "keyboardInteraction": ["Enter", "Space", "ArrowDown", "ArrowUp", "Home", "End"],
-    "ariaAttributes": ["aria-expanded", "aria-controls", "aria-labelledby", "aria-disabled"],
+    "keyboardInteraction": [
+      "Enter",
+      "Space",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End"
+    ],
+    "ariaAttributes": [
+      "aria-expanded",
+      "aria-controls",
+      "aria-labelledby",
+      "aria-disabled"
+    ],
     "notes": [
       "Each section header is a <button> element with aria-expanded and aria-controls. Its accessible name is the section's title.",
       "Each panel has role='region' and aria-labelledby pointing to its trigger button.",
       "Arrow keys move focus between header buttons.",
       "Home/End move focus to first/last header.",
-      "Animation respects prefers-reduced-motion."
+      "Animation respects prefers-reduced-motion.",
+      "Links and fields in a closed panel are hidden from the keyboard and from screen readers."
     ]
   },
   "props": {
@@ -39,6 +52,21 @@
       "type": "(expandedItems: string[]) => void",
       "description": "Called when the set of expanded items changes. Receives indices of expanded items as string array."
     },
+    "size": {
+      "type": "'default' | 'compact'",
+      "default": "default",
+      "description": "'compact' has smaller text and less space, for settings and side panels."
+    },
+    "variant": {
+      "type": "'default' | 'inset'",
+      "default": "default",
+      "description": "'inset' draws one box with round corners around the sections."
+    },
+    "headingLevel": {
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": "3",
+      "description": "The heading level of the titles in the page outline."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -58,9 +86,12 @@
     ]
   },
   "tokens": [
+    "accordion-border",
     "accordion-divider",
     "accordion-padding-x",
     "accordion-padding-y",
+    "accordion-padding-y-compact",
+    "accordion-radius",
     "border-width-default",
     "border-width-focus",
     "color-border-focus",
@@ -70,11 +101,16 @@
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "size-icon-medium",
+    "size-icon-small",
     "spacing-component-xl",
+    "spacing-component-xs",
+    "spacing-container-padding-medium",
     "spacing-container-padding-xlarge",
     "spacing-control-gap",
     "typography-emphasis-strong",
     "typography-scale-paragraph-medium-font-size",
-    "typography-scale-paragraph-medium-line-height"
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

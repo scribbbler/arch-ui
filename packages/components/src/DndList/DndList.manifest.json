@@ -1,30 +1,40 @@
 {
   "name": "DndList",
   "version": "1.0.0",
-  "description": "A drag and drop reorderable list component. Renders draggable list items with grab handles and optional remove buttons. Uses native HTML drag and drop API.",
+  "description": "A list people can put in their own order: by dragging with a mouse, a finger or a pen, with the arrow keys, or with buttons. Every move is announced.",
   "status": "stable",
   "accessibility": {
     "role": "list (wrapper), listitem (each row)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Space", "Enter", "Delete"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Space",
+      "Enter",
+      "Delete",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-label",
-      "aria-grabbed",
-      "aria-dropeffect",
-      "aria-roledescription"
+      "aria-roledescription",
+      "aria-describedby"
     ],
     "notes": [
       "Each item has a grab handle that is keyboard-focusable.",
-      "Space/Enter on the grab handle starts a drag operation; arrow keys reorder during drag.",
-      "Delete key on an item triggers removal when removable is true.",
-      "aria-grabbed and aria-dropeffect communicate drag state to assistive technology.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus)."
+      "Focus indicator uses a 2px solid outline with var(--color-border-focus).",
+      "With a finger, only the handle drags. The rest of the row scrolls the page.",
+      "On the handle, the up and down arrows move the row at once. Space or Enter picks it up first, and then Escape puts everything back.",
+      "Delete on the handle removes the row when removable is true.",
+      "Every move is announced, such as \"Center it moved to 2 of 5\".",
+      "After a row is removed, focus moves to the next one."
     ]
   },
   "props": {
     "items": {
       "type": "DndItem[]",
       "default": "[]",
-      "description": "Array of items to render. Each item has an id (string) and label (ReactNode)."
+      "description": "The rows. Each has an id and a label, and may have a name for screen readers when the label is not plain text."
     },
     "onChange": {
       "type": "(items: DndItem[]) => void",
@@ -36,6 +46,23 @@
       "default": false,
       "description": "When true, each item shows a remove button."
     },
+    "hasMoveButtons": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds \"Move up\" and \"Move down\" buttons to every row, for people who can't drag."
+    },
+    "handleIcon": {
+      "type": "ReactNode",
+      "description": "Your own icon for the handle."
+    },
+    "labels": {
+      "type": "Partial<DndListLabels>",
+      "description": "Replaces the built-in words: reorder, help, pickedUp, moved, dropped, canceled, moveUp, moveDown, remove, removed, item."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What the list is for, such as \"Steps\"."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -46,7 +73,8 @@
     "do": [
       "Always provide an aria-label on the DndList describing the list purpose.",
       "Keep items concise — long labels may truncate in narrow containers.",
-      "Use the onChange callback to persist the new order to your state/store."
+      "Use the onChange callback to persist the new order to your state/store.",
+      "Turn on hasMoveButtons when the order matters a lot. Some people can't drag."
     ],
     "dont": [
       "Do not nest DndList components — nested drag and drop is not supported.",
@@ -59,17 +87,24 @@
     "color-border-focus",
     "color-border-strong",
     "color-text-default",
+    "color-text-disabled",
     "color-text-subtle",
     "dnd-list-bg",
     "dnd-list-handle-size",
     "dnd-list-shadow-drag",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
     "radius-component-lg",
     "radius-component-sm",
     "size-icon-large",
+    "size-icon-medium",
     "size-text-height",
     "spacing-component-lg",
+    "spacing-component-md",
+    "spacing-component-sm",
     "spacing-focus-offset",
     "typography-scale-paragraph-medium-font-size",
-    "typography-scale-paragraph-medium-line-height"
+    "typography-scale-paragraph-medium-line-height",
+    "z-semantic-raised"
   ]
 }

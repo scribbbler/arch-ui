@@ -5,7 +5,14 @@
   "status": "stable",
   "accessibility": {
     "role": "radiogroup (wrapper), radio (each star)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowLeft", "ArrowRight", "Enter", "Space"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowLeft",
+      "ArrowRight",
+      "Enter",
+      "Space"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-checked",
@@ -20,7 +27,8 @@
       "In readOnly mode, the component uses aria-readonly and is not focusable.",
       "aria-valuenow reflects the current numeric rating value.",
       "Selected stars are filled and the rest are outlined. aria-checked carries the same state for assistive technology.",
-      "Focus indicator uses a solid outline with var(--color-border-focus)."
+      "Focus indicator uses a solid outline with var(--color-border-focus).",
+      "With isCompact, it is one image named \"4.7 out of 5, 128 reviews\"."
     ]
   },
   "props": {
@@ -49,6 +57,28 @@
       "default": "\"md\"",
       "description": "Controls the size of each star icon."
     },
+    "icon": {
+      "type": "'star' | 'heart' | 'face' | { empty: ReactNode; filled: ReactNode }",
+      "default": "star",
+      "description": "What to choose from. 'face' shows five faces from very bad to very good, and only the chosen one lights up. Or give your own empty and filled icon."
+    },
+    "isCompact": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows one icon and the number, such as \"4.7\", for a list or a card. It is read-only."
+    },
+    "reviewCount": {
+      "type": "number",
+      "description": "How many people rated it. Shown with isCompact."
+    },
+    "labels": {
+      "type": "Partial<RatingLabels>",
+      "description": "Replaces the built-in words, and how numbers are written: icon, faces, score, reviews, summary, none."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What people rate, such as \"Rate this class\"."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -69,6 +99,8 @@
   "tokens": [
     "border-width-focus",
     "color-border-focus",
+    "color-text-default",
+    "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "rating-icon",
@@ -77,10 +109,17 @@
     "size-icon-small",
     "size-icon-xlarge",
     "size-scale-selected",
-    "size-scale-selected-subtle",
     "size-text-height",
     "spacing-component-sm",
+    "spacing-component-xs",
     "spacing-focus-offset",
-    "typography-line-height-single"
+    "typography-emphasis-medium",
+    "typography-line-height-single",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height"
   ]
 }

@@ -1,109 +1,173 @@
 ---
 sidebar_label: Draggable list
 title: "Draggable list"
-description: "A list whose items can be reordered via drag-and-drop for prioritisation or manual arrangement."
+description: "A list people put in their own order."
+keywords: [drag and drop, reorder, sortable]
 eyebrow: "CONTENT DISPLAY"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { DndList } from '../../../../packages/components/src/DndList';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Steps = (props) => {
+  const [items, setItems] = useState([{id: 'wedge', label: 'Wedge the clay'}, {id: 'center', label: 'Center it'}, {id: 'open', label: 'Open it up'}, {id: 'pull', label: 'Pull the walls'}]);
+  return <DndList aria-label="Steps" {...props} items={items} onChange={setItems} />;
+};
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <DndList
-      items={[
-        { id: '1', label: 'First item' },
-        { id: '2', label: 'Second item' },
-        { id: '3', label: 'Third item' },
-      ]}
-      onChange={() => {}}
-    />
-  </div>
-</div>
+<Demo><Steps /></Demo>
 
-**Common alternative names**
+A list people put in their own order. They drag a row with a mouse or a finger, or move it with the keyboard.
 
-Sortable list, Reorderable list, Drag and drop
+## When to use it
 
-Usage guidelines coming soon.
+Use it when the order is a choice, like the steps of a recipe or what to do first.
+
+### When something else fits better
+
+| People want to | Use |
+|----------------|-----|
+| Sort by name or date | [Table](/components/table) with sorting |
+| Look at a list | [List](/components/list) |
+
+## Make it helpful
+
+### Add buttons to move rows
+
+Dragging is hard for some people, and for everyone in a long list.
+
+<Demo><Steps hasMoveButtons removable /></Demo>
+
+### Save right away
+
+Keep the new order as soon as people let go. A "Save" button is easy to forget.
+
+### Let people undo
+
+When a row can be removed, show a [Snackbar](/components/snackbar) with "Undo".
+
+## Watch out for
+
+- **Long lists.** The page scrolls while people drag, but 50 rows is a lot of dragging.
+- **Long names.** They are cut after one line.
+
+## Make it work for everyone
+
+Screen readers hear every move, like "Center it moved to 2 of 4". Give the list a name, so people know what they're sorting.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { DndList } from '@superuikit/components';
 
-Content guidelines coming soon.
+export function Steps() {
+  const [steps, setSteps] = useState([
+    { id: 'wedge', label: 'Wedge the clay' },
+    { id: 'center', label: 'Center it' },
+  ]);
+  return <DndList aria-label="Steps" items={steps} onChange={setSteps} hasMoveButtons />;
+}
+```
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+<h2 id="rules">Rules</h2>
 
-Status & changelog coming soon.
+- Always save the new `items` in `onChange`. If you don't, the row goes back.
+- Always give it an `aria-label`.
+- Give each item an `id` that stays the same. Never use its place in the list.
+- Set `name` on an item whose `label` isn't plain text.
 
-</TabItem>
-<TabItem value="code" label="Code">
+<h2 id="examples">Examples</h2>
 
----
+<h3>In another language</h3>
 
-## Usage
-
-```jsx
-import { DraggableList } from '@superuikit/components';
-
-const [items, setItems] = useState([
-  { id: '1', label: 'First item' },
-  { id: '2', label: 'Second item' },
-  { id: '3', label: 'Third item' },
-]);
-
-<DraggableList
-  items={items}
-  onChange={setItems}
-  renderItem={(item) => <span>{item.label}</span>}
+```tsx
+<DndList
+  labels={{
+    reorder: (item) => `${item} verschieben`,
+    moved: (item, place, total) => `${item} ist jetzt ${place} von ${total}`,
+  }}
+  items={steps}
+  onChange={setSteps}
 />
 ```
 
----
+<h2 id="props">Props</h2>
 
-## Expected props
+<h3>DndList</h3>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `items` | `Array<{ id: string; [key: string]: any }>` | **required** | The list of items. Each must have a unique `id`. |
-| `onChange` | `(reorderedItems: typeof items) => void` | **required** | Called with the new item order after a drag completes. |
-| `renderItem` | `(item, index) => ReactNode` | **required** | Render function for each item row. |
-| `disabled` | `boolean` | `false` | Disables drag-and-drop interactions. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `items` | `DndItem[]` | `[]` | The rows. Each has an id and a label, and may have a name for screen readers when the label is not plain text. |
+| `onChange` | `(items: DndItem[]) => void` |  | Callback fired when items are reordered or removed. |
+| `removable` | `boolean` | `false` | When true, each item shows a remove button. |
+| `hasMoveButtons` | `boolean` | `false` | Adds "Move up" and "Move down" buttons to every row, for people who can't drag. |
+| `handleIcon` | `ReactNode` |  | Your own icon for the handle. |
+| `labels` | `Partial<DndListLabels>` |  | Replaces the built-in words: reorder, help, pickedUp, moved, dropped, canceled, moveUp, moveDown, remove, removed, item. |
+| `aria-label` | `string` |  | What the list is for, such as "Steps". |
+| `className` | `string` |  | Additional CSS class names applied to the root wrapper element. |
 
----
+Other HTML attributes go to the root element.
 
-## Keyboard interaction
+<h3>An item</h3>
 
-| Key | Behaviour |
-|---|---|
-| Space / Enter | Pick up or drop the focused item. |
-| Arrow Up / Down | Move the picked-up item one position. |
-| Escape | Cancel the current drag and return the item to its original position. |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `string` | Required | Its own id. |
+| `label` | `ReactNode` | Required | What the row shows. |
+| `name` | `string` |  | What screen readers call it, when `label` isn't plain text. |
 
----
+<h2 id="limits">Known limits</h2>
 
-## Accessibility
+- Rows can't move from one list to another.
+- Rows move up and down only.
+- With a finger or a pen, people drag by the handle. The rest of the row scrolls the page.
 
-- Each draggable row should include a visible drag handle with `aria-label="Reorder"` (or equivalent).
-- Use `aria-roledescription="sortable"` on the list container to communicate the interaction model.
-- Announce position changes with a live region, e.g. "Item moved to position 2 of 5".
-- Ensure the full reorder flow is operable with keyboard alone, without requiring a mouse.
+<h2 id="accessibility">Accessibility</h2>
+
+- Focus stays on the handle while a row moves. After a removal it goes to the next row.
+- Dragging is never the only way: the arrow keys always work, and `hasMoveButtons` adds buttons.
+
+| Key, on the handle | Result |
+|-----|--------|
+| Up and down arrows | Move the row |
+| `Space`, `Enter` | Pick up the row, or drop it |
+| `Escape` | Puts everything back, if the row was picked up. Also stops a drag. |
+| `Delete` | Removes the row, with `removable` |
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `dnd-list-bg` | Background |
+| `dnd-list-handle-size` | Width of the handle |
+| `dnd-list-shadow-drag` | Shadow while dragging |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Rows can be dragged with a finger or a pen
+- Every move is announced
+- Added `hasMoveButtons`, `handleIcon`, `labels`, and `name` on an item
+- Rows don't have the `draggable` attribute anymore
 
 </TabItem>
 </Tabs>

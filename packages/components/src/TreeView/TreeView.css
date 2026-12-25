@@ -87,6 +87,12 @@
 
 /* ─── Icon container ────────────────────────────────────────────────────────── */
 
+/* Own icons are as wide as a mark, so rows with and without one line up. */
+.superui-tree-view__toggle svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
 .superui-tree-view__toggle {
   flex-shrink: 0;
   display: flex;
@@ -114,6 +120,16 @@
 .superui-tree-view__label {
   flex: 1;
   inline-size: 100%;
+}
+
+/* ─── End of the row ─────────────────────────────────────────────────────────── */
+
+.superui-tree-view__end {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap-small);
+  margin-inline-start: var(--spacing-component-sm);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

@@ -31,3 +31,15 @@ export const DefaultExpanded: Story = {
 export const MultipleDefaultExpanded: Story = {
   args: { items: sampleItems, allowMultiple: true, defaultExpanded: [0, 2] },
 };
+
+export const Compact: Story = {
+  args: { items: sampleItems, size: 'compact', defaultExpanded: [0] },
+};
+
+export const Inset: Story = {
+  args: { items: sampleItems, variant: 'inset', defaultExpanded: [1] },
+};
+
+export const CompactInset: Story = {
+  args: { items: sampleItems, size: 'compact', variant: 'inset' },
+};

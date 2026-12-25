@@ -1,0 +1,198 @@
+import { useState } from 'react';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
+import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
+import { DndList, type DndItem, type DndListProps } from './DndList';
+
+const steps: DndItem[] = ['Wedge', 'Center', 'Open', 'Pull'].map((label) => ({ id: label, label }));
+
+function Steps({ start = steps, onChange, ...rest }: Partial<DndListProps> & { start?: DndItem[] }) {
+  const [items, setItems] = useState(start);
+  return <DndList aria-label="Steps" {...rest} items={items} onChange={(next) => { setItems(next); onChange?.(next); }} />;
+}
+const order = () => screen.getAllByRole('listitem').map((li) => li.querySelector('.superui-dnd-list__label')?.textContent).join();
+const button = (name: string) => screen.getByRole('button', { name });
+const said = (text: string) => waitFor(() => expect(document.body).toHaveTextContent(text));
+
+/* jsdom has no layout and no PointerEvent. Every row is 50 pixels high. */
+function pointer(type: string, target: Element | Window, y: number, options: Record<string, unknown> = {}) {
+  const event = new MouseEvent(type, { bubbles: true, cancelable: true, clientX: 10, clientY: y, button: 0 });
+  Object.assign(event, {});
+  for (const [key, value] of Object.entries({ pointerId: 1, isPrimary: true, pointerType: 'mouse', ...options })) {
+    Object.defineProperty(event, key, { value });
+  }
+  act(() => { target.dispatchEvent(event); });
+}
+
+beforeEach(() => {
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    const index = this.tagName === 'LI' ? Array.from(this.parentElement?.children ?? []).indexOf(this) : 0;
+    return new DOMRect(0, index * 50, 300, this.tagName === 'UL' ? this.children.length * 50 : 50);
+  });
+});
+afterEach(() => { vi.restoreAllMocks(); });
+
+describe('DndList — dragging', () => {
+  it.each(['mouse', 'touch', 'pen'])('moves a row by its handle with a %s', async (pointerType) => {
+    render(<Steps />);
+    pointer('pointerdown', button('Reorder Wedge'), 25, { pointerType });
+    pointer('pointermove', window, 130, { pointerType });
+    expect(screen.getAllByRole('listitem')[0]).toHaveClass('superui-dnd-list__item--dragging');
+    expect(screen.getAllByRole('listitem')[1].style.getPropertyValue('--superui-dnd-list-shift')).toBe('-50px');
+    pointer('pointerup', window, 130, { pointerType });
+    expect(order()).toBe('Center,Open,Wedge,Pull');
+    await said('Wedge moved to 3 of 4');
+  });
+
+  it('starts anywhere on the row with a mouse, but not with a finger, which scrolls', () => {
+    render(<Steps />);
+    pointer('pointerdown', screen.getByText('Pull'), 175, { pointerType: 'touch' });
+    pointer('pointermove', window, 10, { pointerType: 'touch' });
+    pointer('pointerup', window, 10, { pointerType: 'touch' });
+    expect(order()).toBe('Wedge,Center,Open,Pull');
+    pointer('pointerdown', screen.getByText('Pull'), 175);
+    pointer('pointermove', window, 10);
+    pointer('pointerup', window, 10);
+    expect(order()).toBe('Pull,Wedge,Center,Open');
+  });
+
+  it('puts the row back with Escape, and when the system takes over', () => {
+    const onChange = vi.fn();
+    render(<Steps onChange={onChange} />);
+    for (const cancel of [() => fireEvent.keyDown(window, { key: 'Escape' }), () => pointer('pointercancel', window, 130)]) {
+      pointer('pointerdown', button('Reorder Wedge'), 25);
+      pointer('pointermove', window, 130);
+      cancel();
+      pointer('pointerup', window, 130);
+    }
+    expect(onChange).not.toHaveBeenCalled();
+    expect(document.querySelector('.superui-dnd-list--sorting')).toBeNull();
+  });
+
+  it('ignores a small move, the right button, a second finger and other controls', () => {
+    const onChange = vi.fn();
+    render(<Steps onChange={onChange} removable />);
+    pointer('pointerdown', button('Reorder Wedge'), 25);
+    pointer('pointermove', window, 27);
+    expect(document.querySelector('.superui-dnd-list--sorting')).toBeNull();
+    pointer('pointermove', window, 180, { pointerId: 2 });
+    pointer('pointerup', window, 27);
+    pointer('pointerdown', button('Remove Wedge'), 25);
+    pointer('pointermove', window, 180);
+    pointer('pointerup', window, 180);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('cleans up when it goes away during a drag', () => {
+    const { unmount } = render(<Steps />);
+    pointer('pointerdown', button('Reorder Wedge'), 25);
+    pointer('pointermove', window, 130);
+    unmount();
+    expect(() => pointer('pointermove', window, 180)).not.toThrow();
+  });
+});
+
+describe('DndList — keyboard', () => {
+  it('moves with the arrows, keeps focus and says every move', async () => {
+    render(<Steps />);
+    button('Reorder Wedge').focus();
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    expect(order()).toBe('Center,Open,Wedge,Pull');
+    expect(button('Reorder Wedge')).toHaveFocus();
+    await said('Wedge moved to 2 of 4');
+    await said('Wedge moved to 3 of 4');
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    expect(order()).toBe('Center,Open,Pull,Wedge');
+  });
+
+  it('picks up with Space, and drops with Space', async () => {
+    render(<Steps />);
+    button('Reorder Pull').focus();
+    await userEvent.keyboard(' ');
+    await said('Pull picked up. It is 4 of 4.');
+    await userEvent.keyboard('{ArrowUp}');
+    expect(document.querySelectorAll('.superui-dnd-list__item--picked')).toHaveLength(1);
+    await userEvent.keyboard(' ');
+    await said('Pull dropped at 3 of 4');
+    expect(document.querySelector('.superui-dnd-list__item--picked')).toBeNull();
+    expect(order()).toBe('Wedge,Center,Pull,Open');
+  });
+
+  it('puts everything back with Escape, and keeps Escape from a dialog', async () => {
+    const onEscape = vi.fn();
+    render(<div onKeyDown={(e) => e.key === 'Escape' && onEscape()}><Steps /></div>);
+    button('Reorder Pull').focus();
+    await userEvent.keyboard('{Enter}{ArrowUp}{ArrowUp}{Escape}');
+    expect(order()).toBe('Wedge,Center,Open,Pull');
+    expect(button('Reorder Pull')).toHaveFocus();
+    await said('Canceled. Pull is back at 4 of 4.');
+    expect(onEscape).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    expect(onEscape).toHaveBeenCalledTimes(1);
+  });
+
+  it('drops when people Tab away', async () => {
+    render(<Steps />);
+    button('Reorder Wedge').focus();
+    await userEvent.keyboard(' ');
+    await userEvent.tab();
+    expect(document.querySelector('.superui-dnd-list__item--picked')).toBeNull();
+  });
+
+  it('explains the handle', () => {
+    render(<Steps />);
+    expect(button('Reorder Pull')).toHaveAccessibleDescription(/arrow keys/);
+  });
+});
+
+describe('DndList — buttons and words', () => {
+  it('moves with buttons, which stay in reach at the ends', async () => {
+    render(<Steps hasMoveButtons />);
+    await userEvent.click(button('Move Center up'));
+    expect(order()).toBe('Center,Wedge,Open,Pull');
+    expect(button('Move Center up')).toHaveFocus();
+    expect(button('Move Center up')).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(button('Move Center up'));
+    expect(order()).toBe('Center,Wedge,Open,Pull');
+  });
+
+  it('moves focus after a removal, to the list after the last one', async () => {
+    render(<Steps start={steps.slice(0, 2)} removable hasMoveButtons />);
+    await userEvent.click(button('Remove Wedge'));
+    await said('Wedge removed');
+    expect(button('Remove Center')).toHaveFocus();
+    await userEvent.click(button('Remove Center'));
+    expect(screen.getByRole('list')).toHaveFocus();
+  });
+
+  it('does not take focus from somewhere else', async () => {
+    const onChange = vi.fn();
+    const ui = (items: DndItem[]) => (<><input aria-label="Name" /><DndList items={items} onChange={onChange} /></>);
+    const { rerender } = render(ui(steps));
+    button('Reorder Wedge').focus();
+    await userEvent.keyboard('{ArrowDown}');
+    screen.getByRole('textbox').focus();
+    rerender(ui([steps[1], steps[0]]));
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+
+  it('takes a name, an icon and other words', () => {
+    render(
+      <DndList
+        items={[{ id: 'a', label: <b>Bowl</b>, name: 'Schale' }, { id: 'b', label: <b>Cup</b> }]}
+        handleIcon={<svg data-testid="own" />}
+        labels={{ reorder: (item) => `${item} verschieben` }}
+      />
+    );
+    expect(button('Schale verschieben')).toContainElement(screen.getAllByTestId('own')[0]);
+    expect(button('item verschieben')).toBeInTheDocument();
+  });
+
+  it('passes axe, and renders on a server', async () => {
+    const { container } = render(<Steps hasMoveButtons removable />);
+    expect(await axe(container)).toHaveNoViolations();
+    expect(renderToString(<Steps hasMoveButtons />)).toContain('Move Wedge up');
+  });
+});

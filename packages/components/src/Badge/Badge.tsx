@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { VisuallyHidden } from '../VisuallyHidden';
 import './Badge.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -6,6 +7,8 @@ import './Badge.css';
 export type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 export type BadgeSize = 'sm' | 'md';
 export type BadgePlacement = 'topRight' | 'topLeft' | 'bottomRight' | 'bottomLeft';
+
+export type BadgeEmphasis = 'soft' | 'strong';
 
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'content'> {
   /** Colour palette variant. Defaults to 'neutral'. */
@@ -23,6 +26,25 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 
    * The parent element must have position: relative.
    */
   placement?: BadgePlacement;
+  /** 'soft' is a light fill, 'strong' a dark one that stands out. Defaults to 'soft'. */
+  emphasis?: BadgeEmphasis;
+  /** The highest number to show. With 99, 120 becomes "99+". */
+  max?: number;
+  /**
+   * What screen readers hear instead of the number, such as "3 unread messages". It should say
+   * the whole number, also when `max` cuts it.
+   */
+  label?: string;
+  /**
+   * What the badge sits on, with `placement`. On a 'circle', such as an Avatar, a corner badge
+   * moves in to touch its edge. Defaults to 'square'.
+   */
+  anchorShape?: 'square' | 'circle';
+  /**
+   * Moves a placed badge by this many pixels: [outward sideways, down]. Negative numbers move it
+   * the other way. Use it when an icon has empty space around it.
+   */
+  offset?: [number, number];
   /** Content to display inside the badge. Alternative to children. */
   content?: React.ReactNode;
   /** Label content displayed inside the badge. */
@@ -51,23 +73,42 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     size = 'md',
     dot = false,
     placement,
+    emphasis = 'soft',
+    max,
+    label,
+    anchorShape = 'square',
+    offset,
     content,
     children,
     className,
+    style,
     ...rest
   },
   ref
 ) {
-  const resolvedContent = content ?? children;
+  const given = content ?? children;
+  const isNumber = typeof given === 'number' || (typeof given === 'string' && /^\d+$/.test(given));
+  const resolvedContent = max !== undefined && isNumber && Number(given) > max ? `${max}+` : given;
+
+  /* The offset is measured by whoever uses the badge, so it can't be in the stylesheet. */
+  const rootStyle = offset
+    ? ({
+        '--superui-badge-offset-x': `${offset[0]}px`,
+        '--superui-badge-offset-y': `${offset[1]}px`,
+        ...style,
+      } as React.CSSProperties)
+    : style;
 
   const classes = [
     'superui-badge',
     'superui-badge--pill',
-    'superui-badge--secondary',
+    emphasis === 'strong' ? 'superui-badge--strong' : 'superui-badge--secondary',
     `superui-badge--${variant}`,
     `superui-badge--${size}`,
     dot && 'superui-badge--dot',
     placement && `superui-badge--${placement}`,
+    placement && anchorShape === 'circle' && 'superui-badge--on-circle',
+    placement && offset && 'superui-badge--moved',
     className,
   ]
     .filter(Boolean)
@@ -79,11 +120,18 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   const roleAttr = dot && hasAriaLabel && !resolvedContent ? 'img' : undefined;
 
   return (
-    <span ref={ref} className={classes} role={roleAttr} {...rest}>
+    <span ref={ref} className={classes} role={roleAttr} style={rootStyle} {...rest}>
       {dot && (
         <span className="superui-badge__dot" aria-hidden={resolvedContent ? true : undefined} />
       )}
-      {resolvedContent}
+      {label === undefined ? (
+        resolvedContent
+      ) : (
+        <>
+          {resolvedContent != null && <span aria-hidden="true">{resolvedContent}</span>}
+          <VisuallyHidden>{label}</VisuallyHidden>
+        </>
+      )}
     </span>
   );
 });

@@ -96,6 +96,47 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
+/* ─── Typing ─────────────────────────────────────────────────────────────────── */
+
+.superui-stepper__input {
+  min-inline-size: 0;
+  margin: 0;
+  background: transparent;
+  border-block: none;
+  border-radius: 0;
+  text-align: center;
+  text-overflow: ellipsis;
+  user-select: auto;
+  outline: none;
+  cursor: text;
+}
+
+.superui-stepper__input:disabled {
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Inside the value, because the Stepper clips what is outside. See useFieldFocus. */
+.superui-stepper__input:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-stepper__input[data-typing]:focus {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-stepper--invalid {
+  border-color: var(--color-field-border-danger);
+}
+
+.superui-stepper--invalid .superui-stepper__input[data-typing]:focus {
+  outline-color: var(--color-field-border-danger);
+}
+
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The Stepper has its own outline and lines, so its buttons need no frame from Button. */
 

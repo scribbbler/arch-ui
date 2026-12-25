@@ -62,6 +62,46 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
+/* ─── Compact and inset ──────────────────────────────────────────────────────── */
+
+.superui-accordion--compact .superui-accordion__trigger {
+  padding-block: var(--accordion-padding-y-compact);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+}
+
+.superui-accordion--compact .superui-accordion__content {
+  padding-block: var(--spacing-component-xs) var(--spacing-container-padding-medium);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-accordion--compact .superui-accordion__arrow {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-accordion--inset {
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--accordion-border);
+  border-radius: var(--accordion-radius);
+}
+
+.superui-accordion--inset .superui-accordion__item:last-child {
+  border-block-end: none;
+}
+
+/* The ring follows the round corners of the box. */
+.superui-accordion--inset .superui-accordion__item:first-child .superui-accordion__trigger {
+  border-start-start-radius: var(--accordion-radius);
+  border-start-end-radius: var(--accordion-radius);
+}
+
+.superui-accordion--inset .superui-accordion__item:last-child .superui-accordion__trigger[aria-expanded="false"] {
+  border-end-start-radius: var(--accordion-radius);
+  border-end-end-radius: var(--accordion-radius);
+}
+
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
 .superui-accordion__trigger[aria-disabled="true"] {
@@ -117,8 +157,16 @@
   grid-template-rows: 1fr;
 }
 
+/* A closed panel is only squashed, so its links must also leave the tab order. Hidden after the
+   panel has closed, shown before it opens. */
 .superui-accordion__panel-inner {
   overflow: hidden;
+  visibility: hidden;
+  transition: visibility var(--motion-semantic-duration-normal);
+}
+
+.superui-accordion__panel[data-open="true"] > .superui-accordion__panel-inner {
+  visibility: visible;
 }
 
 .superui-accordion__content {
@@ -132,7 +180,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .superui-accordion__panel {
+  .superui-accordion__panel,
+  .superui-accordion__panel-inner {
     transition: none;
   }
 }

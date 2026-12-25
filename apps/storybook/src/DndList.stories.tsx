@@ -46,3 +46,21 @@ export const Removable: Story = {
     ],
   },
 };
+
+const steps = [
+  { id: 'wedge', label: 'Wedge the clay' },
+  { id: 'center', label: 'Center it on the wheel' },
+  { id: 'open', label: 'Open it up' },
+  { id: 'pull', label: 'Pull the walls' },
+  { id: 'trim', label: 'Trim the foot' },
+];
+
+export const MoveButtons: Story = {
+  render: () => <DndListDemo aria-label="Steps" items={steps} hasMoveButtons removable />,
+};
+
+export const LongList: Story = {
+  render: () => (
+    <DndListDemo aria-label="Shelf" items={Array.from({ length: 24 }, (_, i) => ({ id: String(i), label: `Bowl ${i + 1}` }))} />
+  ),
+};

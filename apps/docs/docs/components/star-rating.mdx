@@ -1,198 +1,161 @@
 ---
 sidebar_label: Star rating
 title: "Star rating"
-description: "An interactive rating control that lets users select a score by clicking or tapping star icons."
+description: "People say how good something was, with stars, hearts or faces."
+keywords: [stars, review, score, feedback]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { StarIcon } from '@superuikit/icons/StarIcon';
-import { StarHalfIcon } from '@superuikit/icons/StarHalfIcon';
 import { Rating } from '../../../../packages/components/src/Rating';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Row = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+);
+
+export const Rate = ({label, start, icon}) => {
+  const [value, setValue] = useState(start);
+  return <Rating aria-label={label} icon={icon} value={value} onChange={setValue} />;
+};
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <Rating value={3} count={5} readOnly aria-label="Product rating" />
-</div>
+<Demo><Rate label="Rate this class" start={4} /></Demo>
 
-**Common alternative names**
+People say how good something was. Or you show what others thought.
 
-Rating, review stars, score selector
+## Pick a kind
 
----
+| Kind | Choose it when |
+|------|----------------|
+| **Stars** | People rate a thing, like a class or a bowl. |
+| **Faces** | You ask how someone feels. |
+| **Hearts** | You ask how much they like it. |
+| **Compact**<br/><small>`isCompact`</small> | You show a score in a list or a card. |
 
-## Anatomy
+<Demo><Row><Rate label="How was the class?" icon="face" start={4} /><Rate label="How much do you like it?" icon="heart" start={3} /></Row></Demo>
 
-Star rating comes in three variants depending on size and interactivity. Each variant uses a row of star icons within a container.
+<Demo><Rating isCompact value={4.7} reviewCount={1284} /></Demo>
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '24px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'relative', display: 'inline-flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{position: 'absolute', top: '-40px', left: '-8px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Container<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-        <div style={{position: 'absolute', top: '-40px', right: '-8px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Star<br/><span style={{fontSize: '10px', fontWeight: 400}}>(5 total required)</span></div>
-        <div style={{border: '1px solid #DE1135', borderRadius: '8px', padding: '8px 12px', display: 'flex', gap: '8px', alignItems: 'center'}}>
-          <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '4px', display: 'flex'}}><StarIcon filled size={24} color="#000000" /></div>
-          <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '4px', display: 'flex'}}><StarIcon filled size={24} color="#000000" /></div>
-          <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '4px', display: 'flex'}}><StarIcon filled size={24} color="#000000" /></div>
-          <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '4px', display: 'flex'}}><StarIcon size={24} color="#CCCCCC" /></div>
-          <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '4px', display: 'flex'}}><StarIcon size={24} color="#CCCCCC" /></div>
-        </div>
-      </div>
-    </div>
-    <div style={{marginTop: '12px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '4px'}}>Interactive ratings</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Interactive ratings consist of five large stars inside a container. Users tap or click a star to set their rating.</p>
-    </div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'relative', display: 'inline-flex', alignItems: 'center', gap: '4px'}}>
-        <div style={{position: 'absolute', top: '-40px', left: '-8px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Container<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-        <div style={{position: 'absolute', top: '-40px', right: '-8px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Star<br/><span style={{fontSize: '10px', fontWeight: 400}}>(5 total required)</span></div>
-        <div style={{border: '1px solid #DE1135', borderRadius: '6px', padding: '4px 8px', display: 'flex', gap: '4px', alignItems: 'center'}}>
-          <StarIcon filled size={20} color="#000000" />
-          <StarIcon filled size={20} color="#000000" />
-          <StarIcon filled size={20} color="#000000" />
-          <StarIcon size={20} color="#CCCCCC" />
-          <StarIcon size={20} color="#CCCCCC" />
-        </div>
-      </div>
-    </div>
-    <div style={{marginTop: '12px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '4px'}}>Descriptive ratings — medium</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Medium descriptive ratings display a read-only score using medium-sized stars within a container.</p>
-    </div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'relative', display: 'inline-flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{position: 'absolute', top: '-40px', left: '-4px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Leading text<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-        <div style={{position: 'absolute', top: '-40px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Star icon<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-        <div style={{position: 'absolute', top: '-40px', right: '-4px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Trailing text<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
-        <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '2px 6px'}}><span style={{fontSize: '14px', fontWeight: 600, color: '#282828'}}>4.5</span></div>
-        <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '2px 4px', display: 'flex'}}><StarIcon filled size={16} color="#000000" /></div>
-        <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '2px 6px'}}><span style={{fontSize: '14px', color: '#545454'}}>(128)</span></div>
-      </div>
-    </div>
-    <div style={{marginTop: '12px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '4px'}}>Descriptive ratings — small</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Small descriptive ratings display an inline text value, a single star icon, and optional trailing text such as a review count.</p>
-    </div>
-  </div>
-</div>
+### When something else fits better
 
-Usage guidelines coming soon.
+| People want to | Use |
+|----------------|-----|
+| Say yes or no | Two [buttons](/components/button) |
+| Pick an exact number | [Slider](/components/slider) or [Stepper](/components/stepper) |
+
+## Make it helpful
+
+### Say what people rate
+
+Put a question above it, like "How was the class?"
+
+### Show how many people voted
+
+4.9 from three people isn't the same as 4.7 from a thousand.
+
+## Watch out for
+
+- **More than five.** People can't tell a 7 from an 8.
+- **A score filled in already.** People leave it as it is.
+
+## Make it work for everyone
+
+Every star has a name, like "4 stars". Faces are read as "Very bad" to "Very good".
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Rating } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-Star Rating renders a row of star icons. Clicking a star selects that rating value. Hovering previews the potential selection.
-
-```jsx
-import { StarRating } from '@superuikit/components';
-
-function Example() {
-  const [rating, setRating] = React.useState(0);
-
-  return (
-    <StarRating
-      value={rating}
-      onChange={setRating}
-      aria-label="Product rating"
-    />
-  );
+export function RateClass() {
+  const [stars, setStars] = useState(0);
+  return <Rating aria-label="Rate this class" value={stars} onChange={setStars} />;
 }
 ```
 
-### Custom star count
+<h2 id="rules">Rules</h2>
 
-```jsx
-<StarRating value={rating} onChange={setRating} numStars={10} />
+- Always keep the `value` yourself, and give it an `aria-label`.
+- Use whole numbers for people's own choice. Halves show only with `readOnly`.
+- `icon="face"` always has five, whatever `count` says.
+
+<h2 id="examples">Examples</h2>
+
+<h3>In a card</h3>
+
+```tsx
+<Rating isCompact value={4.7} reviewCount={1284} />
 ```
 
----
+<h3>Your own icon</h3>
 
-### Read-only display
-
-Show a rating without allowing interaction.
-
-```jsx
-<StarRating value={4.5} readOnly />
+```tsx
+<Rating aria-label="Difficulty" count={3} icon={{ empty: <CircleIcon />, filled: <CircleIcon filled /> }} value={2} onChange={setLevel} />
 ```
 
----
-
-### Half-star precision
-
-```jsx
-<StarRating value={3.5} onChange={setRating} precision={0.5} />
-```
-
----
-
-## Expected props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
+|------|------|---------|-------------|
 | `value` | `number` | `0` | The current rating value. |
-| `onChange` | `(value: number) => void` | `undefined` | Called when the user selects a rating. |
-| `numStars` | `number` | `5` | Total number of stars to display. |
-| `precision` | `0.5 \| 1` | `1` | Whether to allow half-star increments. |
-| `readOnly` | `boolean` | `false` | Displays the rating without allowing interaction. |
-| `disabled` | `boolean` | `false` | Disables the rating control. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the star icons. |
+| `onChange` | `(value: number) => void` |  | Callback fired when a star is clicked. |
+| `count` | `number` | `5` | Total number of stars to display. |
+| `readOnly` | `boolean` | `false` | When true, displays the rating without interaction. Supports half-star display. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `"md"` | Controls the size of each star icon. |
+| `icon` | `'star' \| 'heart' \| 'face' \| { empty: ReactNode; filled: ReactNode }` | `'star'` | What to choose from. 'face' shows five faces from very bad to very good, and only the chosen one lights up. Or give your own empty and filled icon. |
+| `isCompact` | `boolean` | `false` | Shows one icon and the number, such as "4.7", for a list or a card. It is read-only. |
+| `reviewCount` | `number` |  | How many people rated it. Shown with isCompact. |
+| `labels` | `Partial<RatingLabels>` |  | Replaces the built-in words, and how numbers are written: icon, faces, score, reviews, summary, none. |
+| `aria-label` | `string` |  | What people rate, such as "Rate this class". |
+| `className` | `string` |  | Additional CSS class names applied to the root wrapper element. |
 
----
+Other HTML attributes go to the root element.
 
-## Accessibility
+<h2 id="limits">Known limits</h2>
 
-- Each star should be a radio button within a `role="radiogroup"` for proper screen reader support.
-- Arrow keys should navigate between stars.
-- The component should announce the selected value (e.g., "3 out of 5 stars").
-- Read-only mode should use `aria-readonly` rather than `aria-disabled`.
-- Always provide an `aria-label` describing what is being rated.
+- People can't take a rating back to zero. Add a "Clear" button if they need to.
+- Numbers are written the American way, like 1,284. Change that with `labels`.
 
----
+<h2 id="accessibility">Accessibility</h2>
 
-## Best practices
+- It is a radio group. `isCompact` is one image, named "4.7 out of 5, 1,284 reviews".
 
-**Do:**
-- Use Star Rating for subjective feedback where a numeric scale is intuitive.
-- Provide a visible label describing what is being rated.
-- Show the numeric value alongside the stars for clarity.
+| Key | Result |
+|-----|--------|
+| `Tab` | Moves to the chosen star |
+| Arrow keys | Choose the next or previous one |
 
-**Don't:**
-- Do not use Star Rating for precise numeric input -- use Slider or Input instead.
-- Do not use more than 10 stars -- scales beyond 10 become hard to differentiate.
-- Do not rely on colour alone to distinguish filled from empty stars.
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `rating-icon-selected` | Color of a filled icon |
+| `rating-icon` | Color of an empty icon |
+| `rating-icon-size` | Medium size |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `icon`, `isCompact`, `reviewCount` and `labels`
 
 </TabItem>
 </Tabs>

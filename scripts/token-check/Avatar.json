@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "Avatar.css | .superui-avatar__icon | inline-size | raw share | 60%": "The icon follows the size of the picture, with the same space around it at every size.",
+    "Avatar.css | .superui-avatar__icon | block-size | raw share | 60%": "The icon follows the size of the picture, with the same space around it at every size."
+  }
+}

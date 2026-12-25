@@ -74,3 +74,25 @@ export const BrokenImage: Story = {
     size: 'large',
   },
 };
+
+const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)' } as const;
+
+export const NoName: Story = {
+  render: () => (
+    <div style={row}>
+      {(['xsmall', 'small', 'medium', 'large'] as const).map((size) => <Avatar key={size} size={size} />)}
+      <Avatar shape="square" />
+    </div>
+  ),
+};
+
+export const OneColorPerPerson: Story = {
+  render: () => (
+    <div style={row}>
+      {['Ada Park', 'Bo Lindqvist', 'Chen Wei', 'Dina Osei', 'Eli Romero', 'Fay Novak', 'Gus Ito', 'Hana Berg'].map((name) => (
+        <Avatar key={name} name={name} isColored />
+      ))}
+      <Avatar isColored />
+    </div>
+  ),
+};

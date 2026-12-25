@@ -26,7 +26,7 @@ Set data-accent to black (default), blue, purple, magenta, teal, or green. Set d
 All components target WCAG 2.1 AA. Every interactive component has keyboard and screen reader support.
 
 ## Components — stable
-Accordion — A vertically stacked set of interactive headings that expand or collapse associated content panels.
+Accordion — A vertically stacked set of interactive headings that expand or collapse associated content panels. Compact and inset looks.
 AiChat — A conversation with AI: messages, message box and calm scrolling. Also AiStart, AiIntro and AiLauncher.
 AiFeedback — Thumbs up and down for an answer, with an optional comment.
 AiMessage — One question or answer, in any state: thinking, streaming, done, stopped, failed, unsure, cannotHelp. Also AiLabel, the word AI. Pass text or React content, never HTML from a model.
@@ -37,9 +37,9 @@ Announcer — Says a short update to people who use a screen reader, with announ
 AppNavBar — Top-level application navigation bar with a second level, a menu for phones and a menu for the person who is signed in.
 AppShell — A layout wrapper that provides a sticky sidebar and main content structure.
 AspectRatioBox — A container that maintains a fixed aspect ratio regardless of its content.
-Avatar — Displays a user's profile image with an initials fallback.
+Avatar — A person's picture, or their initials, or an icon when there is no name.
 AvatarGroup — Wraps multiple Avatar components in a horizontal stack with overlap and overflow count.
-Badge — An inline label for status, count, or categorical information.
+Badge — An inline label for status, count, or categorical information. max cuts large numbers, label gives them words.
 Banner — A full-width top-of-page announcement bar.
 BottomNavigation — Mobile bottom tab bar navigation for switching between top-level views.
 Box — Generic container with token-based styling props.
@@ -61,8 +61,8 @@ DataTable — A table people can sort, search, filter, select from and act on. H
 Datepicker — A field for a date, with a calendar that opens. DateRangePicker is for a start and an end.
 Dialog — A lightweight confirmation dialog for simple confirm/cancel actions.
 Display — Large display text for hero sections and visual emphasis.
-Divider — A visual separator with optional inline label.
-DndList — A drag and drop reorderable list component.
+Divider — A thin or thick line with an optional label.
+DndList — A list people reorder by dragging (mouse, touch, pen), arrow keys or move buttons.
 Drawer — A panel that slides in from a configurable side of the screen.
 EmptyState — Fills the place where content would be, with an icon, a title, a short text and buttons. Kinds: firstUse, allDone, notFound, error.
 FileUpload — An area to drop or choose files, with a list that shows progress, errors, retry, remove and pictures. useFileUploads keeps the list. The app sends the files.
@@ -72,7 +72,7 @@ FocusTrap — Constrains keyboard Tab cycling within a container.
 FormControl — Connects a label, a field, help, a counter, and an error or success message. FieldGroup joins fields in a row.
 Grid — CSS Grid wrapper with token-based gap and responsive columns.
 HeaderNavigation — Horizontal header navigation with navigation items grouped into left and right sections.
-Heading — Semantic h1-h6 with independent typographic sizing.
+Heading — Semantic h1-h6 with independent typographic sizing. HeadingSection sets the level by nesting.
 Icon — A generic icon wrapper that sizes and colors SVG icons consistently.
 Inline — Horizontal flex layout with token-based gap.
 Input — A single-line text input with leading and trailing slots, a clear button, show password and four sizes.
@@ -113,7 +113,7 @@ Radio — A radio input with custom-styled visual overlay.
 RadioGroup — A group of Radio or RadioV2 with a heading, an error message and arrow keys.
 RadioV2 — An enhanced radio button component with built-in label and description text support.
 RangeSlider — A slider with two handles, for a lowest and a highest value.
-Rating — A star rating input component.
+Rating — A rating with stars, hearts, faces or your own icon. isCompact shows one icon and the number.
 SectionHeading — Names a part of a page, with an optional second line and one thing at the end of the row.
 SegmentedControl — A horizontal set of options where one is always selected, functioning as a compact alternative to tabs.
 Select — A native select element styled consistently with Input.
@@ -126,7 +126,7 @@ Slider — A native range input with an optional visible value, marks, and a wor
 Snackbar — A brief auto-dismissing notification bar anchored to the bottom of the screen.
 Spinner — A circular loading indicator respecting prefers-reduced-motion.
 Stack — Vertical flex layout with token-based gap.
-Stepper — A numeric input with increment/decrement buttons.
+Stepper — A number with minus and plus buttons. isEditable lets people type it.
 SystemBanner — A system-level banner displayed at the top of the page for critical system messages, maintenance notices, or service degradation alerts.
 Table — A semantic HTML table with line styles, sizes, sortable headers, pinned header and first column, and loading and empty rows. Start here for facts people compare.
 TableData — The useTableData hook. Sorts, filters, searches, selects and pages rows for any table. Draws nothing.
@@ -145,7 +145,7 @@ Toast — A short message that goes away by itself, shown with the useToast hook
 Toggle — A binary on/off switch with role='switch'.
 Tooltip — Non-interactive supplementary content shown on hover and focus.
 Tour — Shows people around a page in a few short steps, or gives one tip. The page stays usable.
-TreeView — A hierarchical tree structure component with expand/collapse functionality.
+TreeView — Nested rows people open and close, with guide lines, own icons and buttons in rows.
 VisuallyHidden — Hides content visually while keeping it accessible to screen readers.
 Windowing — The useWindowing hook. Keeps a list or table of thousands fast by drawing only the rows near what people see.
 

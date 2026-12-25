@@ -1,157 +1,173 @@
 ---
 sidebar_label: Stepper
 title: "Stepper"
-description: "A numeric input with increment and decrement buttons for adjusting a value by discrete steps."
+description: "A number with a minus and a plus button."
+keywords: [number input, quantity, counter]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Stepper } from '../../../../packages/components/src/Stepper';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const inHours = (minutes) => [minutes >= 60 && `${Math.floor(minutes / 60)} h`, (minutes % 60 || minutes < 60) && `${minutes % 60} min`].filter(Boolean).join(' ');
+
+export const Count = ({label, start, ...rest}) => {
+  const [value, setValue] = useState(start);
+  return <Stepper aria-label={label} {...rest} value={value} onChange={setValue} />;
+};
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <Stepper value={1} onChange={() => {}} min={0} max={10} />
-</div>
+<Demo><div style={{maxInlineSize: 240}}><Count label="Bowls" start={2} min={1} max={12} /></div></Demo>
 
-**Common alternative names**
+A number with a minus and a plus button. Good for small changes, like two bowls instead of one.
 
-Number input, quantity selector, numeric stepper, counter
+## When to use it
 
----
+Use it when most people need a small number, close to where it starts.
 
-## Anatomy
+### When something else fits better
 
-A stepper is composed of two buttons flanking a centered value display. All three parts are required.
+| People want to | Use |
+|----------------|-----|
+| Pick roughly, like loudness | [Slider](/components/slider) |
+| Enter a long number, like a zip code | [Input](/components/input) |
+| Move through steps of a task | [Progress steps](/components/progress-steps) |
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <Stepper value={15} onChange={() => {}} />
-    <div style={{position: 'absolute', top: '-28px', left: '10px', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Button<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', top: '-28px', right: '10px', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Button<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-28px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Value text<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  </div>
-</div>
+## Make it helpful
 
-Usage guidelines coming soon.
+### Let people type
+
+Pressing plus 30 times is no fun. When a number can be large, let people type it.
+
+<Demo><div style={{maxInlineSize: 240}}><Count label="Tiles" start={24} min={1} max={500} isEditable /></div></Demo>
+
+### Write the value the way people say it
+
+<Demo><div style={{maxInlineSize: 240}}><Count label="Firing time" start={90} step={15} max={600} isEditable formatValue={inHours} /></div></Demo>
+
+### Start with the most common number
+
+Most people then don't have to do anything.
+
+## Watch out for
+
+- **Limits nobody knows about.** Write them next to it, like "Up to 12".
+- **A missing name.** Put a label above it. The number alone says nothing.
+
+## Make it work for everyone
+
+When someone types too much, the number becomes the highest one allowed, and a screen reader says so.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
 import { Stepper } from '@superuikit/components';
 
-function Example() {
-  const [count, setCount] = React.useState(1);
-
-  return <Stepper value={count} onChange={setCount} min={0} max={10} />;
+export function Bowls() {
+  const [bowls, setBowls] = useState(2);
+  return <Stepper aria-label="Bowls" isEditable value={bowls} onChange={setBowls} min={1} max={40} />;
 }
 ```
 
-### Custom step
+<h2 id="rules">Rules</h2>
 
-```jsx
-<Stepper value={quantity} onChange={setQuantity} step={5} min={0} max={100} />
+- Always keep the `value` yourself, and give it an `aria-label` or `aria-labelledby`.
+- Set `min` and `max` when there are limits. `min` is 0 unless you change it.
+- With `isEditable`, people can type numbers between the steps. Round them in `onChange` if you can't use them.
+
+<h2 id="examples">Examples</h2>
+
+<h3>Minutes</h3>
+
+```tsx
+<Stepper
+  aria-label="Firing time"
+  isEditable
+  value={minutes}
+  onChange={setMinutes}
+  step={15}
+  formatValue={(value) => `${Math.floor(value / 60)} h ${value % 60} min`}
+/>
 ```
 
----
+People see "1 h 30 min", and type 90.
 
-### Disabled
-
-```jsx
-<Stepper value={3} onChange={setCount} disabled />
-```
-
----
-
-## Sizes
-
-| Size | Height | Font scale |
-|---|---|---|
-| `mini` | 28px | Paragraph XSmall |
-| `compact` | 36px | Paragraph Small |
-| `default` | 48px | Paragraph Medium |
-| `large` | 56px | Paragraph Large |
-
-```jsx
-<Stepper size="compact" value={count} onChange={setCount} />
-```
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `number` | required | Current numeric value. |
-| `onChange` | `(value: number) => void` | required | Called when the value changes. |
-| `min` | `number` | `0` | Minimum allowed value. The decrement button disables at this value. |
-| `max` | `number` | `Infinity` | Maximum allowed value. The increment button disables at this value. |
-| `step` | `number` | `1` | Increment/decrement amount. |
+|------|------|---------|-------------|
+| `value` | `number` | Required | Current numeric value. |
+| `onChange` | `(value: number) => void` | Required | Called when the value changes. |
+| `min` | `number` | `0` | Minimum allowed value. |
+| `max` | `number` | `Infinity` | Maximum allowed value. |
+| `step` | `number` | `1` | Step increment/decrement amount. |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant controlling height and font size. |
-| `disabled` | `boolean` | `false` | Disables both buttons and the value display. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the outer wrapper. |
+| `disabled` | `boolean` | `false` | Disables both increment and decrement buttons. |
+| `isEditable` | `boolean` | `false` | Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed. |
+| `formatValue` | `(value: number) => string` |  | How the value is written, such as "1 h 30 min" for 90. While people type, they see the number. |
+| `labels` | `Partial<StepperLabels>` |  | Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh. |
+| `aria-label` | `string` |  | What the number is for, such as "Bowls". |
+| `className` | `string` |  | Additional CSS class names applied to the outer wrapper. |
 
----
+Other HTML attributes go to the root element.
 
-## Accessibility
+<h2 id="sizes">Sizes</h2>
 
-- The root element uses `role="group"` with `aria-label="Stepper"`.
-- The decrement button uses `aria-label="Decrease value"` and the increment button uses `aria-label="Increase value"`.
-- The value display uses `aria-live="polite"` to announce value changes.
-- Buttons automatically disable at min/max boundaries to prevent invalid values.
-- The component uses the internal Button component, which provides focus-visible styling.
-- The component is `forwardRef` compatible.
+| Size | Height |
+|------|--------|
+| `mini` | 28px |
+| `compact` | 36px |
+| `default` | 48px |
+| `large` | 56px |
 
----
+<h2 id="limits">Known limits</h2>
 
-## Best practices
+- It fills the width it gets. Put it in something narrow.
+- The value can't be empty.
+- `onChange` runs when people press Enter or leave the field, not for every digit.
 
-**Do:**
-- Use Stepper for small numeric adjustments where the range is limited (e.g., quantity selectors).
-- Set `min` and `max` to prevent out-of-range values.
-- Use a `step` that matches the expected increment (e.g., 5 for quantities sold in packs of 5).
+<h2 id="accessibility">Accessibility</h2>
 
-**Don't:**
-- Do not use Stepper for large numeric ranges -- use Slider or Input with `type="number"` instead.
-- Do not use Stepper for non-numeric values.
+- It is a group with two buttons. With `isEditable`, the value is a spin button.
 
----
+| Key, in the field | Result |
+|-----|--------|
+| Up and down arrows | One step up or down |
+| `Page Up`, `Page Down` | Ten steps |
+| `Home`, `End` | Lowest or highest, if there is one |
+| `Enter` | Takes what was typed |
+| `Escape` | Goes back to the last value |
 
-## Design tokens
+<h2 id="tokens">Tokens</h2>
 
-| Token | Role |
-|---|---|
-| `stepper-border` | Border |
-| `color-text-default` | Value |
-| `color-border-focus` | Focus ring |
+| Token | Sets |
+|-------|------|
+| `stepper-border` | Outline and lines |
 | `stepper-radius` | Corners |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `isEditable`, `formatValue`, `labels`, and HTML attributes such as `aria-label`
 
 </TabItem>
 </Tabs>

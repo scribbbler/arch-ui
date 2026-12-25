@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Badge } from '@superuikit/components';
+import { Avatar, Badge } from '@superuikit/components';
 
 const meta = {
   title: 'Indicators and Status/Badge',
@@ -63,4 +63,52 @@ export const Accessibility: Story = {
       },
     },
   },
+};
+
+const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)' } as const;
+const box = { position: 'relative', display: 'inline-flex' } as const;
+
+export const Emphasis: Story = {
+  render: () => (
+    <>
+      {(['soft', 'strong'] as const).map((emphasis) => (
+        <div key={emphasis} style={{ ...row, marginBlockEnd: 'var(--spacing-component-sm)' }}>
+          {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((variant) => (
+            <Badge key={variant} variant={variant} emphasis={emphasis}>{variant}</Badge>
+          ))}
+        </div>
+      ))}
+    </>
+  ),
+};
+
+export const LargeNumbers: Story = {
+  render: () => (
+    <div style={row}>
+      <Badge max={99} label="7 unread messages">{7}</Badge>
+      <Badge max={99} label="120 unread messages">{120}</Badge>
+      <Badge max={999} label="4200 unread messages" variant="danger" emphasis="strong">{4200}</Badge>
+    </div>
+  ),
+};
+
+export const OnAnAvatar: Story = {
+  render: () => (
+    <div style={{ ...row, padding: 'var(--spacing-component-md)' }}>
+      {(['topRight', 'bottomRight', 'topLeft', 'bottomLeft'] as const).map((placement) => (
+        <span key={placement} style={box}>
+          <Avatar name="Ada Park" />
+          <Badge placement={placement} anchorShape="circle" emphasis="strong" variant="danger" label="3 unread">{3}</Badge>
+        </span>
+      ))}
+      <span style={box}>
+        <Avatar name="Ada Park" shape="square" />
+        <Badge placement="topRight" emphasis="strong" variant="info" label="3 unread">{3}</Badge>
+      </span>
+      <span style={box}>
+        <Avatar name="Ada Park" shape="square" />
+        <Badge placement="topRight" offset={[-6, 6]} emphasis="strong" variant="info" label="3 unread">{3}</Badge>
+      </span>
+    </div>
+  ),
 };

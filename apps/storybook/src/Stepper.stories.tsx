@@ -48,3 +48,16 @@ export const Sizes: Story = {
     );
   },
 };
+
+export const Typing: Story = {
+  args: { 'aria-label': 'Bowls', isEditable: true, value: 12, min: 1, max: 40 },
+};
+
+const inHours = (minutes: number) =>
+  [minutes >= 60 && `${Math.floor(minutes / 60)} h`, (minutes % 60 || minutes < 60) && `${minutes % 60} min`]
+    .filter(Boolean)
+    .join(' ');
+
+export const Minutes: Story = {
+  args: { 'aria-label': 'Firing time', isEditable: true, value: 90, step: 15, max: 600, formatValue: inHours },
+};

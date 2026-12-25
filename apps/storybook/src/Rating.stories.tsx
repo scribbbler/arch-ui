@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { CircleIcon } from '@superuikit/icons/CircleIcon';
 import { Rating } from '@superuikit/components';
 
 function RatingDemo(props: React.ComponentProps<typeof Rating>) {
@@ -51,4 +52,25 @@ export const CustomCount: Story = {
     count: 10,
     'aria-label': 'Score',
   },
+};
+
+export const Faces: Story = { render: () => <RatingDemo aria-label="How was the class?" icon="face" size="lg" value={4} /> };
+
+export const Hearts: Story = { render: () => <RatingDemo aria-label="How much do you like it?" icon="heart" value={3} /> };
+
+export const OwnIcon: Story = {
+  render: () => (
+    <RatingDemo aria-label="Difficulty" count={4} value={2} icon={{ empty: <CircleIcon />, filled: <CircleIcon filled /> }} />
+  ),
+};
+
+export const Compact: Story = {
+  render: () => (
+    <>
+      <div><Rating isCompact value={4.7} reviewCount={1284} /></div>
+      <div><Rating isCompact value={4} size="sm" /></div>
+      <div><Rating isCompact icon="face" value={5} reviewCount={12} size="lg" /></div>
+      <div><Rating isCompact /></div>
+    </>
+  ),
 };

@@ -794,6 +794,36 @@
         "$type": "color",
         "$description": "Everything after the eighth group"
       }
+    },
+    "person": {
+      "blue": {
+        "$value": "{color.blue.600}",
+        "$type": "color"
+      },
+      "teal": {
+        "$value": "{color.teal.600}",
+        "$type": "color"
+      },
+      "green": {
+        "$value": "{color.green.600}",
+        "$type": "color"
+      },
+      "purple": {
+        "$value": "{color.purple.600}",
+        "$type": "color"
+      },
+      "magenta": {
+        "$value": "{color.magenta.600}",
+        "$type": "color"
+      },
+      "orange": {
+        "$value": "{color.orange.600}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.white}",
+        "$type": "color"
+      }
     }
   }
 }

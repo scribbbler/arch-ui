@@ -17,11 +17,6 @@
   padding-inline-start: 0;
 }
 
-.superui-dnd-list--dragging {
-  cursor: grabbing;
-  pointer-events: none;
-}
-
 /* ─── Item — padding=scale600 (16px), border=2px ─────────────────────────────── */
 
 .superui-dnd-list__item {
@@ -37,6 +32,8 @@
   border-width: var(--border-width-strong);
   border-style: solid;
   border-color: transparent;
+  position: relative;
+  user-select: none;
 }
 
 /* The items touch, so together they make one block with rounded corners. */
@@ -61,7 +58,24 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-/* Dragging — box-shadow, borderSelected */
+/* While one row is dragged, it follows the pointer and the others slide out of its way. */
+.superui-dnd-list--sorting .superui-dnd-list__item {
+  transform: translateY(var(--superui-dnd-list-shift, 0));
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-dnd-list--sorting .superui-dnd-list__item--dragging {
+  transition: none;
+  z-index: var(--z-semantic-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-dnd-list--sorting .superui-dnd-list__item {
+    transition: none;
+  }
+}
+
+/* Dragging, or picked up with a keyboard */
 .superui-dnd-list__item--dragging {
   cursor: grabbing;
   border-color: var(--color-border-strong);
@@ -87,6 +101,17 @@
   cursor: grab;
   color: var(--color-text-subtle);
   flex-shrink: 0;
+  position: relative;
+  /* A finger here drags the row and doesn't scroll the page. */
+  touch-action: none;
+}
+
+/* Easier to hit with a finger, without changing the look. */
+.superui-dnd-list__handle::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(-1 * var(--spacing-component-md));
+  inset-inline: calc(-1 * var(--spacing-component-lg)) calc(-1 * var(--spacing-component-sm));
 }
 
 .superui-dnd-list__handle:focus-visible {
@@ -146,6 +171,23 @@
   height: var(--size-text-height);
 }
 
+/* ─── Move up and down ───────────────────────────────────────────────────────── */
+
+.superui-dnd-list__moves {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.superui-dnd-list__moves svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-dnd-list__remove[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes shadows and shows every item's see-through border. The item that is being
    dragged gets a thick frame in the system's color for what is chosen. */
@@ -155,5 +197,9 @@
     border-color: Highlight;
     outline: var(--border-width-strong) solid Highlight;
     outline-offset: calc(-2 * var(--border-width-strong));
+  }
+
+  .superui-dnd-list__remove[aria-disabled="true"] {
+    color: GrayText;
   }
 }

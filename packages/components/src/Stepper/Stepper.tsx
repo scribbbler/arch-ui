@@ -1,14 +1,17 @@
-import React, { forwardRef, useCallback } from 'react';
+import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { AddIcon } from '@superuikit/icons/AddIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
+import { useAnnouncer } from '../announcer';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import { Button } from '../Button';
+import { DEFAULT_LABELS, type StepperLabels } from './Stepper.labels';
 import './Stepper.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
 export type StepperSize = 'mini' | 'compact' | 'default' | 'large';
 
-export interface StepperProps {
+export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** Current numeric value. */
   value: number;
   /** Called when the value changes. */
@@ -21,6 +24,15 @@ export interface StepperProps {
   step?: number;
   /** Size variant controlling height and font size. Defaults to 'default'. */
   size?: StepperSize;
+  /**
+   * Lets people type a number between the buttons. A number that is too high or too low becomes
+   * the nearest one that is allowed. Defaults to false.
+   */
+  isEditable?: boolean;
+  /** How the value is written, such as "1 h 30 min" for 90. While people type, they see the number. */
+  formatValue?: (value: number) => string;
+  /** Replaces the built-in words. */
+  labels?: Partial<StepperLabels>;
   /** Disables the stepper. */
   disabled?: boolean;
   /** Additional CSS class names applied to the outer wrapper. */
@@ -37,6 +49,10 @@ export interface StepperProps {
  *
  * @example
  * <Stepper value={count} onChange={setCount} min={0} max={10} />
+ *
+ * @example
+ * <Stepper aria-label="Minutes" isEditable value={time} onChange={setTime} step={15} max={240}
+ *   formatValue={(minutes) => `${minutes} min`} />
  */
 const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   {
@@ -47,7 +63,11 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     step = 1,
     size = 'default',
     disabled = false,
+    isEditable = false,
+    formatValue = String,
+    labels,
     className,
+    ...rest
   },
   ref
 ) {
@@ -65,43 +85,128 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     }
   }, [value, step, max, onChange]);
 
+  const text = { ...DEFAULT_LABELS, ...labels };
+  const announce = useAnnouncer();
+  /* What people are typing. The app only hears about it when they are done. */
+  const [draft, setDraft] = useState<string | null>(null);
+  /* With focus, the plain number shows, ready to be replaced. */
+  const [isEditing, setIsEditing] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useFieldFocus(inputRef);
+  useEffect(() => {
+    if (isEditing) inputRef.current?.select();
+  }, [isEditing]);
+  const shown = draft ?? (isEditing ? String(value) : formatValue(value));
+  /* People also type a comma, and spaces around the number. */
+  const typed = draft === null || !draft.trim() ? NaN : Number(draft.trim().replace(',', '.'));
+  const isInvalid = draft !== null && draft.trim() !== '' && !(typed >= min && typed <= max);
+
+  const commit = () => {
+    if (draft === null) return;
+    setDraft(null);
+    if (Number.isNaN(typed)) return;
+    const next = Math.min(max, Math.max(min, typed));
+    if (typed < min) announce(text.tooLow(formatValue(min)));
+    if (typed > max) announce(text.tooHigh(formatValue(max)));
+    if (next !== value) onChange(next);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    /* The arrows start from what people just typed. */
+    const from = Number.isNaN(typed) ? value : typed;
+    const jumps: Record<string, number> = {
+      ArrowUp: from + step,
+      ArrowDown: from - step,
+      PageUp: from + step * 10,
+      PageDown: from - step * 10,
+      Home: min,
+      End: max,
+    };
+    if (event.key === 'Enter') {
+      commit();
+    } else if (event.key === 'Escape' && draft !== null) {
+      /* Only this, not the dialog around it. */
+      event.stopPropagation();
+      setDraft(null);
+    } else if (event.key in jumps && Number.isFinite(jumps[event.key])) {
+      /* While people type, Home and End move the cursor. */
+      if (draft !== null && (event.key === 'Home' || event.key === 'End')) return;
+      event.preventDefault();
+      setDraft(null);
+      const next = Math.min(max, Math.max(min, jumps[event.key]));
+      if (next !== value) onChange(next);
+    }
+  };
+
   const atMin = value <= min;
   const atMax = value >= max;
 
   const classes = [
     'superui-stepper',
     `superui-stepper--${size}`,
+    isInvalid && 'superui-stepper--invalid',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <div ref={ref} className={classes} role="group" aria-label="Stepper">
+    <div
+      role="group"
+      aria-label={rest['aria-labelledby'] ? undefined : text.group}
+      {...rest}
+      ref={ref}
+      className={classes}
+    >
       <Button
         kind="secondary"
         size={size}
         shape="square"
         disabled={disabled || atMin}
         onClick={handleDecrement}
-        aria-label="Decrease value"
+        aria-label={text.decrease}
         startEnhancer={<RemoveIcon />}
         className="superui-stepper__button superui-stepper__button--minus"
       />
-      <span
-        className="superui-stepper__value"
-        aria-live="polite"
-        aria-label={`Current value: ${value}`}
-      >
-        {value}
-      </span>
+      {isEditable ? (
+        <input
+          ref={inputRef}
+          className="superui-stepper__value superui-stepper__input"
+          type="text"
+          inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
+          autoComplete="off"
+          role="spinbutton"
+          aria-label={rest['aria-labelledby'] ? undefined : (rest['aria-label'] ?? text.group)}
+          aria-labelledby={rest['aria-labelledby']}
+          aria-valuenow={value}
+          aria-valuemin={Number.isFinite(min) ? min : undefined}
+          aria-valuemax={Number.isFinite(max) ? max : undefined}
+          aria-valuetext={formatValue(value)}
+          aria-invalid={isInvalid || undefined}
+          disabled={disabled}
+          /* As wide as what is in it, so a long value isn't cut. */
+          size={Math.max(1, shown.length)}
+          value={shown}
+          onFocus={() => setIsEditing(true)}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={() => {
+            setIsEditing(false);
+            commit();
+          }}
+          onKeyDown={handleKeyDown}
+        />
+      ) : (
+        <span className="superui-stepper__value" aria-live="polite" aria-label={text.value(formatValue(value))}>
+          {formatValue(value)}
+        </span>
+      )}
       <Button
         kind="secondary"
         size={size}
         shape="square"
         disabled={disabled || atMax}
         onClick={handleIncrement}
-        aria-label="Increase value"
+        aria-label={text.increase}
         startEnhancer={<AddIcon />}
         className="superui-stepper__button superui-stepper__button--plus"
       />

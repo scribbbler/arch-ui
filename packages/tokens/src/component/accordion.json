@@ -11,6 +11,18 @@
     "divider": {
       "$value": "{color.border.divider}",
       "$type": "color"
+    },
+    "padding-y-compact": {
+      "$value": "{spacing.cell.padding-y-small}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$type": "color"
     }
   }
 }

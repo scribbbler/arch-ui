@@ -311,6 +311,13 @@
   --color-chart-below: #e65300;
   --color-chart-below-strong: #ffb48c;
   --color-chart-rest: #8c8c8c;
+  --color-person-blue: #276ef1;
+  --color-person-teal: #007f8c;
+  --color-person-green: #0e8345;
+  --color-person-purple: #944de7;
+  --color-person-magenta: #ca26a5;
+  --color-person-orange: #c54600;
+  --color-person-text: #ffffff;
   --motion-duration-instant: 0ms;
   --motion-duration-fast: 100ms;
   --motion-duration-normal: 200ms;

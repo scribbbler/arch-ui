@@ -44,34 +44,34 @@
   font-weight: var(--typography-scale-label-small-font-weight);
 }
 
-/* ─── Hierarchy: primary ────────────────────────────────────────────────────── */
+/* ─── Strong ────────────────────────────────────────────────────────────────── */
 
-.superui-badge--primary.superui-badge--neutral {
-  background-color: var(--badge-bg-primary);
-  color: var(--badge-text-primary);
+.superui-badge--strong.superui-badge--neutral {
+  background-color: var(--badge-bg-neutral-strong);
+  color: var(--badge-text-neutral-strong);
 }
 
-.superui-badge--primary.superui-badge--info {
-  background-color: var(--color-feedback-info-bg);
-  color: var(--color-text-inverse);
+.superui-badge--strong.superui-badge--info {
+  background-color: var(--badge-bg-info-strong);
+  color: var(--badge-text-info-strong);
 }
 
-.superui-badge--primary.superui-badge--success {
-  background-color: var(--color-feedback-success-bg);
-  color: var(--color-text-inverse);
+.superui-badge--strong.superui-badge--success {
+  background-color: var(--badge-bg-success-strong);
+  color: var(--badge-text-success-strong);
 }
 
-.superui-badge--primary.superui-badge--warning {
-  background-color: var(--color-feedback-warning-bg);
-  color: var(--color-text-default);
+.superui-badge--strong.superui-badge--warning {
+  background-color: var(--badge-bg-warning-strong);
+  color: var(--badge-text-warning-strong);
 }
 
-.superui-badge--primary.superui-badge--danger {
-  background-color: var(--color-feedback-danger-bg);
-  color: var(--color-text-inverse);
+.superui-badge--strong.superui-badge--danger {
+  background-color: var(--badge-bg-danger-strong);
+  color: var(--badge-text-danger-strong);
 }
 
-/* ─── Hierarchy: secondary ──────────────────────────────────────────────────── */
+/* ─── Soft ──────────────────────────────────────────────────── */
 
 .superui-badge--secondary.superui-badge--neutral {
   background-color: var(--color-background-muted);
@@ -164,38 +164,83 @@
   line-height: initial;
 }
 
+/* A transform doesn't turn around with the text, so this does. */
+.superui-badge {
+  --superui-badge-side: 1;
+}
+
+.superui-badge:dir(rtl) {
+  --superui-badge-side: -1;
+}
+
 .superui-badge--topRight {
-  inset-block-start: 0;
-  inset-inline-end: 0;
-  transform: translate(50%, -50%);
+  inset-block-start: var(--superui-badge-inset, 0);
+  inset-inline-end: var(--superui-badge-inset, 0);
+  transform: translate(calc(var(--superui-badge-side) * 50%), -50%);
 }
 
 .superui-badge--topLeft {
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  transform: translate(-50%, -50%);
+  inset-block-start: var(--superui-badge-inset, 0);
+  inset-inline-start: var(--superui-badge-inset, 0);
+  transform: translate(calc(var(--superui-badge-side) * -50%), -50%);
 }
 
 .superui-badge--bottomRight {
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  transform: translate(50%, 50%);
+  inset-block-end: var(--superui-badge-inset, 0);
+  inset-inline-end: var(--superui-badge-inset, 0);
+  transform: translate(calc(var(--superui-badge-side) * 50%), 50%);
 }
 
 .superui-badge--bottomLeft {
-  inset-block-end: 0;
-  inset-inline-start: 0;
-  transform: translate(-50%, 50%);
+  inset-block-end: var(--superui-badge-inset, 0);
+  inset-inline-start: var(--superui-badge-inset, 0);
+  transform: translate(calc(var(--superui-badge-side) * -50%), 50%);
 }
 
 .superui-badge--topEdge {
   inset-block-start: calc(-1 * var(--spacing-component-sm));
   inset-inline-start: 50%;
-  transform: translateX(-50%);
+  transform: translateX(calc(var(--superui-badge-side) * -50%));
 }
 
 .superui-badge--bottomEdge {
   inset-block-end: calc(-1 * var(--spacing-component-sm));
   inset-inline-start: 50%;
-  transform: translateX(-50%);
+  transform: translateX(calc(var(--superui-badge-side) * -50%));
+}
+
+/* Where a line from the middle of a circle to the corner crosses its edge. */
+.superui-badge--on-circle {
+  --superui-badge-inset: 15%;
+}
+
+/* Outward and down, from any corner. */
+.superui-badge--moved:is(.superui-badge--topRight, .superui-badge--bottomRight) {
+  margin-inline-end: calc(-1 * var(--superui-badge-offset-x));
+}
+
+.superui-badge--moved:is(.superui-badge--topLeft, .superui-badge--bottomLeft) {
+  margin-inline-start: calc(-1 * var(--superui-badge-offset-x));
+}
+
+.superui-badge--moved:is(.superui-badge--topEdge, .superui-badge--bottomEdge) {
+  margin-inline-start: var(--superui-badge-offset-x);
+}
+
+.superui-badge--moved:is(.superui-badge--topRight, .superui-badge--topLeft, .superui-badge--topEdge) {
+  margin-block-start: var(--superui-badge-offset-y);
+}
+
+.superui-badge--moved:is(.superui-badge--bottomRight, .superui-badge--bottomLeft, .superui-badge--bottomEdge) {
+  margin-block-end: calc(-1 * var(--superui-badge-offset-y));
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. */
+
+@media (forced-colors: active) {
+  .superui-badge--strong {
+    outline: var(--border-width-default) solid;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
 }

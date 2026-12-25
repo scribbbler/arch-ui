@@ -1,7 +1,8 @@
 ---
 sidebar_label: Divider
 title: "Divider"
-description: "A semantic separator used to divide sections of content or inline elements."
+description: "A line for when two things sit close together and people need to see where one ends."
+keywords: [separator, rule, horizontal rule]
 eyebrow: "CONTAINERS AND LAYOUT"
 status: "Draft"
 hide_title: true
@@ -12,125 +13,127 @@ import TabItem from '@theme/TabItem';
 import { Divider } from '../../../../packages/components/src/Divider';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '500px', width: '100%', display: 'flex', flexDirection: 'column', gap: '24px'}}>
-    <div>
-      <div style={{fontSize: '12px', color: '#727272', marginBottom: '8px'}}>Horizontal</div>
-      <Divider />
-    </div>
-    <div>
-      <div style={{fontSize: '12px', color: '#727272', marginBottom: '8px'}}>With label</div>
-      <Divider label="or" />
-    </div>
-    <div>
-      <div style={{fontSize: '12px', color: '#727272', marginBottom: '8px'}}>Vertical</div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '12px', height: '40px'}}>
-        <span>Left</span>
-        <Divider orientation="vertical" />
-        <span>Right</span>
-      </div>
-    </div>
-  </div>
-</div>
+<Demo><div>Bisque firing, Tuesday</div><Divider /><div>Glaze firing, Friday</div></Demo>
 
-**Common alternative names**
+Try more space or a heading first. Add a line only if things still run together.
 
-Separator, rule, horizontal rule
+## Pick a divider
 
-Usage guidelines coming soon.
+| Name | Choose it when |
+|------|----------------|
+| **Plain** | One item ends and another begins. Not sure which to pick? Start here. |
+| **Thick** | A big part of the page ends, like today's classes before next week's. |
+| **Labeled** | A word helps explain the break, like "or" between two ways to sign in. |
+| **Upright** | Short items share a row, like a clay and its firing temperature. |
 
-</TabItem>
-<TabItem value="specs" label="Specs">
+### Thick
 
-Specs coming soon.
+<Demo><Divider weight="thick" /></Demo>
 
-</TabItem>
-<TabItem value="content" label="Content">
+### Labeled
 
-Content guidelines coming soon.
+<Demo><Divider label="or" /></Demo>
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+### Upright
 
-Status & changelog coming soon.
+<Demo><span>Stoneware</span><Divider orientation="vertical" /><span>Cone 6</span></Demo>
+
+## Watch out for
+
+- **The line is faint.** Some people won't see it. Use space or a heading as well.
+- **Upright lines stay short.** They're as tall as one line of text, even beside something bigger.
+- **Upright lines can't have a label.**
+
+## Make it work for everyone
+
+- **Don't put anything important in the label.** Some screen readers skip it.
+- **Say when a line is only decoration.** Screen readers then skip it.
+
+## Choose the words
+
+Keep a label to one to three words. It always stays on one line.
 
 </TabItem>
-<TabItem value="code" label="Code">
+<TabItem value="build" label="Build it">
 
----
+<h2 id="copy-this">Copy this</h2>
 
-## Usage
-
-```jsx
+```tsx
+import '@superuikit/tokens/css';
 import { Divider } from '@superuikit/components';
 
-function SectionBreak() {
+export function FiringSchedule() {
   return (
-    <div>
-      <p>First section content.</p>
+    <section>
+      <p>Bisque firing, Tuesday</p>
       <Divider />
-      <p>Second section content.</p>
-    </div>
+      <p>Glaze firing, Friday</p>
+    </section>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Never put content between the tags. Write `<Divider />` and pass text with `label`.
+- Never set `label` with `orientation="vertical"`. It is ignored.
+- Set `isDecorative` when headings or space already show the break.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Plain | `<Divider />` |
+| Thick | `<Divider weight="thick" />` |
+| Labeled | `<Divider label="or" />` |
+| Upright | `<Divider orientation="vertical" />` |
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Orientation of the separator. |
-| `label` | `string` | -- | Optional text centred along the divider. Only renders when orientation is `'horizontal'`. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Orientation of the divider. Horizontal renders a full-width rule; vertical renders an inline rule. |
+| `label` | `string` |  | Optional text label displayed at the centre of the divider. Only supported for horizontal orientation. |
+| `weight` | `'thin' \| 'thick'` | `'thin'` | 'thin' (1px) between rows, 'thick' (4px) between big parts of a page. |
+| `isDecorative` | `boolean` | `false` | Hides the line from screen readers. Use it when headings or space already show where a new part starts. A label is still read, as text. |
+| `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
-Divider also spreads any additional `HTMLAttributes` onto the root element and supports `ref` forwarding.
+Other HTML attributes go to the root element: an `<hr>`, or a `<div>` when there is a label.
 
----
+<h2 id="limits">Known limits</h2>
 
-## Horizontal (default)
+- **Contrast:** the line has less than 3:1 contrast with the background, in both themes.
+- **Height:** upright lines are `1em` tall and don't stretch. Set a height with `className`.
+- **Label:** text doesn't wrap.
 
-The default rendering. Produces a full-width `<hr>` element with `role="separator"`.
+<h2 id="accessibility">Accessibility</h2>
 
-```jsx
-<Divider />
-```
+- A divider has `role="separator"` and a matching `aria-orientation`. With `isDecorative` it has neither.
+- With `isDecorative`, a label is read as plain text.
+- The two lines beside a label are hidden from screen readers.
 
----
+<h2 id="tokens">Tokens</h2>
 
-## Vertical
+| Token | Sets |
+|-------|------|
+| `divider-color` | Line color |
+| `divider-width` | Thin line, 1px |
+| `divider-width-strong` | Thick line, 4px |
 
-An inline-block separator that aligns with adjacent text or controls. Useful inside toolbars, breadcrumbs, or inline groups.
+<h2 id="release-notes">Release notes</h2>
 
-```jsx
-<span>Home</span>
-<Divider orientation="vertical" />
-<span>Settings</span>
-```
+<h3>Unreleased</h3>
 
----
-
-## With label
-
-When `label` is provided on a horizontal divider, the component renders as a `<div>` with two decorative lines flanking the label text. The label uses `var(--color-text-subtle)` and medium font weight.
-
-```jsx
-<Divider label="or" />
-```
-
----
-
-## Accessibility
-
-- Renders with `role="separator"` and the appropriate `aria-orientation` value.
-- When a label is present, the decorative line spans are marked `aria-hidden="true"` so screen readers only announce the label text.
-- The plain horizontal variant renders as a native `<hr>` element; the labelled variant uses a `<div>` to allow the three-part layout.
+- Added `weight` and `isDecorative`
 
 </TabItem>
 </Tabs>

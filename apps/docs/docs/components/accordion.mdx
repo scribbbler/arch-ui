@@ -1,7 +1,8 @@
 ---
 sidebar_label: Accordion
 title: "Accordion"
-description: "A vertically stacked set of interactive headings that reveal or hide associated content panels."
+description: "Titles people open to read more."
+keywords: [faq, collapse, expand, disclosure]
 eyebrow: "CONTENT DISPLAY"
 status: "Draft"
 hide_title: true
@@ -12,218 +13,135 @@ import TabItem from '@theme/TabItem';
 import { Accordion } from '../../../../packages/components/src/Accordion';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const care = [{title: 'Can I use it in the oven?', content: 'Yes, up to 200 degrees. Let it warm up with the oven.'}, {title: 'How do I wash it?', content: 'By hand, with warm water.'}, {title: 'What if it breaks?', content: 'Bring it in. We repair it with gold.'}];
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%'}}>
-    <Accordion
-      items={[
-        { title: 'Section 1', content: 'This is the content for section one. It can contain any text or elements.' },
-        { title: 'Section 2', content: 'This is the content for section two. Expand to reveal more details.' },
-        { title: 'Section 3', content: 'This is the content for section three. Each panel is independently expandable.' },
-      ]}
-    />
-  </div>
-</div>
+<Demo><Accordion defaultExpanded={[0]} items={care} /></Demo>
 
-**Common alternative names**
+Titles people open to read more. It keeps a long page short.
 
-Expandable, Collapsible, Disclosure
+## Pick a kind
 
----
+| Kind | Choose it when |
+|------|----------------|
+| **Plain** | It is part of a page, like common questions. |
+| **Inset**<br/><small>`variant="inset"`</small> | It stands on its own, next to cards or forms. |
+| **Compact**<br/><small>`size="compact"`</small> | Space is short, like in a side panel. |
 
-## Anatomy
+<Demo><Accordion variant="inset" size="compact" items={care} /></Demo>
 
-An accordion is built from a series of panels, each containing a heading and expandable content area. Individual panel elements are identified by numbered callouts below.
+### When something else fits better
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '140px 1fr 140px', gap: '0', alignItems: 'center'}}>
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '40px', paddingRight: '16px'}}>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'right', display: 'flex', alignItems: 'center', gap: '8px'}}>Accordion panel<div style={{width: '24px', height: '1px', background: '#DE1135'}}></div></div>
-    </div>
-    <div style={{maxWidth: '600px', width: '100%'}}>
-      <Accordion
-        defaultExpanded={[0]}
-        items={[
-          { title: 'Section one', content: 'Expanded content for section one goes here. This area can contain any content.' },
-          { title: 'Section two', content: 'Content for section two.' },
-          { title: 'Section three', content: 'Content for section three.' },
-        ]}
-      />
-    </div>
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px', paddingLeft: '16px'}}>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'}}><div style={{width: '24px', height: '1px', background: '#DE1135'}}></div>Heading<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'}}><div style={{width: '24px', height: '1px', background: '#DE1135'}}></div>Content<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-    </div>
-  </div>
-</div>
+| People want to | Use |
+|----------------|-----|
+| Switch between parts of the same size | [Tabs](/components/tabs) |
+| Open folders inside folders | [Tree view](/components/tree-view) |
+| Read everything | Headings and text |
 
-The following numbered callouts identify each element within a single accordion item.
+## Make it helpful
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-  <div style={{maxWidth: '400px', margin: '0 auto', position: 'relative'}}>
-    <Accordion
-      defaultExpanded={[0]}
-      items={[
-        { title: 'Section heading', content: 'Expanded content for this section. The content container occupies the full width beneath the heading.' },
-      ]}
-    />
-    {/* Numbered callout overlays */}
-    <div style={{position: 'absolute', top: '6px', left: '6px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>1</div>
-    <div style={{position: 'absolute', top: '6px', left: '50px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>2</div>
-    <div style={{position: 'absolute', top: '52px', left: '4px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>3</div>
-    <div style={{position: 'absolute', top: '52px', right: '4px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>4</div>
-    <div style={{position: 'absolute', bottom: '4px', left: '4px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>5</div>
-    <div style={{position: 'absolute', bottom: '4px', right: '4px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>6</div>
-    <div style={{position: 'absolute', top: '6px', right: '6px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>7</div>
-    <div style={{position: 'absolute', top: '44px', right: '6px', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>8</div>
-    <div style={{position: 'absolute', top: '44px', left: '50%', transform: 'translateX(-50%)', background: '#DE1135', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, zIndex: 1}}>9</div>
-  </div>
-</div>
+### Let people compare
 
-| # | Part | Requirement |
-|---|---|---|
-| 1 | Artwork | Optional |
-| 2 | Label | Required |
-| 3-6 | Content container | Required |
-| 7 | Collapse/expand icon | Required |
-| 8 | Divider (collapsed) | Required |
-| 9 | Divider (expanded) | Required |
+By default, opening one section closes the other. If people need two at once, let several stay open.
 
-Usage guidelines coming soon.
+### Open the most useful one
+
+If most people come for one answer, show it right away.
+
+## Watch out for
+
+- **Hidden things people need.** Prices and deadlines don't belong in a closed section.
+- **An accordion in an accordion.** People get lost.
+- **Titles like "More".** Say what's inside.
+
+## Make it work for everyone
+
+Each title is a heading, so people can jump between them. Set the level to fit the page.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import '@superuikit/tokens/css';
 import { Accordion } from '@superuikit/components';
 
-<Accordion
-  items={[
-    { title: 'What is Super UI?', content: 'A design system for building consistent interfaces.' },
-    { title: 'How do I install it?', content: 'Run pnpm add @superuikit/components.' },
-    { title: 'Is it accessible?', content: 'Yes. Full keyboard and screen reader support.' },
-  ]}
-/>
+export function CareTips() {
+  return (
+    <Accordion
+      allowMultiple
+      items={[
+        { title: 'Can I use it in the oven?', content: 'Yes, up to 200 degrees.' },
+        { title: 'How do I wash it?', content: 'By hand, with warm water.' },
+      ]}
+    />
+  );
+}
 ```
 
-### Allow multiple panels open
+<h2 id="rules">Rules</h2>
 
-By default only one panel can be open at a time. Set `allowMultiple` to let users expand several sections simultaneously.
+- Set `headingLevel` to one more than the heading above.
+- Never put another `Accordion` in `content`.
+- `onChange` gives the open sections as texts, such as `['0', '2']`.
 
-```jsx
-<Accordion
-  allowMultiple
-  items={[
-    { title: 'Shipping', content: 'Free shipping on orders over $50.' },
-    { title: 'Returns', content: '30-day return policy.' },
-    { title: 'Warranty', content: '1-year manufacturer warranty.' },
-  ]}
-/>
-```
-
----
-
-### Pre-expanded sections
-
-Use `defaultExpanded` to control which panels are open on first render.
-
-```jsx
-<Accordion
-  defaultExpanded={[0]}
-  items={[
-    { title: 'First (open by default)', content: 'This panel starts expanded.' },
-    { title: 'Second', content: 'This panel starts collapsed.' },
-  ]}
-/>
-```
-
----
-
-### Disabled state
-
-Disable the entire accordion or individual items.
-
-```jsx
-// Disable everything
-<Accordion disabled items={items} />
-
-// Disable a single item
-<Accordion
-  items={[
-    { title: 'Editable', content: 'You can toggle this.' },
-    { title: 'Locked', content: 'Cannot be toggled.', disabled: true },
-  ]}
-/>
-```
-
----
-
-## Props
-
-### AccordionProps
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `items` | `AccordionItem[]` | **required** | Array of accordion sections. |
-| `allowMultiple` | `boolean` | `false` | When true, multiple sections may be open at the same time. |
-| `defaultExpanded` | `number[]` | `[]` | Indices of sections expanded on first render. |
-| `disabled` | `boolean` | `false` | Disables all accordion panels. |
-| `onChange` | `(expandedItems: string[]) => void` | -- | Called when expanded items change. Receives indices of currently expanded items. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `items` | `Array<{ title: ReactNode; content: ReactNode; disabled?: boolean }>` |  | Array of accordion sections. Each item must have a title (string or ReactNode), content ReactNode, and an optional disabled flag. |
+| `allowMultiple` | `boolean` | `false` | When true, multiple sections can be open simultaneously. |
+| `defaultExpanded` | `number[]` | `[]` | Indices of sections that are expanded by default on first render. |
+| `disabled` | `boolean` | `false` | When true, all accordion panels are disabled and cannot be toggled. |
+| `onChange` | `(expandedItems: string[]) => void` |  | Called when the set of expanded items changes. Receives indices of expanded items as string array. |
+| `size` | `'default' \| 'compact'` | `'default'` | 'compact' has smaller text and less space, for settings and side panels. |
+| `variant` | `'default' \| 'inset'` | `'default'` | 'inset' draws one box with round corners around the sections. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level of the titles in the page outline. |
+| `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
----
+Each item has a `title`, `content`, and an optional `disabled`.
 
-### AccordionItem
+<h2 id="limits">Known limits</h2>
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `title` | `ReactNode` | **required** | Header title for the section. |
-| `content` | `ReactNode` | **required** | Content rendered inside the expanded panel. |
-| `disabled` | `boolean` | `false` | Disables this individual item. |
+- The accordion keeps what is open itself. You can set it only at the start.
+- Items are counted by place. If you change their order, the open one stays in its place.
 
----
+<h2 id="accessibility">Accessibility</h2>
 
-## Keyboard interaction
+- Each title is a button in a heading, with `aria-expanded`. Each panel is a region with the title as its name.
+- What is in a closed section can't get focus.
 
-| Key | Behaviour |
-|---|---|
-| Enter / Space | Toggle the focused section. |
-| Arrow Down | Move focus to the next header. |
-| Arrow Up | Move focus to the previous header. |
-| Home | Move focus to the first header. |
-| End | Move focus to the last header. |
+| Key | Result |
+|-----|--------|
+| `Tab` | Moves to the next title, or into an open section |
+| `Enter`, `Space` | Opens or closes |
+| Up and down arrows | Move between titles |
+| `Home`, `End` | Move to the first or last title |
 
----
+<h2 id="tokens">Tokens</h2>
 
-## Accessibility
+| Token | Sets |
+|-------|------|
+| `accordion-padding-y`, `accordion-padding-x` | Space around a title |
+| `accordion-padding-y-compact` | Space above and below a compact title |
+| `accordion-divider` | Lines between sections |
+| `accordion-border`, `accordion-radius` | Box of the inset look |
 
-- Each header is a `<button>` inside an `<h3>`, with `aria-expanded` and `aria-controls` linking to its panel.
-- Panels use `role="region"` with `aria-labelledby` pointing back to the header.
-- Disabled items set `aria-disabled="true"` and remove pointer events.
-- The chevron icon rotates 180 degrees when expanded, using `prefers-reduced-motion` to disable the animation when appropriate.
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `size`, `variant` and `headingLevel`
+- Fixed links in closed sections, which could get focus
 
 </TabItem>
 </Tabs>

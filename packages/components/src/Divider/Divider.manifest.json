@@ -5,12 +5,15 @@
   "status": "stable",
   "accessibility": {
     "role": "separator",
-    "ariaAttributes": ["aria-orientation"],
+    "ariaAttributes": [
+      "aria-orientation"
+    ],
     "notes": [
-      "The component always has role=separator.",
       "aria-orientation is set to match the orientation prop.",
-      "When a label is present, the separator is wrapped in a div and the line is purely presentational."
-    ]
+      "When a label is present, the separator is wrapped in a div and the line is purely presentational.",
+      "The component has role=separator, unless isDecorative is set."
+    ],
+    "keyboardInteraction": []
   },
   "props": {
     "orientation": {
@@ -22,6 +25,16 @@
       "type": "string",
       "default": "undefined",
       "description": "Optional text label displayed at the centre of the divider. Only supported for horizontal orientation."
+    },
+    "weight": {
+      "type": "'thin' | 'thick'",
+      "default": "thin",
+      "description": "'thin' (1px) between rows, 'thick' (4px) between big parts of a page."
+    },
+    "isDecorative": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Hides the line from screen readers. Use it when headings or space already show where a new part starts. A label is still read, as text."
     },
     "className": {
       "type": "string",
