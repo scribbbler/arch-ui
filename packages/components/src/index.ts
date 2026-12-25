@@ -264,6 +264,9 @@ export { PageControl, type PageControlProps, type PageControlSize } from "./Page
 export { TabsMotion, type TabsMotionProps, type TabMotionItem, type TabsMotionFill } from "./TabsMotion";
 export { ButtonTimed, type ButtonTimedProps } from "./ButtonTimed";
 
+// --- Announcer ---
+export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
+
 // --- Locale ---
 export { LocaleProvider, LocaleContext, useLocale, en_US, type Locale, type LocaleProviderProps } from "./Locale";
 

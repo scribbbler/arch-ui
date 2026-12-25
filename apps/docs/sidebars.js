@@ -156,6 +156,7 @@ const sidebars = {
       collapsed: false,
       items: [
         'components/alert',
+        'components/announcer',
         'components/banner',
         'components/dialog',
         'components/message-card',

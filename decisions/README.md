@@ -67,6 +67,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0019 | `0019-tell-typing-from-tab-focus-in-fields.md` | Tell typing from Tab focus in fields | Proposed |
 | 0020 | `0020-place-popovers-and-tooltips-in-one-helper.md` | Place popovers and tooltips in one helper | Proposed |
 | 0021 | `0021-keep-our-own-list-of-countries.md` | Keep our own list of countries and dial codes | Proposed |
+| 0022 | `0022-announce-updates-from-one-place.md` | Announce updates to screen readers from one place | Proposed |
 
 0013 is reserved for the Vercel record.
 

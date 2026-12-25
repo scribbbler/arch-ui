@@ -1,0 +1,140 @@
+---
+sidebar_label: Announcer
+title: "Announcer"
+description: "Tell people who can't see the screen that something just changed."
+keywords: [screen reader, live region, aria-live, status message]
+eyebrow: "MESSAGING"
+status: "Draft"
+hide_title: true
+---
+
+import { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { useAnnouncer } from '../../../../packages/components/src/announcer';
+import { Button } from '../../../../packages/components/src/Button';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Photos = () => {
+  const announce = useAnnouncer();
+  const [count, setCount] = useState(0);
+  const add = () => {
+    setCount(count + 1);
+    announce(count === 0 ? '1 photo added' : `${count + 1} photos added`);
+  };
+  return (
+    <>
+      <Button kind="secondary" onClick={add}>Add photo</Button>
+      <span>Photos of your bowl: {count}</span>
+    </>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Photos /></Demo>
+
+Many people hear a screen read aloud by a screen reader. It reads the place they are at, so they miss a change somewhere else. An announcement tells them.
+
+It shows nothing on screen. To hear the example, turn on your screen reader and press the button.
+
+## Pick a kind
+
+| Kind | Choose it when |
+|------|----------------|
+| **Calm** | Something finished or moved, like "Mug moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
+| **Urgent** | People must know right now, like "Connection lost". It cuts off whatever is being read.<br/><small>`isUrgent`</small> |
+
+### When something else fits better
+
+| People need to | Use |
+|----------------|-----|
+| See the message too | [Toast](/components/toast) or [Alert](/components/alert). Both are read aloud already. |
+| Know that something is loading | [Spinner](/components/spinner) |
+| Fix a mistake in a form | An error beside the field |
+
+## Watch out for
+
+- **It's not a replacement for a visible message.** If a recipe didn't save, everyone needs to know.
+- **Too many announcements are tiring.** Say the result, not every step on the way.
+- **Don't repeat what people already heard.** The name of the button they pressed was read when they reached it.
+
+## Choose the words
+
+Write one short sentence. Say what changed and how much.
+
+| Instead of | Write |
+|------------|-------|
+| Success | 2 photos added |
+| Item reordered | Mug moved to place 3 |
+| Error | Connection lost. Your recipe isn't saved. |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, useAnnouncer } from '@superuikit/components';
+
+export function AddPhoto({ onAdd }: { onAdd: () => number }) {
+  const announce = useAnnouncer();
+  return (
+    <Button kind="secondary" onClick={() => announce(`${onAdd()} photos added`)}>
+      Add photo
+    </Button>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use `useAnnouncer()` in a component. It adds the hidden regions before the first message.
+- Use `announce()` in code outside React, such as a store or a timer.
+- Set `isUrgent` only for problems people must know about now.
+- Never announce text that is already in an element with `role="status"` or `role="alert"`. It would be read twice.
+- Always pass text in the language of the page.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Calm | `announce('2 photos added')` |
+| Urgent | `announce('Connection lost', { isUrgent: true })` |
+
+<h2 id="props">Props</h2>
+
+`announce(message, options)` returns nothing. `useAnnouncer()` returns `announce`.
+
+| Argument | Type | Default | Description |
+|------|------|---------|-------------|
+| `message` | `string` | | What to say. Empty text does nothing. |
+| `options.isUrgent` | `boolean` | `false` | Interrupts what is being read |
+
+<h2 id="limits">Known limits</h2>
+
+- A message is added 100ms after the call and removed 5 seconds later.
+- An urgent message can cut off a calm one, which is then not read again.
+- On a server, `announce` does nothing.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- There is one region with `aria-live="polite"` and one with `aria-live="assertive"`, at the end of `<body>`.
+- While a modal dialog is open, the regions are inside it, because screen readers can ignore the rest of the page.
+- Each message is an element of its own. The same one twice is read twice.
+- Focus never moves.
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>

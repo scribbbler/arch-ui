@@ -269,6 +269,7 @@ export const componentCategories: ComponentCategory[] = [
     image: '/img/components/messaging.png',
     members: [
       'alert',
+      'announcer',
       'banner',
       'system-banner',
       'snackbar',
