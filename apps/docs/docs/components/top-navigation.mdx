@@ -1,128 +1,161 @@
 ---
 sidebar_label: Top navigation
 title: "Top navigation"
-description: "A horizontal navigation bar for second-level navigation within a product area or section."
+description: "Top navigation shows the main places of a site in a bar, with a menu for the person who is signed in."
+keywords: [app bar, site header, menu bar]
 eyebrow: "NAVIGATION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { AppNavBar } from '../../../../packages/components/src/AppNavBar';
+import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const items = [
+  { label: 'Home', href: '#home', active: true },
+  { label: 'Classes', items: [
+    { label: 'Raku', href: '#raku', description: 'Hot, fast and smoky' },
+    { label: 'Glazing', href: '#glazing', description: 'Color for your bowls' },
+  ] },
+  { label: 'Teachers', href: '#teachers' },
+];
+
+export const person = { name: 'Ada Clay', items: [{ label: 'Your bookings' }, { label: 'Sign out' }] };
+
+export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label="Kiln Street" title="Kiln Street" hasPhoneMenu items={items} {...props} /></div>;
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%'}}>
-    <AppNavBar
-      title="My App"
-      items={[
-        { label: 'Overview', href: '#', active: true },
-        { label: 'Analytics', href: '#' },
-        { label: 'Settings', href: '#' },
-      ]}
-    />
-  </div>
-</div>
+<Demo><Bar person={person} /></Demo>
 
-**Common alternative names**
+## Pick what goes in the bar
 
-Horizontal nav, nav bar, menu bar
+| Part | Pick it when |
+|------|--------------|
+| **A group** | Some places belong together. People press it to see them |
+| **A person menu** | Somebody is signed in |
+| **A button at the end** | Nobody is signed in yet |
 
-Usage guidelines coming soon.
+<Demo><Bar userInfo={<Button size="compact">Sign in</Button>} /></Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| Many places in an app | [Side navigation](/components/side-navigation) |
+| The main places of a phone app | [Bottom navigation](/components/bottom-navigation) |
+| Parts of one page | [Tabs](/components/tabs) |
+
+## Make it helpful
+
+- On a phone, the places move into a menu. The button for it is at the start of the bar.
+- In a group, a short second line helps people choose.
+
+## Watch out for
+
+- **Too many places.** Five or six fit. Put the others in a group.
+- **Groups with one link.** Show the link itself.
+- **A long site name.** On a phone it is cut off.
+
+## Make it work for everyone
+
+- Groups open when people press them, not when the mouse passes by. So nothing opens by surprise.
+- Escape closes a group, and people are back where they were.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Our offering | Classes |
+| Log out of your account | Sign out |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { AppNavBar } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { TopNavigation } from '@superuikit/components';
-
-function ProjectNav() {
+export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
   return (
-    <TopNavigation
+    <AppNavBar
+      title="Kiln Street"
+      hasPhoneMenu
       items={[
-        { label: 'Overview', href: '/project/overview', active: true },
-        { label: 'Analytics', href: '/project/analytics' },
-        { label: 'Settings', href: '/project/settings' },
+        { label: 'Home', href: '/', active: true },
+        {
+          label: 'Classes',
+          items: [
+            { label: 'Raku', href: '/raku', description: 'Hot, fast and smoky' },
+            { label: 'Glazing', href: '/glazing' },
+          ],
+        },
       ]}
+      person={{ name: 'Ada Clay', items: [{ label: 'Sign out', onSelect: onSignOut }] }}
     />
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Expected props
+- Always set `active` on the current page yourself. Its group is then marked as well.
+- Use `hasPhoneMenu` for new code. Without it, the row scrolls sideways on a phone.
+- Set `linkComponent` to the link of your router.
+- Never put a link or a button in `content`. The whole item is already one.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `TopNavItem[]` | -- | Array of navigation links. |
-| `className` | `string` | -- | Additional class names. |
+| `title` | `string` | | Also the title of the phone menu |
+| `logo` | `ReactNode` | | |
+| `items` | `NavItem[]` | `[]` | See below |
+| `person` | `AppNavBarPerson` | | `{ name, src, items, onItemSelect }`. The items are those of [Menu](/components/menu) |
+| `userInfo` | `ReactNode` | | Your own content at the end |
+| `hasPhoneMenu` | `boolean` | `false` | A menu below 768 pixels |
+| `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
+| `labels` | `Partial<AppNavBarLabels>` | | `navigation`, `menu`, `close`, `person(name)` |
+| `className`, `ref` | | | Go to the `<nav>` |
 
-### TopNavItem
+`NavItem`:
 
 | Prop | Type | Description |
 |---|---|---|
-| `label` | `string` | Visible text for the link. |
-| `href` | `string` | Destination URL. |
-| `active` | `boolean` | When true, the item is styled as the current page. |
-| `disabled` | `boolean` | When true, the item is non-interactive. |
+| `label` | `string` | Required |
+| `href`, `active` | | A link, and if it is the current page |
+| `onClick` | `(event) => void` | Without an `href`, the item is a button |
+| `icon`, `content` | `ReactNode` | `content` shows instead of the label |
+| `items` | `NavItem[]` | The second level |
+| `description` | `ReactNode` | Second line, in a group only |
 
----
+<h2 id="limits">Known limits</h2>
 
-## Anatomy
+- There are two levels.
+- The bar doesn't stay at the top by itself.
 
-1. **Container** -- a horizontal bar, often with a bottom border, spanning the content width.
-2. **Nav items** -- a row of text links or buttons. The active item is indicated by an underline or accent colour.
-3. **Overflow** (optional) -- when items exceed the available width, a horizontal scroll or "More" dropdown handles the overflow.
+<h2 id="accessibility">Accessibility</h2>
 
----
+- A `<nav>` with links. The current one has `aria-current="page"`.
+- A group is a button with `aria-expanded`, and its links come right after it. It is not an ARIA menu.
+- The phone menu is a modal dialog. The person menu is an ARIA menu.
 
-## When to use
+<h2 id="tokens">Tokens</h2>
 
-- Second-level navigation within a section that already has a global Navigation Header.
-- Switching between views of the same data set (e.g., list view vs. grid view), when Tabs are too heavyweight.
-
----
-
-## When not to use
-
-- Primary site-wide navigation. Use Navigation Header.
-- Content that benefits from persistent panels. Use Tabs.
-- More than seven to eight items. Consider a different information architecture or use overflow handling.
-
----
-
-## Accessibility
-
-- Renders inside a `<nav>` landmark with a descriptive `aria-label` (e.g., "Project navigation").
-- The active item carries `aria-current="page"`.
-- Items are rendered as anchor elements or buttons, ensuring they are keyboard focusable.
-- Disabled items have `aria-disabled="true"` and are excluded from the tab order.
+`--app-nav-bar-bg`, `--app-nav-bar-divider`, `--app-nav-bar-indicator`, `--app-nav-bar-text-current`, `--app-nav-bar-panel-bg`, `--app-nav-bar-panel-shadow`
 
 </TabItem>
 </Tabs>

@@ -15,6 +15,14 @@
     "indicator": {
       "$value": "{color.accent.border}",
       "$type": "color"
+    },
+    "panel-bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "panel-shadow": {
+      "$value": "{shadow.component.md}",
+      "$type": "shadow"
     }
   }
 }

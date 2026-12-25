@@ -5,11 +5,24 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "ariaAttributes": ["aria-label"],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current",
+      "aria-expanded",
+      "aria-controls",
+      "aria-haspopup"
+    ],
     "notes": [
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Active navigation items are indicated with aria-current='page'.",
-      "All interactive items must be keyboard accessible with visible focus indicators."
+      "All interactive items must be keyboard accessible with visible focus indicators.",
+      "A group is a button with links, not an ARIA menu. It closes when focus leaves it.",
+      "The phone menu is a modal drawer."
+    ],
+    "keyboardInteraction": [
+      "Tab goes through the links, also those of an open group.",
+      "Enter or Space opens a group, the phone menu or the person menu.",
+      "Escape closes them and gives focus back."
     ]
   },
   "props": {
@@ -26,12 +39,31 @@
     "items": {
       "type": "NavItem[]",
       "default": "[]",
-      "description": "Array of navigation items to render in the main navigation area."
+      "description": "The items: { label, href?, active?, icon?, content?, onClick?, items?, description? }. An item with items is a button that shows a second level."
     },
     "userInfo": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "Content rendered at the end of the navigation bar, typically user profile information."
+      "description": "Your own content at the end of the bar, such as a sign-in button. For a signed-in person, use person."
+    },
+    "person": {
+      "type": "AppNavBarPerson",
+      "description": "The person who is signed in: { name, src?, items, onItemSelect? }. Adds their menu at the end of the bar."
+    },
+    "hasPhoneMenu": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Moves the items into a menu on small screens, behind a button at the start. Otherwise the row scrolls sideways."
+    },
+    "linkComponent": {
+      "type": "ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for items with an href."
+    },
+    "labels": {
+      "type": "Partial<AppNavBarLabels>",
+      "default": "DEFAULT_APP_NAV_BAR_LABELS",
+      "description": "Words to translate or change: navigation, menu, close, person."
     },
     "className": {
       "type": "string",
@@ -43,33 +75,57 @@
     "do": [
       "Use AppNavBar as the primary top-level navigation for your application.",
       "Provide a meaningful aria-label to distinguish this navigation landmark.",
-      "Use the userInfo slot for profile menus or user-related actions."
+      "Use person for the menu of a signed-in person, and userInfo for a sign-in button.",
+      "Set hasPhoneMenu when people use the app on a phone."
     ],
     "dont": [
       "Do not nest AppNavBar inside another navigation component.",
       "Do not use AppNavBar for secondary or sidebar navigation.",
-      "Do not place more than one AppNavBar on a single page."
+      "Do not place more than one AppNavBar on a single page.",
+      "Do not use more than two levels."
     ]
   },
   "tokens": [
     "app-nav-bar-bg",
     "app-nav-bar-divider",
     "app-nav-bar-indicator",
+    "app-nav-bar-panel-bg",
+    "app-nav-bar-panel-shadow",
     "app-nav-bar-text-current",
     "border-width-default",
     "border-width-focus",
     "border-width-strong",
+    "color-background-hover",
     "color-border-focus",
     "color-text-default",
     "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-lg",
+    "radius-component-md",
+    "size-container-small",
+    "size-container-xsmall",
+    "size-container-xxsmall",
+    "size-control-medium",
+    "size-control-small",
+    "size-icon-small",
     "spacing-component-lg",
+    "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-container-gap-xlarge",
-    "spacing-container-padding-xlarge",
     "spacing-control-gap",
     "spacing-control-gap-small",
+    "typography-emphasis-medium",
+    "typography-emphasis-regular",
     "typography-emphasis-strong",
-    "typography-scale-label-medium-font-size"
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-dropdown"
   ]
 }

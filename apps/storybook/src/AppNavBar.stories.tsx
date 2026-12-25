@@ -50,3 +50,23 @@ export const WithActiveItem: Story = {
     userInfo: <span>Jane</span>,
   },
 };
+
+export const WithMenus: Story = {
+  args: {
+    logo: <DeployedCodeIcon />,
+    title: 'Kiln Street',
+    hasPhoneMenu: true,
+    items: [
+      { label: 'Home', href: '#', active: true },
+      {
+        label: 'Classes',
+        items: [
+          { label: 'Raku', href: '#raku', description: 'Hot, fast and smoky' },
+          { label: 'Glazing', href: '#glazing', description: 'Color for your bowls' },
+        ],
+      },
+      { label: 'Teachers', href: '#teachers' },
+    ],
+    person: { name: 'Ada Clay', items: [{ label: 'Your bookings' }, { label: 'Sign out' }] },
+  },
+};

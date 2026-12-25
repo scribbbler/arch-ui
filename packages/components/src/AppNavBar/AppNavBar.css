@@ -14,25 +14,6 @@
   border-block-end: var(--border-width-default) solid var(--app-nav-bar-divider);
 }
 
-/* ─── Desktop menu layout ──────────────────────────────────────────────────── */
-
-.superui-app-nav-bar__desktop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: auto;
-}
-
-/* ─── Spacing container ────────────────────────────────────────────────────── */
-
-.superui-app-nav-bar__spacing {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  block-size: 100%;
-  padding-block: var(--spacing-component-sm);
-}
-
 /* ─── Start (logo + title) ──────────────────────────────────────────────────── */
 
 .superui-app-nav-bar__start {
@@ -55,40 +36,37 @@
   white-space: nowrap;
 }
 
-/* ─── Side menu button ─────────────────────────────────────────────────────── */
+/* ─── Menu button on a phone ───────────────────────────────────────────────── */
 
 .superui-app-nav-bar__side-menu-btn {
   box-sizing: border-box;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--size-control-small);
+  block-size: var(--size-control-small);
   background-color: transparent;
   color: var(--color-text-default);
   border: none;
-  padding: var(--spacing-component-xs);
+  border-radius: var(--radius-component-md);
+  padding: 0;
   margin: 0;
-  margin-inline-end: var(--spacing-component-lg);
+  /* Lines the icon up with the edge of the page. */
+  margin-inline-start: calc(-1 * var(--spacing-component-sm));
   cursor: pointer;
   appearance: none;
+}
+
+@media (hover: hover) {
+  .superui-app-nav-bar__side-menu-btn:hover {
+    background-color: var(--color-background-hover);
+  }
 }
 
 .superui-app-nav-bar__side-menu-btn:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--border-width-focus));
-}
-
-/* ─── Primary menu container ───────────────────────────────────────────────── */
-
-.superui-app-nav-bar__primary {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  flex-grow: 1;
-  flex-wrap: nowrap;
-  justify-content: flex-end;
-  align-items: stretch;
-  block-size: 100%;
-  padding-inline-end: var(--spacing-container-padding-xlarge);
 }
 
 /* ─── Items ─────────────────────────────────────────────────────────────────── */
@@ -108,6 +86,33 @@
 
 .superui-app-nav-bar__item-wrapper {
   display: flex;
+}
+
+/* ─── Small screens ────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__side-menu-btn {
+    display: flex;
+  }
+
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__items {
+    display: none;
+  }
+
+  /* A long name makes room for the buttons. */
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__start {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .superui-app-nav-bar .superui-app-nav-bar__person-name {
+    display: none;
+  }
 }
 
 /* ─── Main menu item ───────────────────────────────────────────────────────── */
@@ -146,59 +151,139 @@
   align-items: center;
 }
 
-/* ─── Secondary menu container ─────────────────────────────────────────────── */
+/* ─── Group of links ───────────────────────────────────────────────────────── */
 
-.superui-app-nav-bar__secondary {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  align-items: stretch;
-  margin: auto;
-  overflow: auto;
-  block-size: 100%;
+/* A button that looks like the links next to it. */
+button.superui-app-nav-bar__item {
+  margin: 0;
+  padding-inline: 0;
+  border-block-start: none;
+  border-inline: none;
+  border-radius: 0;
+  background: none;
+  font: inherit;
 }
 
-/* ─── User menu button ─────────────────────────────────────────────────────── */
+.superui-app-nav-bar__item.superui-app-nav-bar__item--group {
+  cursor: pointer;
+}
 
-.superui-app-nav-bar__user-menu-btn {
+.superui-app-nav-bar__arrow {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-app-nav-bar__item[aria-expanded='true'] .superui-app-nav-bar__arrow {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-app-nav-bar__arrow {
+    transition: none;
+  }
+}
+
+.superui-app-nav-bar__panel {
+  position: fixed;
+  inset: auto;
+  z-index: var(--z-semantic-dropdown);
+  --superui-menu-room: 100dvh;
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: var(--size-container-xsmall);
+  max-inline-size: min(var(--size-container-small), 100dvw - 2 * var(--spacing-component-sm));
+  max-block-size: calc(var(--superui-menu-room) - 2 * var(--spacing-component-sm));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--spacing-component-sm);
+  border: none;
+  border-radius: var(--radius-component-lg);
+  background-color: var(--app-nav-bar-panel-bg);
+  box-shadow: var(--app-nav-bar-panel-shadow);
+  list-style: none;
+}
+
+/* ─── Links in a group and in the phone menu ───────────────────────────────── */
+
+.superui-app-nav-bar__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-app-nav-bar__rows-title {
+  display: block;
+  padding-block: var(--spacing-component-lg) var(--spacing-component-xs);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-app-nav-bar__row {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  color: var(--color-text-default);
+  gap: var(--spacing-control-gap);
+  inline-size: 100%;
+  min-block-size: var(--size-control-medium);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-md);
   border: none;
-  padding: 0;
-  margin: 0;
+  border-radius: var(--radius-component-md);
+  background: none;
+  color: var(--color-text-default);
+  font: inherit;
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  text-align: start;
+  text-decoration: none;
   cursor: pointer;
-  appearance: none;
 }
 
-.superui-app-nav-bar__user-menu-btn:focus-visible {
+/* The text lines up with the title. The fill on hover goes out to both sides. */
+.superui-app-nav-bar__rows .superui-app-nav-bar__row {
+  inline-size: calc(100% + 2 * var(--spacing-component-md));
+  margin-inline: calc(-1 * var(--spacing-component-md));
+}
+
+@media (hover: hover) {
+  .superui-app-nav-bar__row:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-app-nav-bar__row--active {
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.superui-app-nav-bar__row:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-/* ─── User profile tile ────────────────────────────────────────────────────── */
-
-.superui-app-nav-bar__profile {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  block-size: 100%;
+.superui-app-nav-bar__row-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
-.superui-app-nav-bar__profile-picture {
-  margin-inline-end: var(--spacing-component-lg);
+.superui-app-nav-bar__row-description {
+  display: block;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-regular);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-app-nav-bar__profile-info {
-  box-sizing: border-box;
-  align-self: center;
+/* ─── Person menu ──────────────────────────────────────────────────────────── */
+
+.superui-app-nav-bar__person-name {
+  display: block;
+  max-inline-size: var(--size-container-xxsmall);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ─── End (user info) ───────────────────────────────────────────────────────── */
@@ -206,6 +291,7 @@
 .superui-app-nav-bar__end {
   display: flex;
   align-items: center;
+  gap: var(--spacing-component-sm);
   margin-inline-start: auto;
   flex-shrink: 0;
 }
@@ -221,5 +307,9 @@
   .superui-app-nav-bar__item--active,
   .superui-app-nav-bar__item--active:hover {
     border-block-end-color: Highlight;
+  }
+
+  .superui-app-nav-bar__panel {
+    border: var(--border-width-default) solid CanvasText;
   }
 }

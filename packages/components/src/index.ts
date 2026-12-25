@@ -236,7 +236,7 @@ export {
 } from "./ButtonDock";
 
 // --- Navigation ---
-export { AppNavBar, type AppNavBarProps, type NavItem } from "./AppNavBar";
+export { AppNavBar, type AppNavBarLabels, type AppNavBarPerson, type AppNavBarProps, type NavItem } from "./AppNavBar";
 export {
   HeaderNavigation,
   HeaderNavigationLeft,

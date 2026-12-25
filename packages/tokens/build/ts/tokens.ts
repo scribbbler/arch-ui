@@ -699,6 +699,8 @@ export const tokens = {
   "appNavBarDivider": "var(--app-nav-bar-divider)",
   "appNavBarTextCurrent": "var(--app-nav-bar-text-current)",
   "appNavBarIndicator": "var(--app-nav-bar-indicator)",
+  "appNavBarPanelBg": "var(--app-nav-bar-panel-bg)",
+  "appNavBarPanelShadow": "var(--app-nav-bar-panel-shadow)",
   "appShellSidebarWidth": "var(--app-shell-sidebar-width)",
   "appShellDivider": "var(--app-shell-divider)",
   "appShellSidebarWidthCollapsed": "var(--app-shell-sidebar-width-collapsed)",

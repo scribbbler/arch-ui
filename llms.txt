@@ -29,7 +29,7 @@ All components target WCAG 2.1 AA. Every interactive component has keyboard and 
 Accordion — A vertically stacked set of interactive headings that expand or collapse associated content panels.
 Alert — An inline feedback message for communicating status or important information.
 Announcer — Says a short update to people who use a screen reader, with announce() or useAnnouncer(). Shows nothing on screen.
-AppNavBar — Top-level application navigation bar with logo, menu items, and user profile area.
+AppNavBar — Top-level application navigation bar with a second level, a menu for phones and a menu for the person who is signed in.
 AppShell — A layout wrapper that provides a sticky sidebar and main content structure.
 AspectRatioBox — A container that maintains a fixed aspect ratio regardless of its content.
 Avatar — Displays a user's profile image with an initials fallback.

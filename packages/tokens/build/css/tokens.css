@@ -699,6 +699,8 @@
   --app-nav-bar-divider: var(--color-border-divider);
   --app-nav-bar-text-current: var(--color-accent-text);
   --app-nav-bar-indicator: var(--color-accent-border);
+  --app-nav-bar-panel-bg: var(--color-surface-raised);
+  --app-nav-bar-panel-shadow: var(--shadow-component-md);
   --app-shell-sidebar-width: var(--size-container-xsmall);
   --app-shell-divider: var(--color-border-divider);
   --app-shell-sidebar-width-collapsed: var(--size-slot-large);
@@ -1766,6 +1768,8 @@
   --app-nav-bar-divider: var(--color-border-divider);
   --app-nav-bar-text-current: var(--color-accent-text);
   --app-nav-bar-indicator: var(--color-accent-border);
+  --app-nav-bar-panel-bg: var(--color-surface-raised);
+  --app-nav-bar-panel-shadow: var(--shadow-component-md);
   --app-shell-sidebar-width: var(--size-container-xsmall);
   --app-shell-divider: var(--color-border-divider);
   --app-shell-sidebar-width-collapsed: var(--size-slot-large);

@@ -205,10 +205,7 @@
       },
       "large": {
         "$value": "{size.640}",
-        "$type": "dimension",
-        "$extensions": {
-          "superui.unused-by-components": true
-        }
+        "$type": "dimension"
       },
       "xlarge": {
         "$value": "{size.800}",
