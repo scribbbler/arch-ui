@@ -249,7 +249,7 @@ describe('High contrast mode', () => {
     render(<Datepicker aria-label="A" value={new Date(2025, 5, 12)} onChange={noop} />);
     fireEvent.click(screen.getByRole('textbox'));
     vi.useRealTimers();
-    const resolve = createResolver('Datepicker');
+    const resolve = createResolver('Calendar');
     const day = (extra: string) => get(`.superui-datepicker__day${extra}`);
     const outline = (extra: string) => resolve(day(extra), 'border-color', [], '::after').toLowerCase();
     expect(resolve(day('--selected'), 'background-color', [], '::after').toLowerCase()).toBe('highlight');

@@ -1,0 +1,183 @@
+---
+sidebar_label: Calendar
+title: "Calendar"
+description: "A calendar shows a whole month, so people can see which days suit them."
+keywords: [date grid, month view, inline date picker, range calendar, booking calendar]
+eyebrow: "INPUT AND SELECTION"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Calendar, RangeCalendar } from '../../../../packages/components/src/Calendar';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Field = ({label, id, children}) => (
+  <div style={{flex: '1 1 calc(var(--spacing-component-xl) * 8)', minWidth: 0}}>
+    <label id={`${id}-label`} htmlFor={id}>{label}</label>
+    {children}
+  </div>
+);
+
+export const march = (day) => new Date(2026, 2, day);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <Calendar aria-label="Class date" defaultValue={march(12)} minDate={march(4)} isDateBlocked={(date) => date.getDay() === 0} />
+</Demo>
+
+A calendar stays open on the page. People see the days next to each other, and which ones are taken.
+
+## Pick it when
+
+- Choosing a date is the main thing on the page, such as booking a class.
+- It helps to see weekdays, or which days are free.
+
+### When something else fits better
+
+| What is happening | Use |
+|-------------------|-----|
+| The date is one of several fields | [Date picker](/components/date-picker) |
+| People know the date by heart, such as a birthday | [Date picker](/components/date-picker) with typing |
+| There are only a few dates to choose from | [Radio](/components/radio) or [Select](/components/select) |
+
+## Make it helpful
+
+### Block days that are full
+
+Blocked days are crossed out. Say on the page why they are blocked. "The studio is closed on Sundays" is enough.
+
+### Choose from one day to another
+
+People choose the first day, then the last. The days between fill in as they go. If they start with the last day, that works too.
+
+<Demo>
+  <RangeCalendar aria-label="Studio rental" months={2} defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} />
+</Demo>
+
+A range can't go over a blocked day. A new choice behind one starts again from there.
+
+### Offer quick choices
+
+Put the choices people make most above the calendar. Two or three are enough.
+
+<Demo>
+  <Calendar aria-label="Pickup day" quickChoices={[{ label: 'Today', value: () => new Date() }, { label: 'Tomorrow', value: () => new Date(Date.now() + 86400000) }]} />
+</Demo>
+
+## Watch out for
+
+- **Two months need room.** On a phone, one month shows.
+- **Far away dates are slow to reach.** The lists of months and years help. Typing is faster still.
+
+## Make it work for everyone
+
+- **The arrow keys** move by a day or a week. **Page Up** and **Page Down** change the month.
+- **Every day has its full name** for screen readers, such as "Wednesday, March 4, 2026".
+- **Lines, not only color,** show a range.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Date selection | Class date |
+| Unavailable | The studio is closed on Sundays |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { useState } from 'react';
+import { Calendar } from '@superuikit/components';
+
+export function ClassDate() {
+  const [date, setDate] = useState<Date | null>(null);
+  return (
+    <Calendar
+      aria-label="Class date"
+      value={date}
+      onChange={setDate}
+      minDate={new Date()}
+      isDateBlocked={(day) => day.getDay() === 0}
+    />
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always set an `aria-label`.
+- Keep `isDateBlocked` fast. It runs for every day in view.
+- Check the date on your server too.
+- Never read the date with `toISOString()`. It can give the day before. Use `getFullYear()`, `getMonth()` and `getDate()`.
+
+<h2 id="names">Names in code</h2>
+
+- `Calendar` is for one day.
+- `RangeCalendar` is for a start and an end. Its value is a `DateRange`: `{ start, end }`, and each can be `null`.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `Date \| null` or `DateRange` | | Kept by your app |
+| `defaultValue` | `Date \| null` or `DateRange` | | Chosen at the start |
+| `onChange` | `(value) => void` | | For a range, called after both choices |
+| `minDate`, `maxDate` | `Date` | | First and last day people can choose |
+| `isDateBlocked` | `(date) => boolean` | | Days in between that they can't |
+| `locale` | `string` | `'en-US'` | Language, such as `'fr'` |
+| `firstDayOfWeek` | `number` | From the locale | 0 for Sunday to 6 for Saturday |
+| `months` | `number` | `1` | Months next to each other |
+| `showMonthLists` | `boolean` | `true` | Lists of months and years |
+| `quickChoices` | `QuickChoice[]` | | `label`, and `value` or a function that gives it |
+| `defaultMonth` | `Date` | This month | Shown first when nothing is chosen |
+| `labels` | `Partial<CalendarLabels>` | | Words to translate |
+| `ref` | `Ref` | | Points to the outer element |
+
+<h2 id="states">States</h2>
+
+| State | Look |
+|-------|------|
+| Today | Outline and bold number |
+| Chosen | Filled circle |
+| Range | A band with a line above and below |
+| Choosing the end | The lines are dashed |
+| Blocked | Crossed out |
+| Outside the limits | Gray |
+| Focus with keys | Blue ring |
+
+<h2 id="limits">Known limits</h2>
+
+- Only the Gregorian calendar.
+- Dates are in the time zone of the device.
+- A window up to 768px wide shows one month.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- Each month is a `grid` with its name. One day is a tab stop.
+- Home and End go to the ends of the week. With Shift, Page Up and Page Down change the year.
+- The arrow keys reach blocked days, so people hear that they aren't available.
+- After the first day of a range, screen readers hear that the end comes next.
+
+<h2 id="tokens">Tokens</h2>
+
+It uses the tokens of the [date picker](/components/date-picker?tab=build#tokens).
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet: `Calendar` and `RangeCalendar`.
+
+</TabItem>
+</Tabs>

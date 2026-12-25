@@ -91,6 +91,7 @@ const sidebars = {
       label: 'Input and selection',
       collapsed: false,
       items: [
+        'components/calendar',
         'components/check',
         'components/date-picker',
         'components/file-upload',

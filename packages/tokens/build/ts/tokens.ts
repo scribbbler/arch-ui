@@ -772,6 +772,7 @@ export const tokens = {
   "datepickerPadding": "var(--datepicker-padding)",
   "datepickerShadow": "var(--datepicker-shadow)",
   "datepickerCellSizeSmall": "var(--datepicker-cell-size-small)",
+  "datepickerFieldWidth": "var(--datepicker-field-width)",
   "dialogBg": "var(--dialog-bg)",
   "dialogRadius": "var(--dialog-radius)",
   "dialogShadow": "var(--dialog-shadow)",

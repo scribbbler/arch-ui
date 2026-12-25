@@ -1,0 +1,174 @@
+{
+  "name": "Calendar",
+  "version": "1.0.0",
+  "description": "A calendar on the page for choosing one day. RangeCalendar chooses the days from one date to another. In a form, Datepicker takes less room.",
+  "status": "draft",
+  "accessibility": {
+    "role": "group, grid (each month), gridcell and button (each day)",
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+      "PageUp",
+      "PageDown",
+      "Shift+PageUp",
+      "Shift+PageDown",
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-labelledby",
+      "aria-selected",
+      "aria-current",
+      "aria-disabled",
+      "aria-multiselectable",
+      "aria-pressed",
+      "aria-live"
+    ],
+    "notes": [
+      "Give it an aria-label that says what the date is for.",
+      "One day is a tab stop. Left and right move by a day, up and down by a week, Home and End to the ends of the week, PageUp and PageDown by a month, and with Shift by a year. Left and right swap in right-to-left pages.",
+      "The name of a day is the full date, such as Wednesday, March 4, 2026.",
+      "After the first day of a range, screen readers hear that the end date comes next. After the second, they hear the whole range.",
+      "A chosen range has lines above and below it, so it doesn't depend on color. The lines are dashed until people choose the end.",
+      "Blocked days are crossed out and stay reachable with the arrow keys. Days outside minDate and maxDate are not."
+    ]
+  },
+  "props": {
+    "value": {
+      "type": "Date | null, or DateRange for RangeCalendar",
+      "default": "undefined",
+      "description": "What is chosen, kept by your app. A DateRange has a start and an end, and each can be null."
+    },
+    "defaultValue": {
+      "type": "Date | null, or DateRange for RangeCalendar",
+      "default": "undefined",
+      "description": "What is chosen at the start. The calendar remembers it from there."
+    },
+    "onChange": {
+      "type": "(date: Date) => void, or (range: DateRange) => void",
+      "default": "undefined",
+      "description": "Called with the choice. RangeCalendar calls it after both choices. After the first, end is null."
+    },
+    "minDate": {
+      "type": "Date",
+      "default": "undefined",
+      "description": "The first day people can choose. Days before it are disabled."
+    },
+    "maxDate": {
+      "type": "Date",
+      "default": "undefined",
+      "description": "The last day people can choose. Days after it are disabled."
+    },
+    "isDateBlocked": {
+      "type": "(date: Date) => boolean",
+      "default": "undefined",
+      "description": "Says which days in between can't be chosen. Keys can still reach them, and screen readers say that they aren't available. A range can't have one in it."
+    },
+    "locale": {
+      "type": "string",
+      "default": "\"en-US\"",
+      "description": "The language for names of days and months, such as \"fr\". It also sets the first day of the week, and in a field the order of day, month and year."
+    },
+    "firstDayOfWeek": {
+      "type": "number",
+      "default": "undefined",
+      "description": "0 for Sunday to 6 for Saturday. Without it, Sunday, or the first day of the locale."
+    },
+    "months": {
+      "type": "number",
+      "default": 1,
+      "description": "How many months show next to each other. A window up to 768px wide shows one."
+    },
+    "showMonthLists": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows lists to jump to a month and year."
+    },
+    "quickChoices": {
+      "type": "QuickChoice<Date>[], or QuickChoice<DateRange>[] for RangeCalendar",
+      "default": "undefined",
+      "description": "Buttons that choose for people, such as Tomorrow. Each has a label and a value, or a function that gives one."
+    },
+    "defaultMonth": {
+      "type": "Date",
+      "default": "undefined",
+      "description": "The month to show first when nothing is chosen. Without it, this month."
+    },
+    "labels": {
+      "type": "Partial<CalendarLabels>",
+      "default": "undefined",
+      "description": "Words to translate or change."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Added to the outer element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Give it an aria-label.",
+      "Use it when choosing a date is the main thing on the page.",
+      "Block days that are full, and say on the page why."
+    ],
+    "dont": [
+      "Do not use it for a birthday. Let people type that in a Datepicker with allowTyping.",
+      "Do not use it in a crowded form. Use Datepicker or DateRangePicker."
+    ]
+  },
+  "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-accent-layer-active",
+    "color-accent-layer-hover",
+    "color-accent-subtle-text",
+    "color-background-active",
+    "color-background-disabled",
+    "color-background-hover",
+    "color-border-focus",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "datepicker-cell-bg-range",
+    "datepicker-cell-bg-selected",
+    "datepicker-cell-border-today",
+    "datepicker-cell-radius",
+    "datepicker-cell-size",
+    "datepicker-cell-size-small",
+    "datepicker-cell-text-selected",
+    "datepicker-padding",
+    "radius-component-md",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-xsmall",
+    "spacing-component-lg",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "spacing-inline-xs",
+    "typography-emphasis-strong",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-font-weight",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "z-semantic-behind"
+  ]
+}

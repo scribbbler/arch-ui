@@ -766,6 +766,7 @@
   --datepicker-padding: var(--spacing-container-padding-medium);
   --datepicker-shadow: var(--shadow-component-lg);
   --datepicker-cell-size-small: var(--size-slot-xsmall);
+  --datepicker-field-width: var(--size-container-xsmall);
   --dialog-bg: var(--color-surface-overlay);
   --dialog-radius: var(--radius-component-lg);
   --dialog-shadow: var(--shadow-overlay);

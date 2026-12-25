@@ -1,0 +1,82 @@
+/* Typed field — shared by fields with buttons in them, for dates and times. See TypedField.tsx.
+   All values must be var(--token-name). No hex, pixel literals, or named colours.
+   Logical properties only: no left/right — use inline-start/inline-end. */
+
+.superui-typed-field {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+}
+
+.superui-typed-field--typing > input {
+  /* "9:15 PM" keeps its order in a page that reads from right to left. */
+  text-align: -webkit-match-parent;
+  unicode-bidi: plaintext;
+  cursor: text;
+}
+
+/* Clicked into or typing: a thick outline over the thin one, so nothing moves. */
+.superui-typed-field--typing > input[data-typing]:focus:not(:read-only) {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-typed-field--typing > input[data-typing][aria-invalid="true"]:focus:not(:read-only) {
+  outline-color: var(--color-field-border-danger);
+}
+
+.superui-typed-field--read-only > input {
+  background-color: var(--color-field-bg-readonly);
+  border-color: var(--color-field-border-readonly);
+  cursor: default;
+}
+
+/* ─── Icon and buttons at the end ────────────────────────────────────────────── */
+
+.superui-typed-field__end {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--spacing-control-gap-small);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap-small);
+}
+
+.superui-typed-field__end > span {
+  position: static;
+}
+
+.superui-typed-field__end .superui-button {
+  inline-size: var(--size-control-xsmall);
+  min-inline-size: 0;
+  block-size: var(--size-control-xsmall);
+  min-block-size: 0;
+}
+
+.superui-typed-field__end svg {
+  display: block;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+/* Room for one, two or three things. Each takes as much as a button. */
+.superui-typed-field--end-1 > input {
+  padding-inline-end: calc(var(--size-control-xsmall) + 2 * var(--spacing-control-gap-small));
+}
+
+.superui-typed-field--end-2 > input {
+  padding-inline-end: calc(2 * var(--size-control-xsmall) + 3 * var(--spacing-control-gap-small));
+}
+
+.superui-typed-field--end-3 > input {
+  padding-inline-end: calc(3 * var(--size-control-xsmall) + 4 * var(--spacing-control-gap-small));
+}
+
+/* ─── Error under the field ──────────────────────────────────────────────────── */
+
+.superui-typed-field__error {
+  margin-block-start: var(--spacing-component-xs);
+  color: var(--color-text-danger);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}

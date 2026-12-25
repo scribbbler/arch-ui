@@ -1,54 +1,146 @@
 {
   "name": "Datepicker",
   "version": "1.0.0",
-  "description": "A date selection input that displays a calendar grid popover on click, Enter, Space, or an up or down arrow. Supports min/max date constraints, multiple sizes, and custom date formatting.",
+  "description": "A field for a date, with a calendar that opens. People can also type the date, or choose a time with it. DateRangePicker has two fields for a start and an end, with one calendar.",
   "status": "stable",
   "accessibility": {
     "role": "dialog (calendar popover), grid (calendar grid), button (day cells)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown", "Shift+PageUp", "Shift+PageDown", "Enter", "Space", "Escape"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+      "PageUp",
+      "PageDown",
+      "Shift+PageUp",
+      "Shift+PageDown",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-haspopup",
       "aria-expanded",
       "aria-label",
       "aria-selected",
-      "aria-current"
+      "aria-current",
+      "aria-invalid",
+      "aria-describedby",
+      "aria-disabled"
     ],
     "notes": [
       "The input opens the calendar on click, Enter, Space, ArrowUp, or ArrowDown. Focus moves to the selected date, or today, or the nearest date that can be selected.",
       "Arrow keys navigate the calendar grid by day (left/right) or week (up/down). Home and End go to the start and end of the week, PageUp and PageDown change the month, and with Shift the year.",
       "Escape or choosing a date closes the calendar and returns focus to the input. Tabbing or clicking out of the calendar closes it without moving focus back.",
       "The calendar shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the input, or above it, or in the middle of the screen, whichever fits. Browsers without CSS anchor positioning keep it inside the element around the field.",
-      "Selected date is announced via aria-selected on its grid cell.",
+      "The name of a day is the full date, such as Wednesday, March 4, 2026. The chosen one has aria-selected on its grid cell.",
       "Buttons in the calendar show the focus ring when reached with the keyboard. The chosen day is filled with the accent color, and today has an outline and bold text.",
       "Dates outside minDate and maxDate use the native disabled attribute and are not focusable. Arrow keys stop at the first or last allowed date.",
-      "The input has a thick outline on its own edge while the calendar is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field."
+      "The input has a thick outline on its own edge while the calendar is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field.",
+      "With allowTyping, a button in the field opens the calendar, and so do the up and down arrows. The date is read when people leave the field or press Enter. An error shows below the field and is announced.",
+      "DateRangePicker is a group with two named fields. Give it an aria-label or aria-labelledby. After the first day, screen readers hear that the end date comes next.",
+      "See Calendar for blocked days and ranges."
     ]
   },
   "props": {
     "value": {
-      "type": "Date | null",
+      "type": "Date | null, or DateRange for DateRangePicker",
       "default": "null",
-      "description": "The currently selected date."
+      "description": "The chosen date, or the start and end."
+    },
+    "defaultValue": {
+      "type": "Date | null, or DateRange for DateRangePicker",
+      "default": "undefined",
+      "description": "The date at the start, for a field that remembers its own date. Use null to start empty."
     },
     "onChange": {
-      "type": "(date: Date | null) => void",
+      "type": "(date: Date | null) => void, or (range: DateRange) => void",
       "default": "undefined",
-      "description": "Callback fired when a date is selected or cleared."
+      "description": "Called when people choose, type or clear a date."
     },
     "minDate": {
       "type": "Date",
       "default": "undefined",
-      "description": "The earliest selectable date."
+      "description": "The first day people can choose. Days before it are disabled."
     },
     "maxDate": {
       "type": "Date",
       "default": "undefined",
-      "description": "The latest selectable date."
+      "description": "The last day people can choose. Days after it are disabled."
+    },
+    "isDateBlocked": {
+      "type": "(date: Date) => boolean",
+      "default": "undefined",
+      "description": "Says which days in between can't be chosen. Keys can still reach them, and screen readers say that they aren't available. A range can't have one in it."
+    },
+    "locale": {
+      "type": "string",
+      "default": "\"en-US\"",
+      "description": "The language for names of days and months, such as \"fr\". It also sets the first day of the week, and in a field the order of day, month and year."
+    },
+    "firstDayOfWeek": {
+      "type": "number",
+      "default": "undefined",
+      "description": "0 for Sunday to 6 for Saturday. Without it, Sunday, or the first day of the locale."
+    },
+    "months": {
+      "type": "number",
+      "default": "1, or 2 for DateRangePicker",
+      "description": "How many months show next to each other. A window up to 768px wide shows one."
+    },
+    "showMonthLists": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows lists to jump to a month and year."
+    },
+    "quickChoices": {
+      "type": "QuickChoice<Date>[], or QuickChoice<DateRange>[] for DateRangePicker",
+      "default": "undefined",
+      "description": "Buttons above the calendar, such as Tomorrow or Next 7 days."
+    },
+    "allowTyping": {
+      "type": "boolean",
+      "default": false,
+      "description": "Lets people type a date. The calendar opens from a button in the field. DateRangePicker always does this."
+    },
+    "showTime": {
+      "type": "boolean",
+      "default": false,
+      "description": "Asks for a time as well, below the calendar. Not in DateRangePicker."
+    },
+    "timeFormat": {
+      "type": "'12' | '24'",
+      "default": "\"12\"",
+      "description": "12 or 24 hours, with showTime."
+    },
+    "timeStep": {
+      "type": "number",
+      "default": 30,
+      "description": "Minutes between the times in the list, with showTime."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that empties the field."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the date, but nobody can change it."
+    },
+    "labels": {
+      "type": "Partial<DatepickerLabels>",
+      "default": "undefined",
+      "description": "Words to translate or change."
     },
     "placeholder": {
       "type": "string",
       "default": "\"Select date\"",
-      "description": "Placeholder text shown when no date is selected."
+      "description": "Shown in the empty field. With allowTyping it is the format, unless you set it."
     },
     "disabled": {
       "type": "boolean",
@@ -63,7 +155,7 @@
     "formatString": {
       "type": "string",
       "default": "\"MM/DD/YYYY\"",
-      "description": "Date format string used to display the selected date in the input."
+      "description": "How the date looks and is read, made of DD, MM and YYYY. With a locale, the order of that language."
     },
     "className": {
       "type": "string",
@@ -95,16 +187,19 @@
     "do": [
       "Always provide an accessible label via aria-label or a linked FormLabel.",
       "Set minDate and maxDate to constrain selection to valid date ranges.",
-      "Use the formatString prop to match the locale expectations of your users."
+      "Use the formatString prop to match the locale expectations of your users.",
+      "Turn on allowTyping for dates that people know by heart, such as a birthday.",
+      "Use DateRangePicker for a start and an end."
     ],
     "dont": [
-      "Do not use for date-time selection — pair with Timepicker for time input.",
+      "Do not put a Datepicker and a Timepicker side by side for one moment. Use showTime.",
       "Do not omit a label — provide aria-label if no visible label is present.",
       "Do not set minDate after maxDate."
     ]
   },
   "tokens": [
     "border-width-control",
+    "border-width-default",
     "border-width-focus",
     "border-width-strong",
     "color-accent-layer-active",
@@ -113,12 +208,15 @@
     "color-background-active",
     "color-background-disabled",
     "color-background-hover",
+    "color-border-divider",
     "color-border-focus",
     "color-field-bg",
     "color-field-bg-disabled",
+    "color-field-bg-readonly",
     "color-field-border",
     "color-field-border-danger",
     "color-field-border-disabled",
+    "color-field-border-readonly",
     "color-field-border-success",
     "color-field-border-typing",
     "color-field-placeholder",
@@ -127,6 +225,7 @@
     "color-icon-danger",
     "color-icon-success",
     "color-surface-overlay",
+    "color-text-danger",
     "color-text-default",
     "color-text-disabled",
     "color-text-subtle",
@@ -137,6 +236,7 @@
     "datepicker-cell-size",
     "datepicker-cell-size-small",
     "datepicker-cell-text-selected",
+    "datepicker-field-width",
     "datepicker-padding",
     "datepicker-shadow",
     "motion-semantic-duration-fast",
@@ -147,11 +247,13 @@
     "size-control-small",
     "size-control-xsmall",
     "size-icon-medium",
+    "size-icon-small",
     "spacing-component-lg",
     "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-control-gap",
+    "spacing-control-gap-small",
     "spacing-field-padding-x",
     "spacing-focus-offset",
     "spacing-inline-xs",

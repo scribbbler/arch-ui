@@ -209,7 +209,27 @@ export {
 export { MenuButton, type MenuButtonProps } from "./MenuButton";
 
 // --- Date & Time ---
-export { Datepicker, type DatepickerProps, type DatepickerSize } from "./Datepicker";
+export {
+  Datepicker,
+  DateRangePicker,
+  DEFAULT_DATEPICKER_LABELS,
+  type DateRangePickerProps,
+  type DatepickerLabels,
+  type DatepickerProps,
+  type DatepickerSize,
+} from "./Datepicker";
+
+// --- Calendar ---
+export {
+  Calendar,
+  RangeCalendar,
+  DEFAULT_CALENDAR_LABELS,
+  type CalendarLabels,
+  type CalendarProps,
+  type DateRange,
+  type QuickChoice,
+  type RangeCalendarProps,
+} from "./Calendar";
 export { Timepicker, type TimepickerProps, type TimepickerSize } from "./Timepicker";
 export { TimezonePicker, type TimezonePickerProps, type TimezonePickerSize } from "./TimezonePicker";
 

@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "Calendar.css | .superui-datepicker__day--range-end::before | inline-size | raw share | 50%": "Half a day cell, so the range joins up under the round ends.",
+    "Calendar.css | .superui-datepicker__day--range-start::before | inline-size | raw share | 50%": "Half a day cell, so the range joins up under the round ends."
+  }
+}

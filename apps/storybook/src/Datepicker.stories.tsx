@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Datepicker } from '@superuikit/components';
+import { DateRangePicker, Datepicker } from '@superuikit/components';
 
 function DatepickerDemo(props: React.ComponentProps<typeof Datepicker>) {
   const [value, setValue] = useState<Date | null>(props.value ?? null);
@@ -46,4 +46,20 @@ export const Compact: Story = {
     size: 'compact',
     'aria-label': 'Select date',
   },
+};
+
+export const Typing: Story = {
+  args: { allowTyping: true, clearable: true, value: new Date(2026, 2, 12), 'aria-label': 'Class date' },
+};
+
+export const WithTime: Story = {
+  args: { allowTyping: true, showTime: true, 'aria-label': 'Firing' },
+};
+
+export const ReadOnly: Story = {
+  args: { readOnly: true, value: new Date(2026, 2, 12), 'aria-label': 'Class date' },
+};
+
+export const Range: Story = {
+  render: () => <DateRangePicker aria-label="Studio rental" clearable />,
 };

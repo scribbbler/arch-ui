@@ -5,8 +5,6 @@ They are candidates for Phase 5 (Composite Components) or future releases.
 
 ## High Priority (commonly used)
 - **Snackbar** — Bottom-anchored brief message (differs from Toast in position/behavior)
-- **DatePicker** — Calendar picker with date range, min/max, disabled dates, locale
-- **TimePicker** — Time input with 12h/24h format, step control
 - **SegmentedControl** — Mutually exclusive toggle group (like iOS segmented control)
 - **PinCode** — Multi-digit PIN input with auto-advance between fields
 - **ButtonGroup** — Grouped buttons with mutual exclusivity (radio-like)
@@ -35,6 +33,6 @@ They are candidates for Phase 5 (Composite Components) or future releases.
 - **Placeholder** — Content placeholder distinct from Skeleton
 
 ## Notes
-- Components marked [v0.2] in the plan: Combobox/Autocomplete, DatePicker, TimePicker, DataTable, CommandPalette, NavigationBar, SideNavigation, TreeView, DragAndDropList, Rating, InlineEdit, Tour
+- Components marked [v0.2] in the plan: Combobox/Autocomplete, DataTable, CommandPalette, NavigationBar, SideNavigation, TreeView, DragAndDropList, Rating, InlineEdit, Tour
 - ColorPicker is explicitly deferred until demand warrants it
 - Some common components already exist in Super UI under different names (e.g., "Check" = "Checkbox", "Switch" = "Toggle")

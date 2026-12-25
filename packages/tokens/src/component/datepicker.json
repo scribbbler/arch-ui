@@ -35,6 +35,10 @@
     "cell-size-small": {
       "$value": "{size.slot.xsmall}",
       "$type": "dimension"
+    },
+    "field-width": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
     }
   }
 }

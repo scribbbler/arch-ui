@@ -1,7 +1,8 @@
 ---
 sidebar_label: Date picker
 title: "Date picker"
-description: "A calendar-based input for selecting a single date or date range with a dropdown calendar popover."
+description: "A date picker is a field for a date. People type it, or choose it in a calendar."
+keywords: [calendar input, date input, date field, date range, datetime picker, birthday]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
@@ -9,135 +10,218 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Datepicker } from '../../../../packages/components/src/Datepicker';
+import { DateRangePicker, Datepicker } from '../../../../packages/components/src/Datepicker';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Field = ({label, id, children}) => (
+  <div style={{flex: '1 1 calc(var(--spacing-component-xl) * 8)', minWidth: 0}}>
+    <label id={`${id}-label`} htmlFor={id}>{label}</label>
+    {children}
+  </div>
+);
+
+export const march = (day, hour = 0) => new Date(2026, 2, day, hour);
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '300px', width: '100%'}}>
-    <Datepicker placeholder="Select a date" />
-  </div>
-</div>
+<Demo>
+  <Field label="Class date" id="dp-one"><Datepicker id="dp-one" allowTyping clearable defaultValue={march(12)} /></Field>
+</Demo>
 
-**Common alternative names**
+A date picker takes one line in a form. A calendar opens when people want one.
 
-Calendar, date selector, date input
+## Pick it when
 
-Usage guidelines coming soon.
+- People give a date in a form.
+- They need a start and an end, such as a rental.
+
+### When something else fits better
+
+| What is happening | Use |
+|-------------------|-----|
+| Choosing a date is the main thing on the page | [Calendar](/components/calendar) |
+| People only need a time | [Time picker](/components/time-picker) |
+| There are only a few dates | [Radio](/components/radio) or [Select](/components/select) |
+
+## Make it helpful
+
+### Let people type
+
+Turn on typing for most forms. It is the fastest way to give a birthday. `3/4/26`, `March 4` and `03-04-2026` all work.
+
+If the text isn't a date, the field says how to write one.
+
+### Ask for a start and an end
+
+Two fields share one calendar. If people type the dates the wrong way around, the fields swap them.
+
+<Demo>
+  <Field label="Studio rental" id="dp-range"><DateRangePicker id="dp-range" aria-labelledby="dp-range-label" clearable defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} /></Field>
+</Demo>
+
+### Add a time
+
+For one moment, such as a kiln firing, ask for the day and the time in one field.
+
+<Demo>
+  <Field label="Kiln firing" id="dp-time"><Datepicker id="dp-time" allowTyping showTime defaultValue={march(12, 14)} /></Field>
+</Demo>
+
+### Speak their language
+
+Set the language. The names, the order of the date and the first day of the week follow.
+
+<Demo>
+  <Field label="Date du cours" id="dp-fr"><Datepicker id="dp-fr" allowTyping locale="fr" defaultValue={march(12)} /></Field>
+</Demo>
+
+## Watch out for
+
+- **Don't open on last year.** Set a first day if the past makes no sense.
+- **Say which time zone.** If people are far apart, add a [time zone](/components/time-picker).
+
+## Make it work for everyone
+
+- **Give the field a label.** The gray format in the field isn't one.
+- **Down arrow** opens the calendar. **Escape** closes it and goes back to the field.
+- **Errors use words.** Screen readers hear them too.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Enter date | Class date |
+| Invalid date | Write a date like 03/04/2026 |
+| Date out of range | Choose 03/04/2026 or later |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { useState } from 'react';
+import { DateRangePicker, type DateRange } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-Date Picker renders a text input that opens a calendar popover on focus or click. Users can type a date directly or select one from the calendar grid.
-
-```jsx
-import { DatePicker } from '@superuikit/components';
-
-function Example() {
-  const [date, setDate] = React.useState(null);
-
+export function Rental() {
+  const [range, setRange] = useState<DateRange>({ start: null, end: null });
   return (
-    <DatePicker
-      value={date}
-      onChange={setDate}
-      placeholder="Select a date"
-    />
+    <>
+      <label id="rental-label" htmlFor="rental">Studio rental</label>
+      <DateRangePicker
+        id="rental"
+        aria-labelledby="rental-label"
+        value={range}
+        onChange={setRange}
+        minDate={new Date()}
+      />
+    </>
   );
 }
 ```
 
-### Date range
+For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setDate} />`.
 
-Select a start and end date for range-based use cases like booking or filtering.
+<h2 id="rules">Rules</h2>
 
-```jsx
-<DatePicker
-  range
-  value={[startDate, endDate]}
-  onChange={([start, end]) => {
-    setStartDate(start);
-    setEndDate(end);
-  }}
-/>
-```
+- Always give the field a label, with `htmlFor` or `aria-label`. A range also needs `aria-labelledby` or `aria-label`.
+- Set `value`, or set `defaultValue`. With neither, a `Datepicker` stays empty.
+- Check the date on your server too.
+- Never read the date with `toISOString()`. It can give the day before.
 
----
+<h2 id="names">Names in code</h2>
 
-### Min and max dates
+- `Datepicker` is for one date, with or without a time.
+- `DateRangePicker` is for a start and an end.
+- `Calendar` and `RangeCalendar` have no field. See [Calendar](/components/calendar).
 
-Constrain the selectable range to prevent invalid selections.
+<h2 id="props">Props</h2>
 
-```jsx
-<DatePicker
-  value={date}
-  onChange={setDate}
-  minDate={new Date('2024-01-01')}
-  maxDate={new Date('2024-12-31')}
-/>
-```
-
----
-
-## Expected props
+<h3>Both</h3>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `Date \| null` | `null` | The currently selected date. |
-| `onChange` | `(date: Date \| null) => void` | `undefined` | Called when the selected date changes. |
-| `range` | `boolean` | `false` | Enables date range selection. |
-| `minDate` | `Date` | `undefined` | Earliest selectable date. |
-| `maxDate` | `Date` | `undefined` | Latest selectable date. |
-| `placeholder` | `string` | `'Select a date'` | Placeholder text in the input trigger. |
-| `disabled` | `boolean` | `false` | Disables the entire picker. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size variant for the input trigger. |
-| `error` | `boolean` | `false` | Shows an error border style. |
-| `formatString` | `string` | `'yyyy/MM/dd'` | Date format string for the input display. |
+|------|------|---------|-------------|
+| `value` | `Date \| null` or `DateRange` | | Kept by your app |
+| `defaultValue` | `Date \| null` or `DateRange` | | The date at the start |
+| `onChange` | `(value) => void` | | Called when people choose, type or clear |
+| `minDate`, `maxDate` | `Date` | | First and last day people can choose |
+| `isDateBlocked` | `(date) => boolean` | | Days in between that they can't |
+| `locale` | `string` | `'en-US'` | Language, such as `'fr'` |
+| `firstDayOfWeek` | `number` | From the locale | 0 for Sunday to 6 for Saturday |
+| `formatString` | `string` | From the locale | Made of `DD`, `MM` and `YYYY` |
+| `months` | `number` | `1`, or `2` for a range | Months next to each other |
+| `showMonthLists` | `boolean` | `false` | Lists of months and years |
+| `quickChoices` | `QuickChoice[]` | | Buttons above the calendar |
+| `clearable` | `boolean` | `false` | A button that empties the field |
+| `size` | `'compact' \| 'default' \| 'large'` | `'default'` | Height of the field |
+| `disabled`, `readOnly` | `boolean` | `false` | |
+| `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon in the field |
+| `preloading` | `boolean` | `false` | A gray shape in place of the field |
+| `labels` | `Partial<DatepickerLabels>` | | Words to translate, errors too |
+| `className` | `string` | | |
 
----
+<h3>Only Datepicker</h3>
 
-## Accessibility
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `allowTyping` | `boolean` | `false` | People can type |
+| `showTime` | `boolean` | `false` | Asks for a time too |
+| `timeFormat` | `'12' \| '24'` | `'12'` | |
+| `timeStep` | `number` | `30` | Minutes between times |
+| `placeholder` | `string` | `'Select date'` | The format, with `allowTyping` |
+| `ref` | `Ref` | | Points to the input |
 
-- The calendar grid should use `role="grid"` with `role="gridcell"` for each day.
-- Arrow keys navigate between days, months, and years within the calendar.
-- The input trigger should announce the selected date to screen readers.
-- Escape closes the popover and returns focus to the input.
-- Dates outside the min/max range should be marked with `aria-disabled`.
+The `ref` of `DateRangePicker` points to the outer element.
 
----
+<h2 id="states">States</h2>
 
-## Best practices
+| State | Look |
+|-------|------|
+| Typing or open | Thick outline |
+| Focus with keys | Blue ring |
+| Error | Red outline, with words below |
+| Complete | Green outline and tick |
+| Read-only | Gray background |
+| Disabled | Gray background and text |
 
-**Do:**
-- Use Date Picker when users need to select a specific calendar date.
-- Provide `minDate` and `maxDate` to prevent out-of-range selections.
-- Allow direct keyboard entry in the text input for power users.
+The days look as in [Calendar](/components/calendar?tab=build#states).
 
-**Don't:**
-- Do not use Date Picker for time-only selection -- use Time Picker instead.
-- Do not use Date Picker for selecting relative dates like "last 7 days" -- use a dropdown with predefined ranges.
+<h2 id="limits">Known limits</h2>
+
+- Only the Gregorian calendar.
+- Dates and times are in the time zone of the device.
+- A typed year of two numbers is at most 20 years ahead. `85` is 1985.
+- A range has no times.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The calendar is a `dialog`. Focus goes to the chosen day, or today, and back when it closes.
+- The date is read when people leave the field or press Enter. Enter doesn't send a form with a wrong date.
+- An error is announced, and describes the field.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `datepicker-cell-size`, `datepicker-cell-radius` | Size and corners of a day |
+| `datepicker-cell-bg-selected`, `datepicker-cell-text-selected` | The chosen day |
+| `datepicker-cell-bg-range` | The band of a range |
+| `datepicker-cell-border-today` | The outline of today |
+| `datepicker-field-width` | How narrow a field of a range gets before the two go below each other |
+| `datepicker-shadow` | Shadow of the calendar |
+
+<h2 id="release-notes">Release notes</h2>
+
+- Not released yet: `DateRangePicker`, and every prop here that isn't in the last release, such as `allowTyping`, `showTime` and `isDateBlocked`.
+- Not released yet: screen readers hear the full date of each day, not only its number.
 
 </TabItem>
 </Tabs>

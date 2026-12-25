@@ -211,6 +211,7 @@ export const componentCategories: ComponentCategory[] = [
       'slider',
       'pin-code',
       'phone-input',
+      'calendar',
       'date-picker',
       'time-picker',
       'segmented-control',

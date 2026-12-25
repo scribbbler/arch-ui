@@ -122,8 +122,11 @@ describe('Datepicker — calendar', () => {
 
 const june15 = new Date(2025, 5, 15); // A Sunday
 
-const getDay = (name: string) =>
-  screen.getAllByRole('button', { name }).find((day) => !day.className.includes('--outside'));
+/** A day of the month that shows. Its name is the full date, so this looks at its number. */
+const getDay = (number: string) =>
+  screen
+    .getAllByRole('button')
+    .find((day) => day.textContent === number && !day.className.includes('--outside')) as HTMLElement;
 
 describe('Datepicker — calendar grid', () => {
   it('puts every date in the column of its weekday', async () => {
@@ -140,7 +143,7 @@ describe('Datepicker — calendar grid', () => {
   it('lays out the headings and each week in the same seven columns', async () => {
     render(<Datepicker aria-label="Date" value={june15} />);
     await userEvent.click(screen.getByRole('textbox'));
-    const getStyle = createStyleResolver(['Datepicker/Datepicker.css']);
+    const getStyle = createStyleResolver(['Calendar/Calendar.css', 'Datepicker/Datepicker.css']);
 
     const rows = within(screen.getByRole('grid')).getAllByRole('row');
     rows.forEach((row) => {
@@ -256,7 +259,7 @@ describe('Datepicker — keyboard', () => {
     expect(screen.getByRole('grid').querySelectorAll('[tabindex="0"]')).toHaveLength(1);
     /* A browser then moves on from the input. user.tab() can't, because it starts
        from the day, which is gone. */
-    fireEvent.keyDown(screen.getByRole('button', { name: '15' }), { key: 'Tab' });
+    fireEvent.keyDown(getDay('15'), { key: 'Tab' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('textbox')).toHaveFocus();
   });

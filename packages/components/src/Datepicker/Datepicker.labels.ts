@@ -1,0 +1,38 @@
+import { DEFAULT_CALENDAR_LABELS, type CalendarLabels } from '../Calendar';
+
+export interface DatepickerLabels extends CalendarLabels {
+  /** Name of the calendar that opens. */
+  calendar: string;
+  /** Name of the button that opens it. */
+  open: string;
+  /** Name of the button that empties the field. */
+  clear: string;
+  startDate: string;
+  endDate: string;
+  time: string;
+  /** Closes the calendar after people choose a day and a time. */
+  done: string;
+  /** Shown when the typed text isn't a date. `example` is written the right way. */
+  notADate: (example: string) => string;
+  /** Shown for a typed date before `minDate`. */
+  tooEarly: (first: string) => string;
+  /** Shown for a typed date after `maxDate`. */
+  tooLate: (last: string) => string;
+  /** Shown for a typed date that is blocked, or a range with a blocked day in it. */
+  notAvailable: string;
+}
+
+export const DEFAULT_DATEPICKER_LABELS: DatepickerLabels = {
+  ...DEFAULT_CALENDAR_LABELS,
+  calendar: 'Calendar',
+  open: 'Open the calendar',
+  clear: 'Clear the date',
+  startDate: 'Start date',
+  endDate: 'End date',
+  time: 'Time',
+  done: 'Done',
+  notADate: (example) => `Write a date like ${example}`,
+  tooEarly: (first) => `Choose ${first} or later`,
+  tooLate: (last) => `Choose ${last} or earlier`,
+  notAvailable: "This date isn't available",
+};

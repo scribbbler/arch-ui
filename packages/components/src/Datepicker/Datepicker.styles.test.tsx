@@ -7,7 +7,7 @@ import { Datepicker } from './Datepicker';
 
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
 
-const resolveStyle = createStyleResolver(['Datepicker/Datepicker.css']);
+const resolveStyle = createStyleResolver(['Calendar/Calendar.css', 'Datepicker/Datepicker.css']);
 const themes: Theme[] = ['light', 'dark'];
 const ring = 'var(--border-width-focus) solid var(--color-border-focus)';
 const thick = 'var(--border-width-strong) solid var(--color-field-border-typing)';
@@ -31,7 +31,7 @@ describe('Datepicker styles', () => {
     render(<Datepicker aria-label="Field" />);
     const field = screen.getByRole('textbox');
     await user.click(field);
-    await user.click(screen.getByRole('button', { name: '15' }));
+    await user.click(screen.getByText('15'));
     expect(field).toHaveFocus();
     expect(resolveStyle(field, 'outline')).toBe('none');
   });

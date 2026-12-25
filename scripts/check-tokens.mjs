@@ -50,6 +50,7 @@ const SHARED = {
   'checkbox-v2': 'checkbox', 'checkbox-group': 'checkbox', 'radio-v2': 'radio', 'radio-group': 'radio', 'tabs-motion': 'tabs',
   'table-semantic': 'table', 'table-grid': 'table', 'data-table': 'table', 'file-uploader-basic': 'file-upload',
   'button-timed': 'button', 'tag-group': 'tag', 'timezone-picker': 'timepicker', 'avatar-group': 'avatar',
+  'calendar': 'datepicker',
 };
 
 /* ── A small stylesheet reader ──────────────────────────────────────────── */
