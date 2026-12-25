@@ -52,21 +52,24 @@
     ]
   },
   "tokens": [
+    "app-nav-bar-bg",
+    "app-nav-bar-divider",
+    "app-nav-bar-indicator",
+    "app-nav-bar-text-current",
     "border-width-default",
-    "border-width-medium",
-    "color-background-default",
-    "color-border-default",
+    "border-width-focus",
+    "border-width-strong",
     "color-border-focus",
     "color-text-default",
     "color-text-subtle",
-    "spacing-10",
-    "spacing-16",
-    "spacing-2",
-    "spacing-32",
-    "spacing-4",
-    "spacing-40",
-    "spacing-8",
-    "typography-scale-label-medium-font-size",
-    "typography-weight-semibold"
+    "spacing-component-lg",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-container-gap-xlarge",
+    "spacing-container-padding-xlarge",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "typography-emphasis-strong",
+    "typography-scale-label-medium-font-size"
   ]
 }

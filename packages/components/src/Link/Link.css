@@ -6,6 +6,7 @@
   font-size: inherit;
   line-height: inherit;
   text-decoration: underline;
+  text-decoration-thickness: var(--link-underline-width);
   text-underline-position: under;
   cursor: pointer;
   transition: color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
@@ -24,10 +25,10 @@
 }
 
 .superui-link:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-1);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
   text-decoration: none;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-component-sm);
 }
 
 /* Default variant */
@@ -35,7 +36,7 @@
   --link-color: var(--color-text-link);
   --link-color-hover: var(--color-text-link-hover);
   --link-color-visited: var(--color-text-link-visited);
-  --link-color-active: var(--color-text-link-hover);
+  --link-color-active: var(--color-accent-text-active);
 }
 
 /* Subtle variant */
@@ -43,7 +44,7 @@
   --link-color: var(--color-text-subtle);
   --link-color-hover: var(--color-text-link-hover);
   --link-color-visited: var(--color-text-link-visited);
-  --link-color-active: var(--color-text-link-hover);
+  --link-color-active: var(--color-accent-text-active);
 }
 
 /* Inverse variant */
@@ -84,8 +85,8 @@
 /* External indicator */
 .superui-link__external-icon {
   display: inline-block;
-  margin-inline-start: var(--spacing-4);
+  margin-inline-start: var(--spacing-component-xs);
   vertical-align: middle;
-  width: 0.85em;
-  height: 0.85em;
+  width: var(--size-text-height);
+  height: var(--size-text-height);
 }

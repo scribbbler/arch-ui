@@ -22,7 +22,7 @@
   flex-direction: column;
   list-style-type: none;
   width: 100%;
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  border-block-end: var(--border-width-default) solid var(--accordion-divider);
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
@@ -37,17 +37,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   inline-size: 100%;
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-20);
+  padding-block: var(--accordion-padding-y);
+  padding-inline: var(--accordion-padding-x);
   background: transparent;
   border: none;
   cursor: pointer;
   text-align: start;
   font-family: inherit;
   font-size: var(--typography-scale-paragraph-medium-font-size);
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-strong);
   color: var(--color-text-default);
   margin: 0;
   outline: none;
@@ -58,8 +58,8 @@
 }
 
 .superui-accordion__trigger:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
@@ -81,8 +81,13 @@
   align-items: center;
   flex-shrink: 0;
   color: var(--color-text-subtle);
-  transition: transform var(--motion-duration-normal) var(--motion-semantic-easing-default);
+  transition: transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
   transform-origin: center;
+}
+
+.superui-accordion__arrow {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-accordion__trigger[aria-expanded="true"] .superui-accordion__icon {
@@ -105,7 +110,7 @@
   overflow: hidden;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-duration-normal) var(--motion-semantic-easing-default);
+  transition: grid-template-rows var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
 .superui-accordion__panel[data-open="true"] {
@@ -117,9 +122,9 @@
 }
 
 .superui-accordion__content {
-  padding-block-start: var(--spacing-24);
-  padding-block-end: var(--spacing-32);
-  padding-inline: var(--spacing-24);
+  padding-block-start: var(--spacing-component-xl);
+  padding-block-end: var(--spacing-container-padding-xlarge);
+  padding-inline: var(--accordion-padding-x); /* Lines up with the title. */
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);

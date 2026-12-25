@@ -4,14 +4,14 @@
 .superui-pagination {
   display: flex;
   align-items: center;
-  color: var(--color-background-inverse);
+  color: var(--color-text-default);
 }
 
 .superui-pagination__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -26,29 +26,29 @@
   padding-inline: 0;
 }
 
-.superui-pagination--mini .superui-pagination__item .superui-button { min-inline-size: var(--spacing-28); }
-.superui-pagination--compact .superui-pagination__item .superui-button { min-inline-size: var(--spacing-36); }
-.superui-pagination--default .superui-pagination__item .superui-button { min-inline-size: var(--spacing-48); }
-.superui-pagination--large .superui-pagination__item .superui-button { min-inline-size: var(--spacing-56); }
+.superui-pagination--mini .superui-pagination__item .superui-button { min-inline-size: var(--size-control-xsmall); }
+.superui-pagination--compact .superui-pagination__item .superui-button { min-inline-size: var(--size-control-small); }
+.superui-pagination--default .superui-pagination__item .superui-button { min-inline-size: var(--size-control-medium); }
+.superui-pagination--large .superui-pagination__item .superui-button { min-inline-size: var(--size-control-large); }
 
 /* ─── Max label ────────────────────────────────────────────────────────────── */
 
 .superui-pagination__max-label {
-  margin-inline-start: var(--spacing-8);
-  margin-inline-end: var(--spacing-16);
+  margin-inline-start: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-lg);
 }
 
 /* ─── Dropdown container ───────────────────────────────────────────────────── */
 
 .superui-pagination__dropdown {
   position: relative;
-  margin-inline-start: var(--spacing-16);
-  margin-inline-end: var(--spacing-8);
+  margin-inline-start: var(--spacing-component-lg);
+  margin-inline-end: var(--spacing-component-sm);
 }
 
 .superui-pagination__dropdown:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* Ellipsis — match button height per size */
@@ -61,25 +61,25 @@
 }
 
 .superui-pagination--mini .superui-pagination__ellipsis {
-  min-inline-size: var(--spacing-20);
-  block-size: var(--spacing-28);
+  min-inline-size: var(--size-icon-medium);
+  block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
 }
 
 .superui-pagination--compact .superui-pagination__ellipsis {
-  min-inline-size: var(--spacing-24);
-  block-size: var(--spacing-36);
+  min-inline-size: var(--size-icon-large);
+  block-size: var(--size-control-small);
   font-size: var(--typography-scale-label-small-font-size);
 }
 
 .superui-pagination--default .superui-pagination__ellipsis {
-  min-inline-size: var(--spacing-32);
-  block-size: var(--spacing-48);
+  min-inline-size: var(--size-icon-xlarge);
+  block-size: var(--size-control-medium);
   font-size: var(--typography-scale-label-medium-font-size);
 }
 
 .superui-pagination--large .superui-pagination__ellipsis {
-  min-inline-size: var(--spacing-36);
-  block-size: var(--spacing-56);
+  min-inline-size: var(--size-control-small);
+  block-size: var(--size-control-large);
   font-size: var(--typography-scale-label-large-font-size);
 }

@@ -1,7 +1,7 @@
 {
   "name": "Tabs",
   "version": "1.0.0",
-  "description": "A controlled tab component supporting horizontal and vertical orientations with two visual variants: line (bottom-border indicator) and enclosed (folder-tab style). Fully keyboard accessible with arrow-key navigation.",
+  "description": "A controlled tab component supporting horizontal and vertical orientations with two visual variants: line (a line under the active tab) and enclosed (tabs with a tinted active background). Fully keyboard accessible with arrow-key navigation.",
   "status": "stable",
   "accessibility": {
     "role": "tablist",
@@ -42,7 +42,7 @@
     "variant": {
       "type": "'line' | 'enclosed'",
       "default": "line",
-      "description": "Visual style. 'line' shows a bottom border on the active tab. 'enclosed' renders tabs as folder-style raised cards."
+      "description": "Visual style. 'line' shows a line along the edge of the active tab. 'enclosed' also gives the active tab a tinted background and rounded outer corners."
     },
     "orientation": {
       "type": "'horizontal' | 'vertical'",
@@ -66,8 +66,8 @@
     }
   },
   "variants": {
-    "line": "Default. Active tab is underlined with the primary action colour. Works on light and dark surfaces.",
-    "enclosed": "Active tab appears raised like a folder tab. Best used above a bordered content panel."
+    "line": "Default. The active tab has a line in the accent colour, which covers the grey line beside the tabs.",
+    "enclosed": "The active tab also has a tinted background. Best used above a bordered content panel."
   },
   "usage": {
     "do": [
@@ -84,29 +84,30 @@
     ]
   },
   "tokens": [
-    "border-width-default",
-    "border-width-medium",
-    "color-background-subtle",
-    "color-border-default",
+    "border-width-divider",
+    "border-width-focus",
+    "color-accent-subtle-text",
+    "color-background-selected",
     "color-border-focus",
-    "color-border-selected",
-    "color-surface-base",
     "color-text-default",
     "color-text-disabled",
-    "color-text-subtle",
-    "motion-duration-fast",
+    "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-sm",
-    "spacing-10",
-    "spacing-12",
-    "spacing-16",
-    "spacing-2",
-    "spacing-24",
-    "spacing-4",
-    "spacing-6",
-    "spacing-8",
-    "typography-scale-label-small-font-size",
-    "typography-scale-label-small-line-height",
-    "typography-weight-regular"
+    "size-column-small",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "tabs-divider",
+    "tabs-gap",
+    "tabs-height",
+    "tabs-indicator",
+    "tabs-indicator-width",
+    "tabs-padding-x",
+    "tabs-panel-padding",
+    "tabs-radius",
+    "tabs-text",
+    "tabs-text-selected",
+    "tabs-weight",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height"
   ]
 }

@@ -58,22 +58,23 @@
     ]
   },
   "tokens": [
+    "accordion-divider",
+    "accordion-padding-x",
+    "accordion-padding-y",
     "border-width-default",
-    "color-border-default",
+    "border-width-focus",
     "color-border-focus",
     "color-text-default",
     "color-text-disabled",
     "color-text-subtle",
-    "motion-duration-normal",
+    "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
-    "spacing-16",
-    "spacing-2",
-    "spacing-20",
-    "spacing-24",
-    "spacing-32",
-    "spacing-8",
+    "size-icon-medium",
+    "spacing-component-xl",
+    "spacing-container-padding-xlarge",
+    "spacing-control-gap",
+    "typography-emphasis-strong",
     "typography-scale-paragraph-medium-font-size",
-    "typography-scale-paragraph-medium-line-height",
-    "typography-weight-semibold"
+    "typography-scale-paragraph-medium-line-height"
   ]
 }

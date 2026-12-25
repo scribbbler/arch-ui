@@ -39,5 +39,17 @@
     "role": "link",
     "keyboard": "Tab to reveal, Enter to activate and jump to main content",
     "notes": "Uses the visually-hidden-until-focused technique. Appears only on keyboard focus, skipping repetitive navigation for keyboard and screen reader users."
-  }
+  },
+  "tokens": [
+    "border-width-focus",
+    "color-border-focus",
+    "radius-component-sm",
+    "shadow-component-md",
+    "skip-nav-bg",
+    "skip-nav-layer",
+    "skip-nav-text",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-focus-offset"
+  ]
 }

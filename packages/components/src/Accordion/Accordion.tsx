@@ -129,7 +129,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
               >
                 <span>{item.title}</span>
                 <span className="superui-accordion__icon">
-                  <KeyboardArrowDownIcon size={20} />
+                  <KeyboardArrowDownIcon className="superui-accordion__arrow" />
                 </span>
               </button>
             </h3>

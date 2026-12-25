@@ -37,15 +37,15 @@
   },
   "tokens": [
     "border-width-default",
-    "border-width-medium",
-    "color-background-default",
-    "color-border-default",
+    "border-width-focus",
     "color-border-focus",
+    "color-surface-base",
     "color-text-default",
-    "spacing-12",
-    "spacing-16",
-    "spacing-2",
-    "spacing-24",
-    "spacing-8"
+    "header-navigation-divider",
+    "header-navigation-padding-x",
+    "header-navigation-padding-y",
+    "spacing-component-lg",
+    "spacing-control-gap",
+    "spacing-focus-offset"
   ]
 }

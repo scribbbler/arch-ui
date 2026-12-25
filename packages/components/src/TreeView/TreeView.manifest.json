@@ -55,14 +55,16 @@
   },
   "tokens": [
     "border-width-default",
-    "border-width-medium",
-    "color-background-muted",
-    "color-border-default",
+    "border-width-focus",
+    "color-background-hover",
+    "color-border-divider",
     "color-border-focus",
     "color-text-default",
-    "spacing-14",
-    "spacing-2",
-    "spacing-4",
-    "spacing-6"
+    "size-icon-small",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "tree-view-bg-selected",
+    "tree-view-text-selected"
   ]
 }

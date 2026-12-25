@@ -66,7 +66,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       >
         {children}
         {external && (
-          <OpenInNewIcon className="superui-link__external-icon" size={16} />
+          <OpenInNewIcon className="superui-link__external-icon" />
         )}
       </a>
     );

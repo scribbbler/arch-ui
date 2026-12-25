@@ -229,9 +229,6 @@
     }
   },
   "packages/components/src/Link/Link.css": {
-    "superui/no-hardcoded-values": {
-      "count": 2
-    },
     "superui/no-unknown-token": {
       "count": 4
     }
@@ -348,7 +345,7 @@
   },
   "packages/components/src/SkipNav/SkipNav.css": {
     "superui/no-hardcoded-values": {
-      "count": 5
+      "count": 3
     }
   },
   "packages/components/src/Slider/Slider.css": {
@@ -358,11 +355,6 @@
   },
   "packages/components/src/Stack/Stack.css": {
     "superui/no-unknown-token": {
-      "count": 1
-    }
-  },
-  "packages/components/src/Tabs/Tabs.css": {
-    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
@@ -383,11 +375,6 @@
   },
   "packages/components/src/Tooltip/Tooltip.tsx": {
     "superui/no-inline-style": {
-      "count": 1
-    }
-  },
-  "packages/components/src/TreeView/TreeView.css": {
-    "superui/no-hardcoded-values": {
       "count": 1
     }
   },

@@ -25,7 +25,7 @@ export const Inverse: Story = {
   args: { href: '#', variant: 'inverse', children: 'Inverse link' },
   decorators: [
     (Story) => (
-      <div style={{ background: '#1a1a2e', padding: 16 }}>
+      <div style={{ background: 'var(--color-background-inverse)', padding: 16 }}>
         <Story />
       </div>
     ),

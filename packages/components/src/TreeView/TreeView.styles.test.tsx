@@ -1,0 +1,20 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { createStyleResolver } from '../test-utils/cascade';
+import { contrast, type Theme } from '../test-utils/contrast';
+import { TreeView } from './TreeView';
+
+/** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
+
+const resolveStyle = createStyleResolver(['TreeView/TreeView.css']);
+
+describe('TreeView styles', () => {
+  it.each<Theme>(['light', 'dark'])('has a readable selected item in the %s theme', (theme) => {
+    render(<TreeView items={[{ id: 'a', label: 'Files' }]} selectedId="a" />);
+    const content = screen.getByText('Files').closest('.superui-tree-view__node-content') as Element;
+    const background = resolveStyle(content, 'background-color');
+    expect(background).toBe('var(--tree-view-bg-selected)');
+    expect(resolveStyle(content, 'background-color', ['hover'])).toBe(background);
+    expect(contrast(resolveStyle(content, 'color'), [background], theme)).toBeGreaterThanOrEqual(4.5);
+  });
+});

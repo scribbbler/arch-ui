@@ -16,12 +16,12 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   inline-size: 100%;
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-8);
-  border-block-start: var(--border-width-medium) solid var(--color-border-default);
-  background-color: var(--color-background-default);
+  padding-block: var(--spacing-component-md);
+  padding-inline: var(--spacing-component-sm);
+  border-block-start: var(--border-width-strong) solid var(--bottom-navigation-divider);
+  background-color: var(--bottom-navigation-bg);
 }
 
 /* ─── Item (selector button) ───────────────────────────────────────────────── */
@@ -31,16 +31,16 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   /* button reset */
-  border-radius: var(--radius-none);
+  border-radius: 0;
   text-align: inherit;
   background: none;
   box-shadow: none;
   padding: 0;
   cursor: pointer;
   border: none;
-  color: var(--color-text-subtle);
+  color: var(--bottom-navigation-text);
   font: inherit;
 }
 
@@ -49,14 +49,15 @@
 }
 
 .superui-bottom-navigation__item:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Item active ──────────────────────────────────────────────────────────── */
 
-.superui-bottom-navigation__item--active {
-  color: var(--color-text-default);
+.superui-bottom-navigation__item--active,
+.superui-bottom-navigation__item--active:hover {
+  color: var(--bottom-navigation-text-current);
 }
 
 /* ─── Icon ──────────────────────────────────────────────────────────────────── */

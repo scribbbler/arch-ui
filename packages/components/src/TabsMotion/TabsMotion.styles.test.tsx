@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
-import { createStyleResolver } from '../test-utils/cascade';
+import { render, screen } from '@testing-library/react';
+import { createStyleResolver, readSource } from '../test-utils/cascade';
 import { contrast, type Theme } from '../test-utils/contrast';
 import { TabsMotion } from './TabsMotion';
 
@@ -23,13 +23,32 @@ function renderIndicator() {
 describe('TabsMotion styles', () => {
   it('shows the indicator along the bottom of the tabs', () => {
     const indicator = renderIndicator();
-    expect(resolveStyle(indicator, 'block-size')).toBe('var(--spacing-4)');
+    expect(resolveStyle(indicator, 'block-size')).toBe('var(--tabs-indicator-width)');
     expect(resolveStyle(indicator, 'inset-block-end')).toMatch(/^0(px)?$/);
   });
 
   it.each(themes)('has an indicator that stands out in the %s theme', (theme) => {
     const color = resolveStyle(renderIndicator(), 'background-color');
     expect(contrast(color, [], theme)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('only changes the text color on hover', () => {
+    renderIndicator();
+    const tab = screen.getByRole('tab');
+    expect(resolveStyle(tab, 'background-color', ['hover'])).toBe(resolveStyle(tab, 'background-color'));
+    expect(resolveStyle(tab, 'color', ['hover'])).toBe('var(--tabs-text-selected)');
+  });
+
+  it('keeps the focus ring whole, with the active line inside it', () => {
+    const indicator = renderIndicator();
+    const tab = screen.getByRole('tab');
+    expect(resolveStyle(tab, 'outline', ['focus-visible'])).toBe(
+      'var(--border-width-focus) solid var(--color-border-focus)'
+    );
+    expect(readSource('TabsMotion/TabsMotion.css')).toContain(
+      '.superui-tabs-motion__tab:focus-visible ~ .superui-tabs-motion__indicator--horizontal {\n  inset-block-end: var(--border-width-focus);'
+    );
+    expect(tab.parentElement).toContainElement(indicator as HTMLElement);
   });
 
   it('slides, except when reduced motion is on', () => {

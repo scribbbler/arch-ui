@@ -17,10 +17,10 @@
 .superui-tree-view__group {
   list-style: none;
   margin-block: 0;
-  margin-inline-start: var(--spacing-14);
+  margin-inline-start: var(--spacing-component-md);
   margin-inline-end: 0;
   padding-block: 0;
-  padding-inline-start: var(--spacing-6);
+  padding-inline-start: var(--spacing-component-sm);
   padding-inline-end: 0;
   overflow: auto;
   position: relative;
@@ -34,7 +34,7 @@
 /* ─── Indent guides ────────────────────────────────────────────────────────── */
 
 .superui-tree-view__group--indent-guides {
-  border-inline-start: var(--border-width-default) solid var(--color-border-default);
+  border-inline-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
 /* ─── Node ──────────────────────────────────────────────────────────────────── */
@@ -64,25 +64,25 @@
   box-sizing: border-box;
   color: var(--color-text-default);
   margin: 0;
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-6);
+  padding-block: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-sm);
   cursor: pointer;
 }
 
 .superui-tree-view__node-content:hover {
-  background-color: var(--color-background-muted);
+  background-color: var(--color-background-hover);
 }
 
 /* ─── Selected + focus visible ──────────────────────────────────────────────── */
 
 .superui-tree-view__node--selected > .superui-tree-view__node-content {
-  background-color: var(--color-background-muted);
-  color: var(--color-text-default);
+  background-color: var(--tree-view-bg-selected);
+  color: var(--tree-view-text-selected);
 }
 
 .superui-tree-view__node:focus-visible > .superui-tree-view__node-content {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Icon container ────────────────────────────────────────────────────────── */
@@ -93,7 +93,7 @@
   align-items: center;
   justify-content: center;
   margin-block: 0;
-  margin-inline-end: var(--spacing-6);
+  margin-inline-end: var(--spacing-component-sm);
   margin-inline-start: 0;
 }
 
@@ -103,10 +103,10 @@
   align-items: center;
   justify-content: center;
   margin-block: 0;
-  margin-inline-end: var(--spacing-6);
+  margin-inline-end: var(--spacing-component-sm);
   margin-inline-start: 0;
   inline-size: 0;
-  block-size: 1em;
+  block-size: var(--size-icon-small);
 }
 
 /* ─── Label ─────────────────────────────────────────────────────────────────── */

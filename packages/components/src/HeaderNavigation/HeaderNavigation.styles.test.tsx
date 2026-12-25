@@ -45,7 +45,7 @@ describe('HeaderNavigation styles', () => {
     const nav = screen.getByRole('navigation');
     const styles = getRules(nav).map(({ style }) => style);
     expect(styles.map(({ color }) => color)).toEqual(['var(--color-text-default)']);
-    expect(styles[0].getPropertyValue('padding-inline')).toBe('var(--spacing-16)');
+    expect(styles[0].getPropertyValue('padding-inline')).toBe('var(--spacing-component-lg)');
   });
 
   it('keeps the link rules weaker than any class, so styled links keep their look', () => {

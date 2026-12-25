@@ -57,16 +57,22 @@
   },
   "tokens": {
     "used": [
+      "border-width-focus",
+      "color-accent-text-active",
+      "color-border-focus",
+      "color-text-inverse",
       "color-text-link",
       "color-text-link-hover",
       "color-text-link-visited",
       "color-text-subtle",
-      "color-text-inverse",
-      "color-border-focus",
-      "radius-xs",
-      "border-width-default",
+      "link-underline-width",
       "motion-semantic-duration-fast",
-      "motion-semantic-easing-default"
+      "motion-semantic-duration-slower",
+      "motion-semantic-easing-default",
+      "radius-component-sm",
+      "size-text-height",
+      "spacing-component-xs",
+      "spacing-focus-offset"
     ]
   }
 }

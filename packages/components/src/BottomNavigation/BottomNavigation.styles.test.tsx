@@ -27,8 +27,9 @@ describe('BottomNavigation styles', () => {
     render(<BottomNavigation items={items} activeKey="home" />);
     const home = screen.getByRole('button', { name: 'Home' });
     const search = screen.getByRole('button', { name: 'Search' });
-    expect(resolveStyle(home, 'color')).toBe('var(--color-text-default)');
-    expect(resolveStyle(search, 'color')).toBe('var(--color-text-subtle)');
+    expect(resolveStyle(home, 'color')).toBe('var(--bottom-navigation-text-current)');
+    expect(resolveStyle(home, 'color', ['hover'])).toBe('var(--bottom-navigation-text-current)');
+    expect(resolveStyle(search, 'color')).toBe('var(--bottom-navigation-text)');
     expect(resolveStyle(search, 'color', ['hover'])).toBe('var(--color-text-default)');
   });
 });

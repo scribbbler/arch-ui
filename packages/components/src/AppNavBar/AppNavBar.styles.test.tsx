@@ -27,7 +27,7 @@ describe('AppNavBar styles', () => {
     expect(resolveStyle(screen.getByRole('navigation'), 'display')).toBe('flex');
     expect(resolveStyle(list, 'display')).toBe('flex');
     expect(resolveStyle(list, 'list-style')).toBe('none');
-    expect(resolveStyle(list, 'gap')).toBe('var(--spacing-40)');
+    expect(resolveStyle(list, 'gap')).toBe('var(--spacing-container-gap-xlarge)');
   });
 
   it('does not underline its links like text links', () => {

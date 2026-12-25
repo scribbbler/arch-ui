@@ -7,8 +7,8 @@
   inline-size: 100%;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-rows: var(--spacing-48);
-  background-color: var(--color-background-default);
+  grid-template-rows: var(--mobile-header-height);
+  background-color: var(--mobile-header-bg);
 }
 
 /* ─── Floating type ────────────────────────────────────────────────────────── */
@@ -22,18 +22,18 @@
 
 .superui-mobile-header__start {
   pointer-events: auto;
-  min-inline-size: var(--spacing-48);
+  min-inline-size: var(--size-control-medium);
 }
 
 .superui-mobile-header--floating .superui-mobile-header__start {
-  padding-inline-start: var(--spacing-8);
+  padding-inline-start: var(--spacing-component-sm);
 }
 
 .superui-mobile-header__back {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-4);
+  padding: var(--spacing-component-xs);
   font-family: inherit;
   color: var(--color-text-default);
   background: none;
@@ -43,12 +43,12 @@
 }
 
 .superui-mobile-header__back:hover {
-  background-color: var(--color-background-muted);
+  background-color: var(--color-background-hover);
 }
 
 .superui-mobile-header__back:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Title ─────────────────────────────────────────────────────────────────── */
@@ -58,7 +58,7 @@
   justify-content: flex-start;
   font-size: var(--typography-scale-label-large-font-size);
   line-height: var(--typography-scale-label-large-line-height);
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -71,10 +71,10 @@
 .superui-mobile-header__title--expanded {
   grid-column: 1 / 4;
   grid-row: 2;
-  padding-inline-start: var(--spacing-16);
-  padding-block-end: var(--spacing-4);
+  padding-inline-start: var(--spacing-component-lg);
+  padding-block-end: var(--spacing-component-xs);
   font-size: var(--typography-scale-label-large-font-size);
-  font-weight: var(--typography-weight-bold);
+  font-weight: var(--typography-emphasis-strong);
 }
 
 /* ─── Action buttons container (end) ────────────────────────────────────────── */
@@ -90,7 +90,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-4);
+  padding: var(--spacing-component-xs);
   font-family: inherit;
   color: var(--color-text-default);
   background: none;
@@ -100,10 +100,10 @@
 }
 
 .superui-mobile-header__action:hover {
-  background-color: var(--color-background-muted);
+  background-color: var(--color-background-hover);
 }
 
 .superui-mobile-header__action:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }

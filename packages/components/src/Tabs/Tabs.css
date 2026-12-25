@@ -3,13 +3,22 @@
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.superui-tabs {
-  display: flex;
-  flex-direction: column;
+.superui-tabs--horizontal {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+}
+
+/* The grey line sits in the same row as the tabs, behind them. The active line covers it,
+   and a row that scrolls doesn't cut either one. */
+.superui-tabs--horizontal::before {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: end;
+  border-block-end: var(--border-width-divider) solid var(--tabs-divider);
 }
 
 .superui-tabs--vertical {
-  flex-direction: row;
+  display: flex;
   align-items: flex-start;
 }
 
@@ -18,122 +27,123 @@
 .superui-tabs__tablist {
   display: flex;
   flex-shrink: 0;
-  padding-inline: var(--spacing-10);
+  gap: var(--tabs-gap);
 }
 
-/* Horizontal tablist */
-.superui-tabs--horizontal .superui-tabs__tablist {
-  flex-direction: row;
+.superui-tabs--horizontal > .superui-tabs__tablist {
+  grid-area: 1 / 1;
+  overflow-x: auto;
 }
 
-/* Vertical tablist */
-.superui-tabs--vertical .superui-tabs__tablist {
+.superui-tabs--vertical > .superui-tabs__tablist {
   flex-direction: column;
-  min-inline-size: 10rem;
+  min-inline-size: var(--size-column-small);
+  border-inline-end: var(--border-width-divider) solid var(--tabs-divider);
 }
 
 /* ─── Tab button ─────────────────────────────────────────────────────────────── */
 
 .superui-tabs__tab {
-  appearance: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: inline-block;
-  box-sizing: border-box;
-  font-family: inherit;
-  font-size: var(--typography-scale-label-small-font-size);
-  line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-weight-regular);
-  color: var(--color-text-subtle);
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-8);
-  margin-inline: var(--spacing-6);
-  white-space: nowrap;
-  border-block-end: var(--border-width-medium) solid transparent;
-  transition:
-    color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-block-size: var(--tabs-height);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--tabs-padding-x);
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  color: var(--tabs-text);
+  font-family: inherit;
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--tabs-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.superui-tabs__tab:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
-  border-radius: var(--radius-component-sm);
+/* Vertical tabs reach over the grey line by its own width. */
+.superui-tabs--vertical .superui-tabs__tab {
+  margin-inline-end: calc(-1 * var(--border-width-divider));
 }
 
-.superui-tabs__tab:hover:not([aria-disabled="true"]):not([aria-selected="true"]) {
-  color: var(--color-text-default);
+@media (hover: hover) {
+  .superui-tabs__tab:hover {
+    color: var(--color-text-default);
+  }
 }
 
 .superui-tabs__tab[aria-selected="true"] {
-  color: var(--color-text-default);
-}
-
-/* ─── Line variant ───────────────────────────────────────────────────────────── */
-
-.superui-tabs--line.superui-tabs--horizontal .superui-tabs__tab[aria-selected="true"] {
-  border-block-end-color: var(--color-border-selected);
-}
-
-.superui-tabs--line.superui-tabs--vertical .superui-tabs__tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-block-end: 0;
-  inset-inline-end: calc(-1 * var(--border-width-default));
-  inline-size: var(--border-width-medium);
-  background-color: var(--color-border-selected);
-  border-radius: 0 var(--radius-component-sm) var(--radius-component-sm) 0;
+  color: var(--tabs-text-selected);
 }
 
 .superui-tabs__tab[aria-disabled="true"] {
   color: var(--color-text-disabled);
   cursor: not-allowed;
-  pointer-events: none;
+}
+
+/* ─── Active line ────────────────────────────────────────────────────────────── */
+
+/* Drawn as a border, so high contrast mode keeps it. */
+.superui-tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  border: 0 solid var(--tabs-indicator);
+}
+
+.superui-tabs--horizontal .superui-tabs__tab[aria-selected="true"]::after {
+  inset-inline-start: 0;
+  border-block-end-width: var(--tabs-indicator-width);
+}
+
+.superui-tabs--vertical .superui-tabs__tab[aria-selected="true"]::after {
+  inset-block-start: 0;
+  border-inline-end-width: var(--tabs-indicator-width);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+
+.superui-tabs__tab:focus-visible {
+  overflow: hidden;
+  border-radius: var(--tabs-radius);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* The ring goes all the way round, with the active line just inside it. */
+.superui-tabs--horizontal .superui-tabs__tab[aria-selected="true"]:focus-visible::after {
+  inset-inline: var(--border-width-focus);
+  inset-block-end: var(--border-width-focus);
+}
+
+.superui-tabs--vertical .superui-tabs__tab[aria-selected="true"]:focus-visible::after {
+  inset-block: var(--border-width-focus);
+  inset-inline-end: var(--border-width-focus);
 }
 
 /* ─── Enclosed variant ───────────────────────────────────────────────────────── */
 
-.superui-tabs--enclosed.superui-tabs--horizontal .superui-tabs__tablist {
-  gap: var(--spacing-4);
-  padding-inline: var(--spacing-8);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
-}
-
+/* Rounded away from the grey line, square where the tab meets it. */
 .superui-tabs--enclosed.superui-tabs--horizontal .superui-tabs__tab {
-  border-radius: var(--radius-component-sm) var(--radius-component-sm) 0 0;
-  border: var(--border-width-default) solid transparent;
-  border-block-end: none;
-  margin-block-end: calc(-1 * var(--border-width-default));
-  background-color: var(--color-background-subtle);
-}
-
-.superui-tabs--enclosed.superui-tabs--horizontal .superui-tabs__tab[aria-selected="true"] {
-  background-color: var(--color-surface-base);
-  border-color: var(--color-border-default);
-  border-block-end-color: var(--color-surface-base);
-}
-
-.superui-tabs--enclosed.superui-tabs--vertical .superui-tabs__tablist {
-  gap: var(--spacing-4);
-  padding-block: var(--spacing-8);
-  border-inline-end: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--tabs-radius) var(--tabs-radius) 0 0;
 }
 
 .superui-tabs--enclosed.superui-tabs--vertical .superui-tabs__tab {
-  border-radius: var(--radius-component-sm) 0 0 var(--radius-component-sm);
-  border: var(--border-width-default) solid transparent;
-  border-inline-end: none;
-  margin-inline-end: calc(-1 * var(--border-width-default));
-  background-color: var(--color-background-subtle);
+  border-radius: 0;
+  border-start-start-radius: var(--tabs-radius);
+  border-end-start-radius: var(--tabs-radius);
 }
 
-.superui-tabs--enclosed.superui-tabs--vertical .superui-tabs__tab[aria-selected="true"] {
-  background-color: var(--color-surface-base);
-  border-color: var(--color-border-default);
-  border-inline-end-color: var(--color-surface-base);
+.superui-tabs--enclosed .superui-tabs__tab[aria-selected="true"] {
+  color: var(--color-accent-subtle-text);
+  background-color: var(--color-background-selected);
 }
 
 /* ─── Artwork (icon slot) ────────────────────────────────────────────────────── */
@@ -142,14 +152,12 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  margin-inline-end: var(--spacing-4);
 }
 
 /* ─── Fill — fixed (equal width tabs) ────────────────────────────────────────── */
 
 .superui-tabs--fill-fixed .superui-tabs__tab {
   flex: 1 1 0%;
-  text-align: center;
   justify-content: center;
 }
 
@@ -157,9 +165,13 @@
 
 .superui-tabs__panel {
   flex: 1;
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-24);
+  padding-block: var(--tabs-panel-padding);
   color: var(--color-text-default);
+}
+
+.superui-tabs--vertical > .superui-tabs__panel {
+  padding-block: 0;
+  padding-inline: var(--tabs-panel-padding);
 }
 
 .superui-tabs__panel--hidden {
@@ -167,8 +179,8 @@
 }
 
 .superui-tabs__panel:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 @media (prefers-reduced-motion: reduce) {

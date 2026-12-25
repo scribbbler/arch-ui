@@ -9,15 +9,15 @@
   white-space: nowrap;
   border-width: 0;
   text-decoration: none;
-  color: var(--color-text-default);
-  background: var(--color-surface-base);
+  color: var(--skip-nav-text);
+  background: var(--skip-nav-bg);
 }
 
 .superui-skip-nav:focus-visible {
   position: fixed;
   inset-block-start: var(--spacing-component-sm);
   inset-inline-start: var(--spacing-component-sm);
-  z-index: var(--z-tooltip);
+  z-index: var(--skip-nav-layer);
   width: auto;
   height: auto;
   padding: var(--spacing-component-sm) var(--spacing-component-md);
@@ -26,7 +26,7 @@
   clip: auto;
   white-space: normal;
   border-radius: var(--radius-component-sm);
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
   box-shadow: var(--shadow-component-md);
 }
