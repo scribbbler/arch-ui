@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Spinner } from '@arch-ui/components';
+import { Spinner } from '@superuikit/components';
 
 const meta = {
   title: 'Indicators and Status/Spinner',

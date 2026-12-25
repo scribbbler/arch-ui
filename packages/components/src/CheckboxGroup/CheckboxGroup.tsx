@@ -53,13 +53,13 @@ const CheckboxGroup = forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
     { legend, direction = 'vertical', disabled = false, children, className },
     ref
   ) {
-    const fieldsetClasses = ['arch-checkbox-group', className]
+    const fieldsetClasses = ['superui-checkbox-group', className]
       .filter(Boolean)
       .join(' ');
 
     const itemsClasses = [
-      'arch-checkbox-group__items',
-      direction === 'horizontal' && 'arch-checkbox-group__items--horizontal',
+      'superui-checkbox-group__items',
+      direction === 'horizontal' && 'superui-checkbox-group__items--horizontal',
     ]
       .filter(Boolean)
       .join(' ');
@@ -67,7 +67,7 @@ const CheckboxGroup = forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
     return (
       <CheckboxGroupContext.Provider value={{ disabled }}>
         <fieldset ref={ref} className={fieldsetClasses} disabled={disabled}>
-          <legend className="arch-checkbox-group__legend">{legend}</legend>
+          <legend className="superui-checkbox-group__legend">{legend}</legend>
           <div className={itemsClasses}>{children}</div>
         </fieldset>
       </CheckboxGroupContext.Provider>

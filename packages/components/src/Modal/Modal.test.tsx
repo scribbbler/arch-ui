@@ -81,7 +81,7 @@ describe('Modal — rendering', () => {
 
   it('applies size class', () => {
     render(<ModalFixture initialOpen size="lg" />);
-    expect(screen.getByRole('dialog')).toHaveClass('arch-modal--lg');
+    expect(screen.getByRole('dialog')).toHaveClass('superui-modal--lg');
   });
 
   it('renders ModalHeader, ModalBody, and ModalFooter', () => {
@@ -108,7 +108,7 @@ describe('Modal — open/close', () => {
     render(<ModalFixture initialOpen />);
 
     // Use the header close button specifically (aria-label="Close" × glyph)
-    const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+    const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
     expect(closeBtn).toBeTruthy();
     await user.click(closeBtn);
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
@@ -134,7 +134,7 @@ describe('Modal — open/close', () => {
     const user = userEvent.setup();
     render(<ModalFixture initialOpen closeOnOverlayClick />);
 
-    const overlay = document.querySelector('.arch-overlay');
+    const overlay = document.querySelector('.superui-overlay');
     expect(overlay).toBeTruthy();
     await user.click(overlay as HTMLElement);
 
@@ -145,7 +145,7 @@ describe('Modal — open/close', () => {
     const user = userEvent.setup();
     render(<ModalFixture initialOpen closeOnOverlayClick={false} />);
 
-    const overlay = document.querySelector('.arch-overlay');
+    const overlay = document.querySelector('.superui-overlay');
     if (overlay) {
       await user.click(overlay as HTMLElement);
     }
@@ -184,7 +184,7 @@ describe('Modal — focus management', () => {
     render(<ModalFixture initialOpen />);
 
     await waitFor(() => {
-      const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+      const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
       expect(document.activeElement).toBe(closeBtn);
     });
   });
@@ -210,7 +210,7 @@ describe('Modal — focus management', () => {
 describe('Modal — labels (i18n)', () => {
   it('uses default close label', () => {
     render(<ModalFixture initialOpen />);
-    const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+    const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
     expect(closeBtn).toHaveAttribute('aria-label', 'Close');
   });
 
@@ -223,7 +223,7 @@ describe('Modal — labels (i18n)', () => {
         </ModalHeader>
       </Modal>
     );
-    const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+    const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
     expect(closeBtn).toHaveAttribute('aria-label', 'Fermer');
   });
 });

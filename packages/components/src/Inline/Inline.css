@@ -1,4 +1,4 @@
-.arch-inline {
+.superui-inline {
   display: flex;
   flex-direction: row;
   flex-wrap: var(--inline-wrap, wrap);

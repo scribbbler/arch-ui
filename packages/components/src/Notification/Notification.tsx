@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
-import { InfoIcon } from '@arch-ui/icons/InfoIcon';
-import { WarningIcon } from '@arch-ui/icons/WarningIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { InfoIcon } from '@superuikit/icons/InfoIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
 import './Notification.css';
@@ -60,8 +60,8 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
     variant === 'error' || variant === 'warning' ? 'alert' : 'status';
 
   const classes = [
-    'arch-notification',
-    `arch-notification--${variant}`,
+    'superui-notification',
+    `superui-notification--${variant}`,
     className,
   ]
     .filter(Boolean)
@@ -69,15 +69,15 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
 
   return (
     <div ref={ref} role={role} className={classes}>
-      <span className="arch-notification__icon" aria-hidden="true">
+      <span className="superui-notification__icon" aria-hidden="true">
         {defaultIcons[variant]}
       </span>
-      <div className="arch-notification__body">
+      <div className="superui-notification__body">
         {title && (
-          <strong className="arch-notification__title">{title}</strong>
+          <strong className="superui-notification__title">{title}</strong>
         )}
         {children && (
-          <div className="arch-notification__content">{children}</div>
+          <div className="superui-notification__content">{children}</div>
         )}
       </div>
       {showClose && (
@@ -85,7 +85,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
           kind="tertiary"
           size="compact"
           shape="square"
-          className="arch-notification__close"
+          className="superui-notification__close"
           aria-label={locale.notification.close}
           onClick={onClose}
           startEnhancer={<CloseIcon size={16} />}

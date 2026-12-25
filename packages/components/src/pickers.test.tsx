@@ -141,7 +141,7 @@ describe.each(overlays)('Fields in %s', (name, renderOverlay) => {
       return token ? Number(tokens[token].$value) : 0;
     };
     const layers = Array.from(
-      document.querySelectorAll(`[class*="arch-${name.toLowerCase()}"]`),
+      document.querySelectorAll(`[class*="superui-${name.toLowerCase()}"]`),
       getLayer
     );
     expect(Math.max(...layers)).toBeGreaterThan(0);

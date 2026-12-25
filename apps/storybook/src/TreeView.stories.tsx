@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TreeView } from '@arch-ui/components';
+import { TreeView } from '@superuikit/components';
 
 const meta = {
   title: 'Content Display/TreeView',

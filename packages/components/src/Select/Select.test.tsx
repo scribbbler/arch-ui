@@ -24,14 +24,14 @@ describe('Select — rendering', () => {
     expect(screen.getByRole('combobox').tagName).toBe('SELECT');
   });
 
-  it('applies the arch-select class', () => {
+  it('applies the superui-select class', () => {
     render(<Select aria-label="pick one" />);
-    expect(screen.getByRole('combobox')).toHaveClass('arch-select');
+    expect(screen.getByRole('combobox')).toHaveClass('superui-select');
   });
 
   it('applies the default md size class', () => {
     render(<Select aria-label="pick one" />);
-    expect(screen.getByRole('combobox')).toHaveClass('arch-select--md');
+    expect(screen.getByRole('combobox')).toHaveClass('superui-select--md');
   });
 
   it('applies the correct size class for each size', () => {
@@ -39,7 +39,7 @@ describe('Select — rendering', () => {
       const { unmount } = render(
         <Select aria-label="pick one" size={size} />
       );
-      expect(screen.getByRole('combobox')).toHaveClass(`arch-select--${size}`);
+      expect(screen.getByRole('combobox')).toHaveClass(`superui-select--${size}`);
       unmount();
     });
   });
@@ -118,9 +118,9 @@ describe('Select — disabled state', () => {
 /* ─── Error state ─────────────────────────────────────────────────────────────── */
 
 describe('Select — error state', () => {
-  it('applies arch-select--error class when isError=true', () => {
+  it('applies superui-select--error class when isError=true', () => {
     render(<Select aria-label="pick one" isError />);
-    expect(screen.getByRole('combobox')).toHaveClass('arch-select--error');
+    expect(screen.getByRole('combobox')).toHaveClass('superui-select--error');
   });
 
   it('sets aria-invalid="true" when isError=true', () => {
@@ -130,7 +130,7 @@ describe('Select — error state', () => {
 
   it('does not have error class when isError=false', () => {
     render(<Select aria-label="pick one" isError={false} />);
-    expect(screen.getByRole('combobox')).not.toHaveClass('arch-select--error');
+    expect(screen.getByRole('combobox')).not.toHaveClass('superui-select--error');
   });
 });
 
@@ -139,9 +139,9 @@ describe('Select — error state', () => {
 describe('Select — multiple', () => {
   it('shows a chevron unless multiple=true', () => {
     const { container, rerender } = render(<Select aria-label="Fruit" />);
-    expect(container.querySelector('.arch-select__chevron')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.superui-select__chevron')).toHaveAttribute('aria-hidden', 'true');
     rerender(<Select aria-label="Fruit" multiple />);
-    expect(container.querySelector('.arch-select__chevron')).toBeNull();
+    expect(container.querySelector('.superui-select__chevron')).toBeNull();
   });
 
   it('renders as a listbox when multiple=true', () => {

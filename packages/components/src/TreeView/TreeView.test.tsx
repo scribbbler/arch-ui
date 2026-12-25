@@ -67,7 +67,7 @@ describe('TreeView — rendering', () => {
 
   it('applies a custom className', () => {
     render(<TreeView items={flatItems} className="my-tree" />);
-    expect(screen.getByRole('tree')).toHaveClass('arch-tree-view', 'my-tree');
+    expect(screen.getByRole('tree')).toHaveClass('superui-tree-view', 'my-tree');
   });
 });
 

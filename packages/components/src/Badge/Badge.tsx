@@ -61,13 +61,13 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   const resolvedContent = content ?? children;
 
   const classes = [
-    'arch-badge',
-    'arch-badge--pill',
-    'arch-badge--secondary',
-    `arch-badge--${variant}`,
-    `arch-badge--${size}`,
-    dot && 'arch-badge--dot',
-    placement && `arch-badge--${placement}`,
+    'superui-badge',
+    'superui-badge--pill',
+    'superui-badge--secondary',
+    `superui-badge--${variant}`,
+    `superui-badge--${size}`,
+    dot && 'superui-badge--dot',
+    placement && `superui-badge--${placement}`,
     className,
   ]
     .filter(Boolean)
@@ -81,7 +81,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   return (
     <span ref={ref} className={classes} role={roleAttr} {...rest}>
       {dot && (
-        <span className="arch-badge__dot" aria-hidden={resolvedContent ? true : undefined} />
+        <span className="superui-badge__dot" aria-hidden={resolvedContent ? true : undefined} />
       )}
       {resolvedContent}
     </span>

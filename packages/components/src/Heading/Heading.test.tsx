@@ -39,14 +39,14 @@ describe("Heading", () => {
     expect(screen.getByText("Title").tagName).toBe("H6");
   });
 
-  it("applies arch-heading class", () => {
+  it("applies superui-heading class", () => {
     render(<Heading>Title</Heading>);
-    expect(screen.getByText("Title")).toHaveClass("arch-heading");
+    expect(screen.getByText("Title")).toHaveClass("superui-heading");
   });
 
   it("applies additional className", () => {
     render(<Heading className="custom">Title</Heading>);
-    expect(screen.getByText("Title")).toHaveClass("arch-heading", "custom");
+    expect(screen.getByText("Title")).toHaveClass("superui-heading", "custom");
   });
 
   it("applies default size xxlarge for level 1", () => {

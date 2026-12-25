@@ -1,11 +1,11 @@
-/* ProgressSteps — arch-ui component styles
+/* ProgressSteps — Super UI component styles
    Visual design for progress-steps.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Root list ──────────────────────────────────────────────────────────────── */
 
-.arch-progress-steps {
+.superui-progress-steps {
   list-style: none;
   margin-block: 0;
   margin-inline: 0;
@@ -15,20 +15,20 @@
 
 /* ─── Horizontal (default) ───────────────────────────────────────────────────── */
 
-.arch-progress-steps--horizontal {
+.superui-progress-steps--horizontal {
   display: flex;
   inline-size: 100%;
   box-sizing: border-box;
 }
 
-.arch-progress-steps--horizontal .arch-progress-steps__step {
+.superui-progress-steps--horizontal .superui-progress-steps__step {
   flex: 1;
   min-inline-size: 0;
   position: relative;
 }
 
 /* Connector line. Runs from circle to circle and stops short of the ring. */
-.arch-progress-steps--horizontal .arch-progress-steps__step:not(:last-child)::after {
+.superui-progress-steps--horizontal .superui-progress-steps__step:not(:last-child)::after {
   content: '';
   position: absolute;
   inset-block-start: calc((var(--spacing-36) - var(--spacing-2)) / 2);
@@ -38,13 +38,13 @@
   background-color: var(--color-border-default);
 }
 
-.arch-progress-steps--horizontal .arch-progress-steps__body {
+.superui-progress-steps--horizontal .superui-progress-steps__body {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.arch-progress-steps--horizontal .arch-progress-steps__text {
+.superui-progress-steps--horizontal .superui-progress-steps__text {
   margin-block-start: var(--spacing-8);
   max-inline-size: 100%;
   padding-inline: var(--spacing-4);
@@ -55,15 +55,15 @@
 
 /* ─── Vertical ───────────────────────────────────────────────────────────────── */
 
-.arch-progress-steps--vertical .arch-progress-steps__step {
+.superui-progress-steps--vertical .superui-progress-steps__step {
   position: relative;
 }
 
-.arch-progress-steps--vertical .arch-progress-steps__step:not(:last-child) {
+.superui-progress-steps--vertical .superui-progress-steps__step:not(:last-child) {
   padding-block-end: var(--spacing-24);
 }
 
-.arch-progress-steps--vertical .arch-progress-steps__step:not(:last-child)::after {
+.superui-progress-steps--vertical .superui-progress-steps__step:not(:last-child)::after {
   content: '';
   position: absolute;
   inset-block-start: calc(var(--spacing-36) + var(--spacing-10));
@@ -73,26 +73,26 @@
   background-color: var(--color-border-default);
 }
 
-.arch-progress-steps--vertical .arch-progress-steps__body {
+.superui-progress-steps--vertical .superui-progress-steps__body {
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-14);
 }
 
-.arch-progress-steps--vertical .arch-progress-steps__text {
+.superui-progress-steps--vertical .superui-progress-steps__text {
   min-inline-size: 0;
   padding-block-start: var(--spacing-8);
 }
 
 /* ─── Connector: completed ───────────────────────────────────────────────────── */
 
-.arch-progress-steps .arch-progress-steps__step--completed:not(:last-child)::after {
+.superui-progress-steps .superui-progress-steps__step--completed:not(:last-child)::after {
   background-color: var(--color-text-default);
 }
 
 /* ─── Circle ─────────────────────────────────────────────────────────────────── */
 
-.arch-progress-steps__circle {
+.superui-progress-steps__circle {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -106,14 +106,14 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-.arch-progress-steps__step--current .arch-progress-steps__circle {
+.superui-progress-steps__step--current .superui-progress-steps__circle {
   position: relative;
   background-color: var(--color-action-primary);
   color: var(--color-text-inverse);
 }
 
 /* Ring around the current step */
-.arch-progress-steps__step--current .arch-progress-steps__circle::before {
+.superui-progress-steps__step--current .superui-progress-steps__circle::before {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--spacing-4));
@@ -121,14 +121,14 @@
   border-radius: var(--radius-component-full);
 }
 
-.arch-progress-steps__step--completed .arch-progress-steps__circle {
+.superui-progress-steps__step--completed .superui-progress-steps__circle {
   background-color: var(--color-text-default);
   color: var(--color-text-inverse);
 }
 
 /* ─── Text block ─────────────────────────────────────────────────────────────── */
 
-.arch-progress-steps__label {
+.superui-progress-steps__label {
   display: block;
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
@@ -136,12 +136,12 @@
   color: var(--color-text-subtle);
 }
 
-.arch-progress-steps__step--current .arch-progress-steps__label,
-.arch-progress-steps__step--completed .arch-progress-steps__label {
+.superui-progress-steps__step--current .superui-progress-steps__label,
+.superui-progress-steps__step--completed .superui-progress-steps__label {
   color: var(--color-text-default);
 }
 
-.arch-progress-steps__description {
+.superui-progress-steps__description {
   display: block;
   margin-block-start: var(--spacing-4);
   font-size: var(--typography-scale-paragraph-small-font-size);

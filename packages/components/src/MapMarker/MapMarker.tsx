@@ -35,9 +35,9 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
   ref
 ) {
   const classes = [
-    'arch-map-marker',
-    `arch-map-marker--${size}`,
-    `arch-map-marker--${variant}`,
+    'superui-map-marker',
+    `superui-map-marker--${size}`,
+    `superui-map-marker--${variant}`,
     className,
   ]
     .filter(Boolean)
@@ -45,11 +45,11 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
 
   return (
     <div ref={ref} className={classes} role="img" aria-label={label || 'Map marker'}>
-      <div className="arch-map-marker__pin">
-        <div className="arch-map-marker__head arch-map-marker__head--rounded">
-          {label && <span className="arch-map-marker__label">{label}</span>}
+      <div className="superui-map-marker__pin">
+        <div className="superui-map-marker__head superui-map-marker__head--rounded">
+          {label && <span className="superui-map-marker__label">{label}</span>}
         </div>
-        <div className="arch-map-marker__tail" aria-hidden="true" />
+        <div className="superui-map-marker__tail" aria-hidden="true" />
       </div>
     </div>
   );

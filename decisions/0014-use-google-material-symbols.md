@@ -45,7 +45,7 @@ Google publishes two sets. Material Icons is no longer updated. Material Symbols
 
 ### Exceptions to the versioning policy
 
-- **Breaking, but released as minor.** Existing icons look different by default, which `docs/versioning-and-breaking-changes.md` treats as breaking. The commit is marked breaking, but the changeset stays at minor. Every package is still at 0.0.0 and none has been published, so nobody has to migrate. (The `@arch-ui/icons` already on npm belongs to another project.) This exception ends with the first release.
+- **Breaking, but released as minor.** Existing icons look different by default, which `docs/versioning-and-breaking-changes.md` treats as breaking. The commit is marked breaking, but the changeset stays at minor. Every package is still at 0.0.0 and none has been published, so nobody has to migrate. (The `@arch-ui/icons` already on npm belongs to another project. Record 0018 renames ours to `@superuikit/icons`.) This exception ends with the first release.
 - **No console warning for earlier names.** The policy asks for one. Each earlier name is a plain re-export of the new icon, marked `@deprecated`, so editors strike it through and it adds almost nothing to an app. A warning would need a wrapper component for each of the 334 names. Warning on import instead would stop unused icons from being removed, and could log hundreds of messages at once.
 
 ### Positive Consequences

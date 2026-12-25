@@ -1,4 +1,4 @@
-.arch-label {
+.superui-label {
   font-size: var(--label-font-size);
   line-height: var(--label-line-height);
   letter-spacing: var(--label-letter-spacing);
@@ -8,7 +8,7 @@
   margin: 0;
 }
 
-.arch-label--uppercase {
+.superui-label--uppercase {
   text-transform: uppercase;
   letter-spacing: var(--typography-letter-spacing-wider);
 }

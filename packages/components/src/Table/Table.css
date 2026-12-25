@@ -1,10 +1,10 @@
-/* Table — arch-ui component styles
+/* Table — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for table (custom flex-based table). */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-table-wrapper {
+.superui-table-wrapper {
   border: var(--border-width-default) solid var(--color-border-default);
   border-radius: var(--radius-component-md);
   background-color: var(--color-background-default);
@@ -16,7 +16,7 @@
 
 /* ─── Table ──────────────────────────────────────────────────────────────────── */
 
-.arch-table {
+.superui-table {
   inline-size: 100%;
   border-collapse: collapse;
   background-color: var(--color-background-default);
@@ -26,7 +26,7 @@
 
 /* ─── Caption ────────────────────────────────────────────────────────────────── */
 
-.arch-table__caption {
+.superui-table__caption {
   caption-side: top;
   text-align: start;
   padding-block-end: var(--spacing-4);
@@ -37,25 +37,25 @@
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.arch-table--sm .arch-th,
-.arch-table--sm .arch-td {
+.superui-table--sm .superui-th,
+.superui-table--sm .superui-td {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);
 }
 
-.arch-table--md .arch-th,
-.arch-table--md .arch-td {
+.superui-table--md .superui-th,
+.superui-table--md .superui-td {
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
 
-.arch-thead {
+.superui-thead {
   box-shadow: var(--shadow-sm);
 }
 
-.arch-th {
+.superui-th {
   text-align: start;
   font-weight: var(--typography-weight-semibold);
   color: var(--color-text-default);
@@ -68,29 +68,29 @@
 
 /* ─── Head cell right border ─────────────────────────────────────────────────── */
 
-.arch-th:not(:last-child) {
+.superui-th:not(:last-child) {
   border-inline-end: var(--border-width-default) solid var(--color-border-default);
 }
 
 /* ─── Sortable header ────────────────────────────────────────────────────────── */
 
-.arch-th--sortable {
+.superui-th--sortable {
   cursor: pointer;
   outline: none;
 }
 
-.arch-th--sortable:focus-visible {
+.superui-th--sortable:focus-visible {
   outline: var(--spacing-2) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
-.arch-th--sortable:hover {
+.superui-th--sortable:hover {
   background-color: var(--color-background-subtle);
 }
 
 /* ─── Sort icon container ────────────────────────────────────────────────────── */
 
-.arch-table__sort-icon {
+.superui-table__sort-icon {
   display: flex;
   align-items: center;
   position: absolute;
@@ -101,7 +101,7 @@
 
 /* ─── Cell ───────────────────────────────────────────────────────────────────── */
 
-.arch-td {
+.superui-td {
   vertical-align: top;
   border-block-end: var(--border-width-default) solid var(--color-border-default);
   color: var(--color-text-default);
@@ -111,27 +111,27 @@
 
 /* ─── Body row hover ─────────────────────────────────────────────────────────── */
 
-.arch-tbody .arch-tr:hover {
+.superui-tbody .superui-tr:hover {
   background-color: var(--color-background-subtle);
 }
 
 /* ─── Striped ────────────────────────────────────────────────────────────────── */
 
-.arch-table--striped .arch-tbody .arch-tr:nth-child(even) {
+.superui-table--striped .superui-tbody .superui-tr:nth-child(even) {
   background-color: var(--color-background-subtle);
 }
 
 /* ─── Bordered ───────────────────────────────────────────────────────────────── */
 
-.arch-table--bordered .arch-th,
-.arch-table--bordered .arch-td {
+.superui-table--bordered .superui-th,
+.superui-table--bordered .superui-td {
   border: var(--border-width-default) solid var(--color-border-default);
 }
 
 /* ─── Footer row ─────────────────────────────────────────────────────────────── */
 
-.arch-tfoot .arch-th,
-.arch-tfoot .arch-td {
+.superui-tfoot .superui-th,
+.superui-tfoot .superui-td {
   font-weight: var(--typography-weight-semibold);
   border-block-start: var(--border-width-default) solid var(--color-border-default);
   border-block-end: none;
@@ -139,7 +139,7 @@
 
 /* ─── Loading message ────────────────────────────────────────────────────────── */
 
-.arch-table__loading-message {
+.superui-table__loading-message {
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   padding: var(--spacing-16);
@@ -147,7 +147,7 @@
 
 /* ─── Empty message ──────────────────────────────────────────────────────────── */
 
-.arch-table__empty-message {
+.superui-table__empty-message {
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   padding: var(--spacing-16);
@@ -155,7 +155,7 @@
 
 /* ─── Filter button ──────────────────────────────────────────────────────────── */
 
-.arch-table__filter-button {
+.superui-table__filter-button {
   background-color: transparent;
   border: none;
   color: var(--color-text-default);
@@ -163,11 +163,11 @@
   padding: 0;
 }
 
-.arch-table__filter-button:hover {
+.superui-table__filter-button:hover {
   color: var(--color-text-default);
 }
 
-.arch-table__filter-button:disabled {
+.superui-table__filter-button:disabled {
   color: var(--color-text-disabled);
   cursor: default;
 }

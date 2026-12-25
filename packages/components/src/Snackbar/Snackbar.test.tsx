@@ -41,14 +41,14 @@ describe('Snackbar — rendering', () => {
     const { container } = render(
       <Snackbar message="Error" variant="error" onClose={vi.fn()} autoHideDuration={0} />
     );
-    expect(container.firstChild).toHaveClass('arch-snackbar--error');
+    expect(container.firstChild).toHaveClass('superui-snackbar--error');
   });
 
   it('applies variant class for success', () => {
     const { container } = render(
       <Snackbar message="Done" variant="success" onClose={vi.fn()} autoHideDuration={0} />
     );
-    expect(container.firstChild).toHaveClass('arch-snackbar--success');
+    expect(container.firstChild).toHaveClass('superui-snackbar--success');
   });
 
   it('uses role="alert" for error variant', () => {
@@ -131,7 +131,7 @@ describe('Snackbar — timers', () => {
   const advance = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
   const click = (name: string) => act(() => { screen.getByRole('button', { name }).click(); });
   const getSnackbar = (message: string) =>
-    screen.queryByText(message)?.closest('.arch-snackbar') ?? null;
+    screen.queryByText(message)?.closest('.superui-snackbar') ?? null;
 
   function Triggers({ onAction }: { onAction?: () => void }) {
     const { snackbar } = useSnackbar();
@@ -157,14 +157,14 @@ describe('Snackbar — timers', () => {
     advance(700);
     click('Add second');
     advance(299);
-    expect(getSnackbar('First')).not.toHaveClass('arch-snackbar--exiting');
+    expect(getSnackbar('First')).not.toHaveClass('superui-snackbar--exiting');
     advance(1);
-    expect(getSnackbar('First')).toHaveClass('arch-snackbar--exiting');
+    expect(getSnackbar('First')).toHaveClass('superui-snackbar--exiting');
     advance(200);
     expect(getSnackbar('First')).toBeNull();
-    expect(getSnackbar('Second')).not.toHaveClass('arch-snackbar--exiting');
+    expect(getSnackbar('Second')).not.toHaveClass('superui-snackbar--exiting');
     advance(500);
-    expect(getSnackbar('Second')).toHaveClass('arch-snackbar--exiting');
+    expect(getSnackbar('Second')).toHaveClass('superui-snackbar--exiting');
     advance(200);
     expect(getSnackbar('Second')).toBeNull();
   });
@@ -173,7 +173,7 @@ describe('Snackbar — timers', () => {
     renderSnackbars();
     click('Add first');
     advance(1100);
-    expect(getSnackbar('First')).toHaveClass('arch-snackbar--exiting');
+    expect(getSnackbar('First')).toHaveClass('superui-snackbar--exiting');
     click('Add second');
     advance(100);
     expect(getSnackbar('First')).toBeNull();
@@ -223,7 +223,7 @@ describe('Snackbar — timers', () => {
     click('Undo');
     expect(onAction).toHaveBeenCalledOnce();
     advance(499);
-    expect(getSnackbar('First')).not.toHaveClass('arch-snackbar--exiting');
+    expect(getSnackbar('First')).not.toHaveClass('superui-snackbar--exiting');
     advance(201);
     expect(getSnackbar('First')).toBeNull();
   });
@@ -234,7 +234,7 @@ describe('Snackbar — timers', () => {
     click('Add first');
     advance(30000);
     expect(getSnackbar('First')).toBeNull();
-    expect(getSnackbar('Fixed')).not.toHaveClass('arch-snackbar--exiting');
+    expect(getSnackbar('Fixed')).not.toHaveClass('superui-snackbar--exiting');
   });
 });
 

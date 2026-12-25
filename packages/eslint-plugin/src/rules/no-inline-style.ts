@@ -1,5 +1,5 @@
 /**
- * arch/no-inline-style
+ * superui/no-inline-style
  *
  * Disallows the `style` prop with object literal values on JSX elements.
  * Allows `style={style}` where style is a variable (passthrough from props).

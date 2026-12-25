@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { RadioGroup, Radio } from '@arch-ui/components';
+import { RadioGroup, Radio } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/RadioGroup',

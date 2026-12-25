@@ -1,4 +1,4 @@
-.arch-skip-nav {
+.superui-skip-nav {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -13,7 +13,7 @@
   background: var(--color-surface-base);
 }
 
-.arch-skip-nav:focus-visible {
+.superui-skip-nav:focus-visible {
   position: fixed;
   inset-block-start: var(--spacing-component-sm);
   inset-inline-start: var(--spacing-component-sm);

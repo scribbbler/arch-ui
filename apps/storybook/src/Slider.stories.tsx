@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Slider, FormControl, FormLabel } from '@arch-ui/components';
+import { Slider, FormControl, FormLabel } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Slider',

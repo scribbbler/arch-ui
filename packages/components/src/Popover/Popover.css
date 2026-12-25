@@ -1,6 +1,6 @@
 /* ─── Popover ─────────────────────────────────────────────────────────────────── */
 
-.arch-popover {
+.superui-popover {
   position: absolute;
   z-index: var(--z-semantic-popover);
   background-color: var(--color-surface-raised);
@@ -14,24 +14,24 @@
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-popover--visible {
+.superui-popover--visible {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-popover {
+  .superui-popover {
     transition: none;
   }
 }
 
-.arch-popover:focus-visible {
+.superui-popover:focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── Popover inner ─────────────────────────────────────────────────────────── */
 
-.arch-popover__inner {
+.superui-popover__inner {
   position: relative;
   background-color: var(--color-surface-raised);
   border-radius: var(--radius-component-md);
@@ -40,13 +40,13 @@
 
 /* ─── Popover padding (convenience wrapper) ─────────────────────────────────── */
 
-.arch-popover__padding {
+.superui-popover__padding {
   padding: var(--spacing-12);
 }
 
 /* ─── Popover arrow ──────────────────────────────────────────────────────────── */
 
-.arch-popover__arrow {
+.superui-popover__arrow {
   position: absolute;
   width: var(--spacing-8);
   height: var(--spacing-8);
@@ -57,28 +57,28 @@
 }
 
 /* Arrow pointing up (popover below trigger) */
-.arch-popover--arrow-bottom .arch-popover__arrow {
+.superui-popover--arrow-bottom .superui-popover__arrow {
   inset-block-start: calc(-1 * var(--spacing-4));
   inset-inline-start: 50%;
   margin-inline-start: calc(-1 * var(--spacing-4));
 }
 
 /* Arrow pointing down (popover above trigger) */
-.arch-popover--arrow-top .arch-popover__arrow {
+.superui-popover--arrow-top .superui-popover__arrow {
   inset-block-end: calc(-1 * var(--spacing-4));
   inset-inline-start: 50%;
   margin-inline-start: calc(-1 * var(--spacing-4));
 }
 
 /* Arrow pointing left (popover to the right of trigger) */
-.arch-popover--arrow-end .arch-popover__arrow {
+.superui-popover--arrow-end .superui-popover__arrow {
   inset-inline-start: calc(-1 * var(--spacing-4));
   inset-block-start: 50%;
   margin-block-start: calc(-1 * var(--spacing-4));
 }
 
 /* Arrow pointing right (popover to the left of trigger) */
-.arch-popover--arrow-start .arch-popover__arrow {
+.superui-popover--arrow-start .superui-popover__arrow {
   inset-inline-end: calc(-1 * var(--spacing-4));
   inset-block-start: 50%;
   margin-block-start: calc(-1 * var(--spacing-4));

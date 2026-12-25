@@ -72,12 +72,12 @@ describe('Dialog — rendering', () => {
 describe('Dialog — variants', () => {
   it('does not add variant class for default variant', () => {
     render(<Dialog {...defaultProps} />);
-    expect(screen.getByRole('alertdialog')).not.toHaveClass('arch-dialog--danger');
+    expect(screen.getByRole('alertdialog')).not.toHaveClass('superui-dialog--danger');
   });
 
   it('applies danger variant class', () => {
     render(<Dialog {...defaultProps} variant="danger" />);
-    expect(screen.getByRole('alertdialog')).toHaveClass('arch-dialog--danger');
+    expect(screen.getByRole('alertdialog')).toHaveClass('superui-dialog--danger');
   });
 });
 

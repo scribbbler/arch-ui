@@ -81,33 +81,33 @@
     }
   },
   "packages/components/src/Alert/Alert.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 3
     }
   },
   "packages/components/src/AppShell/AppShell.css": {
-    "arch/no-physical-properties": {
+    "superui/no-physical-properties": {
       "count": 1
     },
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 1
     }
   },
   "packages/components/src/Avatar/Avatar.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 6
     },
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 2
     }
   },
   "packages/components/src/AvatarGroup/AvatarGroup.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 4
     }
   },
   "packages/components/src/Banner/Banner.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 9
     }
   },
@@ -117,12 +117,12 @@
     }
   },
   "packages/components/src/Box/Box.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 10
     }
   },
   "packages/components/src/ButtonGroup/ButtonGroup.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
@@ -132,7 +132,7 @@
     }
   },
   "packages/components/src/Card/Card.css": {
-    "arch/no-physical-properties": {
+    "superui/no-physical-properties": {
       "count": 3
     }
   },
@@ -142,12 +142,12 @@
     }
   },
   "packages/components/src/CheckboxGroup/CheckboxGroup.test.tsx": {
-    "arch/no-direct-component-import": {
+    "superui/no-direct-component-import": {
       "count": 1
     }
   },
   "packages/components/src/CheckboxV2/CheckboxV2.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 5
     }
   },
@@ -157,7 +157,7 @@
     }
   },
   "packages/components/src/Code/Code.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 3
     }
   },
@@ -167,12 +167,12 @@
     }
   },
   "packages/components/src/Combobox/Combobox.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 4
     }
   },
   "packages/components/src/DataTable/DataTable.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 1
     }
   },
@@ -190,12 +190,12 @@
     }
   },
   "packages/components/src/Datepicker/Datepicker.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 4
     }
   },
   "packages/components/src/Dialog/Dialog.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 3
     }
   },
@@ -205,12 +205,12 @@
     }
   },
   "packages/components/src/Display/Display.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 5
     }
   },
   "packages/components/src/Divider/Divider.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
@@ -220,17 +220,17 @@
     }
   },
   "packages/components/src/DndList/DndList.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 4
     }
   },
   "packages/components/src/Drawer/Drawer.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 2
     }
   },
   "packages/components/src/FileUpload/FileUpload.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 3
     }
   },
@@ -240,7 +240,7 @@
     }
   },
   "packages/components/src/FileUploaderBasic/FileUploaderBasic.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 6
     }
   },
@@ -250,7 +250,7 @@
     }
   },
   "packages/components/src/Grid/Grid.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 3
     }
   },
@@ -260,35 +260,35 @@
     }
   },
   "packages/components/src/Heading/Heading.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 5
     }
   },
   "packages/components/src/Inline/Inline.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 1
     }
   },
   "packages/components/src/Input/Input.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 8
     }
   },
   "packages/components/src/Label/Label.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 5
     }
   },
   "packages/components/src/Link/Link.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 2
     },
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 4
     }
   },
   "packages/components/src/Link/Link.test.tsx": {
-    "arch/no-inline-style": {
+    "superui/no-inline-style": {
       "count": 1
     }
   },
@@ -303,12 +303,12 @@
     }
   },
   "packages/components/src/Locale/index.ts": {
-    "arch/manifest-required": {
+    "superui/manifest-required": {
       "count": 1
     }
   },
   "packages/components/src/MapMarker/MapMarker.css": {
-    "arch/no-physical-properties": {
+    "superui/no-physical-properties": {
       "count": 1
     }
   },
@@ -323,17 +323,17 @@
     }
   },
   "packages/components/src/Modal/Modal.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 4
     }
   },
   "packages/components/src/Notification/Notification.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 2
     }
   },
   "packages/components/src/PageControl/PageControl.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
@@ -343,17 +343,17 @@
     }
   },
   "packages/components/src/Paragraph/Paragraph.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 5
     }
   },
   "packages/components/src/PaymentCard/PaymentCard.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 4
     }
   },
   "packages/components/src/PhoneInput/PhoneInput.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 4
     }
   },
@@ -363,37 +363,37 @@
     }
   },
   "packages/components/src/PinCode/PinCode.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 8
     }
   },
   "packages/components/src/Popover/Popover.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 2
     }
   },
   "packages/components/src/Popover/Popover.tsx": {
-    "arch/no-inline-style": {
+    "superui/no-inline-style": {
       "count": 1
     }
   },
   "packages/components/src/Radio/Radio.test.tsx": {
-    "arch/no-direct-component-import": {
+    "superui/no-direct-component-import": {
       "count": 1
     }
   },
   "packages/components/src/Radio/Radio.tsx": {
-    "arch/no-direct-component-import": {
+    "superui/no-direct-component-import": {
       "count": 1
     }
   },
   "packages/components/src/RadioGroup/RadioGroup.test.tsx": {
-    "arch/no-direct-component-import": {
+    "superui/no-direct-component-import": {
       "count": 1
     }
   },
   "packages/components/src/RadioV2/RadioV2.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 5
     }
   },
@@ -403,20 +403,20 @@
     }
   },
   "packages/components/src/Rating/Rating.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 4
     }
   },
   "packages/components/src/Select/Select.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 10
     },
-    "arch/no-physical-properties": {
+    "superui/no-physical-properties": {
       "count": 2
     }
   },
   "packages/components/src/Sheet/Sheet.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 2
     }
   },
@@ -426,7 +426,7 @@
     }
   },
   "packages/components/src/SideNavigation/SideNavigation.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 1
     }
   },
@@ -441,42 +441,42 @@
     }
   },
   "packages/components/src/SkipNav/SkipNav.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 5
     }
   },
   "packages/components/src/Slider/Slider.css": {
-    "arch/no-physical-properties": {
+    "superui/no-physical-properties": {
       "count": 1
     }
   },
   "packages/components/src/Snackbar/Snackbar.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 3
     }
   },
   "packages/components/src/Stack/Stack.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 1
     }
   },
   "packages/components/src/SystemBanner/SystemBanner.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 3
     }
   },
   "packages/components/src/TableGrid/TableGrid.css": {
-    "arch/no-unknown-token": {
+    "superui/no-unknown-token": {
       "count": 1
     }
   },
   "packages/components/src/Tabs/Tabs.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
   "packages/components/src/Textarea/Textarea.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 5
     }
   },
@@ -486,51 +486,51 @@
     }
   },
   "packages/components/src/Theme/index.ts": {
-    "arch/manifest-required": {
+    "superui/manifest-required": {
       "count": 1
     }
   },
   "packages/components/src/Timepicker/Timepicker.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 6
     }
   },
   "packages/components/src/TimezonePicker/TimezonePicker.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 6
     }
   },
   "packages/components/src/Toast/Toast.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 3
     }
   },
   "packages/components/src/Toggle/Toggle.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
   "packages/components/src/Tooltip/Tooltip.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
   "packages/components/src/Tooltip/Tooltip.tsx": {
-    "arch/no-inline-style": {
+    "superui/no-inline-style": {
       "count": 1
     }
   },
   "packages/components/src/TreeView/TreeView.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 1
     }
   },
   "packages/components/src/VisuallyHidden/VisuallyHidden.css": {
-    "arch/no-hardcoded-values": {
+    "superui/no-hardcoded-values": {
       "count": 3
     }
   },
-  "packages/eslint-plugin-arch/src/rules/no-hardcoded-values.ts": {
+  "packages/eslint-plugin/src/rules/no-hardcoded-values.ts": {
     "no-useless-assignment": {
       "count": 1
     }

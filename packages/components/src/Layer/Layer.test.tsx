@@ -15,7 +15,7 @@ function ContextReader() {
 describe('Layer — rendering', () => {
   it('renders without crashing', () => {
     const { container } = render(<Layer>Content</Layer>);
-    expect(container.querySelector('.arch-layer')).toBeInTheDocument();
+    expect(container.querySelector('.superui-layer')).toBeInTheDocument();
   });
 
   it('renders children', () => {
@@ -25,24 +25,24 @@ describe('Layer — rendering', () => {
 
   it('applies the base class', () => {
     const { container } = render(<Layer />);
-    expect(container.querySelector('.arch-layer')).toHaveClass('arch-layer');
+    expect(container.querySelector('.superui-layer')).toHaveClass('superui-layer');
   });
 
   it('applies a custom className', () => {
     const { container } = render(<Layer className="my-layer" />);
-    expect(container.querySelector('.arch-layer')).toHaveClass('arch-layer', 'my-layer');
+    expect(container.querySelector('.superui-layer')).toHaveClass('superui-layer', 'my-layer');
   });
 
-  it('sets --arch-layer-z-index CSS variable', () => {
+  it('sets --superui-layer-z-index CSS variable', () => {
     const { container } = render(<Layer zIndex={50} />);
-    const el = container.querySelector('.arch-layer') as HTMLElement;
-    expect(el.style.getPropertyValue('--arch-layer-z-index')).toBe('50');
+    const el = container.querySelector('.superui-layer') as HTMLElement;
+    expect(el.style.getPropertyValue('--superui-layer-z-index')).toBe('50');
   });
 
   it('defaults z-index to 0', () => {
     const { container } = render(<Layer />);
-    const el = container.querySelector('.arch-layer') as HTMLElement;
-    expect(el.style.getPropertyValue('--arch-layer-z-index')).toBe('0');
+    const el = container.querySelector('.superui-layer') as HTMLElement;
+    expect(el.style.getPropertyValue('--superui-layer-z-index')).toBe('0');
   });
 });
 
@@ -85,7 +85,7 @@ describe('LayerManager', () => {
 
   it('applies the manager class', () => {
     const { container } = render(<LayerManager>App</LayerManager>);
-    expect(container.querySelector('.arch-layer-manager')).toBeInTheDocument();
+    expect(container.querySelector('.superui-layer-manager')).toBeInTheDocument();
   });
 
   it('forwards a ref', () => {

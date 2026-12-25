@@ -59,9 +59,6 @@ importers:
 
   apps/docs:
     dependencies:
-      '@arch-ui/icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
       '@docusaurus/core':
         specifier: ^3.9.2
         version: 3.9.2(@mdx-js/react@3.1.1(@types/react@19.2.14)(react@18.3.1))(esbuild@0.27.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
@@ -74,6 +71,9 @@ importers:
       '@docusaurus/theme-common':
         specifier: ^3.9.2
         version: 3.9.2(@docusaurus/plugin-content-docs@3.9.2(@mdx-js/react@3.1.1(@types/react@19.2.14)(react@18.3.1))(esbuild@0.27.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3))(esbuild@0.27.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@superuikit/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       clsx:
         specifier: ^2.0.0
         version: 2.1.1
@@ -89,13 +89,13 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@arch-ui/components':
+      '@superuikit/components':
         specifier: workspace:*
         version: link:../../packages/components
-      '@arch-ui/icons':
+      '@superuikit/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@arch-ui/tokens':
+      '@superuikit/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       react:
@@ -135,7 +135,7 @@ importers:
 
   packages/components:
     dependencies:
-      '@arch-ui/icons':
+      '@superuikit/icons':
         specifier: workspace:*
         version: link:../icons
       react:
@@ -145,7 +145,7 @@ importers:
         specifier: ^19.0.0
         version: 19.2.4(react@19.2.4)
 
-  packages/eslint-plugin-arch:
+  packages/eslint-plugin:
     devDependencies:
       '@types/eslint':
         specifier: ^9.6.1

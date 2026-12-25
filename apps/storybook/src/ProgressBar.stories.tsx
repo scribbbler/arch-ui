@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ProgressBar } from '@arch-ui/components';
+import { ProgressBar } from '@superuikit/components';
 
 const meta = {
   title: 'Indicators and Status/ProgressBar',

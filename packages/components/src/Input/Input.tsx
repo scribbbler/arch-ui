@@ -1,7 +1,7 @@
 import React, { forwardRef, useCallback, useRef } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -136,7 +136,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   /* ── Preloading: render skeleton instead of input ─────────────────────── */
   if (preloading) {
     return (
-      <div className={['arch-input-wrapper', className].filter(Boolean).join(' ')}>
+      <div className={['superui-input-wrapper', className].filter(Boolean).join(' ')}>
         <Skeleton width="100%" height="48px" />
       </div>
     );
@@ -157,21 +157,21 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const hasRight = resolvedRightElement || showClear;
 
   const wrapperClasses = [
-    'arch-input-wrapper',
-    leftElement ? 'arch-input-wrapper--has-left' : '',
-    hasRight ? 'arch-input-wrapper--has-right' : '',
-    complete ? 'arch-input-wrapper--complete' : '',
-    incomplete ? 'arch-input-wrapper--incomplete' : '',
-    loading ? 'arch-input-wrapper--loading' : '',
+    'superui-input-wrapper',
+    leftElement ? 'superui-input-wrapper--has-left' : '',
+    hasRight ? 'superui-input-wrapper--has-right' : '',
+    complete ? 'superui-input-wrapper--complete' : '',
+    incomplete ? 'superui-input-wrapper--incomplete' : '',
+    loading ? 'superui-input-wrapper--loading' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const inputClasses = [
-    'arch-input',
-    `arch-input--${size}`,
-    positive && !invalid ? 'arch-input--positive' : '',
+    'superui-input',
+    `superui-input--${size}`,
+    positive && !invalid ? 'superui-input--positive' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -200,7 +200,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <div className={wrapperClasses}>
       {leftElement && (
         <span
-          className="arch-input__element arch-input__element--left"
+          className="superui-input__element superui-input__element--left"
           aria-hidden="true"
         >
           {leftElement}
@@ -229,7 +229,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           kind="tertiary"
           size="compact"
           shape="square"
-          className="arch-input__clear"
+          className="superui-input__clear"
           onClick={handleClear}
           aria-label="Clear input"
           tabIndex={-1}
@@ -239,7 +239,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
       {resolvedRightElement && (
         <span
-          className="arch-input__element arch-input__element--right"
+          className="superui-input__element superui-input__element--right"
           aria-hidden="true"
         >
           {resolvedRightElement}

@@ -1,6 +1,6 @@
 import React, { forwardRef, useId, useEffect, useRef } from 'react';
-import { CheckIcon } from '@arch-ui/icons/CheckIcon';
-import { RemoveIcon } from '@arch-ui/icons/RemoveIcon';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
+import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
 import './CheckboxV2.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -55,8 +55,8 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
   ref
 ) {
   const generatedId = useId();
-  const inputId = `arch-checkbox-v2-${generatedId}`;
-  const descriptionId = description ? `arch-checkbox-v2-desc-${generatedId}` : undefined;
+  const inputId = `superui-checkbox-v2-${generatedId}`;
+  const descriptionId = description ? `superui-checkbox-v2-desc-${generatedId}` : undefined;
 
   /* Apply indeterminate DOM property — cannot be done via HTML attribute */
   const internalRef = useRef<HTMLInputElement>(null);
@@ -75,11 +75,11 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
   };
 
   const wrapperClasses = [
-    'arch-checkbox-v2',
-    checked && !indeterminate && 'arch-checkbox-v2--checked',
-    indeterminate && 'arch-checkbox-v2--indeterminate',
-    disabled && 'arch-checkbox-v2--disabled',
-    error && 'arch-checkbox-v2--error',
+    'superui-checkbox-v2',
+    checked && !indeterminate && 'superui-checkbox-v2--checked',
+    indeterminate && 'superui-checkbox-v2--indeterminate',
+    disabled && 'superui-checkbox-v2--disabled',
+    error && 'superui-checkbox-v2--error',
     className,
   ]
     .filter(Boolean)
@@ -91,7 +91,7 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
         ref={resolvedRef}
         id={inputId}
         type="checkbox"
-        className="arch-checkbox-v2__input"
+        className="superui-checkbox-v2__input"
         checked={checked}
         disabled={disabled}
         onChange={handleChange}
@@ -99,13 +99,13 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
         aria-invalid={error || undefined}
         aria-describedby={descriptionId}
       />
-      <span className="arch-checkbox-v2__box" aria-hidden="true">
+      <span className="superui-checkbox-v2__box" aria-hidden="true">
         {indeterminate ? <RemoveIcon size={16} /> : checked && <CheckIcon size={16} />}
       </span>
-      <span className="arch-checkbox-v2__content">
-        <span className="arch-checkbox-v2__label">{label}</span>
+      <span className="superui-checkbox-v2__content">
+        <span className="superui-checkbox-v2__label">{label}</span>
         {description && (
-          <span id={descriptionId} className="arch-checkbox-v2__description">
+          <span id={descriptionId} className="superui-checkbox-v2__description">
             {description}
           </span>
         )}

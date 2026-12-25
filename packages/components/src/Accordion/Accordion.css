@@ -1,10 +1,10 @@
-/* Accordion — arch-ui component styles
+/* Accordion — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for accordion. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-accordion {
+.superui-accordion {
   display: flex;
   flex-direction: column;
   list-style-type: none;
@@ -17,7 +17,7 @@
 
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__item {
+.superui-accordion__item {
   display: flex;
   flex-direction: column;
   list-style-type: none;
@@ -27,13 +27,13 @@
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__header {
+.superui-accordion__header {
   display: block;
   margin: 0;
   padding: 0;
 }
 
-.arch-accordion__trigger {
+.superui-accordion__trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -53,30 +53,30 @@
   outline: none;
 }
 
-.arch-accordion__trigger:hover {
+.superui-accordion__trigger:hover {
   color: var(--color-text-default);
 }
 
-.arch-accordion__trigger:focus-visible {
+.superui-accordion__trigger:focus-visible {
   outline: var(--spacing-2) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
-.arch-accordion__trigger[aria-disabled="true"] {
+.superui-accordion__trigger[aria-disabled="true"] {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }
 
-.arch-accordion__item--disabled .arch-accordion__trigger {
+.superui-accordion__item--disabled .superui-accordion__trigger {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }
 
 /* ─── Icon ───────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__icon {
+.superui-accordion__icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -85,38 +85,38 @@
   transform-origin: center;
 }
 
-.arch-accordion__trigger[aria-expanded="true"] .arch-accordion__icon {
+.superui-accordion__trigger[aria-expanded="true"] .superui-accordion__icon {
   transform: rotate(-180deg);
 }
 
-.arch-accordion__trigger[aria-disabled="true"] .arch-accordion__icon {
+.superui-accordion__trigger[aria-disabled="true"] .superui-accordion__icon {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-accordion__icon {
+  .superui-accordion__icon {
     transition: none;
   }
 }
 
 /* ─── Panel ──────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__panel {
+.superui-accordion__panel {
   overflow: hidden;
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows var(--motion-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-accordion__panel[data-open="true"] {
+.superui-accordion__panel[data-open="true"] {
   grid-template-rows: 1fr;
 }
 
-.arch-accordion__panel-inner {
+.superui-accordion__panel-inner {
   overflow: hidden;
 }
 
-.arch-accordion__content {
+.superui-accordion__content {
   padding-block-start: var(--spacing-24);
   padding-block-end: var(--spacing-32);
   padding-inline: var(--spacing-24);
@@ -127,7 +127,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-accordion__panel {
+  .superui-accordion__panel {
     transition: none;
   }
 }

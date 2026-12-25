@@ -42,7 +42,7 @@ const Inline = forwardRef<HTMLElement, InlineProps>(
     return (
       <Component
         ref={ref}
-        className={`arch-inline${className ? ` ${className}` : ""}`}
+        className={`superui-inline${className ? ` ${className}` : ""}`}
         style={cssVars}
         {...rest}
       >

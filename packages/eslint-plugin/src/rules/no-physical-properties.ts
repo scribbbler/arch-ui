@@ -1,5 +1,5 @@
 /**
- * arch/no-physical-properties
+ * superui/no-physical-properties
  *
  * Disallows directional CSS properties (left, right, top, bottom when used
  * in margin/padding/border/inset context) — use logical properties instead.

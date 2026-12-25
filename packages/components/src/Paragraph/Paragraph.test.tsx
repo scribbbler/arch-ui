@@ -37,12 +37,12 @@ describe("Paragraph", () => {
 
   it("applies truncate class", () => {
     render(<Paragraph truncate>long text</Paragraph>);
-    expect(screen.getByText("long text")).toHaveClass("arch-paragraph--truncate");
+    expect(screen.getByText("long text")).toHaveClass("superui-paragraph--truncate");
   });
 
   it("does not apply truncate class by default", () => {
     render(<Paragraph>text</Paragraph>);
-    expect(screen.getByText("text")).not.toHaveClass("arch-paragraph--truncate");
+    expect(screen.getByText("text")).not.toHaveClass("superui-paragraph--truncate");
   });
 
   it("applies custom color", () => {

@@ -43,7 +43,7 @@ describe('DataTable — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<DataTable columns={columns} data={data} className="custom" />);
-    expect(container.firstChild).toHaveClass('arch-data-table', 'custom');
+    expect(container.firstChild).toHaveClass('superui-data-table', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -79,12 +79,12 @@ describe('DataTable — loading state', () => {
 
   it('renders loading overlay when loading', () => {
     const { container } = render(<DataTable columns={columns} data={data} loading />);
-    expect(container.querySelector('.arch-data-table__loading')).toBeInTheDocument();
+    expect(container.querySelector('.superui-data-table__loading')).toBeInTheDocument();
   });
 
   it('does not show loading overlay when not loading', () => {
     const { container } = render(<DataTable columns={columns} data={data} />);
-    expect(container.querySelector('.arch-data-table__loading')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-data-table__loading')).not.toBeInTheDocument();
   });
 });
 
@@ -109,6 +109,6 @@ describe('DataTable — sorting', () => {
 describe('DataTable — resizable', () => {
   it('applies resizable class when resizable is true', () => {
     const { container } = render(<DataTable columns={columns} data={data} resizable />);
-    expect(container.firstChild).toHaveClass('arch-data-table--resizable');
+    expect(container.firstChild).toHaveClass('superui-data-table--resizable');
   });
 });

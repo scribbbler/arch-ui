@@ -1,4 +1,4 @@
-.arch-paragraph {
+.superui-paragraph {
   font-size: var(--paragraph-font-size);
   line-height: var(--paragraph-line-height);
   letter-spacing: var(--paragraph-letter-spacing);
@@ -8,7 +8,7 @@
   margin: 0;
 }
 
-.arch-paragraph--truncate {
+.superui-paragraph--truncate {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -1,6 +1,6 @@
 import React, { forwardRef, useCallback, useMemo } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import './PaymentCard.css';
@@ -140,14 +140,14 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   }
 
   const wrapperClasses = [
-    'arch-payment-card',
-    `arch-payment-card--${sizeClass}`,
-    error ? 'arch-payment-card--error' : '',
-    positive && !error ? 'arch-payment-card--positive' : '',
-    disabled ? 'arch-payment-card--disabled' : '',
-    complete && 'arch-payment-card--complete',
-    incomplete && 'arch-payment-card--incomplete',
-    loading && 'arch-payment-card--loading',
+    'superui-payment-card',
+    `superui-payment-card--${sizeClass}`,
+    error ? 'superui-payment-card--error' : '',
+    positive && !error ? 'superui-payment-card--positive' : '',
+    disabled ? 'superui-payment-card--disabled' : '',
+    complete && 'superui-payment-card--complete',
+    incomplete && 'superui-payment-card--incomplete',
+    loading && 'superui-payment-card--loading',
     className,
   ]
     .filter(Boolean)
@@ -164,7 +164,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   return (
     <div className={wrapperClasses}>
       <span
-        className="arch-payment-card__indicator"
+        className="superui-payment-card__indicator"
         aria-hidden="true"
       >
         {cardLabel}
@@ -182,10 +182,10 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
         aria-invalid={error ? true : undefined}
         aria-disabled={disabled ? true : undefined}
         aria-label="Credit card number"
-        className={`arch-payment-card__input arch-payment-card__input--${sizeClass}`}
+        className={`superui-payment-card__input superui-payment-card__input--${sizeClass}`}
       />
       {trailingIcon && (
-        <span className="arch-payment-card__trailing-icon" aria-hidden="true">
+        <span className="superui-payment-card__trailing-icon" aria-hidden="true">
           {trailingIcon}
         </span>
       )}

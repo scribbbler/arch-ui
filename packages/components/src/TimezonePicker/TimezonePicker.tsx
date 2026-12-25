@@ -1,6 +1,6 @@
 import React, { forwardRef, useState, useId, useRef, useEffect, useMemo } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -146,12 +146,12 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   }
 
   const wrapperClasses = [
-    'arch-timezone-picker',
-    'arch-popup-scope',
-    `arch-timezone-picker--${size}`,
-    complete && 'arch-timezone-picker--complete',
-    incomplete && 'arch-timezone-picker--incomplete',
-    loading && 'arch-timezone-picker--loading',
+    'superui-timezone-picker',
+    'superui-popup-scope',
+    `superui-timezone-picker--${size}`,
+    complete && 'superui-timezone-picker--complete',
+    incomplete && 'superui-timezone-picker--incomplete',
+    loading && 'superui-timezone-picker--loading',
     className,
   ]
     .filter(Boolean)
@@ -255,7 +255,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
       <input
         ref={ref as React.Ref<HTMLInputElement>}
         type="text"
-        className="arch-timezone-picker__input arch-popup-anchor"
+        className="superui-timezone-picker__input superui-popup-anchor"
         value={open ? search : selectedEntry ? `${selectedEntry.label} (${selectedEntry.offset})` : ''}
         placeholder={selectedEntry ? `${selectedEntry.label} (${selectedEntry.offset})` : 'Search timezone...'}
         disabled={disabled}
@@ -272,7 +272,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
         {...rest}
       />
       {trailingIcon && (
-        <span className="arch-timezone-picker__trailing-icon" aria-hidden="true">
+        <span className="superui-timezone-picker__trailing-icon" aria-hidden="true">
           {trailingIcon}
         </span>
       )}
@@ -280,7 +280,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
         <div
           ref={listRef}
           id={listId}
-          className="arch-timezone-picker__dropdown arch-popup arch-popup--list"
+          className="superui-timezone-picker__dropdown superui-popup superui-popup--list"
           popover={popover}
           role="listbox"
           aria-label="Timezone options"
@@ -290,7 +290,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
           onMouseDown={(e) => e.preventDefault()}
         >
           {filteredTimezones.length === 0 ? (
-            <div className="arch-timezone-picker__empty">No timezones found</div>
+            <div className="superui-timezone-picker__empty">No timezones found</div>
           ) : (
             filteredTimezones.map((tz, index) => {
               const selected = tz.id === value;
@@ -304,9 +304,9 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
                   role="option"
                   tabIndex={-1}
                   className={[
-                    'arch-timezone-picker__option',
-                    selected ? 'arch-timezone-picker__option--selected' : '',
-                    active ? 'arch-timezone-picker__option--active' : '',
+                    'superui-timezone-picker__option',
+                    selected ? 'superui-timezone-picker__option--selected' : '',
+                    active ? 'superui-timezone-picker__option--active' : '',
                   ]
                     .filter(Boolean)
                     .join(' ')}
@@ -314,7 +314,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
                   onClick={() => handleSelect(tz.id)}
                 >
                   <span>{tz.label}</span>
-                  <span className="arch-timezone-picker__offset">{tz.offset}</span>
+                  <span className="superui-timezone-picker__offset">{tz.offset}</span>
                 </button>
               );
             })

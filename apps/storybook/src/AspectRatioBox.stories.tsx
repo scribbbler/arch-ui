@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { AspectRatioBox } from '@arch-ui/components';
+import { AspectRatioBox } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/AspectRatioBox',

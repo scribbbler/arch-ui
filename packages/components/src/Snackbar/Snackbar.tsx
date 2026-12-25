@@ -112,9 +112,9 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
   const ariaLive = variant === 'error' ? 'assertive' : 'polite';
 
   const classes = [
-    'arch-snackbar',
-    variant !== 'default' && `arch-snackbar--${variant}`,
-    exiting && 'arch-snackbar--exiting',
+    'superui-snackbar',
+    variant !== 'default' && `superui-snackbar--${variant}`,
+    exiting && 'superui-snackbar--exiting',
     className,
   ]
     .filter(Boolean)
@@ -128,12 +128,12 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
       aria-live={ariaLive}
       aria-atomic="true"
     >
-      <span className="arch-snackbar__message">{message}</span>
+      <span className="superui-snackbar__message">{message}</span>
       {actionLabel && onAction && (
         <Button
           kind="tertiary"
           size="compact"
-          className="arch-snackbar__action"
+          className="superui-snackbar__action"
           onClick={onAction}
         >
           {actionLabel}
@@ -185,7 +185,7 @@ function SnackbarProvider({ children }: SnackbarProviderProps) {
       {children}
       {mounted &&
         createPortal(
-          <div className="arch-snackbar-container arch-snackbar-container--bottom" aria-label="Notifications">
+          <div className="superui-snackbar-container superui-snackbar-container--bottom" aria-label="Notifications">
             {snackbars.map((item) => (
               <Snackbar
                 key={item.id}

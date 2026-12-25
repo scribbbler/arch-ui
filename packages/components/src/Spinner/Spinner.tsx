@@ -43,8 +43,8 @@ const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   const mergedLabels = { ...DEFAULT_LABELS, ...labels };
   const resolvedAriaLabel = ariaLabel ?? mergedLabels.loading;
   const classes = [
-    'arch-spinner',
-    `arch-spinner--${size}`,
+    'superui-spinner',
+    `superui-spinner--${size}`,
     className,
   ]
     .filter(Boolean)

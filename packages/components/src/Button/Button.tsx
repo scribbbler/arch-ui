@@ -93,20 +93,20 @@ export type ButtonProps<E extends ElementType = 'button'> = BaseButtonProps & {
 /* ─── Kind → CSS class mapping ───────────────────────────────────────────────── */
 
 const kindClassMap: Record<ButtonKind, string> = {
-  primary: 'arch-button--primary',
-  secondary: 'arch-button--secondary',
-  tertiary: 'arch-button--tertiary',
-  minimal: 'arch-button--minimal',
-  dangerPrimary: 'arch-button--danger-primary',
-  dangerSecondary: 'arch-button--danger-secondary',
-  dangerTertiary: 'arch-button--danger-tertiary',
+  primary: 'superui-button--primary',
+  secondary: 'superui-button--secondary',
+  tertiary: 'superui-button--tertiary',
+  minimal: 'superui-button--minimal',
+  dangerPrimary: 'superui-button--danger-primary',
+  dangerSecondary: 'superui-button--danger-secondary',
+  dangerTertiary: 'superui-button--danger-tertiary',
 };
 
 const sizeClassMap: Record<ButtonSize, string> = {
-  mini: 'arch-button--mini',
-  compact: 'arch-button--compact',
-  default: 'arch-button--default',
-  large: 'arch-button--large',
+  mini: 'superui-button--mini',
+  compact: 'superui-button--compact',
+  default: 'superui-button--default',
+  large: 'superui-button--large',
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -152,13 +152,13 @@ const Button = forwardRef(function Button(
   const isDisabled = disabled || isLoading;
 
   const classes = [
-    'arch-button',
+    'superui-button',
     kindClassMap[kind],
     sizeClassMap[size],
-    shape !== 'default' && `arch-button--shape-${shape}`,
-    isSelected && 'arch-button--selected',
-    isLoading && 'arch-button--loading',
-    fullWidth && 'arch-button--full-width',
+    shape !== 'default' && `superui-button--shape-${shape}`,
+    isSelected && 'superui-button--selected',
+    isLoading && 'superui-button--loading',
+    fullWidth && 'superui-button--full-width',
     className,
   ]
     .filter(Boolean)
@@ -184,26 +184,26 @@ const Button = forwardRef(function Button(
       {isLoading ? (
         <>
           <span
-            className="arch-button__spinner"
+            className="superui-button__spinner"
             role="presentation"
             aria-hidden="true"
           />
           {label && (
-            <span className="arch-button__label">{label}</span>
+            <span className="superui-button__label">{label}</span>
           )}
         </>
       ) : (
         <>
           {startEnhancer && (
-            <span className="arch-button__enhancer arch-button__enhancer--start" aria-hidden="true">
+            <span className="superui-button__enhancer superui-button__enhancer--start" aria-hidden="true">
               {startEnhancer}
             </span>
           )}
           {label && (
-            <span className="arch-button__label">{label}</span>
+            <span className="superui-button__label">{label}</span>
           )}
           {endEnhancer && (
-            <span className="arch-button__enhancer arch-button__enhancer--end" aria-hidden="true">
+            <span className="superui-button__enhancer superui-button__enhancer--end" aria-hidden="true">
               {endEnhancer}
             </span>
           )}

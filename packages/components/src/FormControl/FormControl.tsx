@@ -87,7 +87,7 @@ const FormControl = forwardRef<HTMLDivElement, FormControlProps>(
       invalid,
     };
 
-    const classes = ['arch-form-control', className].filter(Boolean).join(' ');
+    const classes = ['superui-form-control', className].filter(Boolean).join(' ');
 
     return (
       <FormControlContext.Provider value={contextValue}>
@@ -116,7 +116,7 @@ const FormLabel = forwardRef<HTMLLabelElement, FormLabelProps>(
   function FormLabel({ children, className }, ref) {
     const { id, required, disabled } = useFormControl();
 
-    const classes = ['arch-form-label', className].filter(Boolean).join(' ');
+    const classes = ['superui-form-label', className].filter(Boolean).join(' ');
 
     return (
       <label
@@ -149,7 +149,7 @@ const FormHelperText = forwardRef<HTMLDivElement, FormHelperTextProps>(
   function FormHelperText({ children, className }, ref) {
     const { id } = useFormControl();
 
-    const classes = ['arch-form-helper-text', className]
+    const classes = ['superui-form-helper-text', className]
       .filter(Boolean)
       .join(' ');
 
@@ -183,7 +183,7 @@ const FormErrorMessage = forwardRef<HTMLDivElement, FormErrorMessageProps>(
 
     if (!invalid) return null;
 
-    const classes = ['arch-form-error-message', className]
+    const classes = ['superui-form-error-message', className]
       .filter(Boolean)
       .join(' ');
 

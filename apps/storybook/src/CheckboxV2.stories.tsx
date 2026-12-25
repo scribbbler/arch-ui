@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { CheckboxV2 } from '@arch-ui/components';
+import { CheckboxV2 } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/CheckboxV2',

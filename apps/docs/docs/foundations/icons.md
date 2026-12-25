@@ -1,7 +1,7 @@
 ---
 sidebar_label: Icons
 title: Icons
-description: Arch UI uses Google's Material Symbols. Every icon comes outlined and filled.
+description: Super UI uses Google's Material Symbols. Every icon comes outlined and filled.
 eyebrow: Expression
 status: Draft
 hide_title: true
@@ -12,11 +12,11 @@ import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import IconSearch from '@site/src/components/IconSearch';
 import PageHeader from '@site/src/components/PageHeader';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
-import { FavoriteIcon } from '@arch-ui/icons/FavoriteIcon';
-import { HomeIcon } from '@arch-ui/icons/HomeIcon';
-import { SearchIcon } from '@arch-ui/icons/SearchIcon';
-import { StarIcon } from '@arch-ui/icons/StarIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { FavoriteIcon } from '@superuikit/icons/FavoriteIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { SearchIcon } from '@superuikit/icons/SearchIcon';
+import { StarIcon } from '@superuikit/icons/StarIcon';
 
 <PageHeader />
 
@@ -100,13 +100,13 @@ About a third of the icons, such as `CloseIcon` and `SearchIcon`, have no enclos
 <h2>Import</h2>
 
 ```tsx
-import { HomeIcon } from '@arch-ui/icons/HomeIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
 
 <HomeIcon />
 <HomeIcon filled size={20} />
 ```
 
-`import { HomeIcon } from '@arch-ui/icons'` also works, and production builds still include only the icons you use. The direct path keeps development servers fast, because the full index lists every icon.
+`import { HomeIcon } from '@superuikit/icons'` also works, and production builds still include only the icons you use. The direct path keeps development servers fast, because the full index lists every icon.
 
 <h2>Props</h2>
 
@@ -128,7 +128,7 @@ Icons that point forwards or backwards, such as `ArrowBackIcon`, flip on their o
 
 Names follow Google's: `arrow_back` becomes `ArrowBackIcon`. A name that starts with a digit gets an underscore: `360` becomes `_360Icon`.
 
-Earlier Arch UI names, such as `PlusIcon`, still work but are deprecated. The search finds icons by either name. Google uses a few of them for other drawings: for a plain arrow, use `ArrowBackIcon` and `ArrowForwardIcon`, not `ArrowLeftIcon` and `ArrowRightIcon`.
+Earlier Super UI names, such as `PlusIcon`, still work but are deprecated. The search finds icons by either name. Google uses a few of them for other drawings: for a plain arrow, use `ArrowBackIcon` and `ArrowForwardIcon`, not `ArrowLeftIcon` and `ArrowRightIcon`.
 
 <h2>Your own icons</h2>
 
@@ -143,12 +143,12 @@ Components accept any React element as an icon, so you can use your own SVG:
 The icons are generated when the repository is installed or built. To take Google's latest, run:
 
 ```bash
-pnpm --filter @arch-ui/icons update-icons
+pnpm --filter @superuikit/icons update-icons
 ```
 
 <h2>License</h2>
 
-The drawings are [Material Symbols](https://github.com/google/material-design-icons) by Google, under the Apache License 2.0. The license and notice ship with `@arch-ui/icons`. Keep them if you copy the drawings elsewhere.
+The drawings are [Material Symbols](https://github.com/google/material-design-icons) by Google, under the Apache License 2.0. The license and notice ship with `@superuikit/icons`. Keep them if you copy the drawings elsewhere.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

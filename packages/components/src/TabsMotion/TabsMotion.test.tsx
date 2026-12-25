@@ -60,7 +60,7 @@ describe('TabsMotion — active tab', () => {
   it('applies active class to the active tab', () => {
     render(<TabsMotion tabs={defaultTabs} activeKey="billing" onChange={vi.fn()} />);
     expect(screen.getByText('Billing').closest('button')).toHaveClass(
-      'arch-tabs-motion__tab--active'
+      'superui-tabs-motion__tab--active'
     );
   });
 
@@ -80,14 +80,14 @@ describe('TabsMotion — fill', () => {
     const { container } = render(
       <TabsMotion tabs={defaultTabs} activeKey="overview" onChange={vi.fn()} fill="fixed" />
     );
-    expect(container.firstChild).toHaveClass('arch-tabs-motion--fill-fixed');
+    expect(container.firstChild).toHaveClass('superui-tabs-motion--fill-fixed');
   });
 
   it('does not apply fixed fill class for intrinsic (default)', () => {
     const { container } = render(
       <TabsMotion tabs={defaultTabs} activeKey="overview" onChange={vi.fn()} />
     );
-    expect(container.firstChild).not.toHaveClass('arch-tabs-motion--fill-fixed');
+    expect(container.firstChild).not.toHaveClass('superui-tabs-motion--fill-fixed');
   });
 });
 
@@ -139,7 +139,7 @@ describe('TabsMotion — indicator', () => {
     const { container } = render(
       <TabsMotion tabs={defaultTabs} activeKey={defaultTabs[0].key} onChange={() => undefined} />
     );
-    return container.querySelector('.arch-tabs-motion__indicator');
+    return container.querySelector('.superui-tabs-motion__indicator');
   };
 
   it('moves right from the left edge', () => {

@@ -1,8 +1,8 @@
 /**
- * Visual regression tests for Arch UI components.
+ * Visual regression tests for Super UI components.
  *
  * Takes a screenshot of every story in the built Storybook, in light and dark
- * themes. Run `pnpm --filter @arch-ui/storybook build` first, then
+ * themes. Run `pnpm --filter @superuikit/storybook build` first, then
  * `pnpm test:visual`. See docs/testing-strategy.md for updating baselines.
  */
 

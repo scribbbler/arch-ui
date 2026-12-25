@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { RadioV2 } from '@arch-ui/components';
+import { RadioV2 } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/RadioV2',

@@ -1,11 +1,11 @@
 /**
- * Arch Design System — Brand Template
+ * Super UI Design System — Brand Template
  *
  * Override these semantic tokens to apply your brand.
- * Import this file AFTER @arch-ui/tokens/css.
+ * Import this file AFTER @superuikit/tokens/css.
  *
  * Usage:
- *   @import "@arch-ui/tokens/css";
+ *   @import "@superuikit/tokens/css";
  *   @import "./your-brand.css";
  */
 

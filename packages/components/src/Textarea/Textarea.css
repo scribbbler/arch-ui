@@ -1,10 +1,10 @@
-/* Textarea — arch-ui component styles
+/* Textarea — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for textarea. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-textarea-wrapper {
+.superui-textarea-wrapper {
   position: relative;
   display: block;
   width: 100%;
@@ -12,7 +12,7 @@
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-textarea {
+.superui-textarea {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -39,25 +39,25 @@
 
 /* ─── Placeholder ─────────────────────────────────────────────────────────────── */
 
-.arch-textarea::placeholder {
+.superui-textarea::placeholder {
   color: var(--color-text-placeholder);
 }
 
 /* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
 
-.arch-textarea:hover:not(:disabled):not(:focus):not(:read-only) {
+.superui-textarea:hover:not(:disabled):not(:focus):not(:read-only) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
 
-.arch-textarea:active:not(:disabled):not(:focus):not(:read-only) {
+.superui-textarea:active:not(:disabled):not(:focus):not(:read-only) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-textarea:focus {
+.superui-textarea:focus {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -65,45 +65,45 @@
   outline: none;
 }
 
-.arch-textarea:focus-visible {
+.superui-textarea:focus-visible {
   outline: none;
 }
 
 /* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
 
-.arch-textarea[aria-invalid="true"],
-.arch-textarea--error {
+.superui-textarea[aria-invalid="true"],
+.superui-textarea--error {
   border-color: var(--color-border-danger);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-textarea[aria-invalid="true"]:focus,
-.arch-textarea--error:focus {
+.superui-textarea[aria-invalid="true"]:focus,
+.superui-textarea--error:focus {
   border-color: var(--color-border-danger);
 }
 
-.arch-textarea[aria-invalid="true"]::placeholder,
-.arch-textarea--error::placeholder {
+.superui-textarea[aria-invalid="true"]::placeholder,
+.superui-textarea--error::placeholder {
   color: var(--color-text-placeholder);
 }
 
 /* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
 
-.arch-textarea--positive {
+.superui-textarea--positive {
   border-color: var(--color-border-success);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-textarea--positive:focus {
+.superui-textarea--positive:focus {
   border-color: var(--color-border-success);
 }
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-textarea:disabled,
-.arch-textarea[aria-disabled="true"] {
+.superui-textarea:disabled,
+.superui-textarea[aria-disabled="true"] {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -112,14 +112,14 @@
   resize: none;
 }
 
-.arch-textarea:disabled::placeholder,
-.arch-textarea[aria-disabled="true"]::placeholder {
+.superui-textarea:disabled::placeholder,
+.superui-textarea[aria-disabled="true"]::placeholder {
   color: var(--color-text-disabled);
 }
 
 /* ─── Read-only — 3px borderOpaque outline ───────────────────────────────────── */
 
-.arch-textarea:read-only:not(:disabled) {
+.superui-textarea:read-only:not(:disabled) {
   background-color: transparent;
   border-color: var(--color-border-default);
   border-width: var(--border-width-strong);
@@ -134,28 +134,28 @@
    lg:      paddingBlock=16  paddingInline=16  font=ParagraphLarge
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-textarea--xs {
+.superui-textarea--xs {
   padding-block: var(--spacing-4);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-textarea--sm {
+.superui-textarea--sm {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-textarea--md {
+.superui-textarea--md {
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-textarea--lg {
+.superui-textarea--lg {
   padding-block: var(--spacing-16);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-large-font-size);
@@ -164,26 +164,26 @@
 
 /* ─── Resize modifiers ────────────────────────────────────────────────────────── */
 
-.arch-textarea--resize-none {
+.superui-textarea--resize-none {
   resize: none;
 }
 
-.arch-textarea--resize-vertical {
+.superui-textarea--resize-vertical {
   resize: vertical;
 }
 
-.arch-textarea--resize-both {
+.superui-textarea--resize-both {
   resize: both;
 }
 
-.arch-textarea--auto-resize {
+.superui-textarea--auto-resize {
   resize: none;
   overflow: hidden;
 }
 
 /* ─── Clear button ───────────────────────────────────────────────────────────── */
 
-.arch-textarea__clear {
+.superui-textarea__clear {
   position: absolute;
   inset-block-start: var(--spacing-4);
   inset-inline-end: var(--spacing-8);
@@ -199,17 +199,17 @@
   line-height: 1;
 }
 
-.arch-textarea__clear:hover {
+.superui-textarea__clear:hover {
   color: var(--color-text-default);
 }
 
-.arch-textarea__clear:focus-visible {
+.superui-textarea__clear:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
 }
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-textarea__trailing-icon {
+.superui-textarea__trailing-icon {
   position: absolute;
   inset-block-start: var(--spacing-12);
   inset-inline-end: var(--spacing-12);
@@ -221,16 +221,16 @@
 }
 
 /* Complete — trailing icon color */
-.arch-textarea-wrapper--complete .arch-textarea__trailing-icon {
+.superui-textarea-wrapper--complete .superui-textarea__trailing-icon {
   color: var(--color-feedback-success-text);
 }
 
 /* Incomplete — trailing icon color */
-.arch-textarea-wrapper--incomplete .arch-textarea__trailing-icon {
+.superui-textarea-wrapper--incomplete .superui-textarea__trailing-icon {
   color: var(--color-feedback-danger-text);
 }
 
 /* Loading — muted input text */
-.arch-textarea-wrapper--loading .arch-textarea {
+.superui-textarea-wrapper--loading .superui-textarea {
   color: var(--color-text-subtle);
 }

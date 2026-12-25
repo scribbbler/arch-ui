@@ -180,10 +180,10 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   }
 
   const wrapperClasses = [
-    'arch-pincode',
-    `arch-pincode--${size}`,
-    error ? 'arch-pincode--error' : '',
-    loading && 'arch-pincode--loading',
+    'superui-pincode',
+    `superui-pincode--${size}`,
+    error ? 'superui-pincode--error' : '',
+    loading && 'superui-pincode--loading',
     className,
   ]
     .filter(Boolean)
@@ -195,7 +195,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
         <input
           key={index}
           ref={setInputRef(index)}
-          className="arch-pincode__input"
+          className="superui-pincode__input"
           type={mask ? 'password' : 'text'}
           inputMode="numeric"
           maxLength={1}
@@ -212,7 +212,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
         />
       ))}
       {loading && (
-        <span className="arch-pincode__trailing-icon" aria-hidden="true">
+        <span className="superui-pincode__trailing-icon" aria-hidden="true">
           <Spinner size="xs" />
         </span>
       )}

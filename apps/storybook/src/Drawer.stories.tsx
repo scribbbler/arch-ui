@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Drawer } from '@arch-ui/components';
+import { Drawer } from '@superuikit/components';
 
 function DrawerDemo(props: React.ComponentProps<typeof Drawer>) {
   const [isOpen, setIsOpen] = useState(false);

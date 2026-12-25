@@ -58,8 +58,8 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
   ref
 ) {
   const generatedId = useId();
-  const inputId = `arch-radio-v2-${generatedId}`;
-  const descriptionId = description ? `arch-radio-v2-desc-${generatedId}` : undefined;
+  const inputId = `superui-radio-v2-${generatedId}`;
+  const descriptionId = description ? `superui-radio-v2-desc-${generatedId}` : undefined;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (onChange && e.target.checked) {
@@ -68,10 +68,10 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
   };
 
   const wrapperClasses = [
-    'arch-radio-v2',
-    checked && 'arch-radio-v2--selected',
-    disabled && 'arch-radio-v2--disabled',
-    error && 'arch-radio-v2--error',
+    'superui-radio-v2',
+    checked && 'superui-radio-v2--selected',
+    disabled && 'superui-radio-v2--disabled',
+    error && 'superui-radio-v2--error',
     className,
   ]
     .filter(Boolean)
@@ -83,7 +83,7 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
         ref={ref}
         id={inputId}
         type="radio"
-        className="arch-radio-v2__input"
+        className="superui-radio-v2__input"
         name={name}
         value={value}
         checked={checked}
@@ -93,11 +93,11 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
         aria-invalid={error || undefined}
         aria-describedby={descriptionId}
       />
-      <span className="arch-radio-v2__circle" aria-hidden="true" />
-      <span className="arch-radio-v2__content">
-        <span className="arch-radio-v2__label">{label}</span>
+      <span className="superui-radio-v2__circle" aria-hidden="true" />
+      <span className="superui-radio-v2__content">
+        <span className="superui-radio-v2__label">{label}</span>
         {description && (
-          <span id={descriptionId} className="arch-radio-v2__description">
+          <span id={descriptionId} className="superui-radio-v2__description">
             {description}
           </span>
         )}

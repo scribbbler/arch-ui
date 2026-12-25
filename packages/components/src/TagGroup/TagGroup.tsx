@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { AddIcon } from '@arch-ui/icons/AddIcon';
+import { AddIcon } from '@superuikit/icons/AddIcon';
 import { Tag, type TagVariant } from '../Tag';
 import { Button } from '../Button';
 import './TagGroup.css';
@@ -58,8 +58,8 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
   ref
 ) {
   const classes = [
-    'arch-tag-group',
-    disabled && 'arch-tag-group--disabled',
+    'superui-tag-group',
+    disabled && 'superui-tag-group--disabled',
     className,
   ]
     .filter(Boolean)
@@ -88,7 +88,7 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
         <Button
           kind="tertiary"
           size="compact"
-          className="arch-tag-group__add"
+          className="superui-tag-group__add"
           onClick={onAdd}
           disabled={disabled}
           startEnhancer={<AddIcon size={16} />}

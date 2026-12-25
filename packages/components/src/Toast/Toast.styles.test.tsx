@@ -49,10 +49,10 @@ describe('Toast styles with motion', () => {
     );
     act(() => screen.getByRole('button', { name: 'Add toast' }).click());
     const toast = screen.getByRole('status');
-    expect(toast.parentElement).toHaveClass(`arch-toast-container--${position}`);
+    expect(toast.parentElement).toHaveClass(`superui-toast-container--${position}`);
 
     const animation = resolveMotionStyle(toast, 'animation');
-    expect(animation).toMatch(/^arch-toast-enter var\(--motion-semantic-duration-normal\)/);
+    expect(animation).toMatch(/^superui-toast-enter var\(--motion-semantic-duration-normal\)/);
     expect(getLastFrame(animation.split(' ')[0])?.getPropertyValue('opacity')).toBe('1');
   });
 });

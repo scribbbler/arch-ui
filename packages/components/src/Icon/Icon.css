@@ -1,17 +1,17 @@
-/* Icon — arch-ui component styles
+/* Icon — Super UI component styles
    Visual design for icon.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base — display inline-block, color = currentColor ───────────────── */
 
-.arch-icon {
+.superui-icon {
   display: inline-block;
   flex-shrink: 0;
-  /* No fill here: icons from @arch-ui/icons share this class and set their own. */
+  /* No fill here: icons from @superuikit/icons share this class and set their own. */
   color: currentColor;
 }
 
-.arch-icon > svg {
+.superui-icon > svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -21,27 +21,27 @@
 
 /* ─── Sizes — default: scale600 = 16px ───────────────────────────────────────── */
 
-.arch-icon--xs {
+.superui-icon--xs {
   width: var(--spacing-12);
   height: var(--spacing-12);
 }
 
-.arch-icon--sm {
+.superui-icon--sm {
   width: var(--spacing-16);
   height: var(--spacing-16);
 }
 
-.arch-icon--md {
+.superui-icon--md {
   width: var(--spacing-20);
   height: var(--spacing-20);
 }
 
-.arch-icon--lg {
+.superui-icon--lg {
   width: var(--spacing-24);
   height: var(--spacing-24);
 }
 
-.arch-icon--xl {
+.superui-icon--xl {
   width: var(--spacing-32);
   height: var(--spacing-32);
 }

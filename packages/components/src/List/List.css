@@ -1,11 +1,11 @@
-/* List — arch-ui component styles
+/* List — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for list.
    ListItem pattern: artwork | content | endEnhancer */
 
 /* ─── List container ─────────────────────────────────────────────────────────── */
 
-.arch-list {
+.superui-list {
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -18,23 +18,23 @@
   list-style-type: none;
 }
 
-.arch-list--bullet {
+.superui-list--bullet {
   list-style-type: disc;
   padding-inline-start: var(--spacing-16);
 }
 
-.arch-list--number {
+.superui-list--number {
   list-style-type: decimal;
   padding-inline-start: var(--spacing-16);
 }
 
-.arch-list--none {
+.superui-list--none {
   list-style-type: none;
 }
 
 /* ─── ListItem ───────────────────────────────────────────────────────────────── */
 
-.arch-list-item {
+.superui-list-item {
   display: flex;
   align-items: center;
   width: 100%;
@@ -46,26 +46,26 @@
 
 /* ─── ListItem shapes ────────────────────────────────────────────────────────── */
 
-.arch-list-item--round {
+.superui-list-item--round {
   border-radius: var(--radius-xl);
 }
 
 /* ─── ListItem interactive ───────────────────────────────────────────────────── */
 
-.arch-list-item--interactive {
+.superui-list-item--interactive {
   position: relative;
   isolation: isolate;
   cursor: pointer;
   background: none;
 }
 
-.arch-list-item--interactive:hover {
+.superui-list-item--interactive:hover {
   background-color: var(--color-background-subtle);
 }
 
 /* A button that covers the row, under its content, so the row can be used with a
    keyboard and controls in the row still work. */
-.arch-list-item__action {
+.superui-list-item__action {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -76,12 +76,12 @@
   cursor: pointer;
 }
 
-.arch-list-item--interactive > :not(.arch-list-item__action) {
+.superui-list-item--interactive > :not(.superui-list-item__action) {
   position: relative;
 }
 
 /* On top, so the content's divider doesn't cut the ring. Clicks pass through. */
-.arch-list-item__action:focus-visible {
+.superui-list-item__action:focus-visible {
   z-index: 1;
   pointer-events: none;
   box-shadow: inset 0 0 0 var(--spacing-2) var(--color-border-focus);
@@ -90,7 +90,7 @@
 
 /* ─── Artwork ────────────────────────────────────────────────────────────────── */
 
-.arch-list-item__artwork {
+.superui-list-item__artwork {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,47 +99,47 @@
 }
 
 /* Small artwork (<=36px) centered in scale1600 (48px) container */
-.arch-list-item__artwork--small {
+.superui-list-item__artwork--small {
   width: var(--spacing-48);
   justify-content: center;
 }
 
 /* Larger artwork gets padding on sides */
-.arch-list-item__artwork--medium,
-.arch-list-item__artwork--large {
+.superui-list-item__artwork--medium,
+.superui-list-item__artwork--large {
   padding-inline-start: var(--spacing-16);
   padding-inline-end: var(--spacing-16);
 }
 
-.arch-list-item__artwork--round {
+.superui-list-item__artwork--round {
   border-radius: var(--radius-full);
   overflow: hidden;
 }
 
 /* An SVG with its own width keeps it. Otherwise artworkSize sets its size. */
-.arch-list-item__artwork svg:not([width]) {
+.superui-list-item__artwork svg:not([width]) {
   inline-size: 100%;
   block-size: 100%;
 }
 
-.arch-list-item__artwork--small > svg:not([width]) {
+.superui-list-item__artwork--small > svg:not([width]) {
   inline-size: var(--spacing-24);
   block-size: var(--spacing-24);
 }
 
-.arch-list-item__artwork--medium > svg:not([width]) {
+.superui-list-item__artwork--medium > svg:not([width]) {
   inline-size: var(--spacing-36);
   block-size: var(--spacing-36);
 }
 
-.arch-list-item__artwork--large > svg:not([width]) {
+.superui-list-item__artwork--large > svg:not([width]) {
   inline-size: var(--spacing-48);
   block-size: var(--spacing-48);
 }
 
 /* ─── Content ────────────────────────────────────────────────────────────────── */
 
-.arch-list-item__content {
+.superui-list-item__content {
   display: flex;
   align-items: center;
   flex-grow: 1;
@@ -151,17 +151,17 @@
   margin-inline-start: var(--spacing-16);
 }
 
-.arch-list-item:last-child .arch-list-item__content {
+.superui-list-item:last-child .superui-list-item__content {
   border-block-end: none;
 }
 
-.arch-list-item--sublist .arch-list-item__content {
+.superui-list-item--sublist .superui-list-item__content {
   min-height: auto;
 }
 
 /* ─── End enhancer ───────────────────────────────────────────────────────────── */
 
-.arch-list-item__end-enhancer {
+.superui-list-item__end-enhancer {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -171,13 +171,13 @@
 
 /* ─── ListItemLabel ──────────────────────────────────────────────────────────── */
 
-.arch-list-item-label {
+.superui-list-item-label {
   display: flex;
   flex-direction: column;
   padding-block: var(--spacing-12);
 }
 
-.arch-list-item-label__content {
+.superui-list-item-label__content {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -185,14 +185,14 @@
   margin: 0;
 }
 
-.arch-list-item-label__description {
+.superui-list-item-label__description {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-default);
   margin: 0;
 }
 
-.arch-list-item-label--sublist .arch-list-item-label__content {
+.superui-list-item-label--sublist .superui-list-item-label__content {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   margin-block: var(--spacing-12);
@@ -200,7 +200,7 @@
 
 /* ─── ListHeading ────────────────────────────────────────────────────────────── */
 
-.arch-list-heading {
+.superui-list-heading {
   display: flex;
   align-items: center;
   width: 100%;
@@ -210,7 +210,7 @@
   list-style: none;
 }
 
-.arch-list-heading__start {
+.superui-list-heading__start {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -222,7 +222,7 @@
   margin-inline-start: var(--spacing-16);
 }
 
-.arch-list-heading__heading {
+.superui-list-heading__heading {
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
   line-height: var(--typography-scale-heading-xsmall-line-height);
@@ -231,14 +231,14 @@
   margin-inline-end: var(--spacing-16);
 }
 
-.arch-list-heading__heading--clamp {
+.superui-list-heading__heading--clamp {
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.arch-list-heading__subheading {
+.superui-list-heading__subheading {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-subtle);
@@ -246,14 +246,14 @@
   margin-inline-end: var(--spacing-16);
 }
 
-.arch-list-heading__subheading--clamp {
+.superui-list-heading__subheading--clamp {
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.arch-list-heading__end {
+.superui-list-heading__end {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -264,7 +264,7 @@
   text-overflow: ellipsis;
 }
 
-.arch-list-heading__end-description {
+.superui-list-heading__end-description {
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-subtle);
   margin: 0;
@@ -275,7 +275,7 @@
 
 /* ─── DescriptionList ────────────────────────────────────────────────────────── */
 
-.arch-description-list {
+.superui-description-list {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: var(--spacing-4) var(--spacing-16);
@@ -285,13 +285,13 @@
   font-size: var(--typography-scale-paragraph-medium-font-size);
 }
 
-.arch-description-term {
+.superui-description-term {
   font-weight: var(--typography-weight-medium);
   color: var(--color-text-subtle);
   margin: 0;
 }
 
-.arch-description-detail {
+.superui-description-detail {
   margin-inline-start: 0;
   color: var(--color-text-default);
 }

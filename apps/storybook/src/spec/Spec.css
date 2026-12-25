@@ -1,10 +1,10 @@
-.arch-spec {
+.superui-spec {
   font-family: var(--typography-family-body, system-ui, sans-serif);
   color: var(--color-text-primary, #1a1a1a);
   max-width: 960px;
 }
 
-.arch-spec__header {
+.superui-spec__header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -14,14 +14,14 @@
   margin-bottom: 32px;
 }
 
-.arch-spec__title {
+.superui-spec__title {
   font-size: 32px;
   font-weight: 600;
   margin: 0 0 8px 0;
   line-height: 1.2;
 }
 
-.arch-spec__description {
+.superui-spec__description {
   font-size: 15px;
   line-height: 1.6;
   color: var(--color-text-secondary, #555);
@@ -29,7 +29,7 @@
   max-width: 680px;
 }
 
-.arch-spec__meta {
+.superui-spec__meta {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -37,7 +37,7 @@
   flex-shrink: 0;
 }
 
-.arch-spec__status {
+.superui-spec__status {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -47,54 +47,54 @@
   background: var(--color-background-subtle, #f0f0f0);
 }
 
-.arch-spec__status[data-status='stable'] {
+.superui-spec__status[data-status='stable'] {
   background: #dcfce7;
   color: #166534;
 }
 
-.arch-spec__status[data-status='beta'] {
+.superui-spec__status[data-status='beta'] {
   background: #fef3c7;
   color: #92400e;
 }
 
-.arch-spec__status[data-status='experimental'] {
+.superui-spec__status[data-status='experimental'] {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.arch-spec__version {
+.superui-spec__version {
   font-size: 12px;
   color: var(--color-text-tertiary, #888);
   font-variant-numeric: tabular-nums;
 }
 
-.arch-spec__section {
+.superui-spec__section {
   margin: 40px 0;
 }
 
-.arch-spec__section-title {
+.superui-spec__section-title {
   font-size: 20px;
   font-weight: 600;
   margin: 0 0 16px 0;
   line-height: 1.3;
 }
 
-.arch-spec__table {
+.superui-spec__table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
   line-height: 1.5;
 }
 
-.arch-spec__table th,
-.arch-spec__table td {
+.superui-spec__table th,
+.superui-spec__table td {
   text-align: left;
   padding: 10px 12px;
   border-bottom: 1px solid var(--color-border-subtle, #e5e5e5);
   vertical-align: top;
 }
 
-.arch-spec__table th {
+.superui-spec__table th {
   font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;
@@ -103,7 +103,7 @@
   background: var(--color-background-subtle, #fafafa);
 }
 
-.arch-spec__table code {
+.superui-spec__table code {
   font-size: 12px;
   font-family: var(--typography-family-mono, ui-monospace, monospace);
   background: var(--color-background-subtle, #f5f5f5);
@@ -112,17 +112,17 @@
   white-space: nowrap;
 }
 
-.arch-spec__type {
+.superui-spec__type {
   white-space: normal !important;
   display: inline-block;
   max-width: 280px;
 }
 
-.arch-spec__muted {
+.superui-spec__muted {
   color: var(--color-text-tertiary, #aaa);
 }
 
-.arch-spec__dl {
+.superui-spec__dl {
   display: grid;
   grid-template-columns: 160px 1fr;
   gap: 12px 24px;
@@ -130,19 +130,19 @@
   font-size: 14px;
 }
 
-.arch-spec__dl dt {
+.superui-spec__dl dt {
   font-weight: 600;
   color: var(--color-text-secondary, #555);
 }
 
-.arch-spec__dl dd {
+.superui-spec__dl dd {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.arch-spec__kbd {
+.superui-spec__kbd {
   font-family: var(--typography-family-mono, ui-monospace, monospace);
   font-size: 12px;
   padding: 3px 8px;
@@ -152,7 +152,7 @@
   box-shadow: 0 1px 0 var(--color-border-subtle, #d4d4d4);
 }
 
-.arch-spec__chip {
+.superui-spec__chip {
   font-size: 12px;
   font-family: var(--typography-family-mono, ui-monospace, monospace);
   padding: 2px 8px;
@@ -160,7 +160,7 @@
   border-radius: 4px;
 }
 
-.arch-spec__notes {
+.superui-spec__notes {
   margin: 0;
   padding-left: 20px;
   font-size: 14px;
@@ -168,48 +168,48 @@
   color: var(--color-text-secondary, #555);
 }
 
-.arch-spec__notes li {
+.superui-spec__notes li {
   margin-bottom: 6px;
 }
 
-.arch-spec__usage {
+.superui-spec__usage {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
 
-.arch-spec__usage-col {
+.superui-spec__usage-col {
   padding: 16px 20px;
   border-radius: 8px;
   border: 1px solid var(--color-border-subtle, #e5e5e5);
 }
 
-.arch-spec__usage-col[data-kind='do'] {
+.superui-spec__usage-col[data-kind='do'] {
   border-left: 3px solid #22c55e;
 }
 
-.arch-spec__usage-col[data-kind='dont'] {
+.superui-spec__usage-col[data-kind='dont'] {
   border-left: 3px solid #ef4444;
 }
 
-.arch-spec__usage-col h3 {
+.superui-spec__usage-col h3 {
   margin: 0 0 12px 0;
   font-size: 14px;
   font-weight: 600;
 }
 
-.arch-spec__usage-col ul {
+.superui-spec__usage-col ul {
   margin: 0;
   padding-left: 20px;
   font-size: 14px;
   line-height: 1.6;
 }
 
-.arch-spec__usage-col li {
+.superui-spec__usage-col li {
   margin-bottom: 8px;
 }
 
-.arch-spec__tokens {
+.superui-spec__tokens {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -218,14 +218,14 @@
   gap: 6px;
 }
 
-.arch-spec__lead {
+.superui-spec__lead {
   font-size: 14px;
   line-height: 1.6;
   color: var(--color-text-secondary, #555);
   margin: 0 0 16px 0;
 }
 
-.arch-spec__anatomy-diagram {
+.superui-spec__anatomy-diagram {
   padding: 32px 24px;
   background: var(--color-background-subtle, #fafafa);
   border: 1px solid var(--color-border-subtle, #e5e5e5);
@@ -236,7 +236,7 @@
   align-items: center;
 }
 
-.arch-spec__badge {
+.superui-spec__badge {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -247,13 +247,13 @@
   color: #991b1b;
 }
 
-.arch-spec__visual-usage {
+.superui-spec__visual-usage {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
 }
 
-.arch-spec__visual-card {
+.superui-spec__visual-card {
   border: 1px solid var(--color-border-subtle, #e5e5e5);
   border-radius: 8px;
   overflow: hidden;
@@ -262,15 +262,15 @@
   flex-direction: column;
 }
 
-.arch-spec__visual-card[data-tone='do'] {
+.superui-spec__visual-card[data-tone='do'] {
   border-top: 3px solid #22c55e;
 }
 
-.arch-spec__visual-card[data-tone='dont'] {
+.superui-spec__visual-card[data-tone='dont'] {
   border-top: 3px solid #ef4444;
 }
 
-.arch-spec__visual-card-tag {
+.superui-spec__visual-card-tag {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -278,15 +278,15 @@
   padding: 8px 12px 4px;
 }
 
-.arch-spec__visual-card[data-tone='do'] .arch-spec__visual-card-tag {
+.superui-spec__visual-card[data-tone='do'] .superui-spec__visual-card-tag {
   color: #166534;
 }
 
-.arch-spec__visual-card[data-tone='dont'] .arch-spec__visual-card-tag {
+.superui-spec__visual-card[data-tone='dont'] .superui-spec__visual-card-tag {
   color: #991b1b;
 }
 
-.arch-spec__visual-card-stage {
+.superui-spec__visual-card-stage {
   padding: 24px 16px;
   background: var(--color-background-subtle, #fafafa);
   flex: 1;
@@ -296,7 +296,7 @@
   min-height: 100px;
 }
 
-.arch-spec__visual-card-label {
+.superui-spec__visual-card-label {
   padding: 10px 12px;
   font-size: 12px;
   line-height: 1.5;
@@ -304,7 +304,7 @@
   border-top: 1px solid var(--color-border-subtle, #e5e5e5);
 }
 
-.arch-spec__tokens code {
+.superui-spec__tokens code {
   font-size: 12px;
   font-family: var(--typography-family-mono, ui-monospace, monospace);
   background: var(--color-background-subtle, #f5f5f5);

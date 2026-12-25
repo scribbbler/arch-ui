@@ -16,8 +16,8 @@ const canUseTopLayer = () =>
  * field can't cut it off. Give the result to the popup's `popover` attribute. It is
  * undefined in browsers that can't do this, which need other styles to place it.
  *
- * Classes: `arch-popup-scope` on an element around both, `arch-popup-anchor` on the
- * field, and `arch-popup` on the popup, with `arch-popup--list` for a list.
+ * Classes: `superui-popup-scope` on an element around both, `superui-popup-anchor` on the
+ * field, and `superui-popup` on the popup, with `superui-popup--list` for a list.
  */
 export function useTopLayer(
   popupRef: RefObject<HTMLElement | null>,

@@ -35,14 +35,14 @@ export default function PageHeader(): React.ReactElement {
   const title = fm.title ?? contentTitle ?? '';
 
   return (
-    <header className="arch-page-header">
-      {fm.eyebrow && <span className="arch-page-header__eyebrow">{fm.eyebrow}</span>}
-      <div className="arch-page-header__title-row">
-        <h1 className="arch-page-header__title">{title}</h1>
+    <header className="superui-page-header">
+      {fm.eyebrow && <span className="superui-page-header__eyebrow">{fm.eyebrow}</span>}
+      <div className="superui-page-header__title-row">
+        <h1 className="superui-page-header__title">{title}</h1>
         {fm.status && <StatusBadge status={fm.status} />}
       </div>
       {fm.description && (
-        <p className="arch-page-header__description">{fm.description}</p>
+        <p className="superui-page-header__description">{fm.description}</p>
       )}
     </header>
   );

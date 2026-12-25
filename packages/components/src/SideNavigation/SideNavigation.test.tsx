@@ -64,7 +64,7 @@ describe('SideNavigation — active item', () => {
   it('applies active class to active item', () => {
     render(<SideNavigation items={basicItems} activeItemId="home" />);
     const activeItem = screen.getByText('Home').closest('button');
-    expect(activeItem).toHaveClass('arch-side-navigation__item--active');
+    expect(activeItem).toHaveClass('superui-side-navigation__item--active');
   });
 });
 
@@ -93,12 +93,12 @@ describe('SideNavigation — nested items', () => {
 describe('SideNavigation — collapsed', () => {
   it('applies collapsed class to root', () => {
     render(<SideNavigation items={basicItems} collapsed />);
-    expect(screen.getByRole('navigation')).toHaveClass('arch-side-navigation--collapsed');
+    expect(screen.getByRole('navigation')).toHaveClass('superui-side-navigation--collapsed');
   });
 
   it('hides titles when collapsed', () => {
     render(<SideNavigation items={basicItems} collapsed />);
-    const titles = document.querySelectorAll('.arch-side-navigation__title');
+    const titles = document.querySelectorAll('.superui-side-navigation__title');
     expect(titles).toHaveLength(0);
   });
 });
@@ -126,7 +126,7 @@ describe('SideNavigation — disabled items', () => {
     ];
     render(<SideNavigation items={items} />);
     const item = screen.getByText('Home').closest('button');
-    expect(item).toHaveClass('arch-side-navigation__item--disabled');
+    expect(item).toHaveClass('superui-side-navigation__item--disabled');
   });
 
   it('sets aria-disabled on disabled items', () => {

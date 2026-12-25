@@ -154,32 +154,32 @@ describe('Pagination — ellipsis', () => {
   it('shows ellipsis when there is a gap after page 1', () => {
     // totalPages=20, currentPage=10 — gap at start and end
     render(<ControlledPagination totalPages={20} initialPage={10} siblingCount={1} />);
-    const ellipses = document.querySelectorAll('.arch-pagination__ellipsis');
+    const ellipses = document.querySelectorAll('.superui-pagination__ellipsis');
     expect(ellipses.length).toBeGreaterThanOrEqual(1);
   });
 
   it('does not show ellipsis when all pages fit', () => {
     // 5 pages always fit without ellipsis
     render(<ControlledPagination totalPages={5} initialPage={3} />);
-    const ellipses = document.querySelectorAll('.arch-pagination__ellipsis');
+    const ellipses = document.querySelectorAll('.superui-pagination__ellipsis');
     expect(ellipses).toHaveLength(0);
   });
 
   it('ellipsis spans are aria-hidden', () => {
     render(<ControlledPagination totalPages={20} initialPage={10} siblingCount={1} />);
-    const ellipses = document.querySelectorAll('.arch-pagination__ellipsis');
+    const ellipses = document.querySelectorAll('.superui-pagination__ellipsis');
     ellipses.forEach((el) => expect(el).toHaveAttribute('aria-hidden', 'true'));
   });
 
   it('shows end ellipsis when near the start', () => {
     render(<ControlledPagination totalPages={20} initialPage={1} siblingCount={1} />);
-    const ellipses = document.querySelectorAll('.arch-pagination__ellipsis');
+    const ellipses = document.querySelectorAll('.superui-pagination__ellipsis');
     expect(ellipses.length).toBeGreaterThan(0);
   });
 
   it('shows start ellipsis when near the end', () => {
     render(<ControlledPagination totalPages={20} initialPage={20} siblingCount={1} />);
-    const ellipses = document.querySelectorAll('.arch-pagination__ellipsis');
+    const ellipses = document.querySelectorAll('.superui-pagination__ellipsis');
     expect(ellipses.length).toBeGreaterThan(0);
   });
 });

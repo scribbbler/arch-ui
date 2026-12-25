@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Layer, LayerManager } from '@arch-ui/components';
+import { Layer, LayerManager } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Layer',

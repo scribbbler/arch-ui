@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useCallback } from 'react';
-import { UploadIcon } from '@arch-ui/icons/UploadIcon';
+import { UploadIcon } from '@superuikit/icons/UploadIcon';
 import './FileUploaderBasic.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -47,7 +47,7 @@ const FileUploaderBasic = forwardRef<HTMLDivElement, FileUploaderBasicProps>(fun
 ) {
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const wrapperClasses = ['arch-file-uploader-basic', className]
+  const wrapperClasses = ['superui-file-uploader-basic', className]
     .filter(Boolean)
     .join(' ');
 
@@ -74,7 +74,7 @@ const FileUploaderBasic = forwardRef<HTMLDivElement, FileUploaderBasicProps>(fun
       <input
         ref={inputRef}
         type="file"
-        className="arch-file-uploader-basic__input"
+        className="superui-file-uploader-basic__input"
         accept={accept}
         disabled={disabled}
         onChange={handleChange}
@@ -83,12 +83,12 @@ const FileUploaderBasic = forwardRef<HTMLDivElement, FileUploaderBasicProps>(fun
       />
       <button
         type="button"
-        className="arch-file-uploader-basic__button"
+        className="superui-file-uploader-basic__button"
         disabled={disabled}
         aria-disabled={disabled || undefined}
         onClick={handleClick}
       >
-        <span className="arch-file-uploader-basic__icon">
+        <span className="superui-file-uploader-basic__icon">
           <UploadIcon />
         </span>
         {children}

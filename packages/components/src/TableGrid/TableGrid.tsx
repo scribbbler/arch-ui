@@ -27,7 +27,7 @@ export interface TableGridHeaderProps {
 /** TableGridHeader — renders a column header cell within the grid layout. */
 const TableGridHeader = forwardRef<HTMLDivElement, TableGridHeaderProps>(
   function TableGridHeader({ children, className }, ref) {
-    const classes = ['arch-table-grid__header', className].filter(Boolean).join(' ');
+    const classes = ['superui-table-grid__header', className].filter(Boolean).join(' ');
     return (
       <div ref={ref} className={classes} role="columnheader">
         {children}
@@ -39,7 +39,7 @@ const TableGridHeader = forwardRef<HTMLDivElement, TableGridHeaderProps>(
 /** TableGridCell — renders a data cell within the grid layout. */
 const TableGridCell = forwardRef<HTMLDivElement, TableGridCellProps>(
   function TableGridCell({ children, className }, ref) {
-    const classes = ['arch-table-grid__cell', className].filter(Boolean).join(' ');
+    const classes = ['superui-table-grid__cell', className].filter(Boolean).join(' ');
     return (
       <div ref={ref} className={classes} role="gridcell">
         {children}
@@ -69,8 +69,8 @@ const TableGrid = forwardRef<HTMLDivElement, TableGridProps>(function TableGrid(
   { columns, children, className },
   ref
 ) {
-  const classes = ['arch-table-grid', className].filter(Boolean).join(' ');
-  const style = { '--arch-table-grid-columns': columns } as React.CSSProperties;
+  const classes = ['superui-table-grid', className].filter(Boolean).join(' ');
+  const style = { '--superui-table-grid-columns': columns } as React.CSSProperties;
 
   return (
     <div ref={ref} className={classes} role="grid" style={style}>

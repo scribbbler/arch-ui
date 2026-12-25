@@ -60,7 +60,7 @@ describe('SegmentedControl — active state', () => {
   it('applies the active segment class to the selected option', () => {
     render(<SegmentedControl options={defaultOptions} activeId="week" onChange={vi.fn()} />);
     expect(screen.getByText('Week').closest('button')).toHaveClass(
-      'arch-segmented-control__segment--active'
+      'superui-segmented-control__segment--active'
     );
   });
 
@@ -90,7 +90,7 @@ describe('SegmentedControl — disabled', () => {
     render(
       <SegmentedControl options={defaultOptions} activeId="day" onChange={vi.fn()} disabled />
     );
-    expect(screen.getByRole('radiogroup')).toHaveClass('arch-segmented-control--disabled');
+    expect(screen.getByRole('radiogroup')).toHaveClass('superui-segmented-control--disabled');
   });
 });
 

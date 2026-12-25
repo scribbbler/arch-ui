@@ -1,8 +1,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from '@arch-ui/components';
-import { AddIcon } from '@arch-ui/icons/AddIcon';
-import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
+import { Button } from '@superuikit/components';
+import { AddIcon } from '@superuikit/icons/AddIcon';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 
 const meta = {
   title: 'Buttons/Button',

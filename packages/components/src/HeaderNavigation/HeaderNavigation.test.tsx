@@ -23,12 +23,12 @@ describe('HeaderNavigation — rendering', () => {
 
   it('applies the base class', () => {
     render(<HeaderNavigation />);
-    expect(screen.getByRole('navigation')).toHaveClass('arch-header-navigation');
+    expect(screen.getByRole('navigation')).toHaveClass('superui-header-navigation');
   });
 
   it('applies a custom className', () => {
     render(<HeaderNavigation className="my-nav" />);
-    expect(screen.getByRole('navigation')).toHaveClass('arch-header-navigation', 'my-nav');
+    expect(screen.getByRole('navigation')).toHaveClass('superui-header-navigation', 'my-nav');
   });
 });
 
@@ -37,12 +37,12 @@ describe('HeaderNavigation — rendering', () => {
 describe('HeaderNavigationLeft', () => {
   it('renders children with left section class', () => {
     render(<HeaderNavigationLeft><span>Left</span></HeaderNavigationLeft>);
-    expect(screen.getByText('Left').parentElement).toHaveClass('arch-header-navigation__left');
+    expect(screen.getByText('Left').parentElement).toHaveClass('superui-header-navigation__left');
   });
 
   it('applies a custom className', () => {
     render(<HeaderNavigationLeft className="custom"><span>Left</span></HeaderNavigationLeft>);
-    expect(screen.getByText('Left').parentElement).toHaveClass('arch-header-navigation__left', 'custom');
+    expect(screen.getByText('Left').parentElement).toHaveClass('superui-header-navigation__left', 'custom');
   });
 
   it('forwards a ref', () => {
@@ -56,7 +56,7 @@ describe('HeaderNavigationLeft', () => {
 describe('HeaderNavigationRight', () => {
   it('renders children with right section class', () => {
     render(<HeaderNavigationRight><span>Right</span></HeaderNavigationRight>);
-    expect(screen.getByText('Right').parentElement).toHaveClass('arch-header-navigation__right');
+    expect(screen.getByText('Right').parentElement).toHaveClass('superui-header-navigation__right');
   });
 
   it('forwards a ref', () => {

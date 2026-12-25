@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { MobileHeader } from '@arch-ui/components';
-import { MoreVertIcon } from '@arch-ui/icons/MoreVertIcon';
+import { MobileHeader } from '@superuikit/components';
+import { MoreVertIcon } from '@superuikit/icons/MoreVertIcon';
 
 const meta = {
   title: 'Navigation/MobileHeader',

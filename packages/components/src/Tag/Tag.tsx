@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import './Tag.css';
 
@@ -68,11 +68,11 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
   const showRemove = onRemove != null && closeable !== false;
 
   const classes = [
-    'arch-tag',
-    'arch-tag--sm',
-    `arch-tag--${variant}`,
-    clickable && 'arch-tag--clickable',
-    clickable && isChecked && 'arch-tag--checked',
+    'superui-tag',
+    'superui-tag--sm',
+    `superui-tag--${variant}`,
+    clickable && 'superui-tag--clickable',
+    clickable && isChecked && 'superui-tag--checked',
     className,
   ]
     .filter(Boolean)
@@ -91,17 +91,17 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
       {...rest}
     >
       {icon && (
-        <span className="arch-tag__icon" aria-hidden="true">
+        <span className="superui-tag__icon" aria-hidden="true">
           {icon}
         </span>
       )}
-      <span className="arch-tag__label">{children}</span>
+      <span className="superui-tag__label">{children}</span>
       {showRemove && (
         <Button
           kind="tertiary"
           size="compact"
           shape="square"
-          className="arch-tag__remove"
+          className="superui-tag__remove"
           aria-label={removeLabel}
           onClick={onRemove}
           startEnhancer={<CloseIcon size={16} />}

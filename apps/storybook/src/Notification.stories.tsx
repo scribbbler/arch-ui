@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Notification } from '@arch-ui/components';
+import { Notification } from '@superuikit/components';
 
 const meta = {
   title: 'Messaging/Notification',

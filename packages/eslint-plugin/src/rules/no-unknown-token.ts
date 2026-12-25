@@ -1,5 +1,5 @@
 /**
- * arch/no-unknown-token
+ * superui/no-unknown-token
  *
  * Disallows var(--token-name) references where the token name does not exist
  * in the built tokens.json.

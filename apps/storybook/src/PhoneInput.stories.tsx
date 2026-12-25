@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { PhoneInput } from '@arch-ui/components';
+import { PhoneInput } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/PhoneInput',

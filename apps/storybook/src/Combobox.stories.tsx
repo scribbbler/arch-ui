@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Combobox } from '@arch-ui/components';
+import { Combobox } from '@superuikit/components';
 
 const sampleOptions = [
   { id: 'us', label: 'United States' },

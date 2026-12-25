@@ -1,13 +1,13 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { SideNavigation } from '@arch-ui/components';
-import { BarChartIcon } from '@arch-ui/icons/BarChartIcon';
-import { DashboardIcon } from '@arch-ui/icons/DashboardIcon';
-import { DraftIcon } from '@arch-ui/icons/DraftIcon';
-import { HomeIcon } from '@arch-ui/icons/HomeIcon';
-import { InboxIcon } from '@arch-ui/icons/InboxIcon';
-import { SendIcon } from '@arch-ui/icons/SendIcon';
-import { SettingsIcon } from '@arch-ui/icons/SettingsIcon';
+import { SideNavigation } from '@superuikit/components';
+import { BarChartIcon } from '@superuikit/icons/BarChartIcon';
+import { DashboardIcon } from '@superuikit/icons/DashboardIcon';
+import { DraftIcon } from '@superuikit/icons/DraftIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { InboxIcon } from '@superuikit/icons/InboxIcon';
+import { SendIcon } from '@superuikit/icons/SendIcon';
+import { SettingsIcon } from '@superuikit/icons/SettingsIcon';
 
 const meta = {
   title: 'Navigation/SideNavigation',

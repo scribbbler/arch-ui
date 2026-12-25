@@ -19,9 +19,9 @@ describe('Slider — rendering', () => {
     expect(input).toHaveAttribute('type', 'range');
   });
 
-  it('applies the arch-slider class', () => {
+  it('applies the superui-slider class', () => {
     render(<Slider aria-label="Volume" />);
-    expect(screen.getByRole('slider')).toHaveClass('arch-slider');
+    expect(screen.getByRole('slider')).toHaveClass('superui-slider');
   });
 
   it('applies custom className to the wrapper div', () => {
@@ -101,9 +101,9 @@ describe('Slider — disabled state', () => {
     expect(screen.getByRole('slider')).toHaveAttribute('aria-disabled', 'true');
   });
 
-  it('applies arch-slider--disabled class when disabled', () => {
+  it('applies superui-slider--disabled class when disabled', () => {
     render(<Slider aria-label="Volume" disabled />);
-    expect(screen.getByRole('slider')).toHaveClass('arch-slider--disabled');
+    expect(screen.getByRole('slider')).toHaveClass('superui-slider--disabled');
   });
 });
 

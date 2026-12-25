@@ -47,7 +47,7 @@ export interface TdProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
 /** Thead — renders the <thead> element. */
 const Thead = forwardRef<HTMLTableSectionElement, TableSectionProps>(
   function Thead({ children, className }, ref) {
-    const classes = ['arch-thead', className].filter(Boolean).join(' ');
+    const classes = ['superui-thead', className].filter(Boolean).join(' ');
     return (
       <thead ref={ref} className={classes}>
         {children}
@@ -59,7 +59,7 @@ const Thead = forwardRef<HTMLTableSectionElement, TableSectionProps>(
 /** Tbody — renders the <tbody> element. */
 const Tbody = forwardRef<HTMLTableSectionElement, TableSectionProps>(
   function Tbody({ children, className }, ref) {
-    const classes = ['arch-tbody', className].filter(Boolean).join(' ');
+    const classes = ['superui-tbody', className].filter(Boolean).join(' ');
     return (
       <tbody ref={ref} className={classes}>
         {children}
@@ -71,7 +71,7 @@ const Tbody = forwardRef<HTMLTableSectionElement, TableSectionProps>(
 /** Tfoot — renders the <tfoot> element. */
 const Tfoot = forwardRef<HTMLTableSectionElement, TableSectionProps>(
   function Tfoot({ children, className }, ref) {
-    const classes = ['arch-tfoot', className].filter(Boolean).join(' ');
+    const classes = ['superui-tfoot', className].filter(Boolean).join(' ');
     return (
       <tfoot ref={ref} className={classes}>
         {children}
@@ -85,7 +85,7 @@ const Tr = forwardRef<HTMLTableRowElement, TrProps>(function Tr(
   { children, className },
   ref
 ) {
-  const classes = ['arch-tr', className].filter(Boolean).join(' ');
+  const classes = ['superui-tr', className].filter(Boolean).join(' ');
   return (
     <tr ref={ref} className={classes}>
       {children}
@@ -98,7 +98,7 @@ const Th = forwardRef<HTMLTableCellElement, ThProps>(function Th(
   { children, className, scope, ...rest },
   ref
 ) {
-  const classes = ['arch-th', className].filter(Boolean).join(' ');
+  const classes = ['superui-th', className].filter(Boolean).join(' ');
   return (
     <th ref={ref} scope={scope} className={classes} {...rest}>
       {children}
@@ -111,7 +111,7 @@ const Td = forwardRef<HTMLTableCellElement, TdProps>(function Td(
   { children, className, ...rest },
   ref
 ) {
-  const classes = ['arch-td', className].filter(Boolean).join(' ');
+  const classes = ['superui-td', className].filter(Boolean).join(' ');
   return (
     <td ref={ref} className={classes} {...rest}>
       {children}
@@ -148,19 +148,19 @@ const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
   ref
 ) {
   const classes = [
-    'arch-table',
-    `arch-table--${size}`,
-    striped && 'arch-table--striped',
-    bordered && 'arch-table--bordered',
+    'superui-table',
+    `superui-table--${size}`,
+    striped && 'superui-table--striped',
+    bordered && 'superui-table--bordered',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <div className="arch-table-wrapper">
+    <div className="superui-table-wrapper">
       <table ref={ref} className={classes}>
-        <caption className="arch-table__caption">{caption}</caption>
+        <caption className="superui-table__caption">{caption}</caption>
         {children}
       </table>
     </div>

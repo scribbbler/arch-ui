@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Label } from '@arch-ui/components';
+import { Label } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Label',

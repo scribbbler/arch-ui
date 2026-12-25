@@ -42,21 +42,21 @@ export function CategoryCard({ category }: CategoryCardProps): React.ReactElemen
   const href = useBaseUrl(category.href);
 
   return (
-    <Link to={href} className="arch-category-card">
-      <div className="arch-category-card__media">
+    <Link to={href} className="superui-category-card">
+      <div className="superui-category-card__media">
         {category.image && (
           <img
-            className="arch-category-card__image"
+            className="superui-category-card__image"
             src={imageSrc}
             alt=""
             loading="lazy"
           />
         )}
       </div>
-      <div className="arch-category-card__body">
-        <h3 className="arch-category-card__title">{category.title}</h3>
+      <div className="superui-category-card__body">
+        <h3 className="superui-category-card__title">{category.title}</h3>
         {description && (
-          <p className="arch-category-card__description">{description}</p>
+          <p className="superui-category-card__description">{description}</p>
         )}
       </div>
     </Link>
@@ -69,7 +69,7 @@ export interface CategoryCardGridProps {
 
 export function CategoryCardGrid({ items }: CategoryCardGridProps): React.ReactElement {
   return (
-    <div className="arch-category-card-grid">
+    <div className="superui-category-card-grid">
       {items.map((cat) => (
         <CategoryCard key={cat.id} category={cat} />
       ))}

@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { ArrowBackIcon } from '@arch-ui/icons/ArrowBackIcon';
+import { ArrowBackIcon } from '@superuikit/icons/ArrowBackIcon';
 import './MobileHeader.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -47,32 +47,32 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
     },
     ref
   ) {
-    const classes = ['arch-mobile-header', className].filter(Boolean).join(' ');
+    const classes = ['superui-mobile-header', className].filter(Boolean).join(' ');
 
     return (
       <header ref={ref} className={classes} {...rest}>
-        <div className="arch-mobile-header__start">
+        <div className="superui-mobile-header__start">
           {onBack && (
             <button
               type="button"
-              className="arch-mobile-header__back"
+              className="superui-mobile-header__back"
               onClick={onBack}
               aria-label={backLabel}
             >
-              <ArrowBackIcon className="arch-mobile-header__back-arrow" />
+              <ArrowBackIcon className="superui-mobile-header__back-arrow" />
             </button>
           )}
         </div>
 
         {title && (
-          <h1 className="arch-mobile-header__title">{title}</h1>
+          <h1 className="superui-mobile-header__title">{title}</h1>
         )}
 
-        <div className="arch-mobile-header__end">
+        <div className="superui-mobile-header__end">
           {actionIcon && onAction && (
             <button
               type="button"
-              className="arch-mobile-header__action"
+              className="superui-mobile-header__action"
               onClick={onAction}
             >
               {actionIcon}

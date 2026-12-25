@@ -1,6 +1,6 @@
 /**
  * Google icons that are logos rather than interface icons. The Apache licence covers the
- * drawing but not the trademark, so Arch UI does not offer them as general icons.
+ * drawing but not the trademark, so Super UI does not offer them as general icons.
  */
 export const EXCLUDED = new Set([
   "adb",

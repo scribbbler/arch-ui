@@ -36,19 +36,19 @@ export interface ButtonTimedProps {
 /* ─── Kind → CSS class mapping ───────────────────────────────────────────────── */
 
 const kindClassMap: Record<ButtonTimedKind, string> = {
-  primary: 'arch-button-timed--primary',
-  secondary: 'arch-button-timed--secondary',
-  tertiary: 'arch-button-timed--tertiary',
-  dangerPrimary: 'arch-button-timed--danger-primary',
-  dangerSecondary: 'arch-button-timed--danger-secondary',
-  dangerTertiary: 'arch-button-timed--danger-tertiary',
+  primary: 'superui-button-timed--primary',
+  secondary: 'superui-button-timed--secondary',
+  tertiary: 'superui-button-timed--tertiary',
+  dangerPrimary: 'superui-button-timed--danger-primary',
+  dangerSecondary: 'superui-button-timed--danger-secondary',
+  dangerTertiary: 'superui-button-timed--danger-tertiary',
 };
 
 const sizeClassMap: Record<ButtonTimedSize, string> = {
-  mini: 'arch-button-timed--mini',
-  compact: 'arch-button-timed--compact',
-  default: 'arch-button-timed--default',
-  large: 'arch-button-timed--large',
+  mini: 'superui-button-timed--mini',
+  compact: 'superui-button-timed--compact',
+  default: 'superui-button-timed--default',
+  large: 'superui-button-timed--large',
 };
 
 /** Whole seconds to display. A started second counts in full. */
@@ -149,25 +149,25 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
   }, [disabled, initialTime]);
 
   const classes = [
-    'arch-button-timed',
+    'superui-button-timed',
     kindClassMap[kind],
     sizeClassMap[size],
-    disabled && 'arch-button-timed--disabled',
+    disabled && 'superui-button-timed--disabled',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const progressClasses = [
-    'arch-button-timed__progress',
-    started && !disabled && 'arch-button-timed__progress--running',
+    'superui-button-timed__progress',
+    started && !disabled && 'superui-button-timed__progress--running',
   ]
     .filter(Boolean)
     .join(' ');
 
   const progressVars = {
-    '--arch-button-timed-duration': `${initialTime}s`,
-    '--arch-button-timed-progress': remaining / (toSeconds(initialTime * 1000) || 1),
+    '--superui-button-timed-duration': `${initialTime}s`,
+    '--superui-button-timed-progress': remaining / (toSeconds(initialTime * 1000) || 1),
   } as React.CSSProperties;
 
   return (
@@ -187,8 +187,8 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
         style={progressVars}
         aria-hidden="true"
       />
-      <span className="arch-button-timed__label">{children}</span>{' '}
-      <span className="arch-button-timed__timer" aria-live="polite">
+      <span className="superui-button-timed__label">{children}</span>{' '}
+      <span className="superui-button-timed__timer" aria-live="polite">
         ({remaining}s)
       </span>
     </Button>

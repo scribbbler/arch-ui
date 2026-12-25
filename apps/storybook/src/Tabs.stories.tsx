@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Tabs } from '@arch-ui/components';
+import { Tabs } from '@superuikit/components';
 
 const sampleTabs = [
   { label: 'Overview', value: 'overview', content: <p>Overview panel content.</p> },

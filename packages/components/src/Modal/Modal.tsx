@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useId, useRef } from 'react';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
 import { FocusTrap, ScrollArea, useBackdropClick, useOverlayEscape } from '../FocusTrap';
@@ -78,8 +78,8 @@ const ModalHeader = forwardRef<HTMLElement, ModalHeaderProps>(function ModalHead
   const mergedLabels = { ...DEFAULT_LABELS, close: locale.modal.close, ...labels };
 
   return (
-    <header ref={ref} className="arch-modal__header">
-      <h2 id={ctx ? ctx.titleId : undefined} className="arch-modal__title">
+    <header ref={ref} className="superui-modal__header">
+      <h2 id={ctx ? ctx.titleId : undefined} className="superui-modal__title">
         {children}
       </h2>
       {onClose && (
@@ -87,7 +87,7 @@ const ModalHeader = forwardRef<HTMLElement, ModalHeaderProps>(function ModalHead
           kind="tertiary"
           size="compact"
           shape="square"
-          className="arch-modal__close"
+          className="superui-modal__close"
           aria-label={mergedLabels.close}
           onClick={onClose}
           startEnhancer={<CloseIcon size={16} />}
@@ -104,7 +104,7 @@ const ModalBody = forwardRef<HTMLDivElement, ModalBodyProps>(function ModalBody(
   { children, className },
   ref
 ) {
-  const classes = ['arch-modal__body', className].filter(Boolean).join(' ');
+  const classes = ['superui-modal__body', className].filter(Boolean).join(' ');
   return (
     <ScrollArea ref={ref} className={classes}>
       {children}
@@ -119,7 +119,7 @@ const ModalFooter = forwardRef<HTMLElement, ModalFooterProps>(function ModalFoot
   { children, className },
   ref
 ) {
-  const classes = ['arch-modal__footer', className].filter(Boolean).join(' ');
+  const classes = ['superui-modal__footer', className].filter(Boolean).join(' ');
   return (
     <footer ref={ref} className={classes}>
       {children}
@@ -176,17 +176,17 @@ function Modal({
   if (!isOpen) return null;
 
   const panelClasses = [
-    'arch-modal',
-    'arch-modal--visible',
-    `arch-modal--${size}`,
-    animate ? 'arch-modal--animate' : '',
+    'superui-modal',
+    'superui-modal--visible',
+    `superui-modal--${size}`,
+    animate ? 'superui-modal--animate' : '',
   ].filter(Boolean).join(' ');
 
   return (
     <Portal>
       <Overlay onClick={closeOnOverlayClick ? onClose : undefined} />
-      <div className="arch-modal-wrapper" {...backdropHandlers}>
-        <FocusTrap ref={trapRef} active={isOpen} restoreFocus className="arch-modal__trap">
+      <div className="superui-modal-wrapper" {...backdropHandlers}>
+        <FocusTrap ref={trapRef} active={isOpen} restoreFocus className="superui-modal__trap">
           <ModalContext.Provider value={{ titleId }}>
             <ScrollArea
               role={role}

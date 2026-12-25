@@ -1,4 +1,4 @@
-.arch-stack {
+.superui-stack {
   display: flex;
   flex-direction: var(--stack-direction, column);
   gap: var(--stack-gap);

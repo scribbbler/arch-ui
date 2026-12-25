@@ -24,21 +24,21 @@ describe('Input — rendering', () => {
     expect(screen.getByRole('textbox').tagName).toBe('INPUT');
   });
 
-  it('applies arch-input class', () => {
+  it('applies superui-input class', () => {
     render(<Input aria-label="field" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-input');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-input');
   });
 
-  it('applies the default size class arch-input--md', () => {
+  it('applies the default size class superui-input--md', () => {
     render(<Input aria-label="field" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-input--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-input--md');
   });
 
   it('applies the correct size class for each size', () => {
     const sizes = ['sm', 'md', 'lg'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Input aria-label="field" size={size} />);
-      expect(screen.getByRole('textbox')).toHaveClass(`arch-input--${size}`);
+      expect(screen.getByRole('textbox')).toHaveClass(`superui-input--${size}`);
       unmount();
     });
   });
@@ -151,14 +151,14 @@ describe('Input — element slots', () => {
     const { container } = render(
       <Input aria-label="field" leftElement={<span />} />
     );
-    expect(container.firstChild).toHaveClass('arch-input-wrapper--has-left');
+    expect(container.firstChild).toHaveClass('superui-input-wrapper--has-left');
   });
 
   it('applies has-right class when rightElement is present', () => {
     const { container } = render(
       <Input aria-label="field" rightElement={<span />} />
     );
-    expect(container.firstChild).toHaveClass('arch-input-wrapper--has-right');
+    expect(container.firstChild).toHaveClass('superui-input-wrapper--has-right');
   });
 });
 

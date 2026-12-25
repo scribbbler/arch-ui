@@ -58,13 +58,13 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   },
   ref
 ) {
-  const wrapperClasses = ['arch-slider-wrapper', className]
+  const wrapperClasses = ['superui-slider-wrapper', className]
     .filter(Boolean)
     .join(' ');
 
   const inputClasses = [
-    'arch-slider',
-    disabled ? 'arch-slider--disabled' : '',
+    'superui-slider',
+    disabled ? 'superui-slider--disabled' : '',
   ]
     .filter(Boolean)
     .join(' ');

@@ -41,7 +41,7 @@ describe('ButtonGroup — rendering', () => {
         <Button>A</Button>
       </ButtonGroup>,
     );
-    expect(screen.getByRole('group')).toHaveClass('arch-button-group', 'my-group');
+    expect(screen.getByRole('group')).toHaveClass('superui-button-group', 'my-group');
   });
 });
 
@@ -110,7 +110,7 @@ describe('ButtonGroup — disabled', () => {
         <Button>A</Button>
       </ButtonGroup>,
     );
-    expect(screen.getByRole('group')).toHaveClass('arch-button-group--disabled');
+    expect(screen.getByRole('group')).toHaveClass('superui-button-group--disabled');
   });
 });
 

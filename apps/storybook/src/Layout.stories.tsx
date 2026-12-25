@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Layout, LayoutHeader, LayoutSidebar, LayoutContent, LayoutFooter } from '@arch-ui/components';
+import { Layout, LayoutHeader, LayoutSidebar, LayoutContent, LayoutFooter } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Layout',

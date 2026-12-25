@@ -83,8 +83,8 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   if (!isOpen) return null;
 
   const classes = [
-    'arch-dialog',
-    variant !== 'default' && `arch-dialog--${variant}`,
+    'superui-dialog',
+    variant !== 'default' && `superui-dialog--${variant}`,
     className,
   ]
     .filter(Boolean)
@@ -93,7 +93,7 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   return (
     <Portal>
       <Overlay onClick={onClose} />
-      <div className="arch-dialog-wrapper" {...backdropHandlers}>
+      <div className="superui-dialog-wrapper" {...backdropHandlers}>
         <FocusTrap ref={trapRef} active={isOpen} restoreFocus>
           <div
             ref={ref}
@@ -103,19 +103,19 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
             aria-describedby={bodyId}
             className={classes}
           >
-            <h2 id={titleId} className="arch-dialog__title">
+            <h2 id={titleId} className="superui-dialog__title">
               {title}
             </h2>
             {children && (
-              <ScrollArea id={bodyId} className="arch-dialog__body">
+              <ScrollArea id={bodyId} className="superui-dialog__body">
                 {children}
               </ScrollArea>
             )}
-            <footer className="arch-dialog__footer">
+            <footer className="superui-dialog__footer">
               <Button
                 kind="tertiary"
                 onClick={onClose}
-                className="arch-dialog__cancel"
+                className="superui-dialog__cancel"
               >
                 {cancelLabel}
               </Button>
@@ -124,8 +124,8 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                 onClick={onConfirm}
                 className={
                   variant === 'danger'
-                    ? 'arch-dialog__confirm arch-dialog__confirm--danger'
-                    : 'arch-dialog__confirm'
+                    ? 'superui-dialog__confirm superui-dialog__confirm--danger'
+                    : 'superui-dialog__confirm'
                 }
               >
                 {confirmLabel}

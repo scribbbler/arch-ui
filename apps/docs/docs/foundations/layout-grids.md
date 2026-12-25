@@ -11,8 +11,8 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
-import { ArrowRangeIcon } from '@arch-ui/icons/ArrowRangeIcon';
-import { LockIcon } from '@arch-ui/icons/LockIcon';
+import { ArrowRangeIcon } from '@superuikit/icons/ArrowRangeIcon';
+import { LockIcon } from '@superuikit/icons/LockIcon';
 
 <PageHeader />
 
@@ -397,7 +397,7 @@ These are the layout-related spacing tokens available in the system. All are def
 
 <h2>Implementation</h2>
 
-Arch UI layout grids are implemented using CSS Grid. The token-backed approach means you never hardcode pixel values for gutters or margins.
+Super UI layout grids are implemented using CSS Grid. The token-backed approach means you never hardcode pixel values for gutters or margins.
 
 ```css
 /* Mobile-first fluid grid */

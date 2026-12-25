@@ -24,7 +24,7 @@ describe('FileUploaderBasic — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<FileUploaderBasic className="custom" />);
-    expect(container.firstChild).toHaveClass('arch-file-uploader-basic', 'custom');
+    expect(container.firstChild).toHaveClass('superui-file-uploader-basic', 'custom');
   });
 
   it('forwards a ref to the root element', () => {

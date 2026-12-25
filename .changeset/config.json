@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@arch-ui/docs", "@arch-ui/storybook"]
+  "ignore": ["@superuikit/docs", "@superuikit/storybook"]
 }

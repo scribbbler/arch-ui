@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Tag } from '@arch-ui/components';
-import { CircleIcon } from '@arch-ui/icons/CircleIcon';
-import { StarIcon } from '@arch-ui/icons/StarIcon';
+import { Tag } from '@superuikit/components';
+import { CircleIcon } from '@superuikit/icons/CircleIcon';
+import { StarIcon } from '@superuikit/icons/StarIcon';
 
 const meta = {
   title: 'Indicators and Status/Tag',

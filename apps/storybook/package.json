@@ -1,8 +1,8 @@
 {
-  "name": "@arch-ui/storybook",
+  "name": "@superuikit/storybook",
   "version": "0.0.0",
   "private": true,
-  "description": "Storybook component explorer for the Arch Design System",
+  "description": "Storybook component explorer for the Super UI Design System",
   "type": "module",
   "scripts": {
     "build": "storybook build",
@@ -13,9 +13,9 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@arch-ui/components": "workspace:*",
-    "@arch-ui/icons": "workspace:*",
-    "@arch-ui/tokens": "workspace:*",
+    "@superuikit/components": "workspace:*",
+    "@superuikit/icons": "workspace:*",
+    "@superuikit/tokens": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

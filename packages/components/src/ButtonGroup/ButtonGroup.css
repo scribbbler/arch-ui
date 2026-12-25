@@ -1,10 +1,10 @@
-/* ButtonGroup — arch-ui component styles
+/* ButtonGroup — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    ButtonGroup layout: flex with gap, optional wrap/padding. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-button-group {
+.superui-button-group {
   display: flex;
   column-gap: var(--spacing-8);
   row-gap: var(--spacing-8);
@@ -12,81 +12,81 @@
 
 /* ─── Size-specific row-gap — uses smaller gap for mini/xSmall ─────────────── */
 
-.arch-button-group--mini {
+.superui-button-group--mini {
   row-gap: var(--spacing-12);
 }
 
-.arch-button-group--compact,
-.arch-button-group--default,
-.arch-button-group--large {
+.superui-button-group--compact,
+.superui-button-group--default,
+.superui-button-group--large {
   row-gap: var(--spacing-8);
 }
 
 /* ─── Wrap behaviour ────────────────────────────────────────────────────────── */
 
-.arch-button-group--wrap {
+.superui-button-group--wrap {
   flex-wrap: wrap;
 }
 
-.arch-button-group--nowrap {
+.superui-button-group--nowrap {
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.arch-button-group--nowrap::-webkit-scrollbar {
+.superui-button-group--nowrap::-webkit-scrollbar {
   display: none;
 }
 
 /* ─── Padding variants — PADDING.default uses scale600 (16px) ─────────────── */
 
-.arch-button-group--padded {
+.superui-button-group--padded {
   padding-inline: var(--spacing-16);
 }
 
-.arch-button-group--no-padding {
+.superui-button-group--no-padding {
   padding-inline: 0;
 }
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */
 
-.arch-button-group__item {
+.superui-button-group__item {
   position: relative;
 }
 
 /* ─── Joined mode — flush buttons with no gap (original behaviour) ─────────── */
 
-.arch-button-group--joined {
+.superui-button-group--joined {
   column-gap: 0;
   row-gap: 0;
 }
 
-.arch-button-group--joined .arch-button-group__item {
+.superui-button-group--joined .superui-button-group__item {
   border-radius: 0;
 }
 
-.arch-button-group--joined .arch-button-group__item + .arch-button-group__item {
+.superui-button-group--joined .superui-button-group__item + .superui-button-group__item {
   margin-inline-start: calc(-1 * var(--border-width-default));
 }
 
 /* First child — rounded on inline-start side */
-.arch-button-group--joined .arch-button-group__item:first-child {
+.superui-button-group--joined .superui-button-group__item:first-child {
   border-start-start-radius: var(--radius-component-md);
   border-end-start-radius: var(--radius-component-md);
 }
 
 /* Last child — rounded on inline-end side */
-.arch-button-group--joined .arch-button-group__item:last-child {
+.superui-button-group--joined .superui-button-group__item:last-child {
   border-start-end-radius: var(--radius-component-md);
   border-end-end-radius: var(--radius-component-md);
 }
 
 /* Middle children — no border-radius */
-.arch-button-group--joined .arch-button-group__item:not(:first-child):not(:last-child) {
+.superui-button-group--joined .superui-button-group__item:not(:first-child):not(:last-child) {
   border-radius: 0;
 }
 
 /* Single child — full border-radius */
-.arch-button-group--joined .arch-button-group__item:only-child {
+.superui-button-group--joined .superui-button-group__item:only-child {
   border-start-start-radius: var(--radius-component-md);
   border-end-start-radius: var(--radius-component-md);
   border-start-end-radius: var(--radius-component-md);
@@ -95,23 +95,23 @@
 
 /* ─── Pill shape override (joined mode) ─────────────────────────────────────── */
 
-.arch-button-group--pill.arch-button-group--joined .arch-button-group__item:first-child {
+.superui-button-group--pill.superui-button-group--joined .superui-button-group__item:first-child {
   border-start-start-radius: var(--radius-full);
   border-end-start-radius: var(--radius-full);
 }
 
-.arch-button-group--pill.arch-button-group--joined .arch-button-group__item:last-child {
+.superui-button-group--pill.superui-button-group--joined .superui-button-group__item:last-child {
   border-start-end-radius: var(--radius-full);
   border-end-end-radius: var(--radius-full);
 }
 
-.arch-button-group--pill.arch-button-group--joined .arch-button-group__item:only-child {
+.superui-button-group--pill.superui-button-group--joined .superui-button-group__item:only-child {
   border-radius: var(--radius-full);
 }
 
 /* ─── Separator between items (joined mode) ─────────────────────────────────── */
 
-.arch-button-group--joined .arch-button-group__item + .arch-button-group__item::before {
+.superui-button-group--joined .superui-button-group__item + .superui-button-group__item::before {
   content: "";
   position: absolute;
   inset-block-start: var(--spacing-4);
@@ -123,24 +123,24 @@
 }
 
 /* Hide separator when the previous button is selected or the current one is */
-.arch-button-group--joined .arch-button-group__item.arch-button--selected + .arch-button-group__item::before,
-.arch-button-group--joined .arch-button-group__item.arch-button--selected::before {
+.superui-button-group--joined .superui-button-group__item.superui-button--selected + .superui-button-group__item::before,
+.superui-button-group--joined .superui-button-group__item.superui-button--selected::before {
   display: none;
 }
 
 /* ─── Focus — raise selected item above neighbours ──────────────────────────── */
 
-.arch-button-group__item:focus-visible {
+.superui-button-group__item:focus-visible {
   z-index: 1;
 }
 
-.arch-button-group__item.arch-button--selected {
+.superui-button-group__item.superui-button--selected {
   z-index: 1;
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
 
-.arch-button-group--disabled {
+.superui-button-group--disabled {
   opacity: 0.5;
   pointer-events: none;
 }

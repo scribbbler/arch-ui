@@ -120,13 +120,13 @@ function TreeNodeItem({
   );
 
   const classes = [
-    'arch-tree-view__node',
-    isSelected && 'arch-tree-view__node--selected',
+    'superui-tree-view__node',
+    isSelected && 'superui-tree-view__node--selected',
   ]
     .filter(Boolean)
     .join(' ');
 
-  const style = { '--arch-tree-view-level': level } as React.CSSProperties;
+  const style = { '--superui-tree-view-level': level } as React.CSSProperties;
 
   return (
     <li
@@ -141,7 +141,7 @@ function TreeNodeItem({
       }}
     >
       <div
-        className="arch-tree-view__node-content"
+        className="superui-tree-view__node-content"
         style={style}
         onClick={() => {
           handleSelect();
@@ -149,15 +149,15 @@ function TreeNodeItem({
         }}
       >
         {hasChildren && (
-          <span className="arch-tree-view__toggle" aria-hidden="true">
+          <span className="superui-tree-view__toggle" aria-hidden="true">
             {isExpanded ? '\u25BE' : '\u25B8'}
           </span>
         )}
-        {!hasChildren && <span className="arch-tree-view__toggle-spacer" />}
-        <span className="arch-tree-view__label">{node.label}</span>
+        {!hasChildren && <span className="superui-tree-view__toggle-spacer" />}
+        <span className="superui-tree-view__label">{node.label}</span>
       </div>
       {isExpanded && (
-        <ul role="group" className="arch-tree-view__group">
+        <ul role="group" className="superui-tree-view__group">
           {children.map((child) => (
             <TreeNodeItem
               key={child.id}
@@ -201,7 +201,7 @@ const TreeView = forwardRef<HTMLUListElement, TreeViewProps>(function TreeView(
   { items, onToggle, onSelect, selectedId, className },
   ref
 ) {
-  const classes = ['arch-tree-view', className].filter(Boolean).join(' ');
+  const classes = ['superui-tree-view', className].filter(Boolean).join(' ');
 
   /* The tab stop is the last focused node, or else the selected or first one. */
   const [focusedId, setFocusedId] = useState<string>();

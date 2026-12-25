@@ -145,10 +145,10 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   );
 
   const rootClasses = [
-    'arch-tabs',
-    `arch-tabs--${variant}`,
-    `arch-tabs--${orientation}`,
-    fill === 'fixed' ? 'arch-tabs--fill-fixed' : '',
+    'superui-tabs',
+    `superui-tabs--${variant}`,
+    `superui-tabs--${orientation}`,
+    fill === 'fixed' ? 'superui-tabs--fill-fixed' : '',
     className,
   ]
     .filter(Boolean)
@@ -159,11 +159,11 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       <div
         role="tablist"
         aria-orientation={orientation}
-        className="arch-tabs__tablist"
+        className="superui-tabs__tablist"
       >
         {tabs.map((tab, index) => {
-          const tabId = `arch-tab-${tab.value}`;
-          const panelId = `arch-tabpanel-${tab.value}`;
+          const tabId = `superui-tab-${tab.value}`;
+          const panelId = `superui-tabpanel-${tab.value}`;
           const isSelected = tab.value === activeValue;
 
           return (
@@ -178,7 +178,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               aria-controls={panelId}
               aria-disabled={tab.disabled ? 'true' : undefined}
               tabIndex={isSelected ? 0 : -1}
-              className="arch-tabs__tab"
+              className="superui-tabs__tab"
               onClick={() => {
                 if (!tab.disabled) {
                   onChange(tab.value);
@@ -188,7 +188,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               type="button"
             >
               {tab.artwork && (
-                <span className="arch-tabs__artwork" aria-hidden="true">
+                <span className="superui-tabs__artwork" aria-hidden="true">
                   {tab.artwork}
                 </span>
               )}
@@ -199,8 +199,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       </div>
 
       {tabs.map((tab) => {
-        const tabId = `arch-tab-${tab.value}`;
-        const panelId = `arch-tabpanel-${tab.value}`;
+        const tabId = `superui-tab-${tab.value}`;
+        const panelId = `superui-tabpanel-${tab.value}`;
         const isActive = tab.value === activeValue;
 
         if (!renderAll && !isActive) return null;
@@ -212,7 +212,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
             role="tabpanel"
             aria-labelledby={tabId}
             tabIndex={0}
-            className={`arch-tabs__panel${!isActive ? ' arch-tabs__panel--hidden' : ''}`}
+            className={`superui-tabs__panel${!isActive ? ' superui-tabs__panel--hidden' : ''}`}
             hidden={!isActive && !renderAll ? true : undefined}
           >
             {tab.content}

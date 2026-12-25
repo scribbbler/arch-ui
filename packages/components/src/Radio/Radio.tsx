@@ -37,7 +37,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   ref
 ) {
   const generatedId = useId();
-  const inputId = idProp ?? `arch-radio-${generatedId}`;
+  const inputId = idProp ?? `superui-radio-${generatedId}`;
 
   const {
     name,
@@ -50,9 +50,9 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   const isSelected = groupValue === value;
 
   const wrapperClasses = [
-    'arch-radio',
-    isSelected && 'arch-radio--selected',
-    isDisabled && 'arch-radio--disabled',
+    'superui-radio',
+    isSelected && 'superui-radio--selected',
+    isDisabled && 'superui-radio--disabled',
     className,
   ]
     .filter(Boolean)
@@ -73,7 +73,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         ref={ref}
         id={inputId}
         type="radio"
-        className="arch-radio__input"
+        className="superui-radio__input"
         name={name}
         value={value}
         checked={isSelected}
@@ -81,9 +81,9 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         onChange={handleChange}
         aria-checked={isSelected}
       />
-      <span className="arch-radio__circle" aria-hidden="true" />
+      <span className="superui-radio__circle" aria-hidden="true" />
       {children != null && (
-        <span className="arch-radio__label">{children}</span>
+        <span className="superui-radio__label">{children}</span>
       )}
     </label>
   );

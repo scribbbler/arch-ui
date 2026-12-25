@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { VisuallyHidden } from '@arch-ui/components';
-import { AddIcon } from '@arch-ui/icons/AddIcon';
+import { VisuallyHidden } from '@superuikit/components';
+import { AddIcon } from '@superuikit/icons/AddIcon';
 
 const meta = {
   title: 'Accessibility/VisuallyHidden',

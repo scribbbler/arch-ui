@@ -1,5 +1,5 @@
 /**
- * eslint-plugin-arch — Custom ESLint rules for the Arch Design System.
+ * @superuikit/eslint-plugin — Custom ESLint rules for the Super UI Design System.
  *
  * CSS rules (no-hardcoded-values, no-unknown-token, no-physical-properties)
  * require a CSS processor to make CSS files lintable by ESLint. The processor
@@ -15,7 +15,7 @@ import noPhysicalProperties from './rules/no-physical-properties.ts';
 
 const plugin = {
   meta: {
-    name: 'eslint-plugin-arch',
+    name: '@superuikit/eslint-plugin',
     version: '0.1.0',
   },
   rules: {

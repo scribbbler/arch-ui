@@ -21,7 +21,7 @@ describe('Rating styles', () => {
   it('fills half stars with the same color as full ones', () => {
     render(<Rating aria-label="Rating" value={1.5} count={2} readOnly />);
     const [full, half] = screen.getAllByRole('radio');
-    const overlay = half.querySelector('.arch-rating__star-half-overlay');
+    const overlay = half.querySelector('.superui-rating__star-half-overlay');
     expect(overlay && resolveStyle(overlay, 'color')).toBe(resolveStyle(full, 'color'));
   });
 });

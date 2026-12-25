@@ -47,8 +47,8 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
     ref
   ) {
     const classes = [
-      'arch-button-dock',
-      `arch-button-dock--${position}`,
+      'superui-button-dock',
+      `superui-button-dock--${position}`,
       className,
     ]
       .filter(Boolean)
@@ -56,19 +56,19 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
 
     return (
       <div ref={ref} className={classes} role="contentinfo">
-        <div className="arch-button-dock__actions">
+        <div className="superui-button-dock__actions">
           {primaryAction && (
-            <div className="arch-button-dock__primary">{primaryAction}</div>
+            <div className="superui-button-dock__primary">{primaryAction}</div>
           )}
           {(secondaryAction || dismissAction) && (
-            <div className="arch-button-dock__action-group">
+            <div className="superui-button-dock__action-group">
               {secondaryAction && (
-                <div className="arch-button-dock__secondary">
+                <div className="superui-button-dock__secondary">
                   {secondaryAction}
                 </div>
               )}
               {dismissAction && (
-                <div className="arch-button-dock__dismiss">{dismissAction}</div>
+                <div className="superui-button-dock__dismiss">{dismissAction}</div>
               )}
             </div>
           )}

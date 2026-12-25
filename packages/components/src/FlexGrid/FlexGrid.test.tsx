@@ -8,7 +8,7 @@ import { FlexGrid, FlexGridItem } from './FlexGrid';
 describe('FlexGrid — rendering', () => {
   it('renders without crashing', () => {
     const { container } = render(<FlexGrid />);
-    expect(container.querySelector('.arch-flex-grid')).toBeInTheDocument();
+    expect(container.querySelector('.superui-flex-grid')).toBeInTheDocument();
   });
 
   it('renders children', () => {
@@ -22,7 +22,7 @@ describe('FlexGrid — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<FlexGrid className="custom" />);
-    expect(container.firstChild).toHaveClass('arch-flex-grid', 'custom');
+    expect(container.firstChild).toHaveClass('superui-flex-grid', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -38,7 +38,7 @@ describe('FlexGrid — rendering', () => {
 describe('FlexGridItem — rendering', () => {
   it('renders without crashing', () => {
     const { container } = render(<FlexGridItem />);
-    expect(container.querySelector('.arch-flex-grid__item')).toBeInTheDocument();
+    expect(container.querySelector('.superui-flex-grid__item')).toBeInTheDocument();
   });
 
   it('renders children', () => {
@@ -48,7 +48,7 @@ describe('FlexGridItem — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<FlexGridItem className="custom" />);
-    expect(container.firstChild).toHaveClass('arch-flex-grid__item', 'custom');
+    expect(container.firstChild).toHaveClass('superui-flex-grid__item', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -65,19 +65,19 @@ describe('FlexGridItem — span', () => {
   it('defaults to span of 12', () => {
     const { container } = render(<FlexGridItem />);
     const item = container.firstChild as HTMLElement;
-    expect(item.style.getPropertyValue('--arch-flex-grid-item-span')).toBe('12');
+    expect(item.style.getPropertyValue('--superui-flex-grid-item-span')).toBe('12');
   });
 
   it('sets span=6 via CSS variable', () => {
     const { container } = render(<FlexGridItem span={6} />);
     const item = container.firstChild as HTMLElement;
-    expect(item.style.getPropertyValue('--arch-flex-grid-item-span')).toBe('6');
+    expect(item.style.getPropertyValue('--superui-flex-grid-item-span')).toBe('6');
   });
 
   it('sets span=4 via CSS variable', () => {
     const { container } = render(<FlexGridItem span={4} />);
     const item = container.firstChild as HTMLElement;
-    expect(item.style.getPropertyValue('--arch-flex-grid-item-span')).toBe('4');
+    expect(item.style.getPropertyValue('--superui-flex-grid-item-span')).toBe('4');
   });
 });
 

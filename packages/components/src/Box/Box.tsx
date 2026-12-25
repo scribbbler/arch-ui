@@ -73,7 +73,7 @@ const Box = forwardRef<HTMLElement, BoxProps>(
     return (
       <Component
         ref={ref}
-        className={`arch-box${className ? ` ${className}` : ""}`}
+        className={`superui-box${className ? ` ${className}` : ""}`}
         style={cssVars}
         {...rest}
       >

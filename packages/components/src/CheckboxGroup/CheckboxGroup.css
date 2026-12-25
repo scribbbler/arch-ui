@@ -1,9 +1,9 @@
-/* CheckboxGroup — arch-ui component styles
+/* CheckboxGroup — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Fieldset reset ─────────────────────────────────────────────────────────── */
 
-.arch-checkbox-group {
+.superui-checkbox-group {
   border: none;
   padding: 0;
   margin: 0;
@@ -12,7 +12,7 @@
 
 /* ─── Legend ─────────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-group__legend {
+.superui-checkbox-group__legend {
   padding: 0;
   margin-block-end: var(--spacing-component-sm);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -26,13 +26,13 @@
 
 /* ─── Items container ────────────────────────────────────────────────────────── */
 
-.arch-checkbox-group__items {
+.superui-checkbox-group__items {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-component-sm);
 }
 
-.arch-checkbox-group__items--horizontal {
+.superui-checkbox-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
   gap: var(--spacing-component-md);

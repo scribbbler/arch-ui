@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Pagination, type PaginationProps } from "@arch-ui/components";
+import { Pagination, type PaginationProps } from "@superuikit/components";
 
 function ControlledPagination(props: PaginationProps) {
   const [page, setPage] = useState(props.currentPage ?? 1);

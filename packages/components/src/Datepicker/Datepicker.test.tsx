@@ -11,7 +11,7 @@ import { Datepicker } from './Datepicker';
 describe('Datepicker — rendering', () => {
   it('renders without crashing', () => {
     const { container } = render(<Datepicker />);
-    expect(container.querySelector('.arch-datepicker')).toBeInTheDocument();
+    expect(container.querySelector('.superui-datepicker')).toBeInTheDocument();
   });
 
   it('renders an input element', () => {
@@ -37,7 +37,7 @@ describe('Datepicker — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<Datepicker className="custom" />);
-    expect(container.querySelector('.arch-datepicker')).toHaveClass('custom');
+    expect(container.querySelector('.superui-datepicker')).toHaveClass('custom');
   });
 
   it('forwards a ref', () => {
@@ -69,17 +69,17 @@ describe('Datepicker — disabled', () => {
 describe('Datepicker — sizes', () => {
   it('defaults to default size class', () => {
     const { container } = render(<Datepicker />);
-    expect(container.querySelector('.arch-datepicker')).toHaveClass('arch-datepicker--default');
+    expect(container.querySelector('.superui-datepicker')).toHaveClass('superui-datepicker--default');
   });
 
   it('applies compact size class', () => {
     const { container } = render(<Datepicker size="compact" />);
-    expect(container.querySelector('.arch-datepicker')).toHaveClass('arch-datepicker--compact');
+    expect(container.querySelector('.superui-datepicker')).toHaveClass('superui-datepicker--compact');
   });
 
   it('applies large size class', () => {
     const { container } = render(<Datepicker size="large" />);
-    expect(container.querySelector('.arch-datepicker')).toHaveClass('arch-datepicker--large');
+    expect(container.querySelector('.superui-datepicker')).toHaveClass('superui-datepicker--large');
   });
 });
 

@@ -1,5 +1,5 @@
 import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
-import { KeyboardArrowDownIcon } from '@arch-ui/icons/KeyboardArrowDownIcon';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import './Accordion.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -40,8 +40,8 @@ export interface AccordionProps {
  * @example
  * <Accordion
  *   items={[
- *     { title: 'What is arch-ui?', content: 'A design system.' },
- *     { title: 'How do I install it?', content: 'Run pnpm add @arch-ui/components.' },
+ *     { title: 'What is Super UI?', content: 'A design system.' },
+ *     { title: 'How do I install it?', content: 'Run pnpm add @superuikit/components.' },
  *   ]}
  * />
  */
@@ -99,7 +99,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     [items.length]
   );
 
-  const classes = ['arch-accordion', disabled ? 'arch-accordion--disabled' : '', className].filter(Boolean).join(' ');
+  const classes = ['superui-accordion', disabled ? 'superui-accordion--disabled' : '', className].filter(Boolean).join(' ');
 
   return (
     <div ref={ref} className={classes}>
@@ -110,15 +110,15 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
         const isItemDisabled = disabled || item.disabled === true;
 
         return (
-          <div key={index} className={`arch-accordion__item${isItemDisabled ? ' arch-accordion__item--disabled' : ''}`}>
-            <h3 className="arch-accordion__header">
+          <div key={index} className={`superui-accordion__item${isItemDisabled ? ' superui-accordion__item--disabled' : ''}`}>
+            <h3 className="superui-accordion__header">
               <button
                 id={triggerId}
                 ref={(el) => {
                   triggerRefs.current[index] = el;
                 }}
                 type="button"
-                className="arch-accordion__trigger"
+                className="superui-accordion__trigger"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 aria-disabled={isItemDisabled ? 'true' : undefined}
@@ -128,7 +128,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                 onKeyDown={(e) => handleKeyDown(e, index)}
               >
                 <span>{item.title}</span>
-                <span className="arch-accordion__icon">
+                <span className="superui-accordion__icon">
                   <KeyboardArrowDownIcon size={20} />
                 </span>
               </button>
@@ -137,11 +137,11 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
-              className="arch-accordion__panel"
+              className="superui-accordion__panel"
               data-open={isOpen ? 'true' : 'false'}
             >
-              <div className="arch-accordion__panel-inner">
-                <div className="arch-accordion__content">{item.content}</div>
+              <div className="superui-accordion__panel-inner">
+                <div className="superui-accordion__content">{item.content}</div>
               </div>
             </div>
           </div>

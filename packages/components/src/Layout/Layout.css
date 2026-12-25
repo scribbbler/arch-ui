@@ -1,20 +1,20 @@
-/* Layout — arch-ui component styles
+/* Layout — Super UI component styles
    Visual design for layout-grid.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Grid Wrapper — auto margin, max-width for fixed behavior ──────────────── */
 
-.arch-layout-grid-wrapper {
+.superui-layout-grid-wrapper {
   margin: auto;
 }
 
-.arch-layout-grid-wrapper--fixed {
-  max-width: var(--arch-layout-grid-max-width, none);
+.superui-layout-grid-wrapper--fixed {
+  max-width: var(--superui-layout-grid-max-width, none);
 }
 
 /* ─── Grid — flex-wrap, box-sizing, responsive gutters/margins ──────────────── */
 
-.arch-layout-grid {
+.superui-layout-grid {
   box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
@@ -22,13 +22,13 @@
 
 /* ─── Cell — box-sizing, width computed from span/columns ────────────────────── */
 
-.arch-layout-grid__cell {
+.superui-layout-grid__cell {
   box-sizing: border-box;
 }
 
 /* ─── Legacy full-page layout (header/sidebar/content/footer) ────────────────── */
 
-.arch-layout {
+.superui-layout {
   display: grid;
   grid-template-areas:
     'header  header'
@@ -42,7 +42,7 @@
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
 
-.arch-layout__header {
+.superui-layout__header {
   grid-area: header;
   padding-inline: var(--spacing-layout-page-gutter);
   padding-block: var(--spacing-8);
@@ -52,7 +52,7 @@
 
 /* ─── Sidebar ────────────────────────────────────────────────────────────────── */
 
-.arch-layout__sidebar {
+.superui-layout__sidebar {
   grid-area: sidebar;
   padding-inline: var(--spacing-layout-page-gutter);
   padding-block: var(--spacing-layout-page-gutter);
@@ -62,7 +62,7 @@
 
 /* ─── Content ────────────────────────────────────────────────────────────────── */
 
-.arch-layout__content {
+.superui-layout__content {
   grid-area: content;
   padding-inline: var(--spacing-layout-page-gutter);
   padding-block: var(--spacing-layout-page-gutter);
@@ -71,7 +71,7 @@
 
 /* ─── Footer ─────────────────────────────────────────────────────────────────── */
 
-.arch-layout__footer {
+.superui-layout__footer {
   grid-area: footer;
   padding-inline: var(--spacing-layout-page-gutter);
   padding-block: var(--spacing-8);

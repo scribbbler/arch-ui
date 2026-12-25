@@ -3,7 +3,7 @@
  *
  * The drawings come from @iconify-json/material-symbols, a development dependency only.
  * The output goes to dist/, which is not committed. `pnpm install` runs this through the
- * `prepare` script. To move to newer icons, run `pnpm --filter @arch-ui/icons update-icons`.
+ * `prepare` script. To move to newer icons, run `pnpm --filter @superuikit/icons update-icons`.
  */
 
 import {

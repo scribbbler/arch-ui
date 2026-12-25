@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { DndList } from '@arch-ui/components';
+import { DndList } from '@superuikit/components';
 
 interface DndItem {
   id: string;

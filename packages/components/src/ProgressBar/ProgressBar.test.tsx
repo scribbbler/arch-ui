@@ -12,9 +12,9 @@ describe('ProgressBar — rendering', () => {
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
-  it('applies the arch-progressbar base class', () => {
+  it('applies the superui-progressbar base class', () => {
     render(<ProgressBar label="Progress" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar');
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar');
   });
 
   it('applies a custom className', () => {
@@ -33,10 +33,10 @@ describe('ProgressBar — rendering', () => {
 /* ─── Value and width ────────────────────────────────────────────────────────── */
 
 describe('ProgressBar — value', () => {
-  it('sets --arch-progress-value CSS custom property from value prop', () => {
+  it('sets --superui-progress-value CSS custom property from value prop', () => {
     render(<ProgressBar value={60} label="Progress" />);
     const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveStyle({ '--arch-progress-value': '60%' });
+    expect(bar).toHaveStyle({ '--superui-progress-value': '60%' });
   });
 
   it('sets aria-valuenow to the provided value', () => {
@@ -63,14 +63,14 @@ describe('ProgressBar — value', () => {
 /* ─── Indeterminate ──────────────────────────────────────────────────────────── */
 
 describe('ProgressBar — indeterminate', () => {
-  it('applies arch-progressbar--indeterminate class when indeterminate=true', () => {
+  it('applies superui-progressbar--indeterminate class when indeterminate=true', () => {
     render(<ProgressBar indeterminate label="Loading" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar--indeterminate');
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar--indeterminate');
   });
 
   it('does NOT apply indeterminate class when indeterminate=false', () => {
     render(<ProgressBar label="Progress" />);
-    expect(screen.getByRole('progressbar')).not.toHaveClass('arch-progressbar--indeterminate');
+    expect(screen.getByRole('progressbar')).not.toHaveClass('superui-progressbar--indeterminate');
   });
 
   it('omits aria-valuenow when indeterminate=true', () => {
@@ -82,14 +82,14 @@ describe('ProgressBar — indeterminate', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('ProgressBar — sizes', () => {
-  it('applies arch-progressbar--md class by default', () => {
+  it('applies superui-progressbar--md class by default', () => {
     render(<ProgressBar label="Progress" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar--md');
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar--md');
   });
 
-  it('applies arch-progressbar--sm class when size="sm"', () => {
+  it('applies superui-progressbar--sm class when size="sm"', () => {
     render(<ProgressBar size="sm" label="Progress" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar--sm');
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar--sm');
   });
 });
 

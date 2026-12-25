@@ -30,13 +30,13 @@ jobs:
       - run: pnpm tokens:build
 
       - name: Build docs
-        run: pnpm --filter @arch-ui/docs build
+        run: pnpm --filter @superuikit/docs build
         env:
           DOCS_URL: https://scribbbler.github.io
           DOCS_BASE_URL: /arch-ui/
 
       - name: Build storybook
-        run: pnpm --filter @arch-ui/storybook build
+        run: pnpm --filter @superuikit/storybook build
         env:
           STORYBOOK_BASE_PATH: /arch-ui/storybook/
 

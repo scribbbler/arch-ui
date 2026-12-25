@@ -1,7 +1,7 @@
 import React, { forwardRef, useCallback, useRef, useState } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import { useFormControl } from '../FormControl/index';
 import { Skeleton } from '../Skeleton';
@@ -166,12 +166,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const effectiveResize = autoResize ? 'none' : resize;
 
     const classes = [
-      'arch-textarea',
-      `arch-textarea--${size}`,
-      positive && !invalid ? 'arch-textarea--positive' : '',
+      'superui-textarea',
+      `superui-textarea--${size}`,
+      positive && !invalid ? 'superui-textarea--positive' : '',
       autoResize
-        ? 'arch-textarea--auto-resize'
-        : `arch-textarea--resize-${effectiveResize}`,
+        ? 'superui-textarea--auto-resize'
+        : `superui-textarea--resize-${effectiveResize}`,
       className,
     ]
       .filter(Boolean)
@@ -192,11 +192,11 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     }
 
     const wrapperClasses = [
-      'arch-textarea-wrapper',
-      showClear && 'arch-textarea-wrapper--clearable',
-      complete && 'arch-textarea-wrapper--complete',
-      incomplete && 'arch-textarea-wrapper--incomplete',
-      loading && 'arch-textarea-wrapper--loading',
+      'superui-textarea-wrapper',
+      showClear && 'superui-textarea-wrapper--clearable',
+      complete && 'superui-textarea-wrapper--complete',
+      incomplete && 'superui-textarea-wrapper--incomplete',
+      loading && 'superui-textarea-wrapper--loading',
     ]
       .filter(Boolean)
       .join(' ');
@@ -228,7 +228,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             kind="tertiary"
             size="compact"
             shape="square"
-            className="arch-textarea__clear"
+            className="superui-textarea__clear"
             onClick={handleClear}
             aria-label="Clear textarea"
             tabIndex={-1}
@@ -236,7 +236,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           />
         )}
         {trailingIcon && (
-          <span className="arch-textarea__trailing-icon" aria-hidden="true">
+          <span className="superui-textarea__trailing-icon" aria-hidden="true">
             {trailingIcon}
           </span>
         )}

@@ -60,7 +60,7 @@ A border's weight and color work together to set its visual prominence. A thin b
 
 ## Anatomy
 
-Arch UI borders are defined by two properties, each controlled by tokens:
+Super UI borders are defined by two properties, each controlled by tokens:
 
 <div className="border-anatomy">
   <div className="border-anatomy__row">
@@ -73,7 +73,7 @@ Arch UI borders are defined by two properties, each controlled by tokens:
   </div>
 </div>
 
-Border style is always `solid` in Arch UI. We do not provide tokens for dashed or dotted borders because they introduce visual noise and have inconsistent rendering across browsers.
+Border style is always `solid` in Super UI. We do not provide tokens for dashed or dotted borders because they introduce visual noise and have inconsistent rendering across browsers.
 
 ---
 
@@ -196,7 +196,7 @@ These tokens are used for feedback container backgrounds (alerts, banners) where
 
 <h2>Token tier diagram</h2>
 
-The border width system follows the same two-tier architecture as all Arch UI tokens:
+The border width system follows the same two-tier architecture as all Super UI tokens:
 
 <div className="token-tier-diagram">
   <div className="token-tier-diagram__content">

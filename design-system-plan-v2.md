@@ -28,7 +28,7 @@ Do not implement deferred items. Do not skip v0.1 items to get to v0.2.
 | Unit tests | Vitest + Testing Library | latest |
 | A11y tests | axe-core via vitest-axe | latest |
 | Visual regression | Playwright | latest |
-| Linting | ESLint + custom `eslint-plugin-arch` | latest |
+| Linting | ESLint + custom `@superuikit/eslint-plugin` | latest |
 | Versioning | changesets | latest |
 | Task tracking | Beads (`bd`) | latest |
 
@@ -43,7 +43,7 @@ design-system/
 │   ├── components/              # React component library
 │   ├── icons/                   # SVG icon set + React wrappers
 │   ├── mcp-server/              # MCP server for agent consumption
-│   └── eslint-plugin-arch/        # Custom lint rules
+│   └── eslint-plugin/        # Custom lint rules
 ├── apps/
 │   ├── docs/                    # Astro documentation site
 │   └── storybook/               # Storybook component explorer
@@ -80,7 +80,7 @@ Root scripts: `dev`, `build`, `test`, `lint`, `tokens:build`, `changeset`.
 
 ### 0.2 — ESLint + Prettier
 
-Configure at root. All packages inherit. No warnings — everything error or off. Add `eslint-plugin-arch` as a local package from the start even if rules are empty — the import chain needs to exist.
+Configure at root. All packages inherit. No warnings — everything error or off. Add `@superuikit/eslint-plugin` as a local package from the start even if rules are empty — the import chain needs to exist.
 
 ### 0.3 — TypeScript
 
@@ -244,7 +244,7 @@ This is not optional. Every animation in the system stops when the user has requ
 
 The token system must use CSS logical properties throughout. This means: component CSS must never use `left`, `right`, `margin-left`, `margin-right`, `padding-left`, `padding-right`, `border-left`, `border-right`. Use `inline-start`, `inline-end`, `margin-inline-start`, `margin-inline-end` etc.
 
-Add a lint check to `eslint-plugin-arch`: `arch/no-physical-properties` — errors on left/right directional CSS properties in component files. Exception: `border-left` used as a visual accent (e.g. a left border on a card) is allowed with an inline comment `/* intentional: visual accent */`.
+Add a lint check to `@superuikit/eslint-plugin`: `superui/no-physical-properties` — errors on left/right directional CSS properties in component files. Exception: `border-left` used as a visual accent (e.g. a left border on a card) is allowed with an inline comment `/* intentional: visual accent */`.
 
 RTL is activated by `dir="rtl"` on the html element. No token changes needed — CSS logical properties handle it automatically.
 
@@ -679,20 +679,20 @@ No tool may crash. Every tool wraps in try/catch and returns a structured error:
 Create at repo root. Update on every release. Structure:
 
 ```
-# Arch Design System
+# Super UI Design System
 
 ## What this is
 [2 sentences — what the system does and who it's for]
 
 ## MCP Server
-npx @arch-ui/mcp-server
+npx @superuikit/mcp-server
 Tools: get_component, find_component, list_components, get_token, list_tokens, get_pattern, validate_usage, get_token_alias_chain, list_deprecated
 
 ## Token architecture
 Three layers: primitive (raw values) → semantic (intent-based, what brands override) → component (per-component usage). All values are CSS custom properties.
 
 ## Customisation
-Import @arch-ui/tokens/css, then @arch-ui/tokens/brand-template. Override semantic tokens in brand-template to apply your brand. All components update automatically.
+Import @superuikit/tokens/css, then @superuikit/tokens/brand-template. Override semantic tokens in brand-template to apply your brand. All components update automatically.
 
 ## RTL support
 Set dir="rtl" on the html element. All components use CSS logical properties and respond automatically.
@@ -732,7 +732,7 @@ cd apps/storybook
 npx storybook@latest init --type react
 ```
 
-Import `@arch-ui/tokens/css` in `.storybook/preview.ts`.
+Import `@superuikit/tokens/css` in `.storybook/preview.ts`.
 
 ### 10.2 — Global Decorators
 
@@ -806,15 +806,15 @@ A single page listing all components with their status, tier, and a link to docs
 
 ---
 
-## Phase 12 — Custom ESLint Plugin `[v0.1]` `packages/eslint-plugin-arch`
+## Phase 12 — Custom ESLint Plugin `[v0.1]` `packages/eslint-plugin`
 
 Implement all five rules from `/docs/eslint-rules.md`:
-1. `arch/no-hardcoded-values` — no raw hex/px/opacity in component CSS
-2. `arch/no-unknown-token` — no `var(--token-name)` where name is not in tokens.json
-3. `arch/manifest-required` — every component folder needs a manifest
-4. `arch/no-direct-component-import` — must use barrel exports
-5. `arch/no-inline-style` — no `style={{}}` object literals
-6. `arch/no-physical-properties` — no directional CSS (left/right) — use logical properties `[v0.1]`
+1. `superui/no-hardcoded-values` — no raw hex/px/opacity in component CSS
+2. `superui/no-unknown-token` — no `var(--token-name)` where name is not in tokens.json
+3. `superui/manifest-required` — every component folder needs a manifest
+4. `superui/no-direct-component-import` — must use barrel exports
+5. `superui/no-inline-style` — no `style={{}}` object literals
+6. `superui/no-physical-properties` — no directional CSS (left/right) — use logical properties `[v0.1]`
 
 ---
 
@@ -858,7 +858,7 @@ This is the full checklist. The plan is not complete until every item is checked
 - [ ] All primitive token categories complete (color, spacing, radius, typography, shadow, motion, z-index, border-width)
 - [ ] All semantic token categories complete including dark mode overrides
 - [ ] `prefers-reduced-motion` block in CSS output
-- [ ] CSS logical properties rule enforced in ESLint (`arch/no-physical-properties`)
+- [ ] CSS logical properties rule enforced in ESLint (`superui/no-physical-properties`)
 - [ ] Validation script passes with zero errors
 - [ ] `brand-template.css` exported with all semantic tokens and usage comments
 - [ ] Style Dictionary outputs: CSS, JSON (with alias chain), TypeScript
@@ -950,7 +950,7 @@ This is the full checklist. The plan is not complete until every item is checked
 - [ ] All packages have correct `package.json` with `exports`, `peerDependencies`, `sideEffects`
 - [ ] changesets configured
 - [ ] publish workflow tested in dry-run
-- [ ] npm packages are scoped: `@arch-ui/tokens`, `@arch-ui/components`, `@arch-ui/icons`, `@arch-ui/mcp-server`
+- [ ] npm packages are scoped: `@superuikit/tokens`, `@superuikit/components`, `@superuikit/icons`, `@superuikit/mcp-server`
 - [ ] README covers: install, quick start, brand customisation, MCP server, links to docs
 
 ---

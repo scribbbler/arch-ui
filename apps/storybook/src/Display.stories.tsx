@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Display } from '@arch-ui/components';
+import { Display } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Display',

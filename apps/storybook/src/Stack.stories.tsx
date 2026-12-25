@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Stack, Box } from '@arch-ui/components';
+import { Stack, Box } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Stack',

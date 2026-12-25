@@ -1,8 +1,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { AppNavBar } from '@arch-ui/components';
-import { DashboardIcon } from '@arch-ui/icons/DashboardIcon';
-import { DeployedCodeIcon } from '@arch-ui/icons/DeployedCodeIcon';
+import { AppNavBar } from '@superuikit/components';
+import { DashboardIcon } from '@superuikit/icons/DashboardIcon';
+import { DeployedCodeIcon } from '@superuikit/icons/DeployedCodeIcon';
 
 const meta = {
   title: 'Navigation/AppNavBar',

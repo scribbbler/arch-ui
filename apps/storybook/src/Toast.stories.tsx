@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Toast, ToastProvider, useToast } from '@arch-ui/components';
+import { Toast, ToastProvider, useToast } from '@superuikit/components';
 
 /* --- Standalone Toast stories --- */
 

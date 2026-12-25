@@ -183,7 +183,7 @@ describe('Toast — timers', () => {
   });
 
   const advance = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
-  const getToast = (title: string) => screen.queryByText(title)?.closest('.arch-toast') ?? null;
+  const getToast = (title: string) => screen.queryByText(title)?.closest('.superui-toast') ?? null;
 
   function renderToasts() {
     render(
@@ -211,14 +211,14 @@ describe('Toast — timers', () => {
     advance(800);
     click('Add second');
     advance(199);
-    expect(getToast('First')).not.toHaveClass('arch-toast--exiting');
+    expect(getToast('First')).not.toHaveClass('superui-toast--exiting');
     advance(1);
-    expect(getToast('First')).toHaveClass('arch-toast--exiting');
+    expect(getToast('First')).toHaveClass('superui-toast--exiting');
     advance(200);
     expect(getToast('First')).toBeNull();
-    expect(getToast('Second')).not.toHaveClass('arch-toast--exiting');
+    expect(getToast('Second')).not.toHaveClass('superui-toast--exiting');
     advance(600);
-    expect(getToast('Second')).toHaveClass('arch-toast--exiting');
+    expect(getToast('Second')).toHaveClass('superui-toast--exiting');
     advance(200);
     expect(getToast('Second')).toBeNull();
   });
@@ -227,7 +227,7 @@ describe('Toast — timers', () => {
     const click = renderToasts();
     click('Add first');
     advance(1100);
-    expect(getToast('First')).toHaveClass('arch-toast--exiting');
+    expect(getToast('First')).toHaveClass('superui-toast--exiting');
     click('Add second');
     advance(100);
     expect(getToast('First')).toBeNull();
@@ -262,12 +262,12 @@ describe('Toast — timers', () => {
     fireEvent.mouseEnter(getToast('First') as Element);
     click('Add fixed');
     advance(5000);
-    expect(getToast('First')).not.toHaveClass('arch-toast--exiting');
+    expect(getToast('First')).not.toHaveClass('superui-toast--exiting');
     fireEvent.mouseLeave(getToast('First') as Element);
     advance(599);
-    expect(getToast('First')).not.toHaveClass('arch-toast--exiting');
+    expect(getToast('First')).not.toHaveClass('superui-toast--exiting');
     advance(1);
-    expect(getToast('First')).toHaveClass('arch-toast--exiting');
+    expect(getToast('First')).toHaveClass('superui-toast--exiting');
     advance(200);
     expect(getToast('First')).toBeNull();
     expect(getToast('Fixed')).not.toBeNull();

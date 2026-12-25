@@ -1,10 +1,10 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { BottomNavigation } from '@arch-ui/components';
-import { HomeIcon } from '@arch-ui/icons/HomeIcon';
-import { NotificationsIcon } from '@arch-ui/icons/NotificationsIcon';
-import { PersonIcon } from '@arch-ui/icons/PersonIcon';
-import { SearchIcon } from '@arch-ui/icons/SearchIcon';
+import { BottomNavigation } from '@superuikit/components';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { NotificationsIcon } from '@superuikit/icons/NotificationsIcon';
+import { PersonIcon } from '@superuikit/icons/PersonIcon';
+import { SearchIcon } from '@superuikit/icons/SearchIcon';
 
 const meta = {
   title: 'Navigation/BottomNavigation',

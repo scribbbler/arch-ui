@@ -27,7 +27,7 @@ describe('preloading', () => {
     await user.click(container.querySelector('input') as HTMLElement);
     expect(listeners(added)).not.toHaveLength(0);
     rerender(renderField(true));
-    expect(container.querySelector('.arch-skeleton')).toBeInTheDocument();
+    expect(container.querySelector('.superui-skeleton')).toBeInTheDocument();
     expect(listeners(removed)).toEqual(expect.arrayContaining(listeners(added)));
   });
 

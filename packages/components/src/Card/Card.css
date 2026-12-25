@@ -1,10 +1,10 @@
-/* Card — arch-ui component styles
+/* Card — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for card. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-card {
+.superui-card {
   display: flex;
   flex-direction: column;
   background-color: var(--color-background-default);
@@ -16,7 +16,7 @@
 
 /* ─── Clickable ──────────────────────────────────────────────────────────────── */
 
-.arch-card--clickable {
+.superui-card--clickable {
   cursor: pointer;
   text-decoration: none;
   color: inherit;
@@ -27,29 +27,29 @@
     background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-card--clickable:hover {
+.superui-card--clickable:hover {
   box-shadow: var(--shadow-component-md);
   background-color: var(--color-background-subtle);
 }
 
-.arch-card--clickable:focus-visible {
+.superui-card--clickable:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }
 
-.arch-card--clickable:active {
+.superui-card--clickable:active {
   box-shadow: var(--shadow-component-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-card--clickable {
+  .superui-card--clickable {
     transition: none;
   }
 }
 
 /* ─── Header image ───────────────────────────────────────────────────────────── */
 
-.arch-card__header-image {
+.superui-card__header-image {
   display: block;
   object-fit: contain;
   max-width: 100%;
@@ -59,7 +59,7 @@
 
 /* ─── Thumbnail ──────────────────────────────────────────────────────────────── */
 
-.arch-card__thumbnail {
+.superui-card__thumbnail {
   float: right;
   inline-size: var(--spacing-96);
   block-size: var(--spacing-96);
@@ -71,13 +71,13 @@
 
 /* ─── Contents ───────────────────────────────────────────────────────────────── */
 
-.arch-card__contents {
+.superui-card__contents {
   padding: var(--spacing-16);
 }
 
 /* ─── Title ──────────────────────────────────────────────────────────────────── */
 
-.arch-card__title {
+.superui-card__title {
   margin: 0;
   padding: 0;
   margin-block-end: var(--spacing-12);
@@ -89,9 +89,9 @@
 
 /* ─── Body ───────────────────────────────────────────────────────────────────── */
 
-.arch-card__body {
+.superui-card__body {
   flex: 1;
-  padding: var(--arch-card-padding, var(--spacing-component-md));
+  padding: var(--superui-card-padding, var(--spacing-component-md));
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
@@ -99,21 +99,21 @@
 
 /* ─── Actions ────────────────────────────────────────────────────────────────── */
 
-.arch-card__actions {
+.superui-card__actions {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
 /* ─── Legacy sub-components (backwards compat) ───────────────────────────────── */
 
-.arch-card__header {
-  padding-inline: var(--arch-card-padding, var(--spacing-component-md));
+.superui-card__header {
+  padding-inline: var(--superui-card-padding, var(--spacing-component-md));
   padding-block: var(--spacing-12);
   border-block-end: var(--border-width-default) solid var(--color-border-default);
 }
 
-.arch-card__footer {
-  padding-inline: var(--arch-card-padding, var(--spacing-component-md));
+.superui-card__footer {
+  padding-inline: var(--superui-card-padding, var(--spacing-component-md));
   padding-block: var(--spacing-12);
   border-block-start: var(--border-width-default) solid var(--color-border-default);
 }

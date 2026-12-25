@@ -1,6 +1,6 @@
 /* ─── Tooltip ────────────────────────────────────────────────────────────────── */
 
-.arch-tooltip {
+.superui-tooltip {
   position: absolute;
   z-index: var(--z-semantic-tooltip);
   background-color: var(--color-surface-overlay);
@@ -18,7 +18,7 @@
 
 /* ─── Tooltip arrow ──────────────────────────────────────────────────────────── */
 
-.arch-tooltip__arrow {
+.superui-tooltip__arrow {
   position: absolute;
   width: var(--spacing-8);
   height: var(--spacing-8);
@@ -29,10 +29,10 @@
 
 /* ─── Visibility ─────────────────────────────────────────────────────────────── */
 
-.arch-tooltip--visible {
+.superui-tooltip--visible {
   opacity: 1;
 }
 
-.arch-tooltip--hidden {
+.superui-tooltip--hidden {
   opacity: 0;
 }

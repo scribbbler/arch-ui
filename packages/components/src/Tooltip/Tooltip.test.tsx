@@ -42,7 +42,7 @@ describe('Tooltip — rendering', () => {
         <button>Trigger</button>
       </Tooltip>
     );
-    expect(screen.getByRole('tooltip')).toHaveClass('arch-tooltip--hidden');
+    expect(screen.getByRole('tooltip')).toHaveClass('superui-tooltip--hidden');
   });
 
   it('sets aria-describedby on trigger pointing to tooltip id', () => {
@@ -71,10 +71,10 @@ describe('Tooltip — hover behaviour', () => {
     const tooltip = screen.getByRole('tooltip');
 
     fireEvent.mouseEnter(trigger);
-    expect(tooltip).toHaveClass('arch-tooltip--hidden');
+    expect(tooltip).toHaveClass('superui-tooltip--hidden');
 
     act(() => { vi.advanceTimersByTime(300); });
-    expect(tooltip).toHaveClass('arch-tooltip--visible');
+    expect(tooltip).toHaveClass('superui-tooltip--visible');
   });
 
   it('hides the tooltip immediately on mouseleave', () => {
@@ -89,10 +89,10 @@ describe('Tooltip — hover behaviour', () => {
 
     fireEvent.mouseEnter(trigger);
     act(() => { vi.advanceTimersByTime(300); });
-    expect(tooltip).toHaveClass('arch-tooltip--visible');
+    expect(tooltip).toHaveClass('superui-tooltip--visible');
 
     fireEvent.mouseLeave(trigger);
-    expect(tooltip).toHaveClass('arch-tooltip--hidden');
+    expect(tooltip).toHaveClass('superui-tooltip--hidden');
   });
 
   it('does not show tooltip if mouseleave before delay', () => {
@@ -110,7 +110,7 @@ describe('Tooltip — hover behaviour', () => {
     fireEvent.mouseLeave(trigger);
     act(() => { vi.advanceTimersByTime(300); });
 
-    expect(tooltip).toHaveClass('arch-tooltip--hidden');
+    expect(tooltip).toHaveClass('superui-tooltip--hidden');
   });
 });
 
@@ -129,7 +129,7 @@ describe('Tooltip — focus behaviour', () => {
 
     fireEvent.focus(trigger);
     act(() => { vi.advanceTimersByTime(300); });
-    expect(tooltip).toHaveClass('arch-tooltip--visible');
+    expect(tooltip).toHaveClass('superui-tooltip--visible');
   });
 
   it('hides the tooltip on blur', () => {
@@ -144,10 +144,10 @@ describe('Tooltip — focus behaviour', () => {
 
     fireEvent.focus(trigger);
     act(() => { vi.advanceTimersByTime(300); });
-    expect(tooltip).toHaveClass('arch-tooltip--visible');
+    expect(tooltip).toHaveClass('superui-tooltip--visible');
 
     fireEvent.blur(trigger);
-    expect(tooltip).toHaveClass('arch-tooltip--hidden');
+    expect(tooltip).toHaveClass('superui-tooltip--hidden');
   });
 });
 
@@ -179,7 +179,7 @@ describe('Tooltip — accessibility', () => {
     fireEvent.mouseEnter(trigger);
 
     await waitFor(() => {
-      expect(screen.getByRole('tooltip')).toHaveClass('arch-tooltip--visible');
+      expect(screen.getByRole('tooltip')).toHaveClass('superui-tooltip--visible');
     });
 
     const results = await axe(container);

@@ -1,9 +1,9 @@
-/* Notification — arch-ui component styles
+/* Notification — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-notification {
+.superui-notification {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -15,7 +15,7 @@
 
 /* ─── Icon ───────────────────────────────────────────────────────────────────── */
 
-.arch-notification__icon {
+.superui-notification__icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -24,14 +24,14 @@
 
 /* ─── Body ───────────────────────────────────────────────────────────────────── */
 
-.arch-notification__body {
+.superui-notification__body {
   flex: 1;
   min-inline-size: 0;
 }
 
 /* ─── Title ──────────────────────────────────────────────────────────────────── */
 
-.arch-notification__title {
+.superui-notification__title {
   display: block;
   font-weight: var(--typography-weight-semibold);
   margin-block-end: var(--spacing-4);
@@ -39,7 +39,7 @@
 
 /* ─── Content ────────────────────────────────────────────────────────────────── */
 
-.arch-notification__content {
+.superui-notification__content {
   display: block;
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -47,7 +47,7 @@
 
 /* ─── Close button ───────────────────────────────────────────────────────────── */
 
-.arch-notification__close {
+.superui-notification__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -61,55 +61,55 @@
   inline-size: var(--spacing-16);
 }
 
-.arch-notification__close:hover {
+.superui-notification__close:hover {
   opacity: 0.8;
 }
 
-.arch-notification__close:focus-visible {
+.superui-notification__close:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── Variant: info ──────────────────────────────────────────────────────────── */
 
-.arch-notification--info {
+.superui-notification--info {
   background-color: var(--color-feedback-info-bg);
   color: var(--color-feedback-info-text);
 }
 
-.arch-notification--info .arch-notification__icon {
+.superui-notification--info .superui-notification__icon {
   color: var(--color-icon-info);
 }
 
 /* ─── Variant: success ───────────────────────────────────────────────────────── */
 
-.arch-notification--success {
+.superui-notification--success {
   background-color: var(--color-feedback-success-bg);
   color: var(--color-feedback-success-text);
 }
 
-.arch-notification--success .arch-notification__icon {
+.superui-notification--success .superui-notification__icon {
   color: var(--color-icon-success);
 }
 
 /* ─── Variant: warning ───────────────────────────────────────────────────────── */
 
-.arch-notification--warning {
+.superui-notification--warning {
   background-color: var(--color-feedback-warning-bg);
   color: var(--color-feedback-warning-text);
 }
 
-.arch-notification--warning .arch-notification__icon {
+.superui-notification--warning .superui-notification__icon {
   color: var(--color-icon-warning);
 }
 
 /* ─── Variant: error ─────────────────────────────────────────────────────────── */
 
-.arch-notification--error {
+.superui-notification--error {
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-feedback-danger-text);
 }
 
-.arch-notification--error .arch-notification__icon {
+.superui-notification--error .superui-notification__icon {
   color: var(--color-icon-danger);
 }

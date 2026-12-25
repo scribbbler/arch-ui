@@ -3,7 +3,7 @@ const sidebars = {
   foundations: [
     {
       type: 'category',
-      label: 'About Arch UI',
+      label: 'About Super UI',
       collapsed: false,
       items: [
         {

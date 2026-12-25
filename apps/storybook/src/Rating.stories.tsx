@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Rating } from '@arch-ui/components';
+import { Rating } from '@superuikit/components';
 
 function RatingDemo(props: React.ComponentProps<typeof Rating>) {
   const [value, setValue] = useState(props.value ?? 0);

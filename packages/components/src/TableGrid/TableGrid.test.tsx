@@ -18,7 +18,7 @@ describe('TableGrid — rendering', () => {
   it('applies the columns value as a CSS custom property', () => {
     render(<TableGrid columns="1fr 2fr 1fr" />);
     const grid = screen.getByRole('grid');
-    expect(grid.style.getPropertyValue('--arch-table-grid-columns')).toBe('1fr 2fr 1fr');
+    expect(grid.style.getPropertyValue('--superui-table-grid-columns')).toBe('1fr 2fr 1fr');
   });
 
   it('renders children', () => {
@@ -34,7 +34,7 @@ describe('TableGrid — rendering', () => {
 
   it('applies a custom className to the root element', () => {
     render(<TableGrid columns="1fr" className="my-grid" />);
-    expect(screen.getByRole('grid')).toHaveClass('arch-table-grid', 'my-grid');
+    expect(screen.getByRole('grid')).toHaveClass('superui-table-grid', 'my-grid');
   });
 });
 
@@ -48,7 +48,7 @@ describe('TableGridHeader', () => {
       </TableGrid>,
     );
     expect(screen.getByRole('columnheader')).toBeInTheDocument();
-    expect(screen.getByRole('columnheader')).toHaveClass('arch-table-grid__header');
+    expect(screen.getByRole('columnheader')).toHaveClass('superui-table-grid__header');
   });
 
   it('applies a custom className', () => {
@@ -69,7 +69,7 @@ describe('TableGridCell', () => {
       </TableGrid>,
     );
     expect(screen.getByRole('gridcell')).toBeInTheDocument();
-    expect(screen.getByRole('gridcell')).toHaveClass('arch-table-grid__cell');
+    expect(screen.getByRole('gridcell')).toHaveClass('superui-table-grid__cell');
   });
 
   it('applies a custom className', () => {

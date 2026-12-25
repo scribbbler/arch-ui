@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import './Banner.css';
 
@@ -46,8 +46,8 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   const hasAction = Boolean(actionText && onAction);
 
   const classes = [
-    'arch-banner',
-    `arch-banner--${variant}`,
+    'superui-banner',
+    `superui-banner--${variant}`,
     className,
   ]
     .filter(Boolean)
@@ -55,17 +55,17 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
 
   return (
     <div ref={ref} role={role} className={classes}>
-      <div className="arch-banner__message arch-banner__message--trailing-action">
-        <span className="arch-banner__content">{children}</span>
+      <div className="superui-banner__message superui-banner__message--trailing-action">
+        <span className="superui-banner__content">{children}</span>
       </div>
       {(hasAction || onClose) && (
-        <div className="arch-banner__trailing">
-          <div className="arch-banner__trailing-button">
+        <div className="superui-banner__trailing">
+          <div className="superui-banner__trailing-button">
             {hasAction && (
               <Button
                 kind="tertiary"
                 size="compact"
-                className="arch-banner__action"
+                className="superui-banner__action"
                 onClick={onAction}
               >
                 {actionText}
@@ -76,7 +76,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
                 kind="tertiary"
                 size="compact"
                 shape="square"
-                className="arch-banner__close"
+                className="superui-banner__close"
                 aria-label="Dismiss banner"
                 onClick={onClose}
                 startEnhancer={<CloseIcon size={16} />}

@@ -1,5 +1,5 @@
 /**
- * Arch Design System — Generated Token Constants
+ * Super UI Design System — Generated Token Constants
  * Do not edit manually.
  */
 

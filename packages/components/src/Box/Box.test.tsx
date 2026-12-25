@@ -43,7 +43,7 @@ describe("Box", () => {
 
   it("applies className", () => {
     render(<Box className="custom">content</Box>);
-    expect(screen.getByText("content")).toHaveClass("arch-box", "custom");
+    expect(screen.getByText("content")).toHaveClass("superui-box", "custom");
   });
 
   it("passes axe accessibility check", async () => {

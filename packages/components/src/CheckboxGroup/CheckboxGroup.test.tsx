@@ -44,9 +44,9 @@ describe('CheckboxGroup — rendering', () => {
     expect(screen.getByRole('group')).toHaveClass('custom-group');
   });
 
-  it('always applies the arch-checkbox-group class', () => {
+  it('always applies the superui-checkbox-group class', () => {
     render(<CheckboxGroup legend="Options" />);
-    expect(screen.getByRole('group')).toHaveClass('arch-checkbox-group');
+    expect(screen.getByRole('group')).toHaveClass('superui-checkbox-group');
   });
 
   it('forwards a ref to the fieldset element', () => {
@@ -62,16 +62,16 @@ describe('CheckboxGroup — rendering', () => {
 describe('CheckboxGroup — direction', () => {
   it('renders vertical layout by default', () => {
     const { container } = render(<CheckboxGroup legend="Options" />);
-    const items = container.querySelector('.arch-checkbox-group__items');
-    expect(items).not.toHaveClass('arch-checkbox-group__items--horizontal');
+    const items = container.querySelector('.superui-checkbox-group__items');
+    expect(items).not.toHaveClass('superui-checkbox-group__items--horizontal');
   });
 
   it('applies horizontal class when direction is horizontal', () => {
     const { container } = render(
       <CheckboxGroup legend="Options" direction="horizontal" />
     );
-    const items = container.querySelector('.arch-checkbox-group__items');
-    expect(items).toHaveClass('arch-checkbox-group__items--horizontal');
+    const items = container.querySelector('.superui-checkbox-group__items');
+    expect(items).toHaveClass('superui-checkbox-group__items--horizontal');
   });
 });
 

@@ -1,5 +1,5 @@
 /**
- * Arch UI Theme Types
+ * Super UI Theme Types
  *
  * Themes are partial overrides of CSS custom properties.
  * Only specify the tokens you want to change.

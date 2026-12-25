@@ -2,19 +2,19 @@
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
-.arch-popup-scope {
-  anchor-scope: --arch-popup-anchor;
+.superui-popup-scope {
+  anchor-scope: --superui-popup-anchor;
 }
 
-.arch-popup-anchor {
-  anchor-name: --arch-popup-anchor;
+.superui-popup-anchor {
+  anchor-name: --superui-popup-anchor;
 }
 
 /* ─── Popup — below the field, from its start ────────────────────────────────── */
 
-.arch-popup[popover] {
+.superui-popup[popover] {
   position: fixed;
-  position-anchor: --arch-popup-anchor;
+  position-anchor: --superui-popup-anchor;
   position-area: self-block-end span-self-inline-end;
   inset: auto;
   margin: 0;
@@ -25,20 +25,20 @@
    Goes above the field if it doesn't fit below. If it fits on neither side, it gets
    shorter and scrolls, and never covers the field, which people may be typing in. */
 
-.arch-popup--list[popover] {
+.superui-popup--list[popover] {
   box-sizing: border-box;
   inline-size: anchor-size(inline);
   padding-inline: 0;
-  position-try-fallbacks: flip-block, --arch-popup-short-below, --arch-popup-short-above;
+  position-try-fallbacks: flip-block, --superui-popup-short-below, --superui-popup-short-above;
 }
 
-@position-try --arch-popup-short-below {
+@position-try --superui-popup-short-below {
   position-area: self-block-end span-self-inline-end;
   min-block-size: calc(3 * var(--spacing-48));
   max-block-size: calc(100% - 2 * var(--spacing-4));
 }
 
-@position-try --arch-popup-short-above {
+@position-try --superui-popup-short-above {
   position-area: self-block-start span-self-inline-end;
   min-block-size: calc(3 * var(--spacing-48));
   max-block-size: calc(100% - 2 * var(--spacing-4));

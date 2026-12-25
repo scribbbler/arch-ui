@@ -1,9 +1,9 @@
-/* Menu — arch-ui component styles
+/* Menu — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-menu {
+.superui-menu {
   position: relative;
   margin: 0;
   padding-block: var(--spacing-8);
@@ -15,13 +15,13 @@
   overflow: auto;
 }
 
-.arch-menu:focus-visible {
+.superui-menu:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
 }
 
 /* ─── Empty state ──────────────────────────────────────────────────────────── */
 
-.arch-menu__empty {
+.superui-menu__empty {
   display: block;
   position: relative;
   color: var(--color-text-disabled);
@@ -34,7 +34,7 @@
 
 /* ─── Optgroup header ──────────────────────────────────────────────────────── */
 
-.arch-menu__group-header {
+.superui-menu__group-header {
   font-weight: var(--typography-weight-semibold);
   color: var(--color-text-default);
   padding-block: var(--spacing-6);
@@ -43,7 +43,7 @@
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */
 
-.arch-menu__item {
+.superui-menu__item {
   box-sizing: border-box;
   position: relative;
   display: flex;
@@ -60,11 +60,11 @@
     background-color var(--motion-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-menu__item:focus {
+.superui-menu__item:focus {
   outline: none;
 }
 
-.arch-menu__item:focus-visible {
+.superui-menu__item:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   /* Inside the item, because the menu clips anything outside it. */
   outline-offset: calc(-1 * var(--spacing-2));
@@ -72,37 +72,37 @@
 
 /* ─── Compact size ─────────────────────────────────────────────────────────── */
 
-.arch-menu--compact .arch-menu__item {
+.superui-menu--compact .superui-menu__item {
   padding-block: var(--spacing-4);
   padding-inline: var(--spacing-28);
 }
 
 /* ─── Item: highlighted ────────────────────────────────────────────────────── */
 
-.arch-menu__item--highlighted {
+.superui-menu__item--highlighted {
   background-color: var(--color-background-muted);
 }
 
 @media (hover: hover) {
-  .arch-menu__item:hover {
+  .superui-menu__item:hover {
     background-color: var(--color-background-muted);
   }
 }
 
 /* ─── Item: disabled ────────────────────────────────────────────────────────── */
 
-.arch-menu__item--disabled {
+.superui-menu__item--disabled {
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.arch-menu__item--disabled:hover {
+.superui-menu__item--disabled:hover {
   background-color: transparent;
 }
 
 /* ─── Item icon ────────────────────────────────────────────────────────────── */
 
-.arch-menu__item-icon {
+.superui-menu__item-icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -110,13 +110,13 @@
 
 /* ─── Item label ───────────────────────────────────────────────────────────── */
 
-.arch-menu__item-label {
+.superui-menu__item-label {
   flex: 1;
 }
 
 /* ─── Profile item ─────────────────────────────────────────────────────────── */
 
-.arch-menu__item-profile {
+.superui-menu__item-profile {
   position: relative;
   display: flex;
   align-items: center;
@@ -128,19 +128,19 @@
     background-color var(--motion-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-menu__item-profile:hover {
+.superui-menu__item-profile:hover {
   background-color: var(--color-background-muted);
 }
 
 /* ─── Profile image ────────────────────────────────────────────────────────── */
 
-.arch-menu__profile-img-container {
+.superui-menu__profile-img-container {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.arch-menu__profile-img {
+.superui-menu__profile-img {
   inline-size: 100%;
   block-size: 100%;
   border-radius: var(--radius-full);
@@ -148,32 +148,32 @@
 
 /* ─── Profile labels ───────────────────────────────────────────────────────── */
 
-.arch-menu__profile-labels {
+.superui-menu__profile-labels {
   display: flex;
   flex-direction: column;
   align-self: flex-start;
   margin-inline-start: var(--spacing-16);
 }
 
-.arch-menu__profile-title {
+.superui-menu__profile-title {
   font-weight: var(--typography-weight-semibold);
   color: var(--color-text-default);
   margin: 0;
 }
 
-.arch-menu__profile-subtitle {
+.superui-menu__profile-subtitle {
   color: var(--color-text-default);
   margin: 0;
 }
 
-.arch-menu__profile-body {
+.superui-menu__profile-body {
   color: var(--color-text-default);
   margin: 0;
 }
 
 /* ─── Divider ──────────────────────────────────────────────────────────────── */
 
-.arch-menu__divider {
+.superui-menu__divider {
   block-size: 0;
   margin-block: var(--spacing-4);
   margin-inline: var(--spacing-12);
@@ -183,8 +183,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-menu__item,
-  .arch-menu__item-profile {
+  .superui-menu__item,
+  .superui-menu__item-profile {
     transition: none;
   }
 }

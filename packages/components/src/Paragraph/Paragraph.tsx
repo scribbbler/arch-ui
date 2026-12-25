@@ -49,8 +49,8 @@ const Paragraph = forwardRef<HTMLElement, ParagraphProps>(
     };
 
     const classes = [
-      "arch-paragraph",
-      truncate ? "arch-paragraph--truncate" : null,
+      "superui-paragraph",
+      truncate ? "superui-paragraph--truncate" : null,
       className,
     ]
       .filter(Boolean)

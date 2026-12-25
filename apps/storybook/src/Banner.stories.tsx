@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Banner } from '@arch-ui/components';
+import { Banner } from '@superuikit/components';
 
 const meta = {
   title: 'Messaging/Banner',

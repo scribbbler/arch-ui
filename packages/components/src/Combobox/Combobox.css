@@ -1,11 +1,11 @@
-/* Combobox — arch-ui component styles
+/* Combobox — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for combobox.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Root container ─────────────────────────────────────────────────────────── */
 
-.arch-combobox {
+.superui-combobox {
   position: relative;
   display: inline-flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 
 /* ─── Control (input area) ───────────────────────────────────────────────────── */
 
-.arch-combobox__control {
+.superui-combobox__control {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -34,19 +34,19 @@
 
 /* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
 
-.arch-combobox__control:hover:not(.arch-combobox__control--disabled):not(.arch-combobox__control--focused) {
+.superui-combobox__control:hover:not(.superui-combobox__control--disabled):not(.superui-combobox__control--focused) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
 
-.arch-combobox__control:active:not(.arch-combobox__control--disabled):not(.arch-combobox__control--focused) {
+.superui-combobox__control:active:not(.superui-combobox__control--disabled):not(.superui-combobox__control--focused) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-combobox__control--focused {
+.superui-combobox__control--focused {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -55,31 +55,31 @@
 
 /* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
 
-.arch-combobox__control--error {
+.superui-combobox__control--error {
   border-color: var(--color-border-danger);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-combobox__control--error.arch-combobox__control--focused {
+.superui-combobox__control--error.superui-combobox__control--focused {
   border-color: var(--color-border-danger);
 }
 
 /* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
 
-.arch-combobox__control--positive {
+.superui-combobox__control--positive {
   border-color: var(--color-border-success);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-combobox__control--positive.arch-combobox__control--focused {
+.superui-combobox__control--positive.superui-combobox__control--focused {
   border-color: var(--color-border-success);
 }
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-combobox__control--disabled {
+.superui-combobox__control--disabled {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -88,7 +88,7 @@
 
 /* ─── Input ──────────────────────────────────────────────────────────────────── */
 
-.arch-combobox__input {
+.superui-combobox__input {
   flex: 1;
   min-width: var(--spacing-48);
   border: none;
@@ -100,11 +100,11 @@
   margin: 0;
 }
 
-.arch-combobox__input::placeholder {
+.superui-combobox__input::placeholder {
   color: var(--color-text-placeholder);
 }
 
-.arch-combobox__input:disabled {
+.superui-combobox__input:disabled {
   color: var(--color-text-disabled);
   -webkit-text-fill-color: var(--color-text-disabled);
   cursor: not-allowed;
@@ -112,7 +112,7 @@
 
 /* ─── Icons area (clear + chevron) ───────────────────────────────────────────── */
 
-.arch-combobox__icons {
+.superui-combobox__icons {
   display: flex;
   align-items: center;
   gap: var(--spacing-4);
@@ -121,7 +121,7 @@
   padding-inline-end: var(--spacing-12);
 }
 
-.arch-combobox__clear-btn {
+.superui-combobox__clear-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,29 +133,29 @@
   border-radius: var(--radius-component-sm);
 }
 
-.arch-combobox__clear-btn:hover {
+.superui-combobox__clear-btn:hover {
   color: var(--color-text-default);
 }
 
-.arch-combobox__clear-btn:focus-visible {
+.superui-combobox__clear-btn:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-0);
 }
 
-.arch-combobox__chevron {
+.superui-combobox__chevron {
   display: flex;
   align-items: center;
   color: var(--color-text-default);
   pointer-events: none;
 }
 
-.arch-combobox__chevron--disabled {
+.superui-combobox__chevron--disabled {
   color: var(--color-text-disabled);
 }
 
 /* ─── Dropdown (listbox) ─────────────────────────────────────────────────────── */
 
-.arch-combobox__listbox {
+.superui-combobox__listbox {
   position: absolute;
   /* Without the top layer, the list is outside any dialog it opens from, so it needs
      a higher layer. */
@@ -178,7 +178,7 @@
 
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
 
-.arch-combobox__option {
+.superui-combobox__option {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -188,30 +188,30 @@
   list-style: none;
 }
 
-.arch-combobox__option--focused {
+.superui-combobox__option--focused {
   background-color: var(--color-background-muted);
 }
 
-.arch-combobox__option:hover:not(.arch-combobox__option--focused) {
+.superui-combobox__option:hover:not(.superui-combobox__option--focused) {
   background-color: var(--color-background-subtle);
 }
 
-.arch-combobox__option--selected {
+.superui-combobox__option--selected {
   font-weight: var(--typography-weight-semibold);
 }
 
-.arch-combobox__option--disabled {
+.superui-combobox__option--disabled {
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.arch-combobox__option--create {
+.superui-combobox__option--create {
   color: var(--color-text-subtle);
 }
 
 /* ─── Empty state ────────────────────────────────────────────────────────────── */
 
-.arch-combobox__empty {
+.superui-combobox__empty {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-14);
   color: var(--color-text-subtle);
@@ -224,21 +224,21 @@
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
 
    The list renders in a portal, so its options take their size from the list,
-   not from .arch-combobox--{size}.
+   not from .superui-combobox--{size}.
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-combobox--mini .arch-combobox__control {
+.superui-combobox--mini .superui-combobox__control {
   padding-block: var(--spacing-4);
   padding-inline: var(--spacing-16);
   min-block-size: var(--spacing-28);
 }
 
-.arch-combobox--mini .arch-combobox__input {
+.superui-combobox--mini .superui-combobox__input {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-combobox__listbox--mini .arch-combobox__option {
+.superui-combobox__listbox--mini .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   padding-block: var(--spacing-4);
@@ -246,18 +246,18 @@
   min-block-size: var(--spacing-28);
 }
 
-.arch-combobox--compact .arch-combobox__control {
+.superui-combobox--compact .superui-combobox__control {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);
   min-block-size: var(--spacing-36);
 }
 
-.arch-combobox--compact .arch-combobox__input {
+.superui-combobox--compact .superui-combobox__input {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-combobox__listbox--compact .arch-combobox__option {
+.superui-combobox__listbox--compact .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   padding-block: var(--spacing-8);
@@ -265,18 +265,18 @@
   min-block-size: var(--spacing-36);
 }
 
-.arch-combobox--default .arch-combobox__control {
+.superui-combobox--default .superui-combobox__control {
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
   min-block-size: var(--spacing-48);
 }
 
-.arch-combobox--default .arch-combobox__input {
+.superui-combobox--default .superui-combobox__input {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-combobox__listbox--default .arch-combobox__option {
+.superui-combobox__listbox--default .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   padding-block: var(--spacing-12);
@@ -284,18 +284,18 @@
   min-block-size: var(--spacing-48);
 }
 
-.arch-combobox--large .arch-combobox__control {
+.superui-combobox--large .superui-combobox__control {
   padding-block: var(--spacing-16);
   padding-inline: var(--spacing-16);
   min-block-size: var(--spacing-56);
 }
 
-.arch-combobox--large .arch-combobox__input {
+.superui-combobox--large .superui-combobox__input {
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-.arch-combobox__listbox--large .arch-combobox__option {
+.superui-combobox__listbox--large .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
   padding-block: var(--spacing-16);
@@ -305,7 +305,7 @@
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-combobox__trailing-icon {
+.superui-combobox__trailing-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -313,16 +313,16 @@
 }
 
 /* Complete — trailing icon color */
-.arch-combobox--complete .arch-combobox__trailing-icon {
+.superui-combobox--complete .superui-combobox__trailing-icon {
   color: var(--color-feedback-success-text);
 }
 
 /* Incomplete — trailing icon color */
-.arch-combobox--incomplete .arch-combobox__trailing-icon {
+.superui-combobox--incomplete .superui-combobox__trailing-icon {
   color: var(--color-feedback-danger-text);
 }
 
 /* Loading — muted input text */
-.arch-combobox--loading .arch-combobox__input {
+.superui-combobox--loading .superui-combobox__input {
   color: var(--color-text-subtle);
 }

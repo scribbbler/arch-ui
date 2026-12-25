@@ -14,7 +14,7 @@ const VisuallyHidden = forwardRef<HTMLElement, VisuallyHiddenProps>(
   ({ as: Component = "span", children, className, ...rest }, ref) => (
     <Component
       ref={ref}
-      className={`arch-visually-hidden${className ? ` ${className}` : ""}`}
+      className={`superui-visually-hidden${className ? ` ${className}` : ""}`}
       {...rest}
     >
       {children}

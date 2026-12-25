@@ -45,9 +45,9 @@ const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
   ref
 ) {
   const classes = [
-    'arch-skeleton',
-    `arch-skeleton--${variant}`,
-    animated ? 'arch-skeleton--animated' : '',
+    'superui-skeleton',
+    `superui-skeleton--${variant}`,
+    animated ? 'superui-skeleton--animated' : '',
     className,
   ]
     .filter(Boolean)

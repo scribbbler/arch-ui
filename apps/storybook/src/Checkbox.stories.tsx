@@ -4,7 +4,7 @@ import {
   Checkbox,
   FormControl,
   FormErrorMessage,
-} from '@arch-ui/components';
+} from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Checkbox',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Datepicker } from '@arch-ui/components';
+import { Datepicker } from '@superuikit/components';
 
 function DatepickerDemo(props: React.ComponentProps<typeof Datepicker>) {
   const [value, setValue] = useState<Date | null>(props.value ?? null);

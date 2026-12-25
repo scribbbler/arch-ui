@@ -11,10 +11,10 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Input } from '../../../../packages/components/src/Input';
 import { FormControl, FormLabel, FormHelperText } from '../../../../packages/components/src/FormControl';
-import { StarIcon } from '@arch-ui/icons/StarIcon';
-import { SearchIcon } from '@arch-ui/icons/SearchIcon';
+import { StarIcon } from '@superuikit/icons/StarIcon';
+import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import PageHeader from '@site/src/components/PageHeader';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 
 <PageHeader />
 
@@ -218,7 +218,7 @@ Status & changelog coming soon.
 Import and use `Input` from the component library.
 
 ```jsx
-import { Input } from '@arch-ui/components';
+import { Input } from '@superuikit/components';
 
 <Input type="email" placeholder="you@example.com" />
 ```
@@ -228,7 +228,7 @@ import { Input } from '@arch-ui/components';
 When placed inside a FormControl, the Input automatically inherits the field id, required state, disabled state, invalid state, and `aria-describedby` wiring.
 
 ```jsx
-import { FormControl, FormLabel, FormErrorMessage, Input } from '@arch-ui/components';
+import { FormControl, FormLabel, FormErrorMessage, Input } from '@superuikit/components';
 
 <FormControl id="email" required invalid={hasError}>
   <FormLabel>Email</FormLabel>

@@ -66,9 +66,9 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
   ref
 ) {
   const rootClasses = [
-    'arch-button-group',
-    shape === 'pill' && 'arch-button-group--pill',
-    disabled && 'arch-button-group--disabled',
+    'superui-button-group',
+    shape === 'pill' && 'superui-button-group--pill',
+    disabled && 'superui-button-group--disabled',
     className,
   ]
     .filter(Boolean)
@@ -88,7 +88,7 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
           disabled,
           isSelected: childSelected,
           className: [
-            'arch-button-group__item',
+            'superui-button-group__item',
             (child as React.ReactElement<Record<string, unknown>>).props.className,
           ]
             .filter(Boolean)

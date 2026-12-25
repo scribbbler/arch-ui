@@ -4,7 +4,7 @@ import {
   HeaderNavigation,
   HeaderNavigationLeft,
   HeaderNavigationRight,
-} from '@arch-ui/components';
+} from '@superuikit/components';
 
 const meta = {
   title: 'Navigation/HeaderNavigation',

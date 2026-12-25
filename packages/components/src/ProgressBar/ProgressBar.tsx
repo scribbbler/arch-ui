@@ -51,17 +51,17 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
   const isSuccess = !indeterminate && clamped >= successValue;
 
   const classes = [
-    'arch-progressbar',
-    `arch-progressbar--${size}`,
-    indeterminate ? 'arch-progressbar--indeterminate' : '',
-    isSuccess ? 'arch-progressbar--success' : '',
+    'superui-progressbar',
+    `superui-progressbar--${size}`,
+    indeterminate ? 'superui-progressbar--indeterminate' : '',
+    isSuccess ? 'superui-progressbar--success' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <div className={showLabel ? 'arch-progressbar__wrapper' : undefined}>
+    <div className={showLabel ? 'superui-progressbar__wrapper' : undefined}>
       <div
         {...rest}
         ref={ref}
@@ -74,13 +74,13 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
         style={
           indeterminate
             ? undefined
-            : { '--arch-progress-value': `${clamped}%` } as React.CSSProperties
+            : { '--superui-progress-value': `${clamped}%` } as React.CSSProperties
         }
       >
-        <div className="arch-progressbar__fill" />
+        <div className="superui-progressbar__fill" />
       </div>
       {showLabel && !indeterminate && (
-        <span className="arch-progressbar__label" aria-hidden="true">
+        <span className="superui-progressbar__label" aria-hidden="true">
           {Math.round(clamped)}%
         </span>
       )}

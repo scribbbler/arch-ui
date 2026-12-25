@@ -89,7 +89,7 @@ export const topLevelCategories: Category[] = [
     href: '/intro',
     image: '/img/landing/resources.png',
     descriptionOverride:
-      'Learn how to use Arch UI to design focused and accessible experiences.',
+      'Learn how to use Super UI to design focused and accessible experiences.',
   },
 ];
 

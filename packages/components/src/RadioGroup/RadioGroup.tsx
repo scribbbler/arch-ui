@@ -121,13 +121,13 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
       [onChange]
     );
 
-    const fieldsetClasses = ['arch-radio-group', className]
+    const fieldsetClasses = ['superui-radio-group', className]
       .filter(Boolean)
       .join(' ');
 
     const itemsClasses = [
-      'arch-radio-group__items',
-      direction === 'horizontal' && 'arch-radio-group__items--horizontal',
+      'superui-radio-group__items',
+      direction === 'horizontal' && 'superui-radio-group__items--horizontal',
     ]
       .filter(Boolean)
       .join(' ');
@@ -141,7 +141,7 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
           aria-disabled={disabled || undefined}
           onKeyDown={handleKeyDown}
         >
-          <legend className="arch-radio-group__legend">{legend}</legend>
+          <legend className="superui-radio-group__legend">{legend}</legend>
           <div className={itemsClasses}>{children}</div>
         </fieldset>
       </RadioGroupContext.Provider>

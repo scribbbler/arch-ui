@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Timepicker } from '@arch-ui/components';
+import { Timepicker } from '@superuikit/components';
 
 function TimepickerDemo(props: React.ComponentProps<typeof Timepicker>) {
   const [value, setValue] = useState<string | null>(props.value ?? null);

@@ -32,10 +32,10 @@ export interface SegmentedControlProps {
 /* ─── Size class mapping ─────────────────────────────────────────────────────── */
 
 const sizeClassMap: Record<SegmentedControlSize, string> = {
-  mini: 'arch-segmented-control--mini',
-  compact: 'arch-segmented-control--compact',
-  default: 'arch-segmented-control--default',
-  large: 'arch-segmented-control--large',
+  mini: 'superui-segmented-control--mini',
+  compact: 'superui-segmented-control--compact',
+  default: 'superui-segmented-control--default',
+  large: 'superui-segmented-control--large',
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -122,10 +122,10 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
     const tabStop = activeIndex === -1 ? 0 : activeIndex;
 
     const rootClasses = [
-      'arch-segmented-control',
+      'superui-segmented-control',
       sizeClassMap[size],
-      fullWidth && 'arch-segmented-control--full-width',
-      disabled && 'arch-segmented-control--disabled',
+      fullWidth && 'superui-segmented-control--full-width',
+      disabled && 'superui-segmented-control--disabled',
       className,
     ]
       .filter(Boolean)
@@ -148,8 +148,8 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
               tabIndex={index === tabStop ? 0 : -1}
               disabled={disabled}
               className={[
-                'arch-segmented-control__segment',
-                isActive && 'arch-segmented-control__segment--active',
+                'superui-segmented-control__segment',
+                isActive && 'superui-segmented-control__segment--active',
               ]
                 .filter(Boolean)
                 .join(' ')}

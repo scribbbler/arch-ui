@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { PinCode } from '@arch-ui/components';
+import { PinCode } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/PinCode',

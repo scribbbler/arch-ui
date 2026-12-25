@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import './SystemBanner.css';
 
@@ -43,8 +43,8 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
     variant === 'error' || variant === 'warning' ? 'alert' : 'status';
 
   const classes = [
-    'arch-system-banner',
-    `arch-system-banner--${variant}`,
+    'superui-system-banner',
+    `superui-system-banner--${variant}`,
     className,
   ]
     .filter(Boolean)
@@ -52,12 +52,12 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
 
   return (
     <div ref={ref} role={role} className={classes}>
-      <span className="arch-system-banner__content">{children}</span>
+      <span className="superui-system-banner__content">{children}</span>
       {actionLabel && onAction && (
         <Button
           kind="tertiary"
           size="compact"
-          className="arch-system-banner__action"
+          className="superui-system-banner__action"
           onClick={onAction}
         >
           {actionLabel}
@@ -68,7 +68,7 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
           kind="tertiary"
           size="compact"
           shape="square"
-          className="arch-system-banner__close"
+          className="superui-system-banner__close"
           aria-label="Dismiss system banner"
           onClick={onClose}
           startEnhancer={<CloseIcon size={16} />}

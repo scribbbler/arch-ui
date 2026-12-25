@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TableSemantic } from '@arch-ui/components';
+import { TableSemantic } from '@superuikit/components';
 
 const meta = {
   title: 'Data and Tables/TableSemantic',

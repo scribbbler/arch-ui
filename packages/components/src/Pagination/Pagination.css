@@ -1,13 +1,13 @@
-/* Pagination — arch-ui component styles
+/* Pagination — Super UI component styles
    Uses Button and IconButton internally. CSS handles layout and size-specific overrides. */
 
-.arch-pagination {
+.superui-pagination {
   display: flex;
   align-items: center;
   color: var(--color-background-inverse);
 }
 
-.arch-pagination__list {
+.superui-pagination__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -17,42 +17,42 @@
   padding: 0;
 }
 
-.arch-pagination__item {
+.superui-pagination__item {
   display: inline-flex;
 }
 
 /* Page number buttons — make square (same width as height) */
-.arch-pagination__item .arch-button {
+.superui-pagination__item .superui-button {
   padding-inline: 0;
 }
 
-.arch-pagination--mini .arch-pagination__item .arch-button { min-inline-size: var(--spacing-28); }
-.arch-pagination--compact .arch-pagination__item .arch-button { min-inline-size: var(--spacing-36); }
-.arch-pagination--default .arch-pagination__item .arch-button { min-inline-size: var(--spacing-48); }
-.arch-pagination--large .arch-pagination__item .arch-button { min-inline-size: var(--spacing-56); }
+.superui-pagination--mini .superui-pagination__item .superui-button { min-inline-size: var(--spacing-28); }
+.superui-pagination--compact .superui-pagination__item .superui-button { min-inline-size: var(--spacing-36); }
+.superui-pagination--default .superui-pagination__item .superui-button { min-inline-size: var(--spacing-48); }
+.superui-pagination--large .superui-pagination__item .superui-button { min-inline-size: var(--spacing-56); }
 
 /* ─── Max label ────────────────────────────────────────────────────────────── */
 
-.arch-pagination__max-label {
+.superui-pagination__max-label {
   margin-inline-start: var(--spacing-8);
   margin-inline-end: var(--spacing-16);
 }
 
 /* ─── Dropdown container ───────────────────────────────────────────────────── */
 
-.arch-pagination__dropdown {
+.superui-pagination__dropdown {
   position: relative;
   margin-inline-start: var(--spacing-16);
   margin-inline-end: var(--spacing-8);
 }
 
-.arch-pagination__dropdown:focus-visible {
+.superui-pagination__dropdown:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }
 
 /* Ellipsis — match button height per size */
-.arch-pagination__ellipsis {
+.superui-pagination__ellipsis {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -60,25 +60,25 @@
   user-select: none;
 }
 
-.arch-pagination--mini .arch-pagination__ellipsis {
+.superui-pagination--mini .superui-pagination__ellipsis {
   min-inline-size: var(--spacing-20);
   block-size: var(--spacing-28);
   font-size: var(--typography-scale-label-xsmall-font-size);
 }
 
-.arch-pagination--compact .arch-pagination__ellipsis {
+.superui-pagination--compact .superui-pagination__ellipsis {
   min-inline-size: var(--spacing-24);
   block-size: var(--spacing-36);
   font-size: var(--typography-scale-label-small-font-size);
 }
 
-.arch-pagination--default .arch-pagination__ellipsis {
+.superui-pagination--default .superui-pagination__ellipsis {
   min-inline-size: var(--spacing-32);
   block-size: var(--spacing-48);
   font-size: var(--typography-scale-label-medium-font-size);
 }
 
-.arch-pagination--large .arch-pagination__ellipsis {
+.superui-pagination--large .superui-pagination__ellipsis {
   min-inline-size: var(--spacing-36);
   block-size: var(--spacing-56);
   font-size: var(--typography-scale-label-large-font-size);

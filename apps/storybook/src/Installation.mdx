@@ -7,7 +7,7 @@ import { Meta } from '@storybook/blocks';
 ## Install packages
 
 ```bash
-pnpm add @arch-ui/components @arch-ui/tokens
+pnpm add @superuikit/components @superuikit/tokens
 ```
 
 ## Import tokens
@@ -15,7 +15,7 @@ pnpm add @arch-ui/components @arch-ui/tokens
 Import the token CSS at your app's entry point:
 
 ```ts
-import '@arch-ui/tokens/css';
+import '@superuikit/tokens/css';
 ```
 
 This exposes all tokens as CSS variables on the `:root` element.
@@ -23,7 +23,7 @@ This exposes all tokens as CSS variables on the `:root` element.
 ## Use components
 
 ```tsx
-import { Button } from '@arch-ui/components';
+import { Button } from '@superuikit/components';
 
 export function App() {
   return <Button kind="primary">Click me</Button>;
@@ -32,7 +32,7 @@ export function App() {
 
 ## Theming
 
-Arch UI supports light and dark themes out of the box. Toggle via the `data-theme` attribute:
+Super UI supports light and dark themes out of the box. Toggle via the `data-theme` attribute:
 
 ```ts
 document.documentElement.setAttribute('data-theme', 'dark');

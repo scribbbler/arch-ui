@@ -13,9 +13,9 @@ describe('Banner — rendering', () => {
     expect(screen.getByText('Site maintenance tonight.')).toBeInTheDocument();
   });
 
-  it('applies arch-banner base class', () => {
+  it('applies superui-banner base class', () => {
     const { container } = render(<Banner>Message</Banner>);
-    expect(container.firstChild).toHaveClass('arch-banner');
+    expect(container.firstChild).toHaveClass('superui-banner');
   });
 
   it('applies custom className', () => {
@@ -37,15 +37,15 @@ describe('Banner — variants', () => {
   const variants = ['info', 'success', 'warning', 'danger'] as const;
 
   variants.forEach((variant) => {
-    it(`applies arch-banner--${variant} class`, () => {
+    it(`applies superui-banner--${variant} class`, () => {
       const { container } = render(<Banner variant={variant}>Message</Banner>);
-      expect(container.firstChild).toHaveClass(`arch-banner--${variant}`);
+      expect(container.firstChild).toHaveClass(`superui-banner--${variant}`);
     });
   });
 
   it('defaults to variant=info', () => {
     const { container } = render(<Banner>Message</Banner>);
-    expect(container.firstChild).toHaveClass('arch-banner--info');
+    expect(container.firstChild).toHaveClass('superui-banner--info');
   });
 });
 
@@ -101,7 +101,7 @@ describe('Banner — full width', () => {
   it('has inline-size 100% via CSS class structure', () => {
     const { container } = render(<Banner>Message</Banner>);
     const banner = container.firstChild as HTMLElement;
-    expect(banner).toHaveClass('arch-banner');
+    expect(banner).toHaveClass('superui-banner');
   });
 });
 

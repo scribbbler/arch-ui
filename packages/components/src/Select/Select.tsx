@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
-import { KeyboardArrowDownIcon } from '@arch-ui/icons/KeyboardArrowDownIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { useFormControl } from '../FormControl/index';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -119,20 +119,20 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   }
 
   const wrapperClasses = [
-    'arch-select-wrapper',
-    complete && 'arch-select-wrapper--complete',
-    incomplete && 'arch-select-wrapper--incomplete',
-    loading && 'arch-select-wrapper--loading',
+    'superui-select-wrapper',
+    complete && 'superui-select-wrapper--complete',
+    incomplete && 'superui-select-wrapper--incomplete',
+    loading && 'superui-select-wrapper--loading',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const selectClasses = [
-    'arch-select',
-    `arch-select--${size}`,
-    invalid ? 'arch-select--error' : '',
-    positive && !invalid ? 'arch-select--positive' : '',
+    'superui-select',
+    `superui-select--${size}`,
+    invalid ? 'superui-select--error' : '',
+    positive && !invalid ? 'superui-select--positive' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -170,9 +170,9 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
         )}
         {children}
       </select>
-      {!multiple && <KeyboardArrowDownIcon className="arch-select__chevron" size={20} />}
+      {!multiple && <KeyboardArrowDownIcon className="superui-select__chevron" size={20} />}
       {trailingIcon && (
-        <span className="arch-select__trailing-icon" aria-hidden="true">
+        <span className="superui-select__trailing-icon" aria-hidden="true">
           {trailingIcon}
         </span>
       )}

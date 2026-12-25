@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { CheckIcon } from '@arch-ui/icons/CheckIcon';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import './ProgressSteps.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -61,8 +61,8 @@ const ProgressSteps = forwardRef<HTMLOListElement, ProgressStepsProps>(
     ref
   ) {
     const classes = [
-      'arch-progress-steps',
-      `arch-progress-steps--${orientation}`,
+      'superui-progress-steps',
+      `superui-progress-steps--${orientation}`,
       className,
     ]
       .filter(Boolean)
@@ -73,8 +73,8 @@ const ProgressSteps = forwardRef<HTMLOListElement, ProgressStepsProps>(
         {steps.map((step, index) => {
           const state = getStepState(index, currentStep);
           const stepClasses = [
-            'arch-progress-steps__step',
-            `arch-progress-steps__step--${state}`,
+            'superui-progress-steps__step',
+            `superui-progress-steps__step--${state}`,
           ].join(' ');
 
           return (
@@ -83,14 +83,14 @@ const ProgressSteps = forwardRef<HTMLOListElement, ProgressStepsProps>(
               className={stepClasses}
               aria-current={state === 'current' ? 'step' : undefined}
             >
-              <div className="arch-progress-steps__body">
-                <span className="arch-progress-steps__circle" aria-hidden="true">
+              <div className="superui-progress-steps__body">
+                <span className="superui-progress-steps__circle" aria-hidden="true">
                   {state === 'completed' ? <CheckIcon size={16} /> : index + 1}
                 </span>
-                <span className="arch-progress-steps__text">
-                  <span className="arch-progress-steps__label">{step.label}</span>
+                <span className="superui-progress-steps__text">
+                  <span className="superui-progress-steps__label">{step.label}</span>
                   {step.description !== undefined && (
-                    <span className="arch-progress-steps__description">
+                    <span className="superui-progress-steps__description">
                       {step.description}
                     </span>
                   )}

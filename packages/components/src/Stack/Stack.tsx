@@ -42,7 +42,7 @@ const Stack = forwardRef<HTMLElement, StackProps>(
     return (
       <Component
         ref={ref}
-        className={`arch-stack${className ? ` ${className}` : ""}`}
+        className={`superui-stack${className ? ` ${className}` : ""}`}
         style={cssVars}
         {...rest}
       >

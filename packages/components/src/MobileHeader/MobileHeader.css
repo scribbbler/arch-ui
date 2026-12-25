@@ -1,9 +1,9 @@
-/* MobileHeader — arch-ui component styles
+/* MobileHeader — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-mobile-header {
+.superui-mobile-header {
   inline-size: 100%;
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -13,23 +13,23 @@
 
 /* ─── Floating type ────────────────────────────────────────────────────────── */
 
-.arch-mobile-header--floating {
+.superui-mobile-header--floating {
   background-color: transparent;
   pointer-events: none;
 }
 
 /* ─── Nav container (start) ────────────────────────────────────────────────── */
 
-.arch-mobile-header__start {
+.superui-mobile-header__start {
   pointer-events: auto;
   min-inline-size: var(--spacing-48);
 }
 
-.arch-mobile-header--floating .arch-mobile-header__start {
+.superui-mobile-header--floating .superui-mobile-header__start {
   padding-inline-start: var(--spacing-8);
 }
 
-.arch-mobile-header__back {
+.superui-mobile-header__back {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -42,18 +42,18 @@
   cursor: pointer;
 }
 
-.arch-mobile-header__back:hover {
+.superui-mobile-header__back:hover {
   background-color: var(--color-background-muted);
 }
 
-.arch-mobile-header__back:focus-visible {
+.superui-mobile-header__back:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }
 
 /* ─── Title ─────────────────────────────────────────────────────────────────── */
 
-.arch-mobile-header__title {
+.superui-mobile-header__title {
   align-self: center;
   justify-content: flex-start;
   font-size: var(--typography-scale-label-large-font-size);
@@ -68,7 +68,7 @@
 
 /* ─── Expanded title ────────────────────────────────────────────────────────── */
 
-.arch-mobile-header__title--expanded {
+.superui-mobile-header__title--expanded {
   grid-column: 1 / 4;
   grid-row: 2;
   padding-inline-start: var(--spacing-16);
@@ -79,14 +79,14 @@
 
 /* ─── Action buttons container (end) ────────────────────────────────────────── */
 
-.arch-mobile-header__end {
+.superui-mobile-header__end {
   display: flex;
   justify-content: flex-end;
   grid-column: 3 / 4;
   pointer-events: auto;
 }
 
-.arch-mobile-header__action {
+.superui-mobile-header__action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -99,11 +99,11 @@
   cursor: pointer;
 }
 
-.arch-mobile-header__action:hover {
+.superui-mobile-header__action:hover {
   background-color: var(--color-background-muted);
 }
 
-.arch-mobile-header__action:focus-visible {
+.superui-mobile-header__action:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }

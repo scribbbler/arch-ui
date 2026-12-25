@@ -120,7 +120,7 @@ Deep shadows are available when you have a component with a darker background. I
 
 ## Shadow scale
 
-In addition to directional shadows, Arch UI provides a six-step primitive shadow scale from barely-there (`xs`) to dramatic (`2xl`). Each step roughly doubles the blur radius and offset of the one before it.
+In addition to directional shadows, Super UI provides a six-step primitive shadow scale from barely-there (`xs`) to dramatic (`2xl`). Each step roughly doubles the blur radius and offset of the one before it.
 
 <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center', gap: '32px', alignItems: 'flex-end', flexWrap: 'wrap'}}>
   <div style={{width: '100px', height: '100px', background: '#fff', borderRadius: '8px', boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 600}}>xs</div>
@@ -164,7 +164,7 @@ Avoid animating shadows on elements that do not change elevation. Shadow transit
 
 ## Z-index layering
 
-Z-index controls stacking order when elements overlap. Arch UI defines a fixed set of z-index tokens with generous gaps between tiers, so components never compete for position.
+Z-index controls stacking order when elements overlap. Super UI defines a fixed set of z-index tokens with generous gaps between tiers, so components never compete for position.
 
 <div style={{background: '#000', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', color: '#fff'}}>
   <div style={{display: 'flex', flexDirection: 'column', gap: '4px'}}>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { translate } from '@docusaurus/Translate';
-import { OpenInNewIcon } from '@arch-ui/icons/OpenInNewIcon';
+import { OpenInNewIcon } from '@superuikit/icons/OpenInNewIcon';
 
 export default function IconExternalLink(): React.ReactElement {
   return (

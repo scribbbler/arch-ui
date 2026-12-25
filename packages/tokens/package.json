@@ -1,7 +1,7 @@
 {
-  "name": "@arch-ui/tokens",
+  "name": "@superuikit/tokens",
   "version": "0.0.0",
-  "description": "Design tokens for the Arch Design System",
+  "description": "Design tokens for the Super UI Design System",
   "type": "module",
   "exports": {
     "./css": "./build/css/tokens.css",

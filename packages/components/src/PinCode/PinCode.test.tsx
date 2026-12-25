@@ -51,12 +51,12 @@ describe('PinCode — states', () => {
 
   it('applies error class when error is true', () => {
     render(<PinCode value="" onChange={vi.fn()} error />);
-    expect(screen.getByRole('group')).toHaveClass('arch-pincode--error');
+    expect(screen.getByRole('group')).toHaveClass('superui-pincode--error');
   });
 
   it('applies size class', () => {
     render(<PinCode value="" onChange={vi.fn()} size="compact" />);
-    expect(screen.getByRole('group')).toHaveClass('arch-pincode--compact');
+    expect(screen.getByRole('group')).toHaveClass('superui-pincode--compact');
   });
 
   it('uses password input type when mask is true', () => {

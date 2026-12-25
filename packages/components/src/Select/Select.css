@@ -1,11 +1,11 @@
-/* Select — arch-ui component styles
+/* Select — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for select.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-select-root {
+.superui-select-root {
   box-sizing: border-box;
   position: relative;
   width: 100%;
@@ -13,7 +13,7 @@
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-select-wrapper {
+.superui-select-wrapper {
   position: relative;
   display: inline-flex;
   width: 100%;
@@ -21,7 +21,7 @@
 
 /* ─── Control container (outer border) ───────────────────────────────────────── */
 
-.arch-select-control {
+.superui-select-control {
   display: flex;
   justify-content: space-between;
   overflow: hidden;
@@ -39,7 +39,7 @@
 
 /* ─── Base select (native) ───────────────────────────────────────────────────── */
 
-.arch-select {
+.superui-select {
   /* Layout */
   display: block;
   width: 100%;
@@ -69,13 +69,13 @@
 
 /* ─── Placeholder option ─────────────────────────────────────────────────────── */
 
-.arch-select option[value=""] {
+.superui-select option[value=""] {
   color: var(--color-text-subtle);
 }
 
 /* ─── Placeholder text ───────────────────────────────────────────────────────── */
 
-.arch-select__placeholder {
+.superui-select__placeholder {
   color: var(--color-text-placeholder);
   max-width: 100%;
   overflow: hidden;
@@ -85,7 +85,7 @@
 
 /* ─── Value container ────────────────────────────────────────────────────────── */
 
-.arch-select__value-container {
+.superui-select__value-container {
   box-sizing: border-box;
   position: relative;
   flex-grow: 1;
@@ -98,7 +98,7 @@
 
 /* ─── Icons container ────────────────────────────────────────────────────────── */
 
-.arch-select__icons {
+.superui-select__icons {
   box-sizing: border-box;
   position: relative;
   display: flex;
@@ -110,34 +110,34 @@
 
 /* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
 
-.arch-select-control:hover:not(.arch-select-control--disabled):not(.arch-select-control--focused) {
+.superui-select-control:hover:not(.superui-select-control--disabled):not(.superui-select-control--focused) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
-.arch-select:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
+.superui-select:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
 
-.arch-select-control:active:not(.arch-select-control--disabled):not(.arch-select-control--focused) {
+.superui-select-control:active:not(.superui-select-control--disabled):not(.superui-select-control--focused) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
-.arch-select:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
+.superui-select:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-select-control--focused {
+.superui-select-control--focused {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
   box-shadow: none;
 }
 
-.arch-select:focus-visible {
+.superui-select:focus-visible {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -147,45 +147,45 @@
 
 /* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
 
-.arch-select-control--error,
-.arch-select[aria-invalid="true"],
-.arch-select--error {
+.superui-select-control--error,
+.superui-select[aria-invalid="true"],
+.superui-select--error {
   border-color: var(--color-border-danger);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-select-control--error.arch-select-control--focused,
-.arch-select[aria-invalid="true"]:focus-visible,
-.arch-select--error:focus-visible {
+.superui-select-control--error.superui-select-control--focused,
+.superui-select[aria-invalid="true"]:focus-visible,
+.superui-select--error:focus-visible {
   border-color: var(--color-border-danger);
 }
 
 /* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
 
-.arch-select-control--positive,
-.arch-select--positive {
+.superui-select-control--positive,
+.superui-select--positive {
   border-color: var(--color-border-success);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-select-control--positive.arch-select-control--focused,
-.arch-select--positive:focus-visible {
+.superui-select-control--positive.superui-select-control--focused,
+.superui-select--positive:focus-visible {
   border-color: var(--color-border-success);
 }
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-select-control--disabled {
+.superui-select-control--disabled {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.arch-select:disabled,
-.arch-select[aria-disabled="true"] {
+.superui-select:disabled,
+.superui-select[aria-disabled="true"] {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -194,7 +194,7 @@
 
 /* ─── Multiple ────────────────────────────────────────────────────────────────── */
 
-.arch-select[multiple] {
+.superui-select[multiple] {
   padding-inline-end: var(--spacing-12);
   block-size: auto;
 }
@@ -206,32 +206,32 @@
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-select--xs,
-.arch-select-control--xs .arch-select__value-container {
+.superui-select--xs,
+.superui-select-control--xs .superui-select__value-container {
   padding-block: var(--spacing-4);
   padding-inline-start: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-select--sm,
-.arch-select-control--sm .arch-select__value-container {
+.superui-select--sm,
+.superui-select-control--sm .superui-select__value-container {
   padding-block: var(--spacing-8);
   padding-inline-start: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-select--md,
-.arch-select-control--md .arch-select__value-container {
+.superui-select--md,
+.superui-select-control--md .superui-select__value-container {
   padding-block: var(--spacing-12);
   padding-inline-start: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-select--lg,
-.arch-select-control--lg .arch-select__value-container {
+.superui-select--lg,
+.superui-select-control--lg .superui-select__value-container {
   padding-block: var(--spacing-16);
   padding-inline-start: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-large-font-size);
@@ -240,29 +240,29 @@
 
 /* Standalone native select sizes — keep backward compat */
 
-.arch-select--xs {
+.superui-select--xs {
   padding-inline-start: var(--spacing-16);
   min-block-size: var(--spacing-28);
 }
 
-.arch-select--sm {
+.superui-select--sm {
   padding-inline-start: var(--spacing-16);
   min-block-size: var(--spacing-36);
 }
 
-.arch-select--md {
+.superui-select--md {
   padding-inline-start: var(--spacing-16);
   min-block-size: var(--spacing-48);
 }
 
-.arch-select--lg {
+.superui-select--lg {
   padding-inline-start: var(--spacing-16);
   min-block-size: var(--spacing-56);
 }
 
 /* ─── Dropdown ───────────────────────────────────────────────────────────────── */
 
-.arch-select__dropdown {
+.superui-select__dropdown {
   background-color: var(--color-background-default);
   border: var(--border-width-default) solid var(--color-border-default);
   border-radius: var(--radius-component-md);
@@ -274,7 +274,7 @@
 
 /* ─── Loading indicator ──────────────────────────────────────────────────────── */
 
-.arch-select__loading {
+.superui-select__loading {
   border-width: var(--border-width-medium);
   border-right-color: var(--color-border-default);
   border-bottom-color: var(--color-border-default);
@@ -285,7 +285,7 @@
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-select-wrapper .arch-select__chevron {
+.superui-select-wrapper .superui-select__chevron {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: var(--spacing-12);
@@ -294,11 +294,11 @@
   pointer-events: none;
 }
 
-.arch-select-wrapper .arch-select:disabled + .arch-select__chevron {
+.superui-select-wrapper .superui-select:disabled + .superui-select__chevron {
   color: var(--color-text-disabled);
 }
 
-.arch-select__trailing-icon {
+.superui-select__trailing-icon {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: calc(var(--spacing-12) + 1.25rem + var(--spacing-8));
@@ -311,16 +311,16 @@
 }
 
 /* Complete — trailing icon color */
-.arch-select-wrapper--complete .arch-select__trailing-icon {
+.superui-select-wrapper--complete .superui-select__trailing-icon {
   color: var(--color-feedback-success-text);
 }
 
 /* Incomplete — trailing icon color */
-.arch-select-wrapper--incomplete .arch-select__trailing-icon {
+.superui-select-wrapper--incomplete .superui-select__trailing-icon {
   color: var(--color-feedback-danger-text);
 }
 
 /* Loading — muted input text */
-.arch-select-wrapper--loading .arch-select {
+.superui-select-wrapper--loading .superui-select {
   color: var(--color-text-subtle);
 }

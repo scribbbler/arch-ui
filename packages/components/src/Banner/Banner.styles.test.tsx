@@ -9,7 +9,7 @@ import { Banner } from './Banner';
 const resolveStyle = createStyleResolver(['Banner/Banner.css']);
 
 /** Returns the banner's direct child that contains an element. */
-const getCell = (element: Element) => element.closest('.arch-banner > *') as Element;
+const getCell = (element: Element) => element.closest('.superui-banner > *') as Element;
 
 describe('Banner styles', () => {
   it('puts the message in the wide column, with space around it', () => {

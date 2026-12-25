@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Grid, Box } from '@arch-ui/components';
+import { Grid, Box } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Grid',

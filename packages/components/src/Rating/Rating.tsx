@@ -1,5 +1,5 @@
 import React, { forwardRef, useCallback, useRef } from 'react';
-import { StarIcon } from '@arch-ui/icons/StarIcon';
+import { StarIcon } from '@superuikit/icons/StarIcon';
 import './Rating.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -51,8 +51,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   const starRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const wrapperClasses = [
-    'arch-rating',
-    `arch-rating--${size}`,
+    'superui-rating',
+    `superui-rating--${size}`,
     className,
   ]
     .filter(Boolean)
@@ -96,10 +96,10 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     const isAlmostFull = !filled && readOnly && i === Math.floor(value) + 1 && value % 1 >= 0.75;
 
     const starClasses = [
-      'arch-rating__star',
-      filled || isAlmostFull ? 'arch-rating__star--filled' : '',
-      isHalf ? 'arch-rating__star--half' : '',
-      readOnly ? 'arch-rating__star--readonly' : '',
+      'superui-rating__star',
+      filled || isAlmostFull ? 'superui-rating__star--filled' : '',
+      isHalf ? 'superui-rating__star--half' : '',
+      readOnly ? 'superui-rating__star--readonly' : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -122,7 +122,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       >
         <StarIcon filled={filled || isAlmostFull} />
         {isHalf && (
-          <span className="arch-rating__star-half-overlay" aria-hidden="true">
+          <span className="superui-rating__star-half-overlay" aria-hidden="true">
             <StarIcon filled />
           </span>
         )}

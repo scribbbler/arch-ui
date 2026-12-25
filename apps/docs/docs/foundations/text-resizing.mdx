@@ -26,7 +26,7 @@ There are three primary mechanisms users employ, and your interface must handle 
 
 ### Browser font size setting
 
-Users can change the default font size in their browser settings (e.g., from 16px to 24px). This only affects text sized with relative units (`rem`, `em`, `%`). Text sized with `px` is unaffected, which is why Arch UI tokens use `rem` for all typography values.
+Users can change the default font size in their browser settings (e.g., from 16px to 24px). This only affects text sized with relative units (`rem`, `em`, `%`). Text sized with `px` is unaffected, which is why Super UI tokens use `rem` for all typography values.
 
 ---
 
@@ -36,11 +36,11 @@ Both macOS and Windows offer system-wide text scaling settings. These affect ren
 
 ---
 
-## Relative units in Arch UI
+## Relative units in Super UI
 
 ### Why `rem` over `px`
 
-Arch UI typography tokens are defined in `rem` units, not pixels. A `rem` is relative to the root element's font size (typically 16px by default). When a user increases their browser's base font size, all `rem`-based text scales proportionally.
+Super UI typography tokens are defined in `rem` units, not pixels. A `rem` is relative to the root element's font size (typically 16px by default). When a user increases their browser's base font size, all `rem`-based text scales proportionally.
 
 | Token | Value | At default (16px) | At 150% (24px) |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Some values should not scale with text size:
 - **Shadows** — box shadow offsets and blur radii are visual effects, not content
 - **Focus outlines** — the 2px focus ring should remain consistent for visibility
 
-Arch UI border and shadow tokens use `px` intentionally for these cases.
+Super UI border and shadow tokens use `px` intentionally for these cases.
 
 ---
 
@@ -88,7 +88,7 @@ Arch UI border and shadow tokens use `px` intentionally for these cases.
 
 ### The 320px rule
 
-WCAG 1.4.10 (Reflow) requires that content reflows to fit a 320px-wide viewport without horizontal scrolling. This is equivalent to a 1280px viewport at 400% zoom. Arch UI's layout tokens and grid system are designed with this constraint in mind.
+WCAG 1.4.10 (Reflow) requires that content reflows to fit a 320px-wide viewport without horizontal scrolling. This is equivalent to a 1280px viewport at 400% zoom. Super UI's layout tokens and grid system are designed with this constraint in mind.
 
 Practical implications:
 
@@ -100,7 +100,7 @@ Practical implications:
 
 ### Using the layout tokens
 
-Arch UI's spacing and layout tokens use `rem` for values that should scale and `px` for fixed structural values:
+Super UI's spacing and layout tokens use `rem` for values that should scale and `px` for fixed structural values:
 
 ```css
 /* Padding scales with text — uses rem-based token */
@@ -137,7 +137,7 @@ This creates text that:
 
 ### Line length
 
-Long lines of text are harder to read, especially for users with cognitive disabilities or dyslexia. Arch UI recommends a maximum line length of 80 characters for body text:
+Long lines of text are harder to read, especially for users with cognitive disabilities or dyslexia. Super UI recommends a maximum line length of 80 characters for body text:
 
 ```css
 .prose {

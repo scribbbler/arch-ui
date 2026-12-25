@@ -1,6 +1,6 @@
 import React, { forwardRef, useState, useCallback } from 'react';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
-import { DragIndicatorIcon } from '@arch-ui/icons/DragIndicatorIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { DragIndicatorIcon } from '@superuikit/icons/DragIndicatorIcon';
 import './DndList.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -52,7 +52,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
-  const wrapperClasses = ['arch-dnd-list', className]
+  const wrapperClasses = ['superui-dnd-list', className]
     .filter(Boolean)
     .join(' ');
 
@@ -134,9 +134,9 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
         const isDragging = dragIndex === index;
         const isDragOver = dragOverIndex === index && dragIndex !== index;
         const itemClasses = [
-          'arch-dnd-list__item',
-          isDragging ? 'arch-dnd-list__item--dragging' : '',
-          isDragOver ? 'arch-dnd-list__item--drag-over' : '',
+          'superui-dnd-list__item',
+          isDragging ? 'superui-dnd-list__item--dragging' : '',
+          isDragOver ? 'superui-dnd-list__item--drag-over' : '',
         ]
           .filter(Boolean)
           .join(' ');
@@ -156,7 +156,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
           >
             <button
               type="button"
-              className="arch-dnd-list__handle"
+              className="superui-dnd-list__handle"
               aria-label={`Reorder ${typeof item.label === 'string' ? item.label : 'item'}`}
               aria-roledescription="sortable"
               tabIndex={0}
@@ -164,11 +164,11 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
             >
               <DragIndicatorIcon />
             </button>
-            <span className="arch-dnd-list__label">{item.label}</span>
+            <span className="superui-dnd-list__label">{item.label}</span>
             {removable && (
               <button
                 type="button"
-                className="arch-dnd-list__remove"
+                className="superui-dnd-list__remove"
                 aria-label={`Remove ${typeof item.label === 'string' ? item.label : 'item'}`}
                 onClick={() => handleRemove(index)}
               >

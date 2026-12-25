@@ -24,7 +24,7 @@ export interface LayoutSectionProps {
  */
 const LayoutHeader = forwardRef<HTMLElement, LayoutSectionProps>(
   function LayoutHeader({ children, className }, ref) {
-    const classes = ['arch-layout__header', className]
+    const classes = ['superui-layout__header', className]
       .filter(Boolean)
       .join(' ');
     return (
@@ -42,7 +42,7 @@ LayoutHeader.displayName = 'LayoutHeader';
  */
 const LayoutSidebar = forwardRef<HTMLElement, LayoutSectionProps>(
   function LayoutSidebar({ children, className }, ref) {
-    const classes = ['arch-layout__sidebar', className]
+    const classes = ['superui-layout__sidebar', className]
       .filter(Boolean)
       .join(' ');
     return (
@@ -60,7 +60,7 @@ LayoutSidebar.displayName = 'LayoutSidebar';
  */
 const LayoutContent = forwardRef<HTMLElement, LayoutSectionProps>(
   function LayoutContent({ children, className }, ref) {
-    const classes = ['arch-layout__content', className]
+    const classes = ['superui-layout__content', className]
       .filter(Boolean)
       .join(' ');
     return (
@@ -78,7 +78,7 @@ LayoutContent.displayName = 'LayoutContent';
  */
 const LayoutFooter = forwardRef<HTMLElement, LayoutSectionProps>(
   function LayoutFooter({ children, className }, ref) {
-    const classes = ['arch-layout__footer', className]
+    const classes = ['superui-layout__footer', className]
       .filter(Boolean)
       .join(' ');
     return (
@@ -108,7 +108,7 @@ LayoutFooter.displayName = 'LayoutFooter';
  */
 const Layout = forwardRef<HTMLDivElement, LayoutProps>(
   function Layout({ children, className }, ref) {
-    const classes = ['arch-layout', className].filter(Boolean).join(' ');
+    const classes = ['superui-layout', className].filter(Boolean).join(' ');
 
     return (
       <div ref={ref} className={classes}>

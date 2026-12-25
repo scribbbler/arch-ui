@@ -94,7 +94,7 @@ describe('Breadcrumbs — current page item', () => {
 describe('Breadcrumbs — separator', () => {
   it('renders the default "/" separator between items', () => {
     render(<Breadcrumbs items={defaultItems} />);
-    const separators = document.querySelectorAll('.arch-breadcrumbs__separator');
+    const separators = document.querySelectorAll('.superui-breadcrumbs__separator');
     // n-1 separators for n items
     expect(separators).toHaveLength(defaultItems.length - 1);
     separators.forEach((sep) => expect(sep.textContent).toBe('/'));
@@ -102,7 +102,7 @@ describe('Breadcrumbs — separator', () => {
 
   it('renders a custom separator', () => {
     render(<Breadcrumbs items={defaultItems} separator=">" />);
-    const separators = document.querySelectorAll('.arch-breadcrumbs__separator');
+    const separators = document.querySelectorAll('.superui-breadcrumbs__separator');
     separators.forEach((sep) => expect(sep.textContent).toBe('>'));
   });
 
@@ -119,7 +119,7 @@ describe('Breadcrumbs — separator', () => {
 
   it('separators are aria-hidden', () => {
     render(<Breadcrumbs items={defaultItems} />);
-    const separators = document.querySelectorAll('.arch-breadcrumbs__separator');
+    const separators = document.querySelectorAll('.superui-breadcrumbs__separator');
     separators.forEach((sep) =>
       expect(sep).toHaveAttribute('aria-hidden', 'true')
     );
@@ -127,10 +127,10 @@ describe('Breadcrumbs — separator', () => {
 
   it('does not render a separator before the first item', () => {
     render(<Breadcrumbs items={defaultItems} />);
-    const listItems = document.querySelectorAll('.arch-breadcrumbs__item');
+    const listItems = document.querySelectorAll('.superui-breadcrumbs__item');
     // First list item should not contain a separator
     expect(
-      listItems[0].querySelector('.arch-breadcrumbs__separator')
+      listItems[0].querySelector('.superui-breadcrumbs__separator')
     ).not.toBeInTheDocument();
   });
 });

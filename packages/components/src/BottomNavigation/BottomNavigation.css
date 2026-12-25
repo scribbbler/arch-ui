@@ -1,9 +1,9 @@
-/* BottomNavigation — arch-ui component styles
+/* BottomNavigation — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation {
+.superui-bottom-navigation {
   inline-size: 100%;
   display: flex;
   flex-direction: column;
@@ -11,7 +11,7 @@
 
 /* ─── Selector list ────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__list {
+.superui-bottom-navigation__list {
   box-sizing: border-box;
   display: grid;
   grid-auto-flow: column;
@@ -26,7 +26,7 @@
 
 /* ─── Item (selector button) ───────────────────────────────────────────────── */
 
-.arch-bottom-navigation__item {
+.superui-bottom-navigation__item {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -44,24 +44,24 @@
   font: inherit;
 }
 
-.arch-bottom-navigation__item:hover {
+.superui-bottom-navigation__item:hover {
   color: var(--color-text-default);
 }
 
-.arch-bottom-navigation__item:focus-visible {
+.superui-bottom-navigation__item:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }
 
 /* ─── Item active ──────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__item--active {
+.superui-bottom-navigation__item--active {
   color: var(--color-text-default);
 }
 
 /* ─── Icon ──────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__icon {
+.superui-bottom-navigation__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +69,7 @@
 
 /* ─── Label ────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__label {
+.superui-bottom-navigation__label {
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
@@ -78,18 +78,18 @@
 
 /* ─── Panel ────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__panel {
+.superui-bottom-navigation__panel {
   flex: 1;
   overflow: auto;
 }
 
 /* ─── Overflow panel ───────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__overflow-panel {
+.superui-bottom-navigation__overflow-panel {
   flex: 1;
   overflow: auto;
 }
 
-.arch-bottom-navigation__overflow-panel-list {
+.superui-bottom-navigation__overflow-panel-list {
   padding-inline: 0;
 }

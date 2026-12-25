@@ -56,10 +56,10 @@ describe.each(fields)('%s popup', (name, field) => {
     expect(getStyle(popup, 'position')).toBe('fixed');
     expect(popup.style.top).toBe('');
 
-    const scope = popup.closest('.arch-popup-scope');
+    const scope = popup.closest('.superui-popup-scope');
     expect(popup.closest('.overlay')).toContainElement(scope as HTMLElement);
-    expect(input.closest('.arch-popup-scope')).toBe(scope);
-    expect(input.closest('.arch-popup-anchor')).not.toBeNull();
+    expect(input.closest('.superui-popup-scope')).toBe(scope);
+    expect(input.closest('.superui-popup-anchor')).not.toBeNull();
   });
 
   it.each(['anchor-scope', 'position-area'])('stays as it was without %s', async (missing) => {

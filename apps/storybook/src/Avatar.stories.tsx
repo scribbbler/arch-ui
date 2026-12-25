@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Avatar } from '@arch-ui/components';
+import { Avatar } from '@superuikit/components';
 
 const meta = {
   title: 'Content Display/Avatar',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Dialog } from '@arch-ui/components';
+import { Dialog } from '@superuikit/components';
 
 function DialogDemo(props: React.ComponentProps<typeof Dialog>) {
   const [isOpen, setIsOpen] = useState(false);

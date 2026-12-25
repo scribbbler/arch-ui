@@ -60,7 +60,7 @@ const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
 
     const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-    const classes = ["arch-heading", className].filter(Boolean).join(" ");
+    const classes = ["superui-heading", className].filter(Boolean).join(" ");
 
     return (
       <Tag ref={ref} className={classes} style={cssVars} {...rest}>

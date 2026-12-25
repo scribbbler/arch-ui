@@ -31,7 +31,7 @@ describe('TagGroup — rendering', () => {
 
   it('applies a custom className', () => {
     render(<TagGroup tags={sampleTags} className="my-group" />);
-    expect(screen.getByRole('group')).toHaveClass('arch-tag-group', 'my-group');
+    expect(screen.getByRole('group')).toHaveClass('superui-tag-group', 'my-group');
   });
 
   it('renders the add button when onAdd is provided', () => {
@@ -67,7 +67,7 @@ describe('TagGroup — interactivity', () => {
 describe('TagGroup — disabled', () => {
   it('applies disabled class when disabled=true', () => {
     render(<TagGroup tags={sampleTags} disabled />);
-    expect(screen.getByRole('group')).toHaveClass('arch-tag-group--disabled');
+    expect(screen.getByRole('group')).toHaveClass('superui-tag-group--disabled');
   });
 
   it('sets aria-disabled on the group', () => {

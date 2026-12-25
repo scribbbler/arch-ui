@@ -20,7 +20,7 @@ const minimumContrast = (state: string, theme: Theme) =>
   theme === 'dark' && state === 'current' ? 4.1 : 4.5;
 
 function getCircle(index: number) {
-  const circle = screen.getAllByRole('listitem')[index].querySelector('.arch-progress-steps__circle');
+  const circle = screen.getAllByRole('listitem')[index].querySelector('.superui-progress-steps__circle');
   if (!circle) throw new Error(`Step ${index} has no circle`);
   return circle;
 }

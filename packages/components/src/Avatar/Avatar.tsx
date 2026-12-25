@@ -57,10 +57,10 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   const initials = getInitials(name);
 
   const classes = [
-    'arch-avatar',
-    `arch-avatar--${size}`,
-    `arch-avatar--${shape}`,
-    !showImage && 'arch-avatar--fallback',
+    'superui-avatar',
+    `superui-avatar--${size}`,
+    `superui-avatar--${shape}`,
+    !showImage && 'superui-avatar--fallback',
     className,
   ]
     .filter(Boolean)
@@ -76,13 +76,13 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
     >
       {showImage ? (
         <img
-          className="arch-avatar__image"
+          className="superui-avatar__image"
           src={src}
           alt={name}
           onError={() => setImgError(true)}
         />
       ) : (
-        <span className="arch-avatar__initials" aria-hidden="true">
+        <span className="superui-avatar__initials" aria-hidden="true">
           {initials}
         </span>
       )}

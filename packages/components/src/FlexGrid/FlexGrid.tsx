@@ -29,12 +29,12 @@ export interface FlexGridItemProps {
  */
 const FlexGridItem = forwardRef<HTMLDivElement, FlexGridItemProps>(
   function FlexGridItem({ span = 12, children, className }, ref) {
-    const classes = ['arch-flex-grid__item', className]
+    const classes = ['superui-flex-grid__item', className]
       .filter(Boolean)
       .join(' ');
 
     const style = {
-      '--arch-flex-grid-item-span': String(span),
+      '--superui-flex-grid-item-span': String(span),
     } as React.CSSProperties;
 
     return (
@@ -69,7 +69,7 @@ FlexGridItem.displayName = 'FlexGridItem';
  */
 const FlexGrid = forwardRef<HTMLDivElement, FlexGridProps>(
   function FlexGrid({ children, className }, ref) {
-    const classes = ['arch-flex-grid', className]
+    const classes = ['superui-flex-grid', className]
       .filter(Boolean)
       .join(' ');
 

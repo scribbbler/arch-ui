@@ -145,15 +145,15 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
 
   /* ── Classes ─────────────────────────────────────────────────────────────── */
 
-  const wrapperClasses = ['arch-file-upload', className]
+  const wrapperClasses = ['superui-file-upload', className]
     .filter(Boolean)
     .join(' ');
 
   const zoneClasses = [
-    'arch-file-upload__zone',
-    isDragOver ? 'arch-file-upload__zone--dragover' : '',
-    errorMessage ? 'arch-file-upload__zone--error' : '',
-    disabled ? 'arch-file-upload__zone--disabled' : '',
+    'superui-file-upload__zone',
+    isDragOver ? 'superui-file-upload__zone--dragover' : '',
+    errorMessage ? 'superui-file-upload__zone--error' : '',
+    disabled ? 'superui-file-upload__zone--disabled' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -173,7 +173,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
         disabled={disabled}
         aria-disabled={disabled ? true : undefined}
         onChange={handleInputChange}
-        className="arch-file-upload__input"
+        className="superui-file-upload__input"
         tabIndex={disabled ? -1 : 0}
       />
       <label
@@ -186,7 +186,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
       >
         {children}
         {progressMessage && (
-          <span className="arch-file-upload__progress" role="status" aria-live="polite">
+          <span className="superui-file-upload__progress" role="status" aria-live="polite">
             {progressMessage}
           </span>
         )}
@@ -195,7 +195,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
         <div
           role="alert"
           aria-live="polite"
-          className="arch-file-upload__error"
+          className="superui-file-upload__error"
         >
           {errorMessage}
         </div>

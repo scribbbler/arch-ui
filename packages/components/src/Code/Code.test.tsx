@@ -21,41 +21,41 @@ describe("Code", () => {
     expect(codeEl.parentElement?.tagName).toBe("PRE");
   });
 
-  it("applies arch-code class to inline code", () => {
+  it("applies superui-code class to inline code", () => {
     render(<Code>snippet</Code>);
-    expect(screen.getByText("snippet")).toHaveClass("arch-code");
+    expect(screen.getByText("snippet")).toHaveClass("superui-code");
   });
 
-  it("applies arch-code--inline class to inline code", () => {
+  it("applies superui-code--inline class to inline code", () => {
     render(<Code>snippet</Code>);
-    expect(screen.getByText("snippet")).toHaveClass("arch-code--inline");
+    expect(screen.getByText("snippet")).toHaveClass("superui-code--inline");
   });
 
-  it("applies arch-code-block class to pre element in block mode", () => {
+  it("applies superui-code-block class to pre element in block mode", () => {
     render(<Code block>snippet</Code>);
     const codeEl = screen.getByText("snippet");
-    expect(codeEl.parentElement).toHaveClass("arch-code-block");
+    expect(codeEl.parentElement).toHaveClass("superui-code-block");
   });
 
-  it("applies arch-code class to inner code element in block mode", () => {
+  it("applies superui-code class to inner code element in block mode", () => {
     render(<Code block>snippet</Code>);
-    expect(screen.getByText("snippet")).toHaveClass("arch-code");
+    expect(screen.getByText("snippet")).toHaveClass("superui-code");
   });
 
-  it("does not apply arch-code--inline class in block mode", () => {
+  it("does not apply superui-code--inline class in block mode", () => {
     render(<Code block>snippet</Code>);
-    expect(screen.getByText("snippet")).not.toHaveClass("arch-code--inline");
+    expect(screen.getByText("snippet")).not.toHaveClass("superui-code--inline");
   });
 
   it("applies additional className to inline code", () => {
     render(<Code className="custom">snippet</Code>);
-    expect(screen.getByText("snippet")).toHaveClass("arch-code", "custom");
+    expect(screen.getByText("snippet")).toHaveClass("superui-code", "custom");
   });
 
   it("applies additional className to pre element in block mode", () => {
     render(<Code block className="custom">snippet</Code>);
     const codeEl = screen.getByText("snippet");
-    expect(codeEl.parentElement).toHaveClass("arch-code-block", "custom");
+    expect(codeEl.parentElement).toHaveClass("superui-code-block", "custom");
   });
 
   it("applies correct CSS variables for default size code-md", () => {

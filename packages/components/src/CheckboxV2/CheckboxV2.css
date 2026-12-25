@@ -1,9 +1,9 @@
-/* CheckboxV2 — arch-ui component styles
+/* CheckboxV2 — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2 {
+.superui-checkbox-v2 {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--spacing-8);
@@ -13,13 +13,13 @@
   position: relative;
 }
 
-.arch-checkbox-v2--disabled {
+.superui-checkbox-v2--disabled {
   cursor: not-allowed;
 }
 
 /* ─── Hidden native input ────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__input {
+.superui-checkbox-v2__input {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -33,7 +33,7 @@
 
 /* ─── Visual box ─────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__box {
+.superui-checkbox-v2__box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -57,14 +57,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-checkbox-v2__box {
+  .superui-checkbox-v2__box {
     transition: none;
   }
 }
 
 /* ─── Checkmark and dash icon ────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__box svg {
+.superui-checkbox-v2__box svg {
   flex-shrink: 0;
   color: var(--color-action-primary-text);
   /* Thickens the drawing. Without it, the dash is too faint on 1x screens. */
@@ -74,63 +74,63 @@
 
 /* ─── Checked state ──────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2--checked .arch-checkbox-v2__box,
-.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box {
+.superui-checkbox-v2--checked .superui-checkbox-v2__box,
+.superui-checkbox-v2--indeterminate .superui-checkbox-v2__box {
   background-color: var(--color-action-primary);
   border-color: var(--color-action-primary);
 }
 
 /* ─── Error state ────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2--error .arch-checkbox-v2__box {
+.superui-checkbox-v2--error .superui-checkbox-v2__box {
   border-color: var(--color-border-danger);
 }
 
-.arch-checkbox-v2--error.arch-checkbox-v2--checked .arch-checkbox-v2__box,
-.arch-checkbox-v2--error.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box {
+.superui-checkbox-v2--error.superui-checkbox-v2--checked .superui-checkbox-v2__box,
+.superui-checkbox-v2--error.superui-checkbox-v2--indeterminate .superui-checkbox-v2__box {
   background-color: var(--color-action-primary);
   border-color: var(--color-border-danger);
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2--disabled .arch-checkbox-v2__box {
+.superui-checkbox-v2--disabled .superui-checkbox-v2__box {
   background-color: var(--color-background-disabled);
   border-color: var(--color-border-disabled);
 }
 
-.arch-checkbox-v2--disabled.arch-checkbox-v2--checked .arch-checkbox-v2__box,
-.arch-checkbox-v2--disabled.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box {
+.superui-checkbox-v2--disabled.superui-checkbox-v2--checked .superui-checkbox-v2__box,
+.superui-checkbox-v2--disabled.superui-checkbox-v2--indeterminate .superui-checkbox-v2__box {
   background-color: var(--color-background-disabled);
   border-color: var(--color-border-disabled);
 }
 
-.arch-checkbox-v2--disabled .arch-checkbox-v2__box svg {
+.superui-checkbox-v2--disabled .superui-checkbox-v2__box svg {
   color: var(--color-text-disabled);
 }
 
 /* ─── Focus visible ──────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__input:focus-visible + .arch-checkbox-v2__box {
+.superui-checkbox-v2__input:focus-visible + .superui-checkbox-v2__box {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── Hover (non-disabled) ───────────────────────────────────────────────────── */
 
-.arch-checkbox-v2:not(.arch-checkbox-v2--disabled):hover .arch-checkbox-v2__box {
+.superui-checkbox-v2:not(.superui-checkbox-v2--disabled):hover .superui-checkbox-v2__box {
   border-color: var(--color-action-primary-hover);
 }
 
-.arch-checkbox-v2:not(.arch-checkbox-v2--disabled).arch-checkbox-v2--checked:hover .arch-checkbox-v2__box,
-.arch-checkbox-v2:not(.arch-checkbox-v2--disabled).arch-checkbox-v2--indeterminate:hover .arch-checkbox-v2__box {
+.superui-checkbox-v2:not(.superui-checkbox-v2--disabled).superui-checkbox-v2--checked:hover .superui-checkbox-v2__box,
+.superui-checkbox-v2:not(.superui-checkbox-v2--disabled).superui-checkbox-v2--indeterminate:hover .superui-checkbox-v2__box {
   background-color: var(--color-action-primary-hover);
   border-color: var(--color-action-primary-hover);
 }
 
 /* ─── Content (label + description) ──────────────────────────────────────────── */
 
-.arch-checkbox-v2__content {
+.superui-checkbox-v2__content {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
@@ -139,26 +139,26 @@
 
 /* ─── Label ──────────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__label {
+.superui-checkbox-v2__label {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   font-weight: var(--typography-weight-regular);
   color: var(--color-text-default);
   line-height: 1.5;
 }
 
-.arch-checkbox-v2--disabled .arch-checkbox-v2__label {
+.superui-checkbox-v2--disabled .superui-checkbox-v2__label {
   color: var(--color-text-disabled);
 }
 
 /* ─── Description ────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__description {
+.superui-checkbox-v2__description {
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-weight-regular);
   color: var(--color-text-subtle);
   line-height: 1.5;
 }
 
-.arch-checkbox-v2--disabled .arch-checkbox-v2__description {
+.superui-checkbox-v2--disabled .superui-checkbox-v2__description {
   color: var(--color-text-disabled);
 }

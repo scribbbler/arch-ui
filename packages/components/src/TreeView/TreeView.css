@@ -1,9 +1,9 @@
-/* TreeView — arch-ui component styles
+/* TreeView — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
-.arch-tree-view {
+.superui-tree-view {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -14,7 +14,7 @@
 
 /* ─── Group (nested list) ───────────────────────────────────────────────────── */
 
-.arch-tree-view__group {
+.superui-tree-view__group {
   list-style: none;
   margin-block: 0;
   margin-inline-start: var(--spacing-14);
@@ -27,19 +27,19 @@
   outline: none;
 }
 
-.arch-tree-view__group--collapsed {
+.superui-tree-view__group--collapsed {
   display: none;
 }
 
 /* ─── Indent guides ────────────────────────────────────────────────────────── */
 
-.arch-tree-view__group--indent-guides {
+.superui-tree-view__group--indent-guides {
   border-inline-start: var(--border-width-default) solid var(--color-border-default);
 }
 
 /* ─── Node ──────────────────────────────────────────────────────────────────── */
 
-.arch-tree-view__node {
+.superui-tree-view__node {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -48,17 +48,17 @@
   outline: none;
 }
 
-.arch-tree-view__node--leaf {
+.superui-tree-view__node--leaf {
   cursor: auto;
 }
 
-.arch-tree-view__node--branch {
+.superui-tree-view__node--branch {
   cursor: pointer;
 }
 
 /* ─── Node Content ──────────────────────────────────────────────────────────── */
 
-.arch-tree-view__node-content {
+.superui-tree-view__node-content {
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -69,25 +69,25 @@
   cursor: pointer;
 }
 
-.arch-tree-view__node-content:hover {
+.superui-tree-view__node-content:hover {
   background-color: var(--color-background-muted);
 }
 
 /* ─── Selected + focus visible ──────────────────────────────────────────────── */
 
-.arch-tree-view__node--selected > .arch-tree-view__node-content {
+.superui-tree-view__node--selected > .superui-tree-view__node-content {
   background-color: var(--color-background-muted);
   color: var(--color-text-default);
 }
 
-.arch-tree-view__node:focus-visible > .arch-tree-view__node-content {
+.superui-tree-view__node:focus-visible > .superui-tree-view__node-content {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
 /* ─── Icon container ────────────────────────────────────────────────────────── */
 
-.arch-tree-view__toggle {
+.superui-tree-view__toggle {
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -97,7 +97,7 @@
   margin-inline-start: 0;
 }
 
-.arch-tree-view__toggle-spacer {
+.superui-tree-view__toggle-spacer {
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -111,7 +111,7 @@
 
 /* ─── Label ─────────────────────────────────────────────────────────────────── */
 
-.arch-tree-view__label {
+.superui-tree-view__label {
   flex: 1;
   inline-size: 100%;
 }

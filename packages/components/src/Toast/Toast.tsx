@@ -9,7 +9,7 @@ import React, {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
 import {
@@ -167,9 +167,9 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   const ariaLive = variant === 'danger' ? 'assertive' : 'polite';
 
   const classes = [
-    'arch-toast',
-    variant !== 'default' && `arch-toast--${variant}`,
-    exiting && 'arch-toast--exiting',
+    'superui-toast',
+    variant !== 'default' && `superui-toast--${variant}`,
+    exiting && 'superui-toast--exiting',
     className,
   ]
     .filter(Boolean)
@@ -185,10 +185,10 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <span className="arch-toast__body">
-        <strong className="arch-toast__title">{title}</strong>
+      <span className="superui-toast__body">
+        <strong className="superui-toast__title">{title}</strong>
         {description && (
-          <span className="arch-toast__description">{description}</span>
+          <span className="superui-toast__description">{description}</span>
         )}
       </span>
       {closeable && (
@@ -196,7 +196,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
           kind="tertiary"
           size="compact"
           shape="square"
-          className="arch-toast__close"
+          className="superui-toast__close"
           aria-label={mergedLabels.dismiss}
           onClick={dismiss}
           startEnhancer={<CloseIcon size={16} />}
@@ -236,8 +236,8 @@ function ToastProvider({ position = 'top-right', labels, children }: ToastProvid
   }, []);
 
   const containerClasses = [
-    'arch-toast-container',
-    `arch-toast-container--${position}`,
+    'superui-toast-container',
+    `superui-toast-container--${position}`,
   ].join(' ');
 
   const [mounted, setMounted] = useState(false);

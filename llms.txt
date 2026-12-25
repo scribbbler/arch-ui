@@ -1,17 +1,17 @@
-# Arch Design System
+# Super UI Design System
 
 ## What this is
 A React component library with 51 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
 
 ## MCP Server
-npx @arch-ui/mcp-server
+npx @superuikit/mcp-server
 Tools: get_component, find_component, list_components, get_token, list_tokens, get_pattern, validate_usage, get_token_alias_chain, list_deprecated
 
 ## Token architecture
 Three layers: primitive (raw values) → semantic (intent-based, what brands override) → component (per-component usage). All values are CSS custom properties.
 
 ## Customisation
-Import @arch-ui/tokens/css, then @arch-ui/tokens/brand-template. Override semantic tokens in brand-template to apply your brand. All components update automatically.
+Import @superuikit/tokens/css, then @superuikit/tokens/brand-template. Override semantic tokens in brand-template to apply your brand. All components update automatically.
 
 ## RTL support
 Set dir="rtl" on the html element. All components use CSS logical properties and respond automatically.

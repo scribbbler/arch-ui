@@ -8,10 +8,10 @@ import {
   DescriptionList,
   DescriptionTerm,
   DescriptionDetail,
-} from '@arch-ui/components';
-import { ChevronRightIcon } from '@arch-ui/icons/ChevronRightIcon';
-import { PersonIcon } from '@arch-ui/icons/PersonIcon';
-import { StarIcon } from '@arch-ui/icons/StarIcon';
+} from '@superuikit/components';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { PersonIcon } from '@superuikit/icons/PersonIcon';
+import { StarIcon } from '@superuikit/icons/StarIcon';
 
 const meta = {
   title: 'Content Display/List',

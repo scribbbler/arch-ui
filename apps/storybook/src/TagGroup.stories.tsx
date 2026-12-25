@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TagGroup } from '@arch-ui/components';
+import { TagGroup } from '@superuikit/components';
 
 const meta = {
   title: 'Indicators and Status/TagGroup',

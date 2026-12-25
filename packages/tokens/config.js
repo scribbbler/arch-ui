@@ -18,7 +18,7 @@ function tokenToCssVar(token) {
 // ---------------------------------------------------------------------------
 
 StyleDictionary.registerFormat({
-  name: "arch/css-variables",
+  name: "superui/css-variables",
   format: ({ dictionary }) => {
     return dictionary.allTokens
       .map((token) => `  ${tokenToCssVar(token)}: ${token.$value};`)
@@ -31,7 +31,7 @@ StyleDictionary.registerFormat({
 // ---------------------------------------------------------------------------
 
 StyleDictionary.registerFormat({
-  name: "arch/json",
+  name: "superui/json",
   format: ({ dictionary }) => {
     const output = {};
     for (const token of dictionary.allTokens) {
@@ -54,9 +54,9 @@ StyleDictionary.registerFormat({
 // ---------------------------------------------------------------------------
 
 StyleDictionary.registerFormat({
-  name: "arch/typescript",
+  name: "superui/typescript",
   format: ({ dictionary }) => {
-    let ts = `/**\n * Arch Design System — Generated Token Constants\n * Do not edit manually.\n */\n\n`;
+    let ts = `/**\n * Super UI Design System — Generated Token Constants\n * Do not edit manually.\n */\n\n`;
     ts += `export const tokens = {\n`;
     for (const token of dictionary.allTokens) {
       const name = token.path.join("-");
@@ -76,13 +76,13 @@ StyleDictionary.registerFormat({
 // ---------------------------------------------------------------------------
 
 StyleDictionary.registerFormat({
-  name: "arch/brand-template",
+  name: "superui/brand-template",
   format: ({ dictionary }) => {
     const semanticTokens = dictionary.allTokens.filter((t) =>
       t.filePath.includes("semantic/"),
     );
 
-    let css = `/**\n * Arch Design System — Brand Template\n *\n * Override these semantic tokens to apply your brand.\n * Import this file AFTER @arch-ui/tokens/css.\n *\n * Usage:\n *   @import "@arch-ui/tokens/css";\n *   @import "./your-brand.css";\n */\n\n`;
+    let css = `/**\n * Super UI Design System — Brand Template\n *\n * Override these semantic tokens to apply your brand.\n * Import this file AFTER @superuikit/tokens/css.\n *\n * Usage:\n *   @import "@superuikit/tokens/css";\n *   @import "./your-brand.css";\n */\n\n`;
     css += `:root {\n`;
     for (const token of semanticTokens) {
       const varName = tokenToCssVar(token);
@@ -118,7 +118,7 @@ const lightConfig = {
       files: [
         {
           destination: "light.css",
-          format: "arch/css-variables",
+          format: "superui/css-variables",
         },
       ],
     },
@@ -128,7 +128,7 @@ const lightConfig = {
       files: [
         {
           destination: "tokens.json",
-          format: "arch/json",
+          format: "superui/json",
         },
       ],
     },
@@ -138,7 +138,7 @@ const lightConfig = {
       files: [
         {
           destination: "tokens.ts",
-          format: "arch/typescript",
+          format: "superui/typescript",
         },
       ],
     },
@@ -148,7 +148,7 @@ const lightConfig = {
       files: [
         {
           destination: "brand-template.css",
-          format: "arch/brand-template",
+          format: "superui/brand-template",
         },
       ],
     },
@@ -172,7 +172,7 @@ const darkConfig = {
       files: [
         {
           destination: "dark.css",
-          format: "arch/css-variables",
+          format: "superui/css-variables",
         },
       ],
     },
@@ -219,7 +219,7 @@ const motionLines = lightCSS
       !line.includes(": 0ms;"),
   );
 
-let finalCSS = `/**\n * Arch Design System — Generated Tokens\n * Do not edit manually.\n */\n\n`;
+let finalCSS = `/**\n * Super UI Design System — Generated Tokens\n * Do not edit manually.\n */\n\n`;
 finalCSS += `:root {\n${lightCSS}\n}\n`;
 finalCSS += `\n[data-theme="dark"],\n.dark {\n${darkLines.join("\n")}\n}\n`;
 

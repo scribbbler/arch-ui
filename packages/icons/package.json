@@ -1,7 +1,7 @@
 {
-  "name": "@arch-ui/icons",
+  "name": "@superuikit/icons",
   "version": "0.0.0",
-  "description": "Google Material Symbols as React components for the Arch Design System",
+  "description": "Google Material Symbols as React components for the Super UI Design System",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

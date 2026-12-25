@@ -39,7 +39,7 @@ describe('Timepicker — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<Timepicker aria-label="Time" className="my-picker" />);
-    expect(container.querySelector('.arch-timepicker')).toHaveClass('my-picker');
+    expect(container.querySelector('.superui-timepicker')).toHaveClass('my-picker');
   });
 });
 
@@ -99,7 +99,7 @@ describe('Timepicker — sizes', () => {
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
       const { container } = render(<Timepicker aria-label="Time" size={size} />);
-      expect(container.querySelector('.arch-timepicker')).toHaveClass(`arch-timepicker--${size}`);
+      expect(container.querySelector('.superui-timepicker')).toHaveClass(`superui-timepicker--${size}`);
     });
   });
 });

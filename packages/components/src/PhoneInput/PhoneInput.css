@@ -1,11 +1,11 @@
-/* PhoneInput — arch-ui component styles
+/* PhoneInput — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for phone-input.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper — flex row layout ──────────────────────────────────────────────── */
 
-.arch-phone-input {
+.superui-phone-input {
   display: flex;
   align-items: stretch;
   width: 100%;
@@ -13,7 +13,7 @@
 
 /* ─── Country code button / select root ──────────────────────────────────────── */
 
-.arch-phone-input__country-btn {
+.superui-phone-input__country-btn {
   display: inline-block;
   border-start-end-radius: var(--radius-none);
   border-end-end-radius: var(--radius-none);
@@ -22,53 +22,53 @@
 }
 
 /* Size-based widths (50/60/70/80px) */
-.arch-phone-input--mini .arch-phone-input__country-btn {
+.superui-phone-input--mini .superui-phone-input__country-btn {
   width: var(--spacing-48);
   min-block-size: var(--spacing-28);
 }
 
-.arch-phone-input--compact .arch-phone-input__country-btn {
+.superui-phone-input--compact .superui-phone-input__country-btn {
   width: var(--spacing-56);
   min-block-size: var(--spacing-36);
 }
 
-.arch-phone-input--default .arch-phone-input__country-btn {
+.superui-phone-input--default .superui-phone-input__country-btn {
   width: var(--spacing-64);
   min-block-size: var(--spacing-48);
 }
 
-.arch-phone-input--large .arch-phone-input__country-btn {
+.superui-phone-input--large .superui-phone-input__country-btn {
   width: var(--spacing-80);
   min-block-size: var(--spacing-56);
 }
 
 /* ─── Flag container ─────────────────────────────────────────────────────────── */
 
-.arch-phone-input__flag {
+.superui-phone-input__flag {
   display: flex;
   align-items: center;
 }
 
 /* Size-based flag font sizes */
-.arch-phone-input--mini .arch-phone-input__flag {
+.superui-phone-input--mini .superui-phone-input__flag {
   font-size: var(--spacing-20);
 }
 
-.arch-phone-input--compact .arch-phone-input__flag {
+.superui-phone-input--compact .superui-phone-input__flag {
   font-size: var(--spacing-24);
 }
 
-.arch-phone-input--default .arch-phone-input__flag {
+.superui-phone-input--default .superui-phone-input__flag {
   font-size: var(--spacing-28);
 }
 
-.arch-phone-input--large .arch-phone-input__flag {
+.superui-phone-input--large .superui-phone-input__flag {
   font-size: var(--spacing-32);
 }
 
 /* ─── Dial code ──────────────────────────────────────────────────────────────── */
 
-.arch-phone-input__dial-code {
+.superui-phone-input__dial-code {
   margin-inline-start: var(--spacing-4);
   display: flex;
   align-items: center;
@@ -76,42 +76,42 @@
 
 /* ─── Country select container ───────────────────────────────────────────────── */
 
-.arch-phone-input__country-container {
+.superui-phone-input__country-container {
   display: flex;
   align-items: center;
 }
 
 /* ─── Country dropdown ───────────────────────────────────────────────────────── */
 
-.arch-phone-input__dropdown {
+.superui-phone-input__dropdown {
   padding-block: 0;
 }
 
-.arch-phone-input__dropdown-item {
+.superui-phone-input__dropdown-item {
   display: flex;
   align-items: center;
   height: var(--spacing-40);
   padding: 0;
 }
 
-.arch-phone-input__dropdown-flag {
+.superui-phone-input__dropdown-flag {
   display: flex;
   align-items: center;
   padding-inline-start: var(--spacing-16);
 }
 
-.arch-phone-input__dropdown-name {
+.superui-phone-input__dropdown-name {
   padding-inline-start: var(--spacing-16);
 }
 
-.arch-phone-input__dropdown-dialcode {
+.superui-phone-input__dropdown-dialcode {
   padding-inline-end: var(--spacing-16);
   margin-inline-start: auto;
 }
 
 /* ─── Phone number input — same base as Input ────────────────────────────────── */
 
-.arch-phone-input__input {
+.superui-phone-input__input {
   /* Layout */
   display: block;
   width: 100%;
@@ -142,25 +142,25 @@
 
 /* ─── Placeholder ────────────────────────────────────────────────────────────── */
 
-.arch-phone-input__input::placeholder {
+.superui-phone-input__input::placeholder {
   color: var(--color-text-placeholder);
 }
 
 /* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
 
-.arch-phone-input__input:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
+.superui-phone-input__input:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
 
-.arch-phone-input__input:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
+.superui-phone-input__input:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-phone-input__input:focus-visible {
+.superui-phone-input__input:focus-visible {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -170,31 +170,31 @@
 
 /* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
 
-.arch-phone-input--error .arch-phone-input__input {
+.superui-phone-input--error .superui-phone-input__input {
   border-color: var(--color-border-danger);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-phone-input--error .arch-phone-input__input:focus-visible {
+.superui-phone-input--error .superui-phone-input__input:focus-visible {
   border-color: var(--color-border-danger);
 }
 
 /* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
 
-.arch-phone-input--positive .arch-phone-input__input {
+.superui-phone-input--positive .superui-phone-input__input {
   border-color: var(--color-border-success);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-phone-input--positive .arch-phone-input__input:focus-visible {
+.superui-phone-input--positive .superui-phone-input__input:focus-visible {
   border-color: var(--color-border-success);
 }
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-phone-input--disabled .arch-phone-input__input {
+.superui-phone-input--disabled .superui-phone-input__input {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -202,7 +202,7 @@
   cursor: not-allowed;
 }
 
-.arch-phone-input--disabled .arch-phone-input__input::placeholder {
+.superui-phone-input--disabled .superui-phone-input__input::placeholder {
   color: var(--color-text-disabled);
 }
 
@@ -213,7 +213,7 @@
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-phone-input__input--mini {
+.superui-phone-input__input--mini {
   padding-block: var(--spacing-4);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
@@ -221,7 +221,7 @@
   min-block-size: var(--spacing-28);
 }
 
-.arch-phone-input__input--compact {
+.superui-phone-input__input--compact {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -229,7 +229,7 @@
   min-block-size: var(--spacing-36);
 }
 
-.arch-phone-input__input--default {
+.superui-phone-input__input--default {
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -237,7 +237,7 @@
   min-block-size: var(--spacing-48);
 }
 
-.arch-phone-input__input--large {
+.superui-phone-input__input--large {
   padding-block: var(--spacing-16);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-large-font-size);
@@ -247,7 +247,7 @@
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-phone-input__trailing-icon {
+.superui-phone-input__trailing-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -256,16 +256,16 @@
 }
 
 /* Complete — trailing icon color */
-.arch-phone-input--complete .arch-phone-input__trailing-icon {
+.superui-phone-input--complete .superui-phone-input__trailing-icon {
   color: var(--color-feedback-success-text);
 }
 
 /* Incomplete — trailing icon color */
-.arch-phone-input--incomplete .arch-phone-input__trailing-icon {
+.superui-phone-input--incomplete .superui-phone-input__trailing-icon {
   color: var(--color-feedback-danger-text);
 }
 
 /* Loading — muted input text */
-.arch-phone-input--loading .arch-phone-input__input {
+.superui-phone-input--loading .superui-phone-input__input {
   color: var(--color-text-subtle);
 }

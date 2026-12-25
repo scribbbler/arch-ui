@@ -24,12 +24,12 @@ describe('PaymentCard — rendering', () => {
 
   it('applies the base class', () => {
     const { container } = render(<PaymentCard />);
-    expect(container.querySelector('.arch-payment-card')).toBeInTheDocument();
+    expect(container.querySelector('.superui-payment-card')).toBeInTheDocument();
   });
 
   it('applies a custom className', () => {
     const { container } = render(<PaymentCard className="my-card" />);
-    expect(container.querySelector('.arch-payment-card')).toHaveClass('arch-payment-card', 'my-card');
+    expect(container.querySelector('.superui-payment-card')).toHaveClass('superui-payment-card', 'my-card');
   });
 
   it('formats the value with spaces', () => {
@@ -46,7 +46,7 @@ describe('PaymentCard — sizes', () => {
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
       const { container } = render(<PaymentCard size={size} />);
-      expect(container.querySelector('.arch-payment-card')).toHaveClass(`arch-payment-card--${size}`);
+      expect(container.querySelector('.superui-payment-card')).toHaveClass(`superui-payment-card--${size}`);
     });
   });
 });
@@ -56,17 +56,17 @@ describe('PaymentCard — sizes', () => {
 describe('PaymentCard — states', () => {
   it('applies error class', () => {
     const { container } = render(<PaymentCard error />);
-    expect(container.querySelector('.arch-payment-card')).toHaveClass('arch-payment-card--error');
+    expect(container.querySelector('.superui-payment-card')).toHaveClass('superui-payment-card--error');
   });
 
   it('applies positive class', () => {
     const { container } = render(<PaymentCard positive />);
-    expect(container.querySelector('.arch-payment-card')).toHaveClass('arch-payment-card--positive');
+    expect(container.querySelector('.superui-payment-card')).toHaveClass('superui-payment-card--positive');
   });
 
   it('applies disabled class and disables input', () => {
     const { container } = render(<PaymentCard disabled />);
-    expect(container.querySelector('.arch-payment-card')).toHaveClass('arch-payment-card--disabled');
+    expect(container.querySelector('.superui-payment-card')).toHaveClass('superui-payment-card--disabled');
     expect(screen.getByLabelText('Credit card number')).toBeDisabled();
   });
 
@@ -81,17 +81,17 @@ describe('PaymentCard — states', () => {
 describe('PaymentCard — card type detection', () => {
   it('shows Visa indicator for cards starting with 4', () => {
     const { container } = render(<PaymentCard value="4111" />);
-    expect(container.querySelector('.arch-payment-card__indicator')).toHaveTextContent('Visa');
+    expect(container.querySelector('.superui-payment-card__indicator')).toHaveTextContent('Visa');
   });
 
   it('shows MC indicator for cards starting with 5', () => {
     const { container } = render(<PaymentCard value="5111" />);
-    expect(container.querySelector('.arch-payment-card__indicator')).toHaveTextContent('MC');
+    expect(container.querySelector('.superui-payment-card__indicator')).toHaveTextContent('MC');
   });
 
   it('shows Amex indicator for cards starting with 3', () => {
     const { container } = render(<PaymentCard value="3782" />);
-    expect(container.querySelector('.arch-payment-card__indicator')).toHaveTextContent('Amex');
+    expect(container.querySelector('.superui-payment-card__indicator')).toHaveTextContent('Amex');
   });
 });
 
@@ -129,7 +129,7 @@ describe('PaymentCard — accessibility', () => {
 
   it('hides card type indicator from assistive technology', () => {
     const { container } = render(<PaymentCard value="4111" />);
-    expect(container.querySelector('.arch-payment-card__indicator')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.superui-payment-card__indicator')).toHaveAttribute('aria-hidden', 'true');
   });
 });
 

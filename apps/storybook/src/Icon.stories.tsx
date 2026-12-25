@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Icon } from '@arch-ui/components';
-import { CircleIcon } from '@arch-ui/icons/CircleIcon';
+import { Icon } from '@superuikit/components';
+import { CircleIcon } from '@superuikit/icons/CircleIcon';
 
 const meta = {
   title: 'Utilities/Icon',

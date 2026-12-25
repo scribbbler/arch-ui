@@ -44,28 +44,28 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrum
   ref
 ) {
   const locale = useLocale();
-  const classes = ['arch-breadcrumbs', className].filter(Boolean).join(' ');
+  const classes = ['superui-breadcrumbs', className].filter(Boolean).join(' ');
 
   return (
     <nav ref={ref} aria-label={locale.breadcrumbs.ariaLabel} className={classes}>
-      <ol className="arch-breadcrumbs__list">
+      <ol className="superui-breadcrumbs__list">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           const isFirst = index === 0;
 
           return (
-            <li key={`${item.label}-${index}`} className="arch-breadcrumbs__item">
+            <li key={`${item.label}-${index}`} className="superui-breadcrumbs__item">
               {!isFirst && (
-                <span className="arch-breadcrumbs__separator" aria-hidden="true">
+                <span className="superui-breadcrumbs__separator" aria-hidden="true">
                   {separator}
                 </span>
               )}
               {isLast ? (
-                <span className="arch-breadcrumbs__current" aria-current="page">
+                <span className="superui-breadcrumbs__current" aria-current="page">
                   {item.label}
                 </span>
               ) : (
-                <a className="arch-breadcrumbs__link" href={item.href}>
+                <a className="superui-breadcrumbs__link" href={item.href}>
                   {item.label}
                 </a>
               )}

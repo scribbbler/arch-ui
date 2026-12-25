@@ -46,7 +46,7 @@ describe('Combobox — rendering', () => {
     const { container } = render(
       <Combobox options={defaultOptions} size="compact" />
     );
-    expect(container.firstChild).toHaveClass('arch-combobox--compact');
+    expect(container.firstChild).toHaveClass('superui-combobox--compact');
   });
 
   it('forwards a ref to the root element', () => {
@@ -67,12 +67,12 @@ describe('Combobox — states', () => {
 
   it('applies error class to control when error is true', () => {
     const { container } = render(<Combobox options={defaultOptions} error />);
-    expect(container.querySelector('.arch-combobox__control--error')).toBeInTheDocument();
+    expect(container.querySelector('.superui-combobox__control--error')).toBeInTheDocument();
   });
 
   it('applies positive class to control when positive is true', () => {
     const { container } = render(<Combobox options={defaultOptions} positive />);
-    expect(container.querySelector('.arch-combobox__control--positive')).toBeInTheDocument();
+    expect(container.querySelector('.superui-combobox__control--positive')).toBeInTheDocument();
   });
 });
 

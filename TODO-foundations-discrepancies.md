@@ -11,7 +11,7 @@ Storybook stories. Pick these up when we do the next foundations pass.
 ### 1. Fonts section claims three typefaces that don't exist
 
 - **Docs says (`typography.md` Usage → Fonts):**
-  > The default font family that Arch UI uses is **Inter**. It comes with three distinct typefaces: **Display**, **Text**, and **Mono**.
+  > The default font family that Super UI uses is **Inter**. It comes with three distinct typefaces: **Display**, **Text**, and **Mono**.
 
   Three preview cards are shown labelled **Inter Display**, **Inter Text**, **Inter Mono**.
 
@@ -66,7 +66,7 @@ Storybook stories. Pick these up when we do the next foundations pass.
 ### 4. Modular scale "base 14 × 1.125 at each interval" is approximate, not strict
 
 - **Docs says (`typography.md` Scale → Modular scale):**
-  > Arch UI leverages a modular scale to define a set of harmonious and hierarchical type sizes. It starts with a base font size of 14 and scales by multiplying 1.125 at each interval. We've chosen a key set of sizes from this scale that work well across interfaces.
+  > Super UI leverages a modular scale to define a set of harmonious and hierarchical type sizes. It starts with a base font size of 14 and scales by multiplying 1.125 at each interval. We've chosen a key set of sizes from this scale that work well across interfaces.
 - **Reality (`packages/tokens/src/primitive/typography.json`):**
   The actual size scale is `12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 52, 96`.
   - 14 × 1.125 = 15.75 ≈ 16 ✓

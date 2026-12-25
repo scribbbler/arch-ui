@@ -96,7 +96,7 @@ export interface DescriptionDetailProps {
 const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
   function List({ variant = 'none', as, children, className }, ref) {
     const Tag = as ?? (variant === 'number' ? 'ol' : 'ul');
-    const classes = ['arch-list', `arch-list--${variant}`, className]
+    const classes = ['superui-list', `superui-list--${variant}`, className]
       .filter(Boolean)
       .join(' ');
 
@@ -131,18 +131,18 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
   const isInteractive = Boolean(onClick);
   const contentId = useId();
   const classes = [
-    'arch-list-item',
-    sublist && 'arch-list-item--sublist',
-    isInteractive && 'arch-list-item--interactive',
+    'superui-list-item',
+    sublist && 'superui-list-item--sublist',
+    isInteractive && 'superui-list-item--interactive',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const artworkClasses = [
-    'arch-list-item__artwork',
-    `arch-list-item__artwork--${artworkSize}`,
-    shape === 'round' && 'arch-list-item__artwork--round',
+    'superui-list-item__artwork',
+    `superui-list-item__artwork--${artworkSize}`,
+    shape === 'round' && 'superui-list-item__artwork--round',
   ]
     .filter(Boolean)
     .join(' ');
@@ -155,18 +155,18 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
     >
       {/* Covers the row. Its click bubbles to the <li>, as clicks on the content do. */}
       {isInteractive && (
-        <button type="button" className="arch-list-item__action" aria-labelledby={contentId} />
+        <button type="button" className="superui-list-item__action" aria-labelledby={contentId} />
       )}
       {artwork && (
         <div className={artworkClasses} aria-hidden="true">
           {artwork}
         </div>
       )}
-      <div id={isInteractive ? contentId : undefined} className={`arch-list-item__content${sublist ? ' arch-list-item__content--sublist' : ''}`}>
+      <div id={isInteractive ? contentId : undefined} className={`superui-list-item__content${sublist ? ' superui-list-item__content--sublist' : ''}`}>
         {children}
       </div>
       {endEnhancer && (
-        <div className="arch-list-item__end-enhancer">
+        <div className="superui-list-item__end-enhancer">
           {endEnhancer}
         </div>
       )}
@@ -183,15 +183,15 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
  */
 const ListItemLabel = forwardRef<HTMLDivElement, ListItemLabelProps>(
   function ListItemLabel({ children, description, sublist = false, className }, ref) {
-    const classes = ['arch-list-item-label', sublist && 'arch-list-item-label--sublist', className]
+    const classes = ['superui-list-item-label', sublist && 'superui-list-item-label--sublist', className]
       .filter(Boolean)
       .join(' ');
 
     return (
       <div ref={ref} className={classes}>
-        <div className="arch-list-item-label__content">{children}</div>
+        <div className="superui-list-item-label__content">{children}</div>
         {description && (
-          <div className="arch-list-item-label__description">{description}</div>
+          <div className="superui-list-item-label__description">{description}</div>
         )}
       </div>
     );
@@ -208,23 +208,23 @@ const ListItemLabel = forwardRef<HTMLDivElement, ListItemLabelProps>(
  */
 const ListHeading = forwardRef<HTMLLIElement, ListHeadingProps>(
   function ListHeading({ heading, subHeading, endEnhancer, endEnhancerDescription, maxLines = 1, className }, ref) {
-    const classes = ['arch-list-heading', className].filter(Boolean).join(' ');
+    const classes = ['superui-list-heading', className].filter(Boolean).join(' ');
 
     return (
       <li ref={ref} className={classes}>
-        <div className="arch-list-heading__start">
-          <div className={`arch-list-heading__heading${maxLines === 1 ? ' arch-list-heading__heading--clamp' : ''}`}>
+        <div className="superui-list-heading__start">
+          <div className={`superui-list-heading__heading${maxLines === 1 ? ' superui-list-heading__heading--clamp' : ''}`}>
             {heading}
           </div>
           {subHeading && (
-            <div className="arch-list-heading__subheading">{subHeading}</div>
+            <div className="superui-list-heading__subheading">{subHeading}</div>
           )}
         </div>
         {(endEnhancer || endEnhancerDescription) && (
-          <div className="arch-list-heading__end">
+          <div className="superui-list-heading__end">
             {endEnhancer && <div>{endEnhancer}</div>}
             {endEnhancerDescription && (
-              <div className="arch-list-heading__end-description">{endEnhancerDescription}</div>
+              <div className="superui-list-heading__end-description">{endEnhancerDescription}</div>
             )}
           </div>
         )}
@@ -237,21 +237,21 @@ const ListHeading = forwardRef<HTMLLIElement, ListHeadingProps>(
 
 const DescriptionList = forwardRef<HTMLDListElement, DescriptionListProps>(
   function DescriptionList({ children, className }, ref) {
-    const classes = ['arch-description-list', className].filter(Boolean).join(' ');
+    const classes = ['superui-description-list', className].filter(Boolean).join(' ');
     return <dl ref={ref} className={classes}>{children}</dl>;
   }
 );
 
 const DescriptionTerm = forwardRef<HTMLElement, DescriptionTermProps>(
   function DescriptionTerm({ children, className }, ref) {
-    const classes = ['arch-description-term', className].filter(Boolean).join(' ');
+    const classes = ['superui-description-term', className].filter(Boolean).join(' ');
     return <dt ref={ref as any} className={classes}>{children}</dt>;
   }
 );
 
 const DescriptionDetail = forwardRef<HTMLElement, DescriptionDetailProps>(
   function DescriptionDetail({ children, className }, ref) {
-    const classes = ['arch-description-detail', className].filter(Boolean).join(' ');
+    const classes = ['superui-description-detail', className].filter(Boolean).join(' ');
     return <dd ref={ref as any} className={classes}>{children}</dd>;
   }
 );

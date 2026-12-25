@@ -25,7 +25,7 @@ describe('RadioV2 — rendering', () => {
 
   it('does not render description when not provided', () => {
     const { container } = render(<RadioV2 label="Option A" />);
-    expect(container.querySelector('.arch-radio-v2__description')).toBeNull();
+    expect(container.querySelector('.superui-radio-v2__description')).toBeNull();
   });
 
   it('applies a custom className', () => {
@@ -46,23 +46,23 @@ describe('RadioV2 — rendering', () => {
 describe('RadioV2 — states', () => {
   it('applies checked state class', () => {
     const { container } = render(<RadioV2 label="A" checked onChange={vi.fn()} />);
-    expect(container.firstChild).toHaveClass('arch-radio-v2--selected');
+    expect(container.firstChild).toHaveClass('superui-radio-v2--selected');
   });
 
   it('does not apply checked class when unchecked', () => {
     const { container } = render(<RadioV2 label="A" checked={false} />);
-    expect(container.firstChild).not.toHaveClass('arch-radio-v2--selected');
+    expect(container.firstChild).not.toHaveClass('superui-radio-v2--selected');
   });
 
   it('applies disabled state class and disables the input', () => {
     const { container } = render(<RadioV2 label="A" disabled />);
-    expect(container.firstChild).toHaveClass('arch-radio-v2--disabled');
+    expect(container.firstChild).toHaveClass('superui-radio-v2--disabled');
     expect(screen.getByRole('radio')).toBeDisabled();
   });
 
   it('applies error state class', () => {
     const { container } = render(<RadioV2 label="A" error />);
-    expect(container.firstChild).toHaveClass('arch-radio-v2--error');
+    expect(container.firstChild).toHaveClass('superui-radio-v2--error');
   });
 
   it('sets aria-invalid when error is true', () => {

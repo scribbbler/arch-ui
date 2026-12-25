@@ -1,11 +1,11 @@
-/* Datepicker — arch-ui component styles
+/* Datepicker — Super UI component styles
    Visual design for datepicker.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-datepicker {
+.superui-datepicker {
   position: relative;
   display: inline-flex;
   flex-direction: column;
@@ -14,34 +14,34 @@
 
 /* ─── Input wrapper (for range inputs) ──────────────────────────────────────── */
 
-.arch-datepicker__input-wrapper {
+.superui-datepicker__input-wrapper {
   inline-size: 100%;
 }
 
-.arch-datepicker__input-wrapper--range {
+.superui-datepicker__input-wrapper--range {
   display: flex;
   justify-content: center;
 }
 
-.arch-datepicker__input-label {
+.superui-datepicker__input-label {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);
   margin-block-end: var(--spacing-8);
 }
 
-.arch-datepicker__start-date {
+.superui-datepicker__start-date {
   inline-size: 100%;
   margin-inline-end: var(--spacing-8);
 }
 
-.arch-datepicker__end-date {
+.superui-datepicker__end-date {
   inline-size: 100%;
 }
 
 /* ─── Input trigger — same base as Input: 2px border, muted bg ─────────────── */
 
-.arch-datepicker__input {
+.superui-datepicker__input {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -61,26 +61,26 @@
     box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-datepicker__input::placeholder {
+.superui-datepicker__input::placeholder {
   color: var(--color-text-placeholder);
 }
 
 /* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
 
-.arch-datepicker__input:hover:not(:disabled):not(:focus):not(:read-only) {
+.superui-datepicker__input:hover:not(:disabled):not(:focus):not(:read-only) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
 
-.arch-datepicker__input:active:not(:disabled):not(:focus):not(:read-only) {
+.superui-datepicker__input:active:not(:disabled):not(:focus):not(:read-only) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-datepicker__input:focus,
-.arch-datepicker__input:focus-visible {
+.superui-datepicker__input:focus,
+.superui-datepicker__input:focus-visible {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -90,7 +90,7 @@
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-datepicker__input:disabled {
+.superui-datepicker__input:disabled {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -98,7 +98,7 @@
   cursor: not-allowed;
 }
 
-.arch-datepicker__input:disabled::placeholder {
+.superui-datepicker__input:disabled::placeholder {
   color: var(--color-text-disabled);
 }
 
@@ -108,21 +108,21 @@
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-datepicker--compact .arch-datepicker__input {
+.superui-datepicker--compact .superui-datepicker__input {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-datepicker--default .arch-datepicker__input {
+.superui-datepicker--default .superui-datepicker__input {
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-datepicker--large .arch-datepicker__input {
+.superui-datepicker--large .superui-datepicker__input {
   padding-block: var(--spacing-16);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-large-font-size);
@@ -131,7 +131,7 @@
 
 /* ─── Calendar root — radius400, padding=scale500 (12px) ────────────────────── */
 
-.arch-datepicker__popover {
+.superui-datepicker__popover {
   position: absolute;
   inset-block-start: 100%;
   inset-inline-start: 0;
@@ -157,19 +157,19 @@
    It lines up with the other end of the input if it doesn't fit from the start. If
    none of these fit, it goes in the middle of the screen. */
 
-.arch-datepicker__popover[popover] {
+.superui-datepicker__popover[popover] {
   position-try-fallbacks:
     flip-block,
     flip-inline,
     flip-block flip-inline,
-    --arch-datepicker-center;
+    --superui-datepicker-center;
   border: none;
   max-inline-size: max(anchor-size(inline), calc(100vw - 2 * var(--spacing-40)));
   max-block-size: calc(100dvh - 2 * var(--spacing-4));
   overflow: auto;
 }
 
-@position-try --arch-datepicker-center {
+@position-try --superui-datepicker-center {
   position-area: none;
   inset: 0;
   margin: auto;
@@ -177,18 +177,18 @@
 
 /* ─── Month container — horizontal or vertical orientation ──────────────────── */
 
-.arch-datepicker__month-container {
+.superui-datepicker__month-container {
   display: flex;
   gap: var(--spacing-16);
 }
 
-.arch-datepicker__month-container--vertical {
+.superui-datepicker__month-container--vertical {
   flex-direction: column;
 }
 
 /* ─── Calendar header — grid layout, minHeight ──────────────────────────────── */
 
-.arch-datepicker__header {
+.superui-datepicker__header {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -205,7 +205,7 @@
   min-block-size: var(--spacing-56);
 }
 
-.arch-datepicker__header--compact {
+.superui-datepicker__header--compact {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -214,7 +214,7 @@
 
 /* ─── Month/year select button — transparent bg, flex, label font ──────────── */
 
-.arch-datepicker__header-label {
+.superui-datepicker__header-label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -230,11 +230,11 @@
   outline: none;
 }
 
-.arch-datepicker__header-label:focus-visible {
+.superui-datepicker__header-label:focus-visible {
   box-shadow: 0 0 0 var(--spacing-4) var(--color-border-focus);
 }
 
-.arch-datepicker__header-icon {
+.superui-datepicker__header-icon {
   display: flex;
   align-items: center;
   margin-inline-start: var(--spacing-12);
@@ -242,7 +242,7 @@
 
 /* ─── Nav buttons — 48px square, transparent bg, centered ────────────────────── */
 
-.arch-datepicker__nav-btn {
+.superui-datepicker__nav-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,33 +258,33 @@
   outline: none;
 }
 
-.arch-datepicker__nav-btn:focus-visible {
+.superui-datepicker__nav-btn:focus-visible {
   box-shadow: 0 0 0 var(--spacing-4) var(--color-border-focus);
 }
 
-.arch-datepicker__nav-btn:disabled {
+.superui-datepicker__nav-btn:disabled {
   color: var(--color-text-disabled);
   cursor: default;
 }
 
-.arch-datepicker__nav-btn--trailing {
+.superui-datepicker__nav-btn--trailing {
   justify-self: end;
 }
 
-.arch-datepicker__nav-btn--leading {
+.superui-datepicker__nav-btn--leading {
   justify-self: start;
 }
 
 /* ─── Month header (weekday names row) ──────────────────────────────────────── */
 
-.arch-datepicker__weekdays {
+.superui-datepicker__weekdays {
   color: var(--color-text-subtle);
   background-color: var(--color-background-default);
 }
 
 /* ─── Weekday header — LabelMedium, contentTertiary ──────────────────────────── */
 
-.arch-datepicker__weekday {
+.superui-datepicker__weekday {
   box-sizing: border-box;
   position: relative;
   cursor: default;
@@ -301,13 +301,13 @@
   color: var(--color-text-subtle);
 }
 
-.arch-datepicker__weekday--compact {
+.superui-datepicker__weekday--compact {
   block-size: var(--spacing-48);
 }
 
 /* ─── Week row ───────────────────────────────────────────────────────────────── */
 
-.arch-datepicker__week {
+.superui-datepicker__week {
   margin-block-end: var(--spacing-2);
 }
 
@@ -316,20 +316,20 @@
 /* The weekday row and every week use the same seven columns, so a date is always
    under its weekday. */
 
-.arch-datepicker__weekdays,
-.arch-datepicker__week {
+.superui-datepicker__weekdays,
+.superui-datepicker__week {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, var(--spacing-56)));
   justify-content: center;
 }
 
-.arch-datepicker__cell {
+.superui-datepicker__cell {
   display: flex;
 }
 
 /* ─── Day cell — 56px wide, padded, relative, transform for stacking  */
 
-.arch-datepicker__day {
+.superui-datepicker__day {
   box-sizing: border-box;
   position: relative;
   cursor: pointer;
@@ -349,14 +349,14 @@
   font-family: inherit;
 }
 
-.arch-datepicker__day--compact {
+.superui-datepicker__day--compact {
   block-size: var(--spacing-48);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--spacing-24);
 }
 
 /* Day circle pseudo-element — ::after for selected/highlighted circle */
-.arch-datepicker__day::after {
+.superui-datepicker__day::after {
   content: '';
   box-sizing: border-box;
   display: inline-block;
@@ -371,66 +371,66 @@
   z-index: -1;
 }
 
-.arch-datepicker__day--compact::after {
+.superui-datepicker__day--compact::after {
   inline-size: var(--spacing-40);
 }
 
 /* Focus — 3px borderAccent box-shadow */
-.arch-datepicker__day:focus-visible::after {
+.superui-datepicker__day:focus-visible::after {
   box-shadow: 0 0 0 var(--spacing-4) var(--color-border-focus);
 }
 
 /* Hover */
-.arch-datepicker__day:hover:not(:disabled):not(.arch-datepicker__day--outside) {
+.superui-datepicker__day:hover:not(:disabled):not(.superui-datepicker__day--outside) {
   background-color: transparent;
 }
 
 /* Selected — borderSelected border, selected bg */
-.arch-datepicker__day--selected {
+.superui-datepicker__day--selected {
   color: var(--color-text-default);
 }
 
-.arch-datepicker__day--selected::after {
+.superui-datepicker__day--selected::after {
   border-color: var(--color-border-strong);
   background-color: var(--color-background-default);
 }
 
 /* Highlighted (hovered) — pseudo-selected color */
-.arch-datepicker__day--highlighted {
+.superui-datepicker__day--highlighted {
   color: var(--color-text-default);
 }
 
 /* Today indicator */
-.arch-datepicker__day--today {
+.superui-datepicker__day--today {
   font-weight: var(--typography-weight-bold);
 }
 
 /* Outside month — calendarForegroundDisabled */
-.arch-datepicker__day--outside {
+.superui-datepicker__day--outside {
   color: var(--color-text-disabled);
 }
 
 /* Disabled */
-.arch-datepicker__day:disabled {
+.superui-datepicker__day:disabled {
   color: var(--color-text-disabled);
   cursor: default;
 }
 
 /* ─── Day label (sub-label below date number) ────────────────────────────────── */
 
-.arch-datepicker__day-label {
+.superui-datepicker__day-label {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   color: var(--color-text-subtle);
 }
 
-.arch-datepicker__day--selected .arch-datepicker__day-label {
+.superui-datepicker__day--selected .superui-datepicker__day-label {
   color: var(--color-text-subtle);
 }
 
 /* ─── Range pseudo-element — extends the selection background through range ─── */
 
-.arch-datepicker__day--in-range::before {
+.superui-datepicker__day--in-range::before {
   content: '';
   box-sizing: border-box;
   display: inline-block;
@@ -443,12 +443,12 @@
   z-index: -1;
 }
 
-.arch-datepicker__day--range-start::before {
+.superui-datepicker__day--range-start::before {
   inset-inline-start: 50%;
   inline-size: 50%;
 }
 
-.arch-datepicker__day--range-end::before {
+.superui-datepicker__day--range-end::before {
   inset-inline-start: 0;
   inset-inline-end: 50%;
   inline-size: 50%;
@@ -456,21 +456,21 @@
 
 /* ─── Input container ────────────────────────────────────────────────────────── */
 
-.arch-datepicker__input-container {
+.superui-datepicker__input-container {
   inline-size: 100%;
   background-color: var(--color-background-default);
   outline: none;
   padding-inline-start: unset;
 }
 
-.arch-datepicker__input-container--range {
+.superui-datepicker__input-container--range {
   display: flex;
   justify-content: center;
 }
 
 /* ─── Selector container (month/year select area) ────────────────────────────── */
 
-.arch-datepicker__selector-container {
+.superui-datepicker__selector-container {
   margin-block-end: var(--spacing-16);
   padding-inline: var(--spacing-16);
   text-align: start;
@@ -478,7 +478,7 @@
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-datepicker__trailing-icon {
+.superui-datepicker__trailing-icon {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: var(--spacing-12);
@@ -491,16 +491,16 @@
 }
 
 /* Complete — trailing icon color */
-.arch-datepicker--complete .arch-datepicker__trailing-icon {
+.superui-datepicker--complete .superui-datepicker__trailing-icon {
   color: var(--color-feedback-success-text);
 }
 
 /* Incomplete — trailing icon color */
-.arch-datepicker--incomplete .arch-datepicker__trailing-icon {
+.superui-datepicker--incomplete .superui-datepicker__trailing-icon {
   color: var(--color-feedback-danger-text);
 }
 
 /* Loading — muted input text */
-.arch-datepicker--loading .arch-datepicker__input {
+.superui-datepicker--loading .superui-datepicker__input {
   color: var(--color-text-subtle);
 }

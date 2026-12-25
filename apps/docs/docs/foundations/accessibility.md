@@ -15,7 +15,7 @@ import PageHeader from '@site/src/components/PageHeader';
 
 ## Our commitment
 
-Accessibility is not a feature toggle or an optional enhancement. It is a structural requirement of the design system. Every primitive, token, and component in Arch UI is evaluated against three questions:
+Accessibility is not a feature toggle or an optional enhancement. It is a structural requirement of the design system. Every primitive, token, and component in Super UI is evaluated against three questions:
 
 1. **Can a keyboard-only user complete the interaction?**
 2. **Does a screen reader convey the same meaning as the visual design?**
@@ -27,9 +27,9 @@ If the answer to any of these is no, the component is not considered shippable.
 
 ## WCAG 2.1 AA baseline
 
-Arch UI targets [WCAG 2.1 Level AA](https://www.w3.org/TR/WCAG21/) as its minimum conformance level. This means:
+Super UI targets [WCAG 2.1 Level AA](https://www.w3.org/TR/WCAG21/) as its minimum conformance level. This means:
 
-| Principle | What it requires | How Arch UI addresses it |
+| Principle | What it requires | How Super UI addresses it |
 |---|---|---|
 | **Perceivable** | Content must be presentable in ways users can perceive | Color contrast ratios meet 4.5:1 for text, 3:1 for large text. All images require alt text. |
 | **Operable** | UI must be operable through keyboard and assistive tech | Every interactive component supports full keyboard navigation and visible focus indicators. |
@@ -58,25 +58,25 @@ Use the correct HTML element before reaching for ARIA. A `<button>` is always be
 
 ### Progressive enhancement
 
-Arch UI components work without JavaScript for their core content. Interactive enhancements layer on top of a baseline that is already accessible. A disclosure component, for example, renders its content in the DOM even before JS hydrates — collapsed state is a visual enhancement, not a content gate.
+Super UI components work without JavaScript for their core content. Interactive enhancements layer on top of a baseline that is already accessible. A disclosure component, for example, renders its content in the DOM even before JS hydrates — collapsed state is a visual enhancement, not a content gate.
 
 ---
 
 ### No ARIA is better than bad ARIA
 
-Incorrect ARIA attributes are worse than no ARIA at all. A `role="button"` without keyboard event handling creates a lie in the accessibility tree. Arch UI follows the [first rule of ARIA](https://www.w3.org/TR/using-aria/#firstrule): if you can use a native HTML element with the semantics you need, do that instead.
+Incorrect ARIA attributes are worse than no ARIA at all. A `role="button"` without keyboard event handling creates a lie in the accessibility tree. Super UI follows the [first rule of ARIA](https://www.w3.org/TR/using-aria/#firstrule): if you can use a native HTML element with the semantics you need, do that instead.
 
 ---
 
 ## Color and contrast
 
-All Arch UI color tokens are designed to meet minimum contrast ratios:
+All Super UI color tokens are designed to meet minimum contrast ratios:
 
 - **Normal text** (under 18px or 14px bold): 4.5:1 contrast ratio against its background
 - **Large text** (18px+ or 14px+ bold): 3:1 contrast ratio against its background
 - **UI components and graphics**: 3:1 contrast ratio against adjacent colors
 
-Never rely on color alone to convey meaning. Pair color with text labels, icons, or patterns. For example, error states in Arch UI use a red border, an error icon, and a text message together — not just a red border.
+Never rely on color alone to convey meaning. Pair color with text labels, icons, or patterns. For example, error states in Super UI use a red border, an error icon, and a text message together — not just a red border.
 
 ```jsx
 // Do: combine color with text and icon
@@ -94,7 +94,7 @@ Never rely on color alone to convey meaning. Pair color with text labels, icons,
 
 ## Focus management
 
-Every interactive element in Arch UI displays a visible focus indicator using `var(--color-border-focus)`. This applies to:
+Every interactive element in Super UI displays a visible focus indicator using `var(--color-border-focus)`. This applies to:
 
 - Buttons, links, and form controls
 - Menu items and list selections
@@ -117,7 +117,7 @@ Applications should include a "Skip to main content" link as the first focusable
 
 ## Keyboard navigation
 
-Arch UI follows the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) for keyboard interaction patterns:
+Super UI follows the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) for keyboard interaction patterns:
 
 | Component type | Expected keyboard behaviour |
 |---|---|
@@ -133,7 +133,7 @@ Arch UI follows the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/a
 
 ## Testing expectations
 
-Accessibility testing is part of the definition of done for every Arch UI component. The testing pipeline includes:
+Accessibility testing is part of the definition of done for every Super UI component. The testing pipeline includes:
 
 1. **Automated checks** — axe-core runs against every component story in CI. Zero violations are allowed.
 2. **Keyboard walkthrough** — manual verification that all interactions work without a mouse.

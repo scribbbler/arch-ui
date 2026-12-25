@@ -1,8 +1,8 @@
 {
-  "name": "@arch-ui/docs",
+  "name": "@superuikit/docs",
   "version": "0.0.0",
   "private": true,
-  "description": "Docusaurus documentation site for the Arch Design System",
+  "description": "Docusaurus documentation site for the Super UI Design System",
   "scripts": {
     "build": "docusaurus build",
     "dev": "docusaurus start",
@@ -12,11 +12,11 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@arch-ui/icons": "workspace:*",
     "@docusaurus/core": "^3.9.2",
     "@docusaurus/plugin-content-docs": "^3.9.2",
     "@docusaurus/preset-classic": "^3.9.2",
     "@docusaurus/theme-common": "^3.9.2",
+    "@superuikit/icons": "workspace:*",
     "clsx": "^2.0.0",
     "gray-matter": "^4.0.3",
     "react": "^18.2.0",

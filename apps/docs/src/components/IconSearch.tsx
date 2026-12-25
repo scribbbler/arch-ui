@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import type { IconComponent } from '@arch-ui/icons';
+import type { IconComponent } from '@superuikit/icons';
 import './IconSearch.css';
 
 /**
- * Searches every icon in @arch-ui/icons by component name, Google name or legacy name.
+ * Searches every icon in @superuikit/icons by component name, Google name or legacy name.
  * The full set is large, so it loads only when someone focuses the field.
  */
 
@@ -14,8 +14,8 @@ const MAX_RESULTS = 60;
 
 async function loadLibrary(): Promise<Library> {
   const [icons, catalogue] = await Promise.all([
-    import('@arch-ui/icons'),
-    import('@arch-ui/icons/catalogue.json'),
+    import('@superuikit/icons'),
+    import('@superuikit/icons/catalogue.json'),
   ]);
   return {
     icons: icons as unknown as Record<string, IconComponent>,

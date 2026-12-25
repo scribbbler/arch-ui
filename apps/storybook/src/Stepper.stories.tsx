@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Stepper } from '@arch-ui/components';
+import { Stepper } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Stepper',

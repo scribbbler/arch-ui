@@ -1,6 +1,6 @@
-# Missing Components — Not Yet in Arch UI
+# Missing Components — Not Yet in Super UI
 
-These common design system components are not yet implemented in Arch UI.
+These common design system components are not yet implemented in Super UI.
 They are candidates for Phase 5 (Composite Components) or future releases.
 
 ## High Priority (commonly used)
@@ -42,4 +42,4 @@ They are candidates for Phase 5 (Composite Components) or future releases.
 ## Notes
 - Components marked [v0.2] in the plan: Combobox/Autocomplete, DatePicker, TimePicker, DataTable, CommandPalette, NavigationBar, SideNavigation, TreeView, DragAndDropList, Rating, InlineEdit, Tour
 - ColorPicker is explicitly deferred until demand warrants it
-- Some common components already exist in Arch under different names (e.g., "Check" = "Checkbox", "Switch" = "Toggle")
+- Some common components already exist in Super UI under different names (e.g., "Check" = "Checkbox", "Switch" = "Toggle")

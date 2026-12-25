@@ -44,17 +44,17 @@ const Code = forwardRef<HTMLElement, CodeProps>(
     const languageProps = language ? { "data-language": language } : {};
 
     if (block) {
-      const preClasses = ["arch-code-block", className].filter(Boolean).join(" ");
+      const preClasses = ["superui-code-block", className].filter(Boolean).join(" ");
       return (
         <pre className={preClasses} style={cssVars} {...languageProps} {...rest}>
-          <code ref={ref as any} className="arch-code">
+          <code ref={ref as any} className="superui-code">
             {children}
           </code>
         </pre>
       );
     }
 
-    const inlineClasses = ["arch-code", "arch-code--inline", className]
+    const inlineClasses = ["superui-code", "superui-code--inline", className]
       .filter(Boolean)
       .join(" ");
 

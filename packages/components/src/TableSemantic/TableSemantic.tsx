@@ -47,17 +47,17 @@ const TableSemantic = forwardRef<HTMLTableElement, TableSemanticProps>(
     ref
   ) {
     const classes = [
-      'arch-table-semantic',
-      `arch-table-semantic--${size}`,
-      striped && 'arch-table-semantic--striped',
-      hoverable && 'arch-table-semantic--hoverable',
+      'superui-table-semantic',
+      `superui-table-semantic--${size}`,
+      striped && 'superui-table-semantic--striped',
+      hoverable && 'superui-table-semantic--hoverable',
       className,
     ]
       .filter(Boolean)
       .join(' ');
 
     return (
-      <div className="arch-table-semantic__wrapper">
+      <div className="superui-table-semantic__wrapper">
         <table ref={ref} className={classes}>
           {children}
         </table>

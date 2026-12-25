@@ -1,5 +1,5 @@
 /**
- * arch/no-hardcoded-values
+ * superui/no-hardcoded-values
  *
  * Disallows hardcoded hex colours, pixel values, and opacity in CSS files.
  * All values must use var(--token-name).

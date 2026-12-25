@@ -30,7 +30,7 @@ describe('AppShell — rendering', () => {
     const { container } = render(
       <AppShell sidebar={<div>Sidebar</div>} className="custom">Content</AppShell>
     );
-    expect(container.firstChild).toHaveClass('arch-app-shell', 'custom');
+    expect(container.firstChild).toHaveClass('superui-app-shell', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -46,20 +46,20 @@ describe('AppShell — rendering', () => {
 describe('AppShell — collapsed', () => {
   it('does not apply collapsed class by default', () => {
     const { container } = render(<AppShell sidebar={<div>Sidebar</div>}>Content</AppShell>);
-    expect(container.firstChild).not.toHaveClass('arch-app-shell--collapsed');
+    expect(container.firstChild).not.toHaveClass('superui-app-shell--collapsed');
   });
 
   it('applies collapsed class when collapsed is true', () => {
     const { container } = render(
       <AppShell sidebar={<div>Sidebar</div>} collapsed>Content</AppShell>
     );
-    expect(container.firstChild).toHaveClass('arch-app-shell--collapsed');
+    expect(container.firstChild).toHaveClass('superui-app-shell--collapsed');
   });
 
   it('sets sidebar width CSS variable to default sidebarWidth when not collapsed', () => {
     const { container } = render(<AppShell sidebar={<div>Sidebar</div>}>Content</AppShell>);
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--arch-app-shell-sidebar-width')).toBe('240px');
+    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('240px');
   });
 
   it('sets sidebar width CSS variable to collapsedWidth when collapsed', () => {
@@ -67,7 +67,7 @@ describe('AppShell — collapsed', () => {
       <AppShell sidebar={<div>Sidebar</div>} collapsed>Content</AppShell>
     );
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--arch-app-shell-sidebar-width')).toBe('60px');
+    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('60px');
   });
 
   it('uses custom sidebarWidth when provided', () => {
@@ -75,7 +75,7 @@ describe('AppShell — collapsed', () => {
       <AppShell sidebar={<div>Sidebar</div>} sidebarWidth="300px">Content</AppShell>
     );
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--arch-app-shell-sidebar-width')).toBe('300px');
+    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('300px');
   });
 
   it('uses custom collapsedWidth when provided', () => {
@@ -83,6 +83,6 @@ describe('AppShell — collapsed', () => {
       <AppShell sidebar={<div>Sidebar</div>} collapsed collapsedWidth="80px">Content</AppShell>
     );
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--arch-app-shell-sidebar-width')).toBe('80px');
+    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('80px');
   });
 });

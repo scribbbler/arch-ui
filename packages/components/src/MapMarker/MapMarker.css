@@ -1,10 +1,10 @@
-/* MapMarker — arch-ui component styles
+/* MapMarker — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for map-marker. */
 
 /* ─── Root (fixed marker) ──────────────────────────────────────────────────── */
 
-.arch-map-marker {
+.superui-map-marker {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -12,7 +12,7 @@
 
 /* ─── Pin ───────────────────────────────────────────────────────────────────── */
 
-.arch-map-marker__pin {
+.superui-map-marker__pin {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,7 +20,7 @@
 
 /* ─── Head ──────────────────────────────────────────────────────────────────── */
 
-.arch-map-marker__head {
+.superui-map-marker__head {
   display: grid;
   align-items: center;
   justify-content: center;
@@ -30,25 +30,25 @@
 }
 
 /* Head shapes */
-.arch-map-marker__head--circle {
+.superui-map-marker__head--circle {
   border-radius: var(--radius-full);
 }
 
-.arch-map-marker__head--rounded {
+.superui-map-marker__head--rounded {
   border-radius: var(--radius-component-md);
   padding-inline: var(--spacing-12);
 }
 
 /* ─── Needle ───────────────────────────────────────────────────────────────── */
 
-.arch-map-marker__needle {
+.superui-map-marker__needle {
   width: var(--spacing-4);
   box-shadow: var(--shadow-lg);
 }
 
 /* ─── Tail (pointer) ────────────────────────────────────────────────────────── */
 
-.arch-map-marker__tail {
+.superui-map-marker__tail {
   inline-size: 0;
   block-size: 0;
   border-style: solid;
@@ -56,7 +56,7 @@
 
 /* ─── Label ─────────────────────────────────────────────────────────────────── */
 
-.arch-map-marker__label {
+.superui-map-marker__label {
   white-space: nowrap;
   pointer-events: auto;
   width: max-content;
@@ -68,7 +68,7 @@
 
 /* ─── Label position ────────────────────────────────────────────────────────── */
 
-.arch-map-marker__label-container {
+.superui-map-marker__label-container {
   position: absolute;
   width: 0;
   height: 0;
@@ -76,7 +76,7 @@
   display: flex;
 }
 
-.arch-map-marker__label-container--top {
+.superui-map-marker__label-container--top {
   inset-inline-start: 50%;
   inset-block-end: 100%;
   align-items: flex-end;
@@ -84,7 +84,7 @@
   text-align: center;
 }
 
-.arch-map-marker__label-container--bottom {
+.superui-map-marker__label-container--bottom {
   inset-inline-start: 50%;
   inset-block-start: 100%;
   align-items: flex-start;
@@ -92,14 +92,14 @@
   text-align: center;
 }
 
-.arch-map-marker__label-container--right {
+.superui-map-marker__label-container--right {
   inset-inline-start: 100%;
   inset-block-start: 50%;
   align-items: center;
   justify-content: flex-start;
 }
 
-.arch-map-marker__label-container--left {
+.superui-map-marker__label-container--left {
   inset-inline-end: 100%;
   inset-block-start: 50%;
   align-items: center;
@@ -109,7 +109,7 @@
 
 /* ─── Badge enhancer ────────────────────────────────────────────────────────── */
 
-.arch-map-marker__badge {
+.superui-map-marker__badge {
   position: absolute;
   font-size: var(--typography-scale-label-small-font-size);
   font-weight: var(--typography-scale-label-small-font-weight);
@@ -119,32 +119,32 @@
 
 /* ─── Size: sm ──────────────────────────────────────────────────────────────── */
 
-.arch-map-marker--sm .arch-map-marker__head {
+.superui-map-marker--sm .superui-map-marker__head {
   min-inline-size: var(--spacing-16);
   min-block-size: var(--spacing-16);
   padding: var(--spacing-4);
 }
 
-.arch-map-marker--sm .arch-map-marker__tail {
+.superui-map-marker--sm .superui-map-marker__tail {
   border-inline-width: var(--spacing-4);
   border-block-start-width: var(--spacing-4);
   border-block-end-width: 0;
   border-inline-color: transparent;
 }
 
-.arch-map-marker--sm .arch-map-marker__label {
+.superui-map-marker--sm .superui-map-marker__label {
   font-size: var(--typography-scale-paragraph-small-font-size);
 }
 
 /* ─── Size: md ──────────────────────────────────────────────────────────────── */
 
-.arch-map-marker--md .arch-map-marker__head {
+.superui-map-marker--md .superui-map-marker__head {
   min-inline-size: var(--spacing-24);
   min-block-size: var(--spacing-24);
   padding: var(--spacing-4);
 }
 
-.arch-map-marker--md .arch-map-marker__tail {
+.superui-map-marker--md .superui-map-marker__tail {
   border-inline-width: var(--spacing-8);
   border-block-start-width: var(--spacing-8);
   border-block-end-width: 0;
@@ -153,13 +153,13 @@
 
 /* ─── Size: lg ──────────────────────────────────────────────────────────────── */
 
-.arch-map-marker--lg .arch-map-marker__head {
+.superui-map-marker--lg .superui-map-marker__head {
   min-inline-size: var(--spacing-36);
   min-block-size: var(--spacing-36);
   padding: var(--spacing-8);
 }
 
-.arch-map-marker--lg .arch-map-marker__tail {
+.superui-map-marker--lg .superui-map-marker__tail {
   border-inline-width: var(--spacing-12);
   border-block-start-width: var(--spacing-12);
   border-block-end-width: 0;
@@ -168,17 +168,17 @@
 
 /* ─── Floating marker root ──────────────────────────────────────────────────── */
 
-.arch-map-marker--floating {
+.superui-map-marker--floating {
   position: relative;
 }
 
-.arch-map-marker--floating .arch-map-marker__head {
+.superui-map-marker--floating .superui-map-marker__head {
   padding-inline: var(--spacing-8);
 }
 
 /* ─── Floating route marker ─────────────────────────────────────────────────── */
 
-.arch-map-marker--floating-route .arch-map-marker__head {
+.superui-map-marker--floating-route .superui-map-marker__head {
   position: absolute;
   border-radius: var(--radius-md);
   padding: var(--spacing-4) var(--spacing-8);
@@ -186,7 +186,7 @@
 
 /* ─── Drag shadow ───────────────────────────────────────────────────────────── */
 
-.arch-map-marker__drag-shadow {
+.superui-map-marker__drag-shadow {
   border-radius: var(--radius-full);
   position: absolute;
   inset-block-end: 0;
@@ -194,65 +194,65 @@
 
 /* ─── Variant: default ──────────────────────────────────────────────────────── */
 
-.arch-map-marker--default .arch-map-marker__head {
+.superui-map-marker--default .superui-map-marker__head {
   background-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
 }
 
-.arch-map-marker--default .arch-map-marker__tail {
+.superui-map-marker--default .superui-map-marker__tail {
   border-block-start-color: var(--color-background-inverse);
 }
 
-.arch-map-marker--default .arch-map-marker__needle {
+.superui-map-marker--default .superui-map-marker__needle {
   background-color: var(--color-background-inverse);
 }
 
 /* ─── Variant: active ───────────────────────────────────────────────────────── */
 
-.arch-map-marker--active .arch-map-marker__head {
+.superui-map-marker--active .superui-map-marker__head {
   background-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
   box-shadow: var(--shadow-lg);
 }
 
-.arch-map-marker--active .arch-map-marker__tail {
+.superui-map-marker--active .superui-map-marker__tail {
   border-block-start-color: var(--color-background-inverse);
 }
 
-.arch-map-marker--active .arch-map-marker__needle {
+.superui-map-marker--active .superui-map-marker__needle {
   background-color: var(--color-background-inverse);
 }
 
 /* ─── Variant: muted ────────────────────────────────────────────────────────── */
 
-.arch-map-marker--muted .arch-map-marker__head {
+.superui-map-marker--muted .superui-map-marker__head {
   background-color: var(--color-background-muted);
   color: var(--color-text-default);
 }
 
-.arch-map-marker--muted .arch-map-marker__tail {
+.superui-map-marker--muted .superui-map-marker__tail {
   border-block-start-color: var(--color-background-muted);
 }
 
-.arch-map-marker--muted .arch-map-marker__needle {
+.superui-map-marker--muted .superui-map-marker__needle {
   background-color: var(--color-background-muted);
 }
 
 /* ─── Location puck ─────────────────────────────────────────────────────────── */
 
-.arch-map-marker__location-puck {
+.superui-map-marker__location-puck {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.arch-map-marker__location-puck-core {
+.superui-map-marker__location-puck-core {
   border-radius: var(--radius-full);
   position: absolute;
 }
 
-.arch-map-marker__location-puck-approximation {
+.superui-map-marker__location-puck-approximation {
   border-radius: var(--radius-full);
   position: absolute;
 }

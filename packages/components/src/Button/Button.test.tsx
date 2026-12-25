@@ -62,7 +62,7 @@ describe('Button — rendering', () => {
 
   it('applies fullWidth class when fullWidth is true', () => {
     render(<Button fullWidth>Full</Button>);
-    expect(screen.getByRole('button', { name: 'Full' })).toHaveClass('arch-button--full-width');
+    expect(screen.getByRole('button', { name: 'Full' })).toHaveClass('superui-button--full-width');
   });
 
   it('forwards a ref to the underlying element', () => {
@@ -77,12 +77,12 @@ describe('Button — rendering', () => {
 
 describe('Button — kinds', () => {
   const kinds = [
-    { kind: 'primary', expectedClass: 'arch-button--primary' },
-    { kind: 'secondary', expectedClass: 'arch-button--secondary' },
-    { kind: 'tertiary', expectedClass: 'arch-button--tertiary' },
-    { kind: 'dangerPrimary', expectedClass: 'arch-button--danger-primary' },
-    { kind: 'dangerSecondary', expectedClass: 'arch-button--danger-secondary' },
-    { kind: 'dangerTertiary', expectedClass: 'arch-button--danger-tertiary' },
+    { kind: 'primary', expectedClass: 'superui-button--primary' },
+    { kind: 'secondary', expectedClass: 'superui-button--secondary' },
+    { kind: 'tertiary', expectedClass: 'superui-button--tertiary' },
+    { kind: 'dangerPrimary', expectedClass: 'superui-button--danger-primary' },
+    { kind: 'dangerSecondary', expectedClass: 'superui-button--danger-secondary' },
+    { kind: 'dangerTertiary', expectedClass: 'superui-button--danger-tertiary' },
   ] as const;
 
   kinds.forEach(({ kind, expectedClass }) => {
@@ -95,7 +95,7 @@ describe('Button — kinds', () => {
 
   it('defaults to kind="primary"', () => {
     render(<Button>Default</Button>);
-    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('arch-button--primary');
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--primary');
   });
 });
 
@@ -103,10 +103,10 @@ describe('Button — kinds', () => {
 
 describe('Button — sizes', () => {
   const sizes = [
-    { size: 'mini', expectedClass: 'arch-button--mini' },
-    { size: 'compact', expectedClass: 'arch-button--compact' },
-    { size: 'default', expectedClass: 'arch-button--default' },
-    { size: 'large', expectedClass: 'arch-button--large' },
+    { size: 'mini', expectedClass: 'superui-button--mini' },
+    { size: 'compact', expectedClass: 'superui-button--compact' },
+    { size: 'default', expectedClass: 'superui-button--default' },
+    { size: 'large', expectedClass: 'superui-button--large' },
   ] as const;
 
   sizes.forEach(({ size, expectedClass }) => {
@@ -119,7 +119,7 @@ describe('Button — sizes', () => {
 
   it('defaults to size="default"', () => {
     render(<Button>Default</Button>);
-    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('arch-button--default');
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--default');
   });
 });
 
@@ -204,13 +204,13 @@ describe('Button — loading state', () => {
 
   it('applies the loading class when loading', () => {
     render(<Button isLoading>Save</Button>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button--loading');
+    expect(screen.getByRole('button')).toHaveClass('superui-button--loading');
   });
 
   it('renders the spinner element when loading', () => {
     render(<Button isLoading>Save</Button>);
     expect(
-      screen.getByRole('button').querySelector('.arch-button__spinner')
+      screen.getByRole('button').querySelector('.superui-button__spinner')
     ).toBeInTheDocument();
   });
 });

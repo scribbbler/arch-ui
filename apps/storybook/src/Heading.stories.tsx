@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Heading } from '@arch-ui/components';
+import { Heading } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Heading',

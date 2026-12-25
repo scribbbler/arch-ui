@@ -1,9 +1,9 @@
-/* AppNavBar — arch-ui component styles
+/* AppNavBar — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar {
+.superui-app-nav-bar {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -16,7 +16,7 @@
 
 /* ─── Desktop menu layout ──────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__desktop {
+.superui-app-nav-bar__desktop {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -25,7 +25,7 @@
 
 /* ─── Spacing container ────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__spacing {
+.superui-app-nav-bar__spacing {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -35,19 +35,19 @@
 
 /* ─── Start (logo + title) ──────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__start {
+.superui-app-nav-bar__start {
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
   flex-shrink: 0;
 }
 
-.arch-app-nav-bar__logo {
+.superui-app-nav-bar__logo {
   display: inline-flex;
   align-items: center;
 }
 
-.arch-app-nav-bar__title {
+.superui-app-nav-bar__title {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-weight-semibold);
   color: var(--color-text-default);
@@ -57,7 +57,7 @@
 
 /* ─── Side menu button ─────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__side-menu-btn {
+.superui-app-nav-bar__side-menu-btn {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -72,14 +72,14 @@
   appearance: none;
 }
 
-.arch-app-nav-bar__side-menu-btn:focus-visible {
+.superui-app-nav-bar__side-menu-btn:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
 /* ─── Primary menu container ───────────────────────────────────────────────── */
 
-.arch-app-nav-bar__primary {
+.superui-app-nav-bar__primary {
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
@@ -94,7 +94,7 @@
 /* ─── Items ─────────────────────────────────────────────────────────────────── */
 
 /* Scrolls sideways when the items don't fit. */
-.arch-app-nav-bar__items {
+.superui-app-nav-bar__items {
   display: flex;
   align-items: center;
   gap: var(--spacing-40);
@@ -106,13 +106,13 @@
   padding: 0;
 }
 
-.arch-app-nav-bar__item-wrapper {
+.superui-app-nav-bar__item-wrapper {
   display: flex;
 }
 
 /* ─── Main menu item ───────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__item {
+.superui-app-nav-bar__item {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -125,29 +125,29 @@
   white-space: nowrap;
 }
 
-.arch-app-nav-bar__item:hover {
+.superui-app-nav-bar__item:hover {
   color: var(--color-text-default);
 }
 
-.arch-app-nav-bar__item--active {
+.superui-app-nav-bar__item--active {
   color: var(--color-text-default);
   border-block-end-color: var(--color-text-default);
   cursor: default;
 }
 
-.arch-app-nav-bar__item:focus-visible {
+.superui-app-nav-bar__item:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
-.arch-app-nav-bar__item-icon {
+.superui-app-nav-bar__item-icon {
   display: inline-flex;
   align-items: center;
 }
 
 /* ─── Secondary menu container ─────────────────────────────────────────────── */
 
-.arch-app-nav-bar__secondary {
+.superui-app-nav-bar__secondary {
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
@@ -161,7 +161,7 @@
 
 /* ─── User menu button ─────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__user-menu-btn {
+.superui-app-nav-bar__user-menu-btn {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -175,14 +175,14 @@
   appearance: none;
 }
 
-.arch-app-nav-bar__user-menu-btn:focus-visible {
+.superui-app-nav-bar__user-menu-btn:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
 /* ─── User profile tile ────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__profile {
+.superui-app-nav-bar__profile {
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
@@ -191,18 +191,18 @@
   block-size: 100%;
 }
 
-.arch-app-nav-bar__profile-picture {
+.superui-app-nav-bar__profile-picture {
   margin-inline-end: var(--spacing-16);
 }
 
-.arch-app-nav-bar__profile-info {
+.superui-app-nav-bar__profile-info {
   box-sizing: border-box;
   align-self: center;
 }
 
 /* ─── End (user info) ───────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__end {
+.superui-app-nav-bar__end {
   display: flex;
   align-items: center;
   margin-inline-start: auto;

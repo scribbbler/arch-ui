@@ -25,17 +25,17 @@ describe('MobileHeader — rendering', () => {
 
   it('does not render title when not provided', () => {
     const { container } = render(<MobileHeader />);
-    expect(container.querySelector('.arch-mobile-header__title')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-mobile-header__title')).not.toBeInTheDocument();
   });
 
   it('applies the base class', () => {
     render(<MobileHeader />);
-    expect(screen.getByRole('banner')).toHaveClass('arch-mobile-header');
+    expect(screen.getByRole('banner')).toHaveClass('superui-mobile-header');
   });
 
   it('applies a custom className', () => {
     render(<MobileHeader className="my-header" />);
-    expect(screen.getByRole('banner')).toHaveClass('arch-mobile-header', 'my-header');
+    expect(screen.getByRole('banner')).toHaveClass('superui-mobile-header', 'my-header');
   });
 });
 
@@ -84,7 +84,7 @@ describe('MobileHeader — action button', () => {
     const { container } = render(
       <MobileHeader actionIcon={<span>X</span>} />
     );
-    expect(container.querySelector('.arch-mobile-header__action')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-mobile-header__action')).not.toBeInTheDocument();
   });
 
   it('fires onAction when the action button is clicked', async () => {

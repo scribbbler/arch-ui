@@ -1,9 +1,9 @@
-/* RadioGroup — arch-ui component styles
+/* RadioGroup — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Fieldset reset ─────────────────────────────────────────────────────────── */
 
-.arch-radio-group {
+.superui-radio-group {
   border: none;
   padding: 0;
   margin: 0;
@@ -12,7 +12,7 @@
 
 /* ─── Legend ─────────────────────────────────────────────────────────────────── */
 
-.arch-radio-group__legend {
+.superui-radio-group__legend {
   padding: 0;
   margin-block-end: var(--spacing-component-sm);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -25,13 +25,13 @@
 
 /* ─── Items container ────────────────────────────────────────────────────────── */
 
-.arch-radio-group__items {
+.superui-radio-group__items {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-component-sm);
 }
 
-.arch-radio-group__items--horizontal {
+.superui-radio-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
   gap: var(--spacing-component-md);

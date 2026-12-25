@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Inline, Box } from '@arch-ui/components';
+import { Inline, Box } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Inline',

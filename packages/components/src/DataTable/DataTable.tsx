@@ -1,7 +1,7 @@
 import React, { forwardRef, useState, useCallback } from 'react';
-import { ArrowDownwardIcon } from '@arch-ui/icons/ArrowDownwardIcon';
-import { ArrowUpwardIcon } from '@arch-ui/icons/ArrowUpwardIcon';
-import { SwapVertIcon } from '@arch-ui/icons/SwapVertIcon';
+import { ArrowDownwardIcon } from '@superuikit/icons/ArrowDownwardIcon';
+import { ArrowUpwardIcon } from '@superuikit/icons/ArrowUpwardIcon';
+import { SwapVertIcon } from '@superuikit/icons/SwapVertIcon';
 import { useLocale } from '../Locale';
 import './DataTable.css';
 
@@ -100,8 +100,8 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   }, [data, sortKey, sortDirection]);
 
   const classes = [
-    'arch-data-table',
-    resizable && 'arch-data-table--resizable',
+    'superui-data-table',
+    resizable && 'superui-data-table--resizable',
     className,
   ]
     .filter(Boolean)
@@ -109,10 +109,10 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
 
   return (
     <div ref={ref} className={classes}>
-      <div className="arch-data-table__wrapper">
-        <table className="arch-data-table__table" aria-busy={loading}>
-          <thead className="arch-data-table__thead">
-            <tr className="arch-data-table__tr">
+      <div className="superui-data-table__wrapper">
+        <table className="superui-data-table__table" aria-busy={loading}>
+          <thead className="superui-data-table__thead">
+            <tr className="superui-data-table__tr">
               {columns.map((col) => {
                 const isSortable = sortable && col.sortable;
                 const ariaSortValue =
@@ -126,23 +126,23 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
                   <th
                     key={col.key}
                     className={[
-                      'arch-data-table__th',
-                      isSortable && 'arch-data-table__th--sortable',
+                      'superui-data-table__th',
+                      isSortable && 'superui-data-table__th--sortable',
                     ]
                       .filter(Boolean)
                       .join(' ')}
                     scope="col"
                     aria-sort={ariaSortValue}
-                    style={col.width ? ({ '--arch-data-table-col-width': col.width } as React.CSSProperties) : undefined}
+                    style={col.width ? ({ '--superui-data-table-col-width': col.width } as React.CSSProperties) : undefined}
                   >
                     {isSortable ? (
                       <button
                         type="button"
-                        className="arch-data-table__sort-button"
+                        className="superui-data-table__sort-button"
                         onClick={() => handleSort(col.key)}
                       >
                         {col.title}
-                        <span className="arch-data-table__sort-indicator" aria-hidden="true">
+                        <span className="superui-data-table__sort-indicator" aria-hidden="true">
                           {sortKey === col.key && sortDirection === 'asc' && <ArrowUpwardIcon size={16} />}
                           {sortKey === col.key && sortDirection === 'desc' && <ArrowDownwardIcon size={16} />}
                           {(sortKey !== col.key || sortDirection === 'none') && <SwapVertIcon size={16} />}
@@ -156,11 +156,11 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
               })}
             </tr>
           </thead>
-          <tbody className="arch-data-table__tbody">
+          <tbody className="superui-data-table__tbody">
             {sortedData.length === 0 && !loading ? (
-              <tr className="arch-data-table__tr">
+              <tr className="superui-data-table__tr">
                 <td
-                  className="arch-data-table__td arch-data-table__empty"
+                  className="superui-data-table__td superui-data-table__empty"
                   colSpan={columns.length}
                 >
                   {emptyMessage}
@@ -168,9 +168,9 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
               </tr>
             ) : (
               sortedData.map((row, rowIndex) => (
-                <tr key={rowIndex} className="arch-data-table__tr">
+                <tr key={rowIndex} className="superui-data-table__tr">
                   {columns.map((col) => (
-                    <td key={col.key} className="arch-data-table__td">
+                    <td key={col.key} className="superui-data-table__td">
                       {col.render ? col.render(row[col.key], row) : row[col.key]}
                     </td>
                   ))}
@@ -180,8 +180,8 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
           </tbody>
         </table>
         {loading && (
-          <div className="arch-data-table__loading" aria-live="polite">
-            <span className="arch-data-table__loading-text">{locale.datatable.loadingState}</span>
+          <div className="superui-data-table__loading" aria-live="polite">
+            <span className="superui-data-table__loading-text">{locale.datatable.loadingState}</span>
           </div>
         )}
       </div>

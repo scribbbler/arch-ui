@@ -8,7 +8,7 @@ import { Inline } from './Inline';
 describe('Inline — rendering', () => {
   it('renders without crashing', () => {
     const { container } = render(<Inline />);
-    expect(container.querySelector('.arch-inline')).toBeInTheDocument();
+    expect(container.querySelector('.superui-inline')).toBeInTheDocument();
   });
 
   it('renders children', () => {
@@ -19,17 +19,17 @@ describe('Inline — rendering', () => {
 
   it('renders a <div> by default', () => {
     const { container } = render(<Inline>Content</Inline>);
-    expect(container.querySelector('.arch-inline')?.tagName).toBe('DIV');
+    expect(container.querySelector('.superui-inline')?.tagName).toBe('DIV');
   });
 
   it('applies the base class', () => {
     const { container } = render(<Inline />);
-    expect(container.querySelector('.arch-inline')).toHaveClass('arch-inline');
+    expect(container.querySelector('.superui-inline')).toHaveClass('superui-inline');
   });
 
   it('applies a custom className', () => {
     const { container } = render(<Inline className="my-inline" />);
-    expect(container.querySelector('.arch-inline')).toHaveClass('arch-inline', 'my-inline');
+    expect(container.querySelector('.superui-inline')).toHaveClass('superui-inline', 'my-inline');
   });
 });
 
@@ -38,12 +38,12 @@ describe('Inline — rendering', () => {
 describe('Inline — as prop', () => {
   it('renders as a <ul> when as="ul"', () => {
     const { container } = render(<Inline as="ul" />);
-    expect(container.querySelector('.arch-inline')?.tagName).toBe('UL');
+    expect(container.querySelector('.superui-inline')?.tagName).toBe('UL');
   });
 
   it('renders as a <nav> when as="nav"', () => {
     const { container } = render(<Inline as="nav" />);
-    expect(container.querySelector('.arch-inline')?.tagName).toBe('NAV');
+    expect(container.querySelector('.superui-inline')?.tagName).toBe('NAV');
   });
 });
 
@@ -52,31 +52,31 @@ describe('Inline — as prop', () => {
 describe('Inline — CSS variables', () => {
   it('sets --inline-gap when gap is provided', () => {
     const { container } = render(<Inline gap="spacing-200" />);
-    const el = container.querySelector('.arch-inline') as HTMLElement;
+    const el = container.querySelector('.superui-inline') as HTMLElement;
     expect(el.style.getPropertyValue('--inline-gap')).toBe('var(--spacing-200)');
   });
 
   it('sets --inline-align when align is provided', () => {
     const { container } = render(<Inline align="center" />);
-    const el = container.querySelector('.arch-inline') as HTMLElement;
+    const el = container.querySelector('.superui-inline') as HTMLElement;
     expect(el.style.getPropertyValue('--inline-align')).toBe('center');
   });
 
   it('sets --inline-justify when justify is provided', () => {
     const { container } = render(<Inline justify="space-between" />);
-    const el = container.querySelector('.arch-inline') as HTMLElement;
+    const el = container.querySelector('.superui-inline') as HTMLElement;
     expect(el.style.getPropertyValue('--inline-justify')).toBe('space-between');
   });
 
   it('sets --inline-wrap to nowrap when wrap=false', () => {
     const { container } = render(<Inline wrap={false} />);
-    const el = container.querySelector('.arch-inline') as HTMLElement;
+    const el = container.querySelector('.superui-inline') as HTMLElement;
     expect(el.style.getPropertyValue('--inline-wrap')).toBe('nowrap');
   });
 
   it('does not set --inline-wrap when wrap=true (default)', () => {
     const { container } = render(<Inline />);
-    const el = container.querySelector('.arch-inline') as HTMLElement;
+    const el = container.querySelector('.superui-inline') as HTMLElement;
     expect(el.style.getPropertyValue('--inline-wrap')).toBe('');
   });
 });

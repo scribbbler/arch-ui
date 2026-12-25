@@ -1,10 +1,10 @@
-/* Tag — arch-ui component styles
+/* Tag — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for tag. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-tag {
+.superui-tag {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -25,7 +25,7 @@
 
 /* ─── Sizes ─────────────────────────────────────────────────────────────────── */
 
-.arch-tag--xs {
+.superui-tag--xs {
   height: var(--spacing-20);
   padding-block: var(--spacing-2);
   padding-inline: var(--spacing-4);
@@ -34,7 +34,7 @@
   font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
 
-.arch-tag--sm {
+.superui-tag--sm {
   height: var(--spacing-24);
   padding-block: var(--spacing-4);
   padding-inline: var(--spacing-6);
@@ -43,7 +43,7 @@
   font-weight: var(--typography-scale-label-small-font-weight);
 }
 
-.arch-tag--md {
+.superui-tag--md {
   height: var(--spacing-32);
   padding-block: var(--spacing-4);
   padding-inline: var(--spacing-8);
@@ -52,7 +52,7 @@
   font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
-.arch-tag--lg {
+.superui-tag--lg {
   height: var(--spacing-40);
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-10);
@@ -64,13 +64,13 @@
 
 /* ─── Hover overlay (actionable tags) ───────────────────────────────────────── */
 
-.arch-tag--clickable,
-.arch-tag--closeable {
+.superui-tag--clickable,
+.superui-tag--closeable {
   cursor: pointer;
 }
 
-.arch-tag--clickable::before,
-.arch-tag--closeable::before {
+.superui-tag--clickable::before,
+.superui-tag--closeable::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -80,35 +80,35 @@
 }
 
 @media (hover: hover) {
-  .arch-tag--clickable:hover::before,
-  .arch-tag--closeable:hover::before {
+  .superui-tag--clickable:hover::before,
+  .superui-tag--closeable:hover::before {
     /* A quarter of the overlay, so the label stays readable. */
     background-color: color-mix(in srgb, color-mix(in srgb, var(--color-background-overlay), transparent), transparent);
   }
 }
 
-.arch-tag--clickable:active::before,
-.arch-tag--closeable:active::before {
+.superui-tag--clickable:active::before,
+.superui-tag--closeable:active::before {
   background-color: color-mix(in srgb, color-mix(in srgb, var(--color-background-overlay), transparent), transparent);
 }
 
 /* ─── Focus ─────────────────────────────────────────────────────────────────── */
 
-.arch-tag--clickable:focus-visible,
-.arch-tag--closeable:focus-visible {
+.superui-tag--clickable:focus-visible,
+.superui-tag--closeable:focus-visible {
   outline: none;
   box-shadow: 0 0 0 var(--spacing-2) var(--color-border-focus);
 }
 
 /* ─── Disabled ──────────────────────────────────────────────────────────────── */
 
-.arch-tag--disabled {
+.superui-tag--disabled {
   cursor: not-allowed;
 }
 
 /* ─── Start enhancer ────────────────────────────────────────────────────────── */
 
-.arch-tag__icon {
+.superui-tag__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -116,22 +116,22 @@
   color: inherit;
 }
 
-.arch-tag--xs .arch-tag__icon,
-.arch-tag--sm .arch-tag__icon {
+.superui-tag--xs .superui-tag__icon,
+.superui-tag--sm .superui-tag__icon {
   padding-inline-end: var(--spacing-4);
 }
 
-.arch-tag--md .arch-tag__icon {
+.superui-tag--md .superui-tag__icon {
   padding-inline-end: var(--spacing-8);
 }
 
-.arch-tag--lg .arch-tag__icon {
+.superui-tag--lg .superui-tag__icon {
   padding-inline-end: var(--spacing-12);
 }
 
 /* ─── Label ──────────────────────────────────────────────────────────────────── */
 
-.arch-tag__label {
+.superui-tag__label {
   display: inline;
   overflow: hidden;
   white-space: nowrap;
@@ -140,7 +140,7 @@
 
 /* ─── Remove button ──────────────────────────────────────────────────────────── */
 
-.arch-tag__remove {
+.superui-tag__remove {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -158,7 +158,7 @@
 
 /* As tall as the tag and flush with its end. The extra class outranks Button's
    own size, which is taller than the tag. */
-.arch-tag .arch-tag__remove {
+.superui-tag .superui-tag__remove {
   inline-size: var(--spacing-24);
   block-size: var(--spacing-24);
   min-block-size: 0;
@@ -168,40 +168,40 @@
 
 /* Tint with the tag's own color. Button's gray would hide the icon on some tags. */
 @media (hover: hover) {
-  .arch-tag .arch-tag__remove:hover:not(:disabled):not([aria-disabled="true"]) {
+  .superui-tag .superui-tag__remove:hover:not(:disabled):not([aria-disabled="true"]) {
     background-color: color-mix(in srgb, color-mix(in srgb, currentColor, transparent), transparent);
   }
 }
 
-.arch-tag .arch-tag__remove:active:not(:disabled):not([aria-disabled="true"]) {
+.superui-tag .superui-tag__remove:active:not(:disabled):not([aria-disabled="true"]) {
   background-color: color-mix(in srgb, color-mix(in srgb, currentColor, transparent), transparent);
 }
 
-.arch-tag--xs .arch-tag__remove,
-.arch-tag--sm .arch-tag__remove {
+.superui-tag--xs .superui-tag__remove,
+.superui-tag--sm .superui-tag__remove {
   margin-inline-start: var(--spacing-4);
 }
 
-.arch-tag--md .arch-tag__remove {
+.superui-tag--md .superui-tag__remove {
   margin-inline-start: var(--spacing-8);
 }
 
-.arch-tag--lg .arch-tag__remove {
+.superui-tag--lg .superui-tag__remove {
   margin-inline-start: var(--spacing-12);
 }
 
-.arch-tag--disabled .arch-tag__remove {
+.superui-tag--disabled .superui-tag__remove {
   cursor: not-allowed;
 }
 
 /* ─── Variant: neutral ───────────────────────────────────────────────────────── */
 
-.arch-tag--neutral {
+.superui-tag--neutral {
   background-color: var(--color-background-muted);
   color: var(--color-text-default);
 }
 
-.arch-tag--neutral.arch-tag--secondary {
+.superui-tag--neutral.superui-tag--secondary {
   background-color: transparent;
   border-color: var(--color-border-default);
   color: var(--color-text-default);
@@ -209,12 +209,12 @@
 
 /* ─── Variant: primary ───────────────────────────────────────────────────────── */
 
-.arch-tag--primary {
+.superui-tag--primary {
   background-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
 }
 
-.arch-tag--primary.arch-tag--secondary {
+.superui-tag--primary.superui-tag--secondary {
   background-color: transparent;
   border-color: var(--color-border-strong);
   color: var(--color-text-default);
@@ -222,34 +222,34 @@
 
 /* ─── Variant: info ──────────────────────────────────────────────────────────── */
 
-.arch-tag--info {
+.superui-tag--info {
   background-color: var(--color-feedback-info-bg);
   color: var(--color-feedback-info-text);
 }
 
 /* ─── Variant: success ───────────────────────────────────────────────────────── */
 
-.arch-tag--success {
+.superui-tag--success {
   background-color: var(--color-feedback-success-bg);
   color: var(--color-feedback-success-text);
 }
 
 /* ─── Variant: warning ───────────────────────────────────────────────────────── */
 
-.arch-tag--warning {
+.superui-tag--warning {
   background-color: var(--color-feedback-warning-bg);
   color: var(--color-feedback-warning-text);
 }
 
 /* ─── Variant: danger ────────────────────────────────────────────────────────── */
 
-.arch-tag--danger {
+.superui-tag--danger {
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-feedback-danger-text);
 }
 
 /* ─── Checked (selection mode) ───────────────────────────────────────────────── */
 
-.arch-tag--checked {
+.superui-tag--checked {
   border-color: currentColor;
 }

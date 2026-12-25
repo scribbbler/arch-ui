@@ -42,15 +42,15 @@ export interface IconProps {
 const Icon = forwardRef<HTMLSpanElement, IconProps>(
   function Icon({ size = 'md', color, title, children, className }, ref) {
     const classes = [
-      'arch-icon',
-      `arch-icon--${size}`,
+      'superui-icon',
+      `superui-icon--${size}`,
       className,
     ]
       .filter(Boolean)
       .join(' ');
 
     const style = color
-      ? ({ '--arch-icon-color': `var(--${color})` } as React.CSSProperties)
+      ? ({ '--superui-icon-color': `var(--${color})` } as React.CSSProperties)
       : undefined;
 
     const isDecorative = !title;

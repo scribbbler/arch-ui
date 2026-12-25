@@ -99,12 +99,12 @@ describe('Table — caption', () => {
 describe('Table — striped', () => {
   it('does not have striped class by default', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).not.toHaveClass('arch-table--striped');
+    expect(screen.getByRole('table')).not.toHaveClass('superui-table--striped');
   });
 
-  it('applies arch-table--striped class when striped=true', () => {
+  it('applies superui-table--striped class when striped=true', () => {
     render(<BasicTable striped />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--striped');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--striped');
   });
 });
 
@@ -113,12 +113,12 @@ describe('Table — striped', () => {
 describe('Table — bordered', () => {
   it('does not have bordered class by default', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).not.toHaveClass('arch-table--bordered');
+    expect(screen.getByRole('table')).not.toHaveClass('superui-table--bordered');
   });
 
-  it('applies arch-table--bordered class when bordered=true', () => {
+  it('applies superui-table--bordered class when bordered=true', () => {
     render(<BasicTable bordered />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--bordered');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--bordered');
   });
 });
 
@@ -127,12 +127,12 @@ describe('Table — bordered', () => {
 describe('Table — size', () => {
   it('defaults to size md', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--md');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--md');
   });
 
-  it('applies arch-table--sm class when size=sm', () => {
+  it('applies superui-table--sm class when size=sm', () => {
     render(<BasicTable size="sm" />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--sm');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--sm');
   });
 });
 

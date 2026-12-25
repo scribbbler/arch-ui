@@ -1,9 +1,9 @@
-/* HeaderNavigation — arch-ui component styles
+/* HeaderNavigation — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-header-navigation {
+.superui-header-navigation {
   display: flex;
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
@@ -16,70 +16,70 @@
 
 /* :where() keeps these weaker than any class, so a styled link or a button
    rendered as a link keeps its own look. */
-:where(.arch-header-navigation) a {
+:where(.superui-header-navigation) a {
   color: inherit;
   text-decoration: none;
 }
 
-:where(.arch-header-navigation) a:where(:hover) {
+:where(.superui-header-navigation) a:where(:hover) {
   text-decoration: underline;
 }
 
-:where(.arch-header-navigation) a:where(:focus-visible) {
+:where(.superui-header-navigation) a:where(:focus-visible) {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }
 
 /* ─── Navigation list ──────────────────────────────────────────────────────── */
 
-.arch-header-navigation__list {
+.superui-header-navigation__list {
   display: flex;
   list-style: none;
   margin: 0;
   padding-inline: var(--spacing-24);
 }
 
-.arch-header-navigation__list:first-child {
+.superui-header-navigation__list:first-child {
   padding: 0;
 }
 
-.arch-header-navigation__list:last-child {
+.superui-header-navigation__list:last-child {
   padding: 0;
 }
 
 /* Alignment modifiers */
-.arch-header-navigation__list--left,
-.arch-header-navigation__list--right {
+.superui-header-navigation__list--left,
+.superui-header-navigation__list--right {
   flex-grow: 0;
   flex-shrink: 0;
   flex-basis: auto;
 }
 
-.arch-header-navigation__list--center {
+.superui-header-navigation__list--center {
   flex-grow: 1;
   flex-shrink: 1;
   flex-basis: 0%;
   justify-content: center;
 }
 
-.arch-header-navigation__list--left {
+.superui-header-navigation__list--left {
   justify-content: flex-start;
 }
 
-.arch-header-navigation__list--right {
+.superui-header-navigation__list--right {
   justify-content: flex-end;
 }
 
 /* ─── Navigation item ──────────────────────────────────────────────────────── */
 
-.arch-header-navigation__item {
+.superui-header-navigation__item {
   align-self: center;
   padding-inline-start: var(--spacing-24);
 }
 
 /* ─── Left section (legacy compat) ─────────────────────────────────────────── */
 
-.arch-header-navigation__left {
+.superui-header-navigation__left {
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
@@ -87,7 +87,7 @@
 
 /* ─── Right section (legacy compat) ────────────────────────────────────────── */
 
-.arch-header-navigation__right {
+.superui-header-navigation__right {
   display: flex;
   align-items: center;
   gap: var(--spacing-8);

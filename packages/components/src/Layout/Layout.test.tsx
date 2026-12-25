@@ -8,7 +8,7 @@ import { Layout, LayoutHeader, LayoutSidebar, LayoutContent, LayoutFooter } from
 describe('Layout — rendering', () => {
   it('renders without crashing', () => {
     const { container } = render(<Layout />);
-    expect(container.querySelector('.arch-layout')).toBeInTheDocument();
+    expect(container.querySelector('.superui-layout')).toBeInTheDocument();
   });
 
   it('renders children', () => {
@@ -18,12 +18,12 @@ describe('Layout — rendering', () => {
 
   it('renders a <div> element', () => {
     const { container } = render(<Layout />);
-    expect(container.querySelector('.arch-layout')?.tagName).toBe('DIV');
+    expect(container.querySelector('.superui-layout')?.tagName).toBe('DIV');
   });
 
   it('applies a custom className', () => {
     const { container } = render(<Layout className="my-layout" />);
-    expect(container.querySelector('.arch-layout')).toHaveClass('arch-layout', 'my-layout');
+    expect(container.querySelector('.superui-layout')).toHaveClass('superui-layout', 'my-layout');
   });
 });
 
@@ -37,12 +37,12 @@ describe('LayoutHeader', () => {
 
   it('applies the header class', () => {
     const { container } = render(<LayoutHeader>Header</LayoutHeader>);
-    expect(container.querySelector('.arch-layout__header')).toBeInTheDocument();
+    expect(container.querySelector('.superui-layout__header')).toBeInTheDocument();
   });
 
   it('applies a custom className', () => {
     const { container } = render(<LayoutHeader className="custom">Header</LayoutHeader>);
-    expect(container.querySelector('.arch-layout__header')).toHaveClass('arch-layout__header', 'custom');
+    expect(container.querySelector('.superui-layout__header')).toHaveClass('superui-layout__header', 'custom');
   });
 
   it('forwards a ref', () => {
@@ -63,7 +63,7 @@ describe('LayoutSidebar', () => {
 
   it('applies the sidebar class', () => {
     const { container } = render(<LayoutSidebar>Sidebar</LayoutSidebar>);
-    expect(container.querySelector('.arch-layout__sidebar')).toBeInTheDocument();
+    expect(container.querySelector('.superui-layout__sidebar')).toBeInTheDocument();
   });
 
   it('forwards a ref', () => {
@@ -84,7 +84,7 @@ describe('LayoutContent', () => {
 
   it('applies the content class', () => {
     const { container } = render(<LayoutContent>Main</LayoutContent>);
-    expect(container.querySelector('.arch-layout__content')).toBeInTheDocument();
+    expect(container.querySelector('.superui-layout__content')).toBeInTheDocument();
   });
 
   it('forwards a ref', () => {
@@ -105,7 +105,7 @@ describe('LayoutFooter', () => {
 
   it('applies the footer class', () => {
     const { container } = render(<LayoutFooter>Footer</LayoutFooter>);
-    expect(container.querySelector('.arch-layout__footer')).toBeInTheDocument();
+    expect(container.querySelector('.superui-layout__footer')).toBeInTheDocument();
   });
 
   it('forwards a ref', () => {

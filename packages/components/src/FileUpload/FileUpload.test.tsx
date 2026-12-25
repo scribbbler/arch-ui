@@ -29,13 +29,13 @@ describe('FileUpload — rendering', () => {
 
   it('renders a label element as the drop zone', () => {
     render(<FileUpload />);
-    const zone = document.querySelector('.arch-file-upload__zone');
+    const zone = document.querySelector('.superui-file-upload__zone');
     expect(zone?.tagName).toBe('LABEL');
   });
 
-  it('applies the arch-file-upload class to the root wrapper', () => {
+  it('applies the superui-file-upload class to the root wrapper', () => {
     const { container } = render(<FileUpload />);
-    expect(container.firstChild).toHaveClass('arch-file-upload');
+    expect(container.firstChild).toHaveClass('superui-file-upload');
   });
 
   it('applies a custom className to the root wrapper', () => {
@@ -97,10 +97,10 @@ describe('FileUpload — disabled state', () => {
     expect(input).toBeDisabled();
   });
 
-  it('applies arch-file-upload__zone--disabled class when disabled', () => {
+  it('applies superui-file-upload__zone--disabled class when disabled', () => {
     render(<FileUpload disabled />);
-    const zone = document.querySelector('.arch-file-upload__zone');
-    expect(zone).toHaveClass('arch-file-upload__zone--disabled');
+    const zone = document.querySelector('.superui-file-upload__zone');
+    expect(zone).toHaveClass('superui-file-upload__zone--disabled');
   });
 
   it('sets aria-disabled="true" on the input when disabled', () => {
@@ -115,34 +115,34 @@ describe('FileUpload — disabled state', () => {
 describe('FileUpload — drag states', () => {
   it('applies dragover class when dragging over the zone', () => {
     render(<FileUpload />);
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
     fireEvent.dragEnter(zone);
-    expect(zone).toHaveClass('arch-file-upload__zone--dragover');
+    expect(zone).toHaveClass('superui-file-upload__zone--dragover');
   });
 
   it('removes dragover class when drag leaves', () => {
     render(<FileUpload />);
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
     fireEvent.dragEnter(zone);
     fireEvent.dragLeave(zone);
-    expect(zone).not.toHaveClass('arch-file-upload__zone--dragover');
+    expect(zone).not.toHaveClass('superui-file-upload__zone--dragover');
   });
 
   it('removes dragover class on drop', () => {
     render(<FileUpload />);
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
     fireEvent.dragEnter(zone);
     fireEvent.drop(zone, {
       dataTransfer: { files: [] },
     });
-    expect(zone).not.toHaveClass('arch-file-upload__zone--dragover');
+    expect(zone).not.toHaveClass('superui-file-upload__zone--dragover');
   });
 
   it('does not enter dragover state when disabled', () => {
     render(<FileUpload disabled />);
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
     fireEvent.dragEnter(zone);
-    expect(zone).not.toHaveClass('arch-file-upload__zone--dragover');
+    expect(zone).not.toHaveClass('superui-file-upload__zone--dragover');
   });
 });
 
@@ -164,7 +164,7 @@ describe('FileUpload — file selection', () => {
   it('calls onDrop when files are dropped onto the zone', async () => {
     const onDrop = vi.fn();
     render(<FileUpload onDrop={onDrop} />);
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
     const file = makeFile('doc.pdf', 200, 'application/pdf');
 
     fireEvent.drop(zone, {
@@ -178,7 +178,7 @@ describe('FileUpload — file selection', () => {
   it('does not call onDrop when disabled', async () => {
     const onDrop = vi.fn();
     render(<FileUpload disabled onDrop={onDrop} />);
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
     const file = makeFile('doc.pdf', 200);
 
     fireEvent.drop(zone, {
@@ -199,8 +199,8 @@ describe('FileUpload — maxSize validation', () => {
 
     await userEvent.upload(input, bigFile);
 
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
-    expect(zone).toHaveClass('arch-file-upload__zone--error');
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
+    expect(zone).toHaveClass('superui-file-upload__zone--error');
   });
 
   it('renders an error message via role="alert" when file too large', async () => {
@@ -221,14 +221,14 @@ describe('FileUpload — maxSize validation', () => {
 
     await userEvent.upload(input, smallFile);
 
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
-    expect(zone).not.toHaveClass('arch-file-upload__zone--error');
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
+    expect(zone).not.toHaveClass('superui-file-upload__zone--error');
   });
 
   it('still calls onDrop with valid files when some exceed maxSize', async () => {
     const onDrop = vi.fn();
     render(<FileUpload maxSize={200} multiple onDrop={onDrop} />);
-    const zone = document.querySelector('.arch-file-upload__zone') as Element;
+    const zone = document.querySelector('.superui-file-upload__zone') as Element;
     const smallFile = makeFile('small.txt', 100);
     const bigFile = makeFile('big.txt', 500);
 

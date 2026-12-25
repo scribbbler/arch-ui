@@ -31,7 +31,7 @@ const SkipNav = forwardRef<HTMLAnchorElement, SkipNavProps>(
     <a
       ref={ref}
       href={`#${targetId}`}
-      className={`arch-skip-nav${className ? ` ${className}` : ""}`}
+      className={`superui-skip-nav${className ? ` ${className}` : ""}`}
       {...rest}
     >
       {content}

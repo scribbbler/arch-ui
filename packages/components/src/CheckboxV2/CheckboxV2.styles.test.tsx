@@ -18,7 +18,7 @@ describe('CheckboxV2 styles', () => {
   describe.each(marks)('%s', (_name, state) => {
     const renderMark = () => {
       const { container } = render(<CheckboxV2 {...state} onChange={vi.fn()} label="Label" />);
-      const box = container.querySelector('.arch-checkbox-v2__box') as HTMLElement;
+      const box = container.querySelector('.superui-checkbox-v2__box') as HTMLElement;
       return { box, mark: box.querySelector('svg') as unknown as HTMLElement };
     };
 

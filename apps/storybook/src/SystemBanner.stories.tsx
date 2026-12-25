@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { SystemBanner } from '@arch-ui/components';
+import { SystemBanner } from '@superuikit/components';
 
 const meta = {
   title: 'Messaging/SystemBanner',

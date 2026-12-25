@@ -291,7 +291,7 @@ These styles have been defined with a system in mind; the moment you deviate fro
 
 ## Supported types
 
-Arch UI defines tokens across 8 categories. Each category has its own foundation page with detailed values and usage guidance.
+Super UI defines tokens across 8 categories. Each category has its own foundation page with detailed values and usage guidance.
 
 <CategoryCardGrid items={foundationCategories.filter(c => c.id !== 'tokens')} />
 
@@ -328,7 +328,7 @@ In CSS output, tokens become custom properties prefixed with `--` and hyphen-sep
 
 <h2>Token inventory</h2>
 
-Arch UI ships tokens across 8 categories. The table below shows the token count for each category and links to its detailed foundation page.
+Super UI ships tokens across 8 categories. The table below shows the token count for each category and links to its detailed foundation page.
 
 | Category | Tokens | Primitive file | Semantic file | Foundation page |
 |---|---|---|---|---|
@@ -467,7 +467,7 @@ See [Border foundation page](/foundations/border).
 Import the token stylesheet at your app's entry point:
 
 ```tsx
-import '@arch-ui/tokens/css';
+import '@superuikit/tokens/css';
 ```
 
 Then reference tokens as CSS custom properties with `var()`:

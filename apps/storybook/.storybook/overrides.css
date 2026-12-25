@@ -4,7 +4,7 @@ body {
 }
 
 /* Constrain story preview width — centered layout */
-.arch-storybook-container {
+.superui-storybook-container {
   min-width: 320px;
   max-width: 600px;
   margin: 0 auto;

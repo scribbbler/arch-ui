@@ -1,4 +1,4 @@
-/* ButtonTimed — arch-ui component styles
+/* ButtonTimed — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Renders a Button, so base, size, kind, focus, and disabled styles come from
    Button.css. This file adds the countdown overlay and the timer text. */
@@ -6,14 +6,14 @@
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
 /* Keeps the overlay above the button background and below the text. */
-.arch-button-timed {
+.superui-button-timed {
   isolation: isolate;
 }
 
 /* ─── Progress overlay ──────────────────────────────────────────────────────── */
 /* ::before is the overlay, which shrinks toward the inline-start edge. */
 
-.arch-button-timed__progress {
+.superui-button-timed__progress {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -23,18 +23,18 @@
 }
 
 /* Same corners as Button, so the overlay and focus ring follow its shape. */
-.arch-button-timed--mini .arch-button-timed__progress,
-.arch-button-timed--compact .arch-button-timed__progress {
+.superui-button-timed--mini .superui-button-timed__progress,
+.superui-button-timed--compact .superui-button-timed__progress {
   border-radius: var(--radius-component-sm);
 }
 
 /* Disabled text is already faint. The paused animation keeps its place. */
-.arch-button-timed--disabled .arch-button-timed__progress {
+.superui-button-timed--disabled .superui-button-timed__progress {
   visibility: hidden;
 }
 
 /* A quarter-strength overlay: each color-mix() halves it. Keeps text at 4.5:1. */
-.arch-button-timed__progress::before {
+.superui-button-timed__progress::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -44,50 +44,50 @@
     transparent
   );
   transform-origin: left;
-  animation-name: arch-button-timed-countdown;
-  animation-duration: var(--arch-button-timed-duration, 0s);
+  animation-name: superui-button-timed-countdown;
+  animation-duration: var(--superui-button-timed-duration, 0s);
   animation-timing-function: linear;
   animation-fill-mode: both;
   animation-play-state: paused;
 }
 
-.arch-button-timed__progress--running::before {
+.superui-button-timed__progress--running::before {
   animation-play-state: running;
 }
 
-.arch-button-timed__progress:dir(rtl)::before {
+.superui-button-timed__progress:dir(rtl)::before {
   transform-origin: right;
 }
 
 /* White text on a solid fill gets more readable as the overlay gets darker. */
-.arch-button-timed--primary .arch-button-timed__progress::before,
-.arch-button-timed--danger-primary .arch-button-timed__progress::before {
+.superui-button-timed--primary .superui-button-timed__progress::before,
+.superui-button-timed--danger-primary .superui-button-timed__progress::before {
   background-color: var(--color-background-overlay);
 }
 
-@keyframes arch-button-timed-countdown {
+@keyframes superui-button-timed-countdown {
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
 }
 
 /* Reduced motion: step once per second, with the number. */
 @media (prefers-reduced-motion: reduce) {
-  .arch-button-timed__progress::before {
+  .superui-button-timed__progress::before {
     animation: none;
-    transform: scaleX(var(--arch-button-timed-progress, 1));
+    transform: scaleX(var(--superui-button-timed-progress, 1));
   }
 }
 
 /* ─── Kind: Secondary, pressed ──────────────────────────────────────────────── */
 /* The overlay needs stronger text than Button uses here. */
 
-.arch-button-timed--secondary:active:not(:disabled) {
+.superui-button-timed--secondary:active:not(:disabled) {
   color: var(--color-text-default);
 }
 
 /* ─── Timer text ────────────────────────────────────────────────────────────── */
 
-.arch-button-timed__timer {
+.superui-button-timed__timer {
   font-weight: var(--typography-weight-regular);
   font-variant-numeric: tabular-nums;
 }
@@ -96,7 +96,7 @@
 /* The overlay covers the inner half of Button's focus ring, so draw that half
    again above the overlay. */
 
-.arch-button-timed:focus-visible .arch-button-timed__progress::after {
+.superui-button-timed:focus-visible .superui-button-timed__progress::after {
   content: "";
   position: absolute;
   inset: 0;

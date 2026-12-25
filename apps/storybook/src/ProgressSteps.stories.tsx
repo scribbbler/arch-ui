@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ProgressSteps } from '@arch-ui/components';
+import { ProgressSteps } from '@superuikit/components';
 
 const steps = [
   { label: 'Account', description: 'Create your account' },

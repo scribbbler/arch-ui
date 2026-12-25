@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
-import { InfoIcon } from '@arch-ui/icons/InfoIcon';
-import { WarningIcon } from '@arch-ui/icons/WarningIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { InfoIcon } from '@superuikit/icons/InfoIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
 import { DEFAULT_LABELS, type AlertLabels } from './Alert.labels';
@@ -74,8 +74,8 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     icon === undefined ? defaultIcons[variant] : icon;
 
   const classes = [
-    'arch-alert',
-    `arch-alert--${variant}`,
+    'superui-alert',
+    `superui-alert--${variant}`,
     className,
   ]
     .filter(Boolean)
@@ -84,16 +84,16 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   return (
     <div ref={ref} role={role} className={classes}>
       {resolvedIcon !== null && (
-        <span className="arch-alert__icon" aria-hidden="true">
+        <span className="superui-alert__icon" aria-hidden="true">
           {resolvedIcon}
         </span>
       )}
-      <span className="arch-alert__body">
+      <span className="superui-alert__body">
         {title && (
-          <strong className="arch-alert__title">{title}</strong>
+          <strong className="superui-alert__title">{title}</strong>
         )}
         {description && (
-          <span className="arch-alert__description">{description}</span>
+          <span className="superui-alert__description">{description}</span>
         )}
       </span>
       {showClose && (
@@ -101,7 +101,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
           kind="tertiary"
           size="compact"
           shape="square"
-          className="arch-alert__close"
+          className="superui-alert__close"
           aria-label={mergedLabels.dismiss}
           onClick={onClose}
           startEnhancer={<CloseIcon size={16} />}

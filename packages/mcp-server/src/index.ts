@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * @arch-ui/mcp-server
+ * @superuikit/mcp-server
  *
- * MCP server for agent consumption of the Arch Design System.
+ * MCP server for agent consumption of the Super UI Design System.
  * Exposes tools for querying components, tokens, patterns, and validation.
  * Uses stdio transport.
  */
@@ -31,7 +31,7 @@ loadAll();
 /* ─── Server setup ───────────────────────────────────────────────────────────── */
 
 const server = new McpServer({
-  name: 'arch-ui',
+  name: 'superuikit',
   version: '0.1.0',
 });
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { PaymentCard } from '@arch-ui/components';
+import { PaymentCard } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/PaymentCard',

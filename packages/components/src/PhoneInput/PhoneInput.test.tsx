@@ -29,12 +29,12 @@ describe('PhoneInput — rendering', () => {
 
   it('applies the base class', () => {
     const { container } = render(<PhoneInput />);
-    expect(container.querySelector('.arch-phone-input')).toBeInTheDocument();
+    expect(container.querySelector('.superui-phone-input')).toBeInTheDocument();
   });
 
   it('applies a custom className', () => {
     const { container } = render(<PhoneInput className="my-phone" />);
-    expect(container.querySelector('.arch-phone-input')).toHaveClass('arch-phone-input', 'my-phone');
+    expect(container.querySelector('.superui-phone-input')).toHaveClass('superui-phone-input', 'my-phone');
   });
 
   it('has type="tel" on the input', () => {
@@ -70,7 +70,7 @@ describe('PhoneInput — sizes', () => {
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
       const { container } = render(<PhoneInput size={size} />);
-      expect(container.querySelector('.arch-phone-input')).toHaveClass(`arch-phone-input--${size}`);
+      expect(container.querySelector('.superui-phone-input')).toHaveClass(`superui-phone-input--${size}`);
     });
   });
 });
@@ -80,17 +80,17 @@ describe('PhoneInput — sizes', () => {
 describe('PhoneInput — states', () => {
   it('applies error class', () => {
     const { container } = render(<PhoneInput error />);
-    expect(container.querySelector('.arch-phone-input')).toHaveClass('arch-phone-input--error');
+    expect(container.querySelector('.superui-phone-input')).toHaveClass('superui-phone-input--error');
   });
 
   it('applies positive class', () => {
     const { container } = render(<PhoneInput positive />);
-    expect(container.querySelector('.arch-phone-input')).toHaveClass('arch-phone-input--positive');
+    expect(container.querySelector('.superui-phone-input')).toHaveClass('superui-phone-input--positive');
   });
 
   it('applies disabled class and disables input', () => {
     const { container } = render(<PhoneInput disabled />);
-    expect(container.querySelector('.arch-phone-input')).toHaveClass('arch-phone-input--disabled');
+    expect(container.querySelector('.superui-phone-input')).toHaveClass('superui-phone-input--disabled');
     expect(screen.getByLabelText('Phone number')).toBeDisabled();
   });
 

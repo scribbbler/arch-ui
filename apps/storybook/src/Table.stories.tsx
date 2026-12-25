@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Table, Thead, Tbody, Tr, Th, Td } from '@arch-ui/components';
+import { Table, Thead, Tbody, Tr, Th, Td } from '@superuikit/components';
 
 function SampleRows() {
   return (

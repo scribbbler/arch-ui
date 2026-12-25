@@ -1,18 +1,18 @@
-/* Avatar — arch-ui component styles
+/* Avatar — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for avatar.
    Sizes and font scales are defined below. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-avatar {
+.superui-avatar {
   display: inline-block;
   box-sizing: border-box;
   overflow: hidden;
   flex-shrink: 0;
 
-  inline-size: var(--arch-avatar-size);
-  block-size: var(--arch-avatar-size);
+  inline-size: var(--superui-avatar-size);
+  block-size: var(--superui-avatar-size);
 
   font-family: inherit;
   user-select: none;
@@ -20,17 +20,17 @@
 
 /* ─── Shape ──────────────────────────────────────────────────────────────────── */
 
-.arch-avatar--circle {
+.superui-avatar--circle {
   border-radius: var(--radius-full);
 }
 
-.arch-avatar--square {
+.superui-avatar--square {
   border-radius: var(--radius-md);
 }
 
 /* ─── Fallback background (behind initials) ──────────────────────────────────── */
 
-.arch-avatar--fallback {
+.superui-avatar--fallback {
   background-color: var(--color-background-inverse);
 }
 
@@ -44,45 +44,45 @@
    xxlarge: 112px DisplayMedium (52px)
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-avatar--xsmall {
-  --arch-avatar-size: var(--spacing-24);
+.superui-avatar--xsmall {
+  --superui-avatar-size: var(--spacing-24);
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
 
-.arch-avatar--small {
-  --arch-avatar-size: var(--spacing-36);
+.superui-avatar--small {
+  --superui-avatar-size: var(--spacing-36);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
-.arch-avatar--medium {
-  --arch-avatar-size: var(--spacing-48);
+.superui-avatar--medium {
+  --superui-avatar-size: var(--spacing-48);
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
 }
 
-.arch-avatar--large {
-  --arch-avatar-size: var(--spacing-64);
+.superui-avatar--large {
+  --superui-avatar-size: var(--spacing-64);
   font-size: var(--typography-scale-heading-medium-font-size);
   font-weight: var(--typography-scale-heading-medium-font-weight);
 }
 
-.arch-avatar--xlarge {
-  --arch-avatar-size: var(--spacing-80);
+.superui-avatar--xlarge {
+  --superui-avatar-size: var(--spacing-80);
   font-size: var(--typography-scale-heading-xlarge-font-size);
   font-weight: var(--typography-scale-heading-xlarge-font-weight);
 }
 
-.arch-avatar--xxlarge {
-  --arch-avatar-size: var(--spacing-112);
+.superui-avatar--xxlarge {
+  --superui-avatar-size: var(--spacing-112);
   font-size: var(--typography-scale-display-medium-font-size);
   font-weight: var(--typography-scale-display-medium-font-weight);
 }
 
 /* ─── Image ──────────────────────────────────────────────────────────────────── */
 
-.arch-avatar__image {
+.superui-avatar__image {
   display: block;
   inline-size: 100%;
   block-size: 100%;
@@ -92,7 +92,7 @@
 
 /* ─── Initials ───────────────────────────────────────────────────────────────── */
 
-.arch-avatar__initials {
+.superui-avatar__initials {
   display: flex;
   align-items: center;
   justify-content: center;

@@ -145,10 +145,10 @@ This keeps sessions focused and ensures discovered work is not lost.
 
 | Package | What it owns | What it must not do |
 |---|---|---|
-| `@arch-ui/tokens` | All token values and outputs | Import from components |
-| `@arch-ui/components` | All React components and manifests | Hardcode any values |
-| `@arch-ui/icons` | SVG icon set and React wrappers | Define tokens |
-| `@arch-ui/mcp-server` | MCP tools and data loading | Contain component logic |
+| `@superuikit/tokens` | All token values and outputs | Import from components |
+| `@superuikit/components` | All React components and manifests | Hardcode any values |
+| `@superuikit/icons` | SVG icon set and React wrappers | Define tokens |
+| `@superuikit/mcp-server` | MCP tools and data loading | Contain component logic |
 | `apps/docs` | Documentation site | Be the source of truth for anything |
 | `apps/storybook` | Component explorer | Duplicate manifest content |
 

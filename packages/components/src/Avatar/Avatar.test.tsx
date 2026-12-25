@@ -47,7 +47,7 @@ describe('Avatar — image', () => {
   it('applies the image class to the img element', () => {
     const { container } = render(<Avatar src="/avatar.jpg" name="Jane Doe" />);
     const img = container.querySelector('img');
-    expect(img).toHaveClass('arch-avatar__image');
+    expect(img).toHaveClass('superui-avatar__image');
   });
 });
 
@@ -86,7 +86,7 @@ describe('Avatar — initials fallback', () => {
     const { container } = render(<Avatar src="/bad-url.jpg" name="Jane Doe" />);
     const img = container.querySelector('img');
     if (img) fireEvent.error(img);
-    expect(container.querySelector('.arch-avatar__initials')).toBeInTheDocument();
+    expect(container.querySelector('.superui-avatar__initials')).toBeInTheDocument();
   });
 });
 
@@ -98,13 +98,13 @@ describe('Avatar — sizes', () => {
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
       const { container } = render(<Avatar name="Jane Doe" size={size} />);
-      expect(container.firstChild).toHaveClass(`arch-avatar--${size}`);
+      expect(container.firstChild).toHaveClass(`superui-avatar--${size}`);
     });
   });
 
   it('defaults to size="medium"', () => {
     const { container } = render(<Avatar name="Jane Doe" />);
-    expect(container.firstChild).toHaveClass('arch-avatar--medium');
+    expect(container.firstChild).toHaveClass('superui-avatar--medium');
   });
 });
 
@@ -113,17 +113,17 @@ describe('Avatar — sizes', () => {
 describe('Avatar — shapes', () => {
   it('applies the circle shape class', () => {
     const { container } = render(<Avatar name="Jane Doe" shape="circle" />);
-    expect(container.firstChild).toHaveClass('arch-avatar--circle');
+    expect(container.firstChild).toHaveClass('superui-avatar--circle');
   });
 
   it('applies the square shape class', () => {
     const { container } = render(<Avatar name="Jane Doe" shape="square" />);
-    expect(container.firstChild).toHaveClass('arch-avatar--square');
+    expect(container.firstChild).toHaveClass('superui-avatar--square');
   });
 
   it('defaults to shape="circle"', () => {
     const { container } = render(<Avatar name="Jane Doe" />);
-    expect(container.firstChild).toHaveClass('arch-avatar--circle');
+    expect(container.firstChild).toHaveClass('superui-avatar--circle');
   });
 });
 

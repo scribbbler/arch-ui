@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Reusable preview card pattern for Arch UI docs.
+ * Reusable preview card pattern for Super UI docs.
  *
  * Use `<PreviewGrid>` to lay out a responsive grid of cards, and
  * `<PreviewCard>` for each card. Every card in a row stretches to match

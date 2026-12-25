@@ -1,4 +1,4 @@
-.arch-box {
+.superui-box {
   padding: var(--box-padding);
   padding-inline: var(--box-padding-x, var(--box-padding));
   padding-block: var(--box-padding-y, var(--box-padding));

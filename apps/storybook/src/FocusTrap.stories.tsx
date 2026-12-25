@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { FocusTrap } from '@arch-ui/components';
+import { FocusTrap } from '@superuikit/components';
 
 const meta = {
   title: 'Accessibility/FocusTrap',

@@ -6,7 +6,7 @@
  * color tokens, so they can be tuned independently of product UI.
  */
 
-.arch-status-badge {
+.superui-status-badge {
   display: inline-flex;
   align-items: center;
   padding: 6px 12px;
@@ -18,42 +18,42 @@
   white-space: nowrap;
 }
 
-.arch-status-badge--draft {
+.superui-status-badge--draft {
   background: #eeeeee;
   color: #000000;
 }
 
-.arch-status-badge--beta {
+.superui-status-badge--beta {
   background: #e8efff;
   color: #0b4fd6;
 }
 
-.arch-status-badge--stable {
+.superui-status-badge--stable {
   background: #e1f5e9;
   color: #006b3a;
 }
 
-.arch-status-badge--deprecated {
+.superui-status-badge--deprecated {
   background: #fce8e6;
   color: #9f0606;
 }
 
-[data-theme='dark'] .arch-status-badge--draft {
+[data-theme='dark'] .superui-status-badge--draft {
   background: #2e2e2e;
   color: #ffffff;
 }
 
-[data-theme='dark'] .arch-status-badge--beta {
+[data-theme='dark'] .superui-status-badge--beta {
   background: #1a2c5c;
   color: #a8c2ff;
 }
 
-[data-theme='dark'] .arch-status-badge--stable {
+[data-theme='dark'] .superui-status-badge--stable {
   background: #143d25;
   color: #7fd8a3;
 }
 
-[data-theme='dark'] .arch-status-badge--deprecated {
+[data-theme='dark'] .superui-status-badge--deprecated {
   background: #4a1414;
   color: #ffa8a2;
 }

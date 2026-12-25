@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TableGrid, TableGridHeader, TableGridCell } from '@arch-ui/components';
+import { TableGrid, TableGridHeader, TableGridCell } from '@superuikit/components';
 
 const meta = {
   title: 'Data and Tables/TableGrid',

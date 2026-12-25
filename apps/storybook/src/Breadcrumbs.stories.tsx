@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Breadcrumbs } from '@arch-ui/components';
-import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
+import { Breadcrumbs } from '@superuikit/components';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 
 const meta = {
   title: 'Navigation/Breadcrumbs',

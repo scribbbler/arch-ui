@@ -177,7 +177,7 @@ function Tooltip({
           id={tooltipId}
           ref={tooltipRef}
           role="tooltip"
-          className={`arch-tooltip ${visible ? 'arch-tooltip--visible' : 'arch-tooltip--hidden'}`}
+          className={`superui-tooltip ${visible ? 'superui-tooltip--visible' : 'superui-tooltip--hidden'}`}
           style={{ top: coords.top, left: coords.left, position: 'absolute' }}
         >
           {content}

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { DataTable } from '@arch-ui/components';
+import { DataTable } from '@superuikit/components';
 
 const sampleColumns = [
   { key: 'name', title: 'Name', sortable: true },

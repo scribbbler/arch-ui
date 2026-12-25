@@ -1,5 +1,5 @@
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
-import { OpenInNewIcon } from "@arch-ui/icons/OpenInNewIcon";
+import { OpenInNewIcon } from "@superuikit/icons/OpenInNewIcon";
 import "./Link.css";
 
 type LinkVariant = "default" | "subtle" | "inverse";
@@ -34,9 +34,9 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
     ref,
   ) => {
     const classes = [
-      "arch-link",
-      `arch-link--${variant}`,
-      animateUnderline ? "arch-link--animate-underline" : "",
+      "superui-link",
+      `superui-link--${variant}`,
+      animateUnderline ? "superui-link--animate-underline" : "",
       className,
     ]
       .filter(Boolean)
@@ -66,7 +66,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       >
         {children}
         {external && (
-          <OpenInNewIcon className="arch-link__external-icon" size={16} />
+          <OpenInNewIcon className="superui-link__external-icon" size={16} />
         )}
       </a>
     );

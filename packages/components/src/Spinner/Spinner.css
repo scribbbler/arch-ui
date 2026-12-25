@@ -1,11 +1,11 @@
-/* Spinner — arch-ui component styles
+/* Spinner — Super UI component styles
    Visual design for spinner.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Keyframe ───────────────────────────────────────────────────────────────── */
 
-@keyframes arch-spinner-rotate {
+@keyframes superui-spinner-rotate {
   from {
     transform: rotate(0deg);
   }
@@ -16,38 +16,38 @@
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-spinner {
+.superui-spinner {
   display: block;
   flex-shrink: 0;
   border-style: solid;
   border-radius: var(--radius-component-full);
   border-color: var(--color-background-subtle);
   border-block-start-color: var(--color-action-primary);
-  animation: arch-spinner-rotate var(--motion-duration-slow) linear infinite;
+  animation: superui-spinner-rotate var(--motion-duration-slow) linear infinite;
   cursor: wait;
 }
 
 /* ─── Sizes — xs=16px/2px, sm=24px/2px, md=28px/4px, lg=32px/8px ─────────────── */
 
-.arch-spinner--xs {
+.superui-spinner--xs {
   inline-size: var(--spacing-16);
   block-size: var(--spacing-16);
   border-width: var(--spacing-2);
 }
 
-.arch-spinner--sm {
+.superui-spinner--sm {
   inline-size: var(--spacing-24);
   block-size: var(--spacing-24);
   border-width: var(--spacing-2);
 }
 
-.arch-spinner--md {
+.superui-spinner--md {
   inline-size: var(--spacing-28);
   block-size: var(--spacing-28);
   border-width: var(--spacing-4);
 }
 
-.arch-spinner--lg {
+.superui-spinner--lg {
   inline-size: var(--spacing-32);
   block-size: var(--spacing-32);
   border-width: var(--spacing-8);
@@ -56,7 +56,7 @@
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-spinner {
+  .superui-spinner {
     animation: none;
     border-color: var(--color-background-subtle);
     border-block-start-color: var(--color-action-primary);

@@ -62,8 +62,8 @@ describe("icons", () => {
   it("mirrors directional icons only", () => {
     const back = render(<ArrowBackIcon />).container.querySelector("svg");
     const heart = render(<FavoriteIcon />).container.querySelector("svg");
-    expect(back?.classList.contains("arch-icon--rtl")).toBe(true);
-    expect(heart?.classList.contains("arch-icon--rtl")).toBe(false);
+    expect(back?.classList.contains("superui-icon--rtl")).toBe(true);
+    expect(heart?.classList.contains("superui-icon--rtl")).toBe(false);
   });
 
   it("keeps the names used before Material Symbols", () => {

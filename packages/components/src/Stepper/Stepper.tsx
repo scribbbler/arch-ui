@@ -1,6 +1,6 @@
 import React, { forwardRef, useCallback } from 'react';
-import { AddIcon } from '@arch-ui/icons/AddIcon';
-import { RemoveIcon } from '@arch-ui/icons/RemoveIcon';
+import { AddIcon } from '@superuikit/icons/AddIcon';
+import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
 import { Button } from '../Button';
 import './Stepper.css';
 
@@ -69,8 +69,8 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   const atMax = value >= max;
 
   const classes = [
-    'arch-stepper',
-    `arch-stepper--${size}`,
+    'superui-stepper',
+    `superui-stepper--${size}`,
     className,
   ]
     .filter(Boolean)
@@ -86,10 +86,10 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         onClick={handleDecrement}
         aria-label="Decrease value"
         startEnhancer={<RemoveIcon size={16} />}
-        className="arch-stepper__button arch-stepper__button--minus"
+        className="superui-stepper__button superui-stepper__button--minus"
       />
       <span
-        className="arch-stepper__value"
+        className="superui-stepper__value"
         aria-live="polite"
         aria-label={`Current value: ${value}`}
       >
@@ -103,7 +103,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         onClick={handleIncrement}
         aria-label="Increase value"
         startEnhancer={<AddIcon size={16} />}
-        className="arch-stepper__button arch-stepper__button--plus"
+        className="superui-stepper__button superui-stepper__button--plus"
       />
     </div>
   );

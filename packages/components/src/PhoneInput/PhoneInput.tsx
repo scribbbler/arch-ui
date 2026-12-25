@@ -1,6 +1,6 @@
 import React, { forwardRef, useCallback, useMemo } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -135,14 +135,14 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   }
 
   const wrapperClasses = [
-    'arch-phone-input',
-    `arch-phone-input--${sizeClass}`,
-    error ? 'arch-phone-input--error' : '',
-    positive && !error ? 'arch-phone-input--positive' : '',
-    disabled ? 'arch-phone-input--disabled' : '',
-    complete && 'arch-phone-input--complete',
-    incomplete && 'arch-phone-input--incomplete',
-    loading && 'arch-phone-input--loading',
+    'superui-phone-input',
+    `superui-phone-input--${sizeClass}`,
+    error ? 'superui-phone-input--error' : '',
+    positive && !error ? 'superui-phone-input--positive' : '',
+    disabled ? 'superui-phone-input--disabled' : '',
+    complete && 'superui-phone-input--complete',
+    incomplete && 'superui-phone-input--incomplete',
+    loading && 'superui-phone-input--loading',
     className,
   ]
     .filter(Boolean)
@@ -159,7 +159,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
         kind="secondary"
         size={BUTTON_SIZE_MAP[size]}
         disabled={disabled}
-        className="arch-phone-input__country-btn"
+        className="superui-phone-input__country-btn"
         type="button"
         aria-label={`Country code ${country} ${dialCode}`}
       >
@@ -176,10 +176,10 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
         aria-invalid={error ? true : undefined}
         aria-disabled={disabled ? true : undefined}
         aria-label="Phone number"
-        className={`arch-phone-input__input arch-phone-input__input--${sizeClass}`}
+        className={`superui-phone-input__input superui-phone-input__input--${sizeClass}`}
       />
       {trailingIcon && (
-        <span className="arch-phone-input__trailing-icon" aria-hidden="true">
+        <span className="superui-phone-input__trailing-icon" aria-hidden="true">
           {trailingIcon}
         </span>
       )}

@@ -23,9 +23,9 @@ describe('Card — rendering', () => {
     expect(container.firstChild).toHaveClass('my-class');
   });
 
-  it('always has the arch-card base class', () => {
+  it('always has the superui-card base class', () => {
     const { container } = render(<Card>Content</Card>);
-    expect(container.firstChild).toHaveClass('arch-card');
+    expect(container.firstChild).toHaveClass('superui-card');
   });
 
   it('forwards ref to the root element', () => {
@@ -43,7 +43,7 @@ describe('Card — padding', () => {
       <Card padding="spacing-component-lg">Content</Card>
     );
     const card = container.firstChild as HTMLElement;
-    expect(card.style.getPropertyValue('--arch-card-padding')).toBe(
+    expect(card.style.getPropertyValue('--superui-card-padding')).toBe(
       'var(--spacing-component-lg)'
     );
   });
@@ -51,7 +51,7 @@ describe('Card — padding', () => {
   it('defaults to spacing-component-md', () => {
     const { container } = render(<Card>Content</Card>);
     const card = container.firstChild as HTMLElement;
-    expect(card.style.getPropertyValue('--arch-card-padding')).toBe(
+    expect(card.style.getPropertyValue('--superui-card-padding')).toBe(
       'var(--spacing-component-md)'
     );
   });
@@ -96,9 +96,9 @@ describe('Card — clickable with role=button', () => {
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  it('has the arch-card--clickable class', () => {
+  it('has the superui-card--clickable class', () => {
     render(<Card clickable onClick={vi.fn()}>Card</Card>);
-    expect(screen.getByRole('button')).toHaveClass('arch-card--clickable');
+    expect(screen.getByRole('button')).toHaveClass('superui-card--clickable');
   });
 });
 
@@ -131,17 +131,17 @@ describe('Card — clickable link', () => {
 describe('Card — sub-components', () => {
   it('renders CardHeader with correct class', () => {
     const { container } = render(<CardHeader>Header</CardHeader>);
-    expect(container.firstChild).toHaveClass('arch-card__header');
+    expect(container.firstChild).toHaveClass('superui-card__header');
   });
 
   it('renders CardBody with correct class', () => {
     const { container } = render(<CardBody>Body</CardBody>);
-    expect(container.firstChild).toHaveClass('arch-card__body');
+    expect(container.firstChild).toHaveClass('superui-card__body');
   });
 
   it('renders CardFooter with correct class', () => {
     const { container } = render(<CardFooter>Footer</CardFooter>);
-    expect(container.firstChild).toHaveClass('arch-card__footer');
+    expect(container.firstChild).toHaveClass('superui-card__footer');
   });
 
   it('CardHeader forwards ref', () => {

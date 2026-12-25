@@ -36,7 +36,7 @@ const docFrontmatter = loadDocFrontmatter(path.join(__dirname, 'docs'));
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Arch Design System',
+  title: 'Super UI Design System',
   tagline: '58 components, with MCP server for AI agents',
   url: process.env.DOCS_URL || 'https://arch-ui.dev',
   baseUrl: process.env.DOCS_BASE_URL || '/',
@@ -70,7 +70,7 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       navbar: {
-        title: 'Arch UI',
+        title: 'Super UI',
         items: [
           { type: 'docSidebar', sidebarId: 'foundations', position: 'left', label: 'Foundations' },
           { type: 'docSidebar', sidebarId: 'components', position: 'left', label: 'Components' },

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Popover } from '@arch-ui/components';
+import { Popover } from '@superuikit/components';
 
 function PopoverDemo(props: Omit<React.ComponentProps<typeof Popover>, 'children' | 'isOpen' | 'onClose' | 'content'> & { content?: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);

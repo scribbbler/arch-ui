@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Alert } from '@arch-ui/components';
-import { StarIcon } from '@arch-ui/icons/StarIcon';
+import { Alert } from '@superuikit/components';
+import { StarIcon } from '@superuikit/icons/StarIcon';
 
 const meta = {
   title: 'Messaging/Alert',

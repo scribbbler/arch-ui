@@ -58,7 +58,7 @@ const Icon: ForwardRefExoticComponent<
         aria-hidden={ariaLabel ? undefined : true}
         aria-label={ariaLabel}
         role={ariaLabel ? "img" : undefined}
-        className={`arch-icon${rtl ? " arch-icon--rtl" : ""}${className ? ` ${className}` : ""}`}
+        className={`superui-icon${rtl ? " superui-icon--rtl" : ""}${className ? ` ${className}` : ""}`}
         style={style}
         {...rest}
       >

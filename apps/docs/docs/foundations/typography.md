@@ -1,7 +1,7 @@
 ---
 sidebar_label: Typography
 title: Typography
-description: Arch typography is flexible and modular and can be used in various ways. Below are the principles behind how our type system was created and examples of how it can be used.
+description: Super UI typography is flexible and modular and can be used in various ways. Below are the principles behind how our type system was created and examples of how it can be used.
 eyebrow: Styles
 status: Draft
 hide_title: true
@@ -12,8 +12,8 @@ import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import Preview from '@site/src/components/PreviewCard';
 import PageHeader from '@site/src/components/PageHeader';
-import { CircleIcon } from '@arch-ui/icons/CircleIcon';
-import { SquareIcon } from '@arch-ui/icons/SquareIcon';
+import { CircleIcon } from '@superuikit/icons/CircleIcon';
+import { SquareIcon } from '@superuikit/icons/SquareIcon';
 
 <PageHeader />
 
@@ -45,7 +45,7 @@ Type styles, labels, text styles, type, font
 
 ### Go big
 
-We prioritize larger font sizes because Arch values legibility and accessibility. We love our type and aren't afraid to let it shine.
+We prioritize larger font sizes because Super UI values legibility and accessibility. We love our type and aren't afraid to let it shine.
 
 ---
 
@@ -100,7 +100,7 @@ Much like notes written in this key on a music scale, our type sizes create a vi
 
 Our scale is modeled after the intervals in a major second musical scale (ratio of 8:9). Songs created with the major second musical scale are upbeat and happy, the feelings we want our design system to evoke. Some common examples are "Happy Birthday" and "Frère Jacques."
 
-Arch UI leverages a modular scale to define a set of harmonious and hierarchical type sizes. It starts with a base font size of 14 and scales by multiplying 1.125 at each interval. We've chosen a key set of sizes from this scale that work well across interfaces.
+Super UI leverages a modular scale to define a set of harmonious and hierarchical type sizes. It starts with a base font size of 14 and scales by multiplying 1.125 at each interval. We've chosen a key set of sizes from this scale that work well across interfaces.
 
 <div className="type-scale-visual">
   <span style={{fontSize: '12px'}}>12</span>
@@ -166,7 +166,7 @@ We also support additional sizes exclusively for creating more visual emphasis o
 
 ### Fonts
 
-The default font family that Arch UI uses is **Inter**. It comes with three distinct typefaces: **Display**, **Text**, and **Mono**.
+The default font family that Super UI uses is **Inter**. It comes with three distinct typefaces: **Display**, **Text**, and **Mono**.
 
 They are all used in different sizes and weights throughout our [typography tokens](/foundations/tokens).
 

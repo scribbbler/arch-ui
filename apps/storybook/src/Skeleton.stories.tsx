@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Skeleton } from '@arch-ui/components';
+import { Skeleton } from '@superuikit/components';
 
 const meta = {
   title: 'Indicators and Status/Skeleton',

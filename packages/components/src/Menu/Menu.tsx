@@ -58,7 +58,7 @@ function getItemKeys(items: MenuItem[]): string[] {
  */
 const Menu = forwardRef<HTMLUListElement, MenuProps>(
   function Menu({ items = [], onItemSelect, className, ...rest }, ref) {
-    const classes = ['arch-menu', className].filter(Boolean).join(' ');
+    const classes = ['superui-menu', className].filter(Boolean).join(' ');
 
     const keys = getItemKeys(items);
 
@@ -106,7 +106,7 @@ const Menu = forwardRef<HTMLUListElement, MenuProps>(
             return (
               <li
                 key={keys[index]}
-                className="arch-menu__divider"
+                className="superui-menu__divider"
                 role="separator"
               />
             );
@@ -132,8 +132,8 @@ const Menu = forwardRef<HTMLUListElement, MenuProps>(
               key={keys[index]}
               ref={index === replacement ? replacementRef : undefined}
               className={[
-                'arch-menu__item',
-                item.disabled && 'arch-menu__item--disabled',
+                'superui-menu__item',
+                item.disabled && 'superui-menu__item--disabled',
               ]
                 .filter(Boolean)
                 .join(' ')}
@@ -150,8 +150,8 @@ const Menu = forwardRef<HTMLUListElement, MenuProps>(
                 hasFocusRef.current = false;
               }}
             >
-              {item.icon && <span className="arch-menu__item-icon">{item.icon}</span>}
-              <span className="arch-menu__item-label">{item.label}</span>
+              {item.icon && <span className="superui-menu__item-icon">{item.icon}</span>}
+              <span className="superui-menu__item-label">{item.label}</span>
             </li>
           );
         })}

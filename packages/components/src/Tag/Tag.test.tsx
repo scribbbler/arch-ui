@@ -39,13 +39,13 @@ describe('Tag — variants', () => {
   variants.forEach((variant) => {
     it(`applies the "${variant}" variant class`, () => {
       const { container } = render(<Tag variant={variant}>{variant}</Tag>);
-      expect(container.firstChild).toHaveClass(`arch-tag--${variant}`);
+      expect(container.firstChild).toHaveClass(`superui-tag--${variant}`);
     });
   });
 
   it('defaults to variant="neutral"', () => {
     const { container } = render(<Tag>Default</Tag>);
-    expect(container.firstChild).toHaveClass('arch-tag--neutral');
+    expect(container.firstChild).toHaveClass('superui-tag--neutral');
   });
 });
 
@@ -90,7 +90,7 @@ describe('Tag — icon slot', () => {
 
   it('does NOT render an icon wrapper when icon is absent', () => {
     const { container } = render(<Tag>No icon</Tag>);
-    expect(container.querySelector('.arch-tag__icon')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-tag__icon')).not.toBeInTheDocument();
   });
 });
 

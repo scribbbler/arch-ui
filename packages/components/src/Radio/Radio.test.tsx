@@ -83,16 +83,16 @@ describe('Radio — rendering', () => {
 /* ─── Selected state ─────────────────────────────────────────────────────────── */
 
 describe('Radio — selected state', () => {
-  it('applies arch-radio--selected class when its value matches group value', () => {
+  it('applies superui-radio--selected class when its value matches group value', () => {
     render(<WrappedRadio value="a" selectedValue="a" />);
     const label = screen.getByRole('radio').closest('label');
-    expect(label).toHaveClass('arch-radio--selected');
+    expect(label).toHaveClass('superui-radio--selected');
   });
 
-  it('does not apply arch-radio--selected when value does not match', () => {
+  it('does not apply superui-radio--selected when value does not match', () => {
     render(<WrappedRadio value="a" selectedValue="b" />);
     const label = screen.getByRole('radio').closest('label');
-    expect(label).not.toHaveClass('arch-radio--selected');
+    expect(label).not.toHaveClass('superui-radio--selected');
   });
 
   it('is checked when selected', () => {
@@ -114,10 +114,10 @@ describe('Radio — disabled state', () => {
     expect(screen.getByRole('radio')).toBeDisabled();
   });
 
-  it('applies arch-radio--disabled class when disabled', () => {
+  it('applies superui-radio--disabled class when disabled', () => {
     render(<WrappedRadio disabled />);
     const label = screen.getByRole('radio').closest('label');
-    expect(label).toHaveClass('arch-radio--disabled');
+    expect(label).toHaveClass('superui-radio--disabled');
   });
 
   it('is disabled when parent group is disabled', () => {

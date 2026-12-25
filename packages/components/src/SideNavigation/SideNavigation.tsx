@@ -78,11 +78,11 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
   };
 
   const classes = [
-    'arch-side-navigation__item',
-    isActive && 'arch-side-navigation__item--active',
-    item.disabled && 'arch-side-navigation__item--disabled',
-    depth > 0 && 'arch-side-navigation__item--nested',
-    collapsed && 'arch-side-navigation__item--collapsed',
+    'superui-side-navigation__item',
+    isActive && 'superui-side-navigation__item--active',
+    item.disabled && 'superui-side-navigation__item--disabled',
+    depth > 0 && 'superui-side-navigation__item--nested',
+    collapsed && 'superui-side-navigation__item--collapsed',
   ]
     .filter(Boolean)
     .join(' ');
@@ -90,13 +90,13 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
   const content = (
     <>
       {item.icon && (
-        <span className="arch-side-navigation__icon" aria-hidden="true">
+        <span className="superui-side-navigation__icon" aria-hidden="true">
           {item.icon}
         </span>
       )}
-      {!collapsed && <span className="arch-side-navigation__title">{item.title}</span>}
+      {!collapsed && <span className="superui-side-navigation__title">{item.title}</span>}
       {!collapsed && item.badge != null && (
-        <span className="arch-side-navigation__badge">{item.badge}</span>
+        <span className="superui-side-navigation__badge">{item.badge}</span>
       )}
     </>
   );
@@ -107,10 +107,10 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
   const tagProps = item.href ? linkProps : { type: 'button' as const };
 
   return (
-    <li className="arch-side-navigation__item-wrapper">
+    <li className="superui-side-navigation__item-wrapper">
       <Tag
         className={classes}
-        style={{ '--arch-side-nav-level': depth } as React.CSSProperties}
+        style={{ '--superui-side-nav-level': depth } as React.CSSProperties}
         onClick={handleClick}
         aria-current={isActive ? 'page' : undefined}
         aria-expanded={hasSubNav && !collapsed ? open : undefined}
@@ -121,7 +121,7 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
         {content}
       </Tag>
       {hasSubNav && open && !collapsed && (
-        <ul className="arch-side-navigation__sub-list">
+        <ul className="superui-side-navigation__sub-list">
           {item.subNav!.map((subItem) => (
             <SideNavItemRenderer
               key={subItem.itemId}
@@ -166,8 +166,8 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
     ref
   ) {
     const classes = [
-      'arch-side-navigation',
-      collapsed && 'arch-side-navigation--collapsed',
+      'superui-side-navigation',
+      collapsed && 'superui-side-navigation--collapsed',
       className,
     ]
       .filter(Boolean)
@@ -175,8 +175,8 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
 
     return (
       <nav ref={ref} className={classes} aria-label="Side navigation" {...rest}>
-        {header && <div className="arch-side-navigation__header">{header}</div>}
-        <ul className="arch-side-navigation__list">
+        {header && <div className="superui-side-navigation__header">{header}</div>}
+        <ul className="superui-side-navigation__list">
           {items.map((item) => (
             <SideNavItemRenderer
               key={item.itemId}
@@ -188,7 +188,7 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
             />
           ))}
         </ul>
-        {footer && <div className="arch-side-navigation__footer">{footer}</div>}
+        {footer && <div className="superui-side-navigation__footer">{footer}</div>}
       </nav>
     );
   }

@@ -1,10 +1,10 @@
-/* Timepicker — arch-ui component styles
+/* Timepicker — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-timepicker {
+.superui-timepicker {
   position: relative;
   display: inline-flex;
   flex-direction: column;
@@ -13,7 +13,7 @@
 
 /* ─── Input trigger — same base as Input: 2px border, muted bg ─────────────── */
 
-.arch-timepicker__input {
+.superui-timepicker__input {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -33,26 +33,26 @@
     box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-timepicker__input::placeholder {
+.superui-timepicker__input::placeholder {
   color: var(--color-text-placeholder);
 }
 
 /* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
 
-.arch-timepicker__input:hover:not(:disabled):not(:focus) {
+.superui-timepicker__input:hover:not(:disabled):not(:focus) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
 
-.arch-timepicker__input:active:not(:disabled):not(:focus) {
+.superui-timepicker__input:active:not(:disabled):not(:focus) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-timepicker__input:focus,
-.arch-timepicker__input:focus-visible {
+.superui-timepicker__input:focus,
+.superui-timepicker__input:focus-visible {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -62,7 +62,7 @@
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-timepicker__input:disabled {
+.superui-timepicker__input:disabled {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -70,7 +70,7 @@
   cursor: not-allowed;
 }
 
-.arch-timepicker__input:disabled::placeholder {
+.superui-timepicker__input:disabled::placeholder {
   color: var(--color-text-disabled);
 }
 
@@ -80,21 +80,21 @@
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-timepicker--compact .arch-timepicker__input {
+.superui-timepicker--compact .superui-timepicker__input {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-timepicker--default .arch-timepicker__input {
+.superui-timepicker--default .superui-timepicker__input {
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-timepicker--large .arch-timepicker__input {
+.superui-timepicker--large .superui-timepicker__input {
   padding-block: var(--spacing-16);
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-large-font-size);
@@ -103,7 +103,7 @@
 
 /* ─── Dropdown ───────────────────────────────────────────────────────────────── */
 
-.arch-timepicker__dropdown {
+.superui-timepicker__dropdown {
   position: absolute;
   inset-block-start: 100%;
   inset-inline-start: 0;
@@ -120,13 +120,13 @@
 }
 
 /* The same height as above, where the padding and border are added to it */
-.arch-timepicker__dropdown[popover] {
+.superui-timepicker__dropdown[popover] {
   max-block-size: calc(5 * var(--spacing-48) + 2 * var(--spacing-4) + 2 * var(--border-width-default));
 }
 
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
 
-.arch-timepicker__option {
+.superui-timepicker__option {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -141,32 +141,32 @@
   font-family: inherit;
 }
 
-.arch-timepicker__option:hover {
+.superui-timepicker__option:hover {
   background-color: var(--color-background-muted);
 }
 
-.arch-timepicker__option:focus-visible {
+.superui-timepicker__option:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: -2px;
 }
 
-.arch-timepicker__option--selected {
+.superui-timepicker__option--selected {
   background-color: var(--color-action-primary);
   color: var(--color-text-inverse);
 }
 
-.arch-timepicker__option--selected:hover {
+.superui-timepicker__option--selected:hover {
   background-color: var(--color-action-primary);
 }
 
 /* The focus color is hard to see on the selected color */
-.arch-timepicker__option--selected:focus-visible {
+.superui-timepicker__option--selected:focus-visible {
   outline-color: var(--color-text-inverse);
 }
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-timepicker__trailing-icon {
+.superui-timepicker__trailing-icon {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: var(--spacing-12);
@@ -179,16 +179,16 @@
 }
 
 /* Complete — trailing icon color */
-.arch-timepicker--complete .arch-timepicker__trailing-icon {
+.superui-timepicker--complete .superui-timepicker__trailing-icon {
   color: var(--color-feedback-success-text);
 }
 
 /* Incomplete — trailing icon color */
-.arch-timepicker--incomplete .arch-timepicker__trailing-icon {
+.superui-timepicker--incomplete .superui-timepicker__trailing-icon {
   color: var(--color-feedback-danger-text);
 }
 
 /* Loading — muted input text */
-.arch-timepicker--loading .arch-timepicker__input {
+.superui-timepicker--loading .superui-timepicker__input {
   color: var(--color-text-subtle);
 }

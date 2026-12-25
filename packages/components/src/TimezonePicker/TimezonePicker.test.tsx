@@ -34,7 +34,7 @@ describe('TimezonePicker — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<TimezonePicker aria-label="Timezone" className="my-tz" />);
-    expect(container.querySelector('.arch-timezone-picker')).toHaveClass('my-tz');
+    expect(container.querySelector('.superui-timezone-picker')).toHaveClass('my-tz');
   });
 });
 
@@ -86,8 +86,8 @@ describe('TimezonePicker — sizes', () => {
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
       const { container } = render(<TimezonePicker aria-label="Timezone" size={size} />);
-      expect(container.querySelector('.arch-timezone-picker')).toHaveClass(
-        `arch-timezone-picker--${size}`,
+      expect(container.querySelector('.superui-timezone-picker')).toHaveClass(
+        `superui-timezone-picker--${size}`,
       );
     });
   });

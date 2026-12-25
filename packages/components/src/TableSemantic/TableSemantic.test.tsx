@@ -35,7 +35,7 @@ describe('TableSemantic — rendering', () => {
 
   it('applies a custom className', () => {
     render(<TableSemantic className="my-table" />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table-semantic', 'my-table');
+    expect(screen.getByRole('table')).toHaveClass('superui-table-semantic', 'my-table');
   });
 });
 
@@ -44,22 +44,22 @@ describe('TableSemantic — rendering', () => {
 describe('TableSemantic — variants', () => {
   it('applies the striped class when striped=true', () => {
     render(<TableSemantic striped />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table-semantic--striped');
+    expect(screen.getByRole('table')).toHaveClass('superui-table-semantic--striped');
   });
 
   it('does not apply the striped class by default', () => {
     render(<TableSemantic />);
-    expect(screen.getByRole('table')).not.toHaveClass('arch-table-semantic--striped');
+    expect(screen.getByRole('table')).not.toHaveClass('superui-table-semantic--striped');
   });
 
   it('applies the hoverable class when hoverable=true', () => {
     render(<TableSemantic hoverable />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table-semantic--hoverable');
+    expect(screen.getByRole('table')).toHaveClass('superui-table-semantic--hoverable');
   });
 
   it('does not apply the hoverable class by default', () => {
     render(<TableSemantic />);
-    expect(screen.getByRole('table')).not.toHaveClass('arch-table-semantic--hoverable');
+    expect(screen.getByRole('table')).not.toHaveClass('superui-table-semantic--hoverable');
   });
 });
 
@@ -71,13 +71,13 @@ describe('TableSemantic — sizes', () => {
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
       render(<TableSemantic size={size} />);
-      expect(screen.getByRole('table')).toHaveClass(`arch-table-semantic--${size}`);
+      expect(screen.getByRole('table')).toHaveClass(`superui-table-semantic--${size}`);
     });
   });
 
   it('defaults to size="default"', () => {
     render(<TableSemantic />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table-semantic--default');
+    expect(screen.getByRole('table')).toHaveClass('superui-table-semantic--default');
   });
 });
 

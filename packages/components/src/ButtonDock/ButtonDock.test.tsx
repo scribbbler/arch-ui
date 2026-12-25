@@ -44,9 +44,9 @@ describe('ButtonDock — rendering', () => {
 
   it('does not render slots when actions are not provided', () => {
     const { container } = render(<ButtonDock />);
-    expect(container.querySelector('.arch-button-dock__primary')).toBeNull();
-    expect(container.querySelector('.arch-button-dock__secondary')).toBeNull();
-    expect(container.querySelector('.arch-button-dock__dismiss')).toBeNull();
+    expect(container.querySelector('.superui-button-dock__primary')).toBeNull();
+    expect(container.querySelector('.superui-button-dock__secondary')).toBeNull();
+    expect(container.querySelector('.superui-button-dock__dismiss')).toBeNull();
   });
 
   it('applies a custom className', () => {
@@ -67,12 +67,12 @@ describe('ButtonDock — rendering', () => {
 describe('ButtonDock — position', () => {
   it('defaults to fixed position class', () => {
     render(<ButtonDock primaryAction={<button>Save</button>} />);
-    expect(screen.getByRole('contentinfo')).toHaveClass('arch-button-dock--fixed');
+    expect(screen.getByRole('contentinfo')).toHaveClass('superui-button-dock--fixed');
   });
 
   it('applies sticky position class', () => {
     render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
-    expect(screen.getByRole('contentinfo')).toHaveClass('arch-button-dock--sticky');
+    expect(screen.getByRole('contentinfo')).toHaveClass('superui-button-dock--sticky');
   });
 });
 
@@ -105,8 +105,8 @@ describe('ButtonDock — layout', () => {
       />
     );
     const find = (part: string) => {
-      const element = container.querySelector(`.arch-button-dock__${part}`);
-      if (!element) throw new Error(`No .arch-button-dock__${part}`);
+      const element = container.querySelector(`.superui-button-dock__${part}`);
+      if (!element) throw new Error(`No .superui-button-dock__${part}`);
       return element;
     };
     return { actions: find('actions'), group: find('action-group'), primary: find('primary') };

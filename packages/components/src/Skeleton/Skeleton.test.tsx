@@ -17,9 +17,9 @@ describe('Skeleton — rendering', () => {
     expect(container.firstChild?.nodeName).toBe('SPAN');
   });
 
-  it('applies the arch-skeleton base class', () => {
+  it('applies the superui-skeleton base class', () => {
     const { container } = render(<Skeleton />);
-    expect(container.firstChild).toHaveClass('arch-skeleton');
+    expect(container.firstChild).toHaveClass('superui-skeleton');
   });
 
   it('applies a custom className', () => {
@@ -38,43 +38,43 @@ describe('Skeleton — rendering', () => {
 /* ─── Variants ───────────────────────────────────────────────────────────────── */
 
 describe('Skeleton — variants', () => {
-  it('applies arch-skeleton--text class by default', () => {
+  it('applies superui-skeleton--text class by default', () => {
     const { container } = render(<Skeleton />);
-    expect(container.firstChild).toHaveClass('arch-skeleton--text');
+    expect(container.firstChild).toHaveClass('superui-skeleton--text');
   });
 
-  it('applies arch-skeleton--text when variant="text"', () => {
+  it('applies superui-skeleton--text when variant="text"', () => {
     const { container } = render(<Skeleton variant="text" />);
-    expect(container.firstChild).toHaveClass('arch-skeleton--text');
+    expect(container.firstChild).toHaveClass('superui-skeleton--text');
   });
 
-  it('applies arch-skeleton--circular when variant="circular"', () => {
+  it('applies superui-skeleton--circular when variant="circular"', () => {
     const { container } = render(<Skeleton variant="circular" />);
-    expect(container.firstChild).toHaveClass('arch-skeleton--circular');
+    expect(container.firstChild).toHaveClass('superui-skeleton--circular');
   });
 
-  it('applies arch-skeleton--rectangular when variant="rectangular"', () => {
+  it('applies superui-skeleton--rectangular when variant="rectangular"', () => {
     const { container } = render(<Skeleton variant="rectangular" />);
-    expect(container.firstChild).toHaveClass('arch-skeleton--rectangular');
+    expect(container.firstChild).toHaveClass('superui-skeleton--rectangular');
   });
 });
 
 /* ─── Animation ──────────────────────────────────────────────────────────────── */
 
 describe('Skeleton — animation', () => {
-  it('applies arch-skeleton--animated class by default', () => {
+  it('applies superui-skeleton--animated class by default', () => {
     const { container } = render(<Skeleton />);
-    expect(container.firstChild).toHaveClass('arch-skeleton--animated');
+    expect(container.firstChild).toHaveClass('superui-skeleton--animated');
   });
 
-  it('applies arch-skeleton--animated when animated=true', () => {
+  it('applies superui-skeleton--animated when animated=true', () => {
     const { container } = render(<Skeleton animated />);
-    expect(container.firstChild).toHaveClass('arch-skeleton--animated');
+    expect(container.firstChild).toHaveClass('superui-skeleton--animated');
   });
 
-  it('does NOT apply arch-skeleton--animated when animated=false', () => {
+  it('does NOT apply superui-skeleton--animated when animated=false', () => {
     const { container } = render(<Skeleton animated={false} />);
-    expect(container.firstChild).not.toHaveClass('arch-skeleton--animated');
+    expect(container.firstChild).not.toHaveClass('superui-skeleton--animated');
   });
 });
 

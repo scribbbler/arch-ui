@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ButtonGroup, Button } from '@arch-ui/components';
+import { ButtonGroup, Button } from '@superuikit/components';
 
 function ButtonGroupDemo(
   props: Omit<React.ComponentProps<typeof ButtonGroup>, 'onChange'> & {

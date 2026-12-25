@@ -6,7 +6,7 @@ import {
   FormHelperText,
   FormErrorMessage,
   Input,
-} from '@arch-ui/components';
+} from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/FormControl',

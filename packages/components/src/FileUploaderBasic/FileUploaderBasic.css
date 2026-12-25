@@ -1,17 +1,17 @@
-/* FileUploaderBasic — arch-ui component styles
+/* FileUploaderBasic — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-file-uploader-basic {
+.superui-file-uploader-basic {
   display: inline-flex;
   position: relative;
 }
 
 /* ─── Hidden input ───────────────────────────────────────────────────────────── */
 
-.arch-file-uploader-basic__input {
+.superui-file-uploader-basic__input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -25,7 +25,7 @@
 
 /* ─── Button ─────────────────────────────────────────────────────────────────── */
 
-.arch-file-uploader-basic__button {
+.superui-file-uploader-basic__button {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-8);
@@ -41,16 +41,16 @@
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.arch-file-uploader-basic__button:hover:not(:disabled) {
+.superui-file-uploader-basic__button:hover:not(:disabled) {
   background-color: var(--color-background-muted);
 }
 
-.arch-file-uploader-basic__button:focus-visible {
+.superui-file-uploader-basic__button:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
-.arch-file-uploader-basic__button:disabled {
+.superui-file-uploader-basic__button:disabled {
   background-color: var(--color-background-disabled);
   border-color: var(--color-border-disabled);
   color: var(--color-text-disabled);
@@ -59,14 +59,14 @@
 
 /* ─── Upload icon ────────────────────────────────────────────────────────────── */
 
-.arch-file-uploader-basic__icon {
+.superui-file-uploader-basic__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.arch-file-uploader-basic__icon svg {
+.superui-file-uploader-basic__icon svg {
   width: 1em;
   height: 1em;
 }

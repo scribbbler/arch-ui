@@ -1,16 +1,16 @@
-/* DataTable — arch-ui component styles
+/* DataTable — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for data-table. */
 
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
-.arch-data-table {
+.superui-data-table {
   inline-size: 100%;
 }
 
 /* ─── Wrapper ───────────────────────────────────────────────────────────────── */
 
-.arch-data-table__wrapper {
+.superui-data-table__wrapper {
   position: relative;
   overflow-x: auto;
   border: var(--border-width-default) solid var(--color-border-default);
@@ -19,7 +19,7 @@
 
 /* ─── Table ─────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__table {
+.superui-data-table__table {
   inline-size: 100%;
   border-collapse: collapse;
   background-color: var(--color-background-default);
@@ -28,11 +28,11 @@
 
 /* ─── Header ────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__thead {
+.superui-data-table__thead {
   background-color: var(--color-background-default);
 }
 
-.arch-data-table__th {
+.superui-data-table__th {
   text-align: start;
   font-weight: var(--typography-weight-semibold);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -43,23 +43,23 @@
   white-space: nowrap;
 }
 
-.arch-data-table__th--sortable {
+.superui-data-table__th--sortable {
   padding: 0;
 }
 
-.arch-data-table__th[style] {
-  inline-size: var(--arch-data-table-col-width);
+.superui-data-table__th[style] {
+  inline-size: var(--superui-data-table-col-width);
 }
 
 /* ─── Header cell hover ─────────────────────────────────────────────────────── */
 
-.arch-data-table__th:hover {
+.superui-data-table__th:hover {
   background-color: var(--color-background-muted);
 }
 
 /* ─── Sort Button ───────────────────────────────────────────────────────────── */
 
-.arch-data-table__sort-button {
+.superui-data-table__sort-button {
   display: flex;
   align-items: center;
   gap: var(--spacing-4);
@@ -77,12 +77,12 @@
   text-align: start;
 }
 
-.arch-data-table__sort-button:focus-visible {
+.superui-data-table__sort-button:focus-visible {
   outline: var(--spacing-2) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
-.arch-data-table__sort-indicator {
+.superui-data-table__sort-indicator {
   display: inline-flex;
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -91,13 +91,13 @@
 
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__tbody .arch-data-table__tr:hover {
+.superui-data-table__tbody .superui-data-table__tr:hover {
   background-color: var(--color-background-subtle);
 }
 
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__td {
+.superui-data-table__td {
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-12);
   border-block-end: var(--border-width-default) solid var(--color-border-default);
@@ -106,19 +106,19 @@
   font-size: var(--typography-scale-paragraph-medium-font-size);
 }
 
-.arch-data-table__tbody .arch-data-table__tr:last-child .arch-data-table__td {
+.superui-data-table__tbody .superui-data-table__tr:last-child .superui-data-table__td {
   border-block-end: none;
 }
 
 /* ─── Checkbox column ────────────────────────────────────────────────────────── */
 
-.arch-data-table__checkbox-cell {
+.superui-data-table__checkbox-cell {
   padding-inline-end: var(--spacing-8);
 }
 
 /* ─── Empty State ───────────────────────────────────────────────────────────── */
 
-.arch-data-table__empty {
+.superui-data-table__empty {
   text-align: center;
   color: var(--color-text-default);
   padding: var(--spacing-16);
@@ -127,7 +127,7 @@
 
 /* ─── Loading Overlay ───────────────────────────────────────────────────────── */
 
-.arch-data-table__loading {
+.superui-data-table__loading {
   position: absolute;
   inset: 0;
   display: flex;
@@ -136,14 +136,14 @@
   background-color: var(--color-background-default);
 }
 
-.arch-data-table__loading-text {
+.superui-data-table__loading-text {
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
 }
 
 /* ─── Resizable ─────────────────────────────────────────────────────────────── */
 
-.arch-data-table--resizable .arch-data-table__th {
+.superui-data-table--resizable .superui-data-table__th {
   resize: horizontal;
   overflow: hidden;
 }

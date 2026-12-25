@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Select, FormControl, FormLabel, FormErrorMessage } from '@arch-ui/components';
+import { Select, FormControl, FormLabel, FormErrorMessage } from '@superuikit/components';
 
 const options = (
   <>

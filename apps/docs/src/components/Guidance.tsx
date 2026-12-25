@@ -1,10 +1,10 @@
 import React from 'react';
-import { CheckIcon } from '@arch-ui/icons/CheckIcon';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
-import { PriorityHighIcon } from '@arch-ui/icons/PriorityHighIcon';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { PriorityHighIcon } from '@superuikit/icons/PriorityHighIcon';
 
 /**
- * Shared Do / Don't / Caution guidance blocks for Arch UI docs.
+ * Shared Do / Don't / Caution guidance blocks for Super UI docs.
  *
  * Use `<Guidance.Grid>` to lay out guidance cards side by side, and
  * `<Guidance.Do>`, `<Guidance.Dont>`, `<Guidance.Caution>` for the

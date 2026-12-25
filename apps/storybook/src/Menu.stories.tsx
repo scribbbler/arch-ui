@@ -1,9 +1,9 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Menu } from '@arch-ui/components';
-import { ContentCopyIcon } from '@arch-ui/icons/ContentCopyIcon';
-import { DriveFileMoveIcon } from '@arch-ui/icons/DriveFileMoveIcon';
-import { EditIcon } from '@arch-ui/icons/EditIcon';
+import { Menu } from '@superuikit/components';
+import { ContentCopyIcon } from '@superuikit/icons/ContentCopyIcon';
+import { DriveFileMoveIcon } from '@superuikit/icons/DriveFileMoveIcon';
+import { EditIcon } from '@superuikit/icons/EditIcon';
 
 const meta = {
   title: 'Input and Selection/Menu',

@@ -1,7 +1,7 @@
-/* Link — arch-ui component styles
+/* Link — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-.arch-link {
+.superui-link {
   color: var(--link-color);
   font-size: inherit;
   line-height: inherit;
@@ -11,19 +11,19 @@
   transition: color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-link:hover {
+.superui-link:hover {
   color: var(--link-color-hover);
 }
 
-.arch-link:visited {
+.superui-link:visited {
   color: var(--link-color-visited);
 }
 
-.arch-link:active {
+.superui-link:active {
   color: var(--link-color-active);
 }
 
-.arch-link:focus-visible {
+.superui-link:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-1);
   text-decoration: none;
@@ -31,7 +31,7 @@
 }
 
 /* Default variant */
-.arch-link--default {
+.superui-link--default {
   --link-color: var(--color-text-link);
   --link-color-hover: var(--color-text-link-hover);
   --link-color-visited: var(--color-text-link-visited);
@@ -39,7 +39,7 @@
 }
 
 /* Subtle variant */
-.arch-link--subtle {
+.superui-link--subtle {
   --link-color: var(--color-text-subtle);
   --link-color-hover: var(--color-text-link-hover);
   --link-color-visited: var(--color-text-link-visited);
@@ -47,19 +47,19 @@
 }
 
 /* Inverse variant */
-.arch-link--inverse {
+.superui-link--inverse {
   --link-color: var(--color-text-inverse);
   --link-color-hover: var(--color-text-inverse);
   --link-color-visited: var(--color-text-inverse);
   --link-color-active: var(--color-text-inverse);
 }
 
-.arch-link--inverse:visited {
+.superui-link--inverse:visited {
   color: var(--color-text-inverse);
 }
 
 /* Animated underline variant */
-.arch-link--animate-underline {
+.superui-link--animate-underline {
   text-decoration: none;
   position: relative;
   will-change: background-size;
@@ -70,19 +70,19 @@
     color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-link--animate-underline:hover {
+.superui-link--animate-underline:hover {
   background-size: 100% 100%, 100% 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-link,
-  .arch-link--animate-underline {
+  .superui-link,
+  .superui-link--animate-underline {
     transition: none;
   }
 }
 
 /* External indicator */
-.arch-link__external-icon {
+.superui-link__external-icon {
   display: inline-block;
   margin-inline-start: var(--spacing-4);
   vertical-align: middle;

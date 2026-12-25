@@ -1,8 +1,8 @@
 ---
 sidebar_label: FAQs
 title: "FAQs"
-description: "Answers to the most common questions about working with Arch UI."
-eyebrow: "ABOUT ARCH UI"
+description: "Answers to the most common questions about working with Super UI."
+eyebrow: "ABOUT SUPER UI"
 status: "Draft"
 hide_title: true
 ---
@@ -34,7 +34,7 @@ New components follow the standard lifecycle: manifest first, then implementatio
 
 ---
 
-## How can I contribute to Arch UI?
+## How can I contribute to Super UI?
 
 Contributions follow this workflow:
 
@@ -48,9 +48,9 @@ Every interactive element must have a `:focus-visible` style using `var(--color-
 
 ---
 
-## What browsers does Arch UI support?
+## What browsers does Super UI support?
 
-Arch UI targets modern evergreen browsers:
+Super UI targets modern evergreen browsers:
 
 | Browser | Minimum version |
 |---|---|
@@ -65,7 +65,7 @@ Internet Explorer is not supported. CSS custom properties (design tokens) and mo
 
 ## How does versioning work?
 
-Arch UI follows [semantic versioning](https://semver.org/):
+Super UI follows [semantic versioning](https://semver.org/):
 
 - **Patch** (0.0.x) — Bug fixes, typo corrections, internal refactors with no API change.
 - **Minor** (0.x.0) — New components, new tokens, new props added to existing components. Fully backward compatible.
@@ -79,15 +79,15 @@ Token renames are treated as breaking changes because they affect every consumer
 
 ## Can I use individual packages without the full system?
 
-Yes. Arch UI is a monorepo with independent packages:
+Yes. Super UI is a monorepo with independent packages:
 
 | Package | What it provides |
 |---|---|
-| `@arch-ui/tokens` | CSS custom properties and JSON token output — no React dependency |
-| `@arch-ui/icons` | SVG icon React components — depends on React only |
-| `@arch-ui/components` | Full component library — depends on tokens and React |
+| `@superuikit/tokens` | CSS custom properties and JSON token output — no React dependency |
+| `@superuikit/icons` | SVG icon React components — depends on React only |
+| `@superuikit/components` | Full component library — depends on tokens and React |
 
-You can install `@arch-ui/tokens` alone if you only need the design language without the React components.
+You can install `@superuikit/tokens` alone if you only need the design language without the React components.
 
 ---
 
@@ -97,9 +97,9 @@ The **manifest JSON** file inside each component folder is the canonical API ref
 
 ---
 
-## What icon library does Arch UI use?
+## What icon library does Super UI use?
 
-Arch UI uses Google's [Material Symbols](https://fonts.google.com/icons), as React components in `@arch-ui/icons`. Every icon comes outlined and filled. See [Icons](/foundations/icons) to search the set.
+Super UI uses Google's [Material Symbols](https://fonts.google.com/icons), as React components in `@superuikit/icons`. Every icon comes outlined and filled. See [Icons](/foundations/icons) to search the set.
 
 ---
 

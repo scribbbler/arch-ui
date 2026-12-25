@@ -30,6 +30,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Check for the old name
+        run: node scripts/rename-check.mjs
+
       - name: Test
         run: pnpm test
 
@@ -64,7 +67,7 @@ jobs:
         run: pnpm tokens:build
 
       - name: Build Storybook
-        run: pnpm --filter @arch-ui/storybook build
+        run: pnpm --filter @superuikit/storybook build
 
       - name: Run visual regression tests
         id: visual

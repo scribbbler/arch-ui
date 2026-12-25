@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Modal, ModalHeader, ModalBody, ModalFooter } from '@arch-ui/components';
+import { Modal, ModalHeader, ModalBody, ModalFooter } from '@superuikit/components';
 
 function ModalDemo(props: React.ComponentProps<typeof Modal>) {
   const [isOpen, setIsOpen] = useState(false);

@@ -38,22 +38,22 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
   { image, heading, paragraph, buttonLabel, onClick, className },
   ref
 ) {
-  const classes = ['arch-message-card', className].filter(Boolean).join(' ');
+  const classes = ['superui-message-card', className].filter(Boolean).join(' ');
 
   return (
     <article ref={ref} className={classes} role="article">
       {image && (
-        <div className="arch-message-card__image-wrapper">
-          <img className="arch-message-card__image" src={image} alt="" />
+        <div className="superui-message-card__image-wrapper">
+          <img className="superui-message-card__image" src={image} alt="" />
         </div>
       )}
-      <div className="arch-message-card__body">
-        {heading && <h3 className="arch-message-card__heading">{heading}</h3>}
-        {paragraph && <p className="arch-message-card__paragraph">{paragraph}</p>}
+      <div className="superui-message-card__body">
+        {heading && <h3 className="superui-message-card__heading">{heading}</h3>}
+        {paragraph && <p className="superui-message-card__paragraph">{paragraph}</p>}
         {buttonLabel && (
           <button
             type="button"
-            className="arch-message-card__button"
+            className="superui-message-card__button"
             onClick={onClick}
           >
             {buttonLabel}

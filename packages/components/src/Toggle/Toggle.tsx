@@ -66,9 +66,9 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
   const required = rest.required ?? ctx.required;
 
   const wrapperClasses = [
-    'arch-toggle',
-    `arch-toggle--${size}`,
-    disabled ? 'arch-toggle--disabled' : '',
+    'superui-toggle',
+    `superui-toggle--${size}`,
+    disabled ? 'superui-toggle--disabled' : '',
     className,
   ]
     .filter(Boolean)
@@ -89,13 +89,13 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
         aria-checked={checked}
         aria-disabled={disabled ? true : undefined}
         aria-required={required ? true : undefined}
-        className="arch-toggle__input"
+        className="superui-toggle__input"
       />
-      <span className="arch-toggle__track" aria-hidden="true">
-        <span className="arch-toggle__thumb" />
+      <span className="superui-toggle__track" aria-hidden="true">
+        <span className="superui-toggle__thumb" />
       </span>
       {children && (
-        <span className="arch-toggle__label">{children}</span>
+        <span className="superui-toggle__label">{children}</span>
       )}
     </label>
   );

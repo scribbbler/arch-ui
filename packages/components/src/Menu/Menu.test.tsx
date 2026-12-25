@@ -38,12 +38,12 @@ describe('Menu — rendering', () => {
 
   it('applies the base class', () => {
     render(<Menu items={items} />);
-    expect(screen.getByRole('menu')).toHaveClass('arch-menu');
+    expect(screen.getByRole('menu')).toHaveClass('superui-menu');
   });
 
   it('applies a custom className', () => {
     render(<Menu items={items} className="my-menu" />);
-    expect(screen.getByRole('menu')).toHaveClass('arch-menu', 'my-menu');
+    expect(screen.getByRole('menu')).toHaveClass('superui-menu', 'my-menu');
   });
 
   it('renders empty when no items', () => {
@@ -70,7 +70,7 @@ describe('Menu — dividers', () => {
       { label: '', divider: true },
     ];
     render(<Menu items={itemsWithDivider} />);
-    expect(screen.getByRole('separator')).toHaveClass('arch-menu__divider');
+    expect(screen.getByRole('separator')).toHaveClass('superui-menu__divider');
   });
 });
 
@@ -79,8 +79,8 @@ describe('Menu — dividers', () => {
 describe('Menu — disabled items', () => {
   it('applies disabled class', () => {
     render(<Menu items={items} />);
-    const deleteItem = screen.getByText('Delete').closest('.arch-menu__item');
-    expect(deleteItem).toHaveClass('arch-menu__item--disabled');
+    const deleteItem = screen.getByText('Delete').closest('.superui-menu__item');
+    expect(deleteItem).toHaveClass('superui-menu__item--disabled');
   });
 
   it('sets aria-disabled on disabled items', () => {

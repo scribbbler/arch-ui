@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Input, FormControl, FormLabel, FormHelperText, FormErrorMessage } from '@arch-ui/components';
-import { SearchIcon } from '@arch-ui/icons/SearchIcon';
+import { Input, FormControl, FormLabel, FormHelperText, FormErrorMessage } from '@superuikit/components';
+import { SearchIcon } from '@superuikit/icons/SearchIcon';
 
 const meta = {
   title: 'Input and Selection/Input',

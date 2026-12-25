@@ -1,8 +1,8 @@
 import React, { forwardRef, useState, useCallback, useId, useRef, useEffect } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
-import { ChevronLeftIcon } from '@arch-ui/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@arch-ui/icons/ChevronRightIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { ChevronLeftIcon } from '@superuikit/icons/ChevronLeftIcon';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -206,12 +206,12 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   }
 
   const wrapperClasses = [
-    'arch-datepicker',
-    'arch-popup-scope',
-    `arch-datepicker--${size}`,
-    complete && 'arch-datepicker--complete',
-    incomplete && 'arch-datepicker--incomplete',
-    loading && 'arch-datepicker--loading',
+    'superui-datepicker',
+    'superui-popup-scope',
+    `superui-datepicker--${size}`,
+    complete && 'superui-datepicker--complete',
+    incomplete && 'superui-datepicker--incomplete',
+    loading && 'superui-datepicker--loading',
     className,
   ]
     .filter(Boolean)
@@ -325,10 +325,10 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     const today = !outside && isToday(day);
     const active = !outside && isSameDay(day, activeDate);
     const dayClasses = [
-      'arch-datepicker__day',
-      outside && 'arch-datepicker__day--outside',
-      today && 'arch-datepicker__day--today',
-      selected && 'arch-datepicker__day--selected',
+      'superui-datepicker__day',
+      outside && 'superui-datepicker__day--outside',
+      today && 'superui-datepicker__day--today',
+      selected && 'superui-datepicker__day--selected',
     ]
       .filter(Boolean)
       .join(' ');
@@ -336,7 +336,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     return (
       <div
         key={day.toDateString()}
-        className="arch-datepicker__cell"
+        className="superui-datepicker__cell"
         role="gridcell"
         aria-selected={selected}
       >
@@ -366,7 +366,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         ref={setInputRef}
         type="text"
         readOnly
-        className="arch-datepicker__input arch-popup-anchor"
+        className="superui-datepicker__input superui-popup-anchor"
         value={value ? formatDate(value, formatString) : ''}
         placeholder={placeholder}
         disabled={disabled}
@@ -377,34 +377,34 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         {...rest}
       />
       {trailingIcon && (
-        <span className="arch-datepicker__trailing-icon" aria-hidden="true">
+        <span className="superui-datepicker__trailing-icon" aria-hidden="true">
           {trailingIcon}
         </span>
       )}
       {open && (
         <div
           ref={popoverRef}
-          className="arch-datepicker__popover arch-popup"
+          className="superui-datepicker__popover superui-popup"
           popover={popover}
           role="dialog"
           aria-label="Calendar"
           tabIndex={-1}
         >
-          <div className="arch-datepicker__header">
+          <div className="superui-datepicker__header">
             <button
               type="button"
-              className="arch-datepicker__nav-btn"
+              className="superui-datepicker__nav-btn"
               onClick={() => showMonth(-1)}
               aria-label="Previous month"
             >
               <ChevronLeftIcon />
             </button>
-            <span id={labelId} className="arch-datepicker__header-label" aria-live="polite">
+            <span id={labelId} className="superui-datepicker__header-label" aria-live="polite">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
             <button
               type="button"
-              className="arch-datepicker__nav-btn"
+              className="superui-datepicker__nav-btn"
               onClick={() => showMonth(1)}
               aria-label="Next month"
             >
@@ -412,20 +412,20 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
             </button>
           </div>
           <div
-            className="arch-datepicker__grid"
+            className="superui-datepicker__grid"
             role="grid"
             aria-labelledby={labelId}
             onKeyDown={handleGridKeyDown}
           >
-            <div className="arch-datepicker__weekdays" role="row">
+            <div className="superui-datepicker__weekdays" role="row">
               {WEEKDAYS.map((wd) => (
-                <span key={wd} className="arch-datepicker__weekday" role="columnheader">
+                <span key={wd} className="superui-datepicker__weekday" role="columnheader">
                   {wd}
                 </span>
               ))}
             </div>
             {weeks.map((week) => (
-              <div key={week[0].toDateString()} className="arch-datepicker__week" role="row">
+              <div key={week[0].toDateString()} className="superui-datepicker__week" role="row">
                 {week.map(renderDay)}
               </div>
             ))}

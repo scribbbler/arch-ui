@@ -97,14 +97,14 @@ describe('RadioGroup — rendering', () => {
 describe('RadioGroup — direction', () => {
   it('renders vertical layout by default', () => {
     const { container } = render(<ControlledRadioGroup />);
-    const items = container.querySelector('.arch-radio-group__items');
-    expect(items).not.toHaveClass('arch-radio-group__items--horizontal');
+    const items = container.querySelector('.superui-radio-group__items');
+    expect(items).not.toHaveClass('superui-radio-group__items--horizontal');
   });
 
   it('applies horizontal class when direction is horizontal', () => {
     const { container } = render(<ControlledRadioGroup direction="horizontal" />);
-    const items = container.querySelector('.arch-radio-group__items');
-    expect(items).toHaveClass('arch-radio-group__items--horizontal');
+    const items = container.querySelector('.superui-radio-group__items');
+    expect(items).toHaveClass('superui-radio-group__items--horizontal');
   });
 });
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Tile } from '@arch-ui/components';
+import { Tile } from '@superuikit/components';
 
 const meta = {
   title: 'Content Display/Tile',

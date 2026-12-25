@@ -38,7 +38,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardSubProps>(function CardHeader(
   { children, className },
   ref
 ) {
-  const classes = ['arch-card__header', className].filter(Boolean).join(' ');
+  const classes = ['superui-card__header', className].filter(Boolean).join(' ');
   return (
     <div ref={ref} className={classes}>
       {children}
@@ -53,7 +53,7 @@ const CardBody = forwardRef<HTMLDivElement, CardSubProps>(function CardBody(
   { children, className },
   ref
 ) {
-  const classes = ['arch-card__body', className].filter(Boolean).join(' ');
+  const classes = ['superui-card__body', className].filter(Boolean).join(' ');
   return (
     <div ref={ref} className={classes}>
       {children}
@@ -68,7 +68,7 @@ const CardFooter = forwardRef<HTMLDivElement, CardSubProps>(function CardFooter(
   { children, className },
   ref
 ) {
-  const classes = ['arch-card__footer', className].filter(Boolean).join(' ');
+  const classes = ['superui-card__footer', className].filter(Boolean).join(' ');
   return (
     <div ref={ref} className={classes}>
       {children}
@@ -108,14 +108,14 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
   ref
 ) {
   const classes = [
-    'arch-card',
-    clickable && 'arch-card--clickable',
+    'superui-card',
+    clickable && 'superui-card--clickable',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const style = { '--arch-card-padding': `var(--${padding})` } as React.CSSProperties;
+  const style = { '--superui-card-padding': `var(--${padding})` } as React.CSSProperties;
 
   if (clickable && href) {
     return (

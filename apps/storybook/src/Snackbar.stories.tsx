@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Snackbar, SnackbarProvider, useSnackbar } from '@arch-ui/components';
+import { Snackbar, SnackbarProvider, useSnackbar } from '@superuikit/components';
 
 const meta = {
   title: 'Messaging/Snackbar',

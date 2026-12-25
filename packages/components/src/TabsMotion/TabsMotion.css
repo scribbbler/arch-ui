@@ -1,59 +1,59 @@
-/* TabsMotion — arch-ui component styles
+/* TabsMotion — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion {
+.superui-tabs-motion {
   transform: scale(1);
 }
 
-.arch-tabs-motion--vertical {
+.superui-tabs-motion--vertical {
   display: flex;
 }
 
 /* ─── Tab bar ──────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__tabbar {
+.superui-tabs-motion__tabbar {
   display: flex;
 }
 
 /* ─── Tab list ──────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__tablist {
+.superui-tabs-motion__tablist {
   display: flex;
   flex-wrap: nowrap;
   flex-grow: 1;
   position: relative;
 }
 
-.arch-tabs-motion__tablist--horizontal {
+.superui-tabs-motion__tablist--horizontal {
   flex-direction: row;
 }
 
-.arch-tabs-motion__tablist--vertical {
+.superui-tabs-motion__tablist--vertical {
   flex-direction: column;
 }
 
 /* Scrollable (intrinsic fill) */
-.arch-tabs-motion__tablist--intrinsic {
+.superui-tabs-motion__tablist--intrinsic {
   scrollbar-width: none;
 }
 
-.arch-tabs-motion__tablist--intrinsic::-webkit-scrollbar {
+.superui-tabs-motion__tablist--intrinsic::-webkit-scrollbar {
   display: none;
 }
 
-.arch-tabs-motion__tablist--horizontal.arch-tabs-motion__tablist--intrinsic {
+.superui-tabs-motion__tablist--horizontal.superui-tabs-motion__tablist--intrinsic {
   overflow-x: scroll;
 }
 
-.arch-tabs-motion__tablist--vertical.arch-tabs-motion__tablist--intrinsic {
+.superui-tabs-motion__tablist--vertical.superui-tabs-motion__tablist--intrinsic {
   overflow-y: scroll;
 }
 
 /* ─── Tab button ────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__tab {
+.superui-tabs-motion__tab {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
@@ -73,60 +73,60 @@
   transition: background-color var(--motion-duration-normal) var(--motion-easing-linear);
 }
 
-.arch-tabs-motion__tab:hover {
+.superui-tabs-motion__tab:hover {
   background-color: var(--color-background-muted);
 }
 
-.arch-tabs-motion__tab:disabled {
+.superui-tabs-motion__tab:disabled {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }
 
-.arch-tabs-motion__tab:disabled:hover {
+.superui-tabs-motion__tab:disabled:hover {
   background-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-tabs-motion__tab {
+  .superui-tabs-motion__tab {
     transition: none;
   }
 }
 
 /* ─── Active tab ────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__tab--active {
+.superui-tabs-motion__tab--active {
   color: var(--color-text-default);
 }
 
 /* ─── Horizontal tab alignment ──────────────────────────────────────────────── */
 
-.arch-tabs-motion__tablist--horizontal .arch-tabs-motion__tab {
+.superui-tabs-motion__tablist--horizontal .superui-tabs-motion__tab {
   justify-content: center;
 }
 
 /* ─── Vertical tab alignment ────────────────────────────────────────────────── */
 
-.arch-tabs-motion__tablist--vertical .arch-tabs-motion__tab {
+.superui-tabs-motion__tablist--vertical .superui-tabs-motion__tab {
   justify-content: flex-end;
 }
 
 /* ─── Focus visible ─────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__tab:focus-visible {
+.superui-tabs-motion__tab:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
 }
 
 /* ─── Fill fixed ────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion--fill-fixed .arch-tabs-motion__tab {
+.superui-tabs-motion--fill-fixed .superui-tabs-motion__tab {
   flex-grow: 1;
   flex-basis: 0;
 }
 
 /* ─── End enhancer ──────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__end-enhancer {
+.superui-tabs-motion__end-enhancer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -135,47 +135,47 @@
 
 /* ─── Artwork container ─────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__artwork {
+.superui-tabs-motion__artwork {
   display: flex;
   margin-inline-end: var(--spacing-8);
 }
 
 /* ─── Tab border ────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__border {
+.superui-tabs-motion__border {
   background-color: var(--color-border-default);
   position: relative;
 }
 
-.arch-tabs-motion__border--horizontal {
+.superui-tabs-motion__border--horizontal {
   block-size: var(--spacing-4);
 }
 
-.arch-tabs-motion__border--vertical {
+.superui-tabs-motion__border--vertical {
   inline-size: var(--spacing-4);
 }
 
 /* ─── Sliding indicator (highlight) ─────────────────────────────────────────── */
 
-.arch-tabs-motion__indicator {
+.superui-tabs-motion__indicator {
   position: absolute;
   z-index: 1;
   background-color: var(--color-text-default);
   pointer-events: none;
 }
 
-.arch-tabs-motion__indicator--horizontal {
+.superui-tabs-motion__indicator--horizontal {
   inset-block-end: 0;
   inset-inline-start: 0;
   block-size: var(--spacing-4);
 }
 
-.arch-tabs-motion__indicator--vertical {
+.superui-tabs-motion__indicator--vertical {
   inset-inline-end: 0;
   inline-size: var(--spacing-4);
 }
 
-.arch-tabs-motion__indicator--animate {
+.superui-tabs-motion__indicator--animate {
   transition:
     transform var(--motion-duration-slow) var(--motion-semantic-easing-default),
     width var(--motion-duration-slow) var(--motion-semantic-easing-default),
@@ -183,18 +183,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-tabs-motion__indicator--animate {
+  .superui-tabs-motion__indicator--animate {
     transition: none;
   }
 }
 
 /* ─── Panel ─────────────────────────────────────────────────────────────────── */
 
-.arch-tabs-motion__panel {
+.superui-tabs-motion__panel {
   flex-grow: 1;
   outline: none;
 }
 
-.arch-tabs-motion__panel--padded {
+.superui-tabs-motion__panel--padded {
   padding: var(--spacing-16);
 }

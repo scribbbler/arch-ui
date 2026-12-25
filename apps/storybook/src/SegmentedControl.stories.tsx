@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { SegmentedControl } from '@arch-ui/components';
+import { SegmentedControl } from '@superuikit/components';
 
 const sampleOptions = [
   { label: 'Day', id: 'day' },

@@ -93,7 +93,7 @@ describe('Popover — open/close', () => {
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    const overlay = document.querySelector('.arch-overlay');
+    const overlay = document.querySelector('.superui-overlay');
     if (overlay) {
       await user.click(overlay as HTMLElement);
     }
@@ -175,9 +175,9 @@ describe('Popover — placement', () => {
       </Popover>
     );
     const panel = screen.getByRole('dialog');
-    await waitFor(() => expect(panel).toHaveClass('arch-popover--visible'));
+    await waitFor(() => expect(panel).toHaveClass('superui-popover--visible'));
     expect(panel.style.left).toBe(left);
-    expect(panel.querySelectorAll('.arch-popover__arrow')).toHaveLength(arrows);
+    expect(panel.querySelectorAll('.superui-popover__arrow')).toHaveLength(arrows);
   });
 });
 

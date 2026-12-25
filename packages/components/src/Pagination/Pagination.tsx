@@ -1,8 +1,8 @@
 import React, { forwardRef, useMemo } from 'react';
-import { ChevronLeftIcon } from '@arch-ui/icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '@arch-ui/icons/ChevronRightIcon';
-import { KeyboardDoubleArrowLeftIcon } from '@arch-ui/icons/KeyboardDoubleArrowLeftIcon';
-import { KeyboardDoubleArrowRightIcon } from '@arch-ui/icons/KeyboardDoubleArrowRightIcon';
+import { ChevronLeftIcon } from '@superuikit/icons/ChevronLeftIcon';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { KeyboardDoubleArrowLeftIcon } from '@superuikit/icons/KeyboardDoubleArrowLeftIcon';
+import { KeyboardDoubleArrowRightIcon } from '@superuikit/icons/KeyboardDoubleArrowRightIcon';
 import { Button, type ButtonSize, type ButtonShape } from '../Button';
 import { useLocale } from '../Locale';
 import { DEFAULT_LABELS, type PaginationLabels } from './Pagination.labels';
@@ -76,10 +76,10 @@ function buildPageRange(
 /* ─── Size class map for CSS ─────────────────────────────────────────────────── */
 
 const sizeClassMap: Record<PaginationSize, string> = {
-  mini: 'arch-pagination--mini',
-  compact: 'arch-pagination--compact',
-  default: 'arch-pagination--default',
-  large: 'arch-pagination--large',
+  mini: 'superui-pagination--mini',
+  compact: 'superui-pagination--compact',
+  default: 'superui-pagination--default',
+  large: 'superui-pagination--large',
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -134,14 +134,14 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   const btnSize = size as ButtonSize;
   const btnShape = shape as ButtonShape;
 
-  const classes = ['arch-pagination', sizeClassMap[size], className].filter(Boolean).join(' ');
+  const classes = ['superui-pagination', sizeClassMap[size], className].filter(Boolean).join(' ');
 
   return (
     <nav ref={ref} aria-label={mergedLabels.pagination} className={classes}>
-      <ol className="arch-pagination__list">
+      <ol className="superui-pagination__list">
         {/* First page */}
         {showFirstLast && (
-          <li className="arch-pagination__item">
+          <li className="superui-pagination__item">
             <Button
               kind="tertiary"
               size={btnSize}
@@ -157,7 +157,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         )}
 
         {/* Previous page */}
-        <li className="arch-pagination__item">
+        <li className="superui-pagination__item">
           <Button
             kind="tertiary"
             size={btnSize}
@@ -175,8 +175,8 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         {pages.map((page, index) => {
           if (page === 'ellipsis-start' || page === 'ellipsis-end') {
             return (
-              <li key={page} className="arch-pagination__item">
-                <span className="arch-pagination__ellipsis" aria-hidden="true">
+              <li key={page} className="superui-pagination__item">
+                <span className="superui-pagination__ellipsis" aria-hidden="true">
                   …
                 </span>
               </li>
@@ -186,7 +186,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           const isCurrent = page === currentPage;
 
           return (
-            <li key={page} className="arch-pagination__item">
+            <li key={page} className="superui-pagination__item">
               <Button
                 kind={isCurrent ? 'primary' : 'tertiary'}
                 size={btnSize}
@@ -204,7 +204,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         })}
 
         {/* Next page */}
-        <li className="arch-pagination__item">
+        <li className="superui-pagination__item">
           <Button
             kind="tertiary"
             size={btnSize}
@@ -220,7 +220,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
 
         {/* Last page */}
         {showFirstLast && (
-          <li className="arch-pagination__item">
+          <li className="superui-pagination__item">
             <Button
               kind="tertiary"
               size={btnSize}

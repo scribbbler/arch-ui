@@ -45,7 +45,7 @@ const Label = forwardRef<HTMLElement, LabelProps>(
       "--label-color": `var(--${color})`,
     };
 
-    const classes = ["arch-label", className].filter(Boolean).join(" ");
+    const classes = ["superui-label", className].filter(Boolean).join(" ");
 
     return (
       <Component ref={ref} className={classes} style={cssVars} {...rest}>

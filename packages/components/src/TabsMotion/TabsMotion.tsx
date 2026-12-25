@@ -114,8 +114,8 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
   );
 
   const rootClasses = [
-    'arch-tabs-motion',
-    fill === 'fixed' && 'arch-tabs-motion--fill-fixed',
+    'superui-tabs-motion',
+    fill === 'fixed' && 'superui-tabs-motion--fill-fixed',
     className,
   ]
     .filter(Boolean)
@@ -126,7 +126,7 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
       <div
         role="tablist"
         aria-orientation="horizontal"
-        className={`arch-tabs-motion__tablist arch-tabs-motion__tablist--horizontal${fill === 'intrinsic' ? ' arch-tabs-motion__tablist--intrinsic' : ''}`}
+        className={`superui-tabs-motion__tablist superui-tabs-motion__tablist--horizontal${fill === 'intrinsic' ? ' superui-tabs-motion__tablist--intrinsic' : ''}`}
       >
         {tabs.map((tab, index) => {
           const isActive = tab.key === activeKey;
@@ -138,7 +138,7 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
               }}
               role="tab"
               type="button"
-              className={`arch-tabs-motion__tab${isActive ? ' arch-tabs-motion__tab--active' : ''}`}
+              className={`superui-tabs-motion__tab${isActive ? ' superui-tabs-motion__tab--active' : ''}`}
               aria-selected={isActive}
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(tab.key)}
@@ -150,7 +150,7 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
         })}
         <div
           ref={indicatorRef}
-          className="arch-tabs-motion__indicator arch-tabs-motion__indicator--horizontal arch-tabs-motion__indicator--animate"
+          className="superui-tabs-motion__indicator superui-tabs-motion__indicator--horizontal superui-tabs-motion__indicator--animate"
           aria-hidden="true"
           style={indicatorStyle}
         />

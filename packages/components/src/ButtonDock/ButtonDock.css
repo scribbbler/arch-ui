@@ -1,10 +1,10 @@
-/* ButtonDock — arch-ui component styles
+/* ButtonDock — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    ButtonDock: column layout with container queries for wide viewports. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-button-dock {
+.superui-button-dock {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
@@ -13,19 +13,19 @@
   padding-inline: var(--spacing-16);
   background-color: var(--color-background-default);
   box-sizing: border-box;
-  container: arch-button-dock / inline-size;
+  container: superui-button-dock / inline-size;
 }
 
 /* ─── Position variants ──────────────────────────────────────────────────────── */
 
-.arch-button-dock--fixed {
+.superui-button-dock--fixed {
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
   z-index: var(--z-semantic-sticky);
 }
 
-.arch-button-dock--sticky {
+.superui-button-dock--sticky {
   position: sticky;
   inset-block-end: 0;
   z-index: var(--z-semantic-sticky);
@@ -35,14 +35,14 @@
 /* The row is reversed so the primary action, which is first in tab order, sits
    at the end. */
 
-.arch-button-dock__actions {
+.superui-button-dock__actions {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
 }
 
-@container arch-button-dock (inline-size > 600px) {
-  .arch-button-dock__actions {
+@container superui-button-dock (inline-size > 600px) {
+  .superui-button-dock__actions {
     flex-direction: row-reverse;
     align-items: center;
     justify-content: space-between;
@@ -51,14 +51,14 @@
 
 /* ─── Action sub-container ──────────────────────────────────────────────────── */
 
-.arch-button-dock__action-group {
+.superui-button-dock__action-group {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
 }
 
-@container arch-button-dock (inline-size > 600px) {
-  .arch-button-dock__action-group {
+@container superui-button-dock (inline-size > 600px) {
+  .superui-button-dock__action-group {
     flex-direction: row;
     align-items: center;
   }
@@ -66,31 +66,31 @@
 
 /* ─── Primary action slot ───────────────────────────────────────────────────── */
 
-.arch-button-dock__primary {
+.superui-button-dock__primary {
   display: flex;
   width: 100%;
 }
 
-.arch-button-dock__primary > * {
+.superui-button-dock__primary > * {
   flex: 1;
 }
 
-@container arch-button-dock (inline-size > 600px) {
-  .arch-button-dock__primary {
+@container superui-button-dock (inline-size > 600px) {
+  .superui-button-dock__primary {
     inline-size: auto;
   }
 }
 
 /* ─── Secondary action slot ─────────────────────────────────────────────────── */
 
-.arch-button-dock__secondary {
+.superui-button-dock__secondary {
   display: flex;
   justify-content: center;
 }
 
 /* ─── Dismiss action slot ───────────────────────────────────────────────────── */
 
-.arch-button-dock__dismiss {
+.superui-button-dock__dismiss {
   display: flex;
   justify-content: center;
 }

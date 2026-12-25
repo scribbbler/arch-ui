@@ -1,20 +1,20 @@
-/* AppShell — arch-ui component styles
+/* AppShell — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-app-shell {
+.superui-app-shell {
   display: flex;
   min-height: 100vh;
 }
 
 /* ─── Sidebar ──────────────────────────────────────────────────────────────── */
 
-.arch-app-shell__sidebar {
+.superui-app-shell__sidebar {
   position: sticky;
   top: 0;
   height: 100vh;
-  width: var(--arch-app-shell-sidebar-width);
+  width: var(--superui-app-shell-sidebar-width);
   flex-shrink: 0;
   overflow-y: auto;
   border-inline-end: var(--border-width-thin) solid var(--color-border-subtle);
@@ -23,14 +23,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-app-shell__sidebar {
+  .superui-app-shell__sidebar {
     transition: none;
   }
 }
 
 /* ─── Content ──────────────────────────────────────────────────────────────── */
 
-.arch-app-shell__content {
+.superui-app-shell__content {
   flex: 1;
   min-width: 0;
 }
@@ -38,11 +38,11 @@
 /* ─── Mobile: hide sidebar below 768px ─────────────────────────────────────── */
 
 @media (max-width: 767px) {
-  .arch-app-shell__sidebar {
+  .superui-app-shell__sidebar {
     display: none;
   }
 
-  .arch-app-shell__content {
+  .superui-app-shell__content {
     width: 100%;
   }
 }

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Box } from '@arch-ui/components';
+import { Box } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Box',

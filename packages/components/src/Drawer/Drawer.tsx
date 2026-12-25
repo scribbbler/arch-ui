@@ -79,10 +79,10 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
       : { blockSize: size };
 
   const panelClasses = [
-    'arch-drawer',
-    `arch-drawer--${position}`,
-    isOpen ? 'arch-drawer--open arch-drawer--visible' : 'arch-drawer--closed',
-    !animate ? 'arch-drawer--no-animate' : '',
+    'superui-drawer',
+    `superui-drawer--${position}`,
+    isOpen ? 'superui-drawer--open superui-drawer--visible' : 'superui-drawer--closed',
+    !animate ? 'superui-drawer--no-animate' : '',
   ].filter(Boolean).join(' ');
 
   if (!isOpen) return null;

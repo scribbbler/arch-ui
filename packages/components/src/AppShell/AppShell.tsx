@@ -50,21 +50,21 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppShell(
   ref
 ) {
   const classes = [
-    'arch-app-shell',
-    collapsed && 'arch-app-shell--collapsed',
+    'superui-app-shell',
+    collapsed && 'superui-app-shell--collapsed',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const cssVars = {
-    '--arch-app-shell-sidebar-width': collapsed ? collapsedWidth : sidebarWidth,
+    '--superui-app-shell-sidebar-width': collapsed ? collapsedWidth : sidebarWidth,
   } as React.CSSProperties;
 
   return (
     <div ref={ref} className={classes} style={cssVars} {...rest}>
-      <aside className="arch-app-shell__sidebar">{sidebar}</aside>
-      <div className="arch-app-shell__content">{children}</div>
+      <aside className="superui-app-shell__sidebar">{sidebar}</aside>
+      <div className="superui-app-shell__content">{children}</div>
     </div>
   );
 });

@@ -36,14 +36,14 @@ describe('MessageCard — rendering', () => {
 
   it('renders image when provided', () => {
     const { container } = render(<MessageCard image="/photo.jpg" />);
-    const img = container.querySelector('.arch-message-card__image');
+    const img = container.querySelector('.superui-message-card__image');
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute('src', '/photo.jpg');
   });
 
   it('does not render heading when not provided', () => {
     const { container } = render(<MessageCard />);
-    expect(container.querySelector('.arch-message-card__heading')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-message-card__heading')).not.toBeInTheDocument();
   });
 
   it('does not render button when buttonLabel is not provided', () => {
@@ -53,12 +53,12 @@ describe('MessageCard — rendering', () => {
 
   it('applies the base class', () => {
     render(<MessageCard />);
-    expect(screen.getByRole('article')).toHaveClass('arch-message-card');
+    expect(screen.getByRole('article')).toHaveClass('superui-message-card');
   });
 
   it('applies a custom className', () => {
     render(<MessageCard className="my-card" />);
-    expect(screen.getByRole('article')).toHaveClass('arch-message-card', 'my-card');
+    expect(screen.getByRole('article')).toHaveClass('superui-message-card', 'my-card');
   });
 });
 

@@ -1,5 +1,5 @@
 /**
- * arch/no-direct-component-import
+ * superui/no-direct-component-import
  *
  * Disallows imports from inside another component's folder — must use the
  * barrel export (index.ts) instead.

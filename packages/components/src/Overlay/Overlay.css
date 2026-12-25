@@ -1,12 +1,12 @@
 /* ─── Overlay ────────────────────────────────────────────────────────────────── */
 
-.arch-overlay {
+.superui-overlay {
   position: fixed;
   inset: 0;
   z-index: var(--z-semantic-overlay);
   background-color: var(--color-background-overlay);
 }
 
-.arch-overlay--transparent {
+.superui-overlay--transparent {
   background-color: transparent;
 }

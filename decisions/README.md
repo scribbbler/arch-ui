@@ -1,6 +1,6 @@
-# Arch — Decision Log
+# Super UI — Decision Log
 
-Every significant decision made during the creation and maintenance of Arch lives here as a Markdown Architectural Decision Record (MADR). This includes technical, structural, tooling, and design decisions.
+Every significant decision made during the creation and maintenance of Super UI lives here as a Markdown Architectural Decision Record (MADR). This includes technical, structural, tooling, and design decisions.
 
 ---
 
@@ -43,6 +43,8 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 
 ## Index
 
+> Records before 0018 use the old name. Read "Arch" and "Arch UI" as Super UI, `arch-` as `superui-`, and `@arch-ui/` as `@superuikit/`.
+
 | # | File | Decision | Status |
 |---|---|---|---|
 | 0001 | `0001-use-pnpm-monorepo.md` | Use pnpm workspaces for monorepo structure | Accepted |
@@ -60,8 +62,9 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0014 | `0014-use-google-material-symbols.md` | Use Google's Material Symbols as the default icons | Proposed |
 | 0015 | `0015-use-top-layer-for-field-popups.md` | Use the top layer for lists and calendars that fields open | Proposed |
 | 0016 | `0016-use-shared-overlay-behavior.md` | Use shared behavior for overlays: closing, focus and scrolling | Proposed |
+| 0018 | `0018-rename-to-super-ui.md` | Rename the design system to Super UI | Proposed |
 
-0013 is reserved for the Vercel record.
+0013 and 0017 are reserved for the Vercel and component token records.
 
 ---
 

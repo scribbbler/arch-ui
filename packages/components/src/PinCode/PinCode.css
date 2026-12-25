@@ -1,18 +1,18 @@
-/* PinCode — arch-ui component styles
+/* PinCode — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for pin-code.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Container ─────────────────────────────────────────────────────────────── */
 
-.arch-pincode {
+.superui-pincode {
   display: flex;
   align-items: center;
 }
 
 /* ─── Individual input — uses Input root styling ─────────────────────────────── */
 
-.arch-pincode__input {
+.superui-pincode__input {
   /* Layout */
   display: block;
   box-sizing: border-box;
@@ -45,31 +45,31 @@
 }
 
 /* Remove margin from the last pin input */
-.arch-pincode__input:last-child {
+.superui-pincode__input:last-child {
   margin-inline-end: 0;
 }
 
 /* ─── Placeholder ───────────────────────────────────────────────────────────── */
 
-.arch-pincode__input::placeholder {
+.superui-pincode__input::placeholder {
   color: var(--color-text-placeholder);
 }
 
 /* ─── Hover — 4% black overlay fill ─────────────────────────────────────────── */
 
-.arch-pincode__input:hover:not(:disabled):not(:focus-visible) {
+.superui-pincode__input:hover:not(:disabled):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ───────────────────────────────────────── */
 
-.arch-pincode__input:active:not(:disabled):not(:focus-visible) {
+.superui-pincode__input:active:not(:disabled):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-pincode__input:focus-visible {
+.superui-pincode__input:focus-visible {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -79,19 +79,19 @@
 
 /* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
 
-.arch-pincode--error .arch-pincode__input {
+.superui-pincode--error .superui-pincode__input {
   border-color: var(--color-border-danger);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-pincode--error .arch-pincode__input:focus-visible {
+.superui-pincode--error .superui-pincode__input:focus-visible {
   border-color: var(--color-border-danger);
 }
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-pincode__input:disabled {
+.superui-pincode__input:disabled {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -99,7 +99,7 @@
   cursor: not-allowed;
 }
 
-.arch-pincode__input:disabled::placeholder {
+.superui-pincode__input:disabled::placeholder {
   color: var(--color-text-disabled);
 }
 
@@ -110,28 +110,28 @@
    large:   56px
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-pincode--mini .arch-pincode__input {
+.superui-pincode--mini .superui-pincode__input {
   inline-size: var(--spacing-32);
   block-size: var(--spacing-32);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-pincode--compact .arch-pincode__input {
+.superui-pincode--compact .superui-pincode__input {
   inline-size: var(--spacing-36);
   block-size: var(--spacing-36);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-pincode--default .arch-pincode__input {
+.superui-pincode--default .superui-pincode__input {
   inline-size: var(--spacing-48);
   block-size: var(--spacing-48);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-pincode--large .arch-pincode__input {
+.superui-pincode--large .superui-pincode__input {
   inline-size: var(--spacing-56);
   block-size: var(--spacing-56);
   font-size: var(--typography-scale-paragraph-large-font-size);
@@ -140,7 +140,7 @@
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-pincode__trailing-icon {
+.superui-pincode__trailing-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -149,6 +149,6 @@
 }
 
 /* Loading — muted input text */
-.arch-pincode--loading .arch-pincode__input {
+.superui-pincode--loading .superui-pincode__input {
   color: var(--color-text-subtle);
 }

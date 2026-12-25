@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useId, useRef } from 'react';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
 import { FocusTrap, ScrollArea, useOutsideClickAction, useOverlayEscape } from '../FocusTrap';
@@ -58,7 +58,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
 
   if (!isOpen) return null;
 
-  const classes = ['arch-sheet', className].filter(Boolean).join(' ');
+  const classes = ['superui-sheet', className].filter(Boolean).join(' ');
 
   return (
     <Portal>
@@ -71,22 +71,22 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
           aria-labelledby={titleId}
           className={classes}
         >
-          <div className="arch-sheet__handle" />
-          <header className="arch-sheet__header">
-            <h2 id={titleId} className="arch-sheet__title">
+          <div className="superui-sheet__handle" />
+          <header className="superui-sheet__header">
+            <h2 id={titleId} className="superui-sheet__title">
               {title}
             </h2>
             <Button
               kind="tertiary"
               size="compact"
               shape="square"
-              className="arch-sheet__close"
+              className="superui-sheet__close"
               aria-label="Close sheet"
               onClick={onClose}
               startEnhancer={<CloseIcon size={16} />}
             />
           </header>
-          <ScrollArea className="arch-sheet__body">{children}</ScrollArea>
+          <ScrollArea className="superui-sheet__body">{children}</ScrollArea>
         </div>
       </FocusTrap>
     </Portal>

@@ -32,7 +32,7 @@ describe('Rating — rendering', () => {
 
   it('applies size class', () => {
     render(<Rating aria-label="Rating" size="lg" />);
-    expect(screen.getByRole('radiogroup')).toHaveClass('arch-rating--lg');
+    expect(screen.getByRole('radiogroup')).toHaveClass('superui-rating--lg');
   });
 
   it('forwards a ref to the root element', () => {

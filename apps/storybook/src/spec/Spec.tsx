@@ -52,32 +52,32 @@ export function Spec({
   visualDonts,
 }: SpecProps) {
   return (
-    <div className="arch-spec">
-      <header className="arch-spec__header">
+    <div className="superui-spec">
+      <header className="superui-spec__header">
         <div>
-          <h1 className="arch-spec__title">{manifest.name}</h1>
-          <p className="arch-spec__description">{manifest.description}</p>
+          <h1 className="superui-spec__title">{manifest.name}</h1>
+          <p className="superui-spec__description">{manifest.description}</p>
         </div>
-        <div className="arch-spec__meta">
+        <div className="superui-spec__meta">
           <span
-            className="arch-spec__status"
+            className="superui-spec__status"
             data-status={manifest.status}
           >
             {manifest.status}
           </span>
-          <span className="arch-spec__version">v{manifest.version}</span>
+          <span className="superui-spec__version">v{manifest.version}</span>
         </div>
       </header>
 
       {manifest.anatomy && (
         <Section title="Anatomy">
           {manifest.anatomy.description && (
-            <p className="arch-spec__lead">{manifest.anatomy.description}</p>
+            <p className="superui-spec__lead">{manifest.anatomy.description}</p>
           )}
           {anatomyDiagram && (
-            <div className="arch-spec__anatomy-diagram">{anatomyDiagram}</div>
+            <div className="superui-spec__anatomy-diagram">{anatomyDiagram}</div>
           )}
-          <table className="arch-spec__table">
+          <table className="superui-spec__table">
             <thead>
               <tr>
                 <th>Part</th>
@@ -93,11 +93,11 @@ export function Spec({
                   </td>
                   <td>
                     {part.required ? (
-                      <span className="arch-spec__badge" data-tone="required">
+                      <span className="superui-spec__badge" data-tone="required">
                         required
                       </span>
                     ) : (
-                      <span className="arch-spec__muted">optional</span>
+                      <span className="superui-spec__muted">optional</span>
                     )}
                   </td>
                   <td>{part.description}</td>
@@ -111,7 +111,7 @@ export function Spec({
       {examples && <Section title="Examples">{examples}</Section>}
 
       <Section title="API">
-        <table className="arch-spec__table">
+        <table className="superui-spec__table">
           <thead>
             <tr>
               <th>Prop</th>
@@ -127,13 +127,13 @@ export function Spec({
                   <code>{name}</code>
                 </td>
                 <td>
-                  <code className="arch-spec__type">{prop.type}</code>
+                  <code className="superui-spec__type">{prop.type}</code>
                 </td>
                 <td>
                   {prop.default !== undefined ? (
                     <code>{String(prop.default)}</code>
                   ) : (
-                    <span className="arch-spec__muted">—</span>
+                    <span className="superui-spec__muted">—</span>
                   )}
                 </td>
                 <td>{prop.description}</td>
@@ -145,7 +145,7 @@ export function Spec({
 
       {manifest.variants && (
         <Section title="Variants">
-          <table className="arch-spec__table">
+          <table className="superui-spec__table">
             <thead>
               <tr>
                 <th>Variant</th>
@@ -167,7 +167,7 @@ export function Spec({
       )}
 
       <Section title="Accessibility">
-        <dl className="arch-spec__dl">
+        <dl className="superui-spec__dl">
           <dt>Role</dt>
           <dd>
             <code>{manifest.accessibility.role}</code>
@@ -175,7 +175,7 @@ export function Spec({
           <dt>Keyboard</dt>
           <dd>
             {manifest.accessibility.keyboardInteraction.map((k) => (
-              <kbd key={k} className="arch-spec__kbd">
+              <kbd key={k} className="superui-spec__kbd">
                 {k}
               </kbd>
             ))}
@@ -183,14 +183,14 @@ export function Spec({
           <dt>ARIA attributes</dt>
           <dd>
             {manifest.accessibility.ariaAttributes.map((a) => (
-              <code key={a} className="arch-spec__chip">
+              <code key={a} className="superui-spec__chip">
                 {a}
               </code>
             ))}
           </dd>
         </dl>
         {manifest.accessibility.notes.length > 0 && (
-          <ul className="arch-spec__notes">
+          <ul className="superui-spec__notes">
             {manifest.accessibility.notes.map((note, i) => (
               <li key={i}>{note}</li>
             ))}
@@ -201,8 +201,8 @@ export function Spec({
       {(manifest.usage || visualDos || visualDonts) && (
         <Section title="Usage">
           {manifest.usage && (
-            <div className="arch-spec__usage">
-              <div className="arch-spec__usage-col" data-kind="do">
+            <div className="superui-spec__usage">
+              <div className="superui-spec__usage-col" data-kind="do">
                 <h3>Do</h3>
                 <ul>
                   {manifest.usage.do.map((item, i) => (
@@ -210,7 +210,7 @@ export function Spec({
                   ))}
                 </ul>
               </div>
-              <div className="arch-spec__usage-col" data-kind="dont">
+              <div className="superui-spec__usage-col" data-kind="dont">
                 <h3>Don't</h3>
                 <ul>
                   {manifest.usage.dont.map((item, i) => (
@@ -222,7 +222,7 @@ export function Spec({
           )}
           {(visualDos || visualDonts) && (
             <div
-              className="arch-spec__visual-usage"
+              className="superui-spec__visual-usage"
               style={{ marginTop: manifest.usage ? '24px' : '0' }}
             >
               {visualDos?.map((item, i) => (
@@ -247,7 +247,7 @@ export function Spec({
       )}
 
       <Section title={`Tokens used (${manifest.tokens.length})`}>
-        <ul className="arch-spec__tokens">
+        <ul className="superui-spec__tokens">
           {manifest.tokens.map((token) => (
             <li key={token}>
               <code>--{token}</code>
@@ -267,8 +267,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="arch-spec__section">
-      <h2 className="arch-spec__section-title">{title}</h2>
+    <section className="superui-spec__section">
+      <h2 className="superui-spec__section-title">{title}</h2>
       {children}
     </section>
   );
@@ -284,12 +284,12 @@ function VisualExampleCard({
   example: React.ReactNode;
 }) {
   return (
-    <div className="arch-spec__visual-card" data-tone={tone}>
-      <div className="arch-spec__visual-card-tag">
+    <div className="superui-spec__visual-card" data-tone={tone}>
+      <div className="superui-spec__visual-card-tag">
         {tone === 'do' ? 'Do' : "Don't"}
       </div>
-      <div className="arch-spec__visual-card-stage">{example}</div>
-      <div className="arch-spec__visual-card-label">{label}</div>
+      <div className="superui-spec__visual-card-stage">{example}</div>
+      <div className="superui-spec__visual-card-label">{label}</div>
     </div>
   );
 }

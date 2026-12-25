@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Sheet } from '@arch-ui/components';
+import { Sheet } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Sheet',

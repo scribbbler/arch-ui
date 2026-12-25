@@ -1,40 +1,40 @@
-/* Tabs — arch-ui component styles
+/* Tabs — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-tabs {
+.superui-tabs {
   display: flex;
   flex-direction: column;
 }
 
-.arch-tabs--vertical {
+.superui-tabs--vertical {
   flex-direction: row;
   align-items: flex-start;
 }
 
 /* ─── Tablist ────────────────────────────────────────────────────────────────── */
 
-.arch-tabs__tablist {
+.superui-tabs__tablist {
   display: flex;
   flex-shrink: 0;
   padding-inline: var(--spacing-10);
 }
 
 /* Horizontal tablist */
-.arch-tabs--horizontal .arch-tabs__tablist {
+.superui-tabs--horizontal .superui-tabs__tablist {
   flex-direction: row;
 }
 
 /* Vertical tablist */
-.arch-tabs--vertical .arch-tabs__tablist {
+.superui-tabs--vertical .superui-tabs__tablist {
   flex-direction: column;
   min-inline-size: 10rem;
 }
 
 /* ─── Tab button ─────────────────────────────────────────────────────────────── */
 
-.arch-tabs__tab {
+.superui-tabs__tab {
   appearance: none;
   background: none;
   border: none;
@@ -57,27 +57,27 @@
   position: relative;
 }
 
-.arch-tabs__tab:focus-visible {
+.superui-tabs__tab:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--spacing-2));
   border-radius: var(--radius-component-sm);
 }
 
-.arch-tabs__tab:hover:not([aria-disabled="true"]):not([aria-selected="true"]) {
+.superui-tabs__tab:hover:not([aria-disabled="true"]):not([aria-selected="true"]) {
   color: var(--color-text-default);
 }
 
-.arch-tabs__tab[aria-selected="true"] {
+.superui-tabs__tab[aria-selected="true"] {
   color: var(--color-text-default);
 }
 
 /* ─── Line variant ───────────────────────────────────────────────────────────── */
 
-.arch-tabs--line.arch-tabs--horizontal .arch-tabs__tab[aria-selected="true"] {
+.superui-tabs--line.superui-tabs--horizontal .superui-tabs__tab[aria-selected="true"] {
   border-block-end-color: var(--color-border-selected);
 }
 
-.arch-tabs--line.arch-tabs--vertical .arch-tabs__tab[aria-selected="true"]::after {
+.superui-tabs--line.superui-tabs--vertical .superui-tabs__tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset-block-start: 0;
@@ -88,7 +88,7 @@
   border-radius: 0 var(--radius-component-sm) var(--radius-component-sm) 0;
 }
 
-.arch-tabs__tab[aria-disabled="true"] {
+.superui-tabs__tab[aria-disabled="true"] {
   color: var(--color-text-disabled);
   cursor: not-allowed;
   pointer-events: none;
@@ -96,13 +96,13 @@
 
 /* ─── Enclosed variant ───────────────────────────────────────────────────────── */
 
-.arch-tabs--enclosed.arch-tabs--horizontal .arch-tabs__tablist {
+.superui-tabs--enclosed.superui-tabs--horizontal .superui-tabs__tablist {
   gap: var(--spacing-4);
   padding-inline: var(--spacing-8);
   border-block-end: var(--border-width-default) solid var(--color-border-default);
 }
 
-.arch-tabs--enclosed.arch-tabs--horizontal .arch-tabs__tab {
+.superui-tabs--enclosed.superui-tabs--horizontal .superui-tabs__tab {
   border-radius: var(--radius-component-sm) var(--radius-component-sm) 0 0;
   border: var(--border-width-default) solid transparent;
   border-block-end: none;
@@ -110,19 +110,19 @@
   background-color: var(--color-background-subtle);
 }
 
-.arch-tabs--enclosed.arch-tabs--horizontal .arch-tabs__tab[aria-selected="true"] {
+.superui-tabs--enclosed.superui-tabs--horizontal .superui-tabs__tab[aria-selected="true"] {
   background-color: var(--color-surface-base);
   border-color: var(--color-border-default);
   border-block-end-color: var(--color-surface-base);
 }
 
-.arch-tabs--enclosed.arch-tabs--vertical .arch-tabs__tablist {
+.superui-tabs--enclosed.superui-tabs--vertical .superui-tabs__tablist {
   gap: var(--spacing-4);
   padding-block: var(--spacing-8);
   border-inline-end: var(--border-width-default) solid var(--color-border-default);
 }
 
-.arch-tabs--enclosed.arch-tabs--vertical .arch-tabs__tab {
+.superui-tabs--enclosed.superui-tabs--vertical .superui-tabs__tab {
   border-radius: var(--radius-component-sm) 0 0 var(--radius-component-sm);
   border: var(--border-width-default) solid transparent;
   border-inline-end: none;
@@ -130,7 +130,7 @@
   background-color: var(--color-background-subtle);
 }
 
-.arch-tabs--enclosed.arch-tabs--vertical .arch-tabs__tab[aria-selected="true"] {
+.superui-tabs--enclosed.superui-tabs--vertical .superui-tabs__tab[aria-selected="true"] {
   background-color: var(--color-surface-base);
   border-color: var(--color-border-default);
   border-inline-end-color: var(--color-surface-base);
@@ -138,7 +138,7 @@
 
 /* ─── Artwork (icon slot) ────────────────────────────────────────────────────── */
 
-.arch-tabs__artwork {
+.superui-tabs__artwork {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -147,7 +147,7 @@
 
 /* ─── Fill — fixed (equal width tabs) ────────────────────────────────────────── */
 
-.arch-tabs--fill-fixed .arch-tabs__tab {
+.superui-tabs--fill-fixed .superui-tabs__tab {
   flex: 1 1 0%;
   text-align: center;
   justify-content: center;
@@ -155,24 +155,24 @@
 
 /* ─── Panel ──────────────────────────────────────────────────────────────────── */
 
-.arch-tabs__panel {
+.superui-tabs__panel {
   flex: 1;
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-24);
   color: var(--color-text-default);
 }
 
-.arch-tabs__panel--hidden {
+.superui-tabs__panel--hidden {
   display: none;
 }
 
-.arch-tabs__panel:focus-visible {
+.superui-tabs__panel:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-tabs__tab {
+  .superui-tabs__tab {
     transition: none;
   }
 }

@@ -56,7 +56,7 @@ const renderButton = (props: { kind: ButtonTimedKind; size?: ButtonTimedSize; di
 };
 
 const getOverlay = (button: HTMLElement) => {
-  const overlay = button.querySelector('.arch-button-timed__progress');
+  const overlay = button.querySelector('.superui-button-timed__progress');
   if (!overlay) throw new Error('No overlay');
   return overlay;
 };
@@ -148,7 +148,7 @@ describe.each(['light', 'dark'] as const)('ButtonTimed styles — contrast, %s t
   });
 
   it('shows the timer in the label color at full strength', () => {
-    const timer = renderButton({ kind: 'primary' }).querySelector('.arch-button-timed__timer');
+    const timer = renderButton({ kind: 'primary' }).querySelector('.superui-button-timed__timer');
     if (!timer) throw new Error('No timer');
     expect(resolveStyle(timer, 'color')).toBe('');
     expect(resolveStyle(timer, 'opacity')).toBe('');
@@ -172,8 +172,8 @@ describe('ButtonTimed styles — overlay', () => {
   it('animates over the full time, and only while running', () => {
     const button = renderButton({ kind: 'primary' });
     const get = (property: string) => resolveStyle(getOverlay(button), property, [], '::before');
-    expect(get('animation-name')).toBe('arch-button-timed-countdown');
-    expect(get('animation-duration')).toBe('var(--arch-button-timed-duration, 0s)');
+    expect(get('animation-name')).toBe('superui-button-timed-countdown');
+    expect(get('animation-duration')).toBe('var(--superui-button-timed-duration, 0s)');
     expect(get('animation-timing-function')).toBe('linear');
     expect(get('animation-fill-mode')).toBe('both');
     expect(get('animation-play-state')).toBe('running');
@@ -217,7 +217,7 @@ describe('ButtonTimed styles — overlay', () => {
     // display: none or no animation would restart the overlay at full width.
     expect(resolveStyle(overlay, 'display')).toBe('');
     expect(resolveStyle(overlay, 'display', [], '::before')).toBe('');
-    expect(resolveStyle(overlay, 'animation-name', [], '::before')).toBe('arch-button-timed-countdown');
+    expect(resolveStyle(overlay, 'animation-name', [], '::before')).toBe('superui-button-timed-countdown');
     expect(resolveStyle(overlay, 'animation-play-state', [], '::before')).toBe('paused');
   });
 
@@ -236,7 +236,7 @@ describe('ButtonTimed styles — overlay', () => {
     const resolveReduced = createStyleResolver(stylesheets, { reducedMotion: true });
     const overlay = getOverlay(renderButton({ kind: 'primary' }));
     expect(resolveReduced(overlay, 'transform', [], '::before')).toBe(
-      'scaleX(var(--arch-button-timed-progress, 1))'
+      'scaleX(var(--superui-button-timed-progress, 1))'
     );
     expect(resolveReduced(overlay, 'animation', [], '::before')).toBe('none');
   });

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { PageControl } from '@arch-ui/components';
+import { PageControl } from '@superuikit/components';
 
 const meta = {
   title: 'Navigation/PageControl',

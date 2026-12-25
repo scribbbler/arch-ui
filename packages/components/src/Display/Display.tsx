@@ -48,7 +48,7 @@ const Display = forwardRef<HTMLElement, DisplayProps>(
     return (
       <Component
         ref={ref}
-        className={`arch-display${className ? ` ${className}` : ""}`}
+        className={`superui-display${className ? ` ${className}` : ""}`}
         style={cssVars}
         {...rest}
       >

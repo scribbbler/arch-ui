@@ -11,7 +11,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
-import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 
 <PageHeader />
 
@@ -19,24 +19,24 @@ import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
 <TabItem value="usage" label="Usage" default>
 
 <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', height: '360px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '32px'}}>
-  <div style={{width: '48px', height: '48px', borderRadius: '8px', background: '#266EF1', animation: 'arch-motion-demo-slide 2s ease-in-out infinite'}}>
+  <div style={{width: '48px', height: '48px', borderRadius: '8px', background: '#266EF1', animation: 'superui-motion-demo-slide 2s ease-in-out infinite'}}>
   </div>
-  <div style={{width: '48px', height: '48px', borderRadius: '50%', background: '#6DAAFB', animation: 'arch-motion-demo-pulse 2s ease-out infinite'}}>
+  <div style={{width: '48px', height: '48px', borderRadius: '50%', background: '#6DAAFB', animation: 'superui-motion-demo-pulse 2s ease-out infinite'}}>
   </div>
-  <div style={{width: '48px', height: '48px', borderRadius: '8px', background: '#A9C8FC', animation: 'arch-motion-demo-rotate 2s ease-in-out infinite'}}>
+  <div style={{width: '48px', height: '48px', borderRadius: '8px', background: '#A9C8FC', animation: 'superui-motion-demo-rotate 2s ease-in-out infinite'}}>
   </div>
 </div>
 
 <style>{`
-@keyframes arch-motion-demo-slide {
+@keyframes superui-motion-demo-slide {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
 }
-@keyframes arch-motion-demo-pulse {
+@keyframes superui-motion-demo-pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.2); opacity: 0.7; }
 }
-@keyframes arch-motion-demo-rotate {
+@keyframes superui-motion-demo-rotate {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(180deg); }
 }
@@ -64,7 +64,7 @@ Users should never feel like they are waiting for an animation to finish. Most i
 
 ### Respect user preferences
 
-Arch UI honours `prefers-reduced-motion: reduce` at the token level. When reduced motion is active, all duration tokens above `instant` resolve to `0ms`, effectively disabling animations without any code changes from consumers.
+Super UI honours `prefers-reduced-motion: reduce` at the token level. When reduced motion is active, all duration tokens above `instant` resolve to `0ms`, effectively disabling animations without any code changes from consumers.
 
 ---
 
@@ -143,19 +143,19 @@ Easing curves define the acceleration profile of an animation. They are the diff
 
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', margin: '24px 0'}}>
   <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', textAlign: 'center'}}>
-    <div style={{width: '40px', height: '40px', borderRadius: '8px', background: 'var(--ifm-color-primary)', margin: '0 auto 16px', animation: 'arch-ease-linear 2s linear infinite'}}>
+    <div style={{width: '40px', height: '40px', borderRadius: '8px', background: 'var(--ifm-color-primary)', margin: '0 auto 16px', animation: 'superui-ease-linear 2s linear infinite'}}>
     </div>
     <div style={{fontSize: '13px', fontWeight: 600}}>linear</div>
     <div style={{fontSize: '12px', color: '#727272'}}>Constant speed</div>
   </div>
   <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', textAlign: 'center'}}>
-    <div style={{width: '40px', height: '40px', borderRadius: '8px', background: 'var(--ifm-color-primary)', margin: '0 auto 16px', animation: 'arch-ease-inout 2s cubic-bezier(0.4, 0, 0.2, 1) infinite'}}>
+    <div style={{width: '40px', height: '40px', borderRadius: '8px', background: 'var(--ifm-color-primary)', margin: '0 auto 16px', animation: 'superui-ease-inout 2s cubic-bezier(0.4, 0, 0.2, 1) infinite'}}>
     </div>
     <div style={{fontSize: '13px', fontWeight: 600}}>ease-in-out</div>
     <div style={{fontSize: '12px', color: '#727272'}}>Default</div>
   </div>
   <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', textAlign: 'center'}}>
-    <div style={{width: '40px', height: '40px', borderRadius: '8px', background: 'var(--ifm-color-primary)', margin: '0 auto 16px', animation: 'arch-ease-spring 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite'}}>
+    <div style={{width: '40px', height: '40px', borderRadius: '8px', background: 'var(--ifm-color-primary)', margin: '0 auto 16px', animation: 'superui-ease-spring 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite'}}>
     </div>
     <div style={{fontSize: '13px', fontWeight: 600}}>spring</div>
     <div style={{fontSize: '12px', color: '#727272'}}>Overshoot</div>
@@ -163,15 +163,15 @@ Easing curves define the acceleration profile of an animation. They are the diff
 </div>
 
 <style>{`
-@keyframes arch-ease-linear {
+@keyframes superui-ease-linear {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-16px); }
 }
-@keyframes arch-ease-inout {
+@keyframes superui-ease-inout {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-16px); }
 }
-@keyframes arch-ease-spring {
+@keyframes superui-ease-spring {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-16px); }
 }
@@ -357,7 +357,7 @@ For elements that appear and disappear, use matching semantic easing tokens:
 
 <h2>Reduced motion</h2>
 
-Arch UI automatically respects `prefers-reduced-motion`. When the user has reduced motion enabled, all duration tokens above `instant` resolve to `0ms`:
+Super UI automatically respects `prefers-reduced-motion`. When the user has reduced motion enabled, all duration tokens above `instant` resolve to `0ms`:
 
 ```css
 /* This is handled at the token level — you get it for free.

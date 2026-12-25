@@ -1,7 +1,7 @@
 ---
 sidebar_label: Spacing
 title: Spacing
-description: Arch UI leverages standard sizes and spacing created from increments of 4. This provides consistent sizing and components that snap into place.
+description: Super UI leverages standard sizes and spacing created from increments of 4. This provides consistent sizing and components that snap into place.
 eyebrow: Styles
 status: Draft
 hide_title: true
@@ -11,7 +11,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
-import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 
 <PageHeader />
 
@@ -127,7 +127,7 @@ While all increments of 4 are available, designers will use a set of five archet
 
 ### Padding vs margin
 
-Use **padding** to create space inside a container — the breathing room around content. Use **margin** (or `gap`) to create space between sibling elements. In Arch UI components, prefer CSS `gap` on flex and grid containers over margin; it avoids collapsed-margin surprises and is easier to override with a single token.
+Use **padding** to create space inside a container — the breathing room around content. Use **margin** (or `gap`) to create space between sibling elements. In Super UI components, prefer CSS `gap` on flex and grid containers over margin; it avoids collapsed-margin surprises and is easier to override with a single token.
 
 ---
 
@@ -282,7 +282,7 @@ Layout tokens govern page-level structure: gutters, section gaps, and content ga
 
 <h2>Alias chain</h2>
 
-Spacing tokens follow the same two-tier alias pattern as all Arch UI tokens:
+Spacing tokens follow the same two-tier alias pattern as all Super UI tokens:
 
 <div className="token-tier-diagram">
   <div className="token-tier-diagram__content">

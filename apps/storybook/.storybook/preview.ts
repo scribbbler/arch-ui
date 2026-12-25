@@ -61,7 +61,7 @@ const preview: Preview = {
 
       return React.createElement(
         'div',
-        { className: 'arch-storybook-container' },
+        { className: 'superui-storybook-container' },
         Story()
       );
     },

@@ -50,17 +50,17 @@ describe('ButtonTimed — rendering', () => {
 describe('ButtonTimed — kind variants', () => {
   it('defaults to primary kind', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button-timed--primary');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--primary');
   });
 
   it('applies secondary kind class', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} kind="secondary">Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button-timed--secondary');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--secondary');
   });
 
   it('applies dangerPrimary kind class', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} kind="dangerPrimary">Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button-timed--danger-primary');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--danger-primary');
   });
 });
 
@@ -69,17 +69,17 @@ describe('ButtonTimed — kind variants', () => {
 describe('ButtonTimed — sizes', () => {
   it('defaults to default size', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button-timed--default');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--default');
   });
 
   it('applies compact size class', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} size="compact">Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button-timed--compact');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--compact');
   });
 
   it('applies large size class', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} size="large">Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button-timed--large');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--large');
   });
 });
 
@@ -93,7 +93,7 @@ describe('ButtonTimed — disabled', () => {
 
   it('applies disabled class when disabled', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} disabled>Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button-timed--disabled');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--disabled');
   });
 });
 
@@ -110,8 +110,8 @@ describe('ButtonTimed — countdown', () => {
   const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
   const getButton = () => screen.getByRole('button');
   const getOverlay = () =>
-    getButton().querySelector<HTMLElement>('.arch-button-timed__progress') as HTMLElement;
-  const getProgress = () => Number(getOverlay().style.getPropertyValue('--arch-button-timed-progress'));
+    getButton().querySelector<HTMLElement>('.superui-button-timed__progress') as HTMLElement;
+  const getProgress = () => Number(getOverlay().style.getPropertyValue('--superui-button-timed-progress'));
 
   it('separates the label and the time in the accessible name', () => {
     render(<ButtonTimed initialTime={15} onTimeout={vi.fn()}>Undo</ButtonTimed>);
@@ -126,8 +126,8 @@ describe('ButtonTimed — countdown', () => {
 
   it('runs the overlay for initialTime and steps its progress with the number', () => {
     render(<ButtonTimed initialTime={4} onTimeout={vi.fn()}>Undo</ButtonTimed>);
-    expect(getOverlay()).toHaveClass('arch-button-timed__progress--running');
-    expect(getOverlay().style.getPropertyValue('--arch-button-timed-duration')).toBe('4s');
+    expect(getOverlay()).toHaveClass('superui-button-timed__progress--running');
+    expect(getOverlay().style.getPropertyValue('--superui-button-timed-duration')).toBe('4s');
     [1, 0.75, 0.5, 0.25, 0].forEach((progress, second) => {
       expect(getProgress()).toBe(progress);
       expect(screen.getByText(`(${4 - second}s)`)).toBeInTheDocument();
@@ -167,13 +167,13 @@ describe('ButtonTimed — countdown', () => {
     const overlay = getOverlay();
     advance(1600);
     rerender(<ButtonTimed initialTime={3} onTimeout={onTimeout} disabled>Undo</ButtonTimed>);
-    expect(overlay).not.toHaveClass('arch-button-timed__progress--running');
+    expect(overlay).not.toHaveClass('superui-button-timed__progress--running');
     advance(10000);
     expect(screen.getByText('(2s)')).toBeInTheDocument();
 
     rerender(<ButtonTimed initialTime={3} onTimeout={onTimeout}>Undo</ButtonTimed>);
     expect(getOverlay()).toBe(overlay);
-    expect(overlay).toHaveClass('arch-button-timed__progress--running');
+    expect(overlay).toHaveClass('superui-button-timed__progress--running');
     advance(399);
     expect(screen.getByText('(2s)')).toBeInTheDocument();
     advance(1);
@@ -270,7 +270,7 @@ describe('ButtonTimed — countdown', () => {
 
   it('holds the overlay still in server-rendered HTML', () => {
     const html = renderToString(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Undo</ButtonTimed>);
-    expect(html).toContain('arch-button-timed__progress');
+    expect(html).toContain('superui-button-timed__progress');
     expect(html).not.toContain('--running');
   });
 });

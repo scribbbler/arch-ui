@@ -67,8 +67,8 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
   );
 
   const rootClasses = [
-    'arch-page-control',
-    size === 'sm' && 'arch-page-control--sm',
+    'superui-page-control',
+    size === 'sm' && 'superui-page-control--sm',
     className,
   ]
     .filter(Boolean)
@@ -91,7 +91,7 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
             }}
             role="tab"
             type="button"
-            className={`arch-page-control__dot${isActive ? ' arch-page-control__dot--active' : ''}`}
+            className={`superui-page-control__dot${isActive ? ' superui-page-control__dot--active' : ''}`}
             aria-selected={isActive}
             aria-label={`Page ${index + 1}`}
             tabIndex={isActive ? 0 : -1}

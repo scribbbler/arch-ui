@@ -1,11 +1,11 @@
-/* PaymentCard — arch-ui component styles
+/* PaymentCard — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for payment-card.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-payment-card {
+.superui-payment-card {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -14,7 +14,7 @@
 
 /* ─── Card type indicator (icon wrapper) ──────────────────────────────────────── */
 
-.arch-payment-card__indicator {
+.superui-payment-card__indicator {
   position: absolute;
   display: flex;
   align-items: center;
@@ -24,25 +24,25 @@
 }
 
 /* Size-based indicator margin */
-.arch-payment-card__indicator--mini {
+.superui-payment-card__indicator--mini {
   inset-inline-start: var(--spacing-8);
 }
 
-.arch-payment-card__indicator--compact {
+.superui-payment-card__indicator--compact {
   inset-inline-start: var(--spacing-12);
 }
 
-.arch-payment-card__indicator--default {
+.superui-payment-card__indicator--default {
   inset-inline-start: var(--spacing-16);
 }
 
-.arch-payment-card__indicator--large {
+.superui-payment-card__indicator--large {
   inset-inline-start: var(--spacing-20);
 }
 
 /* ─── Input — same base as Input: 2px border, muted bg ───────────────────────── */
 
-.arch-payment-card__input {
+.superui-payment-card__input {
   /* Layout */
   display: block;
   width: 100%;
@@ -71,25 +71,25 @@
 
 /* ─── Placeholder ────────────────────────────────────────────────────────────── */
 
-.arch-payment-card__input::placeholder {
+.superui-payment-card__input::placeholder {
   color: var(--color-text-placeholder);
 }
 
 /* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
 
-.arch-payment-card__input:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
+.superui-payment-card__input:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
 
-.arch-payment-card__input:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
+.superui-payment-card__input:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
 }
 
 /* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
 
-.arch-payment-card__input:focus-visible {
+.superui-payment-card__input:focus-visible {
   border-color: var(--color-border-selected);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
@@ -99,31 +99,31 @@
 
 /* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
 
-.arch-payment-card--error .arch-payment-card__input {
+.superui-payment-card--error .superui-payment-card__input {
   border-color: var(--color-border-danger);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-payment-card--error .arch-payment-card__input:focus-visible {
+.superui-payment-card--error .superui-payment-card__input:focus-visible {
   border-color: var(--color-border-danger);
 }
 
 /* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
 
-.arch-payment-card--positive .arch-payment-card__input {
+.superui-payment-card--positive .superui-payment-card__input {
   border-color: var(--color-border-success);
   border-width: var(--border-width-strong);
   background-color: var(--color-background-default);
 }
 
-.arch-payment-card--positive .arch-payment-card__input:focus-visible {
+.superui-payment-card--positive .superui-payment-card__input:focus-visible {
   border-color: var(--color-border-success);
 }
 
 /* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
 
-.arch-payment-card--disabled .arch-payment-card__input {
+.superui-payment-card--disabled .superui-payment-card__input {
   background-color: var(--color-background-disabled);
   border-color: transparent;
   color: var(--color-text-disabled);
@@ -131,11 +131,11 @@
   cursor: not-allowed;
 }
 
-.arch-payment-card--disabled .arch-payment-card__input::placeholder {
+.superui-payment-card--disabled .superui-payment-card__input::placeholder {
   color: var(--color-text-disabled);
 }
 
-.arch-payment-card--disabled .arch-payment-card__indicator {
+.superui-payment-card--disabled .superui-payment-card__indicator {
   color: var(--color-text-disabled);
 }
 
@@ -146,7 +146,7 @@
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-payment-card__input--mini {
+.superui-payment-card__input--mini {
   padding-block: var(--spacing-4);
   padding-inline-end: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
@@ -154,7 +154,7 @@
   min-block-size: var(--spacing-28);
 }
 
-.arch-payment-card__input--compact {
+.superui-payment-card__input--compact {
   padding-block: var(--spacing-8);
   padding-inline-end: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -162,7 +162,7 @@
   min-block-size: var(--spacing-36);
 }
 
-.arch-payment-card__input--default {
+.superui-payment-card__input--default {
   padding-block: var(--spacing-12);
   padding-inline-end: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -170,7 +170,7 @@
   min-block-size: var(--spacing-48);
 }
 
-.arch-payment-card__input--large {
+.superui-payment-card__input--large {
   padding-block: var(--spacing-16);
   padding-inline-end: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-large-font-size);
@@ -180,7 +180,7 @@
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */
 
-.arch-payment-card__trailing-icon {
+.superui-payment-card__trailing-icon {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: var(--spacing-12);
@@ -193,16 +193,16 @@
 }
 
 /* Complete — trailing icon color */
-.arch-payment-card--complete .arch-payment-card__trailing-icon {
+.superui-payment-card--complete .superui-payment-card__trailing-icon {
   color: var(--color-feedback-success-text);
 }
 
 /* Incomplete — trailing icon color */
-.arch-payment-card--incomplete .arch-payment-card__trailing-icon {
+.superui-payment-card--incomplete .superui-payment-card__trailing-icon {
   color: var(--color-feedback-danger-text);
 }
 
 /* Loading — muted input text */
-.arch-payment-card--loading .arch-payment-card__input {
+.superui-payment-card--loading .superui-payment-card__input {
   color: var(--color-text-subtle);
 }

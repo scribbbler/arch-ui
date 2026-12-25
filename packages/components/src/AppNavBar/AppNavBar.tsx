@@ -52,36 +52,36 @@ const AppNavBar = forwardRef<HTMLElement, AppNavBarProps>(function AppNavBar(
   },
   ref
 ) {
-  const classes = ['arch-app-nav-bar', className].filter(Boolean).join(' ');
+  const classes = ['superui-app-nav-bar', className].filter(Boolean).join(' ');
 
   return (
     <nav ref={ref} className={classes} aria-label="Application navigation" {...rest}>
-      <div className="arch-app-nav-bar__start">
-        {logo && <span className="arch-app-nav-bar__logo">{logo}</span>}
-        {title && <span className="arch-app-nav-bar__title">{title}</span>}
+      <div className="superui-app-nav-bar__start">
+        {logo && <span className="superui-app-nav-bar__logo">{logo}</span>}
+        {title && <span className="superui-app-nav-bar__title">{title}</span>}
       </div>
 
-      <ul className="arch-app-nav-bar__items">
+      <ul className="superui-app-nav-bar__items">
         {items.map((item, index) => (
-          <li key={index} className="arch-app-nav-bar__item-wrapper">
+          <li key={index} className="superui-app-nav-bar__item-wrapper">
             <a
               className={[
-                'arch-app-nav-bar__item',
-                item.active && 'arch-app-nav-bar__item--active',
+                'superui-app-nav-bar__item',
+                item.active && 'superui-app-nav-bar__item--active',
               ]
                 .filter(Boolean)
                 .join(' ')}
               href={item.href}
               aria-current={item.active ? 'page' : undefined}
             >
-              {item.icon && <span className="arch-app-nav-bar__item-icon">{item.icon}</span>}
+              {item.icon && <span className="superui-app-nav-bar__item-icon">{item.icon}</span>}
               {item.label}
             </a>
           </li>
         ))}
       </ul>
 
-      {userInfo && <div className="arch-app-nav-bar__end">{userInfo}</div>}
+      {userInfo && <div className="superui-app-nav-bar__end">{userInfo}</div>}
     </nav>
   );
 });

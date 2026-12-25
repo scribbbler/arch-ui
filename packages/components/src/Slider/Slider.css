@@ -1,18 +1,18 @@
-/* Slider — arch-ui component styles
+/* Slider — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for slider.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-slider-root {
+.superui-slider-root {
   position: relative;
   width: 100%;
 }
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-slider-wrapper {
+.superui-slider-wrapper {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -21,24 +21,24 @@
 
 /* ─── Track container — padding 16px (scale600) for thumb overhang ───────────── */
 
-.arch-slider__track {
+.superui-slider__track {
   display: flex;
   padding: var(--spacing-16);
   cursor: pointer;
   background-color: transparent;
 }
 
-.arch-slider__track--disabled {
+.superui-slider__track--disabled {
   cursor: not-allowed;
 }
 
-.arch-slider__track--dragged {
+.superui-slider__track--dragged {
   cursor: grabbing;
 }
 
 /* ─── Inner track — 2px height, borderRadius from theme ──────────────────────── */
 
-.arch-slider__inner-track {
+.superui-slider__inner-track {
   height: var(--spacing-2);
   width: 100%;
   align-self: center;
@@ -46,25 +46,25 @@
   background-color: var(--color-border-default);
 }
 
-.arch-slider__inner-track--disabled {
+.superui-slider__inner-track--disabled {
   background-color: var(--color-border-disabled);
 }
 
 /* ─── Inner track fill (selected range) ──────────────────────────────────────── */
 
-.arch-slider__fill {
+.superui-slider__fill {
   height: 100%;
   border-radius: var(--radius-component-sm);
   background-color: var(--color-border-focus);
 }
 
-.arch-slider__fill--disabled {
+.superui-slider__fill--disabled {
   background-color: var(--color-border-default);
 }
 
 /* ─── Thumb — 24px circle ────────────────────────────────────────────────────── */
 
-.arch-slider__thumb {
+.superui-slider__thumb {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -77,18 +77,18 @@
   cursor: inherit;
 }
 
-.arch-slider__thumb--disabled {
+.superui-slider__thumb--disabled {
   background-color: var(--color-background-disabled);
   cursor: not-allowed;
 }
 
-.arch-slider__thumb:focus-visible {
+.superui-slider__thumb:focus-visible {
   box-shadow: 0 0 0 var(--spacing-2) var(--color-border-focus);
 }
 
 /* ─── Thumb value tooltip ────────────────────────────────────────────────────── */
 
-.arch-slider__thumb-value {
+.superui-slider__thumb-value {
   position: absolute;
   top: calc(-1 * var(--spacing-40));
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -103,7 +103,7 @@
 
 /* ─── Tick bar ───────────────────────────────────────────────────────────────── */
 
-.arch-slider__tick-bar {
+.superui-slider__tick-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -111,7 +111,7 @@
   padding-block-end: var(--spacing-10);
 }
 
-.arch-slider__tick {
+.superui-slider__tick {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-default);
@@ -119,7 +119,7 @@
 
 /* ─── Mark ───────────────────────────────────────────────────────────────────── */
 
-.arch-slider__mark {
+.superui-slider__mark {
   width: var(--spacing-4);
   height: var(--spacing-2);
   background-color: var(--color-background-default);
@@ -128,7 +128,7 @@
 
 /* ─── Range input (native fallback) ──────────────────────────────────────────── */
 
-.arch-slider {
+.superui-slider {
   /* Layout */
   display: block;
   width: 100%;
@@ -149,7 +149,7 @@
 
 /* ─── Focus ──────────────────────────────────────────────────────────────────── */
 
-.arch-slider:focus-visible {
+.superui-slider:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-4);
   border-radius: var(--radius-component-sm);
@@ -157,14 +157,14 @@
 
 /* ─── Disabled ────────────────────────────────────────────────────────────────── */
 
-.arch-slider:disabled,
-.arch-slider--disabled {
+.superui-slider:disabled,
+.superui-slider--disabled {
   cursor: not-allowed;
 }
 
 /* ─── WebKit / Blink — Track: 2px tall ───────────────────────────────────────── */
 
-.arch-slider::-webkit-slider-runnable-track {
+.superui-slider::-webkit-slider-runnable-track {
   block-size: var(--spacing-2);
   border-radius: var(--radius-component-sm);
   background-color: var(--color-border-default);
@@ -173,7 +173,7 @@
 
 /* ─── WebKit / Blink — Thumb: 24px ───────────────────────────────────────────── */
 
-.arch-slider::-webkit-slider-thumb {
+.superui-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   inline-size: var(--spacing-24);
@@ -189,22 +189,22 @@
     box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-slider:disabled::-webkit-slider-thumb {
+.superui-slider:disabled::-webkit-slider-thumb {
   background-color: var(--color-background-disabled);
   cursor: not-allowed;
 }
 
-.arch-slider:not(:disabled)::-webkit-slider-thumb:hover {
+.superui-slider:not(:disabled)::-webkit-slider-thumb:hover {
   box-shadow: var(--shadow-component-md);
 }
 
-.arch-slider:not(:disabled)::-webkit-slider-thumb:active {
+.superui-slider:not(:disabled)::-webkit-slider-thumb:active {
   box-shadow: var(--shadow-component-md);
 }
 
 /* ─── Firefox — Track: 2px tall ──────────────────────────────────────────────── */
 
-.arch-slider::-moz-range-track {
+.superui-slider::-moz-range-track {
   block-size: var(--spacing-2);
   border-radius: var(--radius-component-sm);
   background-color: var(--color-border-default);
@@ -213,7 +213,7 @@
 
 /* ─── Firefox — Thumb: 24px ──────────────────────────────────────────────────── */
 
-.arch-slider::-moz-range-thumb {
+.superui-slider::-moz-range-thumb {
   inline-size: var(--spacing-24);
   block-size: var(--spacing-24);
   border-radius: var(--radius-component-full);
@@ -225,36 +225,36 @@
     box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-slider:disabled::-moz-range-thumb {
+.superui-slider:disabled::-moz-range-thumb {
   background-color: var(--color-background-disabled);
   cursor: not-allowed;
 }
 
-.arch-slider:not(:disabled)::-moz-range-thumb:hover {
+.superui-slider:not(:disabled)::-moz-range-thumb:hover {
   box-shadow: var(--shadow-component-md);
 }
 
-.arch-slider:not(:disabled)::-moz-range-thumb:active {
+.superui-slider:not(:disabled)::-moz-range-thumb:active {
   box-shadow: var(--shadow-component-md);
 }
 
 /* ─── Firefox — Progress fill ────────────────────────────────────────────────── */
 
-.arch-slider::-moz-range-progress {
+.superui-slider::-moz-range-progress {
   block-size: var(--spacing-2);
   border-radius: var(--radius-component-sm);
   background-color: var(--color-border-focus);
 }
 
-.arch-slider:disabled::-moz-range-progress {
+.superui-slider:disabled::-moz-range-progress {
   background-color: var(--color-border-default);
 }
 
 /* ─── Reduce motion ──────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-slider::-webkit-slider-thumb,
-  .arch-slider::-moz-range-thumb {
+  .superui-slider::-webkit-slider-thumb,
+  .superui-slider::-moz-range-thumb {
     transition: none;
   }
 }

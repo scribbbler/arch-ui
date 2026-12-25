@@ -25,13 +25,13 @@ describe('List — variants', () => {
     expect(container.querySelector('ul')).toBeInTheDocument();
   });
 
-  it('applies arch-list--bullet class for bullet variant', () => {
+  it('applies superui-list--bullet class for bullet variant', () => {
     const { container } = render(
       <List variant="bullet">
         <ListItem>Item</ListItem>
       </List>
     );
-    expect(container.firstChild).toHaveClass('arch-list--bullet');
+    expect(container.firstChild).toHaveClass('superui-list--bullet');
   });
 
   it('renders as <ol> for number variant', () => {
@@ -43,13 +43,13 @@ describe('List — variants', () => {
     expect(container.querySelector('ol')).toBeInTheDocument();
   });
 
-  it('applies arch-list--number class for number variant', () => {
+  it('applies superui-list--number class for number variant', () => {
     const { container } = render(
       <List variant="number">
         <ListItem>Item</ListItem>
       </List>
     );
-    expect(container.firstChild).toHaveClass('arch-list--number');
+    expect(container.firstChild).toHaveClass('superui-list--number');
   });
 
   it('renders as <ul> for none variant', () => {
@@ -61,13 +61,13 @@ describe('List — variants', () => {
     expect(container.querySelector('ul')).toBeInTheDocument();
   });
 
-  it('applies arch-list--none class for none variant', () => {
+  it('applies superui-list--none class for none variant', () => {
     const { container } = render(
       <List variant="none">
         <ListItem>Item</ListItem>
       </List>
     );
-    expect(container.firstChild).toHaveClass('arch-list--none');
+    expect(container.firstChild).toHaveClass('superui-list--none');
   });
 
   it('overrides element with as="ol" even for bullet variant', () => {
@@ -141,7 +141,7 @@ describe('List — spacing', () => {
       </List>
     );
     const list = container.firstChild as HTMLElement;
-    expect(list.style.getPropertyValue('--arch-list-spacing')).toBe('');
+    expect(list.style.getPropertyValue('--superui-list-spacing')).toBe('');
   });
 });
 
@@ -189,14 +189,14 @@ describe('DescriptionList', () => {
     expect(screen.getByText('1.0.0')).toBeInTheDocument();
   });
 
-  it('applies arch-description-list class', () => {
+  it('applies superui-description-list class', () => {
     const { container } = render(
       <DescriptionList>
         <DescriptionTerm>T</DescriptionTerm>
         <DescriptionDetail>D</DescriptionDetail>
       </DescriptionList>
     );
-    expect(container.firstChild).toHaveClass('arch-description-list');
+    expect(container.firstChild).toHaveClass('superui-description-list');
   });
 
   it('DescriptionList forwards ref', () => {

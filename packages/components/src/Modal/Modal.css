@@ -1,6 +1,6 @@
 /* ─── Modal — wrapper ────────────────────────────────────────────────────────── */
 
-.arch-modal-wrapper {
+.superui-modal-wrapper {
   position: fixed;
   inset: 0;
   z-index: var(--z-semantic-modal);
@@ -12,7 +12,7 @@
 /* ─── Modal — focus trap ─────────────────────────────────────────────────────── */
 
 /* Fills the wrapper, so the panel's size is measured against the screen. */
-.arch-modal__trap {
+.superui-modal__trap {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -22,13 +22,13 @@
 
 /* The trap has focus when nothing inside can take it. Outline the panel then,
    not the whole window. */
-.arch-modal__trap:focus-visible {
+.superui-modal__trap:focus-visible {
   outline: none;
 }
 
 /* ─── Modal — backdrop ──────────────────────────────────────────────────────── */
 
-.arch-modal-backdrop {
+.superui-modal-backdrop {
   position: fixed;
   inset: 0;
   background-color: var(--color-background-overlay);
@@ -38,13 +38,13 @@
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-modal-backdrop--visible {
+.superui-modal-backdrop--visible {
   opacity: 1;
 }
 
 /* ─── Modal — panel ──────────────────────────────────────────────────────────── */
 
-.arch-modal {
+.superui-modal {
   position: relative;
   z-index: var(--z-semantic-modal);
   background-color: var(--color-background-default);
@@ -64,28 +64,28 @@
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-modal--visible {
+.superui-modal--visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.arch-modal:focus {
+.superui-modal:focus {
   outline: none;
 }
 
-.arch-modal:focus-visible,
-.arch-modal__trap:focus-visible > .arch-modal {
+.superui-modal:focus-visible,
+.superui-modal__trap:focus-visible > .superui-modal {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── Modal — sizes ──────────────────────────────────────────────────────────── */
 
-.arch-modal--sm  { max-inline-size: 24rem; }
-.arch-modal--md  { max-inline-size: 36rem; }
-.arch-modal--lg  { max-inline-size: 48rem; }
-.arch-modal--xl  { max-inline-size: 64rem; }
-.arch-modal--full {
+.superui-modal--sm  { max-inline-size: 24rem; }
+.superui-modal--md  { max-inline-size: 36rem; }
+.superui-modal--lg  { max-inline-size: 48rem; }
+.superui-modal--xl  { max-inline-size: 64rem; }
+.superui-modal--full {
   max-inline-size: 100%;
   max-block-size: 100%;
   block-size: 100%;
@@ -95,7 +95,7 @@
 
 /* ─── Modal — enter animation ────────────────────────────────────────────────── */
 
-@keyframes arch-modal-enter {
+@keyframes superui-modal-enter {
   from {
     opacity: 0;
     transform: translateY(var(--spacing-20));
@@ -106,27 +106,27 @@
   }
 }
 
-.arch-modal--animate {
-  animation: arch-modal-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
+.superui-modal--animate {
+  animation: superui-modal-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-modal--animate {
+  .superui-modal--animate {
     animation: none;
   }
 
-  .arch-modal {
+  .superui-modal {
     transition: none;
   }
 
-  .arch-modal-backdrop {
+  .superui-modal-backdrop {
     transition: none;
   }
 }
 
 /* ─── Modal — header ─────────────────────────────────────────────────────────── */
 
-.arch-modal__header {
+.superui-modal__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -138,7 +138,7 @@
   color: var(--color-text-default);
 }
 
-.arch-modal__title {
+.superui-modal__title {
   font-size: var(--typography-scale-heading-small-font-size);
   font-weight: var(--typography-scale-heading-small-font-weight);
   line-height: var(--typography-scale-heading-small-line-height);
@@ -146,7 +146,7 @@
   margin: 0;
 }
 
-.arch-modal__close {
+.superui-modal__close {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -165,18 +165,18 @@
   transition: color var(--motion-semantic-duration-normal);
 }
 
-.arch-modal__close:hover {
+.superui-modal__close:hover {
   color: var(--color-text-default);
 }
 
-.arch-modal__close:focus-visible {
+.superui-modal__close:focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── Modal — body ───────────────────────────────────────────────────────────── */
 
-.arch-modal__body {
+.superui-modal__body {
   padding-block-start: var(--spacing-16);
   padding-block-end: var(--spacing-20);
   padding-inline: var(--spacing-24);
@@ -187,14 +187,14 @@
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-modal__body:focus-visible {
+.superui-modal__body:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--border-width-medium));
 }
 
 /* ─── Modal — footer ─────────────────────────────────────────────────────────── */
 
-.arch-modal__footer {
+.superui-modal__footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;

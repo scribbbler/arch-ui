@@ -1,4 +1,4 @@
-// @arch-ui/components — barrel export
+// @superuikit/components — barrel export
 
 export { Box, type BoxProps } from "./Box";
 export { Stack, type StackProps } from "./Stack";

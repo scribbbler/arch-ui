@@ -1,10 +1,10 @@
-/* Tile — arch-ui component styles
+/* Tile — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for tile. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-tile {
+.superui-tile {
   display: inline-block;
   border-radius: var(--radius-lg);
   padding: var(--spacing-16);
@@ -23,117 +23,117 @@
 
 /* ─── Tile kind: action (default) ────────────────────────────────────────────── */
 
-.arch-tile--action {
+.superui-tile--action {
   background-color: var(--color-background-muted);
 }
 
-.arch-tile--action:hover:not(.arch-tile--disabled) {
+.superui-tile--action:hover:not(.superui-tile--disabled) {
   background-color: var(--color-background-subtle);
 }
 
-.arch-tile--action:active:not(.arch-tile--disabled) {
+.superui-tile--action:active:not(.superui-tile--disabled) {
   background-color: var(--color-background-subtle);
 }
 
 /* ─── Tile kind: selection ───────────────────────────────────────────────────── */
 
-.arch-tile--selection {
+.superui-tile--selection {
   background-color: var(--color-background-default);
   box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-border-default);
 }
 
-.arch-tile--selection:hover:not(.arch-tile--disabled) {
+.superui-tile--selection:hover:not(.superui-tile--disabled) {
   background-color: var(--color-background-subtle);
 }
 
-.arch-tile--selection:active:not(.arch-tile--disabled) {
+.superui-tile--selection:active:not(.superui-tile--disabled) {
   background-color: var(--color-background-subtle);
 }
 
 /* ─── Selected ───────────────────────────────────────────────────────────────── */
 
-.arch-tile--selected {
+.superui-tile--selected {
   box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-action-primary);
 }
 
 /* ─── Focus ──────────────────────────────────────────────────────────────────── */
 
-.arch-tile:focus-visible {
+.superui-tile:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: var(--spacing-2);
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
 
-.arch-tile--disabled {
+.superui-tile--disabled {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }
 
-.arch-tile--disabled.arch-tile--selection {
+.superui-tile--disabled.superui-tile--selection {
   background-color: var(--color-background-default);
   box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-border-disabled);
 }
 
 /* ─── Header container ───────────────────────────────────────────────────────── */
 
-.arch-tile__header {
+.superui-tile__header {
   display: flex;
   align-items: center;
   margin-block-end: var(--spacing-16);
 }
 
-.arch-tile__header--between {
+.superui-tile__header--between {
   justify-content: space-between;
 }
 
-.arch-tile__header--start {
+.superui-tile__header--start {
   justify-content: flex-start;
 }
 
-.arch-tile__header--end {
+.superui-tile__header--end {
   justify-content: flex-end;
 }
 
-.arch-tile__header--center {
+.superui-tile__header--center {
   justify-content: center;
 }
 
 /* ─── Leading / Trailing content ─────────────────────────────────────────────── */
 
-.arch-tile__leading-content {
+.superui-tile__leading-content {
   margin-inline-end: var(--spacing-8);
   color: inherit;
 }
 
-.arch-tile__leading-content:last-child {
+.superui-tile__leading-content:last-child {
   margin-inline-end: 0;
 }
 
-.arch-tile__trailing-content {
+.superui-tile__trailing-content {
   color: inherit;
 }
 
 /* ─── Body container ─────────────────────────────────────────────────────────── */
 
-.arch-tile__body {
+.superui-tile__body {
   width: 100%;
   display: flex;
 }
 
-.arch-tile__body--start {
+.superui-tile__body--start {
   justify-content: flex-start;
 }
 
-.arch-tile__body--center {
+.superui-tile__body--center {
   justify-content: center;
 }
 
-.arch-tile__body--end {
+.superui-tile__body--end {
   justify-content: flex-end;
 }
 
-.arch-tile__body-content {
+.superui-tile__body-content {
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -141,7 +141,7 @@
 
 /* ─── Label ──────────────────────────────────────────────────────────────────── */
 
-.arch-tile__label {
+.superui-tile__label {
   margin: 0;
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
@@ -151,7 +151,7 @@
 
 /* ─── Paragraph ──────────────────────────────────────────────────────────────── */
 
-.arch-tile__paragraph {
+.superui-tile__paragraph {
   margin: 0;
   margin-block-start: var(--spacing-4);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -161,7 +161,7 @@
 
 /* ─── Tile group ─────────────────────────────────────────────────────────────── */
 
-.arch-tile-group {
+.superui-tile-group {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-16);
@@ -170,7 +170,7 @@
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-tile {
+  .superui-tile {
     transition: none;
   }
 }

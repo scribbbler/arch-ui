@@ -1,6 +1,6 @@
 import React, { forwardRef, useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -131,12 +131,12 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   }
 
   const wrapperClasses = [
-    'arch-timepicker',
-    'arch-popup-scope',
-    `arch-timepicker--${size}`,
-    complete && 'arch-timepicker--complete',
-    incomplete && 'arch-timepicker--incomplete',
-    loading && 'arch-timepicker--loading',
+    'superui-timepicker',
+    'superui-popup-scope',
+    `superui-timepicker--${size}`,
+    complete && 'superui-timepicker--complete',
+    incomplete && 'superui-timepicker--incomplete',
+    loading && 'superui-timepicker--loading',
     className,
   ]
     .filter(Boolean)
@@ -233,7 +233,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
         ref={setInputRef}
         type="text"
         readOnly
-        className="arch-timepicker__input arch-popup-anchor"
+        className="superui-timepicker__input superui-popup-anchor"
         value={value ?? ''}
         placeholder={placeholder}
         disabled={disabled}
@@ -244,14 +244,14 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
         {...rest}
       />
       {trailingIcon && (
-        <span className="arch-timepicker__trailing-icon" aria-hidden="true">
+        <span className="superui-timepicker__trailing-icon" aria-hidden="true">
           {trailingIcon}
         </span>
       )}
       {open && (
         <div
           ref={listRef}
-          className="arch-timepicker__dropdown arch-popup arch-popup--list"
+          className="superui-timepicker__dropdown superui-popup superui-popup--list"
           popover={popover}
           role="listbox"
           aria-label="Time options"
@@ -266,8 +266,8 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
                 type="button"
                 role="option"
                 className={[
-                  'arch-timepicker__option',
-                  selected ? 'arch-timepicker__option--selected' : '',
+                  'superui-timepicker__option',
+                  selected ? 'superui-timepicker__option--selected' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}

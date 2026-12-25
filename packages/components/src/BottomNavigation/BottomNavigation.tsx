@@ -43,11 +43,11 @@ export interface BottomNavigationProps
  */
 const BottomNavigation = forwardRef<HTMLElement, BottomNavigationProps>(
   function BottomNavigation({ items = [], activeKey, onChange, className, ...rest }, ref) {
-    const classes = ['arch-bottom-navigation', className].filter(Boolean).join(' ');
+    const classes = ['superui-bottom-navigation', className].filter(Boolean).join(' ');
 
     return (
       <nav ref={ref} className={classes} aria-label="Bottom navigation" {...rest}>
-        <div className="arch-bottom-navigation__list">
+        <div className="superui-bottom-navigation__list">
           {items.map((item) => {
             const isActive = item.key === activeKey;
 
@@ -56,16 +56,16 @@ const BottomNavigation = forwardRef<HTMLElement, BottomNavigationProps>(
                 key={item.key}
                 type="button"
                 className={[
-                  'arch-bottom-navigation__item',
-                  isActive && 'arch-bottom-navigation__item--active',
+                  'superui-bottom-navigation__item',
+                  isActive && 'superui-bottom-navigation__item--active',
                 ]
                   .filter(Boolean)
                   .join(' ')}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => onChange?.(item.key)}
               >
-                <span className="arch-bottom-navigation__icon">{item.icon}</span>
-                <span className="arch-bottom-navigation__label">{item.label}</span>
+                <span className="superui-bottom-navigation__icon">{item.icon}</span>
+                <span className="superui-bottom-navigation__label">{item.label}</span>
               </button>
             );
           })}

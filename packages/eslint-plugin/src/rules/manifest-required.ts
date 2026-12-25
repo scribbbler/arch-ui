@@ -1,5 +1,5 @@
 /**
- * arch/manifest-required
+ * superui/manifest-required
  *
  * Every component folder in packages/components/src/ must have a matching
  * ComponentName.manifest.json file.

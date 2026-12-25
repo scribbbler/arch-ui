@@ -52,8 +52,8 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
     const overflowCount = hasMax ? allChildren.length - (max ?? 0) : 0;
 
     const classes = [
-      'arch-avatar-group',
-      `arch-avatar-group--${size}`,
+      'superui-avatar-group',
+      `superui-avatar-group--${size}`,
       className,
     ]
       .filter(Boolean)
@@ -67,13 +67,13 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
         {...rest}
       >
         {visibleChildren.map((child, index) => (
-          <span key={index} className="arch-avatar-group__item">
+          <span key={index} className="superui-avatar-group__item">
             {child}
           </span>
         ))}
         {overflowCount > 0 && (
           <span
-            className="arch-avatar-group__overflow"
+            className="superui-avatar-group__overflow"
             aria-label={`${overflowCount} more`}
             role="img"
           >

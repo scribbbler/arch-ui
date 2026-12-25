@@ -1,11 +1,11 @@
-/* FormControl — arch-ui component styles
+/* FormControl — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Visual design for form-control.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── FormControl wrapper ────────────────────────────────────────────────────── */
 
-.arch-form-control {
+.superui-form-control {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -14,7 +14,7 @@
 
 /* ─── FormLabel — font250, contentPrimary ────────────────────────────────────── */
 
-.arch-form-label {
+.superui-form-label {
   display: flex;
   width: 100%;
   align-items: center;
@@ -27,7 +27,7 @@
 
 /* ─── Label container — marginY = 8px (scale300) ────────────────────────────── */
 
-.arch-form-label-container {
+.superui-form-label-container {
   display: flex;
   width: 100%;
   margin-block: var(--spacing-8);
@@ -35,7 +35,7 @@
 
 /* ─── Label end enhancer — font100, flex: 0, full width ──────────────────────── */
 
-.arch-form-label__end-enhancer {
+.superui-form-label__end-enhancer {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   flex: 0;
@@ -43,30 +43,30 @@
   color: var(--color-text-default);
 }
 
-.arch-form-label__end-enhancer--error {
+.superui-form-label__end-enhancer--error {
   color: var(--color-text-danger);
 }
 
-.arch-form-label__end-enhancer--disabled {
+.superui-form-label__end-enhancer--disabled {
   color: var(--color-text-disabled);
 }
 
 /* Required asterisk injected via data attribute so it never enters the DOM as
    plain text (screen readers will read "asterisk" which is confusing). */
-.arch-form-label[data-required="true"]::after {
+.superui-form-label[data-required="true"]::after {
   content: " *";
   color: var(--color-text-danger);
 }
 
 /* Disabled label — contentSecondary */
-.arch-form-label[data-disabled="true"],
-.arch-form-label--disabled {
+.superui-form-label[data-disabled="true"],
+.superui-form-label--disabled {
   color: var(--color-text-subtle);
 }
 
 /* ─── Caption — font100, marginY = 8px (scale300) ───────────────────────────── */
 
-.arch-form-caption {
+.superui-form-caption {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   color: var(--color-text-subtle);
@@ -75,17 +75,17 @@
   display: flex;
 }
 
-.arch-form-caption--error {
+.superui-form-caption--error {
   color: var(--color-text-danger);
 }
 
-.arch-form-caption--positive {
+.superui-form-caption--positive {
   color: var(--color-text-success);
 }
 
 /* ─── Caption message ────────────────────────────────────────────────────────── */
 
-.arch-form-caption__message {
+.superui-form-caption__message {
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -95,7 +95,7 @@
 
 /* ─── Caption icon ───────────────────────────────────────────────────────────── */
 
-.arch-form-caption__icon {
+.superui-form-caption__icon {
   display: flex;
   padding-block-start: var(--spacing-4);
   padding-inline-end: var(--spacing-4);
@@ -104,7 +104,7 @@
 
 /* ─── FormHelperText (legacy compat) ─────────────────────────────────────────── */
 
-.arch-form-helper-text {
+.superui-form-helper-text {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   color: var(--color-text-subtle);
@@ -114,7 +114,7 @@
 
 /* ─── FormErrorMessage (legacy compat) ───────────────────────────────────────── */
 
-.arch-form-error-message {
+.superui-form-error-message {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   color: var(--color-text-danger);
@@ -125,7 +125,7 @@
 
 /* ─── Control container ──────────────────────────────────────────────────────── */
 
-.arch-form-control__control {
+.superui-form-control__control {
   width: 100%;
   margin-block-end: var(--spacing-0);
 }

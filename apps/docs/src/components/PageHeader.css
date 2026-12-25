@@ -6,21 +6,21 @@
  * land for docs chrome.
  */
 
-.arch-page-header {
+.superui-page-header {
   display: flex;
   flex-direction: column;
   margin-top: 2rem;
   margin-bottom: 2rem;
 }
 
-.arch-page-header__eyebrow {
+.superui-page-header__eyebrow {
   font-size: 14px;
   color: #727272;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.arch-page-header__title-row {
+.superui-page-header__title-row {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -32,23 +32,23 @@
  * box, so flex `align-items: center` places the badge visually low. Nudge
  * the badge up so its center matches the title's cap-height center.
  */
-.arch-page-header__title-row .arch-status-badge {
+.superui-page-header__title-row .superui-status-badge {
   align-self: center;
   transform: translateY(-0.4em);
 }
 
-.arch-page-header__title {
+.superui-page-header__title {
   margin: 0;
   line-height: 1;
 }
 
-.arch-page-header__description {
+.superui-page-header__description {
   font-size: 18px;
   color: #5e5e5e;
   margin-top: 4px;
   max-width: 600px;
 }
 
-[data-theme='dark'] .arch-page-header__description {
+[data-theme='dark'] .superui-page-header__description {
   color: #a6a6a6;
 }

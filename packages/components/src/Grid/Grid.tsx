@@ -64,7 +64,7 @@ const Grid = forwardRef<HTMLElement, GridProps>(
     return (
       <Component
         ref={ref}
-        className={`arch-grid${className ? ` ${className}` : ""}`}
+        className={`superui-grid${className ? ` ${className}` : ""}`}
         style={cssVars}
         {...rest}
       >

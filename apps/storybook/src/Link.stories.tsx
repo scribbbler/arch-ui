@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Link } from '@arch-ui/components';
+import { Link } from '@superuikit/components';
 
 const meta = {
   title: 'Navigation/Link',

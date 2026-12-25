@@ -1,11 +1,11 @@
-/* ProgressBar — arch-ui component styles
+/* ProgressBar — Super UI component styles
    Visual design for progress-bar.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Indeterminate keyframe ─────────────────────────────────────────────────── */
 
-@keyframes arch-progressbar-indeterminate {
+@keyframes superui-progressbar-indeterminate {
   0% {
     inline-size: 30%;
     inset-inline-start: -40%;
@@ -22,7 +22,7 @@
 
 /* ─── Root wrapper ──────────────────────────────────────────────────────────── */
 
-.arch-progressbar__wrapper {
+.superui-progressbar__wrapper {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
@@ -30,13 +30,13 @@
 }
 
 /* The wrapper is a column, so growing or shrinking would change the bar's height. */
-.arch-progressbar__wrapper .arch-progressbar {
+.superui-progressbar__wrapper .superui-progressbar {
   flex: none;
 }
 
 /* ─── Track (wrapper) ────────────────────────────────────────────────────────── */
 
-.arch-progressbar {
+.superui-progressbar {
   display: flex;
   position: relative;
   inline-size: 100%;
@@ -47,21 +47,21 @@
 
 /* ─── Sizes — sm=2px, md=4px, lg=8px ──────────────────────────────── */
 
-.arch-progressbar--sm {
+.superui-progressbar--sm {
   block-size: var(--spacing-2);
 }
 
-.arch-progressbar--md {
+.superui-progressbar--md {
   block-size: var(--spacing-4);
 }
 
-.arch-progressbar--lg {
+.superui-progressbar--lg {
   block-size: var(--spacing-8);
 }
 
 /* ─── Fill bar ───────────────────────────────────────────────────────────────── */
 
-.arch-progressbar__fill {
+.superui-progressbar__fill {
   block-size: 100%;
   inline-size: 100%;
   background-color: var(--color-action-primary);
@@ -70,33 +70,33 @@
   transform: translateX(-102%);
 }
 
-/* Determinate: transform driven by --arch-progress-value CSS custom property */
-.arch-progressbar:not(.arch-progressbar--indeterminate) .arch-progressbar__fill {
-  transform: translateX(calc(-100% + var(--arch-progress-value, 0%)));
+/* Determinate: transform driven by --superui-progress-value CSS custom property */
+.superui-progressbar:not(.superui-progressbar--indeterminate) .superui-progressbar__fill {
+  transform: translateX(calc(-100% + var(--superui-progress-value, 0%)));
 }
 
 /* ─── Indeterminate ──────────────────────────────────────────────────────────── */
 
-.arch-progressbar--indeterminate .arch-progressbar__fill {
+.superui-progressbar--indeterminate .superui-progressbar__fill {
   position: absolute;
   inset-block-start: 0;
-  animation: arch-progressbar-indeterminate var(--motion-duration-slow) var(--motion-semantic-easing-default) infinite;
+  animation: superui-progressbar-indeterminate var(--motion-duration-slow) var(--motion-semantic-easing-default) infinite;
 }
 
 /* ─── Success state ──────────────────────────────────────────────────────────── */
 
-.arch-progressbar--success .arch-progressbar__fill {
+.superui-progressbar--success .superui-progressbar__fill {
   background-color: var(--color-feedback-success-text);
 }
 
 /* ─── Stepped progress bar — gap between segments ───────────────────────────── */
 
-.arch-progressbar--stepped {
+.superui-progressbar--stepped {
   gap: var(--spacing-8);
   background-color: transparent;
 }
 
-.arch-progressbar--stepped .arch-progressbar__segment {
+.superui-progressbar--stepped .superui-progressbar__segment {
   flex: 1;
   background-color: var(--color-background-subtle);
   border-radius: var(--radius-xs);
@@ -105,7 +105,7 @@
 
 /* ─── Label ──────────────────────────────────────────────────────────────────── */
 
-.arch-progressbar__label {
+.superui-progressbar__label {
   text-align: center;
   padding-inline: var(--spacing-16);
   font-size: var(--typography-scale-label-medium-font-size);
@@ -115,13 +115,13 @@
   white-space: nowrap;
 }
 
-.arch-progressbar--sm .arch-progressbar__label {
+.superui-progressbar--sm .superui-progressbar__label {
   font-size: var(--typography-scale-label-small-font-size);
   font-weight: var(--typography-scale-label-small-font-weight);
   line-height: var(--typography-scale-label-small-line-height);
 }
 
-.arch-progressbar--lg .arch-progressbar__label {
+.superui-progressbar--lg .superui-progressbar__label {
   font-size: var(--typography-scale-label-large-font-size);
   font-weight: var(--typography-scale-label-large-font-weight);
   line-height: var(--typography-scale-label-large-line-height);
@@ -130,11 +130,11 @@
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-progressbar__fill {
+  .superui-progressbar__fill {
     transition: none;
   }
 
-  .arch-progressbar--indeterminate .arch-progressbar__fill {
+  .superui-progressbar--indeterminate .superui-progressbar__fill {
     animation: none;
     inline-size: 50%;
     inset-inline-start: 0;

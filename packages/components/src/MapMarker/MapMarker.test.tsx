@@ -18,15 +18,15 @@ describe('MapMarker — rendering', () => {
 
   it('renders the pin structure', () => {
     const { container } = render(<MapMarker label="Test" />);
-    expect(container.querySelector('.arch-map-marker__pin')).toBeInTheDocument();
-    expect(container.querySelector('.arch-map-marker__head')).toBeInTheDocument();
-    expect(container.querySelector('.arch-map-marker__tail')).toBeInTheDocument();
-    expect(container.querySelector('.arch-map-marker__label')).toBeInTheDocument();
+    expect(container.querySelector('.superui-map-marker__pin')).toBeInTheDocument();
+    expect(container.querySelector('.superui-map-marker__head')).toBeInTheDocument();
+    expect(container.querySelector('.superui-map-marker__tail')).toBeInTheDocument();
+    expect(container.querySelector('.superui-map-marker__label')).toBeInTheDocument();
   });
 
   it('applies a custom className', () => {
     const { container } = render(<MapMarker className="my-marker" />);
-    expect(container.querySelector('.arch-map-marker')).toHaveClass('arch-map-marker', 'my-marker');
+    expect(container.querySelector('.superui-map-marker')).toHaveClass('superui-map-marker', 'my-marker');
   });
 });
 
@@ -38,13 +38,13 @@ describe('MapMarker — sizes', () => {
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
       const { container } = render(<MapMarker size={size} />);
-      expect(container.querySelector('.arch-map-marker')).toHaveClass(`arch-map-marker--${size}`);
+      expect(container.querySelector('.superui-map-marker')).toHaveClass(`superui-map-marker--${size}`);
     });
   });
 
   it('defaults to size="md"', () => {
     const { container } = render(<MapMarker />);
-    expect(container.querySelector('.arch-map-marker')).toHaveClass('arch-map-marker--md');
+    expect(container.querySelector('.superui-map-marker')).toHaveClass('superui-map-marker--md');
   });
 });
 
@@ -56,13 +56,13 @@ describe('MapMarker — variants', () => {
   variants.forEach((variant) => {
     it(`applies the "${variant}" variant class`, () => {
       const { container } = render(<MapMarker variant={variant} />);
-      expect(container.querySelector('.arch-map-marker')).toHaveClass(`arch-map-marker--${variant}`);
+      expect(container.querySelector('.superui-map-marker')).toHaveClass(`superui-map-marker--${variant}`);
     });
   });
 
   it('defaults to variant="default"', () => {
     const { container } = render(<MapMarker />);
-    expect(container.querySelector('.arch-map-marker')).toHaveClass('arch-map-marker--default');
+    expect(container.querySelector('.superui-map-marker')).toHaveClass('superui-map-marker--default');
   });
 });
 
@@ -81,7 +81,7 @@ describe('MapMarker — accessibility', () => {
 
   it('hides the tail from assistive technology', () => {
     const { container } = render(<MapMarker />);
-    expect(container.querySelector('.arch-map-marker__tail')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.superui-map-marker__tail')).toHaveAttribute('aria-hidden', 'true');
   });
 });
 

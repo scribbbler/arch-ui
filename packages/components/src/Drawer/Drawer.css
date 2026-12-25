@@ -1,6 +1,6 @@
 /* ─── Drawer — root ──────────────────────────────────────────────────────────── */
 
-.arch-drawer-root {
+.superui-drawer-root {
   position: fixed;
   inset: 0;
   overflow: auto;
@@ -9,7 +9,7 @@
 
 /* ─── Drawer — backdrop ──────────────────────────────────────────────────────── */
 
-.arch-drawer-backdrop {
+.superui-drawer-backdrop {
   position: fixed;
   inset: 0;
   background-color: var(--color-background-overlay);
@@ -19,13 +19,13 @@
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-drawer-backdrop--visible {
+.superui-drawer-backdrop--visible {
   opacity: 1;
 }
 
 /* ─── Drawer — base ──────────────────────────────────────────────────────────── */
 
-.arch-drawer {
+.superui-drawer {
   position: fixed;
   z-index: var(--z-semantic-modal);
   background-color: var(--color-background-default);
@@ -41,12 +41,12 @@
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-drawer--visible {
+.superui-drawer--visible {
   opacity: 1;
 }
 
 /* Inside the edge, because the panel touches the sides of the window. */
-.arch-drawer:focus-visible {
+.superui-drawer:focus-visible {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--border-width-medium));
 }
@@ -54,7 +54,7 @@
 /* ─── Drawer — positions ─────────────────────────────────────────────────────── */
 
 /* End (inline-end) — slides from the right in LTR */
-.arch-drawer--end {
+.superui-drawer--end {
   inset-block: 0;
   inset-inline-end: 0;
   max-inline-size: 100%;
@@ -62,7 +62,7 @@
 }
 
 /* Start (inline-start) — slides from the left in LTR */
-.arch-drawer--start {
+.superui-drawer--start {
   inset-block: 0;
   inset-inline-start: 0;
   max-inline-size: 100%;
@@ -70,7 +70,7 @@
 }
 
 /* Top */
-.arch-drawer--top {
+.superui-drawer--top {
   inset-inline: 0;
   inset-block-start: 0;
   inline-size: 100%;
@@ -78,7 +78,7 @@
 }
 
 /* Bottom */
-.arch-drawer--bottom {
+.superui-drawer--bottom {
   inset-inline: 0;
   inset-block-end: 0;
   inline-size: 100%;
@@ -88,30 +88,30 @@
 /* ─── Drawer — transitions ───────────────────────────────────────────────────── */
 
 /* Open state — no transform */
-.arch-drawer--open {
+.superui-drawer--open {
   transform: translate(0, 0);
 }
 
 /* Closed states — slid off screen */
-.arch-drawer--end.arch-drawer--closed {
+.superui-drawer--end.superui-drawer--closed {
   transform: translateX(100%);
 }
 
-.arch-drawer--start.arch-drawer--closed {
+.superui-drawer--start.superui-drawer--closed {
   transform: translateX(-100%);
 }
 
-.arch-drawer--top.arch-drawer--closed {
+.superui-drawer--top.superui-drawer--closed {
   transform: translateY(-100%);
 }
 
-.arch-drawer--bottom.arch-drawer--closed {
+.superui-drawer--bottom.superui-drawer--closed {
   transform: translateY(100%);
 }
 
 /* ─── Drawer — body ──────────────────────────────────────────────────────────── */
 
-.arch-drawer__body {
+.superui-drawer__body {
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
@@ -123,7 +123,7 @@
 
 /* ─── Drawer — close button ──────────────────────────────────────────────────── */
 
-.arch-drawer__close {
+.superui-drawer__close {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -141,29 +141,29 @@
   transition: color var(--motion-semantic-duration-normal);
 }
 
-.arch-drawer__close:hover {
+.superui-drawer__close:hover {
   color: var(--color-text-subtle);
 }
 
-.arch-drawer__close:focus-visible {
+.superui-drawer__close:focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── No animation ───────────────────────────────────────────────────────────── */
 
-.arch-drawer--no-animate {
+.superui-drawer--no-animate {
   transition: none;
 }
 
 /* ─── Reduced motion ──────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-drawer {
+  .superui-drawer {
     transition: none;
   }
 
-  .arch-drawer-backdrop {
+  .superui-drawer-backdrop {
     transition: none;
   }
 }

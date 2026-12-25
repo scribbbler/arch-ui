@@ -31,9 +31,9 @@ describe('FormControl — rendering', () => {
     expect(screen.getByTestId('child')).toBeInTheDocument();
   });
 
-  it('applies arch-form-control class', () => {
+  it('applies superui-form-control class', () => {
     const { container } = render(<FormControl />);
-    expect(container.firstChild).toHaveClass('arch-form-control');
+    expect(container.firstChild).toHaveClass('superui-form-control');
   });
 
   it('applies custom className', () => {
@@ -75,13 +75,13 @@ describe('FormLabel', () => {
     expect(label).toHaveAttribute('for', 'username');
   });
 
-  it('applies arch-form-label class', () => {
+  it('applies superui-form-label class', () => {
     render(
       <FormControl id="test">
         <FormLabel>Label</FormLabel>
       </FormControl>
     );
-    expect(screen.getByText('Label')).toHaveClass('arch-form-label');
+    expect(screen.getByText('Label')).toHaveClass('superui-form-label');
   });
 
   it('applies data-required when required=true', () => {
@@ -151,13 +151,13 @@ describe('FormHelperText', () => {
     expect(screen.getByText('Hint')).toHaveAttribute('id', 'help-field-helper');
   });
 
-  it('applies arch-form-helper-text class', () => {
+  it('applies superui-form-helper-text class', () => {
     render(
       <FormControl id="h">
         <FormHelperText>Note</FormHelperText>
       </FormControl>
     );
-    expect(screen.getByText('Note')).toHaveClass('arch-form-helper-text');
+    expect(screen.getByText('Note')).toHaveClass('superui-form-helper-text');
   });
 });
 
@@ -205,13 +205,13 @@ describe('FormErrorMessage', () => {
     );
   });
 
-  it('applies arch-form-error-message class', () => {
+  it('applies superui-form-error-message class', () => {
     render(
       <FormControl id="err-cls" invalid>
         <FormErrorMessage>Bad input</FormErrorMessage>
       </FormControl>
     );
-    expect(screen.getByText('Bad input')).toHaveClass('arch-form-error-message');
+    expect(screen.getByText('Bad input')).toHaveClass('superui-form-error-message');
   });
 
   it('shows error message only when invalid state changes to true', () => {

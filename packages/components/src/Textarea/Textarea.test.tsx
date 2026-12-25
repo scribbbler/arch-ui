@@ -24,21 +24,21 @@ describe('Textarea — rendering', () => {
     expect(screen.getByRole('textbox').tagName).toBe('TEXTAREA');
   });
 
-  it('applies arch-textarea class', () => {
+  it('applies superui-textarea class', () => {
     render(<Textarea aria-label="notes" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea');
   });
 
-  it('applies default size class arch-textarea--md', () => {
+  it('applies default size class superui-textarea--md', () => {
     render(<Textarea aria-label="notes" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--md');
   });
 
   it('applies the correct size class for each size', () => {
     const sizes = ['sm', 'md', 'lg'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Textarea aria-label="notes" size={size} />);
-      expect(screen.getByRole('textbox')).toHaveClass(`arch-textarea--${size}`);
+      expect(screen.getByRole('textbox')).toHaveClass(`superui-textarea--${size}`);
       unmount();
     });
   });
@@ -72,27 +72,27 @@ describe('Textarea — resize prop', () => {
   it('applies resize-vertical class by default', () => {
     render(<Textarea aria-label="notes" />);
     expect(screen.getByRole('textbox')).toHaveClass(
-      'arch-textarea--resize-vertical'
+      'superui-textarea--resize-vertical'
     );
   });
 
   it('applies resize-none class when resize="none"', () => {
     render(<Textarea aria-label="notes" resize="none" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea--resize-none');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--resize-none');
   });
 
   it('applies resize-both class when resize="both"', () => {
     render(<Textarea aria-label="notes" resize="both" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea--resize-both');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--resize-both');
   });
 
   it('applies auto-resize class and overrides resize when autoResize=true', () => {
     render(<Textarea aria-label="notes" autoResize />);
     const el = screen.getByRole('textbox');
-    expect(el).toHaveClass('arch-textarea--auto-resize');
-    expect(el).not.toHaveClass('arch-textarea--resize-vertical');
-    expect(el).not.toHaveClass('arch-textarea--resize-none');
-    expect(el).not.toHaveClass('arch-textarea--resize-both');
+    expect(el).toHaveClass('superui-textarea--auto-resize');
+    expect(el).not.toHaveClass('superui-textarea--resize-vertical');
+    expect(el).not.toHaveClass('superui-textarea--resize-none');
+    expect(el).not.toHaveClass('superui-textarea--resize-both');
   });
 });
 

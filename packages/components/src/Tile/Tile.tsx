@@ -37,10 +37,10 @@ export interface TileProps {
 const Tile = forwardRef<HTMLDivElement, TileProps>(
   function Tile({ selected = false, onChange, disabled = false, children, className }, ref) {
     const classes = [
-      'arch-tile',
-      'arch-tile--selection',
-      selected && 'arch-tile--selected',
-      disabled && 'arch-tile--disabled',
+      'superui-tile',
+      'superui-tile--selection',
+      selected && 'superui-tile--selected',
+      disabled && 'superui-tile--disabled',
       className,
     ]
       .filter(Boolean)

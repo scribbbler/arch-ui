@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { AvatarGroup, Avatar, type AvatarSize } from '@arch-ui/components';
+import { AvatarGroup, Avatar, type AvatarSize } from '@superuikit/components';
 
 const meta = {
   title: 'Content Display/AvatarGroup',

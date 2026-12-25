@@ -1,6 +1,6 @@
 # Accessibility Guidelines
 
-Claude Code must read this document before writing any component. These rules are non-negotiable. Every component in the Arch Design System must meet WCAG 2.1 AA.
+Claude Code must read this document before writing any component. These rules are non-negotiable. Every component in the Super UI Design System must meet WCAG 2.1 AA.
 
 ---
 

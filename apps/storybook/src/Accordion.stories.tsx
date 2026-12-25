@@ -1,10 +1,10 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Accordion } from '@arch-ui/components';
+import { Accordion } from '@superuikit/components';
 
 const sampleItems = [
-  { title: 'What is Arch UI?', content: 'Arch UI is a design system for building consistent interfaces.' },
-  { title: 'How do I install it?', content: 'Run pnpm add @arch-ui/components to get started.' },
+  { title: 'What is Super UI?', content: 'Super UI is a design system for building consistent interfaces.' },
+  { title: 'How do I install it?', content: 'Run pnpm add @superuikit/components to get started.' },
   { title: 'Is it accessible?', content: 'Yes, all components follow WAI-ARIA authoring practices.' },
 ];
 

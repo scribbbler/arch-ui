@@ -8,7 +8,7 @@ import { AvatarGroup } from './AvatarGroup';
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
 
 const resolveStyle = createStyleResolver(['AvatarGroup/AvatarGroup.css']);
-const overlap = 'calc(var(--arch-avatar-group-size) * -0.2)';
+const overlap = 'calc(var(--superui-avatar-group-size) * -0.2)';
 
 describe('AvatarGroup styles', () => {
   it('overlaps every avatar after the first, and the overflow count', () => {

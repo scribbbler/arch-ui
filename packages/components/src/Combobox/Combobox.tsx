@@ -7,10 +7,10 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { CancelIcon } from '@arch-ui/icons/CancelIcon';
-import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
-import { CloseIcon } from '@arch-ui/icons/CloseIcon';
-import { KeyboardArrowDownIcon } from '@arch-ui/icons/KeyboardArrowDownIcon';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { Portal } from '../Portal';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -417,24 +417,24 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   }
 
   const rootClasses = [
-    'arch-combobox',
-    'arch-popup-scope',
-    `arch-combobox--${size}`,
-    complete && 'arch-combobox--complete',
-    incomplete && 'arch-combobox--incomplete',
-    loading && 'arch-combobox--loading',
+    'superui-combobox',
+    'superui-popup-scope',
+    `superui-combobox--${size}`,
+    complete && 'superui-combobox--complete',
+    incomplete && 'superui-combobox--incomplete',
+    loading && 'superui-combobox--loading',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const controlClasses = [
-    'arch-combobox__control',
-    'arch-popup-anchor',
-    isFocused && 'arch-combobox__control--focused',
-    error && 'arch-combobox__control--error',
-    positive && !error && 'arch-combobox__control--positive',
-    disabled && 'arch-combobox__control--disabled',
+    'superui-combobox__control',
+    'superui-popup-anchor',
+    isFocused && 'superui-combobox__control--focused',
+    error && 'superui-combobox__control--error',
+    positive && !error && 'superui-combobox__control--positive',
+    disabled && 'superui-combobox__control--disabled',
   ]
     .filter(Boolean)
     .join(' ');
@@ -461,7 +461,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
       tabIndex={-1}
       /* Keeps focus in the input when the list is clicked */
       onMouseDown={(e) => e.preventDefault()}
-      className={`arch-combobox__listbox arch-combobox__listbox--${size} arch-popup arch-popup--list`}
+      className={`superui-combobox__listbox superui-combobox__listbox--${size} superui-popup superui-popup--list`}
       popover={popover}
       style={popover ? undefined : dropdownStyle}
     >
@@ -469,10 +469,10 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
         const isSelected = selectedIds.includes(opt.id);
         const isFocusedOpt = index === focusedIndex;
         const optClasses = [
-          'arch-combobox__option',
-          isFocusedOpt && 'arch-combobox__option--focused',
-          isSelected && 'arch-combobox__option--selected',
-          opt.disabled && 'arch-combobox__option--disabled',
+          'superui-combobox__option',
+          isFocusedOpt && 'superui-combobox__option--focused',
+          isSelected && 'superui-combobox__option--selected',
+          opt.disabled && 'superui-combobox__option--disabled',
         ]
           .filter(Boolean)
           .join(' ');
@@ -504,10 +504,10 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
           role="option"
           aria-selected={false}
           className={[
-            'arch-combobox__option',
-            'arch-combobox__option--create',
+            'superui-combobox__option',
+            'superui-combobox__option--create',
             focusedIndex === filteredOptions.length &&
-              'arch-combobox__option--focused',
+              'superui-combobox__option--focused',
           ]
             .filter(Boolean)
             .join(' ')}
@@ -524,7 +524,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
       )}
 
       {filteredOptions.length === 0 && !showCreateOption && (
-        <li className="arch-combobox__empty" aria-live="polite">
+        <li className="superui-combobox__empty" aria-live="polite">
           No options
         </li>
       )}
@@ -560,7 +560,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
         <input
           ref={inputRef}
           id={inputId}
-          className="arch-combobox__input"
+          className="superui-combobox__input"
           type="text"
           role="combobox"
           aria-expanded={isOpen}
@@ -587,16 +587,16 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
         />
 
         {/* Icons */}
-        <span className="arch-combobox__icons">
+        <span className="superui-combobox__icons">
           {stateIcon && (
-            <span className="arch-combobox__trailing-icon" aria-hidden="true">
+            <span className="superui-combobox__trailing-icon" aria-hidden="true">
               {stateIcon}
             </span>
           )}
           {clearable && hasValue && !disabled && (
             <button
               type="button"
-              className="arch-combobox__clear-btn"
+              className="superui-combobox__clear-btn"
               aria-label="Clear selection"
               tabIndex={-1}
               onClick={handleClear}
@@ -604,7 +604,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
               <CloseIcon size={20} />
             </button>
           )}
-          <span className="arch-combobox__chevron">
+          <span className="superui-combobox__chevron">
             <KeyboardArrowDownIcon size={20} />
           </span>
         </span>

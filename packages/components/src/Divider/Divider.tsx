@@ -43,9 +43,9 @@ const Divider = forwardRef<HTMLElement, DividerProps>(function Divider(
 
   if (hasLabel) {
     const classes = [
-      'arch-divider',
-      'arch-divider--horizontal',
-      'arch-divider--with-label',
+      'superui-divider',
+      'superui-divider--horizontal',
+      'superui-divider--with-label',
       className,
     ]
       .filter(Boolean)
@@ -59,16 +59,16 @@ const Divider = forwardRef<HTMLElement, DividerProps>(function Divider(
         aria-orientation="horizontal"
         {...rest}
       >
-        <span className="arch-divider__line" aria-hidden="true" />
-        <span className="arch-divider__label">{label}</span>
-        <span className="arch-divider__line" aria-hidden="true" />
+        <span className="superui-divider__line" aria-hidden="true" />
+        <span className="superui-divider__label">{label}</span>
+        <span className="superui-divider__line" aria-hidden="true" />
       </div>
     );
   }
 
   const classes = [
-    'arch-divider',
-    `arch-divider--${orientation}`,
+    'superui-divider',
+    `superui-divider--${orientation}`,
     className,
   ]
     .filter(Boolean)

@@ -1,6 +1,6 @@
 # Uber Base Reference
 
-When building any Arch component, use both Uber Base sources as reference:
+When building any Super UI component, use both Uber Base sources as reference:
 
 ## Source 1 — Uber Base Design System (base.uber.com)
 The design documentation. Check this for:
@@ -24,8 +24,8 @@ The React implementation. Check this for:
 1. Visit base.uber.com/[component] for design intent and anatomy
 2. Visit baseweb.design/components/[component] for props and behaviour
 3. Reconcile both — design doc sets the intent, code sets the API
-4. Implement in Arch using:
-   - Arch naming conventions (Alert not Notification, Toggle not Switch)
+4. Implement in Super UI using:
+   - Super UI naming conventions (Alert not Notification, Toggle not Switch)
    - CSS custom properties and tokens only — never Styletron
    - Token + className approach for all styling
    - No overrides prop pattern

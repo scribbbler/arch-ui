@@ -8,7 +8,7 @@ import { Grid } from './Grid';
 describe('Grid — rendering', () => {
   it('renders without crashing', () => {
     const { container } = render(<Grid />);
-    expect(container.querySelector('.arch-grid')).toBeInTheDocument();
+    expect(container.querySelector('.superui-grid')).toBeInTheDocument();
   });
 
   it('renders a <div> by default', () => {
@@ -23,7 +23,7 @@ describe('Grid — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<Grid className="custom" />);
-    expect(container.firstChild).toHaveClass('arch-grid', 'custom');
+    expect(container.firstChild).toHaveClass('superui-grid', 'custom');
   });
 
   it('forwards a ref to the root element', () => {

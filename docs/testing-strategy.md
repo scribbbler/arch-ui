@@ -91,7 +91,7 @@ Baselines are Linux images in `apps/storybook/visual-tests/__snapshots__/linux/`
 - Open the `visual-regression-report` artifact of the failed run to see the diffs.
 - If the change is intended, download the new images with `gh run download <run-id> -n visual-baselines -D apps/storybook/visual-tests/__snapshots__`. Check them, then commit them in the same pull request.
 - When you delete or rename a story, delete its old baselines.
-- To test locally, run `pnpm --filter @arch-ui/storybook build`, then `pnpm test:visual`. The first run writes local baselines. After an intended change, run `pnpm test:visual --update-snapshots`.
+- To test locally, run `pnpm --filter @superuikit/storybook build`, then `pnpm test:visual`. The first run writes local baselines. After an intended change, run `pnpm test:visual --update-snapshots`.
 - To upgrade Playwright, change the `@playwright/test` version and the image tag in `.github/workflows/ci.yml` together, then renew the baselines.
 
 ### What visual regression protects against
@@ -148,9 +148,9 @@ The MCP server has integration tests that verify each tool returns correctly str
 
 | Package | Minimum coverage |
 |---|---|
-| `@arch-ui/tokens` (validation scripts) | 90% |
-| `@arch-ui/components` | 80% statement coverage |
-| `@arch-ui/mcp-server` | 85% statement coverage |
+| `@superuikit/tokens` (validation scripts) | 90% |
+| `@superuikit/components` | 80% statement coverage |
+| `@superuikit/mcp-server` | 85% statement coverage |
 
 Claude Code: do not game coverage by testing implementation details. Cover behaviour.
 

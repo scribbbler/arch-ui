@@ -1,9 +1,9 @@
-/* Toast — arch-ui component styles
+/* Toast — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Container (portal region) ─────────────────────────────────────────────── */
 
-.arch-toast-container {
+.superui-toast-container {
   position: fixed;
   z-index: var(--z-semantic-toast);
   display: flex;
@@ -15,42 +15,42 @@
 
 /* ─── Position variants ──────────────────────────────────────────────────────── */
 
-.arch-toast-container--top-left {
+.superui-toast-container--top-left {
   inset-block-start: 0;
   align-items: flex-start;
   justify-content: flex-start;
   flex-direction: column;
 }
 
-.arch-toast-container--top-center {
+.superui-toast-container--top-center {
   inset-block-start: 0;
   align-items: center;
   justify-content: flex-start;
   flex-direction: column;
 }
 
-.arch-toast-container--top-right {
+.superui-toast-container--top-right {
   inset-block-start: 0;
   align-items: flex-end;
   justify-content: flex-start;
   flex-direction: column;
 }
 
-.arch-toast-container--bottom-left {
+.superui-toast-container--bottom-left {
   inset-block-end: 0;
   align-items: flex-start;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-.arch-toast-container--bottom-center {
+.superui-toast-container--bottom-center {
   inset-block-end: 0;
   align-items: center;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-.arch-toast-container--bottom-right {
+.superui-toast-container--bottom-right {
   inset-block-end: 0;
   align-items: flex-end;
   justify-content: flex-end;
@@ -59,7 +59,7 @@
 
 /* ─── Individual Toast ───────────────────────────────────────────────────────── */
 
-.arch-toast {
+.superui-toast {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -80,14 +80,14 @@
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 
   /* Entry animation */
-  animation: arch-toast-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
+  animation: superui-toast-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
 }
 
-.arch-toast--exiting {
-  animation: arch-toast-exit var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
+.superui-toast--exiting {
+  animation: superui-toast-exit var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
 }
 
-@keyframes arch-toast-enter {
+@keyframes superui-toast-enter {
   from {
     opacity: 0;
     transform: translateY(var(--spacing-8));
@@ -98,7 +98,7 @@
   }
 }
 
-@keyframes arch-toast-exit {
+@keyframes superui-toast-exit {
   from {
     opacity: 1;
     transform: translateY(0);
@@ -110,11 +110,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-toast {
+  .superui-toast {
     animation: none;
   }
 
-  .arch-toast--exiting {
+  .superui-toast--exiting {
     animation: none;
     opacity: 0;
   }
@@ -122,19 +122,19 @@
 
 /* ─── Body ───────────────────────────────────────────────────────────────────── */
 
-.arch-toast__body {
+.superui-toast__body {
   flex: 1;
   min-inline-size: 0;
 }
 
-.arch-toast__title {
+.superui-toast__title {
   display: block;
   font-size: var(--typography-scale-paragraph-medium-font-size);
   font-weight: var(--typography-weight-semibold);
   color: var(--color-text-default);
 }
 
-.arch-toast__description {
+.superui-toast__description {
   display: block;
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-subtle);
@@ -143,7 +143,7 @@
 
 /* ─── Close button ───────────────────────────────────────────────────────────── */
 
-.arch-toast__close {
+.superui-toast__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -157,51 +157,51 @@
   inline-size: var(--spacing-16);
 }
 
-.arch-toast__close:hover {
+.superui-toast__close:hover {
   color: var(--color-text-default);
 }
 
-.arch-toast__close:focus-visible {
+.superui-toast__close:focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── Variant: info ─────────────────────────────────────────────────────────── */
 
-.arch-toast--info {
+.superui-toast--info {
   background-color: var(--color-feedback-info-bg);
 }
 
-.arch-toast--info .arch-toast__title {
+.superui-toast--info .superui-toast__title {
   color: var(--color-feedback-info-text);
 }
 
 /* ─── Variant: success ───────────────────────────────────────────────────────── */
 
-.arch-toast--success {
+.superui-toast--success {
   background-color: var(--color-feedback-success-bg);
 }
 
-.arch-toast--success .arch-toast__title {
+.superui-toast--success .superui-toast__title {
   color: var(--color-feedback-success-text);
 }
 
 /* ─── Variant: warning ───────────────────────────────────────────────────────── */
 
-.arch-toast--warning {
+.superui-toast--warning {
   background-color: var(--color-feedback-warning-bg);
 }
 
-.arch-toast--warning .arch-toast__title {
+.superui-toast--warning .superui-toast__title {
   color: var(--color-feedback-warning-text);
 }
 
 /* ─── Variant: danger ────────────────────────────────────────────────────────── */
 
-.arch-toast--danger {
+.superui-toast--danger {
   background-color: var(--color-feedback-danger-bg);
 }
 
-.arch-toast--danger .arch-toast__title {
+.superui-toast--danger .superui-toast__title {
   color: var(--color-feedback-danger-text);
 }

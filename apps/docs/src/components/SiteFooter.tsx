@@ -10,7 +10,7 @@ export default function SiteFooter(): React.ReactElement {
     <footer className="site-footer">
       <div className="site-footer__links">
         <a className="site-footer__link" href="/">
-          Arch UI
+          Super UI
         </a>
         <a className="site-footer__link" href="/foundations/accessibility">
           Accessibility
@@ -32,7 +32,7 @@ export default function SiteFooter(): React.ReactElement {
           Storybook
         </a>
       </div>
-      <div className="site-footer__copyright">© 2026 Arch UI</div>
+      <div className="site-footer__copyright">© 2026 Super UI</div>
     </footer>
   );
 }

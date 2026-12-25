@@ -6,7 +6,7 @@ Standard ESLint handles general code quality. The design system needs additional
 
 ## Rules to Implement
 
-Create a local ESLint plugin at `packages/eslint-plugin-arch/` with these rules. The plugin is added to the root ESLint config and applies to all packages.
+Create a local ESLint plugin at `packages/eslint-plugin/` with these rules. The plugin is added to the root ESLint config and applies to all packages.
 
 ---
 
@@ -109,21 +109,21 @@ module.exports = {
     {
       files: ['packages/components/src/**/*.css'],
       rules: {
-        '@arch/no-hardcoded-values': 'error',
-        '@arch/no-unknown-token': 'error',
+        'superui/no-hardcoded-values': 'error',
+        'superui/no-unknown-token': 'error',
       },
     },
     {
       files: ['packages/components/src/**/*.tsx'],
       rules: {
-        '@arch/no-inline-style': 'error',
-        '@arch/no-direct-component-import': 'error',
+        'superui/no-inline-style': 'error',
+        'superui/no-direct-component-import': 'error',
       },
     },
     {
       files: ['packages/components/src/*/index.ts'],
       rules: {
-        '@arch/manifest-required': 'error',
+        'superui/manifest-required': 'error',
       },
     },
   ],

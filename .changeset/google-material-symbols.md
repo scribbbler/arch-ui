@@ -1,11 +1,11 @@
 ---
-"@arch-ui/icons": minor
-"@arch-ui/components": minor
+"@superuikit/icons": minor
+"@superuikit/components": minor
 ---
 
 **Breaking:** use Google's Material Symbols as the default icons. Existing icons look different.
 
-- `@arch-ui/icons` now has more than 3,900 icons. Each takes a `filled` prop and is outlined by default. Icons that used to be solid, such as `HomeIcon` and `StarIcon`, need `filled` to stay solid.
+- `@superuikit/icons` now has more than 3,900 icons. Each takes a `filled` prop and is outlined by default. Icons that used to be solid, such as `HomeIcon` and `StarIcon`, need `filled` to stay solid.
 - Earlier names still work but are deprecated. Google uses 17 of them for a different drawing, so replace these:
 
   | Earlier name | Use instead |
@@ -40,5 +40,5 @@
   | `SaleIcon` | A price tag |
   | `CircleSmallIcon`, `CircleMediumIcon` | One larger circle for both |
 
-- Icons can be imported one at a time, for example `@arch-ui/icons/HomeIcon`.
-- Components draw their built-in icons from `@arch-ui/icons`, which is now a dependency of `@arch-ui/components`.
+- Icons can be imported one at a time, for example `@superuikit/icons/HomeIcon`.
+- Components draw their built-in icons from `@superuikit/icons`, which is now a dependency of `@superuikit/components`.

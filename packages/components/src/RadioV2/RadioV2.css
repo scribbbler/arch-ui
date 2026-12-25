@@ -1,9 +1,9 @@
-/* RadioV2 — arch-ui component styles
+/* RadioV2 — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-radio-v2 {
+.superui-radio-v2 {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--spacing-8);
@@ -13,13 +13,13 @@
   position: relative;
 }
 
-.arch-radio-v2--disabled {
+.superui-radio-v2--disabled {
   cursor: not-allowed;
 }
 
 /* ─── Hidden native input ────────────────────────────────────────────────────── */
 
-.arch-radio-v2__input {
+.superui-radio-v2__input {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -33,7 +33,7 @@
 
 /* ─── Visual circle ──────────────────────────────────────────────────────────── */
 
-.arch-radio-v2__circle {
+.superui-radio-v2__circle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -57,14 +57,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-radio-v2__circle {
+  .superui-radio-v2__circle {
     transition: none;
   }
 }
 
 /* ─── Inner dot (::after) ────────────────────────────────────────────────────── */
 
-.arch-radio-v2__circle::after {
+.superui-radio-v2__circle::after {
   content: '';
   display: none;
   position: absolute;
@@ -79,63 +79,63 @@
 
 /* ─── Selected state ─────────────────────────────────────────────────────────── */
 
-.arch-radio-v2--selected .arch-radio-v2__circle {
+.superui-radio-v2--selected .superui-radio-v2__circle {
   background-color: var(--color-action-primary);
   border-color: var(--color-action-primary);
 }
 
-.arch-radio-v2--selected .arch-radio-v2__circle::after {
+.superui-radio-v2--selected .superui-radio-v2__circle::after {
   display: block;
 }
 
 /* ─── Error state ────────────────────────────────────────────────────────────── */
 
-.arch-radio-v2--error .arch-radio-v2__circle {
+.superui-radio-v2--error .superui-radio-v2__circle {
   border-color: var(--color-border-danger);
 }
 
-.arch-radio-v2--error.arch-radio-v2--selected .arch-radio-v2__circle {
+.superui-radio-v2--error.superui-radio-v2--selected .superui-radio-v2__circle {
   background-color: var(--color-action-primary);
   border-color: var(--color-border-danger);
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
-.arch-radio-v2--disabled .arch-radio-v2__circle {
+.superui-radio-v2--disabled .superui-radio-v2__circle {
   background-color: var(--color-background-disabled);
   border-color: var(--color-border-disabled);
 }
 
-.arch-radio-v2--disabled.arch-radio-v2--selected .arch-radio-v2__circle {
+.superui-radio-v2--disabled.superui-radio-v2--selected .superui-radio-v2__circle {
   background-color: var(--color-background-disabled);
   border-color: var(--color-border-disabled);
 }
 
-.arch-radio-v2--disabled.arch-radio-v2--selected .arch-radio-v2__circle::after {
+.superui-radio-v2--disabled.superui-radio-v2--selected .superui-radio-v2__circle::after {
   background-color: var(--color-text-disabled);
 }
 
 /* ─── Focus visible ──────────────────────────────────────────────────────────── */
 
-.arch-radio-v2__input:focus-visible + .arch-radio-v2__circle {
+.superui-radio-v2__input:focus-visible + .superui-radio-v2__circle {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 /* ─── Hover (non-disabled) ───────────────────────────────────────────────────── */
 
-.arch-radio-v2:not(.arch-radio-v2--disabled):hover .arch-radio-v2__circle {
+.superui-radio-v2:not(.superui-radio-v2--disabled):hover .superui-radio-v2__circle {
   border-color: var(--color-action-primary-hover);
 }
 
-.arch-radio-v2:not(.arch-radio-v2--disabled).arch-radio-v2--selected:hover .arch-radio-v2__circle {
+.superui-radio-v2:not(.superui-radio-v2--disabled).superui-radio-v2--selected:hover .superui-radio-v2__circle {
   background-color: var(--color-action-primary-hover);
   border-color: var(--color-action-primary-hover);
 }
 
 /* ─── Content (label + description) ──────────────────────────────────────────── */
 
-.arch-radio-v2__content {
+.superui-radio-v2__content {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
@@ -144,26 +144,26 @@
 
 /* ─── Label ──────────────────────────────────────────────────────────────────── */
 
-.arch-radio-v2__label {
+.superui-radio-v2__label {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   font-weight: var(--typography-weight-regular);
   color: var(--color-text-default);
   line-height: 1.5;
 }
 
-.arch-radio-v2--disabled .arch-radio-v2__label {
+.superui-radio-v2--disabled .superui-radio-v2__label {
   color: var(--color-text-disabled);
 }
 
 /* ─── Description ────────────────────────────────────────────────────────────── */
 
-.arch-radio-v2__description {
+.superui-radio-v2__description {
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-weight-regular);
   color: var(--color-text-subtle);
   line-height: 1.5;
 }
 
-.arch-radio-v2--disabled .arch-radio-v2__description {
+.superui-radio-v2--disabled .superui-radio-v2__description {
   color: var(--color-text-disabled);
 }

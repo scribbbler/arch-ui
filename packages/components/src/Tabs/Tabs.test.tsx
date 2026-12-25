@@ -284,12 +284,12 @@ describe('Tabs — disabled tabs', () => {
 describe('Tabs — variants', () => {
   it('applies the line variant class by default', () => {
     const { container } = render(<ControlledTabs />);
-    expect(container.firstChild).toHaveClass('arch-tabs--line');
+    expect(container.firstChild).toHaveClass('superui-tabs--line');
   });
 
   it('applies the enclosed variant class', () => {
     const { container } = render(<ControlledTabs variant="enclosed" />);
-    expect(container.firstChild).toHaveClass('arch-tabs--enclosed');
+    expect(container.firstChild).toHaveClass('superui-tabs--enclosed');
   });
 });
 
@@ -298,12 +298,12 @@ describe('Tabs — variants', () => {
 describe('Tabs — orientation', () => {
   it('applies horizontal orientation class by default', () => {
     const { container } = render(<ControlledTabs />);
-    expect(container.firstChild).toHaveClass('arch-tabs--horizontal');
+    expect(container.firstChild).toHaveClass('superui-tabs--horizontal');
   });
 
   it('applies vertical orientation class', () => {
     const { container } = render(<ControlledTabs orientation="vertical" />);
-    expect(container.firstChild).toHaveClass('arch-tabs--vertical');
+    expect(container.firstChild).toHaveClass('superui-tabs--vertical');
   });
 
   it('tablist has correct aria-orientation for vertical', () => {

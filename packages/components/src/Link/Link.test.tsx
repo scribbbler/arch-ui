@@ -22,37 +22,37 @@ describe("Link", () => {
     );
   });
 
-  it("applies arch-link class", () => {
+  it("applies superui-link class", () => {
     render(<Link href="#">Link</Link>);
-    expect(screen.getByRole("link", { name: "Link" })).toHaveClass("arch-link");
+    expect(screen.getByRole("link", { name: "Link" })).toHaveClass("superui-link");
   });
 
-  it("applies arch-link--default class by default", () => {
+  it("applies superui-link--default class by default", () => {
     render(<Link href="#">Link</Link>);
     expect(screen.getByRole("link", { name: "Link" })).toHaveClass(
-      "arch-link--default",
+      "superui-link--default",
     );
   });
 
-  it("applies arch-link--subtle class for subtle variant", () => {
+  it("applies superui-link--subtle class for subtle variant", () => {
     render(
       <Link href="#" variant="subtle">
         Link
       </Link>,
     );
     expect(screen.getByRole("link", { name: "Link" })).toHaveClass(
-      "arch-link--subtle",
+      "superui-link--subtle",
     );
   });
 
-  it("applies arch-link--inverse class for inverse variant", () => {
+  it("applies superui-link--inverse class for inverse variant", () => {
     render(
       <Link href="#" variant="inverse">
         Link
       </Link>,
     );
     expect(screen.getByRole("link", { name: "Link" })).toHaveClass(
-      "arch-link--inverse",
+      "superui-link--inverse",
     );
   });
 
@@ -62,12 +62,12 @@ describe("Link", () => {
         Link
       </Link>,
     );
-    expect(screen.getByRole("link")).toHaveClass("arch-link", "custom");
+    expect(screen.getByRole("link")).toHaveClass("superui-link", "custom");
   });
 
   it("does not render external icon when external is false", () => {
     render(<Link href="#">Link</Link>);
-    expect(document.querySelector(".arch-link__external-icon")).toBeNull();
+    expect(document.querySelector(".superui-link__external-icon")).toBeNull();
   });
 
   it("renders external icon when external is true", () => {
@@ -76,7 +76,7 @@ describe("Link", () => {
         Visit docs
       </Link>,
     );
-    expect(document.querySelector(".arch-link__external-icon")).not.toBeNull();
+    expect(document.querySelector(".superui-link__external-icon")).not.toBeNull();
   });
 
   it("external icon is aria-hidden", () => {
@@ -85,7 +85,7 @@ describe("Link", () => {
         Visit docs
       </Link>,
     );
-    const icon = document.querySelector(".arch-link__external-icon");
+    const icon = document.querySelector(".superui-link__external-icon");
     expect(icon).toHaveAttribute("aria-hidden", "true");
   });
 

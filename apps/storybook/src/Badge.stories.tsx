@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Badge } from '@arch-ui/components';
+import { Badge } from '@superuikit/components';
 
 const meta = {
   title: 'Indicators and Status/Badge',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TimezonePicker } from '@arch-ui/components';
+import { TimezonePicker } from '@superuikit/components';
 
 function TimezonePickerDemo(props: React.ComponentProps<typeof TimezonePicker>) {
   const [value, setValue] = useState<string | null>(props.value ?? null);

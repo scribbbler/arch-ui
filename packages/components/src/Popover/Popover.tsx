@@ -276,9 +276,9 @@ function Popover({
   const clonedTrigger = React.cloneElement(child, openProps as React.HTMLAttributes<HTMLElement>);
 
   const popoverClasses = [
-    'arch-popover',
-    isPlaced ? 'arch-popover--visible' : '',
-    showArrow ? `arch-popover--arrow-${position}` : '',
+    'superui-popover',
+    isPlaced ? 'superui-popover--visible' : '',
+    showArrow ? `superui-popover--arrow-${position}` : '',
   ].filter(Boolean).join(' ');
 
   const hoverProps = triggerType === 'hover'
@@ -302,7 +302,7 @@ function Popover({
             {...hoverProps}
           >
             {/* The arrow sits in the middle, so it would miss the trigger here. */}
-            {showArrow && !coords.isShifted && <div className="arch-popover__arrow" />}
+            {showArrow && !coords.isShifted && <div className="superui-popover__arrow" />}
             {content}
           </div>
         </FocusTrap>

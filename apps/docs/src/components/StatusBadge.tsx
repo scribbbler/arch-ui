@@ -24,7 +24,7 @@ const KNOWN: Record<StatusBadgeStatus, string> = {
 
 export default function StatusBadge({ status, className }: StatusBadgeProps): React.ReactElement {
   const variant = KNOWN[status as StatusBadgeStatus] ?? 'draft';
-  const classes = ['arch-status-badge', `arch-status-badge--${variant}`];
+  const classes = ['superui-status-badge', `superui-status-badge--${variant}`];
   if (className) classes.push(className);
   return <span className={classes.join(' ')}>{status}</span>;
 }

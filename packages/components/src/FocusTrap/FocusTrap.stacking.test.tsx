@@ -146,7 +146,7 @@ describe('Overlays and Escape', () => {
     await open(user, 'Popover');
     await user.keyboard('{Escape}');
     expect(panels()).toHaveLength(1);
-    expect(panels()[0]).toHaveClass('arch-modal');
+    expect(panels()[0]).toHaveClass('superui-modal');
   });
 
   it('closes only a Dialog that is above a Popover', async () => {
@@ -156,7 +156,7 @@ describe('Overlays and Escape', () => {
     await open(user, 'Inner');
     await user.keyboard('{Escape}');
     expect(panels()).toHaveLength(1);
-    expect(panels()[0]).toHaveClass('arch-popover');
+    expect(panels()[0]).toHaveClass('superui-popover');
   });
 
   it('closes nothing when the topmost Modal ignores Escape', async () => {
@@ -245,11 +245,11 @@ describe('Overlays with long content', () => {
   }
 
   const cases = [
-    { name: 'Drawer', selector: '.arch-drawer', ui: () => <Drawer isOpen onClose={() => undefined} aria-label="Title">Text</Drawer> },
-    { name: 'Modal', selector: '.arch-modal', ui: () => <Modal isOpen onClose={() => undefined}>Text</Modal> },
-    { name: 'ModalBody', selector: '.arch-modal__body', ui: () => <Modal isOpen onClose={() => undefined}><ModalBody>Text</ModalBody></Modal> },
-    { name: 'Dialog', selector: '.arch-dialog__body', ui: () => <Dialog isOpen onClose={() => undefined} onConfirm={() => undefined} title="Title">Text</Dialog> },
-    { name: 'Sheet', selector: '.arch-sheet__body', ui: () => <Sheet isOpen onClose={() => undefined} title="Title">Text</Sheet> },
+    { name: 'Drawer', selector: '.superui-drawer', ui: () => <Drawer isOpen onClose={() => undefined} aria-label="Title">Text</Drawer> },
+    { name: 'Modal', selector: '.superui-modal', ui: () => <Modal isOpen onClose={() => undefined}>Text</Modal> },
+    { name: 'ModalBody', selector: '.superui-modal__body', ui: () => <Modal isOpen onClose={() => undefined}><ModalBody>Text</ModalBody></Modal> },
+    { name: 'Dialog', selector: '.superui-dialog__body', ui: () => <Dialog isOpen onClose={() => undefined} onConfirm={() => undefined} title="Title">Text</Dialog> },
+    { name: 'Sheet', selector: '.superui-sheet__body', ui: () => <Sheet isOpen onClose={() => undefined} title="Title">Text</Sheet> },
   ];
 
   it.each(cases)('$name text is a tab stop only while it is cut off', ({ ui, selector }) => {

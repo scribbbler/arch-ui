@@ -2,7 +2,7 @@
 sidebar_label: Installation
 sidebar_position: 1
 title: "Installation"
-description: "Get Arch UI set up in your project in under five minutes."
+description: "Get Super UI set up in your project in under five minutes."
 eyebrow: "Getting started"
 status: "Draft"
 hide_title: true
@@ -15,13 +15,13 @@ import PageHeader from '@site/src/components/PageHeader';
 ## 1. Install packages
 
 ```bash
-pnpm add @arch-ui/components @arch-ui/tokens
+pnpm add @superuikit/components @superuikit/tokens
 ```
 
 ## 2. Import tokens
 
 ```tsx
-import '@arch-ui/tokens/css';
+import '@superuikit/tokens/css';
 ```
 
 ## 3. Load Inter font
@@ -33,7 +33,7 @@ import '@arch-ui/tokens/css';
 ## 4. Use a component
 
 ```tsx
-import { Button } from '@arch-ui/components';
+import { Button } from '@superuikit/components';
 
 function App() {
   return (
@@ -47,11 +47,11 @@ function App() {
 ## 5. Optional: icons
 
 ```bash
-pnpm add @arch-ui/icons
+pnpm add @superuikit/icons
 ```
 
 ```tsx
-import { CheckIcon } from '@arch-ui/icons';
+import { CheckIcon } from '@superuikit/icons';
 
 <Button kind="primary" startEnhancer={<CheckIcon />}>Confirm</Button>
 ```
@@ -60,7 +60,7 @@ import { CheckIcon } from '@arch-ui/icons';
 
 | Package | Contents |
 |---------|----------|
-| `@arch-ui/tokens` | 400+ CSS custom properties |
-| `@arch-ui/components` | 58 React components |
-| `@arch-ui/icons` | 3,900+ Google Material Symbols as React components |
-| `@arch-ui/mcp-server` | MCP server for AI agents |
+| `@superuikit/tokens` | 400+ CSS custom properties |
+| `@superuikit/components` | 58 React components |
+| `@superuikit/icons` | 3,900+ Google Material Symbols as React components |
+| `@superuikit/mcp-server` | MCP server for AI agents |

@@ -39,12 +39,12 @@ describe('Divider — orientation', () => {
 
   it('applies horizontal class by default', () => {
     render(<Divider />);
-    expect(screen.getByRole('separator')).toHaveClass('arch-divider--horizontal');
+    expect(screen.getByRole('separator')).toHaveClass('superui-divider--horizontal');
   });
 
   it('renders vertical orientation with correct class', () => {
     render(<Divider orientation="vertical" />);
-    expect(screen.getByRole('separator')).toHaveClass('arch-divider--vertical');
+    expect(screen.getByRole('separator')).toHaveClass('superui-divider--vertical');
   });
 
   it('sets aria-orientation="vertical" for vertical orientation', () => {
@@ -78,18 +78,18 @@ describe('Divider — label', () => {
 
   it('applies the with-label modifier class when label is present', () => {
     render(<Divider label="or" />);
-    expect(screen.getByRole('separator')).toHaveClass('arch-divider--with-label');
+    expect(screen.getByRole('separator')).toHaveClass('superui-divider--with-label');
   });
 
   it('renders two line elements flanking the label', () => {
     const { container } = render(<Divider label="or" />);
-    const lines = container.querySelectorAll('.arch-divider__line');
+    const lines = container.querySelectorAll('.superui-divider__line');
     expect(lines).toHaveLength(2);
   });
 
   it('does NOT render a label element when label prop is absent', () => {
     const { container } = render(<Divider />);
-    expect(container.querySelector('.arch-divider__label')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-divider__label')).not.toBeInTheDocument();
   });
 });
 
