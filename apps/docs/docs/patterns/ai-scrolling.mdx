@@ -1,0 +1,60 @@
+---
+sidebar_label: Scrolling
+title: "Scrolling in a conversation"
+description: "New words should never take the page away from someone who is reading."
+eyebrow: "PATTERNS"
+status: "Draft"
+hide_title: true
+---
+
+import StudioHelper from '@site/src/components/StudioHelper';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<StudioHelper />
+
+Ask how long a firing takes. The page follows the answer, then stops when your question is at the top. Now you can read from the first line, at your own speed.
+
+## What happens, and when
+
+| What people do | What the page does |
+|----------------|--------------------|
+| Ask a question | Shows it, wherever they were |
+| Wait for the answer | Follows it until the question reaches the top, then stands still |
+| Scroll up | Stops following. Nothing moves. |
+| Scroll to the end | Follows every new line again |
+| Press "Jump to latest" | Goes to the end, and follows from there |
+
+[AI chat](/components/ai-chat) does all of this for you.
+
+## Why it stops
+
+Many conversations always show the newest line. The text then slides away while you read it, and you have to scroll back to find the start. Reading takes longer than writing for a computer, so we wait for people.
+
+## Why there is a button
+
+When there is more below, "Jump to latest" shows above the message box. It says that something is there, and lets people decide when to go. It goes away at the end.
+
+## Make room for reading
+
+- **Give the conversation its own height.** The message box then stays in view.
+- **Keep other bars away.** On a phone with the keyboard open, each one takes a line of the answer.
+- **Keep the first sentence useful.** People see it before the rest is there.
+- **Prefer short answers.** The best scrolling is none.
+
+## What can go wrong
+
+- **Your own code scrolls too.** The page then jumps. Leave it to the component.
+- **Things appear above the text**, such as a late picture. Give pictures a size, so the page keeps their place.
+- **Everything moves smoothly.** Moving text makes some people feel sick. Our jumps are instant.
+
+## Make it work for everyone
+
+- Tab goes to the conversation when there is something to scroll. The arrow keys then move it.
+- Screen readers keep their place. They hear the answer once, when it is finished.
+- Someone who writes a new question while reading keeps the text in the message box.

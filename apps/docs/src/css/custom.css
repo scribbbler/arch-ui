@@ -1,5 +1,10 @@
 @import '../../../../packages/tokens/build/css/tokens.css';
 @import '../../../../packages/components/src/Accordion/Accordion.css';
+@import '../../../../packages/components/src/AiChat/AiChat.css';
+@import '../../../../packages/components/src/AiFeedback/AiFeedback.css';
+@import '../../../../packages/components/src/AiMessage/AiMessage.css';
+@import '../../../../packages/components/src/AiPrompt/AiPrompt.css';
+@import '../../../../packages/components/src/AiSource/AiSource.css';
 @import '../../../../packages/components/src/Alert/Alert.css';
 @import '../../../../packages/components/src/AppNavBar/AppNavBar.css';
 @import '../../../../packages/components/src/AppShell/AppShell.css';
@@ -1996,4 +2001,14 @@ ul.tabs .tabs__item:hover {
 /* Icons that sit in a line of text in the examples */
 .markdown svg.superui-icon {
   vertical-align: middle;
+}
+
+/* The working conversation on the AI pages. AiChat fills the height it gets. */
+.superui-docs-studio-helper {
+  block-size: 34rem;
+  max-block-size: 80dvh;
+  margin-block: var(--spacing-component-lg);
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-lg);
 }

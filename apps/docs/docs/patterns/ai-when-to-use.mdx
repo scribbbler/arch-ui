@@ -1,0 +1,69 @@
+---
+sidebar_label: When to use AI
+title: "When to use AI"
+description: "AI is good at some jobs and wrong for others. Start with what people need."
+eyebrow: "PATTERNS"
+status: "Draft"
+hide_title: true
+---
+
+import { AiLabel } from '../../../../packages/components/src/AiMessage';
+import { AiLauncher } from '../../../../packages/components/src/AiChat';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Demo>
+  <AiLauncher>Ask about this class</AiLauncher>
+</Demo>
+
+Most problems don't need AI. A clear page, a good search or a short form is faster, and it is right every time.
+
+## Ask these questions first
+
+1. **Is there one right answer?** Show it. Opening hours belong on the page.
+2. **What happens if it is wrong?** A wrong idea for a glaze name is harmless. A wrong word about lead in a glaze is not.
+3. **Can people check it?** If they can't, they have to trust it. That is a lot to ask.
+4. **Is typing easier than pressing?** Booking a wheel takes three taps. Describing it takes longer.
+
+## Where it helps, and where it doesn't
+
+| A good job for AI | Better without |
+|-------------------|----------------|
+| Finding a class from "something calm on a weekday" | Showing the class calendar |
+| Explaining why a pot cracked | Booking, paying or canceling |
+| Suggesting a title for a recipe | Saying if a glaze is safe for food |
+| Making long studio notes shorter | Showing when the kiln opens |
+
+## Say that it is AI
+
+People have a right to know, and it helps them decide what to check. Use the word, right next to the thing AI made.
+
+<Demo>
+  <AiLabel /> Suggested title: Wheel throwing for beginners
+</Demo>
+
+- **Keep it black and white.** Glitter and bright colors promise magic. People need a tool.
+- **Give it a plain name**, such as "Studio helper". A human name makes people think that someone is there.
+- **Don't let it pretend.** No feelings, no "Let me think", no small talk.
+
+## Leave people in charge
+
+- **Let them start it.** Don't open a conversation on its own.
+- **Let them stop it**, at any moment.
+- **Keep the other way open.** Everything AI can do should also work without it.
+- **Ask before it acts.** AI can fill in a booking. A person presses Book.
+
+## Tell people what happens with their words
+
+Say it before the first question, in one or two sentences. Who can read it? How long do you keep it? The [introduction](/components/ai-chat) has a place for this.
+
+## Before you start
+
+- Try 20 real questions, also strange and rude ones.
+- Decide what it must never answer. Read [When AI can't help](/patterns/ai-cannot-help).
+- Choose who reads the ratings, and how often.

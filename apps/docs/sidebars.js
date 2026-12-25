@@ -215,6 +215,18 @@ const sidebars = {
         'components/table-data',
       ],
     },
+    {
+      type: 'category',
+      label: 'AI',
+      collapsed: false,
+      items: [
+        'components/ai-chat',
+        'components/ai-message',
+        'components/ai-prompt',
+        'components/ai-source',
+        'components/ai-feedback',
+      ],
+    },
   ],
 
   patterns: [
@@ -222,6 +234,17 @@ const sidebars = {
     'patterns/data-tables',
     'patterns/loading-states',
     'patterns/error-handling',
+    {
+      type: 'category',
+      label: 'AI',
+      collapsed: false,
+      items: [
+        'patterns/ai-when-to-use',
+        'patterns/ai-unsure-answers',
+        'patterns/ai-cannot-help',
+        'patterns/ai-scrolling',
+      ],
+    },
   ],
 };
 

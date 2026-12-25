@@ -1,0 +1,239 @@
+---
+sidebar_label: AI chat
+title: "AI chat"
+description: "A calm place to ask AI a question and read the answer."
+keywords: [chat, assistant, conversation, start screen, introduction, launcher]
+eyebrow: "AI"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { AiLauncher } from '../../../../packages/components/src/AiChat';
+import StudioHelper from '@site/src/components/StudioHelper';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<StudioHelper />
+
+Press a question and watch the answer come in. Nothing here goes to a real AI.
+
+Not sure that you need AI? Read [When to use AI](/patterns/ai-when-to-use) first.
+
+## Pick a part
+
+| Part | Choose it when |
+|------|----------------|
+| **Conversation**<br/><small>`AiChat`</small> | People can ask more than one question. It holds everything else. |
+| **Start screen**<br/><small>`AiStart`</small> | Nobody has asked anything yet. Show what is possible, with a few questions. |
+| **Introduction**<br/><small>`AiIntro`</small> | Someone is here for the first time. Say what AI can and can't do. |
+| **Way in**<br/><small>`AiLauncher`</small> | The conversation is not on the page yet. |
+
+### When something else fits better
+
+| What people need | Use |
+|------------------|-----|
+| One known answer | A page or a search box |
+| To write to a person | Your normal messages |
+| To book, pay or cancel | A form |
+
+## Make it helpful
+
+### Give people a way in
+
+Use the button next to other actions. Use the field where people would start typing.
+
+<Demo>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-lg)', justifyItems: 'start'}}>
+    <AiLauncher>Ask about this class</AiLauncher>
+    <AiLauncher kind="field">Ask about classes, wheels or glazes</AiLauncher>
+  </div>
+</Demo>
+
+Both say "AI" in words. Say what people can ask, not only "Ask AI".
+
+### Introduce it once
+
+<StudioHelper hasIntro />
+
+The list of what it can't do saves people from trying. Show this the first time only.
+
+## Watch out for
+
+- **It fills the space it gets.** In a space without a height it grows, and the whole page scrolls.
+- **On a phone, the keyboard takes half the screen.** Keep the area around the conversation empty.
+- **Hundreds of long messages.** Load older ones when people ask for them.
+
+## Make it work for everyone
+
+- People can do everything with the keyboard, and the arrow keys scroll the conversation.
+- Screen readers say "Working on it", then the whole answer once.
+- The page never moves while someone reads further up. Read [Scrolling in a conversation](/patterns/ai-scrolling).
+
+## Choose the words
+
+Name the helper after what it knows, not after a technology.
+
+| Instead of | Write |
+|------------|-------|
+| Ask me anything | Ask about classes or glazes |
+| Smart assistant | Studio helper |
+| Get started | How long does a firing take? |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { useState } from 'react';
+import { AiChat, AiMessage, AiPrompt, AiStart, type AiMessageProps } from '@superuikit/components';
+
+type Message = AiMessageProps & { id: string };
+
+/* Your own code. It calls onText with all of the answer so far. */
+type AskServer = (question: string, onText: (text: string) => void, signal: AbortSignal) => Promise<void>;
+
+export function StudioHelper({ askServer }: { askServer: AskServer }) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [request, setRequest] = useState<AbortController | null>(null);
+
+  const ask = async (question: string) => {
+    const id = crypto.randomUUID();
+    const controller = new AbortController();
+    const change = (next: Partial<Message>) =>
+      setMessages((all) => all.map((message) => (message.id === id ? { ...message, ...next } : message)));
+
+    setRequest(controller);
+    setMessages((all) => [
+      ...all,
+      { id: `${id}-question`, from: 'person', children: question },
+      { id, name: 'Studio helper', status: 'thinking' },
+    ]);
+    try {
+      await askServer(question, (text) => change({ status: 'streaming', children: text }), controller.signal);
+      change({ status: 'done' });
+    } catch {
+      change({ status: controller.signal.aborted ? 'stopped' : 'failed' });
+    }
+    setRequest(null);
+  };
+
+  return (
+    <div style={{ blockSize: '100dvh' }}>
+      <AiChat
+        label="Studio helper"
+        start={<AiStart title="Ask the studio helper" suggestions={['How long does a firing take?']} onSelect={ask} />}
+        prompt={
+          <AiPrompt
+            label="Ask about classes or firing"
+            onSend={ask}
+            isWorking={request !== null}
+            onStop={() => request?.abort()}
+          />
+        }
+      >
+        {messages.map(({ id, ...message }) => (
+          <AiMessage key={id} {...message} />
+        ))}
+      </AiChat>
+    </div>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Set a height on the element around `AiChat`, such as `100dvh` or a panel.
+- Set `interactive-widget=resizes-content` in the viewport meta tag, so an on-screen keyboard makes the page shorter in browsers that support it.
+- Always give a message a `key` that stays the same while its answer comes in.
+- Never scroll the conversation yourself.
+- Use `AiIntro` once for each person, and remember it in your app.
+- Set `aria-haspopup="dialog"` on `AiLauncher` when it opens a [drawer](/components/drawer) or [modal](/components/modal).
+
+<h2 id="props">Props</h2>
+
+### AiChat
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | Required | Name of the conversation for screen readers |
+| `children` | `ReactNode` | | The messages, oldest first |
+| `start` | `ReactNode` | | Shows while there are no messages |
+| `prompt` | `ReactNode` | | The message box |
+| `labels` | `Partial<AiChatLabels>` | | `jumpToLatest` |
+
+### AiStart
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `ReactNode` | Required | What people can do here |
+| `description` | `ReactNode` | | One or two sentences more |
+| `suggestions` | `string[]` | | Questions to start with |
+| `onSelect` | `(question) => void` | | Called with the question people pressed |
+| `level` | `1` to `6` | `2` | Heading level |
+| `children` | `ReactNode` | | Anything else, above the questions |
+| `labels` | `Partial<AiStartLabels>` | | `ai`, `suggestions` |
+
+### AiIntro
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `ReactNode` | Required | A short welcome |
+| `can`, `cannot` | `string[]` | Required | The two lists |
+| `children` | `ReactNode` | | What happens with people's words |
+| `onDone` | `() => void` | | Shows the Got it button |
+| `level` | `1` to `6` | `3` | Heading level. The lists are one lower. |
+| `labels` | `Partial<AiIntroLabels>` | | `ai`, `can`, `cannot`, `done` |
+
+### AiLauncher
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | Required | What people can do |
+| `kind` | `'button' \| 'field'` | `'button'` | What it looks like |
+| `labels` | `Partial<AiLauncherLabels>` | | `ai` |
+
+All four take `className`, `ref` and other HTML attributes. They go to the root element.
+
+<h2 id="sizes">Sizes</h2>
+
+- Messages and message box: at most 640px wide, in the middle. Works from 320px.
+- The question stops 16px from the top while a long answer comes in.
+- In a window under 400px high, the note under the message box is hidden on screen, and the box grows to 96px instead of 200px.
+
+<h2 id="limits">Known limits</h2>
+
+- All messages stay in the page. In our test, typing and scrolling stayed smooth with 200 messages.
+- iPhones don't make the page shorter for the keyboard. The browser scrolls the message box into view instead.
+- `AiLauncher` doesn't open anything by itself.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The conversation is a `log` with `aria-live="off"`. [AiMessage](/components/ai-message) does the talking.
+- It is a Tab stop while part of it is cut off.
+- When a pressed button disappears, focus goes to the message box. After a tap it goes to the conversation, so the on-screen keyboard stays closed.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `ai-chat-width` | Widest the messages get |
+| `ai-chat-intro-bg` | Background of the introduction |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>

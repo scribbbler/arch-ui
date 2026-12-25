@@ -1,0 +1,148 @@
+---
+sidebar_label: AI feedback
+title: "AI feedback"
+description: "Lets people say if an answer helped, with one press."
+keywords: [thumbs up, thumbs down, rating, helpful]
+eyebrow: "AI"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { AiFeedback } from '../../../../packages/components/src/AiFeedback';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <AiFeedback onComment={() => {}} />
+</Demo>
+
+Try it. One press is enough. The comment is up to people.
+
+## Pick a version
+
+| Version | Choose it when |
+|---------|----------------|
+| **Thumbs only** | You want to see which answers work. |
+| **Thumbs with a comment**<br/><small>`onComment`</small> | Someone on your team reads the comments. |
+
+For stars on a class or a product, use a [star rating](/components/star-rating).
+
+## Make it helpful
+
+### Only the thumbs
+
+<Demo>
+  <AiFeedback />
+</Demo>
+
+### A chosen thumb
+
+It is filled and has a background. Pressing it again takes the rating back.
+
+<Demo>
+  <AiFeedback defaultValue="down" />
+</Demo>
+
+## Watch out for
+
+- **Asking too early.** Show it when the answer is finished.
+- **Asking for nothing.** If nobody looks at the ratings, leave it out.
+- **Private words in comments.** Say who reads them, close by.
+
+## Make it work for everyone
+
+- Each thumb has a name in words, such as "Yes, it helped".
+- The comment box opens right after the thumbs and doesn't take over. People can ignore it.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Rate this response | Did this help? |
+| Please provide feedback | What was wrong? (optional) |
+| Submit | Send comment |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { AiFeedback, AiMessage, type AiFeedbackValue } from '@superuikit/components';
+
+interface Props {
+  answer: string;
+  onRate: (value: AiFeedbackValue | null) => void;
+  onComment: (comment: string, value: AiFeedbackValue) => void;
+}
+
+export function RatedAnswer({ answer, onRate, onComment }: Props) {
+  return (
+    <AiMessage name="Studio helper" actions={<AiFeedback onChange={onRate} onComment={onComment} />}>
+      {answer}
+    </AiMessage>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use it in the `actions` of [AiMessage](/components/ai-message), so it waits for the end of the answer.
+- Set `value` from your own data when people can come back to an old conversation.
+- Always save the rating in `onChange`. `onComment` comes later, or never.
+- Never pass `onComment` if nobody reads the comments.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `'up' \| 'down' \| null` | | The rating, if your app keeps it |
+| `defaultValue` | `'up' \| 'down' \| null` | `null` | The rating at the start |
+| `onChange` | `(value) => void` | | Called with the new rating, or `null` when people take it back |
+| `onComment` | `(comment, value) => void` | | Called with the comment. Without it there is no comment box. |
+| `disabled` | `boolean` | `false` | Turns off both thumbs |
+| `labels` | `Partial<AiFeedbackLabels>` | | `question`, `up`, `down`, `commentUp`, `commentDown`, `commentPossible`, `send`, `cancel`, `thanks` |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref` | | Points to the root `<div>` |
+
+Other HTML attributes go to the root element.
+
+<h2 id="sizes">Sizes</h2>
+
+Each thumb is 36px, and 44px to press. The comment box is at most 480px wide.
+
+<h2 id="limits">Known limits</h2>
+
+- After "Thank you", the comment box opens again only if people take back the rating first.
+- There are no ready-made reasons to pick from, such as "Out of date".
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The thumbs are two buttons with `aria-pressed`, in a group named by the question.
+- After a rating, focus stays on the thumb. Screen readers hear "You can add a comment after the thumbs."
+- Escape closes the comment box and leaves a dialog around it open. Focus goes back to the thumb.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `ai-feedback-form-width` | Widest the comment box gets |
+| `color-accent-subtle` | Background of a chosen thumb |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,253 @@
+---
+sidebar_label: AI message
+title: "AI message"
+description: "One question or one answer, from the first word to the last."
+keywords: [answer, response, streaming, thinking, failed, unsure]
+eyebrow: "AI"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { AiFeedback } from '../../../../packages/components/src/AiFeedback';
+import { AiLabel, AiMessage } from '../../../../packages/components/src/AiMessage';
+import { AiSource, AiSourceList } from '../../../../packages/components/src/AiSource';
+import { Link } from '../../../../packages/components/src/Link';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
+    <AiMessage from="person">Which clay is best for mugs?</AiMessage>
+    <AiMessage name="Studio helper" sources={<AiSourceList items={[{title: 'Clay guide', href: '#clay-guide', detail: 'Studio handbook, page 8'}]} />} actions={<AiFeedback />}>
+      <p>Stoneware is a good choice. It is strong, and it holds heat well. <AiSource number={1} title="Clay guide" href="#clay-guide" /></p>
+      <p>We keep two kinds on the shelf by the door:</p>
+      <ul>
+        <li>Buff stoneware, which turns warm and sandy</li>
+        <li>White stoneware, which shows bright glazes best</li>
+      </ul>
+    </AiMessage>
+  </div>
+</Demo>
+
+A question sits in a bubble. An answer has the full width and the word "AI", so nobody has to guess who wrote it.
+
+## Pick a state
+
+| What is happening | What people see |
+|-------------------|-----------------|
+| **Before the first word**<br/><small>`thinking`</small> | "Working on it" |
+| **Words come in**<br/><small>`streaming`</small> | The words so far, and "Writing" |
+| **Finished**<br/><small>`done`</small> | The answer, its sources, and what to do next |
+| **Someone pressed Stop**<br/><small>`stopped`</small> | The words so far, and "Stopped" |
+| **Something broke**<br/><small>`failed`</small> | What happened, and Try again |
+| **It may be wrong**<br/><small>`unsure`</small> | The answer, with a warning |
+| **It is not something AI can do here**<br/><small>`cannotHelp`</small> | Who can help instead |
+
+A person's message can also be on its way or not sent.<br/><small>`sending`, `failed`</small>
+
+## Make it helpful
+
+### Waiting
+
+<Demo>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
+    <AiMessage name="Studio helper" status="thinking" isAnnounced={false} />
+    <AiMessage name="Studio helper" status="streaming" isAnnounced={false}>Stoneware is a good choice. It is strong, and it</AiMessage>
+  </div>
+</Demo>
+
+### Something went wrong
+
+Say what happened, and let people try again without typing.
+
+<Demo>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
+    <AiMessage from="person" status="failed" onRetry={() => {}} isAnnounced={false}>Which clay is best for mugs?</AiMessage>
+    <AiMessage name="Studio helper" status="failed" onRetry={() => {}} isAnnounced={false} />
+  </div>
+</Demo>
+
+### It isn't sure
+
+<Demo>
+  <AiMessage name="Studio helper" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask at the desk before you eat from it.">The blue glaze is probably safe for food, but I found no test for it.</AiMessage>
+</Demo>
+
+Read [When an answer may be wrong](/patterns/ai-unsure-answers).
+
+### It can't help
+
+<Demo>
+  <AiMessage name="Studio helper" status="cannotHelp" isAnnounced={false}><p>I can’t change a booking. You can do that in <Link href="#your-bookings">your bookings</Link>.</p></AiMessage>
+</Demo>
+
+Read [When AI can't help](/patterns/ai-cannot-help).
+
+### Label other things that AI made
+
+<Demo>
+  <AiLabel /> Suggested title: Wheel throwing for beginners
+</Demo>
+
+## Watch out for
+
+- **Links and pictures that AI wrote.** They can lead anywhere. Show only the ones you trust.
+- **Very wide tables and code.** They scroll sideways on their own, which is hard on a phone.
+- **A warning on every answer.** People stop reading it.
+
+## Make it work for everyone
+
+- Every answer says "AI" in words. An icon alone is easy to miss.
+- Screen readers say the whole answer once, not each word as it comes in.
+- Arabic and Hebrew read from the right, also in an English page.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Error 500 | Something went wrong, so there is no full answer |
+| Low confidence | I'm not sure about this |
+| Request denied | I can't change a booking. You can do that in your bookings. |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { AiFeedback, AiMessage, type AiMessageStatus } from '@superuikit/components';
+
+interface Props {
+  question: string;
+  answer: string;
+  status: AiMessageStatus;
+  onRetry: () => void;
+}
+
+export function QuestionAndAnswer({ question, answer, status, onRetry }: Props) {
+  return (
+    <>
+      <AiMessage from="person">{question}</AiMessage>
+      <AiMessage name="Studio helper" status={status} onRetry={onRetry} actions={<AiFeedback />}>
+        {answer}
+      </AiMessage>
+    </>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use one `AiMessage` from `thinking` to `done`, with the same `key`. Change its `status` and `children`.
+- Always pass text, or React content that your app made. Never turn HTML from a model into content.
+- Use `isSafeAiLink` before you show a link that a model wrote.
+- Never load a picture from an address that a model wrote, unless you trust the site. The address can carry private words with it.
+- Set `isAnnounced={false}` only on examples and on messages that people don't wait for.
+
+<h2 id="examples">Examples</h2>
+
+### Formatted answers
+
+Plain elements get the right look: paragraphs, headings, lists, tables, quotes and code. If your answers are Markdown, choose a library that makes React elements and leaves HTML out. You can also ask for answers in parts, and build them yourself:
+
+```tsx
+import { AiMessage, Link, isSafeAiLink } from '@superuikit/components';
+
+type Part =
+  | { type: 'text'; text: string }
+  | { type: 'steps'; items: string[] }
+  | { type: 'link'; text: string; href: string };
+
+export function Answer({ parts }: { parts: Part[] }) {
+  return (
+    <AiMessage name="Studio helper">
+      {parts.map((part, index) => {
+        if (part.type === 'steps') {
+          return <ol key={index}>{part.items.map((item) => <li key={item}>{item}</li>)}</ol>;
+        }
+        if (part.type === 'link' && isSafeAiLink(part.href)) {
+          return <p key={index}><Link href={part.href}>{part.text}</Link></p>;
+        }
+        return <p key={index}>{part.text}</p>;
+      })}
+    </AiMessage>
+  );
+}
+```
+
+<h2 id="props">Props</h2>
+
+### AiMessage
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `from` | `'person' \| 'ai'` | `'ai'` | Who wrote it |
+| `name` | `string` | "Answer", or a hidden "You" | Name of the assistant, or of a person |
+| `status` | `AiMessageStatus` | `'done'` | See States |
+| `children` | `ReactNode` | | The message. A string keeps its line breaks. |
+| `note` | `ReactNode` | From `labels` | Words under `stopped`, `failed`, `unsure` and `cannotHelp` |
+| `sources` | `ReactNode` | | Shows when the answer is finished |
+| `actions` | `ReactNode` | | Shows when the answer is finished |
+| `onRetry` | `(event) => void` | | Shows Try again under `stopped` and `failed` |
+| `isAnnounced` | `boolean` | `true` | Says it to screen readers |
+| `labels` | `Partial<AiMessageLabels>` | | `ai`, `answer`, `you`, `sending`, `working`, `writing`, `stopped`, `failed`, `notSent`, `unsure`, `cannotHelp`, `retry`, `finished(text)` |
+
+### AiLabel
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | `'AI'` | Another word, such as a translation |
+
+Both take `className`, `ref` and other HTML attributes. They go to the root element.
+
+<h2 id="states">States</h2>
+
+| `status` | From | Shows | Said to screen readers |
+|----------|------|-------|------------------------|
+| `sending` | Person | "Sending" | Nothing |
+| `thinking` | AI | "Working on it" | "Working on it" |
+| `streaming` | AI | Words so far, "Writing" | Nothing new |
+| `done` | Both | The message | The whole answer, once |
+| `stopped` | AI | Words so far, "Stopped" | "Stopped" |
+| `failed` | Both | The error, Try again | The error |
+| `unsure` | AI | The answer, a warning | The answer and the warning |
+| `cannotHelp` | AI | Your words, or a short sentence | The same words |
+
+<h2 id="limits">Known limits</h2>
+
+- An answer that arrives as a new, finished message isn't announced. Start it as `thinking`.
+- A wide table or code block needs `tabIndex={0}` from you, so people can scroll it with the keyboard in Safari.
+- There is no Copy button yet. Put your own in `actions`.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- Each message is an `article` named by "AI" and the assistant, or by the person.
+- Names of sources in the text are left out of the announcement. They are still in the page.
+- Code reads from left to right in every language.
+- The dots stand still with reduced motion.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `ai-message-bubble-bg`, `ai-message-bubble-radius` | A person's message |
+| `ai-message-label-bg`, `ai-message-label-text` | The word AI |
+| `ai-message-code-bg` | Background of code |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>

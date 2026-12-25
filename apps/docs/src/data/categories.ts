@@ -329,4 +329,12 @@ export const componentCategories: ComponentCategory[] = [
     descriptionOverride:
       'Structured views for browsing, sorting, and comparing tabular data.',
   },
+  {
+    id: 'ai',
+    title: 'AI',
+    href: '/components/ai-chat',
+    members: ['ai-chat', 'ai-message', 'ai-prompt', 'ai-source', 'ai-feedback'],
+    descriptionOverride:
+      'A calm place to ask AI a question, read the answer, and check where it comes from.',
+  },
 ];

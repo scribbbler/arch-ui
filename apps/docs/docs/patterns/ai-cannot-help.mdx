@@ -1,0 +1,63 @@
+---
+sidebar_label: When AI can't help
+title: "When AI can't help"
+description: 'A good "no" is short, kind, and shows another way.'
+eyebrow: "PATTERNS"
+status: "Draft"
+hide_title: true
+---
+
+import { AiMessage } from '../../../../packages/components/src/AiMessage';
+import { AiSuggestions } from '../../../../packages/components/src/AiPrompt';
+import { Link } from '../../../../packages/components/src/Link';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Demo>
+  <AiMessage name="Studio helper" status="cannotHelp" isAnnounced={false} actions={<AiSuggestions layout="inline" items={['When is my class?', 'What if I miss a class?']} onSelect={() => {}} />}><p>I can’t change a booking. You can do that in <Link href="#your-bookings">your bookings</Link>, or call the desk.</p></AiMessage>
+</Demo>
+
+People will ask for things it can't do. That is not an error, so don't show it as one.
+
+## Four parts of a good "no"
+
+1. **Say what it can't do**, in the words people used.
+2. **Say who or what can**, with a link or a phone number.
+3. **Offer a question** that does work.
+4. **Stop there.** One or two sentences are enough.
+
+## Know which "no" it is
+
+| What happened | What to do |
+|---------------|------------|
+| **It isn't allowed to**, such as changing a booking | Link to the page where people can. |
+| **It doesn't know**, such as a glaze that isn't in the list | Say that you found nothing. Never let it guess. |
+| **It shouldn't**, such as advice about an injury | Name the right help. For an emergency, put the number first. |
+| **The question isn't clear** | Ask one short question back. This is a normal answer. |
+| **Something broke** | Show the error with Try again. This is a failure, not a "no". |
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| I'm sorry, but as an AI I am unable to assist | I can't change a booking |
+| Your request violates our policy | I can only talk about the studio |
+| Please rephrase your question | Do you mean the Tuesday or the Friday firing? |
+
+Say sorry when you broke something. Not here.
+
+## What can go wrong
+
+- **A dead end.** "I can't help with that" on its own leaves people stuck. Always add another way.
+- **A lecture.** Don't explain rules that people didn't ask about.
+- **The same "no" again and again.** After two, offer a person.
+- **A surprise.** Tell people what it can't do before they ask, in the [introduction](/components/ai-chat).
+
+## Learn from it
+
+Write down which questions end in a "no". The most common ones show you what to add next, or which page is hard to find.

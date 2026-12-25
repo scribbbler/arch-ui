@@ -1,0 +1,177 @@
+---
+sidebar_label: AI source
+title: "AI source"
+description: "Shows where an answer comes from, so people can check it."
+keywords: [citation, reference, sources, links in answers]
+eyebrow: "AI"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { AiSource, AiSourceList } from '../../../../packages/components/src/AiSource';
+import { Link } from '../../../../packages/components/src/Link';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <p>A bisque firing takes about 10 hours. <AiSource number={1} title="Firing guide" href="#firing-guide" /></p>
+  <AiSourceList items={[{title: 'Firing guide', href: '#firing-guide', detail: 'Studio handbook, page 12', excerpt: 'Bisque firings take 9 to 11 hours, and the kiln cools for another 12.'}, {title: 'Kiln calendar', href: '#kiln-calendar', detail: 'Updated today'}]} />
+</Demo>
+
+AI can sound sure and still be wrong. A source lets people see for themselves.
+
+## Pick a kind
+
+| Kind | Choose it when |
+|------|----------------|
+| **Source in the text**<br/><small>`AiSource`</small> | One sentence rests on one source. |
+| **List of sources**<br/><small>`AiSourceList`</small> | People may want to read more, or check several facts. |
+| **Normal link**<br/><small>[`Link`](/components/link)</small> | The answer sends people somewhere, such as to a booking page. |
+
+Use the first two together. The numbers match.
+
+## Make it helpful
+
+### Show the words that count
+
+Add the passage that the answer used. People can check it without leaving.
+
+<Demo>
+  <AiSourceList items={[{title: 'Glaze safety list', href: '#glaze-list', detail: 'Tested in March', excerpt: 'Blue 4 passed the food test. Blue 7 has not been tested.'}]} />
+</Demo>
+
+### A source that is gone
+
+Keep it in the list, and say so.
+
+<Demo>
+  <AiSourceList items={[{title: 'Winter firing times', detail: 'Notice board', isUnavailable: true}]} />
+</Demo>
+
+### A link in an answer
+
+<Demo>
+  <p>You can change the day in <Link href="#your-bookings">your bookings</Link>.</p>
+</Demo>
+
+Use words that say where the link goes.
+
+## Watch out for
+
+- **Made-up sources.** Show only pages your app really looked at.
+- **Long titles.** In the text they are cut off. The list shows all of it.
+- **A source after every sentence.** One for each fact that matters is enough.
+
+## Make it work for everyone
+
+Each source has a name, not only a number. "Firing guide" makes sense when read aloud. "1" doesn't.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| [1] | Firing guide |
+| handbook_v3.pdf | Studio handbook, page 12 |
+| Click here | your bookings |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { AiMessage, AiSource, AiSourceList, type AiSourceItem } from '@superuikit/components';
+
+const sources: AiSourceItem[] = [
+  {
+    title: 'Firing guide',
+    href: '/guides/firing',
+    detail: 'Studio handbook, page 12',
+    excerpt: 'Bisque firings take 9 to 11 hours.',
+  },
+];
+
+export function FiringAnswer() {
+  return (
+    <AiMessage name="Studio helper" sources={<AiSourceList items={sources} />}>
+      <p>
+        A bisque firing takes about 10 hours. <AiSource number={1} title={sources[0].title} href={sources[0].href} />
+      </p>
+    </AiMessage>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Set `number` to the place of the source in the list, starting at 1.
+- Set `opensNewTab` if leaving the page would end the conversation.
+- Use `isSafeAiLink(href)` for links that you build yourself from a model's words.
+- Never show an address from a model as a source without checking that your app used it.
+
+<h2 id="props">Props</h2>
+
+### AiSource
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `string` | Required | Name of the source |
+| `href` | `string` | | Where it is |
+| `number` | `number` | | Its number in the list |
+| `isUnavailable` | `boolean` | `false` | It is gone, or this person can't open it |
+| `opensNewTab` | `boolean` | `false` | Opens it in a new tab |
+| `labels` | `Partial<AiSourceLabels>` | | `source`, `unavailable`, `newTab` |
+
+### AiSourceList
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `items` | `AiSourceItem[]` | Required | `title`, `href`, `detail`, `excerpt`, `isUnavailable`, `opensNewTab` |
+| `label` | `string` | `'Sources'` | Words above the list |
+| `labels` | `Partial<AiSourceLabels>` | | `sources`, `unavailable`, `newTab`, `showPassage`, `hidePassage` |
+
+Both take `className`, `ref` and other HTML attributes. They go to the root element.
+
+### isSafeAiLink
+
+`isSafeAiLink(href)` is `true` for `http`, `https`, `mailto`, `tel` and addresses on the same site. Both components use it. For anything else, such as `javascript:`, they show the title without a link.
+
+<h2 id="sizes">Sizes</h2>
+
+A source in the text is 24px high and at most 200px wide.
+
+<h2 id="limits">Known limits</h2>
+
+- `isSafeAiLink` checks the kind of address, not whether the site can be trusted.
+- There is no preview when people point at a source.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- A source in the text is read as "Source 1 Firing guide".
+- "Show the passage" is a button with `aria-expanded`, and its name includes the title.
+- Links that open a new tab say so.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `ai-source-chip-bg` | Background in the text |
+| `ai-source-chip-width` | Widest it gets in the text |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>
