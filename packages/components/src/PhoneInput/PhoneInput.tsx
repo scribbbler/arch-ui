@@ -1,10 +1,14 @@
-import React, { forwardRef, useCallback, useMemo, useRef } from 'react';
+import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { CountryMenu } from './CountryMenu';
+import { COUNTRY_DIAL_CODES } from './countries';
+import { DEFAULT_LABELS, type PhoneInputLabels } from './PhoneInput.labels';
 import './PhoneInput.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -12,13 +16,17 @@ import './PhoneInput.css';
 export type PhoneInputSize = 'mini' | 'compact' | 'default' | 'large';
 
 export interface PhoneInputProps {
-  /** Phone number value (digits only). */
+  /** Phone number value (digits only). Leave it out to let the field keep the number itself. */
   value?: string;
+  /** The number to start with, when you don't pass `value`. */
+  defaultValue?: string;
   /** Called when the phone number changes. Receives digits only. */
   onChange?: (value: string) => void;
-  /** ISO 2-letter country code. Defaults to 'US'. */
+  /** ISO 2-letter country code. Leave it out to let the field keep the country itself. */
   country?: string;
-  /** Called when the country code changes. */
+  /** The country to start with, when you don't pass `country`. Defaults to 'US'. */
+  defaultCountry?: string;
+  /** Called with the ISO 2-letter code when someone chooses another country. The number stays. */
   onCountryChange?: (country: string) => void;
   /** Disables the component. */
   disabled?: boolean;
@@ -40,22 +48,9 @@ export interface PhoneInputProps {
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
+  /** Override default labels for internationalisation. */
+  labels?: Partial<PhoneInputLabels>;
 }
-
-/* ─── Country data ────────────────────────────────────────────────────────────── */
-
-export const COUNTRY_DIAL_CODES: Record<string, string> = {
-  US: '+1',
-  GB: '+44',
-  IN: '+91',
-  DE: '+49',
-  FR: '+33',
-  JP: '+81',
-  AU: '+61',
-  CA: '+1',
-  BR: '+55',
-  CN: '+86',
-};
 
 /* ─── Size map ────────────────────────────────────────────────────────────────── */
 
@@ -87,8 +82,8 @@ const skeletonHeights = {
 /**
  * PhoneInput
  *
- * A phone number input with a country code selector button.
- * The country code button displays the dial code for the selected country.
+ * A phone number input with a country code button. The button shows the dial code of the
+ * chosen country, and opens a list of countries to search by name or dial code.
  *
  * @example
  * <PhoneInput
@@ -100,9 +95,11 @@ const skeletonHeights = {
  */
 const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneInput(
   {
-    value = '',
+    value,
+    defaultValue = '',
     onChange,
-    country = 'US',
+    country: countryProp,
+    defaultCountry = 'US',
     onCountryChange,
     disabled = false,
     size = 'default',
@@ -114,22 +111,45 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     incomplete = false,
     loading = false,
     preloading = false,
+    labels: labelsProp,
   },
   ref
 ) {
-  const dialCode = useMemo(
-    () => COUNTRY_DIAL_CODES[country] ?? '+1',
-    [country]
-  );
+  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const [ownValue, setOwnValue] = useState(defaultValue);
+  const [ownCountry, setOwnCountry] = useState(defaultCountry);
+  const country = countryProp ?? ownCountry;
+
+  const menuId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  if (isOpen && (disabled || preloading)) setIsOpen(false);
+  const closeMenu = useCallback(() => setIsOpen(false), []);
+
+  const dialCode = COUNTRY_DIAL_CODES[country] ?? '+1';
 
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       /* Strip non-digit characters so value is always digits only */
       const digits = e.target.value.replace(/\D/g, '');
+      setOwnValue(digits);
       onChange?.(digits);
     },
     [onChange]
   );
+
+  const chooseCountry = (next: string) => {
+    if (next === country) return;
+    setOwnCountry(next);
+    onCountryChange?.(next);
+  };
+
+  /* A button already opens with Enter and Space. */
+  const handleButtonKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setIsOpen(true);
+  };
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   useFieldFocus(wrapperRef);
@@ -148,6 +168,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
 
   const wrapperClasses = [
     'superui-phone-input',
+    'superui-popup-scope',
+    'superui-popup-anchor',
+    isOpen && 'superui-phone-input--open',
     `superui-phone-input--${sizeClass}`,
     error ? 'superui-phone-input--error' : '',
     positive && !error ? 'superui-phone-input--positive' : '',
@@ -169,21 +192,38 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   return (
     <div ref={wrapperRef} className={wrapperClasses} role="group" aria-label="Phone number input">
       <Button
+        ref={buttonRef}
         kind="secondary"
         size={BUTTON_SIZE_MAP[size]}
         disabled={disabled}
         className="superui-phone-input__country-btn"
         type="button"
         aria-label={`Country code ${country} ${dialCode}`}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? menuId : undefined}
+        onClick={() => setIsOpen(!isOpen)}
+        onKeyDown={handleButtonKeyDown}
+        endEnhancer={<KeyboardArrowDownIcon />}
       >
         {/* Keeps the plus sign in front in right-to-left pages. */}
         <span dir="ltr">{dialCode}</span>
       </Button>
+      {isOpen && (
+        <CountryMenu
+          id={menuId}
+          country={country}
+          labels={labels}
+          buttonRef={buttonRef}
+          onChoose={chooseCountry}
+          onClose={closeMenu}
+        />
+      )}
       <input
         ref={ref}
         type="tel"
         inputMode="tel"
-        value={value}
+        value={value ?? ownValue}
         onChange={handleInputChange}
         disabled={disabled}
         placeholder={placeholder}

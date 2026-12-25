@@ -1,7 +1,7 @@
 ---
 sidebar_label: Phone input
 title: "Phone input"
-description: "A phone number input with a country code selector button and automatic dial code display."
+description: "A phone number input with a searchable list of countries and their dial codes."
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
@@ -19,7 +19,7 @@ import PageHeader from '@site/src/components/PageHeader';
 
 <div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
   <div style={{maxWidth: '400px', width: '100%'}}>
-    <PhoneInput value="" onChange={() => {}} country="US" placeholder="Phone number" />
+    <PhoneInput />
   </div>
 </div>
 
@@ -69,22 +69,21 @@ function Example() {
 }
 ```
 
-### Supported countries
+### Let the field keep the values
 
-The component ships with dial codes for the following countries:
+Leave out `value` and `country` when you only need to know about changes.
 
-| Code | Country | Dial code |
-|---|---|---|
-| US | United States | +1 |
-| CA | Canada | +1 |
-| GB | United Kingdom | +44 |
-| DE | Germany | +49 |
-| FR | France | +33 |
-| IN | India | +91 |
-| JP | Japan | +81 |
-| AU | Australia | +61 |
-| BR | Brazil | +55 |
-| CN | China | +86 |
+```jsx
+<PhoneInput defaultCountry="GB" onChange={(number) => save(number)} />
+```
+
+### Countries
+
+The button opens a list of 245 countries and territories. People can search by any part of the name, or by the start of the dial code. Choosing a country changes the dial code and keeps the number.
+
+- Places that share a dial code each have their own row. The United States and Canada are both +1.
+- An area code is part of the number, so the Bahamas have +1, not +1 242.
+- `COUNTRY_DIAL_CODES` gives you the dial code for a two-letter country code.
 
 ---
 
@@ -103,16 +102,33 @@ The component ships with dial codes for the following countries:
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `value` | `string` | `''` | Phone number value (digits only). |
+| `value` | `string` | `undefined` | Phone number value (digits only). Leave it out to let the field keep the number. |
+| `defaultValue` | `string` | `''` | The number to start with, when you don't pass `value`. |
 | `onChange` | `(value: string) => void` | `undefined` | Called when the phone number changes. Receives digits only. |
-| `country` | `string` | `'US'` | ISO 2-letter country code. |
-| `onCountryChange` | `(country: string) => void` | `undefined` | Called when the country code changes. |
+| `country` | `string` | `undefined` | ISO 2-letter country code. Leave it out to let the field keep the country. |
+| `defaultCountry` | `string` | `'US'` | The country to start with, when you don't pass `country`. |
+| `onCountryChange` | `(country: string) => void` | `undefined` | Called when someone chooses another country. |
 | `disabled` | `boolean` | `false` | Disables the entire component. |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant controlling height, padding, and font size. |
 | `error` | `boolean` | `false` | Shows an error border style on the input. |
 | `positive` | `boolean` | `false` | Shows a positive (success) border style on the input. |
 | `placeholder` | `string` | `'Phone number'` | Placeholder text for the phone number input. |
 | `className` | `string` | `undefined` | Additional CSS class names applied to the outer wrapper. |
+| `labels` | `Partial<PhoneInputLabels>` | `undefined` | Your own text for the country menu. Country names are in English. |
+
+---
+
+## Keyboard
+
+| Key | What it does |
+|---|---|
+| Enter, Space, Arrow down, Arrow up | On the country button: opens the menu |
+| Type | Searches by name or dial code |
+| Arrow up, Arrow down | Goes to the country above or below |
+| Home, End | Goes to the first or last country |
+| Enter | Chooses the country and closes the menu |
+| Escape | Closes the menu |
+| Tab | Closes the menu and goes to the number |
 
 ---
 
@@ -120,6 +136,8 @@ The component ships with dial codes for the following countries:
 
 - The root element uses `role="group"` with `aria-label="Phone number input"`.
 - The country button uses `aria-label` that includes the country code and dial code (e.g., "Country code US +1").
+- The country menu has a search field with `role="combobox"` and a list with `role="listbox"`. When it closes, focus goes back to the country button.
+- If the search finds nothing, screen readers announce the message.
 - The phone input uses `aria-label="Phone number"` and `type="tel"` for proper mobile keyboard.
 - `inputMode="tel"` ensures the telephone keypad on mobile devices.
 - Error state sets `aria-invalid` on the input.
@@ -155,6 +173,9 @@ The component ships with dial codes for the following countries:
 | `color-field-placeholder` | Placeholder text |
 | `color-field-bg-disabled`, `color-field-text-disabled` | Disabled |
 | `radius-component-md` | Outer corners |
+| `color-surface-overlay` | Background of the country menu |
+| `color-background-selected` | Chosen country |
+| `phone-input-max-height` | Tallest the country menu gets |
 
 </TabItem>
 </Tabs>

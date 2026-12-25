@@ -82,7 +82,7 @@ PageControl — A dot-based page indicator component for carousels, onboarding f
 Pagination — Page number buttons with previous/next controls and ellipsis truncation.
 Paragraph — Body text optimised for readability.
 PaymentCard — A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover) from the first digits.
-PhoneInput — A phone number input with a country code selector button.
+PhoneInput — A phone number input with a searchable list of countries and dial codes.
 PinCode — Multi-digit code input with auto-advance between fields.
 Popover — An interactive panel that opens on click, or on hover and keyboard focus.
 Portal — Renders children into a DOM node outside the React tree.

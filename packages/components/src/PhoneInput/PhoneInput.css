@@ -106,32 +106,140 @@
   align-items: center;
 }
 
-/* ─── Country dropdown ───────────────────────────────────────────────────────── */
+/* ─── Country menu ───────────────────────────────────────────────────────────── */
 
-.superui-phone-input__dropdown {
-  padding-block: 0;
+/* A thick outline while the menu is open, like a list that a field opens. */
+.superui-phone-input--open .superui-phone-input__country-btn {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
 }
 
-.superui-phone-input__dropdown-item {
+.superui-phone-input--open.superui-phone-input--positive .superui-phone-input__country-btn {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-phone-input--open.superui-phone-input--error .superui-phone-input__country-btn {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* Points up while the menu is open. */
+.superui-phone-input__country-btn .superui-button__enhancer--end {
+  color: var(--color-field-icon);
+  transition: rotate var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
+}
+
+.superui-phone-input--open .superui-phone-input__country-btn .superui-button__enhancer--end {
+  rotate: 180deg;
+}
+
+.superui-phone-input__country-btn:disabled .superui-button__enhancer--end {
+  color: var(--color-icon-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-phone-input__country-btn .superui-button__enhancer--end {
+    transition: none;
+  }
+}
+
+/* Without the top layer, the menu is only above what follows if the whole field is. */
+.superui-phone-input--open {
+  z-index: var(--z-semantic-dropdown);
+}
+
+.superui-phone-input__menu {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: var(--z-semantic-dropdown);
+  box-sizing: border-box;
   display: flex;
-  align-items: center;
-  height: var(--size-slot-xsmall);
+  flex-direction: column;
+  margin-block-start: var(--spacing-component-xs);
+  /* Never taller than the window, such as a phone on its side. */
+  max-block-size: min(var(--phone-input-max-height), calc(100dvh - 2 * var(--spacing-component-xs)));
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-surface-overlay);
+  color: var(--color-text-default);
+  box-shadow: var(--shadow-component-lg);
+}
+
+/* The padding leaves room for the focus ring of the search field. */
+.superui-phone-input__search {
+  flex-shrink: 0;
+  padding: var(--spacing-component-sm);
+}
+
+.superui-phone-input__countries {
+  min-block-size: 0;
+  overflow-y: auto;
+  margin: 0;
   padding: 0;
+  list-style: none;
+  outline: none;
 }
 
-.superui-phone-input__dropdown-flag {
+.superui-phone-input__country {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  padding-inline-start: var(--spacing-control-padding-x-medium);
+  justify-content: space-between;
+  gap: var(--spacing-control-gap);
+  min-block-size: var(--size-target-minimum);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-field-padding-x);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  cursor: pointer;
 }
 
-.superui-phone-input__dropdown-name {
-  padding-inline-start: var(--spacing-control-padding-x-medium);
+.superui-phone-input__country-name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
-.superui-phone-input__dropdown-dialcode {
-  padding-inline-end: var(--spacing-control-padding-x-medium);
-  margin-inline-start: auto;
+.superui-phone-input__country-code {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+}
+
+.superui-phone-input__country--selected {
+  background-color: var(--color-background-selected);
+  font-weight: var(--typography-emphasis-strong);
+}
+
+/* See-through layers, so they also show on the chosen country. */
+@media (hover: hover) {
+  .superui-phone-input__country:hover {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-phone-input__country.superui-phone-input__country--active,
+.superui-phone-input__country:active {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
+}
+
+/* High contrast mode removes the fill. */
+@media (forced-colors: active) {
+  .superui-phone-input__country--active {
+    outline: var(--border-width-focus) solid currentColor;
+    outline-offset: calc(-1 * var(--border-width-focus));
+  }
+}
+
+.superui-phone-input__no-countries {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-phone-input__no-countries:not(:empty) {
+  padding-block: var(--spacing-component-sm) var(--spacing-component-lg);
+  padding-inline: var(--spacing-field-padding-x);
 }
 
 /* ─── Number — the same look as Input ────────────────────────────────────────── */

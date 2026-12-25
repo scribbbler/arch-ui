@@ -835,6 +835,7 @@
   --page-control-dot: var(--color-border-control);
   --page-control-dot-active: var(--color-accent-control);
   --page-control-gap: var(--spacing-control-gap);
+  --phone-input-max-height: var(--size-container-small);
   --pin-code-gap: var(--spacing-control-gap);
   --popover-bg: var(--color-surface-overlay);
   --popover-radius: var(--radius-component-md);

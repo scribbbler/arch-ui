@@ -66,6 +66,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0018 | `0018-rename-to-super-ui.md` | Rename the design system to Super UI | Proposed |
 | 0019 | `0019-tell-typing-from-tab-focus-in-fields.md` | Tell typing from Tab focus in fields | Proposed |
 | 0020 | `0020-place-popovers-and-tooltips-in-one-helper.md` | Place popovers and tooltips in one helper | Proposed |
+| 0021 | `0021-keep-our-own-list-of-countries.md` | Keep our own list of countries and dial codes | Proposed |
 
 0013 is reserved for the Vercel record.
 

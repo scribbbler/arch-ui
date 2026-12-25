@@ -34,21 +34,17 @@ export const DifferentCountries: Story = {
     const countries = ['US', 'GB', 'IN', 'DE', 'FR', 'JP'] as const;
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '400px' }}>
-        {countries.map((c) => {
-          const [val, setVal] = useState('');
-          return (
-            <PhoneInput
-              key={c}
-              value={val}
-              onChange={setVal}
-              country={c}
-              placeholder={`Phone (${c})`}
-            />
-          );
-        })}
+        {countries.map((c) => (
+          <PhoneInput key={c} defaultCountry={c} placeholder={`Phone (${c})`} />
+        ))}
       </div>
     );
   },
+};
+
+/** Without `value` and `country`, the field keeps both itself. */
+export const KeepsItsOwnValues: Story = {
+  render: () => <PhoneInput defaultCountry="GB" defaultValue="2079460000" />,
 };
 
 export const Disabled: Story = {

@@ -841,6 +841,7 @@ export const tokens = {
   "pageControlDot": "var(--page-control-dot)",
   "pageControlDotActive": "var(--page-control-dot-active)",
   "pageControlGap": "var(--page-control-gap)",
+  "phoneInputMaxHeight": "var(--phone-input-max-height)",
   "pinCodeGap": "var(--pin-code-gap)",
   "popoverBg": "var(--popover-bg)",
   "popoverRadius": "var(--popover-radius)",

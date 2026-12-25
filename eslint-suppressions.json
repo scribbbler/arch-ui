@@ -253,11 +253,6 @@
       "count": 5
     }
   },
-  "packages/components/src/PhoneInput/PhoneInput.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "packages/components/src/Popover/Popover.tsx": {
     "superui/no-inline-style": {
       "count": 1

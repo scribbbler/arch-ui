@@ -1,0 +1,8 @@
+{
+  "phone-input": {
+    "max-height": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    }
+  }
+}

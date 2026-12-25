@@ -1,28 +1,44 @@
 {
   "name": "PhoneInput",
   "version": "1.0.0",
-  "description": "A phone number input with a country code selector button. Displays the dial code for common countries and accepts digits-only input with inputMode='tel'.",
+  "description": "A phone number input with a country code button. The button shows the dial code and opens a list of 245 countries and territories to search by name or dial code. The number accepts digits only, with inputMode='tel'.",
   "status": "stable",
   "accessibility": {
     "role": "group",
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter", "Space", "ArrowDown", "ArrowUp", "Home", "End", "Escape"],
     "ariaAttributes": [
       "aria-label",
       "aria-invalid",
-      "aria-disabled"
+      "aria-disabled",
+      "aria-haspopup",
+      "aria-expanded",
+      "aria-controls",
+      "aria-autocomplete",
+      "aria-activedescendant",
+      "aria-selected"
     ],
     "notes": [
       "The container has role='group' with aria-label='Phone number input'.",
       "The phone input has aria-label='Phone number' for screen readers.",
-      "The country button has an aria-label describing the selected country and dial code.",
+      "The country button has an aria-label describing the selected country and dial code. It opens a dialog with a search field (role='combobox') and a list (role='listbox').",
+      "Enter, Space, ArrowDown or ArrowUp on the country button opens the menu on the chosen country, with focus in the search field. Typing searches by any part of the name, or by the start of the dial code.",
+      "In the menu, ArrowUp, ArrowDown, Home and End move through the countries and Enter chooses one. Focus stays in the search field, which points to the country with aria-activedescendant.",
+      "Choosing a country, or Escape, closes the menu and returns focus to the country button. Escape doesn't close a dialog around the field. Tab closes the menu and goes to the number, Shift+Tab to the country button.",
+      "When nothing matches, a message says so and is announced with role='status'.",
+      "The menu shows above everything else, so a Dialog, Drawer, Modal or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. Browsers without CSS anchor positioning keep it inside the element around the field.",
       "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit. The country code button shows the same ring."
     ]
   },
   "props": {
     "value": {
       "type": "string",
+      "default": "undefined",
+      "description": "Phone number value (digits only). Leave it out to let the field keep the number itself."
+    },
+    "defaultValue": {
+      "type": "string",
       "default": "''",
-      "description": "Phone number value (digits only)."
+      "description": "The number to start with, when you don't pass value."
     },
     "onChange": {
       "type": "(value: string) => void",
@@ -31,13 +47,18 @@
     },
     "country": {
       "type": "string",
+      "default": "undefined",
+      "description": "ISO 2-letter country code. Determines the dial code shown. Leave it out to let the field keep the country itself."
+    },
+    "defaultCountry": {
+      "type": "string",
       "default": "'US'",
-      "description": "ISO 2-letter country code. Determines the dial code shown."
+      "description": "The country to start with, when you don't pass country."
     },
     "onCountryChange": {
       "type": "(country: string) => void",
       "default": "undefined",
-      "description": "Called when the country code changes."
+      "description": "Called with the ISO 2-letter code when someone chooses another country. The number stays."
     },
     "disabled": {
       "type": "boolean",
@@ -88,13 +109,18 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "labels": {
+      "type": "Partial<PhoneInputLabels>",
+      "default": "undefined",
+      "description": "Your own text for the country menu: countryMenu, searchCountries, countryList and noCountries. Country names are in English."
     }
   },
   "usage": {
     "do": [
       "Use with a FormLabel to provide an accessible name for the group.",
       "Use the onChange callback to receive digits-only values.",
-      "Pair with onCountryChange to allow users to switch country codes."
+      "When you pass country, also pass onCountryChange and update country. Without it the chosen country doesn't change."
     ],
     "dont": [
       "Do not use inline styles to adjust appearance — add a token and use var(--token-name) in the CSS.",
@@ -103,9 +129,13 @@
   },
   "tokens": [
     "border-width-control",
+    "border-width-default",
     "border-width-divider",
     "border-width-focus",
     "border-width-strong",
+    "color-background-active",
+    "color-background-hover",
+    "color-background-selected",
     "color-border-default",
     "color-border-focus",
     "color-field-bg",
@@ -115,14 +145,22 @@
     "color-field-border-disabled",
     "color-field-border-success",
     "color-field-border-typing",
+    "color-field-icon",
     "color-field-placeholder",
     "color-field-text",
     "color-field-text-disabled",
     "color-icon-danger",
+    "color-icon-disabled",
     "color-icon-success",
+    "color-surface-overlay",
+    "color-text-default",
+    "color-text-subtle",
     "motion-semantic-duration-fast",
+    "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
+    "phone-input-max-height",
     "radius-component-md",
+    "shadow-component-lg",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
@@ -135,12 +173,14 @@
     "size-slot-medium",
     "size-slot-small",
     "size-slot-xlarge",
-    "size-slot-xsmall",
+    "size-target-minimum",
+    "spacing-component-lg",
+    "spacing-component-sm",
     "spacing-component-xs",
     "spacing-control-gap",
-    "spacing-control-padding-x-medium",
     "spacing-field-padding-x",
     "spacing-focus-offset",
+    "typography-emphasis-strong",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",
@@ -149,6 +189,7 @@
     "typography-scale-paragraph-small-line-height",
     "typography-scale-paragraph-xsmall-font-size",
     "typography-scale-paragraph-xsmall-line-height",
+    "z-semantic-dropdown",
     "z-semantic-raised"
   ]
 }

@@ -155,7 +155,7 @@ export {
   type ThProps,
   type TdProps,
 } from "./Table";
-export { PhoneInput, type PhoneInputProps, type PhoneInputSize, COUNTRY_DIAL_CODES } from "./PhoneInput";
+export { PhoneInput, type PhoneInputProps, type PhoneInputSize, type PhoneInputLabels, COUNTRY_DIAL_CODES } from "./PhoneInput";
 export { PaymentCard, type PaymentCardProps, type PaymentCardSize, type CardType } from "./PaymentCard";
 export { Alert, type AlertProps, type AlertVariant } from "./Alert";
 export { Banner, type BannerProps, type BannerVariant } from "./Banner";
