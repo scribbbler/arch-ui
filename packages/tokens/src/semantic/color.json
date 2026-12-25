@@ -301,6 +301,46 @@
       "info-border": {
         "$value": "{color.blue.100}",
         "$type": "color"
+      },
+      "danger-strong": {
+        "$value": "{color.feedback.danger-text}",
+        "$type": "color",
+        "$description": "Fill of a message that stands out"
+      },
+      "danger-strong-text": {
+        "$value": "{color.feedback.danger-bg}",
+        "$type": "color",
+        "$description": "Text and icons on the strong fill"
+      },
+      "success-strong": {
+        "$value": "{color.feedback.success-text}",
+        "$type": "color",
+        "$description": "Fill of a message that stands out"
+      },
+      "success-strong-text": {
+        "$value": "{color.feedback.success-bg}",
+        "$type": "color",
+        "$description": "Text and icons on the strong fill"
+      },
+      "warning-strong": {
+        "$value": "{color.feedback.warning-text}",
+        "$type": "color",
+        "$description": "Fill of a message that stands out"
+      },
+      "warning-strong-text": {
+        "$value": "{color.feedback.warning-bg}",
+        "$type": "color",
+        "$description": "Text and icons on the strong fill"
+      },
+      "info-strong": {
+        "$value": "{color.feedback.info-text}",
+        "$type": "color",
+        "$description": "Fill of a message that stands out"
+      },
+      "info-strong-text": {
+        "$value": "{color.feedback.info-bg}",
+        "$type": "color",
+        "$description": "Text and icons on the strong fill"
       }
     },
     "surface": {

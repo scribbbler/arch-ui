@@ -13,6 +13,33 @@
   font-weight: var(--typography-emphasis-strong);
 }
 
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
+
+/* The hidden character makes this as tall as a line of text, so the icon sits in
+   the middle of the first line. */
+.superui-system-banner__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-block-start: var(--system-banner-padding-y);
+  padding-inline-start: var(--system-banner-padding-x);
+}
+
+.superui-system-banner__icon::before {
+  content: '\200b';
+}
+
+/* Only the built-in icons. An icon you pass in keeps its own size. */
+.superui-system-banner__status-icon {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-system-banner__icon + .superui-system-banner__content {
+  padding-inline-start: 0;
+}
+
 /* ─── Content ─────────────────────────────────────────────────────────────────── */
 
 .superui-system-banner__content {
@@ -20,6 +47,60 @@
   min-inline-size: 0;
   padding: var(--system-banner-padding-y) var(--system-banner-padding-x);
 }
+
+/* ─── The whole banner as a link or a button ──────────────────────────────────── */
+
+.superui-system-banner--pressable {
+  position: relative;
+}
+
+.superui-system-banner__press {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Covers the banner, so a press anywhere works. */
+.superui-system-banner__press::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.superui-system-banner--pressable .superui-system-banner__press::after {
+  border-radius: var(--radius-component-md);
+}
+
+@media (hover: hover) {
+  .superui-system-banner__press:hover::after {
+    background-color: var(--color-background-hover);
+  }
+
+  .superui-system-banner--strong .superui-system-banner__press:hover::after {
+    background-color: var(--color-background-inverse-hover);
+  }
+}
+
+.superui-system-banner .superui-system-banner__press:active::after {
+  background-color: var(--color-background-active);
+}
+
+.superui-system-banner.superui-system-banner--strong .superui-system-banner__press:active::after {
+  background-color: var(--color-background-inverse-active);
+}
+
+.superui-system-banner__press:focus-visible::after {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* The other buttons come later and have a position of their own, so they lie above it. */
 
 /* ─── Action button ───────────────────────────────────────────────────────────── */
 
@@ -37,6 +118,34 @@
   box-shadow: none; /* Only one ring: Button can draw its own. */
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
+}
+
+/* Two actions. A narrow window has no room for them, so there they go under the text. */
+.superui-system-banner__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--spacing-control-gap);
+}
+
+@media (width < 600px) {
+  .superui-system-banner:has(> .superui-system-banner__actions) {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .superui-system-banner__actions {
+    order: 1;
+    flex-wrap: wrap;
+    inline-size: 100%;
+    padding-block-end: var(--spacing-component-xs);
+    padding-inline: calc(var(--system-banner-padding-x) - var(--spacing-component-sm));
+  }
+
+  .superui-system-banner__icon ~ .superui-system-banner__actions {
+    padding-inline-start: calc(
+      var(--system-banner-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap) - var(--spacing-component-sm)
+    );
+  }
 }
 
 /* ─── Close button ────────────────────────────────────────────────────────────── */
@@ -85,6 +194,13 @@
   color: var(--color-feedback-info-text);
 }
 
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
+
+.superui-system-banner--success {
+  background-color: var(--color-feedback-success-bg);
+  color: var(--color-feedback-success-text);
+}
+
 /* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
 .superui-system-banner--warning {
@@ -97,6 +213,72 @@
 .superui-system-banner--error {
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-feedback-danger-text);
+}
+
+/* ─── Icon colors ────────────────────────────────────────────────────────────── */
+
+.superui-system-banner--info .superui-system-banner__icon {
+  color: var(--color-icon-info);
+}
+
+.superui-system-banner--success .superui-system-banner__icon {
+  color: var(--color-icon-success);
+}
+
+.superui-system-banner--warning .superui-system-banner__icon {
+  color: var(--color-icon-warning);
+}
+
+.superui-system-banner--error .superui-system-banner__icon {
+  color: var(--color-icon-danger);
+}
+
+/* ─── Strong look ─────────────────────────────────────────────────────────────── */
+/* The colors of the soft look, the other way around. */
+
+.superui-system-banner--strong.superui-system-banner--info {
+  background-color: var(--color-feedback-info-strong);
+  color: var(--color-feedback-info-strong-text);
+}
+
+.superui-system-banner--strong.superui-system-banner--success {
+  background-color: var(--color-feedback-success-strong);
+  color: var(--color-feedback-success-strong-text);
+}
+
+.superui-system-banner--strong.superui-system-banner--warning {
+  background-color: var(--color-feedback-warning-strong);
+  color: var(--color-feedback-warning-strong-text);
+}
+
+.superui-system-banner--strong.superui-system-banner--error {
+  background-color: var(--color-feedback-danger-strong);
+  color: var(--color-feedback-danger-strong-text);
+}
+
+.superui-system-banner.superui-system-banner--strong .superui-system-banner__icon {
+  color: inherit;
+}
+
+/* The usual hover layers don't show on a dark fill. These replace the ones Button draws. */
+@media (hover: hover) {
+  .superui-system-banner--strong .superui-system-banner__action:hover:not(:disabled):not([aria-disabled="true"]),
+  .superui-system-banner--strong .superui-system-banner__close:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: linear-gradient(var(--color-background-inverse-hover) 0 0);
+  }
+}
+
+.superui-system-banner--strong .superui-system-banner__action:active:not(:disabled):not([aria-disabled="true"]),
+.superui-system-banner--strong .superui-system-banner__close:active:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(var(--color-background-inverse-active) 0 0);
+}
+
+/* Fills the gap in the ring, so the ring shows on the fill too. */
+.superui-system-banner.superui-system-banner--strong .superui-system-banner__action:focus-visible,
+.superui-system-banner.superui-system-banner--strong .superui-system-banner__close:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 var(--spacing-focus-offset) currentColor;
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

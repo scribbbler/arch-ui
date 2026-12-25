@@ -110,3 +110,7 @@ export const WithAction: Story = {
     />
   ),
 };
+
+export const Progress: Story = {
+  args: { message: 'Uploading 3 of 8 photos', isLoading: true, progress: 37, onClose: () => {} },
+};

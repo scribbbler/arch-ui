@@ -1,216 +1,159 @@
 ---
 sidebar_label: Banner
 title: "Banner"
-description: "A full-width announcement bar for site-wide or page-level status messages."
+description: "A banner sits at the top of a page and tells people something about it."
+keywords: [message, announcement, notice]
 eyebrow: "MESSAGING"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Banner } from '../../../../packages/components/src/Banner';
 import PageHeader from '@site/src/components/PageHeader';
-import { WarningIcon } from '@superuikit/icons/WarningIcon';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Bowl = () => (
+  <svg viewBox="0 0 64 64" role="img" aria-label="A blue bowl"><rect width="64" height="64" fill="#e8e8e8"/><path d="M12 28h40c0 14-8 22-20 22S12 42 12 28z" fill="#276ef1"/></svg>
+);
+
+export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div>;
+
+export const Hideable = () => {
+  const [isOpen, setIsOpen] = useState(true);
+  if (!isOpen) return <button type="button" onClick={() => setIsOpen(true)}>Show the banner again</button>;
+  return <Banner title="The studio is closed on Monday" actionText="See dates" onAction={() => {}} onClose={() => setIsOpen(false)}>We are fixing the big kiln.</Banner>;
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%', display: 'flex', flexDirection: 'column', gap: '12px'}}>
-    <Banner variant="info" actionText="Learn more" onAction={() => {}}>
-      New feature available — check out the updated dashboard.
-    </Banner>
-    <Banner variant="success">Operation completed successfully.</Banner>
-    <Banner variant="warning" onClose={() => {}}>Scheduled maintenance on Saturday 10 pm – 2 am UTC.</Banner>
-    <Banner variant="danger">Service disruption in progress. We are investigating.</Banner>
-  </div>
-</div>
+<Demo><Wide><Hideable /></Wide></Demo>
 
-**Common alternative names**
+## Pick a kind
 
-Notice, Announcement bar, Info bar
+| Kind | Pick it when |
+|------|--------------|
+| **Info** | Something is good to know |
+| **Success** | Something worked |
+| **Warning** | Something needs care soon |
+| **Danger** | Something went wrong |
 
----
+### Soft or strong
 
-## Anatomy
+Soft is the usual look. Strong fills the banner with color. Keep it for news that people must not miss.
 
-A banner is a full-width container that holds a message with optional artwork and an action. It supports both multi-line layouts with a headline and single-line layouts with paragraph text only.
+<Demo><Wide><Banner variant="warning" emphasis="strong">Your plan ends tomorrow.</Banner></Wide></Demo>
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', flexDirection: 'column', gap: '32px'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '100px auto 100px', gap: '0', alignItems: 'center'}}>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'flex-end'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Inset</div>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Content<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-    </div>
-    <Banner variant="info" actionText="Learn more" onAction={() => {}}>
-      <strong>Headline text</strong> — Paragraph text with supporting details about this notification.
-    </Banner>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '16px', paddingLeft: '8px'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-        <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Container<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-        <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Action<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Optional)</span></div>
-      </div>
-    </div>
-  </div>
-  <div style={{textAlign: 'center', fontSize: '12px', color: '#727272', fontStyle: 'italic'}}>Multi-line: headline + paragraph</div>
-  <div style={{display: 'grid', gridTemplateColumns: '100px auto 100px', gap: '0', alignItems: 'center'}}>
-    <div style={{display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'flex-end'}}>
-      <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Paragraph<br/>text</div>
-      <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-    </div>
-    <Banner variant="success" actionText="Action" onAction={() => {}}>
-      Single-line paragraph text with a brief message.
-    </Banner>
-    <div></div>
-  </div>
-  <div style={{textAlign: 'center', fontSize: '12px', color: '#727272', fontStyle: 'italic'}}>Single-line: paragraph only</div>
-</div>
+### When something else fits better
 
-### Leading artwork
+| What you need | Use |
+|---------------|-----|
+| A message next to the thing it is about | [Alert](/components/alert) |
+| News about the whole product, on every page | [System banner](/components/system-banner) |
+| A short message that goes away by itself | [Toast](/components/toast) |
 
-The leading position supports custom icons or badges to reinforce the banner's intent.
+## Make it helpful
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '16px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{width: '24px', height: '24px', borderRadius: '50%', background: '#266EF1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '12px', fontWeight: 700}}>i</div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Custom icon</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Base icons at size 24. Use semantic icons that match the banner variant (info, success, warning, danger).</p>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{width: '40px', height: '40px', borderRadius: '50%', background: '#FFC043', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px'}}><WarningIcon filled size={20} /></div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Custom badge</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Asset library badges at size 40. Used when a stronger visual emphasis is needed beyond a simple icon.</p>
-    </div>
-  </div>
-</div>
+### Add something to do
 
-Usage guidelines coming soon.
+One or two actions, beside the text or under it. Under works better for long text and on phones.
+
+<Demo><Wide><Banner variant="warning" title="Your plan ends on Friday" actionText="Renew" onAction={() => {}} secondaryActionText="Compare plans" onSecondaryAction={() => {}} actionPlacement="below">You keep your bookings when you renew.</Banner></Wide></Demo>
+
+### Show a picture
+
+For good news, a small picture says more than an icon.
+
+<Demo><Wide><Banner picture={<Bowl />} title="New: raku evenings" actionText="Book a place" onAction={() => {}} actionPlacement="below">Every Friday, for up to eight people.</Banner></Wide></Demo>
+
+## Watch out for
+
+- **One banner at a time.** Two banners push the page down, and nobody reads both.
+- **Let people close it.** Leave out the cross only when the news blocks their work.
+- **Closed means closed.** Remember it, so the banner isn't back on the next page.
+
+## Make it work for everyone
+
+- Each kind has its own icon shape, so color is never the only sign.
+- A screen reader reads warnings and errors at once. It reads the others when it has a moment.
+- Describe the picture in words, or leave the description empty when it's only decoration.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Important notice | The studio is closed on Monday |
+| Click here | See dates |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import '@superuikit/tokens/css';
 import { Banner } from '@superuikit/components';
 
-<Banner variant="info">
-  New feature available -- check out the updated dashboard.
-</Banner>
-```
-
-### Variants
-
-```jsx
-<Banner variant="info">Informational message.</Banner>
-<Banner variant="success">Operation completed successfully.</Banner>
-<Banner variant="warning">Scheduled maintenance on Saturday 10 pm - 2 am UTC.</Banner>
-<Banner variant="danger">Service disruption in progress. We are investigating.</Banner>
-```
-
----
-
-### With action button
-
-Add an inline action alongside the message.
-
-```jsx
-<Banner
-  variant="info"
-  actionText="Learn more"
-  onAction={() => navigate('/changelog')}
->
-  Version 0.10 is now available.
-</Banner>
-```
-
----
-
-### Dismissible banner
-
-```jsx
-const [visible, setVisible] = useState(true);
-
-{visible && (
-  <Banner variant="warning" onClose={() => setVisible(false)}>
-    Your session will expire in 5 minutes.
+export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; onClose: () => void }) => (
+  <Banner variant="warning" title="The studio is closed on Monday" actionText="See dates" onAction={onSeeDates} onClose={onClose}>
+    We are fixing the big kiln.
   </Banner>
-)}
+);
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-### Action and dismiss together
+- Always give an action both its words and its function. Without one of them, it doesn't show.
+- Set `actionPlacement="below"` for two actions on a phone.
+- Never put more than one banner on a page.
 
-```jsx
-<Banner
-  variant="info"
-  actionText="Update now"
-  onAction={handleUpdate}
-  onClose={() => setVisible(false)}
->
-  A new version is available.
-</Banner>
-```
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic variant controlling colour. |
-| `children` | `ReactNode` | -- | Banner content. Keep brief -- one or two sentences. |
-| `actionText` | `string` | -- | Text for an inline action button. |
-| `onAction` | `() => void` | -- | Callback fired when the action button is clicked. |
-| `onClose` | `() => void` | -- | When provided, a dismiss button is rendered. |
-| `className` | `string` | -- | Additional CSS class names. |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | |
+| `emphasis` | `'soft' \| 'strong'` | `'soft'` | |
+| `title` | `string` | | Bold line above the text |
+| `children` | `ReactNode` | | The text |
+| `icon` | `ReactNode \| null` | The variant's icon | `null` hides it |
+| `picture` | `ReactNode` | | Shows instead of the icon |
+| `actionText`, `onAction` | | | First action |
+| `secondaryActionText`, `onSecondaryAction` | | | Second action |
+| `actionPlacement` | `'beside' \| 'below'` | `'beside'` | |
+| `onClose` | `() => void` | | Adds the close button |
+| `labels` | `Partial<BannerLabels>` | `{ dismiss: 'Dismiss banner' }` | |
+| `className`, `ref` | | | Go to the banner |
 
----
+<h2 id="limits">Known limits</h2>
 
-## Accessibility
+- It has a margin of its own on every side.
+- It doesn't hide itself. Your app does, in `onClose`.
 
-- Uses `role="alert"` for `danger` and `warning` variants and `role="status"` for `info` and `success`.
-- The dismiss button carries `aria-label="Dismiss banner"`.
-- Both the action and dismiss buttons have `:focus-visible` outlines for keyboard navigation.
-- Banner content is centered with the close button absolutely positioned at the inline end, so content flow is not disrupted.
+<h2 id="accessibility">Accessibility</h2>
+
+- `warning` and `danger` have the role `alert`. The others have `status`.
+- The icon is hidden from screen readers. The picture isn't, so an `<img>` needs an `alt`.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|---|---|
+| `banner-radius`, `banner-padding`, `banner-gap` | Shape and space |
+| `banner-picture-size` | Picture |
+| `color-feedback-*-bg`, `color-feedback-*-text` | Soft look |
+| `color-feedback-*-strong`, `color-feedback-*-strong-text` | Strong look |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
 
 </TabItem>
 </Tabs>

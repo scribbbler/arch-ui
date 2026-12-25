@@ -90,3 +90,17 @@ export const Accessibility: Story = {
     duration: 0,
   },
 };
+
+function SavingDemo() {
+  const { toast } = useToast();
+  const save = () => {
+    const saving = toast({ title: 'Saving', isLoading: true });
+    setTimeout(() => saving.update({ title: 'Saved', variant: 'success', isLoading: false }), 1500);
+  };
+  return <button type="button" onClick={save}>Save</button>;
+}
+
+export const SavingToSaved: Story = {
+  args: { title: 'Saving', onClose: () => {} },
+  render: () => <ToastProvider><SavingDemo /></ToastProvider>,
+};

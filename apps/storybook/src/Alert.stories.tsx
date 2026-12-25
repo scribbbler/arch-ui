@@ -69,3 +69,9 @@ export const Accessibility: Story = {
     onClose: () => {},
   },
 };
+
+export const WithActions: Story = {
+  args: { variant: 'danger', title: 'Your card was declined', description: 'Use another card to keep your place.', actionText: 'Use another card', onAction: () => {}, secondaryActionText: 'Get help', onSecondaryAction: () => {} },
+};
+
+export const Strong: Story = { args: { ...WithActions.args, emphasis: 'strong' } };

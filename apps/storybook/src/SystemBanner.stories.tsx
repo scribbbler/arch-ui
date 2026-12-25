@@ -47,3 +47,11 @@ export const WithAction: Story = {
     actionLabel: 'Update now',
   },
 };
+
+export const Success: Story = {
+  args: { variant: 'success', icon: true, children: 'Online booking works again.' },
+};
+
+export const AsLink: Story = {
+  args: { variant: 'warning', emphasis: 'strong', icon: true, children: 'Online booking is slow right now.', href: '#status', onClose: () => {} },
+};

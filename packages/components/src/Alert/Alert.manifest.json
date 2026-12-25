@@ -6,7 +6,9 @@
   "accessibility": {
     "role": "alert (danger/warning) or status (success/info)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["role"],
+    "ariaAttributes": [
+      "role"
+    ],
     "notes": [
       "Danger and warning alerts use role='alert' (assertive, interrupts screen readers).",
       "Success and info alerts use role='status' (polite, waits for idle).",
@@ -22,6 +24,11 @@
       "default": "info",
       "description": "Semantic variant controlling color and icon."
     },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "default": "soft",
+      "description": "'strong' fills the message with its color, for one that people must not miss."
+    },
     "title": {
       "type": "string",
       "default": "undefined",
@@ -31,6 +38,27 @@
       "type": "string | ReactNode",
       "default": "undefined",
       "description": "Body content of the alert."
+    },
+    "actionText": {
+      "type": "string",
+      "description": "Text for an action button."
+    },
+    "onAction": {
+      "type": "() => void",
+      "description": "Callback fired when the action button is clicked."
+    },
+    "secondaryActionText": {
+      "type": "string",
+      "description": "Text for a second action button."
+    },
+    "onSecondaryAction": {
+      "type": "() => void",
+      "description": "Callback fired when the second action button is clicked."
+    },
+    "actionPlacement": {
+      "type": "'beside' | 'below'",
+      "default": "below",
+      "description": "Where the actions go: under the text, or next to it. In a narrow window they are always under it."
     },
     "onClose": {
       "type": "() => void",
@@ -81,18 +109,28 @@
     "alert-title-weight",
     "border-width-focus",
     "color-background-active",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "color-border-focus",
     "color-feedback-danger-bg",
     "color-feedback-danger-border",
+    "color-feedback-danger-strong",
+    "color-feedback-danger-strong-text",
     "color-feedback-danger-text",
     "color-feedback-info-bg",
     "color-feedback-info-border",
+    "color-feedback-info-strong",
+    "color-feedback-info-strong-text",
     "color-feedback-info-text",
     "color-feedback-success-bg",
     "color-feedback-success-border",
+    "color-feedback-success-strong",
+    "color-feedback-success-strong-text",
     "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-border",
+    "color-feedback-warning-strong",
+    "color-feedback-warning-strong-text",
     "color-feedback-warning-text",
     "color-icon-danger",
     "color-icon-info",
@@ -100,7 +138,10 @@
     "color-icon-warning",
     "size-icon-large",
     "size-target-minimum",
+    "spacing-component-sm",
+    "spacing-component-xs",
     "spacing-focus-offset",
+    "typography-emphasis-strong",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height"
   ]

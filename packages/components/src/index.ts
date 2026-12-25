@@ -207,13 +207,14 @@ export {
 export { PaymentCardExpiry, type PaymentCardExpiryProps } from "./PaymentCardExpiry";
 export { PaymentCardCode, type PaymentCardCodeProps } from "./PaymentCardCode";
 export { Alert, type AlertProps, type AlertVariant } from "./Alert";
-export { Banner, type BannerProps, type BannerVariant } from "./Banner";
+export { Banner, type BannerLabels, type BannerProps, type BannerVariant } from "./Banner";
 export {
   Toast,
   ToastProvider,
   useToast,
   type ToastProps,
   type ToastOptions,
+  type ToastHandle,
   type ToastItem,
   type ToastVariant,
   type ToastPosition,
@@ -352,11 +353,14 @@ export {
   SnackbarProvider,
   useSnackbar,
   type SnackbarProps,
+  type SnackbarHandle,
+  type SnackbarOptions,
+  type SnackbarPosition,
   type SnackbarVariant,
   type SnackbarProviderProps,
 } from "./Snackbar";
 export { Notification, type NotificationProps, type NotificationVariant } from "./Notification";
-export { SystemBanner, type SystemBannerProps, type SystemBannerVariant } from "./SystemBanner";
+export { SystemBanner, type SystemBannerLabels, type SystemBannerProps, type SystemBannerVariant } from "./SystemBanner";
 
 // --- Layout ---
 export { AspectRatioBox, type AspectRatioBoxProps } from "./AspectRatioBox";

@@ -6,7 +6,10 @@
   "accessibility": {
     "role": "status (polite) or alert (assertive for danger variant)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["aria-live", "aria-atomic"],
+    "ariaAttributes": [
+      "aria-live",
+      "aria-atomic"
+    ],
     "notes": [
       "The toast container uses aria-live='assertive' for danger toasts and aria-live='polite' for all others.",
       "aria-atomic='true' ensures screen readers announce the full toast message.",
@@ -14,7 +17,8 @@
       "Pass duration=0 for persistent toasts that require manual dismissal.",
       "Default icons are filled Material Symbols with a different shape for each variant, and hidden from screen readers. The text carries the meaning.",
       "Animation respects prefers-reduced-motion.",
-      "Toasts are rendered in a Portal attached to document.body, and keep the theme, accent and density of the section that holds the provider."
+      "Toasts are rendered in a Portal attached to document.body, and keep the theme, accent and density of the section that holds the provider.",
+      "toast() gives back { update, close }. An update keeps the same live region, so the new words are read out. Progress is not."
     ]
   },
   "props": {
@@ -37,6 +41,15 @@
       "default": "variant default icon",
       "description": "Override the icon of the variant. Pass null to hide it. The default variant has no icon of its own."
     },
+    "isLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, shows a turning ring instead of the icon, and stays open."
+    },
+    "progress": {
+      "type": "number",
+      "description": "How far the work is, from 0 to 100. Fills the ring of isLoading."
+    },
     "duration": {
       "type": "number",
       "default": 5000,
@@ -50,7 +63,12 @@
     "pauseOnHover": {
       "type": "boolean",
       "default": true,
-      "description": "Whether to pause the auto-dismiss timer when the user hovers over the toast."
+      "description": "Whether the time stops under the mouse, and while the keyboard is inside."
+    },
+    "isClosing": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, it closes with its animation, and then calls onClose."
     },
     "onClose": {
       "type": "() => void",
@@ -102,6 +120,7 @@
     ]
   },
   "tokens": [
+    "border-width-default",
     "border-width-focus",
     "color-background-active",
     "color-background-inverse-active",

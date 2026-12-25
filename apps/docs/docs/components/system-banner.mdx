@@ -1,7 +1,8 @@
 ---
 sidebar_label: System banner
 title: "System banner"
-description: "A persistent, full-width banner anchored to the top of the viewport for system-level announcements."
+description: "A system banner tells everyone about the state of the product, on every page."
+keywords: [status, outage, maintenance]
 eyebrow: "MESSAGING"
 status: "Draft"
 hide_title: true
@@ -12,121 +13,128 @@ import TabItem from '@theme/TabItem';
 import { SystemBanner } from '../../../../packages/components/src/SystemBanner';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div>;
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%', display: 'flex', flexDirection: 'column', gap: '12px'}}>
-    <SystemBanner variant="info">A new version of the platform is available.</SystemBanner>
-    <SystemBanner variant="warning">Scheduled maintenance tonight from 10 pm to 2 am UTC.</SystemBanner>
-    <SystemBanner variant="error">Critical outage in progress. Our team is investigating.</SystemBanner>
-  </div>
-</div>
+<Demo><Wide><SystemBanner variant="warning" icon href="#pick-a-kind" onClose={() => {}}>Online booking is slow right now. See the status.</SystemBanner></Wide></Demo>
 
-**Common alternative names**
+## Pick a kind
 
-Global banner, App-wide notice, Maintenance banner
+| Kind | Pick it when |
+|------|--------------|
+| **Info** | Something is good to know |
+| **Success** | Something worked |
+| **Warning** | Something needs care soon |
+| **Error** | Something went wrong |
 
-Usage guidelines coming soon.
+### Soft or strong
+
+Use strong when people can't do their work.
+
+<Demo><Wide><SystemBanner variant="error" emphasis="strong" icon actionLabel="See status" onAction={() => {}}>Online booking doesn't work right now.</SystemBanner></Wide></Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| News at the top of a page | [Banner](/components/banner) |
+| A message next to the thing it is about | [Alert](/components/alert) |
+
+## Make it helpful
+
+### One place to go
+
+When there is one page with more news, make the whole banner a link. When people can do two things, use two actions.
+
+### Say when it's over
+
+People who saw the problem want to know that it works again. Show a success banner for a while.
+
+<Demo><Wide><SystemBanner variant="success" icon onClose={() => {}}>Online booking works again.</SystemBanner></Wide></Demo>
+
+## Watch out for
+
+- **Selling something.** Use a [Banner](/components/banner) on one page for that.
+- **Long text.** One short sentence is enough. The rest goes on the status page.
+
+## Make it work for everyone
+
+- Each kind has its own icon shape, so color is never the only sign.
+- A screen reader reads warnings and errors at once. It reads the others when it has a moment.
+- Words such as "See the status" tell people that the banner is a link.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Degraded performance | Online booking is slow right now |
+| Incident resolved | Online booking works again |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import '@superuikit/tokens/css';
 import { SystemBanner } from '@superuikit/components';
 
-<SystemBanner variant="warning">
-  Scheduled maintenance tonight from 10 pm to 2 am UTC.
-</SystemBanner>
+export const SlowBanner = ({ onClose }: { onClose: () => void }) => (
+  <SystemBanner variant="warning" icon href="/status" onClose={onClose}>
+    Online booking is slow right now. See the status.
+  </SystemBanner>
+);
 ```
 
-### Variants
+<h2 id="rules">Rules</h2>
 
-```jsx
-<SystemBanner variant="info">A new version is available.</SystemBanner>
-<SystemBanner variant="warning">Service degradation detected in EU region.</SystemBanner>
-<SystemBanner variant="error">Critical outage in progress. Our team is investigating.</SystemBanner>
-```
+- Always put it above the navigation, once.
+- Use `href` for a page and `onClick` for something that opens here.
+- Never put a link or a button in the text together with `href` or `onClick`. The text is one already.
 
----
-
-### With action
-
-```jsx
-<SystemBanner
-  variant="error"
-  actionLabel="View status page"
-  onAction={() => window.open('/status', '_blank')}
->
-  Multiple services are experiencing issues.
-</SystemBanner>
-```
-
----
-
-### Dismissible
-
-System banners are non-dismissible by default. Only allow dismissal for informational messages, never for active incidents.
-
-```jsx
-<SystemBanner variant="info" onClose={() => setVisible(false)}>
-  We have updated our privacy policy.
-</SystemBanner>
-```
-
----
-
-## Expected props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'info' \| 'warning' \| 'danger'` | `'info'` | Severity level controlling colour. |
-| `children` | `ReactNode` | **required** | Banner message. Keep to one sentence. |
-| `actionText` | `string` | -- | Label for an optional action link or button. |
-| `onAction` | `() => void` | -- | Callback when the action is clicked. |
-| `onClose` | `() => void` | -- | When provided, renders a dismiss button. |
-| `className` | `string` | -- | Additional CSS class names. |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | |
+| `emphasis` | `'soft' \| 'strong'` | `'soft'` | |
+| `icon` | `ReactNode \| true` | | `true` shows the variant's icon |
+| `children` | `ReactNode` | | The text |
+| `actionLabel`, `onAction` | | | First action |
+| `secondaryActionLabel`, `onSecondaryAction` | | | Second action |
+| `href`, `onClick` | | | Makes the whole banner a link or a button |
+| `onClose` | `() => void` | | Adds the close button |
+| `labels` | `Partial<SystemBannerLabels>` | `{ dismiss: 'Dismiss system banner' }` | |
+| `className`, `ref` | | | Go to the banner |
 
----
+<h2 id="sizes">Sizes</h2>
 
-## System Banner vs Banner
+Under 600px wide, two actions go under the text. One action stays beside it.
 
-| | System Banner | Banner |
-|---|---|---|
-| Scope | System-wide, above all content | Page or section level |
-| Position | Fixed to viewport top | Inline in document flow |
-| Dismissibility | Non-dismissible by default | Dismissible by default |
-| Variants | info, warning, danger (no success) | info, success, warning, danger |
+<h2 id="accessibility">Accessibility</h2>
 
----
+- `warning` and `error` have the role `alert`. The others have `status`.
+- A pressable banner holds one real link or button, named by the text. The other buttons are separate and come after it.
 
-## Accessibility
+<h2 id="tokens">Tokens</h2>
 
-- Uses `role="alert"` for `danger` and `warning` variants to trigger an assertive screen reader announcement.
-- The banner must remain visible and not be obscured by other fixed or sticky elements.
-- If an action link is present, it must be keyboard focusable and clearly describe its destination.
-- Colour alone should not convey severity -- the text content must make the severity clear.
+| Token | Sets |
+|---|---|
+| `system-banner-padding-x`, `system-banner-padding-y` | Space |
+| `color-feedback-*-bg`, `color-feedback-*-text` | Soft look |
+| `color-feedback-*-strong`, `color-feedback-*-strong-text` | Strong look |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
 
 </TabItem>
 </Tabs>

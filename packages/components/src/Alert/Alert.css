@@ -43,6 +43,61 @@
   display: block;
 }
 
+/* ─── Actions ─────────────────────────────────────────────────────────────────── */
+
+.superui-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xs);
+}
+
+/* Lines the first word up with the text above. */
+.superui-alert__body > .superui-alert__actions {
+  margin-block: var(--spacing-component-xs) calc(-1 * var(--spacing-component-xs));
+  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+}
+
+/* Beside the text. A narrow window has no room for that, so there they go under it. */
+.superui-alert__body + .superui-alert__actions {
+  flex-shrink: 0;
+}
+
+@media (width < 600px) {
+  .superui-alert:has(> .superui-alert__actions) {
+    flex-wrap: wrap;
+  }
+
+  .superui-alert__body + .superui-alert__actions {
+    order: 1;
+    flex-shrink: 1;
+    inline-size: 100%;
+    margin-block: calc(-1 * var(--spacing-component-xs));
+    margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  }
+
+  .superui-alert__icon + .superui-alert__body + .superui-alert__actions {
+    margin-inline-start: calc(var(--alert-icon-size) + var(--alert-gap) - var(--spacing-component-sm));
+  }
+}
+
+.superui-alert .superui-alert__action {
+  flex-shrink: 1;
+  min-inline-size: 0;
+  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  color: inherit;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.superui-alert .superui-alert__action:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
 /* ─── Close button ────────────────────────────────────────────────────────────── */
 
 /* The extra class outranks Button's own size. */
@@ -126,4 +181,56 @@
 
 .superui-alert--danger .superui-alert__icon {
   color: var(--color-icon-danger);
+}
+
+/* ─── Strong look ─────────────────────────────────────────────────────────────── */
+/* The colors of the soft look, the other way around. */
+
+.superui-alert--strong.superui-alert--info {
+  border-color: transparent;
+  background-color: var(--color-feedback-info-strong);
+  color: var(--color-feedback-info-strong-text);
+}
+
+.superui-alert--strong.superui-alert--success {
+  border-color: transparent;
+  background-color: var(--color-feedback-success-strong);
+  color: var(--color-feedback-success-strong-text);
+}
+
+.superui-alert--strong.superui-alert--warning {
+  border-color: transparent;
+  background-color: var(--color-feedback-warning-strong);
+  color: var(--color-feedback-warning-strong-text);
+}
+
+.superui-alert--strong.superui-alert--danger {
+  border-color: transparent;
+  background-color: var(--color-feedback-danger-strong);
+  color: var(--color-feedback-danger-strong-text);
+}
+
+.superui-alert.superui-alert--strong .superui-alert__icon {
+  color: inherit;
+}
+
+/* The usual hover layers don't show on a dark fill. These replace the ones Button draws. */
+@media (hover: hover) {
+  .superui-alert--strong .superui-alert__action:hover:not(:disabled):not([aria-disabled="true"]),
+  .superui-alert--strong .superui-alert__close:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: linear-gradient(var(--color-background-inverse-hover) 0 0);
+  }
+}
+
+.superui-alert--strong .superui-alert__action:active:not(:disabled):not([aria-disabled="true"]),
+.superui-alert--strong .superui-alert__close:active:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(var(--color-background-inverse-active) 0 0);
+}
+
+/* Fills the gap in the ring, so the ring shows on the fill too. */
+.superui-alert.superui-alert--strong .superui-alert__action:focus-visible,
+.superui-alert.superui-alert--strong .superui-alert__close:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 var(--spacing-focus-offset) currentColor;
 }

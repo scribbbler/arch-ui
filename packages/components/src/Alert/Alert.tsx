@@ -16,10 +16,22 @@ export type AlertVariant = 'info' | 'success' | 'warning' | 'danger';
 export interface AlertProps {
   /** Semantic variant controlling color and default icon. Defaults to 'info'. */
   variant?: AlertVariant;
+  /** 'strong' fills the message with its color, for one that people must not miss. Defaults to 'soft'. */
+  emphasis?: 'soft' | 'strong';
   /** Bold heading text for the alert. */
   title?: string;
   /** Body content of the alert. */
   description?: React.ReactNode;
+  /** Text for an action button. */
+  actionText?: string;
+  /** Callback fired when the action button is clicked. */
+  onAction?: () => void;
+  /** Text for a second action button. */
+  secondaryActionText?: string;
+  /** Callback fired when the second action button is clicked. */
+  onSecondaryAction?: () => void;
+  /** Where the actions go: under the text, or next to it. Defaults to 'below'. */
+  actionPlacement?: 'beside' | 'below';
   /** Callback to dismiss the alert. When provided, a close button is rendered (unless closeable is false). */
   onClose?: () => void;
   /**
@@ -61,7 +73,22 @@ const defaultIcons: Record<AlertVariant, React.ReactNode> = {
  * <Alert variant="danger" title="Error" description="Something went wrong." onClose={() => setOpen(false)} />
  */
 const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  { variant = 'info', title, description, onClose, closeable, icon, labels, className },
+  {
+    variant = 'info',
+    emphasis = 'soft',
+    title,
+    description,
+    actionText,
+    onAction,
+    secondaryActionText,
+    onSecondaryAction,
+    actionPlacement = 'below',
+    onClose,
+    closeable,
+    icon,
+    labels,
+    className,
+  },
   ref
 ) {
   const locale = useLocale();
@@ -73,9 +100,24 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   const resolvedIcon =
     icon === undefined ? defaultIcons[variant] : icon;
 
+  const actions = [
+    { text: actionText, onClick: onAction },
+    { text: secondaryActionText, onClick: onSecondaryAction },
+  ].filter(({ text, onClick }) => text && onClick);
+  const actionGroup = actions.length > 0 && (
+    <span className="superui-alert__actions">
+      {actions.map(({ text, onClick }) => (
+        <Button key={text} kind="tertiary" size="compact" className="superui-alert__action" onClick={onClick}>
+          {text}
+        </Button>
+      ))}
+    </span>
+  );
+
   const classes = [
     'superui-alert',
     `superui-alert--${variant}`,
+    emphasis === 'strong' && 'superui-alert--strong',
     className,
   ]
     .filter(Boolean)
@@ -95,7 +137,9 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
         {description && (
           <span className="superui-alert__description">{description}</span>
         )}
+        {actionPlacement === 'below' && actionGroup}
       </span>
+      {actionPlacement === 'beside' && actionGroup}
       {showClose && (
         <Button
           kind="tertiary"

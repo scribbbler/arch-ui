@@ -5,6 +5,7 @@ import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
+import { DEFAULT_LABELS, type BannerLabels } from './Banner.labels';
 import './Banner.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -14,6 +15,10 @@ export type BannerVariant = 'info' | 'success' | 'warning' | 'danger';
 export interface BannerProps {
   /** Semantic variant controlling color and default icon. Defaults to 'info'. */
   variant?: BannerVariant;
+  /** 'strong' fills the message with its color, for one that people must not miss. Defaults to 'soft'. */
+  emphasis?: 'soft' | 'strong';
+  /** Bold line above the text. */
+  title?: string;
   /** Banner content. Keep brief — one or two sentences. */
   children?: React.ReactNode;
   /**
@@ -21,12 +26,22 @@ export interface BannerProps {
    * When undefined, the default icon for the variant is used.
    */
   icon?: React.ReactNode;
+  /** A small picture at the start, instead of the icon. An <img> needs an `alt`. */
+  picture?: React.ReactNode;
   /** Text for an inline action button rendered alongside the message. */
   actionText?: string;
   /** Callback fired when the action button is clicked. */
   onAction?: () => void;
+  /** Text for a second action button. */
+  secondaryActionText?: string;
+  /** Callback fired when the second action button is clicked. */
+  onSecondaryAction?: () => void;
+  /** Where the actions go: next to the text, or under it. Defaults to 'beside'. */
+  actionPlacement?: 'beside' | 'below';
   /** When provided, a dismiss button is rendered. */
   onClose?: () => void;
+  /** Words to translate or change. */
+  labels?: Partial<BannerLabels>;
   /** Additional CSS class names. */
   className?: string;
 }
@@ -55,18 +70,45 @@ const defaultIcons: Record<BannerVariant, React.ReactNode> = {
  * </Banner>
  */
 const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
-  { variant = 'info', children, icon, actionText, onAction, onClose, className },
+  {
+    variant = 'info',
+    emphasis = 'soft',
+    title,
+    children,
+    icon,
+    picture,
+    actionText,
+    onAction,
+    secondaryActionText,
+    onSecondaryAction,
+    actionPlacement = 'beside',
+    onClose,
+    labels,
+    className,
+  },
   ref
 ) {
   const role =
     variant === 'danger' || variant === 'warning' ? 'alert' : 'status';
 
   const resolvedIcon = icon === undefined ? defaultIcons[variant] : icon;
-  const hasAction = Boolean(actionText && onAction);
+  const words = { ...DEFAULT_LABELS, ...labels };
+  const actions = [
+    { text: actionText, onClick: onAction },
+    { text: secondaryActionText, onClick: onSecondaryAction },
+  ].filter(({ text, onClick }) => text && onClick);
+  const actionButtons = actions.map(({ text, onClick }) => (
+    <Button key={text} kind="tertiary" size="compact" className="superui-banner__action" onClick={onClick}>
+      {text}
+    </Button>
+  ));
+  const hasActionsBeside = actions.length > 0 && actionPlacement === 'beside';
+  const hasActionsBelow = actions.length > 0 && actionPlacement === 'below';
 
   const classes = [
     'superui-banner',
     `superui-banner--${variant}`,
+    emphasis === 'strong' && 'superui-banner--strong',
     className,
   ]
     .filter(Boolean)
@@ -74,34 +116,28 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
 
   return (
     <div ref={ref} role={role} className={classes}>
-      {resolvedIcon !== null && (
+      {picture && <div className="superui-banner__picture">{picture}</div>}
+      {!picture && resolvedIcon !== null && (
         <span className="superui-banner__icon" aria-hidden="true">
           {resolvedIcon}
         </span>
       )}
       <div className="superui-banner__message">
+        {title && <strong className="superui-banner__title">{title}</strong>}
         <span className="superui-banner__content">{children}</span>
+        {hasActionsBelow && <div className="superui-banner__actions">{actionButtons}</div>}
       </div>
-      {(hasAction || onClose) && (
+      {(hasActionsBeside || onClose) && (
         <div className="superui-banner__trailing">
           <div className="superui-banner__trailing-button">
-            {hasAction && (
-              <Button
-                kind="tertiary"
-                size="compact"
-                className="superui-banner__action"
-                onClick={onAction}
-              >
-                {actionText}
-              </Button>
-            )}
+            {hasActionsBeside && actionButtons}
             {onClose && (
               <Button
                 kind="tertiary"
                 size="compact"
                 shape="square"
                 className="superui-banner__close"
-                aria-label="Dismiss banner"
+                aria-label={words.dismiss}
                 onClick={onClose}
                 startEnhancer={<CloseIcon />}
               />
@@ -114,4 +150,6 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
 });
 
 export { Banner };
+export type { BannerLabels } from './Banner.labels';
+export { DEFAULT_LABELS as DEFAULT_BANNER_LABELS } from './Banner.labels';
 export default Banner;

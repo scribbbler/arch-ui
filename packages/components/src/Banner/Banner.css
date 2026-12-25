@@ -37,6 +37,25 @@
   block-size: var(--size-icon-medium);
 }
 
+/* ─── Picture ─────────────────────────────────────────────────────────────────── */
+
+.superui-banner__picture {
+  align-self: flex-start;
+  inline-size: var(--banner-picture-size);
+  block-size: var(--banner-picture-size);
+  margin-block: var(--banner-padding);
+  margin-inline-start: var(--banner-padding);
+  border-radius: var(--radius-component-sm);
+  overflow: hidden;
+}
+
+.superui-banner__picture > * {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 /* ─── Message ─────────────────────────────────────────────────────────────────── */
 
 /* The first column is for the icon, so the message starts in the second. */
@@ -53,6 +72,25 @@
 /* Without an icon, the message has the same space at the start as at the top. */
 .superui-banner__message:first-child {
   padding-inline-start: var(--banner-padding);
+}
+
+.superui-banner__title {
+  font-weight: var(--typography-emphasis-strong);
+}
+
+/* Lines the first word up with the text above. */
+.superui-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xs);
+  margin-block: var(--spacing-component-xs) calc(-1 * var(--spacing-component-xs));
+  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+}
+
+/* The close button then goes to the top, next to the first line. */
+.superui-banner:has(.superui-banner__actions) .superui-banner__trailing-button {
+  align-items: flex-start;
+  padding-block-start: var(--banner-padding);
 }
 
 /* ─── Buttons ─────────────────────────────────────────────────────────────────── */
@@ -164,6 +202,54 @@
 
 .superui-banner--danger .superui-banner__icon {
   color: var(--color-icon-danger);
+}
+
+/* ─── Strong look ─────────────────────────────────────────────────────────────── */
+/* The colors of the soft look, the other way around. */
+
+.superui-banner--strong.superui-banner--info {
+  background-color: var(--color-feedback-info-strong);
+  color: var(--color-feedback-info-strong-text);
+}
+
+.superui-banner--strong.superui-banner--success {
+  background-color: var(--color-feedback-success-strong);
+  color: var(--color-feedback-success-strong-text);
+}
+
+.superui-banner--strong.superui-banner--warning {
+  background-color: var(--color-feedback-warning-strong);
+  color: var(--color-feedback-warning-strong-text);
+}
+
+.superui-banner--strong.superui-banner--danger {
+  background-color: var(--color-feedback-danger-strong);
+  color: var(--color-feedback-danger-strong-text);
+}
+
+.superui-banner.superui-banner--strong .superui-banner__icon {
+  color: inherit;
+}
+
+/* The usual hover layers don't show on a dark fill. These replace the ones Button draws. */
+@media (hover: hover) {
+  .superui-banner--strong .superui-banner__action:hover:not(:disabled):not([aria-disabled="true"]),
+  .superui-banner--strong .superui-banner__close:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: linear-gradient(var(--color-background-inverse-hover) 0 0);
+  }
+}
+
+.superui-banner--strong .superui-banner__action:active:not(:disabled):not([aria-disabled="true"]),
+.superui-banner--strong .superui-banner__close:active:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(var(--color-background-inverse-active) 0 0);
+}
+
+/* Fills the gap in the ring, so the ring shows on the fill too. */
+.superui-banner.superui-banner--strong .superui-banner__action:focus-visible,
+.superui-banner.superui-banner--strong .superui-banner__close:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 var(--spacing-focus-offset) currentColor;
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

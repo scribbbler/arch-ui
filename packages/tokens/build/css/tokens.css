@@ -215,6 +215,14 @@
   --color-feedback-info-bg: #eff4fe;
   --color-feedback-info-text: #175bcc;
   --color-feedback-info-border: #dee9fe;
+  --color-feedback-danger-strong: var(--color-feedback-danger-text);
+  --color-feedback-danger-strong-text: var(--color-feedback-danger-bg);
+  --color-feedback-success-strong: var(--color-feedback-success-text);
+  --color-feedback-success-strong-text: var(--color-feedback-success-bg);
+  --color-feedback-warning-strong: var(--color-feedback-warning-text);
+  --color-feedback-warning-strong-text: var(--color-feedback-warning-bg);
+  --color-feedback-info-strong: var(--color-feedback-info-text);
+  --color-feedback-info-strong-text: var(--color-feedback-info-bg);
   --color-surface-base: #ffffff;
   --color-surface-raised: #ffffff;
   --color-surface-overlay: #ffffff;
@@ -711,6 +719,7 @@
   --banner-radius: var(--radius-component-md);
   --banner-padding: var(--spacing-container-padding-medium);
   --banner-gap: var(--spacing-container-gap-medium);
+  --banner-picture-size: var(--size-media-large);
   --bottom-navigation-bg: var(--color-surface-base);
   --bottom-navigation-text: var(--color-text-subtle);
   --bottom-navigation-text-current: var(--color-accent-text);
@@ -1506,6 +1515,14 @@
   --color-action-primary-text: var(--color-accent-fill-text);
   --color-border-focus: var(--color-accent-focus);
   --color-border-selected: var(--color-accent-border);
+  --color-feedback-danger-strong: var(--color-feedback-danger-text);
+  --color-feedback-danger-strong-text: var(--color-feedback-danger-bg);
+  --color-feedback-success-strong: var(--color-feedback-success-text);
+  --color-feedback-success-strong-text: var(--color-feedback-success-bg);
+  --color-feedback-warning-strong: var(--color-feedback-warning-text);
+  --color-feedback-warning-strong-text: var(--color-feedback-warning-bg);
+  --color-feedback-info-strong: var(--color-feedback-info-text);
+  --color-feedback-info-strong-text: var(--color-feedback-info-bg);
   --color-accent-fill: var(--on-light, var(--color-accent-dark-fill)) var(--on-dark, var(--color-accent-light-fill));
   --color-accent-fill-text: var(--on-light, var(--color-accent-dark-fill-text)) var(--on-dark, var(--color-accent-light-fill-text));
   --color-accent-fill-hover: var(--on-light, var(--color-accent-dark-fill-hover)) var(--on-dark, var(--color-accent-light-fill-hover));
@@ -1764,6 +1781,7 @@
   --banner-radius: var(--radius-component-md);
   --banner-padding: var(--spacing-container-padding-medium);
   --banner-gap: var(--spacing-container-gap-medium);
+  --banner-picture-size: var(--size-media-large);
   --bottom-navigation-bg: var(--color-surface-base);
   --bottom-navigation-text: var(--color-text-subtle);
   --bottom-navigation-text-current: var(--color-accent-text);

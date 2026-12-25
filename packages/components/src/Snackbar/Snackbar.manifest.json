@@ -1,19 +1,24 @@
 {
   "name": "Snackbar",
   "version": "1.0.0",
-  "description": "A brief auto-dismissing notification bar anchored to the bottom of the screen. Supports an optional action button. Uses a SnackbarProvider and useSnackbar hook pattern for imperative creation.",
+  "description": "A brief auto-dismissing notification bar at the bottom of the screen, or at another edge with position on SnackbarProvider. Supports an optional action button. Uses a SnackbarProvider and useSnackbar hook pattern for imperative creation.",
   "status": "stable",
   "accessibility": {
     "role": "status (polite) or alert (assertive for error variant)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["aria-live", "aria-atomic"],
+    "ariaAttributes": [
+      "aria-live",
+      "aria-atomic"
+    ],
     "notes": [
       "The snackbar uses aria-live='assertive' for error variant and aria-live='polite' for all others.",
       "aria-atomic='true' ensures screen readers announce the full snackbar message.",
       "Snackbars auto-dismiss after autoHideDuration (default 5000ms).",
       "Default icons are filled Material Symbols with a different shape for each variant, and hidden from screen readers. The text carries the meaning.",
       "Animation respects prefers-reduced-motion.",
-      "Snackbars are rendered in a Portal attached to document.body, and keep the theme, accent and density of the section that holds the provider."
+      "Snackbars are rendered in a Portal attached to document.body, and keep the theme, accent and density of the section that holds the provider.",
+      "The time stops under the mouse and while the keyboard is inside.",
+      "snackbar() gives back { update, close }. An update keeps the same live region, so the new words are read out. Progress is not."
     ]
   },
   "props": {
@@ -41,10 +46,28 @@
       "default": "variant default icon",
       "description": "Override the icon of the variant. Pass null to hide it. The default variant has no icon of its own."
     },
+    "isLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, shows a turning ring instead of the icon, and stays open."
+    },
+    "progress": {
+      "type": "number",
+      "description": "How far the work is, from 0 to 100. Fills the ring of isLoading."
+    },
     "autoHideDuration": {
       "type": "number",
       "default": 5000,
       "description": "Auto-dismiss delay in milliseconds."
+    },
+    "onClose": {
+      "type": "() => void",
+      "description": "Called when it is gone."
+    },
+    "isClosing": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, it closes with its animation, and then calls onClose."
     },
     "className": {
       "type": "string",
@@ -70,6 +93,7 @@
     ]
   },
   "tokens": [
+    "border-width-default",
     "border-width-focus",
     "color-background-inverse-active",
     "color-background-inverse-hover",

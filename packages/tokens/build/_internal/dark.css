@@ -209,6 +209,14 @@
   --color-feedback-info-bg: #002661;
   --color-feedback-info-text: #a9c9ff;
   --color-feedback-info-border: #175bcc;
+  --color-feedback-danger-strong: var(--color-feedback-danger-text);
+  --color-feedback-danger-strong-text: var(--color-feedback-danger-bg);
+  --color-feedback-success-strong: var(--color-feedback-success-text);
+  --color-feedback-success-strong-text: var(--color-feedback-success-bg);
+  --color-feedback-warning-strong: var(--color-feedback-warning-text);
+  --color-feedback-warning-strong-text: var(--color-feedback-warning-bg);
+  --color-feedback-info-strong: var(--color-feedback-info-text);
+  --color-feedback-info-strong-text: var(--color-feedback-info-bg);
   --color-surface-base: #161616;
   --color-surface-raised: #292929;
   --color-surface-overlay: #292929;

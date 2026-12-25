@@ -6,7 +6,9 @@
   "accessibility": {
     "role": "alert (danger/warning) or status (success/info)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["role"],
+    "ariaAttributes": [
+      "role"
+    ],
     "notes": [
       "Danger and warning banners use role='alert' (assertive).",
       "Success and info banners use role='status' (polite).",
@@ -21,6 +23,15 @@
       "default": "info",
       "description": "Semantic variant controlling color and default icon."
     },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "default": "soft",
+      "description": "'strong' fills the message with its color, for one that people must not miss."
+    },
+    "title": {
+      "type": "string",
+      "description": "Bold line above the text."
+    },
     "children": {
       "type": "ReactNode",
       "description": "Banner content. May include text, links, or inline elements."
@@ -29,6 +40,10 @@
       "type": "ReactNode",
       "default": "variant default icon",
       "description": "Override the default variant icon. Pass null to hide the icon."
+    },
+    "picture": {
+      "type": "ReactNode",
+      "description": "A small picture at the start, instead of the icon. An <img> needs an alt."
     },
     "actionText": {
       "type": "string",
@@ -40,10 +55,27 @@
       "default": "undefined",
       "description": "Callback fired when the action button is clicked."
     },
+    "secondaryActionText": {
+      "type": "string",
+      "description": "Text for a second action button."
+    },
+    "onSecondaryAction": {
+      "type": "() => void",
+      "description": "Callback fired when the second action button is clicked."
+    },
+    "actionPlacement": {
+      "type": "'beside' | 'below'",
+      "default": "beside",
+      "description": "Where the actions go: next to the text, or under it."
+    },
     "onClose": {
       "type": "() => void",
       "default": "undefined",
       "description": "When provided, a dismiss button is rendered at the inline-end."
+    },
+    "labels": {
+      "type": "Partial<BannerLabels>",
+      "description": "Words to translate or change: dismiss."
     },
     "className": {
       "type": "string",
@@ -61,28 +93,41 @@
     "dont": [
       "Do not use Banner for form-level errors — use Alert.",
       "Do not show multiple banners simultaneously.",
-      "Do not place heavy content or images inside a Banner."
+      "Do not place more than one small picture inside a Banner."
     ]
   },
   "tokens": [
     "banner-gap",
     "banner-padding",
+    "banner-picture-size",
     "banner-radius",
+    "border-width-default",
     "border-width-focus",
     "color-background-active",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "color-border-focus",
     "color-feedback-danger-bg",
+    "color-feedback-danger-strong",
+    "color-feedback-danger-strong-text",
     "color-feedback-danger-text",
     "color-feedback-info-bg",
+    "color-feedback-info-strong",
+    "color-feedback-info-strong-text",
     "color-feedback-info-text",
     "color-feedback-success-bg",
+    "color-feedback-success-strong",
+    "color-feedback-success-strong-text",
     "color-feedback-success-text",
     "color-feedback-warning-bg",
+    "color-feedback-warning-strong",
+    "color-feedback-warning-strong-text",
     "color-feedback-warning-text",
     "color-icon-danger",
     "color-icon-info",
     "color-icon-success",
     "color-icon-warning",
+    "radius-component-sm",
     "size-icon-large",
     "size-icon-medium",
     "size-target-minimum",

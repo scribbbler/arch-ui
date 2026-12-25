@@ -11,6 +11,10 @@
     "gap": {
       "$value": "{spacing.container.gap-medium}",
       "$type": "dimension"
+    },
+    "picture-size": {
+      "$value": "{size.media.large}",
+      "$type": "dimension"
     }
   }
 }

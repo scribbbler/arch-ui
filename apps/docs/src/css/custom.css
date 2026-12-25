@@ -102,6 +102,7 @@
 @import '../../../../packages/components/src/TreeView/TreeView.css';
 @import '../../../../packages/components/src/VisuallyHidden/VisuallyHidden.css';
 @import '../../../../packages/components/src/announcer/announcer.css';
+@import '../../../../packages/components/src/autoClose/LoadingMark.css';
 @import '../../../../packages/components/src/top-layer/top-layer.css';
 
 /* The tables in our examples look like the real ones, without the lines and stripes that the

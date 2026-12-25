@@ -69,3 +69,7 @@ export const Accessibility: Story = {
     onClose: () => {},
   },
 };
+
+export const Strong: Story = {
+  args: { variant: 'warning', emphasis: 'strong', title: 'The studio is closed on Monday', children: 'We are fixing the big kiln.', actionText: 'See dates', onAction: () => {}, secondaryActionText: 'Hide', onSecondaryAction: () => {}, actionPlacement: 'below' },
+};

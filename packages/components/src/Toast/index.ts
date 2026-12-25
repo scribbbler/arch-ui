@@ -4,6 +4,7 @@ export {
   useToast,
   type ToastProps,
   type ToastOptions,
+  type ToastHandle,
   type ToastItem,
   type ToastVariant,
   type ToastPosition,
