@@ -1,0 +1,46 @@
+{
+  "name": "TableData",
+  "version": "1.0.0",
+  "description": "Sorts, filters, searches, selects and pages rows, and draws nothing. Use the useTableData hook with Table when DataTable doesn't fit. DataTable uses it too.",
+  "category": "utility",
+  "status": "stable",
+  "accessibility": {
+    "notes": [
+      "Draws nothing, so it has no role or keys of its own.",
+      "Returns counts, so a table can announce '12 of 340 rows' after a filter or search.",
+      "Says how many selected rows are out of sight, so a table can tell people before they act on them."
+    ]
+  },
+  "props": {
+    "rows": { "type": "Row[]", "required": true, "description": "All rows. With isServerDriven, only the rows to show now." },
+    "columns": { "type": "TableDataColumn<Row>[]", "required": true, "description": "key, type ('text', 'number', 'date', 'boolean' or 'category'), getValue, format, options, compare and isSearchable. Keep the array the same between renders." },
+    "getRowId": { "type": "(row, index) => string | number", "description": "Names a row, so it stays selected when rows move. Defaults to row.id, then its place in the data." },
+    "canSelectRow": { "type": "(row) => boolean", "description": "Says which rows can be selected. Defaults to all." },
+    "sort": { "type": "{ key, direction: 'asc' | 'desc' } | null", "description": "Held by your app together with onSortChange. Use defaultSort to let the hook hold it." },
+    "filters": { "type": "Record<string, TableFilter>", "description": "Held by your app together with onFiltersChange. Use defaultFilters to let the hook hold them." },
+    "search": { "type": "string", "description": "Held by your app together with onSearchChange. Use defaultSearch to let the hook hold it." },
+    "selectedIds": { "type": "(string | number)[]", "description": "Held by your app together with onSelectionChange. Use defaultSelectedIds to let the hook hold them." },
+    "page": { "type": "number", "description": "The first page is 1. Held by your app together with onPageChange. Use defaultPage to let the hook hold it." },
+    "pageSize": { "type": "number", "description": "Rows on one page. Without it, all rows are on one page. Held by your app together with onPageSizeChange, or use defaultPageSize." },
+    "isServerDriven": { "type": "boolean", "default": "false", "description": "Your server sorts, filters, searches and pages. The hook only holds the choices and reports them." },
+    "totalRows": { "type": "number", "description": "With isServerDriven: how many rows match on the server." },
+    "locale": { "type": "string", "default": "the lang of the page", "description": "The language to sort and write numbers and dates in." }
+  },
+  "usage": {
+    "do": [
+      "Set the type of every column that holds numbers, dates, yes or no, or categories.",
+      "Give every row an id, so it stays selected when the rows change.",
+      "Use counts to say how many rows match, and how many selected rows are out of sight."
+    ],
+    "doNot": [
+      "Do not use it for a short table that never changes. Write the rows yourself.",
+      "Do not make a new columns array on every render. Rows are then sorted and filtered again each time."
+    ]
+  },
+  "examples": [
+    { "title": "With Table", "code": "const firings = useTableData({ rows, columns, defaultPageSize: 20 });\nfirings.visible.map(({ id, row }) => <Tr key={id}><Td>{row.piece}</Td></Tr>)" },
+    { "title": "With a server", "code": "useTableData({ rows: result.rows, totalRows: result.total, isServerDriven: true, columns, sort, onSortChange: setSort, page, onPageChange: setPage, pageSize: 20 })" }
+  ],
+  "relatedComponents": ["DataTable", "Table", "Pagination"],
+  "tokens": []
+}

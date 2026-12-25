@@ -71,6 +71,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0023 | `0023-let-people-use-the-page-during-a-tour.md` | Let people use the page during a tour | Proposed |
 | 0030 | `0030-open-menus-where-they-are-in-the-page.md` | Open menus where they are in the page | Proposed |
 | 0031 | `0031-build-dates-on-the-browser.md` | Build dates and calendars on the browser | Proposed |
+| 0033 | `0033-keep-table-logic-apart-from-its-look.md` | Keep table logic apart from its look | Proposed |
 
 0013 is reserved for the Vercel record.
 

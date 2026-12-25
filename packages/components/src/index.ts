@@ -383,3 +383,21 @@ export {
   type ThemeOverrides,
   type ThemeProviderProps,
 } from "./Theme";
+
+// --- Table data ---
+export {
+  useTableData,
+  getNextSort,
+  type RowId,
+  type SortDirection,
+  type TableCategory,
+  type TableColumnType,
+  type TableCounts,
+  type TableData,
+  type TableDataColumn,
+  type TableEntry,
+  type TableFilter,
+  type TableFilters,
+  type TableSort,
+  type UseTableDataOptions,
+} from "./table-data";
