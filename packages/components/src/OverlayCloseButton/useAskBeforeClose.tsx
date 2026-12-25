@@ -49,7 +49,6 @@ export function useAskBeforeClose({ isOpen, onClose, hasUnsavedChanges, labels }
     <Dialog
       isOpen
       variant="danger"
-      className="superui-dialog--over-panel"
       title={words.title}
       cancelLabel={words.keepEditing}
       confirmLabel={words.discard}

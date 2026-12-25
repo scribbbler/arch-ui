@@ -7,6 +7,7 @@ import { Drawer } from '../Drawer';
 import { Modal } from '../Modal';
 import { Popover } from '../Popover';
 import { Sheet } from '../Sheet';
+import { createStyleResolver } from '../test-utils/cascade';
 
 /** Every overlay that uses FocusTrap gives focus back to its trigger on close. */
 
@@ -71,5 +72,31 @@ describe('Overlays — focus on close', () => {
     render(<Fixture />);
     await openThenEscape();
     await waitFor(() => expect(trigger()).toHaveFocus());
+  });
+});
+
+describe('Overlays — one on top of another', () => {
+  const resolveStyle = createStyleResolver([
+    'Overlay/Overlay.css',
+    'Dialog/Dialog.css',
+    'Drawer/Drawer.css',
+    'Modal/Modal.css',
+    'Sheet/Sheet.css',
+  ]);
+  /* The part of an overlay that is ordered against other overlays. */
+  const getLayer = (dialog: Element) => dialog.closest('.superui-modal-wrapper, .superui-dialog-wrapper') ?? dialog;
+  const pairs = overlays.flatMap((first) => overlays.map((second) => [second.name, first.name, first, second] as const));
+
+  it.each(pairs)('%s dims an open %s, and stays above its own backdrop', (_second, _first, { Overlay: First }, { Overlay: Second }) => {
+    const close = () => undefined;
+    const { rerender } = render(<><First isOpen onClose={close} /><Second isOpen={false} onClose={close} /></>);
+    rerender(<><First isOpen onClose={close} /><Second isOpen onClose={close} /></>);
+    const [below, above] = Array.from(document.querySelectorAll('[role="dialog"], [role="alertdialog"]'), getLayer);
+    const backdrop = document.querySelectorAll('.superui-overlay')[1];
+    /* On the same level, what comes later is on top. */
+    const levels = [below, backdrop, above].map((element) => resolveStyle(element, 'z-index'));
+    expect(new Set(levels).size).toBe(1);
+    expect(below.compareDocumentPosition(backdrop) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(backdrop.compareDocumentPosition(above) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

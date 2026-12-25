@@ -147,7 +147,7 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
 
   return (
     <Portal>
-      {isBlocking && <Overlay onClick={onClose} />}
+      {isBlocking && <Overlay className="superui-overlay--under-panel" onClick={onClose} />}
       <div
         className={`superui-dialog-wrapper${isBlocking ? '' : ' superui-dialog-wrapper--beside'}`}
         {...backdropHandlers}

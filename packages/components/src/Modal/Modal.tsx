@@ -217,7 +217,7 @@ function Modal({
 
   return (
     <Portal>
-      {isBlocking && <Overlay onClick={closeOutside && (() => requestClose())} />}
+      {isBlocking && <Overlay className="superui-overlay--under-panel" onClick={closeOutside && (() => requestClose())} />}
       <div
         className={`superui-modal-wrapper${isBlocking ? '' : ' superui-modal-wrapper--beside'}`}
         {...backdropHandlers}

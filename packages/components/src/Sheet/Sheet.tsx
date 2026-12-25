@@ -229,7 +229,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
 
   return (
     <Portal>
-      {isBlocking && <Overlay onClick={() => requestClose()} />}
+      {isBlocking && <Overlay className="superui-overlay--under-panel" onClick={() => requestClose()} />}
       <FocusTrap
         ref={trapRef}
         active={isOpen}

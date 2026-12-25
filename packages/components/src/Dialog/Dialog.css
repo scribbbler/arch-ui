@@ -21,12 +21,6 @@
   pointer-events: auto;
 }
 
-/* The question about unsaved changes. The backdrop is below every panel, so without this the
-   panel it is about would stay as bright as the question. */
-.superui-dialog-wrapper:has(> * > .superui-dialog--over-panel) {
-  background-color: var(--color-background-overlay);
-}
-
 /* ─── Panel ─────────────────────────────────────────────────────────────────── */
 
 .superui-dialog {

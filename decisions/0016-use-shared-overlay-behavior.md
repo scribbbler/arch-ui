@@ -29,6 +29,7 @@ The rules are:
 - **Escape:** only the topmost overlay closes. An overlay stays open if something inside it, such as an open list, has already used the key.
 - **Clicks outside:** a click closes only the topmost overlay, and only if that overlay allows it. In Dialog and Modal, the click must also start and end outside the panel.
 - **Focus:** when an overlay closes, focus returns to the element that had it before, unless focus has already moved elsewhere.
+- **Backdrop:** it lies right below its own panel, so a second overlay also dims the first.
 - **Popovers that open on hover:** they also open on keyboard focus. They leave focus on the trigger and have no focus trap, but Tab goes into the panel and back out. They still count as the topmost overlay, so Escape and clicks outside follow the rules above.
 - **Scroll areas (Dialog, Modal, Drawer and Sheet):** long content becomes a tab stop only while it is cut off and nothing inside it can take focus.
 

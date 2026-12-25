@@ -7,6 +7,11 @@
   background-color: var(--color-background-overlay);
 }
 
+/* Right below its own panel, so it also dims a panel that was open before. */
+.superui-overlay.superui-overlay--under-panel {
+  z-index: var(--z-semantic-modal);
+}
+
 .superui-overlay.superui-overlay--transparent {
   background-color: transparent;
 }

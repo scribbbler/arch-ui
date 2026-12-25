@@ -177,7 +177,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
 
   return (
     <Portal>
-      {isOpen && isBlocking && <Overlay onClick={() => requestClose()} />}
+      {isOpen && isBlocking && <Overlay className="superui-overlay--under-panel" onClick={() => requestClose()} />}
       {keepMounted ? <div hidden={!isOpen}>{panel}</div> : panel}
       {question}
     </Portal>
