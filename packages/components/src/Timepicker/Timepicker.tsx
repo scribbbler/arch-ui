@@ -1,11 +1,16 @@
-import React, { forwardRef, useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import React, { forwardRef, useState, useCallback, useId, useRef, useEffect } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
 import { flushSync } from 'react-dom';
+import { formatTime, parseTime } from '../date-utils/dates';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { TypedField } from '../typed-field/TypedField';
+import { useTypedText, type Reading } from '../typed-field/useTypedText';
+import { DEFAULT_TIMEPICKER_LABELS, type TimepickerLabels } from './Timepicker.labels';
 import './Timepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -22,7 +27,23 @@ export interface TimepickerProps {
   step?: number;
   /** Whether to show time in 12-hour or 24-hour format. Defaults to '12'. */
   format?: TimepickerFormat;
-  /** Placeholder text shown when no time is selected. */
+  /** The earliest time, such as '09:00'. */
+  minTime?: string;
+  /** The latest time, such as '17:30'. */
+  maxTime?: string;
+  /** For an end time: the time it starts. The list begins after it and shows how long each choice takes. */
+  startTime?: string | null;
+  /** Lets people type a time too. The list then opens from a button in the field. */
+  allowTyping?: boolean;
+  /** Uses the time control of the device, such as the wheel on a phone. It has no list of its own. */
+  deviceControl?: boolean;
+  /** Shows the time, but nobody can change it. */
+  readOnly?: boolean;
+  /** Shows a button that empties the field. */
+  clearable?: boolean;
+  /** Words to translate or change. */
+  labels?: Partial<TimepickerLabels>;
+  /** Placeholder text shown when no time is selected. Defaults to 'Select time', or to an example if people can type. */
   placeholder?: string;
   /** Disables the timepicker input. */
   disabled?: boolean;
@@ -42,21 +63,16 @@ export interface TimepickerProps {
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
 
-function generateTimeSlots(step: number, format: TimepickerFormat): string[] {
-  const slots: string[] = [];
-  for (let minutes = 0; minutes < 24 * 60; minutes += step) {
-    const h = Math.floor(minutes / 60);
-    const m = minutes % 60;
-    if (format === '24') {
-      slots.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
-    } else {
-      const period = h < 12 ? 'AM' : 'PM';
-      const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
-      slots.push(`${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`);
-    }
-  }
-  return slots;
-}
+const DAY = 24 * 60;
+
+/** Reads a time that the app gives, such as '09:30' or '09:30 PM'. */
+const toMinutes = (time?: string | null) => (time ? parseTime(time) : null);
+
+/** The times in the list, in minutes, from the first one that is allowed. */
+const getSlots = (step: number, first: number, last: number) =>
+  Array.from({ length: Math.ceil(DAY / step) }, (_, index) => index * step).filter(
+    (minutes) => minutes >= first && minutes <= last
+  );
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
@@ -88,7 +104,15 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     onChange,
     step = 30,
     format = '12',
-    placeholder = 'Select time',
+    minTime,
+    maxTime,
+    startTime,
+    allowTyping = false,
+    deviceControl = false,
+    readOnly = false,
+    clearable = false,
+    labels,
+    placeholder = allowTyping ? formatTime(9 * 60, format) : 'Select time',
     disabled = false,
     size = 'default',
     className,
@@ -111,9 +135,32 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     setOpen(false);
   }
 
-  const timeSlots = useMemo(() => generateTimeSlots(step, format), [step, format]);
-  /* The option focused on open: the chosen time, or the first */
-  const initialIndex = Math.max(value === null ? -1 : timeSlots.indexOf(value), 0);
+  const text = { ...DEFAULT_TIMEPICKER_LABELS, ...labels };
+  const errorId = useId();
+  const start = toMinutes(startTime);
+  /* One minute after the start at the earliest, because an end time can't be the same. */
+  const first = Math.max(toMinutes(minTime) ?? 0, start === null ? 0 : start + 1);
+  const last = toMinutes(maxTime) ?? DAY;
+
+  const slots = getSlots(step, first, last);
+  /* The option focused on open: the chosen time, or the first. For a typed time that isn't in the
+     list, the one after it. */
+  const chosen = toMinutes(value);
+  const initialIndex = Math.max(chosen === null ? -1 : slots.findIndex((minutes) => minutes >= chosen), 0);
+
+  const read = (typedText: string): Reading<string> => {
+    const minutes = parseTime(typedText);
+    if (minutes === null) return { error: text.notATime(formatTime(9 * 60, format)) };
+    if (minutes < first) return { error: text.tooEarly(formatTime(first, format)) };
+    if (minutes > last) return { error: text.tooLate(formatTime(last, format)) };
+    return { value: formatTime(minutes, format) };
+  };
+  const typed = useTypedText<string>({
+    value,
+    format: (time) => time,
+    read,
+    onCommit: (time) => onChange?.(time),
+  });
 
   const setInputRef = useCallback(
     (node: HTMLInputElement | null) => {
@@ -177,8 +224,10 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     inputRef.current?.focus();
   };
 
+  const canChange = !disabled && !readOnly;
+
   const handleToggle = () => {
-    if (disabled) return;
+    if (!canChange) return;
     if (open) {
       closeList();
     } else {
@@ -187,9 +236,15 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   };
 
   const handleInputKeyDown = (e: React.KeyboardEvent) => {
-    if (open || !['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
-    e.preventDefault();
-    setOpen(true);
+    if (!canChange) return;
+    /* In a field people type in, only the arrows open the list. */
+    const keys = allowTyping ? ['ArrowDown', 'ArrowUp'] : ['Enter', ' ', 'ArrowDown', 'ArrowUp'];
+    if (!open && keys.includes(e.key)) {
+      e.preventDefault();
+      setOpen(true);
+    } else if (allowTyping) {
+      typed.inputProps.onKeyDown(e);
+    }
   };
 
   const handleListKeyDown = (e: React.KeyboardEvent) => {
@@ -228,6 +283,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   };
 
   const handleSelect = (slot: string, isClick: boolean) => {
+    typed.reset();
     onChange?.(slot);
     closeList();
     /* Chosen with the mouse, so the field needs no ring. */
@@ -239,26 +295,75 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
+  const given = rest as { 'aria-invalid'?: boolean; 'aria-describedby'?: string };
+  const shared = { ref: setInputRef, className: 'superui-timepicker__input superui-popup-anchor', disabled, readOnly };
+
+  const input = deviceControl ? (
+    <input
+      type="time"
+      {...shared}
+      /* The browser wants 24 hours here, and shows the time the way the device does. */
+      value={chosen === null ? '' : formatTime(chosen, '24')}
+      min={first > 0 ? formatTime(first, '24') : undefined}
+      max={last < DAY ? formatTime(last, '24') : undefined}
+      step={step * 60}
+      onChange={(e) => {
+        const minutes = parseTime(e.target.value);
+        onChange?.(minutes === null ? null : formatTime(minutes, format));
+      }}
+      {...rest}
+    />
+  ) : (
+    <input
+      type="text"
+      {...shared}
+      readOnly={!allowTyping || readOnly}
+      placeholder={placeholder}
+      {...(allowTyping ? typed.inputProps : { value: value ?? '' })}
+      onClick={allowTyping ? undefined : handleToggle}
+      onKeyDown={handleInputKeyDown}
+      aria-haspopup={allowTyping || readOnly ? undefined : 'listbox'}
+      aria-expanded={allowTyping || readOnly ? undefined : open}
+      {...rest}
+      aria-invalid={typed.error ? true : given['aria-invalid']}
+      aria-describedby={[given['aria-describedby'], typed.error && errorId].filter(Boolean).join(' ') || undefined}
+    />
+  );
+  const status = trailingIcon && (
+    <span className="superui-timepicker__trailing-icon" aria-hidden="true">
+      {trailingIcon}
+    </span>
+  );
+
   return (
     <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown} onBlur={handleBlur}>
-      <input
-        ref={setInputRef}
-        type="text"
-        readOnly
-        className="superui-timepicker__input superui-popup-anchor"
-        value={value ?? ''}
-        placeholder={placeholder}
-        disabled={disabled}
-        onClick={handleToggle}
-        onKeyDown={handleInputKeyDown}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        {...rest}
-      />
-      {trailingIcon && (
-        <span className="superui-timepicker__trailing-icon" aria-hidden="true">
-          {trailingIcon}
-        </span>
+      {allowTyping || clearable || readOnly ? (
+        <TypedField
+          isTyping={allowTyping || deviceControl}
+          isReadOnly={readOnly}
+          status={status}
+          clear={clearable && canChange && !typed.isEmpty ? text.clear : undefined}
+          onClear={() => {
+            typed.reset();
+            onChange?.(null);
+            inputRef.current?.focus();
+          }}
+          opener={
+            allowTyping && !deviceControl && canChange
+              ? { label: text.open, icon: <ScheduleIcon />, popup: 'listbox', isOpen: open, onPress: handleToggle }
+              : undefined
+          }
+        >
+          {input}
+        </TypedField>
+      ) : (
+        <>
+          {input}
+          {status}
+        </>
+      )}
+      {typed.error && (
+        <span id={errorId} className="superui-typed-field__error">{typed.error}</span>
       )}
       {open && (
         <div
@@ -270,8 +375,10 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
           tabIndex={-1}
           onKeyDown={handleListKeyDown}
         >
-          {timeSlots.map((slot, index) => {
-            const selected = slot === value;
+          {slots.map((minutes, index) => {
+            const slot = formatTime(minutes, format);
+            const selected = minutes === chosen;
+            const taken = start === null ? 0 : minutes - start;
             return (
               <button
                 key={slot}
@@ -287,7 +394,12 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
                 tabIndex={index === initialIndex ? 0 : -1}
                 onClick={(e) => handleSelect(slot, e.detail > 0)}
               >
-                {slot}
+                <bdi>{slot}</bdi>
+                {taken > 0 && (
+                  <bdi className="superui-timepicker__length">
+                    {text.length(Math.floor(taken / 60), taken % 60)}
+                  </bdi>
+                )}
               </button>
             );
           })}

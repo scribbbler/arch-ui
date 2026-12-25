@@ -230,8 +230,20 @@ export {
   type QuickChoice,
   type RangeCalendarProps,
 } from "./Calendar";
-export { Timepicker, type TimepickerProps, type TimepickerSize } from "./Timepicker";
-export { TimezonePicker, type TimezonePickerProps, type TimezonePickerSize } from "./TimezonePicker";
+export {
+  Timepicker,
+  DEFAULT_TIMEPICKER_LABELS,
+  type TimepickerLabels,
+  type TimepickerProps,
+  type TimepickerSize,
+} from "./Timepicker";
+export {
+  TimezonePicker,
+  DEFAULT_TIMEZONE_PICKER_LABELS,
+  type TimezonePickerLabels,
+  type TimezonePickerProps,
+  type TimezonePickerSize,
+} from "./TimezonePicker";
 
 // --- Data Entry ---
 export { Rating, type RatingProps, type RatingSize } from "./Rating";

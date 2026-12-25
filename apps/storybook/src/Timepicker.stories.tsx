@@ -41,3 +41,15 @@ export const CustomStep: Story = {
     'aria-label': 'Select time',
   },
 };
+
+export const Typing: Story = {
+  args: { allowTyping: true, clearable: true, minTime: '09:00', maxTime: '17:30', 'aria-label': 'Start time' },
+};
+
+export const EndTime: Story = {
+  args: { startTime: '10:00 AM', 'aria-label': 'End time' },
+};
+
+export const DeviceControl: Story = {
+  args: { deviceControl: true, 'aria-label': 'Select time' },
+};

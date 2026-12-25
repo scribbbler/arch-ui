@@ -270,3 +270,42 @@ describe('TimezonePicker — a page from the server', () => {
     expect(screen.getByRole('combobox')).toHaveValue('Eastern Time (US) (UTC-04:00)');
   });
 });
+
+/* ─── Languages, other zones and clearing ───────────────────────────────────── */
+
+describe('TimezonePicker — languages, other zones and clearing', () => {
+  const july = new Date(Date.UTC(2026, 6, 1));
+
+  it('names zones in the language, with their place', () => {
+    render(<TimezonePicker aria-label="Zone" locale="fr" date={july} value="America/New_York" />);
+    const { value } = screen.getByRole('combobox') as HTMLInputElement;
+    expect(value).toMatch(/heure.*New York \(UTC-04:00\)$/);
+  });
+
+  it('does not call summer time winter time', () => {
+    render(<TimezonePicker aria-label="Zone" locale="fr" date={july} value="Europe/Paris" />);
+    const { value } = screen.getByRole('combobox') as HTMLInputElement;
+    expect(value).toContain('Paris (UTC+02:00)');
+    expect(value).not.toContain('normale');
+  });
+
+  it('shows a zone that is not in the list', () => {
+    render(<TimezonePicker aria-label="Zone" date={july} value="Africa/Nairobi" />);
+    expect(screen.getByRole('combobox')).toHaveValue('Nairobi (UTC+03:00)');
+  });
+
+  it('stays empty for something that is not a zone', () => {
+    render(<TimezonePicker aria-label="Zone" date={july} value="Moon/Base" />);
+    expect(screen.getByRole('combobox')).toHaveValue('');
+  });
+
+  it('can be cleared', async () => {
+    const onChange = vi.fn();
+    const ref = React.createRef<HTMLDivElement>();
+    render(<TimezonePicker ref={ref} aria-label="Zone" clearable date={july} value="America/New_York" onChange={onChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear the timezone' }));
+    expect(onChange).toHaveBeenCalledWith(null);
+    expect(screen.getByRole('combobox')).toHaveFocus();
+    expect(ref.current).toBe(screen.getByRole('combobox'));
+  });
+});

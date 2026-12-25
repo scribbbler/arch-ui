@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, useId, useRef, useEffect, useMemo, useSyncExternalStore } from 'react';
+import React, { forwardRef, useCallback, useState, useId, useRef, useEffect, useMemo, useSyncExternalStore } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { flushSync } from 'react-dom';
@@ -6,6 +6,7 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { TypedField } from '../typed-field/TypedField';
 import './TimezonePicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -22,6 +23,12 @@ export interface TimezonePickerProps {
    * offset for daylight saving. Defaults to now.
    */
   date?: Date;
+  /** The language for the names of time zones, such as `fr`. Without it they are in English. */
+  locale?: string;
+  /** Shows a button that empties the field. */
+  clearable?: boolean;
+  /** Words to translate or change. */
+  labels?: Partial<TimezonePickerLabels>;
   /** Disables the timezone picker input. */
   disabled?: boolean;
   /** Controls the input height, padding, and font size. Defaults to 'default'. */
@@ -37,6 +44,24 @@ export interface TimezonePickerProps {
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
 }
+
+export interface TimezonePickerLabels {
+  /** Shown in the empty field. */
+  search: string;
+  /** Name of the list. */
+  options: string;
+  /** Shown when nothing fits the search. */
+  empty: string;
+  /** Name of the button that empties the field. */
+  clear: string;
+}
+
+export const DEFAULT_TIMEZONE_PICKER_LABELS: TimezonePickerLabels = {
+  search: 'Search timezone...',
+  options: 'Timezone options',
+  empty: 'No timezones found',
+  clear: 'Clear the timezone',
+};
 
 /* ─── Timezone data ──────────────────────────────────────────────────────────── */
 
@@ -100,11 +125,34 @@ function getOffset(id: string, time: number) {
   };
 }
 
-/** Every timezone with its offset at that moment, from west to east. */
-const getEntries = (time: number): TimezoneEntry[] =>
-  TIMEZONES.map((zone) => ({ ...zone, ...getOffset(zone.id, time) })).sort(
-    (a, b) => a.minutes - b.minutes
-  );
+/** The place in the id of a timezone, such as "New York". */
+const getPlace = (id: string) => id.split('/').at(-1)?.replace(/_/g, ' ') ?? id;
+
+/** The name of a timezone in a language, with its place: "heure de l’Est nord-américain, New York". */
+function getName(id: string, locale: string, time: number) {
+  const name = new Intl.DateTimeFormat(locale, { timeZone: id, timeZoneName: 'longGeneric' })
+    .formatToParts(time)
+    .find((part) => part.type === 'timeZoneName')?.value;
+  return [name, getPlace(id)].filter(Boolean).join(', ');
+}
+
+/** False for something that isn't a timezone, which the browser refuses. */
+function isTimezone(id: string) {
+  try {
+    return Boolean(new Intl.DateTimeFormat('en-US', { timeZone: id }));
+  } catch {
+    return false;
+  }
+}
+
+/** Every timezone with its offset at that moment, from west to east. Also the chosen one, if the list lacks it. */
+const getEntries = (time: number, value: string | null, locale?: string): TimezoneEntry[] => {
+  const isExtra = value !== null && !TIMEZONES.some(({ id }) => id === value) && isTimezone(value);
+  const zones = isExtra ? [...TIMEZONES, { id: value, label: getPlace(value) }] : TIMEZONES;
+  return zones
+    .map(({ id, label }) => ({ id, label: locale ? getName(id, locale, time) : label, ...getOffset(id, time) }))
+    .sort((a, b) => a.minutes - b.minutes);
+};
 
 const neverChanges = () => () => undefined;
 
@@ -138,6 +186,9 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     value = null,
     onChange,
     date,
+    locale,
+    clearable = false,
+    labels,
     disabled = false,
     size = 'default',
     className,
@@ -155,6 +206,17 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   useFieldFocus(wrapperRef);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const setInputRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      inputRef.current = node;
+      /* The public ref type says div, but it has always been given the input. */
+      const publicNode = node as unknown as HTMLDivElement | null;
+      if (typeof ref === 'function') ref(publicNode);
+      else if (ref) ref.current = publicNode;
+    },
+    [ref]
+  );
   const activeOptionRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
@@ -170,7 +232,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   const givenTime = date?.getTime();
   const hasDate = givenTime !== undefined && !Number.isNaN(givenTime);
   const time = hasDate ? givenTime : now;
-  const timezones = useMemo(() => getEntries(time), [time]);
+  const timezones = useMemo(() => getEntries(time, value, locale), [time, value, locale]);
 
   const selectedEntry = useMemo(
     () => timezones.find((tz) => tz.id === value) ?? null,
@@ -307,36 +369,59 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     setOpen(true);
   };
 
+  const text = { ...DEFAULT_TIMEZONE_PICKER_LABELS, ...labels };
+
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
     return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
+  const input = (
+    <input
+      ref={setInputRef}
+      type="text"
+      className="superui-timezone-picker__input superui-popup-anchor"
+      value={open ? search : selectedText ?? ''}
+      placeholder={selectedText ?? text.search}
+      disabled={disabled}
+      onFocus={openList}
+      onClick={openList}
+      onKeyDown={handleInputKeyDown}
+      onChange={handleChange}
+      aria-haspopup="listbox"
+      aria-expanded={open}
+      aria-autocomplete="list"
+      aria-controls={open ? listId : undefined}
+      aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
+      role="combobox"
+      {...rest}
+    />
+  );
+  const status = trailingIcon && (
+    <span className="superui-timezone-picker__trailing-icon" aria-hidden="true">
+      {trailingIcon}
+    </span>
+  );
+
   return (
     <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown} onBlur={handleBlur}>
-      <input
-        ref={ref as React.Ref<HTMLInputElement>}
-        type="text"
-        className="superui-timezone-picker__input superui-popup-anchor"
-        value={open ? search : selectedText ?? ''}
-        placeholder={selectedText ?? 'Search timezone...'}
-        disabled={disabled}
-        onFocus={openList}
-        onClick={openList}
-        onKeyDown={handleInputKeyDown}
-        onChange={handleChange}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-autocomplete="list"
-        aria-controls={open ? listId : undefined}
-        aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
-        role="combobox"
-        {...rest}
-      />
-      {trailingIcon && (
-        <span className="superui-timezone-picker__trailing-icon" aria-hidden="true">
-          {trailingIcon}
-        </span>
+      {clearable ? (
+        <TypedField
+          isTyping
+          status={status}
+          clear={value !== null && !disabled ? text.clear : undefined}
+          onClear={() => {
+            onChange?.(null);
+            inputRef.current?.focus();
+          }}
+        >
+          {input}
+        </TypedField>
+      ) : (
+        <>
+          {input}
+          {status}
+        </>
       )}
       {open && (
         <div
@@ -345,14 +430,14 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
           className="superui-timezone-picker__dropdown superui-popup superui-popup--list"
           popover={popover}
           role="listbox"
-          aria-label="Timezone options"
+          aria-label={text.options}
           /* Some browsers make a scrollable list a tab stop */
           tabIndex={-1}
           /* Keeps focus in the input when an option is clicked */
           onMouseDown={(e) => e.preventDefault()}
         >
           {filteredTimezones.length === 0 ? (
-            <div className="superui-timezone-picker__empty">No timezones found</div>
+            <div className="superui-timezone-picker__empty">{text.empty}</div>
           ) : (
             filteredTimezones.map((tz, index) => {
               const selected = tz.id === value;

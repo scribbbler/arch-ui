@@ -5,7 +5,17 @@
   "status": "stable",
   "accessibility": {
     "role": "listbox (dropdown), option (time slots)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Home", "End", "Enter", "Space", "Escape"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Home",
+      "End",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-disabled",
@@ -20,7 +30,8 @@
       "The list shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. If it fits on neither side, it gets shorter and scrolls. Browsers without CSS anchor positioning keep it inside the element around the field, which can cut it off.",
       "Selected time is announced via aria-selected on its option.",
       "Options show the focus ring inside their edge, because the list cuts off what sticks out.",
-      "The input has a thick outline on its own edge while the list is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field."
+      "The input has a thick outline on its own edge while the list is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field.",
+      "With allowTyping, a button in the field opens the list, and so do the up and down arrows. The time is read when people leave the field or press Enter. An error shows below the field and is announced."
     ]
   },
   "props": {
@@ -47,7 +58,7 @@
     "placeholder": {
       "type": "string",
       "default": "\"Select time\"",
-      "description": "Placeholder text shown when no time is selected."
+      "description": "Shown in the empty field. With allowTyping it is an example, unless you set it."
     },
     "disabled": {
       "type": "boolean",
@@ -83,6 +94,46 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "minTime": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The earliest time, such as '09:00'."
+    },
+    "maxTime": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The latest time, such as '17:30'."
+    },
+    "startTime": {
+      "type": "string | null",
+      "default": "undefined",
+      "description": "For an end time: the time it starts. The list begins after it and shows how long each choice takes."
+    },
+    "allowTyping": {
+      "type": "boolean",
+      "default": false,
+      "description": "Lets people type a time, such as 9, 9.30 or 21:30. The list opens from a button in the field."
+    },
+    "deviceControl": {
+      "type": "boolean",
+      "default": false,
+      "description": "Uses the time control of the device, such as the wheel on a phone. It replaces the list, typing and startTime lengths. The device decides between 12 and 24 hours."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that empties the field."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the time, but nobody can change it."
+    },
+    "labels": {
+      "type": "Partial<TimepickerLabels>",
+      "default": "undefined",
+      "description": "Words to translate or change."
     }
   },
   "usage": {
@@ -109,9 +160,11 @@
     "color-border-focus",
     "color-field-bg",
     "color-field-bg-disabled",
+    "color-field-bg-readonly",
     "color-field-border",
     "color-field-border-danger",
     "color-field-border-disabled",
+    "color-field-border-readonly",
     "color-field-border-success",
     "color-field-border-typing",
     "color-field-placeholder",
@@ -120,7 +173,9 @@
     "color-icon-danger",
     "color-icon-success",
     "color-surface-overlay",
+    "color-text-danger",
     "color-text-default",
+    "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-md",
@@ -128,10 +183,13 @@
     "size-control-large",
     "size-control-medium",
     "size-control-small",
+    "size-control-xsmall",
     "size-icon-medium",
+    "size-icon-small",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-control-gap",
+    "spacing-control-gap-small",
     "spacing-control-padding-x-small",
     "spacing-field-padding-x",
     "spacing-focus-offset",

@@ -48,3 +48,7 @@ export const Disabled: Story = {
     'aria-label': 'Select timezone',
   },
 };
+
+export const French: Story = {
+  args: { locale: 'fr', clearable: true, value: 'Europe/Paris', 'aria-label': 'Fuseau horaire' },
+};

@@ -158,3 +158,72 @@ describe('Timepicker — keyboard', () => {
     expect(screen.getByRole('textbox')).toHaveFocus();
   });
 });
+
+/* ─── Limits, typing and other ways to choose ───────────────────────────────── */
+
+describe('Timepicker — limits, typing and other ways to choose', () => {
+  const getTimes = () => screen.getAllByRole('option').map((option) => option.textContent);
+
+  it('lists only the times between the limits', async () => {
+    render(<Timepicker aria-label="Time" minTime="09:15" maxTime="11:00" />);
+    await userEvent.click(screen.getByRole('textbox'));
+    expect(getTimes()).toEqual(['09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM']);
+  });
+
+  it('shows how long it takes until each end time', async () => {
+    render(<Timepicker aria-label="End" startTime="10:00 PM" labels={{ length: (hours, minutes) => ` (${hours}:${minutes})` }} />);
+    await userEvent.click(screen.getByRole('textbox'));
+    expect(getTimes()).toEqual(['10:30 PM (0:30)', '11:00 PM (1:0)', '11:30 PM (1:30)']);
+  });
+
+  it('reads a typed time, also one between the steps', async () => {
+    const onChange = vi.fn();
+    render(<Timepicker aria-label="Time" allowTyping onChange={onChange} />);
+    await userEvent.type(screen.getByRole('textbox'), '9.10 pm{Enter}');
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(onChange.mock.calls).toEqual([['09:10 PM']]);
+  });
+
+  it.each([
+    ['soon', 'Write a time like 09:00 AM'],
+    ['8', 'Choose 09:00 AM or later'],
+    ['18:00', 'Choose 05:30 PM or earlier'],
+  ])('explains what is wrong with %s', async (text, message) => {
+    const onChange = vi.fn();
+    render(<Timepicker aria-label="Time" allowTyping minTime="09:00" maxTime="17:30" onChange={onChange} />);
+    const field = screen.getByRole('textbox');
+    await userEvent.type(field, `${text}{Enter}`);
+    expect(field).toBeInvalid();
+    expect(field).toHaveAccessibleDescription(message);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('opens the list from its button, near a typed time', async () => {
+    render(<Timepicker aria-label="Time" allowTyping value="09:10 PM" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open the list of times' }));
+    expect(screen.getByRole('option', { name: '09:30 PM' })).toHaveFocus();
+  });
+
+  it('can be cleared, but not when it is read-only', async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<Timepicker aria-label="Time" clearable value="09:30 AM" onChange={onChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear the time' }));
+    expect(onChange).toHaveBeenCalledWith(null);
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    rerender(<Timepicker aria-label="Time" clearable readOnly value="09:30 AM" />);
+    expect(screen.queryByRole('button')).toBeNull();
+    await userEvent.click(screen.getByRole('textbox'));
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('can use the time control of the device', () => {
+    const onChange = vi.fn();
+    render(<Timepicker aria-label="Time" deviceControl minTime="09:00" value="02:30 PM" onChange={onChange} />);
+    const field = screen.getByLabelText('Time');
+    expect(field).toHaveAttribute('type', 'time');
+    expect(field).toHaveAttribute('min', '09:00');
+    expect(field).toHaveValue('14:30');
+    fireEvent.change(field, { target: { value: '16:00' } });
+    expect(onChange).toHaveBeenCalledWith('04:00 PM');
+  });
+});

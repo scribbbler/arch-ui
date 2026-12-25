@@ -5,7 +5,15 @@
   "status": "stable",
   "accessibility": {
     "role": "combobox (input), listbox (dropdown), option (timezone entries)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Enter", "Space", "Escape"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-activedescendant",
@@ -75,6 +83,21 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "locale": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The language for the names of time zones, such as \"fr\". Each also has its place, such as New York."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that empties the field."
+    },
+    "labels": {
+      "type": "Partial<TimezonePickerLabels>",
+      "default": "undefined",
+      "description": "Words to translate or change."
     }
   },
   "usage": {
@@ -100,9 +123,11 @@
     "color-border-focus",
     "color-field-bg",
     "color-field-bg-disabled",
+    "color-field-bg-readonly",
     "color-field-border",
     "color-field-border-danger",
     "color-field-border-disabled",
+    "color-field-border-readonly",
     "color-field-border-success",
     "color-field-border-typing",
     "color-field-placeholder",
@@ -111,6 +136,7 @@
     "color-icon-danger",
     "color-icon-success",
     "color-surface-overlay",
+    "color-text-danger",
     "color-text-default",
     "color-text-subtle",
     "motion-semantic-duration-fast",
@@ -120,10 +146,13 @@
     "size-control-large",
     "size-control-medium",
     "size-control-small",
+    "size-control-xsmall",
     "size-icon-medium",
+    "size-icon-small",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-control-gap",
+    "spacing-control-gap-small",
     "spacing-control-padding-x-small",
     "spacing-field-padding-x",
     "spacing-focus-offset",

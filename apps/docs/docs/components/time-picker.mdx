@@ -1,279 +1,220 @@
 ---
 sidebar_label: Time picker
 title: "Time picker"
-description: "A time selection input for picking a time of day via a dropdown of time slots at configurable intervals."
+description: "A time picker is a field for a time of day. People type it, or choose it from a list."
+keywords: [time input, time field, clock, time slot, time zone, timezone picker, duration]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Timepicker } from '../../../../packages/components/src/Timepicker';
-import { Button } from '../../../../packages/components/src/Button';
-import { Select } from '../../../../packages/components/src/Select';
-import { Input } from '../../../../packages/components/src/Input';
-import { Stepper } from '../../../../packages/components/src/Stepper';
+import { TimezonePicker } from '../../../../packages/components/src/TimezonePicker';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Field = ({label, id, children}) => (
+  <div style={{flex: '1 1 calc(var(--spacing-component-xl) * 8)', minWidth: 0}}>
+    <label id={`${id}-label`} htmlFor={id}>{label}</label>
+    {children}
+  </div>
+);
+
+export const Kept = ({as: As, start = null, ...props}) => {
+  const [value, setValue] = useState(start);
+  return <As value={value} onChange={setValue} {...props} />;
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '300px', width: '100%'}}>
-    <Timepicker placeholder="Select a time" />
-  </div>
-</div>
+<Demo>
+  <Field label="Class starts" id="tp-one"><Kept as={Timepicker} id="tp-one" start="09:30 AM" allowTyping clearable /></Field>
+</Demo>
 
-**Common alternative names**
+A time picker takes a time of day. The list shows the usual times, and people can type any other.
 
-Time selector, time input, clock picker
+## Pick it when
 
----
+- People choose when something starts or ends.
+- They also need to say in which time zone.
 
-## Anatomy
+### When something else fits better
 
-The time picker adapts its structure based on platform. Mobile provides tactile pinwheel and stepper inputs, while web uses dropdown-based time selection with optional timezone support.
+| What is happening | Use |
+|-------------------|-----|
+| People need a day and a time | [Date picker](/components/date-picker) with a time |
+| Only a few times are free | [Radio](/components/radio) |
+| People give a length, such as 20 minutes | [Stepper](/components/stepper) |
 
-### Mobile
+## Make it helpful
 
-The mobile time picker comes in two forms: a scrollable pinwheel and a tappable stepper.
+### Let people type
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '16px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px'}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: '24px'}}>
-          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-            <div style={{background: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '20px', fontWeight: 600, textAlign: 'center', minWidth: '48px'}}>5</div>
-            <div style={{width: '1px', height: '12px', background: '#DE1135'}}></div>
-            <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Hour</div>
-          </div>
-          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-            <div style={{background: '#fff', borderRadius: '8px', padding: '12px 16px', fontSize: '20px', fontWeight: 600, textAlign: 'center', minWidth: '48px'}}>PM</div>
-            <div style={{width: '1px', height: '12px', background: '#DE1135'}}></div>
-            <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Period</div>
-          </div>
-        </div>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-          <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Minute</div>
-          <div style={{width: '1px', height: '12px', background: '#DE1135'}}></div>
-          <div style={{background: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '20px', fontWeight: 600, textAlign: 'center', minWidth: '48px'}}>30</div>
-        </div>
-      </div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Pinwheel</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>A scrollable drum-style picker for selecting hour, minute, and period values with a natural spinning gesture.</p>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'relative', display: 'inline-block'}}>
-        <Stepper value={0} onChange={() => {}} />
-        <div style={{position: 'absolute', top: '-28px', left: '4px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Decrease button</div>
-        <div style={{position: 'absolute', top: '-28px', right: '4px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Increase button</div>
-        <div style={{position: 'absolute', bottom: '-28px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Hour(s) / Minute(s)</div>
-      </div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Stepper</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>A button-driven input for incrementing or decrementing hours and minutes with precise taps.</p>
-    </div>
-  </div>
-</div>
+`9`, `930`, `9.30` and `9:30 pm` all work. The field tidies it up.
 
----
+### Offer only times that work
 
-### Web
+Set the first and last time. Typed times outside get an explanation.
 
-The web time picker uses dropdown inputs for selecting time and timezone values.
+<Demo>
+  <Field label="Kiln slot, 9 to 5" id="tp-limits"><Kept as={Timepicker} id="tp-limits" allowTyping minTime="09:00" maxTime="17:00" /></Field>
+</Demo>
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '16px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'relative', display: 'flex', alignItems: 'flex-end', gap: '8px'}}>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px'}}>
-          <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Time input</div>
-          <div style={{borderLeft: '1px solid #DE1135', height: '8px'}}></div>
-          <div style={{width: '120px'}}>
-            <Input size="sm" defaultValue="12:00 PM" readOnly aria-label="Time input" />
-          </div>
-        </div>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px'}}>
-          <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Time intervals</div>
-          <div style={{borderLeft: '1px solid #DE1135', height: '8px'}}></div>
-          <div style={{width: '140px'}}>
-            <Select size="sm" aria-label="Time intervals">
-              <option value="12:00">12:00 PM</option>
-              <option value="12:30">12:30 PM</option>
-              <option value="13:00">1:00 PM</option>
-              <option value="13:30">1:30 PM</option>
-            </Select>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Select time input</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>A combined text input and dropdown for entering or selecting a time value from predefined intervals.</p>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'relative', display: 'flex', alignItems: 'flex-end', gap: '8px'}}>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px'}}>
-          <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Timezone input</div>
-          <div style={{borderLeft: '1px solid #DE1135', height: '8px'}}></div>
-          <div style={{width: '100px'}}>
-            <Input size="sm" defaultValue="UTC-5" readOnly aria-label="Timezone input" />
-          </div>
-        </div>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px'}}>
-          <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Timezone list</div>
-          <div style={{borderLeft: '1px solid #DE1135', height: '8px'}}></div>
-          <div style={{width: '180px'}}>
-            <Select size="sm" aria-label="Timezone list">
-              <option value="utc-5">UTC-5 (EST)</option>
-              <option value="utc-6">UTC-6 (CST)</option>
-              <option value="utc-7">UTC-7 (MST)</option>
-              <option value="utc-8">UTC-8 (PST)</option>
-            </Select>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Timezone input</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>An optional companion input for selecting a timezone to pair with the chosen time value.</p>
-    </div>
-  </div>
-</div>
+### Show how long it takes
 
-Usage guidelines coming soon.
+For an end time, tell the field when it starts. The list then shows the length of each choice.
+
+<Demo>
+  <Field label="Class ends (starts at 10)" id="tp-end"><Kept as={Timepicker} id="tp-end" startTime="10:00 AM" /></Field>
+</Demo>
+
+### Use the wheel of the phone
+
+On a phone, its own time control is easy to use, and people know it. Turn it on for pages that are mostly used there.
+
+<Demo>
+  <Field label="Pickup time" id="tp-device"><Kept as={Timepicker} id="tp-device" deviceControl /></Field>
+</Demo>
+
+### Ask for a time zone
+
+If people are in different places, add a time zone. Its name and its offset stand together. Set the date, so that summer time is right.
+
+<Demo>
+  <Field label="Time zone" id="tp-zone"><Kept as={TimezonePicker} id="tp-zone" start="America/New_York" clearable date={new Date(Date.UTC(2026, 6, 15))} /></Field>
+</Demo>
+
+## Watch out for
+
+- **A long list is slow.** Keep steps at 15 minutes or more. People can type the rest.
+- **12 or 24 hours.** Use what your readers use.
+
+## Make it work for everyone
+
+- **Give the field a label.**
+- **Down arrow** opens the list. **Escape** closes it.
+- **Errors use words.** Screen readers hear them too.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Time | Class starts |
+| Invalid input | Write a time like 09:00 AM |
+| Timezone offset | Time zone |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { useState } from 'react';
+import { Timepicker } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-Time Picker provides a structured way to select a time value. It can be used standalone or alongside a Date Picker for full datetime selection.
-
-```jsx
-import { TimePicker } from '@superuikit/components';
-
-function Example() {
-  const [time, setTime] = React.useState(null);
-
+export function ClassStart() {
+  const [time, setTime] = useState<string | null>(null);
   return (
-    <TimePicker
-      value={time}
-      onChange={setTime}
-      placeholder="Select a time"
-    />
+    <>
+      <label htmlFor="start">Class starts</label>
+      <Timepicker id="start" allowTyping value={time} onChange={setTime} minTime="09:00" maxTime="17:00" />
+    </>
   );
 }
 ```
 
-### With step intervals
+<h2 id="rules">Rules</h2>
 
-Show time slots at specific intervals (e.g., every 15 or 30 minutes).
+- Always give the field a label, with `htmlFor` or `aria-label`.
+- Keep the value in your app. The field doesn't remember it.
+- Set `date` on a `TimezonePicker` when the moment isn't now.
+- Check the time on your server too.
 
-```jsx
-<TimePicker
-  value={time}
-  onChange={setTime}
-  step={900}  // 15 minutes in seconds
-/>
-```
+<h2 id="names">Names in code</h2>
 
----
+- `Timepicker` is the field for a time. Its value is text: `'09:30 AM'`, or `'09:30'` with `format="24"`.
+- `TimezonePicker` is the field for a time zone. Its value is a name such as `'America/New_York'`.
 
-### 24-hour format
+<h2 id="props">Props</h2>
 
-```jsx
-<TimePicker
-  value={time}
-  onChange={setTime}
-  format="24"
-/>
-```
-
----
-
-### Min and max time
-
-Constrain the selectable time range.
-
-```jsx
-<TimePicker
-  value={time}
-  onChange={setTime}
-  minTime="09:00"
-  maxTime="17:00"
-/>
-```
-
----
-
-## Expected props
+<h3>Timepicker</h3>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `string \| null` | `null` | The currently selected time in `HH:mm` format. |
-| `onChange` | `(time: string \| null) => void` | `undefined` | Called when the selected time changes. |
-| `step` | `number` | `3600` | Time slot interval in seconds (e.g., 900 for 15 minutes). |
-| `format` | `'12' \| '24'` | `'12'` | Clock format. |
-| `minTime` | `string` | `undefined` | Earliest selectable time in `HH:mm` format. |
-| `maxTime` | `string` | `undefined` | Latest selectable time in `HH:mm` format. |
-| `placeholder` | `string` | `'Select a time'` | Placeholder text in the input. |
-| `disabled` | `boolean` | `false` | Disables the picker. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size variant for the input. |
-| `error` | `boolean` | `false` | Shows an error border style. |
+|------|------|---------|-------------|
+| `value` | `string \| null` | `null` | Kept by your app |
+| `onChange` | `(time) => void` | | Called with the time, or `null` |
+| `step` | `number` | `30` | Minutes between times |
+| `format` | `'12' \| '24'` | `'12'` | |
+| `minTime`, `maxTime` | `string` | | First and last time, such as `'09:00'` |
+| `startTime` | `string \| null` | | For an end time: when it starts |
+| `allowTyping` | `boolean` | `false` | People can type |
+| `deviceControl` | `boolean` | `false` | The control of the phone or browser |
+| `clearable` | `boolean` | `false` | A button that empties the field |
+| `placeholder` | `string` | `'Select time'` | An example, with `allowTyping` |
+| `size` | `'compact' \| 'default' \| 'large'` | `'default'` | Height of the field |
+| `disabled`, `readOnly` | `boolean` | `false` | |
+| `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon in the field |
+| `preloading` | `boolean` | `false` | A gray shape in place of the field |
+| `labels` | `Partial<TimepickerLabels>` | | Words to translate, errors too |
+| `ref` | `Ref` | | Points to the input |
 
----
+<h3>TimezonePicker</h3>
 
-## Accessibility
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string \| null` | `null` | Kept by your app |
+| `onChange` | `(zone) => void` | | Called with the zone, or `null` |
+| `date` | `Date` | Now | The moment that the offsets are for |
+| `locale` | `string` | | Language for the names |
+| `clearable` | `boolean` | `false` | A button that empties the field |
+| `labels` | `Partial<TimezonePickerLabels>` | | Words to translate |
 
-- The input trigger should use `role="combobox"` with `aria-expanded` when the dropdown is open.
-- Time slots in the dropdown should use `role="listbox"` and `role="option"`.
-- Arrow keys should navigate between time slots.
-- Escape closes the dropdown and returns focus to the input.
-- Times outside the min/max range should be disabled with `aria-disabled`.
-- The selected time should be announced to screen readers when changed.
+It also takes `size`, `disabled`, `complete`, `incomplete`, `loading` and `preloading`.
 
----
+<h2 id="states">States</h2>
 
-## Best practices
+| State | Look |
+|-------|------|
+| Typing or open | Thick outline |
+| Focus with keys | Blue ring |
+| Error | Red outline, with words below |
+| Complete | Green outline and tick |
+| Read-only | Gray background |
+| Disabled | Gray background and text |
 
-**Do:**
-- Use Time Picker when users need to select a specific time of day.
-- Set `step` to match the booking or scheduling granularity (e.g., 15 or 30 minutes).
-- Use `minTime` and `maxTime` to constrain to business hours or valid ranges.
+<h2 id="limits">Known limits</h2>
 
-**Don't:**
-- Do not use Time Picker for duration input (e.g., "2 hours 30 minutes") -- use separate number fields.
-- Do not use Time Picker for date selection -- use Date Picker instead.
-- Do not set `step` to very small values (e.g., 60 seconds) as it creates an impractically long list.
+- An end time is on the same day as its start.
+- With `deviceControl`, the device decides between 12 and 24 hours, and there are no error words or lengths.
+- `TimezonePicker` lists the most used zones. It shows any other zone that you set.
+- Without a `locale`, zones have English names.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The list is a `listbox`. Focus goes to the chosen time and back when it closes.
+- `TimezonePicker` is a `combobox`. Typing searches.
+- The time is read when people leave the field or press Enter. Enter doesn't send a form with a wrong time.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `timepicker-max-height` | Height of the list |
+
+<h2 id="release-notes">Release notes</h2>
+
+- Not released yet, for `Timepicker`: `minTime`, `maxTime`, `startTime`, `allowTyping`, `deviceControl`, `clearable`, `readOnly` and `labels`.
+- Not released yet, for `TimezonePicker`: `locale`, `clearable`, `labels` and zones that aren't in the list.
 
 </TabItem>
 </Tabs>
