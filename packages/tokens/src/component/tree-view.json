@@ -1,0 +1,12 @@
+{
+  "tree-view": {
+    "bg-selected": {
+      "$value": "{color.accent.subtle}",
+      "$type": "color"
+    },
+    "text-selected": {
+      "$value": "{color.accent.subtle-text}",
+      "$type": "color"
+    }
+  }
+}

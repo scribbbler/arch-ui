@@ -1,0 +1,20 @@
+{
+  "bottom-navigation": {
+    "bg": {
+      "$value": "{color.surface.base}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "text-current": {
+      "$value": "{color.accent.text}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    }
+  }
+}

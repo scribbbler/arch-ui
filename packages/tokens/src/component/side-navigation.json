@@ -1,0 +1,28 @@
+{
+  "side-navigation": {
+    "indent": {
+      "$value": "{spacing.container.padding-xlarge}",
+      "$type": "dimension"
+    },
+    "text": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "text-current": {
+      "$value": "{color.accent.subtle-text}",
+      "$type": "color"
+    },
+    "bg-current": {
+      "$value": "{color.accent.subtle}",
+      "$type": "color"
+    },
+    "indicator": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "indicator-width": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    }
+  }
+}

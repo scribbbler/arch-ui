@@ -1,0 +1,12 @@
+{
+  "form-control": {
+    "label-weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    },
+    "gap": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    }
+  }
+}

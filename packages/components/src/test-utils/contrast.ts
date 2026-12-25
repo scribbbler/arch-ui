@@ -2,33 +2,40 @@ import { readSource } from './cascade';
 
 /**
  * Test helper that works out color contrast from the built token values.
- * Understands var(), transparent, and color-mix() with two equal parts.
+ * Understands var(), transparent, color-mix() with two equal parts, and a layer
+ * of one color: linear-gradient(var(--color-background-hover) 0 0).
  */
 
 export type Theme = 'light' | 'dark';
 type Color = [red: number, green: number, blue: number, alpha: number];
 
-const tokensCss = readSource('../../tokens/build/css/tokens.css');
-const darkStart = tokensCss.indexOf('[data-theme="dark"]');
+interface TokenEntry {
+  hex?: string;
+  dark?: { hex: string };
+}
 
-const readTokens = (css: string) =>
-  Object.fromEntries(
-    Array.from(css.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6}|rgba\([^)]+\))/g), ([, name, value]) => [name, value])
-  );
-
-const light = readTokens(tokensCss.slice(0, darkStart));
-const themes = { light, dark: { ...light, ...readTokens(tokensCss.slice(darkStart)) } };
+/* The JSON has a hex value for every color, also when the palette is written in OKLCH. */
+const themes: Record<Theme, Record<string, string>> = { light: {}, dark: {} };
+for (const [name, { hex, dark }] of Object.entries(
+  JSON.parse(readSource('../../tokens/build/json/tokens.json')) as Record<string, TokenEntry>
+)) {
+  if (!hex) continue;
+  themes.light[`--${name}`] = hex;
+  themes.dark[`--${name}`] = dark?.hex ?? hex;
+}
 
 function toColor(value: string, theme: Theme): Color {
-  if (value === 'transparent') return [0, 0, 0, 0];
+  if (value === 'transparent' || value === 'none' || value === '') return [0, 0, 0, 0];
   if (value.startsWith('#')) {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
-    return [r, g, b, 1];
+    return [r, g, b, value.length > 7 ? parseInt(value.slice(7), 16) / 255 : 1];
   }
   if (value.startsWith('rgba(')) {
     const [r, g, b, a] = value.slice(5, -1).split(',').map(Number);
     return [r, g, b, a];
   }
+  const layer = value.match(/^linear-gradient\((.+) 0 0\)$/);
+  if (layer) return toColor(layer[1], theme);
   const mix = value.match(/^color-mix\(\s*in srgb,\s*(.+),\s*([^,]+?)\s*\)$/s);
   if (mix) {
     const [first, second] = [toColor(mix[1].trim(), theme), toColor(mix[2], theme)];

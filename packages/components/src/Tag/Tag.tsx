@@ -104,7 +104,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
           className="superui-tag__remove"
           aria-label={removeLabel}
           onClick={onRemove}
-          startEnhancer={<CloseIcon size={16} />}
+          startEnhancer={<CloseIcon />}
         />
       )}
     </span>

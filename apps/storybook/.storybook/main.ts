@@ -21,7 +21,6 @@ const config: StorybookConfig = {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@superuikit/components': resolve(__dirname, '../../../packages/components/src'),
-      '@superuikit/tokens': resolve(__dirname, '../../../packages/tokens'),
     };
     if (process.env.STORYBOOK_BASE_PATH) {
       config.base = process.env.STORYBOOK_BASE_PATH;

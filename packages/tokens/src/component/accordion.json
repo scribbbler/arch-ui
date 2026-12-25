@@ -1,0 +1,16 @@
+{
+  "accordion": {
+    "padding-y": {
+      "$value": "{spacing.cell.padding-y-large}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{spacing.cell.padding-x}",
+      "$type": "dimension"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    }
+  }
+}

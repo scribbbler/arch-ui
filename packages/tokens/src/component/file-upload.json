@@ -1,0 +1,24 @@
+{
+  "file-upload": {
+    "radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "bg": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "bg-active": {
+      "$value": "{color.accent.subtle}",
+      "$type": "color"
+    },
+    "min-height": {
+      "$value": "{size.container.xxsmall}",
+      "$type": "dimension"
+    }
+  }
+}

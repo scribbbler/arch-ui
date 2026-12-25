@@ -1,0 +1,308 @@
+{
+  "size": {
+    "control": {
+      "xsmall": {
+        "$value": "{size.28}",
+        "$type": "dimension"
+      },
+      "small": {
+        "$value": "{size.36}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.48}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.56}",
+        "$type": "dimension"
+      }
+    },
+    "target": {
+      "minimum": {
+        "$value": "{size.44}",
+        "$type": "dimension",
+        "$description": "Smallest touch area. Density never changes it"
+      }
+    },
+    "icon": {
+      "xsmall": {
+        "$value": "{size.12}",
+        "$type": "dimension"
+      },
+      "small": {
+        "$value": "{size.16}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.20}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.24}",
+        "$type": "dimension"
+      },
+      "xlarge": {
+        "$value": "{size.32}",
+        "$type": "dimension"
+      },
+      "emphasis": {
+        "$value": "{size.28}",
+        "$type": "dimension",
+        "$description": "Between large and xlarge: the default spinner and the country flag"
+      }
+    },
+    "mark": {
+      "small": {
+        "$value": "{size.6}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.8}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.12}",
+        "$type": "dimension"
+      },
+      "xsmall": {
+        "$value": "{size.4}",
+        "$type": "dimension"
+      }
+    },
+    "track": {
+      "small": {
+        "$value": "{size.2}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.4}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.8}",
+        "$type": "dimension"
+      }
+    },
+    "selection": {
+      "box": {
+        "$value": "{size.20}",
+        "$type": "dimension"
+      },
+      "dot": {
+        "$value": "{size.8}",
+        "$type": "dimension"
+      },
+      "track-x-xsmall": {
+        "$value": "{size.28}",
+        "$type": "dimension"
+      },
+      "track-x-small": {
+        "$value": "{size.40}",
+        "$type": "dimension"
+      },
+      "track-x-medium": {
+        "$value": "{size.52}",
+        "$type": "dimension"
+      },
+      "track-y-xsmall": {
+        "$value": "{size.16}",
+        "$type": "dimension"
+      },
+      "track-y-small": {
+        "$value": "{size.24}",
+        "$type": "dimension"
+      },
+      "track-y-medium": {
+        "$value": "{size.28}",
+        "$type": "dimension"
+      },
+      "thumb-xsmall": {
+        "$value": "{size.10}",
+        "$type": "dimension"
+      },
+      "thumb-small": {
+        "$value": "{size.16}",
+        "$type": "dimension"
+      },
+      "thumb-medium": {
+        "$value": "{size.24}",
+        "$type": "dimension"
+      },
+      "thumb-xsmall-off": {
+        "$value": "{size.8}",
+        "$type": "dimension"
+      },
+      "thumb-small-off": {
+        "$value": "{size.12}",
+        "$type": "dimension"
+      },
+      "thumb-medium-off": {
+        "$value": "{size.16}",
+        "$type": "dimension"
+      }
+    },
+    "tag": {
+      "small": {
+        "$value": "{size.24}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.32}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.40}",
+        "$type": "dimension"
+      },
+      "xsmall": {
+        "$value": "{size.20}",
+        "$type": "dimension"
+      }
+    },
+    "media": {
+      "xsmall": {
+        "$value": "{size.24}",
+        "$type": "dimension"
+      },
+      "small": {
+        "$value": "{size.36}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.48}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.64}",
+        "$type": "dimension"
+      },
+      "xlarge": {
+        "$value": "{size.80}",
+        "$type": "dimension"
+      },
+      "xxlarge": {
+        "$value": "{size.112}",
+        "$type": "dimension"
+      }
+    },
+    "container": {
+      "xxsmall": {
+        "$value": "{size.128}",
+        "$type": "dimension"
+      },
+      "xsmall": {
+        "$value": "{size.240}",
+        "$type": "dimension"
+      },
+      "small": {
+        "$value": "{size.320}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.480}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.640}",
+        "$type": "dimension",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "xlarge": {
+        "$value": "{size.800}",
+        "$type": "dimension",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "xxlarge": {
+        "$value": "{size.1024}",
+        "$type": "dimension"
+      }
+    },
+    "text": {
+      "height": {
+        "$value": "{size.em}",
+        "$type": "dimension",
+        "$description": "As tall as the text it sits in: icons inside text, upright dividers"
+      }
+    },
+    "slot": {
+      "xsmall": {
+        "$value": "{size.40}",
+        "$type": "dimension",
+        "$description": "Slots are fixed room for content inside a control. Density never changes them"
+      },
+      "small": {
+        "$value": "{size.48}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.56}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.64}",
+        "$type": "dimension"
+      },
+      "xlarge": {
+        "$value": "{size.80}",
+        "$type": "dimension"
+      },
+      "xxlarge": {
+        "$value": "{size.96}",
+        "$type": "dimension"
+      }
+    },
+    "column": {
+      "small": {
+        "$value": "{size.160}",
+        "$type": "dimension",
+        "$description": "Narrowest a column of tabs gets"
+      },
+      "medium": {
+        "$value": "{size.200}",
+        "$type": "dimension",
+        "$description": "Narrowest a column of a grid gets"
+      }
+    },
+    "overlay": {
+      "small": {
+        "$value": "{size.384}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.576}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.768}",
+        "$type": "dimension"
+      },
+      "message": {
+        "$value": "{size.544}",
+        "$type": "dimension",
+        "$description": "Widest a one-line message bar gets"
+      },
+      "max-height": {
+        "$value": "{size.screen-85}",
+        "$type": "dimension",
+        "$description": "Tallest a sheet gets, so the page behind stays visible"
+      }
+    },
+    "scale": {
+      "selected": {
+        "$value": "{size.scale.135}",
+        "$type": "number",
+        "$description": "How much a chosen star grows"
+      },
+      "selected-subtle": {
+        "$value": "{size.scale.110}",
+        "$type": "number",
+        "$description": "How much a chosen face grows"
+      }
+    }
+  }
+}

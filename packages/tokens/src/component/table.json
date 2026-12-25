@@ -1,0 +1,60 @@
+{
+  "table": {
+    "scroll-shadow": {
+      "$value": "{color.border.default}",
+      "$type": "color"
+    },
+    "scroll-width": {
+      "$value": "{size.icon.xsmall}",
+      "$type": "dimension"
+    },
+    "scroll-cover": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "header-text": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "header-weight": {
+      "$value": "{typography.emphasis.strong}",
+      "$type": "fontWeight"
+    },
+    "row-layer-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color"
+    },
+    "row-layer-active": {
+      "$value": "{color.background.active}",
+      "$type": "color"
+    },
+    "row-striped": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "padding-x": {
+      "$value": "{spacing.cell.padding-x}",
+      "$type": "dimension"
+    },
+    "padding-y-small": {
+      "$value": "{spacing.cell.padding-y-small}",
+      "$type": "dimension"
+    },
+    "padding-y-medium": {
+      "$value": "{spacing.cell.padding-y-medium}",
+      "$type": "dimension"
+    }
+  }
+}

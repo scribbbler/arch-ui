@@ -1,18 +1,19 @@
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 /**
  * Test helper that works out which CSS declaration wins for an element.
  *
- * jsdom can't put an element into :hover, :active, or :focus-visible, so this
- * parses the real stylesheets, swaps those pseudo-classes for data attributes
- * (which have the same specificity), and picks the winning declaration by
- * specificity, then source order.
+ * jsdom can't put an element into :hover, :active, :focus-visible or :open, so
+ * this parses the real stylesheets, swaps those pseudo-classes for data
+ * attributes (which have the same specificity), and picks the winning
+ * declaration by specificity, then source order. An element that really has
+ * focus also matches :focus and :focus-within.
  *
  * It doesn't check painting, transitions, or stylesheets that aren't passed in.
  */
 
-export type State = 'hover' | 'active' | 'focus-visible';
+export type State = 'hover' | 'active' | 'focus' | 'focus-visible' | 'focus-within' | 'open';
 export type Pseudo = '' | '::before' | '::after';
 
 interface ResolverOptions {
@@ -34,25 +35,58 @@ interface FlatRule {
   unknownQuery?: string;
 }
 
+const sourceFolder = resolve(import.meta.dirname, '..');
+
 /** Reads a file by its path from packages/components/src. */
-export const readSource = (path: string) =>
-  readFileSync(resolve(import.meta.dirname, '..', path), 'utf8');
+export const readSource = (path: string) => readFileSync(resolve(sourceFolder, path), 'utf8');
+
+/** Lists the files that ship, by their path from packages/components/src. */
+export const listSources = (): string[] =>
+  globSync('**/*.{css,ts,tsx}', { cwd: sourceFolder }).filter(
+    (path: string) => !/\.test\.|test-utils/.test(path)
+  );
 
 /* ─── Cascade ────────────────────────────────────────────────────────────────── */
 
+/** Splits at commas, but not at those inside parentheses, brackets or quotes. */
+function splitList(list: string): string[] {
+  const parts = [''];
+  let depth = 0;
+  let quote = '';
+  for (const char of list) {
+    if (quote) quote = char === quote ? '' : quote;
+    else if (char === '"' || char === "'") quote = char;
+    else if ('(['.includes(char)) depth++;
+    else if (')]'.includes(char)) depth--;
+    else if (char === ',' && !depth) {
+      parts.push('');
+      continue;
+    }
+    parts[parts.length - 1] += char;
+  }
+  return parts;
+}
+
 /**
- * Counts classes, attributes, and pseudo-classes, including those inside
- * :not(), as 100 each, and element names as 1 each.
+ * Counts classes, attributes, and pseudo-classes as 100 each, and element names
+ * as 1 each. :is(), :not() and :has() count as their most specific selector, and
+ * :where() as nothing.
  */
 function getSpecificity(selector: string): number {
-  if (/#|:(is|where|has)\(/.test(selector)) {
-    throw new Error(`Selector not supported by this test: ${selector}`);
+  let nested = 0;
+  let plain = selector;
+  /* Innermost first, so a list inside a list has already been counted. */
+  const list = /:(is|not|has|where)\(((?:[^()"']|"[^"]*"|'[^']*'|\((?:[^()]*)\))*)\)/;
+  for (let match = plain.match(list); match; match = plain.match(list)) {
+    if (match[1] !== 'where') nested += Math.max(...splitList(match[2]).map(getSpecificity));
+    plain = plain.replace(match[0], '');
   }
+  if (plain.includes('#')) throw new Error(`Selector not supported by this test: ${selector}`);
   /* The text in :dir(rtl) or :nth-child(odd) isn't a selector. */
-  const plain = selector.replace(/(:(?:dir|lang|nth-[\w-]+))\([^)]*\)/g, '$1');
-  const classes = plain.match(/\.[\w-]+|\[[^\]]+\]|:(?!not\()[\w-]+/g) ?? [];
+  plain = plain.replace(/(:(?:dir|lang|nth-[\w-]+))\([^)]*\)/g, '$1');
+  const classes = plain.match(/\.[\w-]+|\[[^\]]+\]|:[\w-]+/g) ?? [];
   const elements = plain.match(/(?<=^|[\s>+~(])[a-z][\w-]*/g) ?? [];
-  return classes.length * 100 + elements.length;
+  return nested + classes.length * 100 + elements.length;
 }
 
 const normalizeQuery = (query: string) => query.replace(/\s/g, '');
@@ -73,12 +107,10 @@ function flatten(
       return flatten(cssRules, queries, isMatch ? unknownQuery : query);
     }
     const { selectorText, style } = rule as CSSStyleRule;
-    return selectorText
-      .split(',')
-      .map((part) => {
-        const [selector, pseudo] = part.trim().split('::');
-        return { selector, pseudo: pseudo ? `::${pseudo}` : '', style, unknownQuery };
-      });
+    return splitList(selectorText).map((part) => {
+      const [selector, pseudo] = part.trim().split('::');
+      return { selector, pseudo: pseudo ? `::${pseudo}` : '', style, unknownQuery };
+    });
   });
 }
 
@@ -105,6 +137,22 @@ function getValue(style: CSSStyleDeclaration, property: string): string {
   return shorthand === 'none' ? 'transparent' : shorthand;
 }
 
+const STATES = /:(hover|active|focus-visible|focus-within|focus|open)(?![\w-])/g;
+
+/** Swaps states for data attributes. */
+const swapStates = (selector: string) => selector.replace(STATES, '[data-test-$1]');
+
+/**
+ * The same, but keeps :focus and :focus-within, for an element that really has focus.
+ * jsdom remembers whether a selector matched until the page changes, and focus doesn't
+ * count as a change. So each selector gets a part that is always true and never the same.
+ */
+let count = 0;
+const keepFocus = (selector: string) =>
+  selector.replace(STATES, (pseudo, state: State) =>
+    /^focus(-within)?$/.test(state) ? `${pseudo}:not([data-test-${count++}])` : `[data-test-${state}]`
+  );
+
 /** Checks a selector, reading :dir() from the closest dir attribute. */
 function matches(element: Element, selector: string): boolean {
   const direction = selector.match(/:dir\((\w+)\)/)?.[1];
@@ -126,6 +174,8 @@ export function createStyleResolver(
     Object.entries({
       '(hover: hover)': true,
       '(prefers-reduced-motion: reduce)': reducedMotion,
+      '(forced-colors: active)': false,
+      'not selector(:open)': false,
       ...queries,
     }).map(([query, isMatch]) => [normalizeQuery(query), isMatch])
   );
@@ -145,8 +195,9 @@ export function createStyleResolver(
       if (rule.pseudo !== pseudo) continue;
       const declared = getValue(rule.style, property);
       if (!declared) continue;
-      const selector = rule.selector.replace(/:(hover|active|focus-visible)/g, '[data-test-$1]');
-      if (!matches(element, selector)) continue;
+      /* Real focus counts too, so a test can use either. */
+      const isMatch = [swapStates, keepFocus].some((swap) => matches(element, swap(rule.selector)));
+      if (!isMatch) continue;
       if (rule.unknownQuery) {
         throw new Error(
           `${property} depends on "${rule.unknownQuery}". List it in the queries option.`

@@ -1,0 +1,32 @@
+{
+  "segmented-control": {
+    "radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "segment-radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "bg": {
+      "$value": "{color.background.muted}",
+      "$type": "color"
+    },
+    "bg-selected": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "text-selected": {
+      "$value": "{color.accent.text}",
+      "$type": "color"
+    },
+    "gap": {
+      "$value": "{spacing.control.gap-small}",
+      "$type": "dimension"
+    }
+  }
+}

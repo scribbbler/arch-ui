@@ -1,0 +1,28 @@
+{
+  "map-marker": {
+    "shadow": {
+      "$value": "{shadow.component.lg}",
+      "$type": "shadow"
+    },
+    "stem-width": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "max-width": {
+      "$value": "{size.container.xxsmall}",
+      "$type": "dimension"
+    },
+    "size-xsmall": {
+      "$value": "{size.media.xsmall}",
+      "$type": "dimension"
+    },
+    "size-small": {
+      "$value": "{size.media.small}",
+      "$type": "dimension"
+    },
+    "size-xxsmall": {
+      "$value": "{size.icon.small}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "toggle": {
+    "radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "thumb-radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "bg-off": {
+      "$value": "{color.background.muted}",
+      "$type": "color"
+    },
+    "border-off": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "bg-on": {
+      "$value": "{color.accent.control}",
+      "$type": "color"
+    },
+    "bg-on-hover": {
+      "$value": "{color.accent.control-hover}",
+      "$type": "color"
+    },
+    "thumb-off": {
+      "$value": "{color.icon.subtle}",
+      "$type": "color"
+    },
+    "thumb-on": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    }
+  }
+}

@@ -24,4 +24,10 @@ describe('Rating styles', () => {
     const overlay = half.querySelector('.superui-rating__star-half-overlay');
     expect(overlay && resolveStyle(overlay, 'color')).toBe(resolveStyle(full, 'color'));
   });
+
+  it.each(themes)('keeps empty stars visible on the page in the %s theme', (theme) => {
+    render(<Rating aria-label="Rating" value={1} count={2} />);
+    const empty = resolveStyle(screen.getAllByRole('radio')[1], 'color');
+    expect(contrast(empty, ['var(--color-background-default)'], theme)).toBeGreaterThanOrEqual(3);
+  });
 });

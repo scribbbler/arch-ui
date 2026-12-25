@@ -1,0 +1,32 @@
+{
+  "avatar": {
+    "radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "size-xsmall": {
+      "$value": "{size.media.xsmall}",
+      "$type": "dimension"
+    },
+    "size-small": {
+      "$value": "{size.media.small}",
+      "$type": "dimension"
+    },
+    "size-medium": {
+      "$value": "{size.media.medium}",
+      "$type": "dimension"
+    },
+    "size-large": {
+      "$value": "{size.media.large}",
+      "$type": "dimension"
+    },
+    "size-xlarge": {
+      "$value": "{size.media.xlarge}",
+      "$type": "dimension"
+    },
+    "size-xxlarge": {
+      "$value": "{size.media.xxlarge}",
+      "$type": "dimension"
+    }
+  }
+}

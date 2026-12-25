@@ -1,0 +1,12 @@
+{
+  "mobile-header": {
+    "height": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "bg": {
+      "$value": "{color.surface.base}",
+      "$type": "color"
+    }
+  }
+}

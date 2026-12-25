@@ -1,0 +1,40 @@
+{
+  "datepicker": {
+    "cell-size": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "cell-radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "cell-bg-selected": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "cell-text-selected": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    },
+    "cell-bg-range": {
+      "$value": "{color.accent.subtle}",
+      "$type": "color"
+    },
+    "cell-border-today": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.lg}",
+      "$type": "shadow"
+    },
+    "cell-size-small": {
+      "$value": "{size.slot.xsmall}",
+      "$type": "dimension"
+    }
+  }
+}

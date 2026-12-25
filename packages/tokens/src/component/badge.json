@@ -1,0 +1,32 @@
+{
+  "badge": {
+    "radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "height": {
+      "$value": "{size.icon.medium}",
+      "$type": "dimension"
+    },
+    "dot-size": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{spacing.inline.md}",
+      "$type": "dimension"
+    },
+    "weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    },
+    "bg-primary": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "text-primary": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    }
+  }
+}

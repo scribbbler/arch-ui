@@ -1,6 +1,6 @@
 /* Apply design system font globally */
 body {
-  font-family: var(--typography-family-sans);
+  font-family: var(--typography-family-body);
 }
 
 /* Constrain story preview width — centered layout */
@@ -17,8 +17,9 @@ body {
   --motion-duration-fast: 0ms !important;
   --motion-duration-normal: 0ms !important;
   --motion-duration-slow: 0ms !important;
-  --motion-semantic-duration-enter: 0ms !important;
-  --motion-semantic-duration-exit: 0ms !important;
+  --motion-semantic-duration-fast: 0ms !important;
+  --motion-semantic-duration-normal: 0ms !important;
+  --motion-semantic-duration-slow: 0ms !important;
   animation-duration: 0ms !important;
   transition-duration: 0ms !important;
 }

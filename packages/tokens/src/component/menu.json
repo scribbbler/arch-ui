@@ -1,0 +1,24 @@
+{
+  "menu": {
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.lg}",
+      "$type": "shadow"
+    },
+    "padding-x": {
+      "$value": "{spacing.cell.padding-x}",
+      "$type": "dimension"
+    },
+    "bg-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color"
+    }
+  }
+}

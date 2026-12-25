@@ -1,0 +1,44 @@
+{
+  "card": {
+    "radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "layer-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color"
+    },
+    "layer-active": {
+      "$value": "{color.background.active}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$type": "color"
+    },
+    "border-width": {
+      "$value": "{border.width.default}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.none}",
+      "$type": "shadow"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "thumbnail-size": {
+      "$value": "{size.slot.xxlarge}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dnd-list": {
+    "handle-size": {
+      "$value": "{size.icon.large}",
+      "$type": "dimension"
+    },
+    "shadow-drag": {
+      "$value": "{shadow.component.lg}",
+      "$type": "shadow"
+    },
+    "bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    }
+  }
+}

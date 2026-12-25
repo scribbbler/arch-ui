@@ -1,0 +1,4 @@
+/* Many components inherit their font, so the section itself has to set it. */
+.superui-theme {
+  font-family: var(--typography-family-body);
+}

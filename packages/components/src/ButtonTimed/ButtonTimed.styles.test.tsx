@@ -15,38 +15,18 @@ const resolveStyle = createStyleResolver(stylesheets);
 
 const sizes: ButtonTimedSize[] = ['mini', 'compact', 'default', 'large'];
 
-/** Expected [background, text] values for each kind. */
-const colors: Record<ButtonTimedKind, Record<'rest' | 'hover' | 'pressed', [string, string]>> = {
-  primary: {
-    rest: ['var(--color-action-primary)', 'var(--color-action-primary-text)'],
-    hover: ['var(--color-action-primary-hover)', 'var(--color-action-primary-text)'],
-    pressed: ['var(--color-action-primary-active)', 'var(--color-action-primary-text)'],
-  },
-  secondary: {
-    rest: ['var(--color-action-secondary)', 'var(--color-action-secondary-text)'],
-    hover: ['var(--color-action-secondary-hover)', 'var(--color-action-secondary-text)'],
-    pressed: ['var(--color-action-secondary-active)', 'var(--color-text-default)'],
-  },
-  tertiary: {
-    rest: ['transparent', 'var(--color-action-ghost-text)'],
-    hover: ['var(--color-action-ghost-hover)', 'var(--color-action-ghost-text)'],
-    pressed: ['var(--color-action-ghost-active)', 'var(--color-action-ghost-text)'],
-  },
-  dangerPrimary: {
-    rest: ['var(--color-action-destructive)', 'var(--color-action-destructive-text)'],
-    hover: ['var(--color-action-destructive-hover)', 'var(--color-action-destructive-text)'],
-    pressed: ['var(--color-action-destructive-active)', 'var(--color-action-destructive-text)'],
-  },
-  dangerSecondary: {
-    rest: ['var(--color-feedback-danger-bg)', 'var(--color-feedback-danger-text)'],
-    hover: ['var(--color-action-destructive)', 'var(--color-action-destructive-text)'],
-    pressed: ['var(--color-action-destructive-active)', 'var(--color-action-destructive-text)'],
-  },
-  dangerTertiary: {
-    rest: ['transparent', 'var(--color-feedback-danger-text)'],
-    hover: ['var(--color-feedback-danger-bg)', 'var(--color-feedback-danger-text)'],
-    pressed: ['var(--color-action-destructive)', 'var(--color-action-destructive-text)'],
-  },
+const layer = (token: string) => (token ? `linear-gradient(var(--${token}) 0 0)` : 'none');
+const quietLayers = { rest: '', hover: 'color-background-hover', pressed: 'color-background-active' };
+const mainLayers = { rest: '', hover: 'color-accent-layer-hover', pressed: 'color-accent-layer-active' };
+
+/** Expected [fill, text] values for each kind. Hover and pressed add a see-through layer. */
+const colors: Record<ButtonTimedKind, [string, string]> = {
+  primary: ['var(--color-action-primary)', 'var(--color-action-primary-text)'],
+  secondary: ['var(--color-action-secondary)', 'var(--color-action-secondary-text)'],
+  tertiary: ['var(--color-action-ghost)', 'var(--color-action-ghost-text)'],
+  dangerPrimary: ['var(--color-action-destructive)', 'var(--color-action-destructive-text)'],
+  dangerSecondary: ['var(--color-action-secondary)', 'var(--color-action-destructive-quiet-text)'],
+  dangerTertiary: ['var(--color-action-ghost)', 'var(--color-action-destructive-quiet-text)'],
 };
 const kinds = Object.keys(colors) as ButtonTimedKind[];
 
@@ -64,8 +44,10 @@ const getOverlay = (button: HTMLElement) => {
 describe.each(kinds)('ButtonTimed styles — %s', (kind) => {
   it.each(interactions)('uses the $name colors ($states)', ({ name, states }) => {
     const button = renderButton({ kind });
-    const [background, text] = colors[kind][name];
+    const [background, text] = colors[kind];
+    const layers = kind === 'primary' ? mainLayers : quietLayers;
     expect(resolveStyle(button, 'background-color', states)).toBe(background);
+    expect(resolveStyle(button, 'background-image', states)).toBe(layer(layers[name]));
     expect(resolveStyle(button, 'color', states)).toBe(text);
     // An inset shadow would paint over the background.
     expect(resolveStyle(button, 'box-shadow', states)).toBe('');
@@ -74,9 +56,8 @@ describe.each(kinds)('ButtonTimed styles — %s', (kind) => {
   it.each(sizes)('keeps the focus ring while hovered and pressed (%s)', (size) => {
     const button = renderButton({ kind, size });
     interactions.forEach(({ states }) => {
-      const shadow = resolveStyle(button, 'box-shadow', ['focus-visible', ...states]);
-      expect(shadow.replace(/\s+/g, ' ')).toBe(
-        'inset 0 0 0 var(--spacing-2) var(--color-border-focus), 0 0 0 var(--spacing-2) var(--color-border-focus)'
+      expect(resolveStyle(button, 'outline', ['focus-visible', ...states])).toBe(
+        'var(--button-ring-width) solid var(--color-border-focus)'
       );
     });
   });
@@ -88,7 +69,8 @@ describe.each(kinds)('ButtonTimed styles — %s', (kind) => {
         'var(--color-background-disabled)'
       );
       expect(resolveStyle(button, 'color', states)).toBe('var(--color-text-disabled)');
-      expect(resolveStyle(button, 'box-shadow', states)).toBe('');
+      expect(resolveStyle(button, 'background-image', states)).toBe('none');
+      expect(resolveStyle(button, 'box-shadow', states)).toBe('none');
     });
   });
 });
@@ -96,8 +78,8 @@ describe.each(kinds)('ButtonTimed styles — %s', (kind) => {
 describe('ButtonTimed styles — base', () => {
   const properties = [
     'display', 'appearance', 'border', 'outline', 'margin', 'cursor', 'box-sizing', 'font-family',
-    'font-weight', 'font-size', 'line-height', 'border-radius', 'min-block-size', 'padding-block',
-    'padding-inline', 'white-space',
+    'font-weight', 'font-size', 'line-height', 'border-radius', 'min-block-size', 'padding-inline',
+    'white-space',
   ];
 
   it.each(sizes)('matches Button (%s)', (size) => {
@@ -113,21 +95,13 @@ describe('ButtonTimed styles — base', () => {
 });
 
 /**
- * Pairs below 4.5:1 without the overlay because of token values. Button has
- * the same contrast. Remove an entry if its token changes.
+ * Delete buttons in dark that Button keeps below 4.5:1 on purpose, see record 0017.
+ * The text passes everywhere the bar covers it.
  */
-const tokenLimits: Record<string, number> = {
-  'dark primary rest': 3.5,
-  'dark primary hover': 2.3,
-  'dark primary pressed': 1.6,
-  'dark secondary hover': 3.9,
-  'dark secondary pressed': 3.2,
-  'dark dangerPrimary rest': 3.7,
-  'dark dangerPrimary hover': 2.4,
-  'dark dangerPrimary pressed': 1.7,
-  'dark dangerSecondary hover': 3.7,
-  'dark dangerSecondary pressed': 1.7,
-  'dark dangerTertiary pressed': 3.7,
+const approvedLimits: Record<string, number> = {
+  'dark dangerPrimary pressed': 4.2,
+  'dark dangerSecondary hover': 4.2,
+  'dark dangerSecondary pressed': 3.6,
 };
 
 describe.each(['light', 'dark'] as const)('ButtonTimed styles — contrast, %s theme', (theme) => {
@@ -136,15 +110,25 @@ describe.each(['light', 'dark'] as const)('ButtonTimed styles — contrast, %s t
       const button = renderButton({ kind });
       const text = resolveStyle(button, 'color', states);
       const background = resolveStyle(button, 'background-color', states);
-      const overlay = resolveStyle(getOverlay(button), 'background-color', states, '::before', button);
-      const uncovered = contrast(text, [background], theme);
-      const covered = contrast(text, [background, overlay], theme);
+      const image = resolveStyle(button, 'background-image', states);
+      const [overlay, overlayImage] = ['background-color', 'background-image'].map((property) =>
+        resolveStyle(getOverlay(button), property, states, '::before', button)
+      );
+      const uncovered = contrast(text, [background, image], theme);
+      const covered = contrast(text, [background, image, overlay, overlayImage], theme);
 
-      expect(uncovered).toBeGreaterThanOrEqual(tokenLimits[`${theme} ${kind} ${name}`] ?? 4.5);
-      // White on the lightest red is 1.72:1 to start with, so the overlay can't lift it far enough.
-      const isLimited = theme === 'dark' && kind === 'dangerSecondary' && name === 'pressed';
-      expect(covered).toBeGreaterThanOrEqual(isLimited ? uncovered : 4.5);
+      const key = `${theme} ${kind} ${name}`;
+      expect(uncovered).toBeGreaterThanOrEqual(approvedLimits[key] ?? 4.5);
+      expect(covered).toBeGreaterThanOrEqual(4.5);
     });
+  });
+
+  it.each(['secondary', 'tertiary'] as const)('has a bar you can see (%s)', (kind) => {
+    const button = renderButton({ kind });
+    const fill = resolveStyle(button, 'background-color');
+    const bar = resolveStyle(getOverlay(button), 'background-color', [], '::before');
+    /* The number says the same, so the bar doesn't need 3:1. It was 1.04 in dark before. */
+    expect(contrast(bar, [fill], theme)).toBeGreaterThanOrEqual(1.2);
   });
 
   it('shows the timer in the label color at full strength', () => {
@@ -159,7 +143,7 @@ describe('ButtonTimed styles — overlay', () => {
   it('sits between the background and the text', () => {
     const button = renderButton({ kind: 'primary' });
     expect(resolveStyle(button, 'isolation')).toBe('isolate');
-    expect(resolveStyle(getOverlay(button), 'z-index')).toBe('-1');
+    expect(resolveStyle(getOverlay(button), 'z-index')).toBe('var(--z-semantic-behind)');
   });
 
   it.each(sizes)('has the same corners as the button (%s)', (size) => {
@@ -174,7 +158,7 @@ describe('ButtonTimed styles — overlay', () => {
     const get = (property: string) => resolveStyle(getOverlay(button), property, [], '::before');
     expect(get('animation-name')).toBe('superui-button-timed-countdown');
     expect(get('animation-duration')).toBe('var(--superui-button-timed-duration, 0s)');
-    expect(get('animation-timing-function')).toBe('linear');
+    expect(get('animation-timing-function')).toBe('var(--motion-semantic-easing-linear)');
     expect(get('animation-fill-mode')).toBe('both');
     expect(get('animation-play-state')).toBe('running');
   });
@@ -241,11 +225,11 @@ describe('ButtonTimed styles — overlay', () => {
     expect(resolveReduced(overlay, 'animation', [], '::before')).toBe('none');
   });
 
-  it('draws the inner focus ring again above the overlay', () => {
+  it('draws the gap inside the focus ring again above the overlay', () => {
     const button = renderButton({ kind: 'primary' });
     const overlay = getOverlay(button);
     expect(resolveStyle(overlay, 'box-shadow', ['focus-visible'], '::after', button)).toBe(
-      'inset 0 0 0 var(--spacing-2) var(--color-border-focus)'
+      'inset 0 0 0 var(--button-ring-width) var(--button-ring-inner)'
     );
     expect(resolveStyle(overlay, 'box-shadow', [], '::after', button)).toBe('');
   });

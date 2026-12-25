@@ -24,7 +24,7 @@
       },
       {
         "name": "spinner",
-        "description": "Shown above the label while isLoading is true. Replaces both enhancers.",
+        "description": "Shown before the label while isLoading is true. Replaces both enhancers.",
         "required": false
       }
     ]
@@ -51,9 +51,9 @@
       "A native button uses the disabled attribute. aria-disabled=\"true\" is set only when `as` renders something else.",
       "With as=\"a\" the role is link. aria-disabled does not stop the keyboard from following the href, so avoid disabled links.",
       "aria-busy, aria-disabled, and aria-pressed are controlled by the component; values passed by the consumer are ignored.",
-      "Keyboard focus shows a 2px inset ring plus a 2px outer ring using var(--color-border-focus). The ring stays while the button is hovered or pressed. In the dark theme it matches the hover background of primary and selected secondary, so there it only makes the button look slightly larger.",
-      "mini and compact are below the 44px touch target guideline. Add spacing around them or use a larger size for touch.",
-      "With reduced motion on, state transitions are removed and the spinner stops turning and dims."
+      "Keyboard focus shows a 2px ring around the button in var(--color-border-focus), with a 2px gap inside the button. The ring stays while the button is hovered or pressed, and replaces the ring of a selected button. A click does not show it.",
+      "mini and compact are below 44px, so a see-through layer makes their touch area 44px tall. It does not make them wider, and circle and square have none. Add spacing around small buttons or use a larger size for touch.",
+      "With reduced motion on, state transitions are removed and the spinner stops turning."
     ]
   },
   "props": {
@@ -75,7 +75,7 @@
     "isSelected": {
       "type": "boolean",
       "default": "false",
-      "description": "Applies the selected style and sets aria-pressed=\"true\". Styled for primary, secondary, tertiary, and dangerPrimary only. Use tertiary or secondary for toggles."
+      "description": "Applies the selected style and sets aria-pressed=\"true\". Every kind except minimal has one. Use tertiary or secondary for toggles."
     },
     "disabled": {
       "type": "boolean",
@@ -85,7 +85,7 @@
     "isLoading": {
       "type": "boolean",
       "default": "false",
-      "description": "Shows a spinner, hides the enhancers, disables the button, and sets aria-busy=\"true\"."
+      "description": "Shows a spinner before the label, hides the enhancers, disables the button, and sets aria-busy=\"true\". The button keeps its colors."
     },
     "loadingText": {
       "type": "string",
@@ -143,23 +143,23 @@
     "tertiary": "Low emphasis, with no container until hovered or pressed. Suits cancel, skip, and close.",
     "minimal": "Lowest emphasis. No container in any enabled state and no inline padding, so it lines up with nearby text. Has no selected style.",
     "dangerPrimary": "Confirms an action that is hard to undo. Use it inside a confirmation dialog.",
-    "dangerSecondary": "Starts an action that is hard to undo, before a confirmation step. Has no selected style.",
-    "dangerTertiary": "Low-emphasis start for an action that is hard to undo, such as in table rows. Has no selected style."
+    "dangerSecondary": "Starts an action that is hard to undo, before a confirmation step.",
+    "dangerTertiary": "Low-emphasis start for an action that is hard to undo, such as in table rows."
   },
   "sizes": {
-    "mini": "28px min height, 12px text and icon. For dense layouts; below the 44px touch target.",
-    "compact": "36px min height, 14px text, 16px icon. For dense layouts; below the 44px touch target.",
-    "default": "48px min height, 16px text, 20px icon.",
-    "large": "56px min height, 18px text, 24px icon."
+    "mini": "28px min height, 12px text and icon, 4px corners. For dense layouts; the touch area is 44px tall.",
+    "compact": "36px min height, 14px text, 16px icon, 4px corners. For dense layouts; the touch area is 44px tall.",
+    "default": "48px min height, 16px text, 20px icon, 8px corners.",
+    "large": "56px min height, 18px text, 24px icon, 8px corners."
   },
   "states": {
-    "enabled": "Base colors for the kind.",
-    "hover": "The kind's hover color, on devices that support hover. minimal changes text color only.",
-    "pressed": "The kind's pressed color. minimal changes text color only.",
-    "focus": "2px inset ring plus 2px outer ring on keyboard focus. Stays while hovered or pressed. In the dark theme it matches the hover background of primary and selected secondary, so there it only makes the button look slightly larger.",
+    "enabled": "Base colors for the kind. The primary kind follows the accent.",
+    "hover": "A light see-through layer over the fill, on devices that support hover. minimal changes text color only.",
+    "pressed": "A stronger see-through layer over the fill. minimal changes text color only.",
+    "focus": "2px ring around the button and a 2px gap inside it, on keyboard focus only. Stays while hovered, pressed or selected.",
     "disabled": "Disabled background and text colors, the same for every kind, selected or not.",
-    "loading": "Disabled colors and a spinner above the label. A labelled button gets taller while loading.",
-    "selected": "primary, tertiary, and dangerPrimary use their pressed color as background. secondary uses the primary background, including on hover and press. primary, secondary, and dangerPrimary use inverse text; on secondary at rest in the dark theme it is 4.17:1. Other kinds have no selected style."
+    "loading": "Same fill and height as before, with a spinner before the label. The spinner has the color of the kind's text, over a faint ring.",
+    "selected": "secondary takes the primary fill, and dangerSecondary the dangerPrimary fill. The other kinds keep their fill and get a ring, in the text color for dangerTertiary. minimal has no selected style."
   },
   "usage": {
     "do": [
@@ -176,7 +176,7 @@
     "doNot": [
       "Do not use danger kinds for actions that are easy to reverse, such as cancel or log out.",
       "Do not disable a button when it can stay enabled and show an error. If it must be disabled, explain why nearby.",
-      "Do not use minimal, dangerSecondary, or dangerTertiary for toggles. They have no selected style.",
+      "Do not use minimal for toggles. It has no selected style.",
       "Do not label opposite actions Yes and No.",
       "Do not use an icon-only button without an aria-label.",
       "Do not put links, inputs, or other buttons inside a button.",
@@ -227,56 +227,63 @@
     "SegmentedControl"
   ],
   "tokens": [
-    "spacing-inline-md",
-    "typography-weight-medium",
-    "radius-component-md",
-    "motion-duration-fast",
-    "motion-easing-linear",
-    "spacing-36",
-    "spacing-2",
-    "color-border-focus",
-    "color-background-disabled",
-    "color-text-disabled",
-    "spacing-6",
-    "spacing-8",
+    "button-gap",
+    "button-weight",
+    "button-radius",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "size-target-minimum",
+    "button-padding-x-xsmall",
     "typography-scale-label-xsmall-font-size",
     "typography-scale-label-xsmall-line-height",
-    "spacing-28",
-    "radius-component-sm",
-    "spacing-10",
-    "spacing-12",
+    "button-height-xsmall",
+    "button-radius-small",
+    "button-padding-x-small",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-line-height",
-    "spacing-14",
-    "spacing-16",
+    "button-height-small",
+    "button-padding-x-medium",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-line-height",
-    "spacing-48",
-    "spacing-20",
+    "button-height-medium",
+    "button-padding-x-large",
     "typography-scale-label-large-font-size",
     "typography-scale-label-large-line-height",
-    "spacing-56",
+    "button-height-large",
     "color-action-primary",
     "color-action-primary-text",
-    "color-action-primary-hover",
-    "color-action-primary-active",
     "color-action-secondary",
     "color-action-secondary-text",
-    "color-action-secondary-hover",
-    "color-action-secondary-active",
+    "color-action-ghost",
     "color-action-ghost-text",
-    "color-action-ghost-hover",
-    "color-action-ghost-active",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-inverse",
     "color-action-destructive",
     "color-action-destructive-text",
+    "color-action-destructive-quiet-text",
+    "color-background-hover",
+    "color-accent-layer-hover",
+    "color-text-subtle",
+    "color-background-active",
+    "color-accent-layer-active",
+    "size-icon-small",
+    "border-width-strong",
+    "radius-component-full",
+    "motion-semantic-duration-loop",
+    "motion-semantic-easing-linear",
+    "button-spinner-ring-opacity",
+    "button-spinner-primary",
+    "button-spinner-secondary",
+    "button-spinner-tertiary",
+    "button-spinner-danger",
+    "button-spinner-danger-quiet",
+    "size-icon-xsmall",
+    "size-icon-medium",
+    "size-icon-large",
+    "button-ring-width",
+    "color-border-selected",
+    "button-ring-inner",
     "color-action-destructive-hover",
-    "color-action-destructive-active",
-    "color-feedback-danger-bg",
-    "color-feedback-danger-text",
-    "radius-full",
-    "spacing-24"
+    "color-background-disabled",
+    "color-text-disabled",
+    "color-border-focus"
   ]
 }

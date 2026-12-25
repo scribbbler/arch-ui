@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useThemeSection } from '../Theme';
+import { watchThemes } from './watchThemes';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -12,6 +14,32 @@ export interface PortalProps {
   container?: HTMLElement | null;
 }
 
+/* ─── Theme ──────────────────────────────────────────────────────────────────── */
+
+/** What sets a theme, an accent or a density. The dark class works like data-theme="dark". */
+const SETTINGS = [
+  ['data-theme', '[data-theme], .dark'],
+  ['data-accent', '[data-accent]'],
+  ['data-density', '[data-density]'],
+] as const;
+
+type Settings = Partial<Record<(typeof SETTINGS)[number][0], string>>;
+
+/** The closest element that sets each one. */
+const findSources = (origin: Element | null) =>
+  SETTINGS.map(([name, selector]) => [name, origin?.closest(selector)] as const);
+
+/** The settings that `target` would lose, because it is outside the element that has them. */
+const readSettings = (sources: ReturnType<typeof findSources>, target: Element): Settings =>
+  Object.fromEntries(
+    sources.flatMap(([name, source]) => {
+      if (!source || source.contains(target)) return [];
+      const isDarkClass = name === 'data-theme' && source.classList.contains('dark');
+      const value = source.getAttribute(name) ?? (isDarkClass && 'dark');
+      return value ? [[name, value]] : [];
+    })
+  );
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -20,6 +48,9 @@ export interface PortalProps {
  * Renders children into a DOM node outside the current React tree via
  * `createPortal`. Use this as the rendering layer for overlays, tooltips,
  * modals, and drawers.
+ *
+ * The content gets a wrapper. When the Portal sits in a section with its own theme,
+ * accent or density, the wrapper has the same settings, and follows later changes.
  *
  * @example
  * <Portal>
@@ -32,20 +63,42 @@ export interface PortalProps {
  * </Portal>
  */
 function Portal({ children, container = null }: PortalProps) {
-  const [mounted, setMounted] = useState(false);
+  const section = useThemeSection();
+  const markerRef = useRef<HTMLTemplateElement>(null);
+  /* The element the Portal is in. It stays the same for as long as the Portal is there. */
+  const originRef = useRef<Element | null>(null);
+  const [settings, setSettings] = useState<Settings | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  const updateSettings = useCallback(() => {
+    if (markerRef.current) originRef.current = markerRef.current.parentElement;
+    const next = readSettings(findSources(originRef.current), container ?? document.body);
+    setSettings((current) =>
+      current && SETTINGS.every(([name]) => current[name] === next[name]) ? current : next
+    );
+  }, [container]);
 
-  if (!mounted) {
-    return null;
-  }
+  /* Runs with every render too, so a ThemeProvider and its Portals change together. */
+  useEffect(updateSettings);
+  useEffect(() => watchThemes(document, updateSettings), [updateSettings]);
 
-  const target = container ?? document.body;
+  /* The first pass only marks where the Portal is. A template is never shown. */
+  if (!settings) return <template ref={markerRef} />;
 
-  return createPortal(children, target);
+  const classes = [section && 'superui-theme', settings['data-theme'] === 'dark' && 'dark']
+    .filter(Boolean)
+    .join(' ');
+
+  return createPortal(
+    /* Always there, because adding it later would start the content again from nothing. */
+    <div
+      {...settings}
+      className={classes || undefined}
+      style={section?.vars as React.CSSProperties | undefined}
+    >
+      {children}
+    </div>,
+    container ?? document.body
+  );
 }
 
 export { Portal };

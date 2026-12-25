@@ -1,0 +1,16 @@
+{
+  "app-shell": {
+    "sidebar-width": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "sidebar-width-collapsed": {
+      "$value": "{size.slot.large}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "breadcrumbs": {
+    "text": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "text-current": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "gap": {
+      "$value": "{spacing.component.sm}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "stepper": {
+    "radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.field.border}",
+      "$type": "color"
+    }
+  }
+}

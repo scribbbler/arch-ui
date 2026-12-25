@@ -7,6 +7,12 @@
 
 export interface ThemePrimitives {
   // Brand colors
+  /**
+   * One color for main buttons, checked controls, links, focus rings and progress.
+   * Give a solid hex, rgb(), hsl() or oklch() color, and the label and the other
+   * steps are worked out so they can be read. With any other color, also set
+   * `primaryColorText` and check the contrast yourself.
+   */
   primaryColor?: string;
   primaryColorHover?: string;
   primaryColorActive?: string;
@@ -44,6 +50,18 @@ export interface ThemeOverrides {
   /** Override any CSS custom property. Keys are token names without the -- prefix. */
   [tokenName: string]: string;
 }
+
+/** The built-in accents, or the name of your own `[data-accent]` rule. */
+export type Accent =
+  | 'black'
+  | 'blue'
+  | 'purple'
+  | 'magenta'
+  | 'teal'
+  | 'green'
+  | (string & Record<never, never>);
+
+export type Density = 'comfortable' | 'compact';
 
 export interface Theme {
   /** Human-readable name for the theme */

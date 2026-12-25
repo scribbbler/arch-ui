@@ -386,11 +386,6 @@
       "count": 1
     }
   },
-  "packages/components/src/Rating/Rating.css": {
-    "superui/no-hardcoded-values": {
-      "count": 4
-    }
-  },
   "packages/components/src/Select/Select.css": {
     "superui/no-hardcoded-values": {
       "count": 10

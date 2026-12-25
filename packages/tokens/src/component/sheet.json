@@ -1,0 +1,32 @@
+{
+  "sheet": {
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.sheet}",
+      "$type": "shadow"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "handle-width": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    },
+    "handle-height": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "handle": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "timepicker": {
+    "max-height": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -73,12 +73,19 @@
     ]
   },
   "tokens": [
-    "color-background-overlay",
-    "color-text-default",
-    "color-border-focus",
-    "spacing-2",
-    "radius-component-sm",
-    "radius-component-md",
-    "typography-weight-regular"
+    "z-semantic-behind",
+    "button-radius",
+    "button-radius-small",
+    "color-background-progress",
+    "motion-semantic-easing-linear",
+    "color-accent-control-active",
+    "color-background-track",
+    "color-feedback-danger-bg",
+    "color-accent-layer-hover",
+    "color-background-hover",
+    "color-accent-layer-active",
+    "typography-emphasis-regular",
+    "button-ring-width",
+    "button-ring-inner"
   ]
 }

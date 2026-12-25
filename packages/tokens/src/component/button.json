@@ -1,0 +1,84 @@
+{
+  "button": {
+    "radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "radius-small": {
+      "$value": "{radius.component.sm}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
+    },
+    "weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    },
+    "ring-width": {
+      "$value": "{border.width.focus}",
+      "$type": "dimension"
+    },
+    "ring-inner": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "spinner-primary": {
+      "$value": "{color.action.primary-text}",
+      "$type": "color"
+    },
+    "spinner-secondary": {
+      "$value": "{color.action.secondary-text}",
+      "$type": "color"
+    },
+    "spinner-tertiary": {
+      "$value": "{color.action.ghost-text}",
+      "$type": "color"
+    },
+    "spinner-danger": {
+      "$value": "{color.action.destructive-text}",
+      "$type": "color"
+    },
+    "spinner-danger-quiet": {
+      "$value": "{color.action.destructive-quiet-text}",
+      "$type": "color"
+    },
+    "spinner-ring-opacity": {
+      "$value": "{opacity.faint}",
+      "$type": "number"
+    },
+    "height-xsmall": {
+      "$value": "{size.control.xsmall}",
+      "$type": "dimension"
+    },
+    "height-small": {
+      "$value": "{size.control.small}",
+      "$type": "dimension"
+    },
+    "height-medium": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "height-large": {
+      "$value": "{size.control.large}",
+      "$type": "dimension"
+    },
+    "padding-x-xsmall": {
+      "$value": "{spacing.control.padding-x-xsmall}",
+      "$type": "dimension"
+    },
+    "padding-x-small": {
+      "$value": "{spacing.control.padding-x-small}",
+      "$type": "dimension"
+    },
+    "padding-x-medium": {
+      "$value": "{spacing.control.padding-x-medium}",
+      "$type": "dimension"
+    },
+    "padding-x-large": {
+      "$value": "{spacing.control.padding-x-large}",
+      "$type": "dimension"
+    }
+  }
+}

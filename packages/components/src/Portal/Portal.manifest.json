@@ -1,7 +1,7 @@
 {
   "name": "Portal",
   "version": "1.0.0",
-  "description": "Renders children into a DOM node outside the current React tree using createPortal. Defaults to document.body; accepts a custom container element.",
+  "description": "Renders children into a DOM node outside the current React tree using createPortal. Defaults to document.body; accepts a custom container element. Content keeps the theme, accent and density of the section it came from, also when they change later.",
   "status": "stable",
   "accessibility": {
     "notes": [

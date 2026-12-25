@@ -17,3 +17,6 @@ build/
 .env
 .env.*
 !.env.example
+# Steps of the token build. Only the finished files are committed
+packages/tokens/build/_internal/accent-*.css
+packages/tokens/build/_internal/density-*.css

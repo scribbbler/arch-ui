@@ -1,0 +1,36 @@
+{
+  "modal": {
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.overlay}",
+      "$type": "shadow"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-large}",
+      "$type": "dimension"
+    },
+    "width-small": {
+      "$value": "{size.overlay.small}",
+      "$type": "dimension"
+    },
+    "width-medium": {
+      "$value": "{size.overlay.medium}",
+      "$type": "dimension"
+    },
+    "width-large": {
+      "$value": "{size.overlay.large}",
+      "$type": "dimension"
+    },
+    "width-xlarge": {
+      "$value": "{size.container.xxlarge}",
+      "$type": "dimension"
+    }
+  }
+}

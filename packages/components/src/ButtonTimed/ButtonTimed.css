@@ -16,16 +16,16 @@
 .superui-button-timed__progress {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-semantic-behind);
   overflow: hidden;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--button-radius);
   pointer-events: none;
 }
 
 /* Same corners as Button, so the overlay and focus ring follow its shape. */
 .superui-button-timed--mini .superui-button-timed__progress,
 .superui-button-timed--compact .superui-button-timed__progress {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--button-radius-small);
 }
 
 /* Disabled text is already faint. The paused animation keeps its place. */
@@ -33,20 +33,15 @@
   visibility: hidden;
 }
 
-/* A quarter-strength overlay: each color-mix() halves it. Keeps text at 4.5:1. */
 .superui-button-timed__progress::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--color-background-overlay), transparent),
-    transparent
-  );
+  background-color: var(--color-background-progress);
   transform-origin: left;
   animation-name: superui-button-timed-countdown;
   animation-duration: var(--superui-button-timed-duration, 0s);
-  animation-timing-function: linear;
+  animation-timing-function: var(--motion-semantic-easing-linear);
   animation-fill-mode: both;
   animation-play-state: paused;
 }
@@ -59,10 +54,42 @@
   transform-origin: right;
 }
 
-/* White text on a solid fill gets more readable as the overlay gets darker. */
-.superui-button-timed--primary .superui-button-timed__progress::before,
-.superui-button-timed--danger-primary .superui-button-timed__progress::before {
-  background-color: var(--color-background-overlay);
+/* A solid step of its own color, so the bar shows on black and on light gray. */
+.superui-button-timed--primary .superui-button-timed__progress::before {
+  background-color: var(--color-accent-control-active);
+}
+
+/* Shows on light and dark gray, and leaves the label easy to read. */
+.superui-button-timed--secondary .superui-button-timed__progress::before,
+.superui-button-timed--tertiary .superui-button-timed__progress::before {
+  background-color: var(--color-background-track);
+}
+
+/* Red text can't be read over the bar and the pressed layer together. This red
+   tint keeps it above 4.5:1. */
+.superui-button-timed--danger-secondary .superui-button-timed__progress::before,
+.superui-button-timed--danger-tertiary .superui-button-timed__progress::before {
+  background-color: var(--color-feedback-danger-bg);
+}
+
+/* These solid bars cover the button's hover and pressed layer, so they get one too.
+   A stronger layer for pressed would make the label too hard to read, except on
+   the main button. */
+@media (hover: hover) {
+  .superui-button-timed--primary:hover:not(:disabled) .superui-button-timed__progress::before {
+    background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
+  }
+
+  .superui-button-timed--secondary:hover:not(:disabled) .superui-button-timed__progress::before,
+  .superui-button-timed--tertiary:hover:not(:disabled) .superui-button-timed__progress::before,
+  .superui-button-timed--danger-secondary:hover:not(:disabled) .superui-button-timed__progress::before,
+  .superui-button-timed--danger-tertiary:hover:not(:disabled) .superui-button-timed__progress::before {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-button-timed--primary:active:not(:disabled) .superui-button-timed__progress::before {
+  background-image: linear-gradient(var(--color-accent-layer-active) 0 0);
 }
 
 @keyframes superui-button-timed-countdown {
@@ -78,28 +105,21 @@
   }
 }
 
-/* ─── Kind: Secondary, pressed ──────────────────────────────────────────────── */
-/* The overlay needs stronger text than Button uses here. */
-
-.superui-button-timed--secondary:active:not(:disabled) {
-  color: var(--color-text-default);
-}
-
 /* ─── Timer text ────────────────────────────────────────────────────────────── */
 
 .superui-button-timed__timer {
-  font-weight: var(--typography-weight-regular);
+  font-weight: var(--typography-emphasis-regular);
   font-variant-numeric: tabular-nums;
 }
 
 /* ─── Focus visible ─────────────────────────────────────────────────────────── */
-/* The overlay covers the inner half of Button's focus ring, so draw that half
-   again above the overlay. */
+/* The overlay covers the gap inside Button's focus ring, so draw the gap again
+   above the overlay. */
 
 .superui-button-timed:focus-visible .superui-button-timed__progress::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 var(--spacing-2) var(--color-border-focus);
+  box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
 }

@@ -1,0 +1,20 @@
+{
+  "progress-bar": {
+    "height": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "track": {
+      "$value": "{color.background.track}",
+      "$type": "color"
+    },
+    "fill": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    }
+  }
+}

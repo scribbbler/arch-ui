@@ -1,0 +1,24 @@
+{
+  "icon": {
+    "size-xsmall": {
+      "$value": "{size.icon.xsmall}",
+      "$type": "dimension"
+    },
+    "size-small": {
+      "$value": "{size.icon.small}",
+      "$type": "dimension"
+    },
+    "size-medium": {
+      "$value": "{size.icon.medium}",
+      "$type": "dimension"
+    },
+    "size-large": {
+      "$value": "{size.icon.large}",
+      "$type": "dimension"
+    },
+    "size-xlarge": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "toast": {
+    "bg": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.lg}",
+      "$type": "shadow"
+    },
+    "width": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    }
+  }
+}

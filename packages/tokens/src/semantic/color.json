@@ -1,85 +1,660 @@
 {
   "color": {
     "background": {
-      "default": { "$value": "{color.white}", "$type": "color" },
-      "subtle": { "$value": "{color.gray.50}", "$type": "color" },
-      "muted": { "$value": "{color.gray.100}", "$type": "color" },
-      "inverse": { "$value": "{color.gray.900}", "$type": "color" },
-      "disabled": { "$value": "{color.gray.100}", "$type": "color" },
-      "overlay": { "$value": "rgba(0, 0, 0, 0.5)", "$type": "color" }
+      "default": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "{color.gray.100}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "disabled": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "{color.black-alpha.500}",
+        "$type": "color"
+      },
+      "track": {
+        "$value": "{color.gray.200}",
+        "$type": "color",
+        "$description": "Unfilled part of progress bars, sliders and switches"
+      },
+      "hover": {
+        "$value": "{color.black-alpha.40}",
+        "$type": "color",
+        "$description": "Tint laid over any surface under the pointer"
+      },
+      "active": {
+        "$value": "{color.black-alpha.80}",
+        "$type": "color",
+        "$description": "Tint laid over any surface while pressed"
+      },
+      "inverse-hover": {
+        "$value": "{color.white-alpha.100}",
+        "$type": "color",
+        "$description": "Tint laid over background.inverse under the pointer"
+      },
+      "inverse-active": {
+        "$value": "{color.white-alpha.150}",
+        "$type": "color",
+        "$description": "Tint laid over background.inverse while pressed"
+      },
+      "selected": {
+        "$value": "{color.accent.subtle}",
+        "$type": "color"
+      },
+      "progress": {
+        "$value": "{color.black-alpha.120}",
+        "$type": "color",
+        "$description": "Time left, drawn over a button that is not the main one"
+      }
     },
     "text": {
-      "default": { "$value": "{color.gray.900}", "$type": "color" },
-      "subtle": { "$value": "{color.gray.600}", "$type": "color" },
-      "placeholder": { "$value": "{color.gray.400}", "$type": "color" },
-      "disabled": { "$value": "{color.gray.300}", "$type": "color" },
-      "inverse": { "$value": "{color.white}", "$type": "color" },
-      "link": { "$value": "{color.blue.600}", "$type": "color" },
-      "link-visited": { "$value": "{color.purple.600}", "$type": "color" },
-      "link-hover": { "$value": "{color.blue.700}", "$type": "color" },
-      "danger": { "$value": "{color.red.600}", "$type": "color" },
-      "success": { "$value": "{color.green.600}", "$type": "color" },
-      "warning": { "$value": "{color.yellow.700}", "$type": "color" },
-      "info": { "$value": "{color.blue.600}", "$type": "color" }
+      "default": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{color.gray.700}",
+        "$type": "color"
+      },
+      "placeholder": {
+        "$value": "{color.gray.700}",
+        "$type": "color"
+      },
+      "disabled": {
+        "$value": "{color.gray.400}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "link": {
+        "$value": "{color.accent.text}",
+        "$type": "color"
+      },
+      "link-visited": {
+        "$value": "{color.gray.600}",
+        "$type": "color"
+      },
+      "link-hover": {
+        "$value": "{color.accent.text-hover}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.600}",
+        "$type": "color"
+      },
+      "success": {
+        "$value": "{color.green.600}",
+        "$type": "color"
+      },
+      "warning": {
+        "$value": "{color.yellow.600}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "info": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      }
     },
     "action": {
-      "primary": { "$value": "{color.blue.600}", "$type": "color" },
-      "primary-hover": { "$value": "{color.blue.700}", "$type": "color" },
-      "primary-active": { "$value": "{color.blue.800}", "$type": "color" },
-      "primary-text": { "$value": "{color.white}", "$type": "color" },
-      "secondary": { "$value": "{color.gray.100}", "$type": "color" },
-      "secondary-hover": { "$value": "{color.gray.200}", "$type": "color" },
-      "secondary-active": { "$value": "{color.gray.300}", "$type": "color" },
-      "secondary-text": { "$value": "{color.gray.800}", "$type": "color" },
-      "ghost": { "$value": "transparent", "$type": "color" },
-      "ghost-hover": { "$value": "{color.gray.100}", "$type": "color" },
-      "ghost-active": { "$value": "{color.gray.200}", "$type": "color" },
-      "ghost-text": { "$value": "{color.gray.800}", "$type": "color" },
-      "destructive": { "$value": "{color.red.600}", "$type": "color" },
-      "destructive-hover": { "$value": "{color.red.700}", "$type": "color" },
-      "destructive-active": { "$value": "{color.red.800}", "$type": "color" },
-      "destructive-text": { "$value": "{color.white}", "$type": "color" }
+      "primary": {
+        "$value": "{color.accent.fill}",
+        "$type": "color"
+      },
+      "primary-hover": {
+        "$value": "{color.accent.fill-hover}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "primary-active": {
+        "$value": "{color.accent.fill-active}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "primary-text": {
+        "$value": "{color.accent.fill-text}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
+      "secondary-hover": {
+        "$value": "{color.gray.200}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "secondary-active": {
+        "$value": "{color.gray.300}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "secondary-text": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "ghost": {
+        "$value": "{color.black-alpha.0}",
+        "$type": "color"
+      },
+      "ghost-hover": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
+      "ghost-active": {
+        "$value": "{color.gray.100}",
+        "$type": "color"
+      },
+      "ghost-text": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "destructive": {
+        "$value": "{color.red.600}",
+        "$type": "color"
+      },
+      "destructive-hover": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      },
+      "destructive-active": {
+        "$value": "{color.red.800}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "destructive-text": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "destructive-quiet-text": {
+        "$value": "{color.red.700}",
+        "$type": "color",
+        "$description": "Text of the quieter delete buttons"
+      }
     },
     "border": {
-      "default": { "$value": "{color.gray.200}", "$type": "color" },
-      "subtle": { "$value": "{color.gray.100}", "$type": "color" },
-      "strong": { "$value": "{color.gray.400}", "$type": "color" },
-      "focus": { "$value": "{color.blue.500}", "$type": "color" },
-      "danger": { "$value": "{color.red.500}", "$type": "color" },
-      "success": { "$value": "{color.green.500}", "$type": "color" },
-      "warning": { "$value": "{color.yellow.500}", "$type": "color" },
-      "disabled": { "$value": "{color.gray.200}", "$type": "color" },
-      "selected": { "$value": "{color.black}", "$type": "color" }
+      "default": {
+        "$value": "{color.gray.200}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{color.gray.100}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{color.gray.500}",
+        "$type": "color"
+      },
+      "focus": {
+        "$value": "{color.accent.focus}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.600}",
+        "$type": "color"
+      },
+      "success": {
+        "$value": "{color.green.600}",
+        "$type": "color"
+      },
+      "warning": {
+        "$value": "{color.yellow.600}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "disabled": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
+      "selected": {
+        "$value": "{color.accent.border}",
+        "$type": "color"
+      },
+      "divider": {
+        "$value": "{color.gray.200}",
+        "$type": "color",
+        "$description": "Lines between rows, sections and cells. Never the outline of a control"
+      },
+      "control": {
+        "$value": "{color.gray.700}",
+        "$type": "color",
+        "$description": "Outline of checkboxes, radios and switches. At least 3:1"
+      }
     },
     "feedback": {
-      "danger-bg": { "$value": "{color.red.50}", "$type": "color" },
-      "danger-text": { "$value": "{color.red.700}", "$type": "color" },
-      "danger-border": { "$value": "{color.red.200}", "$type": "color" },
-      "success-bg": { "$value": "{color.green.50}", "$type": "color" },
-      "success-text": { "$value": "{color.green.700}", "$type": "color" },
-      "success-border": { "$value": "{color.green.200}", "$type": "color" },
-      "warning-bg": { "$value": "{color.yellow.50}", "$type": "color" },
-      "warning-text": { "$value": "{color.yellow.700}", "$type": "color" },
-      "warning-border": { "$value": "{color.yellow.200}", "$type": "color" },
-      "info-bg": { "$value": "{color.blue.50}", "$type": "color" },
-      "info-text": { "$value": "{color.blue.700}", "$type": "color" },
-      "info-border": { "$value": "{color.blue.200}", "$type": "color" }
+      "danger-bg": {
+        "$value": "{color.red.50}",
+        "$type": "color"
+      },
+      "danger-text": {
+        "$value": "{color.red.700}",
+        "$type": "color"
+      },
+      "danger-border": {
+        "$value": "{color.red.100}",
+        "$type": "color"
+      },
+      "success-bg": {
+        "$value": "{color.green.50}",
+        "$type": "color"
+      },
+      "success-text": {
+        "$value": "{color.green.700}",
+        "$type": "color"
+      },
+      "success-border": {
+        "$value": "{color.green.100}",
+        "$type": "color"
+      },
+      "warning-bg": {
+        "$value": "{color.yellow.50}",
+        "$type": "color"
+      },
+      "warning-text": {
+        "$value": "{color.yellow.700}",
+        "$type": "color"
+      },
+      "warning-border": {
+        "$value": "{color.yellow.100}",
+        "$type": "color"
+      },
+      "info-bg": {
+        "$value": "{color.blue.50}",
+        "$type": "color"
+      },
+      "info-text": {
+        "$value": "{color.blue.700}",
+        "$type": "color"
+      },
+      "info-border": {
+        "$value": "{color.blue.100}",
+        "$type": "color"
+      }
     },
     "surface": {
-      "base": { "$value": "{color.white}", "$type": "color" },
-      "raised": { "$value": "{color.white}", "$type": "color" },
-      "overlay": { "$value": "{color.white}", "$type": "color" },
-      "sunken": { "$value": "{color.gray.50}", "$type": "color" }
+      "base": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "raised": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "overlay": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "sunken": {
+        "$value": "{color.gray.50}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      }
     },
     "icon": {
-      "default": { "$value": "{color.gray.700}", "$type": "color" },
-      "subtle": { "$value": "{color.gray.400}", "$type": "color" },
-      "disabled": { "$value": "{color.gray.300}", "$type": "color" },
-      "inverse": { "$value": "{color.white}", "$type": "color" },
-      "danger": { "$value": "{color.red.500}", "$type": "color" },
-      "success": { "$value": "{color.green.500}", "$type": "color" },
-      "warning": { "$value": "{color.yellow.500}", "$type": "color" },
-      "info": { "$value": "{color.blue.500}", "$type": "color" }
+      "default": {
+        "$value": "{color.black}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{color.gray.600}",
+        "$type": "color"
+      },
+      "disabled": {
+        "$value": "{color.gray.400}",
+        "$type": "color"
+      },
+      "inverse": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.600}",
+        "$type": "color"
+      },
+      "success": {
+        "$value": "{color.green.600}",
+        "$type": "color"
+      },
+      "warning": {
+        "$value": "{color.yellow.600}",
+        "$type": "color"
+      },
+      "info": {
+        "$value": "{color.blue.600}",
+        "$type": "color"
+      },
+      "empty": {
+        "$value": "{color.gray.500}",
+        "$type": "color",
+        "$description": "Empty stars. 3:1 against the page and against a filled one"
+      }
+    },
+    "accent": {
+      "light": {
+        "fill": {
+          "$value": "{color.black}",
+          "$type": "color"
+        },
+        "fill-text": {
+          "$value": "{color.white}",
+          "$type": "color"
+        },
+        "fill-hover": {
+          "$value": "{color.gray.900}",
+          "$type": "color",
+          "$extensions": {
+            "superui.unused-by-components": true
+          }
+        },
+        "fill-active": {
+          "$value": "{color.gray.800}",
+          "$type": "color",
+          "$extensions": {
+            "superui.unused-by-components": true
+          }
+        },
+        "layer-hover": {
+          "$value": "{color.white-alpha.100}",
+          "$type": "color"
+        },
+        "layer-active": {
+          "$value": "{color.white-alpha.200}",
+          "$type": "color"
+        },
+        "control": {
+          "$value": "{color.black}",
+          "$type": "color"
+        },
+        "control-hover": {
+          "$value": "{color.gray.900}",
+          "$type": "color"
+        },
+        "control-active": {
+          "$value": "{color.gray.800}",
+          "$type": "color"
+        },
+        "subtle": {
+          "$value": "{color.gray.100}",
+          "$type": "color"
+        },
+        "subtle-text": {
+          "$value": "{color.black}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.black}",
+          "$type": "color"
+        },
+        "text-hover": {
+          "$value": "{color.gray.800}",
+          "$type": "color"
+        },
+        "text-active": {
+          "$value": "{color.gray.700}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.black}",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "{color.blue.600}",
+          "$type": "color"
+        }
+      },
+      "dark": {
+        "fill": {
+          "$value": "{color.gray-dark.800}",
+          "$type": "color"
+        },
+        "fill-text": {
+          "$value": "{color.black}",
+          "$type": "color"
+        },
+        "fill-hover": {
+          "$value": "{color.gray-dark.700}",
+          "$type": "color",
+          "$extensions": {
+            "superui.unused-by-components": true
+          }
+        },
+        "fill-active": {
+          "$value": "{color.gray-dark.600}",
+          "$type": "color",
+          "$extensions": {
+            "superui.unused-by-components": true
+          }
+        },
+        "layer-hover": {
+          "$value": "{color.black-alpha.40}",
+          "$type": "color"
+        },
+        "layer-active": {
+          "$value": "{color.black-alpha.80}",
+          "$type": "color"
+        },
+        "control": {
+          "$value": "{color.gray-dark.900}",
+          "$type": "color"
+        },
+        "control-hover": {
+          "$value": "{color.gray-dark.800}",
+          "$type": "color"
+        },
+        "control-active": {
+          "$value": "{color.gray-dark.700}",
+          "$type": "color"
+        },
+        "subtle": {
+          "$value": "{color.gray-dark.200}",
+          "$type": "color"
+        },
+        "subtle-text": {
+          "$value": "{color.gray-dark.900}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.gray-dark.900}",
+          "$type": "color"
+        },
+        "text-hover": {
+          "$value": "{color.gray-dark.700}",
+          "$type": "color"
+        },
+        "text-active": {
+          "$value": "{color.gray-dark.600}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.gray-dark.900}",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "{color.blue.400}",
+          "$type": "color"
+        }
+      },
+      "fill": {
+        "$value": "{color.accent.light.fill}",
+        "$type": "color",
+        "$description": "Main buttons"
+      },
+      "fill-text": {
+        "$value": "{color.accent.light.fill-text}",
+        "$type": "color",
+        "$description": "Text and icons on the fill"
+      },
+      "fill-hover": {
+        "$value": "{color.accent.light.fill-hover}",
+        "$type": "color",
+        "$description": "Solid fill under the pointer, for a button of your own",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "fill-active": {
+        "$value": "{color.accent.light.fill-active}",
+        "$type": "color",
+        "$description": "The same while pressed",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "layer-hover": {
+        "$value": "{color.accent.light.layer-hover}",
+        "$type": "color",
+        "$description": "See-through layer over the fill under the pointer"
+      },
+      "layer-active": {
+        "$value": "{color.accent.light.layer-active}",
+        "$type": "color",
+        "$description": "See-through layer over the fill while pressed"
+      },
+      "control": {
+        "$value": "{color.accent.light.control}",
+        "$type": "color",
+        "$description": "Checked boxes, switches and dots"
+      },
+      "control-hover": {
+        "$value": "{color.accent.light.control-hover}",
+        "$type": "color",
+        "$description": "Checked control under the pointer"
+      },
+      "control-active": {
+        "$value": "{color.accent.light.control-active}",
+        "$type": "color",
+        "$description": "Checked control while pressed"
+      },
+      "subtle": {
+        "$value": "{color.accent.light.subtle}",
+        "$type": "color",
+        "$description": "Soft background for a chosen row or item"
+      },
+      "subtle-text": {
+        "$value": "{color.accent.light.subtle-text}",
+        "$type": "color",
+        "$description": "Text and links on the soft background, or on any grey background"
+      },
+      "text": {
+        "$value": "{color.accent.light.text}",
+        "$type": "color",
+        "$description": "Links, active tabs and icons on a white or raised background"
+      },
+      "text-hover": {
+        "$value": "{color.accent.light.text-hover}",
+        "$type": "color",
+        "$description": "Links under the pointer"
+      },
+      "text-active": {
+        "$value": "{color.accent.light.text-active}",
+        "$type": "color",
+        "$description": "Links while pressed"
+      },
+      "border": {
+        "$value": "{color.accent.light.border}",
+        "$type": "color",
+        "$description": "Active tab line, selected outline, progress"
+      },
+      "focus": {
+        "$value": "{color.accent.light.focus}",
+        "$type": "color",
+        "$description": "Focus ring on every control, fields included"
+      }
+    },
+    "field": {
+      "bg": {
+        "$value": "{color.white}",
+        "$type": "color",
+        "$description": "Fill of a field you can edit"
+      },
+      "bg-readonly": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
+      "bg-disabled": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.gray.300}",
+        "$type": "color",
+        "$description": "Light outline at rest. Below 3:1 by the owner's choice"
+      },
+      "border-readonly": {
+        "$value": "{color.gray.200}",
+        "$type": "color"
+      },
+      "text-disabled": {
+        "$value": "{color.gray.400}",
+        "$type": "color"
+      },
+      "border-danger": {
+        "$value": "{color.border.danger}",
+        "$type": "color"
+      },
+      "border-success": {
+        "$value": "{color.border.success}",
+        "$type": "color"
+      },
+      "border-disabled": {
+        "$value": "{color.black-alpha.0}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.text.default}",
+        "$type": "color"
+      },
+      "placeholder": {
+        "$value": "{color.text.placeholder}",
+        "$type": "color"
+      },
+      "label": {
+        "$value": "{color.text.default}",
+        "$type": "color"
+      },
+      "icon": {
+        "$value": "{color.icon.default}",
+        "$type": "color"
+      },
+      "border-typing": {
+        "$value": "{color.accent.border}",
+        "$type": "color",
+        "$description": "Thick outline of a field while someone types in it"
+      }
     }
   }
 }

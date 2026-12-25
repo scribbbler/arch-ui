@@ -1,0 +1,20 @@
+{
+  "spinner": {
+    "color": {
+      "$value": "{color.accent.text}",
+      "$type": "color"
+    },
+    "track": {
+      "$value": "{color.background.track}",
+      "$type": "color"
+    },
+    "width": {
+      "$value": "{border.width.strong}",
+      "$type": "dimension"
+    },
+    "speed": {
+      "$value": "{motion.semantic.duration.loop}",
+      "$type": "duration"
+    }
+  }
+}

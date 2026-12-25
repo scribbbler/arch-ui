@@ -33,8 +33,8 @@ In CSS output, tokens are prefixed with `--` and segments are separated by `-`:
 ```css
 --color-action-primary
 --color-action-primary-hover
---spacing-component-padding-md
---radius-button
+--spacing-component-md
+--button-radius
 ```
 
 ---
@@ -51,8 +51,10 @@ Always start with one of these categories. Do not invent new categories.
 | `typography` | Font family, size, weight, line height |
 | `shadow` | Box shadows |
 | `motion` | Duration, easing, delay |
-| `size` | Fixed widths, heights, icon sizes |
+| `size` | Fixed widths, heights, icon sizes, and how much something grows (`size-scale-*`, no unit) |
+| `opacity` | How see-through a whole element is, from 0 to 1. For a see-through colour, use a `color` token |
 | `z` | Z-index values |
+| `breakpoint` | Screen and container sizes where the layout changes. Primitive only |
 | `border` | Border width (not colour — that is `color-border-*`) |
 
 ---
@@ -73,12 +75,17 @@ typography-size-14
 typography-weight-semibold
 shadow-sm
 motion-duration-fast
+opacity-25
+size-scale-135
+breakpoint-medium
 ```
 
 Rules:
 - Colour steps are numeric: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950
 - Spacing steps are the pixel value as a number: `spacing-4` = 4px
+- Opacity steps are the percentage: `opacity-25` = 0.25. Scale steps are the percentage too: `size-scale-135` = 1.35
 - Named scales (sm, md, lg) only for radius, shadow, and motion — not colour or spacing
+- CSS can't read a breakpoint token inside `@media` or `@container`. Write its number there, as `(width < 600px)` or `(width >= 600px)`. The token check fails a number that is not in `primitive/breakpoint.json`
 
 ---
 
@@ -105,23 +112,27 @@ color-border-focus
 color-border-danger
 color-feedback-danger-bg
 color-feedback-success-bg
-spacing-layout-section
-spacing-layout-page
-spacing-component-gap-sm
-spacing-component-gap-md
-spacing-component-padding-sm
-spacing-component-padding-md
+spacing-layout-section-gap
+spacing-layout-page-gutter
+spacing-component-sm
+spacing-component-md
+spacing-control-gap
+spacing-container-padding-medium
 radius-component-sm
 radius-component-md
 radius-component-full
 shadow-component-sm
 shadow-component-md
 shadow-overlay
+opacity-faint
+motion-semantic-delay-short
+size-scale-selected
 ```
 
 Rules:
 - Never name a semantic token after its primitive value (`color-blue` is wrong, `color-action-primary` is right)
 - States go at the end: `hover`, `focus`, `active`, `disabled`, `error`, `selected`
+- Waits before something opens on hover are `delay`, not `duration`. Reduced motion sets durations to 0 and leaves delays alone
 - Variants go before states: `color-action-primary-hover` not `color-hover-action-primary`
 
 ---

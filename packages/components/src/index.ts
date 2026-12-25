@@ -277,6 +277,8 @@ export {
   themeToStyleVars,
   LightTheme,
   DarkTheme,
+  type Accent,
+  type Density,
   type Theme,
   type ThemePrimitives,
   type ThemeOverrides,

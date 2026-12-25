@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { createStyleResolver, interactions } from '../test-utils/cascade';
+import { createStyleResolver, interactions, readSource } from '../test-utils/cascade';
 import { contrast } from '../test-utils/contrast';
 import { Banner } from '../Banner';
 import { ButtonGroup } from '../ButtonGroup';
@@ -32,66 +32,68 @@ const allKinds: ButtonKind[] = [
   'dangerSecondary',
   'dangerTertiary',
 ];
-const selectableKinds: ButtonKind[] = ['primary', 'secondary', 'tertiary', 'dangerPrimary'];
+const selectableKinds = allKinds.filter((kind) => kind !== 'minimal');
 
-/**
- * Selected secondary at rest in the dark theme is 4.17:1, because the dark
- * color-action-primary token is a mid blue. Remove this exception if that
- * token changes.
- */
-const minimumContrast = (kind: ButtonKind, theme: string, name: string) =>
-  kind === 'secondary' && theme === 'dark' && name === 'rest' ? 4.1 : 4.5;
+const toValue = (token: string) => `var(--${token})`;
+const layer = (token: string) => (token ? `linear-gradient(var(--${token}) 0 0)` : 'none');
 
-/** Expected [background, text] tokens for each kind when not selected. */
-const unselectedColors: Record<ButtonKind, Record<'rest' | 'hover' | 'pressed', [string, string]>> = {
-  primary: {
-    rest: ['color-action-primary', 'color-action-primary-text'],
-    hover: ['color-action-primary-hover', 'color-action-primary-text'],
-    pressed: ['color-action-primary-active', 'color-action-primary-text'],
-  },
-  secondary: {
-    rest: ['color-action-secondary', 'color-action-secondary-text'],
-    hover: ['color-action-secondary-hover', 'color-action-secondary-text'],
-    pressed: ['color-action-secondary-active', 'color-action-secondary-text'],
-  },
-  tertiary: {
-    rest: ['transparent', 'color-action-ghost-text'],
-    hover: ['color-action-ghost-hover', 'color-action-ghost-text'],
-    pressed: ['color-action-ghost-active', 'color-action-ghost-text'],
-  },
-  minimal: {
-    rest: ['transparent', 'color-text-default'],
-    hover: ['transparent', 'color-text-subtle'],
-    pressed: ['transparent', 'color-text-subtle'],
-  },
-  dangerPrimary: {
-    rest: ['color-action-destructive', 'color-action-destructive-text'],
-    hover: ['color-action-destructive-hover', 'color-action-destructive-text'],
-    pressed: ['color-action-destructive-active', 'color-action-destructive-text'],
-  },
-  dangerSecondary: {
-    rest: ['color-feedback-danger-bg', 'color-feedback-danger-text'],
-    hover: ['color-action-destructive', 'color-action-destructive-text'],
-    pressed: ['color-action-destructive-active', 'color-action-destructive-text'],
-  },
-  dangerTertiary: {
-    rest: ['transparent', 'color-feedback-danger-text'],
-    hover: ['color-feedback-danger-bg', 'color-feedback-danger-text'],
-    pressed: ['color-action-destructive', 'color-action-destructive-text'],
-  },
+/** Expected [fill, text] tokens for each kind. Hover and pressed keep both. */
+const colors: Record<ButtonKind, [string, string]> = {
+  primary: ['color-action-primary', 'color-action-primary-text'],
+  secondary: ['color-action-secondary', 'color-action-secondary-text'],
+  tertiary: ['color-action-ghost', 'color-action-ghost-text'],
+  minimal: ['color-action-ghost', 'color-action-ghost-text'],
+  dangerPrimary: ['color-action-destructive', 'color-action-destructive-text'],
+  dangerSecondary: ['color-action-secondary', 'color-action-destructive-quiet-text'],
+  dangerTertiary: ['color-action-ghost', 'color-action-destructive-quiet-text'],
 };
 
-const toValue = (token: string) => (token === 'transparent' ? token : `var(--${token})`);
+/** The see-through layer over the fill. */
+const quietLayers = { rest: '', hover: 'color-background-hover', pressed: 'color-background-active' };
+const mainLayers = { rest: '', hover: 'color-accent-layer-hover', pressed: 'color-accent-layer-active' };
 
-describe('Button styles — unselected colors', () => {
+const ring = 'var(--button-ring-width) solid var(--color-border-focus)';
+const gap = 'inset 0 0 0 var(--button-ring-width) var(--button-ring-inner)';
+
+/**
+ * Delete buttons in dark, kept like this on purpose. Record 0017 lists them under
+ * "Kept like Base, below our contrast target". Remove an entry if its color changes.
+ */
+const approvedLimits: Record<string, number> = {
+  'dark dangerPrimary pressed': 4.2,
+  'dark dangerSecondary hover': 4.2,
+  'dark dangerSecondary pressed': 3.6,
+};
+
+describe('Button styles — colors', () => {
   describe.each(allKinds)('%s', (kind) => {
     it.each(interactions)('uses the $name colors ($states)', ({ name, states }) => {
       render(<Button kind={kind}>Label</Button>);
       const button = screen.getByRole('button');
-      const [background, text] = unselectedColors[kind][name];
-      expect(resolveStyle(button, 'background-color', states)).toBe(toValue(background));
-      expect(resolveStyle(button, 'color', states)).toBe(toValue(text));
+      const [fill, text] = colors[kind];
+      const isMinimal = kind === 'minimal';
+      const layers = kind === 'primary' ? mainLayers : quietLayers;
+
+      expect(resolveStyle(button, 'background-color', states)).toBe(toValue(fill));
+      expect(resolveStyle(button, 'color', states)).toBe(
+        toValue(isMinimal && name !== 'rest' ? 'color-text-subtle' : text)
+      );
+      expect(resolveStyle(button, 'background-image', states)).toBe(
+        layer(isMinimal ? '' : layers[name])
+      );
       expect(resolveStyle(button, 'box-shadow', states)).toBe('');
+    });
+
+    it.each(['light', 'dark'] as const)('has readable text in the %s theme', (theme) => {
+      render(<Button kind={kind}>Label</Button>);
+      const button = screen.getByRole('button');
+      interactions.forEach(({ name, states }) => {
+        const get = (property: string) => resolveStyle(button, property, states);
+        expect(
+          contrast(get('color'), [get('background-color'), get('background-image')], theme),
+          name
+        ).toBeGreaterThanOrEqual(approvedLimits[`${theme} ${kind} ${name}`] ?? 4.5);
+      });
     });
   });
 });
@@ -99,30 +101,41 @@ describe('Button styles — unselected colors', () => {
 describe('Button styles — selected contrast', () => {
   describe.each(selectableKinds)('%s', (kind) => {
     describe.each(['light', 'dark'] as const)('%s theme', (theme) => {
-      it.each(interactions)('has readable text: $name ($states)', ({ name, states }) => {
+      it.each(interactions)('has readable text: $name ($states)', ({ states }) => {
         render(<Button kind={kind} isSelected>Label</Button>);
         const button = screen.getByRole('button');
         const text = resolveStyle(button, 'color', states);
         const background = resolveStyle(button, 'background-color', states);
+        const image = resolveStyle(button, 'background-image', states);
 
-        // An inset shadow would paint over the background being measured.
-        expect(resolveStyle(button, 'box-shadow', states)).toBe('');
-        expect(contrast(text, [background], theme)).toBeGreaterThanOrEqual(
-          minimumContrast(kind, theme, name)
-        );
+        /* The gap is a line at the edge, so nothing covers the background. */
+        expect(['', gap]).toContain(resolveStyle(button, 'box-shadow', states));
+        expect(contrast(text, [background, image], theme)).toBeGreaterThanOrEqual(4.5);
       });
     });
   });
 
-  it('gives selected secondary its own hover and pressed backgrounds', () => {
+  it('gives selected secondary the main fill and its layers', () => {
     render(<Button kind="secondary" isSelected>Label</Button>);
     const button = screen.getByRole('button');
-    expect(resolveStyle(button, 'background-color', ['hover'])).toBe(
-      'var(--color-action-primary-hover)'
-    );
-    expect(resolveStyle(button, 'background-color', ['hover', 'active'])).toBe(
-      'var(--color-action-primary-active)'
-    );
+    interactions.forEach(({ name, states }) => {
+      expect(resolveStyle(button, 'background-color', states)).toBe('var(--color-action-primary)');
+      expect(resolveStyle(button, 'background-image', states)).toBe(layer(mainLayers[name]));
+    });
+    expect(resolveStyle(button, 'outline')).toBe('none');
+  });
+
+  it.each([
+    ['primary', 'var(--color-border-selected)'],
+    ['tertiary', 'var(--color-border-selected)'],
+    ['dangerPrimary', 'var(--color-border-selected)'],
+    ['dangerTertiary', 'currentColor'],
+  ] as const)('gives selected %s a ring and keeps its fill', (kind, color) => {
+    render(<Button kind={kind} isSelected>Label</Button>);
+    const button = screen.getByRole('button');
+    expect(resolveStyle(button, 'background-color')).toBe(toValue(colors[kind][0]));
+    expect(resolveStyle(button, 'outline')).toBe(`var(--button-ring-width) solid ${color}`);
+    expect(resolveStyle(button, 'box-shadow')).toBe(gap);
   });
 });
 
@@ -133,21 +146,27 @@ describe('Button styles — focus ring', () => {
       const button = screen.getByRole('button');
 
       interactions.forEach(({ states }) => {
-        const shadow = resolveStyle(button, 'box-shadow', ['focus-visible', ...states]);
-        expect(shadow.replace(/\s+/g, ' ')).toBe(
-          'inset 0 0 0 var(--spacing-2) var(--color-border-focus), 0 0 0 var(--spacing-2) var(--color-border-focus)'
-        );
+        expect(resolveStyle(button, 'outline', ['focus-visible', ...states])).toBe(ring);
+        expect(resolveStyle(button, 'box-shadow', ['focus-visible', ...states])).toBe(gap);
       });
     });
+  });
+
+  it('shows nothing extra after a click', () => {
+    render(<Button>Label</Button>);
+    expect(resolveStyle(screen.getByRole('button'), 'outline', ['focus'])).toBe('none');
+  });
+
+  it('shows on a disabled link, which Tab can still reach', () => {
+    render(<Button as="a" href="/" disabled isSelected data-testid="button">Label</Button>);
+    expect(resolveStyle(screen.getByTestId('button'), 'outline', ['focus-visible'])).toBe(ring);
   });
 });
 
 describe('Button styles — disabled', () => {
   const variants = [
     { name: 'disabled button', props: { disabled: true } },
-    { name: 'loading button', props: { isLoading: true } },
     { name: 'disabled link', props: { as: 'a' as const, disabled: true } },
-    { name: 'loading link', props: { as: 'a' as const, isLoading: true } },
   ];
 
   describe.each(allKinds)('%s', (kind) => {
@@ -160,10 +179,64 @@ describe('Button styles — disabled', () => {
         expect(resolveStyle(button, 'background-color', states)).toBe(
           'var(--color-background-disabled)'
         );
+        expect(resolveStyle(button, 'background-image', states)).toBe('none');
         expect(resolveStyle(button, 'color', states)).toBe('var(--color-text-disabled)');
-        expect(resolveStyle(button, 'box-shadow', states)).toBe('');
+        expect(resolveStyle(button, 'outline', states)).toBe('none');
+        expect(resolveStyle(button, 'box-shadow', states)).toBe('none');
       });
     });
+  });
+});
+
+describe('Button styles — loading', () => {
+  const variants = [
+    { name: 'button', props: { isLoading: true } },
+    { name: 'link', props: { as: 'a' as const, isLoading: true } },
+  ];
+  const getSpinner = (button: HTMLElement) => {
+    const spinner = button.querySelector('.superui-button__spinner');
+    if (!spinner) throw new Error('No spinner');
+    return spinner;
+  };
+
+  describe.each(allKinds)('%s', (kind) => {
+    it.each(variants)('keeps its fill and text, and ignores the pointer: $name', ({ props }) => {
+      render(<Button kind={kind} data-testid="button" {...props}>Label</Button>);
+      const button = screen.getByTestId('button');
+      const [fill, text] = colors[kind];
+      interactions.forEach(({ states }) => {
+        expect(resolveStyle(button, 'background-color', states)).toBe(toValue(fill));
+        expect(resolveStyle(button, 'background-image', states)).toBe('none');
+        expect(resolveStyle(button, 'color', states)).toBe(toValue(text));
+      });
+      expect(resolveStyle(button, 'pointer-events')).toBe('none');
+    });
+
+    it.each([false, true])('has a spinner in the text color (selected: %s)', (isSelected) => {
+      render(<Button kind={kind} isSelected={isSelected} isLoading>Label</Button>);
+      const button = screen.getByRole('button');
+      const tokens = JSON.parse(readSource('../../tokens/build/json/tokens.json'));
+      const spinner = resolveStyle(getSpinner(button), 'color').slice(6, -1);
+      const text = resolveStyle(button, 'color').slice(6, -1);
+      expect(tokens[spinner].hex).toBe(tokens[text].hex);
+      expect(tokens[spinner].dark?.hex).toBe(tokens[text].dark?.hex);
+    });
+  });
+
+  it('puts the spinner next to the label, not above it', () => {
+    render(<Button isLoading>Label</Button>);
+    const button = screen.getByRole('button');
+    expect(resolveStyle(button, 'display')).toBe('inline-flex');
+    expect(resolveStyle(button, 'flex-direction')).toBe('');
+  });
+
+  it('draws a faint ring behind the moving arc', () => {
+    render(<Button isLoading>Label</Button>);
+    const spinner = getSpinner(screen.getByRole('button'));
+    expect(resolveStyle(spinner, 'border-block-start-color')).toBe('currentcolor');
+    expect(resolveStyle(spinner, 'opacity', [], '::before')).toBe(
+      'var(--button-spinner-ring-opacity)'
+    );
   });
 });
 
@@ -176,12 +249,10 @@ describe('Button styles — inside ButtonGroup', () => {
       </ButtonGroup>
     );
     const button = screen.getByRole('button', { name: 'One' });
-    expect(resolveStyle(button, 'background-color', ['hover'])).toBe(
-      'var(--color-action-primary-hover)'
+    expect(resolveStyle(button, 'background-image', ['hover'])).toBe(
+      layer('color-accent-layer-hover')
     );
-    expect(resolveStyle(button, 'box-shadow', ['focus-visible', 'hover'])).toContain(
-      'var(--color-border-focus)'
-    );
+    expect(resolveStyle(button, 'outline', ['focus-visible', 'hover'])).toBe(ring);
   });
 
   it('shows a selected button as disabled when the group is disabled', () => {
@@ -200,22 +271,17 @@ describe('Button styles — banner close buttons', () => {
   it.each([
     { name: 'Banner', banner: <Banner onClose={() => undefined}>Message</Banner> },
     { name: 'SystemBanner', banner: <SystemBanner onClose={() => undefined}>Message</SystemBanner> },
-  ])('$name keeps the hover and pressed colors and the focus ring', ({ banner }) => {
+  ])('$name keeps the hover and pressed colors and a focus ring', ({ banner }) => {
     render(banner);
     const button = screen.getByRole('button');
 
     // A box-shadow fill from the banner would paint over the button's background.
-    interactions.forEach(({ states }) => {
+    interactions.forEach(({ name, states }) => {
       expect(resolveStyle(button, 'box-shadow', states)).toBe('');
-      expect(resolveStyle(button, 'box-shadow', ['focus-visible', ...states])).toContain(
+      expect(resolveStyle(button, 'outline', ['focus-visible', ...states])).toContain(
         'var(--color-border-focus)'
       );
+      expect(resolveStyle(button, 'background-image', states)).toBe(layer(quietLayers[name]));
     });
-    expect(resolveStyle(button, 'background-color', ['hover'])).toBe(
-      'var(--color-action-ghost-hover)'
-    );
-    expect(resolveStyle(button, 'background-color', ['hover', 'active'])).toBe(
-      'var(--color-action-ghost-active)'
-    );
   });
 });

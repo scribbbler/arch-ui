@@ -1,0 +1,16 @@
+{
+  "skip-nav": {
+    "bg": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "layer": {
+      "$value": "{z.semantic.tooltip}",
+      "$type": "number"
+    }
+  }
+}

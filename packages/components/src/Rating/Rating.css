@@ -1,6 +1,5 @@
 /* Rating — Super UI component styles
    Visual design for rating.
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
@@ -16,7 +15,7 @@
   outline: none;
 }
 
-/* ─── Star item — inline-block, margin-right=scale300 (8px) ──────────────────── */
+/* ─── Star item ──────────────────────────────────────────────────────────────── */
 
 .superui-rating__star {
   display: inline-block;
@@ -25,41 +24,41 @@
   padding: 0;
   margin-block: 0;
   margin-inline-start: 0;
-  margin-inline-end: var(--spacing-8);
+  margin-inline-end: var(--spacing-component-sm);
   cursor: pointer;
-  transition: transform var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
   position: relative;
-  line-height: 1;
+  line-height: var(--typography-line-height-single);
 }
 
 .superui-rating__star:last-of-type {
   margin-inline-end: 0;
 }
 
-/* Focus — 3px solid borderAccent, offset 2px */
+/* Focus */
 .superui-rating__star:focus-visible {
-  outline: var(--spacing-4) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* Hover state */
 .superui-rating__star:hover:not(.superui-rating__star--readonly) {
-  color: var(--color-text-default);
+  color: var(--rating-icon-selected);
 }
 
-/* Filled star */
+/* Filled star. Follows the accent. */
 .superui-rating__star--filled {
-  color: var(--color-text-default);
+  color: var(--rating-icon-selected);
 }
 
 /* Empty star. Lighter than a filled star in both themes. */
 .superui-rating__star:not(.superui-rating__star--filled) {
-  color: var(--color-border-strong);
+  color: var(--rating-icon);
 }
 
-/* Selected state — scale(1.35) */
+/* Selected state */
 .superui-rating__star--selected {
-  transform: scale(1.35);
+  transform: scale(var(--size-scale-selected));
 }
 
 .superui-rating__star--readonly {
@@ -78,10 +77,10 @@
   inset-inline-start: 0;
   overflow: hidden;
   width: 50%;
-  color: var(--color-text-default);
+  color: var(--rating-icon-selected);
 }
 
-/* ─── Emoticon variant — margin-right=scale300, scale(1.1) on select ─────────── */
+/* ─── Emoticon variant — grows a little when chosen ──────────────────────── */
 
 .superui-rating__emoticon {
   display: inline-block;
@@ -90,19 +89,19 @@
   padding: 0;
   margin-block: 0;
   margin-inline-start: 0;
-  margin-inline-end: var(--spacing-8);
+  margin-inline-end: var(--spacing-component-sm);
   cursor: pointer;
-  transition: transform var(--motion-duration-fast) var(--motion-semantic-easing-default);
-  line-height: 1;
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+  line-height: var(--typography-line-height-single);
 }
 
 .superui-rating__emoticon:focus-visible {
-  outline: var(--spacing-4) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 .superui-rating__emoticon--selected {
-  transform: scale(1.1);
+  transform: scale(var(--size-scale-selected-subtle));
 }
 
 .superui-rating__emoticon--readonly {
@@ -113,30 +112,30 @@
 
 .superui-rating--sm .superui-rating__star,
 .superui-rating--sm .superui-rating__emoticon {
-  font-size: var(--spacing-16);
+  font-size: var(--size-icon-small);
 }
 
 .superui-rating--md .superui-rating__star,
 .superui-rating--md .superui-rating__emoticon {
-  font-size: var(--spacing-24);
+  font-size: var(--rating-icon-size);
 }
 
 .superui-rating--lg .superui-rating__star,
 .superui-rating--lg .superui-rating__emoticon {
-  font-size: var(--spacing-32);
+  font-size: var(--size-icon-xlarge);
 }
 
 /* ─── SVG icon sizing ────────────────────────────────────────────────────────── */
 
 .superui-rating__star svg,
 .superui-rating__emoticon svg {
-  width: 1em;
-  height: 1em;
+  width: var(--size-text-height);
+  height: var(--size-text-height);
   fill: currentColor;
 }
 
 .superui-rating__star-half-overlay svg {
-  width: 1em;
-  height: 1em;
+  width: var(--size-text-height);
+  height: var(--size-text-height);
   fill: currentColor;
 }

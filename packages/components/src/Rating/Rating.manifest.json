@@ -67,16 +67,20 @@
     ]
   },
   "tokens": [
+    "border-width-focus",
     "color-border-focus",
-    "color-border-strong",
-    "color-text-default",
-    "motion-duration-fast",
+    "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "spacing-16",
-    "spacing-2",
-    "spacing-24",
-    "spacing-32",
-    "spacing-4",
-    "spacing-8"
+    "rating-icon",
+    "rating-icon-selected",
+    "rating-icon-size",
+    "size-icon-small",
+    "size-icon-xlarge",
+    "size-scale-selected",
+    "size-scale-selected-subtle",
+    "size-text-height",
+    "spacing-component-sm",
+    "spacing-focus-offset",
+    "typography-line-height-single"
   ]
 }

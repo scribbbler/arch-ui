@@ -1,0 +1,8 @@
+{
+  "combobox": {
+    "max-height": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    }
+  }
+}

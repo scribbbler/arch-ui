@@ -1,5 +1,5 @@
 /* Button — Super UI component styles
-   Spacing follows the sizing scale. */
+   Sizes, corners and spinner colors come from the button tokens. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-inline-md);
+  gap: var(--button-gap);
 
   appearance: none;
   border: none;
@@ -24,41 +24,27 @@
   outline: none;
 
   font-family: inherit;
-  font-weight: var(--typography-weight-medium);
-  border-radius: var(--radius-component-md);
+  font-weight: var(--button-weight);
+  border-radius: var(--button-radius);
 
-  transition:
-    background var(--motion-duration-fast) var(--motion-easing-linear),
-    box-shadow var(--motion-duration-fast) var(--motion-easing-linear);
-}
-
-/* ─── Min touch target (WCAG 2.5.8) ──────────────────────────────────────────
-   Buttons under 48x48 expand their clickable area via a transparent
-   pseudo-element so the target meets the 48 px minimum without changing the
-   visual footprint of the button. */
-.superui-button--mini::before,
-.superui-button--compact::before {
-  content: '';
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline: 0;
-  block-size: var(--spacing-36);
-  min-block-size: var(--spacing-36);
-  transform: translateY(-50%);
+  transition: background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .superui-button { transition: none; }
 }
 
-/* ─── Focus — double border pattern ────────────────────────────────────────── */
-/* Only the focus ring uses box-shadow. Hover and pressed styles change
-   background-color, so they never replace the ring. */
-
-.superui-button:focus-visible {
-  box-shadow:
-    inset 0 0 0 var(--spacing-2) var(--color-border-focus),
-    0 0 0 var(--spacing-2) var(--color-border-focus);
+/* ─── Touch area ─────────────────────────────────────────────────────────────
+   A see-through layer keeps the clickable area 44px tall when the button is
+   shorter. It doesn't change the look or move anything. */
+.superui-button::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  block-size: 100%;
+  min-block-size: var(--size-target-minimum);
+  transform: translateY(-50%);
 }
 
 /* ─── Full width ─────────────────────────────────────────────────────────────── */
@@ -66,213 +52,169 @@
 .superui-button--full-width { width: 100%; }
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────
-   mini/xSmall: paddingY=6   paddingX=8   minH=28  font=LabelXSmall
-   compact/small: paddingY=10  paddingX=12  minH=36  font=LabelSmall
-   default/medium: paddingY=14  paddingX=16  minH=48  font=LabelMedium
-   large:   paddingY=16  paddingX=20  minH=56  font=LabelLarge
-   ──────────────────────────────────────────────────────────────────────────── */
+   The height comes from min-block-size, so there is no block padding. */
 
 .superui-button--mini {
-  padding-block: var(--spacing-6);
-  padding-inline: var(--spacing-8);
+  padding-inline: var(--button-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
-  min-block-size: var(--spacing-28);
-  border-radius: var(--radius-component-sm);
+  min-block-size: var(--button-height-xsmall);
+  border-radius: var(--button-radius-small);
 }
 
 .superui-button--compact {
-  padding-block: var(--spacing-10);
-  padding-inline: var(--spacing-12);
+  padding-inline: var(--button-padding-x-small);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  min-block-size: var(--spacing-36);
-  border-radius: var(--radius-component-sm);
+  min-block-size: var(--button-height-small);
+  border-radius: var(--button-radius-small);
 }
 
 .superui-button--default {
-  padding-block: var(--spacing-14);
-  padding-inline: var(--spacing-16);
+  padding-inline: var(--button-padding-x-medium);
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
-  min-block-size: var(--spacing-48);
+  min-block-size: var(--button-height-medium);
 }
 
 .superui-button--large {
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-20);
+  padding-inline: var(--button-padding-x-large);
   font-size: var(--typography-scale-label-large-font-size);
   line-height: var(--typography-scale-label-large-line-height);
-  min-block-size: var(--spacing-56);
+  min-block-size: var(--button-height-large);
 }
 
-/* ─── Kind: primary ─────────────────────────────────────────────────────────── */
+/* ─── Kinds ─────────────────────────────────────────────────────────────────── */
 
 .superui-button--primary {
   background-color: var(--color-action-primary);
   color: var(--color-action-primary-text);
 }
 
-@media (hover: hover) {
-  .superui-button--primary:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-action-primary-hover);
-  }
-}
-
-.superui-button--primary:active:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-action-primary-active);
-}
-
-/* ─── Kind: secondary ───────────────────────────────────────────────────────── */
-
 .superui-button--secondary {
   background-color: var(--color-action-secondary);
   color: var(--color-action-secondary-text);
 }
 
-@media (hover: hover) {
-  .superui-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-action-secondary-hover);
-  }
-}
-
-.superui-button--secondary:active:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-action-secondary-active);
-}
-
-/* ─── Kind: tertiary ────────────────────────────────────────────────────────── */
-
 .superui-button--tertiary {
-  background-color: transparent;
+  background-color: var(--color-action-ghost);
   color: var(--color-action-ghost-text);
 }
 
-@media (hover: hover) {
-  .superui-button--tertiary:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-action-ghost-hover);
-  }
-}
-
-.superui-button--tertiary:active:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-action-ghost-active);
-}
-
-/* ─── Kind: minimal — transparent, no hover background ─────────────────────── */
-
+/* No container in any state, so it lines up with nearby text. */
 .superui-button--minimal {
-  background-color: transparent;
-  color: var(--color-text-default);
+  background-color: var(--color-action-ghost);
+  color: var(--color-action-ghost-text);
   padding-inline: 0;
 }
-
-@media (hover: hover) {
-  .superui-button--minimal:hover:not(:disabled):not([aria-disabled="true"]) {
-    color: var(--color-text-subtle);
-  }
-}
-
-.superui-button--minimal:active:not(:disabled):not([aria-disabled="true"]) {
-  color: var(--color-text-subtle);
-}
-
-/* ─── Kind: dangerPrimary ───────────────────────────────────────────────────── */
 
 .superui-button--danger-primary {
   background-color: var(--color-action-destructive);
   color: var(--color-action-destructive-text);
 }
 
-@media (hover: hover) {
-  .superui-button--danger-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-action-destructive-hover);
-  }
-}
-
-.superui-button--danger-primary:active:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-action-destructive-active);
-}
-
-/* ─── Kind: dangerSecondary ─────────────────────────────────────────────────── */
-
 .superui-button--danger-secondary {
-  background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  background-color: var(--color-action-secondary);
+  color: var(--color-action-destructive-quiet-text);
 }
-
-@media (hover: hover) {
-  .superui-button--danger-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-action-destructive);
-    color: var(--color-action-destructive-text);
-  }
-}
-
-.superui-button--danger-secondary:active:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-action-destructive-active);
-  color: var(--color-action-destructive-text);
-}
-
-/* ─── Kind: dangerTertiary ──────────────────────────────────────────────────── */
 
 .superui-button--danger-tertiary {
-  background-color: transparent;
-  color: var(--color-feedback-danger-text);
+  background-color: var(--color-action-ghost);
+  color: var(--color-action-destructive-quiet-text);
 }
 
+/* ─── Hover and pressed ──────────────────────────────────────────────────────
+   A see-through layer over whatever fill the button has. */
+
 @media (hover: hover) {
-  .superui-button--danger-tertiary:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-feedback-danger-bg);
+  .superui-button:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+
+  .superui-button--primary:hover:not(:disabled):not([aria-disabled="true"]),
+  .superui-button--selected.superui-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
+  }
+
+  .superui-button--minimal:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-image: none;
+    color: var(--color-text-subtle);
   }
 }
 
-.superui-button--danger-tertiary:active:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-action-destructive);
-  color: var(--color-action-destructive-text);
+.superui-button:active:not(:disabled):not([aria-disabled="true"]) {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
+}
+
+.superui-button--primary:active:not(:disabled):not([aria-disabled="true"]),
+.superui-button--selected.superui-button--secondary:active:not(:disabled):not([aria-disabled="true"]) {
+  background-image: linear-gradient(var(--color-accent-layer-active) 0 0);
+}
+
+.superui-button--minimal:active:not(:disabled):not([aria-disabled="true"]) {
+  background-image: none;
+  color: var(--color-text-subtle);
 }
 
 /* ─── Loading ────────────────────────────────────────────────────────────────── */
+/* Keeps the fill and the label. */
 
 .superui-button--loading {
-  position: relative;
-  flex-direction: column;
-  cursor: wait;
+  cursor: progress;
   pointer-events: none;
 }
 
 .superui-button__spinner {
-  display: inline-block;
-  border-radius: var(--radius-full);
-  border-style: solid;
-  border-width: var(--spacing-2);
-  border-color: currentColor;
-  border-block-start-color: transparent;
-  border-inline-start-color: transparent;
-  border-inline-end-color: transparent;
-  box-sizing: border-box;
-  animation: superui-button-spin 600ms linear infinite;
+  position: relative;
   flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  border: var(--border-width-strong) solid transparent;
+  border-block-start-color: currentColor;
+  border-radius: var(--radius-component-full);
+  animation: superui-button-spin var(--motion-semantic-duration-loop) var(--motion-semantic-easing-linear) infinite;
 }
 
-/* Spinner sizes per button size */
-.superui-button--mini .superui-button__spinner,
-.superui-button--xsmall .superui-button__spinner {
-  inline-size: var(--spacing-12);
-  block-size: var(--spacing-12);
+/* A faint ring in the same color as the moving arc. */
+.superui-button__spinner::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--border-width-strong));
+  border: var(--border-width-strong) solid currentColor;
+  border-radius: inherit;
+  opacity: var(--button-spinner-ring-opacity);
 }
 
-.superui-button--compact .superui-button__spinner,
-.superui-button--small .superui-button__spinner {
-  inline-size: var(--spacing-16);
-  block-size: var(--spacing-16);
+/* One token for each kind. It matches the text of that kind. */
+.superui-button--primary .superui-button__spinner {
+  color: var(--button-spinner-primary);
 }
 
-.superui-button--default .superui-button__spinner {
-  inline-size: var(--spacing-20);
-  block-size: var(--spacing-20);
+.superui-button--secondary .superui-button__spinner {
+  color: var(--button-spinner-secondary);
 }
 
-.superui-button--large .superui-button__spinner {
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
+.superui-button--tertiary .superui-button__spinner,
+.superui-button--minimal .superui-button__spinner {
+  color: var(--button-spinner-tertiary);
+}
+
+.superui-button--danger-primary .superui-button__spinner {
+  color: var(--button-spinner-danger);
+}
+
+.superui-button--danger-secondary .superui-button__spinner,
+.superui-button--danger-tertiary .superui-button__spinner {
+  color: var(--button-spinner-danger-quiet);
+}
+
+.superui-button--selected.superui-button--secondary .superui-button__spinner {
+  color: var(--button-spinner-primary);
+}
+
+.superui-button--selected.superui-button--danger-secondary .superui-button__spinner {
+  color: var(--button-spinner-danger);
 }
 
 @keyframes superui-button-spin {
@@ -280,7 +222,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .superui-button__spinner { animation: none; opacity: 0.5; }
+  .superui-button__spinner { animation: none; }
 }
 
 /* ─── Enhancers ──────────────────────────────────────────────────────────────── */
@@ -293,28 +235,21 @@
   color: inherit;
 }
 
-/* Enhancer gap — uses marginLeft/Right: scale300 (8px) */
-.superui-button__enhancer--start {
-  margin-inline-end: var(--spacing-8);
-}
-
-.superui-button__enhancer--end {
-  margin-inline-start: var(--spacing-8);
-}
-
 /* Icon sizes per button size */
-.superui-button--mini .superui-button__enhancer svg { width: var(--spacing-12); height: var(--spacing-12); }
-.superui-button--compact .superui-button__enhancer svg { width: var(--spacing-16); height: var(--spacing-16); }
-.superui-button--default .superui-button__enhancer svg { width: var(--spacing-20); height: var(--spacing-20); }
-.superui-button--large .superui-button__enhancer svg { width: var(--spacing-24); height: var(--spacing-24); }
+.superui-button--mini .superui-button__enhancer svg { width: var(--size-icon-xsmall); height: var(--size-icon-xsmall); }
+.superui-button--compact .superui-button__enhancer svg { width: var(--size-icon-small); height: var(--size-icon-small); }
+.superui-button--default .superui-button__enhancer svg { width: var(--size-icon-medium); height: var(--size-icon-medium); }
+.superui-button--large .superui-button__enhancer svg { width: var(--size-icon-large); height: var(--size-icon-large); }
 
 .superui-button__label { display: inline; }
 
 /* ─── Shapes ─────────────────────────────────────────────────────────────────── */
 
 .superui-button--shape-pill,
-.superui-button--shape-round { border-radius: var(--radius-full); }
+.superui-button--shape-round { border-radius: var(--radius-component-full); }
 
+/* The clipping also keeps the touch area inside the button. Tag and other
+   components put a small square button close to other things you can click. */
 .superui-button--shape-circle,
 .superui-button--shape-square {
   padding: 0;
@@ -325,85 +260,92 @@
   overflow: hidden;
 }
 
-.superui-button--shape-circle .superui-button__enhancer,
-.superui-button--shape-square .superui-button__enhancer {
-  margin: 0;
-}
-
 .superui-button--shape-circle {
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-component-full);
 }
 
 .superui-button--shape-square {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--button-radius-small);
 }
 
 /* Lock circle/square to exact dimensions per size */
 .superui-button--mini.superui-button--shape-circle,
 .superui-button--mini.superui-button--shape-square {
-  inline-size: var(--spacing-28);
-  block-size: var(--spacing-28);
+  inline-size: var(--button-height-xsmall);
+  block-size: var(--button-height-xsmall);
 }
 
 .superui-button--compact.superui-button--shape-circle,
 .superui-button--compact.superui-button--shape-square {
-  inline-size: var(--spacing-36);
-  block-size: var(--spacing-36);
+  inline-size: var(--button-height-small);
+  block-size: var(--button-height-small);
 }
 
 .superui-button--default.superui-button--shape-circle,
 .superui-button--default.superui-button--shape-square {
-  inline-size: var(--spacing-48);
-  block-size: var(--spacing-48);
+  inline-size: var(--button-height-medium);
+  block-size: var(--button-height-medium);
 }
 
 .superui-button--large.superui-button--shape-circle,
 .superui-button--large.superui-button--shape-square {
-  inline-size: var(--spacing-56);
-  block-size: var(--spacing-56);
+  inline-size: var(--button-height-large);
+  block-size: var(--button-height-large);
 }
 
 /* ─── Selected ───────────────────────────────────────────────────────────────── */
-/* Text uses the inverse color, which switches with the theme, because the
-   hover and active backgrounds are light in the dark theme. */
-
-.superui-button--selected.superui-button--primary {
-  background-color: var(--color-action-primary-active);
-  color: var(--color-text-inverse);
-}
+/* Secondary buttons take the main fill. The rest keep theirs and get a ring. */
 
 .superui-button--selected.superui-button--secondary {
   background-color: var(--color-action-primary);
-  color: var(--color-text-inverse);
+  color: var(--color-action-primary-text);
 }
 
-@media (hover: hover) {
-  .superui-button--selected.superui-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--color-action-primary-hover);
-  }
+.superui-button--selected.superui-button--danger-secondary {
+  background-color: var(--color-action-destructive);
+  color: var(--color-action-destructive-text);
 }
 
-.superui-button--selected.superui-button--secondary:active:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--color-action-primary-active);
-}
-
-.superui-button--selected.superui-button--tertiary {
-  background-color: var(--color-action-ghost-active);
-}
-
+.superui-button--selected.superui-button--primary,
+.superui-button--selected.superui-button--tertiary,
 .superui-button--selected.superui-button--danger-primary {
-  background-color: var(--color-action-destructive-active);
-  color: var(--color-text-inverse);
+  outline: var(--button-ring-width) solid var(--color-border-selected);
+  box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
+}
+
+.superui-button--selected.superui-button--danger-tertiary {
+  outline: var(--button-ring-width) solid currentColor;
+  box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
+}
+
+/* The see-through layer would make white on red too hard to read in dark. */
+.superui-button--selected.superui-button--danger-primary:active:not(:disabled):not([aria-disabled="true"]),
+.superui-button--selected.superui-button--danger-secondary:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--color-action-destructive-hover);
+  background-image: none;
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
-/* Keep this block last: it has the same specificity as the selected styles, so
-   it only overrides them by coming after them. */
 
 .superui-button:disabled,
 .superui-button[aria-disabled="true"] {
-  cursor: not-allowed;
   pointer-events: none;
+}
+
+.superui-button:is(:disabled, [aria-disabled="true"]):not(.superui-button--loading) {
+  cursor: not-allowed;
   background-color: var(--color-background-disabled);
   color: var(--color-text-disabled);
+  outline: none;
+  box-shadow: none;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+/* Keep this block last, so the ring also shows on a selected button, and on a
+   disabled link that is reached with Tab. The gap is inside the button. */
+
+.superui-button:focus-visible,
+.superui-button[aria-disabled="true"]:not(.superui-button--loading):focus-visible {
+  outline: var(--button-ring-width) solid var(--color-border-focus);
+  box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
 }

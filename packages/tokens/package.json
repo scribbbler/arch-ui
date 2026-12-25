@@ -7,12 +7,16 @@
     "./css": "./build/css/tokens.css",
     "./brand-template": "./build/css/brand-template.css",
     "./json": "./build/json/tokens.json",
-    "./ts": "./build/ts/tokens.ts"
+    "./ts": "./build/ts/tokens.ts",
+    "./accent": {
+      "types": "./scripts/accent-from-color.d.mts",
+      "default": "./scripts/accent-from-color.mjs"
+    }
   },
   "scripts": {
     "build": "node config.js && npx tsx scripts/validate.ts",
     "dev": "node config.js",
-    "test": "echo 'No tests yet'",
+    "test": "node --test scripts/tokens.test.mjs && node scripts/check-contrast.mjs",
     "lint": "echo 'No lint yet'"
   },
   "sideEffects": false,

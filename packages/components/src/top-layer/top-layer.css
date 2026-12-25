@@ -18,7 +18,7 @@
   position-area: self-block-end span-self-inline-end;
   inset: auto;
   margin: 0;
-  margin-block: var(--spacing-4);
+  margin-block: var(--spacing-component-xs);
 }
 
 /* ─── List — as wide as the field ────────────────────────────────────────────────
@@ -34,12 +34,12 @@
 
 @position-try --superui-popup-short-below {
   position-area: self-block-end span-self-inline-end;
-  min-block-size: calc(3 * var(--spacing-48));
-  max-block-size: calc(100% - 2 * var(--spacing-4));
+  min-block-size: calc(3 * var(--size-control-medium));
+  max-block-size: calc(100% - 2 * var(--spacing-component-xs));
 }
 
 @position-try --superui-popup-short-above {
   position-area: self-block-start span-self-inline-end;
-  min-block-size: calc(3 * var(--spacing-48));
-  max-block-size: calc(100% - 2 * var(--spacing-4));
+  min-block-size: calc(3 * var(--size-control-medium));
+  max-block-size: calc(100% - 2 * var(--spacing-component-xs));
 }

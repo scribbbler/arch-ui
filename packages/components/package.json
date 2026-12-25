@@ -16,7 +16,8 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@superuikit/icons": "workspace:*"
+    "@superuikit/icons": "workspace:*",
+    "@superuikit/tokens": "workspace:*"
   },
   "sideEffects": false,
   "license": "MIT"

@@ -1,7 +1,8 @@
 import StyleDictionary from "style-dictionary";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { toHex } from "./scripts/color.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -13,15 +14,36 @@ function tokenToCssVar(token) {
   return `--${token.path.join("-")}`;
 }
 
+/** Marked in the source: only for people's own styles, so changing it changes no component. */
+const isOwnStylesOnly = (token) => token.$extensions?.["superui.unused-by-components"] === true;
+
+const layerOf = (token) =>
+  token.filePath.match(/src\/(primitive|semantic|component)\//)?.[1];
+
+/** The token a value points to, when it points to exactly one. */
+const target = (token) =>
+  String(token.original?.$value).match(/^\{([^{}]+)\}$/)?.[1].split(".").join("-");
+
 // ---------------------------------------------------------------------------
 // Custom format: flat CSS variables inside :root
+// A token that points to another one is written as var(), so changing the first
+// also changes the second. Colors that point to the palette carry the value.
 // ---------------------------------------------------------------------------
+
+function cssValue(token, layers) {
+  const name = target(token);
+  const isPaletteColor = layers.get(name) === "primitive" && token.$type === "color";
+  return layers.has(name) && !isPaletteColor ? `var(--${name})` : token.$value;
+}
 
 StyleDictionary.registerFormat({
   name: "superui/css-variables",
   format: ({ dictionary }) => {
+    const layers = new Map(
+      dictionary.allTokens.map((token) => [token.path.join("-"), layerOf(token)]),
+    );
     return dictionary.allTokens
-      .map((token) => `  ${tokenToCssVar(token)}: ${token.$value};`)
+      .map((token) => `  ${tokenToCssVar(token)}: ${cssValue(token, layers)};`)
       .join("\n");
   },
 });
@@ -39,8 +61,13 @@ StyleDictionary.registerFormat({
       output[name] = {
         $value: token.$value,
         $type: token.$type,
+        layer: layerOf(token),
         path: token.path,
       };
+      if (isOwnStylesOnly(token)) output[name].unusedByComponents = true;
+      // The palette may be written in OKLCH. Style Dictionary passes that through
+      // as written, so tools that need hex, such as Figma, read this instead.
+      if (token.$type === "color") output[name].hex = toHex(token.$value);
       if (token.original && token.original.$value !== token.$value) {
         output[name].original = token.original.$value;
       }
@@ -72,29 +99,6 @@ StyleDictionary.registerFormat({
 });
 
 // ---------------------------------------------------------------------------
-// Custom format: Brand template CSS
-// ---------------------------------------------------------------------------
-
-StyleDictionary.registerFormat({
-  name: "superui/brand-template",
-  format: ({ dictionary }) => {
-    const semanticTokens = dictionary.allTokens.filter((t) =>
-      t.filePath.includes("semantic/"),
-    );
-
-    let css = `/**\n * Super UI Design System — Brand Template\n *\n * Override these semantic tokens to apply your brand.\n * Import this file AFTER @superuikit/tokens/css.\n *\n * Usage:\n *   @import "@superuikit/tokens/css";\n *   @import "./your-brand.css";\n */\n\n`;
-    css += `:root {\n`;
-    for (const token of semanticTokens) {
-      const varName = tokenToCssVar(token);
-      css += `  /* ${token.path.join(" > ")} — current: ${token.$value} */\n`;
-      css += `  /* ${varName}: ; */\n`;
-    }
-    css += `}\n`;
-    return css;
-  },
-});
-
-// ---------------------------------------------------------------------------
 // Build: Light tokens (primitives + semantic, excluding dark)
 // ---------------------------------------------------------------------------
 
@@ -105,11 +109,14 @@ const lightConfig = {
     "src/semantic/color.json",
     "src/semantic/spacing.json",
     "src/semantic/radius.json",
+    "src/semantic/opacity.json",
     "src/semantic/typography.json",
     "src/semantic/shadow.json",
     "src/semantic/motion.json",
     "src/semantic/z-index.json",
     "src/semantic/border-width.json",
+    "src/semantic/size.json",
+    "src/component/**/*.json",
   ],
   platforms: {
     internal: {
@@ -142,16 +149,6 @@ const lightConfig = {
         },
       ],
     },
-    brand: {
-      transformGroup: "css",
-      buildPath: "build/css/",
-      files: [
-        {
-          destination: "brand-template.css",
-          format: "superui/brand-template",
-        },
-      ],
-    },
   },
 };
 
@@ -159,55 +156,92 @@ const sdLight = new StyleDictionary(lightConfig);
 await sdLight.buildAllPlatforms();
 
 // ---------------------------------------------------------------------------
-// Build: Dark tokens (primitives + dark overrides)
+// Build: Modes. Each file overrides some light tokens: dark, one per accent,
+// and compact density.
 // ---------------------------------------------------------------------------
 
-const darkConfig = {
-  log: { verbosity: "silent" },
-  source: ["src/primitive/**/*.json", "src/semantic/color-dark.json"],
-  platforms: {
-    internal: {
-      transformGroup: "css",
-      buildPath: "build/_internal/",
-      files: [
-        {
-          destination: "dark.css",
-          format: "superui/css-variables",
-        },
-      ],
+const accents = readdirSync(resolve(__dirname, "src/semantic/accent"))
+  .filter((file) => file.endsWith(".json") && !file.startsWith("."))
+  .map((file) => file.replace(".json", ""))
+  .sort((a, b) => (a === "black" ? -1 : b === "black" ? 1 : a.localeCompare(b)));
+
+async function buildMode(file, name) {
+  const sd = new StyleDictionary({
+    log: { verbosity: "silent", warnings: "disabled" },
+    source: [
+      "src/primitive/**/*.json",
+      "src/semantic/*.json",
+      `src/semantic/${file}.json`,
+    ],
+    platforms: {
+      css: {
+        transformGroup: "css",
+        buildPath: "build/_internal/",
+        files: [
+          {
+            destination: `${name}.css`,
+            format: "superui/css-variables",
+          },
+        ],
+      },
     },
-  },
-};
+  });
+  await sd.buildAllPlatforms();
+  const names = Object.keys(flatten(readJson(`src/semantic/${file}.json`)));
+  const built = declarations(readBuilt(`${name}.css`));
+  return names.map((token) => `  --${token}: ${built.get(token)};`);
+}
 
-const sdDark = new StyleDictionary(darkConfig);
-await sdDark.buildAllPlatforms();
-
-// ---------------------------------------------------------------------------
-// Assemble final CSS: :root + [data-theme="dark"] + @media reduced-motion
-// ---------------------------------------------------------------------------
-
-const lightCSS = readFileSync(
-  resolve(__dirname, "build/_internal/light.css"),
-  "utf-8",
-);
-const darkCSS = readFileSync(
-  resolve(__dirname, "build/_internal/dark.css"),
-  "utf-8",
-);
-
-// Filter dark CSS to only include semantic tokens (skip primitives)
-const darkLines = darkCSS
-  .split("\n")
-  .filter(
-    (line) =>
-      line.includes("--color-background-") ||
-      line.includes("--color-text-") ||
-      line.includes("--color-action-") ||
-      line.includes("--color-border-") ||
-      line.includes("--color-feedback-") ||
-      line.includes("--color-surface-") ||
-      line.includes("--color-icon-"),
+const readJson = (path) => JSON.parse(readFileSync(resolve(__dirname, path), "utf-8"));
+const readBuilt = (file) =>
+  readFileSync(resolve(__dirname, "build/_internal", file), "utf-8");
+const declarations = (css) =>
+  new Map(
+    Array.from(css.matchAll(/^\s*--([\w-]+): (.+);$/gm), ([, name, value]) => [name, value]),
   );
+function flatten(node, path = []) {
+  if ("$value" in node) return { [path.join("-")]: node.$value };
+  return Object.assign(
+    {},
+    ...Object.entries(node).map(([key, child]) =>
+      typeof child === "object" ? flatten(child, [...path, key]) : {},
+    ),
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Assemble final CSS
+// ---------------------------------------------------------------------------
+
+const lightCSS = readBuilt("light.css");
+const light = declarations(lightCSS);
+const darkLines = await buildMode("color-dark", "dark");
+const compactLines = await buildMode("density-compact", "density-compact");
+
+const nameIn = (line) => line.match(/--([\w-]+)/)[1];
+
+// The working accent tokens pick the light or the dark set by themselves.
+// --on-light and --on-dark hold nothing or "initial"; var(--on-light, x) is x only
+// when --on-light is "initial". This works at any nesting of theme and accent.
+const isAccent = (name) => /^color-accent-(?!light-|dark-)/.test(name);
+const pick = (name) => {
+  const part = name.replace("color-accent-", "");
+  return `var(--on-light, var(--color-accent-dark-${part})) var(--on-dark, var(--color-accent-light-${part}))`;
+};
+const plainDark = darkLines.filter((line) => !isAccent(nameIn(line)));
+const same = (lines) =>
+  lines.map((line) => {
+    const name = nameIn(line);
+    return `  --${name}: ${light.get(name)};`;
+  });
+
+// Every token that points to another one, written again wherever a mode starts,
+// because the browser fixes var() on the element that declares it. Sizes that density
+// changes are left out: they are set where density starts, and inherited from there.
+const sized = new Set(compactLines.map(nameIn));
+const linked = Array.from(light)
+  .filter(([name, value]) => (value.startsWith("var(") && !sized.has(name)) || isAccent(name))
+  .map(([name, value]) => `  --${name}: ${isAccent(name) ? pick(name) : value};`);
 
 // Find motion duration tokens for reduced-motion block
 const motionLines = lightCSS
@@ -221,17 +255,104 @@ const motionLines = lightCSS
 
 let finalCSS = `/**\n * Super UI Design System — Generated Tokens\n * Do not edit manually.\n */\n\n`;
 finalCSS += `:root {\n${lightCSS}\n}\n`;
-finalCSS += `\n[data-theme="dark"],\n.dark {\n${darkLines.join("\n")}\n}\n`;
+const block = (selector, lines) => {
+  finalCSS += `\n${selector} {\n${lines.join("\n")}\n}\n`;
+};
+block(`:root,\n[data-theme="light"]`, [
+  "  color-scheme: light;",
+  "  --on-light: ;",
+  "  --on-dark: initial;",
+]);
+block(`[data-theme="light"]`, same(plainDark));
+block(`[data-theme="dark"],\n.dark`, [
+  "  color-scheme: dark;",
+  "  --on-light: initial;",
+  "  --on-dark: ;",
+  ...plainDark,
+]);
+for (const accent of accents) {
+  block(`[data-accent="${accent}"]`, await buildMode(`accent/${accent}`, `accent-${accent}`));
+}
+block(`[data-density="comfortable"]`, same(compactLines));
+block(`[data-density="compact"]`, compactLines);
+const everyMode = [":root", "[data-theme]", ".dark", "[data-accent]", "[data-density]"];
+block(everyMode.join(",\n"), linked);
 
 if (motionLines.length > 0) {
   const reducedMotionLines = motionLines.map((line) =>
     line.replace(/: .+;/, ": 0ms;").replace(/^ {2}/, "    "),
   );
-  finalCSS += `\n@media (prefers-reduced-motion: reduce) {\n  :root {\n${reducedMotionLines.join("\n")}\n  }\n}\n`;
+  finalCSS += `\n@media (prefers-reduced-motion: reduce) {\n  ${everyMode.join(",\n  ")} {\n${reducedMotionLines.join("\n")}\n  }\n}\n`;
 }
+
+// ---------------------------------------------------------------------------
+// Add the dark value to every JSON entry whose value changes in dark
+// ---------------------------------------------------------------------------
+
+const jsonPath = resolve(__dirname, "build/json/tokens.json");
+const json = JSON.parse(readFileSync(jsonPath, "utf-8"));
+const darkValues = declarations(readBuilt("dark.css"));
+const resolveDark = (name) => {
+  const value = darkValues.get(name) ?? light.get(name);
+  const link = value.match(/^var\(--([\w-]+)\)$/)?.[1];
+  return link ? resolveDark(link) : value;
+};
+for (const [name, entry] of Object.entries(json)) {
+  if (entry.$type !== "color") continue;
+  const value = resolveDark(name);
+  if (toHex(value) !== entry.hex) entry.dark = { $value: value, hex: toHex(value) };
+}
+writeFileSync(jsonPath, JSON.stringify(json, null, 2) + "\n");
 
 mkdirSync(resolve(__dirname, "build/css"), { recursive: true });
 writeFileSync(resolve(__dirname, "build/css/tokens.css"), finalCSS);
+
+// ---------------------------------------------------------------------------
+// Brand template: the semantic tokens that change a component, with their values
+// ---------------------------------------------------------------------------
+
+const offered = Object.keys(json).filter(
+  (name) =>
+    json[name].layer === "semantic" && !json[name].unusedByComponents && !isAccent(name),
+);
+const values = (lines) =>
+  new Map(lines.map((line) => [nameIn(line), line.slice(line.indexOf(": ") + 2, -1)]));
+const templateBlock = (selector, names, valueOf) =>
+  `${selector} {\n${names
+    .filter((name) => offered.includes(name))
+    .map((name) => `  /* --${name}: ${valueOf(name)}; */`)
+    .join("\n")}\n}\n`;
+const dark = values(plainDark);
+const compact = values(compactLines);
+
+writeFileSync(
+  resolve(__dirname, "build/css/brand-template.css"),
+  `/**
+ * Super UI Design System — Brand Template
+ * Do not edit manually. Copy it, then change the lines you need.
+ *
+ * Every name here changes at least one component. Remove the comment marks around
+ * a line and give it your own value.
+ *
+ *   @import "@superuikit/tokens/css";
+ *   @import "./your-brand.css";
+ *
+ * - For one brand color, this prints every accent value, light and dark:
+ *   node node_modules/@superuikit/tokens/scripts/accent-from-color.mjs "#7A1FA2"
+ *   In React, use createTheme({ primitives: { primaryColor: "#7A1FA2" } }).
+ * - A color changed in the first block also changes on a dark page, unless you set
+ *   it in the dark block too.
+ * - A section with its own data-theme, data-accent or data-density starts again from
+ *   the linked values, those written as var().
+ */
+
+/* The page, and light sections */
+${templateBlock(':root,\n[data-theme="light"]', offered, (name) => light.get(name))}
+/* Dark. The dark accent values are in the block above. */
+${templateBlock('[data-theme="dark"],\n.dark', [...dark.keys()], (name) => dark.get(name))}
+/* Compact density */
+${templateBlock('[data-density="compact"]', [...compact.keys()], (name) => compact.get(name))}`,
+);
 
 // eslint-disable-next-line no-console
 console.log("✓ Token build complete");
