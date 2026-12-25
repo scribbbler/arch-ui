@@ -9,7 +9,7 @@ hide_title: true
 ---
 
 import { useState } from 'react';
-import Tabs from '@theme/Tabs';
+import PageTabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Badge } from '../../../../packages/components/src/Badge';
 import { Button } from '../../../../packages/components/src/Button';
@@ -51,7 +51,7 @@ export const Rich = () => (
 
 <PageHeader />
 
-<Tabs queryString="tab">
+<PageTabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
 <Demo><Studio isAnimated /></Demo>
@@ -200,4 +200,4 @@ export function StudioTabs() {
 Not released yet.
 
 </TabItem>
-</Tabs>
+</PageTabs>
