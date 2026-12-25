@@ -109,10 +109,11 @@ import { Dialog } from '@superuikit/components';
   isOpen={isOpen}
   onClose={() => setIsOpen(false)}
   title="Delete account?"
-  description="This action is permanent and cannot be undone."
   confirmLabel="Delete"
   onConfirm={handleDelete}
-/>
+>
+  This action is permanent and cannot be undone.
+</Dialog>
 ```
 
 ### Danger confirmation
@@ -125,11 +126,12 @@ For destructive actions, use the `danger` variant to visually reinforce the seve
   onClose={() => setIsOpen(false)}
   variant="danger"
   title="Remove team member?"
-  description="They will lose access to all shared projects immediately."
   confirmLabel="Remove"
   cancelLabel="Keep"
   onConfirm={handleRemove}
-/>
+>
+  They will lose access to all shared projects immediately.
+</Dialog>
 ```
 
 ---
@@ -143,10 +145,11 @@ For non-destructive confirmations or acknowledgements.
   isOpen={isOpen}
   onClose={() => setIsOpen(false)}
   title="Terms updated"
-  description="We have updated our terms of service. Please review the changes."
   confirmLabel="I understand"
   onConfirm={() => setIsOpen(false)}
-/>
+>
+  We have updated our terms of service. Please review the changes.
+</Dialog>
 ```
 
 ---
@@ -155,14 +158,14 @@ For non-destructive confirmations or acknowledgements.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isOpen` | `boolean` | `false` | Whether the dialog is visible. |
+| `isOpen` | `boolean` | **required** | Whether the dialog is visible. |
 | `onClose` | `() => void` | **required** | Called when the dialog is dismissed (overlay click, Escape key, or cancel). |
 | `title` | `string` | **required** | Dialog heading. |
-| `description` | `ReactNode` | -- | Supporting body text. |
+| `children` | `ReactNode` | -- | The text or other content under the heading. |
 | `variant` | `'default' \| 'danger'` | `'default'` | Visual treatment. `'danger'` highlights the confirm button as destructive. |
 | `confirmLabel` | `string` | `'Confirm'` | Label for the primary action button. |
 | `cancelLabel` | `string` | `'Cancel'` | Label for the secondary (cancel) button. |
-| `onConfirm` | `() => void` | -- | Called when the user clicks the confirm button. |
+| `onConfirm` | `() => void` | **required** | Called when the user clicks the confirm button. |
 | `className` | `string` | -- | Additional CSS class names. |
 
 ---
@@ -178,11 +181,11 @@ For non-destructive confirmations or acknowledgements.
 
 ## Accessibility
 
-- Uses the native `<dialog>` element or `role="alertdialog"` with `aria-modal="true"`.
-- Focus is moved into the dialog on open and trapped until closed.
+- Uses `role="alertdialog"` with `aria-modal="true"`.
+- When the dialog opens, focus goes to the first control in it. That is the cancel button, unless the content has a control of its own or is long enough to scroll. Focus stays inside until the dialog closes.
 - On close, focus returns to the element that triggered the dialog.
-- The title is linked via `aria-labelledby` and the description via `aria-describedby`.
-- For destructive actions, the cancel button should receive initial focus rather than the confirm button, reducing accidental confirmations.
+- The title is linked via `aria-labelledby` and the content via `aria-describedby`.
+- The cancel button comes before the confirm button, also in a `danger` dialog, so pressing Enter right away doesn't confirm by accident.
 
 </TabItem>
 </Tabs>

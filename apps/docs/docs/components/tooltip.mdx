@@ -71,11 +71,11 @@ import { Tooltip } from '@superuikit/components';
   <Button>Bottom</Button>
 </Tooltip>
 
-<Tooltip content="Inline start" position="start">
+<Tooltip content="On the left" position="start">
   <Button>Start</Button>
 </Tooltip>
 
-<Tooltip content="Inline end" position="end">
+<Tooltip content="On the right" position="end">
   <Button>End</Button>
 </Tooltip>
 ```
@@ -124,7 +124,7 @@ Tooltips support longer text and will wrap within a maximum width of 20rem.
 ## Behaviour
 
 - The tooltip appears after the configured `delay` on mouse enter or focus, and hides immediately on mouse leave or blur.
-- Positioning is computed dynamically against the trigger's bounding rect. The tooltip uses logical position values (`start`/`end`) for RTL compatibility.
+- Positioning is computed dynamically against the trigger's bounding rect. `start` is always the left side and `end` the right side, also on pages that read from right to left.
 - Rendered into `document.body` via Portal, so it is never clipped by `overflow: hidden` containers.
 
 ---

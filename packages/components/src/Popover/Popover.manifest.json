@@ -21,7 +21,7 @@
     "position": {
       "type": "'top' | 'bottom' | 'start' | 'end'",
       "default": "bottom",
-      "description": "Preferred position of the popover relative to the trigger. If it has no room there, it goes to another side, and moves along the trigger to stay in the window."
+      "description": "Preferred position of the popover relative to the trigger. 'start' is always left and 'end' always right, also on right-to-left pages. If it has no room there, it goes to another side, and moves along the trigger to stay in the window."
     },
     "isOpen": {
       "type": "boolean",
