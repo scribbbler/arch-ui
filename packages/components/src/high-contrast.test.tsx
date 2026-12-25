@@ -13,6 +13,7 @@ import { Combobox } from './Combobox';
 import { Datepicker } from './Datepicker';
 import { Dialog } from './Dialog';
 import { DndList } from './DndList';
+import { Drawer } from './Drawer';
 import { FileUpload } from './FileUpload';
 import { FormControl, FormLabel } from './FormControl';
 import { Menu } from './Menu';
@@ -322,6 +323,7 @@ describe('High contrast mode', () => {
     ['SystemBanner', 'system-banner', <SystemBanner>A</SystemBanner>],
     ['Toast', 'toast', <Toast title="A" onClose={noop} />],
     ['Snackbar', 'snackbar', <Snackbar message="A" onClose={noop} />],
+    ['Drawer', 'drawer', <Drawer isOpen onClose={noop} aria-label="A" />],
     ['Sheet', 'sheet', <Sheet isOpen onClose={noop} title="A" />],
   ])('gives a %s an edge that moves nothing', (folder, name, element) => {
     render(element);
