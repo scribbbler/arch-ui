@@ -60,10 +60,11 @@
   "tokens": [
     "color-background-muted",
     "color-background-subtle",
-    "radius-component-sm",
+    "motion-duration-slower",
     "radius-component-full",
-    "typography-scale-text-sm",
-    "motion-duration-slow",
-    "motion-semantic-easing-default"
+    "radius-component-sm",
+    "spacing-10",
+    "spacing-16",
+    "typography-scale-paragraph-small-font-size"
   ]
 }

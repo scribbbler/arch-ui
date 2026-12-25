@@ -53,11 +53,25 @@
   "tokens": [
     "color-background-inverse",
     "color-text-inverse",
-    "radius-component-full",
-    "radius-component-md",
-    "typography-scale-text-xs",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "typography-weight-medium"
+    "radius-full",
+    "radius-md",
+    "spacing-112",
+    "spacing-24",
+    "spacing-36",
+    "spacing-48",
+    "spacing-64",
+    "spacing-80",
+    "typography-scale-display-medium-font-size",
+    "typography-scale-display-medium-font-weight",
+    "typography-scale-heading-medium-font-size",
+    "typography-scale-heading-medium-font-weight",
+    "typography-scale-heading-xlarge-font-size",
+    "typography-scale-heading-xlarge-font-weight",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight"
   ]
 }

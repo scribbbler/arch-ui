@@ -51,14 +51,22 @@
     ]
   },
   "tokens": [
-    "color-background-primary",
+    "border-width-medium",
+    "color-background-default",
+    "color-background-inverse",
     "color-background-muted",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "radius-component-md",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-inverse",
     "motion-duration-fast",
     "motion-semantic-easing-default",
-    "border-width-medium"
+    "radius-full",
+    "radius-xl",
+    "spacing-12",
+    "spacing-2",
+    "spacing-4",
+    "spacing-6",
+    "spacing-8"
   ]
 }

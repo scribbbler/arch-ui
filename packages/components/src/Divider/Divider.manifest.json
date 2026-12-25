@@ -42,11 +42,12 @@
     ]
   },
   "tokens": [
-    "color-border-subtle",
+    "border-width-default",
+    "color-border-default",
     "color-text-subtle",
-    "spacing-component-sm",
-    "spacing-inline-sm",
-    "typography-scale-text-xs",
+    "spacing-4",
+    "spacing-8",
+    "typography-scale-paragraph-xsmall-font-size",
     "typography-weight-medium"
   ]
 }

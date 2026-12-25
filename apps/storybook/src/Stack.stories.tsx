@@ -49,7 +49,7 @@ export const SmallGap: Story = {
 
 export const LargeGap: Story = {
   args: {
-    gap: 'spacing-layout-lg',
+    gap: 'spacing-component-xl',
     children: (
       <>
         <Placeholder label="Item 1" />

@@ -67,6 +67,26 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outer wrapper div."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
     }
   },
   "sizes": {
@@ -89,30 +109,37 @@
     ]
   },
   "tokens": [
+    "border-width-medium",
+    "border-width-strong",
     "color-background-default",
     "color-background-disabled",
+    "color-background-subtle",
+    "color-border-danger",
     "color-border-default",
     "color-border-focus",
-    "color-border-danger",
+    "color-border-selected",
     "color-border-success",
-    "color-border-disabled",
+    "color-feedback-danger-text",
+    "color-feedback-success-text",
     "color-text-default",
-    "color-text-subtle",
-    "color-text-placeholder",
     "color-text-disabled",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "radius-component-sm",
+    "color-text-placeholder",
+    "color-text-subtle",
+    "motion-duration-fast",
+    "motion-semantic-easing-default",
     "radius-component-md",
-    "typography-scale-text-xs-font-size",
-    "typography-scale-text-xs-line-height",
-    "typography-scale-text-sm-font-size",
-    "typography-scale-text-sm-line-height",
-    "typography-scale-text-md-font-size",
-    "typography-scale-text-md-line-height",
-    "typography-scale-text-lg-font-size",
-    "typography-scale-text-lg-line-height",
-    "border-width-default"
+    "spacing-0",
+    "spacing-12",
+    "spacing-16",
+    "spacing-4",
+    "spacing-8",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

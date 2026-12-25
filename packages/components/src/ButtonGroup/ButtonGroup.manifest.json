@@ -76,17 +76,13 @@
     ]
   },
   "tokens": [
-    "color-border-subtle",
-    "color-border-focus",
-    "color-action-secondary",
-    "color-action-secondary-hover",
-    "color-action-secondary-active",
-    "color-action-secondary-text",
-    "radius-md",
-    "radius-full",
     "border-width-default",
+    "color-border-subtle",
+    "radius-component-md",
+    "radius-full",
+    "spacing-12",
+    "spacing-16",
     "spacing-4",
-    "motion-duration-fast",
-    "motion-easing-default"
+    "spacing-8"
   ]
 }

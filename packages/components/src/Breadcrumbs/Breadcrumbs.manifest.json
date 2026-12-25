@@ -43,16 +43,17 @@
     ]
   },
   "tokens": [
+    "border-width-medium",
+    "color-border-focus",
     "color-text-default",
-    "color-text-subtle",
     "color-text-link",
     "color-text-link-hover",
-    "color-border-focus",
-    "spacing-inline-xs",
-    "spacing-inline-sm",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
+    "color-text-subtle",
     "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "motion-semantic-easing-default",
+    "radius-xs",
+    "spacing-2",
+    "spacing-8",
+    "typography-weight-medium"
   ]
 }
