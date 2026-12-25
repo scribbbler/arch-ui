@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, useId, useRef, useEffect, useMemo } from 'react';
+import React, { forwardRef, useState, useId, useRef, useEffect, useMemo, useSyncExternalStore } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { flushSync } from 'react-dom';
@@ -106,6 +106,11 @@ const getEntries = (time: number): TimezoneEntry[] =>
     (a, b) => a.minutes - b.minutes
   );
 
+const neverChanges = () => () => undefined;
+
+/** True on the server, and in the browser until it has taken over the server's page. */
+const useIsHydrating = () => useSyncExternalStore(neverChanges, () => false, () => true);
+
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
   compact: 'var(--size-control-small)',
@@ -163,13 +168,21 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   /* Without a date it is the moment the list last opened, so it stays right on a page left open. */
   const [now, setNow] = useState(() => Date.now());
   const givenTime = date?.getTime();
-  const time = givenTime === undefined || Number.isNaN(givenTime) ? now : givenTime;
+  const hasDate = givenTime !== undefined && !Number.isNaN(givenTime);
+  const time = hasDate ? givenTime : now;
   const timezones = useMemo(() => getEntries(time), [time]);
 
   const selectedEntry = useMemo(
     () => timezones.find((tz) => tz.id === value) ?? null,
     [timezones, value]
   );
+
+  /* The clocks can change between the server's moment and the browser's. So without a date, a
+     page from the server starts with the name alone. */
+  const isHydrating = useIsHydrating();
+  const selectedText =
+    selectedEntry &&
+    (isHydrating && !hasDate ? selectedEntry.label : `${selectedEntry.label} (${selectedEntry.offset})`);
 
   const filteredTimezones = useMemo(() => {
     if (!search.trim()) return timezones;
@@ -305,8 +318,8 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
         ref={ref as React.Ref<HTMLInputElement>}
         type="text"
         className="superui-timezone-picker__input superui-popup-anchor"
-        value={open ? search : selectedEntry ? `${selectedEntry.label} (${selectedEntry.offset})` : ''}
-        placeholder={selectedEntry ? `${selectedEntry.label} (${selectedEntry.offset})` : 'Search timezone...'}
+        value={open ? search : selectedText ?? ''}
+        placeholder={selectedText ?? 'Search timezone...'}
         disabled={disabled}
         onFocus={openList}
         onClick={openList}

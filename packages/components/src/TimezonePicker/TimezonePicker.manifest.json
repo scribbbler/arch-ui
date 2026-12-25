@@ -39,7 +39,7 @@
     "date": {
       "type": "Date",
       "default": "now",
-      "description": "The moment the offsets are for, such as the date of a meeting. Many places change their offset for daylight saving, so the same place can show another offset in summer. The list goes from west to east on that date."
+      "description": "The moment the offsets are for, such as the date of a meeting. Many places change their offset for daylight saving, so the same place can show another offset in summer. The list goes from west to east on that date. Without it, a page from the server shows the offset only once the browser has taken over."
     },
     "disabled": {
       "type": "boolean",

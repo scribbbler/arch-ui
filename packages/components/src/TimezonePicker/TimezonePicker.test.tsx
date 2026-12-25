@@ -1,5 +1,6 @@
 import React from 'react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
+import { renderToString } from 'react-dom/server';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TimezonePicker } from './TimezonePicker';
@@ -232,5 +233,40 @@ describe('TimezonePicker — offsets', () => {
     await user.keyboard('-02:30');
     expect(screen.getAllByRole('option')).toHaveLength(1);
     expect(screen.getByRole('option')).toHaveTextContent('Newfoundland');
+  });
+});
+
+/* ─── A page from the server ────────────────────────────────────────────────── */
+
+describe('TimezonePicker — a page from the server', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  /* New York leaves daylight saving on 1 November 2026 at 06:00 UTC. */
+  const hydrate = (date?: Date) => {
+    const problems = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const onRecoverableError = vi.fn();
+    const picker = <TimezonePicker aria-label="Timezone" value="America/New_York" date={date} />;
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2026, 10, 1, 5, 59) });
+    const container = document.body.appendChild(document.createElement('div'));
+    container.innerHTML = renderToString(picker);
+    const first = container.querySelector('input')?.value;
+    vi.setSystemTime(Date.UTC(2026, 10, 1, 6, 1));
+    render(picker, { container, hydrate: true, onRecoverableError });
+    expect(problems).not.toHaveBeenCalled();
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    return first;
+  };
+
+  it('starts with the name, and has the right offset when the clocks change in between', () => {
+    expect(hydrate()).toBe('Eastern Time (US)');
+    expect(screen.getByRole('combobox')).toHaveValue('Eastern Time (US) (UTC-05:00)');
+  });
+
+  it('has the offset from the start with a date', () => {
+    expect(hydrate(new Date(Date.UTC(2026, 6, 1)))).toBe('Eastern Time (US) (UTC-04:00)');
+    expect(screen.getByRole('combobox')).toHaveValue('Eastern Time (US) (UTC-04:00)');
   });
 });
