@@ -40,22 +40,12 @@
       "count": 1
     }
   },
-  "apps/storybook/src/MessageCard.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "apps/storybook/src/Notification.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
     }
   },
   "apps/storybook/src/SystemBanner.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
-  "apps/storybook/src/TagGroup.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
     }
