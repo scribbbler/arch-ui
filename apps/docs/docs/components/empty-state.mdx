@@ -13,6 +13,8 @@ import { Button } from '../../../../packages/components/src/Button';
 import { Heading } from '../../../../packages/components/src/Heading';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import PageHeader from '@site/src/components/PageHeader';
+import { AssignmentIcon } from '@arch-ui/icons/AssignmentIcon';
+import { SearchIcon } from '@arch-ui/icons/SearchIcon';
 
 <PageHeader />
 
@@ -21,7 +23,7 @@ import PageHeader from '@site/src/components/PageHeader';
 
 <div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
   <div style={{background: '#fff', borderRadius: '12px', padding: '48px 32px', maxWidth: '400px', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center', border: '1px solid #E2E2E2'}}>
-    <div style={{width: '48px', height: '48px', background: '#F6F6F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px'}}>🔍</div>
+    <div style={{width: '48px', height: '48px', background: '#F6F6F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px'}}><SearchIcon /></div>
     <Heading level={3} size="xsmall">No results found</Heading>
     <Paragraph size="small" color="color-text-subtle">Try adjusting your search or filter criteria.</Paragraph>
     <div style={{marginTop: '4px'}}><Button kind="primary" size="compact">Clear filters</Button></div>
@@ -49,7 +51,7 @@ An empty state is a vertical stack of optional and required parts that guide the
 </div>
 
 <div style={{background: '#fff', borderRadius: '12px', padding: '32px', border: '1px solid #E2E2E2', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center', maxWidth: '320px'}}>
-  <div style={{width: '48px', height: '48px', background: '#F6F6F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', border: '1px solid #DE1135'}}>📋</div>
+  <div style={{width: '48px', height: '48px', background: '#F6F6F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', border: '1px solid #DE1135'}}><AssignmentIcon /></div>
   <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '2px 8px'}}><Heading level={3} size="xsmall">No results found</Heading></div>
   <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '2px 8px'}}><Paragraph size="small" color="color-text-subtle">Try adjusting your search or filter criteria.</Paragraph></div>
   <div style={{marginTop: '4px', border: '1px solid #DE1135', borderRadius: '4px', padding: '2px'}}><Button kind="primary" size="compact">Clear filters</Button></div>

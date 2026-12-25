@@ -12,6 +12,8 @@ import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import Preview from '@site/src/components/PreviewCard';
 import PageHeader from '@site/src/components/PageHeader';
+import { CircleIcon } from '@arch-ui/icons/CircleIcon';
+import { SquareIcon } from '@arch-ui/icons/SquareIcon';
 
 <PageHeader />
 
@@ -370,14 +372,14 @@ You might use large or small variances whenever you want to create higher contra
     <div style={{width: '100%'}}>
       <div style={{fontSize: '20px', fontWeight: 700, marginBottom: '16px'}}>Favorites</div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px'}}>
-        <span style={{fontSize: '18px'}}>&#9632;</span>
+        <span style={{fontSize: '18px'}}><SquareIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '14px', fontWeight: 600}}>Home</div>
           <div style={{fontSize: '12px', color: '#727272'}}>123 Main St.</div>
         </div>
       </div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px'}}>
-        <span style={{fontSize: '18px'}}>&#9632;</span>
+        <span style={{fontSize: '18px'}}><SquareIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '14px', fontWeight: 600}}>Work</div>
           <div style={{fontSize: '12px', color: '#727272'}}>555 Market St.</div>
@@ -385,14 +387,14 @@ You might use large or small variances whenever you want to create higher contra
       </div>
       <div style={{fontSize: '20px', fontWeight: 700, marginBottom: '12px'}}>Other places</div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px'}}>
-        <span style={{fontSize: '18px'}}>&#9632;</span>
+        <span style={{fontSize: '18px'}}><SquareIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '14px', fontWeight: 600}}>The Bakery</div>
           <div style={{fontSize: '12px', color: '#727272'}}>222 Pan St.</div>
         </div>
       </div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
-        <span style={{fontSize: '18px'}}>&#9632;</span>
+        <span style={{fontSize: '18px'}}><SquareIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '14px', fontWeight: 600}}>Piccino</div>
           <div style={{fontSize: '12px', color: '#727272'}}>222 Lombard St.</div>
@@ -404,14 +406,14 @@ You might use large or small variances whenever you want to create higher contra
     <div style={{width: '100%'}}>
       <div style={{fontSize: '12px', color: '#727272', marginBottom: '8px'}}>Favorites</div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px', paddingBottom: '12px', borderBottom: '1px solid #e5e5e5'}}>
-        <span style={{fontSize: '24px'}}>&#9679;</span>
+        <span style={{fontSize: '24px'}}><CircleIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '24px', fontWeight: 700}}>Home</div>
           <div style={{fontSize: '14px', color: '#727272'}}>123 Main St.</div>
         </div>
       </div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px'}}>
-        <span style={{fontSize: '24px'}}>&#9679;</span>
+        <span style={{fontSize: '24px'}}><CircleIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '24px', fontWeight: 700}}>Work</div>
           <div style={{fontSize: '14px', color: '#727272'}}>555 Market St.</div>
@@ -419,14 +421,14 @@ You might use large or small variances whenever you want to create higher contra
       </div>
       <div style={{fontSize: '12px', color: '#727272', marginBottom: '8px', marginTop: '8px'}}>Favorites</div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px'}}>
-        <span style={{fontSize: '18px'}}>&#9632;</span>
+        <span style={{fontSize: '18px'}}><SquareIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '18px', fontWeight: 700}}>The Bakery</div>
           <div style={{fontSize: '14px', color: '#727272'}}>222 Pan</div>
         </div>
       </div>
       <div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
-        <span style={{fontSize: '18px'}}>&#9632;</span>
+        <span style={{fontSize: '18px'}}><SquareIcon filled size={16} /></span>
         <div>
           <div style={{fontSize: '18px', fontWeight: 700}}>Piccino</div>
           <div style={{fontSize: '14px', color: '#727272'}}>222 Lombard</div>

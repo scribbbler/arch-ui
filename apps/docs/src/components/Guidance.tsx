@@ -1,4 +1,7 @@
 import React from 'react';
+import { CheckIcon } from '@arch-ui/icons/CheckIcon';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { PriorityHighIcon } from '@arch-ui/icons/PriorityHighIcon';
 
 /**
  * Shared Do / Don't / Caution guidance blocks for Arch UI docs.
@@ -25,7 +28,10 @@ function Do({ children, description }: BlockProps): React.ReactElement {
       <div className="guidance__preview guidance__preview--do">
         <div className="guidance__card">{children}</div>
       </div>
-      <div className="guidance__badge guidance__badge--do">✓ Do</div>
+      <div className="guidance__badge guidance__badge--do">
+        <CheckIcon size={16} />
+        Do
+      </div>
       {description && <p className="guidance__desc">{description}</p>}
     </div>
   );
@@ -37,7 +43,10 @@ function Dont({ children, description }: BlockProps): React.ReactElement {
       <div className="guidance__preview guidance__preview--dont">
         <div className="guidance__card">{children}</div>
       </div>
-      <div className="guidance__badge guidance__badge--dont">✕ Don't</div>
+      <div className="guidance__badge guidance__badge--dont">
+        <CloseIcon size={16} />
+        Don't
+      </div>
       {description && <p className="guidance__desc">{description}</p>}
     </div>
   );
@@ -49,7 +58,10 @@ function Caution({ children, description }: BlockProps): React.ReactElement {
       <div className="guidance__preview guidance__preview--caution">
         <div className="guidance__card">{children}</div>
       </div>
-      <div className="guidance__badge guidance__badge--caution">! Caution</div>
+      <div className="guidance__badge guidance__badge--caution">
+        <PriorityHighIcon size={16} />
+        Caution
+      </div>
       {description && <p className="guidance__desc">{description}</p>}
     </div>
   );

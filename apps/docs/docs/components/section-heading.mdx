@@ -14,6 +14,7 @@ import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Button } from '../../../../packages/components/src/Button';
 import { Label } from '../../../../packages/components/src/Label';
 import PageHeader from '@site/src/components/PageHeader';
+import { EditIcon } from '@arch-ui/icons/EditIcon';
 
 <PageHeader />
 
@@ -88,7 +89,7 @@ A section heading consists of a heading label, an optional sub heading, and an o
           <Heading level={4} size="small">Section title</Heading>
           <Paragraph size="xsmall" color="color-text-secondary">Supporting text</Paragraph>
         </div>
-        <Button kind="tertiary" size="compact" shape="square" aria-label="Edit">&#9998;</Button>
+        <Button kind="tertiary" size="compact" shape="square" aria-label="Edit"><EditIcon size={16} /></Button>
       </div>
     </div>
     <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Icon button</div>

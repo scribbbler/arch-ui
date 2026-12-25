@@ -12,6 +12,11 @@ import TabItem from '@theme/TabItem';
 import { Menu } from '../../../../packages/components/src/Menu';
 import { Divider } from '../../../../packages/components/src/Divider';
 import PageHeader from '@site/src/components/PageHeader';
+import { ChevronRightIcon } from '@arch-ui/icons/ChevronRightIcon';
+import { DragHandleIcon } from '@arch-ui/icons/DragHandleIcon';
+import { MoreVertIcon } from '@arch-ui/icons/MoreVertIcon';
+import { SearchIcon } from '@arch-ui/icons/SearchIcon';
+import { StarIcon } from '@arch-ui/icons/StarIcon';
 
 <PageHeader />
 
@@ -60,14 +65,14 @@ A menu is composed of a dropdown container with rounded corners and a drop shado
     <div style={{background: '#fff', borderRadius: '12px', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', padding: '8px 0', minWidth: '220px', position: 'relative'}}>
       <div style={{padding: '8px 16px', fontSize: '12px', color: '#727272', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em'}}>Section</div>
       <div style={{padding: '10px 16px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{fontSize: '16px'}}>&#9733;</span> Standard item
+        <span style={{fontSize: '16px'}}><StarIcon filled size={16} /></span> Standard item
       </div>
       <div style={{padding: '10px 16px', fontSize: '14px', color: '#282828', background: '#F3F3F3', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        More options <span style={{fontSize: '12px'}}>&#9654;</span>
+        More options <span style={{fontSize: '12px'}}><ChevronRightIcon size={16} /></span>
       </div>
       <div style={{margin: '0 16px'}}><Divider /></div>
       <div style={{padding: '10px 16px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{fontSize: '16px'}}>&#9776;</span> Reorder item
+        <span style={{fontSize: '16px'}}><DragHandleIcon size={16} /></span> Reorder item
       </div>
       <div style={{padding: '10px 16px', fontSize: '14px', color: '#DE1135'}}>Delete item</div>
       <div style={{position: 'absolute', bottom: '4px', left: '50%', transform: 'translateX(-50%)', width: '40px', height: '3px', background: '#CCCCCC', borderRadius: '2px'}}></div>
@@ -93,7 +98,7 @@ A menu is composed of a dropdown container with rounded corners and a drop shado
   <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
       <div style={{background: '#fff', borderRadius: '8px', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{color: '#727272', fontSize: '14px'}}>&#128269;</span>
+        <span style={{color: '#727272', fontSize: '14px'}}><SearchIcon size={16} /></span>
         <span style={{fontSize: '14px', color: '#999'}}>Search...</span>
       </div>
     </div>
@@ -114,7 +119,7 @@ A menu is composed of a dropdown container with rounded corners and a drop shado
   <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
       <div style={{background: '#fff', borderRadius: '8px', padding: '10px 12px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{fontSize: '16px'}}>&#9733;</span> Standard option
+        <span style={{fontSize: '16px'}}><StarIcon filled size={16} /></span> Standard option
       </div>
     </div>
     <div>
@@ -126,7 +131,7 @@ A menu is composed of a dropdown container with rounded corners and a drop shado
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
       <div style={{background: '#fff', borderRadius: '8px', padding: '10px 12px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
         <span>More options</span>
-        <span style={{fontSize: '12px', color: '#727272'}}>&#9654;</span>
+        <span style={{fontSize: '12px', color: '#727272'}}><ChevronRightIcon size={16} /></span>
       </div>
     </div>
     <div>
@@ -138,9 +143,9 @@ A menu is composed of a dropdown container with rounded corners and a drop shado
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
       <div style={{background: '#fff', borderRadius: '8px', padding: '10px 12px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-          <span style={{fontSize: '16px', color: '#999'}}>&#9776;</span> Reorder item
+          <span style={{fontSize: '16px', color: '#999'}}><DragHandleIcon size={16} /></span> Reorder item
         </div>
-        <span style={{fontSize: '14px', color: '#999'}}>&#8942;</span>
+        <span style={{fontSize: '14px', color: '#999'}}><MoreVertIcon size={16} /></span>
       </div>
     </div>
     <div>

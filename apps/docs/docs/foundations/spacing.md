@@ -11,6 +11,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
+import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
 
 <PageHeader />
 
@@ -291,7 +292,7 @@ Spacing tokens follow the same two-tier alias pattern as all Arch UI tokens:
         <div className="token-tier-diagram__node"><code>--spacing-inline-md</code></div>
         <div className="token-tier-diagram__node"><code>--spacing-layout-content-gap</code></div>
       </div>
-      <div style={{display: 'flex', alignItems: 'center', fontSize: '20px', color: '#999', padding: '0 8px'}}>&#8594;</div>
+      <div style={{display: 'flex', alignItems: 'center', fontSize: '20px', color: '#999', padding: '0 8px'}}><ArrowForwardIcon size={20} /></div>
       <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
         <div className="token-tier-diagram__node"><code>--spacing-12</code> <span style={{color:'#727272', fontSize:'12px'}}>12 px</span></div>
         <div className="token-tier-diagram__node"><code>--spacing-8</code> <span style={{color:'#727272', fontSize:'12px'}}>8 px</span></div>

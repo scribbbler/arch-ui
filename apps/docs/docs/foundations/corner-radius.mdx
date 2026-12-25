@@ -16,6 +16,11 @@ import { Heading } from '../../../../packages/components/src/Heading';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Label } from '../../../../packages/components/src/Label';
 import PageHeader from '@site/src/components/PageHeader';
+import { CheckIcon } from '@arch-ui/icons/CheckIcon';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { DirectionsWalkIcon } from '@arch-ui/icons/DirectionsWalkIcon';
+import { InfoIcon } from '@arch-ui/icons/InfoIcon';
+import { PedalBikeIcon } from '@arch-ui/icons/PedalBikeIcon';
 
 <PageHeader />
 
@@ -68,21 +73,21 @@ A 16px corner radius is used on large vessel-like containers, such as sheets and
         <div style={{height: '1px', background: '#E8E8E8'}} />
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: '16px'}}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 5.5c1.09 0 2-.91 2-2s-.91-2-2-2-2 .91-2 2 .91 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>
+            <DirectionsWalkIcon />
             <span style={{fontSize: '16px'}}>Walk to pickup</span>
           </div>
           <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <CheckIcon size={16} color="#fff" />
           </div>
         </div>
         <div style={{height: '1px', background: '#E8E8E8', margin: '0 24px'}} />
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: '16px'}}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20.5A3.5 3.5 0 0 1 1.5 17 3.5 3.5 0 0 1 5 13.5 3.5 3.5 0 0 1 8.5 17 3.5 3.5 0 0 1 5 20.5M5 12a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5m14.8-2H19V8.2h-3.2l-1.94-3.27c-.29-.5-.86-.83-1.46-.83-.47 0-.9.19-1.2.5L7.5 8.29c-.31.31-.5.71-.5 1.21 0 .63.33 1.16.85 1.47L11.2 13v5H13v-6.5l-2.25-1.65 2.32-2.35L14.8 10M19 20.5a3.5 3.5 0 0 1-3.5-3.5 3.5 3.5 0 0 1 3.5-3.5 3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m0-8.5a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
+            <PedalBikeIcon />
             <span style={{fontSize: '16px'}}>Bike rack</span>
           </div>
           <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <CheckIcon size={16} color="#fff" />
           </div>
         </div>
         <div style={{padding: '20px 24px 16px'}}>
@@ -121,9 +126,9 @@ The number used most of the time for corner radii is 12px. Medium-sized componen
           {/* Blue info banner */}
           <div style={{position: 'relative', background: '#266EF1', color: '#fff', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: '14px'}}>
             <span style={{position: 'absolute', top: '-14px', right: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>12</span>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style={{flexShrink: 0, marginTop: '1px'}}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <InfoIcon filled size={20} />
             <div style={{flex: 1, fontSize: '14px', lineHeight: 1.5}}>Message that takes 2 lines to explain and goes on</div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style={{flexShrink: 0, marginTop: '2px'}}><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            <CloseIcon size={16} />
           </div>
           {/* Dark snack bar */}
           <div style={{position: 'relative', background: '#282828', color: '#fff', borderRadius: '12px', padding: '18px 20px', fontSize: '14px'}}>

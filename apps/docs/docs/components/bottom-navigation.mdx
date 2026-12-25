@@ -11,6 +11,9 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { BottomNavigation } from '../../../../packages/components/src/BottomNavigation';
 import PageHeader from '@site/src/components/PageHeader';
+import { HomeIcon } from '@arch-ui/icons/HomeIcon';
+import { PersonIcon } from '@arch-ui/icons/PersonIcon';
+import { SearchIcon } from '@arch-ui/icons/SearchIcon';
 
 <PageHeader />
 
@@ -21,9 +24,9 @@ import PageHeader from '@site/src/components/PageHeader';
   <div style={{maxWidth: '400px', width: '100%'}}>
     <BottomNavigation
       items={[
-        { key: 'home', label: 'Home', icon: <span aria-hidden="true">&#8962;</span> },
-        { key: 'search', label: 'Search', icon: <span aria-hidden="true">&#8981;</span> },
-        { key: 'profile', label: 'Profile', icon: <span aria-hidden="true">&#9679;</span> },
+        { key: 'home', label: 'Home', icon: <HomeIcon filled /> },
+        { key: 'search', label: 'Search', icon: <SearchIcon /> },
+        { key: 'profile', label: 'Profile', icon: <PersonIcon /> },
       ]}
       activeKey="home"
     />

@@ -11,6 +11,8 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Slider } from '../../../../packages/components/src/Slider';
 import PageHeader from '@site/src/components/PageHeader';
+import { VolumeDownIcon } from '@arch-ui/icons/VolumeDownIcon';
+import { VolumeUpIcon } from '@arch-ui/icons/VolumeUpIcon';
 
 <PageHeader />
 
@@ -54,11 +56,11 @@ A slider is composed of a track, an active fill, and one or more draggable knobs
         <div style={{position: 'absolute', top: '-36px', left: '-8px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Leading icon<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
         <div style={{position: 'absolute', top: '-36px', right: '-8px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Trailing icon<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
         <div style={{display: 'flex', alignItems: 'center', gap: '8px', width: '100%'}}>
-          <span style={{fontSize: '16px', color: '#545454'}}>&#128264;</span>
+          <span style={{fontSize: '16px', color: '#545454'}}><VolumeDownIcon size={20} /></span>
           <div style={{flex: 1}}>
             <Slider value={35} onChange={() => {}} aria-label="Icons anatomy example" />
           </div>
-          <span style={{fontSize: '16px', color: '#545454'}}>&#128266;</span>
+          <span style={{fontSize: '16px', color: '#545454'}}><VolumeUpIcon size={20} /></span>
         </div>
       </div>
     </div>

@@ -11,6 +11,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
+import { CheckIcon } from '@arch-ui/icons/CheckIcon';
 
 <PageHeader />
 
@@ -19,7 +20,7 @@ import PageHeader from '@site/src/components/PageHeader';
 
 <div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
   <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '320px'}}>
-    <span style={{color: '#fff', fontSize: '16px'}}>&#10003;</span>
+    <span style={{color: '#fff', fontSize: '16px'}}><CheckIcon size={20} /></span>
     <span style={{color: '#fff', fontSize: '14px', flex: 1}}>Changes saved successfully</span>
     <Button kind="tertiary" size="compact">Undo</Button>
   </div>
@@ -40,7 +41,7 @@ A snackbar is a compact dark-themed notification made up of a container, a messa
     <div style={{position: 'absolute', top: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Container<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
     <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '320px'}}>
       <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <span style={{color: '#fff', fontSize: '16px'}}>&#10003;</span>
+        <span style={{color: '#fff', fontSize: '16px'}}><CheckIcon size={20} /></span>
       </div>
       <span style={{color: '#fff', fontSize: '14px', flex: 1}}>Changes saved successfully</span>
       <div style={{border: '1px solid #DE1135', borderRadius: '4px'}}>
@@ -61,7 +62,7 @@ The leading content slot supports three configurations, each at a specific size.
   <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'center'}}>
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px 24px', display: 'flex', justifyContent: 'center'}}>
       <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '260px'}}>
-        <span style={{color: '#fff', fontSize: '18px'}}>&#10003;</span>
+        <span style={{color: '#fff', fontSize: '18px'}}><CheckIcon size={20} /></span>
         <span style={{color: '#fff', fontSize: '14px', flex: 1}}>Message text</span>
       </div>
     </div>

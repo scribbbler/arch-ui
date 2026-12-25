@@ -14,6 +14,7 @@ import { Button } from '../../../../packages/components/src/Button';
 import { Checkbox } from '../../../../packages/components/src/Checkbox';
 import { Link } from '../../../../packages/components/src/Link';
 import PageHeader from '@site/src/components/PageHeader';
+import { ArrowBackIcon } from '@arch-ui/icons/ArrowBackIcon';
 
 <PageHeader />
 
@@ -136,7 +137,7 @@ Use the **Narrow** variant of the component for screens up to 600 wide.
   </div>
   <div style={{background: '#fff', borderRadius: '8px', overflow: 'hidden', border: '1px solid #E2E2E2'}}>
     <div style={{padding: '16px', minHeight: '280px'}}>
-      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px'}}>← Add new order</div>
+      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px'}}><ArrowBackIcon size={16} /> Add new order</div>
       <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Form content</div>
       <div style={{fontSize: '11px', color: '#999', lineHeight: 1.5}}>Content area where the user fills in their form data before submitting via the button dock below.</div>
     </div>
@@ -161,7 +162,7 @@ Use the **Narrow** variant of the component for screens up to 600 wide.
   </div>
   <div style={{background: '#fff', borderRadius: '8px', overflow: 'hidden', border: '1px solid #E2E2E2'}}>
     <div style={{padding: '16px', minHeight: '280px'}}>
-      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px'}}>← Add new order</div>
+      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px'}}><ArrowBackIcon size={16} /> Add new order</div>
       <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Form content</div>
       <div style={{fontSize: '11px', color: '#999', lineHeight: 1.5}}>Content area with more room. The button dock still stacks vertically at this width, keeping touch targets full-width for easy tapping.</div>
     </div>
@@ -195,7 +196,7 @@ Use the **Wide** variant of the component for screens wider than 600.
   </div>
   <div style={{background: '#fff', borderRadius: '8px', overflow: 'hidden', border: '1px solid #E2E2E2'}}>
     <div style={{padding: '24px', minHeight: '240px'}}>
-      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px'}}>← Add new order</div>
+      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px'}}><ArrowBackIcon size={16} /> Add new order</div>
       <div style={{fontSize: '18px', fontWeight: 700, marginBottom: '12px'}}>Form content</div>
       <div style={{fontSize: '13px', color: '#999', lineHeight: 1.6}}>On wider screens the button dock switches to a horizontal layout. Secondary actions align to the left and the primary action aligns to the right, matching the natural reading direction for form submission flows.</div>
     </div>

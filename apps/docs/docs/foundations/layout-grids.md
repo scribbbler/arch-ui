@@ -11,6 +11,8 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
+import { ArrowRangeIcon } from '@arch-ui/icons/ArrowRangeIcon';
+import { LockIcon } from '@arch-ui/icons/LockIcon';
 
 <PageHeader />
 
@@ -209,7 +211,7 @@ By default, the layout grid will take the container's full width. Columns stretc
         <div key={i} style={{background: 'rgba(38, 110, 241, 0.15)', borderRadius: '2px'}} />
       ))}
     </div>
-    <div style={{textAlign: 'center', marginTop: '8px', fontSize: '12px', color: '#266EF1', fontWeight: 600}}>&#x2194; fluid</div>
+    <div style={{textAlign: 'center', marginTop: '8px', fontSize: '12px', color: '#266EF1', fontWeight: 600}}><ArrowRangeIcon size={16} /> fluid</div>
   </div>
 </div>
 
@@ -230,7 +232,7 @@ You can give the layout grid a fixed size, which will place it either centred or
     </div>
     <div style={{display: 'flex', justifyContent: 'space-between', marginTop: '8px'}}>
       <span style={{fontSize: '11px', color: '#999'}}>flexible</span>
-      <span style={{fontSize: '11px', color: '#266EF1', fontWeight: 600}}>&#x1F512; fixed</span>
+      <span style={{fontSize: '11px', color: '#266EF1', fontWeight: 600}}><LockIcon size={16} /> fixed</span>
       <span style={{fontSize: '11px', color: '#999'}}>flexible</span>
     </div>
   </div>

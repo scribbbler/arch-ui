@@ -11,6 +11,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
+import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
 
 <PageHeader />
 
@@ -269,7 +270,7 @@ This is intentional and follows a physical model:
         <div className="token-tier-diagram__node"><code>--motion-semantic-easing-enter</code></div>
         <div className="token-tier-diagram__node"><code>--motion-semantic-easing-exit</code></div>
       </div>
-      <div style={{display: 'flex', alignItems: 'center', fontSize: '20px', color: '#999'}}>&#8594;</div>
+      <div style={{display: 'flex', alignItems: 'center', fontSize: '20px', color: '#999'}}><ArrowForwardIcon size={20} /></div>
       <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
         <div className="token-tier-diagram__node"><code>--motion-easing-ease-in-out</code></div>
         <div className="token-tier-diagram__node"><code>--motion-easing-ease-out</code></div>
