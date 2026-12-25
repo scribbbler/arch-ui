@@ -1,7 +1,0 @@
-{
-  "allow": {
-    "RadioV2.css | @media (forced-colors: active) .superui-radio-v2.superui-radio-v2--disabled .superui-radio-v2__input + .superui-radio-v2__circle | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
-    "RadioV2.css | @media (forced-colors: active) .superui-radio-v2.superui-radio-v2--disabled .superui-radio-v2__input + .superui-radio-v2__circle | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
-    "RadioV2.css | @media (forced-colors: active) .superui-radio-v2--disabled .superui-radio-v2__label, .superui-radio-v2--disabled .superui-radio-v2__description | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
-  }
-}

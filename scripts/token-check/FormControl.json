@@ -1,5 +1,0 @@
-{
-  "allow": {
-    "FormControl.css | @media (forced-colors: active) .superui-form-label[data-disabled=\"true\"], .superui-form-label--disabled | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
-  }
-}

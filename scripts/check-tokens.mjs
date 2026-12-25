@@ -18,7 +18,8 @@
  *
  * Always fine, without an entry: 0 and 100%, 50% as a position (and minus), 100vh and 100vw, fr, turns of 45 degrees, scale 1,
  * opacity 0 and 1, whole numbers inside calc(), transparent, currentColor, the 1px hidden-text pattern, and the
- * shapes inside an icon's drawing.
+ * shapes inside an icon's drawing. Inside @media (forced-colors: active), system colours such as Highlight and
+ * GrayText are fine too: the browser would replace a token there. Every other colour still fails.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, basename, resolve } from 'node:path';
@@ -59,7 +60,7 @@ export function readCss(css) {
   const flush = () => {
     const match = text.match(/^\s*(-{0,2}[\w-]+)\s*:\s*([\s\S]+?)\s*$/);
     if (match) {
-      const found = { property: match[1].startsWith('--') ? match[1] : match[1].toLowerCase(), value: squash(match[2]), line: start || line, where: stack.map((s) => s.name).join(' '), block };
+      const found = { property: match[1].startsWith('--') ? match[1] : match[1].toLowerCase(), value: squash(match[2]), line: start || line, where: stack.map((s) => s.name).join(' '), highContrast: stack.some((s) => inHighContrast(s.name)), block };
       block.push(found); declarations.push(found);
     }
     text = ''; start = 0;
@@ -90,9 +91,12 @@ export function readCss(css) {
 }
 
 /* ── What counts as a fixed value ───────────────────────────────────────── */
-const NAMES = 'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen'
-  + ' accentcolor buttonface buttontext canvas canvastext field fieldtext graytext highlight highlighttext linktext mark marktext';
-const NAMED = new RegExp(`(?<![\\w-])(?:${NAMES.split(' ').join('|')})(?![\\w-])`, 'gi');
+const NAMES = 'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen';
+const SYSTEM_NAMES = 'accentcolor accentcolortext activetext buttonborder buttonface buttontext canvas canvastext field fieldtext graytext highlight highlighttext linktext mark marktext selecteditem selecteditemtext visitedtext';
+const words = (names) => new RegExp(`(?<![\\w-])(?:${names.split(' ').join('|')})(?![\\w-])`, 'gi');
+const NAMED = words(`${NAMES} ${SYSTEM_NAMES}`), FIXED_NAMED = words(NAMES);
+/** Whether a block only applies in high contrast mode. A list, `or` and `not` can also match without it. */
+const inHighContrast = (name) => /^@media\b/i.test(name) && /\(\s*forced-colors\s*:\s*active\s*\)/i.test(name) && !/,|\b(or|not)\b/i.test(name);
 const HEX = /(?:#|%23)[0-9a-f]{3,8}\b/gi;
 const COLOR_CALL = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|device-cmyk)\(/gi;
 const EASING = /(?:cubic-bezier|steps|linear)\([^)]*\)|(?<![\w-])(?:ease-in-out|ease-in|ease-out|ease|linear|step-start|step-end)(?![\w-])/gi;
@@ -115,8 +119,8 @@ function takeCalls(value, pattern) {
 
 const HIDDEN = /(^|;)(clip:\s*rect\(0|clip-path:\s*inset\((50|100)%)/;
 
-/** Every fixed value in one declaration, as { kind, value }. */
-export function rawValues(property, value, block = '') {
+/** Every fixed value in one declaration, as { kind, value }. System colours are fine in high contrast mode. */
+export function rawValues(property, value, block = '', highContrast = false) {
   const found = [];
   const add = (kind, item) => found.push({ kind, value: item.trim() });
   if (NOT_A_VALUE.test(property)) return found;
@@ -142,7 +146,7 @@ export function rawValues(property, value, block = '') {
   const [calls, afterCalls] = takeCalls(rest, COLOR_CALL);
   calls.forEach((call) => add('raw colour', call)); rest = afterCalls;
   rest = rest.replace(HEX, (c) => (add('raw colour', c), ' '));
-  if (local || /color|background|border|shadow|fill|stroke|outline|filter|image|decoration|mask|caret|column-rule/.test(property)) rest = rest.replace(NAMED, (c) => (add('raw colour', c), ' '));
+  if (local || /color|background|border|shadow|fill|stroke|outline|filter|image|decoration|mask|caret|column-rule/.test(property)) rest = rest.replace(highContrast ? FIXED_NAMED : NAMED, (c) => (add('raw colour', c), ' '));
   if (local || /^(-webkit-)?(animation|transition)/.test(property)) rest = rest.replace(EASING, (e) => (add('raw easing', e), ' '));
   if (/^(border|outline|column-rule)/.test(property)) rest = rest.replace(/(?<![\w-])(thin|medium|thick)(?![\w-])/g, (w) => (add('raw border', w), ' '));
   if (/^font(-size)?$/.test(property)) for (const [word] of rest.matchAll(/(?<![\w-])(?:x{1,3}-)?(?:small|large)(?:e?r)?(?![\w-])|(?<![\w-])medium(?![\w-])/g)) add('raw font', word);
@@ -227,9 +231,9 @@ export function checkCss(file, css, ctx) {
     breakpoints.push({ ...found, kind: 'breakpoint' });
     if (!steps.includes(pixels(item))) results.push({ ...found, kind: 'unknown breakpoint' });
   }
-  for (const { property, value, line, where, block } of declarations) {
+  for (const { property, value, line, where, highContrast, block } of declarations) {
     const text = block.map((d) => `${d.property}:${d.value}`).join(';');
-    for (const problem of [...tokenProblems(property, value, ctx), ...rawValues(property, value, text)]) results.push({ file, line, where, property, ...problem });
+    for (const problem of [...tokenProblems(property, value, ctx), ...rawValues(property, value, text, highContrast)]) results.push({ file, line, where, property, ...problem });
   }
   return { results, breakpoints };
 }

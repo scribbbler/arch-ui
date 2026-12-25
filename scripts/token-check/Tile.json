@@ -1,8 +1,0 @@
-{
-  "allow": {
-    "Tile.css | @media (forced-colors: active) .superui-tile::after | border | raw colour | ButtonText": "High contrast mode: the system's color for the outline or shape of a control.",
-    "Tile.css | @media (forced-colors: active) .superui-tile--selected::after | border | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
-    "Tile.css | @media (forced-colors: active) .superui-tile--disabled | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
-    "Tile.css | @media (forced-colors: active) .superui-tile--disabled::after | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
-  }
-}

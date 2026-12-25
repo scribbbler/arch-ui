@@ -1,8 +1,0 @@
-{
-  "allow": {
-    "TreeView.css | @media (forced-colors: active) .superui-tree-view__node--selected > .superui-tree-view__node-content | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
-    "TreeView.css | @media (forced-colors: active) .superui-tree-view__node--selected > .superui-tree-view__node-content | color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
-    "TreeView.css | @media (forced-colors: active) .superui-tree-view__node--selected:focus-visible > .superui-tree-view__node-content | outline-color | raw colour | CanvasText": "High contrast mode: the system's text color, for the focus ring next to a filled control.",
-    "TreeView.css | @media (forced-colors: active) .superui-tree-view__node--selected:focus-visible > .superui-tree-view__node-content | box-shadow | raw colour | Canvas": "High contrast mode: the system's page color, for the gap inside the focus ring."
-  }
-}

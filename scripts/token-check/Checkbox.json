@@ -1,7 +1,0 @@
-{
-  "allow": {
-    "Checkbox.css | @media (forced-colors: active) .superui-checkbox.superui-checkbox--disabled .superui-checkbox__input + .superui-checkbox__box | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
-    "Checkbox.css | @media (forced-colors: active) .superui-checkbox.superui-checkbox--disabled .superui-checkbox__input + .superui-checkbox__box | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
-    "Checkbox.css | @media (forced-colors: active) .superui-checkbox--disabled .superui-checkbox__label | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
-  }
-}

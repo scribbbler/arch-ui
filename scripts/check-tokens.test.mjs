@@ -121,6 +121,21 @@ for (const [query, size] of [['@media (max-width: 599px)', '599px'], ['@media (5
   const text = query.startsWith('@custom') ? `${query};` : `${query} { .a { gap: 0 } }`, { results } = checkCss('a.css', text, ctx());
   assert.deepEqual(results.map((f) => [f.kind, f.value]), [['unknown breakpoint', size]]);
 });
+const inQuery = (query, body) => css(`${query} { .a { ${body} } }`).map((f) => `${f.kind} ${f.value}`);
+const HIGH_CONTRAST = '@media (forced-colors: active)';
+for (const body of ['color: GrayText', 'background-color: Highlight', 'color: highlighttext !important', 'border: var(--border-width-default) solid ButtonBorder', 'outline-color: CanvasText', 'box-shadow: inset 0 0 0 var(--border-width-focus) Canvas', '--superui-line: LinkText', 'fill: ButtonText', 'color: AccentColorText', 'color: SelectedItem']) {
+  test(`high contrast, good: ${body}`, () => assert.deepEqual(inQuery(HIGH_CONTRAST, body), []));
+  for (const query of ['@media (forced-colors: none)', '@media (prefers-contrast: more)', '@media not (forced-colors: active)', '@media (forced-colors: active) or (hover: hover)', '@media (forced-colors: active), print', '@supports (forced-color-adjust: none)']) test(`${query}, bad: ${body}`, () => assert.equal(inQuery(query, body).length, 1));
+  test(`no query, bad: ${body}`, () => assert.equal(css(`.a { ${body} }`).length, 1));
+}
+for (const [body, value] of [['color: #fff', '#fff'], ['color: rgb(0 0 0)', 'rgb(0 0 0)'], ['color: red', 'red'], ['background: linear-gradient(Canvas, white)', 'white'], ['--superui-line: navy', 'navy'], ['color: var(--color-text-default, black)', 'black'], ['color: color-mix(in srgb, Canvas, CanvasText)', 'color-mix(in srgb, Canvas, CanvasText)'], [`background-image: url("data:image/svg+xml,%3Csvg fill='%23000'%3E%3C/svg%3E")`, '%23000']]) test(`high contrast, bad: ${body}`, () => assert.deepEqual(inQuery(HIGH_CONTRAST, body), [`raw colour ${value}`]));
+test('high contrast, bad: a size is still a size', () => assert.deepEqual(inQuery(HIGH_CONTRAST, 'outline: 2px solid Highlight'), ['raw focus ring 2px']));
+for (const query of ['@media (forced-colors:active)', '@media screen and (FORCED-COLORS: active)', '@media (forced-colors: active) and (width >= 600px)']) test(`good query for system colours: ${query}`, () => assert.deepEqual(inQuery(query, 'color: GrayText'), []));
+test('system colours are fine in blocks inside and around the query', () => {
+  assert.deepEqual(css('.a { @media (forced-colors: active) { color: GrayText } }'), []);
+  assert.deepEqual(css('@media (forced-colors: active) { @media (hover: hover) { .a { color: GrayText } } }'), []);
+  assert.equal(css('@media (forced-colors: active) { .a { color: GrayText } } .b { color: GrayText }').length, 1);
+});
 test('with no list, every screen size fails', () => { const r = checkCss('a.css', '@media (width < 600px) { .a { gap: 0 } }', { ...ctx(), tokens: new Map() }); assert.equal(r.results.length, 1); assert.equal(r.breakpoints.length, 1); });
 
 test('moving a finding keeps its key; changing its place or value does not', () => {

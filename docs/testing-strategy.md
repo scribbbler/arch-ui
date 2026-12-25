@@ -127,7 +127,7 @@ node scripts/check-tokens.mjs                 # what CI runs
 node scripts/check-tokens.mjs Button Input    # only these
 ```
 
-A value that is right without a token goes in `scripts/token-check/<Component>.json` under `allow`, with a reason. Remove the entry when the value goes: an entry that matches nothing also fails.
+System colours such as `GrayText` need no entry inside `@media (forced-colors: active)`. A value that is right without a token goes in `scripts/token-check/<Component>.json` under `allow`, with a reason. Remove the entry when the value goes: an entry that matches nothing also fails.
 
 ---
 

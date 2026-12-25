@@ -1,6 +1,0 @@
-{
-  "allow": {
-    "AppNavBar.css | @media (forced-colors: active) .superui-app-nav-bar__item | border-block-end-color | raw colour | Canvas": "High contrast mode: the system's page color, on GrayText or to hide a line.",
-    "AppNavBar.css | @media (forced-colors: active) .superui-app-nav-bar__item--active, .superui-app-nav-bar__item--active:hover | border-block-end-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser."
-  }
-}

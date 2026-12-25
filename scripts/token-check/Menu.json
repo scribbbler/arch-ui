@@ -1,5 +1,0 @@
-{
-  "allow": {
-    "Menu.css | @media (forced-colors: active) .superui-menu__item--disabled | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
-  }
-}

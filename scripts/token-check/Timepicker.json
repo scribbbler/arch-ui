@@ -1,8 +1,0 @@
-{
-  "allow": {
-    "Timepicker.css | @media (forced-colors: active) .superui-timepicker__option--selected | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
-    "Timepicker.css | @media (forced-colors: active) .superui-timepicker__option--selected | color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
-    "Timepicker.css | @media (forced-colors: active) .superui-timepicker__option--selected:focus-visible | outline-color | raw colour | CanvasText": "High contrast mode: the system's text color, for the focus ring next to a filled control.",
-    "Timepicker.css | @media (forced-colors: active) .superui-timepicker__option--selected:focus-visible | box-shadow | raw colour | Canvas": "High contrast mode: the system's page color, for the gap inside the focus ring."
-  }
-}
