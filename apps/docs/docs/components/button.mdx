@@ -516,7 +516,7 @@ Background changes take 100ms, and the focus ring appears at once. When someone 
 - **Loading** sets `aria-busy="true"` and disables the button. `loadingText` also becomes the button's name, unless an `aria-label` is set.
 - **Loading and focus.** A focused button loses keyboard focus when loading disables it. When the action finishes, move focus somewhere sensible, such as the new content or the first error, or announce the result in a live region.
 - **Selected** sets `aria-pressed="true"`. When not selected, the attribute is left out. Keep the same label in both states.
-- **Links** rendered with `as="a"` are links, not buttons: Enter follows them and Space doesn't. Avoid `disabled` on a link, because the keyboard can still follow it.
+- **Links** rendered with `as="a"` are links, not buttons: Enter follows them and Space doesn't. With `disabled`, the link has no `href`, so nobody can follow it. People can still reach it with `Tab`, and it is announced as unavailable. A router link passed to `as` keeps its address, and its click is stopped instead.
 - **Don't nest controls.** Never put a link, input, or another button inside a button.
 - **Leave room to tap.** Circle and square `mini` and `compact` buttons are below 44px. See Touch targets in the Usage tab.
 

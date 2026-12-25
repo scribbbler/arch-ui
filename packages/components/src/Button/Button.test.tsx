@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Button } from './Button';
@@ -177,6 +177,72 @@ describe('Button — disabled state', () => {
   it('is not disabled when disabled=false', () => {
     render(<Button disabled={false}>Active</Button>);
     expect(screen.getByRole('button', { name: 'Active' })).not.toBeDisabled();
+  });
+});
+
+describe('Button — disabled link', () => {
+  it.each([{ disabled: true }, { isLoading: true }])('cannot be followed with %o', (props) => {
+    render(
+      <Button as="a" href="/classes" {...props}>
+        See classes
+      </Button>
+    );
+    const link = screen.getByRole('link', { name: 'See classes' });
+    expect(link).not.toHaveAttribute('href');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('stays in the tab order, and Enter does nothing', async () => {
+    const user = userEvent.setup();
+    const handler = vi.fn();
+    render(
+      <Button as="a" href="/classes" disabled onClick={handler}>
+        See classes
+      </Button>
+    );
+    await user.tab();
+    expect(screen.getByRole('link')).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('gets its address back when it is enabled', () => {
+    const { rerender } = render(<Button as="a" href="/classes" disabled>See classes</Button>);
+    rerender(<Button as="a" href="/classes">See classes</Button>);
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('href', '/classes');
+    expect(link).not.toHaveAttribute('role');
+    expect(link).not.toHaveAttribute('tabindex');
+    expect(link).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('stops the click of a router link, which keeps its address', () => {
+    const follow = vi.fn();
+    /* Router links move only if nothing prevented the click. */
+    const RouterLink = ({ to, onClick, ...rest }: { to: string; onClick?: React.MouseEventHandler }) => (
+      <a
+        {...rest}
+        href={to}
+        onClick={(event) => {
+          onClick?.(event);
+          if (!event.defaultPrevented) follow(to);
+          event.preventDefault();
+        }}
+      />
+    );
+    const { rerender } = render(<Button as={RouterLink} to="/classes" disabled>See classes</Button>);
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(link);
+    expect(follow).not.toHaveBeenCalled();
+    rerender(<Button as={RouterLink} to="/classes">See classes</Button>);
+    fireEvent.click(link);
+    expect(follow).toHaveBeenCalledWith('/classes');
+  });
+
+  it('passes axe', async () => {
+    const { container } = render(<Button as="a" href="/classes" disabled>See classes</Button>);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 

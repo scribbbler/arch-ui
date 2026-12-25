@@ -169,17 +169,32 @@ const Button = forwardRef(function Button(
 
   const label = isLoading && loadingText ? loadingText : children;
 
+  const isDisabledElement = Tag !== 'button' && isDisabled;
+  const elementProps: Record<string, unknown> = { ...rest };
+
+  /* Without an address, no key, menu or assistive technology can follow the link. The role
+     and the tab stop came with the address, so set them here. A component such as a router
+     link may need its address, so that one keeps it, and only its click is stopped. */
+  if (isDisabledElement && typeof Tag === 'string' && elementProps.href !== undefined) {
+    delete elementProps.href;
+    elementProps.role ??= 'link';
+    elementProps.tabIndex ??= 0;
+  }
+
+  /* Pressing Enter on a link is a click too, and so is a press by assistive technology. */
+  const stopClick = (event: React.MouseEvent) => event.preventDefault();
+
   return (
     <Tag
-      {...rest}
+      {...elementProps}
       ref={ref}
       type={typeAttr}
       className={classes}
       disabled={Tag === 'button' ? isDisabled : undefined}
-      aria-disabled={Tag !== 'button' && isDisabled ? true : undefined}
+      aria-disabled={isDisabledElement ? true : undefined}
       aria-busy={isLoading ? true : undefined}
       aria-pressed={isSelected ? true : undefined}
-      onClick={isDisabled ? undefined : onClick}
+      onClick={isDisabledElement ? stopClick : isDisabled ? undefined : onClick}
     >
       {isLoading ? (
         <>
