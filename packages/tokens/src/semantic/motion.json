@@ -64,6 +64,11 @@
       "delay-long": {
         "$value": "{motion.delay.long}",
         "$type": "duration"
+      },
+      "delay-hold": {
+        "$value": "{motion.delay.longer}",
+        "$type": "duration",
+        "$description": "How long a finger rests on something before it counts as holding it"
       }
     }
   }

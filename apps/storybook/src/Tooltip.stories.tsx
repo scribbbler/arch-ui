@@ -66,3 +66,7 @@ export const LongDelay: Story = {
     children: <button>Hover me (1s delay)</button>,
   },
 };
+
+export const WithArrow: Story = {
+  args: { content: 'Bring an apron', showArrow: true, delay: 0, children: <button>Hover or hold me</button> },
+};

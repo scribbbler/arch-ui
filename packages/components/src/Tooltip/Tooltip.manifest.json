@@ -1,17 +1,22 @@
 {
   "name": "Tooltip",
   "version": "1.0.0",
-  "description": "Non-interactive supplementary content shown on hover and focus after a configurable delay. Rendered via Portal into document.body. Must not contain interactive elements.",
+  "description": "A few words about a control, shown on hover, on focus, and when people tap or hold on a touch screen. It stays while the pointer is over it, and Escape closes it. Must not contain interactive elements.",
   "status": "stable",
   "accessibility": {
     "role": "tooltip",
-    "ariaAttributes": ["aria-describedby"],
-    "keyboardInteraction": ["Tab (focus trigger to show)", "Escape (implicit — tooltip hides on blur)"],
+    "ariaAttributes": [
+      "aria-describedby"
+    ],
+    "keyboardInteraction": [
+      "Tab (focus trigger to show)",
+      "Escape (close the tooltip, and nothing else)"
+    ],
     "notes": [
-      "The trigger element receives aria-describedby pointing to the tooltip id.",
-      "The tooltip element has role='tooltip'.",
+      "The trigger gets aria-describedby with the id of the tooltip, next to any it already has.",
       "Tooltip must NOT contain buttons, links, or any interactive content.",
-      "Tooltip hides immediately on blur or mouse-leave; no delay on hide.",
+      "It stays open while the pointer is over the trigger or the tooltip, and while the trigger has keyboard focus.",
+      "On a touch screen, holding the trigger shows it without pressing the trigger. A tap presses the trigger and shows it. A press anywhere else closes it.",
       "Tooltip is rendered in a Portal to avoid clipping by overflow:hidden ancestors."
     ]
   },
@@ -29,6 +34,11 @@
       "type": "number",
       "default": "300 (--motion-semantic-delay-long)",
       "description": "Milliseconds to wait before showing the tooltip after hover or focus."
+    },
+    "showArrow": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a small arrow that points at the trigger. It is hidden when the tooltip had to move along the trigger to stay in the window."
     },
     "children": {
       "type": "ReactElement",
@@ -48,6 +58,9 @@
     ]
   },
   "tokens": [
+    "border-width-default",
+    "motion-semantic-delay-hold",
+    "motion-semantic-delay-long",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "shadow-component-md",
@@ -61,6 +74,7 @@
     "tooltip-text",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
+    "z-semantic-behind",
     "z-semantic-tooltip"
   ]
 }

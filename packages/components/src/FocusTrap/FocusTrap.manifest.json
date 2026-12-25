@@ -4,7 +4,10 @@
   "description": "Constrains keyboard Tab and Shift+Tab focus cycling within a container. When it is deactivated or unmounts with restoreFocus=true, returns focus to the previously focused element.",
   "status": "stable",
   "accessibility": {
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab"
+    ],
     "notes": [
       "When active, Tab cycles forward through focusable children; Shift+Tab cycles backward.",
       "Focus is contained — pressing Tab on the last focusable element moves focus to the first, and vice versa.",
@@ -23,6 +26,16 @@
       "type": "boolean",
       "default": true,
       "description": "When true, focus returns to the previously focused element when active transitions to false or the trap unmounts."
+    },
+    "initialFocus": {
+      "type": "'first' | 'panel' | 'none' | RefObject<HTMLElement>",
+      "default": "first",
+      "description": "What gets focus when the trap activates: the first control, the dialog inside, or an element of your own. 'none' leaves focus where it is, with trapsTab={false} only."
+    },
+    "trapsTab": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, Tab can leave. Focus still moves in at the start and back at the end."
     },
     "children": {
       "type": "ReactElement",

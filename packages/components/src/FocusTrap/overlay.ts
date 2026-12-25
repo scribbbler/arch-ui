@@ -19,6 +19,29 @@ export const getFocusableElements = (container: HTMLElement) =>
     (element) => element.tabIndex >= 0
   );
 
+/**
+ * What gets focus when an overlay opens. 'first' is the first control. 'panel' is the overlay
+ * itself, so a screen reader starts at the top. 'none' leaves focus where it is, and only
+ * works for an overlay that lets people use the page.
+ */
+export type InitialFocus = 'first' | 'panel' | 'none' | RefObject<HTMLElement | null>;
+
+/** Finds what to focus. An overlay that blocks the page always gets focus somewhere inside. */
+export function findInitialFocus(
+  container: HTMLElement,
+  initialFocus: InitialFocus,
+  isBlocking: boolean
+): HTMLElement | null {
+  if (initialFocus === 'none' && !isBlocking) return null;
+  if (typeof initialFocus === 'object' && initialFocus.current) return initialFocus.current;
+  const panel =
+    container.querySelector<HTMLElement>('[role="dialog"][tabindex], [role="alertdialog"][tabindex]') ??
+    container;
+  if (initialFocus === 'panel' || initialFocus === 'none') return panel;
+  /* With nothing to use inside, people keep their place on the page. */
+  return getFocusableElements(container)[0] ?? (isBlocking ? container : null);
+}
+
 /* ─── Active traps ───────────────────────────────────────────────────────────── */
 
 /** Every active trap on the page, in the order they opened. */
@@ -33,7 +56,7 @@ export function registerTrap(trap: HTMLElement) {
 }
 
 /** A trap inside this one is part of the same overlay, so it isn't above it. */
-const isTopmost = (trap: HTMLElement) =>
+export const isTopmost = (trap: HTMLElement) =>
   activeTraps.includes(trap) &&
   activeTraps.slice(activeTraps.indexOf(trap) + 1).every((other) => trap.contains(other));
 
@@ -125,4 +148,38 @@ export function useBackdropClick(trapRef: RefObject<HTMLElement | null>, onClose
       isPressOutside.current = false;
     },
   };
+}
+
+/**
+ * For an overlay without a backdrop. Closes it when a press starts and ends outside it and
+ * outside `triggerRef`, which closes it by itself. The press still does its own work.
+ */
+export function useOutsidePress(
+  trapRef: RefObject<HTMLElement | null>,
+  triggerRef: RefObject<HTMLElement | null>,
+  onPress?: () => void
+) {
+  useEffect(() => {
+    if (!onPress) return undefined;
+    let isPressOutside = false;
+    /* The path is still right when the press removes what was pressed. */
+    const isOutside = (event: Event) => {
+      const path = event.composedPath();
+      return [trapRef.current, triggerRef.current].every((item) => !item || !path.includes(item));
+    };
+    const handleDown = (event: Event) => {
+      isPressOutside = isOutside(event);
+    };
+    const handleClick = (event: Event) => {
+      const isTop = trapRef.current && isTopmost(trapRef.current);
+      if (isPressOutside && isTop && isOutside(event)) onPress();
+      isPressOutside = false;
+    };
+    document.addEventListener('pointerdown', handleDown, true);
+    document.addEventListener('click', handleClick, true);
+    return () => {
+      document.removeEventListener('pointerdown', handleDown, true);
+      document.removeEventListener('click', handleClick, true);
+    };
+  }, [trapRef, triggerRef, onPress]);
 }

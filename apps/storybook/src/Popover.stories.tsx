@@ -42,3 +42,12 @@ export const Start: Story = {
 export const End: Story = {
   args: { position: 'end' },
 };
+
+/** People can use the page while this one is open. It lines up with the start of its button. */
+export const BesideThePage: Story = {
+  args: { isBlocking: false, closeOnOutsideClick: false, align: 'start' },
+};
+
+export const WithArrow: Story = {
+  args: { showArrow: true },
+};

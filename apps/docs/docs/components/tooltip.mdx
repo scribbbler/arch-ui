@@ -1,7 +1,8 @@
 ---
 sidebar_label: Tooltip
 title: "Tooltip"
-description: "Non-interactive supplementary text that appears on hover and focus to describe or label a UI element."
+description: "A tooltip shows a few words about a button when people point at it, reach it with the keyboard, or hold it."
+keywords: [hint, hover text, info tip]
 eyebrow: "MESSAGING"
 status: "Draft"
 hide_title: true
@@ -9,133 +10,152 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Tooltip } from '../../../../packages/components/src/Tooltip';
 import { Button } from '../../../../packages/components/src/Button';
+import { Tooltip } from '../../../../packages/components/src/Tooltip';
+import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
+import { ShareIcon } from '@superuikit/icons/ShareIcon';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const IconTips = () => (
+  <>
+    <Tooltip content="Share this recipe"><Button kind="secondary" aria-label="Share" startEnhancer={<ShareIcon />} /></Tooltip>
+    <Tooltip content="Delete this recipe"><Button kind="secondary" aria-label="Delete" startEnhancer={<DeleteIcon />} /></Tooltip>
+  </>
+);
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center', minHeight: '120px', alignItems: 'center'}}>
-  <Tooltip content="This is a tooltip" position="top">
-    <Button size="compact">Hover me</Button>
-  </Tooltip>
-</div>
+<Demo><IconTips /></Demo>
 
-**Common alternative names**
+Use a tooltip to explain a button that has only an icon, or to add a small detail.
 
-Hint, Info tip, Hover card
+## Pick it when
 
-Usage guidelines coming soon.
+- An icon alone might not be clear.
+- A short extra helps some people, and nobody needs it.
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| Something people must know | Words on the page |
+| A link or a button inside | [Popover](/components/popover) |
+| Help with a field | The hint of the [field](/components/input) |
+| To show something new | [Tour](/components/tour) |
+
+## Make it helpful
+
+### Say what isn't there yet
+
+If the button says "Share", the tooltip can say with whom. Repeating the same word helps nobody.
+
+### Point at one of many
+
+When buttons are close together, a small arrow shows which one the words belong to.
+
+<Demo>
+  <Tooltip showArrow position="bottom" content="Free until the day before"><Button kind="secondary">Move class</Button></Tooltip>
+  <Tooltip showArrow position="bottom" content="Costs $5 within a day"><Button kind="secondary">Cancel class</Button></Tooltip>
+</Demo>
+
+## Watch out for
+
+- **Many people never see it.** Don't put a price, a rule or a warning only in a tooltip.
+- **On a phone** people hold the button to read it. A tap presses the button right away, and shows the words too.
+- **A disabled button** can't be reached with the keyboard, so its tooltip can't either. Explain it on the page.
+
+## Make it work for everyone
+
+- It opens with the keyboard as well as the pointer.
+- It stays while people move the pointer onto it, so they can read it at their own pace or with the screen enlarged.
+- Escape closes it. A dialog around it stays open.
+- A button with only an icon still needs its own name.
+
+## Choose the words
+
+One short sentence, without a full stop if it's only a few words.
+
+| Instead of | Write |
+|------------|-------|
+| Click here to share | Share this recipe |
+| Information | Glazes that are safe for food |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { Button, Tooltip } from '@superuikit/components';
+import { ShareIcon } from '@superuikit/icons/ShareIcon';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Tooltip } from '@superuikit/components';
-
-<Tooltip content="Save document">
-  <button aria-label="Save"><SaveIcon /></button>
-</Tooltip>
+export function ShareRecipe() {
+  return (
+    <Tooltip content="Share this recipe">
+      <Button kind="secondary" aria-label="Share" startEnhancer={<ShareIcon />} />
+    </Tooltip>
+  );
+}
 ```
 
-### Positions
+<h2 id="rules">Rules</h2>
 
-```jsx
-<Tooltip content="Top (default)" position="top">
-  <Button>Top</Button>
-</Tooltip>
+- Always give one trigger that can take focus, and that passes on `ref`, events and ARIA attributes.
+- Always name a button with only an icon with `aria-label`. The tooltip is a description, not a name.
+- Never put links, buttons or fields in `content`.
 
-<Tooltip content="Below the trigger" position="bottom">
-  <Button>Bottom</Button>
-</Tooltip>
-
-<Tooltip content="On the left" position="start">
-  <Button>Start</Button>
-</Tooltip>
-
-<Tooltip content="On the right" position="end">
-  <Button>End</Button>
-</Tooltip>
-```
-
----
-
-### Custom delay
-
-Adjust how long the user must hover before the tooltip appears.
-
-```jsx
-<Tooltip content="Instant" delay={0}>
-  <Button>No delay</Button>
-</Tooltip>
-
-<Tooltip content="Slow reveal" delay={600}>
-  <Button>600ms delay</Button>
-</Tooltip>
-```
-
----
-
-### Multi-line content
-
-Tooltips support longer text and will wrap within a maximum width of 20rem.
-
-```jsx
-<Tooltip content="This is a longer tooltip that provides additional context about the action the user is about to take.">
-  <Button>Hover me</Button>
-</Tooltip>
-```
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `content` | `ReactNode` | **required** | Tooltip content. Must be non-interactive text or static elements. |
-| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | Preferred position relative to the trigger. If there is no room, it goes to another side. |
-| `delay` | `number` | `300` | Milliseconds to wait before showing the tooltip. |
-| `children` | `ReactElement` | **required** | The trigger element. Must be a single focusable React element. |
+| `content` | `ReactNode` | Required | Words only |
+| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | The side to use if there is room. `start` is always left and `end` always right. |
+| `delay` | `number` | `300` | Wait in milliseconds, on hover and focus |
+| `showArrow` | `boolean` | `false` | Hidden when the tooltip had to move along the trigger |
+| `children` | `ReactElement` | Required | The trigger |
 
----
+<h2 id="states">States</h2>
 
-## Behaviour
+| State | What happens |
+|---|---|
+| Pointer over the trigger or the tooltip | Open. Closes at once when the pointer leaves both, unless the trigger has keyboard focus. |
+| Focus on the trigger | Open until focus leaves |
+| Finger held for half a second | Open, and the trigger isn't pressed. Stays after the finger lifts. |
+| Tap | Presses the trigger, then opens |
+| Press anywhere else, or Escape | Closed |
 
-- The tooltip appears after the configured `delay` on mouse enter or focus, and hides immediately on mouse leave or blur.
-- Positioning is computed dynamically against the trigger's bounding rect. `start` is always the left side and `end` the right side, also on pages that read from right to left.
-- Rendered into `document.body` via Portal, so it is never clipped by `overflow: hidden` containers.
+<h2 id="limits">Known limits</h2>
 
----
+- It is 320px wide at most, and wraps.
+- While it is open, it covers what is under it, also for the pointer.
+- Holding a link on a phone can also open the phone's own menu.
 
-## Accessibility
+<h2 id="accessibility">Accessibility</h2>
 
-- The trigger element receives `aria-describedby` pointing to the tooltip's `id`, linking the supplementary text for screen readers.
-- The tooltip element uses `role="tooltip"`.
-- Tooltips appear on keyboard focus (not just hover), ensuring keyboard-only users can access the information.
-- Tooltip content must be non-interactive. If you need interactive content (links, buttons), use a Popover instead.
-- The tooltip is set to `pointer-events: none` so it does not interfere with mouse interactions on surrounding elements.
+- The tooltip has `role="tooltip"`. The trigger gets its id in `aria-describedby`, next to any it already has.
+- Escape is kept from everything else while a tooltip is open. So in a dialog, the first Escape closes the tooltip and the second the dialog.
+- It meets WCAG 1.4.13: people can dismiss it, point at it, and it stays.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|---|---|
+| `tooltip-bg`, `tooltip-text`, `tooltip-radius` | Look |
+| `tooltip-padding-x`, `tooltip-padding-y`, `tooltip-max-width` | Size |
+| `tooltip-arrow-size` | Arrow |
+| `motion-semantic-delay-long`, `motion-semantic-delay-hold` | Waits |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
 
 </TabItem>
 </Tabs>

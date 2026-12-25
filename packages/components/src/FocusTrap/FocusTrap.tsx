@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useEffect, useInsertionEffect, useCallback } from 'react';
-import { getFocusableElements, registerTrap } from './overlay';
+import { findInitialFocus, getFocusableElements, registerTrap, type InitialFocus } from './overlay';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -11,6 +11,17 @@ export interface FocusTrapProps {
    * transitions to false or the trap unmounts. Defaults to true.
    */
   restoreFocus?: boolean;
+  /**
+   * What gets focus when the trap activates: the first control, the panel itself, or an
+   * element of your own. 'none' leaves focus where it is, for a panel that doesn't trap it.
+   * Defaults to 'first'.
+   */
+  initialFocus?: InitialFocus;
+  /**
+   * When false, Tab can leave, so people can use the rest of the page too. Everything else
+   * stays the same. Defaults to true.
+   */
+  trapsTab?: boolean;
   /** A single child element serving as the focus trap container. */
   children: React.ReactNode;
   /** Additional CSS class names applied to the wrapper div. */
@@ -32,17 +43,19 @@ export interface FocusTrapProps {
  * </FocusTrap>
  */
 const FocusTrap = forwardRef<HTMLDivElement, FocusTrapProps>(function FocusTrap(
-  { active, restoreFocus = true, children, className },
+  { active, restoreFocus = true, initialFocus = 'first', trapsTab = true, children, className },
   ref
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const restoreFocusRef = useRef(restoreFocus);
+  const startRef = useRef({ initialFocus, trapsTab });
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  /* Keep the option fresh without restarting the trap. */
+  /* Keep the options fresh without restarting the trap. */
   useEffect(() => {
     restoreFocusRef.current = restoreFocus;
-  }, [restoreFocus]);
+    startRef.current = { initialFocus, trapsTab };
+  });
 
   /* Save the element that had focus when the trap activates. An insertion effect
      runs before React applies autoFocus, which would otherwise be saved instead. */
@@ -58,14 +71,9 @@ const FocusTrap = forwardRef<HTMLDivElement, FocusTrapProps>(function FocusTrap(
 
     /* Move focus inside the trap on the next tick so the container is rendered. */
     const id = window.setTimeout(() => {
-      if (containerRef.current) {
-        const focusable = getFocusableElements(containerRef.current);
-        if (focusable.length > 0) {
-          focusable[0].focus();
-        } else {
-          containerRef.current.focus();
-        }
-      }
+      if (!containerRef.current) return;
+      const start = startRef.current;
+      findInitialFocus(containerRef.current, start.initialFocus, start.trapsTab)?.focus();
     }, 0);
 
     /* Runs when the trap deactivates and when it unmounts, because overlays
@@ -86,7 +94,7 @@ const FocusTrap = forwardRef<HTMLDivElement, FocusTrapProps>(function FocusTrap(
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (!active || event.key !== 'Tab' || event.defaultPrevented) return;
+      if (!active || !trapsTab || event.key !== 'Tab' || event.defaultPrevented) return;
 
       const container = containerRef.current;
       const current = document.activeElement;
@@ -121,7 +129,7 @@ const FocusTrap = forwardRef<HTMLDivElement, FocusTrapProps>(function FocusTrap(
         }
       }
     },
-    [active]
+    [active, trapsTab]
   );
 
   /* Merge the forwarded ref with our internal ref. */

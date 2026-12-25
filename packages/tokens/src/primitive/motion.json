@@ -64,6 +64,10 @@
       "long": {
         "$value": "300ms",
         "$type": "duration"
+      },
+      "longer": {
+        "$value": "500ms",
+        "$type": "duration"
       }
     }
   }

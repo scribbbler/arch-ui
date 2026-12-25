@@ -8,13 +8,22 @@ import React, {
 import { readTime } from '../motion/readTime';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { isSamePlace, placeByTrigger, useFollowTrigger, type Place } from '../placement/placeByTrigger';
-import { FocusTrap, getFocusableElements, registerTrap, useOutsideClickAction } from '../FocusTrap';
+import { isSamePlace, placeByTrigger, useFollowTrigger, type Align, type Place } from '../placement/placeByTrigger';
+import {
+  FocusTrap,
+  getFocusableElements,
+  registerTrap,
+  useOutsideClickAction,
+  useOutsidePress,
+  useOverlayEscape,
+  type InitialFocus,
+} from '../FocusTrap';
 import './Popover.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type PopoverPosition = 'top' | 'bottom' | 'start' | 'end';
+export type PopoverAlign = 'start' | 'center' | 'end';
 export type PopoverTriggerType = 'click' | 'hover';
 
 export interface PopoverProps {
@@ -25,6 +34,29 @@ export interface PopoverProps {
    * goes to another side, so that it stays in the window. Defaults to 'bottom'.
    */
   position?: PopoverPosition;
+  /**
+   * The edge of the trigger the panel lines up with, above or below it. Beside the trigger,
+   * 'start' and 'end' both line up with its top. Defaults to 'center'.
+   */
+  align?: PopoverAlign;
+  /**
+   * When false, people can use the rest of the page while the panel is open. Tab goes from
+   * the trigger into the panel, and past its end back to the page. A panel that opens on
+   * hover never blocks. Defaults to true.
+   */
+  isBlocking?: boolean;
+  /** When false, a click outside leaves the panel open. For triggerType='click'. Defaults to true. */
+  closeOnOutsideClick?: boolean;
+  /**
+   * What gets focus when the panel opens on click: the first control, the panel itself, or an
+   * element of your own. 'none' leaves focus on the trigger, with isBlocking={false} only.
+   * Defaults to 'first'.
+   */
+  initialFocus?: InitialFocus;
+  /** Names the panel for screen readers. Without it, the panel has the name of its trigger. */
+  'aria-label'?: string;
+  /** The id of a heading in the content that names the panel. */
+  'aria-labelledby'?: string;
   /** Controls whether the popover is visible. */
   isOpen: boolean;
   /** Called when the popover should close (Escape, outside click). */
@@ -59,7 +91,8 @@ const readHoverDelay = (trigger: Element | null) =>
  *
  * An interactive overlay panel triggered by clicking a reference element.
  * Closes on Escape and outside click. Manages focus on open and close via
- * FocusTrap and focus restoration.
+ * FocusTrap and focus restoration. With `isBlocking={false}` people can use the rest of the
+ * page while it is open.
  *
  * @example
  * <Popover
@@ -73,6 +106,12 @@ const readHoverDelay = (trigger: Element | null) =>
 function Popover({
   content,
   position = 'bottom',
+  align = 'center',
+  isBlocking: isBlockingProp = true,
+  closeOnOutsideClick = true,
+  initialFocus = 'first',
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   isOpen,
   onClose,
   onOpen,
@@ -83,6 +122,8 @@ function Popover({
   children,
 }: PopoverProps) {
   const isHover = triggerType === 'hover';
+  const isBlocking = isBlockingProp && !isHover;
+  const isNonBlocking = !isBlocking && !isHover;
   const popoverId = useId();
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const trapRef = useRef<HTMLDivElement>(null);
@@ -93,13 +134,18 @@ function Popover({
   /* Empty until the panel is placed, so it never shows in the wrong spot. */
   const [coords, setCoords] = useState<Place | null>(null);
 
-  useOutsideClickAction(isHover ? popoverRef : trapRef, onClose);
+  const closeOutside = closeOnOutsideClick || isHover ? onClose : undefined;
+  useOutsideClickAction(isHover ? popoverRef : trapRef, closeOutside);
+  useOutsidePress(trapRef, triggerRef, isOpen && isNonBlocking ? closeOutside : undefined);
+  useOverlayEscape(trapRef, isOpen && isNonBlocking, onClose);
 
   const updatePlace = useCallback(() => {
     if (!triggerRef.current || !popoverRef.current) return;
-    const next = placeByTrigger(triggerRef.current, popoverRef.current, position);
+    const isRtl = getComputedStyle(triggerRef.current).direction === 'rtl';
+    const edge: Align = align === 'center' ? align : (align === 'start') !== isRtl ? 'left' : 'right';
+    const next = placeByTrigger(triggerRef.current, popoverRef.current, position, edge);
     setCoords((current) => (isSamePlace(current, next) ? current : next));
-  }, [position]);
+  }, [position, align]);
 
   /* Portal adds the panel to the page a moment after the popover opens. So place it when
      it arrives, not after a fixed wait. A new position runs this again. */
@@ -148,7 +194,7 @@ function Popover({
 
   /* Escape key handler. */
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen || isNonBlocking) return undefined;
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -158,7 +204,7 @@ function Popover({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, isNonBlocking, onClose]);
 
   /* ─── Hover trigger ────────────────────────────────────────────────────────── */
 
@@ -213,7 +259,9 @@ function Popover({
     if (event.key !== 'Tab' || event.defaultPrevented || !popoverRef.current) return;
     const focusable = getFocusableElements(popoverRef.current);
     const edge = event.shiftKey ? focusable[0] : focusable[focusable.length - 1];
-    if (!edge || document.activeElement !== edge) return;
+    const current = document.activeElement;
+    const isBeforeFirst = event.shiftKey && current === popoverRef.current;
+    if (edge && current !== edge && !isBeforeFirst) return;
     /* Going forward, the browser then moves on from the trigger by itself. */
     if (event.shiftKey) event.preventDefault();
     focusTrigger();
@@ -223,7 +271,9 @@ function Popover({
     React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }
   >;
 
+  const triggerId = child.props.id ?? `${popoverId}-trigger`;
   const triggerProps: Record<string, unknown> = {
+    id: triggerId,
     ref: (node: HTMLElement | null) => {
       triggerRef.current = node;
       const existingRef = (child as { ref?: React.Ref<HTMLElement> }).ref;
@@ -264,6 +314,13 @@ function Popover({
     });
   }
 
+  if (isNonBlocking) {
+    triggerProps.onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+      child.props.onKeyDown?.(e);
+      if (!e.defaultPrevented) handleTriggerTab(e);
+    };
+  }
+
   const trigger = React.cloneElement(child, triggerProps as React.HTMLAttributes<HTMLElement>);
 
   if (!isOpen) return trigger;
@@ -293,13 +350,17 @@ function Popover({
       id={popoverId}
       ref={setPanel}
       role="dialog"
-      aria-modal={isHover ? undefined : true}
+      tabIndex={-1}
+      aria-modal={isBlocking || undefined}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : triggerId)}
       className={popoverClasses}
       style={{ top, left }}
+      {...(isNonBlocking && { onKeyDown: handlePanelTab })}
       {...(isHover && hoverProps)}
     >
-      {/* The arrow sits in the middle, so it would miss the trigger here. */}
-      {showArrow && !coords?.isShifted && <div className="superui-popover__arrow" />}
+      {/* The arrow sits in the middle, so it would miss the trigger anywhere else. */}
+      {showArrow && align === 'center' && !coords?.isShifted && <div className="superui-popover__arrow" />}
       {content}
     </div>
   );
@@ -313,8 +374,14 @@ function Popover({
         ) : (
           <>
             {/* Transparent overlay for click-outside detection */}
-            <Overlay transparent onClick={onClose} />
-            <FocusTrap ref={trapRef} active restoreFocus>
+            {isBlocking && <Overlay transparent onClick={closeOutside} />}
+            <FocusTrap
+              ref={trapRef}
+              active
+              restoreFocus
+              initialFocus={initialFocus}
+              trapsTab={isBlocking}
+            >
               {panel}
             </FocusTrap>
           </>

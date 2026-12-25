@@ -299,6 +299,7 @@
   --motion-easing-settle: cubic-bezier(0.27, 1.06, 0.18, 1);
   --motion-delay-short: 200ms;
   --motion-delay-long: 300ms;
+  --motion-delay-longer: 500ms;
   --motion-semantic-duration-instant: var(--motion-duration-instant);
   --motion-semantic-duration-fast: var(--motion-duration-fast);
   --motion-semantic-duration-normal: var(--motion-duration-normal);
@@ -312,6 +313,7 @@
   --motion-semantic-easing-settle: var(--motion-easing-settle);
   --motion-semantic-delay-short: var(--motion-delay-short);
   --motion-semantic-delay-long: var(--motion-delay-long);
+  --motion-semantic-delay-hold: var(--motion-delay-longer);
   --opacity-25: 0.25;
   --opacity-faint: var(--opacity-25);
   --radius-none: 0px;

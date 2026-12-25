@@ -104,10 +104,10 @@ export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape } from "./A
 export { AvatarGroup, type AvatarGroupProps, type AvatarGroupSize } from "./AvatarGroup";
 export { Divider, type DividerProps, type DividerOrientation } from "./Divider";
 export { Portal, type PortalProps } from "./Portal";
-export { FocusTrap, type FocusTrapProps } from "./FocusTrap";
+export { FocusTrap, type FocusTrapProps, type InitialFocus } from "./FocusTrap";
 export { Overlay, type OverlayProps } from "./Overlay";
 export { Tooltip, type TooltipProps, type TooltipPosition } from "./Tooltip";
-export { Popover, type PopoverProps, type PopoverPosition, type PopoverTriggerType } from "./Popover";
+export { Popover, type PopoverProps, type PopoverPosition, type PopoverAlign, type PopoverTriggerType } from "./Popover";
 export {
   Modal,
   ModalHeader,

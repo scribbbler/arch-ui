@@ -1,16 +1,28 @@
 {
   "name": "Popover",
   "version": "1.0.0",
-  "description": "An interactive overlay panel triggered by clicking a reference element. Closes on Escape and outside click. Manages focus on open and close. Rendered via Portal with a transparent Overlay for click-outside detection.",
+  "description": "An interactive overlay panel by a trigger. It opens on click or hover, closes on Escape and outside click, and manages focus. It blocks the page while it is open, or lets people use the page with isBlocking={false}.",
   "status": "stable",
   "accessibility": {
-    "keyboardInteraction": ["Escape (close)", "Tab / Shift+Tab (cycle focus within)", "With triggerType='hover': Tab from the trigger goes into the panel, and past its end back to the page"],
-    "ariaAttributes": ["aria-expanded", "aria-haspopup", "aria-controls"],
+    "keyboardInteraction": [
+      "Escape (close)",
+      "Tab / Shift+Tab (cycle focus within)",
+      "With isBlocking={false} or triggerType='hover': Tab from the trigger goes into the panel, and past its end back to the page"
+    ],
+    "ariaAttributes": [
+      "aria-expanded",
+      "aria-haspopup",
+      "aria-controls",
+      "aria-label",
+      "aria-labelledby",
+      "aria-modal"
+    ],
     "notes": [
-      "On open, focus moves to the first focusable element inside the popover. With triggerType='hover' it stays on the trigger, and the popover is not modal.",
-      "On close, focus returns to the trigger element.",
-      "The trigger receives aria-expanded and aria-haspopup='dialog'.",
-      "FocusTrap is used to contain keyboard focus while the popover is open."
+      "On open, focus moves to the first control inside, or where initialFocus says. With triggerType='hover' it stays on the trigger.",
+      "On close, focus returns to the trigger, unless people have moved on.",
+      "The panel has the name of its trigger, unless you give it aria-label or aria-labelledby.",
+      "The panel is modal only while it blocks the page.",
+      "Inside a dialog, keep isBlocking on. Screen readers can ignore a panel outside the dialog."
     ]
   },
   "props": {
@@ -22,6 +34,34 @@
       "type": "'top' | 'bottom' | 'start' | 'end'",
       "default": "bottom",
       "description": "Preferred position of the popover relative to the trigger. 'start' is always left and 'end' always right, also on right-to-left pages. If it has no room there, it goes to another side, and moves along the trigger to stay in the window."
+    },
+    "align": {
+      "type": "'start' | 'center' | 'end'",
+      "default": "center",
+      "description": "The edge of the trigger the panel lines up with, above or below it. Beside the trigger, 'start' and 'end' both line up with its top. The arrow shows only with 'center'."
+    },
+    "isBlocking": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, people can use the rest of the page while the panel is open. A panel that opens on hover never blocks."
+    },
+    "closeOnOutsideClick": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, a click outside leaves the panel open. For triggerType='click'."
+    },
+    "initialFocus": {
+      "type": "'first' | 'panel' | 'none' | RefObject<HTMLElement>",
+      "default": "first",
+      "description": "What gets focus when the panel opens on click. 'none' leaves focus on the trigger, with isBlocking={false} only."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the panel for screen readers. Without it, the panel has the name of its trigger."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "The id of a heading in the content that names the panel."
     },
     "isOpen": {
       "type": "boolean",
@@ -62,12 +102,14 @@
   },
   "usage": {
     "do": [
-      "Use Popover for rich interactive overlays such as date pickers, filter panels, and action menus.",
+      "Use Popover for a small panel with things to do, such as filters or a short form.",
       "Always provide an onClose handler that sets isOpen to false.",
-      "Ensure the trigger element is keyboard focusable."
+      "Use isBlocking={false} when people need the page while they use the panel, such as filters next to a list.",
+      "Always give people a control in the panel, or Escape, to close it when closeOnOutsideClick is off."
     ],
     "dont": [
-      "Do not use Popover for purely informational content — use Tooltip instead.",
+      "Do not use Popover for words only. Use Tooltip.",
+      "Do not use it for a list of actions. Use MenuButton.",
       "Do not nest Popover inside another Popover."
     ]
   },

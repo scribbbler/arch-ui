@@ -27,6 +27,8 @@ export interface TooltipProps {
    * Defaults to the `--motion-semantic-delay-long` token, 300.
    */
   delay?: number;
+  /** When true, shows a small arrow that points at the trigger. Defaults to false. */
+  showArrow?: boolean;
   /** The trigger element. Must be a single focusable React element. */
   children: React.ReactElement;
 }
@@ -37,7 +39,9 @@ export interface TooltipProps {
  * Tooltip
  *
  * Non-interactive supplementary content shown on hover and focus after a
- * configurable delay. Renders via Portal into document.body.
+ * configurable delay, and on touch when people tap or hold the trigger. It stays
+ * while the pointer is over it, and Escape closes it. Renders via Portal into
+ * document.body.
  *
  * @example
  * <Tooltip content="Save document" position="top">
@@ -48,6 +52,7 @@ function Tooltip({
   content,
   position = 'top',
   delay,
+  showArrow = false,
   children,
 }: TooltipProps) {
   const tooltipId = useId();
@@ -56,6 +61,7 @@ function Tooltip({
   const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const isHoldRef = useRef(false);
 
   const clearShowTimer = useCallback(() => {
     if (showTimerRef.current !== null) {
@@ -93,6 +99,28 @@ function Tooltip({
   }, [visible, updatePosition]);
   useFollowTrigger(tooltipRef, visible, updatePosition);
 
+  /* Escape closes only the tooltip, not a dialog around it, so nothing else hears the key.
+     A press anywhere else closes it too, because a finger never "leaves" the trigger. */
+  useEffect(() => {
+    if (!visible) return undefined;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      hide();
+    };
+    const handlePress = (event: Event) => {
+      const isInside = [triggerRef, tooltipRef].some((ref) => ref.current?.contains(event.target as Node));
+      if (!isInside) hide();
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    document.addEventListener('pointerdown', handlePress, true);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown, true);
+      document.removeEventListener('pointerdown', handlePress, true);
+    };
+  }, [visible, hide]);
+
   /* Clean up timer on unmount. */
   useEffect(() => {
     return () => clearShowTimer();
@@ -102,8 +130,20 @@ function Tooltip({
     React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }
   >;
 
+  /* The pointer can move onto the tooltip, for example to read it at a high zoom. */
+  const handleLeave = (event: React.MouseEvent) => {
+    const next = event.relatedTarget as Node | null;
+    const isStillOver =
+      next instanceof Node &&
+      (triggerRef.current?.contains(next) || tooltipRef.current?.contains(next));
+    if (isStillOver || (visible && triggerRef.current?.matches(':focus-visible'))) return;
+    hide();
+  };
+
+  const describedBy = [child.props['aria-describedby'], tooltipId].filter(Boolean).join(' ');
+
   const cloned = React.cloneElement(child, {
-    'aria-describedby': tooltipId,
+    'aria-describedby': describedBy,
     ref: (node: HTMLElement | null) => {
       triggerRef.current = node;
       /* Forward existing ref if present */
@@ -119,8 +159,40 @@ function Tooltip({
       child.props.onMouseEnter?.(e);
     },
     onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
-      hide();
+      handleLeave(e);
       child.props.onMouseLeave?.(e);
+    },
+    /* Holding a finger on the trigger shows the tooltip without pressing the trigger. */
+    onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+      isHoldRef.current = false;
+      if (e.pointerType === 'touch') {
+        clearShowTimer();
+        const wait = readTime(e.currentTarget, '--motion-semantic-delay-hold');
+        showTimerRef.current = setTimeout(() => {
+          isHoldRef.current = true;
+          setVisible(true);
+        }, wait);
+      }
+      child.props.onPointerDown?.(e);
+    },
+    onPointerUp: (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType === 'touch') clearShowTimer();
+      child.props.onPointerUp?.(e);
+    },
+    onPointerCancel: (e: React.PointerEvent<HTMLElement>) => {
+      if (!isHoldRef.current) clearShowTimer();
+      child.props.onPointerCancel?.(e);
+    },
+    onClickCapture: (e: React.MouseEvent<HTMLElement>) => {
+      /* The end of the hold, not a press. A press from the keyboard has no detail. */
+      const isHold = isHoldRef.current && e.detail > 0;
+      isHoldRef.current = false;
+      if (isHold) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      child.props.onClickCapture?.(e);
     },
     onFocus: (e: React.FocusEvent<HTMLElement>) => {
       show();
@@ -132,6 +204,12 @@ function Tooltip({
     },
   } as React.HTMLAttributes<HTMLElement>);
 
+  const classes = [
+    'superui-tooltip',
+    visible ? 'superui-tooltip--visible' : 'superui-tooltip--hidden',
+    `superui-tooltip--${coords?.side ?? position}`,
+  ].join(' ');
+
   const { top, left } = coords ?? { top: 0, left: 0 };
 
   return (
@@ -142,9 +220,12 @@ function Tooltip({
           id={tooltipId}
           ref={tooltipRef}
           role="tooltip"
-          className={`superui-tooltip ${visible ? 'superui-tooltip--visible' : 'superui-tooltip--hidden'}`}
+          className={classes}
           style={{ top, left }}
+          onMouseLeave={handleLeave}
         >
+          {/* The arrow sits in the middle, so it would miss the trigger anywhere else. */}
+          {showArrow && !coords?.isShifted && <span className="superui-tooltip__arrow" />}
           {content}
         </div>
       </Portal>

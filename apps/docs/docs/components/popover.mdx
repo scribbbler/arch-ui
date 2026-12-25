@@ -1,148 +1,198 @@
 ---
 sidebar_label: Popover
 title: "Popover"
-description: "An interactive overlay panel that appears relative to a trigger element for menus, forms, or contextual actions."
+description: "A popover is a small panel that opens next to a button, for a quick choice or a short form."
+keywords: [dropdown, flyout, filter panel]
 eyebrow: "CONTAINERS AND LAYOUT"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
+import { Checkbox } from '../../../../packages/components/src/Checkbox';
+import { Popover } from '../../../../packages/components/src/Popover';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Panel = ({children, onDone}) => (
+  <div style={{display: 'grid', gap: 'var(--spacing-component-md)', padding: 'var(--spacing-component-lg)'}}>
+    {children}
+    <Button size="compact" onClick={onDone}>Done</Button>
+  </div>
+);
+
+export const GlazePopover = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isFood, setIsFood] = useState(true);
+  return (
+    <Popover isOpen={isOpen} onClose={() => setIsOpen(false)} content={
+      <Panel onDone={() => setIsOpen(false)}>
+        <Checkbox checked={isFood} onChange={() => setIsFood(!isFood)}>Only food safe</Checkbox>
+      </Panel>
+    }>
+      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Glaze options</Button>
+    </Popover>
+  );
+};
+
+export const FilterPopover = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [days, setDays] = useState({ Monday: true, Tuesday: true, Friday: true });
+  return (
+    <>
+      <Popover isBlocking={false} closeOnOutsideClick={false} align="start" isOpen={isOpen} onClose={() => setIsOpen(false)} content={
+        <Panel onDone={() => setIsOpen(false)}>
+          {Object.keys(days).map((day) => (
+            <Checkbox key={day} checked={days[day]} onChange={() => setDays({ ...days, [day]: !days[day] })}>{day}</Checkbox>
+          ))}
+        </Panel>
+      }>
+        <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Days</Button>
+      </Popover>
+      <span>Classes on: {Object.keys(days).filter((day) => days[day]).join(', ') || 'no days'}</span>
+    </>
+  );
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <Button>Open Popover</Button>
-</div>
+<Demo><GlazePopover /></Demo>
 
-**Common alternative names**
+Use a popover for one small thing that belongs to a button. People stay where they are, and the panel goes away when they're done.
 
-Dropdown, floating panel, flyout
+## Pick a kind
 
-Usage guidelines coming soon.
+| Kind | Pick it when |
+|------|--------------|
+| **Holds attention** | People finish one small thing first. A click outside closes it. This is the usual kind. |
+| **Beside the page**<br/>`isBlocking={false}` | People look at the page while they use the panel, such as filters next to a list. |
+| **On hover**<br/>`triggerType="hover"` | A preview that is nice to have. Never put something there that people need. |
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| A few words about a button | [Tooltip](/components/tooltip) |
+| A list of actions | [Menu](/components/menu) |
+| A question people must answer | [Dialog](/components/dialog) |
+| A longer form | [Drawer](/components/drawer) or [Modal](/components/modal) |
+
+## Make it helpful
+
+### Let people see what changes
+
+Try a day, and watch the text next to the button. The panel stays open until people close it.
+
+<Demo><FilterPopover /></Demo>
+
+### Give it a way out
+
+Add a "Done" button. Not everyone knows that a click outside or the Escape key closes a panel.
+
+## Watch out for
+
+- **It moves when there is no room.** You choose a side, and the panel takes another one near the edge of the window.
+- **Don't open a popover from a popover.** People lose track of where they are.
+- **Inside a dialog,** use the kind that holds attention. Screen readers can miss the other one there.
+
+## Make it work for everyone
+
+- The keyboard goes into the panel when it opens, and back to the button when it closes.
+- The panel has the name of its button for people who use a screen reader. If that doesn't say what's inside, give it a name of its own.
+- Keep it small. On a phone, or with large text, a big panel covers everything.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Popover } from '@superuikit/components';
+```tsx
 import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Checkbox, Popover } from '@superuikit/components';
 
-function OptionsMenu() {
+export function GlazeOptions() {
   const [isOpen, setIsOpen] = useState(false);
-
+  const [isFoodSafe, setIsFoodSafe] = useState(true);
   return (
     <Popover
       isOpen={isOpen}
       onClose={() => setIsOpen(false)}
       content={
-        <ul>
-          <li><button>Edit</button></li>
-          <li><button>Delete</button></li>
-        </ul>
+        <div className="glaze-options">
+          <Checkbox checked={isFoodSafe} onChange={() => setIsFoodSafe(!isFoodSafe)}>
+            Only food safe
+          </Checkbox>
+          <Button size="compact" onClick={() => setIsOpen(false)}>Done</Button>
+        </div>
       }
     >
-      <button onClick={() => setIsOpen((o) => !o)}>Options</button>
+      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Glaze options</Button>
     </Popover>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Always keep `isOpen` in your app, and set it to `false` in `onClose`.
+- Always give one trigger that can take focus, and that passes on `ref`, `id` and ARIA attributes.
+- Set `aria-label`, or `aria-labelledby` with the id of a heading, when the name of the trigger doesn't describe the panel.
+- Use `onOpen` too with `triggerType="hover"`.
+- Never use `isBlocking={false}` inside a Dialog, Modal, Drawer or Sheet.
+- The panel has no padding of its own. Add it to your content.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `content` | `ReactNode` | -- | The interactive content rendered inside the popover panel. Required. |
-| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | Preferred position relative to the trigger. If there is no room, it goes to another side. |
-| `isOpen` | `boolean` | -- | Controls whether the popover is visible. Required. |
-| `onClose` | `() => void` | -- | Called when the popover should close (Escape, outside click). Required. |
-| `onOpen` | `() => void` | -- | Called when the popover should open. Used with `triggerType="hover"`, on hover and on keyboard focus. |
-| `triggerType` | `'click' \| 'hover'` | `'click'` | How the popover is triggered. |
-| `showArrow` | `boolean` | `false` | When true, renders an arrow element pointing toward the trigger. |
-| `onMouseEnterDelay` | `number` | `200` | Delay in ms before showing the popover on mouse enter (hover trigger only). |
-| `onMouseLeaveDelay` | `number` | `200` | Delay in ms before hiding the popover on mouse leave (hover trigger only). |
-| `children` | `ReactElement` | -- | The trigger element. Must be a single focusable React element. Required. |
+| `content` | `ReactNode` | Required | What is in the panel |
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Called on Escape and on a click outside |
+| `onOpen` | `() => void` | | Called on hover and on keyboard focus, with `triggerType="hover"` |
+| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | The side to use if there is room. `start` is always left and `end` always right. |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | The edge to line up with, above or below the trigger. It flips in right-to-left pages. Beside the trigger, `start` and `end` line up with its top. |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page. Always off with hover. |
+| `closeOnOutsideClick` | `boolean` | `true` | Not for hover |
+| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus on opening. `'none'` needs `isBlocking={false}`. |
+| `triggerType` | `'click' \| 'hover'` | `'click'` | |
+| `showArrow` | `boolean` | `false` | Shows only while the panel is in the middle of the trigger |
+| `onMouseEnterDelay`, `onMouseLeaveDelay` | `number` | `200` | Waits in milliseconds, for hover |
+| `aria-label`, `aria-labelledby` | `string` | Name of the trigger | Names the panel |
+| `children` | `ReactElement` | Required | The trigger |
 
----
+<h2 id="limits">Known limits</h2>
 
-## Position variants
+- The panel is as wide as its content, up to the window less 8px on each side.
+- A panel taller than the window scrolls with the page. If there is no room above or below, it covers part of the trigger.
+- With `isBlocking={false}`, a click outside also presses what is there.
 
-The popover can appear on any side of the trigger. `start` is always the left side and `end` the right side, also on pages that read from right to left.
+<h2 id="accessibility">Accessibility</h2>
 
-```jsx
-<Popover position="top" ...>...</Popover>
-<Popover position="bottom" ...>...</Popover>
-<Popover position="start" ...>...</Popover>
-<Popover position="end" ...>...</Popover>
-```
+- The panel is a `dialog`. It has `aria-modal` only while it blocks the page.
+- The trigger gets `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls` while open.
+- Escape closes only what is on top. Focus goes back to the trigger, unless people have moved on.
+- With `isBlocking={false}` and on hover, Tab goes from the trigger into the panel, and past its end back to the page. With nothing to use inside, focus stays on the trigger.
 
----
+<h2 id="tokens">Tokens</h2>
 
-## Hover trigger
+| Token | Sets |
+|---|---|
+| `popover-bg`, `popover-radius`, `popover-shadow` | Panel |
+| `popover-arrow-size` | Arrow |
 
-For tooltip-like interactions where hovering reveals supplementary content, set `triggerType="hover"` and provide both `onOpen` and `onClose`. The popover also opens when the trigger gets keyboard focus. Enter and leave delays prevent accidental flashing.
+<h2 id="release-notes">Release notes</h2>
 
-```jsx
-<Popover
-  isOpen={isOpen}
-  onOpen={() => setIsOpen(true)}
-  onClose={() => setIsOpen(false)}
-  triggerType="hover"
-  onMouseEnterDelay={300}
-  onMouseLeaveDelay={150}
-  content={<p>Additional details about this item.</p>}
->
-  <button>Hover me</button>
-</Popover>
-```
-
----
-
-## Arrow
-
-Pass `showArrow` to render a small CSS arrow pointing from the popover toward its trigger. The arrow points at the trigger from the side the popover is on. It is hidden when the popover had to move along the trigger to stay in the window.
-
-```jsx
-<Popover showArrow position="top" ...>...</Popover>
-```
-
----
-
-## Accessibility
-
-- The popover panel renders with `role="dialog"` and `aria-modal="true"`.
-- Focus is trapped inside the popover while it is open.
-- The trigger element receives `aria-expanded` and `aria-haspopup="dialog"` attributes automatically.
-- When open, the trigger also receives `aria-controls` pointing to the popover panel id.
-- Pressing Escape closes the popover.
-- Click-triggered popovers render a transparent overlay for click-outside detection.
+Not released yet.
 
 </TabItem>
 </Tabs>

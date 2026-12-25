@@ -188,6 +188,114 @@ describe('Tooltip — accessibility', () => {
   });
 });
 
+/* ─── Closing and staying ────────────────────────────────────────────────────── */
+
+const isShown = () =>
+  screen.getByRole('tooltip', { hidden: true }).classList.contains('superui-tooltip--visible');
+const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+
+function renderShown(trigger: React.ReactElement = <button>Save</button>) {
+  render(<><Tooltip content="Save document" delay={0}>{trigger}</Tooltip><button>Other</button></>);
+  fireEvent.mouseEnter(screen.getByRole('button', { name: 'Save' }));
+  wait(0);
+  expect(isShown()).toBe(true);
+}
+
+describe('Tooltip — closing and staying', () => {
+  it('closes on Escape, and keeps the key from a dialog around it', () => {
+    const onKeyDown = vi.fn();
+    document.documentElement.addEventListener('keydown', onKeyDown);
+    renderShown();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(isShown()).toBe(false);
+    expect(onKeyDown).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(onKeyDown).toHaveBeenCalledOnce();
+    document.documentElement.removeEventListener('keydown', onKeyDown);
+  });
+
+  it('leaves other keys alone', () => {
+    renderShown();
+    expect(fireEvent.keyDown(document.body, { key: 'a' })).toBe(true);
+    expect(isShown()).toBe(true);
+  });
+
+  it('stays while the pointer moves onto it, and goes when the pointer leaves', () => {
+    renderShown();
+    const tooltip = screen.getByRole('tooltip');
+    fireEvent.mouseLeave(screen.getByRole('button', { name: 'Save' }), { relatedTarget: tooltip });
+    expect(isShown()).toBe(true);
+    fireEvent.mouseLeave(tooltip, { relatedTarget: document.body });
+    expect(isShown()).toBe(false);
+  });
+
+  it('keeps the description the trigger already has', () => {
+    render(<Tooltip content="More"><button aria-describedby="mine">Save</button></Tooltip>);
+    expect(screen.getByRole('button').getAttribute('aria-describedby')).toMatch(/^mine .+/);
+  });
+
+  it('shows an arrow only if you ask', () => {
+    const { rerender } = render(<Tooltip content="More"><button>Save</button></Tooltip>);
+    expect(document.querySelector('.superui-tooltip__arrow')).toBeNull();
+    rerender(<Tooltip content="More" showArrow><button>Save</button></Tooltip>);
+    expect(document.querySelector('.superui-tooltip__arrow')).not.toBeNull();
+  });
+});
+
+/* ─── Touch ──────────────────────────────────────────────────────────────────── */
+
+describe('Tooltip — touch', () => {
+  const touch = { pointerType: 'touch' };
+
+  it('shows after a hold, without pressing the trigger', () => {
+    const onClick = vi.fn();
+    const onPointerDown = vi.fn();
+    render(<Tooltip content="More"><button onClick={onClick} onPointerDown={onPointerDown}>Save</button></Tooltip>);
+    const trigger = screen.getByRole('button');
+    fireEvent.pointerDown(trigger, touch);
+    wait(500);
+    expect(isShown()).toBe(true);
+    fireEvent.pointerUp(trigger, touch);
+    fireEvent.click(trigger, { detail: 1 });
+    expect(isShown()).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onPointerDown).toHaveBeenCalledOnce();
+    fireEvent.click(trigger, { detail: 1 });
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('never swallows a press from the keyboard', () => {
+    const onClick = vi.fn();
+    render(<Tooltip content="More"><button onClick={onClick}>Save</button></Tooltip>);
+    const trigger = screen.getByRole('button');
+    fireEvent.pointerDown(trigger, touch);
+    wait(500);
+    fireEvent.click(trigger, { detail: 0 });
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it.each(['pointerUp', 'pointerCancel'] as const)('shows nothing if the hold is cut short by %s', (event) => {
+    const tokens = document.createElement('style');
+    tokens.textContent = '* { --motion-semantic-delay-hold: 500ms; }';
+    document.head.append(tokens);
+    render(<Tooltip content="More"><button>Save</button></Tooltip>);
+    fireEvent.pointerDown(screen.getByRole('button'), touch);
+    wait(400);
+    fireEvent[event](screen.getByRole('button'), touch);
+    wait(1000);
+    expect(isShown()).toBe(false);
+    tokens.remove();
+  });
+
+  it('closes on a press anywhere else', () => {
+    renderShown();
+    fireEvent.pointerDown(screen.getByRole('tooltip'), touch);
+    expect(isShown()).toBe(true);
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Other' }), touch);
+    expect(isShown()).toBe(false);
+  });
+});
+
 /* ─── Default delay ──────────────────────────────────────────────────────────── */
 
 describe('Tooltip — default delay', () => {

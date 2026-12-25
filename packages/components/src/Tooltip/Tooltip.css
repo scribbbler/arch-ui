@@ -9,9 +9,9 @@
   padding-block: var(--tooltip-padding-y);
   padding-inline: var(--tooltip-padding-x);
   border-radius: var(--tooltip-radius);
+  overflow-wrap: anywhere;
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  pointer-events: none;
   /* As wide as its content, wherever it is, with room at both edges of the window. */
   inline-size: max-content;
   max-inline-size: min(
@@ -19,6 +19,12 @@
     calc(100% - 2 * (var(--spacing-component-sm) + var(--tooltip-padding-x)))
   );
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-tooltip {
+    transition: none;
+  }
 }
 
 /* ─── Tooltip arrow ──────────────────────────────────────────────────────────── */
@@ -32,14 +38,74 @@
   pointer-events: none;
 }
 
+/* Half of it sticks out, in the middle of the side that faces the trigger. The tooltip keeps
+   its side in a right-to-left page, so the arrow does too. */
+.superui-tooltip--top .superui-tooltip__arrow,
+.superui-tooltip--bottom .superui-tooltip__arrow {
+  inset-inline-start: calc(50% - var(--tooltip-arrow-size) / 2);
+}
+
+.superui-tooltip--start .superui-tooltip__arrow,
+.superui-tooltip--end .superui-tooltip__arrow {
+  inset-block-start: calc(50% - var(--tooltip-arrow-size) / 2);
+}
+
+.superui-tooltip--top .superui-tooltip__arrow {
+  inset-block-end: calc(-1 * var(--tooltip-arrow-size) / 2);
+}
+
+.superui-tooltip--bottom .superui-tooltip__arrow {
+  inset-block-start: calc(-1 * var(--tooltip-arrow-size) / 2);
+}
+
+.superui-tooltip--start .superui-tooltip__arrow {
+  inset-inline-end: calc(-1 * var(--tooltip-arrow-size) / 2);
+}
+
+.superui-tooltip--end .superui-tooltip__arrow {
+  inset-inline-start: calc(-1 * var(--tooltip-arrow-size) / 2);
+}
+
+.superui-tooltip--start:dir(rtl) .superui-tooltip__arrow {
+  inset-inline: calc(-1 * var(--tooltip-arrow-size) / 2) auto;
+}
+
+.superui-tooltip--end:dir(rtl) .superui-tooltip__arrow {
+  inset-inline: auto calc(-1 * var(--tooltip-arrow-size) / 2);
+}
+
 /* ─── Visibility ─────────────────────────────────────────────────────────────── */
 
 .superui-tooltip--visible {
   opacity: 1;
+  /* So the pointer can move onto it. */
+  pointer-events: auto;
+}
+
+/* Fills the gap to the trigger, so the tooltip stays while the pointer crosses it. */
+.superui-tooltip--visible::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-semantic-behind);
+}
+
+.superui-tooltip--visible.superui-tooltip--top::before {
+  inset-block-end: calc(-1 * var(--spacing-component-sm));
+}
+
+.superui-tooltip--visible.superui-tooltip--bottom::before {
+  inset-block-start: calc(-1 * var(--spacing-component-sm));
+}
+
+.superui-tooltip--visible.superui-tooltip--start::before,
+.superui-tooltip--visible.superui-tooltip--end::before {
+  inset-inline: calc(-1 * var(--spacing-component-sm));
 }
 
 .superui-tooltip--hidden {
   opacity: 0;
+  pointer-events: none;
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

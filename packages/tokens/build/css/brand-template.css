@@ -147,6 +147,7 @@
   /* --motion-semantic-easing-settle: var(--motion-easing-settle); */
   /* --motion-semantic-delay-short: var(--motion-delay-short); */
   /* --motion-semantic-delay-long: var(--motion-delay-long); */
+  /* --motion-semantic-delay-hold: var(--motion-delay-longer); */
   /* --opacity-faint: var(--opacity-25); */
   /* --radius-component-sm: var(--radius-sm); */
   /* --radius-component-md: var(--radius-md); */
