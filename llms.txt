@@ -1,7 +1,7 @@
 # Super UI Design System
 
 ## What this is
-A React component library with 98 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
+A React component library with 99 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
 
 ## MCP Server
 npx @superuikit/mcp-server
@@ -102,6 +102,7 @@ Sheet — A bottom sheet overlay that slides up from the bottom of the screen.
 SideNavigation — Vertical sidebar navigation with nested items and active state tracking.
 Skeleton — A shimmer placeholder shown while content loads.
 SkipNav — Skip-to-main-content link for keyboard accessibility.
+SlideButton — A button that people slide to confirm something big. A second press does the same for people who don't slide.
 Slider — A range slider rendered as a native input[type=range].
 Snackbar — A brief auto-dismissing notification bar anchored to the bottom of the screen.
 Spinner — A circular loading indicator respecting prefers-reduced-motion.

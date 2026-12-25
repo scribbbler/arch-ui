@@ -297,6 +297,15 @@ export {
   type ProgressStatus,
 } from "./ProgressCircle";
 
+// --- Slide button ---
+export {
+  SlideButton,
+  DEFAULT_SLIDE_BUTTON_LABELS,
+  type SlideButtonLabels,
+  type SlideButtonProps,
+  type SlideButtonStatus,
+} from "./SlideButton";
+
 // --- Announcer ---
 export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
 

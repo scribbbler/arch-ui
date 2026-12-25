@@ -1,0 +1,183 @@
+{
+  "name": "SlideButton",
+  "version": "1.0.0",
+  "description": "A button that people slide to confirm, so they don't do something big by accident. People who can't or don't want to slide press it twice.",
+  "category": "action",
+  "status": "stable",
+  "anatomy": {
+    "description": "A wide button with a handle that slides along it.",
+    "parts": [
+      {
+        "name": "track",
+        "description": "The whole button.",
+        "required": true
+      },
+      {
+        "name": "label",
+        "description": "Says what sliding does. Later it shows 'Press again to confirm' and how it went.",
+        "required": true
+      },
+      {
+        "name": "handle",
+        "description": "The square that people slide. Its icon changes to a check mark when they can let go.",
+        "required": true
+      }
+    ]
+  },
+  "accessibility": {
+    "role": "button",
+    "ariaAttributes": [
+      "aria-describedby",
+      "aria-disabled",
+      "aria-busy"
+    ],
+    "notes": [
+      "WCAG 2.5.7: nobody has to drag. A press with a finger, mouse, key or screen reader asks 'Press again to confirm', and the second press confirms.",
+      "The second press counts after half a second, so a double click or a key that is held down confirms nothing. Escape, moving on, or a press elsewhere starts over.",
+      "WCAG 2.5.2: it confirms when people let go, so they can slide back to change their mind.",
+      "The first press, loading, done and failed are said by screen readers.",
+      "While loading and when done it is aria-disabled, not disabled, so focus stays on it.",
+      "With reduced motion, the handle jumps back instead of sliding back."
+    ]
+  },
+  "props": {
+    "children": {
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "What sliding does, such as 'Slide to book'."
+    },
+    "onConfirm": {
+      "type": "() => unknown",
+      "default": "undefined",
+      "description": "Runs the action, after a slide or a second press. Return a promise and the button shows that it is loading, then done or failed. Without a promise it goes to done."
+    },
+    "status": {
+      "type": "'ready' | 'loading' | 'done' | 'failed'",
+      "default": "undefined",
+      "description": "Where the action is, if your app keeps track of it. Set 'ready' to use the button again."
+    },
+    "onStatusChange": {
+      "type": "(status: SlideButtonStatus) => void",
+      "default": "undefined",
+      "description": "Called when the button moves to another status by itself."
+    },
+    "kind": {
+      "type": "'primary' | 'danger'",
+      "default": "primary",
+      "description": "'danger' for an action that can't be undone."
+    },
+    "effort": {
+      "type": "'easy' | 'firm'",
+      "default": "firm",
+      "description": "How far to slide before it counts: 'easy' is half way, 'firm' is 90% of the way."
+    },
+    "size": {
+      "type": "'medium' | 'large'",
+      "default": "medium",
+      "description": "How tall it is."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Turns the button off."
+    },
+    "labels": {
+      "type": "Partial<SlideButtonLabels>",
+      "default": "undefined",
+      "description": "Replaces the built-in words: hint, pressAgain, loading, done, failed."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional class names for the button."
+    },
+    "ref": {
+      "type": "Ref<HTMLButtonElement>",
+      "default": "undefined",
+      "description": "Points to the button."
+    }
+  },
+  "sizes": {
+    "medium": "48px tall.",
+    "large": "56px tall."
+  },
+  "states": {
+    "ready": "The handle is at the start.",
+    "sliding": "The handle follows the pointer and the label fades.",
+    "pressedOnce": "The label asks to press again.",
+    "loading": "The handle waits at the end, with a spinner.",
+    "done": "The handle stays at the end, with a check mark.",
+    "failed": "The handle goes back. The label says to try again.",
+    "disabled": "Gray, with faint text."
+  },
+  "usage": {
+    "do": [
+      "Use it for something big that people do on the go, such as starting a job or paying.",
+      "Say what happens in the label: 'Slide to book'.",
+      "Return a promise from onConfirm when the action takes time."
+    ],
+    "doNot": [
+      "Do not use it for everyday actions. Use a Button.",
+      "Do not put it in something that swipes sideways, such as a carousel.",
+      "Do not use more than one on a page."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Book a class",
+      "code": "<SlideButton onConfirm={() => bookClass()}>Slide to book</SlideButton>"
+    },
+    {
+      "title": "Something that can't be undone",
+      "code": "<SlideButton kind=\"danger\" onConfirm={() => cancelClass()}>Slide to cancel</SlideButton>"
+    }
+  ],
+  "relatedComponents": [
+    "Button",
+    "ButtonTimed",
+    "Dialog",
+    "Slider"
+  ],
+  "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-accent-layer-hover",
+    "color-background-disabled",
+    "color-background-hover",
+    "color-border-focus",
+    "color-surface-base",
+    "color-text-disabled",
+    "motion-semantic-duration-loop",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default",
+    "motion-semantic-easing-linear",
+    "opacity-faint",
+    "radius-component-full",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-icon-small",
+    "slide-button-bg",
+    "slide-button-danger-bg",
+    "slide-button-danger-handle-bg",
+    "slide-button-danger-handle-icon",
+    "slide-button-danger-text",
+    "slide-button-handle-bg",
+    "slide-button-handle-gap",
+    "slide-button-handle-icon",
+    "slide-button-handle-radius",
+    "slide-button-height-large",
+    "slide-button-height-medium",
+    "slide-button-max-width",
+    "slide-button-radius",
+    "slide-button-text",
+    "spacing-component-sm",
+    "spacing-focus-offset",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-font-weight",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height"
+  ]
+}
