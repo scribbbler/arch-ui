@@ -10,7 +10,8 @@
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Active item is marked with aria-current='page'.",
       "Parent items with sub-navigation use aria-expanded to communicate state.",
-      "All items are keyboard navigable with visible focus indicators."
+      "All enabled items are keyboard navigable with visible focus indicators.",
+      "A disabled item with an href is exposed as a disabled link. It has no href, so it can't be focused or followed."
     ]
   },
   "props": {
@@ -28,6 +29,21 @@
       "type": "(itemId: string) => void",
       "default": "undefined",
       "description": "Callback fired when a navigation item is selected."
+    },
+    "collapsed": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, only icons are shown and labels are hidden."
+    },
+    "header": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "Content rendered above the navigation list."
+    },
+    "footer": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "Content rendered below the navigation list, pushed to the bottom."
     },
     "className": {
       "type": "string",

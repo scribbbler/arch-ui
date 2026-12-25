@@ -20,7 +20,8 @@ export interface SideNavItem {
   subNav?: SideNavItem[];
 }
 
-export interface SideNavigationProps extends React.HTMLAttributes<HTMLElement> {
+export interface SideNavigationProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
   /** Array of navigation items. */
   items?: SideNavItem[];
   /** The itemId of the currently active navigation item. */
@@ -101,9 +102,9 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
   );
 
   const Tag = item.href ? 'a' : 'button';
-  const tagProps = item.href
-    ? { href: item.href }
-    : { type: 'button' as const };
+  /* A disabled link has no href, so no click, key or menu can follow it. */
+  const linkProps = item.disabled ? { role: 'link' } : { href: item.href };
+  const tagProps = item.href ? linkProps : { type: 'button' as const };
 
   return (
     <li className="arch-side-navigation__item-wrapper">

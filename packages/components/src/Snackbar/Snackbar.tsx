@@ -185,7 +185,7 @@ function SnackbarProvider({ children }: SnackbarProviderProps) {
       {children}
       {mounted &&
         createPortal(
-          <div className="arch-snackbar-container" aria-label="Notifications">
+          <div className="arch-snackbar-container arch-snackbar-container--bottom" aria-label="Notifications">
             {snackbars.map((item) => (
               <Snackbar
                 key={item.id}

@@ -4,7 +4,6 @@
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
 .arch-bottom-navigation {
-  block-size: 100%;
   inline-size: 100%;
   display: flex;
   flex-direction: column;
@@ -41,8 +40,12 @@
   padding: 0;
   cursor: pointer;
   border: none;
-  color: inherit;
+  color: var(--color-text-subtle);
   font: inherit;
+}
+
+.arch-bottom-navigation__item:hover {
+  color: var(--color-text-default);
 }
 
 .arch-bottom-navigation__item:focus-visible {

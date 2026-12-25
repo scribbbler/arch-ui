@@ -84,3 +84,12 @@ describe('Toast styles with reduced motion', () => {
     }
   });
 });
+
+describe('Toast styles — size', () => {
+  it('is never wider than its container, padding included', () => {
+    render(<Toast title="Saved" duration={0} onClose={() => undefined} />);
+    const toast = screen.getByRole('status');
+    expect(resolveStyle(toast, 'box-sizing')).toBe('border-box');
+    expect(resolveStyle(toast, 'max-inline-size')).toBe('100%');
+  });
+});

@@ -65,6 +65,8 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   const role =
     variant === 'danger' || variant === 'warning' ? 'alert' : 'status';
 
+  const hasAction = Boolean(actionText && onAction);
+
   const classes = [
     'arch-banner',
     `arch-banner--${variant}`,
@@ -75,27 +77,35 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
 
   return (
     <div ref={ref} role={role} className={classes}>
-      <span className="arch-banner__content">{children}</span>
-      {actionText && onAction && (
-        <Button
-          kind="tertiary"
-          size="compact"
-          className="arch-banner__action"
-          onClick={onAction}
-        >
-          {actionText}
-        </Button>
-      )}
-      {onClose && (
-        <Button
-          kind="tertiary"
-          size="compact"
-          shape="square"
-          className="arch-banner__close"
-          aria-label="Dismiss banner"
-          onClick={onClose}
-          startEnhancer={<CloseIcon />}
-        />
+      <div className="arch-banner__message arch-banner__message--trailing-action">
+        <span className="arch-banner__content">{children}</span>
+      </div>
+      {(hasAction || onClose) && (
+        <div className="arch-banner__trailing">
+          <div className="arch-banner__trailing-button">
+            {hasAction && (
+              <Button
+                kind="tertiary"
+                size="compact"
+                className="arch-banner__action"
+                onClick={onAction}
+              >
+                {actionText}
+              </Button>
+            )}
+            {onClose && (
+              <Button
+                kind="tertiary"
+                size="compact"
+                shape="square"
+                className="arch-banner__close"
+                aria-label="Dismiss banner"
+                onClick={onClose}
+                startEnhancer={<CloseIcon />}
+              />
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

@@ -5,6 +5,11 @@
 
 .arch-app-nav-bar {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-8);
+  padding-inline: var(--spacing-16);
   background-color: var(--color-background-default);
   border-block-end: var(--border-width-default) solid var(--color-border-default);
 }
@@ -86,25 +91,38 @@
   padding-inline-end: var(--spacing-32);
 }
 
+/* ─── Items ─────────────────────────────────────────────────────────────────── */
+
+/* Scrolls sideways when the items don't fit. */
+.arch-app-nav-bar__items {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-40);
+  flex: 1;
+  min-inline-size: 0;
+  overflow-x: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arch-app-nav-bar__item-wrapper {
+  display: flex;
+}
+
 /* ─── Main menu item ───────────────────────────────────────────────────────── */
 
 .arch-app-nav-bar__item {
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-4);
   color: var(--color-text-subtle);
-  margin-inline: var(--spacing-20);
+  text-decoration: none;
   border-block-end: var(--border-width-medium) solid transparent;
   cursor: pointer;
   white-space: nowrap;
-}
-
-.arch-app-nav-bar__item:first-child {
-  margin-inline-start: 0;
-}
-
-.arch-app-nav-bar__item:last-child {
-  margin-inline-end: 0;
 }
 
 .arch-app-nav-bar__item:hover {
@@ -113,7 +131,7 @@
 
 .arch-app-nav-bar__item--active {
   color: var(--color-text-default);
-  border-block-end-color: var(--color-border-selected);
+  border-block-end-color: var(--color-text-default);
   cursor: default;
 }
 

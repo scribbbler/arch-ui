@@ -48,16 +48,19 @@
     ]
   },
   "tokens": [
+    "border-width-medium",
     "color-background-default",
-    "color-background-primary",
+    "color-border-default",
+    "color-border-focus",
     "color-text-default",
     "color-text-subtle",
-    "color-text-inverse",
-    "color-border-subtle",
-    "color-border-focus",
+    "radius-none",
+    "spacing-12",
+    "spacing-2",
     "spacing-4",
     "spacing-8",
-    "typography-scale-text-sm",
-    "shadow-sm"
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight",
+    "typography-scale-label-xsmall-line-height"
   ]
 }

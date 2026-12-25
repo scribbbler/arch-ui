@@ -34,7 +34,7 @@
     "padding": {
       "type": "string",
       "default": "spacing-component-md",
-      "description": "CSS custom property name (without --) for the card's internal padding. Must be a valid spacing token."
+      "description": "CSS custom property name (without --) for the card's internal padding. CardBody uses it on all sides; CardHeader and CardFooter use it at the start and end. Content placed directly in Card has no padding. Must be a valid spacing token."
     },
     "children": {
       "type": "ReactNode",
@@ -65,20 +65,30 @@
     ]
   },
   "tokens": [
-    "color-surface-raised",
+    "border-width-default",
+    "border-width-medium",
+    "border-width-strong",
+    "color-background-default",
     "color-background-subtle",
     "color-border-default",
     "color-border-focus",
     "color-text-default",
-    "shadow-component-sm",
-    "shadow-component-md",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-component-lg",
-    "radius-component-md",
-    "border-width-default",
     "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "motion-semantic-easing-default",
+    "radius-xl",
+    "shadow-component-md",
+    "shadow-component-sm",
+    "spacing-12",
+    "spacing-16",
+    "spacing-component-md",
+    "spacing-2",
+    "spacing-96",
+    "typography-scale-heading-small-font-size",
+    "typography-scale-heading-small-font-weight",
+    "typography-scale-heading-small-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height"
   ]
 }

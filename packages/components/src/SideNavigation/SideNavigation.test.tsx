@@ -167,3 +167,29 @@ describe('SideNavigation — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+describe('SideNavigation — disabled links', () => {
+  const items = [
+    { itemId: 'home', title: 'Home', href: '#home' },
+    { itemId: 'billing', title: 'Billing', href: '#billing', disabled: true },
+  ];
+
+  it('exposes a disabled link that has nowhere to go', () => {
+    render(<SideNavigation items={items} />);
+    const link = screen.getByRole('link', { name: 'Billing' });
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).not.toHaveAttribute('href');
+  });
+
+  it('does not call onChange for a disabled link', async () => {
+    const onChange = vi.fn();
+    render(<SideNavigation items={items} onChange={onChange} />);
+    await userEvent.setup().click(screen.getByRole('link', { name: 'Billing' }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('keeps the href on an enabled link', () => {
+    render(<SideNavigation items={items} />);
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '#home');
+  });
+});

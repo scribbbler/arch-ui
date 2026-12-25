@@ -36,10 +36,16 @@
     ]
   },
   "tokens": [
+    "border-width-default",
+    "border-width-medium",
     "color-background-default",
-    "color-border-subtle",
-    "spacing-8",
+    "color-border-default",
+    "color-border-focus",
+    "color-text-default",
+    "spacing-12",
     "spacing-16",
-    "shadow-sm"
+    "spacing-2",
+    "spacing-24",
+    "spacing-8"
   ]
 }

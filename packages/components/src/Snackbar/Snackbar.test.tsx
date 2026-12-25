@@ -259,3 +259,25 @@ describe('Snackbar — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+/* ─── Unmounting ─────────────────────────────────────────────────────────────── */
+
+describe('Snackbar — unmounting', () => {
+  afterEach(() => vi.useRealTimers());
+
+  it.each([
+    { when: 'before the hide time', wait: 500 },
+    { when: 'while it is closing', wait: 1100 },
+  ])('does not call onClose after it unmounts $when', ({ wait }) => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+    const { unmount } = render(
+      <Snackbar message="Saved" autoHideDuration={1000} onClose={onClose} />
+    );
+    act(() => vi.advanceTimersByTime(wait));
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onClose).not.toHaveBeenCalled();
+  });
+});
