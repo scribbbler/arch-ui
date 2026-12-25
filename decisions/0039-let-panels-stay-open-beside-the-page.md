@@ -37,7 +37,7 @@ Popover, Dialog, Modal, Drawer and Sheet all block the page. That is right for a
 
 **`placement`** puts a Dialog or Modal in a corner. On a phone it takes the whole width.
 
-The code is in `packages/components/src/FocusTrap/` and `packages/components/src/overlay-close/`. It builds on record 0016.
+The code is in `packages/components/src/FocusTrap/` and `packages/components/src/OverlayCloseButton/`. It builds on record 0016.
 
 ### Positive Consequences
 - People learn one set of props for all panels

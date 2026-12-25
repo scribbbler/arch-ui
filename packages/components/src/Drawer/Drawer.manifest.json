@@ -1,12 +1,19 @@
 {
   "name": "Drawer",
   "version": "1.0.0",
-  "description": "A panel that opens at a configurable side of the screen. Uses Portal, Overlay, and FocusTrap. Matches Modal ARIA patterns with role='dialog' and aria-modal='true'.",
+  "description": "A panel at any side of the screen, for details, filters or a longer form. It can have a ready-made header and buttons that stay in view, and can stay open while people use the page.",
   "status": "stable",
   "accessibility": {
     "role": "dialog",
-    "ariaAttributes": ["aria-modal", "aria-label"],
-    "keyboardInteraction": ["Escape (close)", "Tab / Shift+Tab (cycle within)"],
+    "ariaAttributes": [
+      "aria-modal",
+      "aria-label",
+      "aria-labelledby"
+    ],
+    "keyboardInteraction": [
+      "Escape (close)",
+      "Tab / Shift+Tab (cycle within)"
+    ],
     "notes": [
       "role='dialog' and aria-modal='true' match the ARIA dialog pattern.",
       "Body scroll is locked while the drawer is open.",
@@ -14,7 +21,9 @@
       "Transitions are disabled when prefers-reduced-motion: reduce is active.",
       "CSS logical properties (inset-inline-start/end, inset-block-start/end) ensure correct RTL behaviour.",
       "Escape closes only the topmost overlay, and not if something inside has already used the key.",
-      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it."
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it.",
+      "With a title, the title names the drawer. Without one, give it an aria-label.",
+      "With isBlocking={false} there is no aria-modal, no backdrop and no focus trap. Escape still closes it, a click outside doesn't."
     ]
   },
   "props": {
@@ -41,6 +50,42 @@
       "default": true,
       "description": "Set to false to turn off the panel's CSS transitions. The panel currently appears and disappears at once either way."
     },
+    "title": {
+      "type": "ReactNode",
+      "description": "Adds a header with this title and a close button. It stays in view while the content scrolls."
+    },
+    "footer": {
+      "type": "ReactNode",
+      "description": "Buttons at the bottom, such as the main action. They stay in view while the content scrolls."
+    },
+    "isBlocking": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, people can use the page while it is open: no backdrop, the page scrolls, and Tab can leave."
+    },
+    "initialFocus": {
+      "type": "'first' | 'panel' | 'none' | RefObject<HTMLElement>",
+      "default": "first",
+      "description": "What gets focus first: the first control, the panel itself, or an element of your own. 'none' leaves focus on the page, with isBlocking={false} only."
+    },
+    "keepMounted": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, the content stays in the page while the drawer is closed, but hidden."
+    },
+    "hasUnsavedChanges": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, Escape, a click outside, the close button in the header and OverlayCloseButton first ask if people want to lose their changes."
+    },
+    "unsavedChangesLabels": {
+      "type": "Partial<UnsavedChangesLabels>",
+      "description": "Words of that question: title, text, keepEditing, discard."
+    },
+    "labels": {
+      "type": "Partial<DrawerLabels>",
+      "description": "Words to translate or change: close."
+    },
     "aria-label": {
       "type": "string",
       "description": "Name of the drawer for screen readers."
@@ -52,9 +97,9 @@
   },
   "usage": {
     "do": [
-      "Use Drawer for navigation panels, filter sidebars, and detail views.",
-      "Include a visible close button inside the drawer.",
-      "Provide a concise aria-label when no visible heading is present."
+      "Use Drawer for filters, details, and forms that need the page next to them.",
+      "Give it a title, so it has a close button and a name.",
+      "Put the main action in the footer."
     ],
     "dont": [
       "Do not open a Drawer from inside a Modal.",
@@ -65,19 +110,26 @@
     "border-width-default",
     "border-width-focus",
     "color-background-overlay",
+    "color-border-divider",
     "color-border-focus",
     "color-text-default",
-    "color-text-subtle",
     "drawer-bg",
     "drawer-padding",
     "drawer-shadow",
+    "drawer-width",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "radius-component-lg",
-    "radius-component-sm",
-    "size-icon-large",
+    "spacing-component-lg",
     "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-control-gap",
     "spacing-focus-offset",
+    "typography-family-heading",
+    "typography-scale-heading-small-font-size",
+    "typography-scale-heading-small-font-weight",
+    "typography-scale-heading-small-line-height",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "z-semantic-modal"

@@ -1,128 +1,174 @@
 ---
 sidebar_label: Drawer
 title: "Drawer"
-description: "A panel that slides in from one edge of the viewport, overlaying the main content."
+description: "A drawer is a panel at the side of the screen, for filters, details or a longer form."
+keywords: [side panel, side sheet, tray]
 eyebrow: "CONTAINERS AND LAYOUT"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
+import { Checkbox } from '../../../../packages/components/src/Checkbox';
+import { Drawer } from '../../../../packages/components/src/Drawer';
+import { OverlayCloseButton } from '../../../../packages/components/src/OverlayCloseButton';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Show = ({label, children}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
+      {children(isOpen, () => setIsOpen(false))}
+    </>
+  );
+};
+
+export const Days = () => {
+  const [off, setOff] = useState([]);
+  return (
+    <div style={{display: 'grid', gap: 'var(--spacing-component-md)'}}>
+      {['Monday', 'Tuesday', 'Friday'].map((day) => (
+        <Checkbox key={day} checked={!off.includes(day)} onChange={() => setOff(off.includes(day) ? off.filter((item) => item !== day) : [...off, day])}>{day}</Checkbox>
+      ))}
+    </div>
+  );
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px'}}>
-    <Button onClick={() => alert('Drawer would open here')}>Open Drawer</Button>
-  </div>
-</div>
+<Demo>
+  <Show label="Filter classes">{(isOpen, close) => (
+    <Drawer isOpen={isOpen} onClose={close} title="Filter classes" footer={<><OverlayCloseButton kind="secondary">Clear</OverlayCloseButton><Button onClick={close}>Show 12 classes</Button></>}><Days /></Drawer>
+  )}</Show>
+</Demo>
 
-**Common alternative names**
+Use a drawer when people need more room than a popover gives, and should still know where they are.
 
-Side panel, slide-out, off-canvas
+## Pick a kind
 
-Usage guidelines coming soon.
+| Kind | Pick it when |
+|------|--------------|
+| **Holds attention** | People finish something first. The page behind it is dark. |
+| **Next to the page**<br/>`isBlocking={false}` | People read details while they go through a list |
+
+<Demo>
+  <Show label="Open next to the page">{(isOpen, close) => (
+    <Drawer isOpen={isOpen} onClose={close} isBlocking={false} title="Raku for beginners">Friday at ten. Bring an apron.</Drawer>
+  )}</Show>
+</Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| A short question | [Dialog](/components/dialog) |
+| A task in the middle of the screen | [Modal](/components/modal) |
+| A panel people pull up on a phone | [Sheet](/components/sheet) |
+
+## Make it helpful
+
+- **Give it a title.** You get a cross with it, and both stay in view.
+- **Put the main button at the bottom.** It stays there while the rest scrolls.
+- **Keep what people typed.** A drawer can hold on to a half-filled form while it's closed, or ask before it closes.
+
+## Watch out for
+
+- **On a phone** a drawer covers most of the page, also the kind next to the page.
+- **Without a title** there is no cross. Add your own way out.
+
+## Make it work for everyone
+
+- Escape closes it, and people are back where they were.
+- On pages that read from right to left, the drawer is on the other side by itself.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Drawer } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Drawer } from '@superuikit/components';
-
-function FiltersDrawer({ isOpen, onClose }) {
+export function ClassFilters({ count }: { count: number }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
   return (
-    <Drawer isOpen={isOpen} onClose={onClose} aria-label="Filters">
-      <div style={{ padding: 'var(--spacing-16)' }}>
-        <h2>Filters</h2>
-        <p>Filter controls go here.</p>
-        <button onClick={onClose}>Apply</button>
-      </div>
-    </Drawer>
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>Filter</Button>
+      <Drawer
+        isOpen={isOpen}
+        onClose={close}
+        title="Filter classes"
+        footer={<Button onClick={close}>Show {count} classes</Button>}
+      >
+        Your filters
+      </Drawer>
+    </>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Always give it a `title`, or an `aria-label` and your own close button.
+- Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
+- With a `title` or `footer`, the content gets padding. Without them, add your own.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isOpen` | `boolean` | -- | Controls drawer visibility. Required. |
-| `onClose` | `() => void` | -- | Called when the drawer should close (overlay click or Escape). Required. |
-| `position` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'end'` | Side from which the drawer slides in. Uses CSS logical properties for RTL support. |
-| `size` | `string` | `'20rem'` | Inline-size (for start/end) or block-size (for top/bottom) of the drawer panel. |
-| `animate` | `boolean` | `true` | When true, the drawer uses slide-in/out transitions. |
-| `children` | `ReactNode` | -- | Drawer content. |
-| `aria-label` | `string` | -- | Accessible label for the drawer dialog. |
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Called to close, after the question if there is one |
+| `title` | `ReactNode` | | Adds the header and the cross |
+| `footer` | `ReactNode` | | Buttons that stay in view |
+| `position` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'end'` | Follows the reading direction |
+| `size` | `string` | `var(--drawer-width)`, 320px | Width, or height for `top` and `bottom` |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
+| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
+| `keepMounted` | `boolean` | `false` | Keeps the content in the page while closed, hidden |
+| `hasUnsavedChanges` | `boolean` | `false` | Asks before closing |
+| `unsavedChangesLabels` | `Partial<UnsavedChangesLabels>` | | `title`, `text`, `keepEditing`, `discard` |
+| `labels` | `Partial<DrawerLabels>` | | `close` |
+| `animate` | `boolean` | `true` | |
+| `aria-label` | `string` | | Names it without a `title` |
+| `ref` | `Ref` | | Points to the panel |
 
-Drawer supports `ref` forwarding to the panel `<div>`.
+<h2 id="limits">Known limits</h2>
 
----
+- It appears at once, without sliding in.
+- With `isBlocking={false}` it covers part of the page. It doesn't push the page aside.
+- In a window up to 400px high the whole drawer scrolls, with its title and buttons.
 
-## Position variants
+<h2 id="accessibility">Accessibility</h2>
 
-The `position` prop controls which edge the drawer slides in from. Values use CSS logical directions so `start` and `end` automatically flip in RTL layouts.
+- It is a `dialog`, with `aria-modal` only while it blocks the page.
+- Focus stays inside, and goes back when it closes. With `isBlocking={false}`, Tab can leave.
+- Long text without anything to press can be scrolled with the keyboard.
 
-```jsx
-// Slides from the right in LTR (default)
-<Drawer isOpen={isOpen} onClose={onClose} position="end">...</Drawer>
+<h2 id="tokens">Tokens</h2>
 
-// Slides from the left in LTR
-<Drawer isOpen={isOpen} onClose={onClose} position="start">...</Drawer>
+| Token | Sets |
+|---|---|
+| `drawer-bg`, `drawer-shadow` | Panel |
+| `drawer-width`, `drawer-padding` | Size |
 
-// Slides from the top
-<Drawer isOpen={isOpen} onClose={onClose} position="top" size="16rem">...</Drawer>
+<h2 id="release-notes">Release notes</h2>
 
-// Slides from the bottom
-<Drawer isOpen={isOpen} onClose={onClose} position="bottom" size="16rem">...</Drawer>
-```
-
----
-
-## Custom sizing
-
-Pass any valid CSS length to `size`. For `start`/`end` drawers this sets the inline-size (width in LTR). For `top`/`bottom` drawers it sets the block-size (height).
-
-```jsx
-<Drawer isOpen={isOpen} onClose={onClose} size="400px">...</Drawer>
-```
-
----
-
-## Accessibility
-
-- Renders with `role="dialog"` and `aria-modal="true"`.
-- Focus is trapped inside the drawer while it is open using `FocusTrap`.
-- Pressing Escape closes the drawer.
-- Body scroll is locked while the drawer is visible.
-- Transitions respect `prefers-reduced-motion: reduce`.
-- Provide a descriptive `aria-label` so screen readers announce the drawer purpose.
+Not released yet.
 
 </TabItem>
 </Tabs>

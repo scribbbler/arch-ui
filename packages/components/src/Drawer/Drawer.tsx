@@ -1,14 +1,26 @@
-import React, { forwardRef, useEffect, useRef } from 'react';
+import React, { forwardRef, useId, useRef } from 'react';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { FocusTrap, ScrollArea, useOutsideClickAction, useOverlayEscape } from '../FocusTrap';
+import { Button } from '../Button';
+import {
+  FocusTrap,
+  ScrollArea,
+  useOutsideClickAction,
+  useOverlayEscape,
+  useScrollLock,
+  type InitialFocus,
+} from '../FocusTrap';
+import { useLocale } from '../Locale';
+import { RequestCloseContext, useAskBeforeClose, type UnsavedChangesProps } from '../OverlayCloseButton';
+import { DEFAULT_LABELS, type DrawerLabels } from './Drawer.labels';
 import './Drawer.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type DrawerPosition = 'start' | 'end' | 'top' | 'bottom';
 
-export interface DrawerProps {
+export interface DrawerProps extends UnsavedChangesProps {
   /** Controls drawer visibility. */
   isOpen: boolean;
   /** Called when the drawer should close. */
@@ -27,7 +39,31 @@ export interface DrawerProps {
   animate?: boolean;
   /** Drawer content. */
   children?: React.ReactNode;
-  /** Accessible label for the drawer dialog. */
+  /**
+   * Adds a ready-made header: this title and a close button. It names the drawer, and stays in
+   * view while the content scrolls.
+   */
+  title?: React.ReactNode;
+  /** Buttons at the bottom, such as the main action. They stay in view while the content scrolls. */
+  footer?: React.ReactNode;
+  /**
+   * When false, people can use the page while it is open: no backdrop, and Tab can leave.
+   * Defaults to true.
+   */
+  isBlocking?: boolean;
+  /**
+   * What gets focus first: the first control, the panel itself, or an element of your own.
+   * 'none' leaves focus on the page, with isBlocking={false} only. Defaults to 'first'.
+   */
+  initialFocus?: InitialFocus;
+  /**
+   * When true, the content stays in the page while the drawer is closed, but hidden. So a
+   * half-filled form is still there next time. Defaults to false.
+   */
+  keepMounted?: boolean;
+  /** Words to translate or change. */
+  labels?: Partial<DrawerLabels>;
+  /** Accessible label for the drawer dialog. Not needed with a title. */
   'aria-label'?: string;
 }
 
@@ -38,6 +74,7 @@ export interface DrawerProps {
  *
  * A panel that slides in from a configurable side of the screen.
  * Uses Portal, Overlay, and FocusTrap. Manages scroll lock and focus.
+ * `title` and `footer` add parts that stay in view while the content scrolls.
  *
  * @example
  * <Drawer isOpen={isOpen} onClose={onClose} position="end" size="24rem">
@@ -52,25 +89,33 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
     size = 'var(--drawer-width)',
     animate = true,
     children,
+    title,
+    footer,
+    isBlocking = true,
+    initialFocus = 'first',
+    keepMounted = false,
+    hasUnsavedChanges = false,
+    unsavedChangesLabels,
+    labels,
     'aria-label': ariaLabel,
   },
   ref
 ) {
-  /* Body scroll lock. */
-  useEffect(() => {
-    if (!isOpen) return undefined;
+  useScrollLock(isOpen && isBlocking);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isOpen]);
+  const locale = useLocale();
+  const words = { ...DEFAULT_LABELS, close: locale.drawer.close, ...labels };
+  const titleId = useId();
+  const { requestClose, question } = useAskBeforeClose({
+    isOpen,
+    onClose,
+    hasUnsavedChanges,
+    labels: unsavedChangesLabels,
+  });
 
   const trapRef = useRef<HTMLDivElement>(null);
-  useOverlayEscape(trapRef, isOpen, onClose);
-  useOutsideClickAction(trapRef, onClose);
+  useOverlayEscape(trapRef, isOpen, requestClose);
+  useOutsideClickAction(trapRef, isBlocking ? requestClose : undefined);
 
   /* Compute the size style depending on position axis. */
   const sizeStyle: React.CSSProperties =
@@ -78,30 +123,63 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
       ? { inlineSize: size }
       : { blockSize: size };
 
+  const hasParts = Boolean(title || footer);
   const panelClasses = [
     'superui-drawer',
     `superui-drawer--${position}`,
     isOpen ? 'superui-drawer--open superui-drawer--visible' : 'superui-drawer--closed',
     !animate ? 'superui-drawer--no-animate' : '',
+    hasParts ? 'superui-drawer--with-parts' : '',
   ].filter(Boolean).join(' ');
 
-  if (!isOpen) return null;
+  if (!isOpen && !keepMounted) return null;
 
-  return (
-    <Portal>
-      <Overlay onClick={onClose} />
-      <FocusTrap ref={trapRef} active={isOpen} restoreFocus>
+  const panel = (
+    <FocusTrap
+      ref={trapRef}
+      active={isOpen}
+      restoreFocus
+      initialFocus={initialFocus}
+      trapsTab={isBlocking}
+    >
+      <RequestCloseContext.Provider value={requestClose}>
         <ScrollArea
           ref={ref}
           role="dialog"
-          aria-modal="true"
-          aria-label={ariaLabel}
+          aria-modal={isBlocking || undefined}
+          aria-label={title ? undefined : ariaLabel}
+          aria-labelledby={title ? titleId : undefined}
           className={panelClasses}
           style={sizeStyle}
         >
-          {children}
+          {title && (
+            <header className="superui-drawer__header">
+              <h2 id={titleId} className="superui-drawer__title">
+                {title}
+              </h2>
+              <Button
+                kind="tertiary"
+                size="compact"
+                shape="square"
+                className="superui-drawer__close"
+                aria-label={words.close}
+                onClick={() => requestClose()}
+                startEnhancer={<CloseIcon />}
+              />
+            </header>
+          )}
+          {hasParts ? <ScrollArea className="superui-drawer__body">{children}</ScrollArea> : children}
+          {footer && <footer className="superui-drawer__footer">{footer}</footer>}
         </ScrollArea>
-      </FocusTrap>
+      </RequestCloseContext.Provider>
+    </FocusTrap>
+  );
+
+  return (
+    <Portal>
+      {isOpen && isBlocking && <Overlay onClick={() => requestClose()} />}
+      {keepMounted ? <div hidden={!isOpen}>{panel}</div> : panel}
+      {question}
     </Portal>
   );
 });

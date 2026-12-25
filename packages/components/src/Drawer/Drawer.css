@@ -112,45 +112,84 @@
   transform: translateY(100%);
 }
 
-/* ─── Drawer — body ──────────────────────────────────────────────────────────── */
+/* ─── Drawer — header, body and footer ───────────────────────────────────────── */
+/* Only with a title or a footer. The body then scrolls alone, and the other two stay. */
+
+.superui-drawer.superui-drawer--with-parts {
+  padding: 0;
+}
+
+.superui-drawer__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-component-md);
+  padding-block: var(--drawer-padding) var(--spacing-component-md);
+  padding-inline: var(--drawer-padding);
+}
+
+.superui-drawer__title {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--typography-family-heading);
+  font-size: var(--typography-scale-heading-small-font-size);
+  font-weight: var(--typography-scale-heading-small-font-weight);
+  line-height: var(--typography-scale-heading-small-line-height);
+}
+
+/* The extra class outranks Button. The margins line the cross up with the first line of the
+   title and with the edge of the content. */
+.superui-drawer .superui-drawer__close {
+  flex-shrink: 0;
+  margin-block: calc(-1 * var(--spacing-component-xs));
+  margin-inline-end: calc(-1 * var(--spacing-component-sm));
+}
 
 .superui-drawer__body {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  /* Room above for the focus ring of a field, because what scrolls also clips. */
+  padding-block: var(--spacing-component-xs) var(--drawer-padding);
+  padding-inline: var(--drawer-padding);
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  margin: var(--drawer-padding);
-  overflow: auto;
-  inline-size: 100%;
-  flex: 1;
 }
 
-/* ─── Drawer — close button ──────────────────────────────────────────────────── */
-
-.superui-drawer__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  inset-block-start: var(--spacing-component-md);
-  inset-inline-end: var(--spacing-component-md);
-  inline-size: var(--size-icon-large);
-  block-size: var(--size-icon-large);
-  padding: 0;
-  background: transparent;
-  border: var(--border-width-default) solid transparent;
-  border-radius: var(--radius-component-sm);
-  color: var(--color-text-default);
-  cursor: pointer;
-  transition: color var(--motion-semantic-duration-normal);
+.superui-drawer__body:first-child {
+  padding-block-start: var(--drawer-padding);
 }
 
-.superui-drawer__close:hover {
-  color: var(--color-text-subtle);
-}
-
-.superui-drawer__close:focus-visible {
+.superui-drawer__body:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
-  outline-offset: var(--spacing-focus-offset);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* The buttons share the width, and wrap when they don't fit. */
+.superui-drawer__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--spacing-control-gap);
+  padding-block: var(--spacing-component-md) max(var(--spacing-component-lg), env(safe-area-inset-bottom));
+  padding-inline: var(--drawer-padding);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
+}
+
+.superui-drawer__footer > * {
+  flex: 1 1 auto;
+}
+
+/* Too short a window to scroll the body alone, so the whole drawer scrolls. */
+@media (max-height: 400px) {
+  .superui-drawer__body {
+    flex-shrink: 0;
+    overflow-y: visible;
+  }
 }
 
 /* ─── No animation ───────────────────────────────────────────────────────────── */

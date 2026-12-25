@@ -12,6 +12,21 @@
   justify-content: center;
 }
 
+/* Lets presses through to the page. */
+.superui-dialog-wrapper--beside {
+  pointer-events: none;
+}
+
+.superui-dialog-wrapper--beside .superui-dialog {
+  pointer-events: auto;
+}
+
+/* The question about unsaved changes. The backdrop is below every panel, so without this the
+   panel it is about would stay as bright as the question. */
+.superui-dialog-wrapper:has(> * > .superui-dialog--over-panel) {
+  background-color: var(--color-background-overlay);
+}
+
 /* ─── Panel ─────────────────────────────────────────────────────────────────── */
 
 .superui-dialog {
@@ -73,6 +88,97 @@
   .superui-dialog {
     animation: none;
   }
+}
+
+/* ─── Sizes ─────────────────────────────────────────────────────────────────── */
+
+.superui-dialog.superui-dialog--small {
+  inline-size: var(--dialog-width-small);
+}
+
+.superui-dialog.superui-dialog--large {
+  inline-size: var(--dialog-width-large);
+}
+
+/* ─── Corners ───────────────────────────────────────────────────────────────── */
+/* These outrank the centering above, also in right-to-left pages. */
+
+.superui-dialog.superui-dialog--corner.superui-dialog--top-start {
+  inset-block: var(--spacing-container-padding-large) auto;
+  inset-inline: var(--spacing-container-padding-large) auto;
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+.superui-dialog.superui-dialog--corner.superui-dialog--top-end {
+  inset-block: var(--spacing-container-padding-large) auto;
+  inset-inline: auto var(--spacing-container-padding-large);
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+.superui-dialog.superui-dialog--corner.superui-dialog--bottom-start {
+  inset-block: auto var(--spacing-container-padding-large);
+  inset-inline: var(--spacing-container-padding-large) auto;
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+.superui-dialog.superui-dialog--corner.superui-dialog--bottom-end {
+  inset-block: auto var(--spacing-container-padding-large);
+  inset-inline: auto var(--spacing-container-padding-large);
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+@media (width < 600px) {
+  .superui-dialog.superui-dialog--corner[class] {
+    inset-inline: var(--spacing-container-padding-medium);
+    inline-size: auto;
+    max-inline-size: none;
+  }
+}
+
+@keyframes superui-dialog-enter-corner {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-component-lg));
+  }
+}
+
+/* ─── Picture and icon ──────────────────────────────────────────────────────── */
+
+/* From edge to edge, so it goes over the padding of the panel. */
+.superui-dialog__picture {
+  /* In a low window the picture gives up its height long before the text has to scroll. */
+  flex: 0 1000 var(--dialog-picture-height);
+  min-block-size: 0;
+  margin-block-start: calc(-1 * var(--dialog-padding));
+  margin-inline: calc(-1 * var(--dialog-padding));
+  overflow: hidden;
+  border-start-start-radius: var(--dialog-radius);
+  border-start-end-radius: var(--dialog-radius);
+}
+
+.superui-dialog__picture > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.superui-dialog__icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.superui-dialog__icon > svg {
+  inline-size: var(--dialog-icon-size);
+  block-size: var(--dialog-icon-size);
+}
+
+.superui-dialog--danger .superui-dialog__icon {
+  color: var(--color-text-danger);
 }
 
 /* ─── Title ─────────────────────────────────────────────────────────────────── */

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
@@ -248,5 +248,26 @@ describe('Modal — accessibility', () => {
     const { container } = render(<ModalFixture initialOpen size="full" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Options ────────────────────────────────────────────────────────────────── */
+
+describe('Modal — next to the page', () => {
+  it('has no backdrop, can go in a corner, and closes on Escape', async () => {
+    const onClose = vi.fn();
+    render(
+      <Modal isOpen onClose={onClose} isBlocking={false} placement="bottom-end" initialFocus="panel">
+        <ModalHeader onClose={onClose}>Chat</ModalHeader>
+      </Modal>
+    );
+    const modal = screen.getByRole('dialog', { name: 'Chat' });
+    expect(modal).not.toHaveAttribute('aria-modal');
+    expect(document.querySelector('.superui-overlay')).toBeNull();
+    expect(document.querySelector('.superui-modal__trap--bottom-end')).not.toBeNull();
+    expect(document.body.style.overflow).not.toBe('hidden');
+    await waitFor(() => expect(modal).toHaveFocus());
+    await userEvent.setup().keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });

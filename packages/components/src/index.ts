@@ -104,7 +104,7 @@ export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape } from "./A
 export { AvatarGroup, type AvatarGroupProps, type AvatarGroupSize } from "./AvatarGroup";
 export { Divider, type DividerProps, type DividerOrientation } from "./Divider";
 export { Portal, type PortalProps } from "./Portal";
-export { FocusTrap, type FocusTrapProps, type InitialFocus } from "./FocusTrap";
+export { FocusTrap, type FocusTrapProps, type InitialFocus, type OverlayPlacement } from "./FocusTrap";
 export { Overlay, type OverlayProps } from "./Overlay";
 export { Tooltip, type TooltipProps, type TooltipPosition } from "./Tooltip";
 export { Popover, type PopoverProps, type PopoverPosition, type PopoverAlign, type PopoverTriggerType } from "./Popover";
@@ -120,7 +120,12 @@ export {
   type ModalBodyProps,
   type ModalFooterProps,
 } from "./Modal";
-export { Drawer, type DrawerProps, type DrawerPosition } from "./Drawer";
+export { Drawer, type DrawerProps, type DrawerPosition, type DrawerLabels } from "./Drawer";
+export {
+  OverlayCloseButton,
+  type OverlayCloseButtonProps,
+  type UnsavedChangesLabels,
+} from "./OverlayCloseButton";
 export {
   Breadcrumbs,
   type BreadcrumbsProps,
@@ -326,7 +331,13 @@ export { MessageCard, type MessageCardProps } from "./MessageCard";
 export { TagGroup, type TagGroupProps, type TagItem } from "./TagGroup";
 
 // --- Overlays ---
-export { Dialog, type DialogProps, type DialogVariant } from "./Dialog";
+export {
+  Dialog,
+  type DialogInitialFocus,
+  type DialogProps,
+  type DialogSize,
+  type DialogVariant,
+} from "./Dialog";
 export { Sheet, type SheetProps } from "./Sheet";
 
 // --- Feedback ---

@@ -46,3 +46,15 @@ export const Bottom: Story = {
 export const CustomSize: Story = {
   args: { position: 'end', size: '30rem', 'aria-label': 'Wide drawer' },
 };
+
+export const HeaderAndFooter: Story = {
+  args: { isOpen: false, onClose: () => {}, title: 'Filter classes', footer: <button>Show 12 classes</button> },
+};
+
+export const NextToThePage: Story = {
+  args: { isOpen: false, onClose: () => {}, title: 'Filter classes', isBlocking: false },
+};
+
+export const UnsavedChanges: Story = {
+  args: { isOpen: false, onClose: () => {}, title: 'Edit recipe', hasUnsavedChanges: true },
+};

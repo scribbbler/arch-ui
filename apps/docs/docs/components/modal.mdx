@@ -1,182 +1,210 @@
 ---
 sidebar_label: Modal
 title: "Modal"
-description: "A full-overlay dialog that interrupts the user's workflow to present critical information or collect a response."
+description: "A modal is a panel above the page, for one task that needs full attention."
+keywords: [popup, overlay, dialog window]
 eyebrow: "CONTAINERS AND LAYOUT"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
+import { FormControl, FormLabel } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import { Modal, ModalBody, ModalFooter, ModalHeader } from '../../../../packages/components/src/Modal';
+import { OverlayCloseButton } from '../../../../packages/components/src/OverlayCloseButton';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const EditRecipe = ({size = 'md', label}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [name, setName] = useState('Celadon');
+  const close = () => { setIsOpen(false); setName('Celadon'); };
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
+      <Modal isOpen={isOpen} onClose={close} size={size} hasUnsavedChanges={name !== 'Celadon'}>
+        <ModalHeader onClose={close}>Edit recipe</ModalHeader>
+        <ModalBody>
+          <FormControl><FormLabel>Name of the glaze</FormLabel><Input value={name} onChange={(event) => setName(event.target.value)} /></FormControl>
+        </ModalBody>
+        <ModalFooter>
+          <OverlayCloseButton />
+          <Button onClick={close}>Save recipe</Button>
+        </ModalFooter>
+      </Modal>
+    </>
+  );
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px'}}>
-    <Button onClick={() => alert('Modal would open here')}>Open Modal</Button>
-  </div>
-</div>
+<Demo><EditRecipe label="Edit recipe" /></Demo>
 
-**Common alternative names**
+Use a modal for one task with a clear end, such as editing a recipe. Change the name in the example, then try to close it.
 
-Dialog, overlay, lightbox
+## Pick a size
 
-Usage guidelines coming soon.
+| Size | Pick it when |
+|------|--------------|
+| **Small**<br/>`sm` | One or two fields |
+| **Medium**<br/>`md` | Most tasks. Not sure? Start here. |
+| **Large**, **extra large**<br/>`lg`, `xl` | A table, or a picture next to a form |
+| **Full screen**<br/>`full` | Long work. See [Full-screen modal](/components/modal-full-screen). |
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| One short question | [Dialog](/components/dialog) |
+| Details next to the page | [Drawer](/components/drawer) |
+| A panel people pull up on a phone | [Sheet](/components/sheet) |
+
+## Make it helpful
+
+### Don't let work get lost
+
+Tell the modal when something changed. It then asks before it closes, and "Keep editing" is the safe answer.
+
+### Let people look at the page
+
+A modal can sit in a corner and leave the page free, for example for a chat. It then stays open until people close it.
+
+## Watch out for
+
+- **Always show a way out:** a title, and a cross next to it.
+- **Leaving the site** isn't covered. The browser has its own warning for that.
+- **Long content scrolls.** The title and buttons stay in view.
+
+## Make it work for everyone
+
+- The keyboard starts on the first thing people can use. That's often the cross. For a form, let it start in the first field.
+- Escape closes it, and people are back where they were.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Form | Edit recipe |
+| OK | Save recipe |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useRef, useState } from 'react';
+import '@superuikit/tokens/css';
+import {
+  Button, FormControl, FormLabel, Input, Modal, ModalBody, ModalFooter, ModalHeader, OverlayCloseButton,
+} from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Modal, ModalHeader, ModalBody, ModalFooter } from '@superuikit/components';
-import { Button } from '@superuikit/components';
-
-function EditProfileModal({ isOpen, onClose, onSave }) {
+export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: string) => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [name, setName] = useState(saved);
+  const fieldRef = useRef<HTMLInputElement>(null);
+  const close = () => {
+    setIsOpen(false);
+    setName(saved);
+  };
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="md">
-      <ModalHeader onClose={onClose}>Edit profile</ModalHeader>
-      <ModalBody>
-        <p>Profile form fields go here.</p>
-      </ModalBody>
-      <ModalFooter>
-        <Button onClick={onClose}>Cancel</Button>
-        <Button kind="primary" onClick={onSave}>Save</Button>
-      </ModalFooter>
-    </Modal>
+    <>
+      <Button onClick={() => setIsOpen(true)}>Edit recipe</Button>
+      <Modal isOpen={isOpen} onClose={close} hasUnsavedChanges={name !== saved} initialFocus={fieldRef}>
+        <ModalHeader onClose={close}>Edit recipe</ModalHeader>
+        <ModalBody>
+          <FormControl>
+            <FormLabel>Name of the glaze</FormLabel>
+            <Input ref={fieldRef} value={name} onChange={(event) => setName(event.target.value)} />
+          </FormControl>
+        </ModalBody>
+        <ModalFooter>
+          <OverlayCloseButton />
+          <Button onClick={() => { onSave(name); setIsOpen(false); }}>Save recipe</Button>
+        </ModalFooter>
+      </Modal>
+    </>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Always use `ModalHeader`, because its text names the modal.
+- Always use `OverlayCloseButton` for Cancel with `hasUnsavedChanges`. A button that sets `isOpen` itself closes without asking.
+- Use `initialFocus` with a ref to start in a field.
+- Never open a second modal on top of this one.
 
-### Modal
+<h2 id="props">Props</h2>
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `isOpen` | `boolean` | -- | Controls modal visibility. Required. |
-| `onClose` | `() => void` | -- | Called when the modal should close. Required. |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Controls the max-width of the modal panel. |
-| `closeOnOverlayClick` | `boolean` | `true` | When true, clicking the backdrop closes the modal. |
-| `closeOnEscape` | `boolean` | `true` | When true, pressing Escape closes the modal. |
-| `role` | `'dialog' \| 'alertdialog'` | `'dialog'` | ARIA role. Use `'alertdialog'` for confirmation dialogs that require an explicit response. |
-| `animate` | `boolean` | `true` | When true, the modal animates in and out. |
-| `children` | `ReactNode` | -- | Modal content -- typically ModalHeader, ModalBody, ModalFooter. |
-
----
-
-### ModalHeader
+<h3>Modal</h3>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `children` | `ReactNode` | -- | Title content. Required. |
-| `onClose` | `() => void` | -- | Handler for the close button. When provided, a close button renders in the header. |
-| `labels` | `Partial<ModalLabels>` | `{ close: 'Close' }` | Override default labels for internationalisation. |
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Called to close, after the question if there is one |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | |
+| `placement` | `'center' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'center'` | |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
+| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
+| `hasUnsavedChanges` | `boolean` | `false` | Asks before closing |
+| `unsavedChangesLabels` | `Partial<UnsavedChangesLabels>` | | `title`, `text`, `keepEditing`, `discard` |
+| `closeOnOverlayClick`, `closeOnEscape` | `boolean` | `true` | |
+| `role` | `'dialog' \| 'alertdialog'` | `'dialog'` | |
+| `animate` | `boolean` | `true` | |
 
----
+<h3>Parts</h3>
 
-### ModalBody
+| Part | Props |
+|---|---|
+| `ModalHeader` | `children` (the title), `onClose` (adds the cross), `labels` (`close`) |
+| `ModalBody`, `ModalFooter` | `children`, `className` |
+| `OverlayCloseButton` | The props of [Button](/components/button). Says "Cancel" without words of its own. Also works in Drawer and Sheet. |
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | -- | Body content. |
-| `className` | `string` | -- | Additional class names. |
+<h2 id="sizes">Sizes</h2>
 
----
+| Size | Widest |
+|---|---|
+| `sm` | 384px |
+| `md` | 576px |
+| `lg` | 768px |
+| `xl` | 1024px |
+| `full` | The window |
 
-### ModalFooter
+It keeps 16px free on each side, except at `full`.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | -- | Footer content, usually action buttons. |
-| `className` | `string` | -- | Additional class names. |
+<h2 id="limits">Known limits</h2>
 
-ModalHeader, ModalBody, and ModalFooter all support `ref` forwarding.
+- `Modal` takes no `className` or `ref`.
+- With `isBlocking={false}` a click outside doesn't close it.
+- The question appears only for the ways to close listed above, not when your app sets `isOpen` or when people leave the site. Use `beforeunload` for that.
 
----
+<h2 id="accessibility">Accessibility</h2>
 
-## Size variants
+- It has the `role` you give it, and `aria-modal` only while it blocks the page.
+- Focus stays inside, and goes back when it closes. With `isBlocking={false}`, Tab can leave.
+- In the question, "Keep editing" has focus first, and Escape chooses it.
 
-The `size` prop controls the max-width of the modal panel.
+<h2 id="tokens">Tokens</h2>
 
-```jsx
-<Modal isOpen={isOpen} onClose={onClose} size="sm">...</Modal>  // Narrow
-<Modal isOpen={isOpen} onClose={onClose} size="lg">...</Modal>  // Wide
-<Modal isOpen={isOpen} onClose={onClose} size="full">...</Modal> // Full viewport
-```
+| Token | Sets |
+|---|---|
+| `modal-bg`, `modal-radius`, `modal-shadow`, `modal-padding` | Panel |
+| `modal-width-small`, `modal-width-medium`, `modal-width-large`, `modal-width-xlarge` | Width |
 
----
+<h2 id="release-notes">Release notes</h2>
 
-## Confirmation dialog
-
-For destructive actions that require explicit confirmation, set `role="alertdialog"` and disable overlay dismiss.
-
-```jsx
-<Modal
-  isOpen={isOpen}
-  onClose={onClose}
-  role="alertdialog"
-  closeOnOverlayClick={false}
-  size="sm"
->
-  <ModalHeader>Delete account?</ModalHeader>
-  <ModalBody>
-    <p>This action cannot be undone.</p>
-  </ModalBody>
-  <ModalFooter>
-    <Button onClick={onClose}>Cancel</Button>
-    <Button kind="primary" onClick={handleDelete}>Delete</Button>
-  </ModalFooter>
-</Modal>
-```
-
----
-
-## Internationalisation
-
-Override the default close button label via the `labels` prop on ModalHeader.
-
-```jsx
-<ModalHeader onClose={onClose} labels={{ close: 'Fermer' }}>
-  Modifier le profil
-</ModalHeader>
-```
-
----
-
-## Accessibility
-
-- Renders with `role="dialog"` (or `role="alertdialog"`) and `aria-modal="true"`.
-- The modal panel is labelled via `aria-labelledby` pointing at the ModalHeader title.
-- Focus is trapped inside the modal while it is open.
-- Pressing Escape closes the modal (configurable via `closeOnEscape`).
-- Body scroll is locked while the modal is visible.
-- The close button in ModalHeader has an `aria-label` defaulting to "Close".
+Not released yet.
 
 </TabItem>
 </Tabs>

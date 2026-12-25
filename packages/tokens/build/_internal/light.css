@@ -776,6 +776,10 @@
   --dialog-gap: var(--spacing-container-gap-medium);
   --dialog-edge: var(--spacing-layout-edge);
   --dialog-width: var(--size-container-medium);
+  --dialog-width-small: var(--size-container-small);
+  --dialog-width-large: var(--size-container-large);
+  --dialog-picture-height: var(--size-container-xsmall);
+  --dialog-icon-size: var(--size-icon-xlarge);
   --display-family: var(--typography-family-heading);
   --divider-color: var(--color-border-divider);
   --divider-width: var(--border-width-divider);

@@ -1,191 +1,209 @@
 ---
 sidebar_label: Dialog
 title: "Dialog"
-description: "A modal overlay that asks the user to confirm or cancel a focused action."
+description: "A dialog asks one short question, or gives one piece of news, and waits for an answer."
+keywords: [confirmation, prompt, alert dialog]
 eyebrow: "MESSAGING"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import { Dialog } from '../../../../packages/components/src/Dialog';
+import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
 import PageHeader from '@site/src/components/PageHeader';
-import { CloseIcon } from '@superuikit/icons/CloseIcon';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Show = ({label, children}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
+      {children(isOpen, () => setIsOpen(false))}
+    </>
+  );
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '320px', width: '100%', background: '#fff', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.12)'}}>
-    <div style={{padding: '16px 20px', borderBottom: '1px solid #E2E2E2', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-      <span style={{fontSize: '16px', fontWeight: 700}}>Confirm action</span>
-      <span style={{fontSize: '16px', color: '#727272'}}><CloseIcon size={20} /></span>
-    </div>
-    <div style={{padding: '20px', fontSize: '14px', color: '#5E5E5E'}}>Are you sure you want to proceed? This action cannot be undone.</div>
-    <div style={{padding: '12px 20px 16px', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-      <Button kind="primary" fullWidth>Confirm</Button>
-      <Button kind="tertiary" fullWidth>Cancel</Button>
-    </div>
-  </div>
-</div>
+<Demo>
+  <Show label="Delete recipe">{(isOpen, close) => (
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" icon={<DeleteIcon />} title="Delete this recipe?" confirmLabel="Delete recipe" cancelLabel="Keep it">Everyone in the studio loses access to it.</Dialog>
+  )}</Show>
+</Demo>
 
-**Common alternative names**
+A dialog stops people for a moment. Use it only when that's worth it.
 
-Confirmation, Prompt, Alert dialog
+## Pick the buttons
 
----
+| Buttons | Pick it when |
+|---------|--------------|
+| **One**<br/>`showCancel={false}` | There is news people have to see, and nothing to choose |
+| **Two** | People go ahead, or go back. This is the usual one. |
+| **Three**<br/>`alternativeLabel` | There are two ways to go ahead, such as "Save" and "Don't save" |
+| **Red**<br/>`variant="danger"` | Going ahead removes something |
 
-## Anatomy
+<Demo>
+  <Show label="One button">{(isOpen, close) => (
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} size="small" showCancel={false} confirmLabel="Got it" title="Your pots are done">Collect them from shelf 4 this week.</Dialog>
+  )}</Show>
+  <Show label="Three buttons">{(isOpen, close) => (
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} onAlternative={close} alternativeLabel="Don’t save" confirmLabel="Save" title="Save your recipe?">You changed the glaze.</Dialog>
+  )}</Show>
+</Demo>
 
-A dialog is a modal overlay that contains a heading dock, optional content, and a button dock for actions. It appears on a dimmed backdrop.
+### When something else fits better
 
-<div style={{background: '#666', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'grid', gridTemplateColumns: '160px 280px 160px', gap: '0', alignItems: 'start'}}>
+| What you need | Use |
+|---------------|-----|
+| A form, or more than a few lines | [Modal](/components/modal) |
+| News that doesn't need an answer | [Toast](/components/toast) or [Snackbar](/components/snackbar) |
+| Something about one part of the page | [Popover](/components/popover) |
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '0'}}>
-  <div style={{fontSize: '13px', color: '#fff', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Modal overlay<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px', marginTop: '24px'}}>Heading dock<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px', marginTop: '16px'}}>Content container<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px', marginTop: '16px'}}>Button dock<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
-</div>
+## Make it helpful
 
-<div style={{background: '#fff', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column'}}>
-  <div style={{padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #E2E2E2'}}>
-    <span style={{fontSize: '16px', fontWeight: 700}}>Confirm action</span>
-    <span style={{fontSize: '16px', color: '#727272', cursor: 'pointer'}}><CloseIcon size={20} /></span>
-  </div>
-  <div style={{padding: '20px'}}>
-    <div style={{fontSize: '14px', color: '#5E5E5E'}}>Are you sure you want to proceed? This action cannot be undone.</div>
-  </div>
-  <div style={{padding: '12px 20px 16px', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-    <Button kind="primary" fullWidth>Confirm</Button>
-    <Button kind="tertiary">Cancel</Button>
-  </div>
-</div>
+### Ask from the corner
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '8px', paddingLeft: '16px'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Close button<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, marginTop: '8px'}}>Heading<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, marginTop: '24px'}}>Accessory view<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, marginTop: '8px'}}>Confirm button<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Dismiss button<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
-</div>
+If the answer can wait, put the question in a corner. People keep working, and answer when they like.
 
-</div>
-</div>
+<Demo>
+  <Show label="Ask in the corner">{(isOpen, close) => (
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom-end" isBlocking={false} size="small" cancelLabel="Not now" confirmLabel="Rate it" title="How was your class?">It takes a few seconds.</Dialog>
+  )}</Show>
+</Demo>
 
-Usage guidelines coming soon.
+### Add an icon or a picture
 
-</TabItem>
-<TabItem value="specs" label="Specs">
+An icon says what kind of question it is. A picture suits good news. Leave both out when they add nothing.
 
-Specs coming soon.
+## Watch out for
 
-</TabItem>
-<TabItem value="content" label="Content">
+- **Too many dialogs** teach people to press the button without reading.
+- **A dialog in the corner is easy to miss.** Don't use it for something people must answer.
+- **On a phone** the buttons are below each other, with the main one on top.
 
-Content guidelines coming soon.
+## Make it work for everyone
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- People can always leave with the Escape key.
+- For a dangerous question, let the keyboard start on the safe button.
+- The icon isn't read out loud, so the title must say it all.
 
-Status & changelog coming soon.
+## Choose the words
+
+The title is the question. The main button repeats its verb.
+
+| Instead of | Write |
+|------------|-------|
+| Are you sure? | Delete this recipe? |
+| Yes / No | Delete recipe / Keep it |
 
 </TabItem>
-<TabItem value="code" label="Code">
+<TabItem value="build" label="Build it">
 
----
+<h2 id="copy-this">Copy this</h2>
 
-## Usage
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Dialog } from '@superuikit/components';
+import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
 
-```jsx
-import { Dialog } from '@superuikit/components';
-
-<Dialog
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  title="Delete account?"
-  confirmLabel="Delete"
-  onConfirm={handleDelete}
->
-  This action is permanent and cannot be undone.
-</Dialog>
+export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete recipe</Button>
+      <Dialog
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        onConfirm={() => {
+          onDelete();
+          setIsOpen(false);
+        }}
+        variant="danger"
+        icon={<DeleteIcon />}
+        title="Delete this recipe?"
+        confirmLabel="Delete recipe"
+        cancelLabel="Keep it"
+      >
+        Everyone in the studio loses access to it.
+      </Dialog>
+    </>
+  );
+}
 ```
 
-### Danger confirmation
+<h2 id="rules">Rules</h2>
 
-For destructive actions, use the `danger` variant to visually reinforce the severity.
+- Always close it yourself in `onConfirm` and `onAlternative`. Only Cancel, Escape and a click outside call `onClose`.
+- Set `initialFocus="cancel"` when the text has a link and the question is dangerous. Without a link, Cancel has focus first anyway.
+- Always give a `picture` an `alt` text, or an empty one if it is decorative.
+- Never use `isBlocking={false}` for a question people must answer.
 
-```jsx
-<Dialog
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  variant="danger"
-  title="Remove team member?"
-  confirmLabel="Remove"
-  cancelLabel="Keep"
-  onConfirm={handleRemove}
->
-  They will lose access to all shared projects immediately.
-</Dialog>
-```
-
----
-
-### Information dialog
-
-For non-destructive confirmations or acknowledgements.
-
-```jsx
-<Dialog
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  title="Terms updated"
-  confirmLabel="I understand"
-  onConfirm={() => setIsOpen(false)}
->
-  We have updated our terms of service. Please review the changes.
-</Dialog>
-```
-
----
-
-## Expected props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isOpen` | `boolean` | **required** | Whether the dialog is visible. |
-| `onClose` | `() => void` | **required** | Called when the dialog is dismissed (overlay click, Escape key, or cancel). |
-| `title` | `string` | **required** | Dialog heading. |
-| `children` | `ReactNode` | -- | The text or other content under the heading. |
-| `variant` | `'default' \| 'danger'` | `'default'` | Visual treatment. `'danger'` highlights the confirm button as destructive. |
-| `confirmLabel` | `string` | `'Confirm'` | Label for the primary action button. |
-| `cancelLabel` | `string` | `'Cancel'` | Label for the secondary (cancel) button. |
-| `onConfirm` | `() => void` | **required** | Called when the user clicks the confirm button. |
-| `className` | `string` | -- | Additional CSS class names. |
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Cancel, Escape, or a click outside |
+| `onConfirm` | `() => void` | Required | The main button |
+| `title` | `string` | Required | The question |
+| `children` | `ReactNode` | | One or two sentences |
+| `confirmLabel`, `cancelLabel` | `string` | `'Confirm'`, `'Cancel'` | Words on the buttons |
+| `showCancel` | `boolean` | `true` | |
+| `alternativeLabel`, `onAlternative` | `string`, `() => void` | | The third button |
+| `isConfirmLoading` | `boolean` | `false` | Shows a spinner on the main button |
+| `variant` | `'default' \| 'danger'` | `'default'` | |
+| `icon`, `picture` | `ReactNode` | | Above the title |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `placement` | `'center' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'center'` | |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
+| `initialFocus` | `'first' \| 'cancel' \| 'confirm' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
+| `className`, `ref` | | | Go to the panel |
 
----
+<h2 id="sizes">Sizes</h2>
 
-## Keyboard interaction
-
-| Key | Behaviour |
+| Size | Width |
 |---|---|
-| Escape | Closes the dialog (triggers `onClose`). |
-| Tab | Cycles focus within the dialog. Focus is trapped while open. |
+| `small` | 320px |
+| `medium` | 480px |
+| `large` | 640px |
 
----
+On a window under 600px wide it leaves 16px at each side. The picture is 240px high, and gives up height in a low window. Long text scrolls, and the title and buttons stay.
 
-## Accessibility
+<h2 id="limits">Known limits</h2>
 
-- Uses `role="alertdialog"` with `aria-modal="true"`.
-- When the dialog opens, focus goes to the first control in it. That is the cancel button, unless the content has a control of its own or is long enough to scroll. Focus stays inside until the dialog closes.
-- On close, focus returns to the element that triggered the dialog.
-- The title is linked via `aria-labelledby` and the content via `aria-describedby`.
-- The cancel button comes before the confirm button, also in a `danger` dialog, so pressing Enter right away doesn't confirm by accident.
+- With `isBlocking={false}`, the dialog is at the end of the page for the keyboard. Focus goes there when it opens, unless you say `'none'`.
+- A screen reader doesn't say that a dialog with `'none'` has opened. Use [`announce`](/components/announcer) if people should know.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- It is an `alertdialog` with `aria-modal`. With `isBlocking={false}` it is a `dialog` without it.
+- The title names it, and the text describes it.
+- Focus stays inside, and goes back when it closes.
+- While the main button is busy, focus is on the dialog itself.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|---|---|
+| `dialog-bg`, `dialog-radius`, `dialog-shadow` | Panel |
+| `dialog-padding`, `dialog-gap`, `dialog-edge` | Space |
+| `dialog-width-small`, `dialog-width`, `dialog-width-large` | Width |
+| `dialog-icon-size`, `dialog-picture-height` | Icon and picture |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
 
 </TabItem>
 </Tabs>

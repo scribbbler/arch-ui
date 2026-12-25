@@ -9,6 +9,15 @@
   justify-content: center;
 }
 
+/* Lets presses through to the page. */
+.superui-modal-wrapper--beside {
+  pointer-events: none;
+}
+
+.superui-modal-wrapper--beside .superui-modal {
+  pointer-events: auto;
+}
+
 /* ─── Modal — focus trap ─────────────────────────────────────────────────────── */
 
 /* Fills the wrapper, so the panel's size is measured against the screen. */
@@ -18,6 +27,27 @@
   justify-content: center;
   inline-size: 100%;
   block-size: 100%;
+}
+
+/* A corner. On a phone the panel is as wide as the window anyway. */
+.superui-modal__trap.superui-modal__trap--top-start {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.superui-modal__trap.superui-modal__trap--top-end {
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.superui-modal__trap.superui-modal__trap--bottom-start {
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.superui-modal__trap.superui-modal__trap--bottom-end {
+  align-items: flex-end;
+  justify-content: flex-end;
 }
 
 /* The trap has focus when nothing inside can take it. Outline the panel then,
@@ -218,6 +248,16 @@
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+/* On a full screen the main action stays in reach, also when a form holds the body and the
+   footer together and scrolls as one. */
+.superui-modal--full .superui-modal__footer {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--z-semantic-raised);
+  padding-block-end: max(var(--spacing-component-md), env(safe-area-inset-bottom));
+  background-color: var(--modal-bg);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

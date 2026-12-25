@@ -1,22 +1,33 @@
 {
   "name": "Dialog",
   "version": "1.0.0",
-  "description": "A lightweight confirmation dialog for simple confirm/cancel actions. Simpler than Modal, designed for quick decisions like deletions or confirmations. Supports a danger variant for destructive actions.",
+  "description": "A short question or a short piece of news, with one, two or three buttons. It can have an icon or a picture, and can sit in a corner while people use the page.",
   "status": "stable",
   "accessibility": {
     "role": "alertdialog",
-    "ariaAttributes": ["aria-modal", "aria-labelledby", "aria-describedby"],
-    "keyboardInteraction": ["Escape (close)", "Tab / Shift+Tab (cycle within)", "Enter (confirm)"],
+    "ariaAttributes": [
+      "aria-modal",
+      "aria-labelledby",
+      "aria-describedby",
+      "aria-busy"
+    ],
+    "keyboardInteraction": [
+      "Escape (close)",
+      "Tab / Shift+Tab (cycle within)",
+      "Enter (confirm)"
+    ],
     "notes": [
-      "Uses role='alertdialog' and aria-modal='true' to announce as a confirmation dialog.",
+      "Uses role='alertdialog' and aria-modal='true'. With isBlocking={false} it is a 'dialog' without aria-modal.",
       "aria-labelledby connects the dialog to the title element.",
-      "aria-describedby connects the dialog to the body content.",
-      "Body scroll is locked while the dialog is open.",
+      "aria-describedby connects the dialog to the body content, if there is any.",
+      "Body scroll is locked while the dialog is open, unless isBlocking is false.",
       "Focus is trapped inside via FocusTrap and restored to the trigger on close.",
       "Clicking the Overlay closes the dialog.",
       "Escape closes only the topmost overlay, and not if something inside has already used the key.",
       "A click must start and end outside the panel to close it.",
-      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it."
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it.",
+      "While confirm is busy it can't have focus, so focus moves to the dialog.",
+      "The icon is hidden from screen readers. A picture needs its own alt text."
     ]
   },
   "props": {
@@ -55,6 +66,52 @@
       "default": "default",
       "description": "Visual variant. Use 'danger' for destructive confirmations."
     },
+    "showCancel": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, there is only the confirm button. For news that people just have to see."
+    },
+    "alternativeLabel": {
+      "type": "string",
+      "description": "Label for a third button, between cancel and confirm."
+    },
+    "onAlternative": {
+      "type": "() => void",
+      "description": "Called when the third button is clicked."
+    },
+    "isConfirmLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, the confirm button shows a spinner and can't be pressed again."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "description": "An icon above the title. Decorative."
+    },
+    "picture": {
+      "type": "ReactNode",
+      "description": "A picture at the top, from edge to edge. An img fills the space and is cropped to fit."
+    },
+    "size": {
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "How wide it is: 320, 480 or 640px."
+    },
+    "placement": {
+      "type": "'center' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'",
+      "default": "center",
+      "description": "Where it goes. A corner suits one that doesn't block the page. On a phone it is as wide as the screen."
+    },
+    "isBlocking": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, people can use the page while it is open: no backdrop, the page scrolls, and Tab can leave."
+    },
+    "initialFocus": {
+      "type": "'first' | 'cancel' | 'confirm' | 'panel' | 'none' | RefObject<HTMLElement>",
+      "default": "first",
+      "description": "What gets focus first. 'none' leaves focus on the page, with isBlocking={false} only."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -66,28 +123,37 @@
       "Use for simple confirm/cancel decisions.",
       "Use 'danger' variant when confirming destructive actions like deletion.",
       "Keep dialog content brief — one or two sentences.",
-      "Provide clear, specific button labels (e.g., 'Delete' instead of 'Confirm')."
+      "Provide clear, specific button labels (e.g., 'Delete' instead of 'Confirm').",
+      "Set initialFocus='cancel' for a dangerous question with a link in its text."
     ],
     "dont": [
       "Do not use Dialog for complex forms — use Modal instead.",
-      "Do not nest a Dialog inside another Dialog or Modal.",
-      "Do not use for informational content that does not require a decision."
+      "Do not open one Dialog from another. The question about unsaved changes is the exception, and is built in.",
+      "Do not use isBlocking={false} for a question people must answer."
     ]
   },
   "tokens": [
+    "border-width-default",
     "border-width-focus",
+    "color-background-overlay",
     "color-border-focus",
+    "color-text-danger",
     "color-text-default",
     "dialog-bg",
     "dialog-edge",
     "dialog-gap",
+    "dialog-icon-size",
     "dialog-padding",
+    "dialog-picture-height",
     "dialog-radius",
     "dialog-shadow",
     "dialog-width",
+    "dialog-width-large",
+    "dialog-width-small",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "spacing-component-lg",
+    "spacing-container-padding-large",
     "spacing-container-padding-medium",
     "spacing-control-gap",
     "spacing-focus-offset",

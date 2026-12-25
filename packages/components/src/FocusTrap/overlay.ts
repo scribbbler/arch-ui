@@ -26,6 +26,9 @@ export const getFocusableElements = (container: HTMLElement) =>
  */
 export type InitialFocus = 'first' | 'panel' | 'none' | RefObject<HTMLElement | null>;
 
+/** A place for a panel. 'start' and 'end' follow the reading direction. */
+export type OverlayPlacement = 'center' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
+
 /** Finds what to focus. An overlay that blocks the page always gets focus somewhere inside. */
 export function findInitialFocus(
   container: HTMLElement,
@@ -90,6 +93,18 @@ export function useOverlayEscape(
     root.addEventListener('keydown', handleKeyDown);
     return () => root.removeEventListener('keydown', handleKeyDown);
   }, [trapRef, isOpen, onEscape]);
+}
+
+/** Keeps the page behind an overlay from scrolling. */
+export function useScrollLock(isLocked: boolean) {
+  useEffect(() => {
+    if (!isLocked) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLocked]);
 }
 
 /* ─── Click outside ──────────────────────────────────────────────────────────── */

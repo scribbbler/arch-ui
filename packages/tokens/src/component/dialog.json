@@ -27,6 +27,22 @@
     "width": {
       "$value": "{size.container.medium}",
       "$type": "dimension"
+    },
+    "width-small": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    },
+    "width-large": {
+      "$value": "{size.container.large}",
+      "$type": "dimension"
+    },
+    "picture-height": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
     }
   }
 }

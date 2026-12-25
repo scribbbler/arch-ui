@@ -1,120 +1,125 @@
 ---
 sidebar_label: Modal full screen
 title: "Modal full screen"
-description: "A full-viewport modal variant designed for immersive tasks that require the user's complete attention."
+description: "A full-screen modal covers the whole window, for longer work without distraction."
+keywords: [takeover, full-screen dialog]
 eyebrow: "CONTAINERS AND LAYOUT"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
+import { FormControl, FormLabel } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import { Modal, ModalBody, ModalFooter, ModalHeader } from '../../../../packages/components/src/Modal';
+import { OverlayCloseButton } from '../../../../packages/components/src/OverlayCloseButton';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const EditRecipe = ({size = 'md', label}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [name, setName] = useState('Celadon');
+  const close = () => { setIsOpen(false); setName('Celadon'); };
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
+      <Modal isOpen={isOpen} onClose={close} size={size} hasUnsavedChanges={name !== 'Celadon'}>
+        <ModalHeader onClose={close}>Edit recipe</ModalHeader>
+        <ModalBody>
+          <FormControl><FormLabel>Name of the glaze</FormLabel><Input value={name} onChange={(event) => setName(event.target.value)} /></FormControl>
+        </ModalBody>
+        <ModalFooter>
+          <OverlayCloseButton />
+          <Button onClick={close}>Save recipe</Button>
+        </ModalFooter>
+      </Modal>
+    </>
+  );
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px'}}>
-    <Button onClick={() => alert('Full-screen modal would open here')}>Open Full Screen Modal</Button>
-  </div>
-</div>
+<Demo><EditRecipe size="full" label="Edit on a full screen" /></Demo>
 
-**Common alternative names**
+Use it for work that needs all the space, or on a phone, where a small panel would be cramped.
 
-Full-screen dialog, takeover
+## Pick it when
 
-Usage guidelines coming soon.
+- The task takes several minutes, such as writing a recipe.
+- There is something large to look at, such as a photo of a glaze.
+
+For less, use the usual [Modal](/components/modal). To keep the page in sight, use a [Drawer](/components/drawer).
+
+## Make it helpful
+
+- **Always give it a title and a cross.** Nothing of the page is left to click on, so people need to see the way back.
+- **Keep the main button in reach.** It stays at the bottom while the rest scrolls.
+- **Ask before work is lost.** Change the name in the example, then press the cross.
+
+## Watch out for
+
+- People can think they are on a new page and press the back button of the browser. That leaves the page behind it.
+
+## Make it work for everyone
+
+- Escape works here too, and also asks first.
+- With large text, less fits between the title and the buttons. Keep the title short.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader, OverlayCloseButton } from '@superuikit/components';
 
-Content guidelines coming soon.
+interface WriteRecipeProps {
+  isOpen: boolean;
+  isChanged: boolean;
+  onClose: () => void;
+  onSave: () => void;
+}
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-Use the standard Modal component with `size="full"` to achieve full-screen behaviour.
-
-```jsx
-import { Modal, ModalHeader, ModalBody, ModalFooter } from '@superuikit/components';
-import { Button } from '@superuikit/components';
-
-function MediaViewer({ isOpen, onClose }) {
+export function WriteRecipe({ isOpen, isChanged, onClose, onSave }: WriteRecipeProps) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="full">
-      <ModalHeader onClose={onClose}>Photo gallery</ModalHeader>
-      <ModalBody>
-        <img src="/photo.jpg" alt="Landscape photograph" />
-      </ModalBody>
+    <Modal size="full" isOpen={isOpen} onClose={onClose} hasUnsavedChanges={isChanged}>
+      <ModalHeader onClose={onClose}>New recipe</ModalHeader>
+      <ModalBody>Your form</ModalBody>
       <ModalFooter>
-        <Button onClick={onClose}>Close</Button>
+        <OverlayCloseButton />
+        <Button onClick={onSave}>Save recipe</Button>
       </ModalFooter>
     </Modal>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## When to use
+- Always use `ModalHeader` with `onClose`, and `ModalFooter` for the main action.
+- A `<form>` can go around `ModalBody` and `ModalFooter`. The buttons still stay in view.
 
-- **Multi-step flows** -- wizards or onboarding sequences that benefit from a distraction-free environment.
-- **Media viewing** -- image galleries, video players, or document previews where content should fill the viewport.
-- **Complex editors** -- rich text editors, code editors, or form builders that need maximum workspace.
-- **Mobile contexts** -- on small screens, full-screen modals often provide a better experience than constrained dialogs.
+<h2 id="props">Props</h2>
 
----
+It is [Modal](/components/modal) with `size="full"`. All its props work, except that `placement` changes nothing.
 
-## When not to use
+<h2 id="accessibility">Accessibility</h2>
 
-- Simple confirmations or alerts. Use a standard `size="sm"` or `size="md"` Modal instead.
-- Inline information that does not require focus takeover. Consider Drawer or Popover.
+The same as [Modal](/components/modal).
 
----
+<h2 id="release-notes">Release notes</h2>
 
-## Anatomy
-
-Modal Full Screen uses the same sub-components as Modal:
-
-- **ModalHeader** -- a persistent top bar with the title and close button. Stays fixed at the top of the viewport.
-- **ModalBody** -- scrollable content area that fills the remaining vertical space.
-- **ModalFooter** -- optional action bar pinned to the bottom.
-
----
-
-## Navigation pattern
-
-Because the full-screen modal replaces the visible UI, always provide a clear exit path:
-
-1. A close button in ModalHeader (pass `onClose` to ModalHeader).
-2. Escape key dismissal (enabled by default on Modal).
-3. Optionally, a "Back" or "Cancel" button in the footer.
-
----
-
-## Accessibility
-
-- Inherits all Modal accessibility features: `role="dialog"`, `aria-modal="true"`, focus trapping, scroll lock, and Escape key handling.
-- Provide a descriptive title in ModalHeader so assistive technology can announce the modal purpose.
-- Consider disabling `closeOnOverlayClick` since there is no visible backdrop in a full-screen layout.
+Not released yet.
 
 </TabItem>
 </Tabs>
