@@ -381,6 +381,8 @@
   --size-800: 800px;
   --size-1024: 1024px;
   --size-em: 1em;
+  --size-screen-30: 30vh;
+  --size-screen-55: 55vh;
   --size-screen-85: 85vh;
   --size-scale-110: 1.1;
   --size-scale-135: 1.35;
@@ -448,6 +450,8 @@
   --size-overlay-medium: var(--size-576);
   --size-overlay-large: var(--size-768);
   --size-overlay-message: var(--size-544);
+  --size-overlay-height-small: var(--size-screen-30);
+  --size-overlay-height-medium: var(--size-screen-55);
   --size-overlay-max-height: var(--size-screen-85);
   --spacing-0: 0px;
   --spacing-1: 1px;
@@ -908,6 +912,11 @@
   --sheet-handle-width: var(--size-icon-xlarge);
   --sheet-handle-height: var(--size-track-medium);
   --sheet-handle: var(--color-border-control);
+  --sheet-height-small: var(--size-overlay-height-small);
+  --sheet-height-medium: var(--size-overlay-height-medium);
+  --sheet-height-large: var(--size-overlay-max-height);
+  --sheet-width-center: var(--size-overlay-medium);
+  --sheet-width-side: var(--size-container-medium);
   --side-navigation-indent: var(--spacing-container-padding-xlarge);
   --side-navigation-text: var(--color-text-default);
   --side-navigation-text-current: var(--color-accent-subtle-text);

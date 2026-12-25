@@ -221,6 +221,8 @@
   /* --size-overlay-medium: var(--size-576); */
   /* --size-overlay-large: var(--size-768); */
   /* --size-overlay-message: var(--size-544); */
+  /* --size-overlay-height-small: var(--size-screen-30); */
+  /* --size-overlay-height-medium: var(--size-screen-55); */
   /* --size-overlay-max-height: var(--size-screen-85); */
   /* --spacing-layout-page-gutter: var(--spacing-16); */
   /* --spacing-layout-edge: var(--spacing-40); */

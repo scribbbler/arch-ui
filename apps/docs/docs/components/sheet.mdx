@@ -1,144 +1,223 @@
 ---
 sidebar_label: Sheet
 title: "Sheet"
-description: "A panel overlay that slides in from the bottom or side of the viewport with drag-to-dismiss and snap points."
+description: "A sheet comes up from the bottom of the screen, close to the thumb. It's made for phones."
+keywords: [bottom sheet, action sheet, tray]
 eyebrow: "CONTAINERS AND LAYOUT"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
+import { Sheet } from '../../../../packages/components/src/Sheet';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Classes = () => (
+  <ul>{Array.from({ length: 12 }, (_, index) => <li key={index}>Class {index + 1}: on the wheel, at {index + 9}:00</li>)}</ul>
+);
+
+export const NearYou = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>Classes near you</Button>
+      <Sheet isOpen={isOpen} onClose={() => setIsOpen(false)} title="Classes near you" heights={['small', 'medium', 'large']} closeOnSwipe isBlocking={false}><Classes /></Sheet>
+    </>
+  );
+};
+
+export const Booking = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [step, setStep] = useState(1);
+  const close = () => { setIsOpen(false); setStep(1); };
+  const steps = [['Choose a class', 'On the wheel, or by hand.'], ['Choose a day', 'Tuesday or Friday.'], ['Check your booking', 'On the wheel, on Friday at ten.']];
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>Book a class</Button>
+      <Sheet
+        isOpen={isOpen}
+        onClose={close}
+        title={steps[step - 1][0]}
+        step={step}
+        stepCount={3}
+        onBack={step > 1 ? () => setStep(step - 1) : undefined}
+        wideLayout="center"
+        footer={<Button onClick={() => (step < 3 ? setStep(step + 1) : close())}>{step < 3 ? 'Next' : 'Book'}</Button>}
+      >
+        {steps[step - 1][1]}
+      </Sheet>
+    </>
+  );
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <Button>Open Sheet</Button>
-</div>
+<Demo><NearYou /></Demo>
 
-**Common alternative names**
+Pull the sheet up for more, or push it down to close it. A press on the handle does the same.
 
-Bottom sheet, side sheet, panel
+## Pick a kind
 
-Usage guidelines coming soon.
+| Kind | Pick it when |
+|------|--------------|
+| **As high as its content** | Short things, such as three choices. This is the usual kind. |
+| **With set heights**<br/>`heights` | A list that people peek at first, and then open |
+| **With steps**<br/>`step` | Two to five short questions, one after the other |
+
+### On a wide screen
+
+A sheet over the full width of a laptop looks lost. Show it in the center for a task, or at the side for details.
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| A short question | [Dialog](/components/dialog) |
+| Something mostly used on a computer | [Drawer](/components/drawer) or [Modal](/components/modal) |
+| A list of actions for a button | [Menu](/components/menu) |
+
+## Make it helpful
+
+### Go through a few steps
+
+Each step has a title, one question and one button. The bar shows how far along people are.
+
+<Demo><Booking /></Demo>
+
+### Leave the page free
+
+For a list next to a map, let people use both. The first example does that.
+
+### Don't let work get lost
+
+Tell the sheet when something changed. It then asks before a swipe, the cross or a press outside closes it.
+
+## Watch out for
+
+- **Only the handle and the top can be dragged.** A drag in the content scrolls it.
+- **The lowest height shows little.** Put what matters most at the top.
+- **Swiping is easy to do by mistake.** Leave it off when people fill in something.
+
+## Make it work for everyone
+
+- Nobody has to drag. The handle is a button, and there's always a cross.
+- With the keyboard, the arrow keys on the handle make the sheet higher or lower.
+- At each step, a screen reader starts at the new title. So make each title different.
+- People who asked their device for less motion see no sliding.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Sheet } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-Sheet is built on top of the Drawer component with additional bottom-sheet affordances. Use Drawer with `position="bottom"` for the foundational behaviour.
-
-```jsx
-import { Drawer } from '@superuikit/components';
-
-function FilterSheet({ isOpen, onClose }) {
+export function ClassesNearYou() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
-    <Drawer
-      isOpen={isOpen}
-      onClose={onClose}
-      position="bottom"
-      size="24rem"
-      aria-label="Filters"
-    >
-      <div style={{ padding: 'var(--spacing-16)' }}>
-        <h2>Filters</h2>
-        <p>Filter controls go here.</p>
-        <button onClick={onClose}>Apply</button>
-      </div>
-    </Drawer>
+    <>
+      <Button onClick={() => setIsOpen(true)}>Classes near you</Button>
+      <Sheet
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="Classes near you"
+        heights={['small', 'medium', 'large']}
+        closeOnSwipe
+        isBlocking={false}
+        wideLayout="side"
+      >
+        Your list
+      </Sheet>
+    </>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## When to use
+- Always give it a `title`.
+- Always keep `heights` outside the component, or the same between renders, if it is long to work out.
+- Set `step` and change the `title` with it. Focus moves only when `step` changes.
+- Set `onBack` to `undefined` at the first step, so there is no back button.
+- Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
 
-- **Mobile filters** -- present a list of filter controls that the user can dismiss by tapping the overlay or swiping down.
-- **Detail previews** -- show a summary of a selected item without navigating away from a list view.
-- **Action menus** -- on touch devices, a bottom sheet is more thumb-friendly than a dropdown or context menu.
-- **Side panels** -- on larger screens, a sheet sliding from the side can serve as a persistent inspector or properties panel.
+<h2 id="props">Props</h2>
 
----
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Called to close, after the question if there is one |
+| `title` | `string` | | Names the sheet |
+| `heights` | `SheetHeight[]` | | `'small'`, `'medium'`, `'large'` |
+| `height`, `defaultHeight`, `onHeightChange` | | The lowest | Kept by your app, or by the sheet |
+| `closeOnSwipe` | `boolean` | `false` | |
+| `step`, `stepCount` | `number` | | From 1. Both show the bar. |
+| `onBack` | `() => void` | | Adds the back button |
+| `headerActions`, `footer` | `ReactNode` | | Buttons at the top and the bottom |
+| `wideLayout` | `'bottom' \| 'center' \| 'side'` | `'bottom'` | From 600px wide |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page |
+| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'`, or `'panel'` with two heights or more | |
+| `hasUnsavedChanges`, `unsavedChangesLabels` | | `false` | Asks before closing. See [Modal](/components/modal). |
+| `labels` | `Partial<SheetLabels>` | | `close`, `back`, `resize`, `small`, `medium`, `large`, `progress`, `step(step, stepCount)` |
+| `className`, `ref` | | | Go to the panel |
 
-## When not to use
+<h2 id="sizes">Sizes</h2>
 
-- Dialogs that require an explicit response. Use Modal instead.
-- Navigation drawers that persist across pages. Use Drawer with `position="start"`.
-- Tooltips or small contextual panels. Use Popover.
+| Height | Of the screen |
+|---|---|
+| `small` | 30% |
+| `medium` | 55% |
+| `large` | 85%. No sheet gets higher. |
 
----
+`center` is up to 576px wide, and `side` 480px. Both ignore `heights` and `closeOnSwipe`, and have no handle.
 
-## Anatomy
+<h2 id="states">States</h2>
 
-A typical Sheet contains:
+| Action | What happens |
+|---|---|
+| Press on the handle, Enter or Space | The next height, and from the highest back to the lowest |
+| Arrow up and down, Home, End | One higher or lower, the lowest, the highest |
+| Drag | Follows, then stops at the closest height. A flick goes further. |
+| Swipe down with `closeOnSwipe` | Closes past half of the lowest height |
 
-1. **Handle** (optional) -- a small drag indicator bar at the top that signals the panel can be swiped to dismiss.
-2. **Header** -- a title and optional close button.
-3. **Content area** -- scrollable body for the sheet's primary content.
-4. **Footer** (optional) -- action buttons pinned to the bottom.
+<h2 id="limits">Known limits</h2>
 
----
+- It closes at once, without sliding out.
+- It doesn't move up by itself for the keyboard of a phone. Use the `large` height for a form, and test it.
+- After closing, it opens at `defaultHeight` again. Keep `height` in your app to remember it.
 
-## Bottom sheet pattern
+<h2 id="accessibility">Accessibility</h2>
 
-The most common pattern. The sheet slides up from the bottom edge with rounded top corners.
+- It is a `dialog`, with `aria-modal` only while it blocks the page.
+- The handle is a button named "Resize", only when there are two heights or more. A change is announced politely.
+- The bar is a `progressbar` that says "Step 2 of 3".
+- It meets WCAG 2.5.7: everything a drag does also works with one press.
 
-```jsx
-<Drawer isOpen={isOpen} onClose={onClose} position="bottom" size="50vh">
-  <div className="sheet-handle" />
-  <h3>Select an option</h3>
-  <ul>
-    <li><button>Option A</button></li>
-    <li><button>Option B</button></li>
-    <li><button>Option C</button></li>
-  </ul>
-</Drawer>
-```
+<h2 id="tokens">Tokens</h2>
 
----
+| Token | Sets |
+|---|---|
+| `sheet-bg`, `sheet-radius`, `sheet-shadow`, `sheet-padding` | Panel |
+| `sheet-height-small`, `sheet-height-medium`, `sheet-height-large` | Heights. Use `vh`, `px` or `rem`. |
+| `sheet-width-center`, `sheet-width-side` | Wide screens |
+| `sheet-handle`, `sheet-handle-width`, `sheet-handle-height` | Handle |
 
-## Side sheet pattern
+<h2 id="release-notes">Release notes</h2>
 
-On tablet and desktop viewports, a side sheet provides an inspector or detail panel that coexists with the main content.
-
-```jsx
-<Drawer isOpen={isOpen} onClose={onClose} position="end" size="24rem">
-  <h3>Item details</h3>
-  <p>Properties and metadata for the selected item.</p>
-</Drawer>
-```
-
----
-
-## Accessibility
-
-- Inherits all Drawer accessibility features: `role="dialog"`, `aria-modal="true"`, focus trapping, scroll lock, and Escape key dismissal.
-- If a drag handle is present, ensure it has an accessible label (e.g., `aria-label="Drag to resize"`) and is keyboard operable.
-- Provide a clear close affordance (button or overlay tap) in addition to any gesture-based dismissal.
+Not released yet.
 
 </TabItem>
 </Tabs>

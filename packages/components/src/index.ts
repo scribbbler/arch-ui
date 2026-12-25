@@ -338,7 +338,13 @@ export {
   type DialogSize,
   type DialogVariant,
 } from "./Dialog";
-export { Sheet, type SheetProps } from "./Sheet";
+export {
+  Sheet,
+  type SheetHeight,
+  type SheetLabels,
+  type SheetProps,
+  type SheetWideLayout,
+} from "./Sheet";
 
 // --- Feedback ---
 export {

@@ -286,6 +286,16 @@
         "$type": "dimension",
         "$description": "Widest a one-line message bar gets"
       },
+      "height-small": {
+        "$value": "{size.screen-30}",
+        "$type": "dimension",
+        "$description": "A panel that shows a first look"
+      },
+      "height-medium": {
+        "$value": "{size.screen-55}",
+        "$type": "dimension",
+        "$description": "A panel that shares the screen with the page"
+      },
       "max-height": {
         "$value": "{size.screen-85}",
         "$type": "dimension",

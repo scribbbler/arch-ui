@@ -18,12 +18,13 @@
   flex-direction: column;
   outline: none;
   overflow: hidden;
-  animation: superui-sheet-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
+  animation: superui-sheet-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) backwards;
 }
 
 .superui-sheet:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
-  outline-offset: var(--spacing-focus-offset);
+  /* Inside the edge, because the sheet touches the sides of the window. */
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 @keyframes superui-sheet-enter {
@@ -43,6 +44,49 @@
   }
 }
 
+/* ─── Set heights ───────────────────────────────────────────────────────────── */
+
+.superui-sheet--draggable {
+  transition:
+    block-size var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
+    transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
+}
+
+.superui-sheet--height-small {
+  block-size: var(--sheet-height-small);
+}
+
+.superui-sheet--height-medium {
+  block-size: var(--sheet-height-medium);
+}
+
+.superui-sheet--height-large {
+  block-size: var(--sheet-height-large);
+}
+
+/* Follows the finger at once. */
+.superui-sheet.superui-sheet--dragging {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-sheet.superui-sheet--draggable {
+    transition: none;
+  }
+}
+
+/* The browser would scroll the page instead. */
+.superui-sheet--draggable .superui-sheet__top {
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.superui-sheet--dragging .superui-sheet__top {
+  cursor: grabbing;
+}
+
 /* ─── Handle ────────────────────────────────────────────────────────────────── */
 
 .superui-sheet__handle {
@@ -59,12 +103,44 @@
   border-radius: var(--radius-component-full);
 }
 
+/* A button that changes the height. The part to press is larger than the line you see. */
+button.superui-sheet__handle {
+  position: relative;
+  inline-size: 100%;
+  margin: 0;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: inherit;
+  touch-action: none;
+  outline: none;
+}
+
+button.superui-sheet__handle::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--size-target-minimum);
+}
+
+button.superui-sheet__handle:hover::after {
+  background-color: currentColor;
+}
+
+button.superui-sheet__handle:focus-visible::after {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
 /* ─── Header ────────────────────────────────────────────────────────────────── */
 
 .superui-sheet__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--spacing-component-sm);
   padding-block-start: var(--spacing-component-xl);
   padding-inline: var(--spacing-component-xl);
   flex-shrink: 0;
@@ -77,6 +153,9 @@
 }
 
 .superui-sheet__title {
+  flex: 1;
+  min-inline-size: 0;
+  outline: none;
   overflow-wrap: anywhere;
   font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-medium-font-size);
@@ -84,6 +163,33 @@
   line-height: var(--typography-scale-heading-medium-line-height);
   color: var(--color-text-default);
   margin: 0;
+}
+
+.superui-sheet__title:focus-visible {
+  border-radius: var(--radius-component-sm);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-sheet__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-component-xs);
+}
+
+/* Lines the arrow up with the edge of the content. */
+.superui-sheet .superui-sheet__back {
+  flex-shrink: 0;
+  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+}
+
+.superui-sheet__back-icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.superui-sheet__progress {
+  margin-block-start: var(--spacing-component-md);
 }
 
 /* ─── Close button ──────────────────────────────────────────────────────────── */
@@ -135,6 +241,88 @@
   }
 }
 
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+
+/* The buttons share the width, and wrap when they don't fit. */
+.superui-sheet__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--spacing-control-gap);
+  padding-block: var(--spacing-component-md) max(var(--spacing-component-lg), env(safe-area-inset-bottom));
+  padding-inline: var(--sheet-padding);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
+}
+
+.superui-sheet__footer > * {
+  flex: 1 1 auto;
+}
+
+@media (width >= 600px) {
+  .superui-sheet .superui-sheet__footer {
+    padding-inline: var(--spacing-component-xl);
+  }
+}
+
+/* ─── Wide screens ──────────────────────────────────────────────────────────── */
+/* A panel of its own, without a handle. It outranks the set heights. */
+
+@media (width >= 600px) {
+  .superui-sheet.superui-sheet--wide-center {
+    inset-block: 0;
+    margin: auto;
+    inline-size: calc(100% - 2 * var(--spacing-component-xl));
+    max-inline-size: var(--sheet-width-center);
+    block-size: fit-content;
+    border-radius: var(--sheet-radius);
+    animation-name: superui-sheet-enter-center;
+  }
+
+  .superui-sheet.superui-sheet--wide-side {
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: var(--sheet-width-side);
+    max-inline-size: 100%;
+    block-size: auto;
+    max-block-size: none;
+    border-radius: 0;
+    border-start-start-radius: var(--sheet-radius);
+    border-end-start-radius: var(--sheet-radius);
+    animation-name: superui-sheet-enter-center;
+  }
+
+  .superui-sheet--wide-center .superui-sheet__handle,
+  .superui-sheet--wide-side .superui-sheet__handle {
+    display: none;
+  }
+
+  .superui-sheet--wide-center .superui-sheet__top,
+  .superui-sheet--wide-side .superui-sheet__top {
+    cursor: auto;
+    touch-action: auto;
+    user-select: auto;
+  }
+}
+
+@keyframes superui-sheet-enter-center {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-component-lg));
+  }
+}
+
+/* Too short a window to scroll the body alone, so the whole sheet scrolls. */
+@media (max-height: 400px) {
+  .superui-sheet:has(> .superui-sheet__footer) {
+    overflow-y: auto;
+  }
+
+  .superui-sheet:has(> .superui-sheet__footer) > .superui-sheet__body {
+    flex: 1 0 auto;
+    overflow-y: visible;
+  }
+}
+
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes the shadow, so the edge of the sheet needs a line. An outline moves nothing. */
 
@@ -142,5 +330,9 @@
   .superui-sheet {
     outline: var(--border-width-default) solid CanvasText;
     outline-offset: calc(-1 * var(--border-width-default));
+  }
+
+  .superui-sheet__handle::after {
+    background-color: CanvasText;
   }
 }

@@ -33,3 +33,18 @@ export const Default: Story = {
     );
   },
 };
+
+export const SetHeights: Story = {
+  ...Default,
+  args: { isOpen: true, title: 'Classes near you', heights: ['small', 'medium', 'large'], closeOnSwipe: true, isBlocking: false, children: 'Drag the handle, press it, or use the arrow keys.' },
+};
+
+export const Steps: Story = {
+  ...Default,
+  args: { isOpen: true, title: 'Choose a day', step: 2, stepCount: 3, onBack: () => {}, footer: <button>Next</button>, children: 'Tuesday or Friday.' },
+};
+
+export const SidePanelWhenWide: Story = {
+  ...Default,
+  args: { isOpen: true, title: 'Raku for beginners', wideLayout: 'side', children: 'Friday at ten. Bring an apron.' },
+};
