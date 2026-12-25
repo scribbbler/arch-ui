@@ -9,6 +9,23 @@
   justify-content: center;
 }
 
+/* ─── Modal — focus trap ─────────────────────────────────────────────────────── */
+
+/* Fills the wrapper, so the panel's size is measured against the screen. */
+.arch-modal__trap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* The trap has focus when nothing inside can take it. Outline the panel then,
+   not the whole window. */
+.arch-modal__trap:focus-visible {
+  outline: none;
+}
+
 /* ─── Modal — backdrop ──────────────────────────────────────────────────────── */
 
 .arch-modal-backdrop {
@@ -34,6 +51,8 @@
   border-radius: var(--radius-component-lg);
   margin: var(--spacing-16);
   inline-size: 100%;
+  max-block-size: calc(100% - 2 * var(--spacing-16));
+  overflow-y: auto; /* For content that isn't directly in a ModalBody */
   display: flex;
   flex-direction: column;
   outline: none;
@@ -54,7 +73,8 @@
   outline: none;
 }
 
-.arch-modal:focus-visible {
+.arch-modal:focus-visible,
+.arch-modal__trap:focus-visible > .arch-modal {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
@@ -67,8 +87,9 @@
 .arch-modal--xl  { max-inline-size: 64rem; }
 .arch-modal--full {
   max-inline-size: 100%;
+  max-block-size: 100%;
   block-size: 100%;
-  align-self: stretch;
+  margin: 0;
   border-radius: 0;
 }
 
@@ -164,6 +185,11 @@
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+.arch-modal__body:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-medium));
 }
 
 /* ─── Modal — footer ─────────────────────────────────────────────────────────── */

@@ -1,6 +1,6 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Timepicker } from './Timepicker';
 
@@ -101,5 +101,60 @@ describe('Timepicker — sizes', () => {
       const { container } = render(<Timepicker aria-label="Time" size={size} />);
       expect(container.querySelector('.arch-timepicker')).toHaveClass(`arch-timepicker--${size}`);
     });
+  });
+});
+
+/* ─── Keyboard ───────────────────────────────────────────────────────────────── */
+
+describe('Timepicker — keyboard', () => {
+  it.each(['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}'])(
+    'opens with "%s" and focuses the chosen time',
+    async (key) => {
+      const user = userEvent.setup();
+      render(<Timepicker aria-label="Time" value="09:30 AM" />);
+      await user.tab();
+      await user.keyboard(key);
+      expect(screen.getByRole('option', { name: '09:30 AM' })).toHaveFocus();
+    }
+  );
+
+  it('moves through the times and stops at the ends', async () => {
+    const user = userEvent.setup();
+    render(<Timepicker aria-label="Time" />);
+    await user.tab();
+    await user.keyboard('{Enter}{ArrowUp}');
+    expect(screen.getByRole('option', { name: '12:00 AM' })).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: '12:30 AM' })).toHaveFocus();
+    await user.keyboard('{End}{ArrowDown}');
+    expect(screen.getByRole('option', { name: '11:30 PM' })).toHaveFocus();
+    await user.keyboard('{Home}');
+    expect(screen.getByRole('option', { name: '12:00 AM' })).toHaveFocus();
+  });
+
+  it('chooses with Enter, closes, and returns focus to the input', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Timepicker aria-label="Time" onChange={onChange} />);
+    await user.tab();
+    await user.keyboard('{Enter}{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('12:30 AM');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+
+  it('closes with Escape and returns focus, and closes on Tab', async () => {
+    const user = userEvent.setup();
+    render(<Timepicker aria-label="Time" />);
+    await user.tab();
+    await user.keyboard('{Enter}{Escape}');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    await user.keyboard('{Enter}');
+    /* A browser then moves on from the input. user.tab() can't, because it starts
+       from the option, which is gone. */
+    fireEvent.keyDown(screen.getByRole('option', { name: '12:00 AM' }), { key: 'Tab' });
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveFocus();
   });
 });

@@ -2,6 +2,7 @@ import React, {
   forwardRef,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useId,
   useRef,
   useState,
@@ -9,6 +10,7 @@ import React, {
 import { Portal } from '../Portal';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useTopLayer } from '../top-layer/useTopLayer';
 import { Tag } from '../Tag';
 import './Combobox.css';
 
@@ -129,7 +131,7 @@ function ChevronIcon() {
  */
 const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   {
-    options,
+    options = [],
     value,
     onChange,
     onInputChange,
@@ -152,10 +154,6 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
   const listboxId = useId();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -165,6 +163,16 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const [isOpen, setIsOpen] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
+  const popover = useTopLayer(listboxRef, isOpen);
+
+  const [isFocused, setIsFocused] = useState(false);
+
+  /* The skeleton replaces the input, which then can't report that it lost focus. */
+  if (preloading && (isOpen || isFocused)) {
+    setIsOpen(false);
+    setFocusedIndex(-1);
+    setIsFocused(false);
+  }
 
   /* ── Derived values ──────────────────────────────────────────────────── */
 
@@ -192,17 +200,23 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const updateDropdownPosition = useCallback(() => {
     if (!controlRef.current) return;
     const rect = controlRef.current.getBoundingClientRect();
-    setDropdownStyle({
-      position: 'absolute',
-      top: rect.bottom + window.scrollY,
-      left: rect.left + window.scrollX,
-      width: rect.width,
-    });
+    const top = rect.bottom + window.scrollY;
+    const left = rect.left + window.scrollX;
+    const { width } = rect;
+    setDropdownStyle((prev) =>
+      prev.top === top && prev.left === left && prev.width === width
+        ? prev
+        : { position: 'absolute', top, left, width }
+    );
   }, []);
 
+  /* Runs after every render: tags can wrap and make the control taller. */
+  useLayoutEffect(() => {
+    if (isOpen && !popover) updateDropdownPosition();
+  });
+
   useEffect(() => {
-    if (isOpen) {
-      updateDropdownPosition();
+    if (isOpen && !popover) {
       window.addEventListener('scroll', updateDropdownPosition, true);
       window.addEventListener('resize', updateDropdownPosition);
       return () => {
@@ -211,7 +225,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
       };
     }
     return undefined;
-  }, [isOpen, updateDropdownPosition]);
+  }, [isOpen, popover, updateDropdownPosition]);
 
   /* ── Open / close ────────────────────────────────────────────────────── */
 
@@ -225,6 +239,18 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     setIsOpen(false);
     setFocusedIndex(-1);
   }, []);
+
+  /* Close when focus moves out in another way than Tab */
+  const handleBlur = (e: React.FocusEvent) => {
+    const target = e.relatedTarget;
+    if (
+      target &&
+      !controlRef.current?.contains(target) &&
+      !listboxRef.current?.contains(target)
+    ) {
+      close();
+    }
+  };
 
   /* Click outside to close */
   useEffect(() => {
@@ -349,7 +375,14 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
           break;
         }
         case 'Escape': {
+          if (!isOpen) return;
           e.preventDefault();
+          /* Close only the list, not a dialog around it. */
+          e.stopPropagation();
+          close();
+          break;
+        }
+        case 'Tab': {
           close();
           break;
         }
@@ -402,8 +435,6 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   /* ── Focus management ────────────────────────────────────────────────── */
 
-  const [isFocused, setIsFocused] = useState(false);
-
   const handleControlClick = useCallback(() => {
     if (disabled) return;
     inputRef.current?.focus();
@@ -436,6 +467,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   const rootClasses = [
     'arch-combobox',
+    'arch-popup-scope',
     `arch-combobox--${size}`,
     complete && 'arch-combobox--complete',
     incomplete && 'arch-combobox--incomplete',
@@ -447,6 +479,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   const controlClasses = [
     'arch-combobox__control',
+    'arch-popup-anchor',
     isFocused && 'arch-combobox__control--focused',
     error && 'arch-combobox__control--error',
     positive && !error && 'arch-combobox__control--positive',
@@ -462,8 +495,93 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   const hasValue = selectedIds.length > 0;
 
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
+  }
+
+  const listbox = (
+    <ul
+      ref={listboxRef}
+      id={listboxId}
+      role="listbox"
+      aria-multiselectable={multi || undefined}
+      /* Some browsers make a scrollable list a tab stop */
+      tabIndex={-1}
+      /* Keeps focus in the input when the list is clicked */
+      onMouseDown={(e) => e.preventDefault()}
+      className={`arch-combobox__listbox arch-combobox__listbox--${size} arch-popup arch-popup--list`}
+      popover={popover}
+      style={popover ? undefined : dropdownStyle}
+    >
+      {filteredOptions.map((opt, index) => {
+        const isSelected = selectedIds.includes(opt.id);
+        const isFocusedOpt = index === focusedIndex;
+        const optClasses = [
+          'arch-combobox__option',
+          isFocusedOpt && 'arch-combobox__option--focused',
+          isSelected && 'arch-combobox__option--selected',
+          opt.disabled && 'arch-combobox__option--disabled',
+        ]
+          .filter(Boolean)
+          .join(' ');
+
+        return (
+          <li
+            key={opt.id}
+            id={`${listboxId}-option-${index}`}
+            role="option"
+            aria-selected={isSelected}
+            aria-disabled={opt.disabled || undefined}
+            className={optClasses}
+            onMouseDown={(e) => {
+              e.preventDefault();
+              if (!opt.disabled) selectOption(opt.id);
+            }}
+            onMouseEnter={() => {
+              if (!opt.disabled) setFocusedIndex(index);
+            }}
+          >
+            {opt.label}
+          </li>
+        );
+      })}
+
+      {showCreateOption && (
+        <li
+          id={`${listboxId}-option-${filteredOptions.length}`}
+          role="option"
+          aria-selected={false}
+          className={[
+            'arch-combobox__option',
+            'arch-combobox__option--create',
+            focusedIndex === filteredOptions.length &&
+              'arch-combobox__option--focused',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          onMouseDown={(e) => {
+            e.preventDefault();
+            handleCreate();
+          }}
+          onMouseEnter={() =>
+            setFocusedIndex(filteredOptions.length)
+          }
+        >
+          Create &ldquo;{inputValue.trim()}&rdquo;
+        </li>
+      )}
+
+      {filteredOptions.length === 0 && !showCreateOption && (
+        <li className="arch-combobox__empty" aria-live="polite">
+          No options
+        </li>
+      )}
+    </ul>
+  );
+
   return (
-    <div ref={ref} className={rootClasses}>
+    <div ref={ref} className={rootClasses} onBlur={handleBlur}>
       {/* Control area */}
       <div
         ref={controlRef}
@@ -541,83 +659,9 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
         </span>
       </div>
 
-      {/* Dropdown listbox via Portal */}
-      {isOpen && (
-        <Portal>
-          <ul
-            ref={listboxRef}
-            id={listboxId}
-            role="listbox"
-            aria-multiselectable={multi || undefined}
-            className="arch-combobox__listbox"
-            style={dropdownStyle}
-          >
-            {filteredOptions.map((opt, index) => {
-              const isSelected = selectedIds.includes(opt.id);
-              const isFocusedOpt = index === focusedIndex;
-              const optClasses = [
-                'arch-combobox__option',
-                isFocusedOpt && 'arch-combobox__option--focused',
-                isSelected && 'arch-combobox__option--selected',
-                opt.disabled && 'arch-combobox__option--disabled',
-              ]
-                .filter(Boolean)
-                .join(' ');
-
-              return (
-                <li
-                  key={opt.id}
-                  id={`${listboxId}-option-${index}`}
-                  role="option"
-                  aria-selected={isSelected}
-                  aria-disabled={opt.disabled || undefined}
-                  className={optClasses}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    if (!opt.disabled) selectOption(opt.id);
-                  }}
-                  onMouseEnter={() => {
-                    if (!opt.disabled) setFocusedIndex(index);
-                  }}
-                >
-                  {opt.label}
-                </li>
-              );
-            })}
-
-            {showCreateOption && (
-              <li
-                id={`${listboxId}-option-${filteredOptions.length}`}
-                role="option"
-                aria-selected={false}
-                className={[
-                  'arch-combobox__option',
-                  'arch-combobox__option--create',
-                  focusedIndex === filteredOptions.length &&
-                    'arch-combobox__option--focused',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  handleCreate();
-                }}
-                onMouseEnter={() =>
-                  setFocusedIndex(filteredOptions.length)
-                }
-              >
-                Create &ldquo;{inputValue.trim()}&rdquo;
-              </li>
-            )}
-
-            {filteredOptions.length === 0 && !showCreateOption && (
-              <li className="arch-combobox__empty" aria-live="polite">
-                No options
-              </li>
-            )}
-          </ul>
-        </Portal>
-      )}
+      {/* The top layer needs no Portal. Other browsers do, so that overlays don't cut the
+          list off. */}
+      {isOpen && (popover ? listbox : <Portal>{listbox}</Portal>)}
     </div>
   );
 });

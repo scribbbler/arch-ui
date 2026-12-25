@@ -1,7 +1,7 @@
-import React, { forwardRef, useEffect, useId } from 'react';
+import React, { forwardRef, useEffect, useId, useRef } from 'react';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { FocusTrap } from '../FocusTrap';
+import { FocusTrap, ScrollArea, useBackdropClick, useOverlayEscape } from '../FocusTrap';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
 import './Dialog.css';
@@ -76,19 +76,9 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     };
   }, [isOpen]);
 
-  /* Escape key handler. */
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const trapRef = useRef<HTMLDivElement>(null);
+  useOverlayEscape(trapRef, isOpen, onClose);
+  const backdropHandlers = useBackdropClick(trapRef, onClose);
 
   if (!isOpen) return null;
 
@@ -103,8 +93,8 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   return (
     <Portal>
       <Overlay onClick={onClose} />
-      <div className="arch-dialog-wrapper">
-        <FocusTrap active={isOpen} restoreFocus>
+      <div className="arch-dialog-wrapper" {...backdropHandlers}>
+        <FocusTrap ref={trapRef} active={isOpen} restoreFocus>
           <div
             ref={ref}
             role="alertdialog"
@@ -117,9 +107,9 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
               {title}
             </h2>
             {children && (
-              <div id={bodyId} className="arch-dialog__body">
+              <ScrollArea id={bodyId} className="arch-dialog__body">
                 {children}
-              </div>
+              </ScrollArea>
             )}
             <footer className="arch-dialog__footer">
               <Button

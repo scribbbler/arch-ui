@@ -1,24 +1,26 @@
 {
   "name": "Datepicker",
   "version": "1.0.0",
-  "description": "A date selection input that displays a calendar grid popover on focus or click. Supports min/max date constraints, multiple sizes, and custom date formatting.",
+  "description": "A date selection input that displays a calendar grid popover on click, Enter, Space, or an up or down arrow. Supports min/max date constraints, multiple sizes, and custom date formatting.",
   "status": "stable",
   "accessibility": {
     "role": "dialog (calendar popover), grid (calendar grid), button (day cells)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", "Space", "Escape"],
+    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown", "Shift+PageUp", "Shift+PageDown", "Enter", "Space", "Escape"],
     "ariaAttributes": [
+      "aria-haspopup",
+      "aria-expanded",
       "aria-label",
-      "aria-disabled",
       "aria-selected",
       "aria-current"
     ],
     "notes": [
-      "The input triggers a calendar popover on click or Enter/Space.",
-      "Arrow keys navigate the calendar grid by day (left/right) or week (up/down).",
-      "Escape closes the calendar popover and returns focus to the input.",
-      "Selected date is announced via aria-selected on the active day cell.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus).",
-      "Disabled dates are marked with aria-disabled and are not focusable."
+      "The input opens the calendar on click, Enter, Space, ArrowUp, or ArrowDown. Focus moves to the selected date, or today, or the nearest date that can be selected.",
+      "Arrow keys navigate the calendar grid by day (left/right) or week (up/down). Home and End go to the start and end of the week, PageUp and PageDown change the month, and with Shift the year.",
+      "Escape or choosing a date closes the calendar and returns focus to the input. Tabbing or clicking out of the calendar closes it without moving focus back.",
+      "The calendar shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the input, or above it, or in the middle of the screen, whichever fits. Browsers without CSS anchor positioning keep it inside the element around the field.",
+      "Selected date is announced via aria-selected on its grid cell.",
+      "Buttons in the calendar show a ring in var(--color-border-focus). The input shows a border in var(--color-border-selected).",
+      "Dates outside minDate and maxDate use the native disabled attribute and are not focusable. Arrow keys stop at the first or last allowed date."
     ]
   },
   "props": {
@@ -66,6 +68,26 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root wrapper element."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
     }
   },
   "usage": {
@@ -81,24 +103,52 @@
     ]
   },
   "tokens": [
+    "border-width-medium",
+    "border-width-strong",
     "color-background-default",
-    "color-background-muted",
-    "color-background-primary",
     "color-background-disabled",
-    "color-border-default",
-    "color-border-subtle",
+    "color-background-subtle",
     "color-border-focus",
+    "color-border-selected",
+    "color-border-strong",
+    "color-feedback-danger-text",
+    "color-feedback-success-text",
     "color-text-default",
-    "color-text-subtle",
-    "color-text-inverse",
     "color-text-disabled",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
+    "color-text-placeholder",
+    "color-text-subtle",
+    "motion-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-full",
     "radius-component-md",
-    "shadow-sm",
-    "typography-scale-text-sm",
-    "border-width-default"
+    "shadow-md",
+    "spacing-12",
+    "spacing-14",
+    "spacing-16",
+    "spacing-2",
+    "spacing-24",
+    "spacing-28",
+    "spacing-4",
+    "spacing-40",
+    "spacing-48",
+    "spacing-56",
+    "spacing-6",
+    "spacing-8",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-font-weight",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "typography-weight-bold",
+    "z-semantic-dropdown"
   ]
 }

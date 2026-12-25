@@ -1,7 +1,9 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, within, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
 import { Datepicker } from './Datepicker';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -113,5 +115,191 @@ describe('Datepicker — calendar', () => {
 
     await user.click(screen.getByRole('textbox'));
     expect(screen.getByRole('textbox')).toHaveAttribute('aria-expanded', 'true');
+  });
+});
+
+/* ─── Calendar grid ──────────────────────────────────────────────────────────── */
+
+const june15 = new Date(2025, 5, 15); // A Sunday
+
+const getDay = (name: string) =>
+  screen.getAllByRole('button', { name }).find((day) => !day.className.includes('--outside'));
+
+describe('Datepicker — calendar grid', () => {
+  it('puts every date in the column of its weekday', async () => {
+    render(<Datepicker aria-label="Date" value={june15} />);
+    await userEvent.click(screen.getByRole('textbox'));
+
+    const [headings, ...weeks] = within(screen.getByRole('grid')).getAllByRole('row');
+    expect(within(headings).getAllByRole('columnheader')).toHaveLength(7);
+    expect(weeks).toHaveLength(6);
+    weeks.forEach((week) => expect(within(week).getAllByRole('gridcell')).toHaveLength(7));
+    expect(within(weeks[2]).getAllByRole('gridcell')[0]).toHaveTextContent('15');
+  });
+
+  it('lays out the headings and each week in the same seven columns', async () => {
+    render(<Datepicker aria-label="Date" value={june15} />);
+    await userEvent.click(screen.getByRole('textbox'));
+    const getStyle = createStyleResolver(['Datepicker/Datepicker.css']);
+
+    const rows = within(screen.getByRole('grid')).getAllByRole('row');
+    rows.forEach((row) => {
+      expect(getStyle(row, 'display')).toBe('grid');
+      expect(getStyle(row, 'grid-template-columns')).toMatch(/^repeat\(7, /);
+    });
+  });
+
+  it('marks the chosen date on its cell', async () => {
+    render(<Datepicker aria-label="Date" value={june15} />);
+    await userEvent.click(screen.getByRole('textbox'));
+    const selected = screen.getAllByRole('gridcell', { selected: true });
+    expect(selected).toHaveLength(1);
+    expect(selected[0]).toHaveTextContent('15');
+  });
+
+  it('passes axe in the calendar', async () => {
+    render(<Datepicker aria-label="Date" value={june15} />);
+    await userEvent.click(screen.getByRole('textbox'));
+    expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations();
+  });
+});
+
+/* ─── Keyboard ───────────────────────────────────────────────────────────────── */
+
+describe('Datepicker — keyboard', () => {
+  it.each(['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}'])(
+    'opens with "%s" and focuses the chosen date',
+    async (key) => {
+      const user = userEvent.setup();
+      render(<Datepicker aria-label="Date" value={june15} />);
+      await user.tab();
+      await user.keyboard(key);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(getDay('15')).toHaveFocus();
+    }
+  );
+
+  it.each([
+    ['{ArrowRight}', '16', 'June 2025'],
+    ['{ArrowLeft}', '14', 'June 2025'],
+    ['{ArrowDown}', '22', 'June 2025'],
+    ['{ArrowUp}', '8', 'June 2025'],
+    ['{End}', '21', 'June 2025'],
+    ['{End}{Home}', '15', 'June 2025'],
+    ['{PageDown}', '15', 'July 2025'],
+    ['{PageUp}', '15', 'May 2025'],
+    ['{Shift>}{PageDown}{/Shift}', '15', 'June 2026'],
+    ['{Shift>}{PageUp}{/Shift}', '15', 'June 2024'],
+    ['{ArrowDown}{ArrowDown}{ArrowDown}', '6', 'July 2025'],
+  ])('moves with %s to %s %s', async (keys, day, month) => {
+    const user = userEvent.setup();
+    render(<Datepicker aria-label="Date" value={june15} />);
+    await user.tab();
+    await user.keyboard(`{Enter}${keys}`);
+    expect(getDay(day)).toHaveFocus();
+    expect(screen.getByText(month)).toBeInTheDocument();
+  });
+
+  it('swaps the left and right arrows in right-to-left layouts', async () => {
+    const user = userEvent.setup();
+    render(<Datepicker aria-label="Date" value={june15} />);
+    await user.tab();
+    await user.keyboard('{Enter}');
+    /* jsdom doesn't pass direction down from an ancestor. */
+    screen.getByRole('grid').style.direction = 'rtl';
+    await user.keyboard('{ArrowLeft}');
+    expect(getDay('16')).toHaveFocus();
+  });
+
+  it('keeps the day within a shorter month', async () => {
+    const user = userEvent.setup();
+    render(<Datepicker aria-label="Date" value={new Date(2025, 0, 31)} />);
+    await user.tab();
+    await user.keyboard('{Enter}{PageDown}');
+    expect(getDay('28')).toHaveFocus();
+    expect(screen.getByText('February 2025')).toBeInTheDocument();
+  });
+
+  it('chooses a date with Enter, closes, and returns focus to the input', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Datepicker aria-label="Date" value={june15} onChange={onChange} />);
+    await user.tab();
+    await user.keyboard('{Enter}{ArrowRight}{Enter}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(new Date(2025, 5, 16));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+
+  it('closes with Escape, returns focus, and leaves a surrounding dialog open', async () => {
+    const user = userEvent.setup();
+    const onKeyDown = vi.fn();
+    render(
+      <div onKeyDown={onKeyDown}>
+        <Datepicker aria-label="Date" />
+      </div>
+    );
+    await user.tab();
+    await user.keyboard('{Enter}');
+    onKeyDown.mockClear();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(onKeyDown).not.toHaveBeenCalled();
+  });
+
+  it('has one tab stop in the grid, and closes on Tab', async () => {
+    const user = userEvent.setup();
+    render(<Datepicker aria-label="Date" value={june15} />);
+    await user.tab();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('grid').querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    /* A browser then moves on from the input. user.tab() can't, because it starts
+       from the day, which is gone. */
+    fireEvent.keyDown(screen.getByRole('button', { name: '15' }), { key: 'Tab' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+
+  it('stops at minDate and maxDate', async () => {
+    const user = userEvent.setup();
+    render(
+      <Datepicker
+        aria-label="Date"
+        value={june15}
+        minDate={new Date(2025, 5, 14)}
+        maxDate={new Date(2025, 5, 17)}
+      />
+    );
+    await user.tab();
+    await user.keyboard('{Enter}{ArrowDown}');
+    expect(getDay('17')).toHaveFocus();
+    await user.keyboard('{PageUp}');
+    expect(getDay('14')).toHaveFocus();
+  });
+});
+
+/* ─── Month buttons ──────────────────────────────────────────────────────────── */
+
+describe('Datepicker — month buttons', () => {
+  it('moves one month at a time across a year in strict mode', async () => {
+    const user = userEvent.setup();
+    render(
+      <React.StrictMode>
+        <Datepicker aria-label="Date" value={new Date(2025, 11, 31)} />
+      </React.StrictMode>
+    );
+    await user.click(screen.getByRole('textbox'));
+    await user.click(screen.getByRole('button', { name: /next month/i }));
+    expect(screen.getByText('January 2026')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /previous month/i }));
+    expect(screen.getByText('December 2025')).toBeInTheDocument();
+  });
+
+  it('opens on the month of a value that changed', async () => {
+    const { rerender } = render(<Datepicker aria-label="Date" value={june15} />);
+    rerender(<Datepicker aria-label="Date" value={new Date(2024, 1, 29)} />);
+    await userEvent.click(screen.getByRole('textbox'));
+    expect(screen.getByText('February 2024')).toBeInTheDocument();
   });
 });

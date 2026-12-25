@@ -29,9 +29,11 @@
   position: fixed;
   z-index: var(--z-semantic-modal);
   background-color: var(--color-background-default);
+  color: var(--color-text-default);
   border-radius: var(--radius-component-lg);
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
   outline: none;
   opacity: 0;
   transition:
@@ -43,9 +45,10 @@
   opacity: 1;
 }
 
+/* Inside the edge, because the panel touches the sides of the window. */
 .arch-drawer:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-medium));
 }
 
 /* ─── Drawer — positions ─────────────────────────────────────────────────────── */

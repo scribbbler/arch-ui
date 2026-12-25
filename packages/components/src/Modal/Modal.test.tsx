@@ -189,9 +189,7 @@ describe('Modal — focus management', () => {
     });
   });
 
-  it.skip('returns focus to trigger after close', async () => {
-    /* requires real browser focus management — jsdom does not reliably restore
-       focus to the trigger element after a Portal-rendered modal closes */
+  it('returns focus to trigger after close', async () => {
     const user = userEvent.setup();
 
     render(<ModalFixture />);

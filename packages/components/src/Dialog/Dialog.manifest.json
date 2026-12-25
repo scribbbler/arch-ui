@@ -13,7 +13,10 @@
       "aria-describedby connects the dialog to the body content.",
       "Body scroll is locked while the dialog is open.",
       "Focus is trapped inside via FocusTrap and restored to the trigger on close.",
-      "Clicking the Overlay closes the dialog."
+      "Clicking the Overlay closes the dialog.",
+      "Escape closes only the topmost overlay, and not if something inside has already used the key.",
+      "A click must start and end outside the panel to close it.",
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it."
     ]
   },
   "props": {
@@ -72,27 +75,28 @@
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "color-border-default",
+    "border-width-medium",
+    "color-background-default",
+    "color-background-overlay",
     "color-border-focus",
-    "color-text-default",
-    "color-text-subtle",
-    "color-background-primary",
-    "color-text-inverse",
     "color-feedback-danger-bg",
     "color-feedback-danger-text",
-    "shadow-overlay",
-    "spacing-8",
+    "color-text-default",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-enter",
+    "radius-component-lg",
+    "shadow-shallow-below",
     "spacing-12",
     "spacing-16",
     "spacing-24",
-    "radius-component-md",
-    "z-semantic-modal",
-    "motion-semantic-duration-normal",
-    "motion-semantic-easing-enter",
-    "typography-scale-paragraph-medium-font-size",
-    "typography-scale-paragraph-small-font-size",
-    "typography-weight-semibold",
-    "border-width-default"
+    "spacing-32",
+    "spacing-8",
+    "spacing-80",
+    "typography-scale-heading-medium-font-size",
+    "typography-scale-heading-medium-font-weight",
+    "typography-scale-heading-medium-line-height",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "z-semantic-modal"
   ]
 }

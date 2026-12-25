@@ -91,6 +91,7 @@
 @import '../../../../packages/components/src/Tooltip/Tooltip.css';
 @import '../../../../packages/components/src/TreeView/TreeView.css';
 @import '../../../../packages/components/src/VisuallyHidden/VisuallyHidden.css';
+@import '../../../../packages/components/src/top-layer/top-layer.css';
 
 /* Anatomy diagram tables — no borders, tight spacing */
 .anatomy-table,
@@ -321,8 +322,8 @@
    into the subsection tree is not a peer transition. Authored markdown must
    follow this rule so that every `<hr>` in the rendered DOM lands on one of
    the two `:has()` branches below. */
-.theme-doc-markdown hr,
-.markdown hr {
+.theme-doc-markdown hr:not(.arch-divider),
+.markdown hr:not(.arch-divider) {
   border: 0;
   background: #F3F3F3;
   border-radius: 0;
@@ -330,18 +331,18 @@
   height: 0;
   margin: 0;
 }
-.theme-doc-markdown hr:has(+ h2),
-.markdown hr:has(+ h2) {
+.theme-doc-markdown hr:not(.arch-divider):has(+ h2),
+.markdown hr:not(.arch-divider):has(+ h2) {
   height: 8px;
   margin: 48px 0;
 }
-.theme-doc-markdown hr:has(+ h3),
-.markdown hr:has(+ h3) {
+.theme-doc-markdown hr:not(.arch-divider):has(+ h3),
+.markdown hr:not(.arch-divider):has(+ h3) {
   height: 2px;
   margin: 40px 0 32px;
 }
-[data-theme='dark'] .theme-doc-markdown hr,
-[data-theme='dark'] .markdown hr {
+[data-theme='dark'] .theme-doc-markdown hr:not(.arch-divider),
+[data-theme='dark'] .markdown hr:not(.arch-divider) {
   background: #1F1F1F;
 }
 

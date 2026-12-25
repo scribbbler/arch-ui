@@ -1,0 +1,60 @@
+import React from 'react';
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { createStyleResolver } from '../test-utils/cascade';
+import { Dialog } from './Dialog';
+
+/** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
+
+const resolverFor = (isShortWindow: boolean, isNarrow = false) =>
+  createStyleResolver(['Dialog/Dialog.css'], {
+    queries: { '(max-width: 599px)': isNarrow, '(max-height: 25rem)': isShortWindow },
+  });
+
+const renderDialog = () => {
+  render(
+    <Dialog isOpen onClose={() => undefined} onConfirm={() => undefined} title="Title">
+      Body
+    </Dialog>
+  );
+  const panel = screen.getByRole('alertdialog');
+  const [title, body, footer] = Array.from(panel.children);
+  return { panel, title, body, footer };
+};
+
+describe('Dialog styles', () => {
+  it('scrolls a long body and keeps the title and buttons in view', () => {
+    const resolveStyle = resolverFor(false);
+    const { title, body, footer } = renderDialog();
+    expect(resolveStyle(body, 'overflow-y')).toBe('auto');
+    expect(resolveStyle(body, 'flex-shrink')).toBe('');
+    expect(resolveStyle(body, 'overflow-wrap')).toBe('anywhere');
+    [title, footer].forEach((element) => expect(resolveStyle(element, 'flex-shrink')).toBe('0'));
+  });
+
+  it('scrolls as a whole in a short window', () => {
+    const resolveStyle = resolverFor(true);
+    const { panel, body } = renderDialog();
+    expect(resolveStyle(panel, 'overflow')).toBe('auto');
+    expect(resolveStyle(body, 'overflow-y')).toBe('visible');
+    expect(resolveStyle(body, 'flex-shrink')).toBe('0');
+  });
+
+  it.each([
+    { size: 'wide', isNarrow: false, transform: 'translate(-50%, -50%)' },
+    { size: 'narrow', isNarrow: true, transform: 'translateX(-50%)' },
+  ])('is centered in both directions in a $size window', ({ isNarrow, transform }) => {
+    const resolveStyle = resolverFor(false, isNarrow);
+    const { panel } = renderDialog();
+    expect(resolveStyle(panel, 'transform')).toBe(transform);
+    expect(resolveStyle(panel, 'inset-inline-start')).toBe('50%');
+    /* The transform always moves left, so right to left starts from the left edge too. */
+    panel.dir = 'rtl';
+    expect(resolveStyle(panel, 'inset-inline')).toBe('auto 50%');
+  });
+
+  it('shows a focus ring on the body', () => {
+    const { body } = renderDialog();
+    expect(resolverFor(false)(body, 'outline', ['focus-visible'])).toContain('--color-border-focus');
+  });
+});

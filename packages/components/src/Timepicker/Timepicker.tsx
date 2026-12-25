@@ -1,6 +1,8 @@
 import React, { forwardRef, useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useTopLayer } from '../top-layer/useTopLayer';
 import './Timepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -88,14 +90,33 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const popover = useTopLayer(listRef, open);
+
+  if (preloading && open) {
+    setOpen(false);
+  }
 
   const timeSlots = useMemo(() => generateTimeSlots(step, format), [step, format]);
+  /* The option focused on open: the chosen time, or the first */
+  const initialIndex = Math.max(value === null ? -1 : timeSlots.indexOf(value), 0);
+
+  const setInputRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      inputRef.current = node;
+      /* The public ref type says div, but it has always been given the input. */
+      const publicNode = node as unknown as HTMLDivElement | null;
+      if (typeof ref === 'function') {
+        ref(publicNode);
+      } else if (ref) {
+        ref.current = publicNode;
+      }
+    },
+    [ref]
+  );
 
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
@@ -117,6 +138,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
 
   const wrapperClasses = [
     'arch-timepicker',
+    'arch-popup-scope',
     `arch-timepicker--${size}`,
     complete && 'arch-timepicker--complete',
     incomplete && 'arch-timepicker--incomplete',
@@ -139,40 +161,90 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
 
-  const handleToggle = useCallback(() => {
-    if (!disabled) {
-      setOpen((prev) => !prev);
+  /* Focus the chosen time, or the first, each time the list opens */
+  useEffect(() => {
+    if (open) {
+      listRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
     }
-  }, [disabled]);
+  }, [open]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-      }
-    },
-    []
-  );
+  const closeList = () => {
+    setOpen(false);
+    inputRef.current?.focus();
+  };
 
-  const handleSelect = useCallback(
-    (slot: string) => {
-      onChange?.(slot);
+  const handleToggle = () => {
+    if (disabled) return;
+    if (open) {
+      closeList();
+    } else {
+      setOpen(true);
+    }
+  };
+
+  const handleInputKeyDown = (e: React.KeyboardEvent) => {
+    if (open || !['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    setOpen(true);
+  };
+
+  const handleListKeyDown = (e: React.KeyboardEvent) => {
+    /* Closing puts focus on the input, so Tab moves on from there. The list goes
+       at once, so that a focus trap doesn't take it for the last tab stop. */
+    if (e.key === 'Tab') {
+      flushSync(closeList);
+      return;
+    }
+    const options = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="option"]'));
+    const current = options.indexOf(document.activeElement as HTMLElement);
+    const targets: Record<string, number> = {
+      ArrowDown: Math.min(current + 1, options.length - 1),
+      ArrowUp: Math.max(current - 1, 0),
+      Home: 0,
+      End: options.length - 1,
+    };
+    if (!(e.key in targets)) return;
+    e.preventDefault();
+    options[targets[e.key]]?.focus();
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Escape' || !open) return;
+    /* Close only the list, not a dialog around it. */
+    e.preventDefault();
+    e.stopPropagation();
+    closeList();
+  };
+
+  /* Close when focus moves out in another way than Tab */
+  const handleBlur = (e: React.FocusEvent) => {
+    if (e.relatedTarget && !wrapperRef.current?.contains(e.relatedTarget)) {
       setOpen(false);
-    },
-    [onChange]
-  );
+    }
+  };
+
+  const handleSelect = (slot: string) => {
+    onChange?.(slot);
+    closeList();
+  };
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
+  }
 
   return (
-    <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown}>
+    <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown} onBlur={handleBlur}>
       <input
-        ref={ref as React.Ref<HTMLInputElement>}
+        ref={setInputRef}
         type="text"
         readOnly
-        className="arch-timepicker__input"
+        className="arch-timepicker__input arch-popup-anchor"
         value={value ?? ''}
         placeholder={placeholder}
         disabled={disabled}
         onClick={handleToggle}
+        onKeyDown={handleInputKeyDown}
         aria-haspopup="listbox"
         aria-expanded={open}
         {...rest}
@@ -183,8 +255,16 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
         </span>
       )}
       {open && (
-        <div className="arch-timepicker__dropdown" role="listbox" aria-label="Time options">
-          {timeSlots.map((slot) => {
+        <div
+          ref={listRef}
+          className="arch-timepicker__dropdown arch-popup arch-popup--list"
+          popover={popover}
+          role="listbox"
+          aria-label="Time options"
+          tabIndex={-1}
+          onKeyDown={handleListKeyDown}
+        >
+          {timeSlots.map((slot, index) => {
             const selected = slot === value;
             return (
               <button
@@ -198,6 +278,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
                   .filter(Boolean)
                   .join(' ')}
                 aria-selected={selected}
+                tabIndex={index === initialIndex ? 0 : -1}
                 onClick={() => handleSelect(slot)}
               >
                 {slot}

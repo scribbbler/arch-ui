@@ -4,6 +4,7 @@
   position: absolute;
   z-index: var(--z-semantic-popover);
   background-color: var(--color-surface-raised);
+  color: var(--color-text-default);
   border-radius: var(--radius-component-md);
   box-shadow: var(--shadow-lg);
   outline: none;
@@ -15,6 +16,12 @@
 
 .arch-popover--visible {
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-popover {
+    transition: none;
+  }
 }
 
 .arch-popover:focus-visible {

@@ -5,7 +5,7 @@
   "status": "stable",
   "accessibility": {
     "role": "listbox (dropdown), option (time slots)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Enter", "Space", "Escape"],
+    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Home", "End", "Enter", "Space", "Escape"],
     "ariaAttributes": [
       "aria-label",
       "aria-disabled",
@@ -14,11 +14,12 @@
       "aria-haspopup"
     ],
     "notes": [
-      "The input triggers a time slot dropdown on click or Enter/Space.",
-      "Arrow keys navigate through time options in the dropdown.",
-      "Escape closes the dropdown and returns focus to the input.",
-      "Selected time is announced via aria-selected on the active option.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus)."
+      "The input opens the list on click, Enter, Space, ArrowUp, or ArrowDown. Focus moves to the selected time, or the first.",
+      "ArrowUp and ArrowDown move through the times. Home and End go to the first and last. Enter or Space chooses one.",
+      "Escape or choosing a time closes the list and returns focus to the input. Tabbing or clicking out closes it without moving focus back.",
+      "The list shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. If it fits on neither side, it gets shorter and scrolls. Browsers without CSS anchor positioning keep it inside the element around the field, which can cut it off.",
+      "Selected time is announced via aria-selected on its option.",
+      "Options show a 2px outline in var(--color-border-focus). The input shows a border in var(--color-border-selected)."
     ]
   },
   "props": {
@@ -61,6 +62,26 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root wrapper element."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
     }
   },
   "usage": {
@@ -76,29 +97,38 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-muted",
+    "border-width-default",
+    "border-width-medium",
+    "border-width-strong",
     "color-action-primary",
+    "color-background-default",
     "color-background-disabled",
-    "color-border-default",
-    "color-border-subtle",
+    "color-background-muted",
+    "color-background-subtle",
     "color-border-focus",
+    "color-border-selected",
+    "color-border-subtle",
+    "color-feedback-danger-text",
+    "color-feedback-success-text",
     "color-text-default",
-    "color-text-subtle",
-    "color-text-inverse",
     "color-text-disabled",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
+    "color-text-inverse",
+    "color-text-placeholder",
+    "color-text-subtle",
+    "motion-duration-fast",
+    "motion-semantic-easing-default",
     "radius-component-md",
     "shadow-sm",
+    "spacing-12",
+    "spacing-16",
+    "spacing-4",
+    "spacing-48",
+    "spacing-8",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height",
-    "border-width-default"
+    "typography-scale-paragraph-small-line-height"
   ]
 }

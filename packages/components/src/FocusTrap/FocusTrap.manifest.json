@@ -1,15 +1,17 @@
 {
   "name": "FocusTrap",
   "version": "1.0.0",
-  "description": "Constrains keyboard Tab and Shift+Tab focus cycling within a container. When deactivated with restoreFocus=true, returns focus to the previously focused element.",
+  "description": "Constrains keyboard Tab and Shift+Tab focus cycling within a container. When it is deactivated or unmounts with restoreFocus=true, returns focus to the previously focused element.",
   "status": "stable",
   "accessibility": {
     "keyboardInteraction": ["Tab", "Shift+Tab"],
     "notes": [
       "When active, Tab cycles forward through focusable children; Shift+Tab cycles backward.",
       "Focus is contained — pressing Tab on the last focusable element moves focus to the first, and vice versa.",
-      "When restoreFocus is true (default), focus returns to the element that was active when the trap was activated.",
-      "No visual style is added; the rendered div wrapper is transparent to layout."
+      "When restoreFocus is true (default), focus returns to the element that was active when the trap was activated. This happens when active becomes false and when the trap unmounts.",
+      "Focus is not moved if it is already somewhere else on the page, outside the trap.",
+      "No visual style is added; the rendered div wrapper is transparent to layout.",
+      "Elements with tabindex='-1' are not tab stops."
     ]
   },
   "props": {
@@ -20,7 +22,7 @@
     "restoreFocus": {
       "type": "boolean",
       "default": true,
-      "description": "When true, focus returns to the previously focused element when active transitions to false."
+      "description": "When true, focus returns to the previously focused element when active transitions to false or the trap unmounts."
     },
     "children": {
       "type": "ReactElement",
@@ -35,7 +37,7 @@
   "usage": {
     "do": [
       "Use FocusTrap inside Modal, Drawer, and Popover to comply with ARIA dialog patterns.",
-      "Set active=false before unmounting to trigger restoreFocus cleanup."
+      "Keep the element that opened the trap on the page, so focus has somewhere to return to."
     ],
     "dont": [
       "Do not nest FocusTrap instances — only the innermost active trap will receive keyboard events.",

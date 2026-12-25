@@ -119,6 +119,11 @@
   padding-block: var(--spacing-4);
 }
 
+/* The same height as above, where the padding and border are added to it */
+.arch-timepicker__dropdown[popover] {
+  max-block-size: calc(5 * var(--spacing-48) + 2 * var(--spacing-4) + 2 * var(--border-width-default));
+}
+
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
 
 .arch-timepicker__option {
@@ -152,6 +157,11 @@
 
 .arch-timepicker__option--selected:hover {
   background-color: var(--color-action-primary);
+}
+
+/* The focus color is hard to see on the selected color */
+.arch-timepicker__option--selected:focus-visible {
+  outline-color: var(--color-text-inverse);
 }
 
 /* ─── Trailing icon (field state) ───────────────────────────────────────────── */

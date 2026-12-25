@@ -140,12 +140,39 @@
   background-color: var(--color-background-default);
   border-radius: var(--radius-component-md);
   box-shadow: var(--shadow-md);
+  box-sizing: border-box;
+  /* Wide enough for seven days whatever the input's width, but never too wide for
+     a small screen, where the days shrink instead. */
+  inline-size: max-content;
+  max-inline-size: max(100%, calc(100vw - 2 * var(--spacing-40)));
   padding: var(--spacing-12);
-  display: inline-block;
   text-align: center;
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-default);
+}
+
+/* ─── Calendar in the top layer ───────────────────────────────────────────────
+   See ../top-layer. If the calendar doesn't fit below the input, it goes above it.
+   It lines up with the other end of the input if it doesn't fit from the start. If
+   none of these fit, it goes in the middle of the screen. */
+
+.arch-datepicker__popover[popover] {
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline,
+    --arch-datepicker-center;
+  border: none;
+  max-inline-size: max(anchor-size(inline), calc(100vw - 2 * var(--spacing-40)));
+  max-block-size: calc(100dvh - 2 * var(--spacing-4));
+  overflow: auto;
+}
+
+@position-try --arch-datepicker-center {
+  position-area: none;
+  inset: 0;
+  margin: auto;
 }
 
 /* ─── Month container — horizontal or vertical orientation ──────────────────── */
@@ -163,7 +190,7 @@
 
 .arch-datepicker__header {
   display: grid;
-  grid-template-columns: 1fr auto auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   box-sizing: border-box;
   font-size: var(--typography-scale-label-large-font-size);
@@ -190,10 +217,10 @@
 .arch-datepicker__header-label {
   display: flex;
   align-items: center;
+  justify-content: center;
   background-color: transparent;
   border: none;
   color: var(--color-text-default);
-  cursor: pointer;
   font-size: var(--typography-scale-label-large-font-size);
   font-weight: var(--typography-scale-label-large-font-weight);
   line-height: var(--typography-scale-label-large-line-height);
@@ -251,10 +278,6 @@
 /* ─── Month header (weekday names row) ──────────────────────────────────────── */
 
 .arch-datepicker__weekdays {
-  display: flex;
-  justify-content: space-around;
-  white-space: nowrap;
-  inline-size: 100%;
   color: var(--color-text-subtle);
   background-color: var(--color-background-default);
 }
@@ -265,8 +288,7 @@
   box-sizing: border-box;
   position: relative;
   cursor: default;
-  display: inline-block;
-  inline-size: var(--spacing-56);
+  display: block;
   block-size: var(--spacing-56);
   text-align: center;
   line-height: var(--spacing-28);
@@ -280,25 +302,29 @@
 }
 
 .arch-datepicker__weekday--compact {
-  inline-size: var(--spacing-48);
   block-size: var(--spacing-48);
 }
 
 /* ─── Week row ───────────────────────────────────────────────────────────────── */
 
 .arch-datepicker__week {
-  display: flex;
-  justify-content: space-around;
   margin-block-end: var(--spacing-2);
-  inline-size: 100%;
-  white-space: nowrap;
 }
 
 /* ─── Day grid ───────────────────────────────────────────────────────────────── */
 
-.arch-datepicker__grid {
-  display: inline-block;
-  inline-size: 100%;
+/* The weekday row and every week use the same seven columns, so a date is always
+   under its weekday. */
+
+.arch-datepicker__weekdays,
+.arch-datepicker__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, var(--spacing-56)));
+  justify-content: center;
+}
+
+.arch-datepicker__cell {
+  display: flex;
 }
 
 /* ─── Day cell — 56px wide, padded, relative, transform for stacking  */
@@ -307,8 +333,8 @@
   box-sizing: border-box;
   position: relative;
   cursor: pointer;
-  display: inline-block;
-  inline-size: var(--spacing-56);
+  display: block;
+  inline-size: 100%;
   block-size: var(--spacing-56);
   text-align: center;
   padding: var(--spacing-8);
@@ -324,7 +350,6 @@
 }
 
 .arch-datepicker__day--compact {
-  inline-size: var(--spacing-48);
   block-size: var(--spacing-48);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--spacing-24);
@@ -336,19 +361,18 @@
   box-sizing: border-box;
   display: inline-block;
   position: absolute;
-  inset-block-start: var(--spacing-2);
-  inset-inline-start: var(--spacing-4);
-  block-size: var(--spacing-48);
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 1;
   inline-size: var(--spacing-48);
+  max-inline-size: 100%;
   border-radius: var(--radius-component-full);
   border: var(--border-width-medium) solid transparent;
   z-index: -1;
 }
 
 .arch-datepicker__day--compact::after {
-  block-size: var(--spacing-40);
   inline-size: var(--spacing-40);
-  inset-inline-start: var(--spacing-6);
 }
 
 /* Focus — 3px borderAccent box-shadow */

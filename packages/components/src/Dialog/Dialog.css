@@ -39,7 +39,7 @@
   border-radius: var(--radius-component-lg);
   box-shadow: var(--shadow-shallow-below);
   border: none;
-  overflow: hidden;
+  overflow: auto;
   outline: none;
   max-block-size: calc(100vh - var(--spacing-80));
   max-inline-size: calc(100% - var(--spacing-80));
@@ -47,6 +47,11 @@
   inset-inline-start: 50%;
   transform: translate(-50%, -50%);
   animation: arch-dialog-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
+}
+
+/* The transform always moves left, so start from the left edge here too. */
+.arch-dialog:dir(rtl) {
+  inset-inline: auto 50%;
 }
 
 .arch-dialog:focus-visible {
@@ -78,7 +83,6 @@
     max-inline-size: none;
     inset-block-start: auto;
     inset-block-end: var(--spacing-16);
-    inset-inline-start: 50%;
     transform: translateX(-50%);
     animation: arch-dialog-enter-mobile var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
   }
@@ -117,6 +121,7 @@
 /* ─── Heading ──────────────────────────────────────────────────────────────── */
 
 .arch-dialog__title {
+  flex-shrink: 0;
   position: sticky;
   inset-block-start: 0;
   padding-block-start: var(--spacing-24);
@@ -141,12 +146,31 @@
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
 
 .arch-dialog__body {
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   margin-block-start: var(--spacing-8);
   margin-block-end: var(--spacing-24);
   padding-inline: var(--spacing-24);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
   color: var(--color-text-default);
+}
+
+.arch-dialog__body:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-medium));
+}
+
+/* Too short a window to scroll the body alone, so the whole dialog scrolls. */
+@media (max-height: 25rem) {
+  .arch-dialog__title {
+    position: static;
+  }
+
+  .arch-dialog__body {
+    flex-shrink: 0;
+    overflow-y: visible;
+  }
 }
 
 @media (max-width: 599px) {
@@ -158,6 +182,7 @@
 /* ─── Footer ────────────────────────────────────────────────────────────────── */
 
 .arch-dialog__footer {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;

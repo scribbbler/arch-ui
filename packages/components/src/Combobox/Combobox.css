@@ -157,10 +157,12 @@
 
 .arch-combobox__listbox {
   position: absolute;
-  z-index: var(--z-semantic-dropdown);
+  /* Without the top layer, the list is outside any dialog it opens from, so it needs
+     a higher layer. */
+  z-index: var(--z-semantic-popover);
   width: 100%;
   box-sizing: border-box;
-  max-height: var(--spacing-80);
+  max-block-size: calc(6 * var(--spacing-48));
   overflow-y: auto;
   background-color: var(--color-background-default);
   border: var(--border-width-default) solid var(--color-border-default);
@@ -177,6 +179,7 @@
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
 
 .arch-combobox__option {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   cursor: default;
@@ -219,6 +222,9 @@
    compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
    default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
    large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
+
+   The list renders in a portal, so its options take their size from the list,
+   not from .arch-combobox--{size}.
    ──────────────────────────────────────────────────────────────────────────── */
 
 .arch-combobox--mini .arch-combobox__control {
@@ -232,7 +238,7 @@
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-combobox--mini .arch-combobox__option {
+.arch-combobox__listbox--mini .arch-combobox__option {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   padding-block: var(--spacing-4);
@@ -251,7 +257,7 @@
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-combobox--compact .arch-combobox__option {
+.arch-combobox__listbox--compact .arch-combobox__option {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   padding-block: var(--spacing-8);
@@ -270,7 +276,7 @@
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-combobox--default .arch-combobox__option {
+.arch-combobox__listbox--default .arch-combobox__option {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   padding-block: var(--spacing-12);
@@ -289,7 +295,7 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-.arch-combobox--large .arch-combobox__option {
+.arch-combobox__listbox--large .arch-combobox__option {
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
   padding-block: var(--spacing-16);

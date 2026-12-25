@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
@@ -115,9 +115,7 @@ describe('Popover — focus management', () => {
     });
   });
 
-  it.skip('returns focus to trigger on close', async () => {
-    /* requires real browser focus management — jsdom does not reliably restore
-       focus to the trigger element after a Portal-rendered popover closes */
+  it('returns focus to trigger on close', async () => {
     const user = userEvent.setup();
 
     function FocusRestoreFixture() {
@@ -147,6 +145,39 @@ describe('Popover — focus management', () => {
     await waitFor(() => {
       expect(document.activeElement).toBe(trigger);
     });
+  });
+});
+
+/* ─── Popover — placement ────────────────────────────────────────────────────── */
+
+describe('Popover — placement', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  /* jsdom has no layout, so the sizes come from here. */
+  function mockLayout(triggerLeft: number) {
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(400);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.getAttribute('role') === 'dialog'
+        ? new DOMRect(0, 0, 200, 100)
+        : new DOMRect(triggerLeft, 200, 40, 40);
+    });
+  }
+
+  it.each([
+    { place: 'the left edge', triggerLeft: 0, left: '8px', arrows: 0 },
+    { place: 'the middle', triggerLeft: 180, left: '100px', arrows: 1 },
+    { place: 'the right edge', triggerLeft: 360, left: '192px', arrows: 0 },
+  ])('stays in the window with a trigger at $place', async ({ triggerLeft, left, arrows }) => {
+    mockLayout(triggerLeft);
+    render(
+      <Popover isOpen onClose={() => undefined} content="Details" showArrow>
+        <button>Open</button>
+      </Popover>
+    );
+    const panel = screen.getByRole('dialog');
+    await waitFor(() => expect(panel).toHaveClass('arch-popover--visible'));
+    expect(panel.style.left).toBe(left);
+    expect(panel.querySelectorAll('.arch-popover__arrow')).toHaveLength(arrows);
   });
 });
 

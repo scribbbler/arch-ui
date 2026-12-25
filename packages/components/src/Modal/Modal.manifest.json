@@ -12,7 +12,10 @@
       "aria-labelledby connects the dialog to ModalHeader's heading element.",
       "Body scroll is locked (overflow:hidden) while the modal is open.",
       "Focus is trapped inside via FocusTrap and restored to the trigger on close.",
-      "Clicking the Overlay closes the modal when closeOnOverlayClick=true (default)."
+      "Clicking the Overlay closes the modal when closeOnOverlayClick=true (default).",
+      "Escape closes only the topmost overlay, and not if something inside has already used the key.",
+      "A click must start and end outside the panel to close it.",
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it."
     ]
   },
   "props": {
@@ -89,20 +92,27 @@
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "color-border-default",
+    "border-width-default",
+    "border-width-medium",
+    "color-background-default",
+    "color-background-overlay",
     "color-border-focus",
     "color-text-default",
-    "shadow-overlay",
-    "spacing-component-md",
-    "spacing-component-lg",
-    "spacing-component-xl",
-    "radius-component-lg",
-    "z-semantic-modal",
-    "motion-duration-normal",
+    "color-text-subtle",
+    "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "motion-semantic-easing-exit",
-    "spacing-8",
-    "motion-semantic-duration-normal"
+    "radius-component-lg",
+    "radius-component-sm",
+    "spacing-12",
+    "spacing-16",
+    "spacing-20",
+    "spacing-24",
+    "spacing-28",
+    "typography-scale-heading-small-font-size",
+    "typography-scale-heading-small-font-weight",
+    "typography-scale-heading-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "z-semantic-modal"
   ]
 }

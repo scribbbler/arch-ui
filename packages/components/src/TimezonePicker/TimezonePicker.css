@@ -119,6 +119,11 @@
   padding-block: var(--spacing-4);
 }
 
+/* The same height as above, where the padding and border are added to it */
+.arch-timezone-picker__dropdown[popover] {
+  max-block-size: calc(5 * var(--spacing-48) + 2 * var(--spacing-4) + 2 * var(--border-width-default));
+}
+
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
 
 .arch-timezone-picker__option {
@@ -142,7 +147,7 @@
   background-color: var(--color-background-muted);
 }
 
-.arch-timezone-picker__option:focus-visible {
+.arch-timezone-picker__option--active {
   outline: var(--border-width-medium) solid var(--color-border-focus);
   outline-offset: -2px;
 }
@@ -154,6 +159,11 @@
 
 .arch-timezone-picker__option--selected:hover {
   background-color: var(--color-action-primary);
+}
+
+/* The focus color is hard to see on the selected color */
+.arch-timezone-picker__option--selected.arch-timezone-picker__option--active {
+  outline-color: var(--color-text-inverse);
 }
 
 .arch-timezone-picker__offset {

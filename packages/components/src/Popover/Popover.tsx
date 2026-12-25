@@ -7,7 +7,7 @@ import React, {
 } from 'react';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { FocusTrap } from '../FocusTrap';
+import { FocusTrap, useOutsideClickAction } from '../FocusTrap';
 import './Popover.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -44,9 +44,21 @@ export interface PopoverProps {
 interface Coords {
   top: number;
   left: number;
+  /** True when the panel moved sideways to stay in the window. */
+  isShifted?: boolean;
 }
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
+
+const GAP = 8;
+
+/** Centers the panel on the trigger, but keeps it inside the window. */
+function centerOnTrigger(triggerRect: DOMRect, width: number) {
+  const centered = triggerRect.left + triggerRect.width / 2 - width / 2;
+  const furthest = document.documentElement.clientWidth - width - GAP;
+  const left = Math.max(GAP, Math.min(centered, furthest));
+  return { left: left + window.scrollX, isShifted: left !== centered };
+}
 
 function computePosition(
   triggerRect: DOMRect,
@@ -54,7 +66,6 @@ function computePosition(
   position: PopoverPosition
 ): Coords {
   const popoverRect = popoverEl.getBoundingClientRect();
-  const GAP = 8;
   const scrollX = window.scrollX;
   const scrollY = window.scrollY;
 
@@ -62,7 +73,7 @@ function computePosition(
     case 'top':
       return {
         top: triggerRect.top + scrollY - popoverRect.height - GAP,
-        left: triggerRect.left + scrollX + triggerRect.width / 2 - popoverRect.width / 2,
+        ...centerOnTrigger(triggerRect, popoverRect.width),
       };
     case 'start':
       return {
@@ -78,7 +89,7 @@ function computePosition(
     default:
       return {
         top: triggerRect.bottom + scrollY + GAP,
-        left: triggerRect.left + scrollX + triggerRect.width / 2 - popoverRect.width / 2,
+        ...centerOnTrigger(triggerRect, popoverRect.width),
       };
   }
 }
@@ -115,9 +126,13 @@ function Popover({
 }: PopoverProps) {
   const popoverId = useId();
   const popoverRef = useRef<HTMLDivElement | null>(null);
+  const trapRef = useRef<HTMLDivElement>(null);
+  useOutsideClickAction(trapRef, triggerType === 'click' ? onClose : undefined);
   const triggerRef = useRef<HTMLElement | null>(null);
   const coordsRef = useRef<Coords>({ top: 0, left: 0 });
   const [coords, setCoords] = useState<Coords>({ top: 0, left: 0 });
+  /* Stays false until the panel is placed, so it never shows in the wrong spot. */
+  const [isPlaced, setIsPlaced] = useState(false);
   const enterTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -165,6 +180,7 @@ function Popover({
     const newCoords = computePosition(triggerRect, popoverRef.current, position);
     coordsRef.current = newCoords;
     setCoords(newCoords);
+    setIsPlaced(true);
   }, [position]);
 
   /* Position and focus management on open. */
@@ -174,7 +190,10 @@ function Popover({
       const id = window.setTimeout(() => {
         updatePosition();
       }, 0);
-      return () => window.clearTimeout(id);
+      return () => {
+        window.clearTimeout(id);
+        setIsPlaced(false);
+      };
     }
     return undefined;
   }, [isOpen, updatePosition]);
@@ -258,6 +277,7 @@ function Popover({
 
   const popoverClasses = [
     'arch-popover',
+    isPlaced ? 'arch-popover--visible' : '',
     showArrow ? `arch-popover--arrow-${position}` : '',
   ].filter(Boolean).join(' ');
 
@@ -271,7 +291,7 @@ function Popover({
       <Portal>
         {/* Transparent overlay for click-outside detection */}
         {triggerType === 'click' && <Overlay transparent onClick={onClose} />}
-        <FocusTrap active={isOpen} restoreFocus>
+        <FocusTrap ref={trapRef} active={isOpen} restoreFocus>
           <div
             id={popoverId}
             ref={popoverRef}
@@ -281,7 +301,8 @@ function Popover({
             style={{ top: coords.top, left: coords.left, position: 'absolute' }}
             {...hoverProps}
           >
-            {showArrow && <div className="arch-popover__arrow" />}
+            {/* The arrow sits in the middle, so it would miss the trigger here. */}
+            {showArrow && !coords.isShifted && <div className="arch-popover__arrow" />}
             {content}
           </div>
         </FocusTrap>

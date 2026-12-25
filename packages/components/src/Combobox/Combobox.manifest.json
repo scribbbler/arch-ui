@@ -26,6 +26,7 @@
     "notes": [
       "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
       "Disabled options are not focusable via arrow keys.",
+      "The list shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. If it fits on neither side, it gets shorter and scrolls. Browsers without CSS anchor positioning place it below the field, where it can run off the screen.",
       "Screen readers announce the focused option via aria-activedescendant."
     ]
   },
@@ -109,6 +110,26 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root element."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
     }
   },
   "usage": {
@@ -125,29 +146,49 @@
     ]
   },
   "tokens": [
+    "border-width-default",
+    "border-width-medium",
+    "border-width-strong",
     "color-background-default",
-    "color-background-muted",
     "color-background-disabled",
+    "color-background-muted",
+    "color-background-subtle",
+    "color-border-danger",
     "color-border-default",
     "color-border-focus",
-    "color-border-danger",
+    "color-border-selected",
     "color-border-success",
-    "color-border-strong",
-    "color-border-disabled",
+    "color-feedback-danger-text",
+    "color-feedback-success-text",
     "color-text-default",
-    "color-text-subtle",
     "color-text-disabled",
-    "color-surface-base",
-    "border-width-default",
+    "color-text-placeholder",
+    "color-text-subtle",
+    "motion-duration-fast",
+    "motion-semantic-easing-default",
     "radius-component-md",
     "radius-component-sm",
     "shadow-shallow-above",
-    "z-semantic-dropdown",
-    "spacing-4",
-    "spacing-6",
-    "spacing-8",
+    "spacing-0",
     "spacing-12",
     "spacing-14",
-    "spacing-16"
+    "spacing-16",
+    "spacing-2",
+    "spacing-28",
+    "spacing-36",
+    "spacing-4",
+    "spacing-48",
+    "spacing-56",
+    "spacing-8",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "typography-weight-semibold",
+    "z-semantic-popover"
   ]
 }

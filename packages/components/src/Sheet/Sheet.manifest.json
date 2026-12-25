@@ -13,7 +13,9 @@
       "Body scroll is locked while the sheet is open.",
       "Focus is trapped inside via FocusTrap and restored to the trigger on close.",
       "Clicking the Overlay closes the sheet.",
-      "Slide-up animation respects prefers-reduced-motion."
+      "Slide-up animation respects prefers-reduced-motion.",
+      "Escape closes only the topmost overlay, and not if something inside has already used the key.",
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it."
     ]
   },
   "props": {
@@ -52,21 +54,27 @@
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "color-border-default",
+    "border-width-medium",
+    "color-background-default",
     "color-border-focus",
+    "color-border-subtle",
     "color-text-default",
     "color-text-subtle",
-    "shadow-overlay",
-    "spacing-8",
-    "spacing-16",
-    "spacing-24",
-    "radius-component-lg",
-    "z-semantic-modal",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "typography-scale-paragraph-medium-font-size",
-    "typography-weight-semibold",
-    "border-width-default"
+    "radius-component-lg",
+    "radius-component-sm",
+    "shadow-deep-above",
+    "spacing-16",
+    "spacing-24",
+    "spacing-32",
+    "spacing-4",
+    "spacing-8",
+    "typography-scale-heading-medium-font-size",
+    "typography-scale-heading-medium-font-weight",
+    "typography-scale-heading-medium-line-height",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "z-semantic-modal"
   ]
 }

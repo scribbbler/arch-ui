@@ -1,7 +1,7 @@
 {
   "name": "Drawer",
   "version": "1.0.0",
-  "description": "A panel that slides in from a configurable side of the screen. Uses Portal, Overlay, and FocusTrap. Matches Modal ARIA patterns with role='dialog' and aria-modal='true'. Transition respects prefers-reduced-motion.",
+  "description": "A panel that opens at a configurable side of the screen. Uses Portal, Overlay, and FocusTrap. Matches Modal ARIA patterns with role='dialog' and aria-modal='true'.",
   "status": "stable",
   "accessibility": {
     "role": "dialog",
@@ -12,7 +12,9 @@
       "Body scroll is locked while the drawer is open.",
       "Focus is trapped inside via FocusTrap and restored to the trigger on close.",
       "Transitions are disabled when prefers-reduced-motion: reduce is active.",
-      "CSS logical properties (inset-inline-start/end, inset-block-start/end) ensure correct RTL behaviour."
+      "CSS logical properties (inset-inline-start/end, inset-block-start/end) ensure correct RTL behaviour.",
+      "Escape closes only the topmost overlay, and not if something inside has already used the key.",
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it."
     ]
   },
   "props": {
@@ -27,7 +29,7 @@
     "position": {
       "type": "'start' | 'end' | 'top' | 'bottom'",
       "default": "end",
-      "description": "Side from which the drawer slides in. Uses CSS logical properties for RTL support."
+      "description": "Side of the screen where the drawer opens. Uses CSS logical properties for RTL support."
     },
     "size": {
       "type": "string",
@@ -37,7 +39,7 @@
     "animate": {
       "type": "boolean",
       "default": true,
-      "description": "When true, the drawer uses slide-in/out animations. Set to false for instant appearance."
+      "description": "Set to false to turn off the panel's CSS transitions. The panel currently appears and disappears at once either way."
     },
     "children": {
       "type": "ReactNode",
@@ -56,13 +58,22 @@
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "color-border-default",
+    "border-width-default",
+    "border-width-medium",
+    "color-background-default",
+    "color-background-overlay",
     "color-border-focus",
-    "shadow-overlay",
-    "z-semantic-modal",
-    "motion-duration-normal",
+    "color-text-default",
+    "color-text-subtle",
+    "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "motion-semantic-easing-exit"
+    "radius-component-lg",
+    "radius-component-sm",
+    "spacing-12",
+    "spacing-24",
+    "spacing-28",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "z-semantic-modal"
   ]
 }

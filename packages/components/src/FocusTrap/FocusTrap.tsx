@@ -1,15 +1,5 @@
-import React, { forwardRef, useRef, useEffect, useCallback } from 'react';
-
-/* ─── Constants ──────────────────────────────────────────────────────────────── */
-
-const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  '[tabindex]:not([tabindex="-1"])',
-].join(', ');
+import React, { forwardRef, useRef, useEffect, useInsertionEffect, useCallback } from 'react';
+import { getFocusableElements, registerTrap } from './overlay';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -18,7 +8,7 @@ export interface FocusTrapProps {
   active: boolean;
   /**
    * When true, focus returns to the previously focused element when active
-   * transitions to false. Defaults to true.
+   * transitions to false or the trap unmounts. Defaults to true.
    */
   restoreFocus?: boolean;
   /** A single child element serving as the focus trap container. */
@@ -27,20 +17,14 @@ export interface FocusTrapProps {
   className?: string;
 }
 
-/* ─── Helpers ────────────────────────────────────────────────────────────────── */
-
-function getFocusableElements(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
-}
-
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
  * FocusTrap
  *
  * Constrains keyboard Tab / Shift+Tab cycling within a container. When
- * `active` becomes false with `restoreFocus=true`, focus returns to the
- * element that was focused before activation.
+ * `active` becomes false, or the trap unmounts, with `restoreFocus=true`,
+ * focus returns to the element that was focused before activation.
  *
  * @example
  * <FocusTrap active={isOpen} restoreFocus>
@@ -52,39 +36,62 @@ const FocusTrap = forwardRef<HTMLDivElement, FocusTrapProps>(function FocusTrap(
   ref
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const restoreFocusRef = useRef(restoreFocus);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  /* Save the element that had focus when the trap activates. */
+  /* Keep the option fresh without restarting the trap. */
   useEffect(() => {
-    if (active) {
-      previousFocusRef.current = document.activeElement as HTMLElement | null;
+    restoreFocusRef.current = restoreFocus;
+  }, [restoreFocus]);
 
-      /* Move focus inside the trap on the next tick so the container is rendered. */
-      const id = window.setTimeout(() => {
-        if (containerRef.current) {
-          const focusable = getFocusableElements(containerRef.current);
-          if (focusable.length > 0) {
-            focusable[0].focus();
-          } else {
-            containerRef.current.focus();
-          }
+  /* Save the element that had focus when the trap activates. An insertion effect
+     runs before React applies autoFocus, which would otherwise be saved instead. */
+  useInsertionEffect(() => {
+    if (active) previousFocusRef.current = document.activeElement as HTMLElement | null;
+  }, [active]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!active || !container) return undefined;
+
+    const unregister = registerTrap(container);
+
+    /* Move focus inside the trap on the next tick so the container is rendered. */
+    const id = window.setTimeout(() => {
+      if (containerRef.current) {
+        const focusable = getFocusableElements(containerRef.current);
+        if (focusable.length > 0) {
+          focusable[0].focus();
+        } else {
+          containerRef.current.focus();
         }
-      }, 0);
+      }
+    }, 0);
 
-      return () => window.clearTimeout(id);
-    } else if (restoreFocus && previousFocusRef.current) {
-      previousFocusRef.current.focus();
-      previousFocusRef.current = null;
-    }
-    return undefined;
-  }, [active, restoreFocus]);
+    /* Runs when the trap deactivates and when it unmounts, because overlays
+       remove the trap from the page as they close. */
+    return () => {
+      window.clearTimeout(id);
+      unregister();
+      const previousFocus = previousFocusRef.current;
+      if (!restoreFocusRef.current || !previousFocus?.isConnected) return;
+
+      /* Leave focus alone if it has already moved somewhere else on the page.
+         It is on the body when the focused element has just been removed. */
+      const current = document.activeElement;
+      const isFocusLost = !current || current === document.body;
+      if (isFocusLost || container.contains(current)) previousFocus.focus();
+    };
+  }, [active]);
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (!active || event.key !== 'Tab') return;
+      if (!active || event.key !== 'Tab' || event.defaultPrevented) return;
 
       const container = containerRef.current;
-      if (!container) return;
+      const current = document.activeElement;
+      /* React also sends keys from overlays opened inside this one. */
+      if (!container || !current || !container.contains(current)) return;
 
       const focusable = getFocusableElements(container);
       if (focusable.length === 0) {
@@ -96,14 +103,19 @@ const FocusTrap = forwardRef<HTMLDivElement, FocusTrapProps>(function FocusTrap(
       const last = focusable[focusable.length - 1];
 
       if (event.shiftKey) {
-        /* Shift+Tab: if focus is on the first element, wrap to last */
-        if (document.activeElement === first) {
+        /* Shift+Tab: if no focusable element comes before focus, wrap to last.
+           Focus can be on the container, after a click on plain text. */
+        const isBeforeFirst =
+          current.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING;
+        if (current === first || isBeforeFirst) {
           event.preventDefault();
           last.focus();
         }
       } else {
-        /* Tab: if focus is on the last element, wrap to first */
-        if (document.activeElement === last) {
+        /* Tab: if no focusable element comes after focus, wrap to first */
+        const isAfterLast =
+          current.compareDocumentPosition(last) & Node.DOCUMENT_POSITION_PRECEDING;
+        if (current === last || isAfterLast) {
           event.preventDefault();
           first.focus();
         }

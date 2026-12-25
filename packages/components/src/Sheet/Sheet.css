@@ -116,6 +116,11 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
+.arch-sheet__body:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-medium));
+}
+
 @media (max-width: 599px) {
   .arch-sheet__body {
     padding-inline: var(--spacing-16);

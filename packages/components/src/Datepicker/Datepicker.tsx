@@ -1,6 +1,8 @@
-import React, { forwardRef, useState, useCallback, useRef, useEffect } from 'react';
+import React, { forwardRef, useState, useCallback, useId, useRef, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useTopLayer } from '../top-layer/useTopLayer';
 import './Datepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -77,6 +79,46 @@ function isDateDisabled(date: Date, minDate?: Date, maxDate?: Date): boolean {
   return false;
 }
 
+/** Moves a date by whole months, keeping the day where the month is long enough. */
+function addMonths(date: Date, count: number): Date {
+  const year = date.getFullYear();
+  const month = date.getMonth() + count;
+  return new Date(year, month, Math.min(date.getDate(), getDaysInMonth(year, month)));
+}
+
+function clampDate(date: Date, minDate?: Date, maxDate?: Date): Date {
+  if (minDate && date < minDate) return minDate;
+  if (maxDate && date > maxDate) return maxDate;
+  return date;
+}
+
+/** Gives the date a key moves to, or null when the key isn't for the calendar. */
+function getDateForKey(event: React.KeyboardEvent, date: Date, isRtl: boolean): Date | null {
+  const addDays = (count: number) =>
+    new Date(date.getFullYear(), date.getMonth(), date.getDate() + count);
+
+  switch (event.key) {
+    case 'ArrowLeft':
+      return addDays(isRtl ? 1 : -1);
+    case 'ArrowRight':
+      return addDays(isRtl ? -1 : 1);
+    case 'ArrowUp':
+      return addDays(-7);
+    case 'ArrowDown':
+      return addDays(7);
+    case 'Home':
+      return addDays(-date.getDay());
+    case 'End':
+      return addDays(6 - date.getDay());
+    case 'PageUp':
+      return addMonths(date, event.shiftKey ? -12 : -1);
+    case 'PageDown':
+      return addMonths(date, event.shiftKey ? 12 : 1);
+    default:
+      return null;
+  }
+}
+
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
@@ -87,9 +129,9 @@ const MONTH_NAMES = [
 /**
  * Datepicker
  *
- * A date selection input that displays a calendar grid popover on focus or
- * click. Supports min/max date constraints, multiple sizes, and custom date
- * formatting.
+ * A date selection input that displays a calendar grid popover on click, Enter,
+ * Space, or an up or down arrow. Supports min/max date constraints, multiple
+ * sizes, and custom date formatting.
  *
  * @example
  * <Datepicker
@@ -118,16 +160,36 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
   const [open, setOpen] = useState(false);
-  const today = new Date();
-  const viewDate = value ?? today;
-  const [viewMonth, setViewMonth] = useState(viewDate.getMonth());
-  const [viewYear, setViewYear] = useState(viewDate.getFullYear());
+  /* The one day that can be tabbed to. The calendar shows its month. */
+  const [activeDate, setActiveDate] = useState(() => value ?? new Date());
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const activeDayRef = useRef<HTMLButtonElement>(null);
+  const shouldFocusDayRef = useRef(false);
+  const labelId = useId();
+  const popover = useTopLayer(popoverRef, open);
+  const viewMonth = activeDate.getMonth();
+  const viewYear = activeDate.getFullYear();
+
+  if (preloading && open) {
+    setOpen(false);
+  }
+
+  const setInputRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      inputRef.current = node;
+      /* The public ref type says div, but it has always been given the input. */
+      const publicNode = node as unknown as HTMLDivElement | null;
+      if (typeof ref === 'function') {
+        ref(publicNode);
+      } else if (ref) {
+        ref.current = publicNode;
+      }
+    },
+    [ref]
+  );
 
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
@@ -149,6 +211,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
 
   const wrapperClasses = [
     'arch-datepicker',
+    'arch-popup-scope',
     `arch-datepicker--${size}`,
     complete && 'arch-datepicker--complete',
     incomplete && 'arch-datepicker--incomplete',
@@ -171,124 +234,148 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
 
-  const handleToggle = useCallback(() => {
-    if (!disabled) {
-      setOpen((prev) => !prev);
+  /* Focus the active day after opening, or after a key moves it */
+  useEffect(() => {
+    if (!open || !shouldFocusDayRef.current) return;
+    shouldFocusDayRef.current = false;
+    const day = activeDayRef.current;
+    (day && !day.disabled ? day : popoverRef.current)?.focus();
+  }, [open, activeDate]);
+
+  const openCalendar = () => {
+    shouldFocusDayRef.current = true;
+    /* A new object, so that focus also moves when the calendar is already open. */
+    setActiveDate(new Date(clampDate(value ?? new Date(), minDate, maxDate)));
+    setOpen(true);
+  };
+
+  /* Prefers a selectable day, but still shows months that have none. */
+  const showMonth = (offset: number) => {
+    const next = addMonths(activeDate, offset);
+    const allowed = clampDate(next, minDate, maxDate);
+    setActiveDate(
+      allowed.getMonth() === next.getMonth() && allowed.getFullYear() === next.getFullYear()
+        ? allowed
+        : next
+    );
+  };
+
+  const closeCalendar = () => {
+    setOpen(false);
+    inputRef.current?.focus();
+  };
+
+  const handleToggle = () => {
+    if (disabled) return;
+    if (open) {
+      closeCalendar();
+    } else {
+      openCalendar();
     }
-  }, [disabled]);
+  };
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-      }
-    },
-    []
-  );
+  const handleInputKeyDown = (e: React.KeyboardEvent) => {
+    if (!['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    openCalendar();
+  };
 
-  const handleDayClick = useCallback(
-    (day: Date) => {
-      if (isDateDisabled(day, minDate, maxDate)) return;
-      onChange?.(day);
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Escape' || !open) return;
+    /* Close only the calendar, not a dialog around it. */
+    e.preventDefault();
+    e.stopPropagation();
+    closeCalendar();
+  };
+
+  const handleGridKeyDown = (e: React.KeyboardEvent) => {
+    /* The day is the last tab stop. Closing puts focus on the input, so Tab moves
+       on from there. The calendar goes at once, so that a focus trap doesn't take
+       it for the last tab stop. */
+    if (e.key === 'Tab' && !e.shiftKey) {
+      flushSync(closeCalendar);
+      return;
+    }
+    const isRtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+    const next = getDateForKey(e, activeDate, isRtl);
+    if (!next) return;
+    e.preventDefault();
+    shouldFocusDayRef.current = true;
+    setActiveDate(clampDate(next, minDate, maxDate));
+  };
+
+  /* Close when focus moves out in another way */
+  const handleBlur = (e: React.FocusEvent) => {
+    if (e.relatedTarget && !wrapperRef.current?.contains(e.relatedTarget)) {
       setOpen(false);
-    },
-    [onChange, minDate, maxDate]
+    }
+  };
+
+  const handleDayClick = (day: Date) => {
+    if (isDateDisabled(day, minDate, maxDate)) return;
+    onChange?.(day);
+    closeCalendar();
+  };
+
+  /* Six weeks, starting on the Sunday on or before the 1st */
+  const firstDay = getFirstDayOfMonth(viewYear, viewMonth);
+  const weeks = Array.from({ length: 6 }, (_, week) =>
+    WEEKDAYS.map((_, weekday) => new Date(viewYear, viewMonth, 1 - firstDay + week * 7 + weekday))
   );
 
-  const prevMonth = useCallback(() => {
-    setViewMonth((m) => {
-      if (m === 0) {
-        setViewYear((y) => y - 1);
-        return 11;
-      }
-      return m - 1;
-    });
-  }, []);
+  const renderDay = (day: Date) => {
+    const outside = day.getMonth() !== viewMonth;
+    const selected = !outside && value ? isSameDay(day, value) : false;
+    const today = !outside && isToday(day);
+    const active = !outside && isSameDay(day, activeDate);
+    const dayClasses = [
+      'arch-datepicker__day',
+      outside && 'arch-datepicker__day--outside',
+      today && 'arch-datepicker__day--today',
+      selected && 'arch-datepicker__day--selected',
+    ]
+      .filter(Boolean)
+      .join(' ');
 
-  const nextMonth = useCallback(() => {
-    setViewMonth((m) => {
-      if (m === 11) {
-        setViewYear((y) => y + 1);
-        return 0;
-      }
-      return m + 1;
-    });
-  }, []);
-
-  /* Build day cells */
-  const daysInMonth = getDaysInMonth(viewYear, viewMonth);
-  const firstDay = getFirstDayOfMonth(viewYear, viewMonth);
-  const prevMonthDays = getDaysInMonth(viewYear, viewMonth - 1);
-  const dayCells: React.ReactNode[] = [];
-
-  /* Leading days from previous month */
-  for (let i = firstDay - 1; i >= 0; i--) {
-    const day = new Date(viewYear, viewMonth - 1, prevMonthDays - i);
-    dayCells.push(
-      <button
-        key={`prev-${i}`}
-        type="button"
-        className="arch-datepicker__day arch-datepicker__day--outside"
-        disabled={isDateDisabled(day, minDate, maxDate)}
-        onClick={() => handleDayClick(day)}
-        tabIndex={-1}
-      >
-        {prevMonthDays - i}
-      </button>
-    );
-  }
-
-  /* Current month days */
-  for (let d = 1; d <= daysInMonth; d++) {
-    const day = new Date(viewYear, viewMonth, d);
-    const selected = value ? isSameDay(day, value) : false;
-    const todayClass = isToday(day) ? 'arch-datepicker__day--today' : '';
-    const selectedClass = selected ? 'arch-datepicker__day--selected' : '';
-    dayCells.push(
-      <button
-        key={d}
-        type="button"
-        className={['arch-datepicker__day', todayClass, selectedClass].filter(Boolean).join(' ')}
-        disabled={isDateDisabled(day, minDate, maxDate)}
-        onClick={() => handleDayClick(day)}
+    return (
+      <div
+        key={day.toDateString()}
+        className="arch-datepicker__cell"
+        role="gridcell"
         aria-selected={selected}
-        aria-current={isToday(day) ? 'date' : undefined}
-        tabIndex={0}
       >
-        {d}
-      </button>
+        <button
+          ref={active ? activeDayRef : undefined}
+          type="button"
+          className={dayClasses}
+          disabled={isDateDisabled(day, minDate, maxDate)}
+          onClick={() => handleDayClick(day)}
+          aria-current={today ? 'date' : undefined}
+          tabIndex={active ? 0 : -1}
+        >
+          {day.getDate()}
+        </button>
+      </div>
     );
-  }
+  };
 
-  /* Trailing days from next month */
-  const remaining = 42 - dayCells.length;
-  for (let i = 1; i <= remaining; i++) {
-    const day = new Date(viewYear, viewMonth + 1, i);
-    dayCells.push(
-      <button
-        key={`next-${i}`}
-        type="button"
-        className="arch-datepicker__day arch-datepicker__day--outside"
-        disabled={isDateDisabled(day, minDate, maxDate)}
-        onClick={() => handleDayClick(day)}
-        tabIndex={-1}
-      >
-        {i}
-      </button>
-    );
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
   }
 
   return (
-    <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown}>
+    <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown} onBlur={handleBlur}>
       <input
-        ref={ref as React.Ref<HTMLInputElement>}
+        ref={setInputRef}
         type="text"
         readOnly
-        className="arch-datepicker__input"
+        className="arch-datepicker__input arch-popup-anchor"
         value={value ? formatDate(value, formatString) : ''}
         placeholder={placeholder}
         disabled={disabled}
         onClick={handleToggle}
+        onKeyDown={handleInputKeyDown}
         aria-haspopup="dialog"
         aria-expanded={open}
         {...rest}
@@ -299,37 +386,53 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         </span>
       )}
       {open && (
-        <div className="arch-datepicker__popover" role="dialog" aria-label="Calendar">
+        <div
+          ref={popoverRef}
+          className="arch-datepicker__popover arch-popup"
+          popover={popover}
+          role="dialog"
+          aria-label="Calendar"
+          tabIndex={-1}
+        >
           <div className="arch-datepicker__header">
             <button
               type="button"
               className="arch-datepicker__nav-btn"
-              onClick={prevMonth}
+              onClick={() => showMonth(-1)}
               aria-label="Previous month"
             >
               &#8249;
             </button>
-            <span className="arch-datepicker__header-label">
+            <span id={labelId} className="arch-datepicker__header-label" aria-live="polite">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
             <button
               type="button"
               className="arch-datepicker__nav-btn"
-              onClick={nextMonth}
+              onClick={() => showMonth(1)}
               aria-label="Next month"
             >
               &#8250;
             </button>
           </div>
-          <div className="arch-datepicker__weekdays" role="row">
-            {WEEKDAYS.map((wd) => (
-              <span key={wd} className="arch-datepicker__weekday" role="columnheader">
-                {wd}
-              </span>
+          <div
+            className="arch-datepicker__grid"
+            role="grid"
+            aria-labelledby={labelId}
+            onKeyDown={handleGridKeyDown}
+          >
+            <div className="arch-datepicker__weekdays" role="row">
+              {WEEKDAYS.map((wd) => (
+                <span key={wd} className="arch-datepicker__weekday" role="columnheader">
+                  {wd}
+                </span>
+              ))}
+            </div>
+            {weeks.map((week) => (
+              <div key={week[0].toDateString()} className="arch-datepicker__week" role="row">
+                {week.map(renderDay)}
+              </div>
             ))}
-          </div>
-          <div className="arch-datepicker__grid" role="grid" aria-label="Calendar days">
-            {dayCells}
           </div>
         </div>
       )}

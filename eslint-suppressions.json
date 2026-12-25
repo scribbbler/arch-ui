@@ -231,7 +231,7 @@
   },
   "packages/components/src/Drawer/Drawer.css": {
     "arch/no-hardcoded-values": {
-      "count": 4
+      "count": 2
     }
   },
   "packages/components/src/FileUpload/FileUpload.css": {

@@ -1,6 +1,8 @@
-import React, { forwardRef, useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import React, { forwardRef, useState, useId, useRef, useEffect, useMemo } from 'react';
+import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useTopLayer } from '../top-layer/useTopLayer';
 import './TimezonePicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -100,13 +102,20 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
+  /* The option the arrow keys are on, or -1. Focus stays in the input. */
+  const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const activeOptionRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const popover = useTopLayer(listRef, open);
+
+  if (preloading && open) {
+    setOpen(false);
+    setSearch('');
+  }
 
   const selectedEntry = useMemo(
     () => TIMEZONES.find((tz) => tz.id === value) ?? null,
@@ -144,6 +153,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
 
   const wrapperClasses = [
     'arch-timezone-picker',
+    'arch-popup-scope',
     `arch-timezone-picker--${size}`,
     complete && 'arch-timezone-picker--complete',
     incomplete && 'arch-timezone-picker--incomplete',
@@ -167,53 +177,103 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
 
-  const handleFocus = useCallback(() => {
-    if (!disabled) {
-      setOpen(true);
+  /* Scroll the option the arrow keys are on into view */
+  useEffect(() => {
+    if (open && activeIndex >= 0) {
+      activeOptionRef.current?.scrollIntoView?.({ block: 'nearest' });
     }
-  }, [disabled]);
+  }, [open, activeIndex]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        setSearch('');
+  const openList = () => {
+    if (disabled || open) return;
+    setActiveIndex(-1);
+    setOpen(true);
+  };
+
+  const closeList = () => {
+    setOpen(false);
+    setSearch('');
+  };
+
+  const handleSelect = (tzId: string) => {
+    onChange?.(tzId);
+    closeList();
+  };
+
+  const handleInputKeyDown = (e: React.KeyboardEvent) => {
+    const lastIndex = filteredTimezones.length - 1;
+
+    if (!open) {
+      if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        openList();
+        setActiveIndex(Math.max(TIMEZONES.findIndex((tz) => tz.id === value), 0));
+      } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        /* Opening swaps the chosen label for an empty search before the character lands. */
+        openList();
       }
-    },
-    []
-  );
+      return;
+    }
 
-  const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      setSearch(e.target.value);
-      if (!open) setOpen(true);
-    },
-    [open]
-  );
+    if (e.key === 'Tab') {
+      /* The list goes at once, so that a focus trap doesn't take it for the last tab stop. */
+      flushSync(closeList);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex(Math.min(activeIndex + 1, lastIndex));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex(activeIndex < 0 ? lastIndex : Math.max(activeIndex - 1, 0));
+    } else if (e.key === 'Enter' && filteredTimezones[activeIndex]) {
+      e.preventDefault();
+      handleSelect(filteredTimezones[activeIndex].id);
+    }
+  };
 
-  const handleSelect = useCallback(
-    (tzId: string) => {
-      onChange?.(tzId);
-      setOpen(false);
-      setSearch('');
-    },
-    [onChange]
-  );
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Escape' || !open) return;
+    /* Close only the list, not a dialog around it. */
+    e.preventDefault();
+    e.stopPropagation();
+    closeList();
+  };
+
+  /* Close when focus moves out in another way than Tab */
+  const handleBlur = (e: React.FocusEvent) => {
+    if (e.relatedTarget && !wrapperRef.current?.contains(e.relatedTarget)) {
+      closeList();
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+    setActiveIndex(-1);
+    setOpen(true);
+  };
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
+  }
 
   return (
-    <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown}>
+    <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown} onBlur={handleBlur}>
       <input
         ref={ref as React.Ref<HTMLInputElement>}
         type="text"
-        className="arch-timezone-picker__input"
+        className="arch-timezone-picker__input arch-popup-anchor"
         value={open ? search : selectedEntry ? `${selectedEntry.label} (${selectedEntry.offset})` : ''}
         placeholder={selectedEntry ? `${selectedEntry.label} (${selectedEntry.offset})` : 'Search timezone...'}
         disabled={disabled}
-        onFocus={handleFocus}
+        onFocus={openList}
+        onClick={openList}
+        onKeyDown={handleInputKeyDown}
         onChange={handleChange}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-autocomplete="list"
+        aria-controls={open ? listId : undefined}
+        aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
         role="combobox"
         {...rest}
       />
@@ -223,20 +283,36 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
         </span>
       )}
       {open && (
-        <div className="arch-timezone-picker__dropdown" role="listbox" aria-label="Timezone options">
+        <div
+          ref={listRef}
+          id={listId}
+          className="arch-timezone-picker__dropdown arch-popup arch-popup--list"
+          popover={popover}
+          role="listbox"
+          aria-label="Timezone options"
+          /* Some browsers make a scrollable list a tab stop */
+          tabIndex={-1}
+          /* Keeps focus in the input when an option is clicked */
+          onMouseDown={(e) => e.preventDefault()}
+        >
           {filteredTimezones.length === 0 ? (
             <div className="arch-timezone-picker__empty">No timezones found</div>
           ) : (
-            filteredTimezones.map((tz) => {
+            filteredTimezones.map((tz, index) => {
               const selected = tz.id === value;
+              const active = index === activeIndex;
               return (
                 <button
                   key={tz.id}
+                  ref={active ? activeOptionRef : undefined}
+                  id={`${listId}-${index}`}
                   type="button"
                   role="option"
+                  tabIndex={-1}
                   className={[
                     'arch-timezone-picker__option',
                     selected ? 'arch-timezone-picker__option--selected' : '',
+                    active ? 'arch-timezone-picker__option--active' : '',
                   ]
                     .filter(Boolean)
                     .join(' ')}

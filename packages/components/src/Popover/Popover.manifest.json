@@ -72,18 +72,16 @@
     ]
   },
   "tokens": [
-    "color-surface-raised",
-    "color-border-default",
     "color-border-focus",
-    "shadow-component-md",
-    "spacing-component-md",
-    "spacing-component-lg",
+    "color-surface-raised",
+    "color-text-default",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-enter",
     "radius-component-md",
-    "z-semantic-popover",
-    "motion-duration-fast",
-    "motion-semantic-easing-default",
+    "shadow-lg",
+    "spacing-12",
     "spacing-4",
     "spacing-8",
-    "border-width-default"
+    "z-semantic-popover"
   ]
 }

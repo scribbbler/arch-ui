@@ -171,9 +171,7 @@ describe('Drawer — focus management', () => {
     });
   });
 
-  it.skip('returns focus to trigger after close', async () => {
-    /* requires real browser focus management — jsdom does not reliably restore
-       focus to the trigger element after a Portal-rendered drawer closes */
+  it('returns focus to trigger after close', async () => {
     const user = userEvent.setup();
     render(<DrawerFixture />);
 

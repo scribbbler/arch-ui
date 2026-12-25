@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TimezonePicker } from './TimezonePicker';
@@ -90,5 +90,64 @@ describe('TimezonePicker — sizes', () => {
         `arch-timezone-picker--${size}`,
       );
     });
+  });
+});
+
+/* ─── Keyboard ───────────────────────────────────────────────────────────────── */
+
+describe('TimezonePicker — keyboard', () => {
+  const getActiveOption = () => {
+    const id = screen.getByRole('combobox').getAttribute('aria-activedescendant');
+    return id ? document.getElementById(id) : null;
+  };
+
+  it.each(['{Enter}', ' ', '{ArrowDown}', '{ArrowUp}'])(
+    'opens again with "%s" on the chosen option',
+    async (key) => {
+      const user = userEvent.setup();
+      render(<TimezonePicker aria-label="Timezone" value="America/New_York" />);
+      await user.tab();
+      await user.keyboard('{Escape}');
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      await user.keyboard(key);
+      expect(screen.getByRole('listbox')).toBeInTheDocument();
+      expect(getActiveOption()).toHaveTextContent('Eastern Time (US)');
+    }
+  );
+
+  it('filters, moves, and chooses while focus stays in the input', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<TimezonePicker aria-label="Timezone" onChange={onChange} />);
+    await user.tab();
+    await user.keyboard('(US){ArrowDown}{ArrowDown}');
+    expect(getActiveOption()).toHaveTextContent('Mountain Time (US)');
+    expect(screen.getByRole('combobox')).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('America/Denver');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toHaveFocus();
+  });
+
+  it('searches for only the typed text after the list has closed', async () => {
+    const user = userEvent.setup();
+    render(<TimezonePicker aria-label="Timezone" value="America/New_York" />);
+    await user.tab();
+    await user.keyboard('{Escape}hawaii');
+    expect(screen.getAllByRole('option')).toHaveLength(1);
+  });
+
+  it('closes when Tab moves focus on', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <TimezonePicker aria-label="Timezone" />
+        <button type="button">Next field</button>
+      </>
+    );
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Next field' })).toHaveFocus();
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 });

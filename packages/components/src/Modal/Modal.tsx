@@ -1,7 +1,7 @@
-import React, { forwardRef, useEffect, useId } from 'react';
+import React, { forwardRef, useEffect, useId, useRef } from 'react';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { FocusTrap } from '../FocusTrap';
+import { FocusTrap, ScrollArea, useBackdropClick, useOverlayEscape } from '../FocusTrap';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
 import { DEFAULT_LABELS, type ModalLabels } from './Modal.labels';
@@ -105,9 +105,9 @@ const ModalBody = forwardRef<HTMLDivElement, ModalBodyProps>(function ModalBody(
 ) {
   const classes = ['arch-modal__body', className].filter(Boolean).join(' ');
   return (
-    <div ref={ref} className={classes}>
+    <ScrollArea ref={ref} className={classes}>
       {children}
-    </div>
+    </ScrollArea>
   );
 });
 
@@ -168,24 +168,15 @@ function Modal({
     };
   }, [isOpen]);
 
-  /* Escape key handler. */
-  useEffect(() => {
-    if (!isOpen || !closeOnEscape) return undefined;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, closeOnEscape, onClose]);
+  const trapRef = useRef<HTMLDivElement>(null);
+  useOverlayEscape(trapRef, isOpen, closeOnEscape ? onClose : undefined);
+  const backdropHandlers = useBackdropClick(trapRef, closeOnOverlayClick ? onClose : undefined);
 
   if (!isOpen) return null;
 
   const panelClasses = [
     'arch-modal',
+    'arch-modal--visible',
     `arch-modal--${size}`,
     animate ? 'arch-modal--animate' : '',
   ].filter(Boolean).join(' ');
@@ -193,17 +184,17 @@ function Modal({
   return (
     <Portal>
       <Overlay onClick={closeOnOverlayClick ? onClose : undefined} />
-      <div className="arch-modal-wrapper">
-        <FocusTrap active={isOpen} restoreFocus>
+      <div className="arch-modal-wrapper" {...backdropHandlers}>
+        <FocusTrap ref={trapRef} active={isOpen} restoreFocus className="arch-modal__trap">
           <ModalContext.Provider value={{ titleId }}>
-            <div
+            <ScrollArea
               role={role}
               aria-modal="true"
               aria-labelledby={titleId}
               className={panelClasses}
             >
               {children}
-            </div>
+            </ScrollArea>
           </ModalContext.Provider>
         </FocusTrap>
       </div>

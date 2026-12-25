@@ -1,7 +1,7 @@
-import React, { forwardRef, useEffect, useId } from 'react';
+import React, { forwardRef, useEffect, useId, useRef } from 'react';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { FocusTrap } from '../FocusTrap';
+import { FocusTrap, ScrollArea, useOutsideClickAction, useOverlayEscape } from '../FocusTrap';
 import { Button } from '../Button';
 import './Sheet.css';
 
@@ -74,19 +74,9 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
     };
   }, [isOpen]);
 
-  /* Escape key handler. */
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const trapRef = useRef<HTMLDivElement>(null);
+  useOverlayEscape(trapRef, isOpen, onClose);
+  useOutsideClickAction(trapRef, onClose);
 
   if (!isOpen) return null;
 
@@ -95,7 +85,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
   return (
     <Portal>
       <Overlay onClick={onClose} />
-      <FocusTrap active={isOpen} restoreFocus>
+      <FocusTrap ref={trapRef} active={isOpen} restoreFocus>
         <div
           ref={ref}
           role="dialog"
@@ -118,7 +108,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
               startEnhancer={<CloseIcon />}
             />
           </header>
-          <div className="arch-sheet__body">{children}</div>
+          <ScrollArea className="arch-sheet__body">{children}</ScrollArea>
         </div>
       </FocusTrap>
     </Portal>
