@@ -1,7 +1,7 @@
 # Super UI Design System
 
 ## What this is
-A React component library with 51 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
+A React component library with 94 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
 
 ## MCP Server
 npx @superuikit/mcp-server
@@ -11,13 +11,16 @@ Tools: get_component, find_component, list_components, get_token, list_tokens, g
 Three layers: primitive (raw values) → semantic (intent-based, what brands override) → component (per-component usage). All values are CSS custom properties.
 
 ## Customisation
-Import @superuikit/tokens/css, then @superuikit/tokens/brand-template. Override semantic tokens in brand-template to apply your brand. All components update automatically.
+Import @superuikit/tokens/css, then @superuikit/tokens/brand-template. Override semantic tokens in brand-template to apply your brand. It lists every semantic token that changes a component. For one brand color in React, use createTheme({ primitives: { primaryColor } }), which sets the whole accent in light and dark.
 
 ## RTL support
 Set dir="rtl" on the html element. All components use CSS logical properties and respond automatically.
 
 ## Dark mode
-Set data-theme="dark" on the html element or any container.
+Set data-theme="dark" on the html element or any container, or wrap a section in ThemeProvider.
+
+## Accent and density
+Set data-accent to black (default), blue, purple, magenta, teal, or green. Set data-density to comfortable (default) or compact. Both work on the html element, on any container, and as the accent and density props of ThemeProvider.
 
 ## Accessibility
 All components target WCAG 2.1 AA. Every interactive component has keyboard and screen reader support.
@@ -25,54 +28,97 @@ All components target WCAG 2.1 AA. Every interactive component has keyboard and 
 ## Components — stable
 Accordion — A vertically stacked set of interactive headings that expand or collapse associated content panels.
 Alert — An inline feedback message for communicating status or important information.
+AppNavBar — Top-level application navigation bar with logo, menu items, and user profile area.
+AppShell — A layout wrapper that provides a sticky sidebar and main content structure.
+AspectRatioBox — A container that maintains a fixed aspect ratio regardless of its content.
 Avatar — Displays a user's profile image with an initials fallback.
 AvatarGroup — Wraps multiple Avatar components in a horizontal stack with overlap and overflow count.
 Badge — An inline label for status, count, or categorical information.
 Banner — A full-width top-of-page announcement bar.
+BottomNavigation — Mobile bottom tab bar navigation for switching between top-level views.
 Box — Generic container with token-based styling props.
 Breadcrumbs — An ordered list of links showing the user's location in a hierarchy.
-Button — A polymorphic button supporting multiple variants, sizes, and loading state.
+Button — A button with 7 kinds, 4 sizes, 5 shapes, and a loading state. For an icon-only button use shape="circle" or "square" with an aria-label.
+ButtonDock — A fixed-position bottom action bar for primary and secondary actions.
+ButtonGroup — A group of mutually exclusive (radio) or multi-select (checkbox) buttons.
+ButtonTimed — A Button with a built-in countdown.
 Card — A surface container for grouping related content with optional clickability.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
 CheckboxGroup — A fieldset container for grouping Checkbox components.
+CheckboxV2 — An enhanced checkbox component with built-in label and description text support.
 Code — Inline code snippets or block-level code samples.
+Combobox — A searchable dropdown select that replaces the native select for complex use cases.
+DataTable — A feature-rich data table component with sorting, filtering, and pagination.
+Datepicker — A date selection input that displays a calendar grid popover on click, Enter, Space, or an up or down arrow.
+Dialog — A lightweight confirmation dialog for simple confirm/cancel actions.
 Display — Large display text for hero sections and visual emphasis.
 Divider — A visual separator with optional inline label.
+DndList — A drag and drop reorderable list component.
 Drawer — A panel that slides in from a configurable side of the screen.
 FileUpload — A drag-and-drop file upload zone with size validation.
+FileUploaderBasic — A simple single file upload button.
+FlexGrid — A flexbox-based responsive grid layout.
 FocusTrap — Constrains keyboard Tab cycling within a container.
 FormControl — Connects label, input, helper text, and error message via ARIA context.
 Grid — CSS Grid wrapper with token-based gap and responsive columns.
+HeaderNavigation — Horizontal header navigation with navigation items grouped into left and right sections.
 Heading — Semantic h1-h6 with independent typographic sizing.
-IconButton — An icon-only button requiring aria-label.
+Icon — A generic icon wrapper that sizes and colors SVG icons consistently.
 Inline — Horizontal flex layout with token-based gap.
 Input — A single-line text input with leading/trailing slots and three sizes.
 Label — UI text for interactive elements.
+Layer — Manages z-index stacking context layers.
+Layout — Page-level layout with header, sidebar, content, and footer areas.
 Link — Anchor element with token-based color variants and external link handling.
 List — Semantic list components for bullet, numbered, and description lists.
+MapMarker — A map pin/marker component for location indicators.
+Menu — Dropdown menu with items, groups, and dividers.
+MessageCard — A card component optimized for displaying messages with metadata.
+MobileHeader — Mobile-optimised header with a back button, centred title, and an optional trailing action area.
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
+Notification — An inline notification component with icon, title, message, and optional close button.
 Overlay — A fixed-position semi-transparent backdrop.
+PageControl — A dot-based page indicator component for carousels, onboarding flows, and paged content.
 Pagination — Page number buttons with previous/next controls and ellipsis truncation.
 Paragraph — Body text optimised for readability.
-Popover — An interactive overlay panel triggered by click.
+PaymentCard — A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover) from the first digits.
+PhoneInput — A phone number input with a country code selector button.
+PinCode — Multi-digit code input with auto-advance between fields.
+Popover — An interactive panel that opens on click, or on hover and keyboard focus.
 Portal — Renders children into a DOM node outside the React tree.
 ProgressBar — A linear progress indicator for determinate and indeterminate operations.
 ProgressSteps — A step indicator for multi-step flows.
 Radio — A radio input with custom-styled visual overlay.
 RadioGroup — A fieldset container for Radio components with arrow key navigation.
+RadioV2 — An enhanced radio button component with built-in label and description text support.
+Rating — A star rating input component.
+SegmentedControl — A horizontal set of options where one is always selected, functioning as a compact alternative to tabs.
 Select — A native select element styled consistently with Input.
+Sheet — A bottom sheet overlay that slides up from the bottom of the screen.
+SideNavigation — Vertical sidebar navigation with nested items and active state tracking.
 Skeleton — A shimmer placeholder shown while content loads.
 SkipNav — Skip-to-main-content link for keyboard accessibility.
 Slider — A range slider rendered as a native input[type=range].
+Snackbar — A brief auto-dismissing notification bar anchored to the bottom of the screen.
 Spinner — A circular loading indicator respecting prefers-reduced-motion.
 Stack — Vertical flex layout with token-based gap.
+Stepper — A numeric input with increment/decrement buttons.
+SystemBanner — A system-level banner displayed at the top of the page for critical system messages, maintenance notices, or service degradation alerts.
 Table — A semantic HTML table with striped rows, bordered cells, and size presets.
+TableGrid — A CSS Grid-based table layout for complex data display.
+TableSemantic — A simple semantic HTML table wrapper with consistent styling.
 Tabs — Horizontal and vertical tabs with line and enclosed variants.
+TabsMotion — An animated tab component with a sliding underline indicator that transitions smoothly between the active tabs.
 Tag — A removable categorisation label with optional icon.
+TagGroup — A container for managing a set of Tags with add and remove capabilities.
 Textarea — A multi-line text input with auto-resize mode.
-Toast — A transient notification system with imperative useToast hook.
+Tile — A selectable tile/card for option selection, similar to a large radio button or checkbox.
+Timepicker — A time selection dropdown that renders a scrollable list of time slots.
+TimezonePicker — A searchable timezone selection dropdown.
+Toast — A short message that goes away by itself, shown with the useToast hook.
 Toggle — A binary on/off switch with role='switch'.
 Tooltip — Non-interactive supplementary content shown on hover and focus.
+TreeView — A hierarchical tree structure component with expand/collapse functionality.
 VisuallyHidden — Hides content visually while keeping it accessible to screen readers.
 
 ## Components — beta

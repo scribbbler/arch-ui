@@ -30,21 +30,21 @@ function getPatterns(): Pattern[] {
     patterns.push({
       name: 'form',
       description: 'A standard form layout with labelled inputs and validation.',
-      components: ['FormControl', 'Label', 'Input', 'Textarea', 'Select', 'Checkbox', 'Radio', 'Button'],
+      components: ['FormControl', 'FormLabel', 'Input', 'Textarea', 'Select', 'Checkbox', 'Radio', 'Button'],
       example: `<form>
   <FormControl>
-    <Label htmlFor="email">Email</Label>
-    <Input id="email" type="email" />
+    <FormLabel>Email</FormLabel>
+    <Input type="email" />
   </FormControl>
   <FormControl>
-    <Label htmlFor="message">Message</Label>
-    <Textarea id="message" />
+    <FormLabel>Message</FormLabel>
+    <Textarea />
   </FormControl>
-  <Button type="submit" variant="primary">Submit</Button>
+  <Button type="submit" kind="primary">Submit</Button>
 </form>`,
       guidance: [
         'Always use FormControl to associate labels with inputs.',
-        'Use aria-required and aria-invalid for validation states.',
+        'Set required and invalid on FormControl. It passes them to the field.',
         'Place the submit button outside FormControl elements.',
       ],
     });
@@ -63,7 +63,7 @@ function getPatterns(): Pattern[] {
   <ModalBody>This action cannot be undone.</ModalBody>
   <ModalFooter>
     <Button onClick={() => setIsOpen(false)}>Cancel</Button>
-    <Button variant="danger" onClick={handleDelete}>Delete</Button>
+    <Button kind="dangerPrimary" onClick={handleDelete}>Delete</Button>
   </ModalFooter>
 </Modal>`,
       guidance: [
@@ -79,7 +79,7 @@ function getPatterns(): Pattern[] {
       name: 'card-list',
       description: 'A grid of cards displaying a list of items.',
       components: ['Card', 'Badge', 'Heading', 'Paragraph', 'Button'],
-      example: `<div style={{ display: 'grid', gap: 'var(--spacing-layout-gap)', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+      example: `<div style={{ display: 'grid', gap: 'var(--spacing-layout-content-gap)', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
   {items.map((item) => (
     <Card key={item.id}>
       <Heading level={3}>{item.title}</Heading>
