@@ -69,6 +69,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0021 | `0021-keep-our-own-list-of-countries.md` | Keep our own list of countries and dial codes | Proposed |
 | 0022 | `0022-announce-updates-from-one-place.md` | Announce updates to screen readers from one place | Proposed |
 | 0023 | `0023-let-people-use-the-page-during-a-tour.md` | Let people use the page during a tour | Proposed |
+| 0030 | `0030-open-menus-where-they-are-in-the-page.md` | Open menus where they are in the page | Proposed |
 
 0013 is reserved for the Vercel record.
 

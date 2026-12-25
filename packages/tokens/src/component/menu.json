@@ -16,6 +16,18 @@
       "$value": "{spacing.cell.padding-x}",
       "$type": "dimension"
     },
+    "width-min": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
+    "width-max": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    },
+    "height-max": {
+      "$value": "{size.container.medium}",
+      "$type": "dimension"
+    },
     "bg-hover": {
       "$value": "{color.background.hover}",
       "$type": "color"

@@ -196,7 +196,17 @@ export {
 export { SideNavigation, type SideNavigationProps, type SideNavItem } from "./SideNavigation";
 export { BottomNavigation, type BottomNavigationProps, type BottomNavItem } from "./BottomNavigation";
 export { MobileHeader, type MobileHeaderProps } from "./MobileHeader";
-export { Menu, type MenuProps, type MenuItem } from "./Menu";
+export {
+  Menu,
+  DEFAULT_MENU_LABELS,
+  type MenuItem,
+  type MenuItemType,
+  type MenuLabels,
+  type MenuProps,
+} from "./Menu";
+
+// --- MenuButton ---
+export { MenuButton, type MenuButtonProps } from "./MenuButton";
 
 // --- Date & Time ---
 export { Datepicker, type DatepickerProps, type DatepickerSize } from "./Datepicker";

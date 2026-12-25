@@ -817,6 +817,9 @@
   --menu-radius: var(--radius-component-md);
   --menu-shadow: var(--shadow-component-lg);
   --menu-padding-x: var(--spacing-cell-padding-x);
+  --menu-width-min: var(--size-container-xsmall);
+  --menu-width-max: var(--size-container-small);
+  --menu-height-max: var(--size-container-medium);
   --menu-bg-hover: var(--color-background-hover);
   --message-card-radius: var(--radius-component-lg);
   --message-card-padding: var(--spacing-container-padding-medium);

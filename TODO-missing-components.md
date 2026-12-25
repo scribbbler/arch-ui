@@ -4,7 +4,6 @@ These common design system components are not yet implemented in Super UI.
 They are candidates for Phase 5 (Composite Components) or future releases.
 
 ## High Priority (commonly used)
-- **Menu** — Dropdown menu with keyboard navigation, nested submenus, option groups
 - **Snackbar** — Bottom-anchored brief message (differs from Toast in position/behavior)
 - **DatePicker** — Calendar picker with date range, min/max, disabled dates, locale
 - **TimePicker** — Time input with 12h/24h format, step control

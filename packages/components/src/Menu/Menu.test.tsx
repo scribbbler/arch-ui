@@ -1,7 +1,8 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
 import { Menu } from './Menu';
 import type { MenuItem } from './Menu';
 
@@ -282,5 +283,202 @@ describe('Menu — changing items', () => {
     expect(item('Copy')).toHaveFocus();
     await user.keyboard('{ArrowDown}');
     expect(item('Share')).toHaveFocus();
+  });
+});
+
+/* ─── Kinds of items ─────────────────────────────────────────────────────────── */
+
+const names = () => screen.getAllByRole('menuitem').map((item) => item.textContent);
+
+describe('Menu — kinds of items', () => {
+  it('turns an item on or off, and chooses one of several', async () => {
+    const onSelect = vi.fn();
+    render(
+      <Menu
+        items={[
+          { type: 'checkbox', label: 'Show photos', checked: true, onSelect },
+          { type: 'checkbox', label: 'Show prices' },
+          { type: 'group', label: 'Sort by', items: [{ type: 'radio', label: 'Day', checked: true }, { type: 'radio', label: 'Price' }] },
+        ]}
+      />
+    );
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Show photos' })).toBeChecked();
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Show prices' })).not.toBeChecked();
+    const group = screen.getByRole('group', { name: 'Sort by' });
+    expect(within(group).getByRole('menuitemradio', { name: 'Day' })).toBeChecked();
+    expect(within(group).getByRole('menuitemradio', { name: 'Price' })).not.toBeChecked();
+    await userEvent.click(screen.getByText('Show photos'));
+    expect(onSelect).toHaveBeenCalledOnce();
+  });
+
+  it('moves into and out of a group with the arrow keys', async () => {
+    render(<Menu items={[{ label: 'Edit' }, { type: 'group', label: 'Sort by', items: [{ label: 'Day' }] }]} />);
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: 'Day' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();
+  });
+
+  it('describes an item with its extra text, and keeps that out of its name', () => {
+    render(<Menu items={[{ label: 'Copy', description: 'Next week', detail: 'C', badge: <b>3</b>, danger: true }]} />);
+    const item = screen.getByRole('menuitem', { name: 'Copy' });
+    expect(item).toHaveAccessibleDescription('Next week C 3');
+    expect(item).toHaveClass('superui-menu__item--danger');
+  });
+
+  it('says that it is empty when it has words for that', () => {
+    render(<Menu labels={{ empty: 'No classes' }} />);
+    expect(screen.getByRole('menuitem', { name: 'No classes' })).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <Menu
+        aria-label="Class"
+        items={[
+          { type: 'checkbox', label: 'Photos', checked: true },
+          { type: 'group', label: 'Sort by', items: [{ type: 'radio', label: 'Day' }] },
+          { label: 'Share', items: [{ label: 'Copy link' }] },
+          { label: 'Copy', description: 'Next week' },
+        ]}
+      />
+    );
+    await userEvent.click(screen.getByText('Share'));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+/* ─── Typing ─────────────────────────────────────────────────────────────────── */
+
+describe('Menu — typing', () => {
+  const start = async () => {
+    render(<Menu items={['Anna', 'Ben', 'Bea', 'New York', 'New Jersey', 'Boris'].map((label) => ({ label, disabled: label === 'Boris' }))} />);
+    await userEvent.tab();
+  };
+
+  it('jumps to what people type, with spaces', async () => {
+    await start();
+    await userEvent.keyboard('new j');
+    expect(screen.getByRole('menuitem', { name: 'New Jersey' })).toHaveFocus();
+  });
+
+  it('goes through items with the same letter, and skips disabled ones', async () => {
+    await start();
+    await userEvent.keyboard('b');
+    expect(screen.getByRole('menuitem', { name: 'Ben' })).toHaveFocus();
+    await userEvent.keyboard('b');
+    expect(screen.getByRole('menuitem', { name: 'Bea' })).toHaveFocus();
+    await userEvent.keyboard('b');
+    expect(screen.getByRole('menuitem', { name: 'Ben' })).toHaveFocus();
+  });
+
+  it('leaves shortcuts with Control alone', async () => {
+    await start();
+    await userEvent.keyboard('{Control>}b{/Control}');
+    expect(screen.getByRole('menuitem', { name: 'Anna' })).toHaveFocus();
+  });
+});
+
+/* ─── Submenus ───────────────────────────────────────────────────────────────── */
+
+describe('Menu — submenus', () => {
+  const nested = [
+    { label: 'Edit' },
+    { label: 'Share', items: [{ label: 'Copy link' }, { label: 'More', items: [{ label: 'Print' }] }] },
+  ];
+  const start = async (onItemSelect?: (item: MenuItem) => void) => {
+    render(<Menu items={nested} onItemSelect={onItemSelect} />);
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowDown}');
+  };
+
+  it('opens with the right arrow and closes with the left one', async () => {
+    await start();
+    const share = screen.getByRole('menuitem', { name: 'Share' });
+    expect(share).toHaveAttribute('aria-haspopup', 'menu');
+    expect(share).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(share).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('menu', { name: 'Share' })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'Copy link' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(screen.queryByText('Copy link')).not.toBeInTheDocument();
+    expect(share).toHaveFocus();
+  });
+
+  it('swaps the arrows in right-to-left pages', async () => {
+    /* jsdom doesn't pass the direction on to elements inside. */
+    const style = document.createElement('style');
+    style.textContent = '* { direction: rtl; }';
+    document.head.append(style);
+    try {
+      await start();
+      await userEvent.keyboard('{ArrowRight}');
+      expect(screen.queryByText('Copy link')).not.toBeInTheDocument();
+      await userEvent.keyboard('{ArrowLeft}');
+      expect(screen.getByRole('menuitem', { name: 'Copy link' })).toHaveFocus();
+      await userEvent.keyboard('{ArrowRight}');
+      expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveFocus();
+    } finally {
+      style.remove();
+    }
+  });
+
+  it('closes one level with Escape', async () => {
+    await start();
+    await userEvent.keyboard('{Enter}{End}{Enter}');
+    expect(screen.getByRole('menuitem', { name: 'Print' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByRole('menuitem', { name: 'More' })).toHaveFocus();
+  });
+
+  it('tells about an item deep down, closes, and goes back to the top menu', async () => {
+    const onItemSelect = vi.fn();
+    await start(onItemSelect);
+    await userEvent.keyboard('{Enter}{End}{Enter}{Enter}');
+    expect(onItemSelect).toHaveBeenCalledExactlyOnceWith({ label: 'Print' });
+    expect(names()).toEqual(['Edit', 'Share']);
+    expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveFocus();
+  });
+
+  it('opens and closes when the mouse rests on an item, without taking focus', async () => {
+    vi.useFakeTimers();
+    try {
+      render(<Menu items={nested} />);
+      fireEvent.mouseEnter(screen.getByRole('menuitem', { name: 'Share' }));
+      act(() => void vi.advanceTimersByTime(300));
+      expect(screen.getByRole('menuitem', { name: 'Copy link' })).not.toHaveFocus();
+      fireEvent.mouseEnter(screen.getByText('Edit'));
+      act(() => void vi.advanceTimersByTime(300));
+      expect(screen.queryByText('Copy link')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('takes the place of its menu on a phone, with a way back', async () => {
+    /* jsdom has no layout, so the page is 0 wide. */
+    document.documentElement.style.setProperty('--breakpoint-small', '480px');
+    try {
+      await start();
+      await userEvent.keyboard('{Enter}');
+      expect(screen.getAllByRole('menu', { hidden: true })[0]).toHaveClass('superui-menu--covered');
+      const back = screen.getByRole('menuitem', { name: 'Back' });
+      expect(back).toHaveFocus();
+      await userEvent.click(back);
+      expect(screen.queryByText('Copy link')).not.toBeInTheDocument();
+      expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveFocus();
+    } finally {
+      document.documentElement.style.removeProperty('--breakpoint-small');
+    }
+  });
+
+  it('closes when focus leaves the menu', async () => {
+    render(<><Menu items={nested} /><button>After</button></>);
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Share' }));
+    act(() => screen.getByText('After').focus());
+    expect(screen.queryByText('Copy link')).not.toBeInTheDocument();
+    expect(screen.getByText('After')).toHaveFocus();
   });
 });

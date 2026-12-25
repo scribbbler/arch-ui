@@ -1,30 +1,59 @@
 {
   "name": "Menu",
   "version": "1.0.0",
-  "description": "Dropdown menu with items, groups, and dividers. Renders a list of actionable items that can include icons, disabled states, and visual dividers for grouping related actions.",
+  "description": "A list of actions, with icons, groups, submenus, and items to turn on or choose. MenuButton opens one from a button.",
   "status": "stable",
   "accessibility": {
     "role": "menu",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Home", "End", "Enter", "Space"],
-    "ariaAttributes": ["aria-label", "aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+      "Enter",
+      "Space",
+      "Escape",
+      "Letters"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-disabled",
+      "aria-checked",
+      "aria-haspopup",
+      "aria-expanded",
+      "aria-labelledby",
+      "aria-describedby"
+    ],
     "notes": [
-      "Renders with role='menu' and items with role='menuitem'.",
+      "The list has role='menu'. Items have role='menuitem', 'menuitemcheckbox' or 'menuitemradio'.",
       "Disabled items are marked with aria-disabled='true' and are not focusable.",
-      "Divider items are rendered as separators with role='separator'.",
-      "The menu is one tab stop. ArrowUp and ArrowDown move between items and wrap around; Home and End jump to the first and last item. Disabled items and dividers are skipped.",
-      "Menu renders only the list. The parent must supply the button that opens it, move focus into it, and close it on Escape."
+      "Divider items are rendered as separators with role='separator'. A group has role='group', named by its heading.",
+      "The menu is one tab stop. ArrowUp and ArrowDown move between items and wrap around; Home and End jump to the first and last item. Disabled items and dividers are skipped. Typing jumps to the next item that starts with those letters.",
+      "ArrowRight, Enter and Space open a submenu. ArrowLeft and Escape close it. In right-to-left pages the left and right arrows swap.",
+      "On a phone, or without room beside the menu, a submenu takes its place. A Back item goes back.",
+      "The description, detail and badge of an item describe it. They are not part of its name.",
+      "Menu renders only the list. Use MenuButton to open it from a button."
     ]
   },
   "props": {
     "items": {
       "type": "MenuItem[]",
       "default": "[]",
-      "description": "Array of menu items to render. Items with divider=true render as visual separators."
+      "description": "The items, in order. Fields: label, icon, disabled, divider, id, type ('action', 'checkbox', 'radio' or 'group'), checked, danger, description, detail, badge, items (a submenu, or the items of a group), onSelect, keepOpen."
     },
     "onItemSelect": {
       "type": "(item: MenuItem) => void",
       "default": "undefined",
-      "description": "Callback fired when a non-disabled menu item is selected."
+      "description": "Callback fired when a non-disabled menu item is selected, also in a submenu."
+    },
+    "labels": {
+      "type": "Partial<MenuLabels>",
+      "default": "DEFAULT_MENU_LABELS",
+      "description": "Words to translate or change: back, empty. Menu shows the empty text only if you set it."
     },
     "className": {
       "type": "string",
@@ -34,14 +63,16 @@
   },
   "usage": {
     "do": [
-      "Use Menu for contextual actions triggered by a button or right-click.",
-      "Group related items using dividers for visual clarity.",
-      "Provide aria-label on the root element to describe the menu purpose."
+      "Use MenuButton for a menu that opens from a button.",
+      "Group related items with a group or a divider.",
+      "Give a Menu an aria-label.",
+      "Keep checked in your app, and change it in onSelect."
     ],
     "dont": [
-      "Do not use Menu for primary navigation — use AppNavBar or SideNavigation instead.",
-      "Do not nest Menu components inside each other.",
-      "Do not render a menu without a triggering mechanism."
+      "Do not use Menu for primary navigation. Use AppNavBar or SideNavigation instead.",
+      "Do not use Menu to fill in a form. Use Select or Combobox.",
+      "Do not put a search box, a switch or reorder handles in a menu.",
+      "Do not go deeper than one submenu if you can avoid it."
     ]
   },
   "tokens": [
@@ -49,16 +80,22 @@
     "border-width-focus",
     "color-border-divider",
     "color-border-focus",
+    "color-text-danger",
     "color-text-default",
     "color-text-disabled",
+    "color-text-subtle",
     "menu-bg",
     "menu-bg-hover",
+    "menu-height-max",
     "menu-padding-x",
     "menu-radius",
     "menu-shadow",
+    "menu-width-max",
+    "menu-width-min",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "radius-component-full",
+    "size-icon-small",
     "spacing-component-lg",
     "spacing-component-md",
     "spacing-component-sm",
@@ -66,6 +103,13 @@
     "spacing-component-xs",
     "spacing-container-padding-large",
     "spacing-control-gap",
-    "typography-emphasis-strong"
+    "typography-emphasis-strong",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-dropdown"
   ]
 }

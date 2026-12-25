@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react';
 
-/* Places Popover and Tooltip by their trigger. Not part of the public API.
+/* Places Popover, Tooltip, Tour and menus by their trigger. Not part of the public API.
    See decisions/0020-place-popovers-and-tooltips-in-one-helper.md. */
 
 export type Side = 'top' | 'bottom' | 'start' | 'end';
@@ -22,6 +22,12 @@ const SIDES: Record<Side, Side[]> = {
   end: ['end', 'start', 'bottom', 'top'],
 };
 
+/**
+ * How a panel lines up with its trigger. A panel above or below it has the same middle, left
+ * edge or right edge. A panel beside it has the same middle, or else the same top.
+ */
+export type Align = 'center' | 'left' | 'right';
+
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 
 /** The space around the panel, in pixels: to its trigger, and to the edges of the window. */
@@ -35,7 +41,12 @@ const readGap = (panel: Element) =>
  *
  * `start` and `end` are always left and right, also in right-to-left pages.
  */
-export function placeByTrigger(trigger: Element, panel: Element, preferred: Side): Place {
+export function placeByTrigger(
+  trigger: Element,
+  panel: Element,
+  preferred: Side,
+  align: Align = 'center'
+): Place {
   const gap = readGap(panel);
   const box = trigger.getBoundingClientRect();
   const { width, height } = panel.getBoundingClientRect();
@@ -53,11 +64,17 @@ export function placeByTrigger(trigger: Element, panel: Element, preferred: Side
   const side = fitting ?? (room.top > room.bottom ? 'top' : 'bottom');
   const isBeside = side === 'start' || side === 'end';
 
+  const alignedLeft = {
+    center: box.left + box.width / 2 - width / 2,
+    left: box.left,
+    right: box.right - width,
+  }[align];
+  const alignedTop = align === 'center' ? box.top + box.height / 2 - height / 2 : box.top;
   const wanted = {
-    top: { top: box.top - height - gap, left: box.left + box.width / 2 - width / 2 },
-    bottom: { top: box.bottom + gap, left: box.left + box.width / 2 - width / 2 },
-    start: { top: box.top + box.height / 2 - height / 2, left: box.left - width - gap },
-    end: { top: box.top + box.height / 2 - height / 2, left: box.right + gap },
+    top: { top: box.top - height - gap, left: alignedLeft },
+    bottom: { top: box.bottom + gap, left: alignedLeft },
+    start: { top: alignedTop, left: box.left - width - gap },
+    end: { top: alignedTop, left: box.right + gap },
   }[side];
 
   const left = isBeside ? wanted.left : Math.max(gap, Math.min(wanted.left, clientWidth - width - gap));

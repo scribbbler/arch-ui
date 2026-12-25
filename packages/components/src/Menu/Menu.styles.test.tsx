@@ -30,6 +30,25 @@ describe('Menu styles', () => {
   });
 });
 
+describe('Menu styles for the new items', () => {
+  it('colors danger, but not when it is disabled', () => {
+    render(<Menu items={[{ label: 'Delete', danger: true }, { label: 'Clear', danger: true, disabled: true }]} />);
+    const [remove, clear] = screen.getAllByRole('menuitem');
+    expect(resolveStyle(remove, 'color')).toBe('var(--color-text-danger)');
+    expect(resolveStyle(clear, 'color')).toBe('var(--color-text-disabled)');
+  });
+
+  it('hides a menu under its submenu, but not the submenu', () => {
+    render(
+      <ul className="superui-menu superui-menu--floating superui-menu--covered" data-testid="under">
+        <li><ul className="superui-menu superui-menu--floating" data-testid="over" /></li>
+      </ul>
+    );
+    expect(resolveStyle(screen.getByTestId('under'), 'visibility')).toBe('hidden');
+    expect(resolveStyle(screen.getByTestId('over'), 'visibility')).toBe('visible');
+  });
+});
+
 describe.each(['light', 'dark'] as const)('Menu colors in the %s theme', (theme) => {
   it('has readable text and stands apart from a dark page', () => {
     render(<Menu items={[{ label: 'Edit' }]} />);
@@ -38,6 +57,7 @@ describe.each(['light', 'dark'] as const)('Menu colors in the %s theme', (theme)
     expect(background).toBe('var(--menu-bg)');
     expect(contrast('var(--color-text-default)', [background], theme)).toBeGreaterThanOrEqual(4.5);
     expect(contrast('var(--color-text-subtle)', [background], theme)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('var(--color-text-danger)', [background], theme)).toBeGreaterThanOrEqual(4.5);
     if (theme === 'dark') {
       expect(contrast(background, ['var(--color-background-default)'], theme)).toBeGreaterThan(1.2);
     }

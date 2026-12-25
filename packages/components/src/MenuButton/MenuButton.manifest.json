@@ -1,0 +1,103 @@
+{
+  "name": "MenuButton",
+  "version": "1.0.0",
+  "description": "A button that opens a menu of actions. It takes the props of Button.",
+  "status": "draft",
+  "accessibility": {
+    "role": "button",
+    "keyboardInteraction": [
+      "Enter",
+      "Space",
+      "ArrowDown",
+      "ArrowUp",
+      "Tab",
+      "Shift+Tab",
+      "Escape"
+    ],
+    "ariaAttributes": [
+      "aria-haspopup",
+      "aria-expanded",
+      "aria-controls",
+      "aria-label"
+    ],
+    "notes": [
+      "Enter, Space and ArrowDown open the menu on its first item. ArrowUp opens it on the last.",
+      "Escape closes the menu and its submenus, and focus goes back to the button. A dialog around it stays open.",
+      "Tab closes the menu and moves on from the button.",
+      "A press outside closes the menu.",
+      "The button names the menu. A button with only an icon needs an aria-label.",
+      "See Menu for the keys in the menu."
+    ]
+  },
+  "props": {
+    "items": {
+      "type": "MenuItem[]",
+      "default": "undefined",
+      "description": "What is in the menu. Required. See Menu."
+    },
+    "children": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "The words on the button."
+    },
+    "onItemSelect": {
+      "type": "(item: MenuItem) => void",
+      "default": "undefined",
+      "description": "Called when people choose an item, also in a submenu. The menu closes first, unless the item keeps it open."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Open or not, kept by your app."
+    },
+    "defaultIsOpen": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Open at the start. The button keeps it from there."
+    },
+    "onOpenChange": {
+      "type": "(isOpen: boolean) => void",
+      "default": "undefined",
+      "description": "Called when the menu wants to open or close."
+    },
+    "position": {
+      "type": "'bottom' | 'top'",
+      "default": "'bottom'",
+      "description": "Where the menu goes if there is room."
+    },
+    "align": {
+      "type": "'start' | 'end'",
+      "default": "'start'",
+      "description": "The end of the button that the menu lines up with."
+    },
+    "showArrow": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows an arrow that says there is a menu. Turn it off for a button with only an icon."
+    },
+    "labels": {
+      "type": "Partial<MenuLabels>",
+      "default": "DEFAULT_MENU_LABELS",
+      "description": "Words to translate or change: back, empty."
+    },
+    "kind": {
+      "type": "ButtonKind",
+      "default": "'secondary'",
+      "description": "The look of the button. See Button."
+    }
+  },
+  "usage": {
+    "do": [
+      "Put the action people use most as its own button, and the rest in the menu.",
+      "Say what the menu is for, such as Actions or Sort by."
+    ],
+    "dont": [
+      "Do not hide a single action in a menu. Show it as a button.",
+      "Do not use it to choose a value in a form. Use Select."
+    ]
+  },
+  "tokens": [
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default"
+  ]
+}
