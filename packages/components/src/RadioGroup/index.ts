@@ -4,5 +4,6 @@ export {
   type RadioGroupContextValue,
   RadioGroupContext,
   useRadioGroup,
+  useParentRadioGroup,
 } from './RadioGroup';
 export { default } from './RadioGroup';

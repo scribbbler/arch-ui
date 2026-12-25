@@ -1,17 +1,18 @@
 {
   "name": "Radio",
   "version": "1.0.0",
-  "description": "A radio input component that renders a real <input type=\"radio\"> for accessibility, with a custom-styled visual overlay. Must be used inside a RadioGroup, from which it reads name, selectedValue, onChange, and disabled via context.",
+  "description": "A radio input component that renders a real <input type=\"radio\"> for accessibility, with a custom-styled visual overlay. Inside a RadioGroup, the group sets its name, whether it is selected, and whether it is disabled. On its own, control it with checked and onChange, or start it with defaultChecked.",
   "status": "stable",
   "accessibility": {
     "role": "radio",
-    "keyboardInteraction": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"],
+    "keyboardInteraction": ["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"],
     "ariaAttributes": ["aria-checked", "aria-disabled"],
     "notes": [
       "A real <input type=\"radio\"> is rendered and visually hidden; the styled circle is a presentation layer.",
-      "Must be used inside a RadioGroup which provides name, value, onChange, and disabled via context.",
+      "Inside a RadioGroup, the group provides name, value, onChange, and disabled via context.",
+      "Without a RadioGroup, put the radios in a fieldset with a legend, or in an element with role='radiogroup' and a label.",
       "Focus indicator appears on the visual circle via :focus-visible using var(--color-border-focus).",
-      "Arrow key navigation is managed by the parent RadioGroup.",
+      "RadioGroup manages the arrow keys. Without one, the browser does, for radios that share a name.",
       "The clickable area is at least 44px tall, through a see-through layer on the wrapper.",
       "The browser makes the group one tab stop: the selected radio, or the first when none is selected."
     ]
@@ -20,6 +21,26 @@
     "value": {
       "type": "string",
       "description": "The value this radio represents. Compared against RadioGroup's value to determine selected state."
+    },
+    "checked": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether the radio is selected. Use it with onChange when there is no RadioGroup. Leave it out to let the browser keep track. Ignored inside a RadioGroup."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether the radio starts out selected, when you don't control it with checked. Ignored inside a RadioGroup."
+    },
+    "onChange": {
+      "type": "(e: React.ChangeEvent<HTMLInputElement>) => void",
+      "default": "undefined",
+      "description": "Called when the radio is selected. Ignored inside a RadioGroup, which has its own onChange."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name for the native input. Radios that share a name are one set. Ignored inside a RadioGroup, which has its own name."
     },
     "disabled": {
       "type": "boolean",
@@ -42,12 +63,13 @@
   },
   "usage": {
     "do": [
-      "Always use Radio inside a RadioGroup.",
+      "Use RadioGroup for a set of radios. It adds the label and the shared name.",
+      "Without a RadioGroup, give the radios of one set the same name, and label the set.",
       "Provide a unique value prop for each Radio in the group.",
       "Provide visible label text as children."
     ],
     "dont": [
-      "Do not use Radio outside of a RadioGroup.",
+      "Do not set checked on a Radio inside a RadioGroup. Set value on the group.",
       "Do not use Radio for non-exclusive choices — use Checkbox instead.",
       "Do not leave a radio without a label."
     ]

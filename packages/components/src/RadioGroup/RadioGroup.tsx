@@ -18,12 +18,14 @@ export interface RadioGroupContextValue {
   disabled: boolean;
 }
 
-export const RadioGroupContext = createContext<RadioGroupContextValue>({
+const noGroup: RadioGroupContextValue = {
   name: '',
   value: '',
   onChange: noop,
   disabled: false,
-});
+};
+
+export const RadioGroupContext = createContext<RadioGroupContextValue>(noGroup);
 
 /**
  * useRadioGroup — read the nearest RadioGroup context.
@@ -33,12 +35,21 @@ export function useRadioGroup(): RadioGroupContextValue {
   return useContext(RadioGroupContext);
 }
 
+/**
+ * useParentRadioGroup — the same, but null when there is no RadioGroup around it.
+ * Radio and RadioV2 use it to tell whether a group is in charge.
+ */
+export function useParentRadioGroup(): RadioGroupContextValue | null {
+  const group = useContext(RadioGroupContext);
+  return group === noGroup ? null : group;
+}
+
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export interface RadioGroupProps {
   /** Accessible label for the group. Rendered as a <legend>. Required. */
   legend: string;
-  /** Shared name attribute for all Radio inputs. */
+  /** Shared name attribute for all radios in the group. */
   name: string;
   /** Currently selected radio value. */
   value: string;
@@ -46,9 +57,9 @@ export interface RadioGroupProps {
   onChange: (value: string) => void;
   /** Layout direction of radio items. Defaults to 'vertical'. */
   direction?: 'vertical' | 'horizontal';
-  /** Disables all Radio children. */
+  /** Disables all radios in the group. */
   disabled?: boolean;
-  /** Radio components to render. */
+  /** Radio or RadioV2 components to render. */
   children?: React.ReactNode;
   /** Additional CSS class names for the fieldset. */
   className?: string;
@@ -59,9 +70,9 @@ export interface RadioGroupProps {
 /**
  * RadioGroup
  *
- * Wraps Radio components in an accessible `<fieldset>` with a `<legend>`.
- * Provides name, value, onChange and disabled via context to child Radio
- * components. Implements arrow key navigation per the ARIA radio group pattern.
+ * Wraps Radio or RadioV2 components in an accessible `<fieldset>` with a `<legend>`.
+ * Provides name, value, onChange and disabled via context to the radios inside.
+ * Implements arrow key navigation per the ARIA radio group pattern.
  *
  * @example
  * <RadioGroup legend="Preferred size" name="size" value={size} onChange={setSize}>

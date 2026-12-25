@@ -1,35 +1,71 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Radio, RadioGroup } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Radio',
   component: Radio,
-  decorators: [
-    (Story) => (
-      <RadioGroup legend="Demo group" name="demo" value="a" onChange={() => {}}>
-        <Story />
-      </RadioGroup>
-    ),
-  ],
 } satisfies Meta<typeof Radio>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const inGroup: Story['decorators'] = [
+  (Story) => (
+    <RadioGroup legend="Demo group" name="demo" value="a" onChange={() => {}}>
+      <Story />
+    </RadioGroup>
+  ),
+];
+
 export const Default: Story = {
+  decorators: inGroup,
   args: { value: 'a', children: 'Option A' },
 };
 
 export const Selected: Story = {
+  decorators: inGroup,
   args: { value: 'a', children: 'Selected option' },
 };
 
 export const Disabled: Story = {
+  decorators: inGroup,
   args: { value: 'b', disabled: true, children: 'Disabled option' },
 };
 
+/* ─── Without a RadioGroup ───────────────────────────────────────────────────── */
+
+export const ControlledOnItsOwn: Story = {
+  args: { value: 'standard' },
+  render: () => {
+    const [delivery, setDelivery] = useState('standard');
+    return (
+      <fieldset>
+        <legend>Delivery</legend>
+        <Radio name="delivery" value="standard" checked={delivery === 'standard'} onChange={() => setDelivery('standard')}>
+          Standard
+        </Radio>
+        <Radio name="delivery" value="express" checked={delivery === 'express'} onChange={() => setDelivery('express')}>
+          Express
+        </Radio>
+      </fieldset>
+    );
+  },
+};
+
+export const DefaultChecked: Story = {
+  args: { value: 'daily' },
+  render: () => (
+    <fieldset>
+      <legend>Email</legend>
+      <Radio name="email" value="daily" defaultChecked>Every day</Radio>
+      <Radio name="email" value="weekly">Every week</Radio>
+    </fieldset>
+  ),
+};
+
 export const Accessibility: Story = {
+  decorators: inGroup,
   args: { value: 'a', children: 'Focus me with Tab, navigate with arrows' },
   parameters: {
     docs: {

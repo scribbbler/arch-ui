@@ -263,11 +263,6 @@
       "count": 1
     }
   },
-  "packages/components/src/Radio/Radio.tsx": {
-    "superui/no-direct-component-import": {
-      "count": 1
-    }
-  },
   "packages/components/src/RadioGroup/RadioGroup.test.tsx": {
     "superui/no-direct-component-import": {
       "count": 1

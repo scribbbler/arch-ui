@@ -1,5 +1,5 @@
 import React, { forwardRef, useId } from 'react';
-import { useRadioGroup } from '../RadioGroup/RadioGroup';
+import { useParentRadioGroup } from '../RadioGroup';
 import './Radio.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -7,6 +7,23 @@ import './Radio.css';
 export interface RadioProps {
   /** The value this radio represents. Compared against RadioGroup's selected value. */
   value: string;
+  /**
+   * Whether the radio is selected. Use it with onChange when there is no RadioGroup.
+   * Ignored inside a RadioGroup, which decides what is selected.
+   */
+  checked?: boolean;
+  /**
+   * Whether the radio starts out selected, when you don't control it with checked.
+   * Ignored inside a RadioGroup.
+   */
+  defaultChecked?: boolean;
+  /** Called when the radio is selected. Ignored inside a RadioGroup, which has its own. */
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  /**
+   * name forwarded to the native input. Radios that share a name are one set.
+   * Ignored inside a RadioGroup, which has its own.
+   */
+  name?: string;
   /** Disables this radio. Also disabled if parent RadioGroup is disabled. */
   disabled?: boolean;
   /** Label content rendered next to the radio circle. */
@@ -23,31 +40,42 @@ export interface RadioProps {
  * Radio
  *
  * Renders a real `<input type="radio">` for accessibility, with a custom CSS
- * visual circle. Must be used inside a RadioGroup — reads name, selectedValue,
- * onChange, and disabled via context.
+ * visual circle. Inside a RadioGroup, the group sets the name, what is selected and
+ * whether it is disabled. On its own, use checked with onChange, or defaultChecked.
  *
  * @example
  * <RadioGroup legend="Size" name="size" value={size} onChange={setSize}>
  *   <Radio value="sm">Small</Radio>
  *   <Radio value="lg">Large</Radio>
  * </RadioGroup>
+ *
+ * @example
+ * <Radio name="size" value="sm" checked={size === 'sm'} onChange={() => setSize('sm')}>
+ *   Small
+ * </Radio>
  */
 const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
-  { value, disabled: disabledProp = false, children, className, id: idProp },
+  {
+    value,
+    checked,
+    defaultChecked,
+    onChange,
+    name,
+    disabled: disabledProp = false,
+    children,
+    className,
+    id: idProp,
+  },
   ref
 ) {
   const generatedId = useId();
   const inputId = idProp ?? `superui-radio-${generatedId}`;
 
-  const {
-    name,
-    value: groupValue,
-    onChange,
-    disabled: groupDisabled,
-  } = useRadioGroup();
-
-  const isDisabled = disabledProp || groupDisabled;
-  const isSelected = groupValue === value;
+  const group = useParentRadioGroup();
+  const isDisabled = disabledProp || Boolean(group?.disabled);
+  /* undefined means that the browser keeps track. The stylesheet reads :checked, because a
+     radio gets no event when another one in its set is selected. */
+  const isSelected = group ? group.value === value : checked;
 
   const wrapperClasses = [
     'superui-radio',
@@ -59,14 +87,14 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
     .join(' ');
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    if (!isDisabled && e.target.checked) {
-      onChange(value);
-    }
+    if (isDisabled || !e.target.checked) return;
+    if (group) group.onChange(value);
+    else onChange?.(e);
   }
 
   /* The input has no tabIndex on purpose. Browsers already make radios that share
      a name one tab stop: the selected radio, or the first when none is selected.
-     The parent fieldset handles the arrow keys. */
+     RadioGroup handles the arrow keys. Without one, the browser does. */
   return (
     <label htmlFor={inputId} className={wrapperClasses}>
       <input
@@ -74,9 +102,10 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         id={inputId}
         type="radio"
         className="superui-radio__input"
-        name={name}
+        name={group ? group.name : name}
         value={value}
         checked={isSelected}
+        defaultChecked={isSelected === undefined ? defaultChecked : undefined}
         disabled={isDisabled}
         onChange={handleChange}
         aria-checked={isSelected}

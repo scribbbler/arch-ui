@@ -89,6 +89,9 @@
   }
 }
 
+/* :checked and not a class, because a radio the browser keeps track of has no class that
+   says so. :where() keeps these rules as weak as one with a class would be. */
+
 /* ─── Dot ────────────────────────────────────────────────────────────────────── */
 
 .superui-radio__circle::after {
@@ -101,7 +104,7 @@
   transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.superui-radio--selected .superui-radio__circle::after {
+.superui-radio__input:where(:checked) + .superui-radio__circle::after {
   transform: scale(1);
 }
 
@@ -113,7 +116,7 @@
 
 /* ─── Selected state ─────────────────────────────────────────────────────────── */
 
-.superui-radio--selected .superui-radio__circle {
+.superui-radio__input:where(:checked) + .superui-radio__circle {
   border-color: var(--radio-bg-checked);
   background-color: var(--radio-bg-checked);
 }
@@ -126,7 +129,7 @@
     background-color: var(--radio-bg-hover);
   }
 
-  .superui-radio--selected:hover .superui-radio__circle {
+  .superui-radio:hover .superui-radio__input:where(:checked) + .superui-radio__circle {
     border-color: var(--radio-bg-checked-hover);
     background-color: var(--radio-bg-checked-hover);
   }
@@ -136,7 +139,7 @@
   background-color: var(--radio-bg-active);
 }
 
-.superui-radio--selected:active .superui-radio__circle {
+.superui-radio:active .superui-radio__input:where(:checked) + .superui-radio__circle {
   border-color: var(--color-accent-control-active);
   background-color: var(--color-accent-control-active);
 }
@@ -156,7 +159,7 @@
   border-color: var(--color-border-danger);
 }
 
-.superui-radio--error.superui-radio--selected .superui-radio__input + .superui-radio__circle {
+.superui-radio--error .superui-radio__input:checked + .superui-radio__circle {
   border-color: var(--color-action-destructive);
   background-color: var(--color-action-destructive);
 }
