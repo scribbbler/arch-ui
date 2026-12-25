@@ -101,6 +101,54 @@ describe('ButtonGroup — interactivity', () => {
   });
 });
 
+describe('ButtonGroup — a button with its own onClick', () => {
+  it('calls that first, and then onChange', async () => {
+    const calls: string[] = [];
+    render(
+      <ButtonGroup onChange={(_event, index) => calls.push(`group ${index}`)}>
+        <Button>A</Button>
+        <Button onClick={() => calls.push('button')}>B</Button>
+      </ButtonGroup>,
+    );
+    await userEvent.click(screen.getByText('B'));
+    expect(calls).toEqual(['button', 'group 1']);
+  });
+
+  it('calls it in a group without onChange', async () => {
+    const onClick = vi.fn();
+    render(<ButtonGroup><Button onClick={onClick}>A</Button></ButtonGroup>);
+    await userEvent.click(screen.getByText('A'));
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('does not call onChange after preventDefault', async () => {
+    const onChange = vi.fn();
+    render(
+      <ButtonGroup onChange={onChange}>
+        <Button onClick={(event) => event.preventDefault()}>A</Button>
+      </ButtonGroup>,
+    );
+    await userEvent.click(screen.getByText('A'));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('calls neither when the button or the group is disabled', async () => {
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+    const onClick = vi.fn();
+    const onChange = vi.fn();
+    render(
+      <>
+        <ButtonGroup onChange={onChange}><Button disabled onClick={onClick}>A</Button></ButtonGroup>
+        <ButtonGroup onChange={onChange} disabled><Button onClick={onClick}>B</Button></ButtonGroup>
+      </>,
+    );
+    await user.click(screen.getByText('A'));
+    await user.click(screen.getByText('B'));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
 /* ─── Disabled ──────────────────────────────────────────────────────────────── */
 
 describe('ButtonGroup — disabled', () => {

@@ -30,7 +30,7 @@
     },
     "onChange": {
       "type": "(event: React.MouseEvent, index: number) => void",
-      "description": "Called when the user clicks a button. Receives the click event and the button index."
+      "description": "Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault."
     },
     "size": {
       "type": "'mini' | 'compact' | 'default' | 'large'",

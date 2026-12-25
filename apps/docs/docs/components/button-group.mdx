@@ -200,7 +200,7 @@ To disable one button, set `disabled` on that button.
 |---|---|---|---|
 | `mode` | `'radio' \| 'checkbox'` | `'radio'` | Selection mode. Radio for single, checkbox for multi-selection. |
 | `selected` | `number \| number[]` | -- | Currently selected index (radio) or indices (checkbox). |
-| `onChange` | `(event, index) => void` | -- | Called when the user clicks a button. |
+| `onChange` | `(event, index) => void` | -- | Called when the user clicks a button. Runs after the button's own `onClick`, and not if that calls `preventDefault`. |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size applied to all child buttons. |
 | `shape` | `'default' \| 'pill' \| 'circle' \| 'square'` | `'default'` | Shape applied to all child buttons. |
 | `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'secondary'` | Visual kind applied to all child buttons. |

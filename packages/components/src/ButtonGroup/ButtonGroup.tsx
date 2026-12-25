@@ -11,7 +11,10 @@ export interface ButtonGroupProps {
   mode?: ButtonGroupMode;
   /** Currently selected index (radio) or indices (checkbox). */
   selected?: number | number[];
-  /** Called when the user selects an option. */
+  /**
+   * Called when the user selects an option. Runs after the button's own `onClick`, and not if
+   * that calls `preventDefault`.
+   */
   onChange?: (event: React.MouseEvent, index: number) => void;
   /** Size applied to all child buttons. Defaults to 'default'. */
   size?: ButtonSize;
@@ -113,9 +116,9 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
             .filter(Boolean)
             .join(' '),
           onClick: (event: React.MouseEvent) => {
-            if (!childDisabled && onChange) {
-              onChange(event, index);
-            }
+            if (childDisabled) return;
+            (button.props.onClick as React.MouseEventHandler | undefined)?.(event);
+            if (!event.defaultPrevented) onChange?.(event, index);
           },
         });
       })}
