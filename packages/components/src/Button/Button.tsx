@@ -1,4 +1,5 @@
 import React, { forwardRef, ElementType, ComponentPropsWithRef } from 'react';
+import { getOwnColorStyle, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
 import './Button.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -57,7 +58,10 @@ export interface BaseButtonProps {
   size?: ButtonSize;
   /** Shape of the button. Defaults to 'default'. */
   shape?: ButtonShape;
-  /** Indicates that the button is selected (for toggle button groups). */
+  /**
+   * For a button that turns something on and off. Screen readers say whether it is on, so give
+   * `false` too when it's off. Leave it out for every other button.
+   */
   isSelected?: boolean;
   /** Disables the button. */
   disabled?: boolean;
@@ -69,6 +73,15 @@ export interface BaseButtonProps {
   startEnhancer?: React.ReactNode;
   /** A helper rendered at the end of the button. */
   endEnhancer?: React.ReactNode;
+  /**
+   * Puts a solid background and a soft edge behind the button, for use on a photo or a map.
+   */
+  hasBackground?: boolean;
+  /**
+   * Your own background and text color for this one button, instead of those of `kind`. For every
+   * button in a brand color, set the accent of the theme.
+   */
+  colors?: OwnColors;
   /** Stretches button to 100% container width. */
   fullWidth?: boolean;
   /** HTML button type. Defaults to 'button'. */
@@ -133,12 +146,14 @@ const Button = forwardRef(function Button(
     kind = 'primary',
     size = 'default',
     shape = 'default',
-    isSelected = false,
+    isSelected,
     disabled = false,
     isLoading = false,
     loadingText,
     startEnhancer,
     endEnhancer,
+    hasBackground = false,
+    colors,
     fullWidth = false,
     type = 'button',
     className,
@@ -150,6 +165,7 @@ const Button = forwardRef(function Button(
 ) {
   const Tag = (as ?? 'button') as ElementType;
   const isDisabled = disabled || isLoading;
+  const rootRef = useOwnColorCheck('Button', colors, ref);
 
   const classes = [
     'superui-button',
@@ -158,6 +174,8 @@ const Button = forwardRef(function Button(
     shape !== 'default' && `superui-button--shape-${shape}`,
     isSelected && 'superui-button--selected',
     isLoading && 'superui-button--loading',
+    hasBackground && 'superui-button--on-photo',
+    colors && `superui-button--own-colors ${OWN_COLORS_PRESSABLE_CLASS}`,
     fullWidth && 'superui-button--full-width',
     className,
   ]
@@ -187,13 +205,14 @@ const Button = forwardRef(function Button(
   return (
     <Tag
       {...elementProps}
-      ref={ref}
+      ref={rootRef}
       type={typeAttr}
       className={classes}
+      style={getOwnColorStyle(colors, elementProps.style as React.CSSProperties)}
       disabled={Tag === 'button' ? isDisabled : undefined}
       aria-disabled={isDisabledElement ? true : undefined}
       aria-busy={isLoading ? true : undefined}
-      aria-pressed={isSelected ? true : undefined}
+      aria-pressed={isSelected ?? elementProps['aria-pressed']}
       onClick={isDisabledElement ? stopClick : isDisabled ? undefined : onClick}
     >
       {isLoading ? (

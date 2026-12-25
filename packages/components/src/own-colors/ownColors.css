@@ -1,0 +1,21 @@
+/* Own colors — see decisions/0042-let-people-bring-their-own-colors.md.
+   The class is repeated so that it wins over the colors of a component's own look, in any
+   order of the stylesheets. Disabled and high contrast styles of a component still win. */
+
+.superui-own-colors.superui-own-colors {
+  background-color: var(--superui-own-background);
+  color: var(--superui-own-text);
+}
+
+/* Hover and pressed add a thin layer of the text color, so it shows on light and dark. */
+@media (hover: hover) {
+  .superui-own-colors.superui-own-colors--pressable:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-image: linear-gradient(color-mix(in srgb, var(--superui-own-text) 8%, transparent) 0 0);
+    color: var(--superui-own-text);
+  }
+}
+
+.superui-own-colors.superui-own-colors--pressable:active:not(:disabled):not([aria-disabled="true"]) {
+  background-image: linear-gradient(color-mix(in srgb, var(--superui-own-text) 16%, transparent) 0 0);
+  color: var(--superui-own-text);
+}

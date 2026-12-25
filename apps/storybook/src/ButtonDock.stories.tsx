@@ -84,3 +84,12 @@ export const Sticky: Story = {
     </div>
   ),
 };
+
+export const WithNote: Story = {
+  args: {
+    position: 'sticky',
+    note: 'You can cancel for free until Friday.',
+    primaryAction: <Button fullWidth>Book this class</Button>,
+    secondaryAction: <Button kind="secondary" fullWidth>Save for later</Button>,
+  },
+};

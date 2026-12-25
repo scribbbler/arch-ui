@@ -325,6 +325,39 @@
   background-image: none;
 }
 
+/* ─── On a photo or a map ───────────────────────────────────────────────────── */
+/* Quiet kinds have no fill, so they get the page's. The edge keeps every kind visible on a
+   picture of its own color. */
+
+.superui-button--on-photo {
+  box-shadow: var(--shadow-component-md);
+}
+
+.superui-button--on-photo:is(
+  .superui-button--tertiary,
+  .superui-button--minimal,
+  .superui-button--danger-tertiary
+) {
+  background-color: var(--color-background-default);
+}
+
+.superui-button--on-photo.superui-button--minimal {
+  padding-inline: var(--button-padding-x-small);
+}
+
+/* ─── Own colors ─────────────────────────────────────────────────────────────── */
+/* The fill and the text come from own-colors/ownColors.css. Selected shows as a ring, because
+   the fill has to stay. */
+
+.superui-button--own-colors .superui-button__spinner.superui-button__spinner {
+  color: inherit;
+}
+
+.superui-button--selected.superui-button--own-colors {
+  outline: var(--button-ring-width) solid var(--color-border-selected);
+  box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
+}
+
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
 
 .superui-button:disabled,
@@ -348,6 +381,13 @@
 .superui-button[aria-disabled="true"]:not(.superui-button--loading):focus-visible {
   outline: var(--button-ring-width) solid var(--color-border-focus);
   box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
+}
+
+/* On a picture the ring gets a second gap around it, so it shows on any color. */
+.superui-button--on-photo.superui-button--on-photo:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--button-ring-width) var(--button-ring-inner),
+    0 0 0 calc(2 * var(--button-ring-width)) var(--color-background-default);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

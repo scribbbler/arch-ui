@@ -35,3 +35,11 @@ export const DangerPrimary: Story = {
     children: 'Delete',
   },
 };
+
+export const Paused: Story = {
+  args: { initialTime: 30, isPaused: true, onTimeout: () => undefined, children: 'Hold my wheel' },
+};
+
+export const MoreTime: Story = {
+  args: { initialTime: 20, moreTime: 30, onTimeout: () => undefined, children: 'Confirm my wheel' },
+};

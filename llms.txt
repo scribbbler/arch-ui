@@ -44,10 +44,10 @@ Banner — A full-width top-of-page announcement bar.
 BottomNavigation — Mobile bottom tab bar navigation for switching between top-level views.
 Box — Generic container with token-based styling props.
 Breadcrumbs — An ordered list of links showing the user's location in a hierarchy.
-Button — A button with 7 kinds, 4 sizes, 5 shapes, and a loading state. For an icon-only button use shape="circle" or "square" with an aria-label.
-ButtonDock — A fixed-position bottom action bar for primary and secondary actions.
-ButtonGroup — A group of mutually exclusive (radio) or multi-select (checkbox) buttons.
-ButtonTimed — A Button with a built-in countdown.
+Button — A button with 7 kinds, 4 sizes, 5 shapes, and a loading state. For an icon-only button use shape="circle" or "square" with an aria-label. On a photo, set hasBackground. For one button in its own color, use colors={{ background, text }}.
+ButtonDock — A bar at the bottom of the screen for the main and secondary actions, with room for a short note above them.
+ButtonGroup — A group of buttons to pick one (radio), pick several (checkbox), or just press. overflow="wrap" or "scroll" when they may not fit.
+ButtonTimed — A Button with a built-in countdown. Set moreTime to let people add seconds, and isPaused to stop the clock.
 Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
 Card — A surface container for grouping related content with optional clickability.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.

@@ -10,6 +10,15 @@
   isolation: isolate;
 }
 
+/* ─── With a button for more time ───────────────────────────────────────────── */
+
+.superui-button-timed-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+}
+
 /* ─── Progress overlay ──────────────────────────────────────────────────────── */
 /* ::before is the overlay, which shrinks toward the inline-start edge. */
 

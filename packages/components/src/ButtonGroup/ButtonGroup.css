@@ -23,18 +23,10 @@
 }
 
 /* ─── Wrap behaviour ────────────────────────────────────────────────────────── */
+/* Scrolling comes from scroll-row/scroll-row.css. */
 
 .superui-button-group--wrap {
   flex-wrap: wrap;
-}
-
-.superui-button-group--nowrap {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.superui-button-group--nowrap::-webkit-scrollbar {
-  display: none;
 }
 
 /* ─── Padding variants — PADDING.default uses scale600 (16px) ─────────────── */
@@ -146,4 +138,9 @@
 
 .superui-button-group--disabled {
   pointer-events: none;
+}
+
+/* A row of disabled buttons can still be scrolled. */
+.superui-button-group--disabled.superui-button-group--scroll {
+  pointer-events: auto;
 }

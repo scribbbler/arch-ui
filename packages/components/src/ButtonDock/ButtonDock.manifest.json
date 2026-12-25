@@ -11,7 +11,9 @@
     "ariaAttributes": [],
     "notes": [
       "The primary action is first in tab order, also in the wide layout, where it sits at the end of the row.",
-      "Actions are passed as ReactNode so consumers control the button semantics."
+      "Actions are passed as ReactNode so consumers control the button semantics.",
+      "The note comes before the buttons for screen readers and the keyboard.",
+      "At the bottom of a phone it leaves room for the home bar, when the page sets viewport-fit=cover."
     ]
   },
   "props": {
@@ -35,6 +37,10 @@
       "default": "'fixed'",
       "description": "Controls whether the dock is fixed to the viewport or sticky within its scroll container."
     },
+    "note": {
+      "type": "ReactNode",
+      "description": "A short note or other content above the buttons, such as a price or a checkbox."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -56,7 +62,10 @@
     "button-dock-gap",
     "button-dock-padding",
     "color-background-default",
+    "color-text-default",
     "spacing-control-gap",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
     "z-semantic-sticky"
   ]
 }

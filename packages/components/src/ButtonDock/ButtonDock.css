@@ -10,6 +10,8 @@
   gap: var(--button-dock-gap);
   width: 100%;
   padding-block: var(--button-dock-padding);
+  /* The phone's home bar needs its own room, if the page draws behind it. */
+  padding-block-end: max(var(--button-dock-padding), env(safe-area-inset-bottom));
   padding-inline: var(--button-dock-padding);
   background-color: var(--color-background-default);
   box-sizing: border-box;
@@ -62,6 +64,15 @@
     flex-direction: row;
     align-items: center;
   }
+}
+
+/* ─── Note ──────────────────────────────────────────────────────────────────── */
+
+.superui-button-dock__note {
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  overflow-wrap: anywhere;
 }
 
 /* ─── Primary action slot ───────────────────────────────────────────────────── */

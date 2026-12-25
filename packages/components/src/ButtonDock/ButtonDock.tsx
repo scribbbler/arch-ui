@@ -6,6 +6,8 @@ import './ButtonDock.css';
 export type ButtonDockPosition = 'fixed' | 'sticky';
 
 export interface ButtonDockProps {
+  /** A short note or other content above the buttons, such as a price or a checkbox. */
+  note?: React.ReactNode;
   /** Primary action button (typically a full-width Button). */
   primaryAction?: React.ReactNode;
   /** Secondary action button rendered below the primary action, or at the start when wide. */
@@ -38,6 +40,7 @@ export interface ButtonDockProps {
 const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
   function ButtonDock(
     {
+      note,
       primaryAction,
       secondaryAction,
       dismissAction,
@@ -56,6 +59,7 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
 
     return (
       <div ref={ref} className={classes} role="contentinfo">
+        {note && <div className="superui-button-dock__note">{note}</div>}
         <div className="superui-button-dock__actions">
           {primaryAction && (
             <div className="superui-button-dock__primary">{primaryAction}</div>

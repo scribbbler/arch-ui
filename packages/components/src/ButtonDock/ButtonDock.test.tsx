@@ -142,3 +142,17 @@ describe('ButtonDock — layout', () => {
     expect(screen.getByRole('button', { name: 'Save draft' })).toHaveFocus();
   });
 });
+
+describe('ButtonDock — note', () => {
+  it('shows a note above the buttons, and before them for screen readers', () => {
+    render(<ButtonDock note="Free until Friday" primaryAction={<button>Book</button>} />);
+    const note = screen.getByText('Free until Friday');
+    expect(note).toHaveClass('superui-button-dock__note');
+    expect(note.compareDocumentPosition(screen.getByText('Book'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('leaves the place out without a note', () => {
+    const { container } = render(<ButtonDock primaryAction={<button>Book</button>} />);
+    expect(container.querySelector('.superui-button-dock__note')).toBeNull();
+  });
+});

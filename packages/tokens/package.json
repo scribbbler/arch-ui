@@ -11,6 +11,10 @@
     "./accent": {
       "types": "./scripts/accent-from-color.d.mts",
       "default": "./scripts/accent-from-color.mjs"
+    },
+    "./color": {
+      "types": "./scripts/color.d.mts",
+      "default": "./scripts/color.mjs"
     }
   },
   "scripts": {

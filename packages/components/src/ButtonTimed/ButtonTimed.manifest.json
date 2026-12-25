@@ -9,16 +9,14 @@
       "Enter",
       "Space"
     ],
-    "ariaAttributes": [
-      "aria-live"
-    ],
+    "ariaAttributes": [],
     "notes": [
-      "The seconds left are part of the button's accessible name and sit in an aria-live='polite' region that updates every second.",
       "The progress overlay is decorative and hidden from assistive technology with aria-hidden.",
       "The focus ring uses var(--color-border-focus) via :focus-visible, and the overlay never covers it.",
       "With prefers-reduced-motion, the overlay steps once per second instead of moving smoothly.",
       "disabled uses the native attribute, so the button can't be focused or clicked while the countdown is paused.",
-      "There is no built-in way to extend or turn off the time limit. Provide one in the surrounding interface (WCAG 2.2.1)."
+      "The seconds left are part of the button's accessible name. Screen readers hear the time at the start, at 30 and 10 seconds if half the time or more has passed, and after adding time. They don't hear every second.",
+      "People need a way to get more time (WCAG 2.2.1). Set moreTime, unless nothing is lost when the time runs out."
     ]
   },
   "props": {
@@ -45,11 +43,6 @@
       "default": false,
       "description": "Disables the button, pauses the countdown, and hides the overlay. Enabling it again resumes from the same point."
     },
-    "className": {
-      "type": "string",
-      "default": "undefined",
-      "description": "Additional CSS class names applied to the root element."
-    },
     "children": {
       "type": "ReactNode",
       "description": "Button label. The seconds left are added after it."
@@ -57,6 +50,28 @@
     "onClick": {
       "type": "MouseEventHandler<HTMLButtonElement>",
       "description": "Called when the user activates the button. It doesn't stop the countdown: unmount or disable the button if onTimeout should no longer run."
+    },
+    "isPaused": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Stops the countdown, and people can still press the button. It goes on from the same moment. Start with true to begin later."
+    },
+    "moreTime": {
+      "type": "number",
+      "description": "Shows a second button that adds this many seconds. Offer it whenever running out of time costs people something."
+    },
+    "onMoreTime": {
+      "type": "() => void",
+      "description": "Called when someone asks for more time."
+    },
+    "labels": {
+      "type": "Partial<ButtonTimedLabels>",
+      "description": "Replaces the built-in words: time, timeLeft and moreTime."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names applied to the root element."
     }
   },
   "usage": {
@@ -73,19 +88,20 @@
     ]
   },
   "tokens": [
-    "z-semantic-behind",
     "button-radius",
     "button-radius-small",
-    "color-background-progress",
-    "motion-semantic-easing-linear",
+    "button-ring-inner",
+    "button-ring-width",
     "color-accent-control-active",
-    "color-background-track",
-    "color-feedback-danger-bg",
+    "color-accent-layer-active",
     "color-accent-layer-hover",
     "color-background-hover",
-    "color-accent-layer-active",
+    "color-background-progress",
+    "color-background-track",
+    "color-feedback-danger-bg",
+    "motion-semantic-easing-linear",
+    "spacing-control-gap",
     "typography-emphasis-regular",
-    "button-ring-width",
-    "button-ring-inner"
+    "z-semantic-behind"
   ]
 }

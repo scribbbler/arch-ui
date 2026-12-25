@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
 import { ButtonGroup } from './ButtonGroup';
 import { Button } from '../Button';
 
@@ -261,5 +262,42 @@ describe('ButtonGroup — fragments', () => {
       </ButtonGroup>
     );
     expect(pressed()).toEqual([true]);
+  });
+});
+
+/* ─── Overflow, names and states ─────────────────────────────────────────────── */
+
+describe('ButtonGroup — when the buttons do not fit', () => {
+  it.each([
+    ['wrap', 'superui-button-group--wrap'],
+    ['scroll', 'superui-scroll-row'],
+  ] as const)('can %s', async (overflow, name) => {
+    const { container } = render(
+      <ButtonGroup overflow={overflow} aria-label="Clay"><Button>Raku</Button></ButtonGroup>
+    );
+    expect(screen.getByRole('group', { name: 'Clay' })).toHaveClass(name);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('does neither unless asked', () => {
+    render(<ButtonGroup><Button>Raku</Button></ButtonGroup>);
+    expect(screen.getByRole('group')).not.toHaveClass('superui-button-group--wrap', 'superui-scroll-row');
+  });
+});
+
+describe('ButtonGroup — what is on', () => {
+  const pressed = () => screen.getAllByRole('button').map((item) => item.getAttribute('aria-pressed'));
+  const buttons = [<Button key="a">Raku</Button>, <Button key="b">Bone china</Button>];
+
+  it('says which buttons are off as well', () => {
+    const { rerender } = render(<ButtonGroup selected={1}>{buttons}</ButtonGroup>);
+    expect(pressed()).toEqual(['false', 'true']);
+    rerender(<ButtonGroup mode="checkbox" selected={[]}>{buttons}</ButtonGroup>);
+    expect(pressed()).toEqual(['false', 'false']);
+  });
+
+  it('says nothing about it when the buttons are plain actions', () => {
+    render(<ButtonGroup>{buttons}</ButtonGroup>);
+    expect(pressed()).toEqual([null, null]);
   });
 });

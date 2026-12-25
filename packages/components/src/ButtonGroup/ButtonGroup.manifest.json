@@ -13,9 +13,10 @@
       "aria-pressed (on each child Button via isSelected)"
     ],
     "notes": [
-      "Each child Button receives isSelected which sets aria-pressed.",
       "When disabled is true on the group, all child buttons are disabled and show their disabled colors. A child with its own disabled stays disabled when the group isn't.",
-      "The root element has role=\"group\" to associate the buttons semantically."
+      "The root element has role=\"group\" to associate the buttons semantically.",
+      "Each button has aria-pressed true or false when selected is given, and none when it isn't.",
+      "A row that scrolls has no tab stop of its own: focus moves from button to button, and the row follows."
     ]
   },
   "props": {
@@ -26,7 +27,7 @@
     },
     "selected": {
       "type": "number | number[]",
-      "description": "Currently selected index (radio mode) or array of selected indices (checkbox mode)."
+      "description": "The selected index (radio mode) or indices (checkbox mode). Use [] while nothing is chosen. Leave it out when the buttons are plain actions: they then have no on or off state."
     },
     "onChange": {
       "type": "(event: React.MouseEvent, index: number) => void",
@@ -56,6 +57,14 @@
       "type": "ReactNode",
       "description": "Button elements to render inside the group."
     },
+    "overflow": {
+      "type": "'wrap' | 'scroll'",
+      "description": "What happens when the buttons don't fit: go on a new line, or scroll sideways. Without it they stay on one line and can stick out."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What the group is for. Screen readers say it before the first button."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -67,7 +76,9 @@
       "Use ButtonGroup for toggle-style selection between a small set of options.",
       "Keep the number of options between 2 and 5 for best usability.",
       "Use radio mode for mutually exclusive choices, checkbox mode for multi-select.",
-      "Pass Button components as children."
+      "Pass Button components as children.",
+      "Name the group with aria-label or aria-labelledby.",
+      "Use overflow='wrap' to show every choice, and 'scroll' where there is room for one line only."
     ],
     "dont": [
       "Do not mix different component types as children — only use Button.",

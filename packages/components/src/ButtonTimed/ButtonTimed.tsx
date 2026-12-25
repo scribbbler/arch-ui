@@ -1,5 +1,7 @@
 import React, { forwardRef, useState, useEffect, useRef } from 'react';
+import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
+import { DEFAULT_LABELS, type ButtonTimedLabels } from './ButtonTimed.labels';
 import './ButtonTimed.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -23,6 +25,20 @@ export interface ButtonTimedProps {
   kind?: ButtonTimedKind;
   /** Size. Defaults to 'default'. */
   size?: ButtonTimedSize;
+  /**
+   * Stops the countdown, and people can still press the button. It goes on from the same moment.
+   * Start with `true` to begin the countdown later.
+   */
+  isPaused?: boolean;
+  /**
+   * Shows a second button that adds this many seconds. Offer it whenever running out of time
+   * costs people something.
+   */
+  moreTime?: number;
+  /** Called when someone asks for more time. */
+  onMoreTime?: () => void;
+  /** Replaces the built-in words. */
+  labels?: Partial<ButtonTimedLabels>;
   /** Disables the button and pauses the countdown. Enabling it resumes from the same point. */
   disabled?: boolean;
   /** Additional class names. */
@@ -51,6 +67,9 @@ const sizeClassMap: Record<ButtonTimedSize, string> = {
   large: 'superui-button-timed--large',
 };
 
+/** Besides the start, the time left is said at these seconds, if half the time or more has passed. */
+const SPOKEN_AT = [30, 10];
+
 /** Whole seconds to display. A started second counts in full. */
 const toSeconds = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
 
@@ -68,6 +87,11 @@ const toSeconds = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
  *   Undo
  * </ButtonTimed>
  * // Renders: "Undo (15s)" → "Undo (14s)" → ... → calls onTimeout
+ *
+ * @example
+ * <ButtonTimed initialTime={60} moreTime={30} onTimeout={release} onClick={confirm}>
+ *   Confirm your wheel
+ * </ButtonTimed>
  */
 const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function ButtonTimed(
   {
@@ -76,6 +100,10 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
     kind = 'primary',
     size = 'default',
     disabled = false,
+    isPaused = false,
+    moreTime,
+    onMoreTime,
+    labels,
     className,
     children,
     onClick,
@@ -83,16 +111,24 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
   ref
 ) {
   const [remaining, setRemaining] = useState(() => toSeconds(initialTime * 1000));
+  /* A full bar, in seconds. Extra time can make it longer than initialTime. */
+  const [total, setTotal] = useState(initialTime);
+  const [extensions, setExtensions] = useState(0);
   const [started, setStarted] = useState(false);
   const [previousTime, setPreviousTime] = useState(initialTime);
   const msLeftRef = useRef(0);
+  const extraMsRef = useRef(0);
   const finishedRef = useRef(false);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
   const onTimeoutRef = useRef(onTimeout);
+  const text = { ...DEFAULT_LABELS, ...labels };
+  const isStopped = disabled || isPaused;
 
   if (initialTime !== previousTime) {
     setPreviousTime(initialTime);
     setRemaining(toSeconds(initialTime * 1000));
+    setTotal(initialTime);
   }
 
   /* Keep callback ref fresh without restarting timer */
@@ -103,6 +139,7 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
   /* Reset the countdown. Must stay above the effect that runs it. */
   useEffect(() => {
     msLeftRef.current = initialTime * 1000;
+    extraMsRef.current = 0;
     finishedRef.current = false;
     /* Holds the overlay still in server-rendered HTML until the timer runs. */
     setStarted(true);
@@ -111,7 +148,9 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
   /* Run the countdown. Measures elapsed time, so it stays in step with the
      overlay when timers are late, and keeps part-seconds when paused. */
   useEffect(() => {
-    if (disabled || finishedRef.current) return;
+    msLeftRef.current += extraMsRef.current;
+    extraMsRef.current = 0;
+    if (isStopped || finishedRef.current) return;
 
     const startedAt = performance.now();
     const msAtStart = msLeftRef.current;
@@ -121,7 +160,7 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
     /* A browser can start the animation late, such as in a background tab. */
     const syncOverlay = (msLeft: number) => {
       progressRef.current?.getAnimations?.({ subtree: true }).forEach((animation) => {
-        animation.currentTime = initialTime * 1000 - Math.max(0, msLeft);
+        animation.currentTime = total * 1000 - Math.max(0, msLeft);
       });
     };
 
@@ -146,7 +185,30 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
       clearTimeout(timer);
       msLeftRef.current = getMsLeft();
     };
-  }, [disabled, initialTime]);
+  }, [isStopped, initialTime, total, extensions]);
+
+  /* Says the time left at the start and near the end. Every second would be too much. */
+  const announce = useAnnouncer();
+  const spokenRef = useRef<{ time: number; at: number } | null>(null);
+  const isRunning = started && !isStopped;
+  useEffect(() => {
+    if (!isRunning || remaining === 0) return;
+    const before = spokenRef.current?.time === initialTime ? spokenRef.current.at : Infinity;
+    const isStart = before === Infinity;
+    const isStep = SPOKEN_AT.some((step) => before > step && remaining <= step && step <= total / 2);
+    spokenRef.current = { time: initialTime, at: remaining };
+    if (isStart || isStep) announce(`${labelRef.current?.textContent}, ${text.timeLeft(remaining)}`);
+  });
+
+  const addTime = (seconds: number) => {
+    extraMsRef.current += seconds * 1000;
+    const next = remaining + seconds;
+    setRemaining(next);
+    setTotal(Math.max(total, next));
+    setExtensions((count) => count + 1);
+    announce(text.timeLeft(next));
+    onMoreTime?.();
+  };
 
   const classes = [
     'superui-button-timed',
@@ -160,17 +222,17 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
 
   const progressClasses = [
     'superui-button-timed__progress',
-    started && !disabled && 'superui-button-timed__progress--running',
+    isRunning && 'superui-button-timed__progress--running',
   ]
     .filter(Boolean)
     .join(' ');
 
   const progressVars = {
-    '--superui-button-timed-duration': `${initialTime}s`,
-    '--superui-button-timed-progress': remaining / (toSeconds(initialTime * 1000) || 1),
+    '--superui-button-timed-duration': `${total}s`,
+    '--superui-button-timed-progress': remaining / (toSeconds(total * 1000) || 1),
   } as React.CSSProperties;
 
-  return (
+  const button = (
     <Button
       ref={ref}
       kind={kind}
@@ -187,11 +249,24 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
         style={progressVars}
         aria-hidden="true"
       />
-      <span className="superui-button-timed__label">{children}</span>{' '}
-      <span className="superui-button-timed__timer" aria-live="polite">
-        ({remaining}s)
-      </span>
+      <span ref={labelRef} className="superui-button-timed__label">{children}</span>{' '}
+      <span className="superui-button-timed__timer">{text.time(remaining)}</span>
     </Button>
+  );
+
+  if (!moreTime) return button;
+  return (
+    <span className="superui-button-timed-row">
+      {button}
+      <Button
+        kind="tertiary"
+        size={size}
+        disabled={disabled || remaining === 0}
+        onClick={() => addTime(moreTime)}
+      >
+        {text.moreTime(moreTime)}
+      </Button>
+    </span>
   );
 });
 

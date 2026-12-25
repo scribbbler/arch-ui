@@ -27,9 +27,9 @@ describe('ButtonTimed — rendering', () => {
     expect(screen.getByText('(10s)')).toBeInTheDocument();
   });
 
-  it('timer has aria-live="polite"', () => {
+  it('is not a live region, so nobody hears every second', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Undo</ButtonTimed>);
-    expect(screen.getByText('(5s)')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByText('(5s)').closest('[aria-live]')).toBeNull();
   });
 
   it('applies a custom className', () => {
@@ -272,5 +272,90 @@ describe('ButtonTimed — countdown', () => {
     const html = renderToString(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Undo</ButtonTimed>);
     expect(html).toContain('superui-button-timed__progress');
     expect(html).not.toContain('--running');
+  });
+});
+
+describe('ButtonTimed — pausing, more time and what is said', () => {
+  const said = () =>
+    Array.from(document.querySelectorAll('.superui-announcer[aria-live="polite"] > *'), (line) => line.textContent);
+  const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => {
+    vi.useRealTimers();
+    document.querySelectorAll('.superui-announcer').forEach((region) => region.remove());
+  });
+
+  it('waits while paused, and can still be pressed', () => {
+    const onClick = vi.fn();
+    const onTimeout = vi.fn();
+    const get = (isPaused: boolean) => (
+      <ButtonTimed initialTime={5} isPaused={isPaused} onTimeout={onTimeout} onClick={onClick}>Undo</ButtonTimed>
+    );
+    const { rerender } = render(get(true));
+    wait(60000);
+    expect(screen.getByRole('button')).toHaveTextContent('Undo (5s)');
+    fireEvent.click(screen.getByRole('button'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+
+    rerender(get(false));
+    wait(2000);
+    rerender(get(true));
+    wait(9000);
+    expect(screen.getByRole('button')).toHaveTextContent('Undo (3s)');
+    expect(onTimeout).not.toHaveBeenCalled();
+    rerender(get(false));
+    wait(3000);
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([true, false])('adds time without losing part of a second, in strict mode: %s', (isStrict) => {
+    const onTimeout = vi.fn();
+    const onMoreTime = vi.fn();
+    render(
+      <ButtonTimed initialTime={10} moreTime={20} onMoreTime={onMoreTime} onTimeout={onTimeout}>Hold</ButtonTimed>,
+      { reactStrictMode: isStrict }
+    );
+    const [hold, more] = screen.getAllByRole('button');
+    expect(more).toHaveAccessibleName('Add 20 seconds');
+    wait(4500);
+    fireEvent.click(more);
+    expect(onMoreTime).toHaveBeenCalledTimes(1);
+    expect(hold).toHaveTextContent('Hold (26s)');
+    wait(25400);
+    expect(onTimeout).not.toHaveBeenCalled();
+    wait(200);
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+    expect(more).toBeDisabled();
+  });
+
+  it('adds time while paused too', () => {
+    render(<ButtonTimed isPaused initialTime={10} moreTime={20} onTimeout={vi.fn()}>Hold</ButtonTimed>);
+    fireEvent.click(screen.getByRole('button', { name: 'Add 20 seconds' }));
+    wait(3000);
+    expect(screen.getAllByRole('button')[0]).toHaveTextContent('Hold (30s)');
+  });
+
+  it('says the time at the start, near the end and after adding time', () => {
+    render(<ButtonTimed initialTime={25} moreTime={60} onTimeout={vi.fn()}>Hold</ButtonTimed>);
+    wait(150);
+    expect(said()).toEqual(['Hold, 25 seconds left']);
+    wait(14900);
+    expect(said()).toEqual([]);
+    wait(100);
+    expect(said()).toEqual(['Hold, 10 seconds left']);
+    fireEvent.click(screen.getByRole('button', { name: 'Add 60 seconds' }));
+    wait(150);
+    expect(said()).toContain('1 minute 10 seconds left');
+  });
+
+  it('takes other words', () => {
+    render(
+      <ButtonTimed initialTime={9} moreTime={5} onTimeout={vi.fn()} labels={{ time: (s) => `${s} s`, moreTime: () => 'Mehr Zeit' }}>
+        Halten
+      </ButtonTimed>
+    );
+    expect(screen.getByRole('button', { name: 'Halten 9 s' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mehr Zeit' })).toBeInTheDocument();
   });
 });

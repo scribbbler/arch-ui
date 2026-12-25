@@ -2,399 +2,378 @@
 sidebar_label: Button
 sidebar_position: 1
 title: "Button"
-description: "A button lets people take an action, such as saving, sending, or deleting."
+description: "Use a button when someone is about to do something, like book a class or delete a recipe."
+keywords: [action, call to action, CTA]
 eyebrow: "BUTTONS"
 status: "Stable"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import Guidance from '@site/src/components/Guidance';
 import { Button } from '../../../../packages/components/src/Button';
-import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
-import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
-import { FavoriteIcon } from '@superuikit/icons/FavoriteIcon';
 import { AddIcon } from '@superuikit/icons/AddIcon';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
+import { FavoriteIcon } from '@superuikit/icons/FavoriteIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
-export const B = ({children, label, ...rest}) => (
-  <Button {...rest}>{label || children}</Button>
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const layer = (token) => ({backgroundImage: `linear-gradient(var(--${token}) 0 0)`});
-
-export const ring = {outline: 'var(--button-ring-width) solid var(--color-border-focus)', boxShadow: 'inset 0 0 0 var(--button-ring-width) var(--button-ring-inner)'};
-
-export const StateTable = ({kind, rows}) => (
-  <table>
-    <thead>
-      <tr><th>State</th><th>Example</th><th>Text and icons</th><th>Container</th></tr>
-    </thead>
-    <tbody>
-      {rows.map(({state, text, box, over, ...demo}) => (
-        <tr key={state}>
-          <td>{state}</td>
-          <td><Button kind={kind} {...demo}>Label</Button></td>
-          <td><code>{text}</code></td>
-          <td>{box === 'transparent' ? 'Transparent' : <code>{box}</code>}{over && <> with <code>{over}</code> on top</>}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+export const Row = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
 );
+
+export const Photo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: 'url(/img/components/studio-shelf.svg) center / cover'}}>{children}</div>
+);
+
+export const EmailToggle = () => {
+  const [isOn, setIsOn] = useState(true);
+  return (
+    <Button kind="tertiary" isSelected={isOn} onClick={() => setIsOn((on) => !on)}>Email me</Button>
+  );
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
-
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0', textAlign: 'center'}}>
-  <div style={{background: '#282828', borderRadius: '12px', padding: '40px', maxWidth: '600px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-    <div style={{background: 'white', borderRadius: '12px', padding: '24px', width: '280px'}}>
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid #E8E8E8'}}><span>Color</span><B label="Change" kind="secondary" style={{padding: '8px 16px', fontSize: '14px'}} /></div>
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid #E8E8E8'}}><span>Text</span><B label="Change" kind="secondary" style={{padding: '8px 16px', fontSize: '14px'}} /></div>
-      <div style={{marginTop: '16px'}}><B label="Preview" kind="primary" style={{width: '100%', padding: '14px'}} /></div>
-    </div>
-  </div>
-</div>
-
-**Common alternative names**
-
-Action, call to action, CTA
-
----
-
-## Principles
-
-### Actionable
-The label tells people what will happen when they press the button.
-
-### Contextual
-A button sits close to the content it affects, and its emphasis matches how much it matters there.
-
-### Concise
-One short phrase covers one action. Supporting detail belongs in the text around the button.
-
----
-
-## Anatomy
-
-A button is a container holding a label, an icon, or both. Icons go in the start or end slot, before or after the label.
-
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '32px', justifyContent: 'center', textAlign: 'center'}}>
-<div>
-  <B label="Label" />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>Label only</div>
-</div>
-<div>
-  <B label="Label" startEnhancer={<FavoriteIcon />} />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>Start icon</div>
-</div>
-<div>
-  <B label="Label" endEnhancer={<ArrowForwardIcon />} />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>End icon</div>
-</div>
-<div>
-  <B shape="circle" kind="secondary" startEnhancer={<AddIcon />} aria-label="Add item" />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>Icon only</div>
-</div>
-</div>
-</div>
-
----
-
-### Shape
-
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '32px', justifyContent: 'center', textAlign: 'center'}}>
-<div>
-  <B label="Label" kind="secondary" />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>default</div>
-</div>
-<div>
-  <B label="Label" kind="secondary" shape="pill" />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>pill</div>
-</div>
-<div>
-  <B label="Label" kind="secondary" shape="round" />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>round</div>
-</div>
-<div>
-  <B kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>circle</div>
-</div>
-<div>
-  <B kind="secondary" shape="square" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
-  <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>square</div>
-</div>
-</div>
-</div>
-
-| Shape | Use for |
-|-------|---------|
-| `default` | Most buttons, and every full-width button. |
-| `pill` | Short actions placed in line with other content or controls. |
-| `round` | Looks the same as `pill`. Pick one name and use it consistently. |
-| `circle` | A single icon, or one or two characters. |
-| `square` | Same as `circle`, where straight edges suit the layout better. |
-
-Circle and square buttons have a fixed width and height and clip anything that doesn't fit. If the action needs a visible name, use a labelled button instead.
-
----
-
-## Usage
-
-### Which button when
-
-| You need | Use | Notes |
-|----------|-----|-------|
-| The one main action in a view | `primary` | One per view, dialog, or form. |
-| Most other actions | `secondary` | The everyday choice, including actions inside lists and cards. |
-| A low-emphasis action, such as cancel or skip | `tertiary` | No container until hovered or pressed. |
-| The quietest action, in line with text | `minimal` | No container in any enabled state and no side padding, so it lines up with nearby text. |
-| To start something hard to undo | `dangerSecondary` | Opens a confirmation. Use `dangerTertiary` where space is tight or the action repeats, such as in table rows. |
-| To confirm something hard to undo | `dangerPrimary` | Belongs in the confirmation dialog. |
-| To go to another page | [Link](/components/link) | Use `as="a"` when a link needs to look like a button. |
-| To pick from a small set of options | [Button group](/components/button-group) | Handles single or multiple selection. |
-| To keep form actions in reach at the bottom of the screen | [Button dock](/components/button-dock) | Holds a main, a secondary, and a dismiss action. |
-| An action that runs by itself after a countdown | [Timed button](/components/timed-button) | Only for optional steps that are safe to run without a decision. |
-
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'center'}}>
-  <B label="Primary" kind="primary" />
-  <B label="Secondary" kind="secondary" />
-  <B label="Tertiary" kind="tertiary" />
-  <B label="Minimal" kind="minimal" />
-</div>
-</div>
-
-#### Primary
-
-<Guidance.Grid>
-  <Guidance.Do description="Give the view one primary button, on the action people most likely came to take.">
-    <B label="Publish" kind="primary" fullWidth style={{marginBottom: '8px'}} />
-    <B label="Preview" kind="secondary" fullWidth style={{marginBottom: '8px'}} />
-    <B label="Cancel" kind="tertiary" fullWidth />
-  </Guidance.Do>
-  <Guidance.Dont description="Don't put several primary buttons together. Nothing stands out when everything does.">
-    <B label="Publish" kind="primary" fullWidth style={{marginBottom: '8px'}} />
-    <B label="Preview" kind="primary" fullWidth style={{marginBottom: '8px'}} />
-    <B label="Cancel" kind="tertiary" fullWidth />
-  </Guidance.Dont>
-</Guidance.Grid>
-
-#### Secondary
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<Guidance.Grid>
-  <Guidance.Do description="Use secondary buttons for actions beside list items and other content.">
-    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}><span>Delivery address</span><B label="Edit" kind="secondary" size="compact" /></div>
-  </Guidance.Do>
-  <Guidance.Caution description="A primary button in the middle of a page competes with the page's main action.">
-    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}><span>Delivery address</span><B label="Edit" kind="primary" size="compact" /></div>
-  </Guidance.Caution>
-</Guidance.Grid>
-
-#### Tertiary
-
-<Guidance.Grid>
-  <Guidance.Do description="Use tertiary for the way out, such as cancel, skip, or close.">
-    <B label="Save changes" kind="primary" fullWidth style={{marginBottom: '8px'}} />
-    <B label="Cancel" kind="tertiary" fullWidth />
-  </Guidance.Do>
-  <Guidance.Dont description="Don't give the way out nearly as much weight as the main action.">
-    <B label="Save changes" kind="primary" fullWidth style={{marginBottom: '8px'}} />
-    <B label="Cancel" kind="secondary" fullWidth />
-  </Guidance.Dont>
-</Guidance.Grid>
-
----
-
-### Danger buttons
-
-Keep danger kinds for actions that are hard to undo, such as deleting data. Use two steps so nobody gets there by accident:
+<Demo><Row>
+  <Button>Book class</Button>
+  <Button kind="secondary">Join waitlist</Button>
+  <Button kind="tertiary">Skip</Button>
+</Row></Demo>
 
-1. Start with `dangerSecondary` on the page.
-2. Confirm in a [dialog](/components/dialog) with `dangerPrimary`, next to a tertiary way out.
+## Pick a button
 
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'center'}}>
-  <B label="Delete project" kind="dangerPrimary" />
-  <B label="Delete project" kind="dangerSecondary" />
-  <B label="Delete project" kind="dangerTertiary" />
-</div>
-</div>
-
-<Guidance.Grid>
-  <Guidance.Do description="Use standard kinds for actions people can easily reverse, such as logging out or canceling.">
-    <B label="Log out" kind="secondary" fullWidth />
-  </Guidance.Do>
-  <Guidance.Dont description="Don't use danger kinds when nothing is lost. It weakens the warning where it matters.">
-    <B label="Log out" kind="dangerSecondary" fullWidth />
-  </Guidance.Dont>
-</Guidance.Grid>
+| Button | Choose it when |
+|--------|----------------|
+| <Button size="compact">Book class</Button><br/>**Main**<br/><small>`primary`</small> | It's the one thing most people came to do. Use only one on a page. |
+| <Button size="compact" kind="secondary">Join waitlist</Button><br/>**Standard**<br/><small>`secondary`</small> | It's useful, but not the main thing. Not sure which to pick? Start here. |
+| <Button size="compact" kind="tertiary">Skip</Button><br/>**Quiet**<br/><small>`tertiary`</small> | People need an easy way out, like "Skip" or "Cancel". |
+| <Button size="compact" kind="minimal">Show firing times</Button><br/>**Inline**<br/><small>`minimal`</small> | It sits in a line of text. It has no box around it, so it lines up with the words. |
 
----
+### For things that are hard to undo
 
-### Disabled buttons
+Always ask people to confirm first. That takes two buttons, one after the other.
 
-Avoid them where you can. A disabled button is easy to miss, can't be focused from the keyboard, and doesn't say what's wrong. Keep the button enabled, let people press it, and show an error that explains what to fix.
+| Button | Choose it when |
+|--------|----------------|
+| <Button size="compact" kind="dangerSecondary">Delete recipe</Button><br/>**Danger**<br/><small>`dangerSecondary`</small> | It's the first step. Pressing it opens a [dialog](/components/dialog), a small window that asks people to confirm. |
+| <Button size="compact" kind="dangerTertiary">Delete</Button><br/>**Quiet danger**<br/><small>`dangerTertiary`</small> | It's also a first step, but space is tight or it repeats on every row. |
+| <Button size="compact" kind="dangerPrimary">Delete recipe</Button><br/>**Final danger**<br/><small>`dangerPrimary`</small> | It's the last step, inside that dialog. |
 
-If a button has to be disabled, explain why in visible text nearby.
+If people can easily undo it, use a Standard or Quiet button instead. Red works best when it's rare.
 
----
+### When something else fits better
 
-### Icons
+| People want to | Use |
+|----------------|-----|
+| Go to another page | [Link](/components/link) |
+| Pick from a few options | [Button group](/components/button-group) |
+| Switch between views | [Segmented control](/components/segmented-control) |
+| Turn a setting on or off | [Toggle](/components/toggle) |
+| Finish a long form without scrolling to the end | [Button dock](/components/button-dock) |
+| Let an optional step happen by itself after a countdown | [Timed button](/components/timed-button) |
 
-Use a start icon to support the meaning of the label, and an end icon to hint at what happens next, such as opening a menu or moving to the next step.
+## Make it helpful
 
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'center'}}>
-  <B label="Add item" kind="secondary" startEnhancer={<AddIcon />} />
-  <B label="Sort by" kind="secondary" endEnhancer={<KeyboardArrowDownIcon />} />
-</div>
-</div>
+### Show that something is happening
 
----
+Say what it is: "Booking…" is better than "Please wait". The button can't be pressed again until it's done.
 
-## Behavior
+<Demo><Row>
+  <Button>Book class</Button>
+  <Button isLoading loadingText="Booking…">Book class</Button>
+</Row></Demo>
 
-### Touch targets
+### Add an icon
 
-Aim for at least 44 by 44px. The `default` (48px) and `large` (56px) sizes reach that height.
+An icon before the words shows the action. An icon after them hints at what comes next.
 
-`mini` and `compact` look smaller, but with a label they respond to taps across a 44px height. Circle and square buttons don't: they stay at 28 by 28px and 36 by 36px. Keep these sizes for dense layouts used mainly with a mouse, leave space around them, or choose a larger size.
+<Demo><Row>
+  <Button kind="secondary" startEnhancer={<AddIcon />}>Add firing</Button>
+  <Button kind="secondary" endEnhancer={<ArrowForwardIcon />}>Choose a glaze</Button>
+</Row></Demo>
 
----
+You can leave out the words when space is tight and the icon is well known, like a heart for saving.
 
-### Loading
+<Demo><Row>
+  <Button kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Save glaze" />
+  <Button kind="secondary" shape="square" startEnhancer={<FavoriteIcon />} aria-label="Save glaze" />
+</Row></Demo>
 
-Set `isLoading` while the action runs. A spinner appears, icons are hidden, and the button is disabled so it can't be pressed twice. Add `loadingText` to say what is happening.
+### Fill a narrow space
 
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'center'}}>
-  <B label="Save" />
-  <B label="Save" isLoading loadingText="Saving…" />
-</div>
-</div>
+On phones and in small cards, let the button stretch from edge to edge. Leave pill-shaped buttons at their natural width.
 
-The spinner sits beside the label, so a button without icons gets wider while loading. Leave room for this where a layout shift would be distracting.
+<Demo><Row>
+  <Button fullWidth endEnhancer={<ArrowForwardIcon />}>Reserve a wheel</Button>
+</Row></Demo>
 
----
+### Let people switch something on
 
-### Width
+A button can stay pressed to show that a choice is on. Keep the same words whether it's on or off. Press this one to see:
 
-**Content width** is the default. The button is as wide as its label, icons, and padding. Use it on wider screens, in toolbars, and beside other content.
+<Demo>
+  <EmailToggle />
+</Demo>
 
-**Full width** (`fullWidth`) fills the container. Use it on narrow screens and in narrow containers such as cards, dialogs, and docks. The label and icons stay together in the center.
+### Put it on a photo
 
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{maxWidth: '360px', margin: '0 auto'}}>
-  <div style={{color: '#727272', fontSize: '13px', marginBottom: '8px'}}>Content width</div>
-  <B label="Continue" endEnhancer={<ArrowForwardIcon />} />
-  <div style={{color: '#727272', fontSize: '13px', margin: '24px 0 8px'}}>Full width</div>
-  <B label="Continue" endEnhancer={<ArrowForwardIcon />} fullWidth />
-</div>
-</div>
+A quiet button gets lost on a picture. Give it a background, and its words stay easy to read on anything.
 
-The button doesn't change width by itself at any breakpoint. Around 600px is a good point to switch: full width below it, content width above it.
+<Photo>
+  <Button hasBackground>Book this studio</Button>
+  <Button hasBackground kind="tertiary">See all photos</Button>
+  <Button hasBackground kind="tertiary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Save studio" />
+</Photo>
 
-<Guidance.Grid>
-  <Guidance.Do description="Let pill buttons follow the width of their label.">
-    <div style={{textAlign: 'center'}}><B label="View results" kind="secondary" shape="pill" /></div>
-  </Guidance.Do>
-  <Guidance.Dont description="Don't stretch pill buttons. Use the default shape for full-width buttons.">
-    <B label="View results" kind="secondary" shape="pill" fullWidth />
-  </Guidance.Dont>
-</Guidance.Grid>
+### Use a color of your own
 
-Pill buttons have no minimum width, so one with a very short label can look almost like a circle.
+For one special button, bring your own background and text color. If every button should have your color, set it once in the [theme](/getting-started/theming).
 
----
+<Demo><Row>
+  <Button colors={{background: '#7A3B2E', text: '#FFFFFF'}}>Terracotta week</Button>
+  <Button colors={{background: '#D9E4CF', text: '#1F3A1C'}}>Celadon week</Button>
+</Row></Demo>
 
-### Long labels
+## Watch out for
 
-Labels stay on one line. They don't wrap or shorten, so a label that is wider than the button's container spills out of it. Keep labels short and leave room for translations.
+- **Small buttons are hard to tap.** On phones, use the standard size or larger. Keep the two small sizes for busy screens used with a mouse, or leave space around them.
+- **Long words spill out.** They never wrap to a second line. Translations often run longer, so leave room.
+- **An Inline button can't show that it's on.** Use a Quiet or Standard one.
+- **Your own colors stay the same in the dark theme.** Look at both.
 
-<Guidance.Grid>
-  <Guidance.Do description="Keep the label short and put the detail in the text around it.">
-    <div style={{maxWidth: '160px', margin: '0 auto'}}><B label="Save draft" fullWidth /></div>
-  </Guidance.Do>
-  <Guidance.Dont description="Don't write a sentence. The label runs past the edges of the button.">
-    <div style={{maxWidth: '160px', margin: '0 auto'}}><B label="Save this and finish later" kind="secondary" fullWidth /></div>
-  </Guidance.Dont>
-</Guidance.Grid>
+## Make it work for everyone
 
----
+- **Give every icon a name.** Some people hear the screen read aloud. "Delete photo" helps them; "Trash can" doesn't.
+- **When a button has words, let them do the work.** The icon beside them isn't read aloud.
+- **Avoid grayed-out buttons.** Some people can't reach them, and they don't say what's wrong. Let people press, then explain what's missing. If you must gray one out, say why right beside it.
+- **Say how it ended.** People using a keyboard can lose their place while a button is working. Take them to the result, or announce it.
+- **Give each button one job.** Don't put a link or another button inside it.
 
-## Examples
+If someone has asked their device to reduce motion, the spinning circle stays still.
 
-### Narrow
+## Choose the words
 
-<div style={{maxWidth: '375px', border: '1px solid #E8E8E8', borderRadius: '12px', padding: '24px', margin: '16px 0'}}>
-<B label="Continue" fullWidth style={{marginBottom: '8px'}} />
-<B label="Cancel" kind="tertiary" fullWidth />
-</div>
+Start with a verb and say what it affects. One to three words is plenty. Capitalize only the first word, and leave off the period.
 
----
+| Instead of | Write |
+|------------|-------|
+| Class booking | Book class |
+| Please wait | Booking… |
+| Yes / No | Delete recipe / Keep recipe |
 
-### Wide
-
-<div style={{display: 'flex', gap: '12px', justifyContent: 'flex-end', margin: '16px 0'}}>
-<B label="Cancel" kind="tertiary" />
-<B label="Save changes" />
-</div>
-
----
-
-## Related components
-
-- **[Button group](/components/button-group)**: Single or multiple selection from a small set
-- **[Button dock](/components/button-dock)**: Action bar at the bottom of the screen
-- **[Timed button](/components/timed-button)**: Runs its action when a countdown ends
-- **[Link](/components/link)**: Navigation without an action
-- **[Toggle](/components/toggle)**: Binary on/off setting
-- **[Segmented control](/components/segmented-control)**: Switching between views
+When two buttons are opposites, make them look different too. "Delete recipe" can be Final danger and "Keep recipe" can be Quiet. Actions that go together, like "Print" and "Share", can match.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-<h2>Props</h2>
+<h2 id="copy-this">Copy this</h2>
+
+A complete booking button. It shows progress, then announces the result.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button } from '@superuikit/components';
+
+export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
+  const [isBooking, setIsBooking] = useState(false);
+  const [message, setMessage] = useState('');
+
+  async function bookClass() {
+    setIsBooking(true);
+    setMessage('');
+    try {
+      await onBook();
+      setMessage('Your class is booked.');
+    } catch {
+      setMessage('We couldn’t book your class. Try again.');
+    } finally {
+      setIsBooking(false);
+    }
+  }
+
+  return (
+    <>
+      <Button isLoading={isBooking} loadingText="Booking…" onClick={bookClass}>
+        Book class
+      </Button>
+      <p role="status">{message}</p>
+    </>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Import `Button` from `@superuikit/components` and icons from `@superuikit/icons`.
+- Set the style with `kind`. There is no `variant` prop.
+- Use one `primary` button per page, form, or dialog. If unsure, use `secondary`.
+- Open a confirmation from `dangerSecondary` or `dangerTertiary`. Confirm with `dangerPrimary`.
+- Always set `aria-label` on a button with no text.
+- Always set `type="submit"` on the button that sends a form. The default is `button`.
+- Never put a link, input, or button inside a button.
+- Never combine `fullWidth` with `pill` or `round`.
+- Use only `tertiary` or `secondary` with `isSelected` for an on/off choice.
+- Always give `isSelected` both `true` and `false` for an on/off choice. Leave it out on every other button.
+- Set `hasBackground` on a photo or a map.
+- Never use `colors` for a brand color on every button. Set the accent of the theme.
+
+<h2 id="names">Names in code</h2>
+
+| Name | `kind` |
+|------|--------|
+| Main | `primary` (default) |
+| Standard | `secondary` |
+| Quiet | `tertiary` |
+| Inline | `minimal` |
+| Danger | `dangerSecondary` |
+| Quiet danger | `dangerTertiary` |
+| Final danger | `dangerPrimary` |
+
+The standard size is `default`. The two small sizes are `mini` and `compact`.
+
+<h2 id="examples">Examples</h2>
+
+<h3>Icons</h3>
+
+```tsx
+import { ArrowForwardIcon, FavoriteIcon, AddIcon } from '@superuikit/icons';
+
+<Button kind="secondary" startEnhancer={<AddIcon />}>Add firing</Button>
+<Button kind="secondary" endEnhancer={<ArrowForwardIcon />}>Choose a glaze</Button>
+<Button kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Save glaze" />
+```
+
+<h3>Confirm something hard to undo</h3>
+
+`Dialog` shows the final button and the way out for you.
+
+```tsx
+import { useState } from 'react';
+import { Button, Dialog } from '@superuikit/components';
+
+export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>
+        Delete recipe
+      </Button>
+      <Dialog
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        onConfirm={() => {
+          onDelete();
+          setIsOpen(false);
+        }}
+        title="Delete this recipe?"
+        variant="danger"
+        confirmLabel="Delete recipe"
+        cancelLabel="Keep recipe"
+      >
+        You can’t get it back.
+      </Dialog>
+    </>
+  );
+}
+```
+
+<h3>Full width</h3>
+
+The button never changes width by itself, and there is no phone-only option. Set `fullWidth` from your own layout code, for example under 600px.
+
+```tsx
+<Button fullWidth>Reserve a wheel</Button>
+```
+
+<h3>On/off</h3>
+
+```tsx
+const [isOn, setIsOn] = useState(true);
+
+<Button kind="tertiary" isSelected={isOn} onClick={() => setIsOn((on) => !on)}>
+  Email me
+</Button>
+
+{/* Icon only: keep the same name whether it's on or off. */}
+<Button
+  kind="tertiary"
+  shape="circle"
+  startEnhancer={<FavoriteIcon />}
+  aria-label="Favorite"
+  isSelected={isOn}
+  onClick={() => setIsOn((on) => !on)}
+/>
+```
+
+<h3>On a photo, and own colors</h3>
+
+```tsx
+<Button hasBackground kind="tertiary">See all photos</Button>
+<Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Terracotta week</Button>
+```
+
+<h3>Link that looks like a button</h3>
+
+`as` takes an element name or a component, such as a router link.
+
+```tsx
+<Button as="a" href="/classes" kind="secondary">See classes</Button>
+```
+
+<h3>Form</h3>
+
+```tsx
+<form onSubmit={saveRecipe}>
+  <Button type="submit">Save recipe</Button>
+  <Button kind="tertiary" onClick={closeForm}>Cancel</Button>
+</form>
+```
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Height, padding, font, and icon size |
-| `shape` | `'default' \| 'pill' \| 'round' \| 'circle' \| 'square'` | `'default'` | Corner radius, and fixed dimensions for circle and square |
-| `children` | `ReactNode` |  | Label |
-| `startEnhancer` | `ReactNode` |  | Icon before the label. Hidden from assistive technology. |
-| `endEnhancer` | `ReactNode` |  | Icon after the label. Hidden from assistive technology. |
-| `isSelected` | `boolean` | `false` | Selected style, and `aria-pressed="true"` |
-| `isLoading` | `boolean` | `false` | Shows a spinner, hides icons, and disables the button |
-| `loadingText` | `string` |  | Replaces the label while loading |
-| `disabled` | `boolean` | `false` | Prevents interaction |
-| `fullWidth` | `boolean` | `false` | Fills the container width |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | HTML button type. Ignored when `as` isn't a button. |
-| `onClick` | `MouseEventHandler` |  | Click handler. Not called while disabled or loading. |
-| `className` | `string` |  | Extra class names for the root element |
-| `as` | `ElementType` | `'button'` | Element or component to render |
-| `ref` | `Ref` |  | Points to the root element |
+| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style and emphasis. |
+| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Controls height, padding, font, and icon size. |
+| `shape` | `'default' \| 'pill' \| 'round' \| 'circle' \| 'square'` | `'default'` | Corner radius. pill and round look the same. circle and square have fixed equal width and height and suit icon-only buttons. |
+| `isSelected` | `boolean` |  | For a button that turns something on and off. Sets aria-pressed to true or false. Leave it out on every other button. Every kind except minimal has a selected style. Use tertiary or secondary for toggles. |
+| `disabled` | `boolean` | `false` | Prevents interaction and applies the disabled background and text colors. |
+| `isLoading` | `boolean` | `false` | Shows a spinner before the label, hides the enhancers, disables the button, and sets aria-busy="true". The button keeps its colors. |
+| `loadingText` | `string` |  | Text that replaces the label while isLoading is true. Without it, the label stays. |
+| `startEnhancer` | `ReactNode` |  | Icon before the label. SVG icons are sized to match the button size. |
+| `endEnhancer` | `ReactNode` |  | Icon after the label. SVG icons are sized to match the button size. |
+| `fullWidth` | `boolean` | `false` | Stretches the button to the width of its container. |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | HTML button type. Applied only when a native button is rendered. |
+| `as` | `ElementType` | `button` | Element or component to render. Use 'a' with href for a link that looks like a button. |
+| `onClick` | `(event: React.MouseEvent) => void` |  | Click handler. Not called while disabled or loading. |
+| `children` | `ReactNode` |  | Button label. |
+| `hasBackground` | `boolean` | `false` | For use on a photo or a map. Quiet kinds get a solid background, and every kind gets a soft shadow. |
+| `colors` | `{ background: string; text: string }` |  | Your own background and text color for this one button, instead of the usual ones. Any CSS color or token. In development, the console warns when the contrast is under 4.5:1. For every button in a brand color, set the accent of the theme. |
+| `className` | `string` |  | Additional CSS class names for the root element. |
+| `ref` | `Ref` |  | Points to the root element. |
 
-Other native props, such as `id`, `name`, `href`, `aria-label`, and `data-*`, go to the root element. The button sets `aria-busy`, `aria-disabled`, and `aria-pressed` itself, so passing those has no effect.
+Other native props, such as `id`, `href`, `aria-label` and `data-*`, go to the root element. `aria-busy` and `aria-disabled` are set for you, and passing them has no effect.
 
-<h2>Sizes</h2>
+<h2 id="sizes">Sizes</h2>
 
-<div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'center'}}>
-  <B label="Mini" size="mini" />
-  <B label="Compact" size="compact" />
-  <B label="Default" size="default" />
-  <B label="Large" size="large" />
-</div>
-</div>
+<Demo><Row>
+  <Button size="mini">Mini</Button>
+  <Button size="compact">Compact</Button>
+  <Button>Default</Button>
+  <Button size="large">Large</Button>
+</Row></Demo>
 
-| Size | Height | Side padding | Font / line height | Icon | Radius | Circle and square |
+| Size | Height| Side padding | Font / line height | Icon | Radius | Circle and square |
 |------|--------|--------------|--------------------|------|--------|-------------------|
 | `mini` | 28px | 8px | 12px / 16px | 12px | 4px | 28 × 28px |
 | `compact` | 36px | 12px | 14px / 16px | 16px | 4px | 36 × 36px |
@@ -406,9 +385,9 @@ Other native props, such as `id`, `name`, `href`, `aria-label`, and `data-*`, go
 - `pill`, `round`, and `circle` are fully rounded. `square` has a 4px radius at every size.
 - `minimal` has no side padding.
 
-<h2>States</h2>
+<h2 id="states">States</h2>
 
-| State | Visual | ARIA |
+| State | Visual| ARIA |
 |-------|--------|------|
 | Enabled | Base colors |  |
 | Hover | A light layer over the container, on devices that support hover |  |
@@ -416,111 +395,28 @@ Other native props, such as `id`, `name`, `href`, `aria-label`, and `data-*`, go
 | Focus | A blue ring outside the edge with a thin gap inside it, for keyboard focus. Stays while the button is hovered or pressed. |  |
 | Disabled | Disabled background and text colors, the same for every kind, selected or not | `disabled` attribute, or `aria-disabled="true"` when `as` isn't a button |
 | Loading | Keeps its colors and shows a spinner beside the label | `aria-busy="true"`, plus the disabled attribute above |
-| Selected | See each kind below | `aria-pressed="true"` |
+| Selected | See each kind below | `aria-pressed` `"true"`, and `"false"` when it is off |
 
 `minimal` has no selected style. Selected `secondary` and `dangerSecondary` take the main fill. The other kinds keep their colors and get a ring around the edge.
 
 For toggles, use `tertiary` or `secondary`. Selected `secondary` stands out more.
 
-<h3>Primary</h3>
+Background changes take 100ms. The focus ring appears at once.
 
-<StateTable kind="primary" rows={[
-  {state: 'Enabled', text: 'color-action-primary-text', box: 'color-action-primary'},
-  {state: 'Hover', text: 'color-action-primary-text', box: 'color-action-primary', over: 'color-accent-layer-hover', style: layer('color-accent-layer-hover')},
-  {state: 'Pressed', text: 'color-action-primary-text', box: 'color-action-primary', over: 'color-accent-layer-active', style: layer('color-accent-layer-active')},
-  {state: 'Focus', text: 'color-action-primary-text', box: 'color-action-primary', style: ring},
-  {state: 'Selected', text: 'color-action-primary-text', box: 'color-action-primary', isSelected: true},
-  {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-action-primary-text', box: 'color-action-primary', isLoading: true},
-]} />
+<h2 id="limits">Known limits</h2>
 
-<h3>Secondary</h3>
+- **Touch targets:** `mini` and `compact` have a see-through layer that makes them 44px tall to tap, but not wider. `circle` and `square` have none.
+- **Long labels:** text never wraps or shortens. It overflows a narrow container.
+- **Same look:** `pill` and `round` are identical.
+- **Own colors:** a color name such as `white` works, but its contrast isn't checked.
 
-<StateTable kind="secondary" rows={[
-  {state: 'Enabled', text: 'color-action-secondary-text', box: 'color-action-secondary'},
-  {state: 'Hover', text: 'color-action-secondary-text', box: 'color-action-secondary', over: 'color-background-hover', style: layer('color-background-hover')},
-  {state: 'Pressed', text: 'color-action-secondary-text', box: 'color-action-secondary', over: 'color-background-active', style: layer('color-background-active')},
-  {state: 'Focus', text: 'color-action-secondary-text', box: 'color-action-secondary', style: ring},
-  {state: 'Selected', text: 'color-action-primary-text', box: 'color-action-primary', isSelected: true},
-  {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-action-secondary-text', box: 'color-action-secondary', isLoading: true},
-]} />
+<h2 id="accessibility">Accessibility</h2>
 
-<h3>Tertiary</h3>
-
-<StateTable kind="tertiary" rows={[
-  {state: 'Enabled', text: 'color-action-ghost-text', box: 'transparent'},
-  {state: 'Hover', text: 'color-action-ghost-text', box: 'transparent', over: 'color-background-hover', style: layer('color-background-hover')},
-  {state: 'Pressed', text: 'color-action-ghost-text', box: 'transparent', over: 'color-background-active', style: layer('color-background-active')},
-  {state: 'Focus', text: 'color-action-ghost-text', box: 'transparent', style: ring},
-  {state: 'Selected', text: 'color-action-ghost-text', box: 'transparent', isSelected: true},
-  {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-action-ghost-text', box: 'transparent', isLoading: true},
-]} />
-
-<h3>Minimal</h3>
-
-<StateTable kind="minimal" rows={[
-  {state: 'Enabled', text: 'color-action-ghost-text', box: 'transparent'},
-  {state: 'Hover', text: 'color-text-subtle', box: 'transparent', style: {color: 'var(--color-text-subtle)'}},
-  {state: 'Pressed', text: 'color-text-subtle', box: 'transparent', style: {color: 'var(--color-text-subtle)'}},
-  {state: 'Focus', text: 'color-action-ghost-text', box: 'transparent', style: ring},
-  {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-action-ghost-text', box: 'transparent', isLoading: true},
-]} />
-
-<h3>Danger primary</h3>
-
-<StateTable kind="dangerPrimary" rows={[
-  {state: 'Enabled', text: 'color-action-destructive-text', box: 'color-action-destructive'},
-  {state: 'Hover', text: 'color-action-destructive-text', box: 'color-action-destructive', over: 'color-background-hover', style: layer('color-background-hover')},
-  {state: 'Pressed', text: 'color-action-destructive-text', box: 'color-action-destructive', over: 'color-background-active', style: layer('color-background-active')},
-  {state: 'Focus', text: 'color-action-destructive-text', box: 'color-action-destructive', style: ring},
-  {state: 'Selected', text: 'color-action-destructive-text', box: 'color-action-destructive', isSelected: true},
-  {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-action-destructive-text', box: 'color-action-destructive', isLoading: true},
-]} />
-
-<h3>Danger secondary</h3>
-
-<StateTable kind="dangerSecondary" rows={[
-  {state: 'Enabled', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary'},
-  {state: 'Hover', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', over: 'color-background-hover', style: layer('color-background-hover')},
-  {state: 'Pressed', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', over: 'color-background-active', style: layer('color-background-active')},
-  {state: 'Focus', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', style: ring},
-  {state: 'Selected', text: 'color-action-destructive-text', box: 'color-action-destructive', isSelected: true},
-  {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', isLoading: true},
-]} />
-
-<h3>Danger tertiary</h3>
-
-<StateTable kind="dangerTertiary" rows={[
-  {state: 'Enabled', text: 'color-action-destructive-quiet-text', box: 'transparent'},
-  {state: 'Hover', text: 'color-action-destructive-quiet-text', box: 'transparent', over: 'color-background-hover', style: layer('color-background-hover')},
-  {state: 'Pressed', text: 'color-action-destructive-quiet-text', box: 'transparent', over: 'color-background-active', style: layer('color-background-active')},
-  {state: 'Focus', text: 'color-action-destructive-quiet-text', box: 'transparent', style: ring},
-  {state: 'Selected', text: 'color-action-destructive-quiet-text', box: 'transparent', isSelected: true},
-  {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-action-destructive-quiet-text', box: 'transparent', isLoading: true},
-]} />
-
-<h2>Motion</h2>
-
-Background changes take 100ms, and the focus ring appears at once. When someone has asked their device to reduce motion, the transition is removed and the spinner stops turning.
-
-<h2>Accessibility</h2>
-
-- **Name icon-only buttons.** Pass an `aria-label` that describes the action, not the picture: "Delete message", not "Trash can".
-- **Put meaning in the label.** Start and end icons are hidden from assistive technology, so never rely on them alone.
-- **Loading** sets `aria-busy="true"` and disables the button. `loadingText` also becomes the button's name, unless an `aria-label` is set.
-- **Loading and focus.** A focused button loses keyboard focus when loading disables it. When the action finishes, move focus somewhere sensible, such as the new content or the first error, or announce the result in a live region.
-- **Selected** sets `aria-pressed="true"`. When not selected, the attribute is left out. Keep the same label in both states.
-- **Links** rendered with `as="a"` are links, not buttons: Enter follows them and Space doesn't. With `disabled`, the link has no `href`, so nobody can follow it. People can still reach it with `Tab`, and it is announced as unavailable. A router link passed to `as` keeps its address, and its click is stopped instead.
-- **Don't nest controls.** Never put a link, input, or another button inside a button.
-- **Leave room to tap.** Circle and square `mini` and `compact` buttons are below 44px. See Touch targets in the Usage tab.
-
-<h3>Keyboard</h3>
+- `isLoading` sets `aria-busy="true"` and disables the button. A focused button then loses focus. Move focus to the new content or first error, or announce the result.
+- A link rendered with `as="a"` stays a link: Enter follows it and Space doesn't. With `disabled` it has no address, so nobody can follow it, but people can still reach it.
+- Icons in either slot are hidden from screen readers.
+- `loadingText` becomes the button's name, unless `aria-label` is set.
+- With `colors`, the console warns in development when the contrast is under 4.5:1.
 
 | Key | Action |
 |-----|--------|
@@ -528,7 +424,7 @@ Background changes take 100ms, and the focus ring appears at once. When someone 
 | `Enter` | Activates the button, or follows the link with `as="a"` |
 | `Space` | Activates the button. Doesn't activate a link. |
 
-<h2>Tokens</h2>
+<h2 id="tokens">Tokens</h2>
 
 | Token | Purpose |
 |-------|---------|
@@ -551,56 +447,14 @@ Background changes take 100ms, and the focus ring appears at once. When someone 
 | `button-spinner-*` | Spinner colors |
 | `motion-semantic-duration-fast`, `motion-semantic-easing-default` | Background changes |
 
-</TabItem>
-<TabItem value="content" label="Content">
+<h2 id="release-notes">Release notes</h2>
 
-<h2>Writing button labels</h2>
-
-- **Start with a verb**: "Save changes", not "Changes"
-- **Be specific**: "Delete account", not "Delete"
-- **Keep it short**: 1 to 3 words
-- **Use sentence case**: "Save changes", not "Save Changes"
-- **Skip end punctuation**: "Send invite", not "Send invite."
-- **Plan for translation**: labels often get longer in other languages and don't wrap, so leave spare room
-
-<h2>Loading text</h2>
-
-Use the "-ing" form of the action so people know it's under way:
-
-- "Save" → "Saving…"
-- "Delete" → "Deleting…"
-- "Submit" → "Submitting…"
-
-<h2>Icons</h2>
-
-- Pair icons with a label unless the icon is widely understood and space is tight
-- Use `startEnhancer` for icons that show the action, such as add, search, or download
-- Use `endEnhancer` for icons that show direction, such as an arrow, chevron, or external link
-
-<h2>Paired actions</h2>
-
-**Actions that work together**, such as "Download" and "Share", can use the same kind.
-
-**Opposite actions** need labels that make sense without reading the question. Use a verb and its inverse, never "Yes" and "No":
-
-| Do | Don't |
-|----|-------|
-| "Keep project" / "Delete project" | "No" / "Yes" |
-| "Accept invite" / "Decline invite" | "OK" / "Cancel" |
-
-Give the two different emphasis, for example `dangerPrimary` for "Delete project" and `tertiary` for "Keep project".
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-<h2>Status</h2>
-
-**Stable**: This component is production-ready and covered by semantic versioning.
-
-<h2>Changelog</h2>
 
 <h3>Unreleased</h3>
 
+- Added `hasBackground` and `colors`
+- `isSelected={false}` now sets `aria-pressed="false"`, and a given `aria-pressed` is kept
+- A disabled link can no longer be followed
 - Added kind: minimal
 - Added `round` option to the `shape` prop
 - Fixed selected `secondary` buttons being hard to read when hovered or pressed
@@ -626,120 +480,6 @@ Give the two different emphasis, for example `dangerPrimary` for "Delete project
 <h3>v0.1.0 (2026-04-02)</h3>
 
 - Initial release
-
-</TabItem>
-<TabItem value="code" label="Code">
-
-<h2>Basic use</h2>
-
-```jsx
-import { Button } from '@superuikit/components';
-
-<Button onClick={handleSave}>Save changes</Button>
-```
-
-<h2>Kinds</h2>
-
-```jsx
-<Button kind="primary">Publish</Button>
-<Button kind="secondary">Preview</Button>
-<Button kind="tertiary">Cancel</Button>
-<Button kind="minimal">Show details</Button>
-
-<Button kind="dangerSecondary">Delete project</Button>
-<Button kind="dangerPrimary">Delete project</Button>
-<Button kind="dangerTertiary">Remove</Button>
-```
-
-<h2>Sizes and shapes</h2>
-
-```jsx
-<Button size="mini">Edit</Button>
-<Button size="compact">Edit</Button>
-<Button size="default">Edit</Button>
-<Button size="large">Edit</Button>
-
-<Button shape="pill">View results</Button>
-<Button shape="round">View results</Button>
-```
-
-<h2>Icons</h2>
-
-```jsx
-import { Button } from '@superuikit/components';
-import { ArrowForwardIcon, AddIcon } from '@superuikit/icons';
-
-<Button startEnhancer={<AddIcon />}>Add item</Button>
-<Button endEnhancer={<ArrowForwardIcon />}>Continue</Button>
-```
-
-<h3>Icon only</h3>
-
-Pass the icon as `startEnhancer`, leave out the children, and name the action with `aria-label`.
-
-```jsx
-<Button shape="circle" startEnhancer={<AddIcon />} aria-label="Add item" />
-<Button shape="square" startEnhancer={<AddIcon />} aria-label="Add item" />
-```
-
-<h2>Loading</h2>
-
-```jsx
-<Button isLoading={isSaving} loadingText="Saving…" onClick={handleSave}>
-  Save
-</Button>
-```
-
-<h2>Full width</h2>
-
-```jsx
-<Button fullWidth>Continue</Button>
-```
-
-<h2>Toggle</h2>
-
-```jsx
-import { useState } from 'react';
-import { Button } from '@superuikit/components';
-
-function MuteButton() {
-  const [isMuted, setIsMuted] = useState(false);
-
-  return (
-    <Button
-      kind="tertiary"
-      isSelected={isMuted}
-      onClick={() => setIsMuted((muted) => !muted)}
-    >
-      Mute
-    </Button>
-  );
-}
-```
-
-For a set of related options, use [Button group](/components/button-group).
-
-<h2>Link</h2>
-
-Use `as="a"` when the element goes to a page but should look like a button. It also accepts a component, such as a router link.
-
-```jsx
-<Button as="a" href="/profile" kind="secondary">
-  View profile
-</Button>
-```
-
-<h2>Form submit</h2>
-
-The default `type` is `button`, so set `submit` for the button that sends the form.
-
-```jsx
-<form onSubmit={handleSubmit}>
-  {/* fields */}
-  <Button type="submit">Create account</Button>
-  <Button kind="tertiary" onClick={handleCancel}>Cancel</Button>
-</form>
-```
 
 </TabItem>
 </Tabs>

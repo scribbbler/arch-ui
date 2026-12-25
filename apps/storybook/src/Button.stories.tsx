@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@superuikit/components';
+import { photo } from './photo';
 import { AddIcon } from '@superuikit/icons/AddIcon';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 
@@ -133,3 +134,46 @@ export const FullWidth: Story = {
   args: { fullWidth: true, children: 'Full Width' },
 };
 
+/* ─── On a photo, own colors, on and off ────────────────────────────────────── */
+
+const onPhoto: React.CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 'var(--spacing-component-lg)',
+  padding: 'var(--spacing-component-xl)',
+  backgroundImage: `url("${photo}")`,
+  backgroundSize: 'cover',
+};
+
+export const OnAPhoto: Story = {
+  render: () => (
+    <div style={onPhoto}>
+      <Button hasBackground>Book a wheel</Button>
+      <Button hasBackground kind="secondary">Share</Button>
+      <Button hasBackground kind="tertiary">See all photos</Button>
+      <Button hasBackground kind="minimal">Details</Button>
+      <Button hasBackground kind="dangerTertiary">Remove photo</Button>
+      <Button hasBackground kind="tertiary" shape="circle" aria-label="Add" startEnhancer={<AddIcon />} />
+      <Button hasBackground kind="tertiary" disabled>Not now</Button>
+    </div>
+  ),
+};
+
+export const OwnColors: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)' }}>
+      <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Terracotta</Button>
+      <Button colors={{ background: '#D9E4CF', text: '#1F3A1C' }} startEnhancer={<AddIcon />}>Celadon</Button>
+      <Button colors={{ background: '#D9E4CF', text: '#1F3A1C' }} isSelected>Chosen</Button>
+      <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }} isLoading>Loading</Button>
+      <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }} disabled>Disabled</Button>
+    </div>
+  ),
+};
+
+export const OnAndOff: Story = {
+  render: function Example() {
+    const [isOn, setIsOn] = React.useState(false);
+    return <Button kind="secondary" isSelected={isOn} onClick={() => setIsOn(!isOn)}>Remind me</Button>;
+  },
+};

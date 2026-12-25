@@ -32,8 +32,9 @@ export {
   type FormControlLabels,
   type FormCounterLabels,
 } from "./FormControl";
+export { type OwnColors } from "./own-colors/ownColors";
 export { Button, type ButtonProps, type ButtonKind, type ButtonSize, type ButtonShape } from "./Button";
-export { ButtonGroup, type ButtonGroupProps, type ButtonGroupMode } from "./ButtonGroup";
+export { ButtonGroup, type ButtonGroupProps, type ButtonGroupMode, type ButtonGroupOverflow } from "./ButtonGroup";
 export {
   SegmentedControl,
   type SegmentedControlProps,
@@ -465,7 +466,7 @@ export {
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";
 export { TabsMotion, type TabsMotionProps, type TabMotionItem, type TabsMotionFill } from "./TabsMotion";
-export { ButtonTimed, type ButtonTimedProps } from "./ButtonTimed";
+export { ButtonTimed, type ButtonTimedProps, type ButtonTimedLabels } from "./ButtonTimed";
 
 // --- Headings and empty places ---
 export {

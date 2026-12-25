@@ -1,341 +1,170 @@
 ---
 sidebar_label: Timed button
 title: "Timed button"
-description: "A button with a built-in countdown. It shows the seconds left and runs a callback when time is up."
+description: "A button that counts down, then acts by itself."
+keywords: [countdown button, undo button, timer]
 eyebrow: "BUTTONS"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import Guidance from '@site/src/components/Guidance';
-import PageHeader from '@site/src/components/PageHeader';
+import { Button } from '../../../../packages/components/src/Button';
 import { ButtonTimed } from '../../../../packages/components/src/ButtonTimed';
+import { Inline } from '../../../../packages/components/src/Inline';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Row = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+);
+
+export const Hold = () => {
+  const [round, setRound] = useState(0);
+  const [isDone, setIsDone] = useState(false);
+  if (isDone) return <Button kind="secondary" onClick={() => { setIsDone(false); setRound(round + 1); }}>Start again</Button>;
+  return <ButtonTimed key={round} initialTime={30} moreTime={30} onTimeout={() => setIsDone(true)} onClick={() => setIsDone(true)}>Confirm my wheel</ButtonTimed>;
+};
+
+export const Pause = () => {
+  const [isPaused, setIsPaused] = useState(true);
+  return <Row><ButtonTimed kind="secondary" initialTime={60} isPaused={isPaused} onTimeout={() => setIsPaused(true)}>Undo</ButtonTimed><Button kind="tertiary" isSelected={isPaused} onClick={() => setIsPaused(!isPaused)}>Pause</Button></Row>;
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div className="doc-hero">
-  <ButtonTimed initialTime={60} onTimeout={() => {}}>Continue</ButtonTimed>
-</div>
+<Demo><Hold /></Demo>
 
-**Common alternative names**
+A button that counts down, then acts by itself. Press the button beside it to get more time.
 
-Timer button, countdown button, offer button, auto-advance timer
+## Pick it when
 
----
+- Something happens by itself unless people stop it, like "Undo".
+- You hold something for people for a short time, like a wheel.
 
-## Anatomy
+### When something else fits better
 
-A timed button is a rectangle [button](/components/button) with two additions: the time left and an overlay that shows it visually.
+| What you need | Use |
+|---------------|-----|
+| Only show the time | [Countdown](/components/progress-circle) |
+| Something big or hard to undo | A [dialog](/components/dialog), with no countdown |
 
-| Part | Description |
-|---|---|
-| **Container** | Same shape, sizes, and colors as a button. |
-| **Label** | Says what the button does. |
-| **Timer** | Seconds left, in parentheses after the label, such as "(15s)". |
-| **Progress overlay** | Tints the whole button at the start, then shrinks to nothing at zero. It shrinks toward the left edge, or the right edge in right-to-left layouts. |
+## Make it helpful
 
-There are no icon, loading, or shape options.
+### Offer more time
 
----
+Some people read, type or decide more slowly. If running out of time costs them something, always give them a way to add more.
 
-## Usage
+### Pause it
 
-Timed buttons should be used sparingly to notify users that the current screen requires their immediate and timely attention.
+Stop the clock while people do something else, like reading the rules. They can still press the button.
 
-### Optional actions
+<Demo><Pause /></Demo>
 
-<div style={{background: '#FFF3DD', borderRadius: '8px', padding: '16px 20px', margin: '24px 0', fontSize: '14px'}}>
-  <strong>If misused, timed buttons can cause more harm than good.</strong><br/>
-  Ensure usage of these buttons is tied only to optional flows and actions and not interacting with them will cause no degradation in the overall quality of our products, services, or experiences.
-</div>
+## Watch out for
 
----
+- **Pressing it doesn't stop the clock.** Take the button away once people have pressed it.
+- **Very short times.** Under five seconds, most people can't read and react.
 
-### Use cases
+## Make it work for everyone
 
-| Use case | Description |
-|---|---|
-| **Timed offers** | Help users make a decision between two products, tradeoff between speed and cost, etc. |
-| **Focus on tasks at hand** | Increase user productivity by enabling quick auto-confirmation on actions that are extremely familiar, have a low learning curve and a low decline/dropoff rate. |
-| **Timeout to limit actions** | Timed buttons can be used to limit the number of times a user can take a certain action. |
-| **Buffer to reverse action** | Allow users, who realize they made a mistake or change their mind, to cancel an action within a certain amount of time after it has been triggered. |
+People who listen to the screen hear the time at the start, near the end, and after adding some. They don't hear every second. If someone has asked for less motion, the bar moves once a second.
 
----
+## Choose the words
 
-### Continuous transparency
+Use the verb for what the button does, not for the time. The seconds are added for you.
 
-Use the provided numerical countdown to reinforce how much time a user has left to take action and ensure all users can comprehend it (including screen readers).
-
-<div className="docs-callout docs-callout--warning">
-  <strong>This is especially important for accessibility.</strong><br/>
-  Users with cognitive disabilities find it even harder to decide when time limits are unclear. Users with visual impairments cannot see the visual affordance, so the remaining explicit time makes this button accessible to them with a screen reader.
-</div>
-
-<Guidance.Grid>
-  <Guidance.Dont description="Don't rely on visual indicators alone to communicate time sensitivity. It's challenging for users with cognitive disabilities and vision impairments.">
-    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '14px', fontWeight: 600, width: '160px', textAlign: 'center'}}>Continue</div>
-  </Guidance.Dont>
-  <Guidance.Dont description="Don't use two-line layouts for the timer label. Two-line layouts are reserved for localisation and dynamic type.">
-    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '8px 20px', fontSize: '14px', fontWeight: 600, width: '160px', textAlign: 'center', lineHeight: 1.2}}>Continue<br/><span style={{fontSize: '12px', fontWeight: 400}}>7 seconds</span></div>
-  </Guidance.Dont>
-</Guidance.Grid>
-
----
-
-### Asking for more time
-
-We highly encourage thinking about ways to enable users to set their preferences when it comes to time, whether that's asking for extended timers or disabling them completely.
-
-**Explicit action**: One way to allow for more time is to present a visible trigger to extend the remaining time.
-
-**Setting preferences**: Users should be able to set a preference on a product or system level to define their needs when it comes to time. Consider using a regular button the first time you introduce a new experience (FTUX) and give them the option to save their preference for next time. During their next session, switch out the preferred choice to use a timed button to auto-advance them.
-
----
-
-## Behavior
-
-### States
-
-| State | Description |
-|---|---|
-| **Enabled** | The countdown starts as soon as the button appears. |
-| **Hover** | A light layer covers the container. The countdown continues. |
-| **Pressed** | A slightly stronger layer covers the container. The countdown continues. |
-| **Focus** | A blue ring outside the edge with a thin gap inside it, for keyboard focus. Stays while the button is hovered or pressed, and the overlay never covers it. |
-| **Disabled** | Container and text use the disabled colors. The countdown pauses and the overlay is hidden. Both continue from the same point when the button is enabled again. |
-| **Finished** | Shows "(0s)" with no overlay. The button can still be clicked, so remove or disable it if it no longer applies. |
-
----
-
-### Moving forward/backward in the flow
-
-When a user navigates forward through a timed flow, the timer begins immediately. If a user navigates backward to a previous step, the timer should reset to its original duration. The component does this when it's removed and shown again, or when `initialTime` changes.
-
----
-
-### Proactive versus timeout interaction
-
-Clicking the button and running out of time are separate events, and each has its own callback.
-
-**Proactive**: Clicking calls `onClick`. It doesn't stop the countdown, so remove or disable the button if the timeout should no longer happen.
-
-**Timeout**: Reaching zero calls `onTimeout` once. It doesn't call `onClick`. If time running out should do the same thing as a click, pass the same function to both.
-
-<div className="docs-callout docs-callout--warning">
-  <strong>The timeout happens without the user doing anything.</strong><br/>
-  Don't use it to start something people can't undo, such as a payment or a deletion.
-</div>
-
----
-
-### Motion and timing
-
-When using timed buttons, ensure that the larger UI presentation layer they are part of is on the screen long enough for all users to decide and acknowledge the change.
-
-<div className="docs-callout docs-callout--warning">
-  <strong>Timing is crucial for users with disabilities,</strong> where having a shorter timer can contribute to a negative experience.
-</div>
-
-| Use case | Why more time is needed |
-|---|---|
-| People with physical disabilities | Often need more time to react, interact with screens, and complete activities. |
-| People with low vision | Need more time to locate things on the screen and to read them. |
-| People who are blind and using a screen reader | May often need more time to have things read out loud, orient themselves, understand screen layouts, find information, and operate controls. |
-| People who are deaf and communicate in sign language | May need more time to read the information when it's printed in text because their first language might be sign language. |
-| People with cognitive or language limitations | Need more time to read and to understand and process. |
-
-<Guidance.Grid>
-  <Guidance.Do description="Keep the button and its container on screen for at least 15 to 20 seconds to ensure users have enough time to read and process.">
-    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '14px', fontWeight: 600, textAlign: 'center', width: '180px'}}>Continue (18s)</div>
-  </Guidance.Do>
-  <Guidance.Dont description="A timer under 15 seconds is too short and will most likely cause errors and frustration.">
-    <div style={{background: '#266EF1', color: '#fff', borderRadius: '8px', padding: '12px 20px', fontSize: '14px', fontWeight: 600, textAlign: 'center', width: '180px'}}>Continue (7s)</div>
-  </Guidance.Dont>
-</Guidance.Grid>
-
-#### Reduced motion
-
-The overlay normally shrinks smoothly. When the user's system asks for reduced motion, it steps once per second, together with the number.
-
-#### Timing presets
-
-These are recommended values for `initialTime`. The component doesn't enforce them.
-
-| Preset | Time | Note |
-|---|---|---|
-| Short | 30 sec | Give the user 30 seconds to read your content and make an informed decision. |
-| Medium | 45 sec | Give the user 45 seconds to read your content and make an informed decision. |
-| Long | 75 sec | Give the user 75 seconds to read your content and make an informed decision. |
-| Custom | 15 sec or more | Set your own duration, with an absolute minimum of 15 seconds, to ensure most users can make an informed decision and read through the content. |
-
----
-
-### Breakpoints
-
-Timed buttons should follow the same button breakpoint rules defined in the Button documentation: full-width on mobile, content-width or full-width on desktop depending on the layout context. There is no full-width prop, so set the width with `className`.
-
----
-
-## Related components
-
-- [Button](/components/button): Standard rectangle button
-- [Button group](/components/button-group): Group of related buttons
-- [Button dock](/components/button-dock): Fixed bottom container for primary actions
-- [Sliding button](/components/sliding-button): Swipe-to-confirm interaction
+| Instead of | Write |
+|------------|-------|
+| 10 seconds left | Undo |
+| OK | Confirm my wheel |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-<h2>Sizes</h2>
+<h2 id="copy-this">Copy this</h2>
 
-Sizes match [Button](/components/button).
-
-| Size | Height | Side padding | Corner radius |
-|---|---|---|---|
-| `mini` | `--button-height-xsmall` | `--button-padding-x-xsmall` | `--button-radius-small` |
-| `compact` | `--button-height-small` | `--button-padding-x-small` | `--button-radius-small` |
-| `default` | `--button-height-medium` | `--button-padding-x-medium` | `--button-radius` |
-| `large` | `--button-height-large` | `--button-padding-x-large` | `--button-radius` |
-
-<h2>Type and color</h2>
-
-| Element | Token |
-|---|---|
-| Container and label | The button colors for its kind, such as `--color-action-primary` and `--color-action-primary-text` |
-| Label weight | `--button-weight` |
-| Timer weight | `--typography-emphasis-regular` |
-| Overlay (`primary`) | `--color-accent-control-active` |
-| Overlay (`secondary`, `tertiary`) | `--color-background-track` |
-| Overlay (`dangerPrimary`) | `--color-background-progress` |
-| Overlay (`dangerSecondary`, `dangerTertiary`) | `--color-feedback-danger-bg` |
-| Container (disabled) | `--color-background-disabled` |
-| Text (disabled) | `--color-text-disabled` |
-| Focus ring | `--color-border-focus` |
-
-<h2>Screen readers</h2>
-
-- The time left is part of the button's name, such as "Undo (15s)".
-- The time sits in an `aria-live="polite"` region that changes every second. This can be a lot to listen to, and the frequency can't be changed.
-- The overlay is hidden from screen readers.
-
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-<h3>Unreleased</h3>
-
-- Fixed the overlay, which now shrinks as the countdown runs
-- Fixed label and timer contrast over the overlay
-- Fixed the button missing the base button styles, so its height, corners, and font now match Button
-- Fixed pausing, which now keeps the part of a second already elapsed
-- Changing `initialTime` now restarts the countdown
-- `initialTime={0}` now calls `onTimeout` immediately
-- The label and timer now sit inside Button's label element, so CSS selectors that expect them as direct children of the button no longer match
-- Fixed the focus ring disappearing when the button is hovered or pressed
-
-</TabItem>
-<TabItem value="code" label="Code">
-
-<h2>Props</h2>
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `initialTime` | `number` | Required | Countdown duration in seconds. Use 15 or more. Changing it restarts the countdown. `0` calls `onTimeout` immediately. |
-| `onTimeout` | `() => void` | Required | Called once when the countdown reaches zero. |
-| `onClick` | `MouseEventHandler` |  | Called when the user activates the button. Doesn't stop the countdown. |
-| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style. `minimal` isn't supported. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Button size. |
-| `disabled` | `boolean` | `false` | Disables the button and pauses the countdown. |
-| `className` | `string` |  | Extra class names for the button. |
-| `children` | `ReactNode` |  | Button label. |
-
-Other props, such as `aria-label`, aren't passed to the button. A `ref` points to the `<button>` element.
-
-<h2>Basic use</h2>
-
-The countdown starts as soon as the button renders. This example removes the button after a click, which also stops the countdown.
-
-```jsx
+```tsx
 import { useState } from 'react';
+import '@superuikit/tokens/css';
 import { ButtonTimed } from '@superuikit/components';
 
-function UndoArchive({ onUndo }) {
-  const [isVisible, setIsVisible] = useState(true);
-
-  if (!isVisible) return null;
-
+export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onRelease: () => void }) {
+  const [isOpen, setIsOpen] = useState(true);
+  if (!isOpen) return null;
   return (
     <ButtonTimed
-      initialTime={15}
-      onTimeout={() => setIsVisible(false)}
-      onClick={() => {
-        setIsVisible(false);
-        onUndo();
-      }}
+      initialTime={60}
+      moreTime={30}
+      onTimeout={() => { setIsOpen(false); onRelease(); }}
+      onClick={() => { setIsOpen(false); onConfirm(); }}
     >
-      Undo
+      Confirm my wheel
     </ButtonTimed>
   );
 }
 ```
 
-<h2>Pausing and adding time</h2>
+<h2 id="rules">Rules</h2>
 
-Set `disabled` to pause. Change `initialTime` to restart with a new duration.
+- Always remove the button after a press. The countdown goes on until you do.
+- Use `onTimeout` for what happens at zero. It never calls `onClick`.
+- Set `moreTime` unless nothing is lost at zero.
+- Use `isPaused` to pause. `disabled` pauses too, but nobody can press it then.
 
-```jsx
-import { useState } from 'react';
-import { Button, ButtonTimed } from '@superuikit/components';
+<h2 id="props">Props</h2>
 
-function ContinueStep({ onContinue }) {
-  const [seconds, setSeconds] = useState(30);
-  const [isPaused, setIsPaused] = useState(false);
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `initialTime` | `number` |  | Countdown duration in seconds. Changing it restarts the countdown from the new value. |
+| `onTimeout` | `() => void` |  | Called once when the countdown reaches zero. onClick is not called at zero, so do any automatic action here. |
+| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style. Same as the matching Button kind. Button's minimal kind is not supported. |
+| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size. Same heights, padding, and text as Button. |
+| `disabled` | `boolean` | `false` | Disables the button, pauses the countdown, and hides the overlay. Enabling it again resumes from the same point. |
+| `children` | `ReactNode` |  | Button label. The seconds left are added after it. |
+| `onClick` | `MouseEventHandler<HTMLButtonElement>` |  | Called when the user activates the button. It doesn't stop the countdown: unmount or disable the button if onTimeout should no longer run. |
+| `isPaused` | `boolean` | `false` | Stops the countdown, and people can still press the button. It goes on from the same moment. Start with true to begin later. |
+| `moreTime` | `number` |  | Shows a second button that adds this many seconds. Offer it whenever running out of time costs people something. |
+| `onMoreTime` | `() => void` |  | Called when someone asks for more time. |
+| `labels` | `Partial<ButtonTimedLabels>` |  | Replaces the built-in words: time, timeLeft and moreTime. |
+| `className` | `string` |  | Additional CSS class names applied to the root element. |
 
-  return (
-    <>
-      <ButtonTimed
-        initialTime={seconds}
-        disabled={isPaused}
-        onTimeout={onContinue}
-        onClick={onContinue}
-      >
-        Continue
-      </ButtonTimed>
-      <Button kind="tertiary" onClick={() => setIsPaused(!isPaused)}>
-        {isPaused ? 'Resume' : 'Pause'}
-      </Button>
-      <Button kind="tertiary" onClick={() => setSeconds(seconds + 30)}>
-        Restart with more time
-      </Button>
-    </>
-  );
-}
-```
+`ref` and `className` belong to the main button. With `moreTime`, a `span` holds both buttons.
 
-`onContinue` should move to the next step and remove the button. Otherwise it runs once for the click and again at zero.
+<h2 id="limits">Known limits</h2>
 
-<h2>Keyboard interaction</h2>
+- The countdown runs in the page. After a reload it starts again.
+- People can add time as often as they like. If you need a limit, count in `onMoreTime`.
+- There is no `minimal` kind.
 
-| Key | Action |
-|---|---|
-| `Enter` / `Space` | Calls `onClick` |
-| `Tab` | Moves focus to the next focusable element |
+<h2 id="accessibility">Accessibility</h2>
 
-A disabled timed button can't be focused.
+- The seconds left are in the button's name. Announcements come at the start, at 30 and 10 seconds if half the time or more has passed, and after adding time.
+- The bar is hidden from screen readers.
+- A time limit people can't extend fails WCAG 2.2.1.
 
-<h2>Accessibility</h2>
+<h2 id="tokens">Tokens</h2>
 
-- Give people a way to extend or turn off the time limit ([WCAG 2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)). The component doesn't include one.
-- Don't rely on the overlay to show time. The number is the accessible indicator.
+| Token | Sets |
+|-------|------|
+| `color-accent-control-active`, `color-background-track`, `color-feedback-danger-bg` | The bar, by kind |
+
+The rest comes from [Button](/components/button).
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `isPaused`, `moreTime`, `onMoreTime` and `labels`
+- Screen readers no longer hear every second
 
 </TabItem>
 </Tabs>

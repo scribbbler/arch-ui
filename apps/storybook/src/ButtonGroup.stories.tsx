@@ -129,3 +129,30 @@ export const Disabled: Story = {
     ),
   },
 };
+
+const manyButtons = (
+  <>
+        <Button>Stoneware</Button>
+        <Button>Porcelain</Button>
+        <Button>Earthenware</Button>
+        <Button>Raku</Button>
+        <Button>Terracotta</Button>
+        <Button>Bone china</Button>
+        <Button>Slipware</Button>
+        <Button>Majolica</Button>
+  </>
+);
+
+export const Wraps: Story = { args: { overflow: 'wrap', 'aria-label': 'Clay', children: manyButtons } };
+export const Scrolls: Story = { args: { overflow: 'scroll', 'aria-label': 'Clay', children: manyButtons } };
+export const OneDisabled: Story = {
+  args: {
+    children: (
+      <>
+        <Button>Morning</Button>
+        <Button disabled>Afternoon</Button>
+        <Button>Evening</Button>
+      </>
+    ),
+  },
+};
