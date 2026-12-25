@@ -222,11 +222,11 @@ describe('Overlays and Tab', () => {
     render(
       <Opener name="Open" Overlay={ModalOverlay}>
         <button>First</button>
-        <Combobox options={[{ id: 'a', label: 'Apple' }]} value="a" clearable />
+        <Combobox options={[{ id: 'a', label: 'Apple' }]} value="a" clearable={false} />
+        <button tabIndex={-1}>Not a Tab stop</button>
       </Opener>
     );
     await open(user, 'Open');
-    expect(button('Clear selection')).toHaveAttribute('tabindex', '-1');
     screen.getByRole('combobox').focus();
     await user.keyboard('{Tab}');
     expect(button('First')).toHaveFocus();

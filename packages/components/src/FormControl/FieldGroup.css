@@ -32,7 +32,6 @@
 /* The ring, and a red or green outline, stay complete. */
 .superui-field-group > :has([aria-invalid="true"]) {
   position: relative;
-  z-index: var(--z-semantic-base);
 }
 
 .superui-field-group > :focus-within,
