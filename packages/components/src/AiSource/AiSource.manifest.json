@@ -1,0 +1,112 @@
+{
+  "name": "AiSource",
+  "version": "1.0.0",
+  "description": "Shows where an answer comes from: a small named link in the text, or a list under the answer.",
+  "category": "ai",
+  "status": "stable",
+  "anatomy": {
+    "description": "The chip fits in a line of text. The list has one row for each source.",
+    "parts": [
+      { "name": "title", "description": "The name of the source.", "required": true },
+      { "name": "number", "description": "Matches the chip to its row in the list.", "required": false },
+      { "name": "detail", "description": "Who wrote it, or which page.", "required": false },
+      { "name": "excerpt", "description": "The sentences that the answer used. Opens in the row.", "required": false }
+    ]
+  },
+  "accessibility": {
+    "role": "link",
+    "ariaAttributes": [
+      "aria-expanded",
+      "aria-controls",
+      "aria-labelledby"
+    ],
+    "keyboardInteraction": [
+      "Enter: opens the source, or shows and hides the passage",
+      "Space: shows and hides the passage"
+    ],
+    "notes": [
+      "Each source is named by its title. The number only helps to match it.",
+      "A source that is gone is plain text with an icon and hidden words that say so.",
+      "Links that open a new tab say so.",
+      "The passage opens inside the list, so nothing covers the answer."
+    ]
+  },
+  "props": { "title": { "type": "string", "required": true, "description": "The name of the source." },
+    "href": { "type": "string", "default": "undefined", "description": "Where it is. Only http, https, mailto, tel and the same site. For anything else there is no link." },
+    "number": { "type": "number", "default": "undefined", "description": "Its number in the list." },
+    "isUnavailable": { "type": "boolean", "default": "false", "description": "The source is gone, or this person can't open it." },
+    "opensNewTab": { "type": "boolean", "default": "false", "description": "Opens it in a new tab, so the conversation stays open." },
+    "labels": { "type": "Partial<AiSourceLabels>", "default": "undefined", "description": "Replaces the built-in words: source, sources, unavailable, newTab, showPassage, hidePassage." },
+    "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+    "ref": { "type": "Ref<HTMLElement>", "default": "undefined", "description": "Points to the root element." }
+  },
+  "subComponents": {
+    "AiSourceList": {
+      "description": "The sources under an answer.",
+      "props": {
+        "items": { "type": "AiSourceItem[]", "required": true, "description": "The sources: title, href, detail, excerpt, isUnavailable and opensNewTab. The order gives the numbers." },
+        "label": { "type": "string", "default": "labels.sources", "description": "The words above the list." },
+        "labels": { "type": "Partial<AiSourceLabels>", "default": "undefined", "description": "Replaces the built-in words: the same as for AiSource." },
+        "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+        "ref": { "type": "Ref<HTMLElement>", "default": "undefined", "description": "Points to the root element." }
+      }
+    }
+  },
+  "states": {
+    "closed": "The passage is hidden.",
+    "open": "The passage shows under the title.",
+    "unavailable": "No link, a crossed-out link icon, and words that say so."
+  },
+  "usage": {
+    "do": [
+      "Name a source the way its own page does.",
+      "Put a chip right after the sentence that it supports.",
+      "Give the passage in excerpt, so people can check it without leaving."
+    ],
+    "doNot": [
+      "Do not show a source that the answer did not use.",
+      "Do not show a number alone.",
+      "Do not make up a source when there is none. Say so with the unsure state of AiMessage."
+    ]
+  },
+  "examples": [
+    { "title": "In a sentence", "code": "<p>A bisque firing takes about 10 hours. <AiSource number={1} title=\"Firing guide\" href=\"/guides/firing\" /></p>" },
+    { "title": "List", "code": "<AiSourceList items={[{ title: \"Firing guide\", href: \"/guides/firing\", detail: \"Studio handbook, page 12\", excerpt: \"Bisque firings take 9 to 11 hours.\" }]} />" }
+  ],
+  "relatedComponents": [
+    "AiMessage",
+    "Link"
+  ],
+  "tokens": [
+    "ai-source-chip-bg",
+    "ai-source-chip-width",
+    "border-width-default",
+    "border-width-divider",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
+    "color-border-control",
+    "color-border-divider",
+    "color-border-focus",
+    "color-border-strong",
+    "color-text-default",
+    "color-text-link",
+    "color-text-link-hover",
+    "color-text-subtle",
+    "radius-component-sm",
+    "size-icon-small",
+    "size-tag-medium",
+    "size-tag-small",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-focus-offset",
+    "typography-emphasis-medium",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
+  ]
+}

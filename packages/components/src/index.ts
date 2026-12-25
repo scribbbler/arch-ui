@@ -439,6 +439,18 @@ export {
   type TourTarget,
 } from "./Tour";
 
+// --- AI ---
+export {
+  AiSource,
+  AiSourceList,
+  isSafeAiLink,
+  DEFAULT_AI_SOURCE_LABELS,
+  type AiSourceItem,
+  type AiSourceLabels,
+  type AiSourceListProps,
+  type AiSourceProps,
+} from "./AiSource";
+
 // --- Announcer ---
 export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
 
