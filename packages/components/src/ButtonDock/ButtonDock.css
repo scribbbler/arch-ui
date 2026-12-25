@@ -32,6 +32,8 @@
 }
 
 /* ─── Action container — stacks vertically, goes row at wide widths ─────────── */
+/* The row is reversed so the primary action, which is first in tab order, sits
+   at the end. */
 
 .arch-button-dock__actions {
   display: flex;
@@ -41,7 +43,8 @@
 
 @container arch-button-dock (inline-size > 600px) {
   .arch-button-dock__actions {
-    flex-direction: row;
+    flex-direction: row-reverse;
+    align-items: center;
     justify-content: space-between;
   }
 }
@@ -57,10 +60,7 @@
 @container arch-button-dock (inline-size > 600px) {
   .arch-button-dock__action-group {
     flex-direction: row;
-  }
-
-  .arch-button-dock__action-group--reverse {
-    flex-direction: row-reverse;
+    align-items: center;
   }
 }
 
@@ -73,6 +73,12 @@
 
 .arch-button-dock__primary > * {
   flex: 1;
+}
+
+@container arch-button-dock (inline-size > 600px) {
+  .arch-button-dock__primary {
+    inline-size: auto;
+  }
 }
 
 /* ─── Secondary action slot ─────────────────────────────────────────────────── */

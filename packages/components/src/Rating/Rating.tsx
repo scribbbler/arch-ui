@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback } from 'react';
+import React, { forwardRef, useCallback, useRef } from 'react';
 import './Rating.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -57,6 +57,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   },
   ref
 ) {
+  const starRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
   const wrapperClasses = [
     'arch-rating',
     `arch-rating--${size}`,
@@ -77,18 +79,24 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, starValue: number) => {
       if (readOnly) return;
+      let next: number;
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        const next = Math.min(starValue + 1, count);
-        onChange?.(next);
+        next = Math.min(starValue + 1, count);
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        const prev = Math.max(starValue - 1, 1);
-        onChange?.(prev);
+        next = Math.max(starValue - 1, 1);
+      } else {
+        return;
       }
+      e.preventDefault();
+      /* Focus moves with the value, so the next key press starts from the new star. */
+      starRefs.current[next - 1]?.focus();
+      onChange?.(next);
     },
     [readOnly, onChange, count]
   );
+
+  /* The chosen star, or the last one when the value is above the count */
+  const checkedStar = Math.min(Math.round(value), count);
 
   const stars: React.ReactNode[] = [];
   for (let i = 1; i <= count; i++) {
@@ -108,12 +116,15 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     stars.push(
       <button
         key={i}
+        ref={(el) => {
+          starRefs.current[i - 1] = el;
+        }}
         type="button"
         role="radio"
         className={starClasses}
-        aria-checked={i === Math.round(value)}
+        aria-checked={i === checkedStar}
         aria-label={`${i} star${i > 1 ? 's' : ''}`}
-        tabIndex={readOnly ? -1 : i === Math.max(1, Math.round(value)) ? 0 : -1}
+        tabIndex={readOnly ? -1 : i === Math.max(1, checkedStar) ? 0 : -1}
         onClick={() => handleClick(i)}
         onKeyDown={(e) => handleKeyDown(e, i)}
         disabled={readOnly}

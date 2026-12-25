@@ -4,7 +4,7 @@
   position: absolute;
   z-index: var(--z-semantic-tooltip);
   background-color: var(--color-surface-overlay);
-  color: var(--color-text-inverse);
+  color: var(--color-text-default);
   box-shadow: var(--shadow-md);
   padding-block: var(--spacing-8);
   padding-inline: var(--spacing-16);

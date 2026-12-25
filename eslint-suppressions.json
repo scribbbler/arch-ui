@@ -412,11 +412,6 @@
       "count": 4
     }
   },
-  "packages/components/src/SegmentedControl/SegmentedControl.css": {
-    "arch/no-hardcoded-values": {
-      "count": 1
-    }
-  },
   "packages/components/src/Select/Select.css": {
     "arch/no-hardcoded-values": {
       "count": 10
@@ -532,16 +527,6 @@
   },
   "packages/components/src/TreeView/TreeView.css": {
     "arch/no-hardcoded-values": {
-      "count": 1
-    }
-  },
-  "packages/components/src/TreeView/TreeView.test.tsx": {
-    "@typescript-eslint/no-non-null-assertion": {
-      "count": 1
-    }
-  },
-  "packages/components/src/TreeView/TreeView.tsx": {
-    "@typescript-eslint/no-non-null-assertion": {
       "count": 1
     }
   },

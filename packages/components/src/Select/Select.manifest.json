@@ -30,7 +30,7 @@
     "placeholder": {
       "type": "string",
       "default": "undefined",
-      "description": "Inserts a disabled, empty-value <option> as the first item to act as a placeholder prompt."
+      "description": "Inserts a disabled, empty-value <option> as the first item to act as a placeholder prompt. It is selected until the user chooses, unless value or defaultValue is set, so a form submits nothing for the field and required validation fails. Ignored as the initial selection when multiple is true."
     },
     "multiple": {
       "type": "boolean",
@@ -61,6 +61,26 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the wrapper div."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
     }
   },
   "sizes": {
@@ -82,24 +102,42 @@
     ]
   },
   "tokens": [
+    "border-width-default",
+    "border-width-medium",
+    "border-width-strong",
     "color-background-default",
     "color-background-disabled",
     "color-background-subtle",
-    "color-border-default",
-    "color-border-focus",
     "color-border-danger",
+    "color-border-default",
+    "color-border-selected",
     "color-border-success",
-    "color-border-disabled",
+    "color-feedback-danger-text",
+    "color-feedback-success-text",
     "color-text-default",
-    "color-text-subtle",
     "color-text-disabled",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "radius-component-sm",
+    "color-text-placeholder",
+    "color-text-subtle",
+    "motion-duration-fast",
+    "motion-semantic-easing-default",
     "radius-component-md",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "border-width-default"
+    "shadow-shallow-below",
+    "spacing-12",
+    "spacing-16",
+    "spacing-28",
+    "spacing-36",
+    "spacing-4",
+    "spacing-48",
+    "spacing-56",
+    "spacing-8",
+    "spacing-80",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

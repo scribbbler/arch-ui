@@ -44,17 +44,17 @@
 
 /* Hover state */
 .arch-rating__star:hover:not(.arch-rating__star--readonly) {
-  color: var(--color-border-strong);
+  color: var(--color-text-default);
 }
 
-/* Filled star — borderSelected */
+/* Filled star */
 .arch-rating__star--filled {
-  color: var(--color-border-strong);
+  color: var(--color-text-default);
 }
 
-/* Inactive star — ratingInactiveFill */
+/* Empty star. Lighter than a filled star in both themes. */
 .arch-rating__star:not(.arch-rating__star--filled) {
-  color: var(--color-text-subtle);
+  color: var(--color-border-strong);
 }
 
 /* Selected state — scale(1.35) */
@@ -78,7 +78,7 @@
   inset-inline-start: 0;
   overflow: hidden;
   width: 50%;
-  color: var(--color-border-strong);
+  color: var(--color-text-default);
 }
 
 /* ─── Emoticon variant — margin-right=scale300, scale(1.1) on select ─────────── */

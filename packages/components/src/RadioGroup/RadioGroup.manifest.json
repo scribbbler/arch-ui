@@ -66,11 +66,10 @@
     ]
   },
   "tokens": [
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
     "color-text-default",
-    "typography-scale-text-md",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "typography-scale-paragraph-medium-font-size",
     "typography-weight-medium"
   ]
 }

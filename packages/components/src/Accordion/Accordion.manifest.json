@@ -8,7 +8,7 @@
     "keyboardInteraction": ["Enter", "Space", "ArrowDown", "ArrowUp", "Home", "End"],
     "ariaAttributes": ["aria-expanded", "aria-controls", "aria-labelledby", "aria-disabled"],
     "notes": [
-      "Each section header is a <button> element with aria-expanded and aria-controls.",
+      "Each section header is a <button> element with aria-expanded and aria-controls. Its accessible name is the section's title.",
       "Each panel has role='region' and aria-labelledby pointing to its trigger button.",
       "Arrow keys move focus between header buttons.",
       "Home/End move focus to first/last header.",
@@ -58,19 +58,22 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-surface-raised",
-    "color-text-default",
-    "color-text-subtle",
+    "border-width-default",
     "color-border-default",
     "color-border-focus",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-component-lg",
-    "typography-scale-text-md",
-    "typography-weight-semibold",
-    "radius-component-sm",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
     "motion-duration-normal",
-    "motion-semantic-easing-default"
+    "motion-semantic-easing-default",
+    "spacing-16",
+    "spacing-2",
+    "spacing-20",
+    "spacing-24",
+    "spacing-32",
+    "spacing-8",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-weight-semibold"
   ]
 }

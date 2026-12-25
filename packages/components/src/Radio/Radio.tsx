@@ -49,12 +49,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   const isDisabled = disabledProp || groupDisabled;
   const isSelected = groupValue === value;
 
-  /* ARIA radio group pattern: only selected (or first-in-group) is tabbable.
-     We use tabIndex on the native input to achieve this. The parent fieldset
-     handles arrow key navigation. tabIndex=0 for selected, -1 for others
-     so Tab focuses the group as a whole (one stop). */
-  const tabIndex = isSelected ? 0 : -1;
-
   const wrapperClasses = [
     'arch-radio',
     isSelected && 'arch-radio--selected',
@@ -70,6 +64,9 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
     }
   }
 
+  /* The input has no tabIndex on purpose. Browsers already make radios that share
+     a name one tab stop: the selected radio, or the first when none is selected.
+     The parent fieldset handles the arrow keys. */
   return (
     <label htmlFor={inputId} className={wrapperClasses}>
       <input
@@ -82,7 +79,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         checked={isSelected}
         disabled={isDisabled}
         onChange={handleChange}
-        tabIndex={tabIndex}
         aria-checked={isSelected}
       />
       <span className="arch-radio__circle" aria-hidden="true" />

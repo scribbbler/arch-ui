@@ -7,7 +7,7 @@ import './Spinner.css';
 export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** Diameter of the spinner. xs=16px, sm=20px, md=32px, lg=48px. Defaults to 'md'. */
+  /** Diameter of the spinner. xs=16px, sm=24px, md=28px, lg=32px. Defaults to 'md'. */
   size?: SpinnerSize;
   /** Accessible label announced by screen readers. Defaults to 'Loading'. */
   'aria-label'?: string;

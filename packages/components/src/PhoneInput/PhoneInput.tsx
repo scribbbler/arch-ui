@@ -106,10 +106,6 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
   const dialCode = useMemo(
     () => COUNTRY_DIAL_CODES[country] ?? '+1',
     [country]
@@ -157,6 +153,11 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   ]
     .filter(Boolean)
     .join(' ');
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
+  }
 
   return (
     <div className={wrapperClasses} role="group" aria-label="Phone number input">

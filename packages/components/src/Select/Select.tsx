@@ -12,7 +12,7 @@ export interface SelectProps
   extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
   /** Size variant controlling height, padding, and font size. Defaults to 'md'. */
   size?: SelectSize;
-  /** Inserts a disabled empty-value option as a placeholder prompt. */
+  /** Inserts a disabled empty-value option as a prompt. Selected until the user chooses, unless value or defaultValue is set. */
   placeholder?: string;
   /** Enables multi-select listbox mode. */
   multiple?: boolean;
@@ -83,11 +83,6 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
-
   const ctx = useFormControl();
 
   /* Merge props with context — explicit props take priority */
@@ -147,10 +142,21 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     .filter(Boolean)
     .join(' ');
 
+  /* Without this, the browser skips the disabled placeholder and picks the first
+     real option, so a form could submit a value nobody chose. */
+  const startsOnPlaceholder =
+    placeholder && !multiple && rest.value === undefined && rest.defaultValue === undefined;
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
+  }
+
   return (
     <div className={wrapperClasses}>
       <select
         {...rest}
+        {...(startsOnPlaceholder && { defaultValue: '' })}
         ref={ref}
         id={id}
         disabled={disabled}

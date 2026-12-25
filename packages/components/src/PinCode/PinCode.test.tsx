@@ -115,3 +115,50 @@ describe('PinCode — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+/* ─── Editing ────────────────────────────────────────────────────────────────── */
+
+describe('PinCode — editing', () => {
+  function PinField({ onChange }: { onChange?: (value: string) => void }) {
+    const [value, setValue] = React.useState('1234');
+    return (
+      <>
+        <PinCode
+          value={value}
+          onChange={(next) => {
+            setValue(next);
+            onChange?.(next);
+          }}
+        />
+        <button type="button" onClick={() => setValue('56')}>
+          Load
+        </button>
+      </>
+    );
+  }
+
+  const getDigits = () =>
+    screen.getAllByRole<HTMLInputElement>('textbox').map((input) => input.value);
+
+  it('leaves later digits in place when one is deleted', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<PinField onChange={onChange} />);
+    await user.click(screen.getByLabelText('Digit 2 of 4'));
+    await user.keyboard('{Backspace}');
+    expect(getDigits()).toEqual(['1', '', '3', '4']);
+    expect(onChange).toHaveBeenLastCalledWith('134');
+    await user.keyboard('9');
+    expect(getDigits()).toEqual(['1', '9', '3', '4']);
+    expect(onChange).toHaveBeenLastCalledWith('1934');
+  });
+
+  it('shows a value the parent sets', async () => {
+    const user = userEvent.setup();
+    render(<PinField />);
+    await user.click(screen.getByLabelText('Digit 1 of 4'));
+    await user.keyboard('{Backspace}');
+    await user.click(screen.getByRole('button', { name: 'Load' }));
+    expect(getDigits()).toEqual(['5', '6', '', '']);
+  });
+});

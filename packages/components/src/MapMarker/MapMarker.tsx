@@ -46,7 +46,7 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
   return (
     <div ref={ref} className={classes} role="img" aria-label={label || 'Map marker'}>
       <div className="arch-map-marker__pin">
-        <div className="arch-map-marker__head">
+        <div className="arch-map-marker__head arch-map-marker__head--rounded">
           {label && <span className="arch-map-marker__label">{label}</span>}
         </div>
         <div className="arch-map-marker__tail" aria-hidden="true" />

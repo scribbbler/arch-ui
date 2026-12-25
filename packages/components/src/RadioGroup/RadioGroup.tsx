@@ -3,9 +3,11 @@ import React, {
   forwardRef,
   useContext,
   useCallback,
-  useRef,
 } from 'react';
 import './RadioGroup.css';
+
+/* Plain JavaScript callers can leave out onChange. */
+const noop: RadioGroupContextValue['onChange'] = () => undefined;
 
 /* ─── Context ────────────────────────────────────────────────────────────────── */
 
@@ -19,7 +21,7 @@ export interface RadioGroupContextValue {
 export const RadioGroupContext = createContext<RadioGroupContextValue>({
   name: '',
   value: '',
-  onChange: () => undefined,
+  onChange: noop,
   disabled: false,
 });
 
@@ -74,7 +76,7 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
       legend,
       name,
       value,
-      onChange,
+      onChange = noop,
       direction = 'vertical',
       disabled = false,
       children,
@@ -82,10 +84,6 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     },
     ref
   ) {
-    const fieldsetRef = useRef<HTMLFieldSetElement>(null);
-    const resolvedRef =
-      (ref as React.RefObject<HTMLFieldSetElement>) ?? fieldsetRef;
-
     /* Arrow key navigation — ARIA radio group pattern */
     const handleKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLFieldSetElement>) => {
@@ -96,11 +94,8 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
 
         e.preventDefault();
 
-        const fieldset = resolvedRef.current;
-        if (!fieldset) return;
-
         const radios = Array.from(
-          fieldset.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)')
+          e.currentTarget.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)')
         );
         if (radios.length === 0) return;
 
@@ -123,7 +118,7 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
         nextRadio.focus();
         onChange(nextRadio.value);
       },
-      [onChange, resolvedRef]
+      [onChange]
     );
 
     const fieldsetClasses = ['arch-radio-group', className]
@@ -140,7 +135,7 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     return (
       <RadioGroupContext.Provider value={{ name, value, onChange, disabled }}>
         <fieldset
-          ref={resolvedRef}
+          ref={ref}
           className={fieldsetClasses}
           role="radiogroup"
           aria-disabled={disabled || undefined}

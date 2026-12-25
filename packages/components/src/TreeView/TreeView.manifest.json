@@ -5,13 +5,14 @@
   "status": "stable",
   "accessibility": {
     "role": "tree",
-    "keyboardInteraction": ["Enter", "Space"],
+    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Enter", "Space"],
     "ariaAttributes": ["role", "aria-expanded", "aria-selected"],
     "notes": [
       "The root element uses role='tree' and child items use role='treeitem'.",
       "Expandable nodes use aria-expanded to communicate state.",
       "Selected nodes use aria-selected to communicate selection.",
-      "Toggle buttons use Enter and Space to expand/collapse nodes.",
+      "The tree is one tab stop: the last focused node, or else the selected or first one.",
+      "ArrowRight opens a node or moves to its first child. ArrowLeft closes a node or moves to its parent. Enter and Space select a node and open or close it.",
       "Focus indicator uses var(--color-border-focus) on interactive nodes."
     ]
   },
@@ -53,19 +54,15 @@
     ]
   },
   "tokens": [
-    "color-background-default",
+    "border-width-default",
+    "border-width-medium",
     "color-background-muted",
-    "color-background-subtle",
-    "color-text-default",
-    "color-text-subtle",
     "color-border-default",
     "color-border-focus",
+    "color-text-default",
+    "spacing-14",
+    "spacing-2",
     "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "border-width-default"
+    "spacing-6"
   ]
 }

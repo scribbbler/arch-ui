@@ -1,6 +1,7 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Radio } from './Radio';
 import { RadioGroup } from '../RadioGroup/RadioGroup';
@@ -158,5 +159,31 @@ describe('Radio — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Tab order ──────────────────────────────────────────────────────────────── */
+
+describe('Radio — tab order', () => {
+  const renderGroup = (value: string) =>
+    render(
+      <RadioGroup legend="Size" name="size" value={value} onChange={() => undefined}>
+        <Radio value="sm">Small</Radio>
+        <Radio value="lg">Large</Radio>
+      </RadioGroup>
+    );
+
+  it('can be reached with Tab when nothing is selected', async () => {
+    const user = userEvent.setup();
+    renderGroup('');
+    await user.tab();
+    expect(screen.getByRole('radio', { name: 'Small' })).toHaveFocus();
+  });
+
+  it('goes to the selected radio with Tab', async () => {
+    const user = userEvent.setup();
+    renderGroup('lg');
+    await user.tab();
+    expect(screen.getByRole('radio', { name: 'Large' })).toHaveFocus();
   });
 });

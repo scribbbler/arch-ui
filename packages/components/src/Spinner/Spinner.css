@@ -27,7 +27,13 @@
   cursor: wait;
 }
 
-/* ─── Sizes — small=24px/2px, medium=28px/4px, large=32px/8px ───────────────── */
+/* ─── Sizes — xs=16px/2px, sm=24px/2px, md=28px/4px, lg=32px/8px ─────────────── */
+
+.arch-spinner--xs {
+  inline-size: var(--spacing-16);
+  block-size: var(--spacing-16);
+  border-width: var(--spacing-2);
+}
 
 .arch-spinner--sm {
   inline-size: var(--spacing-24);

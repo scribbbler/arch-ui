@@ -240,3 +240,15 @@ describe('Accordion — accessibility', () => {
 
 /* ─── Suppress unused import warning ─────────────────────────────────────────── */
 void vi;
+
+/* ─── Names ──────────────────────────────────────────────────────────────────── */
+
+describe('Accordion — names', () => {
+  it('names each header and panel with its title, open or closed', () => {
+    render(<Accordion items={items} defaultExpanded={[0]} />);
+    items.forEach(({ title }) => {
+      expect(screen.getByRole('button', { name: title })).toBeInTheDocument();
+    });
+    expect(screen.getByRole('region', { name: items[0].title })).toBeInTheDocument();
+  });
+});

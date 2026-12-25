@@ -130,8 +130,8 @@ describe('TreeView — keyboard', () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
     render(<TreeView items={flatItems} onSelect={onSelect} />);
-    const nodeContent = screen.getByText('Item A').closest('.arch-tree-view__node-content')!;
-    nodeContent.focus();
+    await user.tab();
+    expect(screen.getByRole('treeitem', { name: 'Item A' })).toHaveFocus();
     await user.keyboard('{Enter}');
     expect(onSelect).toHaveBeenCalledWith('1');
   });
@@ -164,5 +164,104 @@ describe('TreeView — forwardRef', () => {
     render(<TreeView ref={ref} items={flatItems} />);
     expect(ref.current).not.toBeNull();
     expect(ref.current?.tagName).toBe('UL');
+  });
+});
+
+/* ─── Arrow keys ────────────────────────────────────────────────────────────── */
+
+describe('TreeView — arrow keys', () => {
+  function Tree({ selectedId }: { selectedId?: string }) {
+    const [isExpanded, setIsExpanded] = React.useState(false);
+    const items: TreeNode[] = [
+      {
+        id: 'clay',
+        label: 'Clay',
+        isExpanded,
+        children: [
+          { id: 'stoneware', label: 'Stoneware' },
+          { id: 'porcelain', label: 'Porcelain' },
+        ],
+      },
+      { id: 'glazes', label: 'Glazes' },
+    ];
+    return <TreeView items={items} selectedId={selectedId} onToggle={() => setIsExpanded((open) => !open)} />;
+  }
+  const node = (text: string) => {
+    const element = screen.getByText(text).closest('[role="treeitem"]');
+    if (!element) throw new Error(`No tree item for ${text}`);
+    return element;
+  };
+
+  it('is one tab stop', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Tree />
+        <button>After</button>
+      </>
+    );
+    await user.tab();
+    expect(node('Clay')).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
+  });
+
+  it('starts on the selected node', async () => {
+    const user = userEvent.setup();
+    render(<Tree selectedId="glazes" />);
+    await user.tab();
+    expect(node('Glazes')).toHaveFocus();
+  });
+
+  it('opens with the right arrow, then moves into the children', async () => {
+    const user = userEvent.setup();
+    render(<Tree />);
+    await user.tab();
+    await user.keyboard('{ArrowRight}');
+    expect(node('Clay')).toHaveAttribute('aria-expanded', 'true');
+    expect(node('Clay')).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(node('Stoneware')).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(node('Stoneware')).toHaveFocus();
+  });
+
+  it('moves to the parent with the left arrow, then closes it', async () => {
+    const user = userEvent.setup();
+    render(<Tree />);
+    await user.tab();
+    await user.keyboard('{ArrowRight}{ArrowDown}{ArrowDown}');
+    expect(node('Porcelain')).toHaveFocus();
+    await user.keyboard('{ArrowLeft}');
+    expect(node('Clay')).toHaveFocus();
+    await user.keyboard('{ArrowLeft}');
+    expect(node('Clay')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('moves through visible nodes with up, down, Home and End, without wrapping', async () => {
+    const user = userEvent.setup();
+    render(<Tree />);
+    await user.tab();
+    await user.keyboard('{ArrowUp}');
+    expect(node('Clay')).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(node('Glazes')).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(node('Glazes')).toHaveFocus();
+    await user.keyboard('{Home}');
+    expect(node('Clay')).toHaveFocus();
+    await user.keyboard('{End}');
+    expect(node('Glazes')).toHaveFocus();
+  });
+
+  it('runs Enter once for a nested node, not for its parent too', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    const onToggle = vi.fn();
+    render(<TreeView items={nestedItems} selectedId="1-1" onSelect={onSelect} onToggle={onToggle} />);
+    await user.tab();
+    await user.keyboard('{Enter}');
+    expect(onSelect.mock.calls).toEqual([['1-1']]);
+    expect(onToggle).not.toHaveBeenCalled();
   });
 });

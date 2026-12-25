@@ -90,11 +90,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref
   ) {
-    /* ── Preloading: render skeleton instead of component ──────────────── */
-    if (preloading) {
-      return <Skeleton width="100%" height="48px" />;
-    }
-
     const ctx = useFormControl();
 
     /* Merge props with context — explicit props take priority */
@@ -133,6 +128,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     /* Track value internally for clearable display */
     const [internalValue, setInternalValue] = useState('');
+    /* The skeleton replaces the field, so what was typed in it is gone. */
+    if (preloading && internalValue) setInternalValue('');
     const currentValue = rest.value !== undefined ? String(rest.value) : internalValue;
 
     const handleChange = useCallback(
@@ -204,6 +201,11 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     ]
       .filter(Boolean)
       .join(' ');
+
+    /* Preloading: render a skeleton instead. Must stay below every hook. */
+    if (preloading) {
+      return <Skeleton width="100%" height="48px" />;
+    }
 
     return (
       <div className={wrapperClasses}>

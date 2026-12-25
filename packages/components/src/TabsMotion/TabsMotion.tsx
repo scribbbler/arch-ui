@@ -58,15 +58,17 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
     if (activeIndex === -1) return;
 
     const activeTab = tabRefs.current[activeIndex];
-    const container = activeTab?.parentElement;
-    if (!activeTab || !container) return;
+    const tabList = activeTab?.parentElement;
+    if (!activeTab || !tabList) return;
 
-    const containerRect = container.getBoundingClientRect();
-    const tabRect = activeTab.getBoundingClientRect();
-
+    /* Offsets are relative to the tab list, so they stay right when it scrolls.
+       The indicator starts at the list's right edge in right-to-left layouts. */
+    const { offsetLeft, offsetWidth } = activeTab;
+    const isRtl = getComputedStyle(tabList).direction === 'rtl';
+    const distance = isRtl ? offsetLeft + offsetWidth - tabList.clientWidth : offsetLeft;
     setIndicatorStyle({
-      width: `${tabRect.width}px`,
-      transform: `translateX(${tabRect.left - containerRect.left}px)`,
+      width: `${offsetWidth}px`,
+      transform: `translateX(${distance}px)`,
     });
   }, [activeKey, tabs]);
 
@@ -124,7 +126,7 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
       <div
         role="tablist"
         aria-orientation="horizontal"
-        className="arch-tabs-motion__tablist"
+        className={`arch-tabs-motion__tablist arch-tabs-motion__tablist--horizontal${fill === 'intrinsic' ? ' arch-tabs-motion__tablist--intrinsic' : ''}`}
       >
         {tabs.map((tab, index) => {
           const isActive = tab.key === activeKey;
@@ -148,7 +150,7 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
         })}
         <div
           ref={indicatorRef}
-          className="arch-tabs-motion__indicator"
+          className="arch-tabs-motion__indicator arch-tabs-motion__indicator--horizontal arch-tabs-motion__indicator--animate"
           aria-hidden="true"
           style={indicatorStyle}
         />

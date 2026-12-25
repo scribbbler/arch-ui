@@ -112,10 +112,6 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
   const cardType = useMemo(() => detectCardType(value), [value]);
   const maxDigits = cardType === 'amex' ? 15 : 16;
   const formattedValue = useMemo(() => formatCardNumber(value, cardType), [value, cardType]);
@@ -165,6 +161,11 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
 
   /* Max length: digits + spaces */
   const maxLength = cardType === 'amex' ? 17 : 19;
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
+  }
 
   return (
     <div className={wrapperClasses}>

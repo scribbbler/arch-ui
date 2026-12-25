@@ -33,7 +33,7 @@
     "size": {
       "type": "'sm' | 'md'",
       "default": "md",
-      "description": "Height of the progress bar track. sm=4px, md=8px."
+      "description": "Height of the progress bar track. sm=2px, md=4px."
     },
     "label": {
       "type": "string",
@@ -70,15 +70,25 @@
   },
   "tokens": [
     "color-action-primary",
-    "color-background-muted",
-    "radius-component-full",
-    "spacing-component-xs",
-    "motion-duration-slow",
-    "motion-semantic-easing-default",
+    "color-background-subtle",
     "color-feedback-success-text",
     "color-text-default",
-    "spacing-inline-sm",
-    "typography-scale-text-sm",
-    "typography-weight-medium"
+    "motion-duration-normal",
+    "motion-duration-slow",
+    "motion-semantic-easing-default",
+    "radius-xs",
+    "spacing-16",
+    "spacing-2",
+    "spacing-4",
+    "spacing-8",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-font-weight",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height"
   ]
 }

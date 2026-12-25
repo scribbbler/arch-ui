@@ -17,7 +17,7 @@
     "size": {
       "type": "'xs' | 'sm' | 'md' | 'lg'",
       "default": "md",
-      "description": "Controls the diameter of the spinner. xs=16px, sm=20px, md=32px, lg=48px."
+      "description": "Controls the diameter of the spinner. xs=16px, sm=24px, md=28px, lg=32px."
     },
     "aria-label": {
       "type": "string",
@@ -37,9 +37,9 @@
   },
   "sizes": {
     "xs": "16px diameter — use only in extremely compact contexts such as inline button icons.",
-    "sm": "20px diameter — suitable for dense list rows or input adornments.",
-    "md": "32px diameter — default; suitable for most page-level loading states.",
-    "lg": "48px diameter — use for full-section or full-page loading states."
+    "sm": "24px diameter — suitable for dense list rows or input adornments.",
+    "md": "28px diameter — default; suitable for most page-level loading states.",
+    "lg": "32px diameter — use for full-section or full-page loading states."
   },
   "usage": {
     "do": [
@@ -55,8 +55,15 @@
   },
   "tokens": [
     "color-action-primary",
-    "color-background-muted",
+    "color-background-subtle",
     "motion-duration-slow",
-    "motion-semantic-easing-default"
+    "radius-component-full",
+    "spacing-16",
+    "spacing-2",
+    "spacing-24",
+    "spacing-28",
+    "spacing-32",
+    "spacing-4",
+    "spacing-8"
   ]
 }

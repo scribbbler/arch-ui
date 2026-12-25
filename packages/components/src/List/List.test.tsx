@@ -1,14 +1,17 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import {
   List,
   ListItem,
+  ListItemLabel,
   DescriptionList,
   DescriptionTerm,
   DescriptionDetail,
 } from './List';
+import { createStyleResolver } from '../test-utils/cascade';
 
 /* ─── List variants ──────────────────────────────────────────────────────────── */
 
@@ -253,5 +256,98 @@ describe('List — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Artwork ────────────────────────────────────────────────────────────────── */
+
+describe('ListItem — artwork', () => {
+  const getArtworkWidth = (artworkSize: 'small' | 'medium' | 'large', svg: React.ReactNode) => {
+    const { container } = render(
+      <List>
+        <ListItem artwork={svg} artworkSize={artworkSize}>
+          Item
+        </ListItem>
+      </List>
+    );
+    const element = container.querySelector('svg');
+    if (!element) throw new Error('No SVG');
+    const getStyle = createStyleResolver(['List/List.css']);
+    return getStyle(element, 'inline-size') || getStyle(element, 'width');
+  };
+
+  it.each([
+    ['small', 'var(--spacing-24)'],
+    ['medium', 'var(--spacing-36)'],
+    ['large', 'var(--spacing-48)'],
+  ] as const)('sizes a %s SVG that has no width', (size, expected) => {
+    expect(getArtworkWidth(size, <svg viewBox="0 0 24 24" />)).toBe(expected);
+  });
+
+  it('keeps the size of an SVG that has its own', () => {
+    expect(getArtworkWidth('small', <svg viewBox="0 0 24 24" width="16" height="16" />)).toBe('');
+  });
+});
+
+/* ─── Interactive items ──────────────────────────────────────────────────────── */
+
+describe('ListItem — interactive', () => {
+  const renderItem = () => {
+    const onClick = vi.fn();
+    const ref = React.createRef<HTMLLIElement>();
+    const { container } = render(
+      <List>
+        <ListItem ref={ref} onClick={onClick} endEnhancer="3m ago">
+          <ListItemLabel description="Engineer">Jane Doe</ListItemLabel>
+        </ListItem>
+      </List>
+    );
+    return { container, onClick, ref };
+  };
+
+  it('stays a list item and holds a button named by its content', () => {
+    const { ref } = renderItem();
+    expect(screen.getByRole('listitem')).toBe(ref.current);
+    const button = screen.getByRole('button', { name: /Jane Doe.*Engineer/ });
+    expect(screen.getByRole('listitem')).toContainElement(button);
+  });
+
+  it.each(['{Enter}', ' '])('calls onClick once with "%s"', async (key) => {
+    const user = userEvent.setup();
+    const { onClick } = renderItem();
+    await user.tab();
+    await user.keyboard(key);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('calls onClick once for a click on the content or the end', async () => {
+    const user = userEvent.setup();
+    const { onClick } = renderItem();
+    await user.click(screen.getByText('Jane Doe'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByText('3m ago'));
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it('shows a focus ring on the button', () => {
+    renderItem();
+    const getStyle = createStyleResolver(['List/List.css']);
+    expect(getStyle(screen.getByRole('button'), 'box-shadow', ['focus-visible'])).toContain(
+      'var(--color-border-focus)'
+    );
+  });
+
+  it('adds no button without onClick', () => {
+    render(
+      <List>
+        <ListItem>Item</ListItem>
+      </List>
+    );
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('passes axe', async () => {
+    const { container } = renderItem();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

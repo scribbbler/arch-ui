@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Menu } from './Menu';
 import type { MenuItem } from './Menu';
@@ -161,5 +161,126 @@ describe('Menu — forwardRef', () => {
     render(<Menu ref={ref} items={items} />);
     expect(ref.current).not.toBeNull();
     expect(ref.current?.tagName).toBe('UL');
+  });
+});
+
+/* ─── Arrow keys ─────────────────────────────────────────────────────────────── */
+
+describe('Menu — arrow keys', () => {
+  const actions: MenuItem[] = [
+    { label: 'Archive', disabled: true },
+    { label: 'Edit' },
+    { label: '', divider: true },
+    { label: 'Copy' },
+    { label: 'Delete', disabled: true },
+    { label: 'Share' },
+  ];
+  const item = (name: string) => screen.getByRole('menuitem', { name });
+
+  it('is one tab stop, on the first enabled item', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Menu items={actions} />
+        <button>After</button>
+      </>
+    );
+    await user.tab();
+    expect(item('Edit')).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
+  });
+
+  it('moves with the up and down arrows, skips disabled items and dividers, and wraps', async () => {
+    const user = userEvent.setup();
+    render(<Menu items={actions} />);
+    await user.tab();
+    await user.keyboard('{ArrowDown}');
+    expect(item('Copy')).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(item('Share')).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(item('Edit')).toHaveFocus();
+    await user.keyboard('{ArrowUp}');
+    expect(item('Share')).toHaveFocus();
+  });
+
+  it('jumps with Home and End', async () => {
+    const user = userEvent.setup();
+    render(<Menu items={actions} />);
+    await user.tab();
+    await user.keyboard('{End}');
+    expect(item('Share')).toHaveFocus();
+    await user.keyboard('{Home}');
+    expect(item('Edit')).toHaveFocus();
+  });
+
+  it('returns to the last focused item with Tab, unless it became disabled', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Menu items={actions} />);
+    await user.tab();
+    await user.keyboard('{End}');
+    expect(item('Share')).toHaveAttribute('tabindex', '0');
+    rerender(<Menu items={[...actions.slice(0, 5), { label: 'Share', disabled: true }]} />);
+    expect(item('Edit')).toHaveAttribute('tabindex', '0');
+  });
+});
+
+/* ─── Changing items ─────────────────────────────────────────────────────────── */
+
+describe('Menu — changing items', () => {
+  const [edit, copy, share]: MenuItem[] = [
+    { label: 'Edit' },
+    { label: 'Copy' },
+    { label: 'Share' },
+  ];
+  const item = (name: string) => screen.getByRole('menuitem', { name });
+
+  const renderFocused = (name: string, items: MenuItem[]) => {
+    const { rerender } = render(<Menu items={items} />);
+    act(() => item(name).focus());
+    return (next: MenuItem[]) => rerender(<Menu items={next} />);
+  };
+
+  it('keeps focus on the same item when one is added or removed before it', () => {
+    const setItems = renderFocused('Copy', [edit, copy, share]);
+    setItems([{ label: 'New' }, edit, copy, share]);
+    expect(item('Copy')).toHaveFocus();
+    expect(item('Copy')).toHaveAttribute('tabindex', '0');
+    setItems([copy, share]);
+    expect(item('Copy')).toHaveFocus();
+  });
+
+  it('keeps items with the same label apart', () => {
+    const onError = vi.spyOn(console, 'error');
+    const divider = { label: '', divider: true };
+    render(<Menu items={[edit, divider, edit, divider]} />);
+    expect(screen.getAllByRole('menuitem', { name: 'Edit' })).toHaveLength(2);
+    expect(onError).not.toHaveBeenCalled();
+    onError.mockRestore();
+  });
+
+  it('moves focus to the item in the same place when the focused one is removed', () => {
+    const setItems = renderFocused('Copy', [edit, copy, share]);
+    setItems([edit, share]);
+    expect(item('Share')).toHaveFocus();
+    setItems([edit]);
+    expect(item('Edit')).toHaveFocus();
+  });
+
+  it('leaves focus alone when a removed item did not have it', () => {
+    const setItems = renderFocused('Copy', [edit, copy, share]);
+    act(() => item('Copy').blur());
+    setItems([edit, share]);
+    expect(document.body).toHaveFocus();
+  });
+
+  it('still moves with the arrow keys after the focused item becomes disabled', async () => {
+    const user = userEvent.setup();
+    const setItems = renderFocused('Copy', [edit, copy, share]);
+    setItems([edit, { ...copy, disabled: true }, share]);
+    expect(item('Copy')).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(item('Share')).toHaveFocus();
   });
 });

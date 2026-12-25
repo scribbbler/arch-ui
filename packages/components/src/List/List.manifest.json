@@ -5,11 +5,13 @@
   "status": "stable",
   "accessibility": {
     "role": "list",
-    "keyboardInteraction": [],
-    "ariaAttributes": [],
+    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter", "Space"],
+    "ariaAttributes": ["aria-labelledby", "aria-hidden"],
     "notes": [
       "List renders as <ul> for bullet and none variants, <ol> for number variant.",
-      "ListItem renders as <li>.",
+      "ListItem renders as <li>. With onClick, the row contains a button named by the item's content, so it works with Tab, Enter, and Space and keeps its list semantics.",
+      "A button or link inside a clickable row also triggers the row's onClick. To avoid that, call stopPropagation in its own click handler, or leave onClick off the row.",
+      "Artwork is hidden from assistive technology.",
       "DescriptionList renders as <dl>.",
       "DescriptionTerm renders as <dt>.",
       "DescriptionDetail renders as <dd>."
@@ -18,13 +20,8 @@
   "props": {
     "variant": {
       "type": "'bullet' | 'number' | 'none'",
-      "default": "bullet",
+      "default": "none",
       "description": "List marker style. 'bullet' uses disc markers, 'number' uses decimal markers, 'none' hides markers."
-    },
-    "spacing": {
-      "type": "string",
-      "default": "spacing-component-xs",
-      "description": "CSS custom property name (without --) for the gap between list items."
     },
     "as": {
       "type": "'ul' | 'ol'",
@@ -42,7 +39,9 @@
     }
   },
   "subcomponents": {
-    "ListItem": "Renders a single <li> list item.",
+    "ListItem": "Renders a single <li> row. Props: artwork, artworkSize ('small' 24px | 'medium' 36px, the default | 'large' 48px; sizes a direct SVG that has no width of its own), shape ('default' | 'round'), endEnhancer, sublist, onClick (makes the row a button), children, className.",
+    "ListItemLabel": "Renders a label in a ListItem. Props: children, description, sublist, className.",
+    "ListHeading": "Renders a heading row as an <li>. Props: heading, subHeading, endEnhancer, endEnhancerDescription, maxLines (1, the default | 2), className.",
     "DescriptionList": "Renders a <dl> description list for term-definition content.",
     "DescriptionTerm": "Renders a <dt> term within a DescriptionList.",
     "DescriptionDetail": "Renders a <dd> detail/definition within a DescriptionList."
@@ -61,14 +60,33 @@
     ]
   },
   "tokens": [
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-inline-sm",
-    "spacing-inline-md",
+    "border-width-default",
+    "color-background-default",
+    "color-background-subtle",
+    "color-border-focus",
+    "color-border-subtle",
     "color-text-default",
     "color-text-subtle",
-    "typography-scale-text-md",
+    "radius-full",
+    "radius-xl",
+    "spacing-12",
+    "spacing-16",
+    "spacing-2",
+    "spacing-24",
+    "spacing-36",
+    "spacing-4",
+    "spacing-48",
+    "spacing-8",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
     "typography-weight-medium"
   ]
 }

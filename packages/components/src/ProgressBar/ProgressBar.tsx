@@ -10,7 +10,7 @@ export interface ProgressBarProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   value?: number;
   /** When true, displays an animated bar for operations of unknown duration. */
   indeterminate?: boolean;
-  /** Height of the track. sm=4px, md=8px. Defaults to 'md'. */
+  /** Height of the track. sm=2px, md=4px. Defaults to 'md'. */
   size?: ProgressBarSize;
   /** Accessible label applied as aria-label. Required for screen readers. */
   label?: string;

@@ -1,7 +1,7 @@
 {
   "name": "ButtonDock",
   "version": "1.0.0",
-  "description": "A fixed-position bottom action bar for primary and secondary actions. Commonly used at the bottom of forms, modals, or pages to dock action buttons.",
+  "description": "A fixed-position bottom action bar for primary and secondary actions. Commonly used at the bottom of forms, modals, or pages to dock action buttons. Stacks its actions, or puts them in a row when the dock itself is wider than 600px.",
   "status": "stable",
   "accessibility": {
     "role": "contentinfo",
@@ -10,7 +10,7 @@
     ],
     "ariaAttributes": [],
     "notes": [
-      "The primary action button should be the first in tab order.",
+      "The primary action is first in tab order, also in the wide layout, where it sits at the end of the row.",
       "Actions are passed as ReactNode so consumers control the button semantics."
     ]
   },
@@ -23,12 +23,12 @@
     "secondaryAction": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "A secondary action button rendered below the primary action."
+      "description": "A secondary action button rendered below the primary action, or at the start of the row when the dock is wider than 600px."
     },
     "dismissAction": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "A dismiss/cancel link rendered below the secondary action."
+      "description": "A dismiss/cancel link rendered below the secondary action, or after it when the dock is wider than 600px."
     },
     "position": {
       "type": "'fixed' | 'sticky'",
@@ -53,10 +53,9 @@
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "shadow-shallow-above",
+    "color-background-default",
     "spacing-16",
-    "spacing-12",
+    "spacing-8",
     "z-semantic-sticky"
   ]
 }

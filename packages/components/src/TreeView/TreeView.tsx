@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback } from 'react';
+import React, { forwardRef, useCallback, useState } from 'react';
 import './TreeView.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -33,12 +33,33 @@ interface TreeNodeItemProps {
   node: TreeNode;
   level: number;
   selectedId?: string;
+  /** The id of the one node that Tab moves to. */
+  tabStopId?: string;
+  onFocusNode: (id: string) => void;
   onToggle?: (id: string) => void;
   onSelect?: (id: string) => void;
 }
 
-function TreeNodeItem({ node, level, selectedId, onToggle, onSelect }: TreeNodeItemProps) {
-  const hasChildren = node.children && node.children.length > 0;
+/** Returns the ids of the nodes on show, leaving out those inside collapsed nodes. */
+function getVisibleIds(nodes: TreeNode[]): string[] {
+  return nodes.flatMap((node) => [
+    node.id,
+    ...(node.isExpanded && node.children ? getVisibleIds(node.children) : []),
+  ]);
+}
+
+function TreeNodeItem({
+  node,
+  level,
+  selectedId,
+  tabStopId,
+  onFocusNode,
+  onToggle,
+  onSelect,
+}: TreeNodeItemProps) {
+  const children = node.children ?? [];
+  const hasChildren = children.length > 0;
+  const isExpanded = hasChildren && Boolean(node.isExpanded);
   const isSelected = selectedId === node.id;
 
   const handleToggle = useCallback(() => {
@@ -54,16 +75,48 @@ function TreeNodeItem({ node, level, selectedId, onToggle, onSelect }: TreeNodeI
   }, [onSelect, node.id]);
 
   const handleKeyDown = useCallback(
-    (event: React.KeyboardEvent) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        handleSelect();
-        if (hasChildren) {
+    (event: React.KeyboardEvent<HTMLLIElement>) => {
+      /* Key presses also bubble here from child nodes, which handle their own. */
+      const item = event.currentTarget;
+      if (event.target !== item) return;
+
+      const visible = Array.from(
+        item.closest('[role="tree"]')?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []
+      );
+      const position = visible.indexOf(item);
+
+      switch (event.key) {
+        case 'Enter':
+        case ' ':
+          handleSelect();
           handleToggle();
-        }
+          break;
+        case 'ArrowDown':
+          visible[position + 1]?.focus();
+          break;
+        case 'ArrowUp':
+          visible[position - 1]?.focus();
+          break;
+        case 'ArrowRight':
+          if (isExpanded) visible[position + 1]?.focus();
+          else handleToggle();
+          break;
+        case 'ArrowLeft':
+          if (isExpanded) handleToggle();
+          else item.parentElement?.closest<HTMLElement>('[role="treeitem"]')?.focus();
+          break;
+        case 'Home':
+          visible[0]?.focus();
+          break;
+        case 'End':
+          visible[visible.length - 1]?.focus();
+          break;
+        default:
+          return;
       }
+      event.preventDefault();
     },
-    [handleSelect, handleToggle, hasChildren]
+    [handleSelect, handleToggle, isExpanded]
   );
 
   const classes = [
@@ -78,36 +131,41 @@ function TreeNodeItem({ node, level, selectedId, onToggle, onSelect }: TreeNodeI
   return (
     <li
       role="treeitem"
-      aria-expanded={hasChildren ? node.isExpanded : undefined}
+      aria-expanded={hasChildren ? isExpanded : undefined}
       aria-selected={isSelected}
       className={classes}
+      tabIndex={node.id === tabStopId ? 0 : -1}
+      onKeyDown={handleKeyDown}
+      onFocus={(event) => {
+        if (event.target === event.currentTarget) onFocusNode(node.id);
+      }}
     >
       <div
         className="arch-tree-view__node-content"
         style={style}
-        tabIndex={0}
         onClick={() => {
           handleSelect();
-          if (hasChildren) handleToggle();
+          handleToggle();
         }}
-        onKeyDown={handleKeyDown}
       >
         {hasChildren && (
           <span className="arch-tree-view__toggle" aria-hidden="true">
-            {node.isExpanded ? '\u25BE' : '\u25B8'}
+            {isExpanded ? '\u25BE' : '\u25B8'}
           </span>
         )}
         {!hasChildren && <span className="arch-tree-view__toggle-spacer" />}
         <span className="arch-tree-view__label">{node.label}</span>
       </div>
-      {hasChildren && node.isExpanded && (
+      {isExpanded && (
         <ul role="group" className="arch-tree-view__group">
-          {node.children!.map((child) => (
+          {children.map((child) => (
             <TreeNodeItem
               key={child.id}
               node={child}
               level={level + 1}
               selectedId={selectedId}
+              tabStopId={tabStopId}
+              onFocusNode={onFocusNode}
               onToggle={onToggle}
               onSelect={onSelect}
             />
@@ -123,7 +181,8 @@ function TreeNodeItem({ node, level, selectedId, onToggle, onSelect }: TreeNodeI
 /**
  * TreeView
  *
- * A hierarchical tree structure with expand/collapse.
+ * A hierarchical tree structure with expand/collapse. Tab moves to one node,
+ * then the arrow keys, Home and End move between nodes.
  *
  * @example
  * <TreeView
@@ -144,6 +203,13 @@ const TreeView = forwardRef<HTMLUListElement, TreeViewProps>(function TreeView(
 ) {
   const classes = ['arch-tree-view', className].filter(Boolean).join(' ');
 
+  /* The tab stop is the last focused node, or else the selected or first one. */
+  const [focusedId, setFocusedId] = useState<string>();
+  const visibleIds = getVisibleIds(items);
+  const tabStopId =
+    [focusedId, selectedId].find((id) => id !== undefined && visibleIds.includes(id)) ??
+    visibleIds[0];
+
   return (
     <ul ref={ref} role="tree" className={classes}>
       {items.map((item) => (
@@ -152,6 +218,8 @@ const TreeView = forwardRef<HTMLUListElement, TreeViewProps>(function TreeView(
           node={item}
           level={0}
           selectedId={selectedId}
+          tabStopId={tabStopId}
+          onFocusNode={setFocusedId}
           onToggle={onToggle}
           onSelect={onSelect}
         />

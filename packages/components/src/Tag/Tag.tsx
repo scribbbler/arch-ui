@@ -91,6 +91,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
 
   const classes = [
     'arch-tag',
+    'arch-tag--sm',
     `arch-tag--${variant}`,
     clickable && 'arch-tag--clickable',
     clickable && isChecked && 'arch-tag--checked',

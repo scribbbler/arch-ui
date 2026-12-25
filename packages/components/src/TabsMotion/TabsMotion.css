@@ -160,7 +160,7 @@
 .arch-tabs-motion__indicator {
   position: absolute;
   z-index: 1;
-  background-color: var(--color-border-selected);
+  background-color: var(--color-text-default);
   pointer-events: none;
 }
 

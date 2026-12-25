@@ -289,3 +289,46 @@ describe('Select — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+/* ─── Initial selection ──────────────────────────────────────────────────────── */
+
+describe('Select — initial selection', () => {
+  const renderSelect = (props: React.ComponentProps<typeof Select>) => {
+    const { container } = render(
+      <form>
+        <Select aria-label="Country" name="country" {...props}>
+          <option value="us">United States</option>
+          <option value="ca">Canada</option>
+        </Select>
+      </form>
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    return { form, select: form.elements[0] as HTMLSelectElement };
+  };
+
+  it('starts on the placeholder and fails required validation', () => {
+    const { select } = renderSelect({ placeholder: 'Choose', required: true });
+    expect(select).toHaveDisplayValue('Choose');
+    expect(select).toHaveValue('');
+    expect(select.validity.valueMissing).toBe(true);
+  });
+
+  it('returns to the placeholder when the form is reset', async () => {
+    const { form, select } = renderSelect({ placeholder: 'Choose' });
+    await userEvent.selectOptions(select, 'ca');
+    expect(new FormData(form).get('country')).toBe('ca');
+    form.reset();
+    expect(select).toHaveDisplayValue('Choose');
+  });
+
+  it('keeps value and defaultValue', () => {
+    expect(renderSelect({ placeholder: 'Choose', defaultValue: 'ca' }).select).toHaveValue('ca');
+    expect(
+      renderSelect({ placeholder: 'Choose', value: 'ca', onChange: vi.fn() }).select
+    ).toHaveValue('ca');
+  });
+
+  it('starts with nothing chosen when multiple', () => {
+    expect(renderSelect({ placeholder: 'Choose', multiple: true }).select).toHaveValue([]);
+  });
+});

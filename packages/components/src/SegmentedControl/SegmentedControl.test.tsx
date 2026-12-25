@@ -117,3 +117,21 @@ describe('SegmentedControl — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+/* ─── Tab order ──────────────────────────────────────────────────────────────── */
+
+describe('SegmentedControl — tab order', () => {
+  it('can be reached with Tab when activeId matches nothing', () => {
+    render(
+      <SegmentedControl
+        options={[
+          { id: 'day', label: 'Day' },
+          { id: 'week', label: 'Week' },
+        ]}
+        activeId="unknown"
+        onChange={() => undefined}
+      />
+    );
+    expect(screen.getAllByRole('radio').map((segment) => segment.tabIndex)).toEqual([0, -1]);
+  });
+});

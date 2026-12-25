@@ -82,13 +82,14 @@
 @media (hover: hover) {
   .arch-tag--clickable:hover::before,
   .arch-tag--closeable:hover::before {
-    background-color: var(--color-background-overlay);
+    /* A quarter of the overlay, so the label stays readable. */
+    background-color: color-mix(in srgb, color-mix(in srgb, var(--color-background-overlay), transparent), transparent);
   }
 }
 
 .arch-tag--clickable:active::before,
 .arch-tag--closeable:active::before {
-  background-color: var(--color-background-overlay);
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--color-background-overlay), transparent), transparent);
 }
 
 /* ─── Focus ─────────────────────────────────────────────────────────────────── */
@@ -155,6 +156,27 @@
   line-height: 1;
 }
 
+/* As tall as the tag and flush with its end. The extra class outranks Button's
+   own size, which is taller than the tag. */
+.arch-tag .arch-tag__remove {
+  inline-size: var(--spacing-24);
+  block-size: var(--spacing-24);
+  min-block-size: 0;
+  margin-inline-end: calc(-1 * var(--spacing-6));
+  border-radius: inherit;
+}
+
+/* Tint with the tag's own color. Button's gray would hide the icon on some tags. */
+@media (hover: hover) {
+  .arch-tag .arch-tag__remove:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: color-mix(in srgb, color-mix(in srgb, currentColor, transparent), transparent);
+  }
+}
+
+.arch-tag .arch-tag__remove:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: color-mix(in srgb, color-mix(in srgb, currentColor, transparent), transparent);
+}
+
 .arch-tag--xs .arch-tag__remove,
 .arch-tag--sm .arch-tag__remove {
   margin-inline-start: var(--spacing-4);
@@ -166,12 +188,6 @@
 
 .arch-tag--lg .arch-tag__remove {
   margin-inline-start: var(--spacing-12);
-}
-
-.arch-tag__remove:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
-  border-radius: var(--radius-component-sm);
 }
 
 .arch-tag--disabled .arch-tag__remove {

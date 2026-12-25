@@ -4,11 +4,9 @@
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
 .arch-system-banner {
-  display: grid;
-  grid-template-columns: min-content auto min-content;
-  grid-column-gap: var(--spacing-16);
+  display: flex;
   align-items: center;
-  inline-size: 100%;
+  gap: var(--spacing-8);
   border-radius: var(--radius-component-md);
   margin: var(--spacing-16);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -22,7 +20,9 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: var(--spacing-16);
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--spacing-16);
 }
 
 /* ─── Title ──────────────────────────────────────────────────────────────────── */

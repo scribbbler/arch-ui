@@ -53,7 +53,7 @@
 /* ─── Selected ───────────────────────────────────────────────────────────────── */
 
 .arch-tile--selected {
-  box-shadow: inset 0 0 0 var(--spacing-2) var(--color-border-strong);
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-action-primary);
 }
 
 /* ─── Focus ──────────────────────────────────────────────────────────────────── */

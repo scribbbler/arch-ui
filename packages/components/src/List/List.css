@@ -53,22 +53,37 @@
 /* ─── ListItem interactive ───────────────────────────────────────────────────── */
 
 .arch-list-item--interactive {
+  position: relative;
+  isolation: isolate;
   cursor: pointer;
   background: none;
-  border: none;
-  width: 100%;
-  text-align: start;
-  font: inherit;
-  color: inherit;
-  padding: 0;
-  box-shadow: none;
 }
 
 .arch-list-item--interactive:hover {
   background-color: var(--color-background-subtle);
 }
 
-.arch-list-item--interactive:focus-visible {
+/* A button that covers the row, under its content, so the row can be used with a
+   keyboard and controls in the row still work. */
+.arch-list-item__action {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.arch-list-item--interactive > :not(.arch-list-item__action) {
+  position: relative;
+}
+
+/* On top, so the content's divider doesn't cut the ring. Clicks pass through. */
+.arch-list-item__action:focus-visible {
+  z-index: 1;
+  pointer-events: none;
   box-shadow: inset 0 0 0 var(--spacing-2) var(--color-border-focus);
   outline: none;
 }
@@ -101,9 +116,25 @@
   overflow: hidden;
 }
 
-.arch-list-item__artwork svg {
-  width: 100%;
-  height: 100%;
+/* An SVG with its own width keeps it. Otherwise artworkSize sets its size. */
+.arch-list-item__artwork svg:not([width]) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.arch-list-item__artwork--small > svg:not([width]) {
+  inline-size: var(--spacing-24);
+  block-size: var(--spacing-24);
+}
+
+.arch-list-item__artwork--medium > svg:not([width]) {
+  inline-size: var(--spacing-36);
+  block-size: var(--spacing-36);
+}
+
+.arch-list-item__artwork--large > svg:not([width]) {
+  inline-size: var(--spacing-48);
+  block-size: var(--spacing-48);
 }
 
 /* ─── Content ────────────────────────────────────────────────────────────────── */

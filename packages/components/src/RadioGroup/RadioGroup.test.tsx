@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { RadioGroup } from './RadioGroup';
+import type { RadioGroupProps } from './RadioGroup';
 import { Radio } from '../Radio/Radio';
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
@@ -282,5 +283,43 @@ describe('RadioGroup — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Refs and optional props ────────────────────────────────────────────────── */
+
+describe('RadioGroup — arrow keys without a ref object or onChange', () => {
+  const radios = [
+    <Radio key="apple" value="apple">Apple</Radio>,
+    <Radio key="banana" value="banana">Banana</Radio>,
+  ];
+
+  it('works with a callback ref', async () => {
+    const user = userEvent.setup();
+    const ref = vi.fn();
+    const onChange = vi.fn();
+    render(
+      <RadioGroup ref={ref} legend="Fruit" name="fruit" value="apple" onChange={onChange}>
+        {radios}
+      </RadioGroup>
+    );
+    expect(ref).toHaveBeenCalledWith(screen.getByRole('radiogroup'));
+    await user.tab();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('radio', { name: 'Banana' })).toHaveFocus();
+    expect(onChange).toHaveBeenCalledWith('banana');
+  });
+
+  it('does not throw without onChange', () => {
+    /* Plain JavaScript callers can leave it out. */
+    const props = { legend: 'Fruit', name: 'fruit', value: 'apple' } as RadioGroupProps;
+    const onError = vi.fn((event: ErrorEvent) => event.preventDefault());
+    window.addEventListener('error', onError);
+    render(<RadioGroup {...props}>{radios}</RadioGroup>);
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Apple' }), { key: 'ArrowDown' });
+    fireEvent.click(screen.getByRole('radio', { name: 'Banana' }));
+    window.removeEventListener('error', onError);
+    expect(onError).not.toHaveBeenCalled();
+    expect(screen.getByRole('radio', { name: 'Banana' })).toHaveFocus();
   });
 });

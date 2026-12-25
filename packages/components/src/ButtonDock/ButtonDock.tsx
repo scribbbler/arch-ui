@@ -8,9 +8,9 @@ export type ButtonDockPosition = 'fixed' | 'sticky';
 export interface ButtonDockProps {
   /** Primary action button (typically a full-width Button). */
   primaryAction?: React.ReactNode;
-  /** Secondary action button rendered below the primary action. */
+  /** Secondary action button rendered below the primary action, or at the start when wide. */
   secondaryAction?: React.ReactNode;
-  /** Dismiss/cancel link rendered below the secondary action. */
+  /** Dismiss/cancel link rendered below the secondary action, or after it when wide. */
   dismissAction?: React.ReactNode;
   /** Controls whether the dock is fixed to the viewport or sticky. Defaults to 'fixed'. */
   position?: ButtonDockPosition;
@@ -25,6 +25,8 @@ export interface ButtonDockProps {
  *
  * A fixed-position bottom action bar for primary and secondary actions.
  * Commonly used at the bottom of forms or pages to dock action buttons.
+ * Stacks the actions, or puts them in a row when the dock is wider than 600px:
+ * secondary and dismiss at the start, primary at the end.
  *
  * @example
  * <ButtonDock
@@ -54,17 +56,23 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
 
     return (
       <div ref={ref} className={classes} role="contentinfo">
-        {primaryAction && (
-          <div className="arch-button-dock__primary">{primaryAction}</div>
-        )}
-        {secondaryAction && (
-          <div className="arch-button-dock__secondary">
-            {secondaryAction}
-          </div>
-        )}
-        {dismissAction && (
-          <div className="arch-button-dock__dismiss">{dismissAction}</div>
-        )}
+        <div className="arch-button-dock__actions">
+          {primaryAction && (
+            <div className="arch-button-dock__primary">{primaryAction}</div>
+          )}
+          {(secondaryAction || dismissAction) && (
+            <div className="arch-button-dock__action-group">
+              {secondaryAction && (
+                <div className="arch-button-dock__secondary">
+                  {secondaryAction}
+                </div>
+              )}
+              {dismissAction && (
+                <div className="arch-button-dock__dismiss">{dismissAction}</div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     );
   }

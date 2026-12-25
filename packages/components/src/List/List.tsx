@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 import './List.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -21,7 +21,7 @@ export interface ListProps {
 export interface ListItemProps {
   /** Icon or image rendered on the left. */
   artwork?: React.ReactNode;
-  /** Size of the artwork container. Defaults to 'medium'. */
+  /** Size of an SVG that has no width of its own: 24, 36, or 48px. Defaults to 'medium'. */
   artworkSize?: ArtworkSize;
   /** Shape of the artwork container. 'round' adds border-radius. Defaults to 'default'. */
   shape?: ListItemShape;
@@ -29,7 +29,7 @@ export interface ListItemProps {
   endEnhancer?: React.ReactNode;
   /** Whether this is a sublist item (indented). */
   sublist?: boolean;
-  /** Click handler — makes the item interactive. */
+  /** Click handler. Puts a button in the row, so it also works with a keyboard. */
   onClick?: (e: React.SyntheticEvent) => void;
   /** Item content. Use ListItemLabel for structured content. */
   children?: React.ReactNode;
@@ -129,6 +129,7 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
   ref
 ) {
   const isInteractive = Boolean(onClick);
+  const contentId = useId();
   const classes = [
     'arch-list-item',
     sublist && 'arch-list-item--sublist',
@@ -151,15 +152,17 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
       ref={ref}
       className={classes}
       onClick={onClick}
-      role={isInteractive ? 'button' : undefined}
-      tabIndex={isInteractive ? 0 : undefined}
     >
+      {/* Covers the row. Its click bubbles to the <li>, as clicks on the content do. */}
+      {isInteractive && (
+        <button type="button" className="arch-list-item__action" aria-labelledby={contentId} />
+      )}
       {artwork && (
         <div className={artworkClasses} aria-hidden="true">
           {artwork}
         </div>
       )}
-      <div className={`arch-list-item__content${sublist ? ' arch-list-item__content--sublist' : ''}`}>
+      <div id={isInteractive ? contentId : undefined} className={`arch-list-item__content${sublist ? ' arch-list-item__content--sublist' : ''}`}>
         {children}
       </div>
       {endEnhancer && (

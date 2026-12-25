@@ -52,19 +52,23 @@
     ]
   },
   "tokens": [
-    "color-background-primary",
-    "color-text-default",
-    "color-text-subtle",
-    "color-border-subtle",
+    "border-width-medium",
+    "color-background-default",
+    "color-background-muted",
+    "color-border-default",
     "color-border-focus",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "typography-scale-text-sm",
-    "typography-weight-regular",
-    "typography-weight-semibold",
-    "motion-duration-fast",
+    "color-text-default",
+    "color-text-disabled",
+    "motion-duration-normal",
+    "motion-duration-slow",
+    "motion-easing-linear",
     "motion-semantic-easing-default",
-    "border-width-medium"
+    "spacing-16",
+    "spacing-2",
+    "spacing-4",
+    "spacing-8",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height"
   ]
 }

@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useRef } from 'react';
+import React, { forwardRef, useCallback, useRef, useState } from 'react';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import './PinCode.css';
@@ -48,7 +48,7 @@ export interface PinCodeProps {
 const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   {
     length = 4,
-    value,
+    value = '',
     onChange,
     error = false,
     disabled = false,
@@ -61,11 +61,15 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  /* `value` can't say which fields are empty, so remember where each digit is
+     for as long as the parent keeps the same digits. */
+  const [lastChars, setLastChars] = useState<string[]>([]);
+  const chars =
+    lastChars.length === length && lastChars.join('') === value
+      ? lastChars
+      : value.split('').concat(Array(length).fill('')).slice(0, length);
 
   const setInputRef = useCallback(
     (index: number) => (node: HTMLInputElement | null) => {
@@ -84,6 +88,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
 
   const updateValue = useCallback(
     (newChars: string[]) => {
+      setLastChars(newChars);
       onChange(newChars.join(''));
     },
     [onChange]
@@ -91,16 +96,16 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
 
   const handleChange = useCallback(
     (index: number, char: string) => {
-      const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
-      chars[index] = char;
-      updateValue(chars);
+      const newChars = [...chars];
+      newChars[index] = char;
+      updateValue(newChars);
 
       /* Auto-advance to next input */
       if (char && index < length - 1) {
         focusInput(index + 1);
       }
     },
-    [value, length, updateValue, focusInput]
+    [chars, length, updateValue, focusInput]
   );
 
   const handleInputChange = useCallback(
@@ -118,15 +123,15 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
     (index: number) => (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === 'Backspace') {
         e.preventDefault();
-        const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
-        if (chars[index]) {
+        const newChars = [...chars];
+        if (newChars[index]) {
           /* Clear current field */
-          chars[index] = '';
-          updateValue(chars);
+          newChars[index] = '';
+          updateValue(newChars);
         } else if (index > 0) {
           /* Move to previous field and clear it */
-          chars[index - 1] = '';
-          updateValue(chars);
+          newChars[index - 1] = '';
+          updateValue(newChars);
           focusInput(index - 1);
         }
       } else if (e.key === 'ArrowLeft' && index > 0) {
@@ -137,7 +142,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
         focusInput(index + 1);
       }
     },
-    [value, length, updateValue, focusInput]
+    [chars, length, updateValue, focusInput]
   );
 
   const handlePaste = useCallback(
@@ -146,17 +151,17 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
       const pastedData = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, length);
       if (!pastedData) return;
 
-      const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
+      const newChars = [...chars];
       for (let i = 0; i < pastedData.length; i++) {
-        chars[i] = pastedData[i];
+        newChars[i] = pastedData[i];
       }
-      updateValue(chars);
+      updateValue(newChars);
 
       /* Focus the next empty input, or the last filled one */
       const nextIndex = Math.min(pastedData.length, length - 1);
       focusInput(nextIndex);
     },
-    [value, length, updateValue, focusInput]
+    [chars, length, updateValue, focusInput]
   );
 
   const handleFocus = useCallback(
@@ -169,7 +174,10 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
     []
   );
 
-  const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height="48px" />;
+  }
 
   const wrapperClasses = [
     'arch-pincode',

@@ -1,0 +1,27 @@
+import React from 'react';
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { createStyleResolver } from '../test-utils/cascade';
+import { contrast, type Theme } from '../test-utils/contrast';
+import { Rating } from './Rating';
+
+/** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
+
+const resolveStyle = createStyleResolver(['Rating/Rating.css']);
+const themes: Theme[] = ['light', 'dark'];
+
+describe('Rating styles', () => {
+  it.each(themes)('makes filled stars stand out from empty ones in the %s theme', (theme) => {
+    render(<Rating aria-label="Rating" value={1} count={2} />);
+    const [filled, empty] = screen.getAllByRole('radio').map((star) => resolveStyle(star, 'color'));
+    expect(contrast(filled, [], theme)).toBeGreaterThan(contrast(empty, [], theme));
+    expect(contrast(filled, [empty], theme)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('fills half stars with the same color as full ones', () => {
+    render(<Rating aria-label="Rating" value={1.5} count={2} readOnly />);
+    const [full, half] = screen.getAllByRole('radio');
+    const overlay = half.querySelector('.arch-rating__star-half-overlay');
+    expect(overlay && resolveStyle(overlay, 'color')).toBe(resolveStyle(full, 'color'));
+  });
+});

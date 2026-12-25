@@ -118,3 +118,33 @@ describe('Rating — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+/* ─── Arrow keys ─────────────────────────────────────────────────────────────── */
+
+describe('Rating — arrow keys', () => {
+  it('moves focus with the value, so repeated presses keep going', async () => {
+    function Controlled() {
+      const [value, setValue] = React.useState(1);
+      return <Rating aria-label="Rating" value={value} onChange={setValue} />;
+    }
+    const user = userEvent.setup();
+    render(<Controlled />);
+    await user.tab();
+    await user.keyboard('{ArrowRight}{ArrowRight}');
+    expect(screen.getByRole('radio', { name: '3 stars' })).toHaveFocus();
+    expect(screen.getByRole('radio', { name: '3 stars' })).toBeChecked();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByRole('radio', { name: '2 stars' })).toHaveFocus();
+  });
+
+  it('can be reached when the value is above the count', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Rating aria-label="Rating" value={9} count={5} onChange={onChange} />);
+    await user.tab();
+    expect(screen.getByRole('radio', { name: '5 stars' })).toHaveFocus();
+    expect(screen.getByRole('radio', { name: '5 stars' })).toBeChecked();
+    await user.keyboard('{ArrowLeft}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4);
+  });
+});

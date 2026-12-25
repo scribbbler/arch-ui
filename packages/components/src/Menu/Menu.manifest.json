@@ -5,12 +5,14 @@
   "status": "stable",
   "accessibility": {
     "role": "menu",
+    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Home", "End", "Enter", "Space"],
     "ariaAttributes": ["aria-label", "aria-disabled"],
     "notes": [
       "Renders with role='menu' and items with role='menuitem'.",
       "Disabled items are marked with aria-disabled='true' and are not focusable.",
       "Divider items are rendered as separators with role='separator'.",
-      "All menu items are keyboard navigable with visible focus indicators."
+      "The menu is one tab stop. ArrowUp and ArrowDown move between items and wrap around; Home and End jump to the first and last item. Disabled items and dividers are skipped.",
+      "Menu renders only the list. The parent must supply the button that opens it, move focus into it, and close it on Escape."
     ]
   },
   "props": {
@@ -43,18 +45,27 @@
     ]
   },
   "tokens": [
+    "border-width-default",
+    "border-width-medium",
     "color-background-default",
     "color-background-muted",
-    "color-text-default",
-    "color-text-subtle",
-    "color-border-subtle",
+    "color-border-default",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
+    "color-text-default",
+    "color-text-disabled",
+    "motion-duration-normal",
+    "motion-semantic-easing-default",
+    "radius-component-md",
+    "radius-full",
+    "shadow-lg",
     "spacing-12",
     "spacing-16",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "shadow-sm"
+    "spacing-2",
+    "spacing-24",
+    "spacing-28",
+    "spacing-4",
+    "spacing-6",
+    "spacing-8",
+    "typography-weight-semibold"
   ]
 }

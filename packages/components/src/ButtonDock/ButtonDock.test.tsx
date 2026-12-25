@@ -1,8 +1,10 @@
 import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { ButtonDock } from './ButtonDock';
+import { createStyleResolver } from '../test-utils/cascade';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
 
@@ -88,5 +90,55 @@ describe('ButtonDock — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Layout ─────────────────────────────────────────────────────────────────── */
+
+describe('ButtonDock — layout', () => {
+  const getActions = () => {
+    const { container } = render(
+      <ButtonDock
+        primaryAction={<button type="button">Create</button>}
+        secondaryAction={<button type="button">Save draft</button>}
+        dismissAction={<button type="button">Cancel</button>}
+      />
+    );
+    const find = (part: string) => {
+      const element = container.querySelector(`.arch-button-dock__${part}`);
+      if (!element) throw new Error(`No .arch-button-dock__${part}`);
+      return element;
+    };
+    return { actions: find('actions'), group: find('action-group'), primary: find('primary') };
+  };
+
+  it('stacks the actions with full-width primary action in a narrow dock', () => {
+    const { actions, primary } = getActions();
+    const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css'], {
+      queries: { '(inline-size > 600px)': false },
+    });
+    expect(getStyle(actions, 'flex-direction')).toBe('column');
+    expect(getStyle(primary, 'width')).toBe('100%');
+  });
+
+  it('puts the primary action at the end of a row in a wide dock', () => {
+    const { actions, group, primary } = getActions();
+    const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css'], {
+      queries: { '(inline-size > 600px)': true },
+    });
+    expect(actions.firstElementChild).toBe(primary);
+    expect(getStyle(actions, 'flex-direction')).toBe('row-reverse');
+    expect(getStyle(actions, 'justify-content')).toBe('space-between');
+    expect(getStyle(group, 'flex-direction')).toBe('row');
+    expect(getStyle(primary, 'inline-size')).toBe('auto');
+  });
+
+  it('keeps the primary action first in tab order', async () => {
+    const user = userEvent.setup();
+    getActions();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Create' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Save draft' })).toHaveFocus();
   });
 });

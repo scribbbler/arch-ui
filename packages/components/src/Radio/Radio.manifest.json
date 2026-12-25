@@ -12,7 +12,7 @@
       "Must be used inside a RadioGroup which provides name, value, onChange, and disabled via context.",
       "Focus indicator appears on the visual circle via :focus-visible using var(--color-border-focus).",
       "Arrow key navigation is managed by the parent RadioGroup.",
-      "The tab index follows ARIA radio group pattern: only the selected (or first) radio is in the tab order."
+      "The browser makes the group one tab stop: the selected radio, or the first when none is selected."
     ]
   },
   "props": {
@@ -33,6 +33,10 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names for the wrapper element."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id for the native input. Generated when omitted."
     }
   },
   "usage": {
@@ -49,24 +53,30 @@
   },
   "tokens": [
     "color-action-primary",
+    "color-action-primary-active",
     "color-action-primary-hover",
     "color-action-primary-text",
     "color-background-default",
     "color-background-disabled",
-    "color-text-default",
-    "color-text-disabled",
+    "color-border-danger",
     "color-border-default",
     "color-border-focus",
-    "color-border-disabled",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-inline-sm",
-    "border-width-default",
-    "border-width-medium",
-    "typography-scale-text-md",
-    "typography-weight-regular",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
     "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "motion-semantic-easing-default",
+    "radius-component-full",
+    "spacing-2",
+    "spacing-20",
+    "spacing-28",
+    "spacing-6",
+    "spacing-8",
+    "spacing-96",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-weight-medium"
   ]
 }

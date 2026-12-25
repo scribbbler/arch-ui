@@ -29,8 +29,9 @@
   inline-size: 100%;
 }
 
+/* The wrapper is a column, so growing or shrinking would change the bar's height. */
 .arch-progressbar__wrapper .arch-progressbar {
-  flex: 1;
+  flex: none;
 }
 
 /* ─── Track (wrapper) ────────────────────────────────────────────────────────── */
@@ -44,7 +45,7 @@
   overflow: hidden;
 }
 
-/* ─── Sizes — small=2px, medium=4px, large=8px ──────────────────────────────── */
+/* ─── Sizes — sm=2px, md=4px, lg=8px ──────────────────────────────── */
 
 .arch-progressbar--sm {
   block-size: var(--spacing-2);

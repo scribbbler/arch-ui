@@ -117,6 +117,10 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
       [disabled, focusAt, onChange, options]
     );
 
+    /* When nothing matches activeId, the first segment stays reachable with Tab. */
+    const activeIndex = options.findIndex((option) => option.id === activeId);
+    const tabStop = activeIndex === -1 ? 0 : activeIndex;
+
     const rootClasses = [
       'arch-segmented-control',
       sizeClassMap[size],
@@ -141,7 +145,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
               role="radio"
               type="button"
               aria-checked={isActive}
-              tabIndex={isActive ? 0 : -1}
+              tabIndex={index === tabStop ? 0 : -1}
               disabled={disabled}
               className={[
                 'arch-segmented-control__segment',
