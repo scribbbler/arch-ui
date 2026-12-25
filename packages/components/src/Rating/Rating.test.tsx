@@ -61,9 +61,17 @@ describe('Rating — value', () => {
     expect(third).not.toBe(second);
   });
 
-  it('exposes value via aria-valuenow', () => {
+  it('gives the value as the chosen star, not as a number a radio group can not have', () => {
     render(<Rating aria-label="Rating" value={4} />);
-    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-valuenow', '4');
+    expect(screen.getByRole('radio', { checked: true })).toHaveAccessibleName('4 stars');
+    const names = screen.getByRole('radiogroup').getAttributeNames();
+    expect(names.filter((name) => name.startsWith('aria-value'))).toEqual([]);
+  });
+
+  it.each([[3.5, '3.5 stars'], [3.4, '3.4 stars'], [4.8, '4.8 stars'], [9, '5 stars'], [3, '3 stars']])('says %s exactly when it is read-only', async (value, name) => {
+    const { container } = render(<Rating aria-label="Average" value={value} readOnly />);
+    expect(screen.getByRole('radio', { checked: true })).toHaveAccessibleName(name);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 
@@ -118,13 +126,7 @@ describe('Rating — accessibility', () => {
 
   it('passes axe with default props', async () => {
     const { container } = render(<Rating aria-label="Rating" />);
-    // Disable aria-allowed-attr rule: the component uses aria-valuenow/min/max
-    // on role="radiogroup" which is flagged by axe but is intentional for
-    // conveying the current rating value to assistive technology.
-    const results = await axe(container, {
-      rules: { 'aria-allowed-attr': { enabled: false } },
-    });
-    expect(results).toHaveNoViolations();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 

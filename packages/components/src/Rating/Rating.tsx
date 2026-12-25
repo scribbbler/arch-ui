@@ -187,7 +187,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
         role="radio"
         className={starClasses}
         aria-checked={i === checkedStar}
-        aria-label={getLabel(i)}
+        /* The chosen one of 3.5 stars is the fourth, but its name says 3.5. */
+        aria-label={getLabel(readOnly && !isFace && i === checkedStar ? Math.min(value, count) : i)}
         tabIndex={readOnly ? -1 : i === Math.max(1, checkedStar) ? 0 : -1}
         onClick={() => handleClick(i)}
         onKeyDown={(e) => handleKeyDown(e, i)}
@@ -209,9 +210,6 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       className={wrapperClasses}
       role="radiogroup"
       aria-readonly={readOnly || undefined}
-      aria-valuenow={value}
-      aria-valuemin={0}
-      aria-valuemax={count}
       {...rest}
     >
       {stars}

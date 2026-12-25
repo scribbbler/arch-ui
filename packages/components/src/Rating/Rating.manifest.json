@@ -16,16 +16,13 @@
     "ariaAttributes": [
       "aria-label",
       "aria-checked",
-      "aria-readonly",
-      "aria-valuenow",
-      "aria-valuemin",
-      "aria-valuemax"
+      "aria-readonly"
     ],
     "notes": [
       "Uses role='radiogroup' on the wrapper with individual stars as radio options.",
       "Arrow keys change the rating and move focus to the new star; Enter/Space selects the focused star.",
       "In readOnly mode, the component uses aria-readonly and is not focusable.",
-      "aria-valuenow reflects the current numeric rating value.",
+      "The chosen star carries the value. In readOnly mode its name is the exact one, such as \"3.5 stars\".",
       "Selected stars are filled and the rest are outlined. aria-checked carries the same state for assistive technology.",
       "Focus indicator uses a solid outline with var(--color-border-focus).",
       "With isCompact, it is one image named \"4.7 out of 5, 128 reviews\"."
