@@ -33,13 +33,17 @@
     },
     "size": {
       "type": "string",
-      "default": "20rem",
+      "default": "var(--drawer-width)",
       "description": "Inline-size (for start/end) or block-size (for top/bottom) of the drawer panel."
     },
     "animate": {
       "type": "boolean",
       "default": true,
       "description": "Set to false to turn off the panel's CSS transitions. The panel currently appears and disappears at once either way."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Name of the drawer for screen readers."
     },
     "children": {
       "type": "ReactNode",
@@ -59,19 +63,21 @@
   },
   "tokens": [
     "border-width-default",
-    "border-width-medium",
-    "color-background-default",
+    "border-width-focus",
     "color-background-overlay",
     "color-border-focus",
     "color-text-default",
     "color-text-subtle",
+    "drawer-bg",
+    "drawer-padding",
+    "drawer-shadow",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "radius-component-lg",
     "radius-component-sm",
-    "spacing-12",
-    "spacing-24",
-    "spacing-28",
+    "size-icon-large",
+    "spacing-component-md",
+    "spacing-focus-offset",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "z-semantic-modal"

@@ -148,11 +148,6 @@
       "count": 3
     }
   },
-  "packages/components/src/Dialog/Dialog.css": {
-    "superui/no-hardcoded-values": {
-      "count": 3
-    }
-  },
   "packages/components/src/Dialog/Dialog.test.tsx": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
@@ -176,11 +171,6 @@
   "packages/components/src/DndList/DndList.css": {
     "superui/no-hardcoded-values": {
       "count": 4
-    }
-  },
-  "packages/components/src/Drawer/Drawer.css": {
-    "superui/no-hardcoded-values": {
-      "count": 2
     }
   },
   "packages/components/src/FileUpload/FileUpload.css": {
@@ -268,11 +258,6 @@
       "count": 1
     }
   },
-  "packages/components/src/Modal/Modal.css": {
-    "superui/no-hardcoded-values": {
-      "count": 4
-    }
-  },
   "packages/components/src/Pagination/Pagination.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -286,11 +271,6 @@
   "packages/components/src/PhoneInput/PhoneInput.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
-    }
-  },
-  "packages/components/src/Popover/Popover.css": {
-    "superui/no-hardcoded-values": {
-      "count": 2
     }
   },
   "packages/components/src/Popover/Popover.tsx": {
@@ -321,11 +301,6 @@
   "packages/components/src/RadioV2/RadioV2.test.tsx": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
-    }
-  },
-  "packages/components/src/Sheet/Sheet.css": {
-    "superui/no-hardcoded-values": {
-      "count": 2
     }
   },
   "packages/components/src/Sheet/Sheet.test.tsx": {
@@ -365,11 +340,6 @@
   },
   "packages/components/src/Theme/index.ts": {
     "superui/manifest-required": {
-      "count": 1
-    }
-  },
-  "packages/components/src/Tooltip/Tooltip.css": {
-    "superui/no-hardcoded-values": {
       "count": 1
     }
   },

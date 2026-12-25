@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { afterEach, describe, it, expect, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
+import { Modal } from '../Modal';
 import { Popover } from './Popover';
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
@@ -151,7 +152,14 @@ describe('Popover — focus management', () => {
 /* ─── Popover — placement ────────────────────────────────────────────────────── */
 
 describe('Popover — placement', () => {
-  afterEach(() => vi.restoreAllMocks());
+  /* The space around the panel comes from a token, and tests have no stylesheet. */
+  const tokens = document.createElement('style');
+  tokens.textContent = '* { --spacing-component-sm: 8px; }';
+  beforeEach(() => document.head.append(tokens));
+  afterEach(() => {
+    tokens.remove();
+    vi.restoreAllMocks();
+  });
 
   /* jsdom has no layout, so the sizes come from here. */
   function mockLayout(triggerLeft: number) {
@@ -178,6 +186,207 @@ describe('Popover — placement', () => {
     await waitFor(() => expect(panel).toHaveClass('superui-popover--visible'));
     expect(panel.style.left).toBe(left);
     expect(panel.querySelectorAll('.superui-popover__arrow')).toHaveLength(arrows);
+  });
+});
+
+/* ─── Popover — hover delays ─────────────────────────────────────────────────── */
+
+describe('Popover — hover delays', () => {
+  const tokens = document.createElement('style');
+  tokens.textContent = '* { --motion-semantic-delay-short: 200ms; }';
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    document.head.append(tokens);
+  });
+  afterEach(() => {
+    tokens.remove();
+    vi.useRealTimers();
+  });
+
+  const hover = (enterDelay?: number) => {
+    const onOpen = vi.fn();
+    render(
+      <Popover
+        isOpen={false}
+        onOpen={onOpen}
+        onClose={() => undefined}
+        triggerType="hover"
+        onMouseEnterDelay={enterDelay}
+        content="Details"
+      >
+        <button>Open</button>
+      </Popover>
+    );
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    return onOpen;
+  };
+
+  it('waits as long as the token says', () => {
+    const onOpen = hover();
+    vi.advanceTimersByTime(199);
+    expect(onOpen).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it('uses your own delay instead', () => {
+    const onOpen = hover(50);
+    vi.advanceTimersByTime(50);
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
+});
+
+/* ─── Popover — placing the panel ────────────────────────────────────────────── */
+
+describe('Popover — placing the panel', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  const popover = (isOpen: boolean, position: 'top' | 'bottom' = 'bottom') => (
+    <Popover isOpen={isOpen} position={position} onClose={() => undefined} content="Details">
+      <button>Open</button>
+    </Popover>
+  );
+
+  /* The panel arrives a moment late, so a fixed wait can miss it and leave it invisible. */
+  it('shows a panel that starts open, without waiting for a timer', () => {
+    render(popover(true));
+    expect(screen.getByRole('dialog')).toHaveClass('superui-popover--visible');
+  });
+
+  it('shows a panel that opens later, and places it again for a new position', () => {
+    const { rerender } = render(popover(false));
+    rerender(popover(true));
+    expect(screen.getByRole('dialog')).toHaveClass('superui-popover--visible');
+    rerender(popover(true, 'top'));
+    expect(screen.getByRole('dialog')).toHaveClass('superui-popover--visible');
+  });
+});
+
+/* ─── Popover — hover trigger ────────────────────────────────────────────────── */
+
+describe('Popover — hover trigger', () => {
+  /* jsdom guesses :focus-visible from earlier events, also from other tests. Here every
+     focus comes from the keyboard. */
+  const { matches } = Element.prototype;
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selector) {
+      return selector === ':focus-visible'
+        ? this === document.activeElement
+        : matches.call(this, selector);
+    });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+  const trigger = () => screen.getByRole('button', { name: 'Trigger' });
+  const panel = () => document.querySelector('.superui-popover');
+
+  function HoverFixture({ content = <button>Inside</button> }: { content?: React.ReactNode }) {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+      <Popover
+        isOpen={isOpen}
+        onOpen={() => setIsOpen(true)}
+        onClose={() => setIsOpen(false)}
+        triggerType="hover"
+        onMouseEnterDelay={100}
+        onMouseLeaveDelay={100}
+        content={content}
+      >
+        <button>Trigger</button>
+      </Popover>
+    );
+  }
+
+  const openByPointer = () => {
+    fireEvent.mouseEnter(trigger());
+    wait(100);
+  };
+  const openByKeyboard = () => {
+    act(() => trigger().focus());
+    wait(100);
+  };
+
+  it('opens without taking focus, and is not modal', () => {
+    render(<HoverFixture />);
+    openByPointer();
+    wait(1000);
+    expect(panel()).toHaveClass('superui-popover--visible');
+    expect(panel()).not.toHaveAttribute('aria-modal');
+    expect(document.body).toHaveFocus();
+  });
+
+  it('stays open while the pointer travels to the panel, and closes after it leaves', () => {
+    render(<HoverFixture />);
+    openByPointer();
+    fireEvent.mouseLeave(trigger());
+    wait(99);
+    fireEvent.mouseEnter(panel() as Element);
+    wait(1000);
+    expect(panel()).toBeInTheDocument();
+    fireEvent.mouseLeave(panel() as Element);
+    wait(100);
+    expect(panel()).not.toBeInTheDocument();
+  });
+
+  it('does not open if the pointer only passes by', () => {
+    render(<HoverFixture />);
+    fireEvent.mouseEnter(trigger());
+    wait(99);
+    fireEvent.mouseLeave(trigger());
+    wait(1000);
+    expect(panel()).not.toBeInTheDocument();
+  });
+
+  it('opens on keyboard focus, and closes when focus moves on', () => {
+    render(<><HoverFixture content="Text" /><button>Next</button></>);
+    openByKeyboard();
+    expect(panel()).toBeInTheDocument();
+    expect(trigger()).toHaveFocus();
+    act(() => screen.getByRole('button', { name: 'Next' }).focus());
+    wait(100);
+    expect(panel()).not.toBeInTheDocument();
+  });
+
+  it('lets Tab go into the panel, and Shift+Tab come back', () => {
+    render(<HoverFixture />);
+    openByKeyboard();
+    fireEvent.keyDown(trigger(), { key: 'Tab' });
+    const inside = screen.getByRole('button', { name: 'Inside' });
+    expect(inside).toHaveFocus();
+    wait(1000);
+    expect(panel()).toBeInTheDocument();
+    fireEvent.keyDown(inside, { key: 'Tab', shiftKey: true });
+    expect(trigger()).toHaveFocus();
+  });
+
+  it('closes on Escape, returns focus, and stays closed', () => {
+    render(<HoverFixture />);
+    openByKeyboard();
+    fireEvent.keyDown(trigger(), { key: 'Tab' });
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Inside' }), { key: 'Escape' });
+    expect(panel()).not.toBeInTheDocument();
+    expect(trigger()).toHaveFocus();
+    wait(1000);
+    expect(panel()).not.toBeInTheDocument();
+  });
+
+  it('closes alone when it is inside a dialog', () => {
+    const onClose = vi.fn();
+    render(<Modal isOpen onClose={onClose}><HoverFixture /></Modal>);
+    openByPointer();
+    const inside = screen.getByRole('button', { name: 'Inside' });
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(inside).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });
 

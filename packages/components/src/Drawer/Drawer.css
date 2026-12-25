@@ -28,11 +28,15 @@
 .superui-drawer {
   position: fixed;
   z-index: var(--z-semantic-modal);
-  background-color: var(--color-background-default);
+  background-color: var(--drawer-bg);
+  box-shadow: var(--drawer-shadow);
   color: var(--color-text-default);
   border-radius: var(--radius-component-lg);
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  /* The panel scrolls, so it clips. This keeps the focus ring of a full-width field whole. */
+  padding: calc(var(--border-width-focus) + var(--spacing-focus-offset));
   overflow-y: auto;
   outline: none;
   opacity: 0;
@@ -47,8 +51,8 @@
 
 /* Inside the edge, because the panel touches the sides of the window. */
 .superui-drawer:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--border-width-medium));
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Drawer — positions ─────────────────────────────────────────────────────── */
@@ -115,7 +119,7 @@
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  margin: var(--spacing-28);
+  margin: var(--drawer-padding);
   overflow: auto;
   inline-size: 100%;
   flex: 1;
@@ -128,10 +132,10 @@
   align-items: center;
   justify-content: center;
   position: absolute;
-  inset-block-start: var(--spacing-12);
-  inset-inline-end: var(--spacing-12);
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
+  inset-block-start: var(--spacing-component-md);
+  inset-inline-end: var(--spacing-component-md);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
   padding: 0;
   background: transparent;
   border: var(--border-width-default) solid transparent;
@@ -146,8 +150,8 @@
 }
 
 .superui-drawer__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── No animation ───────────────────────────────────────────────────────────── */

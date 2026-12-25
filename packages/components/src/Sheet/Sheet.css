@@ -8,11 +8,12 @@
   z-index: var(--z-semantic-modal);
   inset-inline: 0;
   inset-block-end: 0;
-  background-color: var(--color-background-default);
-  border-start-start-radius: var(--radius-component-lg);
-  border-start-end-radius: var(--radius-component-lg);
-  box-shadow: var(--shadow-deep-above);
-  max-block-size: 85vh;
+  background-color: var(--sheet-bg);
+  color: var(--color-text-default);
+  border-start-start-radius: var(--sheet-radius);
+  border-start-end-radius: var(--sheet-radius);
+  box-shadow: var(--sheet-shadow);
+  max-block-size: var(--size-overlay-max-height);
   display: flex;
   flex-direction: column;
   outline: none;
@@ -21,8 +22,8 @@
 }
 
 .superui-sheet:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 @keyframes superui-sheet-enter {
@@ -47,15 +48,15 @@
 .superui-sheet__handle {
   display: flex;
   justify-content: center;
-  padding-block: var(--spacing-8);
+  padding-block: var(--spacing-component-sm);
 }
 
 .superui-sheet__handle::after {
   content: '';
-  inline-size: var(--spacing-32);
-  block-size: var(--spacing-4);
-  background-color: var(--color-border-subtle);
-  border-radius: var(--radius-component-sm);
+  inline-size: var(--sheet-handle-width);
+  block-size: var(--sheet-handle-height);
+  background-color: var(--sheet-handle);
+  border-radius: var(--radius-component-full);
 }
 
 /* ─── Header ────────────────────────────────────────────────────────────────── */
@@ -64,18 +65,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-start: var(--spacing-24);
-  padding-inline: var(--spacing-24);
+  padding-block-start: var(--spacing-component-xl);
+  padding-inline: var(--spacing-component-xl);
   flex-shrink: 0;
 }
 
-@media (max-width: 599px) {
+@media (width < 600px) {
   .superui-sheet__header {
-    padding-inline: var(--spacing-16);
+    padding-inline: var(--sheet-padding);
   }
 }
 
 .superui-sheet__title {
+  overflow-wrap: anywhere;
+  font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-medium-font-size);
   font-weight: var(--typography-scale-heading-medium-font-weight);
   line-height: var(--typography-scale-heading-medium-line-height);
@@ -85,30 +88,35 @@
 
 /* ─── Close button ──────────────────────────────────────────────────────────── */
 
-.superui-sheet__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-8);
-  background: none;
-  border: none;
-  border-radius: var(--radius-component-sm);
+.superui-sheet .superui-sheet__close {
+  flex-shrink: 0;
   color: var(--color-text-subtle);
-  cursor: pointer;
-  line-height: 1;
 }
 
-.superui-sheet__close:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-sheet .superui-sheet__close:hover {
+  color: var(--color-text-default);
+}
+
+.superui-sheet .superui-sheet__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-sheet__close-icon {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
 }
 
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
 
 .superui-sheet__body {
-  margin-block-start: var(--spacing-8);
-  margin-block-end: var(--spacing-24);
-  padding-inline: var(--spacing-24);
+  /* It scrolls, so it clips. The extra room keeps the focus ring of a field whole. */
+  --superui-sheet-ring-room: calc(var(--border-width-focus) + var(--spacing-focus-offset));
+  margin-block-start: calc(var(--spacing-component-sm) - var(--superui-sheet-ring-room));
+  margin-block-end: calc(var(--spacing-component-xl) - var(--superui-sheet-ring-room));
+  padding-block: var(--superui-sheet-ring-room);
+  padding-inline: var(--spacing-component-xl);
   overflow-y: auto;
   flex: 1;
   color: var(--color-text-default);
@@ -117,12 +125,12 @@
 }
 
 .superui-sheet__body:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--border-width-medium));
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-@media (max-width: 599px) {
+@media (width < 600px) {
   .superui-sheet__body {
-    padding-inline: var(--spacing-16);
+    padding-inline: var(--sheet-padding);
   }
 }

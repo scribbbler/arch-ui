@@ -3,10 +3,12 @@
 .superui-popover {
   position: absolute;
   z-index: var(--z-semantic-popover);
-  background-color: var(--color-surface-raised);
+  background-color: var(--popover-bg);
   color: var(--color-text-default);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--popover-radius);
+  /* Keeps an edge over a dark panel, where a shadow doesn't show. */
+  border: var(--border-width-default) solid var(--color-border-divider);
+  box-shadow: var(--popover-shadow);
   outline: none;
   opacity: 0;
   transition:
@@ -25,61 +27,84 @@
 }
 
 .superui-popover:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Fills the space to the trigger, so a slow pointer can cross it without closing the panel. */
+.superui-popover--hover::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--spacing-component-sm) - var(--border-width-default));
+  z-index: var(--z-semantic-behind);
 }
 
 /* ─── Popover inner ─────────────────────────────────────────────────────────── */
 
 .superui-popover__inner {
   position: relative;
-  background-color: var(--color-surface-raised);
-  border-radius: var(--radius-component-md);
+  background-color: var(--popover-bg);
+  border-radius: var(--popover-radius);
   color: var(--color-text-default);
 }
 
 /* ─── Popover padding (convenience wrapper) ─────────────────────────────────── */
 
 .superui-popover__padding {
-  padding: var(--spacing-12);
+  padding: var(--spacing-component-md);
 }
 
 /* ─── Popover arrow ──────────────────────────────────────────────────────────── */
 
 .superui-popover__arrow {
   position: absolute;
-  width: var(--spacing-8);
-  height: var(--spacing-8);
-  background-color: var(--color-surface-raised);
-  box-shadow: var(--shadow-lg);
+  width: var(--popover-arrow-size);
+  height: var(--popover-arrow-size);
+  box-sizing: border-box;
+  background-color: var(--popover-bg);
+  /* The rules below cut off the two edges that lie inside the panel. */
+  border: var(--border-width-default) solid var(--color-border-divider);
   transform: rotate(45deg);
   pointer-events: none;
 }
 
 /* Arrow pointing up (popover below trigger) */
 .superui-popover--arrow-bottom .superui-popover__arrow {
-  inset-block-start: calc(-1 * var(--spacing-4));
+  clip-path: inset(0 var(--border-width-default) var(--border-width-default) 0);
+  inset-block-start: calc(-1 * var(--spacing-component-xs));
   inset-inline-start: 50%;
-  margin-inline-start: calc(-1 * var(--spacing-4));
+  margin-inline-start: calc(-1 * var(--spacing-component-xs));
 }
 
 /* Arrow pointing down (popover above trigger) */
 .superui-popover--arrow-top .superui-popover__arrow {
-  inset-block-end: calc(-1 * var(--spacing-4));
+  clip-path: inset(var(--border-width-default) 0 0 var(--border-width-default));
+  inset-block-end: calc(-1 * var(--spacing-component-xs));
   inset-inline-start: 50%;
-  margin-inline-start: calc(-1 * var(--spacing-4));
+  margin-inline-start: calc(-1 * var(--spacing-component-xs));
 }
 
 /* Arrow pointing left (popover to the right of trigger) */
 .superui-popover--arrow-end .superui-popover__arrow {
-  inset-inline-start: calc(-1 * var(--spacing-4));
+  clip-path: inset(var(--border-width-default) var(--border-width-default) 0 0);
+  inset-inline-start: calc(-1 * var(--spacing-component-xs));
   inset-block-start: 50%;
-  margin-block-start: calc(-1 * var(--spacing-4));
+  margin-block-start: calc(-1 * var(--spacing-component-xs));
 }
 
 /* Arrow pointing right (popover to the left of trigger) */
 .superui-popover--arrow-start .superui-popover__arrow {
-  inset-inline-end: calc(-1 * var(--spacing-4));
+  clip-path: inset(0 0 var(--border-width-default) var(--border-width-default));
+  inset-inline-end: calc(-1 * var(--spacing-component-xs));
   inset-block-start: 50%;
-  margin-block-start: calc(-1 * var(--spacing-4));
+  margin-block-start: calc(-1 * var(--spacing-component-xs));
+}
+
+/* The panel keeps its side in a right-to-left page, so the arrow does too. */
+.superui-popover--arrow-end:dir(rtl) .superui-popover__arrow {
+  inset-inline: auto calc(-1 * var(--spacing-component-xs));
+}
+
+.superui-popover--arrow-start:dir(rtl) .superui-popover__arrow {
+  inset-inline: calc(-1 * var(--spacing-component-xs)) auto;
 }

@@ -2,7 +2,15 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
-import { Modal } from './Modal';
+import { contrast } from '../test-utils/contrast';
+import { Modal, ModalHeader } from './Modal';
+
+/** The focus rings an element shows, as an outline or as shadows. */
+const getRings = (element: Element, resolve: ReturnType<typeof createStyleResolver>) =>
+  [
+    resolve(element, 'outline', ['focus-visible']),
+    ...resolve(element, 'box-shadow', ['focus-visible']).split(/,(?![^(]*\))/),
+  ].filter((ring) => ring.includes('--color-border-focus'));
 
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
 
@@ -40,5 +48,27 @@ describe('Modal styles', () => {
     const trap = panel.parentElement as HTMLElement;
     expect(resolveStyle(trap, 'outline', ['focus-visible'])).toBe('none');
     expect(resolveStyle(panel, 'outline', ['focus-visible'], '', trap)).toContain('--color-border-focus');
+  });
+});
+
+describe.each(['light', 'dark'] as const)('Modal colors in the %s theme', (theme) => {
+  it('has readable text and stands apart from a dark page', () => {
+    render(<Modal isOpen onClose={() => undefined} />);
+    const panel = screen.getByRole('dialog');
+    const background = createStyleResolver(['Modal/Modal.css'])(panel, 'background-color');
+    expect(background).toBe('var(--modal-bg)');
+    expect(contrast('var(--color-text-default)', [background], theme)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('var(--color-text-subtle)', [background], theme)).toBeGreaterThanOrEqual(4.5);
+    if (theme === 'dark') {
+      expect(contrast(background, ['var(--color-background-default)'], theme)).toBeGreaterThan(1.2);
+    }
+  });
+});
+
+describe('Modal focus ring', () => {
+  it('shows exactly one ring on its close button, whichever way Button draws its own', () => {
+    render(<Modal isOpen onClose={() => undefined}><ModalHeader onClose={() => undefined}>Title</ModalHeader></Modal>);
+    const resolve = createStyleResolver(['Button/Button.css', 'Modal/Modal.css']);
+    expect(getRings(screen.getByRole('button', { name: /close/i }), resolve)).toHaveLength(1);
   });
 });

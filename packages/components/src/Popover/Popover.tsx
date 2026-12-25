@@ -5,9 +5,10 @@ import React, {
   useId,
   useState,
 } from 'react';
+import { readTime } from '../motion/readTime';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { FocusTrap, useOutsideClickAction } from '../FocusTrap';
+import { FocusTrap, getFocusableElements, registerTrap, useOutsideClickAction } from '../FocusTrap';
 import './Popover.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -29,13 +30,16 @@ export interface PopoverProps {
   onClose: () => void;
   /** Called when the popover should open (used with triggerType='hover'). */
   onOpen?: () => void;
-  /** How the popover is triggered. Defaults to 'click'. */
+  /**
+   * How the popover is triggered. Defaults to 'click'. With 'hover' it also opens when
+   * the trigger gets keyboard focus, and Tab moves on into the panel.
+   */
   triggerType?: PopoverTriggerType;
   /** When true, renders an arrow element pointing toward the trigger. Defaults to false. */
   showArrow?: boolean;
-  /** Delay in ms before showing the popover on mouse enter (hover trigger only). */
+  /** Delay in ms before showing the popover on hover or keyboard focus (hover trigger only). Defaults to the `--motion-semantic-delay-short` token, 200. */
   onMouseEnterDelay?: number;
-  /** Delay in ms before hiding the popover on mouse leave (hover trigger only). */
+  /** Delay in ms before hiding the popover when the pointer and focus have left (hover trigger only). Defaults to the `--motion-semantic-delay-short` token, 200. */
   onMouseLeaveDelay?: number;
   /** The trigger element. Must be a single focusable React element. */
   children: React.ReactElement;
@@ -50,13 +54,19 @@ interface Coords {
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
 
-const GAP = 8;
+/** Reads the space between the panel and its trigger from the stylesheet, in pixels. */
+const readGap = (element: Element) =>
+  parseFloat(getComputedStyle(element).getPropertyValue('--spacing-component-sm')) || 0;
+
+/** The wait before a hover opens or closes the panel. */
+const readHoverDelay = (trigger: Element | null) =>
+  trigger ? readTime(trigger, '--motion-semantic-delay-short') : 0;
 
 /** Centers the panel on the trigger, but keeps it inside the window. */
-function centerOnTrigger(triggerRect: DOMRect, width: number) {
+function centerOnTrigger(triggerRect: DOMRect, width: number, gap: number) {
   const centered = triggerRect.left + triggerRect.width / 2 - width / 2;
-  const furthest = document.documentElement.clientWidth - width - GAP;
-  const left = Math.max(GAP, Math.min(centered, furthest));
+  const furthest = document.documentElement.clientWidth - width - gap;
+  const left = Math.max(gap, Math.min(centered, furthest));
   return { left: left + window.scrollX, isShifted: left !== centered };
 }
 
@@ -65,6 +75,7 @@ function computePosition(
   popoverEl: HTMLElement,
   position: PopoverPosition
 ): Coords {
+  const gap = readGap(popoverEl);
   const popoverRect = popoverEl.getBoundingClientRect();
   const scrollX = window.scrollX;
   const scrollY = window.scrollY;
@@ -72,24 +83,24 @@ function computePosition(
   switch (position) {
     case 'top':
       return {
-        top: triggerRect.top + scrollY - popoverRect.height - GAP,
-        ...centerOnTrigger(triggerRect, popoverRect.width),
+        top: triggerRect.top + scrollY - popoverRect.height - gap,
+        ...centerOnTrigger(triggerRect, popoverRect.width, gap),
       };
     case 'start':
       return {
         top: triggerRect.top + scrollY + triggerRect.height / 2 - popoverRect.height / 2,
-        left: triggerRect.left + scrollX - popoverRect.width - GAP,
+        left: triggerRect.left + scrollX - popoverRect.width - gap,
       };
     case 'end':
       return {
         top: triggerRect.top + scrollY + triggerRect.height / 2 - popoverRect.height / 2,
-        left: triggerRect.right + scrollX + GAP,
+        left: triggerRect.right + scrollX + gap,
       };
     case 'bottom':
     default:
       return {
-        top: triggerRect.bottom + scrollY + GAP,
-        ...centerOnTrigger(triggerRect, popoverRect.width),
+        top: triggerRect.bottom + scrollY + gap,
+        ...centerOnTrigger(triggerRect, popoverRect.width, gap),
       };
   }
 }
@@ -120,83 +131,68 @@ function Popover({
   onOpen,
   triggerType = 'click',
   showArrow = false,
-  onMouseEnterDelay = 200,
-  onMouseLeaveDelay = 200,
+  onMouseEnterDelay,
+  onMouseLeaveDelay,
   children,
 }: PopoverProps) {
+  const isHover = triggerType === 'hover';
   const popoverId = useId();
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const trapRef = useRef<HTMLDivElement>(null);
-  useOutsideClickAction(trapRef, triggerType === 'click' ? onClose : undefined);
   const triggerRef = useRef<HTMLElement | null>(null);
-  const coordsRef = useRef<Coords>({ top: 0, left: 0 });
-  const [coords, setCoords] = useState<Coords>({ top: 0, left: 0 });
-  /* Stays false until the panel is placed, so it never shows in the wrong spot. */
-  const [isPlaced, setIsPlaced] = useState(false);
-  const enterTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isFocusInsideRef = useRef(false);
+  const isReturningFocusRef = useRef(false);
+  /* Empty until the panel is placed, so it never shows in the wrong spot. */
+  const [coords, setCoords] = useState<Coords | null>(null);
 
-  const clearHoverTimers = useCallback(() => {
-    if (enterTimerRef.current !== null) {
-      clearTimeout(enterTimerRef.current);
-      enterTimerRef.current = null;
-    }
-    if (leaveTimerRef.current !== null) {
-      clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = null;
-    }
+  useOutsideClickAction(isHover ? popoverRef : trapRef, onClose);
+
+  /* Portal adds the panel to the page a moment after the popover opens. So place it when
+     it arrives, not after a fixed wait. A new position runs this again. */
+  const setPanel = useCallback(
+    (panel: HTMLDivElement | null) => {
+      popoverRef.current = panel;
+      setCoords(
+        panel && triggerRef.current
+          ? computePosition(triggerRef.current.getBoundingClientRect(), panel, position)
+          : null
+      );
+    },
+    [position]
+  );
+
+  /* A panel that opens on hover doesn't take focus, so it has no focus trap. It still
+     counts as an open overlay, so Escape leaves a dialog around it open. */
+  const isPlaced = coords !== null;
+  useEffect(
+    () => (isHover && isPlaced && popoverRef.current ? registerTrap(popoverRef.current) : undefined),
+    [isHover, isPlaced]
+  );
+
+  const clearHoverTimer = useCallback(() => {
+    if (hoverTimerRef.current !== null) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = null;
   }, []);
 
-  /* Clean up hover timers on unmount. */
+  /* Clean up on unmount, and when the popover opens or closes. */
+  useEffect(() => clearHoverTimer, [isOpen, clearHoverTimer]);
+
+  const focusTrigger = useCallback(() => {
+    isReturningFocusRef.current = true;
+    triggerRef.current?.focus();
+    isReturningFocusRef.current = false;
+  }, []);
+
+  /* A hover panel that closes with focus inside gives it back to the trigger. */
   useEffect(() => {
-    return () => clearHoverTimers();
-  }, [clearHoverTimers]);
-
-  const handleMouseEnter = useCallback(() => {
-    if (triggerType !== 'hover') return;
-    if (leaveTimerRef.current !== null) {
-      clearTimeout(leaveTimerRef.current);
-      leaveTimerRef.current = null;
-    }
-    enterTimerRef.current = setTimeout(() => {
-      onOpen?.();
-    }, onMouseEnterDelay);
-  }, [triggerType, onOpen, onMouseEnterDelay]);
-
-  const handleMouseLeave = useCallback(() => {
-    if (triggerType !== 'hover') return;
-    if (enterTimerRef.current !== null) {
-      clearTimeout(enterTimerRef.current);
-      enterTimerRef.current = null;
-    }
-    leaveTimerRef.current = setTimeout(() => {
-      onClose();
-    }, onMouseLeaveDelay);
-  }, [triggerType, onClose, onMouseLeaveDelay]);
-
-  const updatePosition = useCallback(() => {
-    if (!triggerRef.current || !popoverRef.current) return;
-    const triggerRect = triggerRef.current.getBoundingClientRect();
-    const newCoords = computePosition(triggerRect, popoverRef.current, position);
-    coordsRef.current = newCoords;
-    setCoords(newCoords);
-    setIsPlaced(true);
-  }, [position]);
-
-  /* Position and focus management on open. */
-  useEffect(() => {
-    if (isOpen) {
-      /* Position on next tick after render. */
-      const id = window.setTimeout(() => {
-        updatePosition();
-      }, 0);
-      return () => {
-        window.clearTimeout(id);
-        setIsPlaced(false);
-      };
-    }
-    return undefined;
-  }, [isOpen, updatePosition]);
+    if (!isOpen || !isHover) return undefined;
+    return () => {
+      const isFocusLost = !document.activeElement || document.activeElement === document.body;
+      if (isFocusInsideRef.current && isFocusLost) focusTrigger();
+      isFocusInsideRef.current = false;
+    };
+  }, [isOpen, isHover, focusTrigger]);
 
   /* Escape key handler. */
   useEffect(() => {
@@ -212,43 +208,70 @@ function Popover({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) {
-    const child = React.Children.only(children) as React.ReactElement<
-      React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }
-    >;
+  /* ─── Hover trigger ────────────────────────────────────────────────────────── */
 
-    const closedProps: Record<string, unknown> = {
-      ref: (node: HTMLElement | null) => {
-        triggerRef.current = node;
-        const existingRef = (child as { ref?: React.Ref<HTMLElement> }).ref;
-        if (typeof existingRef === 'function') existingRef(node);
-        else if (existingRef && typeof existingRef === 'object') {
-          (existingRef as React.MutableRefObject<HTMLElement | null>).current = node;
-        }
-      },
-      'aria-expanded': false,
-      'aria-haspopup': 'dialog',
-    };
+  const openLater = () => {
+    clearHoverTimer();
+    if (isOpen) return;
+    hoverTimerRef.current = setTimeout(
+      () => onOpen?.(),
+      onMouseEnterDelay ?? readHoverDelay(triggerRef.current)
+    );
+  };
 
-    if (triggerType === 'hover') {
-      closedProps.onMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
-        handleMouseEnter();
-        child.props.onMouseEnter?.(e);
-      };
-      closedProps.onMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-        handleMouseLeave();
-        child.props.onMouseLeave?.(e);
-      };
-    }
+  /* Waits, so the pointer can travel from the trigger to the panel. */
+  const closeLater = () => {
+    clearHoverTimer();
+    if (!isOpen) return;
+    hoverTimerRef.current = setTimeout(
+      onClose,
+      onMouseLeaveDelay ?? readHoverDelay(triggerRef.current)
+    );
+  };
 
-    return React.cloneElement(child, closedProps as React.HTMLAttributes<HTMLElement>);
-  }
+  const isInUse = (state: ':hover' | ':focus-visible') =>
+    Boolean(
+      triggerRef.current?.matches(state) ||
+        popoverRef.current?.matches(state) ||
+        popoverRef.current?.querySelector(state)
+    );
+
+  const handleMouseLeave = () => {
+    if (!isInUse(':focus-visible')) closeLater();
+  };
+
+  const handleBlur = (event: React.FocusEvent) => {
+    const next = event.relatedTarget;
+    const isInside = Boolean(popoverRef.current?.contains(next));
+    isFocusInsideRef.current = isInside;
+    if (isInside || (next && next === triggerRef.current) || isInUse(':hover')) return;
+    closeLater();
+  };
+
+  /* The panel is at the end of the page, so Tab needs help to get there and back. */
+  const handleTriggerTab = (event: React.KeyboardEvent) => {
+    if (event.key !== 'Tab' || event.shiftKey || !isOpen || !popoverRef.current) return;
+    const [first] = getFocusableElements(popoverRef.current);
+    if (!first) return;
+    event.preventDefault();
+    first.focus();
+  };
+
+  const handlePanelTab = (event: React.KeyboardEvent) => {
+    if (event.key !== 'Tab' || event.defaultPrevented || !popoverRef.current) return;
+    const focusable = getFocusableElements(popoverRef.current);
+    const edge = event.shiftKey ? focusable[0] : focusable[focusable.length - 1];
+    if (!edge || document.activeElement !== edge) return;
+    /* Going forward, the browser then moves on from the trigger by itself. */
+    if (event.shiftKey) event.preventDefault();
+    focusTrigger();
+  };
 
   const child = React.Children.only(children) as React.ReactElement<
     React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }
   >;
 
-  const openProps: Record<string, unknown> = {
+  const triggerProps: Record<string, unknown> = {
     ref: (node: HTMLElement | null) => {
       triggerRef.current = node;
       const existingRef = (child as { ref?: React.Ref<HTMLElement> }).ref;
@@ -257,55 +280,93 @@ function Popover({
         (existingRef as React.MutableRefObject<HTMLElement | null>).current = node;
       }
     },
-    'aria-expanded': true,
+    'aria-expanded': isOpen,
     'aria-haspopup': 'dialog',
-    'aria-controls': popoverId,
+    ...(isOpen && { 'aria-controls': popoverId }),
   };
 
-  if (triggerType === 'hover') {
-    openProps.onMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
-      handleMouseEnter();
-      child.props.onMouseEnter?.(e);
-    };
-    openProps.onMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-      handleMouseLeave();
-      child.props.onMouseLeave?.(e);
-    };
+  if (isHover) {
+    Object.assign(triggerProps, {
+      onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
+        openLater();
+        child.props.onMouseEnter?.(e);
+      },
+      onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
+        handleMouseLeave();
+        if (!isOpen) clearHoverTimer();
+        child.props.onMouseLeave?.(e);
+      },
+      onFocus: (e: React.FocusEvent<HTMLElement>) => {
+        if (!isReturningFocusRef.current && e.currentTarget.matches(':focus-visible')) openLater();
+        child.props.onFocus?.(e);
+      },
+      onBlur: (e: React.FocusEvent<HTMLElement>) => {
+        handleBlur(e);
+        if (!isOpen) clearHoverTimer();
+        child.props.onBlur?.(e);
+      },
+      onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+        child.props.onKeyDown?.(e);
+        if (!e.defaultPrevented) handleTriggerTab(e);
+      },
+    });
   }
 
-  const clonedTrigger = React.cloneElement(child, openProps as React.HTMLAttributes<HTMLElement>);
+  const trigger = React.cloneElement(child, triggerProps as React.HTMLAttributes<HTMLElement>);
+
+  if (!isOpen) return trigger;
+
+  const { top, left } = coords ?? { top: 0, left: 0 };
 
   const popoverClasses = [
     'superui-popover',
-    isPlaced ? 'superui-popover--visible' : '',
-    showArrow ? `superui-popover--arrow-${position}` : '',
+    isPlaced && 'superui-popover--visible',
+    isHover && 'superui-popover--hover',
+    showArrow && `superui-popover--arrow-${position}`,
   ].filter(Boolean).join(' ');
 
-  const hoverProps = triggerType === 'hover'
-    ? { onMouseEnter: handleMouseEnter, onMouseLeave: handleMouseLeave }
-    : {};
+  const hoverProps = {
+    onMouseEnter: clearHoverTimer,
+    onMouseLeave: handleMouseLeave,
+    onFocus: () => {
+      isFocusInsideRef.current = true;
+      clearHoverTimer();
+    },
+    onBlur: handleBlur,
+    onKeyDown: handlePanelTab,
+  };
+
+  const panel = (
+    <div
+      id={popoverId}
+      ref={setPanel}
+      role="dialog"
+      aria-modal={isHover ? undefined : true}
+      className={popoverClasses}
+      style={{ top, left }}
+      {...(isHover && hoverProps)}
+    >
+      {/* The arrow sits in the middle, so it would miss the trigger here. */}
+      {showArrow && !coords?.isShifted && <div className="superui-popover__arrow" />}
+      {content}
+    </div>
+  );
 
   return (
     <>
-      {clonedTrigger}
+      {trigger}
       <Portal>
-        {/* Transparent overlay for click-outside detection */}
-        {triggerType === 'click' && <Overlay transparent onClick={onClose} />}
-        <FocusTrap ref={trapRef} active={isOpen} restoreFocus>
-          <div
-            id={popoverId}
-            ref={popoverRef}
-            role="dialog"
-            aria-modal="true"
-            className={popoverClasses}
-            style={{ top: coords.top, left: coords.left, position: 'absolute' }}
-            {...hoverProps}
-          >
-            {/* The arrow sits in the middle, so it would miss the trigger here. */}
-            {showArrow && !coords.isShifted && <div className="superui-popover__arrow" />}
-            {content}
-          </div>
-        </FocusTrap>
+        {isHover ? (
+          panel
+        ) : (
+          <>
+            {/* Transparent overlay for click-outside detection */}
+            <Overlay transparent onClick={onClose} />
+            <FocusTrap ref={trapRef} active restoreFocus>
+              {panel}
+            </FocusTrap>
+          </>
+        )}
       </Portal>
     </>
   );

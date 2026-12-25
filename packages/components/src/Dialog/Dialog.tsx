@@ -120,7 +120,7 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                 {cancelLabel}
               </Button>
               <Button
-                kind={variant === 'danger' ? 'primary' : 'primary'}
+                kind={variant === 'danger' ? 'dangerPrimary' : 'primary'}
                 onClick={onConfirm}
                 className={
                   variant === 'danger'

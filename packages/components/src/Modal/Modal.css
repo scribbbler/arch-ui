@@ -47,18 +47,19 @@
 .superui-modal {
   position: relative;
   z-index: var(--z-semantic-modal);
-  background-color: var(--color-background-default);
-  border-radius: var(--radius-component-lg);
-  margin: var(--spacing-16);
+  background-color: var(--modal-bg);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--modal-shadow);
+  margin: var(--spacing-component-lg);
   inline-size: 100%;
-  max-block-size: calc(100% - 2 * var(--spacing-16));
+  max-block-size: calc(100% - 2 * var(--spacing-component-lg));
   overflow-y: auto; /* For content that isn't directly in a ModalBody */
   display: flex;
   flex-direction: column;
   outline: none;
   user-select: text;
   opacity: 0;
-  transform: translateY(var(--spacing-20));
+  transform: translateY(var(--spacing-component-xl));
   transition:
     opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
@@ -75,16 +76,16 @@
 
 .superui-modal:focus-visible,
 .superui-modal__trap:focus-visible > .superui-modal {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Modal — sizes ──────────────────────────────────────────────────────────── */
 
-.superui-modal--sm  { max-inline-size: 24rem; }
-.superui-modal--md  { max-inline-size: 36rem; }
-.superui-modal--lg  { max-inline-size: 48rem; }
-.superui-modal--xl  { max-inline-size: 64rem; }
+.superui-modal--sm  { max-inline-size: var(--modal-width-small); }
+.superui-modal--md  { max-inline-size: var(--modal-width-medium); }
+.superui-modal--lg  { max-inline-size: var(--modal-width-large); }
+.superui-modal--xl  { max-inline-size: var(--modal-width-xlarge); }
 .superui-modal--full {
   max-inline-size: 100%;
   max-block-size: 100%;
@@ -98,7 +99,7 @@
 @keyframes superui-modal-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-20));
+    transform: translateY(var(--spacing-component-xl));
   }
   to {
     opacity: 1;
@@ -130,15 +131,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-start: var(--spacing-28);
-  padding-block-end: var(--spacing-16);
-  padding-inline-start: var(--spacing-24);
-  padding-inline-end: var(--spacing-28);
+  padding-block-start: var(--modal-padding);
+  padding-block-end: var(--spacing-component-lg);
+  padding-inline-start: var(--modal-padding);
+  /* Room for the close button, so a long title does not run under it. */
+  padding-inline-end: calc(var(--size-icon-large) + 2 * var(--spacing-component-md));
   flex-shrink: 0;
   color: var(--color-text-default);
 }
 
 .superui-modal__title {
+  overflow-wrap: anywhere;
+  font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-small-font-size);
   font-weight: var(--typography-scale-heading-small-font-weight);
   line-height: var(--typography-scale-heading-small-line-height);
@@ -146,40 +150,52 @@
   margin: 0;
 }
 
-.superui-modal__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* The extra class outranks Button's own size. */
+.superui-modal .superui-modal__close {
   position: absolute;
-  inset-block-start: var(--spacing-12);
-  inset-inline-end: var(--spacing-12);
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
+  inset-block-start: var(--spacing-component-md);
+  inset-inline-end: var(--spacing-component-md);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+  min-block-size: 0;
   padding: 0;
-  background: transparent;
-  border: var(--border-width-default) solid transparent;
+  overflow: visible;
   border-radius: var(--radius-component-sm);
   color: var(--color-text-subtle);
-  cursor: pointer;
-  line-height: 1;
-  transition: color var(--motion-semantic-duration-normal);
 }
 
-.superui-modal__close:hover {
+/* A larger area to press than the button you see. */
+.superui-modal .superui-modal__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: var(--size-target-minimum);
+  block-size: var(--size-target-minimum);
+  min-block-size: 0;
+  transform: translate(-50%, -50%);
+}
+
+.superui-modal .superui-modal__close:hover {
   color: var(--color-text-default);
 }
 
-.superui-modal__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-modal .superui-modal__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-modal__close-icon {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
 }
 
 /* ─── Modal — body ───────────────────────────────────────────────────────────── */
 
 .superui-modal__body {
-  padding-block-start: var(--spacing-16);
-  padding-block-end: var(--spacing-20);
-  padding-inline: var(--spacing-24);
+  padding-block-start: var(--spacing-component-lg);
+  padding-block-end: var(--spacing-control-padding-x-large);
+  padding-inline: var(--modal-padding);
   overflow-y: auto;
   flex: 1;
   color: var(--color-text-subtle);
@@ -188,8 +204,8 @@
 }
 
 .superui-modal__body:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--border-width-medium));
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Modal — footer ─────────────────────────────────────────────────────────── */
@@ -198,9 +214,9 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--spacing-12);
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-24);
+  gap: var(--spacing-container-gap-medium);
+  padding-block: var(--spacing-component-md);
+  padding-inline: var(--modal-padding);
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);

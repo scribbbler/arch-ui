@@ -4,10 +4,10 @@
   "description": "An interactive overlay panel triggered by clicking a reference element. Closes on Escape and outside click. Manages focus on open and close. Rendered via Portal with a transparent Overlay for click-outside detection.",
   "status": "stable",
   "accessibility": {
-    "keyboardInteraction": ["Escape (close)", "Tab / Shift+Tab (cycle focus within)"],
+    "keyboardInteraction": ["Escape (close)", "Tab / Shift+Tab (cycle focus within)", "With triggerType='hover': Tab from the trigger goes into the panel, and past its end back to the page"],
     "ariaAttributes": ["aria-expanded", "aria-haspopup", "aria-controls"],
     "notes": [
-      "On open, focus moves to the first focusable element inside the popover.",
+      "On open, focus moves to the first focusable element inside the popover. With triggerType='hover' it stays on the trigger, and the popover is not modal.",
       "On close, focus returns to the trigger element.",
       "The trigger receives aria-expanded and aria-haspopup='dialog'.",
       "FocusTrap is used to contain keyboard focus while the popover is open."
@@ -38,7 +38,7 @@
     "triggerType": {
       "type": "'click' | 'hover'",
       "default": "click",
-      "description": "How the popover is triggered. 'click' shows on click with an overlay for dismiss. 'hover' shows on mouse enter with configurable delays."
+      "description": "How the popover is triggered. 'click' shows on click with an overlay for dismiss. 'hover' shows on hover or keyboard focus, with configurable delays, and leaves focus on the trigger."
     },
     "showArrow": {
       "type": "boolean",
@@ -47,13 +47,13 @@
     },
     "onMouseEnterDelay": {
       "type": "number",
-      "default": 200,
-      "description": "Delay in ms before showing the popover on mouse enter. Only applies when triggerType='hover'."
+      "default": "200 (--motion-semantic-delay-short)",
+      "description": "Delay in ms before showing the popover on hover or keyboard focus. Only applies when triggerType='hover'."
     },
     "onMouseLeaveDelay": {
       "type": "number",
-      "default": 200,
-      "description": "Delay in ms before hiding the popover on mouse leave. Only applies when triggerType='hover'."
+      "default": "200 (--motion-semantic-delay-short)",
+      "description": "Delay in ms before hiding the popover when the pointer and focus have left. Only applies when triggerType='hover'."
     },
     "children": {
       "type": "ReactElement",
@@ -72,16 +72,22 @@
     ]
   },
   "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "color-border-divider",
     "color-border-focus",
-    "color-surface-raised",
     "color-text-default",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "radius-component-md",
-    "shadow-lg",
-    "spacing-12",
-    "spacing-4",
-    "spacing-8",
+    "popover-arrow-size",
+    "popover-bg",
+    "popover-radius",
+    "popover-shadow",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-focus-offset",
+    "z-semantic-behind",
     "z-semantic-popover"
   ]
 }

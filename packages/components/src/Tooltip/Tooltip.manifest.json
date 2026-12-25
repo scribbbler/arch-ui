@@ -27,7 +27,7 @@
     },
     "delay": {
       "type": "number",
-      "default": 300,
+      "default": "300 (--motion-semantic-delay-long)",
       "description": "Milliseconds to wait before showing the tooltip after hover or focus."
     },
     "children": {
@@ -48,14 +48,16 @@
     ]
   },
   "tokens": [
-    "color-surface-overlay",
-    "color-text-default",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "radius-component-sm",
-    "shadow-md",
-    "spacing-16",
-    "spacing-8",
+    "shadow-component-md",
+    "tooltip-arrow-size",
+    "tooltip-bg",
+    "tooltip-max-width",
+    "tooltip-padding-x",
+    "tooltip-padding-y",
+    "tooltip-radius",
+    "tooltip-text",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
     "z-semantic-tooltip"

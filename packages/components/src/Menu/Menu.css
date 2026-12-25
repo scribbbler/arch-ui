@@ -6,17 +6,25 @@
 .superui-menu {
   position: relative;
   margin: 0;
-  padding-block: var(--spacing-8);
+  padding-block: var(--spacing-component-sm);
   padding-inline: 0;
   list-style: none;
-  background-color: var(--color-background-default);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-lg);
+  background-color: var(--menu-bg);
+  border-radius: var(--menu-radius);
+  /* Keeps an edge over a dark panel, where a shadow doesn't show. */
+  border: var(--border-width-default) solid var(--color-border-divider);
+  box-shadow: var(--menu-shadow);
   overflow: auto;
 }
 
+/* The popover already has the edge and the shadow. */
+.superui-popover .superui-menu {
+  border: none;
+  box-shadow: none;
+}
+
 .superui-menu:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
 }
 
 /* ─── Empty state ──────────────────────────────────────────────────────────── */
@@ -29,16 +37,16 @@
   cursor: not-allowed;
   background-color: transparent;
   margin-block-end: 0;
-  padding: var(--spacing-24);
+  padding: var(--spacing-component-xl);
 }
 
 /* ─── Optgroup header ──────────────────────────────────────────────────────── */
 
 .superui-menu__group-header {
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-strong);
   color: var(--color-text-default);
-  padding-block: var(--spacing-6);
-  padding-inline: var(--spacing-8);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-sm);
 }
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */
@@ -48,16 +56,16 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   color: var(--color-text-default);
   cursor: pointer;
   background-color: transparent;
   margin-block-end: 0;
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--menu-padding-x);
   transition:
-    color var(--motion-duration-normal) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-normal) var(--motion-semantic-easing-default);
+    color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
+    background-color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
 .superui-menu__item:focus {
@@ -65,27 +73,27 @@
 }
 
 .superui-menu__item:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
   /* Inside the item, because the menu clips anything outside it. */
-  outline-offset: calc(-1 * var(--spacing-2));
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Compact size ─────────────────────────────────────────────────────────── */
 
 .superui-menu--compact .superui-menu__item {
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-28);
+  padding-block: var(--spacing-component-xs);
+  padding-inline: var(--spacing-container-padding-large);
 }
 
 /* ─── Item: highlighted ────────────────────────────────────────────────────── */
 
 .superui-menu__item--highlighted {
-  background-color: var(--color-background-muted);
+  background-color: var(--menu-bg-hover);
 }
 
 @media (hover: hover) {
   .superui-menu__item:hover {
-    background-color: var(--color-background-muted);
+    background-color: var(--menu-bg-hover);
   }
 }
 
@@ -121,15 +129,15 @@
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-24);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-xl);
   transition:
-    color var(--motion-duration-normal) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-normal) var(--motion-semantic-easing-default);
+    color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
+    background-color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
 .superui-menu__item-profile:hover {
-  background-color: var(--color-background-muted);
+  background-color: var(--menu-bg-hover);
 }
 
 /* ─── Profile image ────────────────────────────────────────────────────────── */
@@ -143,7 +151,7 @@
 .superui-menu__profile-img {
   inline-size: 100%;
   block-size: 100%;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-component-full);
 }
 
 /* ─── Profile labels ───────────────────────────────────────────────────────── */
@@ -152,11 +160,11 @@
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  margin-inline-start: var(--spacing-16);
+  margin-inline-start: var(--spacing-component-lg);
 }
 
 .superui-menu__profile-title {
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-strong);
   color: var(--color-text-default);
   margin: 0;
 }
@@ -175,10 +183,10 @@
 
 .superui-menu__divider {
   block-size: 0;
-  margin-block: var(--spacing-4);
-  margin-inline: var(--spacing-12);
+  margin-block: var(--spacing-component-xs);
+  margin-inline: var(--spacing-component-md);
   border: none;
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
   list-style: none;
 }
 

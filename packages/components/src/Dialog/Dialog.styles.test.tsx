@@ -2,13 +2,14 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
+import { contrast } from '../test-utils/contrast';
 import { Dialog } from './Dialog';
 
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
 
 const resolverFor = (isShortWindow: boolean, isNarrow = false) =>
   createStyleResolver(['Dialog/Dialog.css'], {
-    queries: { '(max-width: 599px)': isNarrow, '(max-height: 25rem)': isShortWindow },
+    queries: { '(width < 600px)': isNarrow, '(max-height: 400px)': isShortWindow },
   });
 
 const renderDialog = () => {
@@ -53,8 +54,31 @@ describe('Dialog styles', () => {
     expect(resolveStyle(panel, 'inset-inline')).toBe('auto 50%');
   });
 
+  it('leaves room in the body for the focus ring of a full-width field', () => {
+    const { body } = renderDialog();
+    const resolveStyle = resolverFor(false);
+    expect(resolveStyle(body, '--superui-dialog-ring-room')).toBe(
+      'calc(var(--border-width-focus) + var(--spacing-focus-offset))'
+    );
+    expect(resolveStyle(body, 'padding')).toBe('var(--superui-dialog-ring-room)');
+  });
+
   it('shows a focus ring on the body', () => {
     const { body } = renderDialog();
     expect(resolverFor(false)(body, 'outline', ['focus-visible'])).toContain('--color-border-focus');
+  });
+});
+
+describe.each(['light', 'dark'] as const)('Dialog colors in the %s theme', (theme) => {
+  it('has readable text and stands apart from a dark page', () => {
+    render(<Dialog isOpen onClose={() => undefined} onConfirm={() => undefined} title="Title" />);
+    const panel = screen.getByRole('alertdialog');
+    const background = resolverFor(false)(panel, 'background-color');
+    expect(background).toBe('var(--dialog-bg)');
+    expect(contrast('var(--color-text-default)', [background], theme)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('var(--color-text-subtle)', [background], theme)).toBeGreaterThanOrEqual(4.5);
+    if (theme === 'dark') {
+      expect(contrast(background, ['var(--color-background-default)'], theme)).toBeGreaterThan(1.2);
+    }
   });
 });

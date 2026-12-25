@@ -3,16 +3,16 @@
 .superui-tooltip {
   position: absolute;
   z-index: var(--z-semantic-tooltip);
-  background-color: var(--color-surface-overlay);
-  color: var(--color-text-default);
-  box-shadow: var(--shadow-md);
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-  border-radius: var(--radius-component-sm);
+  background-color: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  box-shadow: var(--shadow-component-md);
+  padding-block: var(--tooltip-padding-y);
+  padding-inline: var(--tooltip-padding-x);
+  border-radius: var(--tooltip-radius);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   pointer-events: none;
-  max-inline-size: 20rem;
+  max-inline-size: var(--tooltip-max-width);
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
@@ -20,9 +20,9 @@
 
 .superui-tooltip__arrow {
   position: absolute;
-  width: var(--spacing-8);
-  height: var(--spacing-8);
-  background-color: var(--color-surface-overlay);
+  width: var(--tooltip-arrow-size);
+  height: var(--tooltip-arrow-size);
+  background-color: var(--tooltip-bg);
   transform: rotate(45deg);
   pointer-events: none;
 }

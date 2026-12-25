@@ -49,7 +49,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
     isOpen,
     onClose,
     position = 'end',
-    size = '20rem',
+    size = 'var(--drawer-width)',
     animate = true,
     children,
     'aria-label': ariaLabel,

@@ -90,7 +90,7 @@ const ModalHeader = forwardRef<HTMLElement, ModalHeaderProps>(function ModalHead
           className="superui-modal__close"
           aria-label={mergedLabels.close}
           onClick={onClose}
-          startEnhancer={<CloseIcon size={16} />}
+          startEnhancer={<CloseIcon className="superui-modal__close-icon" />}
         />
       )}
     </header>

@@ -5,6 +5,7 @@ import React, {
   useId,
   useEffect,
 } from 'react';
+import { readTime } from '../motion/readTime';
 import { Portal } from '../Portal';
 import './Tooltip.css';
 
@@ -22,7 +23,7 @@ export interface TooltipProps {
   position?: TooltipPosition;
   /**
    * Milliseconds to wait before showing the tooltip after hover or focus.
-   * Defaults to 300.
+   * Defaults to the `--motion-semantic-delay-long` token, 300.
    */
   delay?: number;
   /** The trigger element. Must be a single focusable React element. */
@@ -36,13 +37,17 @@ interface TooltipCoords {
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
 
+/** Reads a size token from the stylesheet, in pixels. */
+const readLength = (element: Element, token: `--${string}`) =>
+  parseFloat(getComputedStyle(element).getPropertyValue(token)) || 0;
+
 function computePosition(
   triggerRect: DOMRect,
   tooltipEl: HTMLElement,
   position: TooltipPosition
 ): TooltipCoords {
   const tooltipRect = tooltipEl.getBoundingClientRect();
-  const GAP = 8;
+  const GAP = readLength(tooltipEl, '--spacing-component-sm');
   const scrollX = window.scrollX;
   const scrollY = window.scrollY;
 
@@ -87,7 +92,7 @@ function computePosition(
 function Tooltip({
   content,
   position = 'top',
-  delay = 300,
+  delay,
   children,
 }: TooltipProps) {
   const tooltipId = useId();
@@ -113,9 +118,12 @@ function Tooltip({
 
   const show = useCallback(() => {
     clearShowTimer();
+    const wait =
+      delay ??
+      (tooltipRef.current ? readTime(tooltipRef.current, '--motion-semantic-delay-long') : 0);
     showTimerRef.current = setTimeout(() => {
       setVisible(true);
-    }, delay);
+    }, wait);
   }, [delay, clearShowTimer]);
 
   const hide = useCallback(() => {
@@ -178,7 +186,7 @@ function Tooltip({
           ref={tooltipRef}
           role="tooltip"
           className={`superui-tooltip ${visible ? 'superui-tooltip--visible' : 'superui-tooltip--hidden'}`}
-          style={{ top: coords.top, left: coords.left, position: 'absolute' }}
+          style={{ top: coords.top, left: coords.left }}
         >
           {content}
         </div>

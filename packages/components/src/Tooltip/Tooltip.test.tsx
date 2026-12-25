@@ -187,3 +187,25 @@ describe('Tooltip — accessibility', () => {
     vi.useFakeTimers();
   });
 });
+
+/* ─── Default delay ──────────────────────────────────────────────────────────── */
+
+describe('Tooltip — default delay', () => {
+  it('waits as long as the token says', () => {
+    const tokens = document.createElement('style');
+    tokens.textContent = '* { --motion-semantic-delay-long: 300ms; }';
+    document.head.append(tokens);
+    render(
+      <Tooltip content="Save document">
+        <button>Save</button>
+      </Tooltip>
+    );
+    const tooltip = screen.getByRole('tooltip', { hidden: true });
+    act(() => { fireEvent.mouseEnter(screen.getByRole('button')); });
+    act(() => { vi.advanceTimersByTime(299); });
+    expect(tooltip).toHaveClass('superui-tooltip--hidden');
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(tooltip).toHaveClass('superui-tooltip--visible');
+    tokens.remove();
+  });
+});

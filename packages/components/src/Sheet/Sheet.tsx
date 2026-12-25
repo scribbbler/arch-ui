@@ -83,7 +83,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
               className="superui-sheet__close"
               aria-label="Close sheet"
               onClick={onClose}
-              startEnhancer={<CloseIcon size={16} />}
+              startEnhancer={<CloseIcon className="superui-sheet__close-icon" />}
             />
           </header>
           <ScrollArea className="superui-sheet__body">{children}</ScrollArea>
