@@ -72,7 +72,19 @@ export {
   type SliderShowValue,
 } from "./Slider";
 export { RangeSlider, type RangeSliderProps, type RangeSliderLabels } from "./RangeSlider";
-export { FileUpload, type FileUploadProps } from "./FileUpload";
+export {
+  FileUpload,
+  useFileUploads,
+  type FileUploadProps,
+  type FileUploadLabels,
+  type FileUploadItem,
+  type FileUploadStatus,
+  type FileRejection,
+  type FileRejectionReason,
+  type SendFileOptions,
+  type SentFile,
+  type UseFileUploadsOptions,
+} from "./FileUpload";
 export { Spinner, type SpinnerProps, type SpinnerSize } from "./Spinner";
 export { Skeleton, type SkeletonProps, type SkeletonVariant } from "./Skeleton";
 export {

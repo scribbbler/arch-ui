@@ -251,7 +251,7 @@ describe('FileUpload — labels (i18n)', () => {
     await userEvent.upload(input, bigFile);
 
     const alert = screen.getByRole('alert');
-    expect(alert.textContent).toBe('1 file exceeds the 0 KB limit.');
+    expect(alert.textContent).toBe('1 file exceeds the 100 bytes limit.');
   });
 
   it('accepts a custom fileSizeError label', async () => {
@@ -268,7 +268,7 @@ describe('FileUpload — labels (i18n)', () => {
     await userEvent.upload(input, bigFile);
 
     const alert = screen.getByRole('alert');
-    expect(alert.textContent).toBe('1 fichier(s) dépasse(nt) 0 KB.');
+    expect(alert.textContent).toBe('1 fichier(s) dépasse(nt) 100 bytes.');
   });
 });
 

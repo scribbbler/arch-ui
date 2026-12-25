@@ -62,15 +62,6 @@
   background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
-/* ─── Dragover state ─────────────────────────────────────────────────────────── */
-
-.superui-file-upload__zone--dragover {
-  background-color: var(--file-upload-bg-active);
-  border-style: solid;
-  border-color: var(--color-accent-border);
-  color: var(--color-accent-subtle-text);
-}
-
 /* ─── Error state ────────────────────────────────────────────────────────────── */
 
 .superui-file-upload__zone--error {
@@ -78,6 +69,15 @@
   border-style: solid;
   border-color: var(--color-border-danger);
   color: var(--color-text-danger);
+}
+
+/* ─── Dragover state ─────────────────────────────────────────────────────────── */
+
+.superui-file-upload__zone--dragover {
+  background-color: var(--file-upload-bg-active);
+  border-style: solid;
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-subtle-text);
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
@@ -110,93 +110,104 @@
   border: 0;
 }
 
-/* ─── File rows container — border, border-radius, no top margin ─────────────── */
+/* ─── Files ──────────────────────────────────────────────────────────────────── */
 
-.superui-file-upload__rows {
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
-  list-style: none;
+.superui-file-upload__list {
+  margin: 0;
   padding: 0;
-  margin-block-start: 0;
-  margin-block-end: var(--spacing-component-sm);
+  list-style: none;
 }
 
-/* ─── File row ───────────────────────────────────────────────────────────────── */
-
-.superui-file-upload__row {
+.superui-file-upload__item {
   display: flex;
   align-items: center;
-  padding: var(--spacing-component-md);
-  gap: var(--spacing-container-gap-medium);
-  height: fit-content;
+  gap: var(--spacing-component-md);
+  padding-block: var(--spacing-component-md);
 }
 
-.superui-file-upload__row-column {
+.superui-file-upload__item:not(:last-child) {
+  border-block-end: var(--border-width-default) solid var(--color-border-default);
+}
+
+.superui-file-upload__item-text {
   display: flex;
-  align-items: center;
+  flex: 1;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
-  justify-content: space-between;
-  flex-grow: 1;
-  overflow: auto;
-}
-
-.superui-file-upload__row-content {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  gap: var(--spacing-container-gap-medium);
-  justify-content: space-between;
-  width: 100%;
-  height: var(--size-icon-xlarge);
-}
-
-.superui-file-upload__row-filename {
-  font-size: var(--typography-scale-label-small-font-size);
-  line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-emphasis-medium);
-  color: var(--color-text-default);
-  width: 100%;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.superui-file-upload__row-text {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
   gap: var(--spacing-inline-xs);
-  flex-grow: 1;
-  overflow: auto;
+  min-width: 0;
 }
 
-.superui-file-upload__row-message {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+.superui-file-upload__item-name {
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-small-line-height);
+  overflow-wrap: anywhere;
+}
+
+/* On a narrow screen, "Try again" goes below the problem. */
+.superui-file-upload__item-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-control-gap-small);
-  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--spacing-inline-xs) var(--spacing-component-md);
 }
 
-/* ─── Item preview container — 36x36 ─────────────────────────────────────────── */
+.superui-file-upload__item-status {
+  display: flex;
+  gap: var(--spacing-control-gap-small);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+/* Lines up with the first line of text. */
+.superui-file-upload__item-status svg {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  margin-block-start: calc(
+    (var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2
+  );
+}
+
+.superui-file-upload__item--done .superui-file-upload__item-status svg {
+  color: var(--color-icon-success);
+}
+
+.superui-file-upload__item--failed .superui-file-upload__item-status {
+  color: var(--color-text-danger);
+}
+
+.superui-file-upload__item > .superui-button {
+  flex-shrink: 0;
+}
+
+/* ─── Picture of a file ──────────────────────────────────────────────────────── */
 
 .superui-file-upload__preview {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--size-media-small);
-  height: var(--size-media-small);
+  inline-size: var(--size-media-medium);
+  block-size: var(--size-media-medium);
+  overflow: hidden;
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-background-subtle);
+  color: var(--color-icon-default);
+}
+
+.superui-file-upload__preview svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-file-upload__preview-img {
-  border-radius: var(--radius-component-md);
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
 }
 
@@ -225,6 +236,15 @@
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
   margin-block-start: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2);
+}
+
+.superui-file-upload__error-line {
+  display: block;
+}
+
+.superui-file-upload__zone ~ .superui-file-upload__list,
+.superui-file-upload__error ~ .superui-file-upload__list {
+  margin-block-start: var(--spacing-component-sm);
 }
 
 /* ─── Progress message ───────────────────────────────────────────────────────── */

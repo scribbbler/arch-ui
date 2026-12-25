@@ -58,7 +58,7 @@ Divider — A visual separator with optional inline label.
 DndList — A drag and drop reorderable list component.
 Drawer — A panel that slides in from a configurable side of the screen.
 EmptyState — Fills the place where content would be, with an icon, a title, a short text and buttons. Kinds: firstUse, allDone, notFound, error.
-FileUpload — A drag-and-drop file upload zone with size validation.
+FileUpload — An area to drop or choose files, with a list that shows progress, errors, retry, remove and pictures. useFileUploads keeps the list. The app sends the files.
 FileUploaderBasic — A simple single file upload button.
 FlexGrid — A flexbox-based responsive grid layout.
 FocusTrap — Constrains keyboard Tab cycling within a container.

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { FileUpload } from '@superuikit/components';
+import { FileUpload, useFileUploads } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/FileUpload',
@@ -135,3 +135,45 @@ export const Accessibility: Story = {
     },
   },
 };
+
+/* ─── List of files ──────────────────────────────────────────────────────────── */
+
+export const FileList: Story = {
+  args: {
+    multiple: true,
+    onRemove: () => {},
+    onRetry: () => {},
+    items: [
+      { id: '1', name: 'celadon-cup.jpg', size: 1400000 },
+      { id: '2', name: 'tall-vase.jpg', size: 3200000, status: 'uploading', progress: 62 },
+      { id: '3', name: 'glaze-recipe.pdf', size: 210000, status: 'failed', error: 'You went offline.' },
+      { id: '4', name: 'notes.txt', size: 900, status: 'waiting' },
+    ],
+  },
+};
+
+/* The files stay on this page: the progress is only for show. */
+function PretendUpload() {
+  const uploads = useFileUploads({
+    send: (_file, { onProgress, signal }) =>
+      new Promise<void>((resolve) => {
+        let progress = 0;
+        const timer = setInterval(() => {
+          progress += 10;
+          onProgress(progress);
+          if (progress === 100) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 200);
+        signal.addEventListener('abort', () => clearInterval(timer));
+      }),
+  });
+  return (
+    <FileUpload multiple accept="image/*" maxFiles={5} {...uploads.field}>
+      <p>Drop up to 5 images here, or choose them</p>
+    </FileUpload>
+  );
+}
+
+export const WithProgress: Story = { render: () => <PretendUpload /> };
