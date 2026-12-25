@@ -341,7 +341,7 @@ On large screens (1240px and above), the grid stops expanding. Content locks to 
 
 <Guidance.Grid>
   <Guidance.Do description="Use semantic layout tokens for all grid spacing. This keeps your layout in sync with the rest of the system when token values are updated.">
-    <code>padding: 0 var(--spacing-layout-margin);</code>
+    <code>padding: 0 var(--spacing-layout-page-gutter);</code>
   </Guidance.Do>
   <Guidance.Dont description="Hardcoded pixel values for gutters, margins, or section gaps bypass the token system and will drift over time.">
     <code>padding: 0 16px;</code>

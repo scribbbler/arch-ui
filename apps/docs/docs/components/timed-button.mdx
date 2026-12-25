@@ -104,9 +104,9 @@ We highly encourage thinking about ways to enable users to set their preferences
 | State | Description |
 |---|---|
 | **Enabled** | The countdown starts as soon as the button appears. |
-| **Hover** | Container uses the hover color for its kind. The countdown continues. |
-| **Pressed** | Container uses the pressed color for its kind. The countdown continues. |
-| **Focus** | 2px ring inside the edge plus a 2px ring outside it, for keyboard focus. Stays while the button is hovered or pressed, and the overlay never covers it. |
+| **Hover** | A light layer covers the container. The countdown continues. |
+| **Pressed** | A slightly stronger layer covers the container. The countdown continues. |
+| **Focus** | A blue ring outside the edge with a thin gap inside it, for keyboard focus. Stays while the button is hovered or pressed, and the overlay never covers it. |
 | **Disabled** | Container and text use the disabled colors. The countdown pauses and the overlay is hidden. Both continue from the same point when the button is enabled again. |
 | **Finished** | Shows "(0s)" with no overlay. The button can still be clicked, so remove or disable it if it no longer applies. |
 
@@ -195,23 +195,24 @@ Timed buttons should follow the same button breakpoint rules defined in the Butt
 
 Sizes match [Button](/components/button).
 
-| Size | Minimum height | Padding (vertical) | Padding (horizontal) | Corner radius |
-|---|---|---|---|---|
-| `mini` | `--spacing-28` | `--spacing-6` | `--spacing-8` | `--radius-component-sm` |
-| `compact` | `--spacing-36` | `--spacing-10` | `--spacing-12` | `--radius-component-sm` |
-| `default` | `--spacing-48` | `--spacing-14` | `--spacing-16` | `--radius-component-md` |
-| `large` | `--spacing-56` | `--spacing-16` | `--spacing-20` | `--radius-component-md` |
+| Size | Height | Side padding | Corner radius |
+|---|---|---|---|
+| `mini` | `--button-height-xsmall` | `--button-padding-x-xsmall` | `--button-radius-small` |
+| `compact` | `--button-height-small` | `--button-padding-x-small` | `--button-radius-small` |
+| `default` | `--button-height-medium` | `--button-padding-x-medium` | `--button-radius` |
+| `large` | `--button-height-large` | `--button-padding-x-large` | `--button-radius` |
 
 <h2>Type and color</h2>
 
 | Element | Token |
 |---|---|
 | Container and label | The button colors for its kind, such as `--color-action-primary` and `--color-action-primary-text` |
-| Label (`secondary`, pressed) | `--color-text-default` |
-| Label weight | `--typography-weight-medium` |
-| Timer weight | `--typography-weight-regular` |
-| Overlay (`primary`, `dangerPrimary`) | `--color-background-overlay` |
-| Overlay (other kinds) | `--color-background-overlay` at a quarter strength |
+| Label weight | `--button-weight` |
+| Timer weight | `--typography-emphasis-regular` |
+| Overlay (`primary`) | `--color-accent-control-active` |
+| Overlay (`secondary`, `tertiary`) | `--color-background-track` |
+| Overlay (`dangerPrimary`) | `--color-background-progress` |
+| Overlay (`dangerSecondary`, `dangerTertiary`) | `--color-feedback-danger-bg` |
 | Container (disabled) | `--color-background-disabled` |
 | Text (disabled) | `--color-text-disabled` |
 | Focus ring | `--color-border-focus` |

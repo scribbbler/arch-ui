@@ -1,7 +1,6 @@
 import React from 'react';
 import primitiveColors from '../../../../packages/tokens/src/primitive/color.json';
-import semanticColors from '../../../../packages/tokens/src/semantic/color.json';
-import semanticColorsDark from '../../../../packages/tokens/src/semantic/color-dark.json';
+import builtTokens from '../../../../packages/tokens/build/json/tokens.json';
 
 const colors = primitiveColors.color;
 
@@ -47,14 +46,24 @@ function getContrastInfo(hex: string): { fg: string; ratio: string; altFg: strin
   return { fg: '#000000', ratio: blackContrast.toFixed(1) + ':1', altFg: '#FFFFFF', altRatio: whiteContrast.toFixed(1) + ':1' };
 }
 
-function resolveRef(ref: string): string {
-  // Resolve "{color.blue.600}" → "#266EF1"
-  const path = ref.replace(/[{}]/g, '').split('.');
-  let val: any = primitiveColors;
-  for (const key of path) {
-    val = val?.[key];
-  }
-  return val?.$value || ref;
+/** The colors of one semantic group, in light and dark. */
+function semanticColors(category: string) {
+  return Object.entries(builtTokens as Record<string, any>)
+    .filter(([, token]) => token.layer === 'semantic' && token.path[0] === 'color' && token.path[1] === category)
+    // These only feed the plain accent names, one set for each theme.
+    .filter(([name]) => !/^color-accent-(light|dark)-/.test(name))
+    .map(([name, token]) => ({
+      name,
+      use: token.path.slice(2).join(' ').replace(/-/g, ' '),
+      light: token.hex as string,
+      dark: (token.dark?.hex ?? token.hex) as string,
+    }));
+}
+
+/** See-through colors need something behind them to show up. */
+function swatchBackground(hue: string, value: string): string {
+  if (!hue.endsWith('-alpha')) return value;
+  return `linear-gradient(${value} 0 0), ${hue === 'white-alpha' ? '#282828' : '#FFFFFF'}`;
 }
 
 /** Renders a full hue ramp (50–900) from primitive tokens */
@@ -77,7 +86,9 @@ export function ColorRamp({ hue }: { hue: string }) {
           <div key={step} style={{ textAlign: 'center', flex: '0 0 84px' }}>
             <div
               style={{
-                background: value,
+                background: swatchBackground(hue, value),
+                border: hue === 'black-alpha' ? '1px solid #E8E8E8' : undefined,
+                boxSizing: 'border-box',
                 borderRadius: isBase ? '9999px' : '8px',
                 width: '84px',
                 height: '84px',
@@ -85,14 +96,14 @@ export function ColorRamp({ hue }: { hue: string }) {
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: fg,
+                color: hue === 'white-alpha' ? '#FFFFFF' : fg,
                 fontSize: '11px',
                 fontWeight: isBase ? 700 : 500,
                 fontFamily: 'ui-monospace, monospace',
               }}
             >
               <div>{hue}{step}</div>
-              <div>{value}</div>
+              <div>{value.startsWith('rgba') ? `${Math.round(Number(value.split(',')[3].replace(')', '')) * 100)}%` : value}</div>
               {ratio && <div style={{ fontSize: '9px', marginTop: '1px' }}>{ratio}</div>}
               {altRatio && <div style={{ fontSize: '9px', marginTop: '1px', color: altFg }}>{altRatio}</div>}
             </div>
@@ -160,7 +171,7 @@ export function AllColorRamps() {
       </div>
       {hues.map((hue) => (
         <div key={hue}>
-          <h3>{hue.charAt(0).toUpperCase() + hue.slice(1)}</h3>
+          <h3>{(hue.charAt(0).toUpperCase() + hue.slice(1)).replace('-', ' ')}</h3>
           <ColorRamp hue={hue} />
         </div>
       ))}
@@ -170,10 +181,9 @@ export function AllColorRamps() {
 
 /** Renders a semantic token table for a category */
 export function SemanticTokenTable({ category }: { category: string }) {
-  const lightTokens = semanticColors.color[category];
-  const darkTokens = semanticColorsDark.color[category];
+  const tokens = semanticColors(category);
 
-  if (!lightTokens) return <p>Unknown category: {category}</p>;
+  if (!tokens.length) return <p>Unknown category: {category}</p>;
 
   return (
     <table>
@@ -186,55 +196,22 @@ export function SemanticTokenTable({ category }: { category: string }) {
         </tr>
       </thead>
       <tbody>
-        {Object.entries(lightTokens).map(([name, token]: [string, any]) => {
-          const lightRef = token.$value;
-          const darkRef = darkTokens?.[name]?.$value;
-          const lightResolved = lightRef.startsWith('{') ? resolveRef(lightRef) : lightRef;
-          const darkResolved = darkRef?.startsWith('{') ? resolveRef(darkRef) : darkRef;
-
-          return (
-            <tr key={name}>
-              <td>
-                <code>--color-{category}-{name}</code>
-              </td>
-              <td>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: '14px',
-                    height: '14px',
-                    borderRadius: '50%',
-                    background: lightResolved,
-                    border: '1px solid rgba(0,0,0,0.1)',
-                    verticalAlign: 'middle',
-                    marginRight: '6px',
-                  }}
-                />
-                {lightResolved}
-              </td>
-              <td>
-                {darkResolved && (
-                  <>
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        width: '14px',
-                        height: '14px',
-                        borderRadius: '50%',
-                        background: darkResolved,
-                        border: '1px solid rgba(0,0,0,0.1)',
-                        verticalAlign: 'middle',
-                        marginRight: '6px',
-                      }}
-                    />
-                    {darkResolved}
-                  </>
-                )}
-              </td>
-              <td>{name.replace(/-/g, ' ')}</td>
-            </tr>
-          );
-        })}
+        {tokens.map(({ name, use, light, dark }) => (
+          <tr key={name}>
+            <td>
+              <code>--{name}</code>
+            </td>
+            <td>
+              <ColorSwatch color={light} label={light} />
+              {light}
+            </td>
+            <td>
+              <ColorSwatch color={dark} label={dark} />
+              {dark}
+            </td>
+            <td>{use}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );

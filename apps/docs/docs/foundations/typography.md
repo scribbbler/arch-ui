@@ -595,7 +595,7 @@ Each prefix expands to four tokens: `font-size`, `line-height`, `font-weight`, a
 | Small | 12 px | 20 px | 400 (regular) | 0em | `--typography-scale-code-sm-*` |
 | Medium | 14 px | 20 px | 400 (regular) | 0em | `--typography-scale-code-md-*` |
 
-Code tokens use `--typography-family-mono` as their font family.
+Code tokens use `--typography-family-code` as their font family.
 
 ---
 
@@ -683,6 +683,8 @@ Fixed line-height values (in px) are used by semantic scale tokens. Named multip
 | `--typography-family-sans` | 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif |
 | `--typography-family-serif` | Georgia, Cambria, 'Times New Roman', Times, serif |
 | `--typography-family-mono` | ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace |
+
+In your own styles use the semantic names: `--typography-family-body`, `--typography-family-heading`, and `--typography-family-code`.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

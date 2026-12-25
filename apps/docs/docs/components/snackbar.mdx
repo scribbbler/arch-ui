@@ -19,7 +19,7 @@ import { CheckIcon } from '@superuikit/icons/CheckIcon';
 <TabItem value="usage" label="Usage" default>
 
 <div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '320px'}}>
+  <div data-theme="dark" style={{background: '#000', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '320px'}}>
     <span style={{color: '#fff', fontSize: '16px'}}><CheckIcon size={20} /></span>
     <span style={{color: '#fff', fontSize: '14px', flex: 1}}>Changes saved successfully</span>
     <Button kind="tertiary" size="compact">Undo</Button>
@@ -39,7 +39,7 @@ A snackbar is a compact dark-themed notification made up of a container, a messa
 <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
   <div style={{position: 'relative', display: 'inline-block'}}>
     <div style={{position: 'absolute', top: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Container<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '320px'}}>
+    <div data-theme="dark" style={{background: '#000', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '320px'}}>
       <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <span style={{color: '#fff', fontSize: '16px'}}><CheckIcon size={20} /></span>
       </div>
@@ -61,7 +61,7 @@ The leading content slot supports three configurations, each at a specific size.
 <div style={{display: 'flex', flexDirection: 'column', gap: '16px', margin: '24px 0'}}>
   <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'center'}}>
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px 24px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '260px'}}>
+      <div data-theme="dark" style={{background: '#000', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '260px'}}>
         <span style={{color: '#fff', fontSize: '18px'}}><CheckIcon size={20} /></span>
         <span style={{color: '#fff', fontSize: '14px', flex: 1}}>Message text</span>
       </div>
@@ -73,7 +73,7 @@ The leading content slot supports three configurations, each at a specific size.
   </div>
   <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'center'}}>
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px 24px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '260px'}}>
+      <div data-theme="dark" style={{background: '#000', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '260px'}}>
         <div style={{width: '24px', height: '24px', borderRadius: '50%', border: '3px solid #266EF1', borderTopColor: 'transparent'}}></div>
         <span style={{color: '#fff', fontSize: '14px', flex: 1}}>Message text</span>
       </div>
@@ -85,7 +85,7 @@ The leading content slot supports three configurations, each at a specific size.
   </div>
   <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'center'}}>
     <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px 24px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#282828', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '260px'}}>
+      <div data-theme="dark" style={{background: '#000', borderRadius: '8px', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: '260px'}}>
         <div style={{width: '48px', height: '48px', borderRadius: '8px', background: '#545454', flexShrink: 0}}></div>
         <span style={{color: '#fff', fontSize: '14px', flex: 1}}>Message text</span>
       </div>
@@ -122,15 +122,15 @@ Status & changelog coming soon.
 ## Usage
 
 ```jsx
-import { Snackbar, useSnackbar } from '@superuikit/components';
+import { Button, useSnackbar } from '@superuikit/components';
 
 function SaveButton() {
-  const { enqueue } = useSnackbar();
+  const { snackbar } = useSnackbar();
 
   return (
     <Button onClick={() => {
       save();
-      enqueue({ message: 'Changes saved' });
+      snackbar({ message: 'Changes saved' });
     }}>
       Save
     </Button>
@@ -143,9 +143,9 @@ function SaveButton() {
 Snackbars can include a single text action for undoing or following up.
 
 ```jsx
-enqueue({
+snackbar({
   message: 'Item archived',
-  actionText: 'Undo',
+  actionLabel: 'Undo',
   onAction: handleUndo,
 });
 ```
@@ -158,33 +158,34 @@ By default snackbars auto-dismiss after a short delay. Override the duration or 
 
 ```jsx
 // Custom duration (milliseconds)
-enqueue({ message: 'Uploading...', duration: 8000 });
+snackbar({ message: 'Uploading...', autoHideDuration: 8000 });
 
 // Persistent until dismissed
-enqueue({ message: 'No internet connection', duration: 0 });
+snackbar({ message: 'No internet connection', autoHideDuration: 0 });
 ```
 
 ---
 
-## Expected props
+## Props
 
 ### SnackbarProviderProps
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `placement` | `'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'bottom-center'` | Where snackbars appear on screen. |
 | `children` | `ReactNode` | **required** | App content. |
 
 ---
 
-### SnackbarOptions (passed to `enqueue`)
+### SnackbarOptions (passed to `snackbar`)
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `message` | `string` | **required** | The notification text. |
-| `actionText` | `string` | -- | Label for an optional inline action. |
+| `actionLabel` | `string` | -- | Label for an optional inline action. |
 | `onAction` | `() => void` | -- | Callback when the action is clicked. |
-| `duration` | `number` | `4000` | Auto-dismiss delay in milliseconds. Pass `0` to persist. |
+| `variant` | `'default' \| 'success' \| 'warning' \| 'error'` | `'default'` | Visual and semantic variant. |
+| `icon` | `ReactNode` | -- | Your own icon in place of the status icon. `null` hides it. |
+| `autoHideDuration` | `number` | `5000` | Auto-dismiss delay in milliseconds. Pass `0` to persist. |
 
 ---
 
@@ -193,7 +194,7 @@ enqueue({ message: 'No internet connection', duration: 0 });
 | | Snackbar | Toast |
 |---|---|---|
 | Position | Bottom of screen | Configurable (top/bottom, left/center/right) |
-| Severity | Neutral only | Supports success, warning, danger variants |
+| Severity | Default, success, warning and error | Default, success, warning and danger |
 | Content | Single line + optional action | Title + description + close button |
 | Use case | Lightweight action confirmation | Important status updates |
 

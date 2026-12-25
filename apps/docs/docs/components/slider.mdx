@@ -220,7 +220,7 @@ All standard `InputHTMLAttributes` (except `type`, `onChange`, and `value`) are 
 - Built on the native `<input type="range">`, so `aria-valuemin`, `aria-valuemax`, and `aria-valuenow` are provided automatically.
 - Arrow keys step the value. Home and End jump to min and max.
 - Always provide an `aria-label` or pair with a visible label via `id` and `<label htmlFor>`.
-- Focus is indicated with `color-border-focus` and a 2px outline.
+- With Tab, the thumb gets a ring in `color-border-focus`.
 - Touch target meets the 44px minimum.
 - The component is `forwardRef` compatible.
 - Respects `prefers-reduced-motion` by disabling thumb transitions.
@@ -244,14 +244,15 @@ All standard `InputHTMLAttributes` (except `type`, `onChange`, and `value`) are 
 
 | Token | Role |
 |---|---|
-| `color-background-muted` | Track background |
-| `color-action-primary` | Thumb colour and Firefox progress fill |
-| `color-action-primary-hover` | Thumb hover colour |
-| `color-action-primary-active` | Thumb active (pressed) colour |
-| `color-border-focus` | Focus outline |
-| `radius-component-full` | Track and thumb border radius |
-| `spacing-4` | Track height |
-| `spacing-20` | Thumb diameter |
+| `slider-track-bg` | Track |
+| `slider-fill-bg` | Filled part of the track |
+| `slider-thumb-bg` | Thumb |
+| `color-accent-layer-hover`, `color-accent-layer-active` | Thumb on hover and while pressed |
+| `color-border-focus` | Focus ring |
+| `color-background-disabled`, `color-icon-disabled` | Disabled |
+| `slider-track-size` | Track thickness |
+| `slider-thumb-size` | Thumb size |
+| `slider-thumb-radius` | Thumb corners |
 
 </TabItem>
 </Tabs>

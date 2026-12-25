@@ -136,13 +136,12 @@ In addition to directional shadows, Super UI provides a six-step primitive shado
 | Surface type | Recommended token | Why |
 |---|---|---|
 | Page content (flat) | None | Ground-level surfaces need no shadow |
-| Cards at rest | `--shadow-component-sm` | Subtle lift to separate from background |
-| Cards on hover | `--shadow-component-md` | Increased depth signals interactivity |
-| Dropdowns and menus | `--shadow-overlay` | Must feel clearly above page content |
+| Cards | None | A border separates them from the page, and a light layer shows hover |
+| Dropdowns and menus | `--shadow-component-lg` | Must feel clearly above page content |
 | Modals and dialogs | `--shadow-overlay` | Floating layer with scrim backdrop |
 | Tooltips | `--shadow-component-md` | Small surface, moderate lift is enough |
 | Sticky headers | `--shadow-shallow-below` | Directional shadow avoids visible edges on sides |
-| Bottom sheets | `--shadow-deep-above` | Strong upward shadow for dramatic entrance |
+| Bottom sheets | `--shadow-sheet` | Strong upward shadow for dramatic entrance |
 
 ---
 
@@ -306,7 +305,10 @@ Remember that `z-index` only works within a stacking context. A `z-index: 700` t
 |---|---|---|
 | shadow-component-sm | `--shadow-component-sm` | `{shadow.sm}` |
 | shadow-component-md | `--shadow-component-md` | `{shadow.md}` |
+| shadow-component-lg | `--shadow-component-lg` | `{shadow.lg}` |
+| shadow-component-none | `--shadow-component-none` | `{shadow.none}` |
 | shadow-overlay | `--shadow-overlay` | `{shadow.xl}` |
+| shadow-sheet | `--shadow-sheet` | `{shadow.deep-above}` |
 
 <h2>Z-index tokens</h2>
 
@@ -331,6 +333,9 @@ Remember that `z-index` only works within a stacking context. A `z-index: 700` t
 
 | Token | CSS variable | Resolves to | Use in component CSS |
 |---|---|---|---|
+| z-semantic-behind | `--z-semantic-behind` | `{z.hide}` (-1) | Layers behind the content of a component |
+| z-semantic-base | `--z-semantic-base` | `{z.base}` (0) | Normal stacking |
+| z-semantic-raised | `--z-semantic-raised` | `{z.raised}` (10) | A part above its neighbours |
 | z-semantic-dropdown | `--z-semantic-dropdown` | `{z.dropdown}` (100) | `Select`, `Combobox`, `MenuButton` |
 | z-semantic-sticky | `--z-semantic-sticky` | `{z.sticky}` (200) | `StickyHeader`, `Dock` |
 | z-semantic-overlay | `--z-semantic-overlay` | `{z.overlay}` (300) | `Overlay`, `Scrim` |

@@ -1,7 +1,7 @@
 ---
 sidebar_label: Corner radius
 title: Corner radius
-description: Super UI allows for rounded corners to a variety of components. For simple reference, the metric values for corner radius are 16, 12, 8, and 4. These radius metrics are dependent on the size of the component that it is applied to.
+description: Super UI allows for rounded corners to a variety of components. For simple reference, the metric values for corner radius are 12, 8, and 4. These radius metrics are dependent on the size of the component that it is applied to.
 eyebrow: Styles
 status: Draft
 hide_title: true
@@ -28,7 +28,6 @@ import { PedalBikeIcon } from '@superuikit/icons/PedalBikeIcon';
 <TabItem value="usage" label="Usage" default>
 
 <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', height: '360px', display: 'flex', justifyContent: 'center', gap: '24px', alignItems: 'center'}}>
-  <div style={{width: '120px', height: '120px', background: '#fff', borderRadius: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
   <div style={{width: '100px', height: '100px', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
   <div style={{width: '80px', height: '80px', background: '#fff', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
   <div style={{width: '60px', height: '60px', background: '#fff', borderRadius: '4px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
@@ -48,26 +47,26 @@ The footprint of a component determines its radius values. Larger components tha
 
 | Corner radius value | Used for |
 |---|---|
-| 16px | Large container components like sheets and dialogs |
-| 12px (default) | Medium components like cards, snack bars, banners |
-| 8px | Medium or small components that often live inside others, like buttons or nested components |
-| 4px | Small components like tags |
+| 12px | Large surfaces like cards, tiles, dialogs, sheets, and larger tags |
+| 8px (default) | Controls and messages like buttons, fields, alerts, snackbars, menus, and small tags |
+| 4px | Small parts like checkboxes, small buttons, tabs, and tooltips |
+| Full | Badges, avatars, and pill buttons |
 
-#### 16px
+#### 12px
 
-A 16px corner radius is used on large vessel-like containers, such as sheets and dialogs.
+A 12px corner radius is used on large surfaces that hold other things, such as cards, dialogs, and sheets.
 
 <Preview.Grid columns={1}>
   <Preview.Card bare>
     <div style={{position: 'relative', display: 'flex', justifyContent: 'center', padding: '24px 0'}}>
-      {/* Annotation: "16 corner radius" label + line + red circle marker */}
+      {/* Annotation: "12 corner radius" label + line + red circle marker */}
       <div style={{position: 'absolute', top: '12px', left: 'calc(50% - 168px)', display: 'flex', alignItems: 'center', color: '#DE1135', fontFamily: "'Menlo', 'Monaco', 'Courier New', monospace", fontSize: '13px', whiteSpace: 'nowrap', pointerEvents: 'none'}}>
-        <span>16 corner radius</span>
+        <span>12 corner radius</span>
         <span style={{display: 'inline-block', width: '56px', height: '1px', background: '#DE1135', margin: '0 8px'}} />
-        <span style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', fontSize: '12px', fontWeight: 500}}>16</span>
+        <span style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', fontSize: '12px', fontWeight: 500}}>12</span>
       </div>
       {/* Sheet */}
-      <div style={{background: '#fff', borderRadius: '16px', width: '340px', boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)', overflow: 'hidden'}}>
+      <div style={{background: '#fff', borderRadius: '12px', width: '340px', boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)', overflow: 'hidden'}}>
         <div style={{width: '40px', height: '4px', background: '#D6D6D6', borderRadius: '2px', margin: '12px auto 8px'}} />
         <div style={{fontSize: '18px', fontWeight: 700, textAlign: 'center', padding: '16px 24px 20px'}}>My commute preference</div>
         <div style={{height: '1px', background: '#E8E8E8'}} />
@@ -76,7 +75,7 @@ A 16px corner radius is used on large vessel-like containers, such as sheets and
             <DirectionsWalkIcon />
             <span style={{fontSize: '16px'}}>Walk to pickup</span>
           </div>
-          <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
             <CheckIcon size={16} color="#fff" />
           </div>
         </div>
@@ -86,7 +85,7 @@ A 16px corner radius is used on large vessel-like containers, such as sheets and
             <PedalBikeIcon />
             <span style={{fontSize: '16px'}}>Bike rack</span>
           </div>
-          <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
             <CheckIcon size={16} color="#fff" />
           </div>
         </div>
@@ -99,10 +98,6 @@ A 16px corner radius is used on large vessel-like containers, such as sheets and
   </Preview.Card>
 </Preview.Grid>
 
-#### 12px
-
-The number used most of the time for corner radii is 12px. Medium-sized components like cards, message cards, snack bars, and banners default to this value.
-
 <Preview.Grid columns={1}>
   <Preview.Card bare>
     <div style={{position: 'relative', padding: '48px 24px 24px'}}>
@@ -111,7 +106,7 @@ The number used most of the time for corner radii is 12px. Medium-sized componen
         12 corner radius
       </div>
       <div style={{position: 'absolute', top: '30px', left: '72px', width: '1px', height: '34px', background: '#DE1135', pointerEvents: 'none'}} />
-      {/* Two-column demo: pink card on the left, stacked banners on the right */}
+      {/* Two-column demo: a 12px card on the left, 8px messages on the right */}
       <div style={{display: 'flex', gap: '24px', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start'}}>
         {/* Pink rose card */}
         <div style={{position: 'relative', width: '340px', minHeight: '200px', background: '#FCE6E0', borderRadius: '12px', padding: '28px', overflow: 'hidden'}}>
@@ -124,15 +119,15 @@ The number used most of the time for corner radii is 12px. Medium-sized componen
         {/* Right column: two stacked banners */}
         <div style={{display: 'flex', flexDirection: 'column', gap: '14px', width: '340px'}}>
           {/* Blue info banner */}
-          <div style={{position: 'relative', background: '#266EF1', color: '#fff', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: '14px'}}>
-            <span style={{position: 'absolute', top: '-14px', right: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>12</span>
+          <div style={{position: 'relative', background: '#276EF1', color: '#fff', borderRadius: '8px', padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: '14px'}}>
+            <span style={{position: 'absolute', top: '-14px', right: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>8</span>
             <InfoIcon filled size={20} />
             <div style={{flex: 1, fontSize: '14px', lineHeight: 1.5}}>Message that takes 2 lines to explain and goes on</div>
             <CloseIcon size={16} />
           </div>
           {/* Dark snack bar */}
-          <div style={{position: 'relative', background: '#282828', color: '#fff', borderRadius: '12px', padding: '18px 20px', fontSize: '14px'}}>
-            <span style={{position: 'absolute', top: '-14px', right: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>12</span>
+          <div style={{position: 'relative', background: '#000', color: '#fff', borderRadius: '8px', padding: '18px 20px', fontSize: '14px'}}>
+            <span style={{position: 'absolute', top: '-14px', right: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>8</span>
             A thing happened
           </div>
         </div>
@@ -143,7 +138,7 @@ The number used most of the time for corner radii is 12px. Medium-sized componen
 
 #### 8px
 
-An 8px radius is used for elements often nested inside others, like buttons.
+An 8px radius is used for controls and messages, like buttons, fields, banners, and snackbars. The two messages above have it too.
 
 <Preview.Grid columns={1}>
   <Preview.Card bare>
@@ -164,7 +159,7 @@ An 8px radius is used for elements often nested inside others, like buttons.
 
 #### 4px
 
-A 4px radius is used on small components like tags and badges.
+A 4px radius is used on small parts like checkboxes, compact buttons, and tooltips.
 
 <Preview.Grid columns={1}>
   <Preview.Card bare>
@@ -174,14 +169,14 @@ A 4px radius is used on small components like tags and badges.
         <span>4 corner radius</span>
         <span style={{display: 'inline-block', width: '56px', height: '1px', background: '#DE1135', margin: '0 10px'}} />
       </div>
-      {/* Row of tags */}
+      {/* Row of small buttons */}
       <div style={{display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center'}}>
-        <div style={{position: 'relative', background: '#F3F3F3', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>
+        <div style={{position: 'relative', background: '#000', color: '#fff', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>
           <span style={{position: 'absolute', top: '-14px', left: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>4</span>
-          20-25 min
+          Edit
         </div>
-        <div style={{background: '#F3F3F3', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>4.4 (104)</div>
-        <div style={{background: '#F3F3F3', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>$0 fee</div>
+        <div style={{background: '#000', color: '#fff', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>Share</div>
+        <div style={{background: '#000', color: '#fff', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>More</div>
       </div>
     </div>
   </Preview.Card>
@@ -189,28 +184,28 @@ A 4px radius is used on small components like tags and badges.
 
 ##### Nested components
 
-For components with a default corner radius of 12px, their corner radius can be set to 8px when nested inside another component. This subtly creates balance with the parent component.
+A message or control inside a card has smaller corners than the card around it. This creates balance with the parent.
 
 <Preview.Grid columns={2}>
-  <Preview.Card label="Default 12px corner radius" description="A standalone card keeps its default 12px radius.">
+  <Preview.Card label="8px inside 12px" description="The banner has 8px corners, the card 12px.">
     <Card style={{width: '240px'}}>
       <CardBody>
-        <Label size="small" style={{color: '#727272', marginBottom: '8px', display: 'block'}}>Documents</Label>
+        <Label size="small" style={{color: '#5E5E5E', marginBottom: '8px', display: 'block'}}>Documents</Label>
         <div style={{marginBottom: '12px'}}>
           <Banner variant="warning">You have 2 expiring documents</Banner>
         </div>
         <Heading level={6} size="xsmall" style={{margin: '0 0 4px'}}>Drivers License</Heading>
-        <Paragraph size="small" style={{color: '#727272', margin: 0}}>
+        <Paragraph size="small" style={{color: '#5E5E5E', margin: 0}}>
           Expires 8/12/2025
         </Paragraph>
       </CardBody>
     </Card>
   </Preview.Card>
-  <Preview.Card label="Nested 8px corner radius" description="When nested inside a parent, the inner card steps down to 8px.">
+  <Preview.Card label="At the end of a card" description="The same corners, wherever the banner sits.">
     <Card style={{width: '240px'}}>
       <CardBody>
         <Heading level={6} size="small" style={{margin: '0 0 4px'}}>Vehicle Insurance</Heading>
-        <Paragraph size="small" style={{color: '#727272', margin: '0 0 12px'}}>
+        <Paragraph size="small" style={{color: '#5E5E5E', margin: '0 0 12px'}}>
           Progressive gold plan
         </Paragraph>
         <Banner variant="warning">Expired. Update your plan to drive</Banner>

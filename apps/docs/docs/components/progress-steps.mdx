@@ -130,9 +130,9 @@ All standard `ol` HTML attributes are also supported via rest props.
 
 Each step is automatically assigned one of three visual states based on its index relative to `currentStep`:
 
-- **Completed** (index < currentStep) -- filled circle with a checkmark, connected line uses the primary colour.
-- **Current** (index === currentStep) -- outlined circle with the step number in the primary colour, marked with `aria-current="step"`.
-- **Upcoming** (index > currentStep) -- outlined circle with the step number in a subtle colour.
+- **Completed** (index < currentStep) -- filled circle with a check mark. The line after it takes the accent color.
+- **Current** (index === currentStep) -- filled circle with the step number and a ring around it, marked with `aria-current="step"`.
+- **Upcoming** (index > currentStep) -- light grey circle with the step number.
 
 ```jsx
 {/* Step 0 is completed, step 1 is current, step 2 is upcoming */}

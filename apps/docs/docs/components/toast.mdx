@@ -19,7 +19,7 @@ import PageHeader from '@site/src/components/PageHeader';
 
 <div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px'}}>
   <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Toasts are triggered imperatively via the <code>useToast</code> hook. Wrap your app in <code>ToastProvider</code> to enable them.</p>
-  <Button kind="secondary" size="compact" onClick={() => alert('In a live app, this would trigger: toast({ title: "Saved", variant: "success" })')}>Show Toast</Button>
+  <Button size="compact" onClick={() => alert('In a live app, this would trigger: toast({ title: "Saved", variant: "success" })')}>Show Toast</Button>
 </div>
 
 **Common alternative names**
@@ -141,6 +141,7 @@ toast({ title: 'Auto-saved', closeable: false, duration: 3000 });
 | `title` | `string` | **required** | Bold notification heading. |
 | `description` | `string` | -- | Optional supporting text. |
 | `variant` | `'default' \| 'success' \| 'warning' \| 'danger'` | `'default'` | Visual and semantic variant. |
+| `icon` | `ReactNode` | -- | Your own icon in place of the status icon. `null` hides it. |
 | `duration` | `number` | `5000` | Auto-dismiss delay in milliseconds. Pass `0` for persistent. |
 | `closeable` | `boolean` | `true` | Whether the close button is visible. |
 
@@ -153,6 +154,7 @@ toast({ title: 'Auto-saved', closeable: false, duration: 3000 });
 | `title` | `string` | **required** | Heading text. |
 | `description` | `string` | -- | Body text. |
 | `variant` | `ToastVariant` | `'default'` | Colour variant. |
+| `icon` | `ReactNode` | -- | Your own icon in place of the status icon. `null` hides it. |
 | `duration` | `number` | `5000` | Auto-dismiss delay. |
 | `closeable` | `boolean` | `true` | Show close button. |
 | `pauseOnHover` | `boolean` | `true` | Pause auto-dismiss timer on mouse hover. |

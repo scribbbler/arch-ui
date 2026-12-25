@@ -18,7 +18,7 @@ import PageHeader from '@site/src/components/PageHeader';
 
 **Always.** Every color, spacing value, font size, shadow, and border radius in a component must reference a design token through `var(--token-name)`. Hardcoded hex values, pixel sizes, or named colors are not permitted in component CSS.
 
-This rule exists because tokens are the single mechanism for theming, dark mode, and future brand changes. A hardcoded `#266EF1` cannot respond to a theme switch; `var(--color-content-brand)` can.
+This rule exists because tokens are the single mechanism for theming, dark mode, and future brand changes. A hardcoded `#000000` cannot respond to a theme switch; `var(--color-text-default)` can.
 
 If you need a value that does not have a corresponding token, do not invent one or hardcode the value. Instead, add the token to `packages/tokens/src/semantic/`, rebuild the token output with `pnpm build`, and then reference it. See the [Design Tokens](/foundations/tokens) page for naming conventions and tier structure.
 

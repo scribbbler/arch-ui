@@ -79,6 +79,7 @@ Duration tokens control how long a transition takes. Shorter durations feel snap
 | `motion.duration.normal` | `--motion-duration-normal` | `200ms` | Default for most transitions: hover states, colour changes, opacity fades |
 | `motion.duration.slow` | `--motion-duration-slow` | `300ms` | Medium transitions: dropdown open, accordion expand, tooltip appear |
 | `motion.duration.slower` | `--motion-duration-slower` | `500ms` | Complex transitions: page-level reveals, panel slides, staggered lists |
+| `motion.duration.slowest` | `--motion-duration-slowest` | `800ms` | One turn of a loop, such as a spinner |
 
 ### Duration visualised
 
@@ -346,14 +347,13 @@ For elements that appear and disappear, use matching semantic easing tokens:
 | Pattern | Duration token | Easing token | Example |
 |---|---|---|---|
 | Hover state | `--motion-semantic-duration-fast` | `--motion-semantic-easing-default` | Button background change |
-| Focus ring | `--motion-semantic-duration-fast` | `--motion-semantic-easing-default` | Input focus outline |
 | Dropdown open | `--motion-semantic-duration-normal` | `--motion-semantic-easing-enter` | Select menu appearing |
 | Dropdown close | `--motion-semantic-duration-fast` | `--motion-semantic-easing-exit` | Select menu disappearing |
 | Modal enter | `--motion-semantic-duration-slow` | `--motion-semantic-easing-enter` | Dialog sliding in |
 | Modal exit | `--motion-semantic-duration-normal` | `--motion-semantic-easing-exit` | Dialog fading out |
 | Accordion expand | `--motion-semantic-duration-slow` | `--motion-semantic-easing-default` | Content height change |
 | Toast appear | `--motion-semantic-duration-normal` | `--motion-semantic-easing-enter` | Notification sliding in |
-| Skeleton pulse | `--motion-semantic-duration-slower` | `--motion-easing-linear` | Loading placeholder |
+| Skeleton pulse | `--motion-semantic-duration-slower` | `--motion-semantic-easing-linear` | Loading placeholder |
 
 <h2>Reduced motion</h2>
 

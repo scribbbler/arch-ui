@@ -1,7 +1,7 @@
 ---
 sidebar_label: Color
 title: Color
-description: A two-tier system of primitive palettes and semantic tokens that keeps every surface, text, and border themeable without touching component code.
+description: Primitive palettes and semantic tokens that keep every surface, text, and border themeable without touching component code.
 eyebrow: Styles
 status: Draft
 hide_title: true
@@ -19,7 +19,7 @@ import PageHeader from '@site/src/components/PageHeader';
 <TabItem value="usage" label="Usage" default>
 
 <div className="color-hero">
-  <div className="color-hero__swatch" style={{background: '#266EF1'}} />
+  <div className="color-hero__swatch" style={{background: '#276EF1'}} />
   <div className="color-hero__swatch" style={{background: '#DE1135'}} />
   <div className="color-hero__swatch" style={{background: '#06C167'}} />
   <div className="color-hero__swatch" style={{background: '#F6BC2F'}} />
@@ -51,15 +51,15 @@ Our palette was designed so that semantic pairings meet WCAG 2.1 contrast requir
 
 ---
 
-### Two-tier architecture
+### Roles before values
 
-Primitive tokens define the raw color ramps (e.g. `--color-blue-600`). Semantic tokens reference primitives and assign them to interface roles (e.g. `--color-action-primary` maps to `--color-blue-600` in light mode). Components only use semantic tokens — this indirection is what makes theming, dark mode, and brand customisation possible without touching component code.
+Primitive tokens define the raw color ramps (e.g. `--color-blue-600`). Semantic tokens reference primitives and assign them to interface roles (e.g. `--color-text-default` maps to `--color-black` in light mode). Components never use primitives — this indirection is what makes theming, dark mode, and brand customisation possible without touching component code.
 
 ---
 
 ## Anatomy
 
-The color system has two layers. Primitives are the full palette of available values. Semantic tokens map those values to roles within the interface.
+Colors build on each other. Primitives are the full palette of available values. Semantic tokens map those values to roles within the interface.
 
 <div className="color-anatomy">
   <div className="color-anatomy__diagram">
@@ -67,16 +67,16 @@ The color system has two layers. Primitives are the full palette of available va
       <div className="color-anatomy__layer-label">Primitive</div>
       <div className="color-anatomy__layer-tokens">
         <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#266EF1'}} />
-          <code>--color-blue-600</code>
+          <div className="color-anatomy__token-swatch" style={{background: '#000000'}} />
+          <code>--color-black</code>
         </div>
         <div className="color-anatomy__token">
           <div className="color-anatomy__token-swatch" style={{background: '#DE1135'}} />
           <code>--color-red-600</code>
         </div>
         <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#282828'}} />
-          <code>--color-gray-900</code>
+          <div className="color-anatomy__token-swatch" style={{background: '#DDDDDD'}} />
+          <code>--color-gray-200</code>
         </div>
       </div>
     </div>
@@ -84,16 +84,16 @@ The color system has two layers. Primitives are the full palette of available va
       <div className="color-anatomy__layer-label">Semantic</div>
       <div className="color-anatomy__layer-tokens">
         <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#266EF1'}} />
-          <code>--color-action-primary</code>
+          <div className="color-anatomy__token-swatch" style={{background: '#000000'}} />
+          <code>--color-text-default</code>
         </div>
         <div className="color-anatomy__token">
           <div className="color-anatomy__token-swatch" style={{background: '#DE1135'}} />
           <code>--color-action-destructive</code>
         </div>
         <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#282828'}} />
-          <code>--color-text-default</code>
+          <div className="color-anatomy__token-swatch" style={{background: '#DDDDDD'}} />
+          <code>--color-border-default</code>
         </div>
       </div>
     </div>
@@ -102,7 +102,7 @@ The color system has two layers. Primitives are the full palette of available va
 
 ### Semantic roles
 
-Semantic tokens are grouped into seven categories. Each category addresses a different part of the interface.
+Semantic tokens are grouped into nine categories. Each category addresses a different part of the interface.
 
 | Category | Purpose | Example token |
 |---|---|---|
@@ -113,6 +113,8 @@ Semantic tokens are grouped into seven categories. Each category addresses a dif
 | **Feedback** | Alerts, banners, validation | `--color-feedback-danger-bg` |
 | **Surface** | Layered containers (base, raised, overlay) | `--color-surface-raised` |
 | **Icon** | Iconography in all states | `--color-icon-default` |
+| **Accent** | The accent color a theme picks, black unless you change it | `--color-accent-fill` |
+| **Field** | Backgrounds, borders, and text of form fields | `--color-field-border` |
 
 ---
 
@@ -128,7 +130,7 @@ Components must always reference semantic tokens. Primitives exist to feed the s
     <p style={{margin: 0}}><code>background: var(--color-background-subtle);</code></p>
   </Guidance.Do>
   <Guidance.Dont description="Hardcoded hex values or primitive tokens break theming.">
-    <p style={{margin: 0}}><code>color: #282828;</code></p>
+    <p style={{margin: 0}}><code>color: #000000;</code></p>
     <p style={{margin: 0}}><code>background: var(--color-gray-50);</code></p>
   </Guidance.Dont>
 </Guidance.Grid>
@@ -144,13 +146,13 @@ Choose tokens that match the semantic role of the element. A background should u
 | Page fill | `--color-background-default` | `--color-surface-base` |
 | Error message text | `--color-feedback-danger-text` | `--color-text-danger` on a plain background |
 | Disabled input border | `--color-border-disabled` | `--color-gray-200` |
-| Primary button fill | `--color-action-primary` | `--color-blue-600` |
+| Primary button fill | `--color-action-primary` | `--color-black` |
 
 ---
 
 ### Action token patterns
 
-Interactive elements follow a consistent three-state pattern: rest, hover, and active. Each variant (primary, secondary, ghost, destructive) provides all three plus a text color. See the **Code** tab for implementation examples.
+Each variant (primary, secondary, ghost, destructive) has a fill and a text color. On hover and while pressed, a see-through layer goes on top of the fill, so one pair of layers works on any color. See the **Code** tab for implementation examples.
 
 ---
 
@@ -172,12 +174,12 @@ Super UI supports light and dark themes through the same semantic token names. W
       <span>background-default &rarr; white</span>
     </div>
     <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#282828'}} />
-      <span>text-default &rarr; gray-900</span>
+      <div className="color-mode-comparison__swatch" style={{background: '#000000'}} />
+      <span>text-default &rarr; black</span>
     </div>
     <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#266EF1'}} />
-      <span>action-primary &rarr; blue-600</span>
+      <div className="color-mode-comparison__swatch" style={{background: '#000000'}} />
+      <span>action-primary &rarr; black</span>
     </div>
     <div className="color-mode-comparison__row">
       <div className="color-mode-comparison__swatch" style={{background: '#DDDDDD'}} />
@@ -187,20 +189,20 @@ Super UI supports light and dark themes through the same semantic token names. W
   <div className="color-mode-comparison__panel color-mode-comparison__panel--dark">
     <div className="color-mode-comparison__label">Dark</div>
     <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#282828'}} />
-      <span>background-default &rarr; gray-900</span>
+      <div className="color-mode-comparison__swatch" style={{background: '#161616'}} />
+      <span>background-default &rarr; #161616</span>
     </div>
     <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#F3F3F3'}} />
-      <span>text-default &rarr; gray-50</span>
+      <div className="color-mode-comparison__swatch" style={{background: '#DEDEDE'}} />
+      <span>text-default &rarr; #DEDEDE</span>
     </div>
     <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#068BEE'}} />
-      <span>action-primary &rarr; blue-500</span>
+      <div className="color-mode-comparison__swatch" style={{background: '#C4C4C4'}} />
+      <span>action-primary &rarr; #C4C4C4</span>
     </div>
     <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#5E5E5E'}} />
-      <span>border-default &rarr; gray-700</span>
+      <div className="color-mode-comparison__swatch" style={{background: '#484848'}} />
+      <span>border-default &rarr; #484848</span>
     </div>
   </div>
 </div>
@@ -238,7 +240,7 @@ Color should reinforce meaning, not be the sole indicator. Combine color with te
 
 ### Focus visibility
 
-All interactive elements must show a visible focus indicator using `--color-border-focus`. This token maps to `--color-blue-500` (#068BEE) in light mode and `--color-blue-400` (#6DAAFB) in dark mode, both providing strong contrast against their respective background colors. See the **Code** tab for the recommended focus style.
+All interactive elements must show a visible focus indicator using `--color-border-focus`. This token maps to `--color-blue-600` (#276EF1) in light mode and `--color-blue-400` (#6DAAFB) in dark mode, both providing strong contrast against their respective background colors. See the **Code** tab for the recommended focus style.
 
 </TabItem>
 <TabItem value="tokens" label="Tokens">
@@ -289,11 +291,23 @@ All semantic tokens used by Super UI components. These tokens change values betw
 
 ---
 
+<h3>Accent</h3>
+
+<SemanticTokenTable category="accent" />
+
+---
+
+<h3>Field</h3>
+
+<SemanticTokenTable category="field" />
+
+---
+
 <h2>Primitive color palette</h2>
 
 The primitive palette defines every available color value in the system. These tokens are the raw material that semantic tokens reference. Primitives should not be used directly in component CSS — they exist to feed the semantic layer.
 
-Each hue provides a ramp from 50 (lightest) through 900 (darkest). The neutral gray ramp is used most heavily in both themes.
+Each hue provides a ramp from 50 (lightest) through 900 (darkest). Light mode uses the neutral gray ramp most, and dark mode has its own gray ramp that runs from dark to light. The alpha ramps are see-through black and white.
 
 <AllColorRamps />
 
@@ -302,18 +316,18 @@ Each hue provides a ramp from 50 (lightest) through 900 (darkest). The neutral g
 
 <h2>Action token patterns</h2>
 
-Interactive elements follow a consistent three-state pattern: rest, hover, and active. Each variant (primary, secondary, ghost, destructive) provides all three plus a text color.
+Each variant (primary, secondary, ghost, destructive) has a fill and a text color. Hover and pressed add a see-through layer on top: `--color-accent-layer-*` on the primary fill, `--color-background-*` on the rest.
 
 ```css
 .button--primary {
-  background: var(--color-action-primary);
+  background-color: var(--color-action-primary);
   color: var(--color-action-primary-text);
 }
 .button--primary:hover {
-  background: var(--color-action-primary-hover);
+  background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
 }
 .button--primary:active {
-  background: var(--color-action-primary-active);
+  background-image: linear-gradient(var(--color-accent-layer-active) 0 0);
 }
 ```
 
@@ -335,8 +349,8 @@ All interactive elements must show a visible focus indicator using `--color-bord
 
 ```css
 :focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 ```
 

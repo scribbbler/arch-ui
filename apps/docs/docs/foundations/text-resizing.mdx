@@ -100,17 +100,17 @@ Practical implications:
 
 ### Using the layout tokens
 
-Super UI's spacing and layout tokens use `rem` for values that should scale and `px` for fixed structural values:
+Super UI's spacing and border tokens use `px`. Browser zoom scales them. When space should also follow a larger text size, use `rem` or `em`:
 
 ```css
-/* Padding scales with text — uses rem-based token */
+/* Padding grows with the text size */
 .card {
-  padding: var(--spacing-400); /* 1rem = scales */
+  padding: 1rem;
 }
 
-/* Border does not scale — uses px-based token */
+/* The border keeps its width */
 .card {
-  border: var(--border-width-100) solid var(--color-border-default); /* 1px = fixed */
+  border: var(--border-width-default) solid var(--color-border-default);
 }
 ```
 

@@ -1826,8 +1826,8 @@ ul.tabs .tabs__item:hover {
 }
 
 .color-mode-comparison__panel--dark {
-  background: #282828;
-  color: #f3f3f3;
+  background: #161616;
+  color: #dedede;
 }
 
 .color-mode-comparison__label {

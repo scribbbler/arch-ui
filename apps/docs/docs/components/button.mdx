@@ -22,9 +22,9 @@ export const B = ({children, label, ...rest}) => (
   <Button {...rest}>{label || children}</Button>
 );
 
-export const fill = (token) => ({backgroundColor: `var(--${token})`});
+export const layer = (token) => ({backgroundImage: `linear-gradient(var(--${token}) 0 0)`});
 
-export const ring = {boxShadow: 'inset 0 0 0 2px var(--color-border-focus), 0 0 0 2px var(--color-border-focus)'};
+export const ring = {outline: 'var(--button-ring-width) solid var(--color-border-focus)', boxShadow: 'inset 0 0 0 var(--button-ring-width) var(--button-ring-inner)'};
 
 export const StateTable = ({kind, rows}) => (
   <table>
@@ -32,12 +32,12 @@ export const StateTable = ({kind, rows}) => (
       <tr><th>State</th><th>Example</th><th>Text and icons</th><th>Container</th></tr>
     </thead>
     <tbody>
-      {rows.map(({state, text, box, ...demo}) => (
+      {rows.map(({state, text, box, over, ...demo}) => (
         <tr key={state}>
           <td>{state}</td>
           <td><Button kind={kind} {...demo}>Label</Button></td>
           <td><code>{text}</code></td>
-          <td>{box === 'transparent' ? 'Transparent' : <code>{box}</code>}</td>
+          <td>{box === 'transparent' ? 'Transparent' : <code>{box}</code>}{over && <> with <code>{over}</code> on top</>}</td>
         </tr>
       ))}
     </tbody>
@@ -264,7 +264,7 @@ Use a start icon to support the meaning of the label, and an end icon to hint at
 
 Aim for at least 44 by 44px. The `default` (48px) and `large` (56px) sizes reach that height.
 
-`mini` and `compact` fall short: `compact` is 36px high, and a labelled `mini` button responds to taps across a 36px height even though it looks 28px high. Circle and square `mini` buttons stay at 28 by 28px. Keep these sizes for dense layouts used mainly with a mouse, leave space around them, or choose a larger size.
+`mini` and `compact` look smaller, but with a label they respond to taps across a 44px height. Circle and square buttons don't: they stay at 28 by 28px and 36 by 36px. Keep these sizes for dense layouts used mainly with a mouse, leave space around them, or choose a larger size.
 
 ---
 
@@ -279,7 +279,7 @@ Set `isLoading` while the action runs. A spinner appears, icons are hidden, and 
 </div>
 </div>
 
-The spinner sits above the label, so a labelled button gets taller while loading. Leave room for this where a layout shift would be distracting.
+The spinner sits beside the label, so a button without icons gets wider while loading. Leave room for this where a layout shift would be distracting.
 
 ---
 
@@ -394,119 +394,120 @@ Other native props, such as `id`, `name`, `href`, `aria-label`, and `data-*`, go
 </div>
 </div>
 
-| Size | Min height | Padding block / inline | Font / line height | Icon and spinner | Radius | Circle and square |
-|------|------------|------------------------|--------------------|------------------|--------|-------------------|
-| `mini` | 28px | 6px / 8px | 12px / 16px | 12px | 4px | 28 × 28px |
-| `compact` | 36px | 10px / 12px | 14px / 16px | 16px | 4px | 36 × 36px |
-| `default` | 48px | 14px / 16px | 16px / 20px | 20px | 8px | 48 × 48px |
-| `large` | 56px | 16px / 20px | 18px / 24px | 24px | 8px | 56 × 56px |
+| Size | Height | Side padding | Font / line height | Icon | Radius | Circle and square |
+|------|--------|--------------|--------------------|------|--------|-------------------|
+| `mini` | 28px | 8px | 12px / 16px | 12px | 4px | 28 × 28px |
+| `compact` | 36px | 12px | 14px / 16px | 16px | 4px | 36 × 36px |
+| `default` | 48px | 16px | 16px / 20px | 20px | 8px | 48 × 48px |
+| `large` | 56px | 20px | 18px / 24px | 24px | 8px | 56 × 56px |
 
-- Icons sit 16px from the label at every size. The icon size applies to SVG icons in the start and end slots.
+- Icons sit 8px from the label at every size. The icon size applies to SVG icons in the start and end slots.
+- The spinner is 16px at every size.
 - `pill`, `round`, and `circle` are fully rounded. `square` has a 4px radius at every size.
-- `minimal` has no inline padding.
+- `minimal` has no side padding.
 
 <h2>States</h2>
 
 | State | Visual | ARIA |
 |-------|--------|------|
 | Enabled | Base colors |  |
-| Hover | The kind's hover color, on devices that support hover |  |
-| Pressed | The kind's pressed color |  |
-| Focus | 2px ring inside the edge plus a 2px ring outside it, for keyboard focus. Stays while the button is hovered or pressed. In the dark theme it matches the hover background of `primary` and selected `secondary`, so there it only makes the button look slightly larger. |  |
+| Hover | A light layer over the container, on devices that support hover |  |
+| Pressed | A slightly stronger layer |  |
+| Focus | A blue ring outside the edge with a thin gap inside it, for keyboard focus. Stays while the button is hovered or pressed. |  |
 | Disabled | Disabled background and text colors, the same for every kind, selected or not | `disabled` attribute, or `aria-disabled="true"` when `as` isn't a button |
-| Loading | Disabled colors and a spinner above the label | `aria-busy="true"`, plus the disabled attribute above |
+| Loading | Keeps its colors and shows a spinner beside the label | `aria-busy="true"`, plus the disabled attribute above |
 | Selected | See each kind below | `aria-pressed="true"` |
 
-`minimal`, `dangerSecondary`, and `dangerTertiary` have no selected style. A selected button of any kind uses the disabled colors while it is disabled or loading.
+`minimal` has no selected style. Selected `secondary` and `dangerSecondary` take the main fill. The other kinds keep their colors and get a ring around the edge.
 
-For toggles, use `tertiary` or `secondary`. Selected `secondary` stands out more. Its label has a contrast of 4.17:1 in the dark theme until it is hovered or pressed, just under the 4.5:1 minimum, so choose `tertiary` when that matters.
-
-While hovered or pressed, a selected `secondary` button uses `color-action-primary-hover` and `color-action-primary-active`. The other kinds use their usual hover and pressed backgrounds and keep their selected text color.
+For toggles, use `tertiary` or `secondary`. Selected `secondary` stands out more.
 
 <h3>Primary</h3>
 
 <StateTable kind="primary" rows={[
   {state: 'Enabled', text: 'color-action-primary-text', box: 'color-action-primary'},
-  {state: 'Hover', text: 'color-action-primary-text', box: 'color-action-primary-hover', style: {...fill('color-action-primary-hover'), color: 'var(--color-action-primary-text)'}},
-  {state: 'Pressed', text: 'color-action-primary-text', box: 'color-action-primary-active', style: {...fill('color-action-primary-active'), color: 'var(--color-action-primary-text)'}},
+  {state: 'Hover', text: 'color-action-primary-text', box: 'color-action-primary', over: 'color-accent-layer-hover', style: layer('color-accent-layer-hover')},
+  {state: 'Pressed', text: 'color-action-primary-text', box: 'color-action-primary', over: 'color-accent-layer-active', style: layer('color-accent-layer-active')},
   {state: 'Focus', text: 'color-action-primary-text', box: 'color-action-primary', style: ring},
-  {state: 'Selected', text: 'color-text-inverse', box: 'color-action-primary-active', isSelected: true},
+  {state: 'Selected', text: 'color-action-primary-text', box: 'color-action-primary', isSelected: true},
   {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-text-disabled', box: 'color-background-disabled', isLoading: true},
+  {state: 'Loading', text: 'color-action-primary-text', box: 'color-action-primary', isLoading: true},
 ]} />
 
 <h3>Secondary</h3>
 
 <StateTable kind="secondary" rows={[
   {state: 'Enabled', text: 'color-action-secondary-text', box: 'color-action-secondary'},
-  {state: 'Hover', text: 'color-action-secondary-text', box: 'color-action-secondary-hover', style: {...fill('color-action-secondary-hover'), color: 'var(--color-action-secondary-text)'}},
-  {state: 'Pressed', text: 'color-action-secondary-text', box: 'color-action-secondary-active', style: {...fill('color-action-secondary-active'), color: 'var(--color-action-secondary-text)'}},
+  {state: 'Hover', text: 'color-action-secondary-text', box: 'color-action-secondary', over: 'color-background-hover', style: layer('color-background-hover')},
+  {state: 'Pressed', text: 'color-action-secondary-text', box: 'color-action-secondary', over: 'color-background-active', style: layer('color-background-active')},
   {state: 'Focus', text: 'color-action-secondary-text', box: 'color-action-secondary', style: ring},
-  {state: 'Selected', text: 'color-text-inverse', box: 'color-action-primary', isSelected: true},
+  {state: 'Selected', text: 'color-action-primary-text', box: 'color-action-primary', isSelected: true},
   {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-text-disabled', box: 'color-background-disabled', isLoading: true},
+  {state: 'Loading', text: 'color-action-secondary-text', box: 'color-action-secondary', isLoading: true},
 ]} />
 
 <h3>Tertiary</h3>
 
 <StateTable kind="tertiary" rows={[
   {state: 'Enabled', text: 'color-action-ghost-text', box: 'transparent'},
-  {state: 'Hover', text: 'color-action-ghost-text', box: 'color-action-ghost-hover', style: {...fill('color-action-ghost-hover'), color: 'var(--color-action-ghost-text)'}},
-  {state: 'Pressed', text: 'color-action-ghost-text', box: 'color-action-ghost-active', style: {...fill('color-action-ghost-active'), color: 'var(--color-action-ghost-text)'}},
+  {state: 'Hover', text: 'color-action-ghost-text', box: 'transparent', over: 'color-background-hover', style: layer('color-background-hover')},
+  {state: 'Pressed', text: 'color-action-ghost-text', box: 'transparent', over: 'color-background-active', style: layer('color-background-active')},
   {state: 'Focus', text: 'color-action-ghost-text', box: 'transparent', style: ring},
-  {state: 'Selected', text: 'color-action-ghost-text', box: 'color-action-ghost-active', isSelected: true},
+  {state: 'Selected', text: 'color-action-ghost-text', box: 'transparent', isSelected: true},
   {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-text-disabled', box: 'color-background-disabled', isLoading: true},
+  {state: 'Loading', text: 'color-action-ghost-text', box: 'transparent', isLoading: true},
 ]} />
 
 <h3>Minimal</h3>
 
 <StateTable kind="minimal" rows={[
-  {state: 'Enabled', text: 'color-text-default', box: 'transparent'},
+  {state: 'Enabled', text: 'color-action-ghost-text', box: 'transparent'},
   {state: 'Hover', text: 'color-text-subtle', box: 'transparent', style: {color: 'var(--color-text-subtle)'}},
   {state: 'Pressed', text: 'color-text-subtle', box: 'transparent', style: {color: 'var(--color-text-subtle)'}},
-  {state: 'Focus', text: 'color-text-default', box: 'transparent', style: ring},
+  {state: 'Focus', text: 'color-action-ghost-text', box: 'transparent', style: ring},
   {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-text-disabled', box: 'color-background-disabled', isLoading: true},
+  {state: 'Loading', text: 'color-action-ghost-text', box: 'transparent', isLoading: true},
 ]} />
 
 <h3>Danger primary</h3>
 
 <StateTable kind="dangerPrimary" rows={[
   {state: 'Enabled', text: 'color-action-destructive-text', box: 'color-action-destructive'},
-  {state: 'Hover', text: 'color-action-destructive-text', box: 'color-action-destructive-hover', style: {...fill('color-action-destructive-hover'), color: 'var(--color-action-destructive-text)'}},
-  {state: 'Pressed', text: 'color-action-destructive-text', box: 'color-action-destructive-active', style: {...fill('color-action-destructive-active'), color: 'var(--color-action-destructive-text)'}},
+  {state: 'Hover', text: 'color-action-destructive-text', box: 'color-action-destructive', over: 'color-background-hover', style: layer('color-background-hover')},
+  {state: 'Pressed', text: 'color-action-destructive-text', box: 'color-action-destructive', over: 'color-background-active', style: layer('color-background-active')},
   {state: 'Focus', text: 'color-action-destructive-text', box: 'color-action-destructive', style: ring},
-  {state: 'Selected', text: 'color-text-inverse', box: 'color-action-destructive-active', isSelected: true},
+  {state: 'Selected', text: 'color-action-destructive-text', box: 'color-action-destructive', isSelected: true},
   {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-text-disabled', box: 'color-background-disabled', isLoading: true},
+  {state: 'Loading', text: 'color-action-destructive-text', box: 'color-action-destructive', isLoading: true},
 ]} />
 
 <h3>Danger secondary</h3>
 
 <StateTable kind="dangerSecondary" rows={[
-  {state: 'Enabled', text: 'color-feedback-danger-text', box: 'color-feedback-danger-bg'},
-  {state: 'Hover', text: 'color-action-destructive-text', box: 'color-action-destructive', style: {...fill('color-action-destructive'), color: 'var(--color-action-destructive-text)'}},
-  {state: 'Pressed', text: 'color-action-destructive-text', box: 'color-action-destructive-active', style: {...fill('color-action-destructive-active'), color: 'var(--color-action-destructive-text)'}},
-  {state: 'Focus', text: 'color-feedback-danger-text', box: 'color-feedback-danger-bg', style: ring},
+  {state: 'Enabled', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary'},
+  {state: 'Hover', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', over: 'color-background-hover', style: layer('color-background-hover')},
+  {state: 'Pressed', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', over: 'color-background-active', style: layer('color-background-active')},
+  {state: 'Focus', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', style: ring},
+  {state: 'Selected', text: 'color-action-destructive-text', box: 'color-action-destructive', isSelected: true},
   {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-text-disabled', box: 'color-background-disabled', isLoading: true},
+  {state: 'Loading', text: 'color-action-destructive-quiet-text', box: 'color-action-secondary', isLoading: true},
 ]} />
 
 <h3>Danger tertiary</h3>
 
 <StateTable kind="dangerTertiary" rows={[
-  {state: 'Enabled', text: 'color-feedback-danger-text', box: 'transparent'},
-  {state: 'Hover', text: 'color-feedback-danger-text', box: 'color-feedback-danger-bg', style: {...fill('color-feedback-danger-bg'), color: 'var(--color-feedback-danger-text)'}},
-  {state: 'Pressed', text: 'color-action-destructive-text', box: 'color-action-destructive', style: {...fill('color-action-destructive'), color: 'var(--color-action-destructive-text)'}},
-  {state: 'Focus', text: 'color-feedback-danger-text', box: 'transparent', style: ring},
+  {state: 'Enabled', text: 'color-action-destructive-quiet-text', box: 'transparent'},
+  {state: 'Hover', text: 'color-action-destructive-quiet-text', box: 'transparent', over: 'color-background-hover', style: layer('color-background-hover')},
+  {state: 'Pressed', text: 'color-action-destructive-quiet-text', box: 'transparent', over: 'color-background-active', style: layer('color-background-active')},
+  {state: 'Focus', text: 'color-action-destructive-quiet-text', box: 'transparent', style: ring},
+  {state: 'Selected', text: 'color-action-destructive-quiet-text', box: 'transparent', isSelected: true},
   {state: 'Disabled', text: 'color-text-disabled', box: 'color-background-disabled', disabled: true},
-  {state: 'Loading', text: 'color-text-disabled', box: 'color-background-disabled', isLoading: true},
+  {state: 'Loading', text: 'color-action-destructive-quiet-text', box: 'transparent', isLoading: true},
 ]} />
 
 <h2>Motion</h2>
 
-Background and focus ring changes take 100ms. When someone has asked their device to reduce motion, those transitions are removed and the spinner stops turning and dims.
+Background changes take 100ms, and the focus ring appears at once. When someone has asked their device to reduce motion, the transition is removed and the spinner stops turning.
 
 <h2>Accessibility</h2>
 
@@ -517,7 +518,7 @@ Background and focus ring changes take 100ms. When someone has asked their devic
 - **Selected** sets `aria-pressed="true"`. When not selected, the attribute is left out. Keep the same label in both states.
 - **Links** rendered with `as="a"` are links, not buttons: Enter follows them and Space doesn't. Avoid `disabled` on a link, because the keyboard can still follow it.
 - **Don't nest controls.** Never put a link, input, or another button inside a button.
-- **Leave room to tap.** `mini` and `compact` are below 44px. See Touch targets in the Usage tab.
+- **Leave room to tap.** Circle and square `mini` and `compact` buttons are below 44px. See Touch targets in the Usage tab.
 
 <h3>Keyboard</h3>
 
@@ -531,21 +532,24 @@ Background and focus ring changes take 100ms. When someone has asked their devic
 
 | Token | Purpose |
 |-------|---------|
-| `color-action-primary`, `-hover`, `-active`, `-text` | Primary, and selected secondary |
-| `color-action-secondary`, `-hover`, `-active`, `-text` | Secondary |
-| `color-action-ghost-hover`, `-active`, `-text` | Tertiary |
-| `color-text-default`, `color-text-subtle` | Minimal |
-| `color-text-inverse` | Text on selected primary, secondary, and danger primary |
-| `color-action-destructive`, `-hover`, `-active`, `-text` | Danger primary, and hover or pressed for the other danger kinds |
-| `color-feedback-danger-bg`, `color-feedback-danger-text` | Danger secondary and danger tertiary |
-| `color-background-disabled`, `color-text-disabled` | Disabled and loading |
+| `color-action-primary`, `color-action-primary-text` | Primary, and selected secondary |
+| `color-action-secondary`, `color-action-secondary-text` | Secondary |
+| `color-action-ghost`, `color-action-ghost-text` | Tertiary and minimal |
+| `color-action-destructive`, `color-action-destructive-text` | Danger primary, and selected danger secondary |
+| `color-action-destructive-quiet-text` | Text of danger secondary and danger tertiary |
+| `color-accent-layer-hover`, `color-accent-layer-active` | Hover and pressed for primary and selected secondary |
+| `color-background-hover`, `color-background-active` | Hover and pressed for the other kinds |
+| `color-background-disabled`, `color-text-disabled` | Disabled |
 | `color-border-focus` | Focus ring |
-| `typography-scale-label-*`, `typography-weight-medium` | Label text per size |
-| `radius-component-sm` | Radius for mini, compact, and square |
-| `radius-component-md` | Radius for default and large |
-| `radius-full` | Radius for pill, round, and circle |
-| `spacing-*`, `spacing-inline-md` | Padding, dimensions, icon size, and gaps |
-| `motion-duration-fast`, `motion-easing-linear` | State transitions |
+| `color-border-selected` | Ring on a selected button |
+| `button-ring-width`, `button-ring-inner` | Ring thickness, and the thin gap inside it |
+| `button-height-*`, `button-padding-x-*` | Size |
+| `button-radius`, `button-radius-small` | Corners |
+| `radius-component-full` | Corners of pill, round, and circle |
+| `button-gap` | Space between the icon and the label |
+| `button-weight` | Label weight |
+| `button-spinner-*` | Spinner colors |
+| `motion-semantic-duration-fast`, `motion-semantic-easing-default` | Background changes |
 
 </TabItem>
 <TabItem value="content" label="Content">

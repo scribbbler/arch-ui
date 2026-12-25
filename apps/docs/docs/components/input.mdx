@@ -299,7 +299,7 @@ All standard `InputHTMLAttributes` (except `size` and `type`) are also forwarded
 ## Accessibility
 
 - Inherits `id`, `aria-invalid`, `aria-required`, and `aria-describedby` from the nearest FormControl.
-- Focus is indicated with `color-border-focus` and a 2px outline.
+- While you type, the field has a thick outline in the accent color. With Tab it gets a ring in `color-border-focus` instead.
 - The clear button uses `aria-label="Clear input"` and is excluded from the tab order.
 - Leading and trailing elements are marked `aria-hidden="true"` since they are decorative.
 - The component is `forwardRef` compatible.
@@ -322,15 +322,18 @@ All standard `InputHTMLAttributes` (except `size` and `type`) are also forwarded
 
 | Token | Role |
 |---|---|
-| `color-background-default` | Input background |
-| `color-border-default` | Default border |
-| `color-border-focus` | Focus border and outline |
-| `color-border-danger` | Invalid state border |
-| `color-border-success` | Positive state border |
-| `color-text-placeholder` | Placeholder text |
-| `color-background-disabled` | Disabled background |
-| `radius-component-md` | Border radius (md, lg sizes) |
-| `radius-sm` | Border radius (xs, sm sizes) |
+| `color-field-bg` | Background |
+| `color-field-border` | Border |
+| `color-field-border-typing` | Thick outline while you type |
+| `color-border-focus` | Ring when you arrive with Tab |
+| `color-field-border-danger` | Border in the error state |
+| `color-field-border-success` | Border in the positive state |
+| `color-field-text` | Text |
+| `color-field-placeholder` | Placeholder text |
+| `color-field-icon` | Icons |
+| `color-field-bg-disabled`, `color-field-text-disabled` | Disabled |
+| `color-field-bg-readonly`, `color-field-border-readonly` | Read-only |
+| `radius-component-md` | Corners, at every size |
 
 </TabItem>
 </Tabs>

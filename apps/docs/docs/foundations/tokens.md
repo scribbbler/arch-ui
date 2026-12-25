@@ -38,7 +38,7 @@ Each design token has a unique name and its corresponding value. This name/value
     <div className="token-anatomy__row">
       <span className="token-anatomy__label token-anatomy__label--required">Required</span>
       <span className="token-anatomy__key">Value</span>
-      <span className="token-anatomy__value"><span className="token-anatomy__swatch" style={{background: '#266EF1'}}></span> #266EF1</span>
+      <span className="token-anatomy__value"><span className="token-anatomy__swatch" style={{background: '#000000'}}></span> #000000</span>
     </div>
     <div className="token-anatomy__row">
       <span className="token-anatomy__label token-anatomy__label--optional">Optional</span>
@@ -161,33 +161,33 @@ Design tokens follow a 3 tier model based on whether the token stores an option 
   <div className="token-tier-diagram__content">
     <div className="token-tier-diagram__tree">
       <div className="token-tier-diagram__node token-tier-diagram__node--primitive">
-        <span className="token-tier-diagram__swatch" style={{background: '#266EF1'}}></span>
-        <code>color-blue-600</code>
+        <span className="token-tier-diagram__swatch" style={{background: '#000000'}}></span>
+        <code>color-black</code>
       </div>
       <div className="token-tier-diagram__branches">
         <div className="token-tier-diagram__branch">
           <div className="token-tier-diagram__node token-tier-diagram__node--semantic">
-            <code>color-action-primary</code>
+            <code>color-accent-fill</code>
           </div>
           <div className="token-tier-diagram__leaves">
             <div className="token-tier-diagram__node token-tier-diagram__node--component">
-              <code>button-bg-default</code>
+              <code>badge-bg-primary</code>
             </div>
             <div className="token-tier-diagram__node token-tier-diagram__node--component">
-              <code>input-border-focus</code>
+              <code>tag-bg-primary</code>
             </div>
           </div>
         </div>
         <div className="token-tier-diagram__branch">
           <div className="token-tier-diagram__node token-tier-diagram__node--semantic">
-            <code>color-text-info</code>
+            <code>color-background-inverse</code>
           </div>
           <div className="token-tier-diagram__leaves">
             <div className="token-tier-diagram__node token-tier-diagram__node--component">
-              <code>badge-text-info</code>
+              <code>tooltip-bg</code>
             </div>
             <div className="token-tier-diagram__node token-tier-diagram__node--component">
-              <code>alert-text-info</code>
+              <code>snackbar-bg</code>
             </div>
           </div>
         </div>
@@ -208,14 +208,14 @@ Primitive tokens store all the raw data in a platform and usage-agnostic way. In
 **File location:** `packages/tokens/src/primitive/`
 
 ```
-color-gray-50       →  #F3F3F3
-color-blue-600      →  #266EF1
-color-red-600       →  #DE1135
-spacing-4           →  4px
-spacing-16          →  16px
-radius-sm           →  4px
-radius-md           →  8px
-shadow-sm           →  0 1px 4px hsla(0, 0%, 0%, 0.16)
+color-gray-50        →  #F3F3F3
+color-blue-600       →  #276EF1
+color-red-600        →  #DE1135
+spacing-4            →  4px
+spacing-16           →  16px
+radius-sm            →  4px
+radius-md            →  8px
+shadow-sm            →  0 1px 4px hsla(0, 0%, 0%, 0.16)
 motion-duration-fast →  100ms
 ```
 
@@ -229,12 +229,11 @@ A semantic token, also known as an alias token, is an abstraction layer that ref
 
 ```
 color-background-default     →  {color.white}        →  #FFFFFF
-color-text-default           →  {color.gray.900}     →  #282828
-color-text-subtle            →  {color.gray.600}     →  #727272
-color-action-primary         →  {color.blue.600}     →  #266EF1
-color-action-primary-hover   →  {color.blue.700}     →  #175BCC
+color-text-default           →  {color.black}        →  #000000
+color-text-subtle            →  {color.gray.700}     →  #5E5E5E
+color-action-primary         →  {color.accent.fill}  →  #000000
 color-action-destructive     →  {color.red.600}      →  #DE1135
-color-border-focus           →  {color.blue.500}     →  #068BEE
+color-border-focus           →  {color.accent.focus} →  #276EF1
 color-feedback-success-bg    →  {color.green.50}     →  #EAF6ED
 spacing-component-md         →  {spacing.12}         →  12px
 radius-component-md          →  {radius.md}          →  8px
@@ -252,11 +251,11 @@ Unlike the previous two tiers, these tokens are self-contained, meaning modifyin
 **File location:** `packages/tokens/src/component/`
 
 ```
-button-bg-default    →  {color-action-primary}
-button-bg-hover      →  {color-action-primary-hover}
-button-text-default  →  {color-action-primary-text}
-input-border-default →  {color-border-default}
-input-border-focus   →  {color-border-focus}
+button-radius        →  {radius.component.md}
+button-gap           →  {spacing.control.gap}
+badge-bg-primary     →  {color.accent.fill}
+card-radius          →  {radius.component.lg}
+tooltip-bg           →  {color.background.inverse}
 ```
 
 ---
@@ -291,7 +290,7 @@ These styles have been defined with a system in mind; the moment you deviate fro
 
 ## Supported types
 
-Super UI defines tokens across 8 categories. Each category has its own foundation page with detailed values and usage guidance.
+These foundation pages have the values and usage guidance.
 
 <CategoryCardGrid items={foundationCategories.filter(c => c.id !== 'tokens')} />
 
@@ -318,7 +317,7 @@ In CSS output, tokens become custom properties prefixed with `--` and hyphen-sep
 
 ```css
 --color-action-primary
---color-action-primary-hover
+--color-background-hover
 --spacing-component-md
 --radius-component-sm
 --shadow-component-md
@@ -328,36 +327,41 @@ In CSS output, tokens become custom properties prefixed with `--` and hyphen-sep
 
 <h2>Token inventory</h2>
 
-Super UI ships tokens across 8 categories. The table below shows the token count for each category and links to its detailed foundation page.
+Super UI has 988 tokens: 668 primitive and semantic ones in the table below, and 320 for single components in `component/`.
 
 | Category | Tokens | Primitive file | Semantic file | Foundation page |
 |---|---|---|---|---|
-| **Color** | 240 | `primitive/color.json` | `semantic/color.json` | [Color](/foundations/color) |
-| **Typography** | 129 | `primitive/typography.json` | `semantic/typography.json` | [Typography](/foundations/typography) |
-| **Spacing** | 37 | `primitive/spacing.json` | `semantic/spacing.json` | [Spacing](/foundations/spacing) |
-| **Motion** | 19 | `primitive/motion.json` | `semantic/motion.json` | [Motion](/foundations/motion) |
-| **Z-index** | 17 | `primitive/z-index.json` | `semantic/z-index.json` | -- |
-| **Shadow** | 14 | `primitive/shadow.json` | `semantic/shadow.json` | [Elevation](/foundations/elevation) |
+| **Color** | 265 | `primitive/color.json` | `semantic/color.json` | [Color](/foundations/color) |
+| **Typography** | 138 | `primitive/typography.json` | `semantic/typography.json` | [Typography](/foundations/typography) |
+| **Size** | 103 | `primitive/size.json` | `semantic/size.json` | -- |
+| **Spacing** | 61 | `primitive/spacing.json` | `semantic/spacing.json` | [Spacing](/foundations/spacing) |
+| **Motion** | 28 | `primitive/motion.json` | `semantic/motion.json` | [Motion](/foundations/motion) |
+| **Z-index** | 20 | `primitive/z-index.json` | `semantic/z-index.json` | -- |
+| **Shadow** | 18 | `primitive/shadow.json` | `semantic/shadow.json` | [Elevation](/foundations/elevation) |
 | **Radius** | 12 | `primitive/radius.json` | `semantic/radius.json` | [Corner Radius](/foundations/corner-radius) |
-| **Border** | 6 | `primitive/border-width.json` | `semantic/border-width.json` | [Border](/foundations/border) |
+| **Border** | 9 | `primitive/border-width.json` | `semantic/border-width.json` | [Border](/foundations/border) |
+| **Breakpoint** | 6 | `primitive/breakpoint.json` | -- | -- |
+| **Opacity** | 2 | `primitive/opacity.json` | `semantic/opacity.json` | -- |
 
 ---
 
 <h2>Color tokens</h2>
 
-**Primitive** -- 12 color scales (gray, blue, red, green, yellow, orange, purple, teal, magenta, lime, amber) plus `white` and `black`. Each scale runs from `50` (lightest) to `900` (darkest).
+**Primitive** -- 11 color scales (gray, blue, red, green, yellow, orange, purple, teal, magenta, lime, amber) plus `white` and `black`. Each scale runs from `50` (lightest) to `900` (darkest). There is also `gray-dark` for dark mode, and see-through `black-alpha` and `white-alpha`.
 
-**Semantic** -- organized into 7 groups:
+**Semantic** -- organized into 9 groups:
 
 | Group | Purpose | Examples |
 |---|---|---|
-| `color-background-*` | Surface and page backgrounds | `default`, `subtle`, `muted`, `inverse`, `disabled`, `overlay` |
+| `color-background-*` | Surface and page backgrounds | `default`, `subtle`, `muted`, `inverse`, `disabled`, `overlay`, `hover`, `active`, `selected` |
 | `color-text-*` | Text and label colors | `default`, `subtle`, `placeholder`, `disabled`, `inverse`, `link`, `danger`, `success`, `warning`, `info` |
-| `color-action-*` | Interactive element fills | `primary`, `primary-hover`, `secondary`, `ghost`, `destructive` (each with `-hover`, `-active`, `-text` variants) |
+| `color-action-*` | Interactive element fills | `primary`, `secondary`, `ghost`, `destructive` (each with a `-text` color) |
 | `color-border-*` | Border and divider colors | `default`, `subtle`, `strong`, `focus`, `danger`, `success`, `warning`, `disabled` |
 | `color-feedback-*` | Status and alert backgrounds | `danger-bg`, `danger-text`, `danger-border`, `success-*`, `warning-*`, `info-*` |
 | `color-surface-*` | Elevation layers | `base`, `raised`, `overlay`, `sunken` |
 | `color-icon-*` | Icon fill colors | `default`, `subtle`, `disabled`, `inverse`, `danger`, `success`, `warning`, `info` |
+| `color-accent-*` | The accent color of the theme | `fill`, `fill-text`, `control`, `subtle`, `text`, `border` |
+| `color-field-*` | Form fields | `bg`, `border`, `border-typing`, `text`, `placeholder`, `label` |
 
 See [Color foundation page](/foundations/color) for full swatches and values.
 
@@ -387,13 +391,20 @@ See [Typography foundation page](/foundations/typography) for the full type scal
 
 **Primitive** -- a linear scale from `0` to `128`: `0`, `1`, `2`, `4`, `6`, `8`, `10`, `12`, `14`, `16`, `18`, `20`, `22`, `24`, `28`, `32`, `36`, `40`, `48`, `56`, `64`, `80`, `96`, `112`, `128`.
 
-**Semantic** -- three groups:
+**Semantic** -- groups by where the space goes:
 
 | Group | Tokens | Purpose |
 |---|---|---|
-| `spacing-layout-*` | `page-gutter`, `section-gap`, `content-gap` | Page-level spacing |
+| `spacing-layout-*` | `page-gutter`, `section-gap`, `content-gap`, `edge` | Page-level spacing |
 | `spacing-component-*` | `xs`, `sm`, `md`, `lg`, `xl` | Padding and gap inside components |
 | `spacing-inline-*` | `xs`, `sm`, `md`, `lg` | Small gaps between inline elements |
+| `spacing-control-*` | `gap`, `padding-x-medium` and its other sizes | Inside buttons and other controls |
+| `spacing-field-*` | `padding-x`, `padding-y`, `label-gap`, `message-gap` | Inside and around form fields |
+| `spacing-container-*` | `padding-*`, `gap-*` | Cards, dialogs, and other containers |
+| `spacing-cell-*` | `padding-x`, `padding-y-*` | Table cells |
+| `spacing-focus-offset` | -- | Gap before the focus ring |
+
+Compact density makes the component, control, field, container, and cell spacing smaller.
 
 See [Spacing foundation page](/foundations/spacing) for the full scale.
 
@@ -411,9 +422,9 @@ See [Corner Radius foundation page](/foundations/corner-radius).
 
 <h2>Shadow tokens</h2>
 
-**Primitive** -- `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `inner`, `shallow-above`, `shallow-below`, `deep-above`, `deep-below`.
+**Primitive** -- `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `inner`, `shallow-above`, `shallow-below`, `deep-above`, `deep-below`, `none`.
 
-**Semantic** -- `shadow-component-sm`, `shadow-component-md`, `shadow-overlay`.
+**Semantic** -- `shadow-component-sm`, `shadow-component-md`, `shadow-component-lg`, `shadow-component-none`, `shadow-overlay`, `shadow-sheet`.
 
 See [Elevation foundation page](/foundations/elevation).
 
@@ -421,9 +432,9 @@ See [Elevation foundation page](/foundations/elevation).
 
 <h2>Motion tokens</h2>
 
-**Primitive** -- durations (`instant`, `fast`, `normal`, `slow`, `slower`) and easings (`linear`, `ease-in`, `ease-out`, `ease-in-out`, `spring`, `bounce`).
+**Primitive** -- durations (`instant`, `fast`, `normal`, `slow`, `slower`, `slowest`), delays (`short`, `long`), and easings (`linear`, `ease-in`, `ease-out`, `ease-in-out`, `spring`, `bounce`, `settle`).
 
-**Semantic** -- `motion-semantic-duration-instant` through `duration-slower`, plus `easing-default`, `easing-enter`, `easing-exit`.
+**Semantic** -- `motion-semantic-duration-instant` through `duration-slower`, `duration-loop`, `delay-short`, `delay-long`, plus `easing-default`, `easing-enter`, `easing-exit`, `easing-linear`, `easing-settle`.
 
 See [Motion foundation page](/foundations/motion).
 
@@ -433,7 +444,7 @@ See [Motion foundation page](/foundations/motion).
 
 **Primitive** -- `border-width-none` (0px), `border-width-thin` (1px), `border-width-medium` (2px), `border-width-thick` (4px).
 
-**Semantic** -- `border-width-default` (aliases `thin`), `border-width-strong` (aliases `medium`).
+**Semantic** -- `border-width-default` (aliases `thin`), `border-width-strong` and `border-width-focus` (alias `medium`), `border-width-control` and `border-width-divider` (alias `thin`).
 
 See [Border foundation page](/foundations/border).
 
@@ -456,7 +467,7 @@ See [Border foundation page](/foundations/border).
 | `z-toast` | 600 | Toast notifications |
 | `z-tooltip` | 700 | Tooltip overlays |
 
-**Semantic** -- `z-semantic-dropdown`, `z-semantic-sticky`, `z-semantic-overlay`, `z-semantic-modal`, `z-semantic-popover`, `z-semantic-toast`, `z-semantic-tooltip`.
+**Semantic** -- `z-semantic-behind`, `z-semantic-base`, `z-semantic-raised`, `z-semantic-dropdown`, `z-semantic-sticky`, `z-semantic-overlay`, `z-semantic-modal`, `z-semantic-popover`, `z-semantic-toast`, `z-semantic-tooltip`.
 
 </TabItem>
 
@@ -476,14 +487,13 @@ Then reference tokens as CSS custom properties with `var()`:
 .card {
   background: var(--color-surface-raised);
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
-  padding: var(--spacing-component-lg);
-  box-shadow: var(--shadow-component-sm);
+  border-radius: var(--radius-component-lg);
+  padding: var(--spacing-container-padding-medium);
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 ```
 
@@ -496,7 +506,7 @@ const root = document.documentElement;
 const styles = getComputedStyle(root);
 
 const primaryColor = styles.getPropertyValue('--color-action-primary').trim();
-// "#266EF1"
+// "#000000"
 
 const spacingMd = styles.getPropertyValue('--spacing-component-md').trim();
 // "12px"
@@ -518,13 +528,13 @@ Tokens form alias chains where each tier references the one below it. Understand
 
 ```
 Component token    →  Semantic token         →  Primitive token  →  Raw value
-button-bg-default  →  color-action-primary   →  color-blue-600   →  #266EF1
+badge-bg-primary   →  color-accent-fill      →  color-black      →  #000000
 ```
 
 In dark mode, the semantic layer remaps without touching the component:
 
 ```
-button-bg-default  →  color-action-primary   →  color-blue-400   →  #6DAAFB
+badge-bg-primary   →  color-accent-fill      →  color-gray-dark-800  →  #C4C4C4
 ```
 
 The component token stays the same. The semantic token stays the same. Only the primitive reference changes -- and that happens in the theme file, not in your component.
@@ -536,7 +546,7 @@ The component token stays the same. The semantic token stays the same. Only the 
 | Scenario | Use | Example |
 |---|---|---|
 | Styling a component | **Semantic** | `var(--color-text-default)` |
-| Building a new semantic token | **Primitive** | `"$value": "{color.gray.900}"` |
+| Building a new semantic token | **Primitive** | `"$value": "{color.gray.700}"` |
 | One-off decorative element outside the system | **Primitive** (rare) | `var(--color-blue-50)` for a marketing illustration |
 | Anything interactive or themeable | **Always semantic** | `var(--color-action-primary)` |
 
@@ -558,7 +568,7 @@ The component token stays the same. The semantic token stays the same. Only the 
   </Guidance.Do>
   <Guidance.Dont description="Don't hardcode raw values.">
     <pre style={{margin: 0, fontSize: '12px', lineHeight: 1.5}}>{`.button {
-  background: #266EF1;
+  background: #000000;
   color: white;
   border-radius: 8px;
   padding: 8px 16px;
@@ -581,12 +591,12 @@ color-red-background`}</pre>
 
 <Guidance.Grid>
   <Guidance.Do description="Let component tokens alias semantic tokens.">
-    <pre style={{margin: 0, fontSize: '12px', lineHeight: 1.5}}>{`button-bg-default -> {color-action-primary}
-button-bg-hover   -> {color-action-primary-hover}`}</pre>
+    <pre style={{margin: 0, fontSize: '12px', lineHeight: 1.5}}>{`badge-bg-primary -> {color.accent.fill}
+tooltip-bg       -> {color.background.inverse}`}</pre>
   </Guidance.Do>
   <Guidance.Dont description="Don't skip the semantic layer.">
-    <pre style={{margin: 0, fontSize: '12px', lineHeight: 1.5}}>{`button-bg-default -> {color-blue-600}
-button-bg-hover   -> {color-blue-700}`}</pre>
+    <pre style={{margin: 0, fontSize: '12px', lineHeight: 1.5}}>{`badge-bg-primary -> {color.black}
+tooltip-bg       -> {color.gray.900}`}</pre>
   </Guidance.Dont>
 </Guidance.Grid>
 
@@ -607,7 +617,7 @@ gap: 7px;`}</pre>
 
 | Mistake | Why it breaks | Fix |
 |---|---|---|
-| Using `#266EF1` in CSS | Breaks dark mode, impossible to retheme | Use `var(--color-action-primary)` |
+| Using `#000000` in CSS | Breaks dark mode, impossible to retheme | Use `var(--color-action-primary)` |
 | Naming a token `color-blue` | Describes appearance, not intent | Name it `color-action-primary` or `color-text-link` |
 | Component token referencing a primitive | Skips the semantic layer, breaks theming | Always alias through a semantic token |
 | Creating a token used in one place | Adds maintenance cost without reuse benefit | Use the semantic token directly |

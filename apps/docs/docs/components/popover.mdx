@@ -18,7 +18,7 @@ import PageHeader from '@site/src/components/PageHeader';
 <TabItem value="usage" label="Usage" default>
 
 <div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <Button kind="secondary">Open Popover</Button>
+  <Button>Open Popover</Button>
 </div>
 
 **Common alternative names**
@@ -83,7 +83,7 @@ function OptionsMenu() {
 | `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | Preferred position relative to the trigger. |
 | `isOpen` | `boolean` | -- | Controls whether the popover is visible. Required. |
 | `onClose` | `() => void` | -- | Called when the popover should close (Escape, outside click). Required. |
-| `onOpen` | `() => void` | -- | Called when the popover should open. Used with `triggerType="hover"`. |
+| `onOpen` | `() => void` | -- | Called when the popover should open. Used with `triggerType="hover"`, on hover and on keyboard focus. |
 | `triggerType` | `'click' \| 'hover'` | `'click'` | How the popover is triggered. |
 | `showArrow` | `boolean` | `false` | When true, renders an arrow element pointing toward the trigger. |
 | `onMouseEnterDelay` | `number` | `200` | Delay in ms before showing the popover on mouse enter (hover trigger only). |
@@ -107,7 +107,7 @@ The popover can appear on any side of the trigger. `start` and `end` use logical
 
 ## Hover trigger
 
-For tooltip-like interactions where hovering reveals supplementary content, set `triggerType="hover"` and provide both `onOpen` and `onClose`. Enter and leave delays prevent accidental flashing.
+For tooltip-like interactions where hovering reveals supplementary content, set `triggerType="hover"` and provide both `onOpen` and `onClose`. The popover also opens when the trigger gets keyboard focus. Enter and leave delays prevent accidental flashing.
 
 ```jsx
 <Popover

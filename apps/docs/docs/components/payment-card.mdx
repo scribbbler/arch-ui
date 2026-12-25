@@ -113,7 +113,7 @@ The card type label appears in the leading indicator slot. The `onChange` callba
 - `autoComplete="cc-number"` enables browser autofill for saved card details.
 - Error state sets `aria-invalid` on the input.
 - The card type indicator is marked `aria-hidden="true"` since it is informational.
-- Focus is indicated with `color-border-focus` and a 2px outline.
+- While you type, the field has a thick outline in the accent color. With Tab it gets a ring in `color-border-focus` instead.
 - The component is `forwardRef` compatible.
 
 ---
@@ -135,15 +135,17 @@ The card type label appears in the leading indicator slot. The `onChange` callba
 
 | Token | Role |
 |---|---|
-| `color-background-default` | Input background |
-| `color-border-default` | Default border |
-| `color-border-focus` | Focus border and outline |
-| `color-border-danger` | Error state border |
-| `color-border-success` | Positive state border |
-| `color-text-subtle` | Card type indicator colour |
-| `color-background-disabled` | Disabled background |
-| `radius-component-md` | Border radius (default, large sizes) |
-| `radius-sm` | Border radius (mini, compact sizes) |
+| `color-field-bg` | Background |
+| `color-field-border` | Border |
+| `color-field-border-typing` | Thick outline while you type |
+| `color-border-focus` | Ring when you arrive with Tab |
+| `color-field-border-danger` | Border in the error state |
+| `color-field-border-success` | Border in the positive state |
+| `color-field-text` | Text |
+| `color-field-placeholder` | Placeholder text |
+| `color-field-icon` | Card icon |
+| `color-field-bg-disabled`, `color-field-text-disabled` | Disabled |
+| `radius-component-md` | Corners, at every size |
 
 </TabItem>
 </Tabs>

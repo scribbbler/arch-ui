@@ -103,11 +103,11 @@ import { FormControl, Toggle } from '@superuikit/components';
 
 ## Sizes
 
-| Size | Track dimensions | Thumb diameter |
+| Size | Track dimensions | Thumb diameter when on |
 |---|---|---|
-| `xs` | 28 x 14 px | 10px |
-| `sm` | 38 x 20 px | 16px |
-| `md` (default) | 44 x 24 px | 20px |
+| `xs` | 28 x 16 px | 10px |
+| `sm` | 40 x 24 px | 16px |
+| `md` (default) | 52 x 28 px | 24px |
 
 ```jsx
 <Toggle size="sm">Compact toggle</Toggle>
@@ -159,13 +159,12 @@ All standard `InputHTMLAttributes` (except `size` and `type`) are also forwarded
 
 | Token | Role |
 |---|---|
-| `color-background-muted` | Track background (off state) |
-| `color-action-primary` | Track background (on state) |
-| `color-action-primary-hover` | Track hover colour (on state) |
-| `color-background-default` | Thumb colour |
-| `color-border-default` | Track border (off state) |
-| `color-border-focus` | Focus outline |
-| `color-text-default` | Label text colour |
+| `toggle-bg-off`, `toggle-border-off` | Track when off |
+| `toggle-bg-on`, `toggle-bg-on-hover` | Track when on |
+| `toggle-thumb-off`, `toggle-thumb-on` | Thumb |
+| `color-border-focus` | Focus ring |
+| `color-background-disabled`, `color-border-default`, `color-icon-disabled` | Disabled |
+| `color-text-default` | Label |
 
 </TabItem>
 </Tabs>

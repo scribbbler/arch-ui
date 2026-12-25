@@ -136,7 +136,7 @@ Use semantic border color tokens to communicate validation states:
 
 <h2>Border width tokens</h2>
 
-Border width tokens control the thickness of border lines. They are split into two tiers: **primitive** tokens that define the raw values, and **semantic** tokens that assign meaning.
+Border width tokens control the thickness of border lines. **Primitive** tokens hold the raw values, and **semantic** tokens give them a meaning.
 
 <h2>Primitive tokens</h2>
 
@@ -174,14 +174,14 @@ Border color tokens control the colour of borders. They adapt automatically betw
 
 | Token | Light value | Dark value | Purpose |
 |---|---|---|---|
-| `--color-border-default` | #dddddd | #5e5e5e | Standard container and divider borders |
-| `--color-border-subtle` | #e8e8e8 | #4b4b4b | Low-emphasis borders that recede visually |
-| `--color-border-strong` | #a6a6a6 | #868686 | High-emphasis borders for active or selected states |
-| `--color-border-focus` | #068bee | #6daafb | Focus ring for interactive elements (a11y required) |
-| `--color-border-danger` | #f83446 | #fc7f79 | Error and destructive action borders |
-| `--color-border-success` | #009a51 | #06c167 | Success and confirmation borders |
-| `--color-border-warning` | #b97502 | #d79900 | Warning and caution borders |
-| `--color-border-disabled` | #dddddd | #5e5e5e | Borders on disabled elements |
+| `--color-border-default` | #DDDDDD | #484848 | Standard container and divider borders |
+| `--color-border-subtle` | #E8E8E8 | #383838 | Low-emphasis borders that recede visually |
+| `--color-border-strong` | #868686 | #8C8C8C | High-emphasis borders for active or selected states |
+| `--color-border-focus` | #276EF1 | #6DAAFB | Focus ring for interactive elements (a11y required) |
+| `--color-border-danger` | #DE1135 | #FC7F79 | Error and destructive action borders |
+| `--color-border-success` | #0E8345 | #06C167 | Success and confirmation borders |
+| `--color-border-warning` | #9F6402 | #D79900 | Warning and caution borders |
+| `--color-border-disabled` | #F3F3F3 | #292929 | Borders on disabled elements |
 
 <h2>Feedback border colors</h2>
 
@@ -189,14 +189,14 @@ These tokens are used for feedback container backgrounds (alerts, banners) where
 
 | Token | Light value | Dark value |
 |---|---|---|
-| `--color-feedback-danger-border` | #ffd2cd | #950f22 |
-| `--color-feedback-success-border` | #b1eac2 | #166c3b |
-| `--color-feedback-warning-border` | #ffd688 | #6b4100 |
-| `--color-feedback-info-border` | #cddeff | #175bcc |
+| `--color-feedback-danger-border` | #FFE1DE | #BB032A |
+| `--color-feedback-success-border` | #D3EFDA | #166C3B |
+| `--color-feedback-warning-border` | #FBE5B6 | #845201 |
+| `--color-feedback-info-border` | #DEE9FE | #175BCC |
 
 <h2>Token tier diagram</h2>
 
-The border width system follows the same two-tier architecture as all Super UI tokens:
+The border width system follows the same pattern as all Super UI tokens:
 
 <div className="token-tier-diagram">
   <div className="token-tier-diagram__content">

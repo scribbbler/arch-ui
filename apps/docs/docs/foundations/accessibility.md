@@ -80,9 +80,7 @@ Never rely on color alone to convey meaning. Pair color with text labels, icons,
 
 ```jsx
 // Do: combine color with text and icon
-<Alert intent="error" icon={<ErrorIcon />}>
-  Upload failed. The file exceeds the 10 MB limit.
-</Alert>
+<Alert variant="danger" title="Upload failed" description="The file is larger than 10 MB." />
 
 // Don't: rely on color alone
 <div style={{ borderColor: 'red' }}>
