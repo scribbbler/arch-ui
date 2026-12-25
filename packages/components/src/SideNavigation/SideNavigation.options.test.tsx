@@ -54,3 +54,10 @@ it('scrolls a long menu to the current page', () => {
   render(<SideNavigation items={ITEMS} activeItemId="home" />);
   expect(screen.getAllByRole('list')[0].scrollTop).toBe(770);
 });
+
+it('lets the browser skip items out of view in a long menu only', () => {
+  const { container, rerender } = render(<SideNavigation items={ITEMS} />);
+  expect(container.firstChild).not.toHaveClass('superui-side-navigation--long');
+  rerender(<SideNavigation items={Array.from({ length: 50 }, (_, index) => ({ itemId: `${index}`, title: `${index}` }))} />);
+  expect(container.firstChild).toHaveClass('superui-side-navigation--long');
+});

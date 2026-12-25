@@ -154,6 +154,9 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, linkComp
   );
 }
 
+/** From this many items at the first level, the browser skips those out of view. */
+const LONG_MENU = 50;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -184,6 +187,7 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
     const classes = [
       'superui-side-navigation',
       collapsed && 'superui-side-navigation--collapsed',
+      items.length >= LONG_MENU && 'superui-side-navigation--long',
       className,
     ]
       .filter(Boolean)

@@ -68,7 +68,7 @@
 }
 
 /* The browser skips the work for items out of view, which keeps very long menus fast. */
-.superui-side-navigation__list > .superui-side-navigation__item-wrapper {
+.superui-side-navigation--long .superui-side-navigation__list > .superui-side-navigation__item-wrapper {
   content-visibility: auto;
   contain-intrinsic-block-size: auto var(--size-control-large);
 }
