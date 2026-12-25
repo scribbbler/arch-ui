@@ -43,6 +43,24 @@ export const WithoutOnClose: Story = {
   },
 };
 
+export const WithAction: Story = {
+  args: {
+    variant: 'warning',
+    children: 'Your card expires this month.',
+    actionText: 'Update card',
+    onAction: () => {},
+    onClose: () => {},
+  },
+};
+
+export const NoIcon: Story = {
+  args: {
+    variant: 'info',
+    children: 'This banner has its icon hidden.',
+    icon: null,
+  },
+};
+
 export const Accessibility: Story = {
   name: 'Accessibility',
   args: {

@@ -1,188 +1,167 @@
 /* Banner — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Base ───────────────────────────────────────────────────────────────────── */
+/* ─── Base ────────────────────────────────────────────────────────────────────── */
 
 .superui-banner {
   display: grid;
   /* Both can shrink, so long text or a long action wraps instead of pushing the
      close button out of the banner. */
   grid-template-columns: min-content minmax(0, 1fr) fit-content(65%);
-  grid-template-rows: auto minmax(0, min-content);
-  grid-column-gap: var(--spacing-16);
-  border-radius: var(--radius-component-md);
-  margin: var(--spacing-16);
-  position: relative;
+  margin: var(--spacing-component-lg);
+  border-radius: var(--banner-radius);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-/* ─── Leading content (artwork) ─────────────────────────────────────────────── */
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
 
-.superui-banner__leading {
-  display: flex;
+/* The hidden character makes this as tall as a line of text, so the icon sits in
+   the middle of the first line. */
+.superui-banner__icon {
+  display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-block-start: var(--banner-padding);
+  padding-inline-start: var(--banner-padding);
 }
 
-.superui-banner__leading--with-artwork {
-  padding-inline-start: var(--spacing-16);
+.superui-banner__icon::before {
+  content: '\200b';
 }
 
-/* ─── Message content ───────────────────────────────────────────────────────── */
+/* Only the built-in icons. An icon you pass in keeps its own size. */
+.superui-banner__status-icon {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
 
-/* The first column is for artwork, so the message starts in the second. */
+/* ─── Message ─────────────────────────────────────────────────────────────────── */
+
+/* The first column is for the icon, so the message starts in the second. */
 .superui-banner__message {
   grid-column-start: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block-start: var(--spacing-16);
+  padding-block: var(--banner-padding);
+  padding-inline: var(--banner-gap) var(--banner-padding);
   overflow-wrap: anywhere;
 }
 
-.superui-banner__message--trailing-action {
-  padding-block-end: var(--spacing-16);
+/* Without an icon, the message has the same space at the start as at the top. */
+.superui-banner__message:first-child {
+  padding-inline-start: var(--banner-padding);
 }
 
-/* ─── Title ──────────────────────────────────────────────────────────────────── */
-
-.superui-banner__title {
-  font-size: var(--typography-scale-label-medium-font-size);
-  font-weight: var(--typography-scale-label-medium-font-weight);
-  line-height: var(--typography-scale-label-medium-line-height);
-}
-
-/* ─── Description ────────────────────────────────────────────────────────────── */
-
-.superui-banner__description {
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
-}
-
-/* ─── Trailing content ──────────────────────────────────────────────────────── */
+/* ─── Buttons ─────────────────────────────────────────────────────────────────── */
 
 .superui-banner__trailing {
   display: flex;
   grid-column-start: 3;
-  grid-row-end: span 2;
   margin-inline-start: auto;
 }
-
-/* ─── Trailing button container ─────────────────────────────────────────────── */
 
 .superui-banner__trailing-button {
   display: flex;
   align-items: center;
-  padding-inline-end: var(--spacing-16);
+  gap: var(--banner-gap);
+  padding-inline-end: var(--banner-padding);
 }
 
-/* ─── Trailing icon button ──────────────────────────────────────────────────── */
+/* ─── Action button ───────────────────────────────────────────────────────────── */
 
-.superui-banner__trailing-icon-button {
-  display: flex;
-  align-items: center;
-  background: none;
-  border: none;
-  color: inherit;
-  cursor: pointer;
-  padding-inline: var(--spacing-16);
-  border-start-end-radius: var(--radius-component-md);
-  border-end-end-radius: var(--radius-component-md);
-}
-
-.superui-banner__trailing-icon-button:hover {
-  box-shadow: inset 999px 999px 0 var(--color-background-subtle);
-}
-
-.superui-banner__trailing-icon-button:active {
-  box-shadow: inset 999px 999px 0 var(--color-background-muted);
-}
-
-.superui-banner__trailing-icon-button:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
-}
-
-/* ─── Below content ─────────────────────────────────────────────────────────── */
-
-.superui-banner__below {
-  grid-column-start: 2;
-}
-
-.superui-banner__below--with-action {
-  padding-block-start: var(--spacing-8);
-  padding-block-end: var(--spacing-16);
-}
-
-/* ─── Close button ───────────────────────────────────────────────────────────── */
-
-.superui-banner__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4);
-  border-radius: var(--radius-component-sm);
-  color: inherit;
-  flex-shrink: 0;
-}
-
-.superui-banner__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
-}
-
-/* ─── Action button ─────────────────────────────────────────────────────────── */
-
-.superui-banner__action {
-  display: inline-flex;
-  align-items: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4) var(--spacing-8);
-  border-radius: var(--radius-component-sm);
+.superui-banner .superui-banner__action {
+  flex-shrink: 1;
+  padding: var(--spacing-component-xs) var(--spacing-component-sm);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-strong);
   white-space: normal;
   overflow-wrap: anywhere;
   text-decoration: underline;
 }
 
-.superui-banner__action:hover {
-  opacity: 0.8;
+.superui-banner .superui-banner__action:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-.superui-banner__action:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+/* ─── Close button ────────────────────────────────────────────────────────────── */
+
+/* The extra class outranks Button's own size. */
+.superui-banner .superui-banner__close {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
 }
 
-/* ─── Variant: info ──────────────────────────────────────────────────────────── */
+/* A larger area to press than the button you see. */
+.superui-banner .superui-banner__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: var(--size-target-minimum);
+  block-size: var(--size-target-minimum);
+  min-block-size: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* A little stronger than Button's own hover, which adds to it. */
+@media (hover: hover) {
+  .superui-banner .superui-banner__close:hover {
+    background-color: var(--color-background-active);
+  }
+}
+
+/* Button draws the focus ring here. */
+
+/* ─── Variant: info ───────────────────────────────────────────────────────────── */
 
 .superui-banner--info {
   background-color: var(--color-feedback-info-bg);
   color: var(--color-feedback-info-text);
 }
 
-/* ─── Variant: success ───────────────────────────────────────────────────────── */
+.superui-banner--info .superui-banner__icon {
+  color: var(--color-icon-info);
+}
+
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
 
 .superui-banner--success {
   background-color: var(--color-feedback-success-bg);
   color: var(--color-feedback-success-text);
 }
 
-/* ─── Variant: warning ───────────────────────────────────────────────────────── */
+.superui-banner--success .superui-banner__icon {
+  color: var(--color-icon-success);
+}
+
+/* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
 .superui-banner--warning {
   background-color: var(--color-feedback-warning-bg);
   color: var(--color-feedback-warning-text);
 }
 
-/* ─── Variant: danger ────────────────────────────────────────────────────────── */
+.superui-banner--warning .superui-banner__icon {
+  color: var(--color-icon-warning);
+}
+
+/* ─── Variant: danger ─────────────────────────────────────────────────────────── */
 
 .superui-banner--danger {
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-feedback-danger-text);
+}
+
+.superui-banner--danger .superui-banner__icon {
+  color: var(--color-icon-danger);
 }

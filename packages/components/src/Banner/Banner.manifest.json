@@ -10,6 +10,7 @@
     "notes": [
       "Danger and warning banners use role='alert' (assertive).",
       "Success and info banners use role='status' (polite).",
+      "Default icons are filled Material Symbols with a different shape for each variant, and hidden from screen readers. The text carries the meaning.",
       "When onClose is provided, a dismiss button is rendered with an accessible label.",
       "Banner should be placed near the top of the page to communicate site-wide context."
     ]
@@ -18,11 +19,16 @@
     "variant": {
       "type": "'info' | 'success' | 'warning' | 'danger'",
       "default": "info",
-      "description": "Semantic variant controlling color."
+      "description": "Semantic variant controlling color and default icon."
     },
     "children": {
       "type": "ReactNode",
       "description": "Banner content. May include text, links, or inline elements."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "default": "variant default icon",
+      "description": "Override the default variant icon. Pass null to hide the icon."
     },
     "actionText": {
       "type": "string",
@@ -59,8 +65,11 @@
     ]
   },
   "tokens": [
-    "color-background-muted",
-    "color-background-subtle",
+    "banner-gap",
+    "banner-padding",
+    "banner-radius",
+    "border-width-focus",
+    "color-background-active",
     "color-border-focus",
     "color-feedback-danger-bg",
     "color-feedback-danger-text",
@@ -70,17 +79,20 @@
     "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-text",
-    "radius-component-md",
-    "radius-component-sm",
-    "spacing-16",
-    "spacing-4",
-    "spacing-8",
-    "typography-scale-label-medium-font-size",
-    "typography-scale-label-medium-font-weight",
-    "typography-scale-label-medium-line-height",
+    "color-icon-danger",
+    "color-icon-info",
+    "color-icon-success",
+    "color-icon-warning",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-target-minimum",
+    "spacing-component-lg",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-focus-offset",
+    "typography-emphasis-strong",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
-    "typography-scale-paragraph-small-font-size",
-    "typography-weight-semibold"
+    "typography-scale-paragraph-small-font-size"
   ]
 }

@@ -45,7 +45,7 @@
     "icon": {
       "type": "ReactNode",
       "default": "variant default icon",
-      "description": "Override the default variant icon. Pass null to suppress."
+      "description": "Override the default variant icon. Pass null to suppress. An icon you pass in keeps its own size."
     },
     "labels": {
       "type": "Partial<AlertLabels>",
@@ -73,27 +73,35 @@
     ]
   },
   "tokens": [
+    "alert-border-width",
+    "alert-gap",
+    "alert-icon-size",
+    "alert-padding",
+    "alert-radius",
+    "alert-title-weight",
+    "border-width-focus",
+    "color-background-active",
     "color-border-focus",
     "color-feedback-danger-bg",
+    "color-feedback-danger-border",
     "color-feedback-danger-text",
     "color-feedback-info-bg",
+    "color-feedback-info-border",
     "color-feedback-info-text",
     "color-feedback-success-bg",
+    "color-feedback-success-border",
     "color-feedback-success-text",
     "color-feedback-warning-bg",
+    "color-feedback-warning-border",
     "color-feedback-warning-text",
     "color-icon-danger",
     "color-icon-info",
     "color-icon-success",
     "color-icon-warning",
-    "radius-component-md",
-    "radius-component-sm",
-    "spacing-16",
-    "spacing-4",
-    "typography-scale-paragraph-medium-font-size",
-    "typography-scale-paragraph-medium-line-height",
+    "size-icon-large",
+    "size-target-minimum",
+    "spacing-focus-offset",
     "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height",
-    "typography-weight-semibold"
+    "typography-scale-paragraph-small-line-height"
   ]
 }

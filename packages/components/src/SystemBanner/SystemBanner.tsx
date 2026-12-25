@@ -71,7 +71,7 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
           className="superui-system-banner__close"
           aria-label="Dismiss system banner"
           onClick={onClose}
-          startEnhancer={<CloseIcon size={16} />}
+          startEnhancer={<CloseIcon />}
         />
       )}
     </div>

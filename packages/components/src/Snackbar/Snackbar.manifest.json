@@ -11,8 +11,9 @@
       "The snackbar uses aria-live='assertive' for error variant and aria-live='polite' for all others.",
       "aria-atomic='true' ensures screen readers announce the full snackbar message.",
       "Snackbars auto-dismiss after autoHideDuration (default 5000ms).",
+      "Default icons are filled Material Symbols with a different shape for each variant, and hidden from screen readers. The text carries the meaning.",
       "Animation respects prefers-reduced-motion.",
-      "Snackbars are rendered in a Portal attached to document.body."
+      "Snackbars are rendered in a Portal attached to document.body, and keep the theme, accent and density of the section that holds the provider."
     ]
   },
   "props": {
@@ -34,6 +35,11 @@
       "type": "'default' | 'success' | 'warning' | 'error'",
       "default": "default",
       "description": "Visual and semantic variant."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "default": "variant default icon",
+      "description": "Override the icon of the variant. Pass null to hide it. The default variant has no icon of its own."
     },
     "autoHideDuration": {
       "type": "number",
@@ -64,8 +70,9 @@
     ]
   },
   "tokens": [
-    "border-width-medium",
-    "color-background-inverse",
+    "border-width-focus",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "color-border-focus",
     "color-feedback-danger-bg",
     "color-feedback-danger-text",
@@ -73,19 +80,29 @@
     "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-text",
-    "color-text-inverse",
+    "color-icon-danger",
+    "color-icon-success",
+    "color-icon-warning",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "radius-component-md",
-    "radius-component-sm",
-    "shadow-xl",
-    "spacing-16",
-    "spacing-4",
-    "spacing-8",
+    "size-icon-medium",
+    "snackbar-bg",
+    "snackbar-max-width",
+    "snackbar-min-width",
+    "snackbar-padding",
+    "snackbar-radius",
+    "snackbar-shadow",
+    "snackbar-text",
+    "spacing-component-lg",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-container-gap-medium",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "typography-emphasis-strong",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",
-    "typography-weight-semibold",
     "z-semantic-toast"
   ]
 }

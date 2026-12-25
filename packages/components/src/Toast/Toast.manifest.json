@@ -12,8 +12,9 @@
       "aria-atomic='true' ensures screen readers announce the full toast message.",
       "Toasts auto-dismiss after the duration prop expires (default 5000ms).",
       "Pass duration=0 for persistent toasts that require manual dismissal.",
+      "Default icons are filled Material Symbols with a different shape for each variant, and hidden from screen readers. The text carries the meaning.",
       "Animation respects prefers-reduced-motion.",
-      "Toasts are rendered in a Portal attached to document.body."
+      "Toasts are rendered in a Portal attached to document.body, and keep the theme, accent and density of the section that holds the provider."
     ]
   },
   "props": {
@@ -30,6 +31,11 @@
       "type": "string",
       "default": "undefined",
       "description": "Optional supporting text beneath the title."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "default": "variant default icon",
+      "description": "Override the icon of the variant. Pass null to hide it. The default variant has no icon of its own."
     },
     "duration": {
       "type": "number",
@@ -96,30 +102,41 @@
     ]
   },
   "tokens": [
+    "border-width-focus",
+    "color-background-active",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "color-border-focus",
     "color-feedback-danger-bg",
     "color-feedback-danger-text",
-    "color-feedback-info-bg",
-    "color-feedback-info-text",
     "color-feedback-success-bg",
     "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-text",
-    "color-surface-raised",
-    "color-text-default",
-    "color-text-subtle",
+    "color-icon-danger",
+    "color-icon-success",
+    "color-icon-warning",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "radius-component-md",
-    "radius-component-sm",
-    "shadow-lg",
-    "spacing-16",
-    "spacing-4",
-    "spacing-8",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-target-minimum",
+    "spacing-component-lg",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-container-gap-medium",
+    "spacing-focus-offset",
+    "toast-bg",
+    "toast-padding",
+    "toast-radius",
+    "toast-shadow",
+    "toast-text",
+    "toast-width",
+    "typography-emphasis-strong",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",
-    "typography-weight-semibold",
+    "typography-scale-paragraph-small-line-height",
     "z-semantic-toast"
   ]
 }

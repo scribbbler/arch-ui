@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
@@ -30,10 +30,10 @@ export interface NotificationProps {
 /* ─── Default icons ──────────────────────────────────────────────────────────── */
 
 const defaultIcons: Record<NotificationVariant, React.ReactNode> = {
-  info: <InfoIcon filled size={16} />,
-  success: <CheckCircleIcon filled size={16} />,
-  warning: <WarningIcon filled size={16} />,
-  error: <CancelIcon filled size={16} />,
+  info: <InfoIcon filled className="superui-notification__status-icon" />,
+  success: <CheckCircleIcon filled className="superui-notification__status-icon" />,
+  warning: <WarningIcon filled className="superui-notification__status-icon" />,
+  error: <ErrorIcon filled className="superui-notification__status-icon" />,
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -88,7 +88,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
           className="superui-notification__close"
           aria-label={locale.notification.close}
           onClick={onClose}
-          startEnhancer={<CloseIcon size={16} />}
+          startEnhancer={<CloseIcon />}
         />
       )}
     </div>

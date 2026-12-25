@@ -2,6 +2,10 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { InfoIcon } from '@superuikit/icons/InfoIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { axe } from 'vitest-axe';
 import { Banner } from './Banner';
 
@@ -140,5 +144,35 @@ describe('Banner — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Icon ───────────────────────────────────────────────────────────────────── */
+
+describe('Banner — icon', () => {
+  it.each([
+    ['info', InfoIcon],
+    ['success', CheckCircleIcon],
+    ['warning', WarningIcon],
+    ['danger', ErrorIcon],
+  ] as const)('shows a filled %s icon that screen readers skip', (variant, StatusIcon) => {
+    const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
+    const expected = render(<StatusIcon filled />).container;
+    const { container } = render(<Banner variant={variant}>Message</Banner>);
+    const icon = container.querySelector('.superui-banner__icon');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(pathOf(icon)).toBeTruthy();
+    expect(pathOf(icon)).toBe(pathOf(expected));
+  });
+
+  it('shows your own icon instead', () => {
+    const { container } = render(<Banner variant="info" icon={<i data-testid="own" />}>Message</Banner>);
+    expect(screen.getByTestId('own')).toBeInTheDocument();
+    expect(container.querySelector('svg.superui-banner__status-icon')).not.toBeInTheDocument();
+  });
+
+  it('hides the icon when it is null', () => {
+    const { container } = render(<Banner variant="info" icon={null}>Message</Banner>);
+    expect(container.querySelector('.superui-banner__icon')).not.toBeInTheDocument();
   });
 });

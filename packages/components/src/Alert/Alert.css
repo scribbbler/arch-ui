@@ -1,78 +1,89 @@
 /* Alert — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Base ───────────────────────────────────────────────────────────────────── */
+/* ─── Base ────────────────────────────────────────────────────────────────────── */
 
 .superui-alert {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  padding: var(--spacing-16);
-  border-radius: var(--radius-component-md);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
+  gap: var(--alert-gap);
+  padding: var(--alert-padding);
+  border: var(--alert-border-width) solid transparent;
+  border-radius: var(--alert-radius);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-/* ─── Icon ───────────────────────────────────────────────────────────────────── */
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
 
 .superui-alert__icon {
   display: inline-flex;
-  align-items: center;
   flex-shrink: 0;
-  margin-inline-end: var(--spacing-16);
 }
 
-/* ─── Body ───────────────────────────────────────────────────────────────────── */
+/* Only the built-in icons. An icon you pass in keeps its own size. */
+.superui-alert__status-icon {
+  inline-size: var(--alert-icon-size);
+  block-size: var(--alert-icon-size);
+}
+
+/* ─── Body ────────────────────────────────────────────────────────────────────── */
 
 .superui-alert__body {
   flex: 1;
   min-inline-size: 0;
 }
 
-/* ─── Title ──────────────────────────────────────────────────────────────────── */
-
 .superui-alert__title {
   display: block;
-  font-weight: var(--typography-weight-semibold);
-  margin-block-end: var(--spacing-4);
+  font-weight: var(--alert-title-weight);
 }
-
-/* ─── Description ────────────────────────────────────────────────────────────── */
 
 .superui-alert__description {
   display: block;
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-/* ─── Close button ───────────────────────────────────────────────────────────── */
+/* ─── Close button ────────────────────────────────────────────────────────────── */
 
-.superui-alert__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* The extra class outranks Button's own size. */
+.superui-alert .superui-alert__close {
   flex-shrink: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4);
-  border-radius: var(--radius-component-sm);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
   color: inherit;
-  inline-size: var(--spacing-16);
 }
 
-.superui-alert__close:hover {
-  opacity: 0.8;
+/* A larger area to press than the button you see. */
+.superui-alert .superui-alert__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: var(--size-target-minimum);
+  block-size: var(--size-target-minimum);
+  min-block-size: 0;
+  transform: translate(-50%, -50%);
 }
 
-.superui-alert__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+/* A little stronger than Button's own hover, which adds to it. */
+@media (hover: hover) {
+  .superui-alert .superui-alert__close:hover {
+    background-color: var(--color-background-active);
+  }
 }
 
-/* ─── Variant: info ──────────────────────────────────────────────────────────── */
+.superui-alert .superui-alert__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* ─── Variant: info ───────────────────────────────────────────────────────────── */
 
 .superui-alert--info {
+  border-color: var(--color-feedback-info-border);
   background-color: var(--color-feedback-info-bg);
   color: var(--color-feedback-info-text);
 }
@@ -81,9 +92,10 @@
   color: var(--color-icon-info);
 }
 
-/* ─── Variant: success ───────────────────────────────────────────────────────── */
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
 
 .superui-alert--success {
+  border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
   color: var(--color-feedback-success-text);
 }
@@ -92,9 +104,10 @@
   color: var(--color-icon-success);
 }
 
-/* ─── Variant: warning ───────────────────────────────────────────────────────── */
+/* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
 .superui-alert--warning {
+  border-color: var(--color-feedback-warning-border);
   background-color: var(--color-feedback-warning-bg);
   color: var(--color-feedback-warning-text);
 }
@@ -103,9 +116,10 @@
   color: var(--color-icon-warning);
 }
 
-/* ─── Variant: danger ────────────────────────────────────────────────────────── */
+/* ─── Variant: danger ─────────────────────────────────────────────────────────── */
 
 .superui-alert--danger {
+  border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-feedback-danger-text);
 }

@@ -2,8 +2,17 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { axe } from 'vitest-axe';
 import { Snackbar, SnackbarProvider, useSnackbar } from './Snackbar';
+
+/* The exit lasts as long as this token says. Tests have no stylesheet, so set it here. */
+const exitTime = document.createElement('style');
+exitTime.textContent = '* { --motion-semantic-duration-normal: 200ms; }';
+beforeEach(() => document.head.append(exitTime));
+afterEach(() => exitTime.remove());
 
 /* ─── Snackbar (standalone) — rendering ──────────────────────────────────────── */
 
@@ -279,5 +288,64 @@ describe('Snackbar — unmounting', () => {
     expect(vi.getTimerCount()).toBe(0);
     act(() => vi.advanceTimersByTime(5000));
     expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
+/* ─── Icon ───────────────────────────────────────────────────────────────────── */
+
+describe('Snackbar — icon', () => {
+  it.each([
+    ['success', CheckCircleIcon],
+    ['warning', WarningIcon],
+    ['error', ErrorIcon],
+  ] as const)('shows a filled %s icon that screen readers skip', (variant, StatusIcon) => {
+    const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
+    const expected = render(<StatusIcon filled />).container;
+    const { container } = render(<Snackbar message="M" autoHideDuration={0} onClose={vi.fn()} variant={variant} />);
+    const icon = container.querySelector('.superui-snackbar__icon');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(pathOf(icon)).toBeTruthy();
+    expect(pathOf(icon)).toBe(pathOf(expected));
+  });
+
+  it('shows no icon in the default variant', () => {
+    const { container } = render(<Snackbar message="M" autoHideDuration={0} onClose={vi.fn()} variant="default" />);
+    expect(container.querySelector('.superui-snackbar__icon')).not.toBeInTheDocument();
+  });
+
+  it('shows your own icon instead', () => {
+    const { container } = render(<Snackbar message="M" autoHideDuration={0} onClose={vi.fn()} variant="success" icon={<i data-testid="own" />} />);
+    expect(screen.getByTestId('own')).toBeInTheDocument();
+    expect(container.querySelector('svg.superui-snackbar__status-icon')).not.toBeInTheDocument();
+  });
+
+  it('hides the icon when it is null', () => {
+    const { container } = render(<Snackbar message="M" autoHideDuration={0} onClose={vi.fn()} variant="success" icon={null} />);
+    expect(container.querySelector('.superui-snackbar__icon')).not.toBeInTheDocument();
+  });
+});
+
+/* ─── Section settings ───────────────────────────────────────────────────────── */
+
+describe('SnackbarProvider — in a section with its own look', () => {
+  it('keeps the theme, accent and density of the section', () => {
+    function Trigger() {
+      const { snackbar } = useSnackbar();
+      return <button type="button" onClick={() => snackbar({ message: 'Saved', autoHideDuration: 0 })}>Show</button>;
+    }
+    const { container } = render(
+      <div data-theme="dark" data-accent="purple" data-density="compact">
+        <SnackbarProvider>
+          <Trigger />
+        </SnackbarProvider>
+      </div>
+    );
+    act(() => screen.getByRole('button', { name: 'Show' }).click());
+    const message = screen.getByRole('status');
+    expect(container).not.toContainElement(message);
+    const section = message.closest('[data-theme]');
+    expect(section).toHaveAttribute('data-theme', 'dark');
+    expect(section).toHaveAttribute('data-accent', 'purple');
+    expect(section).toHaveAttribute('data-density', 'compact');
   });
 });

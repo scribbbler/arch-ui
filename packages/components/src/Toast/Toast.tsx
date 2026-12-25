@@ -5,13 +5,18 @@ import React, {
   useContext,
   useEffect,
   useId,
+  useImperativeHandle,
   useRef,
   useState,
 } from 'react';
-import { createPortal } from 'react-dom';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
+import { readTime } from '../motion/readTime';
+import { Portal } from '../Portal';
 import {
   DEFAULT_TOAST_LABELS,
   DEFAULT_PROVIDER_LABELS,
@@ -38,6 +43,11 @@ export interface ToastOptions {
   description?: string;
   /** Visual/semantic variant. Defaults to 'default'. */
   variant?: ToastVariant;
+  /**
+   * Override the icon of the variant. Pass null to hide it.
+   * The 'default' variant has no icon of its own.
+   */
+  icon?: React.ReactNode;
   /**
    * Auto-dismiss delay in milliseconds. Pass 0 for persistent toast.
    * Defaults to 5000.
@@ -79,6 +89,15 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 
+/* ─── Default icons ──────────────────────────────────────────────────────────── */
+
+const defaultIcons: Record<ToastVariant, React.ReactNode> = {
+  default: null,
+  success: <CheckCircleIcon filled className="superui-toast__status-icon" />,
+  warning: <WarningIcon filled className="superui-toast__status-icon" />,
+  danger: <ErrorIcon filled className="superui-toast__status-icon" />,
+};
+
 /* ─── ToastItem component ────────────────────────────────────────────────────── */
 
 /**
@@ -92,6 +111,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
     variant = 'default',
     title,
     description,
+    icon,
     duration = 5000,
     closeable = true,
     pauseOnHover = true,
@@ -103,13 +123,14 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
 ) {
   const locale = useLocale();
   const mergedLabels = { ...DEFAULT_TOAST_LABELS, dismiss: locale.toast.close, ...labels };
+  const elementRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => elementRef.current as HTMLDivElement);
   const [exiting, setExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onCloseRef = useRef(onClose);
   const remainingRef = useRef(duration);
   const startTimeRef = useRef(Date.now());
-  const exitDuration = 200; // ms — matches motion-duration-fast approximately
 
   /* Keep callback ref fresh without restarting timers */
   useEffect(() => {
@@ -121,6 +142,10 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   const dismiss = useCallback(() => {
     if (exitTimerRef.current !== null) return;
     setExiting(true);
+    /* As long as the exit animation in the stylesheet. */
+    const exitDuration = elementRef.current
+      ? readTime(elementRef.current, '--motion-semantic-duration-normal')
+      : 0;
     exitTimerRef.current = setTimeout(() => {
       onCloseRef.current();
     }, exitDuration);
@@ -166,9 +191,11 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
 
   const ariaLive = variant === 'danger' ? 'assertive' : 'polite';
 
+  const resolvedIcon = icon === undefined ? defaultIcons[variant] : icon;
+
   const classes = [
     'superui-toast',
-    variant !== 'default' && `superui-toast--${variant}`,
+    `superui-toast--${variant}`,
     exiting && 'superui-toast--exiting',
     className,
   ]
@@ -177,7 +204,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
 
   return (
     <div
-      ref={ref}
+      ref={elementRef}
       className={classes}
       role={variant === 'danger' ? 'alert' : 'status'}
       aria-live={ariaLive}
@@ -185,6 +212,11 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
+      {resolvedIcon !== null && (
+        <span className="superui-toast__icon" aria-hidden="true">
+          {resolvedIcon}
+        </span>
+      )}
       <span className="superui-toast__body">
         <strong className="superui-toast__title">{title}</strong>
         {description && (
@@ -199,7 +231,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
           className="superui-toast__close"
           aria-label={mergedLabels.dismiss}
           onClick={dismiss}
-          startEnhancer={<CloseIcon size={16} />}
+          startEnhancer={<CloseIcon />}
         />
       )}
     </div>
@@ -240,32 +272,25 @@ function ToastProvider({ position = 'top-right', labels, children }: ToastProvid
     `superui-toast-container--${position}`,
   ].join(' ');
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
-
   return (
     <ToastContext.Provider value={{ toast: addToast }}>
       {children}
-      {mounted &&
-        createPortal(
-          <div className={containerClasses} aria-label={mergedProviderLabels.notifications}>
-            {toasts.map((item) => (
-              <Toast
-                key={item.id}
-                variant={item.variant}
-                title={item.title}
-                description={item.description}
-                duration={item.duration}
-                closeable={item.closeable}
-                onClose={() => removeToast(item.id)}
-              />
-            ))}
-          </div>,
-          document.body
-        )}
+      <Portal>
+        <div className={containerClasses} aria-label={mergedProviderLabels.notifications}>
+          {toasts.map((item) => (
+            <Toast
+              key={item.id}
+              variant={item.variant}
+              title={item.title}
+              description={item.description}
+              icon={item.icon}
+              duration={item.duration}
+              closeable={item.closeable}
+              onClose={() => removeToast(item.id)}
+            />
+          ))}
+        </div>
+      </Portal>
     </ToastContext.Provider>
   );
 }

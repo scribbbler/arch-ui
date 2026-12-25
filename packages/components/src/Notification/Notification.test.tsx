@@ -2,9 +2,9 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Notification } from './Notification';
@@ -46,7 +46,7 @@ describe('Notification — icons', () => {
     ['info', InfoIcon],
     ['success', CheckCircleIcon],
     ['warning', WarningIcon],
-    ['error', CancelIcon],
+    ['error', ErrorIcon],
   ] as const)('fills the %s icon and keeps the close icon outlined', (variant, StatusIcon) => {
     const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
     const { container } = render(

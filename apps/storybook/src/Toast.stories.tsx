@@ -33,6 +33,10 @@ export const Danger: Story = {
   args: { variant: 'danger', title: 'Upload failed', description: 'File size exceeds the limit.' },
 };
 
+export const NoIcon: Story = {
+  args: { variant: 'success', title: 'Saved', description: 'This toast has its icon hidden.', icon: null },
+};
+
 export const TitleOnly: Story = {
   args: { variant: 'success', title: 'Copied to clipboard' },
 };

@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
@@ -41,10 +41,10 @@ export interface AlertProps {
 /* ─── Default icons ──────────────────────────────────────────────────────────── */
 
 const defaultIcons: Record<AlertVariant, React.ReactNode> = {
-  info: <InfoIcon filled size={16} />,
-  success: <CheckCircleIcon filled size={16} />,
-  warning: <WarningIcon filled size={16} />,
-  danger: <CancelIcon filled size={16} />,
+  info: <InfoIcon filled className="superui-alert__status-icon" />,
+  success: <CheckCircleIcon filled className="superui-alert__status-icon" />,
+  warning: <WarningIcon filled className="superui-alert__status-icon" />,
+  danger: <ErrorIcon filled className="superui-alert__status-icon" />,
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -104,7 +104,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
           className="superui-alert__close"
           aria-label={mergedLabels.dismiss}
           onClick={onClose}
-          startEnhancer={<CloseIcon size={16} />}
+          startEnhancer={<CloseIcon />}
         />
       )}
     </div>

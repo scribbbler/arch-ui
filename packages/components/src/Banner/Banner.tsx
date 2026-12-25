@@ -1,5 +1,9 @@
 import React, { forwardRef } from 'react';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { InfoIcon } from '@superuikit/icons/InfoIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
 import './Banner.css';
 
@@ -8,10 +12,15 @@ import './Banner.css';
 export type BannerVariant = 'info' | 'success' | 'warning' | 'danger';
 
 export interface BannerProps {
-  /** Semantic variant controlling color. Defaults to 'info'. */
+  /** Semantic variant controlling color and default icon. Defaults to 'info'. */
   variant?: BannerVariant;
   /** Banner content. Keep brief — one or two sentences. */
   children?: React.ReactNode;
+  /**
+   * Override the default variant icon. Pass null to hide the icon.
+   * When undefined, the default icon for the variant is used.
+   */
+  icon?: React.ReactNode;
   /** Text for an inline action button rendered alongside the message. */
   actionText?: string;
   /** Callback fired when the action button is clicked. */
@@ -21,6 +30,15 @@ export interface BannerProps {
   /** Additional CSS class names. */
   className?: string;
 }
+
+/* ─── Default icons ──────────────────────────────────────────────────────────── */
+
+const defaultIcons: Record<BannerVariant, React.ReactNode> = {
+  info: <InfoIcon filled className="superui-banner__status-icon" />,
+  success: <CheckCircleIcon filled className="superui-banner__status-icon" />,
+  warning: <WarningIcon filled className="superui-banner__status-icon" />,
+  danger: <ErrorIcon filled className="superui-banner__status-icon" />,
+};
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -37,12 +55,13 @@ export interface BannerProps {
  * </Banner>
  */
 const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
-  { variant = 'info', children, actionText, onAction, onClose, className },
+  { variant = 'info', children, icon, actionText, onAction, onClose, className },
   ref
 ) {
   const role =
     variant === 'danger' || variant === 'warning' ? 'alert' : 'status';
 
+  const resolvedIcon = icon === undefined ? defaultIcons[variant] : icon;
   const hasAction = Boolean(actionText && onAction);
 
   const classes = [
@@ -55,7 +74,12 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
 
   return (
     <div ref={ref} role={role} className={classes}>
-      <div className="superui-banner__message superui-banner__message--trailing-action">
+      {resolvedIcon !== null && (
+        <span className="superui-banner__icon" aria-hidden="true">
+          {resolvedIcon}
+        </span>
+      )}
+      <div className="superui-banner__message">
         <span className="superui-banner__content">{children}</span>
       </div>
       {(hasAction || onClose) && (
@@ -79,7 +103,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
                 className="superui-banner__close"
                 aria-label="Dismiss banner"
                 onClick={onClose}
-                startEnhancer={<CloseIcon size={16} />}
+                startEnhancer={<CloseIcon />}
               />
             )}
           </div>

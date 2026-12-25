@@ -3,9 +3,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
-import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Alert } from './Alert';
@@ -118,7 +118,7 @@ describe('Alert — icon', () => {
     ['info', InfoIcon],
     ['success', CheckCircleIcon],
     ['warning', WarningIcon],
-    ['danger', CancelIcon],
+    ['danger', ErrorIcon],
   ] as const)('fills the %s icon and keeps the close icon outlined', (variant, StatusIcon) => {
     const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
     const { container } = render(

@@ -80,11 +80,6 @@
       "count": 1
     }
   },
-  "packages/components/src/Alert/Alert.css": {
-    "superui/no-hardcoded-values": {
-      "count": 3
-    }
-  },
   "packages/components/src/AppShell/AppShell.css": {
     "superui/no-physical-properties": {
       "count": 1
@@ -93,11 +88,6 @@
   "packages/components/src/Avatar/Avatar.css": {
     "superui/no-hardcoded-values": {
       "count": 6
-    }
-  },
-  "packages/components/src/Banner/Banner.css": {
-    "superui/no-hardcoded-values": {
-      "count": 9
     }
   },
   "packages/components/src/BottomNavigation/BottomNavigation.test.tsx": {
@@ -286,11 +276,6 @@
       "count": 4
     }
   },
-  "packages/components/src/Notification/Notification.css": {
-    "superui/no-hardcoded-values": {
-      "count": 2
-    }
-  },
   "packages/components/src/PageControl/PageControl.css": {
     "superui/no-hardcoded-values": {
       "count": 1
@@ -376,19 +361,9 @@
       "count": 1
     }
   },
-  "packages/components/src/Snackbar/Snackbar.css": {
-    "superui/no-hardcoded-values": {
-      "count": 3
-    }
-  },
   "packages/components/src/Stack/Stack.css": {
     "superui/no-unknown-token": {
       "count": 1
-    }
-  },
-  "packages/components/src/SystemBanner/SystemBanner.css": {
-    "superui/no-hardcoded-values": {
-      "count": 3
     }
   },
   "packages/components/src/Tabs/Tabs.css": {
@@ -404,11 +379,6 @@
   "packages/components/src/Theme/index.ts": {
     "superui/manifest-required": {
       "count": 1
-    }
-  },
-  "packages/components/src/Toast/Toast.css": {
-    "superui/no-hardcoded-values": {
-      "count": 3
     }
   },
   "packages/components/src/Tooltip/Tooltip.css": {

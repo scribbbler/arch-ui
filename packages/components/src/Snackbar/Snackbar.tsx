@@ -5,11 +5,16 @@ import React, {
   useContext,
   useEffect,
   useId,
+  useImperativeHandle,
   useRef,
   useState,
 } from 'react';
-import { createPortal } from 'react-dom';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
+import { readTime } from '../motion/readTime';
+import { Portal } from '../Portal';
 import './Snackbar.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -25,6 +30,11 @@ export interface SnackbarOptions {
   onAction?: () => void;
   /** Visual and semantic variant. Defaults to 'default'. */
   variant?: SnackbarVariant;
+  /**
+   * Override the icon of the variant. Pass null to hide it.
+   * The 'default' variant has no icon of its own.
+   */
+  icon?: React.ReactNode;
   /** Auto-dismiss delay in milliseconds. Defaults to 5000. */
   autoHideDuration?: number;
 }
@@ -53,6 +63,15 @@ interface SnackbarContextValue {
 
 const SnackbarContext = createContext<SnackbarContextValue | null>(null);
 
+/* ─── Default icons ──────────────────────────────────────────────────────────── */
+
+const defaultIcons: Record<SnackbarVariant, React.ReactNode> = {
+  default: null,
+  success: <CheckCircleIcon filled className="superui-snackbar__status-icon" />,
+  warning: <WarningIcon filled className="superui-snackbar__status-icon" />,
+  error: <ErrorIcon filled className="superui-snackbar__status-icon" />,
+};
+
 /* ─── Snackbar item component ───────────────────────────────────────────────── */
 
 /**
@@ -67,16 +86,18 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
     actionLabel,
     onAction,
     variant = 'default',
+    icon,
     autoHideDuration = 5000,
     onClose,
     className,
   },
   ref
 ) {
+  const elementRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => elementRef.current as HTMLDivElement);
   const [exiting, setExiting] = useState(false);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onCloseRef = useRef(onClose);
-  const exitDuration = 200;
 
   /* Keep callback ref fresh without restarting timers */
   useEffect(() => {
@@ -88,6 +109,10 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
   const dismiss = useCallback(() => {
     if (exitTimerRef.current !== null) return;
     setExiting(true);
+    /* As long as the exit animation in the stylesheet. */
+    const exitDuration = elementRef.current
+      ? readTime(elementRef.current, '--motion-semantic-duration-normal')
+      : 0;
     exitTimerRef.current = setTimeout(() => {
       onCloseRef.current();
     }, exitDuration);
@@ -111,9 +136,11 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
 
   const ariaLive = variant === 'error' ? 'assertive' : 'polite';
 
+  const resolvedIcon = icon === undefined ? defaultIcons[variant] : icon;
+
   const classes = [
     'superui-snackbar',
-    variant !== 'default' && `superui-snackbar--${variant}`,
+    `superui-snackbar--${variant}`,
     exiting && 'superui-snackbar--exiting',
     className,
   ]
@@ -122,12 +149,17 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
 
   return (
     <div
-      ref={ref}
+      ref={elementRef}
       className={classes}
       role={variant === 'error' ? 'alert' : 'status'}
       aria-live={ariaLive}
       aria-atomic="true"
     >
+      {resolvedIcon !== null && (
+        <span className="superui-snackbar__icon" aria-hidden="true">
+          {resolvedIcon}
+        </span>
+      )}
       <span className="superui-snackbar__message">{message}</span>
       {actionLabel && onAction && (
         <Button
@@ -174,32 +206,25 @@ function SnackbarProvider({ children }: SnackbarProviderProps) {
     setSnackbars((prev) => prev.filter((s) => s.id !== id));
   }, []);
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
-
   return (
     <SnackbarContext.Provider value={{ snackbar: addSnackbar }}>
       {children}
-      {mounted &&
-        createPortal(
-          <div className="superui-snackbar-container superui-snackbar-container--bottom" aria-label="Notifications">
-            {snackbars.map((item) => (
-              <Snackbar
-                key={item.id}
-                message={item.message}
-                actionLabel={item.actionLabel}
-                onAction={item.onAction}
-                variant={item.variant}
-                autoHideDuration={item.autoHideDuration}
-                onClose={() => removeSnackbar(item.id)}
-              />
-            ))}
-          </div>,
-          document.body
-        )}
+      <Portal>
+        <div className="superui-snackbar-container superui-snackbar-container--bottom" aria-label="Notifications">
+          {snackbars.map((item) => (
+            <Snackbar
+              key={item.id}
+              message={item.message}
+              actionLabel={item.actionLabel}
+              onAction={item.onAction}
+              variant={item.variant}
+              icon={item.icon}
+              autoHideDuration={item.autoHideDuration}
+              onClose={() => removeSnackbar(item.id)}
+            />
+          ))}
+        </div>
+      </Portal>
     </SnackbarContext.Provider>
   );
 }
