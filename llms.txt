@@ -86,9 +86,11 @@ Overlay — A fixed-position semi-transparent backdrop.
 PageControl — A dot-based page indicator component for carousels, onboarding flows, and paged content.
 Pagination — Page number buttons with previous/next controls and ellipsis truncation.
 Paragraph — Body text optimised for readability.
-PaymentCard — A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover) from the first digits.
+PaymentCard — A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover) from the first digits. For real cards, use the payment provider's own fields.
+PaymentCardCode — The security code of a payment card, with 3 or 4 digits.
+PaymentCardExpiry — The month and year on a payment card.
 PhoneInput — A phone number input with a searchable list of countries and dial codes.
-PinCode — Multi-digit code input with auto-advance between fields.
+PinCode — A box for each digit of a short code, with states for checking, wrong and right.
 Popover — An interactive panel that opens on click, or on hover and keyboard focus.
 Portal — Renders children into a DOM node outside the React tree.
 ProgressBar — A linear progress indicator for determinate and indeterminate operations.

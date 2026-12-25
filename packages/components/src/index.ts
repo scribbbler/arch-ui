@@ -191,7 +191,16 @@ export {
   type TableEmptyRowProps,
 } from "./Table";
 export { PhoneInput, type PhoneInputProps, type PhoneInputSize, type PhoneInputLabels, COUNTRY_DIAL_CODES } from "./PhoneInput";
-export { PaymentCard, type PaymentCardProps, type PaymentCardSize, type CardType } from "./PaymentCard";
+export {
+  PaymentCard,
+  getCardType,
+  type PaymentCardProps,
+  type PaymentCardSize,
+  type PaymentCardLabels,
+  type CardType,
+} from "./PaymentCard";
+export { PaymentCardExpiry, type PaymentCardExpiryProps } from "./PaymentCardExpiry";
+export { PaymentCardCode, type PaymentCardCodeProps } from "./PaymentCardCode";
 export { Alert, type AlertProps, type AlertVariant } from "./Alert";
 export { Banner, type BannerProps, type BannerVariant } from "./Banner";
 export {
@@ -206,7 +215,7 @@ export {
   type ToastProviderProps,
 } from "./Toast";
 export { Stepper, type StepperProps, type StepperSize } from "./Stepper";
-export { PinCode, type PinCodeProps, type PinCodeSize } from "./PinCode";
+export { PinCode, type PinCodeProps, type PinCodeSize, type PinCodeLabels } from "./PinCode";
 export {
   Combobox,
   type ComboboxProps,

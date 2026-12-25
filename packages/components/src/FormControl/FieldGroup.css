@@ -66,3 +66,41 @@
   border-start-start-radius: 0;
   border-end-start-radius: 0;
 }
+
+/* ─── A payment card ─────────────────────────────────────────────────────────── */
+/* The number needs a whole row. What comes after it, such as the expiry date and the code,
+   shares the row below. */
+
+.superui-field-group:has(> .superui-payment-card:first-child:not(:last-child)) {
+  flex-wrap: wrap;
+}
+
+.superui-field-group > .superui-payment-card:first-child:not(:last-child) {
+  flex-basis: 100%;
+}
+
+.superui-field-group > .superui-payment-card:first-child ~ * {
+  /* More than nothing, so it goes to the next row. */
+  flex-basis: var(--size-target-minimum);
+  margin-block-start: calc(-1 * var(--border-width-control));
+}
+
+.superui-field-group > .superui-payment-card:first-child + * {
+  margin-inline-start: 0;
+}
+
+.superui-field-group > .superui-payment-card:first-child:not(:last-child) .superui-payment-card__input {
+  border-start-start-radius: var(--radius-component-md);
+  border-start-end-radius: var(--radius-component-md);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.superui-field-group > .superui-payment-card:first-child ~ * :is(.superui-input, .superui-select) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.superui-field-group > .superui-payment-card:first-child + * :is(.superui-input, .superui-select) {
+  border-end-start-radius: var(--radius-component-md);
+}

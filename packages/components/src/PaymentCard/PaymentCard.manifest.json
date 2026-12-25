@@ -6,13 +6,9 @@
   "accessibility": {
     "role": "textbox",
     "keyboardInteraction": ["Tab", "Shift+Tab"],
-    "ariaAttributes": [
-      "aria-label",
-      "aria-invalid",
-      "aria-disabled"
-    ],
+    "ariaAttributes": ["aria-label", "aria-invalid", "aria-disabled"],
     "notes": [
-      "The input has aria-label='Credit card number' for screen readers.",
+      "Without a FormLabel, the input is called 'Credit card number'.",
       "The card type indicator is aria-hidden so it does not pollute the accessible name.",
       "autocomplete='cc-number' is set for browser autofill support.",
       "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit."
@@ -73,15 +69,69 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "The form can't be sent without it. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read it, but not change it. Also inherited from FormControl."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The digits to start with, when you don't pass value."
+    },
+    "id": {
+      "type": "string",
+      "description": "Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the field without a FormLabel."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of the element that names it. Inherited from FormControl."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains it. Inherited from FormControl."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a button that empties the field."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "'Card number'",
+      "description": "Text in the empty field."
+    },
+    "onBlur": {
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "default": "undefined",
+      "description": "Called when people leave the field. A good time to check the number."
+    },
+    "labels": {
+      "type": "Partial<PaymentCardLabels>",
+      "description": "cardNumber, clear, loading."
     }
   },
   "usage": {
     "do": [
+      "For real cards, use the fields of your payment provider. They keep card data off your site.",
+      "Join it with PaymentCardExpiry and PaymentCardCode in a FieldGroup, with PaymentCard first.",
+      "While sending, use readOnly with loading.",
       "Use with a FormLabel to provide an accessible name.",
       "Use the onChange callback to receive digits-only values.",
       "The component handles formatting — do not pre-format the value."
     ],
     "dont": [
+      "Do not store, log or send card data to analytics, addresses or error reports. Never keep the security code.",
       "Do not use inline styles to adjust appearance — add a token and use var(--token-name) in the CSS.",
       "Do not pass a pre-formatted value with spaces — pass digits only."
     ]
@@ -93,9 +143,11 @@
     "color-border-focus",
     "color-field-bg",
     "color-field-bg-disabled",
+    "color-field-bg-readonly",
     "color-field-border",
     "color-field-border-danger",
     "color-field-border-disabled",
+    "color-field-border-readonly",
     "color-field-border-success",
     "color-field-border-typing",
     "color-field-icon",
@@ -113,6 +165,7 @@
     "size-control-small",
     "size-control-xsmall",
     "size-icon-medium",
+    "size-icon-small",
     "size-slot-small",
     "spacing-control-gap",
     "spacing-control-gap-small",
@@ -126,5 +179,9 @@
     "typography-scale-paragraph-small-line-height",
     "typography-scale-paragraph-xsmall-font-size",
     "typography-scale-paragraph-xsmall-line-height"
-  ]
+  ],
+  "helpers": {
+    "getCardType": "(digits: string) => 'visa' | 'mastercard' | 'amex' | 'discover' | 'unknown'"
+  },
+  "relatedComponents": ["PaymentCardExpiry", "PaymentCardCode", "FieldGroup"]
 }

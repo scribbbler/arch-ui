@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { PaymentCard } from '@superuikit/components';
+import {
+  FieldGroup,
+  FormControl,
+  FormErrorMessage,
+  FormLabel,
+  PaymentCard,
+  PaymentCardCode,
+  PaymentCardExpiry,
+  getCardType,
+} from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/PaymentCard',
@@ -59,4 +68,29 @@ export const Error: Story = {
     const [value, setValue] = useState('');
     return <PaymentCard {...args} value={value} onChange={setValue} />;
   },
+};
+
+/* ─── The whole card ─────────────────────────────────────────────────────────── */
+
+function CardFields({ invalid = false }: { invalid?: boolean }) {
+  const [number, setNumber] = useState('');
+  return (
+    <FormControl id="story-card" invalid={invalid}>
+      <FormLabel>Card</FormLabel>
+      <FieldGroup>
+        <PaymentCard value={number} onChange={setNumber} />
+        <PaymentCardExpiry />
+        <PaymentCardCode cardType={getCardType(number)} />
+      </FieldGroup>
+      <FormErrorMessage>Your bank said no. Try another card.</FormErrorMessage>
+    </FormControl>
+  );
+}
+
+export const WholeCard: Story = { render: () => <CardFields /> };
+
+export const Refused: Story = { render: () => <CardFields invalid /> };
+
+export const Sending: Story = {
+  args: { value: '5555555555554444', readOnly: true, loading: true },
 };

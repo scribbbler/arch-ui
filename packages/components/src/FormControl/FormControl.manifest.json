@@ -199,6 +199,7 @@
   },
   "tokens": [
     "border-width-control",
+    "color-field-border",
     "color-field-label",
     "color-text-danger",
     "color-text-default",
@@ -207,7 +208,9 @@
     "color-text-success",
     "form-control-gap",
     "form-control-label-weight",
+    "radius-component-md",
     "size-icon-small",
+    "size-target-minimum",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-control-gap-small",

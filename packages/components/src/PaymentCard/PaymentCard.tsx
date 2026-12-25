@@ -1,10 +1,17 @@
-import React, { forwardRef, useCallback, useMemo, useRef } from 'react';
+import React, { forwardRef, useId, useImperativeHandle, useRef } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { CreditCardIcon } from '@superuikit/icons/CreditCardIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { clearField } from '../field/clearField';
+import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useInputMask } from '../input-mask';
+import { DEFAULT_PAYMENT_CARD_LABELS, type PaymentCardLabels } from './PaymentCard.labels';
 import './PaymentCard.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -16,10 +23,29 @@ export type CardType = 'visa' | 'mastercard' | 'amex' | 'discover' | 'unknown';
 export interface PaymentCardProps {
   /** Card number value (digits only). */
   value?: string;
+  /** The digits to start with, when you don't pass `value`. */
+  defaultValue?: string;
   /** Called when the card number changes. Receives digits only. */
   onChange?: (value: string) => void;
-  /** Disables the input. */
+  /** Disables the input. Also inherited from FormControl. */
   disabled?: boolean;
+  /** People can read and copy the number, but not change it. Also inherited from FormControl. */
+  readOnly?: boolean;
+  /** The form can't be sent without it. Also inherited from FormControl. */
+  required?: boolean;
+  /** Adds a button that empties the field. */
+  clearable?: boolean;
+  /** Defaults to 'Card number'. */
+  placeholder?: string;
+  /** Id of the input. Inherited from FormControl. */
+  id?: string;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  /** Called when people leave the field. A good time to check the number. */
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
+  /** Override default labels for internationalisation. */
+  labels?: Partial<PaymentCardLabels>;
   /** Size variant controlling height, padding, and font size. Defaults to 'default'. */
   size?: PaymentCardSize;
   /** Shows an error (invalid) border style. */
@@ -40,13 +66,18 @@ export interface PaymentCardProps {
 
 /* ─── Card type detection ─────────────────────────────────────────────────────── */
 
-function detectCardType(digits: string): CardType {
-  if (digits.length === 0) return 'unknown';
-  const first = digits[0];
-  if (first === '4') return 'visa';
-  if (first === '5') return 'mastercard';
-  if (first === '3') return 'amex';
-  if (first === '6') return 'discover';
+/**
+ * Tells the kind of card from its first digits.
+ *
+ * @example
+ * getCardType('4111'); // 'visa'
+ */
+export function getCardType(digits: string): CardType {
+  if (/^4/.test(digits)) return 'visa';
+  /* 51 to 55, and 2221 to 2720. */
+  if (/^(5([1-5]|$)|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(digits)) return 'mastercard';
+  if (/^3([47]|$)/.test(digits)) return 'amex';
+  if (/^6([045]|$)/.test(digits)) return 'discover';
   return 'unknown';
 }
 
@@ -60,22 +91,8 @@ const CARD_TYPE_LABELS: Record<CardType, string> = {
 
 /* ─── Formatting ──────────────────────────────────────────────────────────────── */
 
-function formatCardNumber(digits: string, cardType: CardType): string {
-  if (cardType === 'amex') {
-    /* Amex: 4-6-5 grouping */
-    const parts: string[] = [];
-    if (digits.length > 0) parts.push(digits.slice(0, 4));
-    if (digits.length > 4) parts.push(digits.slice(4, 10));
-    if (digits.length > 10) parts.push(digits.slice(10, 15));
-    return parts.join(' ');
-  }
-  /* Standard: 4-4-4-4 grouping */
-  const parts: string[] = [];
-  for (let i = 0; i < digits.length; i += 4) {
-    parts.push(digits.slice(i, i + 4));
-  }
-  return parts.join(' ');
-}
+const cardMask = (digits: string) =>
+  getCardType(digits) === 'amex' ? '0000 000000 00000' : '0000 0000 0000 0000';
 
 /* ─── Size map ────────────────────────────────────────────────────────────────── */
 
@@ -110,12 +127,23 @@ const skeletonHeights = {
  */
 const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function PaymentCard(
   {
-    value = '',
+    value,
+    defaultValue,
     onChange,
-    disabled = false,
+    onBlur,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    clearable = false,
+    placeholder = 'Card number',
+    id: idProp,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
     size = 'default',
-    error = false,
-    positive = false,
+    error: errorProp = false,
+    positive: positiveProp = false,
+    labels: labelsProp,
     className,
     complete = false,
     incomplete = false,
@@ -124,20 +152,36 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   },
   ref
 ) {
-  const cardType = useMemo(() => detectCardType(value), [value]);
-  const maxDigits = cardType === 'amex' ? 15 : 16;
-  const formattedValue = useMemo(() => formatCardNumber(value, cardType), [value, cardType]);
-  const cardLabel = CARD_TYPE_LABELS[cardType];
-
-  const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const digits = e.target.value.replace(/\D/g, '').slice(0, maxDigits);
-      onChange?.(digits);
-    },
-    [onChange, maxDigits]
-  );
+  const labels = { ...DEFAULT_PAYMENT_CARD_LABELS, ...labelsProp };
+  const {
+    id,
+    disabled,
+    readOnly,
+    required,
+    invalid: error,
+    positive,
+    describedBy,
+    labelledBy,
+  } = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    positive: positiveProp,
+    invalid: errorProp || undefined,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+  });
+  const { field, value: digits } = useInputMask({ mask: cardMask, value, defaultValue, onChange });
+  const cardLabel = CARD_TYPE_LABELS[getCardType(digits)];
+  const loadingId = useId();
+  /* An id of its own means that a label points to it. */
+  const defaultName = labelledBy || idProp ? undefined : labels.cardNumber;
 
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
   useFieldFocus(wrapperRef);
 
   const sizeClass = SIZE_MAP[size];
@@ -152,12 +196,15 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     trailingIcon = <CancelIcon filled />;
   }
 
+  const showClear = clearable && !disabled && !readOnly && digits !== '';
+
   const wrapperClasses = [
     'superui-payment-card',
     `superui-payment-card--${sizeClass}`,
     error ? 'superui-payment-card--error' : '',
-    positive && !error ? 'superui-payment-card--positive' : '',
+    positive ? 'superui-payment-card--positive' : '',
     disabled ? 'superui-payment-card--disabled' : '',
+    showClear && 'superui-payment-card--has-clear',
     trailingIcon && 'superui-payment-card--has-icon',
     complete && 'superui-payment-card--complete',
     incomplete && 'superui-payment-card--incomplete',
@@ -166,9 +213,6 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   ]
     .filter(Boolean)
     .join(' ');
-
-  /* Max length: digits + spaces */
-  const maxLength = cardType === 'amex' ? 17 : 19;
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
@@ -184,23 +228,43 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
         {cardLabel || <CreditCardIcon />}
       </span>
       <input
-        ref={ref}
+        {...field}
+        ref={inputRef}
+        id={id}
         type="text"
-        inputMode="numeric"
         autoComplete="cc-number"
-        value={formattedValue}
-        onChange={handleChange}
+        onBlur={onBlur}
         disabled={disabled}
-        placeholder="Card number"
-        maxLength={maxLength}
+        readOnly={readOnly}
+        required={required}
+        placeholder={placeholder}
+        aria-required={required ? true : undefined}
         aria-invalid={error ? true : undefined}
         aria-disabled={disabled ? true : undefined}
-        aria-label="Credit card number"
+        aria-label={ariaLabel ?? defaultName}
+        aria-labelledby={labelledBy}
+        aria-describedby={[describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined}
         className={`superui-payment-card__input superui-payment-card__input--${sizeClass}`}
       />
+      {showClear && (
+        <Button
+          kind="tertiary"
+          size="compact"
+          shape="square"
+          className="superui-payment-card__clear"
+          aria-label={labels.clear}
+          onClick={() => clearField(inputRef.current)}
+          startEnhancer={<CloseIcon />}
+        />
+      )}
       {trailingIcon && (
         <span className="superui-payment-card__trailing-icon" aria-hidden="true">
           {trailingIcon}
+        </span>
+      )}
+      {loading && (
+        <span id={loadingId}>
+          <VisuallyHidden>{labels.loading}</VisuallyHidden>
         </span>
       )}
     </div>

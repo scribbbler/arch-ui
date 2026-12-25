@@ -17,12 +17,13 @@
       "aria-invalid (on inputs when error is true)"
     ],
     "notes": [
-      "Container has role='group' with aria-label='Pin code input'.",
+      "The container has role='group'. Its name is the FormLabel, or 'Pin code input'.",
       "Each input has an aria-label like 'Digit 1 of 4' for screen reader context.",
       "Error state is communicated via aria-invalid on each input.",
       "inputMode='numeric' ensures mobile devices show a numeric keyboard.",
       "First input has autocomplete='one-time-code' for SMS autofill support.",
-      "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit."
+      "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit.",
+      "Checking is announced. Wrong and right are announced too, unless a FormControl around it has messages for that."
     ]
   },
   "props": {
@@ -33,13 +34,13 @@
     },
     "value": {
       "type": "string",
-      "required": true,
-      "description": "Current value string (e.g. '1234' or '12')."
+      "description": "Current value string (e.g. '1234' or '12').",
+      "default": "undefined"
     },
     "onChange": {
       "type": "(value: string) => void",
-      "required": true,
-      "description": "Called when the value changes, with the digits only. Clearing a middle field leaves it empty on screen, and the value is the remaining digits joined, so '1234' becomes '134'."
+      "description": "Called when the value changes, with the digits only. Clearing a middle field leaves it empty on screen, and the value is the remaining digits joined, so '1234' becomes '134'.",
+      "default": "undefined"
     },
     "error": {
       "type": "boolean",
@@ -80,6 +81,66 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "The form can't be sent without it. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read it, but not change it. Also inherited from FormControl."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The digits to start with, when you don't pass value."
+    },
+    "id": {
+      "type": "string",
+      "description": "Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the field without a FormLabel."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of the element that names it. Inherited from FormControl."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains it. Inherited from FormControl."
+    },
+    "onComplete": {
+      "type": "(value: string) => void",
+      "default": "undefined",
+      "description": "Called when the last empty field is filled. A good time to check the code."
+    },
+    "autoAdvance": {
+      "type": "boolean",
+      "default": true,
+      "description": "Goes to the next field after a digit."
+    },
+    "autoFocus": {
+      "type": "boolean",
+      "default": false,
+      "description": "Puts the cursor in the first field. Only when the page is about the code."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Sends the whole code with a form, under this name."
+    },
+    "positive": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows that the code is right."
+    },
+    "labels": {
+      "type": "Partial<PinCodeLabels>",
+      "description": "code, digit, checking, wrong, right."
     }
   },
   "usage": {
@@ -87,11 +148,12 @@
       "Use for verification codes, PINs, and one-time passwords.",
       "Set mask=true when the input is a secret (e.g. PIN entry).",
       "Increase length for 6-digit verification codes.",
-      "Pair with a visible label to clarify what code is expected."
+      "Pair with a visible label to clarify what code is expected.",
+      "While checking, use readOnly with loading. After a wrong code, empty the value: the cursor goes back to the first field."
     ],
     "dont": [
       "Do not use for general text input — use Input instead.",
-      "Do not use for credit card numbers — use a formatted Input instead.",
+      "Do not use for credit card numbers — use PaymentCard instead.",
       "Do not omit a label — if a visible label is not possible, provide aria-label on the container."
     ]
   },
@@ -102,9 +164,12 @@
     "color-border-focus",
     "color-field-bg",
     "color-field-bg-disabled",
+    "color-field-bg-readonly",
     "color-field-border",
     "color-field-border-danger",
     "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
     "color-field-border-typing",
     "color-field-placeholder",
     "color-field-text",
@@ -127,5 +192,6 @@
     "typography-scale-paragraph-small-line-height",
     "typography-scale-paragraph-xsmall-font-size",
     "typography-scale-paragraph-xsmall-line-height"
-  ]
+  ],
+  "relatedComponents": ["FormControl", "Input"]
 }

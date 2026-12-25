@@ -53,3 +53,15 @@ export const Sizes: Story = {
     );
   },
 };
+
+export const Checking: Story = {
+  args: { value: '1234', loading: true, readOnly: true },
+};
+
+export const Right: Story = {
+  args: { value: '1234', positive: true },
+};
+
+export const Wrong: Story = {
+  args: { value: '1234', error: true },
+};

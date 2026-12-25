@@ -10,11 +10,17 @@
   gap: var(--pin-code-gap);
 }
 
+.superui-pincode__digits {
+  min-inline-size: 0;
+}
+
 /* ─── Field ─────────────────────────────────────────────────────────────────────── */
 
 .superui-pincode__input {
   display: block;
   box-sizing: border-box;
+  /* A long code gets narrower on a narrow screen. */
+  min-inline-size: 0;
   padding: 0;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -71,7 +77,18 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-/* ─── Error ──────────────────────────────────────────────────────────────────── */
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+
+.superui-pincode__input:read-only {
+  background-color: var(--color-field-bg-readonly);
+  border-color: var(--color-field-border-readonly);
+}
+
+/* ─── Success and error ──────────────────────────────────────────────────────── */
+
+.superui-pincode--positive .superui-pincode__input {
+  border-color: var(--color-field-border-success);
+}
 
 .superui-pincode--error .superui-pincode__input {
   border-color: var(--color-field-border-danger);
@@ -87,12 +104,16 @@
 }
 
 /* Clicked into or typing: a thick outline over the thin one, so nothing moves. */
-.superui-pincode__input[data-typing]:focus {
+.superui-pincode__input[data-typing]:focus:not(:read-only) {
   outline: var(--border-width-strong) solid var(--color-field-border-typing);
   outline-offset: calc(-1 * var(--border-width-strong));
 }
 
-.superui-pincode__input[aria-invalid="true"][data-typing]:focus {
+.superui-pincode--positive .superui-pincode__input[data-typing]:focus:not(:read-only) {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-pincode__input[aria-invalid="true"][data-typing]:focus:not(:read-only) {
   outline-color: var(--color-field-border-danger);
 }
 

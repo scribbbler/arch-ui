@@ -112,6 +112,12 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
+/* Read-only is grey, and the text stays dark. */
+.superui-payment-card__input:read-only {
+  background-color: var(--color-field-bg-readonly);
+  border-color: var(--color-field-border-readonly);
+}
+
 .superui-payment-card--positive .superui-payment-card__input {
   border-color: var(--color-field-border-success);
 }
@@ -130,16 +136,16 @@
 }
 
 /* Clicked into or typing: a thick outline over the thin one, so nothing moves. */
-.superui-payment-card__input[data-typing]:focus {
+.superui-payment-card__input[data-typing]:focus:not(:read-only) {
   outline: var(--border-width-strong) solid var(--color-field-border-typing);
   outline-offset: calc(-1 * var(--border-width-strong));
 }
 
-.superui-payment-card--positive .superui-payment-card__input[data-typing]:focus {
+.superui-payment-card--positive .superui-payment-card__input[data-typing]:focus:not(:read-only) {
   outline-color: var(--color-field-border-success);
 }
 
-.superui-payment-card--error .superui-payment-card__input[data-typing]:focus {
+.superui-payment-card--error .superui-payment-card__input[data-typing]:focus:not(:read-only) {
   outline-color: var(--color-field-border-danger);
 }
 
@@ -190,6 +196,37 @@
   padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
 }
 
+/* ─── Clear button ───────────────────────────────────────────────────────────── */
+
+.superui-payment-card .superui-payment-card__clear {
+  position: absolute;
+  inset-inline-end: var(--spacing-control-gap-small);
+  inline-size: var(--size-control-xsmall);
+  min-inline-size: 0;
+  block-size: var(--size-control-xsmall);
+  min-block-size: 0;
+}
+
+.superui-payment-card--has-icon .superui-payment-card__clear {
+  inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap-small));
+}
+
+.superui-payment-card__clear svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-payment-card--has-clear .superui-payment-card__input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+}
+
+.superui-payment-card--has-clear.superui-payment-card--has-icon .superui-payment-card__input {
+  padding-inline-end: calc(
+    var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--size-control-xsmall) +
+      2 * var(--spacing-control-gap-small)
+  );
+}
+
 /* ─── Right-to-left pages ────────────────────────────────────────────────────── */
 /* The brand and the icon change sides, but the number still reads left to right, so
    its groups keep their order. Start and end are swapped here because of that. */
@@ -200,7 +237,14 @@
   padding-inline: var(--spacing-field-padding-x) calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
 }
 
-.superui-payment-card--has-icon .superui-payment-card__input:dir(rtl) {
+.superui-payment-card:is(.superui-payment-card--has-icon, .superui-payment-card--has-clear) .superui-payment-card__input:dir(rtl) {
   padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
   padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
+}
+
+.superui-payment-card--has-clear.superui-payment-card--has-icon .superui-payment-card__input:dir(rtl) {
+  padding-inline-start: calc(
+    var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--size-control-xsmall) +
+      2 * var(--spacing-control-gap-small)
+  );
 }
