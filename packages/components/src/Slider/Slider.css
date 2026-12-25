@@ -2,13 +2,6 @@
    The line is filled up to the handle. Both follow the accent.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
-/* ─── Root ───────────────────────────────────────────────────────────────────── */
-
-.superui-slider-root {
-  position: relative;
-  width: 100%;
-}
-
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
 .superui-slider-wrapper {
@@ -18,112 +11,134 @@
   gap: var(--spacing-control-gap-small);
 }
 
-/* ─── Track container — padding for thumb overhang ─────────────────────────── */
+/* ─── Around the line ────────────────────────────────────────────────────────── */
+/* Three rows: values, line, marks. Three columns: start, line, end. */
 
-.superui-slider__track {
+.superui-slider-wrapper--extended {
+  position: relative;
+  display: grid;
+  grid-template: auto auto auto / auto minmax(0, 1fr) auto;
+  gap: 0;
+}
+
+.superui-slider-wrapper--extended > .superui-slider {
+  grid-area: 2 / 2;
+}
+
+.superui-slider__end {
   display: flex;
-  padding: var(--spacing-component-lg);
-  cursor: pointer;
-  background-color: transparent;
-}
-
-.superui-slider__track--disabled {
-  cursor: not-allowed;
-}
-
-.superui-slider__track--dragged {
-  cursor: grabbing;
-}
-
-/* ─── Inner track — the whole line ───────────────────────────────────────────── */
-
-.superui-slider__inner-track {
-  height: var(--slider-track-size);
-  width: 100%;
-  align-self: center;
-  border-radius: var(--radius-component-sm);
-  background-color: var(--slider-track-bg);
-}
-
-.superui-slider__inner-track--disabled {
-  background-color: var(--color-background-disabled);
-}
-
-/* ─── Inner track fill (selected range) ──────────────────────────────────────── */
-
-.superui-slider__fill {
-  height: 100%;
-  border-radius: var(--radius-component-sm);
-  background-color: var(--slider-fill-bg);
-}
-
-.superui-slider__fill--disabled {
-  background-color: var(--color-icon-disabled);
-}
-
-/* ─── Thumb — the handle ─────────────────────────────────────────────────────── */
-
-.superui-slider__thumb {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  inline-size: var(--slider-thumb-size);
-  block-size: var(--slider-thumb-size);
-  border-radius: var(--slider-thumb-radius);
-  background-color: var(--slider-thumb-bg);
-  outline: none;
-  box-shadow: var(--shadow-component-sm);
-  cursor: inherit;
-}
-
-.superui-slider__thumb--disabled {
-  background-color: var(--color-icon-disabled);
-  cursor: not-allowed;
-}
-
-.superui-slider__thumb:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-border-focus);
-  outline-offset: var(--spacing-focus-offset);
-}
-
-/* ─── Thumb value tooltip ────────────────────────────────────────────────────── */
-
-.superui-slider__thumb-value {
-  position: absolute;
-  top: calc(-1 * var(--slider-value-offset));
+  color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-slider__end svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-slider__end--start {
+  grid-area: 2 / 1;
+  margin-inline-end: var(--spacing-component-md);
+}
+
+.superui-slider__end--end {
+  grid-area: 2 / 3;
+  margin-inline-start: var(--spacing-component-md);
+}
+
+/* ─── Values ─────────────────────────────────────────────────────────────────── */
+
+.superui-slider__values {
+  grid-area: 1 / 2 / 2 / 3;
+  display: flex;
+  pointer-events: none;
+}
+
+.superui-slider__part {
+  flex: var(--superui-slider-part) 0 0;
+}
+
+.superui-slider__value {
+  flex: none;
+  padding-block: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-sm);
+  border-radius: var(--radius-component-sm);
   background-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
-  padding-inline: var(--spacing-component-lg);
-  padding-block: var(--spacing-component-md);
-  border-radius: var(--radius-component-full);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--typography-scale-label-small-line-height);
   white-space: nowrap;
 }
 
-/* ─── Tick bar ───────────────────────────────────────────────────────────────── */
+.superui-slider__value + .superui-slider__part + .superui-slider__value {
+  margin-inline-start: var(--spacing-component-xs);
+}
 
-.superui-slider__tick-bar {
+/* Takes no room, so nothing moves when it shows. */
+.superui-slider__values--drag {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  opacity: 0;
+  transition: opacity var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-slider:active ~ .superui-slider__values--drag,
+.superui-slider:focus-visible ~ .superui-slider__values--drag {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-slider__values--drag {
+    transition: none;
+  }
+}
+
+/* ─── Marks ──────────────────────────────────────────────────────────────────── */
+/* As wide as the way that the middle of the handle can go. */
+
+.superui-slider__marks {
+  grid-area: 3 / 2;
+  display: grid;
+  margin-inline: calc(var(--slider-thumb-size) / 2);
+  pointer-events: none;
+}
+
+.superui-slider__mark {
+  grid-area: 1 / 1;
+  justify-self: start;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  padding-inline: var(--spacing-component-lg);
-  padding-block-end: var(--spacing-component-sm);
+  gap: var(--spacing-component-xs);
+  inline-size: 0;
+  margin-inline-start: calc(var(--superui-slider-at) * 100%);
 }
 
 .superui-slider__tick {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
-  color: var(--color-text-default);
+  block-size: var(--size-mark-medium);
+  border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
 }
 
-/* ─── Mark ───────────────────────────────────────────────────────────────────── */
+.superui-slider__mark-label {
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  white-space: nowrap;
+}
 
-.superui-slider__mark {
-  width: var(--size-track-medium);
-  height: var(--size-track-small);
-  background-color: var(--color-background-default);
-  margin-inline-start: var(--spacing-component-lg);
+/* The first and last word stay inside the line. */
+.superui-slider__mark-label--first {
+  align-self: flex-start;
+  margin-inline-start: calc(var(--slider-thumb-size) / -2);
+}
+
+.superui-slider__mark-label--last {
+  align-self: flex-end;
+  margin-inline-end: calc(var(--slider-thumb-size) / -2);
 }
 
 /* ─── Range input ────────────────────────────────────────────────────────────── */
@@ -273,6 +288,33 @@
   box-shadow: none;
 }
 
+/* ─── Error and read-only ────────────────────────────────────────────────────── */
+
+.superui-slider--error {
+  --slider-fill-bg: var(--color-field-border-danger);
+  --slider-thumb-bg: var(--color-field-border-danger);
+}
+
+.superui-slider--readonly {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* A hollow handle: there is a value, but nothing to move. */
+.superui-slider--readonly:not(:disabled)::-webkit-slider-thumb {
+  border: var(--border-width-strong) solid var(--slider-fill-bg);
+  background-color: var(--color-field-bg-readonly);
+  background-image: none;
+  box-shadow: none;
+}
+
+.superui-slider--readonly:not(:disabled)::-moz-range-thumb {
+  border: var(--border-width-strong) solid var(--slider-fill-bg);
+  background-color: var(--color-field-bg-readonly);
+  background-image: none;
+  box-shadow: none;
+}
+
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes fills. An outline shows the whole line, and the filled part and
    the handle are drawn in the text color. */
@@ -319,5 +361,23 @@
   /* Disabled takes the system's gray. */
   .superui-slider:disabled {
     color: GrayText;
+  }
+
+  .superui-slider.superui-slider--readonly:not(:disabled)::-webkit-slider-thumb {
+    border-color: currentColor;
+    background-color: Canvas;
+  }
+
+  .superui-slider.superui-slider--readonly:not(:disabled)::-moz-range-thumb {
+    border-color: currentColor;
+    background-color: Canvas;
+  }
+
+  .superui-slider__value {
+    outline: var(--border-width-default) solid CanvasText;
+  }
+
+  .superui-slider__tick {
+    border-color: CanvasText;
   }
 }

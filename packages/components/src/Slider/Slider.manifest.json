@@ -25,7 +25,8 @@
       "The focus ring goes round the handle, using var(--color-border-focus).",
       "Disabled state uses the disabled colors and sets cursor: not-allowed. The fill still shows the value.",
       "The slider is at least 44px tall, so it is easy to press.",
-      "Always provide an accessible name via aria-label or by associating with a visible label."
+      "Always provide an accessible name via aria-label or by associating with a visible label.",
+      "A read-only slider can be reached with Tab. Its handle is hollow."
     ]
   },
   "props": {
@@ -62,19 +63,54 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the slider."
+      "description": "Disables the slider. Also inherited from FormControl."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the wrapper div."
+    },
+    "marks": {
+      "type": "{ value: number; label?: string }[]",
+      "description": "Places on the line that matter. Hidden from screen readers."
+    },
+    "showValue": {
+      "type": "'drag' | 'always'",
+      "description": "Shows the value above the handle: while people move it, or always."
+    },
+    "formatValue": {
+      "type": "(value: number) => string",
+      "description": "Turns a value into words, such as \"€20\". Also sets aria-valuetext."
+    },
+    "startContent": {
+      "type": "ReactNode",
+      "description": "A word or an icon before the line."
+    },
+    "endContent": {
+      "type": "ReactNode",
+      "description": "A word or an icon after the line."
+    },
+    "isError": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the error color. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read the value, but not change it. Also inherited from FormControl."
+    },
+    "onChangeEnd": {
+      "type": "(value: number) => void",
+      "description": "Called when people let go of the handle, or after a key."
     }
   },
   "usage": {
     "do": [
       "Always provide an accessible name via aria-label or a visible label element with htmlFor.",
-      "Pair with a visible value display so users know the exact current value.",
-      "Use step values that produce a clean set of options for the context (e.g., step=5 for percentages)."
+      "Use step values that produce a clean set of options for the context (e.g., step=5 for percentages).",
+      "Use showValue or a value next to the label, so people see the number.",
+      "Use onChangeEnd for slow work, such as a request."
     ],
     "dont": [
       "Do not use for precise numeric entry — use an Input type='number' instead or alongside.",
@@ -83,36 +119,50 @@
     ]
   },
   "tokens": [
-    "spacing-control-gap-small",
-    "spacing-component-lg",
-    "slider-track-size",
-    "radius-component-sm",
-    "slider-track-bg",
-    "color-background-disabled",
-    "slider-fill-bg",
-    "color-icon-disabled",
-    "slider-thumb-size",
-    "slider-thumb-radius",
-    "slider-thumb-bg",
-    "shadow-component-sm",
+    "border-width-default",
     "border-width-focus",
-    "color-border-focus",
-    "spacing-focus-offset",
-    "slider-value-offset",
-    "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height",
+    "border-width-strong",
+    "color-accent-layer-active",
+    "color-accent-layer-hover",
+    "color-background-default",
+    "color-background-disabled",
     "color-background-inverse",
-    "color-text-inverse",
-    "spacing-component-md",
-    "radius-component-full",
-    "spacing-component-sm",
+    "color-border-focus",
+    "color-border-strong",
+    "color-field-bg-readonly",
+    "color-field-border-danger",
+    "color-icon-disabled",
     "color-text-default",
+    "color-text-inverse",
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-full",
+    "radius-component-sm",
+    "shadow-component-sm",
+    "size-control-medium",
+    "size-icon-medium",
+    "size-mark-medium",
+    "size-target-minimum",
     "size-track-medium",
     "size-track-small",
-    "color-background-default",
-    "size-control-medium",
-    "size-target-minimum",
-    "color-accent-layer-hover",
-    "color-accent-layer-active"
-  ]
+    "slider-fill-bg",
+    "slider-thumb-bg",
+    "slider-thumb-radius",
+    "slider-thumb-size",
+    "slider-track-bg",
+    "slider-track-size",
+    "slider-value-offset",
+    "spacing-component-lg",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-control-gap-small",
+    "spacing-focus-offset",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
+  ],
+  "relatedComponents": ["RangeSlider", "Stepper", "Input"]
 }

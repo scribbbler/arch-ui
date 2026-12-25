@@ -288,11 +288,6 @@
       "count": 3
     }
   },
-  "packages/components/src/Slider/Slider.css": {
-    "superui/no-physical-properties": {
-      "count": 1
-    }
-  },
   "packages/components/src/Stack/Stack.css": {
     "superui/no-unknown-token": {
       "count": 1

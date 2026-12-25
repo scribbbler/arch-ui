@@ -97,6 +97,7 @@ ProgressSteps — A step indicator for multi-step flows.
 Radio — A radio input with custom-styled visual overlay.
 RadioGroup — A fieldset container for Radio and RadioV2 components with arrow key navigation.
 RadioV2 — An enhanced radio button component with built-in label and description text support.
+RangeSlider — A slider with two handles, for a lowest and a highest value.
 Rating — A star rating input component.
 SectionHeading — Names a part of a page, with an optional second line and one thing at the end of the row.
 SegmentedControl — A horizontal set of options where one is always selected, functioning as a compact alternative to tabs.
@@ -106,7 +107,7 @@ SideNavigation — Vertical sidebar navigation with nested items and active stat
 Skeleton — A shimmer placeholder shown while content loads.
 SkipNav — Skip-to-main-content link for keyboard accessibility.
 SlideButton — A button that people slide to confirm something big. A second press does the same for people who don't slide.
-Slider — A range slider rendered as a native input[type=range].
+Slider — A native range input with an optional visible value, marks, and a word or icon at each end.
 Snackbar — A brief auto-dismissing notification bar anchored to the bottom of the screen.
 Spinner — A circular loading indicator respecting prefers-reduced-motion.
 Stack — Vertical flex layout with token-based gap.

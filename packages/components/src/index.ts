@@ -65,7 +65,13 @@ export {
 } from "./RadioGroup";
 export { Toggle, type ToggleProps, type ToggleSize } from "./Toggle";
 export { Select, type SelectProps, type SelectSize } from "./Select";
-export { Slider, type SliderProps } from "./Slider";
+export {
+  Slider,
+  type SliderProps,
+  type SliderMark,
+  type SliderShowValue,
+} from "./Slider";
+export { RangeSlider, type RangeSliderProps, type RangeSliderLabels } from "./RangeSlider";
 export { FileUpload, type FileUploadProps } from "./FileUpload";
 export { Spinner, type SpinnerProps, type SpinnerSize } from "./Spinner";
 export { Skeleton, type SkeletonProps, type SkeletonVariant } from "./Skeleton";
