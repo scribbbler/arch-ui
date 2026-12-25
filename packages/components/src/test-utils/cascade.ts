@@ -18,12 +18,20 @@ export type Pseudo = '' | '::before' | '::after';
 interface ResolverOptions {
   /** Applies rules inside `prefers-reduced-motion: reduce`. */
   reducedMotion?: boolean;
+  /**
+   * Says whether other media, container, or supports queries match, such as
+   * `{ '(inline-size > 600px)': true }`. Reading a value that depends on a query
+   * that isn't listed throws an error.
+   */
+  queries?: Record<string, boolean>;
 }
 
 interface FlatRule {
   selector: string;
   pseudo: string;
   style: CSSStyleDeclaration;
+  /** A query around the rule that the test didn't list */
+  unknownQuery?: string;
 }
 
 /** Reads a file by its path from packages/components/src. */
@@ -32,39 +40,56 @@ export const readSource = (path: string) =>
 
 /* ─── Cascade ────────────────────────────────────────────────────────────────── */
 
-/** Counts classes, attributes, and pseudo-classes, including those inside :not(). */
+/**
+ * Counts classes, attributes, and pseudo-classes, including those inside
+ * :not(), as 100 each, and element names as 1 each.
+ */
 function getSpecificity(selector: string): number {
-  if (/#|:(is|where|has)\(|^[a-z]|[\s>+~][a-z]/.test(selector)) {
+  if (/#|:(is|where|has)\(/.test(selector)) {
     throw new Error(`Selector not supported by this test: ${selector}`);
   }
-  return selector.match(/\.[\w-]+|\[[^\]]+\]|:(?!not\()[\w-]+/g)?.length ?? 0;
+  /* The text in :dir(rtl) or :nth-child(odd) isn't a selector. */
+  const plain = selector.replace(/(:(?:dir|lang|nth-[\w-]+))\([^)]*\)/g, '$1');
+  const classes = plain.match(/\.[\w-]+|\[[^\]]+\]|:(?!not\()[\w-]+/g) ?? [];
+  const elements = plain.match(/(?<=^|[\s>+~(])[a-z][\w-]*/g) ?? [];
+  return classes.length * 100 + elements.length;
 }
 
-function flatten(rules: CSSRuleList, media: string[]): FlatRule[] {
+const normalizeQuery = (query: string) => query.replace(/\s/g, '');
+
+function flatten(
+  rules: CSSRuleList,
+  queries: Map<string, boolean>,
+  unknownQuery?: string
+): FlatRule[] {
   return Array.from(rules).flatMap((rule): FlatRule[] => {
-    if ('media' in rule) {
-      const { media: query, cssRules } = rule as CSSMediaRule;
-      return media.includes(query.mediaText.replace(/\s/g, '')) ? flatten(cssRules, media) : [];
+    if (!('selectorText' in rule)) {
+      /* Only a grouping rule, such as @media, has both a condition and rules. */
+      const { cssRules, conditionText, containerQuery } = rule as CSSContainerRule;
+      const query = containerQuery ?? conditionText;
+      if (!cssRules || !query) return [];
+      const isMatch = queries.get(normalizeQuery(query));
+      if (isMatch === false) return [];
+      return flatten(cssRules, queries, isMatch ? unknownQuery : query);
     }
-    if (!('selectorText' in rule)) return [];
     const { selectorText, style } = rule as CSSStyleRule;
     return selectorText
       .split(',')
       .map((part) => {
         const [selector, pseudo] = part.trim().split('::');
-        return { selector, pseudo: pseudo ? `::${pseudo}` : '', style };
+        return { selector, pseudo: pseudo ? `::${pseudo}` : '', style, unknownQuery };
       });
   });
 }
 
-function parse(css: string, media: string[]): FlatRule[] {
+function parse(css: string, queries: Map<string, boolean>): FlatRule[] {
   if (/!important|@layer|@scope/.test(css)) {
     throw new Error('!important, @layer, and @scope are not supported by this test');
   }
   const element = document.createElement('style');
   element.textContent = css;
   document.head.append(element);
-  const rules = element.sheet ? flatten(element.sheet.cssRules, media) : [];
+  const rules = element.sheet ? flatten(element.sheet.cssRules, queries) : [];
   element.remove();
   return rules;
 }
@@ -93,9 +118,18 @@ function matches(element: Element, selector: string): boolean {
  * winning value for a property when an element is in the given states. Pass
  * `within` when the states belong to an ancestor, such as a hovered button.
  */
-export function createStyleResolver(paths: string[], { reducedMotion = false }: ResolverOptions = {}) {
-  const media = ['(hover:hover)', ...(reducedMotion ? ['(prefers-reduced-motion:reduce)'] : [])];
-  const rules = parse(paths.map(readSource).join('\n'), media);
+export function createStyleResolver(
+  paths: string[],
+  { reducedMotion = false, queries = {} }: ResolverOptions = {}
+) {
+  const allQueries = new Map(
+    Object.entries({
+      '(hover: hover)': true,
+      '(prefers-reduced-motion: reduce)': reducedMotion,
+      ...queries,
+    }).map(([query, isMatch]) => [normalizeQuery(query), isMatch])
+  );
+  const rules = parse(paths.map(readSource).join('\n'), allQueries);
 
   return (
     element: Element,
@@ -113,6 +147,11 @@ export function createStyleResolver(paths: string[], { reducedMotion = false }: 
       if (!declared) continue;
       const selector = rule.selector.replace(/:(hover|active|focus-visible)/g, '[data-test-$1]');
       if (!matches(element, selector)) continue;
+      if (rule.unknownQuery) {
+        throw new Error(
+          `${property} depends on "${rule.unknownQuery}". List it in the queries option.`
+        );
+      }
       const specificity = getSpecificity(rule.selector);
       if (specificity < highest) continue;
       highest = specificity;

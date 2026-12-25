@@ -6,7 +6,7 @@ import archPlugin from "./packages/eslint-plugin-arch/src/index.ts";
 
 export default tseslint.config(
   {
-    ignores: ["**/dist/", "**/build/", "**/node_modules/", "**/*.d.ts", "**/storybook-static/"],
+    ignores: ["**/dist/", "**/build/", "**/node_modules/", "**/*.d.ts", "**/storybook-static/", "**/.docusaurus/"],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
