@@ -16,7 +16,7 @@
       "Minus button is disabled when value <= min, plus button is disabled when value >= max.",
       "Value display uses aria-live='polite' so screen readers announce changes.",
       "Each button has a descriptive aria-label ('Decrease value', 'Increase value').",
-      "Focus indicator uses box-shadow with var(--color-border-focus) via the Button component."
+      "The focus ring uses var(--color-border-focus) and sits inside the outline, so it is never cut off."
     ]
   },
   "props": {
@@ -74,23 +74,27 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-border-default",
+    "border-width-control",
+    "stepper-border",
+    "stepper-radius",
+    "size-control-medium",
+    "size-control-xsmall",
+    "size-control-small",
+    "size-control-large",
+    "border-width-focus",
+    "color-border-focus",
     "color-text-default",
-    "border-width-default",
-    "radius-component-md",
-    "spacing-28",
-    "spacing-36",
-    "spacing-40",
-    "spacing-48",
-    "spacing-56",
-    "spacing-64",
+    "spacing-component-sm",
+    "size-slot-xsmall",
     "typography-scale-paragraph-xsmall-font-size",
     "typography-scale-paragraph-xsmall-line-height",
+    "size-slot-small",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
+    "size-slot-medium",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
+    "size-slot-large",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height"
   ]

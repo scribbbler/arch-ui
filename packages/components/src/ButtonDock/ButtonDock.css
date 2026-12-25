@@ -7,10 +7,10 @@
 .superui-button-dock {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--button-dock-gap);
   width: 100%;
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-16);
+  padding-block: var(--button-dock-padding);
+  padding-inline: var(--button-dock-padding);
   background-color: var(--color-background-default);
   box-sizing: border-box;
   container: superui-button-dock / inline-size;
@@ -38,10 +38,10 @@
 .superui-button-dock__actions {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
 }
 
-@container superui-button-dock (inline-size > 600px) {
+@container superui-button-dock (width >= 600px) {
   .superui-button-dock__actions {
     flex-direction: row-reverse;
     align-items: center;
@@ -54,10 +54,10 @@
 .superui-button-dock__action-group {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
 }
 
-@container superui-button-dock (inline-size > 600px) {
+@container superui-button-dock (width >= 600px) {
   .superui-button-dock__action-group {
     flex-direction: row;
     align-items: center;
@@ -75,7 +75,7 @@
   flex: 1;
 }
 
-@container superui-button-dock (inline-size > 600px) {
+@container superui-button-dock (width >= 600px) {
   .superui-button-dock__primary {
     inline-size: auto;
   }

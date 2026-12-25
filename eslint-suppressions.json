@@ -110,11 +110,6 @@
       "count": 10
     }
   },
-  "packages/components/src/ButtonGroup/ButtonGroup.css": {
-    "superui/no-hardcoded-values": {
-      "count": 1
-    }
-  },
   "packages/components/src/ButtonGroup/ButtonGroup.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1

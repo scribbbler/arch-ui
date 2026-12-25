@@ -115,7 +115,7 @@ describe('ButtonDock — layout', () => {
   it('stacks the actions with full-width primary action in a narrow dock', () => {
     const { actions, primary } = getActions();
     const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css'], {
-      queries: { '(inline-size > 600px)': false },
+      queries: { '(width >= 600px)': false },
     });
     expect(getStyle(actions, 'flex-direction')).toBe('column');
     expect(getStyle(primary, 'width')).toBe('100%');
@@ -124,7 +124,7 @@ describe('ButtonDock — layout', () => {
   it('puts the primary action at the end of a row in a wide dock', () => {
     const { actions, group, primary } = getActions();
     const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css'], {
-      queries: { '(inline-size > 600px)': true },
+      queries: { '(width >= 600px)': true },
     });
     expect(actions.firstElementChild).toBe(primary);
     expect(getStyle(actions, 'flex-direction')).toBe('row-reverse');

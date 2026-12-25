@@ -1,7 +1,7 @@
 {
   "name": "ButtonDock",
   "version": "1.0.0",
-  "description": "A fixed-position bottom action bar for primary and secondary actions. Commonly used at the bottom of forms, modals, or pages to dock action buttons. Stacks its actions, or puts them in a row when the dock itself is wider than 600px.",
+  "description": "A fixed-position bottom action bar for primary and secondary actions. Commonly used at the bottom of forms, modals, or pages to dock action buttons. Stacks its actions, or puts them in a row when it has 600px or more inside its padding.",
   "status": "stable",
   "accessibility": {
     "role": "contentinfo",
@@ -23,12 +23,12 @@
     "secondaryAction": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "A secondary action button rendered below the primary action, or at the start of the row when the dock is wider than 600px."
+      "description": "A secondary action button rendered below the primary action, or at the start of the row when the dock has 600px or more inside its padding."
     },
     "dismissAction": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "A dismiss/cancel link rendered below the secondary action, or after it when the dock is wider than 600px."
+      "description": "A dismiss/cancel link rendered below the secondary action, or after it when the dock has 600px or more inside its padding."
     },
     "position": {
       "type": "'fixed' | 'sticky'",
@@ -53,9 +53,10 @@
     ]
   },
   "tokens": [
+    "button-dock-gap",
+    "button-dock-padding",
     "color-background-default",
-    "spacing-16",
-    "spacing-8",
+    "spacing-control-gap",
     "z-semantic-sticky"
   ]
 }

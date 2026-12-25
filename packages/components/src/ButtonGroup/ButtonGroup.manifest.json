@@ -14,7 +14,7 @@
     ],
     "notes": [
       "Each child Button receives isSelected which sets aria-pressed.",
-      "When disabled is true on the group, all child buttons are disabled.",
+      "When disabled is true on the group, all child buttons are disabled and show their disabled colors.",
       "The root element has role=\"group\" to associate the buttons semantically."
     ]
   },
@@ -77,12 +77,13 @@
   },
   "tokens": [
     "border-width-default",
+    "button-group-gap",
+    "button-group-radius",
     "color-border-subtle",
-    "radius-component-md",
-    "radius-full",
-    "spacing-12",
-    "spacing-16",
-    "spacing-4",
-    "spacing-8"
+    "radius-component-full",
+    "spacing-component-lg",
+    "spacing-component-xs",
+    "spacing-container-gap-medium",
+    "z-semantic-raised"
   ]
 }

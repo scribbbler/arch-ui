@@ -141,3 +141,47 @@ describe('ButtonGroup — forwardRef', () => {
     expect(ref.current?.tagName).toBe('DIV');
   });
 });
+
+/* ─── Fragments ─────────────────────────────────────────────────────────────── */
+
+describe('ButtonGroup — fragments', () => {
+  const inFragments = (
+    <>
+      <Button>One</Button>
+      <>
+        <Button key="same">Two</Button>
+      </>
+      <>
+        <Button key="same">Three</Button>
+      </>
+    </>
+  );
+  const pressed = () => screen.getAllByRole('button').map((b) => b.classList.contains('superui-button--selected'));
+
+  it('counts each button in a fragment as its own option', async () => {
+    const onChange = vi.fn();
+    render(
+      <ButtonGroup selected={1} onChange={onChange}>
+        {inFragments}
+      </ButtonGroup>
+    );
+    expect(pressed()).toEqual([false, true, false]);
+    await userEvent.click(screen.getByRole('button', { name: 'Three' }));
+    expect(onChange).toHaveBeenCalledWith(expect.anything(), 2);
+  });
+
+  it('disables the buttons in a fragment', () => {
+    render(<ButtonGroup disabled>{inFragments}</ButtonGroup>);
+    screen.getAllByRole('button').forEach((button) => expect(button).toBeDisabled());
+  });
+
+  it('still counts an empty place, as it does without a fragment', () => {
+    render(
+      <ButtonGroup selected={1}>
+        {null}
+        <Button>One</Button>
+      </ButtonGroup>
+    );
+    expect(pressed()).toEqual([true]);
+  });
+});

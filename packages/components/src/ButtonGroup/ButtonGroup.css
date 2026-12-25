@@ -6,20 +6,20 @@
 
 .superui-button-group {
   display: flex;
-  column-gap: var(--spacing-8);
-  row-gap: var(--spacing-8);
+  column-gap: var(--button-group-gap);
+  row-gap: var(--button-group-gap);
 }
 
 /* ─── Size-specific row-gap — uses smaller gap for mini/xSmall ─────────────── */
 
 .superui-button-group--mini {
-  row-gap: var(--spacing-12);
+  row-gap: var(--spacing-container-gap-medium);
 }
 
 .superui-button-group--compact,
 .superui-button-group--default,
 .superui-button-group--large {
-  row-gap: var(--spacing-8);
+  row-gap: var(--button-group-gap);
 }
 
 /* ─── Wrap behaviour ────────────────────────────────────────────────────────── */
@@ -40,7 +40,7 @@
 /* ─── Padding variants — PADDING.default uses scale600 (16px) ─────────────── */
 
 .superui-button-group--padded {
-  padding-inline: var(--spacing-16);
+  padding-inline: var(--spacing-component-lg);
 }
 
 .superui-button-group--no-padding {
@@ -70,14 +70,14 @@
 
 /* First child — rounded on inline-start side */
 .superui-button-group--joined .superui-button-group__item:first-child {
-  border-start-start-radius: var(--radius-component-md);
-  border-end-start-radius: var(--radius-component-md);
+  border-start-start-radius: var(--button-group-radius);
+  border-end-start-radius: var(--button-group-radius);
 }
 
 /* Last child — rounded on inline-end side */
 .superui-button-group--joined .superui-button-group__item:last-child {
-  border-start-end-radius: var(--radius-component-md);
-  border-end-end-radius: var(--radius-component-md);
+  border-start-end-radius: var(--button-group-radius);
+  border-end-end-radius: var(--button-group-radius);
 }
 
 /* Middle children — no border-radius */
@@ -87,36 +87,39 @@
 
 /* Single child — full border-radius */
 .superui-button-group--joined .superui-button-group__item:only-child {
-  border-start-start-radius: var(--radius-component-md);
-  border-end-start-radius: var(--radius-component-md);
-  border-start-end-radius: var(--radius-component-md);
-  border-end-end-radius: var(--radius-component-md);
+  border-start-start-radius: var(--button-group-radius);
+  border-end-start-radius: var(--button-group-radius);
+  border-start-end-radius: var(--button-group-radius);
+  border-end-end-radius: var(--button-group-radius);
 }
 
 /* ─── Pill shape override (joined mode) ─────────────────────────────────────── */
 
 .superui-button-group--pill.superui-button-group--joined .superui-button-group__item:first-child {
-  border-start-start-radius: var(--radius-full);
-  border-end-start-radius: var(--radius-full);
+  border-start-start-radius: var(--radius-component-full);
+  border-end-start-radius: var(--radius-component-full);
 }
 
 .superui-button-group--pill.superui-button-group--joined .superui-button-group__item:last-child {
-  border-start-end-radius: var(--radius-full);
-  border-end-end-radius: var(--radius-full);
+  border-start-end-radius: var(--radius-component-full);
+  border-end-end-radius: var(--radius-component-full);
 }
 
 .superui-button-group--pill.superui-button-group--joined .superui-button-group__item:only-child {
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-component-full);
 }
 
 /* ─── Separator between items (joined mode) ─────────────────────────────────── */
+/* Takes the place of the layer that Button uses for its touch area. */
 
 .superui-button-group--joined .superui-button-group__item + .superui-button-group__item::before {
   content: "";
   position: absolute;
-  inset-block-start: var(--spacing-4);
-  inset-block-end: var(--spacing-4);
-  inset-inline-start: 0;
+  inset-block: var(--spacing-component-xs);
+  inset-inline: 0 auto;
+  block-size: auto;
+  min-block-size: 0;
+  transform: none;
   inline-size: var(--border-width-default);
   background-color: var(--color-border-subtle);
   pointer-events: none;
@@ -131,16 +134,16 @@
 /* ─── Focus — raise selected item above neighbours ──────────────────────────── */
 
 .superui-button-group__item:focus-visible {
-  z-index: 1;
+  z-index: var(--z-semantic-raised);
 }
 
 .superui-button-group__item.superui-button--selected {
-  z-index: 1;
+  z-index: var(--z-semantic-raised);
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* The buttons are disabled too, and show it with their own colors. */
 
 .superui-button-group--disabled {
-  opacity: 0.5;
   pointer-events: none;
 }

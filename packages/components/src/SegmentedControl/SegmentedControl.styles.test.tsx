@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { createStyleResolver } from '../test-utils/cascade';
+import { createStyleResolver, interactions } from '../test-utils/cascade';
 import { contrast, type Theme } from '../test-utils/contrast';
 import { SegmentedControl, type SegmentedControlSize } from './SegmentedControl';
 
@@ -10,10 +10,10 @@ import { SegmentedControl, type SegmentedControlSize } from './SegmentedControl'
 const resolveStyle = createStyleResolver(['SegmentedControl/SegmentedControl.css']);
 const themes: Theme[] = ['light', 'dark'];
 const heights: [SegmentedControlSize, string][] = [
-  ['mini', '28'],
-  ['compact', '36'],
-  ['default', '48'],
-  ['large', '56'],
+  ['mini', 'xsmall'],
+  ['compact', 'small'],
+  ['default', 'medium'],
+  ['large', 'large'],
 ];
 
 const renderControl = (size?: SegmentedControlSize) =>
@@ -32,13 +32,13 @@ const renderControl = (size?: SegmentedControlSize) =>
 describe('SegmentedControl styles', () => {
   it.each(heights)('is as tall as a %s button', (size, height) => {
     renderControl(size);
-    expect(resolveStyle(screen.getByRole('radiogroup'), 'min-block-size')).toBe(`var(--spacing-${height})`);
+    expect(resolveStyle(screen.getByRole('radiogroup'), 'min-block-size')).toBe(`var(--size-control-${height})`);
   });
 
   it('gives the active segment its own background', () => {
     renderControl();
     const [active, inactive] = screen.getAllByRole('radio');
-    expect(resolveStyle(active, 'background-color')).toBe('var(--color-background-default)');
+    expect(resolveStyle(active, 'background-color')).toBe('var(--segmented-control-bg-selected)');
     expect(resolveStyle(inactive, 'background-color')).toBe('transparent');
   });
 
@@ -46,8 +46,37 @@ describe('SegmentedControl styles', () => {
     renderControl();
     const track = resolveStyle(screen.getByRole('radiogroup'), 'background-color');
     screen.getAllByRole('radio').forEach((segment) => {
-      const layers = [track, resolveStyle(segment, 'background-color')];
-      expect(contrast(resolveStyle(segment, 'color'), layers, theme)).toBeGreaterThanOrEqual(4.5);
+      interactions.forEach(({ states }) => {
+        const layers = ['background-color', 'background-image'].map((property) =>
+          resolveStyle(segment, property, states)
+        );
+        expect(
+          contrast(resolveStyle(segment, 'color', states), [track, ...layers], theme)
+        ).toBeGreaterThanOrEqual(4.5);
+      });
     });
+  });
+
+  it('lays a see-through color over the other segments on hover and press', () => {
+    renderControl();
+    const [active, inactive] = screen.getAllByRole('radio');
+    expect(resolveStyle(inactive, 'background-image', ['hover'])).toBe(
+      'linear-gradient(var(--color-background-hover) 0 0)'
+    );
+    expect(resolveStyle(inactive, 'background-image', ['hover', 'active'])).toBe(
+      'linear-gradient(var(--color-background-active) 0 0)'
+    );
+    expect(resolveStyle(active, 'background-image', ['hover', 'active'])).toBe('none');
+  });
+
+  it('keeps the focus ring inside, because the control clips its edges', () => {
+    renderControl();
+    const [segment] = screen.getAllByRole('radio');
+    expect(resolveStyle(segment, 'outline', ['focus-visible'])).toBe(
+      'var(--border-width-focus) solid var(--color-border-focus)'
+    );
+    expect(resolveStyle(segment, 'outline-offset', ['focus-visible'])).toBe(
+      'calc(-1 * var(--border-width-focus))'
+    );
   });
 });

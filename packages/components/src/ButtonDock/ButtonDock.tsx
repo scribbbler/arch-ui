@@ -25,7 +25,7 @@ export interface ButtonDockProps {
  *
  * A fixed-position bottom action bar for primary and secondary actions.
  * Commonly used at the bottom of forms or pages to dock action buttons.
- * Stacks the actions, or puts them in a row when the dock is wider than 600px:
+ * Stacks the actions, or puts them in a row when it has 600px or more inside its padding:
  * secondary and dismiss at the start, primary at the end.
  *
  * @example

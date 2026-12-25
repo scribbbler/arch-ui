@@ -1,4 +1,4 @@
-import React, { forwardRef, Children, isValidElement, cloneElement } from 'react';
+import React, { forwardRef, Children, Fragment, isValidElement, cloneElement } from 'react';
 import type { ButtonKind, ButtonSize, ButtonShape } from '../Button';
 import './ButtonGroup.css';
 
@@ -33,6 +33,23 @@ function isSelected(index: number, selected: number | number[] | undefined): boo
   if (selected === undefined) return false;
   if (Array.isArray(selected)) return selected.includes(index);
   return selected === index;
+}
+
+/** Takes buttons out of fragments, so each one counts as its own option. */
+function flatten(children: React.ReactNode): React.ReactNode[] {
+  const flat: React.ReactNode[] = [];
+  Children.forEach(children, (child) => {
+    if (!isValidElement<React.PropsWithChildren>(child) || child.type !== Fragment) {
+      flat.push(child);
+      return;
+    }
+    const place = flat.length;
+    flatten(child.props.children).forEach((inner, i) => {
+      /* Two fragments may use the same keys. */
+      flat.push(isValidElement(inner) ? cloneElement(inner, { key: `${place}/${inner.key ?? i}` }) : inner);
+    });
+  });
+  return flat;
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -76,7 +93,7 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
 
   return (
     <div ref={ref} role="group" className={rootClasses}>
-      {Children.map(children, (child, index) => {
+      {Children.map(flatten(children), (child, index) => {
         if (!isValidElement(child)) return child;
 
         const childSelected = isSelected(index, selected);

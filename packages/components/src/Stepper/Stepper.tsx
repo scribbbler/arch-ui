@@ -85,7 +85,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         disabled={disabled || atMin}
         onClick={handleDecrement}
         aria-label="Decrease value"
-        startEnhancer={<RemoveIcon size={16} />}
+        startEnhancer={<RemoveIcon />}
         className="superui-stepper__button superui-stepper__button--minus"
       />
       <span
@@ -102,7 +102,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         disabled={disabled || atMax}
         onClick={handleIncrement}
         aria-label="Increase value"
-        startEnhancer={<AddIcon size={16} />}
+        startEnhancer={<AddIcon />}
         className="superui-stepper__button superui-stepper__button--plus"
       />
     </div>

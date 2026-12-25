@@ -1,111 +1,97 @@
 /* Stepper — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Stepper layout. */
+   One outline around two buttons and a value. The buttons are flush with the
+   outline, and only the outer corners are round. */
 
 /* ─── Container ─────────────────────────────────────────────────────────────── */
 
 .superui-stepper {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
   box-sizing: border-box;
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border: var(--border-width-control) solid var(--stepper-border);
+  border-radius: var(--stepper-radius);
   overflow: hidden;
-  padding: var(--spacing-14);
-  block-size: var(--spacing-48);
+  block-size: var(--size-control-medium);
 }
 
 /* ─── Sizes ────────────────────────────────────────────────────────────────── */
 
-.superui-stepper--mini {
-  padding: var(--spacing-6);
-  block-size: var(--spacing-28);
-}
-
-.superui-stepper--compact {
-  padding: var(--spacing-10);
-  block-size: var(--spacing-36);
-}
-
-.superui-stepper--default {
-  padding: var(--spacing-14);
-  block-size: var(--spacing-48);
-}
-
-.superui-stepper--large {
-  padding: var(--spacing-16);
-  block-size: var(--spacing-56);
-}
+.superui-stepper--mini { block-size: var(--size-control-xsmall); }
+.superui-stepper--compact { block-size: var(--size-control-small); }
+.superui-stepper--default { block-size: var(--size-control-medium); }
+.superui-stepper--large { block-size: var(--size-control-large); }
 
 /* ─── Buttons ───────────────────────────────────────────────────────────────── */
+/* As tall as the space inside the outline. The extra class outranks the fixed
+   size of a square Button. */
 
-.superui-stepper__button {
-  border-radius: 0;
-  border: none;
+.superui-stepper .superui-stepper__button {
   flex-shrink: 0;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: var(--color-text-default);
+  block-size: auto;
+  min-block-size: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
 }
 
-.superui-stepper__button:disabled {
-  cursor: not-allowed;
-  color: var(--color-text-disabled);
+.superui-stepper__button:not(:disabled) {
+  background-color: transparent;
 }
 
-.superui-stepper__button:focus-visible {
-  z-index: 1;
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+/* The outline clips the buttons, so the ring goes inside and follows its corners. */
+.superui-stepper .superui-stepper__button:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+  box-shadow: none;
+}
+
+.superui-stepper .superui-stepper__button--minus {
+  border-start-start-radius: var(--stepper-radius);
+  border-end-start-radius: var(--stepper-radius);
+}
+
+.superui-stepper .superui-stepper__button--plus {
+  border-start-end-radius: var(--stepper-radius);
+  border-end-end-radius: var(--stepper-radius);
 }
 
 /* ─── Value display ─────────────────────────────────────────────────────────── */
 
 .superui-stepper__value {
+  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-default);
-  background-color: var(--color-background-default);
-  border-inline-start: var(--border-width-default) solid var(--color-border-default);
-  border-inline-end: var(--border-width-default) solid var(--color-border-default);
+  border-inline: var(--border-width-control) solid var(--stepper-border);
   user-select: none;
-  padding-inline: var(--spacing-8);
+  padding-inline: var(--spacing-component-sm);
 }
 
 /* ─── Value sizes — match button sizes ────────────────────────────────────── */
 
 .superui-stepper--mini .superui-stepper__value {
-  min-inline-size: var(--spacing-40);
-  min-block-size: var(--spacing-28);
+  min-inline-size: var(--size-slot-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
 .superui-stepper--compact .superui-stepper__value {
-  min-inline-size: var(--spacing-48);
-  min-block-size: var(--spacing-36);
+  min-inline-size: var(--size-slot-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 .superui-stepper--default .superui-stepper__value {
-  min-inline-size: var(--spacing-56);
-  min-block-size: var(--spacing-48);
+  min-inline-size: var(--size-slot-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
 .superui-stepper--large .superui-stepper__value {
-  min-inline-size: var(--spacing-64);
-  min-block-size: var(--spacing-56);
+  min-inline-size: var(--size-slot-large);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
