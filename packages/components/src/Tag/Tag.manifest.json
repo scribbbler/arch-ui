@@ -5,7 +5,7 @@
   "status": "stable",
   "accessibility": {
     "role": "generic, or button when clickable",
-    "keyboardInteraction": ["Tab", "Enter", "Space", "Delete", "Backspace"],
+    "keyboardInteraction": ["Tab", "Enter", "Space"],
     "ariaAttributes": ["aria-label", "aria-pressed", "aria-selected", "aria-disabled"],
     "notes": [
       "The remove button receives aria-label='Remove {children}' to clearly communicate its action.",
