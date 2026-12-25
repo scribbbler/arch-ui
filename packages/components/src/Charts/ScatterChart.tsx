@@ -97,7 +97,8 @@ export const ScatterChart = forwardRef<HTMLElement, ScatterChartProps>(function 
     group: group ? textOf(readCell(row, group)) : '',
     row: i,
   }));
-  const groupNames = group ? [...new Set(rows.map((row) => row.group))] : [''];
+  /* Not [...new Set()]: some builds compile that to code that doesn't work. */
+  const groupNames = group ? Array.from(new Set(rows.map((row) => row.group))) : [''];
   const series = toSeries([], groupNames);
   /* A dot needs both numbers, and a bubble also its size. The table still lists the rest. */
   const groups: Item[][] = groupNames.map((groupName) =>

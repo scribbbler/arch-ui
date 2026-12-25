@@ -13,7 +13,7 @@ export interface ChartSeries {
 }
 
 /** The columns to draw: one name, or a list of names or groups. */
-export type ChartColumns = string | ChartSeries | (string | ChartSeries)[];
+export type ChartColumns = string | ChartSeries | readonly (string | ChartSeries)[];
 
 /** How groups are colored. 'scale' is for groups with an order, such as levels. */
 export type ChartColors = 'category' | 'scale';
@@ -57,7 +57,7 @@ function pickSlots(series: ChartSeries[], colors: ChartColors): Slot[] {
 }
 
 export function toSeries(data: readonly ChartRow[], columns: ChartColumns, colors: ChartColors = 'category'): Series[] {
-  const list = (Array.isArray(columns) ? columns : [columns]).map((item) =>
+  const list = (typeof columns === 'string' || 'key' in columns ? [columns] : columns).map((item) =>
     typeof item === 'string' ? { key: item } : item
   );
   const slots = pickSlots(list, colors);
