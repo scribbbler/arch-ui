@@ -400,6 +400,14 @@ export {
   type MapPosition,
   type MapTextPlacement,
 } from "./MapMarker";
+export {
+  PlaceMarker,
+  DEFAULT_PLACE_MARKER_LABELS,
+  type PlaceMarkerProps,
+  type PlaceMarkerKind,
+  type PlaceMarkerSize,
+  type PlaceMarkerLabels,
+} from "./PlaceMarker";
 
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";

@@ -895,6 +895,16 @@
   --page-control-gap: var(--spacing-control-gap);
   --phone-input-max-height: var(--size-container-small);
   --pin-code-gap: var(--spacing-control-gap);
+  --place-marker-size-small: var(--size-icon-xsmall);
+  --place-marker-size-medium: var(--size-icon-emphasis);
+  --place-marker-size-large: var(--size-control-small);
+  --place-marker-bg: var(--color-background-default);
+  --place-marker-icon: var(--color-icon-default);
+  --place-marker-border: var(--color-border-control);
+  --place-marker-bg-selected: var(--color-background-inverse);
+  --place-marker-icon-selected: var(--color-text-inverse);
+  --place-marker-border-selected: var(--color-background-default);
+  --place-marker-shadow: var(--shadow-component-sm);
   --popover-bg: var(--color-surface-overlay);
   --popover-radius: var(--radius-component-md);
   --popover-shadow: var(--shadow-component-lg);

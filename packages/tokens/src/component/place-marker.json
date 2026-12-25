@@ -1,0 +1,44 @@
+{
+  "place-marker": {
+    "size-small": {
+      "$value": "{size.icon.xsmall}",
+      "$type": "dimension"
+    },
+    "size-medium": {
+      "$value": "{size.icon.emphasis}",
+      "$type": "dimension"
+    },
+    "size-large": {
+      "$value": "{size.control.small}",
+      "$type": "dimension"
+    },
+    "bg": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "icon": {
+      "$value": "{color.icon.default}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "bg-selected": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "icon-selected": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "border-selected": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "shadow": {
+      "$value": "{shadow.component.sm}",
+      "$type": "shadow"
+    }
+  }
+}

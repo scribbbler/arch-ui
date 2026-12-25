@@ -92,6 +92,8 @@ const accentPairs = [
   ...on(surfaces, P + 'accent.control', 3, 'checked control'),
   ...on([P + 'background.track'], P + 'accent.border', 3, 'progress on its track'),
   /* A fill and its edge must differ, so one of them shows on a light map and the other on a dark one. */
+  ...on(['place-marker.bg'], 'place-marker.border', 3, 'place marker and its edge'),
+  ...on(['place-marker.bg-selected'], 'place-marker.border-selected', 3, 'chosen place marker and its edge'),
   ...on(['map-marker.badge-bg'], 'map-marker.badge-border', 3, 'badge on a map marker and its edge'),
 ];
 /* Reported even when they pass: the owner chose these, or WCAG exempts them. Those without a target only have a floor. */
