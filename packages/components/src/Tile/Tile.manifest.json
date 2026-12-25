@@ -1,28 +1,26 @@
 {
   "name": "Tile",
   "version": "1.0.0",
-  "description": "A selectable tile/card for option selection, similar to a large radio button or checkbox. Keyboard accessible with Enter and Space activation. Visually communicates selected and disabled states.",
+  "description": "A large area to press. In a TileGroup it is a real radio or checkbox. With href it is a link, with onClick a button, and otherwise a button that stays pressed.",
   "status": "stable",
   "accessibility": {
     "role": "button",
     "keyboardInteraction": ["Enter", "Space", "Tab", "Shift+Tab"],
-    "ariaAttributes": [
-      "aria-pressed",
-      "aria-disabled"
-    ],
+    "ariaAttributes": ["aria-pressed", "aria-disabled"],
     "notes": [
-      "The tile renders as a div with role='button' and aria-pressed reflecting the selected state.",
       "Enter and Space toggle the selected state.",
       "Disabled tiles have aria-disabled='true' and are not focusable.",
       "Focus indicator uses var(--color-border-focus) with a 2px solid outline.",
-      "Selected state is communicated via both a visual border change and aria-pressed."
+      "Selected state is communicated via both a visual border change and aria-pressed.",
+      "With a value in a TileGroup, it is a label around a real radio or checkbox.",
+      "With href it is a link, and with onClick a button. Otherwise it is a div with role='button' and aria-pressed."
     ]
   },
   "props": {
     "selected": {
       "type": "boolean",
       "default": false,
-      "description": "Whether the tile is in the selected state."
+      "description": "Selected state of a tile on its own. A TileGroup decides this for you."
     },
     "onChange": {
       "type": "(selected: boolean) => void",
@@ -36,22 +34,57 @@
     },
     "children": {
       "type": "ReactNode",
-      "description": "Tile content — label, description, icon, etc."
+      "description": "Your own content."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names."
+    },
+    "value": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Tells the tiles in a TileGroup apart. Needed there."
+    },
+    "href": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Makes it a link."
+    },
+    "onClick": {
+      "type": "(event: MouseEvent<HTMLElement>) => void",
+      "default": "undefined",
+      "description": "Makes it a button that does something, without a selected state."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a spinner. The tile cannot be used, but keeps the focus."
+    },
+    "label": {
+      "type": "ReactNode",
+      "description": "Title of the tile."
+    },
+    "description": {
+      "type": "ReactNode",
+      "description": "A line of text below the label."
+    },
+    "media": {
+      "type": "ReactNode",
+      "description": "An icon or a small picture at the start."
+    },
+    "labels": {
+      "type": "Partial<{ loading: string }>",
+      "description": "Words for screen readers."
     }
   },
   "usage": {
     "do": [
       "Use Tile for option selection where a larger touch target is beneficial.",
       "Always provide meaningful content inside the tile so users understand the option.",
-      "Group related tiles together for multi-option selection patterns."
+      "Use a TileGroup when people pick one or several tiles."
     ],
     "dont": [
-      "Do not use Tile for navigation — use Card with clickable and href instead.",
       "Do not nest interactive elements inside a Tile.",
       "Do not use Tile for binary toggles — use Toggle instead."
     ]
@@ -60,18 +93,35 @@
     "border-width-default",
     "border-width-focus",
     "border-width-strong",
+    "color-accent-control",
+    "color-accent-fill-text",
+    "color-action-destructive",
+    "color-action-destructive-text",
     "color-background-active",
     "color-background-default",
+    "color-background-disabled",
     "color-background-hover",
     "color-background-muted",
+    "color-border-control",
+    "color-border-danger",
     "color-border-disabled",
     "color-border-focus",
+    "color-field-bg",
+    "color-icon-disabled",
     "color-surface-raised",
     "color-text-default",
     "color-text-disabled",
+    "color-text-subtle",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
+    "radius-component-full",
+    "radius-component-sm",
+    "size-icon-large",
+    "size-icon-small",
+    "size-selection-box",
+    "size-selection-dot",
     "spacing-component-lg",
+    "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-focus-offset",
@@ -86,5 +136,6 @@
     "typography-scale-label-medium-line-height",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height"
-  ]
+  ],
+  "relatedComponents": ["TileGroup", "Radio", "Checkbox", "Card"]
 }

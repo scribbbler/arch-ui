@@ -1,7 +1,8 @@
 ---
 sidebar_label: Check
 title: "Check"
-description: "A toggle control that allows a user to select or deselect an option with checked, indeterminate, and error states."
+description: "Another name for the checkbox."
+keywords: [tick box]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
@@ -12,179 +13,26 @@ import TabItem from '@theme/TabItem';
 import { Checkbox } from '../../../../packages/components/src/Checkbox';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '24px', alignItems: 'center'}}>
-    <Checkbox checked onChange={() => {}}>Checked</Checkbox>
-    <Checkbox onChange={() => {}}>Unchecked</Checkbox>
-    <Checkbox indeterminate onChange={() => {}}>Indeterminate</Checkbox>
-  </div>
-</div>
+<Demo>
+  <Checkbox checked onChange={() => {}}>Remind me</Checkbox>
+</Demo>
 
-**Common alternative names**
-
-Checkbox, tick box, check mark
-
----
-
-## Anatomy
-
-A check is composed of a square container and a state icon. The container is always visible, while the icon changes depending on state — a checkmark when checked, a horizontal dash when indeterminate, or empty when unchecked.
-
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '40px', alignItems: 'center'}}>
-
-<div style={{textAlign: 'center'}}>
-  <Checkbox onChange={() => {}}>Label</Checkbox>
-  <div style={{marginTop: '12px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Square container<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-</div>
-
-<div style={{textAlign: 'center'}}>
-  <Checkbox checked onChange={() => {}}>Label</Checkbox>
-  <div style={{marginTop: '12px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Checkmark icon<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-</div>
-
-<div style={{textAlign: 'center'}}>
-  <Checkbox indeterminate onChange={() => {}}>Label</Checkbox>
-  <div style={{marginTop: '12px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Indeterminate icon<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-</div>
-
-<div style={{textAlign: 'center'}}>
-  <Checkbox checked isError onChange={() => {}}>Label</Checkbox>
-  <div style={{marginTop: '12px', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Error state<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-</div>
-
-</div>
-</div>
-
-Usage guidelines coming soon.
+This is another name for the same component. Everything about it is on the page for [Checkbox](/components/checkbox).
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
-
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-Check is the display name for the Checkbox component. Import and use `Checkbox` from the component library.
-
-```jsx
-import { Checkbox } from '@superuikit/components';
-
-function Example() {
-  const [checked, setChecked] = React.useState(false);
-
-  return (
-    <Checkbox
-      checked={checked}
-      onChange={(e) => setChecked(e.target.checked)}
-    >
-      Accept terms and conditions
-    </Checkbox>
-  );
-}
-```
-
-### Indeterminate state
-
-Used to represent a partially selected group, such as a "select all" checkbox where only some children are checked.
-
-```jsx
-<Checkbox
-  indeterminate={true}
-  onChange={handleSelectAll}
->
-  Select all
-</Checkbox>
-```
-
----
-
-### Label placement
-
-Position the label relative to the checkbox using the `labelPlacement` prop.
-
-```jsx
-<Checkbox labelPlacement="start">Label before checkbox</Checkbox>
-<Checkbox labelPlacement="top">Label above</Checkbox>
-<Checkbox labelPlacement="bottom">Label below</Checkbox>
-```
-
----
-
-## Props
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `checked` | `boolean` | `false` | Whether the checkbox is checked. |
-| `indeterminate` | `boolean` | `false` | Shows an indeterminate (mixed) state. Sets `aria-checked="mixed"`. |
-| `disabled` | `boolean` | `false` | Disables the checkbox. |
-| `isError` | `boolean` | `false` | Shows error styling with a danger border. |
-| `onChange` | `(e: ChangeEvent) => void` | `undefined` | Called when the checked state changes. |
-| `children` | `ReactNode` | `undefined` | Label content rendered next to the checkbox. |
-| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | Position of the label relative to the checkbox. |
-| `className` | `string` | `undefined` | Additional CSS class names for the wrapper. |
-| `id` | `string` | auto-generated | Forwarded to the native input element. |
-| `name` | `string` | `undefined` | Name attribute forwarded to the native input. |
-| `value` | `string` | `undefined` | Value attribute forwarded to the native input. |
-
----
-
-## Accessibility
-
-- Renders a real `<input type="checkbox">` that is visually hidden but accessible to screen readers and keyboard navigation.
-- The indeterminate state sets `aria-checked="mixed"` for assistive technology.
-- Error state sets `aria-invalid` on the input.
-- Focus is indicated with a visible outline using `color-border-focus`.
-- Minimum touch target of 44px is enforced.
-
----
-
-## Best practices
-
-**Do:**
-- Use Check for binary choices or multi-select lists.
-- Provide a visible label through the `children` prop whenever possible.
-- Use `indeterminate` for parent checkboxes that represent a partially selected group.
-
-**Don't:**
-- Do not use Check for mutually exclusive options -- use Radio instead.
-- Do not use Check as a toggle switch for instant actions -- use Toggle/Switch instead.
-
----
-
-## Design tokens
-
-| Token | Role |
-|---|---|
-| `checkbox-border` | Border when unchecked |
-| `checkbox-bg`, `checkbox-bg-hover`, `checkbox-bg-active` | Background when unchecked |
-| `checkbox-bg-checked`, `checkbox-bg-checked-hover`, `checkbox-bg-checked-active` | Background when checked or mixed |
-| `checkbox-mark` | Check mark and dash |
-| `color-border-danger`, `color-action-destructive` | Error state |
-| `color-background-disabled`, `color-border-disabled`, `color-icon-disabled` | Disabled |
-| `color-border-focus` | Focus ring |
-| `checkbox-gap` | Space between the box and the label |
-| `checkbox-radius` | Corners |
+In code it is called `Checkbox`. See [Checkbox](/components/checkbox?tab=build).
 
 </TabItem>
 </Tabs>

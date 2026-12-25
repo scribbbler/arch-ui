@@ -1,13 +1,13 @@
 import React, { forwardRef, useId, useEffect, useRef } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
-import { useCheckboxGroup } from '../CheckboxGroup';
+import { useGroupedCheckbox } from '../CheckboxGroup/checkboxGroupContext';
 import './CheckboxV2.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export interface CheckboxV2Props {
-  /** Whether the checkbox is checked. */
+  /** Whether the checkbox is checked. A CheckboxGroup with a `value` decides this for you. */
   checked?: boolean;
   /** Called with the new checked state when toggled. */
   onChange?: (checked: boolean) => void;
@@ -21,6 +21,10 @@ export interface CheckboxV2Props {
   indeterminate?: boolean;
   /** Shows error styling. Border changes to color-border-danger. */
   error?: boolean;
+  /** name attribute forwarded to the native input. */
+  name?: string;
+  /** value attribute forwarded to the native input. A CheckboxGroup uses it to tell which one is checked. */
+  value?: string;
   /** Additional CSS class names for the wrapper. */
   className?: string;
 }
@@ -44,20 +48,33 @@ export interface CheckboxV2Props {
  */
 const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function CheckboxV2(
   {
-    checked = false,
+    checked: checkedProp = false,
     onChange,
     label,
     description,
     disabled: disabledProp = false,
     indeterminate = false,
-    error = false,
+    error: errorProp = false,
+    name: nameProp,
+    value,
     className,
   },
   ref
 ) {
   const generatedId = useId();
-  const group = useCheckboxGroup();
-  const disabled = disabledProp || group.disabled;
+  const {
+    name,
+    checked,
+    disabled,
+    invalid: error,
+    toggle,
+  } = useGroupedCheckbox({
+    value,
+    name: nameProp,
+    checked: checkedProp,
+    disabled: disabledProp,
+    invalid: errorProp,
+  });
   const inputId = `superui-checkbox-v2-${generatedId}`;
   const descriptionId = description ? `superui-checkbox-v2-desc-${generatedId}` : undefined;
 
@@ -72,9 +89,8 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
   }, [indeterminate, resolvedRef]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (onChange) {
-      onChange(e.target.checked);
-    }
+    toggle(e.target.checked);
+    onChange?.(e.target.checked);
   };
 
   const wrapperClasses = [
@@ -96,6 +112,8 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
         type="checkbox"
         className="superui-checkbox-v2__input"
         checked={checked}
+        name={name}
+        value={value}
         disabled={disabled}
         onChange={handleChange}
         aria-checked={indeterminate ? 'mixed' : checked}

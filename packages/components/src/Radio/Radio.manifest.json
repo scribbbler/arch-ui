@@ -5,7 +5,13 @@
   "status": "stable",
   "accessibility": {
     "role": "radio",
-    "keyboardInteraction": ["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"],
+    "keyboardInteraction": [
+      "Space",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight"
+    ],
     "ariaAttributes": ["aria-checked", "aria-disabled"],
     "notes": [
       "A real <input type=\"radio\"> is rendered and visually hidden; the styled circle is a presentation layer.",
@@ -59,6 +65,11 @@
     "id": {
       "type": "string",
       "description": "Id for the native input. Generated when omitted."
+    },
+    "error": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows error styling. A RadioGroup or FormControl can do this too."
     }
   },
   "usage": {

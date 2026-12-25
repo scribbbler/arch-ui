@@ -1,5 +1,6 @@
 import React, { forwardRef, useId } from 'react';
 import { useParentRadioGroup } from '../RadioGroup';
+import { useFormControl } from '../FormControl/index';
 import './Radio.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -26,6 +27,8 @@ export interface RadioProps {
   name?: string;
   /** Disables this radio. Also disabled if parent RadioGroup is disabled. */
   disabled?: boolean;
+  /** Shows error styling. A RadioGroup or FormControl can do this too. */
+  error?: boolean;
   /** Label content rendered next to the radio circle. */
   children?: React.ReactNode;
   /** Additional CSS class names for the wrapper. */
@@ -62,6 +65,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
     onChange,
     name,
     disabled: disabledProp = false,
+    error = false,
     children,
     className,
     id: idProp,
@@ -72,7 +76,9 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   const inputId = idProp ?? `superui-radio-${generatedId}`;
 
   const group = useParentRadioGroup();
-  const isDisabled = disabledProp || Boolean(group?.disabled);
+  const control = useFormControl();
+  const isDisabled = disabledProp || Boolean((group ?? control).disabled);
+  const isInvalid = error || Boolean((group ?? control).invalid);
   /* undefined means that the browser keeps track. The stylesheet reads :checked, because a
      radio gets no event when another one in its set is selected. */
   const isSelected = group ? group.value === value : checked;
@@ -81,6 +87,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
     'superui-radio',
     isSelected && 'superui-radio--selected',
     isDisabled && 'superui-radio--disabled',
+    isInvalid && 'superui-radio--error',
     className,
   ]
     .filter(Boolean)
@@ -107,6 +114,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         checked={isSelected}
         defaultChecked={isSelected === undefined ? defaultChecked : undefined}
         disabled={isDisabled}
+        required={group?.required}
         onChange={handleChange}
         aria-checked={isSelected}
       />

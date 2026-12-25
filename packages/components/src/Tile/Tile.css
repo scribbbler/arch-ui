@@ -69,96 +69,148 @@
   box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-disabled);
 }
 
-/* ─── Header container ───────────────────────────────────────────────────────── */
+/* ─── Error ──────────────────────────────────────────────────────────────────── */
 
-.superui-tile__header {
+.superui-tile--error.superui-tile--selection:not(.superui-tile--disabled) {
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-danger);
+}
+
+.superui-tile--error.superui-tile--selected:not(.superui-tile--disabled) {
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-border-danger);
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────────── */
+
+.superui-tile--loading {
+  cursor: progress;
+}
+
+/* ─── Content ────────────────────────────────────────────────────────────────── */
+
+.superui-tile__layout {
   display: flex;
-  align-items: center;
-  margin-block-end: var(--spacing-component-lg);
+  align-items: flex-start;
+  gap: var(--spacing-component-md);
 }
 
-.superui-tile__header--between {
-  justify-content: space-between;
-}
-
-.superui-tile__header--start {
-  justify-content: flex-start;
-}
-
-.superui-tile__header--end {
-  justify-content: flex-end;
-}
-
-.superui-tile__header--center {
-  justify-content: center;
-}
-
-/* ─── Leading / Trailing content ─────────────────────────────────────────────── */
-
-.superui-tile__leading-content {
-  margin-inline-end: var(--spacing-component-sm);
-  color: inherit;
-}
-
-.superui-tile__leading-content:last-child {
-  margin-inline-end: 0;
-}
-
-.superui-tile__trailing-content {
-  color: inherit;
-}
-
-/* ─── Body container ─────────────────────────────────────────────────────────── */
-
-.superui-tile__body {
-  width: 100%;
+.superui-tile__media {
   display: flex;
+  flex-shrink: 0;
 }
 
-.superui-tile__body--start {
-  justify-content: flex-start;
+.superui-tile__media svg {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
-.superui-tile__body--center {
-  justify-content: center;
-}
-
-.superui-tile__body--end {
-  justify-content: flex-end;
-}
-
-.superui-tile__body-content {
+.superui-tile__text {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: start;
+  gap: var(--spacing-component-xs);
+  min-inline-size: 0;
+  overflow-wrap: break-word;
 }
-
-/* ─── Label ──────────────────────────────────────────────────────────────────── */
 
 .superui-tile__label {
-  margin: 0;
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);
-  color: inherit;
 }
 
-/* ─── Paragraph ──────────────────────────────────────────────────────────────── */
-
-.superui-tile__paragraph {
-  margin: 0;
-  margin-block-start: var(--spacing-component-xs);
+.superui-tile__description {
+  color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-tile--disabled .superui-tile__description {
   color: inherit;
 }
 
-/* ─── Tile group ─────────────────────────────────────────────────────────────── */
-
-.superui-tile-group {
+.superui-tile__spinner {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-component-lg);
+  flex-shrink: 0;
+}
+
+/* ─── Radio or checkbox ──────────────────────────────────────────────────────── */
+/* The real one is hidden. The mark shows if people can pick one tile or several. */
+
+.superui-tile__input {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.superui-tile:has(> .superui-tile__input) {
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+.superui-tile:has(> .superui-tile__input:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-tile__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--size-selection-box);
+  block-size: var(--size-selection-box);
+  border: var(--border-width-strong) solid var(--color-border-control);
+  background-color: var(--color-field-bg);
+  color: var(--color-accent-fill-text);
+}
+
+.superui-tile__mark--box {
+  border-radius: var(--radius-component-sm);
+}
+
+.superui-tile__mark--circle {
+  border-radius: var(--radius-component-full);
+}
+
+.superui-tile__mark svg {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  stroke: currentColor;
+  stroke-width: var(--border-width-strong);
+}
+
+.superui-tile--selected .superui-tile__mark {
+  border-color: var(--color-accent-control);
+  background-color: var(--color-accent-control);
+}
+
+.superui-tile--selected .superui-tile__mark--circle::after {
+  content: '';
+  inline-size: var(--size-selection-dot);
+  block-size: var(--size-selection-dot);
+  border-radius: var(--radius-component-full);
+  background-color: currentColor;
+}
+
+.superui-tile--error .superui-tile__mark {
+  border-color: var(--color-border-danger);
+}
+
+.superui-tile--error.superui-tile--selected .superui-tile__mark {
+  border-color: var(--color-action-destructive);
+  background-color: var(--color-action-destructive);
+  color: var(--color-action-destructive-text);
+}
+
+.superui-tile.superui-tile--disabled .superui-tile__mark {
+  border-color: var(--color-border-disabled);
+  background-color: var(--color-background-disabled);
+  color: var(--color-icon-disabled);
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
@@ -197,5 +249,21 @@
 
   .superui-tile--disabled::after {
     border-color: GrayText;
+  }
+
+  /* The browser empties the mark, so what is in it takes the text color. */
+  .superui-tile .superui-tile__mark.superui-tile__mark {
+    forced-color-adjust: auto;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .superui-tile .superui-tile__mark--circle.superui-tile__mark::after {
+    forced-color-adjust: preserve-parent-color;
+  }
+
+  .superui-tile.superui-tile--disabled .superui-tile__mark.superui-tile__mark {
+    border-color: GrayText;
+    color: GrayText;
   }
 }

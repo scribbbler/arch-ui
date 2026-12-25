@@ -6,7 +6,12 @@
   "accessibility": {
     "role": "checkbox",
     "keyboardInteraction": ["Space"],
-    "ariaAttributes": ["aria-checked", "aria-disabled", "aria-invalid", "aria-describedby"],
+    "ariaAttributes": [
+      "aria-checked",
+      "aria-disabled",
+      "aria-invalid",
+      "aria-describedby"
+    ],
     "notes": [
       "A real <input type=\"checkbox\"> is rendered and visually hidden; the styled box is a presentation layer.",
       "The indeterminate state is set via the indeterminate DOM property and aria-checked=\"mixed\".",
@@ -55,6 +60,16 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the wrapper element."
+    },
+    "value": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Sent with a form. A CheckboxGroup uses it to tell which one is checked."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name in a form."
     }
   },
   "usage": {
@@ -71,42 +86,42 @@
     ]
   },
   "tokens": [
-    "checkbox-gap",
-    "size-target-minimum",
-    "checkbox-size",
-    "spacing-component-xs",
-    "typography-scale-paragraph-medium-line-height",
-    "checkbox-border-width",
-    "checkbox-border",
-    "checkbox-radius",
+    "border-width-focus",
+    "border-width-strong",
     "checkbox-bg",
+    "checkbox-bg-active",
+    "checkbox-bg-checked",
+    "checkbox-bg-checked-active",
+    "checkbox-bg-checked-hover",
+    "checkbox-bg-hover",
+    "checkbox-border",
+    "checkbox-border-focus",
+    "checkbox-border-width",
+    "checkbox-gap",
+    "checkbox-mark",
+    "checkbox-radius",
+    "checkbox-size",
+    "color-action-destructive",
+    "color-action-destructive-text",
+    "color-background-disabled",
+    "color-border-danger",
+    "color-border-disabled",
+    "color-border-focus",
+    "color-icon-disabled",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "size-icon-small",
-    "checkbox-mark",
-    "border-width-strong",
-    "checkbox-bg-checked",
-    "checkbox-bg-hover",
-    "checkbox-bg-checked-hover",
-    "checkbox-bg-active",
-    "checkbox-bg-checked-active",
-    "checkbox-border-focus",
-    "border-width-focus",
-    "color-border-focus",
-    "spacing-focus-offset",
-    "color-border-danger",
-    "color-action-destructive",
-    "color-action-destructive-text",
-    "color-border-disabled",
-    "color-background-disabled",
-    "color-icon-disabled",
+    "size-target-minimum",
+    "spacing-component-xs",
     "spacing-control-gap-small",
-    "typography-scale-paragraph-medium-font-size",
+    "spacing-focus-offset",
     "typography-emphasis-regular",
-    "color-text-default",
     "typography-line-height-text",
-    "color-text-disabled",
-    "typography-scale-paragraph-small-font-size",
-    "color-text-subtle"
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size"
   ]
 }

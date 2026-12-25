@@ -46,7 +46,7 @@ ButtonTimed — A Button with a built-in countdown.
 Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
 Card — A surface container for grouping related content with optional clickability.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
-CheckboxGroup — A fieldset container for grouping Checkbox components.
+CheckboxGroup — A group of checkboxes with a heading, an error message and an optional "select all" on top.
 CheckboxV2 — An enhanced checkbox component with built-in label and description text support.
 Code — Inline code snippets or block-level code samples.
 Combobox — A field with a list to search and choose from. Takes one choice or several, groups, pictures, new entries, and results from a server.
@@ -97,7 +97,7 @@ ProgressBar — A linear progress indicator for determinate and indeterminate op
 ProgressCircle — A circle that fills to show progress. ProgressPill does it as a pill with words, and Countdown shows the time left as either.
 ProgressSteps — A step indicator for multi-step flows.
 Radio — A radio input with custom-styled visual overlay.
-RadioGroup — A fieldset container for Radio and RadioV2 components with arrow key navigation.
+RadioGroup — A group of Radio or RadioV2 with a heading, an error message and arrow keys.
 RadioV2 — An enhanced radio button component with built-in label and description text support.
 RangeSlider — A slider with two handles, for a lowest and a highest value.
 Rating — A star rating input component.
@@ -124,7 +124,8 @@ TabsMotion — An animated tab component with a sliding underline indicator that
 Tag — A removable categorisation label with optional icon.
 TagGroup — A container for managing a set of Tags with add and remove capabilities.
 Textarea — A multi-line text input with auto-resize mode.
-Tile — A selectable tile/card for option selection, similar to a large radio button or checkbox.
+Tile — A large area to press: a choice in a TileGroup, a link or a button.
+TileGroup — Lets people pick one or several tiles. They are real radios or checkboxes.
 Timepicker — A field for a time, with a list of times. People can type too.
 TimezonePicker — A searchable timezone selection dropdown.
 Toast — A short message that goes away by itself, shown with the useToast hook.

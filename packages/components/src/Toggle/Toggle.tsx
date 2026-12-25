@@ -18,6 +18,14 @@ export interface ToggleProps
   children?: React.ReactNode;
   /** Size variant. xs = 28px wide track, sm = 40px, md = 52px. Defaults to 'md'. */
   size?: ToggleSize;
+  /** Side of the label. Use 'start' for a list of settings. Defaults to 'end'. */
+  labelPlacement?: 'start' | 'end';
+  /** Takes the whole width, with the label and the switch at opposite ends. */
+  fullWidth?: boolean;
+  /** Icon in the handle while it is on. Not shown at size xs. */
+  onIcon?: React.ReactNode;
+  /** Icon in the handle while it is off. Not shown at size xs. */
+  offIcon?: React.ReactNode;
   /** Additional CSS class names applied to the outermost wrapper element. */
   className?: string;
 }
@@ -51,6 +59,10 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
     onChange,
     children,
     size = 'md',
+    labelPlacement = 'end',
+    fullWidth = false,
+    onIcon,
+    offIcon,
     className,
     id: idProp,
     ...rest
@@ -65,10 +77,15 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
   const disabled = disabledProp ?? ctx.disabled;
   const required = rest.required ?? ctx.required;
 
+  const hasIcons = size !== 'xs' && (onIcon != null || offIcon != null);
+
   const wrapperClasses = [
     'superui-toggle',
     `superui-toggle--${size}`,
     disabled ? 'superui-toggle--disabled' : '',
+    labelPlacement === 'start' && 'superui-toggle--label-start',
+    fullWidth && 'superui-toggle--full-width',
+    hasIcons && 'superui-toggle--with-icons',
     className,
   ]
     .filter(Boolean)
@@ -92,7 +109,14 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
         className="superui-toggle__input"
       />
       <span className="superui-toggle__track" aria-hidden="true">
-        <span className="superui-toggle__thumb" />
+        <span className="superui-toggle__thumb">
+          {hasIcons && (
+            <>
+              <span className="superui-toggle__icon superui-toggle__icon--on">{onIcon}</span>
+              <span className="superui-toggle__icon superui-toggle__icon--off">{offIcon}</span>
+            </>
+          )}
+        </span>
       </span>
       {children && (
         <span className="superui-toggle__label">{children}</span>

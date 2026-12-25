@@ -1,5 +1,6 @@
 import React, { forwardRef, useId } from 'react';
 import { useParentRadioGroup } from '../RadioGroup';
+import { useFormControl } from '../FormControl/index';
 import './RadioV2.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -85,7 +86,9 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
   const descriptionId = description ? `superui-radio-v2-desc-${generatedId}` : undefined;
 
   const group = useParentRadioGroup();
-  const disabled = disabledProp || Boolean(group?.disabled);
+  const control = useFormControl();
+  const disabled = disabledProp || Boolean((group ?? control).disabled);
+  const isInvalid = error || Boolean((group ?? control).invalid);
   /* A group can only select a radio that has a value.
      undefined means that the browser keeps track. The stylesheet reads :checked, because a
      radio gets no event when another one in its set is selected. */
@@ -101,7 +104,7 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
     'superui-radio-v2',
     checked && 'superui-radio-v2--selected',
     disabled && 'superui-radio-v2--disabled',
-    error && 'superui-radio-v2--error',
+    isInvalid && 'superui-radio-v2--error',
     className,
   ]
     .filter(Boolean)
@@ -119,6 +122,7 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
         checked={checked}
         defaultChecked={checked === undefined ? defaultChecked : undefined}
         disabled={disabled}
+        required={group?.required}
         onChange={handleChange}
         aria-checked={checked}
         aria-invalid={error || undefined}

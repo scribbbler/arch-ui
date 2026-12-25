@@ -54,3 +54,19 @@ export const DisabledGroup: Story = {
     ),
   },
 };
+
+const days = (
+  <>
+    <Checkbox value="mon">Monday</Checkbox>
+    <Checkbox value="wed">Wednesday</Checkbox>
+    <Checkbox value="fri">Friday</Checkbox>
+  </>
+);
+
+export const SelectAll: Story = {
+  args: { legend: 'Which days suit you?', selectAllLabel: 'Every day', defaultValue: ['mon'], children: days },
+};
+
+export const GroupError: Story = {
+  args: { legend: 'Which days suit you?', required: true, errorMessage: 'Pick at least one day.', children: days },
+};

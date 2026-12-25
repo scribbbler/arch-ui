@@ -1,13 +1,13 @@
 import React, { forwardRef, useId, useEffect, useRef } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
-import { useCheckboxGroup } from '../CheckboxGroup';
+import { useGroupedCheckbox } from '../CheckboxGroup/checkboxGroupContext';
 import './Checkbox.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export interface CheckboxProps {
-  /** Whether the checkbox is checked. */
+  /** Whether the checkbox is checked. A CheckboxGroup with a `value` decides this for you. */
   checked?: boolean;
   /** Whether the checkbox is in an indeterminate state. Sets aria-checked="mixed". */
   indeterminate?: boolean;
@@ -27,7 +27,7 @@ export interface CheckboxProps {
   id?: string;
   /** name attribute forwarded to the native input. */
   name?: string;
-  /** value attribute forwarded to the native input. */
+  /** value attribute forwarded to the native input. A CheckboxGroup uses it to tell which one is checked. */
   value?: string;
 }
 
@@ -46,23 +46,34 @@ export interface CheckboxProps {
  */
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   {
-    checked = false,
+    checked: checkedProp = false,
     indeterminate = false,
     disabled: disabledProp = false,
-    isError = false,
+    isError: isErrorProp = false,
     onChange,
     children,
     labelPlacement = 'end',
     className,
     id: idProp,
-    name,
+    name: nameProp,
     value,
   },
   ref
 ) {
   const generatedId = useId();
-  const group = useCheckboxGroup();
-  const disabled = disabledProp || group.disabled;
+  const {
+    name,
+    checked,
+    disabled,
+    invalid: isError,
+    toggle,
+  } = useGroupedCheckbox({
+    value,
+    name: nameProp,
+    checked: checkedProp,
+    disabled: disabledProp,
+    invalid: isErrorProp,
+  });
   const inputId = idProp ?? `superui-checkbox-${generatedId}`;
 
   /* Apply indeterminate DOM property — cannot be done via HTML attribute */
@@ -98,7 +109,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
         className="superui-checkbox__input"
         checked={checked}
         disabled={disabled}
-        onChange={onChange}
+        onChange={(event) => {
+          toggle(event.target.checked);
+          onChange?.(event);
+        }}
         name={name}
         value={value}
         aria-checked={indeterminate ? 'mixed' : checked}

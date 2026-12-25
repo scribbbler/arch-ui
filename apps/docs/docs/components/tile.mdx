@@ -1,8 +1,9 @@
 ---
 sidebar_label: Tile
 title: "Tile"
-description: "A contained, card-like surface used to group related content or actions into a single interactive unit."
-eyebrow: "CONTENT DISPLAY"
+description: "A large area to press, for picking one or several options, or for a shortcut."
+keywords: [selection card, option card, radio card, choice card]
+eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
 ---
@@ -10,355 +11,185 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Tile } from '../../../../packages/components/src/Tile';
-import { Card, CardBody } from '../../../../packages/components/src/Card';
-import { Checkbox } from '../../../../packages/components/src/Checkbox';
-import { Radio } from '../../../../packages/components/src/Radio';
-import { RadioGroup } from '../../../../packages/components/src/RadioGroup';
-import { Toggle } from '../../../../packages/components/src/Toggle';
-import { Badge } from '../../../../packages/components/src/Badge';
-import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { TileGroup } from '../../../../packages/components/src/TileGroup';
+import { BackHandIcon } from '@superuikit/icons/BackHandIcon';
+import { BrushIcon } from '@superuikit/icons/BrushIcon';
+import { CycleIcon } from '@superuikit/icons/CycleIcon';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+export const nothing = () => {};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center'}}>
-    <Tile onChange={() => {}}>Default tile</Tile>
-    <Tile selected onChange={() => {}}>Selected tile</Tile>
-    <Tile disabled>Disabled tile</Tile>
-  </div>
-</div>
+<Demo>
+  <TileGroup legend="Class" defaultValue="wheel">
+    <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" media={<CycleIcon />} />
+    <Tile value="hand" label="Hand building" description="Fridays, 4 pm" media={<BackHandIcon />} />
+    <Tile value="glaze" label="Glazing" description="Full until May" media={<BrushIcon />} disabled />
+  </TileGroup>
+</Demo>
 
-**Common alternative names**
+## Pick it when
 
-Card, Grid item, Content block
+- There are two to six options, and a line of text or a picture helps people choose.
+- The choice matters, like a plan or a class.
 
----
+### When something else fits better
 
-## Anatomy
+| You have | Use |
+|----------|-----|
+| Short options in a form | [Radio](/components/radio) or [Checkbox](/components/checkbox) |
+| Many options | [Select](/components/select) |
+| Something to read, not to pick | [Card](/components/card) |
 
-A tile is composed of a container surface with optional leading and trailing content slots, a label, and supporting paragraph text. Each slot supports multiple content configurations.
+## Make it helpful
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '140px 1fr 140px', gap: '0', alignItems: 'start'}}>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '8px', paddingRight: '16px', paddingTop: '16px'}}>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px'}}>Label<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Recommended)</span><div style={{width: '24px', height: '1px', background: '#DE1135', flexShrink: 0}}></div></div>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px'}}>Paragraph<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span><div style={{width: '24px', height: '1px', background: '#DE1135', flexShrink: 0}}></div></div>
-    </div>
-    <div style={{position: 'relative'}}>
-      <div style={{display: 'flex', justifyContent: 'space-between', marginBottom: '8px'}}>
-        <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Leading content<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span><div style={{width: '1px', height: '12px', background: '#DE1135', margin: '4px auto 0'}}></div></div>
-        <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Trailing content<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span><div style={{width: '1px', height: '12px', background: '#DE1135', margin: '4px auto 0'}}></div></div>
-      </div>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
-            <div style={{width: '24px', height: '24px', background: '#E2E2E2', borderRadius: '4px', flexShrink: 0}}></div>
-            <div style={{flex: 1}}>
-              <div style={{fontSize: '14px', fontWeight: 600, color: '#282828'}}>Tile label</div>
-              <div style={{fontSize: '12px', color: '#727272', marginTop: '2px'}}>Supporting paragraph text</div>
-              <div style={{fontSize: '12px', color: '#727272', marginTop: '1px'}}>Additional line</div>
-            </div>
-            <ChevronRightIcon style={{width: '16px', height: '16px', color: '#727272'}} />
-          </div>
-        </CardBody>
-      </Card>
-      <div style={{textAlign: 'center', marginTop: '8px'}}>
-        <div style={{width: '1px', height: '12px', background: '#DE1135', margin: '0 auto'}}></div>
-        <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Container<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-      </div>
-    </div>
-    <div style={{paddingLeft: '16px'}}></div>
-  </div>
-</div>
+### Let people pick several
 
-### Leading content
+Squares in place of circles show that more than one is fine.
 
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '12px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-          <div style={{fontSize: '11px', color: '#727272', marginTop: '2px'}}>Paragraph</div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>None</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-            <div style={{width: '24px', height: '24px', background: '#E2E2E2', borderRadius: '4px', flexShrink: 0}}></div>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Artwork medium</div>
-    <p style={{fontSize: '11px', color: '#5E5E5E', margin: '2px 0 0'}}>24 x 24</p>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-            <div style={{width: '36px', height: '36px', background: '#E2E2E2', borderRadius: '4px', flexShrink: 0}}></div>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Artwork large</div>
-    <p style={{fontSize: '11px', color: '#5E5E5E', margin: '2px 0 0'}}>36 x 36</p>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-            <div style={{width: '48px', height: '48px', background: '#E2E2E2', borderRadius: '4px', flexShrink: 0}}></div>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Artwork custom</div>
-    <p style={{fontSize: '11px', color: '#5E5E5E', margin: '2px 0 0'}}>> 36</p>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-            <span style={{fontSize: '13px', fontWeight: 700, color: '#282828'}}>A</span>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Label</div>
-  </div>
-</div>
+<Demo>
+  <TileGroup legend="What do you want to make?" multiple defaultValue={['cups']}>
+    <Tile value="cups" label="Cups" />
+    <Tile value="bowls" label="Bowls" />
+    <Tile value="vases" label="Vases" />
+  </TileGroup>
+</Demo>
 
----
+### Say what is wrong
 
-### Trailing content
+<Demo>
+  <TileGroup legend="Class" required errorMessage="Pick a class to go on.">
+    <Tile value="wheel" label="Wheel throwing" />
+    <Tile value="hand" label="Hand building" />
+  </TileGroup>
+</Demo>
 
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-          <div style={{fontSize: '11px', color: '#727272', marginTop: '2px'}}>Paragraph</div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>None</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-            <Badge variant="danger" size="sm">3</Badge>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Badge</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-            <div style={{display: 'flex', alignItems: 'center', gap: '4px'}}>
-              <div style={{textAlign: 'right'}}>
-                <div style={{fontSize: '12px', fontWeight: 600}}>Value</div>
-                <div style={{fontSize: '10px', color: '#727272'}}>Detail</div>
-              </div>
-              <ChevronRightIcon style={{width: '14px', height: '14px', color: '#727272'}} />
-            </div>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Label / paragraph / chevron</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-            <ChevronRightIcon style={{width: '14px', height: '14px', color: '#727272'}} />
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Chevron</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-            <div style={{textAlign: 'right'}}>
-              <div style={{fontSize: '12px', fontWeight: 600}}>Value</div>
-              <div style={{fontSize: '10px', color: '#727272'}}>Detail</div>
-            </div>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Label / paragraph</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-            <Checkbox checked onChange={() => {}} aria-label="Check" />
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Check</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-            <RadioGroup legend="Selection" name="tile-radio-demo" value="on" onChange={() => {}}>
-              <Radio value="on" />
-            </RadioGroup>
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Radio</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '20px 12px', display: 'flex', justifyContent: 'center'}}>
-      <Card>
-        <CardBody>
-          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div style={{fontSize: '13px', fontWeight: 600, color: '#282828'}}>Label</div>
-            <Toggle checked onChange={() => {}} aria-label="Switch" />
-          </div>
-        </CardBody>
-      </Card>
-    </div>
-    <div style={{fontSize: '13px', fontWeight: 700, marginTop: '8px'}}>Switch</div>
-  </div>
-</div>
+### Use it as a shortcut
 
-Usage guidelines coming soon.
+A gray tile does something right away, or opens a page.
+
+<Demo>
+  <Tile label="Book a class" description="Next one is on Monday" onClick={nothing} />{' '}
+  <Tile label="See the studio" href="#tile" />{' '}
+  <Tile label="Saving" loading onClick={nothing} />
+</Demo>
+
+## Watch out for
+
+- **Don't put buttons or links in a tile.** The whole tile is one.
+- **Don't pick for people** if the choice costs money.
+- **Keep the text short,** and the same length in each tile.
+
+## Make it work for everyone
+
+- **Tiles in a group are real radios and checkboxes.** The arrow keys, Space and forms work as people know them.
+- **The mark shows what is picked,** not only the color.
+- **Say why a tile can't be picked,** like "Full until May".
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Option 1 | Wheel throwing |
+| Not available | Full until May |
+| Selection required | Pick a class to go on. |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Tile, TileGroup } from '@superuikit/components';
 
-Content guidelines coming soon.
+export function ClassPicker() {
+  const [course, setCourse] = useState('wheel');
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Tile } from '@superuikit/components';
-
-<Tile onClick={() => navigate('/rides')}>
-  <Tile.Image src="/images/rides.png" alt="Rides" />
-  <Tile.Content>
-    <Tile.Title>Rides</Tile.Title>
-    <Tile.Description>Request a ride in minutes</Tile.Description>
-  </Tile.Content>
-</Tile>
+  return (
+    <TileGroup legend="Class" value={course} onChange={setCourse}>
+      <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" />
+      <Tile value="hand" label="Hand building" description="Fridays, 4 pm" />
+    </TileGroup>
+  );
+}
 ```
 
-### Selection tiles
+<h2 id="rules">Rules</h2>
 
-Use tiles as selectable options in a group, similar to radio buttons or checkboxes.
+- In a `TileGroup`, give each tile a `value`.
+- With `multiple`, `value` and `onChange` use an array.
+- Use `href` or `onClick` for a shortcut, not in a group.
+- Never put another control inside a tile.
 
-```jsx
-<TileGroup value={selected} onChange={setSelected}>
-  <Tile value="standard" label="Standard" description="Affordable rides" />
-  <Tile value="premium" label="Premium" description="High-end vehicles" />
-  <Tile value="xl" label="XL" description="Fits up to 6" />
-</TileGroup>
-```
+<h2 id="props">Props</h2>
 
----
-
-### Tile with icon
-
-```jsx
-<Tile>
-  <Tile.Icon><StarIcon filled /></Tile.Icon>
-  <Tile.Content>
-    <Tile.Title>Favourites</Tile.Title>
-  </Tile.Content>
-</Tile>
-```
-
----
-
-## Expected props
-
-### TileProps
+<h3>Tile</h3>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `onClick` | `() => void` | -- | Click handler. Makes the tile interactive. |
-| `selected` | `boolean` | `false` | Whether the tile is in a selected state. |
-| `disabled` | `boolean` | `false` | Disables interaction. |
-| `children` | `ReactNode` | -- | Tile content. Use sub-components for structure. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `label`, `description` | `ReactNode` | | |
+| `media` | `ReactNode` | | Icon or small picture at the start |
+| `children` | `ReactNode` | | Your own content, below the text |
+| `value` | `string` | | Needed in a `TileGroup` |
+| `href` | `string` | | Makes it a link |
+| `onClick` | `(event) => void` | | Makes it a button |
+| `selected` | `boolean` | `false` | For a tile on its own |
+| `onChange` | `(selected: boolean) => void` | | |
+| `disabled` | `boolean` | `false` | |
+| `loading` | `boolean` | `false` | Shows a spinner. It can't be used, but keeps the focus. |
+| `labels` | `{ loading: string }` | | For screen readers |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the outer element |
 
----
-
-### TileGroupProps
+<h3>TileGroup</h3>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `string` | -- | Currently selected tile value. |
-| `onChange` | `(value: string) => void` | -- | Called when selection changes. |
-| `children` | `ReactNode` | -- | Tile children. |
+|------|------|---------|-------------|
+| `legend` | `ReactNode` | Required | |
+| `multiple` | `boolean` | `false` | |
+| `value`, `defaultValue` | `string`, or `string[]` with `multiple` | | |
+| `onChange` | `(value) => void` | | |
+| `name` | `string` | | Sends the choice with a form |
+| `required` | `boolean` | From `FormControl` | |
+| `errorMessage` | `ReactNode` | | Also turns the tiles red |
+| `disabled` | `boolean` | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<fieldset>` |
 
----
+<h2 id="limits">Known limits</h2>
 
-## Accessibility
+- With `multiple`, `required` only adds a star. Your app checks that something is picked.
+- A tile with `selected` and without a group is a button that stays pressed, not a radio.
 
-- Interactive tiles should use `role="button"` or, in a selection group, `role="radio"` with `aria-checked`.
-- A TileGroup should use `role="radiogroup"` with a descriptive `aria-label`.
-- Selected state is communicated via `aria-pressed` (toggle) or `aria-checked` (selection group).
-- Keyboard navigation within a tile group follows the roving tabindex pattern: arrow keys move between tiles, Space/Enter activates.
+<h2 id="accessibility">Accessibility</h2>
+
+- A group is a `<fieldset>` with a `<legend>`. The error message belongs to it, and is announced.
+- Radios move with the arrow keys. Checkboxes are one Tab stop each.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `tile-padding`, `tile-radius`, `tile-min-width` | Shape |
+| `tile-border`, `tile-border-selected` | Outline |
+| `tile-bg-selected` | Fill when picked |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `TileGroup`
+- Added `label`, `description`, `media`, `href`, `onClick` and `loading`
 
 </TabItem>
 </Tabs>

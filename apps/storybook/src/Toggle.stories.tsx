@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Toggle, FormControl } from '@superuikit/components';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 
 const meta = {
   title: 'Input and Selection/Toggle',
@@ -83,4 +85,12 @@ export const Accessibility: Story = {
       },
     },
   },
+};
+
+/* ─── Label placement and icons ──────────────────────────────────────────────── */
+
+export const LabelFirst: Story = { args: { labelPlacement: 'start', fullWidth: true, children: 'Reminders' } };
+
+export const WithIcons: Story = {
+  args: { onIcon: <CheckIcon />, offIcon: <CloseIcon />, defaultChecked: true, children: 'Kiln is open' },
 };

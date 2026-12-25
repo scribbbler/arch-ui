@@ -23,6 +23,11 @@
   inline-size: 100%;
 }
 
+.superui-radio-group__legend[data-required="true"]::after {
+  content: " *";
+  color: var(--color-text-danger);
+}
+
 /* ─── Items container ────────────────────────────────────────────────────────── */
 
 .superui-radio-group__items {

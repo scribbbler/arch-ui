@@ -1,0 +1,29 @@
+/* TileGroup — Super UI component styles */
+
+.superui-tile-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.superui-tile-group__legend {
+  margin-block-end: var(--spacing-component-sm);
+  padding: 0;
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+.superui-tile-group__legend[data-required="true"]::after {
+  content: " *";
+  color: var(--color-text-danger);
+}
+
+/* As many next to each other as fit, all of one size. */
+.superui-tile-group__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-container-xsmall)), 1fr));
+  gap: var(--spacing-component-md);
+}

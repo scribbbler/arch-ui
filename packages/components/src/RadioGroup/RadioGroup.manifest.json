@@ -5,14 +5,21 @@
   "status": "stable",
   "accessibility": {
     "role": "radiogroup",
-    "keyboardInteraction": ["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"],
+    "keyboardInteraction": [
+      "Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight"
+    ],
     "ariaAttributes": ["aria-disabled"],
     "notes": [
       "Uses a native <fieldset> with role=radiogroup and a <legend> for accessible group labelling.",
       "Arrow keys (Up/Down/Left/Right) cycle focus and selection through enabled radio options.",
       "Tab moves focus into and out of the group; only the selected (or first) radio is in the tab order.",
       "Disabled radio items are skipped during arrow key navigation.",
-      "The onChange callback receives the string value of the newly selected radio."
+      "The onChange callback receives the string value of the newly selected radio.",
+      "errorMessage describes the group and is announced."
     ]
   },
   "props": {
@@ -50,6 +57,15 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the fieldset element."
+    },
+    "errorMessage": {
+      "type": "ReactNode",
+      "description": "Says what is wrong, and shows every option in the error look."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "The form can't be sent until one is chosen. Adds a star. Also inherited from FormControl."
     }
   },
   "usage": {
@@ -66,6 +82,7 @@
     ]
   },
   "tokens": [
+    "color-text-danger",
     "color-text-default",
     "spacing-component-md",
     "spacing-component-sm",

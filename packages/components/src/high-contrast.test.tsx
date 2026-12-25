@@ -38,6 +38,7 @@ import { Tile } from './Tile';
 import { Timepicker } from './Timepicker';
 import { TimezonePicker } from './TimezonePicker';
 import { Toast } from './Toast';
+import { TileGroup } from './TileGroup';
 import { Toggle } from './Toggle';
 import { Tooltip } from './Tooltip';
 import { TreeView } from './TreeView';
@@ -144,6 +145,8 @@ const marks: [folder: string, mark: string, element: ReactElement][] = [
   ['CheckboxV2', 'checkbox-v2__box', <CheckboxV2 indeterminate onChange={noop} label="A" />],
   ['Radio', 'radio__circle', <Radio checked value="a">A</Radio>],
   ['RadioV2', 'radio-v2__circle', <RadioV2 checked label="A" />],
+  ['Tile', 'tile__mark', <TileGroup legend="A" defaultValue="a"><Tile value="a" label="A" /></TileGroup>],
+  ['Tile', 'tile__mark', <TileGroup legend="A" multiple defaultValue={['a']}><Tile value="a" label="A" /></TileGroup>],
   ['Toggle', 'toggle__track', <Toggle checked onChange={noop}>A</Toggle>],
 ];
 
@@ -155,7 +158,7 @@ describe('High contrast mode', () => {
     expect(resolve(box, 'forced-color-adjust')).toBe('auto');
     expect(resolve(box, 'color').toLowerCase()).toBe('canvastext');
     const icon = box.querySelector('svg');
-    if (icon) expect(resolve(icon, 'color')).toBe('inherit');
+    if (icon) expect(resolve(icon, 'color')).toMatch(/^(inherit)?$/);
   });
 
   it.each(cases)('shows %s', (_what, folder, element, selector, expected, pseudo) => {

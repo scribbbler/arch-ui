@@ -19,7 +19,8 @@
       "Focus indicator is a 2px solid outline on the track using var(--color-border-focus) with a 2px offset.",
       "Disabled state uses the disabled colors and sets cursor: not-allowed.",
       "prefers-reduced-motion is respected — transition is disabled when the user has opted out of motion.",
-      "The clickable area is at least 44px tall at every size, through a see-through layer on the wrapper."
+      "The clickable area is at least 44px tall at every size, through a see-through layer on the wrapper.",
+      "The icons are not read aloud."
     ]
   },
   "props": {
@@ -57,6 +58,24 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outermost wrapper element."
+    },
+    "labelPlacement": {
+      "type": "'start' | 'end'",
+      "default": "'end'",
+      "description": "Side of the label. Use 'start' for a list of settings."
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": false,
+      "description": "Takes the whole width, with the label and the switch at opposite ends."
+    },
+    "onIcon": {
+      "type": "ReactNode",
+      "description": "Icon in the handle while it is on. Not shown at size xs."
+    },
+    "offIcon": {
+      "type": "ReactNode",
+      "description": "Icon in the handle while it is off. Not shown at size xs."
     }
   },
   "sizes": {
@@ -77,49 +96,52 @@
     ]
   },
   "tokens": [
-    "z-semantic-behind",
-    "size-target-minimum",
-    "toggle-bg-off",
-    "border-width-strong",
-    "toggle-border-off",
-    "toggle-radius",
-    "spacing-component-xs",
-    "motion-semantic-duration-fast",
-    "motion-semantic-easing-default",
-    "toggle-bg-on",
-    "color-background-active",
-    "toggle-bg-on-hover",
-    "color-accent-control-active",
     "border-width-focus",
-    "color-border-focus",
-    "spacing-focus-offset",
-    "toggle-thumb-off",
-    "toggle-thumb-radius",
-    "motion-semantic-easing-settle",
-    "toggle-thumb-on",
+    "border-width-strong",
+    "color-accent-control-active",
+    "color-background-active",
     "color-background-disabled",
     "color-border-default",
+    "color-border-focus",
     "color-icon-disabled",
-    "size-selection-track-x-medium",
-    "size-selection-track-y-medium",
+    "color-icon-inverse",
+    "color-text-default",
+    "color-text-disabled",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "motion-semantic-easing-settle",
+    "size-icon-small",
+    "size-icon-xsmall",
     "size-selection-thumb-medium",
     "size-selection-thumb-medium-off",
-    "size-selection-track-x-small",
-    "size-selection-track-y-small",
     "size-selection-thumb-small",
     "size-selection-thumb-small-off",
-    "size-selection-track-x-xsmall",
-    "size-selection-track-y-xsmall",
-    "spacing-inline-xs",
     "size-selection-thumb-xsmall",
     "size-selection-thumb-xsmall-off",
-    "color-text-default",
+    "size-selection-track-x-medium",
+    "size-selection-track-x-small",
+    "size-selection-track-x-xsmall",
+    "size-selection-track-y-medium",
+    "size-selection-track-y-small",
+    "size-selection-track-y-xsmall",
+    "size-target-minimum",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-focus-offset",
+    "spacing-inline-xs",
+    "toggle-bg-off",
+    "toggle-bg-on",
+    "toggle-bg-on-hover",
+    "toggle-border-off",
+    "toggle-radius",
+    "toggle-thumb-off",
+    "toggle-thumb-on",
+    "toggle-thumb-radius",
+    "typography-emphasis-regular",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
-    "typography-emphasis-regular",
-    "spacing-component-sm",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
-    "color-text-disabled"
+    "z-semantic-behind"
   ]
 }

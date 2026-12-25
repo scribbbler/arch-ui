@@ -3,7 +3,9 @@ import React, {
   forwardRef,
   useContext,
   useCallback,
+  useId,
 } from 'react';
+import { GroupError, useGroupState } from '../field/GroupError';
 import './RadioGroup.css';
 
 /* Plain JavaScript callers can leave out onChange. */
@@ -16,6 +18,9 @@ export interface RadioGroupContextValue {
   value: string;
   onChange: (value: string) => void;
   disabled: boolean;
+  /** Shows every radio in the error look. */
+  invalid?: boolean;
+  required?: boolean;
 }
 
 const noGroup: RadioGroupContextValue = {
@@ -57,8 +62,12 @@ export interface RadioGroupProps {
   onChange: (value: string) => void;
   /** Layout direction of radio items. Defaults to 'vertical'. */
   direction?: 'vertical' | 'horizontal';
-  /** Disables all radios in the group. */
+  /** Disables all radios in the group. Also inherited from FormControl. */
   disabled?: boolean;
+  /** Says what is wrong, and shows every radio in the error look. */
+  errorMessage?: React.ReactNode;
+  /** The form can't be sent until one is chosen. Adds a star to the legend. */
+  required?: boolean;
   /** Radio or RadioV2 components to render. */
   children?: React.ReactNode;
   /** Additional CSS class names for the fieldset. */
@@ -89,12 +98,22 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
       value,
       onChange = noop,
       direction = 'vertical',
-      disabled = false,
+      disabled: disabledProp,
+      errorMessage,
+      required: requiredProp,
       children,
       className,
     },
     ref
   ) {
+    const id = useId();
+    const { disabled, required, invalid, describedBy } = useGroupState({
+      id,
+      disabled: disabledProp,
+      required: requiredProp,
+      errorMessage,
+    });
+
     /* Arrow key navigation — ARIA radio group pattern */
     const handleKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLFieldSetElement>) => {
@@ -147,16 +166,25 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
       .join(' ');
 
     return (
-      <RadioGroupContext.Provider value={{ name, value, onChange, disabled }}>
+      <RadioGroupContext.Provider value={{ name, value, onChange, disabled, invalid, required }}>
         <fieldset
           ref={ref}
           className={fieldsetClasses}
           role="radiogroup"
           aria-disabled={disabled || undefined}
+          aria-required={required || undefined}
+          aria-invalid={invalid || undefined}
+          aria-describedby={describedBy}
           onKeyDown={handleKeyDown}
         >
-          <legend className="superui-radio-group__legend">{legend}</legend>
+          <legend
+            className="superui-radio-group__legend"
+            data-required={required ? 'true' : undefined}
+          >
+            {legend}
+          </legend>
           <div className={itemsClasses}>{children}</div>
+          <GroupError id={id}>{errorMessage}</GroupError>
         </fieldset>
       </RadioGroupContext.Provider>
     );

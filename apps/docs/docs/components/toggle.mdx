@@ -1,7 +1,8 @@
 ---
 sidebar_label: Toggle
 title: "Toggle"
-description: "A binary on/off toggle that slides between two positions to communicate state without relying on colour alone."
+description: "A switch that turns something on or off right away."
+keywords: [switch, on off, setting]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
@@ -10,161 +11,137 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Toggle } from '../../../../packages/components/src/Toggle';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+export const icons = { onIcon: <CheckIcon />, offIcon: <CloseIcon /> };
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', alignItems: 'center', gap: '32px'}}>
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px'}}>
-      <Toggle checked={false} onChange={() => {}} aria-label="Unchecked" />
-      <span style={{fontSize: '13px', fontWeight: 600}}>Off</span>
-    </div>
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px'}}>
-      <Toggle checked={true} onChange={() => {}} aria-label="Checked" />
-      <span style={{fontSize: '13px', fontWeight: 600}}>On</span>
-    </div>
-  </div>
-</div>
+<Demo>
+  <Toggle defaultChecked>Remind me before a class</Toggle>
+</Demo>
 
-**Common alternative names**
+## Pick it when
 
-Switch, on/off toggle, binary toggle
+- Something turns on or off right away, like a setting.
 
-Usage guidelines coming soon.
+### When something else fits better
+
+| You have | Use |
+|----------|-----|
+| A form with a "Save" or "Send" button | [Checkbox](/components/checkbox) |
+| Two options that aren't "on" and "off" | [Segmented control](/components/segmented-control) |
+
+## Make it helpful
+
+### Line up a list of settings
+
+Put the label first and the switch at the end.
+
+<Demo>
+  <Toggle labelPlacement="start" fullWidth defaultChecked>Reminders</Toggle>
+  <Toggle labelPlacement="start" fullWidth>News from the studio</Toggle>
+  <Toggle labelPlacement="start" fullWidth disabled>Text messages</Toggle>
+</Demo>
+
+### Show the state with an icon
+
+<Demo>
+  <Toggle defaultChecked {...icons}>Kiln is open</Toggle>{' '}
+  <Toggle {...icons}>Lights</Toggle>
+</Demo>
+
+## Watch out for
+
+- **It has to work right away.** If saving fails, turn it back and say why.
+- **Don't change the label** when it turns on. The switch shows the state.
+
+## Make it work for everyone
+
+- **The handle moves,** so the state never depends on color alone.
+- **Space turns it on and off,** and the label can be pressed too.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Enable reminders? | Reminders |
+| Disable sounds | Sounds |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
 import { Toggle } from '@superuikit/components';
 
-function Example() {
-  const [enabled, setEnabled] = React.useState(false);
+export function ReminderSetting() {
+  const [isOn, setIsOn] = useState(true);
 
   return (
-    <Toggle
-      checked={enabled}
-      onChange={(e) => setEnabled(e.target.checked)}
-    >
-      Enable notifications
+    <Toggle labelPlacement="start" fullWidth checked={isOn} onChange={(event) => setIsOn(event.target.checked)}>
+      Reminders
     </Toggle>
   );
 }
 ```
 
-### Without label text
+<h2 id="rules">Rules</h2>
 
-When no visible label is provided, use `aria-label` for screen reader context.
+- Give it a label, or an `aria-label`.
+- Use icons only for "on" and "off". They aren't read aloud.
 
-```jsx
-<Toggle
-  aria-label="Dark mode"
-  checked={isDark}
-  onChange={(e) => setIsDark(e.target.checked)}
-/>
-```
-
----
-
-### Inside FormControl
-
-```jsx
-import { FormControl, Toggle } from '@superuikit/components';
-
-<FormControl id="notifications" disabled>
-  <Toggle>Enable notifications</Toggle>
-</FormControl>
-```
-
----
-
-## Sizes
-
-| Size | Track dimensions | Thumb diameter when on |
-|---|---|---|
-| `xs` | 28 x 16 px | 10px |
-| `sm` | 40 x 24 px | 16px |
-| `md` (default) | 52 x 28 px | 24px |
-
-```jsx
-<Toggle size="sm">Compact toggle</Toggle>
-```
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `checked` | `boolean` | `undefined` | Whether the toggle is in the on (checked) state. |
-| `disabled` | `boolean` | `false` | Disables the toggle. Also inherited from FormControl. |
-| `onChange` | `(e: ChangeEvent) => void` | `undefined` | Called when the checked state changes. |
-| `children` | `ReactNode` | `undefined` | Optional label text rendered beside the track. |
-| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | Size variant controlling track and thumb dimensions. |
-| `className` | `string` | `undefined` | Additional CSS class names for the wrapper. |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | | Label |
+| `checked`, `defaultChecked` | `boolean` | | |
+| `onChange` | `(event) => void` | | |
+| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | |
+| `labelPlacement` | `'start' \| 'end'` | `'end'` | |
+| `fullWidth` | `boolean` | `false` | Label and switch at opposite ends |
+| `onIcon`, `offIcon` | `ReactNode` | | In the handle. Not at size `xs`. |
+| `id`, `required`, `disabled` | | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<input>` |
 
-All standard `InputHTMLAttributes` (except `size` and `type`) are also forwarded.
+It also takes every other prop of a native checkbox.
 
----
+<h2 id="limits">Known limits</h2>
 
-## Accessibility
+- There is no read-only or loading state.
 
-- Uses `role="switch"` on the underlying checkbox input for correct screen reader semantics.
-- `aria-checked` reflects the current on/off state.
-- Focus-visible is relayed from the hidden input to the visual track.
-- The thumb position communicates state without relying on colour alone.
-- Minimum touch target of 44px is enforced on the wrapper.
-- Respects `prefers-reduced-motion` by disabling thumb and track transitions.
-- The component is `forwardRef` compatible.
+<h2 id="accessibility">Accessibility</h2>
 
----
+- It is a native checkbox with the role `switch`.
 
-## Best practices
+<h2 id="tokens">Tokens</h2>
 
-**Do:**
-- Use Toggle for settings that take effect immediately (e.g., enable/disable a feature).
-- Always provide either a visible label via `children` or an `aria-label`.
-- Use the appropriate size for the context -- `sm` for dense UIs, `md` for standard forms.
+| Token | Sets |
+|-------|------|
+| `toggle-bg-on`, `toggle-bg-off`, `toggle-border-off` | Track |
+| `toggle-thumb-on`, `toggle-thumb-off` | Handle |
+| `toggle-radius`, `toggle-thumb-radius` | Corners |
 
-**Don't:**
-- Do not use Toggle for form fields that require a submit action -- use Checkbox instead.
-- Do not use Toggle for multi-option selection -- use Checkbox or Radio.
+<h2 id="release-notes">Release notes</h2>
 
----
+<h3>Unreleased</h3>
 
-## Design tokens
-
-| Token | Role |
-|---|---|
-| `toggle-bg-off`, `toggle-border-off` | Track when off |
-| `toggle-bg-on`, `toggle-bg-on-hover` | Track when on |
-| `toggle-thumb-off`, `toggle-thumb-on` | Thumb |
-| `color-border-focus` | Focus ring |
-| `color-background-disabled`, `color-border-default`, `color-icon-disabled` | Disabled |
-| `color-text-default` | Label |
+- Added `labelPlacement`, `fullWidth`, `onIcon` and `offIcon`
+- Fixed: the handle stays visible in high contrast mode
 
 </TabItem>
 </Tabs>

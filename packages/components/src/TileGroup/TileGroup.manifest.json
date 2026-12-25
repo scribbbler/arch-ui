@@ -1,0 +1,87 @@
+{
+  "name": "TileGroup",
+  "version": "1.0.0",
+  "description": "Lets people pick one or several tiles. The tiles are real radios or checkboxes.",
+  "status": "stable",
+  "accessibility": {
+    "role": "radiogroup, or group with multiple",
+    "keyboardInteraction": ["Tab", "Arrow keys (pick one)", "Space"],
+    "ariaAttributes": ["aria-required", "aria-invalid", "aria-describedby"],
+    "notes": [
+      "It is a fieldset with a legend.",
+      "errorMessage describes the group and is announced."
+    ]
+  },
+  "props": {
+    "legend": {
+      "type": "ReactNode",
+      "description": "What people choose. Shown above the tiles.",
+      "required": true
+    },
+    "multiple": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can pick several tiles."
+    },
+    "value": {
+      "type": "string | string[]",
+      "default": "undefined",
+      "description": "The value of the chosen tile, or an array with multiple."
+    },
+    "defaultValue": {
+      "type": "string | string[]",
+      "default": "undefined",
+      "description": "The choice to start with, when you don't pass value."
+    },
+    "onChange": {
+      "type": "(value: string | string[]) => void",
+      "default": "undefined",
+      "description": "Called with the new choice. An array with multiple."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name in a form. Each chosen tile sends its value."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables every tile. Also inherited from FormControl."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a star. When people pick one, the form can't be sent without it. Also inherited from FormControl."
+    },
+    "errorMessage": {
+      "type": "ReactNode",
+      "description": "Says what is wrong, and gives every tile a red outline."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Tiles, each with a value."
+    },
+    "className": {
+      "type": "string",
+      "description": "Class for the fieldset."
+    }
+  },
+  "usage": {
+    "do": ["Give each tile a value.", "Say in the tile why it is disabled."],
+    "dont": [
+      "Do not use it for many options. Use Select.",
+      "Do not put buttons or links in a tile."
+    ]
+  },
+  "tokens": [
+    "color-text-danger",
+    "color-text-default",
+    "size-container-xsmall",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height"
+  ],
+  "relatedComponents": ["Tile", "RadioGroup", "CheckboxGroup"]
+}

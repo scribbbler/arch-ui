@@ -219,6 +219,86 @@
   padding-block-start: var(--spacing-inline-xs);
 }
 
+.superui-toggle--label-start {
+  flex-direction: row-reverse;
+}
+
+.superui-toggle--label-start .superui-toggle__label {
+  padding-inline: 0 var(--spacing-component-sm);
+}
+
+/* ─── A row of settings ──────────────────────────────────────────────────────── */
+
+.superui-toggle--full-width {
+  display: flex;
+}
+
+.superui-toggle--full-width .superui-toggle__label {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* ─── Icon in the handle ─────────────────────────────────────────────────────── */
+/* The handle has one size, so the icon does too. Without icons, it grows. */
+
+.superui-toggle--with-icons.superui-toggle--md .superui-toggle__thumb {
+  --superui-toggle-travel: calc(var(--size-selection-track-x-medium) - var(--size-selection-track-y-medium));
+
+  inline-size: var(--size-selection-thumb-medium);
+  block-size: var(--size-selection-thumb-medium);
+  margin-inline-start: calc(
+    (var(--size-selection-track-y-medium) - var(--size-selection-thumb-medium)) / 2 - var(--border-width-strong) -
+      var(--spacing-component-xs)
+  );
+}
+
+.superui-toggle--with-icons.superui-toggle--sm .superui-toggle__thumb {
+  --superui-toggle-travel: calc(var(--size-selection-track-x-small) - var(--size-selection-track-y-small));
+
+  inline-size: var(--size-selection-thumb-small);
+  block-size: var(--size-selection-thumb-small);
+  margin-inline-start: calc(
+    (var(--size-selection-track-y-small) - var(--size-selection-thumb-small)) / 2 - var(--border-width-strong) -
+      var(--spacing-component-xs)
+  );
+}
+
+.superui-toggle--with-icons .superui-toggle__thumb {
+  display: grid;
+  place-items: center;
+}
+
+/* Both have the same place. */
+.superui-toggle__icon {
+  display: flex;
+  grid-area: 1 / 1;
+  color: var(--toggle-bg-off);
+}
+
+.superui-toggle__icon--on,
+.superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__icon--off {
+  visibility: hidden;
+}
+
+.superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__icon--on {
+  color: var(--toggle-bg-on);
+  visibility: visible;
+}
+
+.superui-toggle.superui-toggle--disabled .superui-toggle__input:disabled ~ .superui-toggle__track .superui-toggle__icon {
+  color: var(--color-icon-inverse);
+}
+
+.superui-toggle__icon svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-toggle--sm .superui-toggle__icon svg {
+  inline-size: var(--size-icon-xsmall);
+  block-size: var(--size-icon-xsmall);
+}
+
 .superui-toggle--disabled .superui-toggle__label {
   color: var(--color-text-disabled);
 }
@@ -247,6 +327,12 @@
     forced-color-adjust: preserve-parent-color;
     color: inherit;
     background-color: currentColor;
+  }
+
+  /* The icon is cut out of the handle. */
+  .superui-toggle.superui-toggle .superui-toggle__input.superui-toggle__input ~ .superui-toggle__track .superui-toggle__icon svg {
+    forced-color-adjust: none;
+    color: Canvas;
   }
 
   /* Disabled takes the system's gray. */
