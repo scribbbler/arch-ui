@@ -83,6 +83,7 @@ MobileHeader — Phone page header with a back button, a title that can be large
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
 Notification — An inline notification component with icon, title, message, and optional close button.
 Overlay — A fixed-position semi-transparent backdrop.
+OverlayCloseButton — A button for inside a Modal, Drawer or Sheet that asks to close it, also when there are changes to lose.
 PageControl — A row of dots that shows how many pages there are and which one is current.
 Pagination — Page number buttons with previous/next controls and ellipsis truncation.
 Paragraph — Body text optimised for readability.
