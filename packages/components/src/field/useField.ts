@@ -16,6 +16,12 @@ export interface UseFieldOptions {
   'aria-describedby'?: string;
 }
 
+/** What people pass to a field that hands its other props to an input. */
+export type PassedFieldProps = Pick<
+  UseFieldOptions,
+  'id' | 'aria-label' | 'aria-labelledby' | 'aria-describedby'
+> & { 'aria-invalid'?: UseFieldOptions['invalid']; 'aria-required'?: AriaAttributes['aria-required'] };
+
 /**
  * Joins a field's own props with the FormControl around it. The field's own props win.
  */

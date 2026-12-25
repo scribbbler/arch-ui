@@ -32,6 +32,7 @@ The rules are:
 - **States are said in words.** The label adds "(optional)" or "(read only)". Gray alone doesn't say why a field can't be changed.
 - **Joined fields:** `FieldGroup` draws them as one. The label names the one field without a name of its own, and the group.
 - **Choices with their own label** (checkbox, radio and their groups) take only `disabled` and `invalid`. Taking the id too would give two elements the same id.
+- **Fields in a popup stay apart.** The lists and the time in a calendar would take the id and the errors of the field that opened it, so `OutsideFormControl` keeps them out.
 - **Typing formats:** `useInputMask` returns props for any text field. There is no masked field component. The app gets the plain text, without the format.
 - **Card data stays with the app.** The card fields don't store it, log it, or send it.
 
@@ -65,5 +66,4 @@ The rules are:
 
 ## Revisit Conditions
 
-- When the date and time pickers move to the hook
 - If browsers get a way to format text while people type

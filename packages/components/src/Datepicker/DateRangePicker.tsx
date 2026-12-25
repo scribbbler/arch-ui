@@ -2,8 +2,9 @@ import React, { forwardRef, useId, useImperativeHandle, useRef } from 'react';
 import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
 import { CalendarView, NO_RANGE, useKeptValue, type DateRange, type QuickChoice } from '../Calendar';
 import { formatDay, getPattern, isRangeAllowed, orderRange } from '../date-utils/dates';
+import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
-import { ErrorHint } from '../FormControl';
+import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { Skeleton } from '../Skeleton';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
@@ -57,8 +58,8 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     months = 2,
     showMonthLists,
     quickChoices,
-    disabled = false,
-    readOnly = false,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
     clearable = false,
     size = 'default',
     formatString = locale ? getPattern(locale) : 'MM/DD/YYYY',
@@ -68,7 +69,10 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     incomplete = false,
     loading = false,
     preloading = false,
-    id,
+    id: idProp,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-required': ariaRequired,
     'aria-invalid': ariaInvalid,
     'aria-describedby': ariaDescribedBy,
     onKeyDown,
@@ -79,6 +83,16 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
 ) {
   const text = { ...DEFAULT_DATEPICKER_LABELS, ...labels };
   const limits = { minDate, maxDate, isDateBlocked };
+  const field = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    invalid: ariaInvalid,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+  });
+  const { disabled, readOnly } = field;
   const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange);
   const { start, end } = value;
 
@@ -138,7 +152,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     return (
       <input
         ref={name === 'start' ? startRef : undefined}
-        id={name === 'start' ? id : undefined}
+        id={name === 'start' ? field.id : undefined}
         type="text"
         className="superui-datepicker__input"
         placeholder={formatString}
@@ -154,8 +168,9 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
             typed.inputProps.onKeyDown(event);
           }
         }}
-        aria-invalid={typed.error ? true : ariaInvalid}
-        aria-describedby={[ariaDescribedBy, typed.error && errorId].filter(Boolean).join(' ') || undefined}
+        aria-required={ariaRequired ?? (field.required || undefined)}
+        aria-invalid={typed.error || field.invalid ? true : ariaInvalid}
+        aria-describedby={[field.describedBy, typed.error && errorId].filter(Boolean).join(' ') || undefined}
       />
     );
   };
@@ -178,6 +193,8 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
       ref={rootRef}
       className={classes}
       role="group"
+      aria-label={ariaLabel}
+      aria-labelledby={field.labelledBy}
       {...rest}
       onKeyDown={(event) => {
         onKeyDown?.(event);
@@ -213,27 +230,29 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
         <ErrorHint id={errorId}>{error}</ErrorHint>
       )}
       {popup.isOpen && (
-        <div {...popup.popupProps} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
-          <CalendarView
-            key={popup.popupKey}
-            {...limits}
-            range={value}
-            isRange
-            locale={locale}
-            firstDayOfWeek={firstDayOfWeek}
-            months={months}
-            showMonthLists={showMonthLists}
-            quickChoices={quickChoices}
-            labels={text}
-            takesFocus
-            onTabOut={popup.handleTabOut}
-            onPick={(next) => {
-              reset();
-              setValue(next);
-              if (next.start && next.end) popup.close();
-            }}
-          />
-        </div>
+        <OutsideFormControl>
+          <div {...popup.popupProps} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
+            <CalendarView
+              key={popup.popupKey}
+              {...limits}
+              range={value}
+              isRange
+              locale={locale}
+              firstDayOfWeek={firstDayOfWeek}
+              months={months}
+              showMonthLists={showMonthLists}
+              quickChoices={quickChoices}
+              labels={text}
+              takesFocus
+              onTabOut={popup.handleTabOut}
+              onPick={(next) => {
+                reset();
+                setValue(next);
+                if (next.start && next.end) popup.close();
+              }}
+            />
+          </div>
+        </OutsideFormControl>
       )}
     </div>
   );

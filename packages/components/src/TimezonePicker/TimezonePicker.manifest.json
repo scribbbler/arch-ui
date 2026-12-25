@@ -4,7 +4,7 @@
   "description": "A searchable timezone selection dropdown. Renders a filterable list of IANA timezone options with their UTC offset, including daylight saving.",
   "status": "stable",
   "accessibility": {
-    "role": "combobox (input), listbox (dropdown), option (timezone entries)",
+    "role": "combobox (input), textbox (input with readOnly), listbox (dropdown), option (timezone entries)",
     "keyboardInteraction": [
       "Tab",
       "Shift+Tab",
@@ -30,7 +30,8 @@
       "The list shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. If it fits on neither side, it gets shorter and scrolls. Browsers without CSS anchor positioning keep it inside the element around the field, which can cut it off.",
       "Selected timezone is announced via aria-selected on its option.",
       "The option the arrow keys are on shows a ring inside its edge.",
-      "Clicked into or typed in, the input has a thick outline on its own edge, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field until the first edit, also while the list is open."
+      "Clicked into or typed in, the input has a thick outline on its own edge, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field until the first edit, also while the list is open.",
+      "In a FormControl, the field takes its id, label, messages and states. Read-only, it is a plain textbox and has no list."
     ]
   },
   "props": {
@@ -52,7 +53,12 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the timezone picker input."
+      "description": "Disables the timezone picker input. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the timezone, but nobody can change it. Also inherited from FormControl."
     },
     "size": {
       "type": "'compact' | 'default' | 'large'",

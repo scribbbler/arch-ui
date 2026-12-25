@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
+import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { TypedField } from '../typed-field/TypedField';
 import './TimezonePicker.css';
@@ -29,8 +30,10 @@ export interface TimezonePickerProps {
   clearable?: boolean;
   /** Words to translate or change. */
   labels?: Partial<TimezonePickerLabels>;
-  /** Disables the timezone picker input. */
+  /** Disables the timezone picker input. Also inherited from FormControl. */
   disabled?: boolean;
+  /** Shows the timezone, but nobody can change it. Also inherited from FormControl. */
+  readOnly?: boolean;
   /** Controls the input height, padding, and font size. Defaults to 'default'. */
   size?: TimezonePickerSize;
   /** Additional CSS class names applied to the root wrapper element. */
@@ -189,7 +192,8 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     locale,
     clearable = false,
     labels,
-    disabled = false,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
     size = 'default',
     className,
     complete = false,
@@ -200,6 +204,9 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   },
   ref
 ) {
+  const given = rest as PassedFieldProps;
+  const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
+  const { disabled, readOnly } = field;
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   /* The option the arrow keys are on, or -1. Focus stays in the input. */
@@ -302,7 +309,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   }, [open, activeIndex]);
 
   const openList = () => {
-    if (disabled || open) return;
+    if (disabled || readOnly || open) return;
     setNow(Date.now());
     setActiveIndex(-1);
     setOpen(true);
@@ -319,6 +326,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   };
 
   const handleInputKeyDown = (e: React.KeyboardEvent) => {
+    if (readOnly) return;
     const lastIndex = filteredTimezones.length - 1;
 
     if (!open) {
@@ -384,17 +392,25 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
       value={open ? search : selectedText ?? ''}
       placeholder={selectedText ?? text.search}
       disabled={disabled}
+      readOnly={readOnly}
       onFocus={openList}
       onClick={openList}
       onKeyDown={handleInputKeyDown}
       onChange={handleChange}
-      aria-haspopup="listbox"
-      aria-expanded={open}
-      aria-autocomplete="list"
-      aria-controls={open ? listId : undefined}
-      aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
-      role="combobox"
+      /* Nothing opens in a read-only field, so it is a plain text field then. */
+      {...(!readOnly && {
+        role: 'combobox',
+        'aria-haspopup': 'listbox',
+        'aria-expanded': open,
+        'aria-autocomplete': 'list',
+        'aria-controls': open ? listId : undefined,
+        'aria-activedescendant': open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined,
+      } as const)}
       {...rest}
+      id={field.id}
+      aria-required={given['aria-required'] ?? (field.required || undefined)}
+      aria-invalid={field.invalid ? true : given['aria-invalid']}
+      aria-describedby={field.describedBy}
     />
   );
   const status = trailingIcon && (
@@ -405,11 +421,12 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
 
   return (
     <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown} onBlur={handleBlur}>
-      {clearable ? (
+      {clearable || readOnly ? (
         <TypedField
           isTyping
+          isReadOnly={readOnly}
           status={status}
-          clear={value !== null && !disabled ? text.clear : undefined}
+          clear={clearable && value !== null && !disabled && !readOnly ? text.clear : undefined}
           onClear={() => {
             onChange?.(null);
             inputRef.current?.focus();

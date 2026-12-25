@@ -33,7 +33,8 @@
       "Options show the focus ring inside their edge, because the list cuts off what sticks out.",
       "The input has a thick outline on its own edge while the list is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field.",
       "With allowTyping, a button in the field opens the list, and so do the up and down arrows. The time is read when people leave the field or press Enter. An error shows below the field, with a filled warning icon that screen readers skip, and is announced.",
-      "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it."
+      "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it.",
+      "In a FormControl, the field takes its id, label, messages and states."
     ]
   },
   "props": {
@@ -65,7 +66,7 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the timepicker input and prevents opening the dropdown."
+      "description": "Disables the timepicker input and prevents opening the dropdown. Also inherited from FormControl."
     },
     "size": {
       "type": "'compact' | 'default' | 'large'",
@@ -130,7 +131,7 @@
     "readOnly": {
       "type": "boolean",
       "default": false,
-      "description": "Shows the time, but nobody can change it."
+      "description": "Shows the time, but nobody can change it. Also inherited from FormControl."
     },
     "labels": {
       "type": "Partial<TimepickerLabels>",

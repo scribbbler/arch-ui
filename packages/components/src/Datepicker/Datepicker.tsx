@@ -12,8 +12,9 @@ import {
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import { formatDay, formatTime, getPattern, isDayAllowed, parseTime } from '../date-utils/dates';
+import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
-import { ErrorHint } from '../FormControl';
+import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
 import { DEFAULT_DATEPICKER_LABELS, type DatepickerLabels } from './Datepicker.labels';
@@ -27,9 +28,9 @@ export type DatepickerSize = 'compact' | 'default' | 'large';
 
 /** What Datepicker and DateRangePicker have in common. */
 export interface DateFieldOptions extends CalendarOptions {
-  /** Disables the datepicker input and prevents opening the calendar. */
+  /** Disables the datepicker input and prevents opening the calendar. Also inherited from FormControl. */
   disabled?: boolean;
-  /** Shows the date, but nobody can change it. */
+  /** Shows the date, but nobody can change it. Also inherited from FormControl. */
   readOnly?: boolean;
   /** Shows a button that empties the field. */
   clearable?: boolean;
@@ -128,8 +129,8 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     showTime = false,
     timeFormat = '12',
     timeStep = 30,
-    disabled = false,
-    readOnly = false,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
     clearable = false,
     size = 'default',
     formatString = locale ? getPattern(locale) : 'MM/DD/YYYY',
@@ -146,6 +147,9 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
 ) {
   const text = { ...DEFAULT_DATEPICKER_LABELS, ...labels };
   const limits = { minDate, maxDate, isDateBlocked };
+  const given = rest as PassedFieldProps;
+  const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
+  const { disabled, readOnly } = field;
   /* Without a value and a default value the field stays empty, as it always has. */
   const [value, setValue] = useKeptValue<Date | null>(
     valueProp === undefined && defaultValue === undefined ? null : valueProp,
@@ -228,7 +232,6 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
 
   const status = getStatus({ loading, complete, incomplete });
   const canChange = !disabled && !readOnly;
-  const given = rest as { 'aria-invalid'?: boolean; 'aria-describedby'?: string };
 
   const wrapperClasses = [
     'superui-datepicker',
@@ -263,8 +266,10 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         'aria-controls': popup.isOpen ? popupId : undefined,
       } as const)}
       {...rest}
-      aria-invalid={typed.error ? true : given['aria-invalid']}
-      aria-describedby={[given['aria-describedby'], typed.error && errorId].filter(Boolean).join(' ') || undefined}
+      id={field.id}
+      aria-required={given['aria-required'] ?? (field.required || undefined)}
+      aria-invalid={typed.error || field.invalid ? true : given['aria-invalid']}
+      aria-describedby={[field.describedBy, typed.error && errorId].filter(Boolean).join(' ') || undefined}
     />
   );
 
@@ -299,40 +304,42 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         <ErrorHint id={errorId}>{typed.error}</ErrorHint>
       )}
       {popup.isOpen && (
-        <div {...popup.popupProps} id={popupId} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
-          <CalendarView
-            key={popup.popupKey}
-            {...limits}
-            range={toRange(value)}
-            isRange={false}
-            locale={locale}
-            firstDayOfWeek={firstDayOfWeek}
-            months={months}
-            showMonthLists={showMonthLists}
-            quickChoices={toRangeChoices(quickChoices)}
-            labels={text}
-            takesFocus
-            onTabOut={showTime ? undefined : popup.handleTabOut}
-            onPick={({ start }, isClick) => handlePick(start, isClick)}
-          />
-          {showTime && (
-            <div className="superui-datepicker__time">
-              <Timepicker
-                aria-label={text.time}
-                size="compact"
-                format={timeFormat}
-                step={timeStep}
-                value={value ? formatTime(getMinutes(value), timeFormat) : null}
-                onChange={(time) => {
-                  const minutes = parseTime(time ?? '');
-                  const day = value ?? new Date();
-                  if (minutes !== null && isDayAllowed(day, limits)) setValue(withTime(day, minutes));
-                }}
-              />
-              <Button size="compact" onClick={popup.close}>{text.done}</Button>
-            </div>
-          )}
-        </div>
+        <OutsideFormControl>
+          <div {...popup.popupProps} id={popupId} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
+            <CalendarView
+              key={popup.popupKey}
+              {...limits}
+              range={toRange(value)}
+              isRange={false}
+              locale={locale}
+              firstDayOfWeek={firstDayOfWeek}
+              months={months}
+              showMonthLists={showMonthLists}
+              quickChoices={toRangeChoices(quickChoices)}
+              labels={text}
+              takesFocus
+              onTabOut={showTime ? undefined : popup.handleTabOut}
+              onPick={({ start }, isClick) => handlePick(start, isClick)}
+            />
+            {showTime && (
+              <div className="superui-datepicker__time">
+                <Timepicker
+                  aria-label={text.time}
+                  size="compact"
+                  format={timeFormat}
+                  step={timeStep}
+                  value={value ? formatTime(getMinutes(value), timeFormat) : null}
+                  onChange={(time) => {
+                    const minutes = parseTime(time ?? '');
+                    const day = value ?? new Date();
+                    if (minutes !== null && isDayAllowed(day, limits)) setValue(withTime(day, minutes));
+                  }}
+                />
+                <Button size="compact" onClick={popup.close}>{text.done}</Button>
+              </div>
+            )}
+          </div>
+        </OutsideFormControl>
       )}
     </div>
   );

@@ -135,7 +135,7 @@ export function ClassStart() {
 
 <h2 id="rules">Rules</h2>
 
-- Always give the field a label, with `htmlFor` or `aria-label`.
+- Always give the field a label. In a [form field](/components/form-field), `FormLabel` is enough. Without one, use `htmlFor` or `aria-label`.
 - Keep the value in your app. The field doesn't remember it.
 - Set `date` on a `TimezonePicker` when the moment isn't now.
 - Check the time on your server too.
@@ -179,7 +179,7 @@ export function ClassStart() {
 | `clearable` | `boolean` | `false` | A button that empties the field |
 | `labels` | `Partial<TimezonePickerLabels>` | | Words to translate |
 
-It also takes `size`, `disabled`, `complete`, `incomplete`, `loading` and `preloading`.
+It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading` and `preloading`.
 
 <h2 id="states">States</h2>
 
@@ -215,7 +215,7 @@ It also takes `size`, `disabled`, `complete`, `incomplete`, `loading` and `prelo
 <h2 id="release-notes">Release notes</h2>
 
 - Not released yet, for `Timepicker`: `minTime`, `maxTime`, `startTime`, `allowTyping`, `deviceControl`, `clearable`, `readOnly` and `labels`.
-- Not released yet, for `TimezonePicker`: `locale`, `clearable`, `labels` and zones that aren't in the list.
+- Not released yet, for `TimezonePicker`: `locale`, `clearable`, `readOnly`, `labels` and zones that aren't in the list.
 
 </TabItem>
 </Tabs>

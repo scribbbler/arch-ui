@@ -45,7 +45,8 @@
       "With allowTyping, a button in the field opens the calendar, and so do the up and down arrows. The date is read when people leave the field or press Enter. An error shows below the field, with a filled warning icon that screen readers skip, and is announced.",
       "DateRangePicker is a group with two named fields. Give it an aria-label or aria-labelledby. After the first day, screen readers hear that the end date comes next.",
       "See Calendar for blocked days and ranges.",
-      "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it."
+      "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it.",
+      "In a FormControl, the field takes its id, label, messages and states. DateRangePicker gives the label to the pair, and the id to the first field."
     ]
   },
   "props": {
@@ -132,7 +133,7 @@
     "readOnly": {
       "type": "boolean",
       "default": false,
-      "description": "Shows the date, but nobody can change it."
+      "description": "Shows the date, but nobody can change it. Also inherited from FormControl."
     },
     "labels": {
       "type": "Partial<DatepickerLabels>",
@@ -147,7 +148,7 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the datepicker input and prevents opening the calendar."
+      "description": "Disables the datepicker input and prevents opening the calendar. Also inherited from FormControl."
     },
     "size": {
       "type": "'compact' | 'default' | 'large'",

@@ -75,6 +75,14 @@ export function useFormMessage(part: string, isShown = true): string | undefined
   return id ? `${id}-${part}` : undefined;
 }
 
+/**
+ * Keeps the FormControl away from fields in a popup, such as the time in a calendar. They would
+ * take the id and the errors of the field that opened it. Not part of the public API.
+ */
+export function OutsideFormControl({ children }: { children: React.ReactNode }) {
+  return <FormControlContext.Provider value={null}>{children}</FormControlContext.Provider>;
+}
+
 /* ─── FormControl ─────────────────────────────────────────────────────────────── */
 
 export interface FormControlProps {

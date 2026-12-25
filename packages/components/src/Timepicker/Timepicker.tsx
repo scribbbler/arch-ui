@@ -7,6 +7,7 @@ import { formatTime, parseTime } from '../date-utils/dates';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
+import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint } from '../FormControl';
 import { TypedField } from '../typed-field/TypedField';
@@ -38,7 +39,7 @@ export interface TimepickerProps {
   allowTyping?: boolean;
   /** Uses the time control of the device, such as the wheel on a phone. It has no list of its own. */
   deviceControl?: boolean;
-  /** Shows the time, but nobody can change it. */
+  /** Shows the time, but nobody can change it. Also inherited from FormControl. */
   readOnly?: boolean;
   /** Shows a button that empties the field. */
   clearable?: boolean;
@@ -46,7 +47,7 @@ export interface TimepickerProps {
   labels?: Partial<TimepickerLabels>;
   /** Placeholder text shown when no time is selected. Defaults to 'Select time', or to an example if people can type. */
   placeholder?: string;
-  /** Disables the timepicker input. */
+  /** Disables the timepicker input. Also inherited from FormControl. */
   disabled?: boolean;
   /** Controls the input height, padding, and font size. Defaults to 'default'. */
   size?: TimepickerSize;
@@ -110,11 +111,11 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     startTime,
     allowTyping = false,
     deviceControl = false,
-    readOnly = false,
+    readOnly: readOnlyProp,
     clearable = false,
     labels,
     placeholder = allowTyping ? formatTime(9 * 60, format) : 'Select time',
-    disabled = false,
+    disabled: disabledProp,
     size = 'default',
     className,
     complete = false,
@@ -125,6 +126,9 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   },
   ref
 ) {
+  const given = rest as PassedFieldProps;
+  const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
+  const { disabled, readOnly } = field;
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   useFieldFocus(wrapperRef);
@@ -297,7 +301,12 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
-  const given = rest as { 'aria-invalid'?: boolean; 'aria-describedby'?: string };
+  const fieldProps = {
+    id: field.id,
+    'aria-required': given['aria-required'] ?? (field.required || undefined),
+    'aria-invalid': typed.error || field.invalid ? true : given['aria-invalid'],
+    'aria-describedby': [field.describedBy, typed.error && errorId].filter(Boolean).join(' ') || undefined,
+  };
   const shared = { ref: setInputRef, className: 'superui-timepicker__input superui-popup-anchor', disabled, readOnly };
 
   const input = deviceControl ? (
@@ -314,6 +323,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
         onChange?.(minutes === null ? null : formatTime(minutes, format));
       }}
       {...rest}
+      {...fieldProps}
     />
   ) : (
     <input
@@ -333,8 +343,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
         'aria-controls': open ? popupId : undefined,
       } as const)}
       {...rest}
-      aria-invalid={typed.error ? true : given['aria-invalid']}
-      aria-describedby={[given['aria-describedby'], typed.error && errorId].filter(Boolean).join(' ') || undefined}
+      {...fieldProps}
     />
   );
   const status = trailingIcon && (

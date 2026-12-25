@@ -4,6 +4,7 @@ export {
   FormHelperText,
   FormErrorMessage,
   ErrorHint,
+  OutsideFormControl,
   FormSuccessMessage,
   useFormControl,
 } from './FormControl';

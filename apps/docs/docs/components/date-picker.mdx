@@ -132,7 +132,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 
 <h2 id="rules">Rules</h2>
 
-- Always give the field a label, with `htmlFor` or `aria-label`. A range also needs `aria-labelledby` or `aria-label`.
+- Always give the field a label. In a [form field](/components/form-field), `FormLabel` is enough. Without one, use `htmlFor` or `aria-label`. A range then also needs `aria-labelledby` or `aria-label`.
 - Set `value`, or set `defaultValue`. With neither, a `Datepicker` stays empty.
 - Check the date on your server too.
 - Never read the date with `toISOString()`. It can give the day before.
