@@ -306,6 +306,18 @@ export {
   type SlideButtonStatus,
 } from "./SlideButton";
 
+// --- Tour ---
+export {
+  Tour,
+  DEFAULT_TOUR_LABELS,
+  type TourCloseDetails,
+  type TourLabels,
+  type TourPosition,
+  type TourProps,
+  type TourStep,
+  type TourTarget,
+} from "./Tour";
+
 // --- Announcer ---
 export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
 

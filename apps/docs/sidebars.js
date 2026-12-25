@@ -164,6 +164,7 @@ const sidebars = {
         'components/system-banner',
         'components/toast',
         'components/tooltip',
+        'components/tour',
       ],
     },
     {

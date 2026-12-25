@@ -1,0 +1,224 @@
+---
+sidebar_label: Tour
+title: "Tour"
+description: "A tour shows people around in a few short steps. With one step, it's a tip."
+keywords: [guided tour, onboarding, coach mark, tip, walkthrough, product tour]
+eyebrow: "MESSAGING"
+status: "Draft"
+hide_title: true
+---
+
+import { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Button } from '../../../../packages/components/src/Button';
+import { Tour } from '../../../../packages/components/src/Tour';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const StudioTour = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Show me around</Button>
+      <Button kind="secondary" id="demo-find">Find a class</Button>
+      <Button kind="secondary" id="demo-bookings">Your bookings</Button>
+      <Tour
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        steps={[
+          { title: 'Welcome to Kiln Street', content: 'A quick look around. You can leave at any time.' },
+          { title: 'Find a class', content: 'Search by day, teacher or technique.', target: '#demo-find' },
+          { title: 'Your bookings', content: 'Change or cancel a class here, up to a day before.', target: '#demo-bookings' },
+        ]}
+      />
+    </>
+  );
+};
+
+export const GlazeTip = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="secondary" id="demo-photo" onClick={() => setIsOpen(true)}>Show the tip</Button>
+      <Tour
+        isOpen={isOpen}
+        showDontShowAgain
+        onClose={() => setIsOpen(false)}
+        steps={[{ title: 'New: glaze photos', content: 'Add a photo to remember how a glaze came out.', target: '#demo-photo' }]}
+      />
+    </>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><StudioTour /></Demo>
+
+Each step points at a part of the page. People can try that part right away, because the tour doesn't lock the page.
+
+## Pick it when
+
+- Something new isn't obvious, and a few words help.
+- People ask the same question in their first days.
+
+If many people need a tour, the page may be too hard. Try to fix that first.
+
+### When something else fits better
+
+| What is happening | Use |
+|-------------------|-----|
+| A small explanation that people look for themselves | [Tooltip](/components/tooltip) |
+| News that isn't about one part of the page | [Message card](/components/message-card) |
+| Nothing is there yet | [Empty state](/components/empty-state) |
+| People must read it | [Dialog](/components/dialog), or words on the page |
+
+## Make it helpful
+
+### Give one tip
+
+For one new thing, use one step. There is no count then, and one button.
+
+<Demo><GlazeTip /></Demo>
+
+### Keep it short
+
+Three steps are good. After five, most people stop reading.
+
+### Pick a good moment
+
+Start when people arrive on a page, or let them start it. Never interrupt someone who is typing or paying.
+
+### Remember the answer
+
+Don't show a tour again after people finish or skip it. Keep a way to start it, such as on a help page.
+
+## Watch out for
+
+- **A part can be missing,** like a button that only teachers see. The step then shows in the middle of the window. Leave out steps that make no sense without it.
+- **Small screens have little room.** Check that the panel doesn't cover what it explains.
+- **Open dialogs don't mix with a tour.** Close them first.
+
+## Make it work for everyone
+
+- **Leaving is always possible:** the cross and the Escape key both end it.
+- **Tab** goes from the panel to the part it's about. **Shift and Tab** goes back.
+- **Say it in words.** "The button on the left" doesn't help someone who can't see it. "Your bookings" does.
+
+## Choose the words
+
+The title names the part. The text says what people can do there, in one or two sentences.
+
+| Instead of | Write |
+|------------|-------|
+| Introducing our powerful new search! | Find a class |
+| This is where your bookings are displayed | Change or cancel a class here |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Tour } from '@superuikit/components';
+
+const steps = [
+  { title: 'Find a class', content: 'Search by day, teacher or technique.', target: '#search' },
+  { title: 'Your bookings', content: 'Change or cancel a class here.', target: '#bookings' },
+];
+
+export function StudioTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: () => void }) {
+  const [isOpen, setIsOpen] = useState(!hasSeenIt);
+  return (
+    <Tour
+      steps={steps}
+      isOpen={isOpen}
+      onClose={() => {
+        setIsOpen(false);
+        onSeen();
+      }}
+    />
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always save in your app who has seen it. The component stores nothing.
+- Use a ref, a CSS selector or a function as `target`. It is looked up when the step shows, and when the page scrolls or changes size.
+- Never point at something in an open dialog. Screen readers may ignore the tour then.
+- Render one `Tour` at a time.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `steps` | `TourStep[]` | Required | What to show, in order |
+| `isOpen` | `boolean` | | Open or not, kept by your app |
+| `defaultIsOpen` | `boolean` | `false` | Open at the start. It closes by itself. |
+| `onClose` | `({ reason, dontShowAgain }) => void` | | `reason` is `'done'` or `'skipped'` |
+| `step` | `number` | | The step to show, from 0, kept by your app |
+| `defaultStep` | `number` | `0` | The step to start with |
+| `onStepChange` | `(step) => void` | | Called after Back or Next |
+| `showDontShowAgain` | `boolean` | `false` | Adds a checkbox |
+| `labels` | `Partial<TourLabels>` | | `count(step, total)`, `back`, `next`, `done`, `skip`, `close`, `dontShowAgain` |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the panel |
+
+Other HTML attributes go to the panel.
+
+<h3>TourStep</h3>
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `title` | `ReactNode` | Required | Names the step |
+| `content` | `ReactNode` | | One or two sentences |
+| `target` | `RefObject \| string \| () => Element \| null` | | The part it is about |
+| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | The side to use if there is room. `start` is always left. |
+
+<h2 id="states">States</h2>
+
+| State | Look |
+|-------|------|
+| One step | No count. One button, "Got it". |
+| First step | No Back button |
+| Last step | "Got it" in place of "Next" |
+| Target off screen | The page scrolls until the target is in the middle |
+| Target missing or hidden | Panel in the middle of the window, no ring |
+
+<h2 id="limits">Known limits</h2>
+
+- The panel is 320px wide, or less on a narrower screen.
+- The ring has 8px corners, whatever the shape of the target.
+- If a target scrolls out of sight inside a box, the ring still shows where it is.
+- Next doesn't wait for a target that appears later. Keep the step in your app, and change it when the target is there.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- Each step is a `dialog` without `aria-modal`. The title is its name. The count and the text describe it.
+- Focus goes to the panel at each step, and back at the end. If people have moved on, focus stays there.
+- Escape works from anywhere on the page. If something is open above the tour, that closes first.
+- The ring is hidden from screen readers, and presses go through it.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `tour-bg`, `tour-border`, `tour-shadow`, `tour-radius` | Panel |
+| `tour-width`, `tour-padding` | Its size |
+| `tour-highlight`, `tour-highlight-radius` | Ring around the target. It follows the accent. |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,181 @@
+{
+  "name": "Tour",
+  "version": "1.0.0",
+  "description": "Shows people around a page in a few short steps, or gives one tip. A small panel sits next to the part it is about, and the page stays usable.",
+  "category": "overlay",
+  "status": "stable",
+  "anatomy": {
+    "description": "A panel, and a ring around the part of the page it is about.",
+    "parts": [
+      {
+        "name": "title",
+        "description": "Names the step.",
+        "required": true
+      },
+      {
+        "name": "close",
+        "description": "A cross that ends the tour.",
+        "required": true
+      },
+      {
+        "name": "content",
+        "description": "One or two sentences.",
+        "required": false
+      },
+      {
+        "name": "dontShowAgain",
+        "description": "A checkbox. Your app remembers the answer.",
+        "required": false
+      },
+      {
+        "name": "count",
+        "description": "Such as '2 of 4'. Only with several steps.",
+        "required": false
+      },
+      {
+        "name": "buttons",
+        "description": "Back, and Next or Got it.",
+        "required": true
+      },
+      {
+        "name": "highlight",
+        "description": "A ring around the target.",
+        "required": false
+      }
+    ]
+  },
+  "accessibility": {
+    "role": "dialog",
+    "ariaAttributes": [
+      "aria-labelledby",
+      "aria-describedby"
+    ],
+    "notes": [
+      "Each step is a dialog that doesn't block the page. It is named by its title, and described by the count and the content.",
+      "Focus moves to the panel at each step. At the end it goes back to where it was, unless people have moved on.",
+      "Tab after the last button goes to the target. Shift+Tab from the target goes back to the panel.",
+      "Escape ends the tour from anywhere on the page, unless something above it is open.",
+      "The highlight is hidden from screen readers and lets presses through. The target stays as it is.",
+      "With reduced motion, the page jumps to the target instead of scrolling to it."
+    ]
+  },
+  "props": {
+    "steps": {
+      "type": "TourStep[]",
+      "required": true,
+      "description": "What to show, in order. Each has a title, and optionally content, target and position. With one step it is a tip."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Shows the tour, if your app decides."
+    },
+    "defaultIsOpen": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the tour at the start, if it closes by itself."
+    },
+    "onClose": {
+      "type": "(details: { reason: 'done' | 'skipped'; dontShowAgain: boolean }) => void",
+      "default": "undefined",
+      "description": "Called when people finish or leave."
+    },
+    "step": {
+      "type": "number",
+      "default": "undefined",
+      "description": "The step to show, from 0, if your app keeps it."
+    },
+    "defaultStep": {
+      "type": "number",
+      "default": "0",
+      "description": "The step to start with."
+    },
+    "onStepChange": {
+      "type": "(step: number) => void",
+      "default": "undefined",
+      "description": "Called when people press Back or Next."
+    },
+    "showDontShowAgain": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds a \"Don't show again\" checkbox. The answer comes with onClose."
+    },
+    "labels": {
+      "type": "Partial<TourLabels>",
+      "default": "undefined",
+      "description": "Replaces the built-in words: count(step, total), back, next, done, skip, close, dontShowAgain."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional class names for the panel."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "default": "undefined",
+      "description": "Points to the panel."
+    }
+  },
+  "states": {
+    "tip": "One step: no count, and one button.",
+    "firstStep": "No Back button.",
+    "lastStep": "'Got it' in place of 'Next'.",
+    "targetOffScreen": "The page scrolls to the target.",
+    "targetMissing": "The panel is in the middle of the window, without a ring."
+  },
+  "usage": {
+    "do": [
+      "Keep it to 3 to 5 steps.",
+      "Let people start it again, such as from a help page.",
+      "Remember who has seen it, in your app."
+    ],
+    "doNot": [
+      "Do not use it for something people must know. Put that on the page.",
+      "Do not start it while people are in the middle of something.",
+      "Do not point at something in an open dialog."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Tour",
+      "code": "<Tour isOpen={isOpen} onClose={() => setIsOpen(false)} steps={[{ title: 'Find a class', content: 'Search by day or teacher.', target: '#search' }]} />"
+    }
+  ],
+  "relatedComponents": [
+    "Popover",
+    "Tooltip",
+    "MessageCard",
+    "Dialog"
+  ],
+  "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-border-focus",
+    "color-text-default",
+    "color-text-subtle",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-enter",
+    "size-icon-medium",
+    "size-overlay-max-height",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-focus-offset",
+    "tour-bg",
+    "tour-border",
+    "tour-highlight",
+    "tour-highlight-radius",
+    "tour-padding",
+    "tour-radius",
+    "tour-shadow",
+    "tour-width",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-font-weight",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-popover"
+  ]
+}

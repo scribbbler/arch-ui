@@ -275,6 +275,7 @@ export const componentCategories: ComponentCategory[] = [
       'snackbar',
       'toast',
       'tooltip',
+      'tour',
       'message-card',
       'payment-card',
     ],

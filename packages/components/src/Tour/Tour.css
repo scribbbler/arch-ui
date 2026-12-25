@@ -1,0 +1,125 @@
+/* Tour — Super UI component styles
+   The component sets where the panel and the highlight are. */
+
+/* ─── Panel ──────────────────────────────────────────────────────────────────── */
+
+.superui-tour {
+  position: absolute;
+  z-index: var(--z-semantic-popover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-component-md);
+  box-sizing: border-box;
+  inline-size: var(--tour-width);
+  max-inline-size: calc(100% - 2 * var(--spacing-component-sm));
+  max-block-size: var(--size-overlay-max-height);
+  padding: var(--tour-padding);
+  overflow-y: auto;
+  border: var(--border-width-default) solid var(--tour-border);
+  border-radius: var(--tour-radius);
+  background-color: var(--tour-bg);
+  box-shadow: var(--tour-shadow);
+  color: var(--color-text-default);
+  outline: none;
+  transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
+}
+
+/* One rule, not two that depend on their order. A minifier can move them. */
+.superui-tour:not(.superui-tour--visible) {
+  opacity: 0;
+}
+
+/* Without a target. */
+.superui-tour--centered {
+  position: fixed;
+  inset: 0;
+  block-size: fit-content;
+  margin: auto;
+}
+
+/* Around the border, without the usual gap. The highlight is close by. */
+.superui-tour:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-default));
+}
+
+.superui-tour__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-component-sm);
+}
+
+.superui-tour__title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The cross lines up with the edge of the text, and with the first line of the title. */
+.superui-tour__close {
+  flex-shrink: 0;
+  margin-block: calc(-1 * var(--spacing-component-xs));
+  margin-inline-end: calc(-1 * var(--spacing-component-sm));
+}
+
+.superui-tour__close svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-tour__content {
+  overflow-wrap: anywhere;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-scale-paragraph-small-font-weight);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-tour__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-component-sm);
+}
+
+.superui-tour__count {
+  margin-inline-end: auto;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-label-small-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Highlight ──────────────────────────────────────────────────────────────── */
+
+/* Lets every press through to what is under it. */
+.superui-tour__highlight {
+  position: absolute;
+  z-index: var(--z-semantic-popover);
+  border-radius: var(--tour-highlight-radius);
+  outline: var(--border-width-strong) solid var(--tour-highlight);
+  outline-offset: var(--spacing-focus-offset);
+  pointer-events: none;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-tour {
+    transition: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-tour {
+    border-color: CanvasText;
+  }
+
+  .superui-tour__highlight {
+    outline-color: Highlight;
+  }
+}

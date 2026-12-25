@@ -1016,5 +1016,13 @@
   --tooltip-padding-y: var(--spacing-component-xs);
   --tooltip-max-width: var(--size-container-small);
   --tooltip-arrow-size: var(--size-mark-medium);
+  --tour-bg: var(--color-surface-overlay);
+  --tour-border: var(--color-border-divider);
+  --tour-radius: var(--radius-component-lg);
+  --tour-shadow: var(--shadow-component-lg);
+  --tour-padding: var(--spacing-component-lg);
+  --tour-width: var(--size-container-small);
+  --tour-highlight: var(--color-accent-border);
+  --tour-highlight-radius: var(--radius-component-md);
   --tree-view-bg-selected: var(--color-accent-subtle);
   --tree-view-text-selected: var(--color-accent-subtle-text);

@@ -1,0 +1,12 @@
+{
+  "tour": {
+    "bg": { "$value": "{color.surface.overlay}", "$type": "color" },
+    "border": { "$value": "{color.border.divider}", "$type": "color" },
+    "radius": { "$value": "{radius.component.lg}", "$type": "dimension" },
+    "shadow": { "$value": "{shadow.component.lg}", "$type": "shadow" },
+    "padding": { "$value": "{spacing.component.lg}", "$type": "dimension" },
+    "width": { "$value": "{size.container.small}", "$type": "dimension" },
+    "highlight": { "$value": "{color.accent.border}", "$type": "color" },
+    "highlight-radius": { "$value": "{radius.component.md}", "$type": "dimension" }
+  }
+}

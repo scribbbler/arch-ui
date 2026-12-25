@@ -13,7 +13,6 @@ They are candidates for Phase 5 (Composite Components) or future releases.
 - **ButtonGroup** — Grouped buttons with mutual exclusivity (radio-like)
 - **ButtonDock** — Fixed bottom button bar for mobile actions
 - **Sheet** — Bottom sheet overlay (mobile-first pattern)
-- **EmptyState** — Standardized empty/zero-data view with icon, title, description, action
 
 ## Medium Priority
 - **Stepper** — Numeric increment/decrement input
@@ -29,14 +28,11 @@ They are candidates for Phase 5 (Composite Components) or future releases.
 
 ## Lower Priority
 - **InlineEdit** — Click-to-edit inline text field
-- **Tour / Onboarding Steps** — Guided overlay sequence built on Popover
 - **MessageCard** — Rich notification card with media
 - **ModalFullScreen** — Full-screen modal variant (currently Modal supports size="full")
 - **SystemBanner** — App-level system status banner (our Banner may cover this)
-- **SlidingButton** — Swipe-to-confirm button
 - **TimedButton** — Button with countdown timer
 - **Tile** — Selection tile (image + label)
-- **ProgressCircle** — Circular progress indicator (we have linear ProgressBar)
 - **Placeholder** — Content placeholder distinct from Skeleton
 
 ## Notes
