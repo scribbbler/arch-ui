@@ -389,7 +389,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
           className="superui-timepicker__dropdown superui-popup superui-popup--list"
           popover={popover}
           role="listbox"
-          aria-label="Time options"
+          aria-label={text.options}
           tabIndex={-1}
           onKeyDown={handleListKeyDown}
         >

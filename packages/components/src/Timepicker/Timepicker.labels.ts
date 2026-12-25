@@ -1,6 +1,8 @@
 export interface TimepickerLabels {
   /** Name of the button that opens the list. */
   open: string;
+  /** Name of the list. */
+  options: string;
   /** Name of the button that empties the field. */
   clear: string;
   /** Shown when the typed text isn't a time. `example` is written the right way. */
@@ -15,6 +17,7 @@ export interface TimepickerLabels {
 
 export const DEFAULT_TIMEPICKER_LABELS: TimepickerLabels = {
   open: 'Open the list of times',
+  options: 'Time options',
   clear: 'Clear the time',
   notATime: (example) => `Write a time like ${example}`,
   tooEarly: (first) => `Choose ${first} or later`,

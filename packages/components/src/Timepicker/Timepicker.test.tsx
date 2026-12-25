@@ -188,6 +188,12 @@ describe('Timepicker — limits, typing and other ways to choose', () => {
     expect(getTimes()).toEqual(['10:30 PM (0:30)', '11:00 PM (1:0)', '11:30 PM (1:30)']);
   });
 
+  it('names the list with your own words', async () => {
+    render(<Timepicker aria-label="Heure" labels={{ options: 'Choix des heures' }} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('listbox', { name: 'Choix des heures' })).toBeInTheDocument();
+  });
+
   it('reads a typed time, also one between the steps', async () => {
     const onChange = vi.fn();
     render(<Timepicker aria-label="Time" allowTyping onChange={onChange} />);
