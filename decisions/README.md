@@ -57,6 +57,10 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0010 | `0010-use-full-word-tshirt-sizing.md` | Use full-word t-shirt sizing for token names | Accepted |
 | 0011 | `0011-use-eslint-suppressions-baseline.md` | Use an ESLint suppressions file to baseline existing lint errors | Proposed |
 | 0012 | `0012-use-ci-generated-visual-baselines.md` | Generate visual regression baselines in CI and commit them | Proposed |
+| 0015 | `0015-use-top-layer-for-field-popups.md` | Use the top layer for lists and calendars that fields open | Proposed |
+| 0016 | `0016-use-shared-overlay-behavior.md` | Use shared behavior for overlays: closing, focus and scrolling | Proposed |
+
+0013 and 0014 are reserved for the Vercel and icon records.
 
 ---
 
