@@ -237,6 +237,12 @@
    are there twice, so this wins over disabled too. */
 
 @media (forced-colors: active) {
+  /* Also inside something that keeps its own colors, such as a chosen row. */
+  .superui-toggle__track {
+    forced-color-adjust: auto;
+    color: CanvasText;
+  }
+
   .superui-toggle.superui-toggle .superui-toggle__input.superui-toggle__input ~ .superui-toggle__track .superui-toggle__thumb {
     forced-color-adjust: preserve-parent-color;
     color: inherit;

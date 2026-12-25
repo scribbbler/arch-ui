@@ -181,6 +181,12 @@
 /* The browser empties the box, so the mark takes the text color to stay visible. */
 
 @media (forced-colors: active) {
+  /* Also inside something that keeps its own colors, such as a chosen row. */
+  .superui-checkbox-v2__box {
+    forced-color-adjust: auto;
+    color: CanvasText;
+  }
+
   .superui-checkbox-v2 .superui-checkbox-v2__box.superui-checkbox-v2__box svg {
     color: inherit;
   }

@@ -212,6 +212,12 @@
 /* The browser removes fills, so the dot is drawn in the text color. */
 
 @media (forced-colors: active) {
+  /* Also inside something that keeps its own colors, such as a chosen row. */
+  .superui-radio__circle {
+    forced-color-adjust: auto;
+    color: CanvasText;
+  }
+
   .superui-radio .superui-radio__circle.superui-radio__circle::after {
     forced-color-adjust: preserve-parent-color;
     color: inherit;

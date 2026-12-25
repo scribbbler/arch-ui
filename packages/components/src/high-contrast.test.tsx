@@ -135,7 +135,29 @@ const cases: Case[] = [
   ]),
 ];
 
+/* Something around it can turn the system colors off, such as a chosen row. The mark would then take the text color
+   there, on a box that keeps its own fill. */
+const marks: [folder: string, mark: string, element: ReactElement][] = [
+  ['Checkbox', 'checkbox__box', <Checkbox checked onChange={noop}>A</Checkbox>],
+  ['Checkbox', 'checkbox__box', <Checkbox indeterminate onChange={noop}>A</Checkbox>],
+  ['CheckboxV2', 'checkbox-v2__box', <CheckboxV2 checked onChange={noop} label="A" />],
+  ['CheckboxV2', 'checkbox-v2__box', <CheckboxV2 indeterminate onChange={noop} label="A" />],
+  ['Radio', 'radio__circle', <Radio checked value="a">A</Radio>],
+  ['RadioV2', 'radio-v2__circle', <RadioV2 checked label="A" />],
+  ['Toggle', 'toggle__track', <Toggle checked onChange={noop}>A</Toggle>],
+];
+
 describe('High contrast mode', () => {
+  it.each(marks)('keeps the mark of a %s visible in any place (%s)', (folder, mark, element) => {
+    render(element);
+    const resolve = createResolver(folder);
+    const box = get(`.superui-${mark}`);
+    expect(resolve(box, 'forced-color-adjust')).toBe('auto');
+    expect(resolve(box, 'color').toLowerCase()).toBe('canvastext');
+    const icon = box.querySelector('svg');
+    if (icon) expect(resolve(icon, 'color')).toBe('inherit');
+  });
+
   it.each(cases)('shows %s', (_what, folder, element, selector, expected, pseudo) => {
     render(element);
     const resolve = createResolver(folder);
