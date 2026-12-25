@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Tag } from '@superuikit/components';
 import { CircleIcon } from '@superuikit/icons/CircleIcon';
@@ -61,6 +62,27 @@ export const WithIconAndOnRemove: Story = {
     icon: <StarIcon filled size={16} />,
     onRemove: () => {},
   },
+};
+
+export const Clickable: Story = {
+  render: () => {
+    const [on, setOn] = useState(true);
+    return <Tag clickable isChecked={on} onClick={() => setOn(!on)}>On sale</Tag>;
+  },
+};
+
+export const ClickableAndRemovable: Story = {
+  args: {
+    variant: 'info',
+    children: 'Brand: Acme',
+    clickable: true,
+    onClick: () => {},
+    onRemove: () => {},
+  },
+};
+
+export const Disabled: Story = {
+  args: { children: 'Sold out', clickable: true, disabled: true, onRemove: () => {} },
 };
 
 export const Accessibility: Story = {

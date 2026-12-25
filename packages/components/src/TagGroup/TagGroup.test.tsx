@@ -62,6 +62,21 @@ describe('TagGroup — interactivity', () => {
   });
 });
 
+describe('TagGroup — keyboard', () => {
+  it('reaches every remove button and the add button, and presses them', async () => {
+    const user = userEvent.setup();
+    const onRemove = vi.fn();
+    const onAdd = vi.fn();
+    render(<TagGroup tags={sampleTags} onRemove={onRemove} onAdd={onAdd} />);
+    for (const key of ['{Enter}', ' ', '{Enter}', ' ']) {
+      await user.tab();
+      await user.keyboard(key);
+    }
+    expect(onRemove.mock.calls).toEqual([['1'], ['2'], ['3']]);
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});
+
 /* ─── Disabled ──────────────────────────────────────────────────────────────── */
 
 describe('TagGroup — disabled', () => {

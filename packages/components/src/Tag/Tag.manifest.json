@@ -4,11 +4,14 @@
   "description": "A removable, categorisation label. Supports an optional leading icon slot and an optional close button for removal. Built for use in tag inputs, filter chips, and multi-select displays.",
   "status": "stable",
   "accessibility": {
-    "role": "generic",
+    "role": "generic, or button when clickable",
     "keyboardInteraction": ["Tab", "Enter", "Space", "Delete", "Backspace"],
-    "ariaAttributes": ["aria-label"],
+    "ariaAttributes": ["aria-label", "aria-pressed", "aria-selected", "aria-disabled"],
     "notes": [
       "The remove button receives aria-label='Remove {children}' to clearly communicate its action.",
+      "When clickable, the tag is a button. Enter and Space call onClick, like a click does. isChecked sets aria-pressed.",
+      "When clickable and removable, the label is a <button> that covers the tag, and the close button sits beside it. role, tabIndex and aria attributes go to the label button. Everything else, and the ref, stays on the tag.",
+      "For tags in a list box, pass role='option'. isChecked then sets aria-selected.",
       "The icon slot is aria-hidden to prevent redundant announcements.",
       "When onRemove is provided, the close button is focusable and keyboard-operable."
     ]
@@ -32,12 +35,17 @@
     "clickable": {
       "type": "boolean",
       "default": false,
-      "description": "When true, the tag behaves as a toggle chip. The tag becomes clickable and receives role='option' and tabIndex=0."
+      "description": "When true, the whole tag can be pressed with a click, Enter or Space. All of them call onClick. The tag gets role='button' and is reached with Tab."
     },
     "isChecked": {
       "type": "boolean",
+      "default": "undefined",
+      "description": "Whether the tag is currently in a checked/selected state. Only relevant when clickable is true. Sets aria-pressed (aria-selected with role='option') and the visual checked style. Leave it out when pressing the tag does not switch it on or off."
+    },
+    "disabled": {
+      "type": "boolean",
       "default": false,
-      "description": "Whether the tag is currently in a checked/selected state. Only relevant when clickable is true. Controls aria-selected and visual checked style."
+      "description": "Disables pressing and removing the tag, and shows it in the disabled colours."
     },
     "icon": {
       "type": "ReactNode",

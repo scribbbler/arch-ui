@@ -104,8 +104,9 @@ function Example() {
 | `variant` | `'neutral' \| 'primary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Colour palette variant. |
 | `onRemove` | `() => void` | `undefined` | Callback invoked when the close button is clicked. When provided, a remove button is rendered. |
 | `closeable` | `boolean` | `true` (when `onRemove` is set) | Controls whether the close button is visible. Set to `false` to hide it even when `onRemove` is provided. |
-| `clickable` | `boolean` | `false` | Makes the tag behave like a toggle chip. The entire tag becomes clickable via `onClick`. |
+| `clickable` | `boolean` | `false` | Makes the whole tag something to press, with a click, Enter or Space. All of them call `onClick`. |
 | `isChecked` | `boolean` | `undefined` | Whether the tag is in a selected state. Only relevant when `clickable` is true. |
+| `disabled` | `boolean` | `false` | Disables pressing and removing the tag. |
 | `icon` | `ReactNode` | `undefined` | Optional icon rendered at the inline-start of the label. |
 | `children` | `ReactNode` | `undefined` | Label content. |
 | `className` | `string` | `undefined` | Additional CSS class names. |
@@ -188,7 +189,19 @@ function FilterChips() {
 }
 ```
 
-When `clickable` is true, the tag receives `role="option"`, `aria-selected`, and `tabIndex={0}` for keyboard accessibility. The checked state adds a visible border.
+People can press it with a click, Enter or Space. Each one calls `onClick` once, so you don't need your own key handler. The checked state adds a visible border.
+
+A tag can be clickable and removable at the same time. The close button only calls `onRemove`.
+
+```jsx
+<Tag clickable onClick={openFilter} onRemove={removeFilter}>Brand: Acme</Tag>
+```
+
+Add `disabled` to switch both off.
+
+```jsx
+<Tag clickable disabled>Sold out</Tag>
+```
 
 ---
 
@@ -196,8 +209,9 @@ When `clickable` is true, the tag receives `role="option"`, `aria-selected`, and
 
 - Removable tags include a close button with `aria-label="Remove {label}"`.
 - The close button is keyboard-focusable with a visible `:focus-visible` ring.
-- Clickable tags use `role="option"` and `aria-selected` so screen readers announce the selection state.
-- When using clickable tags as a group, wrap them in a container with `role="listbox"` for proper semantics.
+- A clickable tag is a button. With `isChecked`, screen readers also hear whether it is on.
+- Put a set of clickable tags in an element with `role="group"` and a label.
+- In a container with `role="listbox"`, give each tag `role="option"`. `isChecked` then sets `aria-selected`.
 
 </TabItem>
 </Tabs>

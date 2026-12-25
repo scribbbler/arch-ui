@@ -52,7 +52,37 @@ describe('Tag styles', () => {
   });
 });
 
+describe('Disabled Tag', () => {
+  it('has the disabled colors, no hover layer, and still shows that it is on', () => {
+    render(<Tag data-testid="tag" variant="primary" clickable isChecked disabled>Design</Tag>);
+    const tag = screen.getByTestId('tag');
+    expect(resolveStyle(tag, 'background-color')).toBe('var(--color-background-disabled)');
+    expect(resolveStyle(tag, 'color')).toBe('var(--color-text-disabled)');
+    expect(resolveStyle(tag, 'cursor')).toBe('not-allowed');
+    expect(resolveStyle(tag, 'background-color', ['hover'], '::before')).toBe('');
+    expect(resolveStyle(tag, 'border-color')).toBe('currentcolor');
+  });
+});
+
 describe('Tag focus ring', () => {
+  const ring = 'var(--border-width-focus) solid var(--color-border-focus)';
+
+  it('goes round a tag that you can press', () => {
+    render(<Tag clickable>Design</Tag>);
+    const tag = screen.getByRole('button');
+    expect(resolveStyle(tag, 'outline', ['focus-visible'])).toBe(ring);
+    expect(resolveStyle(tag, 'outline-offset', ['focus-visible'])).toBe('var(--spacing-focus-offset)');
+    expect(resolveStyle(tag, 'outline', ['focus'])).toBe('');
+  });
+
+  it('goes round the whole tag when it can also be removed', () => {
+    render(<Tag clickable onRemove={() => undefined}>Design</Tag>);
+    const label = screen.getByRole('button', { name: 'Design' });
+    expect(resolveStyle(label, 'outline', ['focus-visible'])).toMatch(/none/);
+    expect(resolveStyle(label, 'outline', ['focus-visible'], '::after')).toBe(ring);
+    expect(resolveStyle(label, 'outline', ['focus'], '::after')).toBe('');
+  });
+
   it('shows exactly one ring on its remove button, whichever way Button draws its own', () => {
     render(<Tag onRemove={() => undefined}>Design</Tag>);
     const resolve = createStyleResolver(['Button/Button.css', 'Tag/Tag.css']);

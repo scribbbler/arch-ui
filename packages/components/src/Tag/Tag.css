@@ -144,6 +144,39 @@
   outline-offset: var(--spacing-focus-offset);
 }
 
+/* The label of a tag that you can press and remove. It covers the whole tag. */
+.superui-tag__action {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: none;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+
+.superui-tag__action::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--border-width-default));
+  border-radius: inherit;
+}
+
+.superui-tag__action:focus-visible {
+  outline: none;
+}
+
+.superui-tag__action:focus-visible::after {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
 /* ─── Disabled ────────────────────────────────────────────────────────────────── */
 
 .superui-tag--disabled {
@@ -151,6 +184,10 @@
   background-color: var(--color-background-disabled);
   color: var(--color-text-disabled);
   cursor: not-allowed;
+}
+
+.superui-tag--checked.superui-tag--disabled {
+  border-color: currentColor;
 }
 
 /* ─── Icon and label ──────────────────────────────────────────────────────────── */
