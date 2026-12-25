@@ -1,0 +1,71 @@
+/* MapRoute — Super UI component styles
+   A line on top of a wider one in the opposite color, so one of the two shows on any map. See
+   decision 0027. */
+
+.superui-map-route {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* The map below can still be moved and pressed. */
+  pointer-events: none;
+}
+
+.superui-map-route__line {
+  stroke: var(--map-route-stroke);
+  stroke-width: var(--map-route-width);
+}
+
+.superui-map-route__casing {
+  stroke: var(--map-route-casing);
+  stroke-width: var(--map-route-casing-width);
+}
+
+/* ─── Other routes ───────────────────────────────────────────────────────────── */
+/* Thinner and gray. */
+
+.superui-map-route--other .superui-map-route__line {
+  stroke: var(--map-route-stroke-other);
+  stroke-width: var(--map-route-width-other);
+}
+
+.superui-map-route--other .superui-map-route__casing {
+  stroke-width: calc(var(--map-route-width-other) + 2 * var(--border-width-strong));
+}
+
+/* ─── Done ───────────────────────────────────────────────────────────────────── */
+/* Dots, so it isn't only paler. A dash without a length is a round dot. */
+
+.superui-map-route--done .superui-map-route__line {
+  stroke: var(--map-route-stroke-other);
+  stroke-dasharray: 0 calc(2 * var(--map-route-width));
+}
+
+/* ─── Press area ─────────────────────────────────────────────────────────────── */
+
+.superui-map-route__target {
+  stroke: transparent;
+  stroke-width: var(--size-target-minimum);
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-map-route__casing {
+    stroke: Canvas;
+  }
+
+  .superui-map-route__line {
+    stroke: Highlight;
+  }
+
+  .superui-map-route:is(.superui-map-route--other, .superui-map-route--done) .superui-map-route__line {
+    stroke: CanvasText;
+  }
+}

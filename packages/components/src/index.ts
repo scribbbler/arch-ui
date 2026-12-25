@@ -416,6 +416,7 @@ export {
   type LocationDotKind,
   type LocationDotLabels,
 } from "./LocationDot";
+export { MapRoute, getMapRoutePoint, type MapRouteProps, type MapRouteVariant } from "./MapRoute";
 
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";

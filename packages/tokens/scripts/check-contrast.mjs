@@ -92,6 +92,8 @@ const accentPairs = [
   ...on(surfaces, P + 'accent.control', 3, 'checked control'),
   ...on([P + 'background.track'], P + 'accent.border', 3, 'progress on its track'),
   /* A fill and its edge must differ, so one of them shows on a light map and the other on a dark one. */
+  ...on(['map-route.casing'], 'map-route.stroke', 3, 'chosen route and its edge'),
+  ...on(['map-route.casing'], 'map-route.stroke-other', 3, 'other route and its edge'),
   ...on(['location-dot.casing'], 'location-dot.fill', 3, 'location dot and its edge'),
   ...on(['location-dot.casing'], 'location-dot.fill-lost', 3, 'lost location dot and its edge'),
   ...on(['location-dot.casing'], 'location-dot.accuracy-border', 3, 'accuracy circle and its edge'),

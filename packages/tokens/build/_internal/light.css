@@ -880,6 +880,12 @@
   --map-marker-badge-text: var(--color-text-default);
   --map-marker-badge-border: var(--color-border-control);
   --map-marker-casing-muted: var(--color-border-control);
+  --map-route-stroke: var(--color-accent-border);
+  --map-route-stroke-other: var(--color-border-control);
+  --map-route-casing: var(--color-background-default);
+  --map-route-width: var(--size-mark-small);
+  --map-route-width-other: var(--size-mark-xsmall);
+  --map-route-casing-width: var(--size-mark-large);
   --menu-bg: var(--color-surface-overlay);
   --menu-radius: var(--radius-component-md);
   --menu-shadow: var(--shadow-component-lg);
