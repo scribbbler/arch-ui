@@ -441,6 +441,15 @@ export {
 
 // --- AI ---
 export {
+  AiMessage,
+  AiLabel,
+  DEFAULT_AI_MESSAGE_LABELS,
+  type AiLabelProps,
+  type AiMessageLabels,
+  type AiMessageProps,
+  type AiMessageStatus,
+} from "./AiMessage";
+export {
   AiSource,
   AiSourceList,
   isSafeAiLink,
