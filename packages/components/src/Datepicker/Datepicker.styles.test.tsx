@@ -16,7 +16,7 @@ describe('Datepicker styles', () => {
   it('shows the ring when reached with Tab, and the thick outline while open', async () => {
     const user = userEvent.setup();
     render(<Datepicker aria-label="Field" />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     await user.tab();
     expect(resolveStyle(field, 'outline')).toBe(ring);
     await user.keyboard('{Enter}');
@@ -29,7 +29,7 @@ describe('Datepicker styles', () => {
   it('shows no ring after a choice with the mouse', async () => {
     const user = userEvent.setup();
     render(<Datepicker aria-label="Field" />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     await user.click(field);
     await user.click(screen.getByText('15'));
     expect(field).toHaveFocus();
@@ -38,7 +38,7 @@ describe('Datepicker styles', () => {
 
   it('is red with aria-invalid, and has no outline when disabled', () => {
     const { rerender } = render(<Datepicker aria-label="Field" aria-invalid />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     expect(resolveStyle(field, 'border-color')).toBe('var(--color-field-border-danger)');
     rerender(<Datepicker aria-label="Field" aria-invalid disabled />);
     expect(resolveStyle(field, 'border-color')).toBe('var(--color-field-border-disabled)');
@@ -48,7 +48,7 @@ describe('Datepicker styles', () => {
     const today = new Date();
     const other = new Date(today.getFullYear(), today.getMonth(), today.getDate() === 15 ? 16 : 15);
     render(<Datepicker aria-label="Field" value={other} />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     const day = (date: Date) =>
       document.querySelector(
         date === other ? '.superui-datepicker__day--selected' : '[aria-current="date"]'
@@ -66,13 +66,13 @@ describe('Datepicker styles', () => {
 
   it('opens a calendar on a raised background', async () => {
     render(<Datepicker aria-label="Field" />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(resolveStyle(screen.getByRole('dialog'), 'background-color')).toBe('var(--color-surface-overlay)');
   });
 
   it('has a green outline when complete, thick while open, and red wins', async () => {
     const { rerender } = render(<Datepicker aria-label="Field" complete />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     expect(resolveStyle(field, 'border-color')).toBe('var(--color-field-border-success)');
     await userEvent.click(field);
     expect(resolveStyle(field, 'outline-color')).toBe('var(--color-field-border-success)');

@@ -162,6 +162,26 @@ const FormHelperText = forwardRef<HTMLDivElement, FormHelperTextProps>(
   }
 );
 
+/* ─── ErrorHint ───────────────────────────────────────────────────────────────── */
+
+/**
+ * ErrorHint
+ *
+ * How an error under a field looks: a filled warning triangle and the text. Not part of the
+ * public API. Apps use FormErrorMessage. Fields that write their own errors use this.
+ */
+const ErrorHint = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  function ErrorHint({ children, className, ...rest }, ref) {
+    const classes = ['superui-form-error-message', className].filter(Boolean).join(' ');
+    return (
+      <div ref={ref} className={classes} {...rest}>
+        <WarningIcon filled className="superui-form-error-message__icon" />
+        <div className="superui-form-error-message__text">{children}</div>
+      </div>
+    );
+  }
+);
+
 /* ─── FormErrorMessage ───────────────────────────────────────────────────────── */
 
 export interface FormErrorMessageProps {
@@ -184,26 +204,21 @@ const FormErrorMessage = forwardRef<HTMLDivElement, FormErrorMessageProps>(
 
     if (!invalid) return null;
 
-    const classes = ['superui-form-error-message', className]
-      .filter(Boolean)
-      .join(' ');
-
     return (
-      <div
+      <ErrorHint
         ref={ref}
         id={id ? `${id}-error` : undefined}
         role="alert"
         aria-live="polite"
-        className={classes}
+        className={className}
       >
-        <WarningIcon filled className="superui-form-error-message__icon" />
-        <div className="superui-form-error-message__text">{children}</div>
-      </div>
+        {children}
+      </ErrorHint>
     );
   }
 );
 
 /* ─── Exports ─────────────────────────────────────────────────────────────────── */
 
-export { FormControl, FormLabel, FormHelperText, FormErrorMessage };
+export { FormControl, FormLabel, FormHelperText, FormErrorMessage, ErrorHint };
 export default FormControl;

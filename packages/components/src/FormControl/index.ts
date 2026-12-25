@@ -3,6 +3,7 @@ export {
   FormLabel,
   FormHelperText,
   FormErrorMessage,
+  ErrorHint,
   useFormControl,
 } from './FormControl';
 export type {

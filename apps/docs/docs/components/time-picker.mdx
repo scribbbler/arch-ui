@@ -187,7 +187,7 @@ It also takes `size`, `disabled`, `complete`, `incomplete`, `loading` and `prelo
 |-------|------|
 | Typing or open | Thick outline |
 | Focus with keys | Blue ring |
-| Error | Red outline, with words below |
+| Error | Red outline, with a warning icon and words below |
 | Complete | Green outline and tick |
 | Read-only | Gray background |
 | Disabled | Gray background and text |
@@ -201,6 +201,7 @@ It also takes `size`, `disabled`, `complete`, `incomplete`, `loading` and `prelo
 
 <h2 id="accessibility">Accessibility</h2>
 
+- The field is a `combobox` that says whether the list is open. With `allowTyping` it is a text field, and its button says that.
 - The list is a `listbox`. Focus goes to the chosen time and back when it closes.
 - `TimezonePicker` is a `combobox`. Typing searches.
 - The time is read when people leave the field or press Enter. Enter doesn't send a form with a wrong time.

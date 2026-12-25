@@ -4,7 +4,7 @@
   "description": "A field for a date, with a calendar that opens. People can also type the date, or choose a time with it. DateRangePicker has two fields for a start and an end, with one calendar.",
   "status": "stable",
   "accessibility": {
-    "role": "dialog (calendar popover), grid (calendar grid), button (day cells)",
+    "role": "combobox (the field), textbox (the field with allowTyping or readOnly), dialog (calendar popover), grid (calendar grid), button (day cells)",
     "keyboardInteraction": [
       "Tab",
       "Shift+Tab",
@@ -30,7 +30,8 @@
       "aria-current",
       "aria-invalid",
       "aria-describedby",
-      "aria-disabled"
+      "aria-disabled",
+      "aria-controls"
     ],
     "notes": [
       "The input opens the calendar on click, Enter, Space, ArrowUp, or ArrowDown. Focus moves to the selected date, or today, or the nearest date that can be selected.",
@@ -41,9 +42,10 @@
       "Buttons in the calendar show the focus ring when reached with the keyboard. The chosen day is filled with the accent color, and today has an outline and bold text.",
       "Dates outside minDate and maxDate use the native disabled attribute and are not focusable. Arrow keys stop at the first or last allowed date.",
       "The input has a thick outline on its own edge while the calendar is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field.",
-      "With allowTyping, a button in the field opens the calendar, and so do the up and down arrows. The date is read when people leave the field or press Enter. An error shows below the field and is announced.",
+      "With allowTyping, a button in the field opens the calendar, and so do the up and down arrows. The date is read when people leave the field or press Enter. An error shows below the field, with a filled warning icon that screen readers skip, and is announced.",
       "DateRangePicker is a group with two named fields. Give it an aria-label or aria-labelledby. After the first day, screen readers hear that the end date comes next.",
-      "See Calendar for blocked days and ranges."
+      "See Calendar for blocked days and ranges.",
+      "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it."
     ]
   },
   "props": {
@@ -254,6 +256,7 @@
     "spacing-component-xs",
     "spacing-control-gap",
     "spacing-control-gap-small",
+    "spacing-field-message-gap",
     "spacing-field-padding-x",
     "spacing-focus-offset",
     "spacing-inline-xs",

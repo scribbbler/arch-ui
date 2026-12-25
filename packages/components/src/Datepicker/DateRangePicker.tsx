@@ -3,6 +3,7 @@ import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
 import { CalendarView, NO_RANGE, useKeptValue, type DateRange, type QuickChoice } from '../Calendar';
 import { formatDay, getPattern, isRangeAllowed, orderRange } from '../date-utils/dates';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { ErrorHint } from '../FormControl';
 import { Skeleton } from '../Skeleton';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
@@ -209,7 +210,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
         </TypedField>
       </div>
       {error && (
-        <span id={errorId} className="superui-typed-field__error">{error}</span>
+        <ErrorHint id={errorId}>{error}</ErrorHint>
       )}
       {popup.isOpen && (
         <div {...popup.popupProps} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>

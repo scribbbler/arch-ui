@@ -71,12 +71,3 @@
 .superui-typed-field--end-3 > input {
   padding-inline-end: calc(3 * var(--size-control-xsmall) + 4 * var(--spacing-control-gap-small));
 }
-
-/* ─── Error under the field ──────────────────────────────────────────────────── */
-
-.superui-typed-field__error {
-  margin-block-start: var(--spacing-component-xs);
-  color: var(--color-text-danger);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
-}

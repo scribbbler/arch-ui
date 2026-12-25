@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { axe } from 'vitest-axe';
 import { DateRangePicker, Datepicker } from '.';
 
@@ -10,6 +11,17 @@ const march = (day: number, hour = 0, minute = 0) => new Date(2026, 2, day, hour
 const calendar = () => screen.queryByRole('dialog', { name: 'Calendar', hidden: true });
 const dayButton = (name: string) => screen.getByRole('button', { name, hidden: true });
 const opener = () => screen.getByRole('button', { name: 'Open the calendar' });
+
+/** The same hint as FormErrorMessage has: a filled triangle that screen readers skip, then the text. */
+function expectErrorHint(message: string) {
+  const text = screen.getByText(message);
+  const hint = text.closest('.superui-form-error-message') as HTMLElement;
+  const icon = hint.querySelector('svg') as SVGElement;
+  const { container } = render(<WarningIcon filled />);
+  expect(icon.innerHTML).toBe(container.querySelector('svg')?.innerHTML);
+  expect(icon).toHaveAttribute('aria-hidden', 'true');
+  expect(icon.nextElementSibling).toBe(text);
+}
 
 afterEach(() => document.querySelectorAll('.superui-announcer').forEach((node) => node.remove()));
 
@@ -41,6 +53,7 @@ describe('Datepicker that people type in', () => {
     await userEvent.type(field, `${text}{Enter}`);
     expect(field).toBeInvalid();
     expect(field).toHaveAccessibleDescription(message);
+    expectErrorHint(message);
     expect(field).toHaveValue(text);
     expect(onChange).not.toHaveBeenCalled();
     await waitFor(() => expect(document.querySelector('.superui-announcer')).toHaveTextContent(message));
@@ -98,11 +111,11 @@ describe('Datepicker with a time', () => {
   it('keeps the calendar open for the time', async () => {
     const onChange = vi.fn();
     render(<Datepicker aria-label="Firing" showTime defaultValue={march(12, 14, 30)} onChange={onChange} />);
-    expect(screen.getByRole('textbox')).toHaveValue('03/12/2026, 02:30 PM');
-    await userEvent.click(screen.getByRole('textbox'));
+    expect(screen.getByRole('combobox')).toHaveValue('03/12/2026, 02:30 PM');
+    await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(dayButton('Friday, March 13, 2026'));
     expect(onChange).toHaveBeenLastCalledWith(march(13, 14, 30));
-    await userEvent.click(screen.getByRole('textbox', { name: 'Time', hidden: true }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Time', hidden: true }));
     await userEvent.click(screen.getByRole('option', { name: '04:00 PM', hidden: true }));
     expect(onChange).toHaveBeenLastCalledWith(march(13, 16));
     await userEvent.click(screen.getByRole('button', { name: 'Done', hidden: true }));
@@ -152,6 +165,7 @@ describe('DateRangePicker', () => {
     const { end, start } = setup({ defaultValue: { start: march(12), end: null }, isDateBlocked: (date) => date.getDate() === 15 });
     await userEvent.type(end, '3/17/2026{Enter}');
     expect(end).toHaveAccessibleDescription("This date isn't available");
+    expectErrorHint("This date isn't available");
     expect(start).not.toBeInvalid();
   });
 

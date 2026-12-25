@@ -238,7 +238,7 @@ describe('High contrast mode', () => {
 
   it('shows the chosen time', () => {
     render(<Timepicker aria-label="A" value="01:00 AM" step={60} onChange={noop} />);
-    fireEvent.click(screen.getByRole('textbox'));
+    fireEvent.click(screen.getByRole('combobox'));
     const option = get('.superui-timepicker__option--selected');
     expect(createResolver('Timepicker')(option, 'background-color').toLowerCase()).toBe('highlight');
     expectRing('Timepicker', '.superui-timepicker__option--selected');
@@ -247,7 +247,7 @@ describe('High contrast mode', () => {
   it('shows the chosen day, and an outline round today only', () => {
     vi.useFakeTimers({ now: new Date(2025, 5, 15), toFake: ['Date'] });
     render(<Datepicker aria-label="A" value={new Date(2025, 5, 12)} onChange={noop} />);
-    fireEvent.click(screen.getByRole('textbox'));
+    fireEvent.click(screen.getByRole('combobox'));
     vi.useRealTimers();
     const resolve = createResolver('Calendar');
     const day = (extra: string) => get(`.superui-datepicker__day${extra}`);

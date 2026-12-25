@@ -8,6 +8,7 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { ErrorHint } from '../FormControl';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import { DEFAULT_TIMEPICKER_LABELS, type TimepickerLabels } from './Timepicker.labels';
@@ -137,6 +138,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
 
   const text = { ...DEFAULT_TIMEPICKER_LABELS, ...labels };
   const errorId = useId();
+  const popupId = useId();
   const start = toMinutes(startTime);
   /* One minute after the start at the earliest, because an end time can't be the same. */
   const first = Math.max(toMinutes(minTime) ?? 0, start === null ? 0 : start + 1);
@@ -322,8 +324,14 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
       {...(allowTyping ? typed.inputProps : { value: value ?? '' })}
       onClick={allowTyping ? undefined : handleToggle}
       onKeyDown={handleInputKeyDown}
-      aria-haspopup={allowTyping || readOnly ? undefined : 'listbox'}
-      aria-expanded={allowTyping || readOnly ? undefined : open}
+      /* The input opens the list itself, so it is a combobox. A plain text field can't say that it
+         is open. In a field people type in, the button says it. */
+      {...(!allowTyping && !readOnly && {
+        role: 'combobox',
+        'aria-haspopup': 'listbox',
+        'aria-expanded': open,
+        'aria-controls': open ? popupId : undefined,
+      } as const)}
       {...rest}
       aria-invalid={typed.error ? true : given['aria-invalid']}
       aria-describedby={[given['aria-describedby'], typed.error && errorId].filter(Boolean).join(' ') || undefined}
@@ -363,11 +371,12 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
         </>
       )}
       {typed.error && (
-        <span id={errorId} className="superui-typed-field__error">{typed.error}</span>
+        <ErrorHint id={errorId}>{typed.error}</ErrorHint>
       )}
       {open && (
         <div
           ref={listRef}
+          id={popupId}
           className="superui-timepicker__dropdown superui-popup superui-popup--list"
           popover={popover}
           role="listbox"

@@ -103,7 +103,7 @@ describe('Calendar', () => {
 
   it('keeps the lists apart from a form control around it', () => {
     render(
-      <FormControl id="date" isInvalid isRequired>
+      <FormControl id="date" invalid required>
         <Calendar aria-label="A" defaultValue={march(12)} />
       </FormControl>
     );

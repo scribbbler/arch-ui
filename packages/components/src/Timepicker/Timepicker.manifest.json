@@ -4,7 +4,7 @@
   "description": "A time selection dropdown that renders a scrollable list of time slots. Supports 12-hour and 24-hour formats, configurable step intervals, and multiple sizes.",
   "status": "stable",
   "accessibility": {
-    "role": "listbox (dropdown), option (time slots)",
+    "role": "combobox (the field), textbox (the field with allowTyping or readOnly), listbox (dropdown), option (time slots)",
     "keyboardInteraction": [
       "Tab",
       "Shift+Tab",
@@ -21,7 +21,8 @@
       "aria-disabled",
       "aria-selected",
       "aria-expanded",
-      "aria-haspopup"
+      "aria-haspopup",
+      "aria-controls"
     ],
     "notes": [
       "The input opens the list on click, Enter, Space, ArrowUp, or ArrowDown. Focus moves to the selected time, or the first.",
@@ -31,7 +32,8 @@
       "Selected time is announced via aria-selected on its option.",
       "Options show the focus ring inside their edge, because the list cuts off what sticks out.",
       "The input has a thick outline on its own edge while the list is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field.",
-      "With allowTyping, a button in the field opens the list, and so do the up and down arrows. The time is read when people leave the field or press Enter. An error shows below the field and is announced."
+      "With allowTyping, a button in the field opens the list, and so do the up and down arrows. The time is read when people leave the field or press Enter. An error shows below the field, with a filled warning icon that screen readers skip, and is announced.",
+      "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it."
     ]
   },
   "props": {
@@ -191,6 +193,7 @@
     "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-control-padding-x-small",
+    "spacing-field-message-gap",
     "spacing-field-padding-x",
     "spacing-focus-offset",
     "timepicker-max-height",

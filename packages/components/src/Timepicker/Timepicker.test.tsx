@@ -2,14 +2,26 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Timepicker } from './Timepicker';
+
+/** The same hint as FormErrorMessage has: a filled triangle that screen readers skip, then the text. */
+function expectErrorHint(message: string) {
+  const text = screen.getByText(message);
+  const hint = text.closest('.superui-form-error-message') as HTMLElement;
+  const icon = hint.querySelector('svg') as SVGElement;
+  const { container } = render(<WarningIcon filled />);
+  expect(icon.innerHTML).toBe(container.querySelector('svg')?.innerHTML);
+  expect(icon).toHaveAttribute('aria-hidden', 'true');
+  expect(icon.nextElementSibling).toBe(text);
+}
 
 /* ─── Smoke ─────────────────────────────────────────────────────────────────── */
 
 describe('Timepicker — smoke', () => {
   it('renders without crashing', () => {
     render(<Timepicker aria-label="Time" />);
-    expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
   });
 });
 
@@ -18,7 +30,7 @@ describe('Timepicker — smoke', () => {
 describe('Timepicker — rendering', () => {
   it('renders an input element', () => {
     render(<Timepicker aria-label="Time" />);
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('combobox');
     expect(input.tagName).toBe('INPUT');
   });
 
@@ -34,7 +46,7 @@ describe('Timepicker — rendering', () => {
 
   it('displays the current value', () => {
     render(<Timepicker aria-label="Time" value="09:30 AM" />);
-    expect(screen.getByRole('textbox')).toHaveValue('09:30 AM');
+    expect(screen.getByRole('combobox')).toHaveValue('09:30 AM');
   });
 
   it('applies a custom className', () => {
@@ -49,14 +61,14 @@ describe('Timepicker — dropdown', () => {
   it('opens the dropdown on click', async () => {
     const user = userEvent.setup();
     render(<Timepicker aria-label="Time" />);
-    await user.click(screen.getByRole('textbox'));
+    await user.click(screen.getByRole('combobox'));
     expect(screen.getByRole('listbox')).toBeInTheDocument();
   });
 
   it('does not open when disabled', async () => {
     const user = userEvent.setup();
     render(<Timepicker aria-label="Time" disabled />);
-    await user.click(screen.getByRole('textbox'));
+    await user.click(screen.getByRole('combobox'));
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 });
@@ -66,7 +78,7 @@ describe('Timepicker — dropdown', () => {
 describe('Timepicker — disabled', () => {
   it('disables the input', () => {
     render(<Timepicker aria-label="Time" disabled />);
-    expect(screen.getByRole('textbox')).toBeDisabled();
+    expect(screen.getByRole('combobox')).toBeDisabled();
   });
 });
 
@@ -75,19 +87,19 @@ describe('Timepicker — disabled', () => {
 describe('Timepicker — a11y', () => {
   it('has aria-haspopup="listbox"', () => {
     render(<Timepicker aria-label="Time" />);
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-haspopup', 'listbox');
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-haspopup', 'listbox');
   });
 
   it('has aria-expanded=false when closed', () => {
     render(<Timepicker aria-label="Time" />);
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('has aria-expanded=true when open', async () => {
     const user = userEvent.setup();
     render(<Timepicker aria-label="Time" />);
-    await user.click(screen.getByRole('textbox'));
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true');
   });
 });
 
@@ -140,7 +152,7 @@ describe('Timepicker — keyboard', () => {
     await user.keyboard('{Enter}{ArrowDown}{Enter}');
     expect(onChange).toHaveBeenCalledExactlyOnceWith('12:30 AM');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveFocus();
   });
 
   it('closes with Escape and returns focus, and closes on Tab', async () => {
@@ -149,13 +161,13 @@ describe('Timepicker — keyboard', () => {
     await user.tab();
     await user.keyboard('{Enter}{Escape}');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveFocus();
     await user.keyboard('{Enter}');
     /* A browser then moves on from the input. user.tab() can't, because it starts
        from the option, which is gone. */
     fireEvent.keyDown(screen.getByRole('option', { name: '12:00 AM' }), { key: 'Tab' });
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveFocus();
   });
 });
 
@@ -166,13 +178,13 @@ describe('Timepicker — limits, typing and other ways to choose', () => {
 
   it('lists only the times between the limits', async () => {
     render(<Timepicker aria-label="Time" minTime="09:15" maxTime="11:00" />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(getTimes()).toEqual(['09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM']);
   });
 
   it('shows how long it takes until each end time', async () => {
     render(<Timepicker aria-label="End" startTime="10:00 PM" labels={{ length: (hours, minutes) => ` (${hours}:${minutes})` }} />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(getTimes()).toEqual(['10:30 PM (0:30)', '11:00 PM (1:0)', '11:30 PM (1:30)']);
   });
 
@@ -195,6 +207,7 @@ describe('Timepicker — limits, typing and other ways to choose', () => {
     await userEvent.type(field, `${text}{Enter}`);
     expect(field).toBeInvalid();
     expect(field).toHaveAccessibleDescription(message);
+    expectErrorHint(message);
     expect(onChange).not.toHaveBeenCalled();
   });
 
@@ -209,7 +222,7 @@ describe('Timepicker — limits, typing and other ways to choose', () => {
     const { rerender } = render(<Timepicker aria-label="Time" clearable value="09:30 AM" onChange={onChange} />);
     await userEvent.click(screen.getByRole('button', { name: 'Clear the time' }));
     expect(onChange).toHaveBeenCalledWith(null);
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveFocus();
     rerender(<Timepicker aria-label="Time" clearable readOnly value="09:30 AM" />);
     expect(screen.queryByRole('button')).toBeNull();
     await userEvent.click(screen.getByRole('textbox'));

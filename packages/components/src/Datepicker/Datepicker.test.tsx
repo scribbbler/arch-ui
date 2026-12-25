@@ -16,7 +16,7 @@ describe('Datepicker — rendering', () => {
 
   it('renders an input element', () => {
     render(<Datepicker />);
-    expect(screen.getByRole('textbox')).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
   });
 
   it('shows placeholder text when no value is set', () => {
@@ -32,7 +32,7 @@ describe('Datepicker — rendering', () => {
   it('displays formatted date when value is provided', () => {
     const date = new Date(2025, 0, 15); // Jan 15, 2025
     render(<Datepicker value={date} />);
-    expect(screen.getByRole('textbox')).toHaveValue('01/15/2025');
+    expect(screen.getByRole('combobox')).toHaveValue('01/15/2025');
   });
 
   it('applies a custom className', () => {
@@ -52,14 +52,14 @@ describe('Datepicker — rendering', () => {
 describe('Datepicker — disabled', () => {
   it('disables the input when disabled is true', () => {
     render(<Datepicker disabled />);
-    expect(screen.getByRole('textbox')).toBeDisabled();
+    expect(screen.getByRole('combobox')).toBeDisabled();
   });
 
   it('does not open the calendar when disabled', async () => {
     const user = userEvent.setup();
     render(<Datepicker disabled />);
 
-    await user.click(screen.getByRole('textbox'));
+    await user.click(screen.getByRole('combobox'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
@@ -95,26 +95,26 @@ describe('Datepicker — calendar', () => {
     const user = userEvent.setup();
     render(<Datepicker />);
 
-    await user.click(screen.getByRole('textbox'));
+    await user.click(screen.getByRole('combobox'));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('has aria-haspopup="dialog" on the input', () => {
     render(<Datepicker />);
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-haspopup', 'dialog');
   });
 
   it('sets aria-expanded to false when calendar is closed', () => {
     render(<Datepicker />);
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('sets aria-expanded to true when calendar is open', async () => {
     const user = userEvent.setup();
     render(<Datepicker />);
 
-    await user.click(screen.getByRole('textbox'));
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true');
   });
 });
 
@@ -131,7 +131,7 @@ const getDay = (number: string) =>
 describe('Datepicker — calendar grid', () => {
   it('puts every date in the column of its weekday', async () => {
     render(<Datepicker aria-label="Date" value={june15} />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
 
     const [headings, ...weeks] = within(screen.getByRole('grid')).getAllByRole('row');
     expect(within(headings).getAllByRole('columnheader')).toHaveLength(7);
@@ -142,7 +142,7 @@ describe('Datepicker — calendar grid', () => {
 
   it('lays out the headings and each week in the same seven columns', async () => {
     render(<Datepicker aria-label="Date" value={june15} />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     const getStyle = createStyleResolver(['Calendar/Calendar.css', 'Datepicker/Datepicker.css']);
 
     const rows = within(screen.getByRole('grid')).getAllByRole('row');
@@ -154,7 +154,7 @@ describe('Datepicker — calendar grid', () => {
 
   it('marks the chosen date on its cell', async () => {
     render(<Datepicker aria-label="Date" value={june15} />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     const selected = screen.getAllByRole('gridcell', { selected: true });
     expect(selected).toHaveLength(1);
     expect(selected[0]).toHaveTextContent('15');
@@ -162,7 +162,7 @@ describe('Datepicker — calendar grid', () => {
 
   it('passes axe in the calendar', async () => {
     render(<Datepicker aria-label="Date" value={june15} />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations();
   });
 });
@@ -231,7 +231,7 @@ describe('Datepicker — keyboard', () => {
     await user.keyboard('{Enter}{ArrowRight}{Enter}');
     expect(onChange).toHaveBeenCalledExactlyOnceWith(new Date(2025, 5, 16));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveFocus();
   });
 
   it('closes with Escape, returns focus, and leaves a surrounding dialog open', async () => {
@@ -247,7 +247,7 @@ describe('Datepicker — keyboard', () => {
     onKeyDown.mockClear();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveFocus();
     expect(onKeyDown).not.toHaveBeenCalled();
   });
 
@@ -261,7 +261,7 @@ describe('Datepicker — keyboard', () => {
        from the day, which is gone. */
     fireEvent.keyDown(getDay('15'), { key: 'Tab' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByRole('combobox')).toHaveFocus();
   });
 
   it('stops at minDate and maxDate', async () => {
@@ -292,7 +292,7 @@ describe('Datepicker — month buttons', () => {
         <Datepicker aria-label="Date" value={new Date(2025, 11, 31)} />
       </React.StrictMode>
     );
-    await user.click(screen.getByRole('textbox'));
+    await user.click(screen.getByRole('combobox'));
     await user.click(screen.getByRole('button', { name: /next month/i }));
     expect(screen.getByText('January 2026')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /previous month/i }));
@@ -302,7 +302,7 @@ describe('Datepicker — month buttons', () => {
   it('opens on the month of a value that changed', async () => {
     const { rerender } = render(<Datepicker aria-label="Date" value={june15} />);
     rerender(<Datepicker aria-label="Date" value={new Date(2024, 1, 29)} />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(screen.getByText('February 2024')).toBeInTheDocument();
   });
 });

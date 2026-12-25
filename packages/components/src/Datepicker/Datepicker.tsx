@@ -13,6 +13,7 @@ import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import { formatDay, formatTime, getPattern, isDayAllowed, parseTime } from '../date-utils/dates';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { ErrorHint } from '../FormControl';
 import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
 import { DEFAULT_DATEPICKER_LABELS, type DatepickerLabels } from './Datepicker.labels';
@@ -156,6 +157,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   useFieldFocus(wrapperRef);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const errorId = useId();
+  const popupId = useId();
   const popup = useCalendarPopup(wrapperRef);
 
   if (preloading && popup.isOpen) popup.hide();
@@ -252,8 +254,14 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
       {...(allowTyping ? typed.inputProps : { value: value ? format(value) : '' })}
       onClick={allowTyping || !canChange ? undefined : (event) => popup.toggle(event.currentTarget)}
       onKeyDown={handleInputKeyDown}
-      aria-haspopup={allowTyping || readOnly ? undefined : 'dialog'}
-      aria-expanded={allowTyping || readOnly ? undefined : popup.isOpen}
+      /* The input opens the calendar itself, so it is a combobox. A plain text field can't say that it
+         is open. In a field people type in, the button says it. */
+      {...(!allowTyping && !readOnly && {
+        role: 'combobox',
+        'aria-haspopup': 'dialog',
+        'aria-expanded': popup.isOpen,
+        'aria-controls': popup.isOpen ? popupId : undefined,
+      } as const)}
       {...rest}
       aria-invalid={typed.error ? true : given['aria-invalid']}
       aria-describedby={[given['aria-describedby'], typed.error && errorId].filter(Boolean).join(' ') || undefined}
@@ -288,10 +296,10 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         </>
       )}
       {typed.error && (
-        <span id={errorId} className="superui-typed-field__error">{typed.error}</span>
+        <ErrorHint id={errorId}>{typed.error}</ErrorHint>
       )}
       {popup.isOpen && (
-        <div {...popup.popupProps} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
+        <div {...popup.popupProps} id={popupId} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
           <CalendarView
             key={popup.popupKey}
             {...limits}

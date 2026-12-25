@@ -16,7 +16,7 @@ describe('Timepicker styles', () => {
   it('shows the ring when reached with Tab, and the thick outline while open', async () => {
     const user = userEvent.setup();
     render(<Timepicker aria-label="Field" />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     await user.tab();
     expect(resolveStyle(field, 'outline')).toBe(ring);
     await user.keyboard('{Enter}');
@@ -29,7 +29,7 @@ describe('Timepicker styles', () => {
   it('shows no ring after a choice with the mouse', async () => {
     const user = userEvent.setup();
     render(<Timepicker aria-label="Field" />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     await user.click(field);
     await user.click(screen.getByRole('option', { name: '01:00 AM' }));
     expect(field).toHaveFocus();
@@ -38,7 +38,7 @@ describe('Timepicker styles', () => {
 
   it('is red with aria-invalid, and has no outline when disabled', () => {
     const { rerender } = render(<Timepicker aria-label="Field" aria-invalid />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     expect(resolveStyle(field, 'border-color')).toBe('var(--color-field-border-danger)');
     rerender(<Timepicker aria-label="Field" aria-invalid disabled />);
     expect(resolveStyle(field, 'border-color')).toBe('var(--color-field-border-disabled)');
@@ -46,7 +46,7 @@ describe('Timepicker styles', () => {
 
   it('has a green outline when complete, thick while open, and red wins', async () => {
     const { rerender } = render(<Timepicker aria-label="Field" complete />);
-    const field = screen.getByRole('textbox');
+    const field = screen.getByRole('combobox');
     expect(resolveStyle(field, 'border-color')).toBe('var(--color-field-border-success)');
     await userEvent.click(field);
     expect(resolveStyle(field, 'outline-color')).toBe('var(--color-field-border-success)');
@@ -57,7 +57,7 @@ describe('Timepicker styles', () => {
 
   it.each(themes)('has readable options on a raised background in %s', async (theme) => {
     render(<Timepicker aria-label="Field" />);
-    await userEvent.click(screen.getByRole('textbox'));
+    await userEvent.click(screen.getByRole('combobox'));
     expect(resolveStyle(screen.getByRole('listbox'), 'background-color')).toBe('var(--color-surface-overlay)');
     const layers = [
       'var(--color-surface-overlay)',

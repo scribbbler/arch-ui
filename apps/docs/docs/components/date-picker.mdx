@@ -187,7 +187,7 @@ The `ref` of `DateRangePicker` points to the outer element.
 |-------|------|
 | Typing or open | Thick outline |
 | Focus with keys | Blue ring |
-| Error | Red outline, with words below |
+| Error | Red outline, with a warning icon and words below |
 | Complete | Green outline and tick |
 | Read-only | Gray background |
 | Disabled | Gray background and text |
@@ -203,6 +203,7 @@ The days look as in [Calendar](/components/calendar?tab=build#states).
 
 <h2 id="accessibility">Accessibility</h2>
 
+- The field is a `combobox` that says whether the calendar is open. With `allowTyping` it is a text field, and its button says that.
 - The calendar is a `dialog`. Focus goes to the chosen day, or today, and back when it closes.
 - The date is read when people leave the field or press Enter. Enter doesn't send a form with a wrong date.
 - An error is announced, and describes the field.
