@@ -14,7 +14,7 @@ const Cell = ({ children }: { children: React.ReactNode }) => (
   <div
     style={{
       padding: '16px',
-      backgroundColor: 'var(--color-background-secondary)',
+      backgroundColor: 'var(--color-background-subtle)',
       color: 'var(--color-text-default)',
       textAlign: 'center',
     }}

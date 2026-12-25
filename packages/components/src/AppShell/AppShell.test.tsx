@@ -59,7 +59,7 @@ describe('AppShell — collapsed', () => {
   it('sets sidebar width CSS variable to default sidebarWidth when not collapsed', () => {
     const { container } = render(<AppShell sidebar={<div>Sidebar</div>}>Content</AppShell>);
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('240px');
+    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('var(--app-shell-sidebar-width)');
   });
 
   it('sets sidebar width CSS variable to collapsedWidth when collapsed', () => {
@@ -67,7 +67,7 @@ describe('AppShell — collapsed', () => {
       <AppShell sidebar={<div>Sidebar</div>} collapsed>Content</AppShell>
     );
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('60px');
+    expect(root.style.getPropertyValue('--superui-app-shell-sidebar-width')).toBe('var(--app-shell-sidebar-width-collapsed)');
   });
 
   it('uses custom sidebarWidth when provided', () => {

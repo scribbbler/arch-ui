@@ -1,6 +1,6 @@
 {
   "name": "Paragraph",
-  "description": "Body text for content paragraphs, descriptions, and long-form reading. Regular weight by default. Optimized for readability.",
+  "description": "Body text for content paragraphs, descriptions, and long-form reading. Regular weight. Optimized for readability.",
   "category": "typography",
   "status": "stable",
   "version": "0.1.0",
@@ -10,12 +10,6 @@
       "description": "Paragraph size. Maps to paragraph scale tokens.",
       "required": false,
       "default": "medium"
-    },
-    "weight": {
-      "type": "'regular' | 'medium'",
-      "description": "Font weight. Default: 'regular'.",
-      "required": false,
-      "default": "regular"
     },
     "color": {
       "type": "string",
@@ -53,19 +47,21 @@
       "typography-scale-paragraph-large-font-size",
       "typography-scale-paragraph-large-line-height",
       "typography-scale-paragraph-large-letter-spacing",
+      "typography-scale-paragraph-large-font-weight",
       "typography-scale-paragraph-medium-font-size",
       "typography-scale-paragraph-medium-line-height",
       "typography-scale-paragraph-medium-letter-spacing",
+      "typography-scale-paragraph-medium-font-weight",
       "typography-scale-paragraph-small-font-size",
       "typography-scale-paragraph-small-line-height",
       "typography-scale-paragraph-small-letter-spacing",
+      "typography-scale-paragraph-small-font-weight",
       "typography-scale-paragraph-xsmall-font-size",
       "typography-scale-paragraph-xsmall-line-height",
       "typography-scale-paragraph-xsmall-letter-spacing",
-      "typography-weight-regular",
-      "typography-weight-medium",
+      "typography-scale-paragraph-xsmall-font-weight",
       "color-text-default",
-      "typography-family-sans"
+      "typography-family-body"
     ]
   }
 }

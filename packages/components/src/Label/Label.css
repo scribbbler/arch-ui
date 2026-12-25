@@ -4,11 +4,11 @@
   letter-spacing: var(--label-letter-spacing);
   font-weight: var(--label-font-weight);
   color: var(--label-color);
-  font-family: var(--typography-family-sans);
+  font-family: var(--typography-family-body);
   margin: 0;
 }
 
 .superui-label--uppercase {
   text-transform: uppercase;
-  letter-spacing: var(--typography-letter-spacing-wider);
+  letter-spacing: var(--typography-letter-spacing-caps);
 }

@@ -39,7 +39,7 @@
     ]
   },
   "tokens": [
-    "spacing-8",
-    "spacing-16"
+    "spacing-component-lg",
+    "spacing-component-sm"
   ]
 }

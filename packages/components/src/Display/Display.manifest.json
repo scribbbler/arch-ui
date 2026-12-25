@@ -11,12 +11,6 @@
       "required": false,
       "default": "large"
     },
-    "weight": {
-      "type": "'semibold' | 'bold' | 'extrabold'",
-      "description": "Font weight",
-      "required": false,
-      "default": "bold"
-    },
     "color": {
       "type": "string",
       "description": "Semantic text color token name",
@@ -46,20 +40,21 @@
       "typography-scale-display-large-font-size",
       "typography-scale-display-large-line-height",
       "typography-scale-display-large-letter-spacing",
+      "typography-scale-display-large-font-weight",
       "typography-scale-display-medium-font-size",
       "typography-scale-display-medium-line-height",
       "typography-scale-display-medium-letter-spacing",
+      "typography-scale-display-medium-font-weight",
       "typography-scale-display-small-font-size",
       "typography-scale-display-small-line-height",
       "typography-scale-display-small-letter-spacing",
+      "typography-scale-display-small-font-weight",
       "typography-scale-display-xsmall-font-size",
       "typography-scale-display-xsmall-line-height",
       "typography-scale-display-xsmall-letter-spacing",
-      "typography-weight-semibold",
-      "typography-weight-bold",
-      "typography-weight-extrabold",
+      "typography-scale-display-xsmall-font-weight",
       "color-text-default",
-      "typography-family-sans"
+      "display-family"
     ]
   }
 }

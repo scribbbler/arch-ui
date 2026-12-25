@@ -52,7 +52,7 @@ describe('Grid — columns', () => {
   it('sets auto columns', () => {
     const { container } = render(<Grid columns="auto" />);
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(auto-fill, minmax(200px, 1fr))');
+    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(auto-fill, minmax(var(--size-column-medium), 1fr))');
   });
 
   it('sets responsive columns via object', () => {

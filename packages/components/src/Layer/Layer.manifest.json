@@ -40,7 +40,5 @@
       "Do not nest excessive layers without clear purpose."
     ]
   },
-  "tokens": [
-    "color-background-default"
-  ]
+  "tokens": []
 }

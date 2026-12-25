@@ -4,7 +4,7 @@
   letter-spacing: var(--paragraph-letter-spacing);
   font-weight: var(--paragraph-font-weight);
   color: var(--paragraph-color);
-  font-family: var(--typography-family-sans);
+  font-family: var(--typography-family-body);
   margin: 0;
 }
 

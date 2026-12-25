@@ -21,7 +21,7 @@ const Placeholder = ({ label }: { label: string }) => (
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: 'var(--color-background-secondary)',
+      backgroundColor: 'var(--color-background-subtle)',
       color: 'var(--color-text-default)',
     }}
   >

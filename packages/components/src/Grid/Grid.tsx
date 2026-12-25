@@ -27,7 +27,7 @@ export interface GridProps {
 }
 
 function columnsValue(n: number | "auto"): string {
-  if (n === "auto") return "repeat(auto-fill, minmax(200px, 1fr))";
+  if (n === "auto") return "repeat(auto-fill, minmax(var(--size-column-medium), 1fr))";
   return `repeat(${n}, 1fr)`;
 }
 

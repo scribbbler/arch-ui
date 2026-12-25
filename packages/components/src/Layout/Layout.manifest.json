@@ -47,10 +47,11 @@
     ]
   },
   "tokens": [
+    "border-width-default",
     "color-background-default",
     "color-background-muted",
     "color-border-subtle",
-    "spacing-16",
-    "spacing-8"
+    "spacing-component-sm",
+    "spacing-layout-page-gutter"
   ]
 }

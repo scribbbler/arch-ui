@@ -17,9 +17,9 @@
   width: var(--superui-app-shell-sidebar-width);
   flex-shrink: 0;
   overflow-y: auto;
-  border-inline-end: var(--border-width-thin) solid var(--color-border-subtle);
+  border-inline-end: var(--border-width-divider) solid var(--app-shell-divider);
   background-color: var(--color-background-default);
-  transition: width 200ms ease;
+  transition: width var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,7 +37,7 @@
 
 /* ─── Mobile: hide sidebar below 768px ─────────────────────────────────────── */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .superui-app-shell__sidebar {
     display: none;
   }

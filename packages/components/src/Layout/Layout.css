@@ -1,32 +1,8 @@
 /* Layout — Super UI component styles
-   Visual design for layout-grid.
+   Visual design for a full page.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Grid Wrapper — auto margin, max-width for fixed behavior ──────────────── */
-
-.superui-layout-grid-wrapper {
-  margin: auto;
-}
-
-.superui-layout-grid-wrapper--fixed {
-  max-width: var(--superui-layout-grid-max-width, none);
-}
-
-/* ─── Grid — flex-wrap, box-sizing, responsive gutters/margins ──────────────── */
-
-.superui-layout-grid {
-  box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-/* ─── Cell — box-sizing, width computed from span/columns ────────────────────── */
-
-.superui-layout-grid__cell {
-  box-sizing: border-box;
-}
-
-/* ─── Legacy full-page layout (header/sidebar/content/footer) ────────────────── */
+/* ─── Full page: header, sidebar, content and footer ────────────────── */
 
 .superui-layout {
   display: grid;
@@ -45,7 +21,7 @@
 .superui-layout__header {
   grid-area: header;
   padding-inline: var(--spacing-layout-page-gutter);
-  padding-block: var(--spacing-8);
+  padding-block: var(--spacing-component-sm);
   background-color: var(--color-background-default);
   border-block-end: var(--border-width-default) solid var(--color-border-subtle);
 }
@@ -74,7 +50,7 @@
 .superui-layout__footer {
   grid-area: footer;
   padding-inline: var(--spacing-layout-page-gutter);
-  padding-block: var(--spacing-8);
+  padding-block: var(--spacing-component-sm);
   background-color: var(--color-background-default);
   border-block-start: var(--border-width-default) solid var(--color-border-subtle);
 }
