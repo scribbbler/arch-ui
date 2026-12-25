@@ -73,6 +73,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
     showLabel = false,
     className,
     'aria-describedby': describedBy,
+    'aria-valuetext': ownWords,
     ...rest
   },
   ref
@@ -145,7 +146,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={indeterminate ? undefined : clamped}
-        aria-valuetext={words}
+        aria-valuetext={ownWords ?? words}
         aria-describedby={[describedBy, showsError ? errorId : ''].filter(Boolean).join(' ') || undefined}
         className={classes}
         style={isUnknown ? style : { ...fillStyle(shown), ...style }}

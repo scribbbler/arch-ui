@@ -29,6 +29,11 @@ describe('ProgressBar — own start and end', () => {
     expect(bar()).toHaveAttribute('aria-valuetext', '50 degrees, 25');
   });
 
+  it('keeps words of your own', () => {
+    render(<ProgressBar label="Task" value={33} aria-valuetext="Step 1 of 3" />);
+    expect(bar()).toHaveAttribute('aria-valuetext', 'Step 1 of 3');
+  });
+
   it('says nothing extra for a plain percentage', () => {
     render(<ProgressBar label="Kiln" value={40} />);
     expect(bar()).not.toHaveAttribute('aria-valuetext');
