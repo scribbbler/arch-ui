@@ -240,6 +240,13 @@ const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel(
     return () => observer.disconnect();
   }, [count, itemSize, goTo, update]);
 
+  /* Items out of view can't take focus. Set on the element, because React 18 drops `inert` as a prop. */
+  useLayoutEffect(() => {
+    Array.from(trackRef.current?.children ?? []).forEach((item, i) =>
+      item.toggleAttribute('inert', view.shown?.[i] === false)
+    );
+  }, [view.shown, count, children]);
+
   /* Swiping, scrolling and the buttons all end up here. */
   useEffect(() => {
     const track = trackRef.current;
@@ -368,7 +375,6 @@ const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel(
             role="group"
             aria-roledescription={labels.item}
             aria-label={labels.position(i + 1, count)}
-            inert={view.shown?.[i] === false}
           >
             {item}
           </div>
