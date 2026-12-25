@@ -23,7 +23,8 @@
 
 /* ─── List — as wide as the field ────────────────────────────────────────────────
    Goes above the field if it doesn't fit below. If it fits on neither side, it gets
-   shorter and scrolls, and never covers the field, which people may be typing in. */
+   shorter and scrolls. Three rows still have to fit. In a window too short for that, it goes back
+   to its first place, and the browser moves it over the field to keep it in view. */
 
 .superui-popup--list[popover] {
   box-sizing: border-box;
