@@ -16,6 +16,7 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { Tag } from '../Tag';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './Combobox.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -71,6 +72,14 @@ export interface ComboboxProps {
   preloading?: boolean;
 }
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  mini: 'var(--size-control-xsmall)',
+  compact: 'var(--size-control-small)',
+  default: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ───────────────────────────────────────────────────────────────── */
 
 /**
@@ -116,6 +125,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const listboxId = useId();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  useFieldFocus(inputRef);
   const controlRef = useRef<HTMLDivElement>(null);
   const listboxRef = useRef<HTMLUListElement>(null);
 
@@ -165,7 +175,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     setDropdownStyle((prev) =>
       prev.top === top && prev.left === left && prev.width === width
         ? prev
-        : { position: 'absolute', top, left, width }
+        : { top, left, width }
     );
   }, []);
 
@@ -281,6 +291,8 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (disabled) return;
+      /* Clicked first, then used with the keys: from here the ring is needed. */
+      if (!searchable) inputRef.current?.removeAttribute('data-typing');
 
       switch (e.key) {
         case 'ArrowDown': {
@@ -370,6 +382,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
       inputValue,
       selectedIds,
       handleRemoveTag,
+      searchable,
     ]
   );
 
@@ -397,12 +410,14 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const handleControlClick = useCallback(() => {
     if (disabled) return;
     inputRef.current?.focus();
+    /* Without a search field, the script only counts a click on the input itself. */
+    if (!searchable) inputRef.current?.setAttribute('data-typing', '');
     if (isOpen) {
       close();
     } else {
       open();
     }
-  }, [disabled, isOpen, open, close]);
+  }, [disabled, searchable, isOpen, open, close]);
 
   /* ── Build class names ───────────────────────────────────────────────── */
 
@@ -411,9 +426,9 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   if (loading) {
     stateIcon = <Spinner size="xs" />;
   } else if (complete) {
-    stateIcon = <CheckCircleIcon filled size={20} />;
+    stateIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    stateIcon = <CancelIcon filled size={20} />;
+    stateIcon = <CancelIcon filled />;
   }
 
   const rootClasses = [
@@ -432,6 +447,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     'superui-combobox__control',
     'superui-popup-anchor',
     isFocused && 'superui-combobox__control--focused',
+    isOpen && 'superui-combobox__control--open',
     error && 'superui-combobox__control--error',
     positive && !error && 'superui-combobox__control--positive',
     disabled && 'superui-combobox__control--disabled',
@@ -448,7 +464,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   const listbox = (
@@ -601,11 +617,11 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
               tabIndex={-1}
               onClick={handleClear}
             >
-              <CloseIcon size={20} />
+              <CloseIcon />
             </button>
           )}
           <span className="superui-combobox__chevron">
-            <KeyboardArrowDownIcon size={20} />
+            <KeyboardArrowDownIcon />
           </span>
         </span>
       </div>

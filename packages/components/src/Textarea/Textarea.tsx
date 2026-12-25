@@ -6,6 +6,7 @@ import { Button } from '../Button';
 import { useFormControl } from '../FormControl/index';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './Textarea.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -48,6 +49,20 @@ export interface TextareaProps
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
 }
+
+/* The line height and padding of each size in Textarea.css. */
+const lines = {
+  xs: ['typography-scale-paragraph-xsmall-line-height', 'spacing-component-xs'],
+  sm: ['typography-scale-paragraph-small-line-height', 'spacing-component-sm'],
+  md: ['typography-scale-paragraph-medium-line-height', 'spacing-field-padding-y'],
+  lg: ['typography-scale-paragraph-large-line-height', 'spacing-component-lg'],
+} as const;
+
+/** The skeleton is as tall as the field it stands for. */
+const getSkeletonHeight = (size: keyof typeof lines, rows: number) => {
+  const [line, padding] = lines[size];
+  return `calc(${rows} * var(--${line}) + 2 * var(--${padding}) + 2 * var(--border-width-control))`;
+};
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -115,6 +130,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     /* autoResize — grow the textarea to fit its content */
     const internalRef = useRef<HTMLTextAreaElement | null>(null);
+    useFieldFocus(internalRef);
 
     const setRef = useCallback(
       (node: HTMLTextAreaElement | null) => {
@@ -183,16 +199,18 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       trailingIcon = <Spinner size="xs" />;
     } else if (complete) {
       trailingIcon = (
-        <CheckCircleIcon filled size={20} />
+        <CheckCircleIcon filled />
       );
     } else if (incomplete) {
       trailingIcon = (
-        <CancelIcon filled size={20} />
+        <CancelIcon filled />
       );
     }
 
     const wrapperClasses = [
       'superui-textarea-wrapper',
+      `superui-textarea-wrapper--${size}`,
+      trailingIcon && 'superui-textarea-wrapper--has-icon',
       showClear && 'superui-textarea-wrapper--clearable',
       complete && 'superui-textarea-wrapper--complete',
       incomplete && 'superui-textarea-wrapper--incomplete',
@@ -203,7 +221,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     /* Preloading: render a skeleton instead. Must stay below every hook. */
     if (preloading) {
-      return <Skeleton width="100%" height="48px" />;
+      return <Skeleton width="100%" height={getSkeletonHeight(size, rows)} />;
     }
 
     return (
@@ -232,7 +250,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             onClick={handleClear}
             aria-label="Clear textarea"
             tabIndex={-1}
-            startEnhancer={<CloseIcon size={16} />}
+            startEnhancer={<CloseIcon />}
           />
         )}
         {trailingIcon && (

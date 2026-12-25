@@ -164,6 +164,17 @@ describe('FormHelperText', () => {
 /* ─── FormErrorMessage ───────────────────────────────────────────────────────── */
 
 describe('FormErrorMessage', () => {
+  it('starts with a warning triangle that screen readers skip', () => {
+    render(
+      <FormControl invalid>
+        <FormErrorMessage>Enter a date</FormErrorMessage>
+      </FormControl>
+    );
+    const icon = screen.getByRole('alert').querySelector('svg');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByRole('alert')).toHaveTextContent(/^Enter a date$/);
+  });
+
   it('does NOT render when invalid=false', () => {
     render(
       <FormControl id="err">
@@ -199,7 +210,7 @@ describe('FormErrorMessage', () => {
         <FormErrorMessage>Something went wrong</FormErrorMessage>
       </FormControl>
     );
-    expect(screen.getByText('Something went wrong')).toHaveAttribute(
+    expect(screen.getByRole('alert')).toHaveAttribute(
       'id',
       'err-id-error'
     );
@@ -211,7 +222,7 @@ describe('FormErrorMessage', () => {
         <FormErrorMessage>Bad input</FormErrorMessage>
       </FormControl>
     );
-    expect(screen.getByText('Bad input')).toHaveClass('superui-form-error-message');
+    expect(screen.getByRole('alert')).toHaveClass('superui-form-error-message');
   });
 
   it('shows error message only when invalid state changes to true', () => {

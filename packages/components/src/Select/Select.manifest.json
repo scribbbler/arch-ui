@@ -1,7 +1,7 @@
 {
   "name": "Select",
   "version": "1.0.0",
-  "description": "A native <select> element styled consistently with the Input component. Uses a custom chevron via CSS background-image to replace the browser default arrow. Integrates with FormControl context to receive id, disabled, required, and invalid state automatically.",
+  "description": "A native <select> element styled consistently with the Input component. Its arrow points up while the list is open. Integrates with FormControl context to receive id, disabled, required, and invalid state automatically.",
   "status": "stable",
   "accessibility": {
     "role": "combobox",
@@ -17,7 +17,7 @@
       "When used inside a FormControl, the select id is set to the context id so the FormLabel htmlFor links correctly.",
       "aria-describedby is automatically built from '{id}-helper' and/or '{id}-error' when inside a FormControl.",
       "aria-invalid is set when the FormControl is invalid or isError prop is true.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
+      "While its list is open, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field.",
       "Minimum touch target for md and lg sizes meets the 44x44px requirement."
     ]
   },
@@ -50,7 +50,7 @@
     "positive": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a positive (success/valid) border style using color-border-success."
+      "description": "Shows a positive (success/valid) border style."
     },
     "children": {
       "type": "ReactNode",
@@ -84,10 +84,10 @@
     }
   },
   "sizes": {
-    "xs": "min-block-size 24px — very compact, for dense UIs. Does not meet touch target.",
-    "sm": "min-block-size 32px — suitable for dense UIs. Does not meet 44px touch target; avoid on touch-primary interfaces.",
-    "md": "min-block-size 40px — default. Meets 44px touch target.",
-    "lg": "min-block-size 48px — for prominent or standalone fields."
+    "xs": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
+    "sm": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
+    "md": "48px high. The default.",
+    "lg": "56px high, for prominent fields."
   },
   "usage": {
     "do": [
@@ -102,35 +102,37 @@
     ]
   },
   "tokens": [
-    "border-width-default",
-    "border-width-medium",
+    "border-width-control",
+    "border-width-focus",
     "border-width-strong",
-    "color-background-default",
-    "color-background-disabled",
-    "color-background-subtle",
-    "color-border-danger",
-    "color-border-default",
-    "color-border-selected",
-    "color-border-success",
-    "color-feedback-danger-text",
-    "color-feedback-success-text",
-    "color-text-default",
-    "color-text-disabled",
-    "color-text-placeholder",
-    "color-text-subtle",
-    "motion-duration-fast",
+    "color-border-focus",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-icon",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-disabled",
+    "color-icon-success",
+    "motion-semantic-duration-fast",
+    "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "radius-component-md",
-    "shadow-shallow-below",
-    "spacing-12",
-    "spacing-16",
-    "spacing-28",
-    "spacing-36",
-    "spacing-4",
-    "spacing-48",
-    "spacing-56",
-    "spacing-8",
-    "spacing-80",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "spacing-control-gap",
+    "spacing-field-padding-x",
+    "spacing-field-padding-y",
+    "spacing-focus-offset",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",

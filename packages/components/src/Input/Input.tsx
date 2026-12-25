@@ -6,6 +6,7 @@ import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useFormControl } from '../FormControl/index';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './Input.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -54,6 +55,14 @@ export interface InputProps
   className?: string;
 }
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  xs: 'var(--size-control-xsmall)',
+  sm: 'var(--size-control-small)',
+  md: 'var(--size-control-medium)',
+  lg: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -100,6 +109,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   ref
 ) {
   const internalRef = useRef<HTMLInputElement>(null);
+  useFieldFocus(internalRef);
 
   const setRef = useCallback(
     (node: HTMLInputElement | null) => {
@@ -137,18 +147,18 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   if (preloading) {
     return (
       <div className={['superui-input-wrapper', className].filter(Boolean).join(' ')}>
-        <Skeleton width="100%" height="48px" />
+        <Skeleton width="100%" height={skeletonHeights[size]} />
       </div>
     );
   }
 
   /* ── State-driven right element (complete > incomplete > loading > rightElement) */
   const stateRightElement = loading ? (
-    <Spinner />
+    <Spinner size="xs" />
   ) : complete ? (
-    <CheckCircleIcon filled size={20} />
+    <CheckCircleIcon filled />
   ) : incomplete ? (
-    <CancelIcon filled size={20} />
+    <CancelIcon filled />
   ) : undefined;
 
   const resolvedRightElement = stateRightElement ?? rightElement;
@@ -233,7 +243,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           onClick={handleClear}
           aria-label="Clear input"
           tabIndex={-1}
-          startEnhancer={<CloseIcon size={16} />}
+          startEnhancer={<CloseIcon />}
         />
       )}
 

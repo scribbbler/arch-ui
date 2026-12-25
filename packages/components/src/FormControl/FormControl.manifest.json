@@ -14,7 +14,7 @@
       "FormControl generates a stable id via useId when none is provided; all child components derive their own ids from this root id.",
       "FormLabel renders a <label> with htmlFor pointing to the root id, creating a native accessible name relationship.",
       "FormHelperText renders with id='{id}-helper'; inputs should include this in aria-describedby.",
-      "FormErrorMessage renders with id='{id}-error' and role='alert'; only mounts when invalid is true so the alert fires at the right moment.",
+      "FormErrorMessage renders with id='{id}-error' and role='alert'; only mounts when invalid is true so the alert fires at the right moment. It starts with a warning triangle, which screen readers skip.",
       "aria-required is reflected by the Input when required=true is set on the FormControl.",
       "aria-invalid is reflected by the Input when invalid=true is set on the FormControl.",
       "aria-disabled is reflected by the Input when disabled=true is set on the FormControl."
@@ -106,19 +106,25 @@
     ]
   },
   "tokens": [
+    "color-field-label",
     "color-text-danger",
     "color-text-default",
     "color-text-disabled",
     "color-text-subtle",
     "color-text-success",
-    "spacing-0",
-    "spacing-16",
-    "spacing-4",
-    "spacing-8",
-    "typography-scale-label-medium-font-size",
-    "typography-scale-label-medium-line-height",
+    "form-control-gap",
+    "form-control-label-weight",
+    "size-icon-small",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-control-gap-small",
+    "spacing-field-label-gap",
+    "spacing-field-message-gap",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
     "typography-scale-paragraph-xsmall-font-size",
-    "typography-scale-paragraph-xsmall-line-height",
-    "typography-weight-medium"
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

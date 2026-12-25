@@ -19,7 +19,7 @@
       "aria-describedby is automatically built from '{id}-helper' and/or '{id}-error' when inside a FormControl.",
       "aria-required is set when the FormControl is required.",
       "aria-invalid is set when the FormControl is invalid.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
+      "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit. Read-only fields never get the thick outline.",
       "Minimum touch target is met for md and lg sizes."
     ]
   },
@@ -47,7 +47,7 @@
     "positive": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a positive (success/valid) border style using color-border-success."
+      "description": "Shows a positive (success/valid) border style."
     },
     "size": {
       "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -91,10 +91,10 @@
     }
   },
   "sizes": {
-    "xs": "Very compact, text-xs tokens. For dense UIs.",
-    "sm": "padding uses spacing-component-xs / spacing-component-sm, text-sm tokens.",
-    "md": "padding uses spacing-component-sm / spacing-component-md, text-md tokens. Default.",
-    "lg": "padding uses spacing-component-md, text-lg tokens."
+    "xs": "For dense layouts.",
+    "sm": "Small text and padding.",
+    "md": "The default.",
+    "lg": "Large text and padding."
   },
   "usage": {
     "do": [
@@ -110,29 +110,38 @@
     ]
   },
   "tokens": [
-    "border-width-medium",
+    "border-width-control",
+    "border-width-focus",
     "border-width-strong",
-    "color-background-default",
-    "color-background-disabled",
-    "color-background-subtle",
-    "color-border-danger",
-    "color-border-default",
     "color-border-focus",
-    "color-border-selected",
-    "color-border-success",
-    "color-feedback-danger-text",
-    "color-feedback-success-text",
-    "color-text-default",
-    "color-text-disabled",
-    "color-text-placeholder",
-    "color-text-subtle",
-    "motion-duration-fast",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-success",
+    "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-md",
-    "spacing-12",
-    "spacing-16",
-    "spacing-4",
-    "spacing-8",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "size-icon-small",
+    "spacing-component-lg",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-field-padding-x",
+    "spacing-field-padding-y",
+    "spacing-focus-offset",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",

@@ -1,6 +1,5 @@
 /* FormControl — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for form-control.
+   Labels and messages, shared by every field.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── FormControl wrapper ────────────────────────────────────────────────────── */
@@ -9,31 +8,32 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  margin-block-end: var(--spacing-16);
+  margin-block-end: var(--form-control-gap);
 }
 
-/* ─── FormLabel — font250, contentPrimary ────────────────────────────────────── */
+/* ─── FormLabel ───────────────────────────────────────────────────────────── */
 
 .superui-form-label {
   display: flex;
   width: 100%;
   align-items: center;
-  font-size: var(--typography-scale-label-medium-font-size);
-  line-height: var(--typography-scale-label-medium-line-height);
-  font-weight: var(--typography-weight-medium);
-  color: var(--color-text-default);
+  margin-block-end: var(--spacing-field-label-gap);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  font-weight: var(--form-control-label-weight);
+  color: var(--color-field-label);
   padding: 0;
 }
 
-/* ─── Label container — marginY = 8px (scale300) ────────────────────────────── */
+/* ─── Label container ───────────────────────────────────────────────────────── */
 
 .superui-form-label-container {
   display: flex;
   width: 100%;
-  margin-block: var(--spacing-8);
+  margin-block: var(--spacing-component-sm);
 }
 
-/* ─── Label end enhancer — font100, flex: 0, full width ──────────────────────── */
+/* ─── Label end enhancer ──────────────────────────────────────────────────── */
 
 .superui-form-label__end-enhancer {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
@@ -58,20 +58,20 @@
   color: var(--color-text-danger);
 }
 
-/* Disabled label — contentSecondary */
+/* Disabled label */
 .superui-form-label[data-disabled="true"],
 .superui-form-label--disabled {
   color: var(--color-text-subtle);
 }
 
-/* ─── Caption — font100, marginY = 8px (scale300) ───────────────────────────── */
+/* ─── Caption ───────────────────────────────────────────────────────────────── */
 
 .superui-form-caption {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   color: var(--color-text-subtle);
   padding: 0;
-  margin-block: var(--spacing-8);
+  margin-block: var(--spacing-component-sm);
   display: flex;
 }
 
@@ -97,35 +97,44 @@
 
 .superui-form-caption__icon {
   display: flex;
-  padding-block-start: var(--spacing-4);
-  padding-inline-end: var(--spacing-4);
+  padding-block-start: var(--spacing-component-xs);
+  padding-inline-end: var(--spacing-component-xs);
   flex-shrink: 0;
 }
 
-/* ─── FormHelperText (legacy compat) ─────────────────────────────────────────── */
+/* ─── FormHelperText and FormErrorMessage ───────────────────────────────────────── */
 
-.superui-form-helper-text {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  color: var(--color-text-subtle);
-  margin-block: var(--spacing-8);
-  padding: 0;
+.superui-form-helper-text,
+.superui-form-error-message {
+  margin-block-start: var(--spacing-field-message-gap);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-/* ─── FormErrorMessage (legacy compat) ───────────────────────────────────────── */
+.superui-form-helper-text {
+  color: var(--color-text-subtle);
+}
 
 .superui-form-error-message {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  color: var(--color-text-danger);
-  margin-block: var(--spacing-8);
-  padding: 0;
   display: flex;
+  gap: var(--spacing-control-gap-small);
+  color: var(--color-text-danger);
+}
+
+/* Lines up with the first line of text. */
+.superui-form-error-message__icon {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  margin-block-start: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2);
+}
+
+.superui-form-error-message__text {
+  min-width: 0;
 }
 
 /* ─── Control container ──────────────────────────────────────────────────────── */
 
 .superui-form-control__control {
   width: 100%;
-  margin-block-end: var(--spacing-0);
 }

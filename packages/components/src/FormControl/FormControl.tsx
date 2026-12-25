@@ -4,6 +4,7 @@ import React, {
   useContext,
   useId,
 } from 'react';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import './FormControl.css';
 
 /* ─── Context ─────────────────────────────────────────────────────────────────── */
@@ -195,7 +196,8 @@ const FormErrorMessage = forwardRef<HTMLDivElement, FormErrorMessageProps>(
         aria-live="polite"
         className={classes}
       >
-        {children}
+        <WarningIcon filled className="superui-form-error-message__icon" />
+        <div className="superui-form-error-message__text">{children}</div>
       </div>
     );
   }

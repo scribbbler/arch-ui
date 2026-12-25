@@ -1,6 +1,7 @@
 import React, { forwardRef, useCallback, useRef, useState } from 'react';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './PinCode.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -32,6 +33,14 @@ export interface PinCodeProps {
   preloading?: boolean;
 }
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  mini: 'var(--size-control-xsmall)',
+  compact: 'var(--size-control-small)',
+  default: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -62,6 +71,9 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   ref
 ) {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  /* One field is enough: the script then watches every field on the page. */
+  const firstRef = useRef<HTMLInputElement | null>(null);
+  useFieldFocus(firstRef);
 
   /* `value` can't say which fields are empty, so remember where each digit is
      for as long as the parent keeps the same digits. */
@@ -74,6 +86,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   const setInputRef = useCallback(
     (index: number) => (node: HTMLInputElement | null) => {
       inputRefs.current[index] = node;
+      if (index === 0) firstRef.current = node;
     },
     []
   );
@@ -176,7 +189,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   const wrapperClasses = [
@@ -191,26 +204,29 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
 
   return (
     <div ref={ref} className={wrapperClasses} role="group" aria-label="Pin code input">
-      {Array.from({ length }, (_, index) => (
-        <input
-          key={index}
-          ref={setInputRef(index)}
-          className="superui-pincode__input"
-          type={mask ? 'password' : 'text'}
-          inputMode="numeric"
-          maxLength={1}
-          autoComplete={index === 0 ? 'one-time-code' : 'off'}
-          value={chars[index]}
-          placeholder={placeholder}
-          disabled={disabled}
-          aria-invalid={error ? true : undefined}
-          aria-label={`Digit ${index + 1} of ${length}`}
-          onChange={handleInputChange(index)}
-          onKeyDown={handleKeyDown(index)}
-          onPaste={handlePaste}
-          onFocus={handleFocus(index)}
-        />
-      ))}
+      {/* A code reads left to right on every page. */}
+      <div className="superui-pincode__digits" dir="ltr">
+        {Array.from({ length }, (_, index) => (
+          <input
+            key={index}
+            ref={setInputRef(index)}
+            className="superui-pincode__input"
+            type={mask ? 'password' : 'text'}
+            inputMode="numeric"
+            maxLength={1}
+            autoComplete={index === 0 ? 'one-time-code' : 'off'}
+            value={chars[index]}
+            placeholder={placeholder}
+            disabled={disabled}
+            aria-invalid={error ? true : undefined}
+            aria-label={`Digit ${index + 1} of ${length}`}
+            onChange={handleInputChange(index)}
+            onKeyDown={handleKeyDown(index)}
+            onPaste={handlePaste}
+            onFocus={handleFocus(index)}
+          />
+        ))}
+      </div>
       {loading && (
         <span className="superui-pincode__trailing-icon" aria-hidden="true">
           <Spinner size="xs" />

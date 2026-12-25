@@ -145,11 +145,6 @@
       "count": 2
     }
   },
-  "packages/components/src/Combobox/Combobox.css": {
-    "superui/no-hardcoded-values": {
-      "count": 4
-    }
-  },
   "packages/components/src/DataTable/DataTable.test.tsx": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
@@ -243,11 +238,6 @@
       "count": 1
     }
   },
-  "packages/components/src/Input/Input.css": {
-    "superui/no-hardcoded-values": {
-      "count": 8
-    }
-  },
   "packages/components/src/Label/Label.css": {
     "superui/no-unknown-token": {
       "count": 5
@@ -336,11 +326,6 @@
       "count": 1
     }
   },
-  "packages/components/src/PinCode/PinCode.css": {
-    "superui/no-hardcoded-values": {
-      "count": 8
-    }
-  },
   "packages/components/src/Popover/Popover.css": {
     "superui/no-hardcoded-values": {
       "count": 2
@@ -374,14 +359,6 @@
   "packages/components/src/RadioV2/RadioV2.test.tsx": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
-    }
-  },
-  "packages/components/src/Select/Select.css": {
-    "superui/no-hardcoded-values": {
-      "count": 10
-    },
-    "superui/no-physical-properties": {
-      "count": 2
     }
   },
   "packages/components/src/Sheet/Sheet.css": {
@@ -432,11 +409,6 @@
   "packages/components/src/Tabs/Tabs.css": {
     "superui/no-hardcoded-values": {
       "count": 1
-    }
-  },
-  "packages/components/src/Textarea/Textarea.css": {
-    "superui/no-hardcoded-values": {
-      "count": 5
     }
   },
   "packages/components/src/Theme/Theme.test.tsx": {

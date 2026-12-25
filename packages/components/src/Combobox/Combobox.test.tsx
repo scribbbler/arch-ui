@@ -125,17 +125,17 @@ describe('Combobox — accessibility', () => {
 
 describe('Combobox — list', () => {
   it.each([
-    ['mini', 'var(--spacing-4)', 'var(--spacing-28)'],
-    ['compact', 'var(--spacing-8)', 'var(--spacing-36)'],
-    ['default', 'var(--spacing-12)', 'var(--spacing-48)'],
-    ['large', 'var(--spacing-16)', 'var(--spacing-56)'],
+    ['mini', 'var(--spacing-component-xs)', 'var(--size-control-xsmall)'],
+    ['compact', 'var(--spacing-component-sm)', 'var(--size-control-small)'],
+    ['default', 'var(--spacing-component-md)', 'var(--size-control-medium)'],
+    ['large', 'var(--spacing-component-lg)', 'var(--size-control-large)'],
   ] as const)('gives %s options their padding and height', async (size, padding, height) => {
     render(<Combobox options={defaultOptions} size={size} />);
     await userEvent.click(screen.getByRole('combobox'));
     const getStyle = createStyleResolver(['Combobox/Combobox.css']);
     const option = screen.getAllByRole('option')[0];
     expect(getStyle(option, 'padding-block')).toBe(padding);
-    expect(getStyle(option, 'padding-inline')).toBe('var(--spacing-16)');
+    expect(getStyle(option, 'padding-inline')).toBe('var(--spacing-field-padding-x)');
     expect(getStyle(option, 'min-block-size')).toBe(height);
   });
 

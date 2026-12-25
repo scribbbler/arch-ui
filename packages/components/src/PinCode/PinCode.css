@@ -1,154 +1,125 @@
 /* PinCode — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for pin-code.
-   Logical properties only: no left/right — use inline-start/inline-end. */
+   One square field for each digit, with the same look as Input. */
 
-/* ─── Container ─────────────────────────────────────────────────────────────── */
+/* ─── Container ─────────────────────────────────────────────────────────────────── */
 
-.superui-pincode {
+.superui-pincode,
+.superui-pincode__digits {
   display: flex;
   align-items: center;
+  gap: var(--pin-code-gap);
 }
 
-/* ─── Individual input — uses Input root styling ─────────────────────────────── */
+/* ─── Field ─────────────────────────────────────────────────────────────────────── */
 
 .superui-pincode__input {
-  /* Layout */
   display: block;
   box-sizing: border-box;
+  padding: 0;
   text-align: center;
-
-  /* Appearance — same base as Input: transparent border, subtle bg */
-  appearance: none;
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--radius-component-md);
-  color: var(--color-text-default);
-  caret-color: var(--color-text-default);
-  font-family: inherit;
   font-variant-numeric: tabular-nums;
-
-  /* No horizontal padding; text is centered */
-  padding-inline: 0;
-
-  /* Reset */
   margin: 0;
+  appearance: none;
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  caret-color: var(--color-field-text);
+  font-family: inherit;
   outline: none;
-
-  /* Gap between pins: 8px (scale300) margin-right */
-  margin-inline-end: var(--spacing-8);
-
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
-
-/* Remove margin from the last pin input */
-.superui-pincode__input:last-child {
-  margin-inline-end: 0;
-}
-
-/* ─── Placeholder ───────────────────────────────────────────────────────────── */
 
 .superui-pincode__input::placeholder {
-  color: var(--color-text-placeholder);
+  color: var(--color-field-placeholder);
+  opacity: 1;
 }
 
-/* ─── Hover — 4% black overlay fill ─────────────────────────────────────────── */
-
-.superui-pincode__input:hover:not(:disabled):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
+@media (prefers-reduced-motion: reduce) {
+  .superui-pincode__input {
+    transition: none;
+  }
 }
 
-/* ─── Pressed — 8% black overlay fill ───────────────────────────────────────── */
-
-.superui-pincode__input:active:not(:disabled):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
-}
-
-/* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
-
-.superui-pincode__input:focus-visible {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
-  outline: none;
-}
-
-/* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
-
-.superui-pincode--error .superui-pincode__input {
-  border-color: var(--color-border-danger);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-}
-
-.superui-pincode--error .superui-pincode__input:focus-visible {
-  border-color: var(--color-border-danger);
-}
-
-/* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
-
-.superui-pincode__input:disabled {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  -webkit-text-fill-color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.superui-pincode__input:disabled::placeholder {
-  color: var(--color-text-disabled);
-}
-
-/* ─── Sizes — square inputs ─────────────────────────────────────────────────
-   mini:    32px (scale1000)
-   compact: 36px (scale1200)
-   default: 48px (scale1600)
-   large:   56px
-   ──────────────────────────────────────────────────────────────────────────── */
+/* ─── Sizes ─────────────────────────────────────────────────────────────────────── */
 
 .superui-pincode--mini .superui-pincode__input {
-  inline-size: var(--spacing-32);
-  block-size: var(--spacing-32);
+  inline-size: var(--size-control-xsmall);
+  block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
 .superui-pincode--compact .superui-pincode__input {
-  inline-size: var(--spacing-36);
-  block-size: var(--spacing-36);
+  inline-size: var(--size-control-small);
+  block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 .superui-pincode--default .superui-pincode__input {
-  inline-size: var(--spacing-48);
-  block-size: var(--spacing-48);
+  inline-size: var(--size-control-medium);
+  block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
 .superui-pincode--large .superui-pincode__input {
-  inline-size: var(--spacing-56);
-  block-size: var(--spacing-56);
+  inline-size: var(--size-control-large);
+  block-size: var(--size-control-large);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-/* ─── Trailing icon (field state) ───────────────────────────────────────────── */
+/* ─── Error ──────────────────────────────────────────────────────────────────── */
+
+.superui-pincode--error .superui-pincode__input {
+  border-color: var(--color-field-border-danger);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+/* useFieldFocus sets data-typing. Reached with Tab, the field keeps its own outline
+   and gets the same ring as a button. People also see this if the script has not run. */
+
+.superui-pincode__input:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Clicked into or typing: a thick outline over the thin one, so nothing moves. */
+.superui-pincode__input[data-typing]:focus {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-pincode__input[aria-invalid="true"][data-typing]:focus {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-pincode .superui-pincode__input:disabled {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.superui-pincode__input:disabled::placeholder {
+  color: var(--color-field-text-disabled);
+}
+
+/* ─── Loading spinner ───────────────────────────────────────────────────────────── */
 
 .superui-pincode__trailing-icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-inline-start: var(--spacing-8);
-  line-height: 1;
 }
 
-/* Loading — muted input text */
-.superui-pincode--loading .superui-pincode__input {
-  color: var(--color-text-subtle);
+.superui-pincode__trailing-icon .superui-spinner {
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }

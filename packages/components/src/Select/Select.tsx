@@ -1,10 +1,11 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useCallback, useRef } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { useFormControl } from '../FormControl/index';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './Select.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -38,6 +39,14 @@ export interface SelectProps
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
 }
+
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  xs: 'var(--size-control-xsmall)',
+  sm: 'var(--size-control-small)',
+  md: 'var(--size-control-medium)',
+  lg: 'var(--size-control-large)',
+} as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -86,6 +95,19 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   },
   ref
 ) {
+  const internalRef = useRef<HTMLSelectElement | null>(null);
+  const setRef = useCallback(
+    (node: HTMLSelectElement | null) => {
+      internalRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [ref]
+  );
+  useFieldFocus(internalRef);
   const ctx = useFormControl();
 
   /* Merge props with context — explicit props take priority */
@@ -113,13 +135,14 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   if (loading) {
     trailingIcon = <Spinner size="xs" />;
   } else if (complete) {
-    trailingIcon = <CheckCircleIcon filled size={20} />;
+    trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    trailingIcon = <CancelIcon filled size={20} />;
+    trailingIcon = <CancelIcon filled />;
   }
 
   const wrapperClasses = [
     'superui-select-wrapper',
+    trailingIcon && 'superui-select-wrapper--has-icon',
     complete && 'superui-select-wrapper--complete',
     incomplete && 'superui-select-wrapper--incomplete',
     loading && 'superui-select-wrapper--loading',
@@ -144,7 +167,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   return (
@@ -152,7 +175,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
       <select
         {...rest}
         {...(startsOnPlaceholder && { defaultValue: '' })}
-        ref={ref}
+        ref={setRef}
         id={id}
         disabled={disabled}
         multiple={multiple}
@@ -170,7 +193,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
         )}
         {children}
       </select>
-      {!multiple && <KeyboardArrowDownIcon className="superui-select__chevron" size={20} />}
+      {!multiple && <KeyboardArrowDownIcon className="superui-select__chevron" />}
       {trailingIcon && (
         <span className="superui-select__trailing-icon" aria-hidden="true">
           {trailingIcon}

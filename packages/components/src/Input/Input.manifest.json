@@ -17,7 +17,7 @@
       "aria-describedby is automatically built from '{id}-helper' and/or '{id}-error' when inside a FormControl.",
       "aria-required is set when the FormControl is required.",
       "aria-invalid is set when the FormControl is invalid.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
+      "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit. Read-only fields never get the thick outline.",
       "Minimum touch target for md and lg sizes meets the 44x44px requirement.",
       "leftElement and rightElement are aria-hidden so decorative icons do not pollute the accessible name."
     ]
@@ -51,7 +51,7 @@
     "positive": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a positive (success/valid) border style using color-border-success."
+      "description": "Shows a positive (success/valid) border style."
     },
     "disabled": {
       "type": "boolean",
@@ -90,10 +90,10 @@
     }
   },
   "sizes": {
-    "xs": "min-block-size 24px — very compact, for dense UIs like data tables. Does not meet touch target.",
-    "sm": "min-block-size 32px — suitable for dense UIs. Does not meet 44px touch target; avoid on touch-primary interfaces.",
-    "md": "min-block-size 40px — default. Meets 44px touch target via min-inline-size and padding.",
-    "lg": "min-block-size 48px — for prominent or standalone fields."
+    "xs": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
+    "sm": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
+    "md": "48px high. The default.",
+    "lg": "56px high, for prominent fields."
   },
   "usage": {
     "do": [
@@ -109,30 +109,38 @@
     ]
   },
   "tokens": [
-    "border-width-medium",
+    "border-width-control",
+    "border-width-focus",
     "border-width-strong",
-    "color-background-default",
-    "color-background-disabled",
-    "color-background-subtle",
-    "color-border-danger",
-    "color-border-default",
     "color-border-focus",
-    "color-border-selected",
-    "color-border-success",
-    "color-feedback-danger-text",
-    "color-feedback-success-text",
-    "color-text-default",
-    "color-text-disabled",
-    "color-text-placeholder",
-    "color-text-subtle",
-    "motion-duration-fast",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-icon",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-success",
+    "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-md",
-    "spacing-0",
-    "spacing-12",
-    "spacing-16",
-    "spacing-4",
-    "spacing-8",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "size-icon-small",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",
