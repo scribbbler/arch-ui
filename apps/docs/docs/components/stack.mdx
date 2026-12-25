@@ -126,10 +126,6 @@ They measure the screen. Inside a [Box](/components/box) with `isContainer`, the
 
 Other HTML attributes go to the root element.
 
-<h2 id="limits">Known limits</h2>
-
-- A `Stack` in a `Stack` takes over the `gap`, `align` and `direction` it doesn't set itself. `Inline` does the same.
-
 <h2 id="accessibility">Accessibility</h2>
 
 - They have no role. Set `as` when they mean something, such as `ul` or `nav`.
@@ -139,6 +135,7 @@ Other HTML attributes go to the root element.
 <h3>Unreleased</h3>
 
 - Added a value for each screen size
+- Fixed a `Stack` or `Inline` in another one taking over the outer `gap`, `align`, `justify` and `direction`
 - `Stack` can go across with `direction="row"`
 - HTML attributes are passed on, and `style` no longer removes the look
 

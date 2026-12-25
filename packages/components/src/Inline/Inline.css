@@ -1,3 +1,12 @@
+/* Custom properties reach everything inside. These start again here, so what is inside
+   another one doesn't take over its values. */
+:where(.superui-inline) {
+  --inline-gap: initial;
+  --inline-align: initial;
+  --inline-justify: initial;
+  --inline-wrap: initial;
+}
+
 .superui-inline {
   display: flex;
   flex-direction: row;

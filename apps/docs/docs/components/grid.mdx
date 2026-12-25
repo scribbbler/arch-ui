@@ -170,7 +170,7 @@ Other HTML attributes go to the root element.
 <h2 id="limits">Known limits</h2>
 
 - With `columns="auto"` and `span`, an item can be wider than the grid.
-- A `Grid` in a `Grid` takes over the `gap` it doesn't set itself.
+- Don't put a `FlexGrid` straight in a `FlexGrid` with `columns` or `gap`. Put a `FlexGridItem` around it.
 - A `FlexGrid` without `columns` or `gap` has 16px under every item, also the last ones.
 
 <h2 id="accessibility">Accessibility</h2>
@@ -185,6 +185,7 @@ Other HTML attributes go to the root element.
 - Added `columns`, `gap` and `isLastRowFilled` to `FlexGrid`
 - Added screen sizes to every space, and the names `small` to `xxlarge`
 - Fixed `columns` with screen sizes, which stayed at the first one
+- Fixed a `Grid` or `FlexGrid` in another one taking over the outer `gap`
 - `Grid` is no longer a container for what is inside it
 
 </TabItem>

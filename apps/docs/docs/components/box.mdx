@@ -128,7 +128,6 @@ Other HTML attributes go to the root element.
 
 <h2 id="limits">Known limits</h2>
 
-- A `Box` in a `Box` takes over the values it doesn't set itself, such as `padding` and `shadow`. Set them on both.
 - A box with `isContainer` doesn't grow with its content. It needs a width from what is around it.
 
 <h2 id="accessibility">Accessibility</h2>
@@ -140,6 +139,7 @@ Other HTML attributes go to the root element.
 <h3>Unreleased</h3>
 
 - Added a value for each screen size, and `isContainer`
+- Fixed a `Box` in a `Box` taking over the outer one's padding, colors, border and shadow
 - HTML attributes are passed on, and `style` no longer removes the look
 
 </TabItem>

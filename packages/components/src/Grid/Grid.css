@@ -1,3 +1,13 @@
+/* Custom properties reach everything inside. These start again here, so what is inside
+   another one doesn't take over its values. */
+:where(.superui-grid) {
+  --grid-columns: initial;
+  --grid-count: initial;
+  --grid-gap: initial;
+  --grid-row-gap: initial;
+  --grid-col-gap: initial;
+}
+
 .superui-grid {
   display: grid;
   grid-template-columns: var(--grid-columns, repeat(1, 1fr));
@@ -7,6 +17,14 @@
 }
 
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
+
+:where(.superui-grid-item) {
+  --grid-item-span: initial;
+  --grid-item-column: initial;
+  --grid-item-skip: initial;
+  --grid-item-display: initial;
+  --grid-item-order: initial;
+}
 
 /* It takes the skipped columns too, and starts after them. Neither can be more than
    the grid has, or the grid would get extra columns. */

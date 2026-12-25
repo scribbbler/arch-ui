@@ -1,3 +1,19 @@
+/* Custom properties reach everything inside. These start again here, so what is inside
+   another one doesn't take over its values. */
+:where(.superui-box) {
+  --box-padding: initial;
+  --box-padding-x: initial;
+  --box-padding-y: initial;
+  --box-margin: initial;
+  --box-margin-x: initial;
+  --box-margin-y: initial;
+  --box-background: initial;
+  --box-border: initial;
+  --box-border-width: initial;
+  --box-radius: initial;
+  --box-shadow: initial;
+}
+
 .superui-box {
   padding: var(--box-padding);
   padding-inline: var(--box-padding-x, var(--box-padding));
