@@ -247,6 +247,7 @@ const sidebars = {
     'patterns/data-tables',
     'patterns/loading-states',
     'patterns/error-handling',
+    'patterns/maps',
     {
       type: 'category',
       label: 'AI',
@@ -258,7 +259,6 @@ const sidebars = {
         'patterns/ai-scrolling',
       ],
     },
-    'patterns/maps',
   ],
 };
 

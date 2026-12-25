@@ -82,14 +82,13 @@ Layer — Manages z-index stacking context layers.
 Layout — Page-level layout with header, sidebar, content, and footer areas.
 Link — Anchor element with token-based color variants and external link handling.
 List — Semantic list components for bullet, numbered, and description lists.
+LocationDot — Shows where someone is on a map, how sure that is, and which way they face.
+MapControls — Buttons on a map: zoom, find me, and layers. Each shows only when you pass its handler.
+MapLabel — One or two lines of text on a map, attached to a point or free. It changes sides to stay on the map.
 MapMarker — A pin for the places that matter most on a map. It can hold a label, icon, badge and caption, be pressed, and be moved with a pointer or the arrow keys.
+MapRoute — A line on a map: the way people chose, another way, or the part that is done.
 Menu — A list of actions, with submenus, groups, and items to turn on or choose.
 MenuButton — A button that opens a Menu.
-PlaceMarker — A quiet marker for what is around on a map: shops, stops, and the doors people can use. Its middle touches the map.
-MapLabel — One or two lines of text on a map, attached to a point or free. It changes sides to stay on the map.
-LocationDot — Shows where someone is on a map, how sure that is, and which way they face.
-MapRoute — A line on a map: the way people chose, another way, or the part that is done.
-MapControls — Buttons on a map: zoom, find me, and layers. Each shows only when you pass its handler.
 MessageCard — A card component optimized for displaying messages with metadata.
 MobileHeader — Phone page header with a back button, a title that can be large or float over a map, and up to two actions.
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
@@ -104,6 +103,7 @@ PaymentCardCode — The security code of a payment card, with 3 or 4 digits.
 PaymentCardExpiry — The month and year on a payment card.
 PhoneInput — A phone number input with a searchable list of countries and dial codes.
 PinCode — A box for each digit of a short code, with states for checking, wrong and right.
+PlaceMarker — A quiet marker for what is around on a map: shops, stops, and the doors people can use. Its middle touches the map.
 Popover — An interactive panel that opens on click, or on hover and keyboard focus.
 Portal — Renders children into a DOM node outside the React tree.
 ProgressBar — A linear progress indicator for determinate and indeterminate operations.
@@ -129,9 +129,9 @@ Stack — Vertical flex layout with token-based gap.
 Stepper — A numeric input with increment/decrement buttons.
 SystemBanner — A system-level banner displayed at the top of the page for critical system messages, maintenance notices, or service degradation alerts.
 Table — A semantic HTML table with line styles, sizes, sortable headers, pinned header and first column, and loading and empty rows. Start here for facts people compare.
+TableData — The useTableData hook. Sorts, filters, searches, selects and pages rows for any table. Draws nothing.
 TableGrid — A CSS Grid-based table for columns of any width, cells that span, and cells people edit with the arrow keys.
 TableSemantic — Styles around your own HTML table. Has line styles, sizes, and a header that stays in view.
-TableData — The useTableData hook. Sorts, filters, searches, selects and pages rows for any table. Draws nothing.
 Tabs — Horizontal and vertical tabs with line and enclosed variants.
 TabsMotion — An animated tab component with a sliding underline indicator that transitions smoothly between the active tabs.
 Tag — A removable categorisation label with optional icon.
