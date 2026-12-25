@@ -8,7 +8,7 @@
 
 ## Context and Problem Statement
 
-Input, Textarea and Select read their id, name, messages and state from FormControl. Combobox, Slider, PhoneInput, PaymentCard, PinCode and FileUpload did not, so a label next to them named nothing. Clearing a field, showing "read only" and formatting text were solved in several ways, some of them wrong: one clear button called `onChange` twice, another did nothing in a field that keeps its own text. How should fields share what they have in common?
+Input, Textarea and Select read their id, name, messages and state from FormControl. Combobox, Slider, Stepper, Rating, PhoneInput, PaymentCard, PinCode and FileUpload did not, so a label next to them named nothing. Clearing a field, showing "read only" and formatting text were solved in several ways, some of them wrong: one clear button called `onChange` twice, another did nothing in a field that keeps its own text. How should fields share what they have in common?
 
 ---
 

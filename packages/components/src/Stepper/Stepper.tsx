@@ -3,6 +3,7 @@ import { AddIcon } from '@superuikit/icons/AddIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
 import { useAnnouncer } from '../announcer';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useField } from '../field/useField';
 import { Button } from '../Button';
 import { DEFAULT_LABELS, type StepperLabels } from './Stepper.labels';
 import './Stepper.css';
@@ -35,6 +36,8 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   labels?: Partial<StepperLabels>;
   /** Disables the stepper. */
   disabled?: boolean;
+  /** Shows the number, but nobody can change it. */
+  readOnly?: boolean;
   /** Additional CSS class names applied to the outer wrapper. */
   className?: string;
 }
@@ -62,15 +65,35 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     max = Infinity,
     step = 1,
     size = 'default',
-    disabled = false,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
     isEditable = false,
     formatValue = String,
     labels,
     className,
+    id: idProp,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    'aria-invalid': ariaInvalid,
+    'aria-required': ariaRequired,
     ...rest
   },
   ref
 ) {
+  const field = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: ariaRequired === undefined ? undefined : ariaRequired === true || ariaRequired === 'true',
+    invalid: ariaInvalid,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+  });
+  const { disabled, readOnly } = field;
+  const isLocked = disabled || readOnly;
+
   const handleDecrement = useCallback(() => {
     const next = value - step;
     if (next >= min) {
@@ -99,7 +122,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   const shown = draft ?? (isEditing ? String(value) : formatValue(value));
   /* People also type a comma, and spaces around the number. */
   const typed = draft === null || !draft.trim() ? NaN : Number(draft.trim().replace(',', '.'));
-  const isInvalid = draft !== null && draft.trim() !== '' && !(typed >= min && typed <= max);
+  const isInvalid = field.invalid || (draft !== null && draft.trim() !== '' && !(typed >= min && typed <= max));
 
   const commit = () => {
     if (draft === null) return;
@@ -112,6 +135,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (isLocked) return;
     /* The arrows start from what people just typed. */
     const from = Number.isNaN(typed) ? value : typed;
     const jumps: Record<string, number> = {
@@ -150,11 +174,19 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     .filter(Boolean)
     .join(' ');
 
+  const names = {
+    'aria-label': field.labelledBy ? undefined : (ariaLabel ?? text.group),
+    'aria-labelledby': field.labelledBy,
+  };
+
   return (
     <div
       role="group"
-      aria-label={rest['aria-labelledby'] ? undefined : text.group}
       {...rest}
+      {...names}
+      /* With typing, the id and the messages of a FormControl belong to the field inside. */
+      id={idProp ?? (isEditable ? undefined : field.id)}
+      aria-describedby={isEditable ? undefined : field.describedBy}
       ref={ref}
       className={classes}
     >
@@ -162,7 +194,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         kind="secondary"
         size={size}
         shape="square"
-        disabled={disabled || atMin}
+        disabled={isLocked || atMin}
         onClick={handleDecrement}
         aria-label={text.decrease}
         startEnhancer={<RemoveIcon />}
@@ -176,14 +208,17 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
           inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
           autoComplete="off"
           role="spinbutton"
-          aria-label={rest['aria-labelledby'] ? undefined : (rest['aria-label'] ?? text.group)}
-          aria-labelledby={rest['aria-labelledby']}
+          {...names}
+          id={idProp ? undefined : field.id}
+          aria-describedby={field.describedBy}
+          aria-required={field.required || undefined}
           aria-valuenow={value}
           aria-valuemin={Number.isFinite(min) ? min : undefined}
           aria-valuemax={Number.isFinite(max) ? max : undefined}
           aria-valuetext={formatValue(value)}
           aria-invalid={isInvalid || undefined}
           disabled={disabled}
+          readOnly={readOnly}
           /* As wide as what is in it, so a long value isn't cut. */
           size={Math.max(1, shown.length)}
           value={shown}
@@ -204,7 +239,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         kind="secondary"
         size={size}
         shape="square"
-        disabled={disabled || atMax}
+        disabled={isLocked || atMax}
         onClick={handleIncrement}
         aria-label={text.increase}
         startEnhancer={<AddIcon />}

@@ -7,6 +7,7 @@ import { SentimentSatisfiedIcon } from '@superuikit/icons/SentimentSatisfiedIcon
 import { SentimentVerySatisfiedIcon } from '@superuikit/icons/SentimentVerySatisfiedIcon';
 import { StarIcon } from '@superuikit/icons/StarIcon';
 import { DEFAULT_LABELS, type RatingLabels } from './Rating.labels';
+import { useField } from '../field/useField';
 import './Rating.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -24,6 +25,8 @@ export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   count?: number;
   /** When true, displays the rating without interaction. Supports half-star display. */
   readOnly?: boolean;
+  /** Shows the rating, but nobody can change it now. */
+  disabled?: boolean;
   /**
    * What to choose from. 'face' shows five faces from very bad to very good, and only the chosen
    * one lights up. Or give your own `empty` and `filled` icon. Defaults to 'star'.
@@ -72,17 +75,36 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     value: givenValue,
     onChange,
     count: givenCount = 5,
-    readOnly = false,
+    readOnly: readOnlyProp,
+    disabled: disabledProp,
     size = 'md',
     icon = 'star',
     isCompact = false,
     reviewCount,
     labels,
     className,
+    id: idProp,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    'aria-invalid': ariaInvalid,
+    'aria-required': ariaRequired,
     ...rest
   },
   ref
 ) {
+  const field = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: ariaRequired === undefined ? undefined : ariaRequired === true || ariaRequired === 'true',
+    invalid: ariaInvalid,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+  });
+  const readOnly = field.readOnly ?? false;
+  const isLocked = readOnly || Boolean(field.disabled);
   const value = givenValue ?? 0;
   const isFace = icon === 'face';
   const count = isFace ? FACES.length : givenCount;
@@ -92,6 +114,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   const wrapperClasses = [
     'superui-rating',
     `superui-rating--${size}`,
+    field.disabled && !isCompact && 'superui-rating--disabled',
     className,
   ]
     .filter(Boolean)
@@ -99,16 +122,16 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 
   const handleClick = useCallback(
     (starValue: number) => {
-      if (!readOnly && onChange) {
+      if (!isLocked && onChange) {
         onChange(starValue);
       }
     },
-    [readOnly, onChange]
+    [isLocked, onChange]
   );
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, starValue: number) => {
-      if (readOnly) return;
+      if (isLocked) return;
       let next: number;
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
         next = Math.min(starValue + 1, count);
@@ -122,7 +145,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       starRefs.current[next - 1]?.focus();
       onChange?.(next);
     },
-    [readOnly, onChange, count]
+    [isLocked, onChange, count]
   );
 
   /* The chosen star, or the last one when the value is above the count */
@@ -145,8 +168,11 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     return (
       <div
         role={isRated ? 'img' : undefined}
-        aria-label={isRated ? text.summary(value, count, reviewCount) : undefined}
         {...rest}
+        id={idProp}
+        aria-label={ariaLabel ?? (isRated ? text.summary(value, count, reviewCount) : undefined)}
+        aria-labelledby={ariaLabelledBy}
+        aria-describedby={ariaDescribedBy}
         ref={ref}
         className={`${wrapperClasses} superui-rating--compact`}
       >
@@ -172,7 +198,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       filled || isAlmostFull ? 'superui-rating__star--filled' : '',
       isHalf ? 'superui-rating__star--half' : '',
       isFace ? 'superui-rating__star--face' : '',
-      readOnly ? 'superui-rating__star--readonly' : '',
+      isLocked ? 'superui-rating__star--readonly' : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -189,10 +215,10 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
         aria-checked={i === checkedStar}
         /* The chosen one of 3.5 stars is the fourth, but its name says 3.5. */
         aria-label={getLabel(readOnly && !isFace && i === checkedStar ? Math.min(value, count) : i)}
-        tabIndex={readOnly ? -1 : i === Math.max(1, checkedStar) ? 0 : -1}
+        tabIndex={isLocked ? -1 : i === Math.max(1, checkedStar) ? 0 : -1}
         onClick={() => handleClick(i)}
         onKeyDown={(e) => handleKeyDown(e, i)}
-        disabled={readOnly}
+        disabled={isLocked}
       >
         {drawIcon(i, filled || isAlmostFull)}
         {isHalf && (
@@ -209,8 +235,15 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       ref={ref}
       className={wrapperClasses}
       role="radiogroup"
-      aria-readonly={readOnly || undefined}
       {...rest}
+      id={field.id}
+      aria-label={field.labelledBy ? undefined : ariaLabel}
+      aria-labelledby={field.labelledBy}
+      aria-describedby={field.describedBy}
+      aria-readonly={readOnly || undefined}
+      aria-disabled={field.disabled || undefined}
+      aria-required={field.required || undefined}
+      aria-invalid={field.invalid || undefined}
     >
       {stars}
     </div>

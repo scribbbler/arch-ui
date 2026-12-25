@@ -121,6 +121,7 @@ People see "1 h 30 min", and type 90.
 | `step` | `number` | `1` | Step increment/decrement amount. |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant controlling height and font size. |
 | `disabled` | `boolean` | `false` | Disables both increment and decrement buttons. |
+| `readOnly` | `boolean` | `false` | Shows the number, but nobody can change it. |
 | `isEditable` | `boolean` | `false` | Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed. |
 | `formatValue` | `(value: number) => string` |  | How the value is written, such as "1 h 30 min" for 90. While people type, they see the number. |
 | `labels` | `Partial<StepperLabels>` |  | Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh. |
@@ -146,7 +147,7 @@ Other HTML attributes go to the root element.
 
 <h2 id="accessibility">Accessibility</h2>
 
-- It is a group with two buttons. With `isEditable`, the value is a spin button.
+- It is a group with two buttons. Name it with `aria-label`, or put it in a `FormControl`. Without a name it says "Stepper". With `isEditable`, the value is a spin button.
 
 | Key, in the field | Result |
 |-----|--------|
@@ -167,6 +168,7 @@ Other HTML attributes go to the root element.
 
 <h3>Unreleased</h3>
 
+- Reads `FormControl`, and added `readOnly`
 - Added `isEditable`, `formatValue`, `labels`, and HTML attributes such as `aria-label`
 
 </TabItem>

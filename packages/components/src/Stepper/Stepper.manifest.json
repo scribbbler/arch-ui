@@ -21,7 +21,8 @@
       "aria-label (on container)",
       "aria-label (on buttons)",
       "aria-live (on value display)",
-      "aria-valuenow, aria-valuemin, aria-valuemax, aria-valuetext, aria-invalid (with isEditable)"
+      "aria-valuenow, aria-valuemin, aria-valuemax, aria-valuetext, aria-invalid (with isEditable)",
+      "aria-describedby"
     ],
     "notes": [
       "Minus button is disabled when value <= min, plus button is disabled when value >= max.",
@@ -29,7 +30,8 @@
       "Each button has a descriptive aria-label ('Decrease value', 'Increase value').",
       "The focus ring uses var(--color-border-focus) and sits inside the outline, so it is never cut off.",
       "The container has role='group'. Name it with aria-label or aria-labelledby.",
-      "With isEditable, the value is a field with role='spinbutton'. When a number is changed to fit, screen readers hear why."
+      "With isEditable, the value is a field with role='spinbutton'. When a number is changed to fit, screen readers hear why.",
+      "In a FormControl, it takes the label, the messages and every state. Its own props win."
     ]
   },
   "props": {
@@ -68,6 +70,11 @@
       "default": false,
       "description": "Disables both increment and decrement buttons."
     },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the number, but nobody can change it."
+    },
     "isEditable": {
       "type": "boolean",
       "default": "false",
@@ -95,7 +102,7 @@
     "do": [
       "Use for numeric values that change in fixed increments (quantity selectors, settings).",
       "Provide min and max constraints when the value has logical bounds.",
-      "Use a visible label adjacent to the Stepper to clarify what the value represents.",
+      "Put it in a FormControl, so the visible label names it.",
       "Turn on isEditable when people may want a number far from the start."
     ],
     "dont": [

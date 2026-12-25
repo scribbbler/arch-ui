@@ -16,7 +16,11 @@
     "ariaAttributes": [
       "aria-label",
       "aria-checked",
-      "aria-readonly"
+      "aria-readonly",
+      "aria-describedby",
+      "aria-disabled",
+      "aria-required",
+      "aria-invalid"
     ],
     "notes": [
       "Uses role='radiogroup' on the wrapper with individual stars as radio options.",
@@ -25,7 +29,8 @@
       "The chosen star carries the value. In readOnly mode its name is the exact one, such as \"3.5 stars\".",
       "Selected stars are filled and the rest are outlined. aria-checked carries the same state for assistive technology.",
       "Focus indicator uses a solid outline with var(--color-border-focus).",
-      "With isCompact, it is one image named \"4.7 out of 5, 128 reviews\"."
+      "With isCompact, it is one image named \"4.7 out of 5, 128 reviews\".",
+      "In a FormControl, it takes the label, the messages and every state. Its own props win."
     ]
   },
   "props": {
@@ -48,6 +53,11 @@
       "type": "boolean",
       "default": false,
       "description": "When true, displays the rating without interaction. Supports half-star display."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the rating, but nobody can change it now."
     },
     "size": {
       "type": "'sm' | 'md' | 'lg'",
@@ -96,6 +106,7 @@
   "tokens": [
     "border-width-focus",
     "color-border-focus",
+    "color-icon-disabled",
     "color-text-default",
     "color-text-subtle",
     "motion-semantic-duration-fast",

@@ -93,7 +93,7 @@ export function RateClass() {
 
 <h2 id="rules">Rules</h2>
 
-- Always keep the `value` yourself, and give it an `aria-label`.
+- Always keep the `value` yourself, and give it an `aria-label` or put it in a `FormControl`.
 - Use whole numbers for people's own choice. Halves show only with `readOnly`.
 - `icon="face"` always has five, whatever `count` says.
 
@@ -119,6 +119,7 @@ export function RateClass() {
 | `onChange` | `(value: number) => void` |  | Callback fired when a star is clicked. |
 | `count` | `number` | `5` | Total number of stars to display. |
 | `readOnly` | `boolean` | `false` | When true, displays the rating without interaction. Supports half-star display. |
+| `disabled` | `boolean` | `false` | Shows the rating, but nobody can change it now. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `"md"` | Controls the size of each star icon. |
 | `icon` | `'star' \| 'heart' \| 'face' \| { empty: ReactNode; filled: ReactNode }` | `'star'` | What to choose from. 'face' shows five faces from very bad to very good, and only the chosen one lights up. Or give your own empty and filled icon. |
 | `isCompact` | `boolean` | `false` | Shows one icon and the number, such as "4.7", for a list or a card. It is read-only. |
@@ -155,6 +156,7 @@ Other HTML attributes go to the root element.
 
 <h3>Unreleased</h3>
 
+- Reads `FormControl`, and added `disabled`
 - Added `icon`, `isCompact`, `reviewCount` and `labels`
 - Fixed the value for screen readers. It was in `aria-valuenow`, which a radio group can't have
 

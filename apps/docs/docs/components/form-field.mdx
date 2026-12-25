@@ -196,14 +196,14 @@ export function AboutYou() {
 
 <h2 id="states">States</h2>
 
-These fields take their id, name, description and every state from `FormControl`: `Input`, `Textarea`, `Select`, `Combobox`, `Slider`, `RangeSlider`, `PhoneInput`, `PaymentCard`, `PinCode`, `FileUpload`, `Datepicker`, `DateRangePicker`, `Timepicker` and `TimezonePicker`. `Toggle` takes `id`, `required` and `disabled`.
+These fields take their id, name, description and every state from `FormControl`: `Input`, `Textarea`, `Select`, `Combobox`, `Slider`, `RangeSlider`, `PhoneInput`, `PaymentCard`, `PinCode`, `FileUpload`, `Datepicker`, `DateRangePicker`, `Timepicker`, `TimezonePicker`, `Stepper` and `Rating`. `Toggle` takes `id`, `required` and `disabled`.
 
 `Checkbox`, `Radio`, their second versions and their groups have a name of their own. They take only `disabled` and `invalid`.
 
 <h2 id="limits">Known limits</h2>
 
 - Checkboxes, radios and switches have no read-only state.
-- `Stepper` and `Rating` don't read `FormControl` yet.
+- `Rating` with `isCompact` only shows a score, so it doesn't read `FormControl`.
 - `FieldGroup` never wraps to a second line.
 
 <h2 id="accessibility">Accessibility</h2>

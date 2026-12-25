@@ -70,6 +70,13 @@
   cursor: default;
 }
 
+/* A filled icon still looks filled. */
+.superui-rating--disabled .superui-rating__star,
+.superui-rating--disabled .superui-rating__star-half-overlay {
+  color: var(--color-icon-disabled);
+  cursor: not-allowed;
+}
+
 /* ─── Half star (readOnly mode) ──────────────────────────────────────────────── */
 
 .superui-rating__star--half {
