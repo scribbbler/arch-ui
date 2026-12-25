@@ -329,6 +329,32 @@
   outline-color: var(--color-field-border-danger);
 }
 
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+/* The country can't be changed either, so it has no arrow. */
+
+.superui-phone-input--readonly .superui-phone-input__input {
+  background-color: var(--color-field-bg-readonly);
+}
+
+.superui-phone-input--readonly:not(.superui-phone-input--positive, .superui-phone-input--error)
+  .superui-phone-input__input {
+  border-color: var(--color-field-border-readonly);
+}
+
+.superui-phone-input--readonly .superui-phone-input__input[data-typing]:focus {
+  outline: none;
+}
+
+.superui-phone-input.superui-phone-input--readonly .superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border-readonly);
+  color: var(--color-field-text);
+  cursor: default;
+}
+
+.superui-phone-input--readonly .superui-phone-input__country-btn .superui-button__enhancer--end {
+  display: none;
+}
+
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
 /* Keep this block last. It wins over every state above. */
 

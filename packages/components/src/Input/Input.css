@@ -175,19 +175,56 @@
   color: var(--color-icon-danger);
 }
 
-/* ─── Clear button ──────────────────────────────────────────────────────────────── */
+/* ─── Clear and show password ───────────────────────────────────────────────────── */
 
-/* A Button, made small enough for every size of field. */
-.superui-input-wrapper .superui-input__clear {
+/* Buttons, made small enough for every size of field. A status icon stays at the end. */
+.superui-input__buttons {
   position: absolute;
   inset-inline-end: var(--spacing-control-gap-small);
+  display: inline-flex;
+  align-items: center;
+}
+
+.superui-input-wrapper--has-right .superui-input__buttons {
+  inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap-small));
+}
+
+.superui-input-wrapper .superui-input__buttons .superui-button {
   inline-size: var(--size-control-xsmall);
   min-inline-size: 0;
   block-size: var(--size-control-xsmall);
   min-block-size: 0;
 }
 
-.superui-input__clear svg {
+.superui-input__buttons svg {
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
+}
+
+/* Room for one button, or two, so text never runs under them. */
+.superui-input-wrapper--has-button .superui-input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+}
+
+.superui-input-wrapper--has-buttons .superui-input {
+  padding-inline-end: calc(2 * var(--size-control-xsmall) + 2 * var(--spacing-control-gap-small));
+}
+
+.superui-input-wrapper--has-right.superui-input-wrapper--has-button .superui-input {
+  padding-inline-end: calc(
+    var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--size-control-xsmall) +
+      2 * var(--spacing-control-gap-small)
+  );
+}
+
+.superui-input-wrapper--has-right.superui-input-wrapper--has-buttons .superui-input {
+  padding-inline-end: calc(
+    var(--spacing-field-padding-x) + var(--size-icon-medium) + 2 * var(--size-control-xsmall) +
+      2 * var(--spacing-control-gap-small)
+  );
+}
+
+/* A search field in Chrome and Safari has a clear button of its own. */
+.superui-input-wrapper--clearable .superui-input::-webkit-search-cancel-button {
+  display: none;
 }

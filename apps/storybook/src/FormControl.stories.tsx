@@ -5,7 +5,12 @@ import {
   FormLabel,
   FormHelperText,
   FormErrorMessage,
+  FormSuccessMessage,
+  FormCounter,
+  FieldGroup,
   Input,
+  Select,
+  Textarea,
 } from '@superuikit/components';
 
 const meta = {
@@ -82,6 +87,60 @@ export const Disabled: Story = {
       <>
         <FormLabel>Username</FormLabel>
         <Input placeholder="disabled" disabled />
+      </>
+    ),
+  },
+};
+
+export const Optional: Story = {
+  args: { optional: true, children: (<><FormLabel>Nickname</FormLabel><Input /></>) },
+};
+
+export const ReadOnly: Story = {
+  args: {
+    readOnly: true,
+    children: (<><FormLabel>Member number</FormLabel><Input defaultValue="KS-2041" /></>),
+  },
+};
+
+export const Success: Story = {
+  args: {
+    positive: true,
+    children: (
+      <>
+        <FormLabel>Studio name</FormLabel>
+        <Input defaultValue="Kiln Street" />
+        <FormSuccessMessage>That name is free.</FormSuccessMessage>
+      </>
+    ),
+  },
+};
+
+function AboutYou() {
+  const [text, setText] = React.useState('I make small bowls.');
+  return (
+    <FormControl invalid={text.length > 60}>
+      <FormLabel endContent={<FormCounter count={text.length} max={60} />}>About you</FormLabel>
+      <Textarea value={text} onChange={(event) => setText(event.target.value)} />
+      <FormErrorMessage>Make it a little shorter.</FormErrorMessage>
+    </FormControl>
+  );
+}
+
+export const Counter: Story = { args: { children: null }, render: () => <AboutYou /> };
+
+export const JoinedFields: Story = {
+  args: {
+    children: (
+      <>
+        <FormLabel>Clay</FormLabel>
+        <FieldGroup>
+          <Input inputMode="decimal" defaultValue="12.5" />
+          <Select aria-label="Unit">
+            <option>kg</option>
+            <option>pounds</option>
+          </Select>
+        </FieldGroup>
       </>
     ),
   },

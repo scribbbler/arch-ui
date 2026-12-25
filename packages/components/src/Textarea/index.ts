@@ -1,2 +1,3 @@
 export { Textarea } from './Textarea';
 export type { TextareaProps, TextareaResize, TextareaSize } from './Textarea';
+export type { TextareaLabels } from './Textarea.labels';

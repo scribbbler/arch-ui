@@ -1,10 +1,11 @@
-import React, { forwardRef, useCallback, useRef } from 'react';
+import React, { forwardRef, useCallback, useId, useRef } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
-import { useFormControl } from '../FormControl/index';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import './Select.css';
 
@@ -22,6 +23,11 @@ export interface SelectProps
   multiple?: boolean;
   /** Disables the select. Also picked up from nearest FormControl context. */
   disabled?: boolean;
+  /**
+   * People can read and reach the select, but not change it. Also picked up from nearest
+   * FormControl context.
+   */
+  readOnly?: boolean;
   /** Puts the select into an error visual state. Also triggered by FormControl invalid. */
   isError?: boolean;
   /** Shows a positive (success/valid) border style. */
@@ -38,6 +44,8 @@ export interface SelectProps
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
+  /** Said to people who use a screen reader, while the field is loading. Defaults to 'Loading'. */
+  loadingLabel?: string;
 }
 
 /** The skeleton is as tall as the field it stands for. */
@@ -80,17 +88,21 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     placeholder,
     multiple = false,
     disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
     isError = false,
-    positive = false,
+    positive: positiveProp = false,
     children,
     className,
     complete = false,
     incomplete = false,
     loading = false,
     preloading = false,
+    loadingLabel = 'Loading',
     id: idProp,
     'aria-describedby': ariaDescribedByProp,
     'aria-invalid': ariaInvalidProp,
+    onKeyDown,
     ...rest
   },
   ref
@@ -108,27 +120,27 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     [ref]
   );
   useFieldFocus(internalRef);
-  const ctx = useFormControl();
-
-  /* Merge props with context — explicit props take priority */
-  const id = idProp ?? ctx.id ?? undefined;
-  const disabled = disabledProp ?? ctx.disabled;
-  const required = rest.required ?? ctx.required;
-  const invalid =
-    ariaInvalidProp !== undefined
-      ? ariaInvalidProp
-      : isError || ctx.invalid || undefined;
-
-  /* Build aria-describedby from context ids when inside a FormControl */
-  const describedByParts: string[] = [];
-  if (ariaDescribedByProp) {
-    describedByParts.push(ariaDescribedByProp as string);
-  } else if (ctx.id) {
-    if (ctx.invalid || isError) describedByParts.push(`${ctx.id}-error`);
-    describedByParts.push(`${ctx.id}-helper`);
-  }
+  const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    positive: positiveProp,
+    invalid: ariaInvalidProp ?? (isError || undefined),
+    'aria-label': rest['aria-label'],
+    'aria-labelledby': rest['aria-labelledby'],
+    'aria-describedby': ariaDescribedByProp,
+  });
+  const loadingId = useId();
   const ariaDescribedBy =
-    describedByParts.length > 0 ? describedByParts.join(' ') : undefined;
+    [describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined;
+
+  /* A native select has no read-only state. The stylesheet stops the pointer, and this stops
+     the keys that open the list or choose from it. */
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLSelectElement>) => {
+    if (readOnly && event.key !== 'Tab' && !event.metaKey && !event.ctrlKey) event.preventDefault();
+    onKeyDown?.(event);
+  };
 
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
@@ -155,7 +167,8 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     'superui-select',
     `superui-select--${size}`,
     invalid ? 'superui-select--error' : '',
-    positive && !invalid ? 'superui-select--positive' : '',
+    positive ? 'superui-select--positive' : '',
+    readOnly && !disabled ? 'superui-select--readonly' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -183,7 +196,9 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
         aria-required={required ? true : undefined}
         aria-invalid={invalid ? true : undefined}
         aria-disabled={disabled ? true : undefined}
+        aria-readonly={readOnly ? true : undefined}
         aria-describedby={ariaDescribedBy}
+        onKeyDown={handleKeyDown}
         className={selectClasses}
       >
         {placeholder && (
@@ -197,6 +212,11 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
       {trailingIcon && (
         <span className="superui-select__trailing-icon" aria-hidden="true">
           {trailingIcon}
+        </span>
+      )}
+      {loading && (
+        <span id={loadingId}>
+          <VisuallyHidden>{loadingLabel}</VisuallyHidden>
         </span>
       )}
     </div>

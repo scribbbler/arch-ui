@@ -110,7 +110,9 @@ const sidebars = {
           collapsed: false,
           items: [
             'components/select',
+            'components/form-field',
             'components/input',
+            'components/input-mask',
             'components/textarea',
             'components/combobox',
             'components/checkbox',

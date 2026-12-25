@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Select } from './Select';
@@ -337,5 +337,24 @@ describe('Select — initial selection', () => {
 
   it('starts with nothing chosen when multiple', () => {
     expect(renderSelect({ placeholder: 'Choose', multiple: true }).select).toHaveValue([]);
+  });
+});
+
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+
+describe('Select — read-only', () => {
+  it('keeps the keys from changing it, and can still be reached', () => {
+    render(
+      <Select aria-label="Clay" readOnly defaultValue="b" name="clay">
+        <option value="a">Stoneware</option>
+        <option value="b">Porcelain</option>
+      </Select>
+    );
+    const select = screen.getByRole('combobox');
+    expect(select).toBeEnabled();
+    expect(select).toHaveAttribute('aria-readonly', 'true');
+    expect(select).toHaveClass('superui-select--readonly');
+    for (const key of ['ArrowDown', ' ', 'S', 'Home']) expect(fireEvent.keyDown(select, { key })).toBe(false);
+    expect(fireEvent.keyDown(select, { key: 'Tab' })).toBe(true);
   });
 });

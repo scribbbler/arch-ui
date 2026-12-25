@@ -5,7 +5,14 @@
   "status": "stable",
   "accessibility": {
     "role": "combobox",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Space", "Enter"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Space",
+      "Enter"
+    ],
     "ariaAttributes": [
       "aria-required",
       "aria-disabled",
@@ -18,7 +25,8 @@
       "aria-describedby is automatically built from '{id}-helper' and/or '{id}-error' when inside a FormControl.",
       "aria-invalid is set when the FormControl is invalid or isError prop is true.",
       "While its list is open, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field.",
-      "Minimum touch target for md and lg sizes meets the 44x44px requirement."
+      "Minimum touch target for md and lg sizes meets the 44x44px requirement.",
+      "A native select has no read-only state, so the keys and the pointer are stopped and aria-readonly says why."
     ]
   },
   "props": {
@@ -81,6 +89,16 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can reach and read the select, but not change it. Also inherited from FormControl."
+    },
+    "loadingLabel": {
+      "type": "string",
+      "default": "Loading",
+      "description": "Said to people who use a screen reader, while the field is loading."
     }
   },
   "sizes": {
@@ -108,9 +126,11 @@
     "color-border-focus",
     "color-field-bg",
     "color-field-bg-disabled",
+    "color-field-bg-readonly",
     "color-field-border",
     "color-field-border-danger",
     "color-field-border-disabled",
+    "color-field-border-readonly",
     "color-field-border-success",
     "color-field-border-typing",
     "color-field-icon",

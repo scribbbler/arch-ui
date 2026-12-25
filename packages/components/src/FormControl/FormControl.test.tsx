@@ -257,6 +257,11 @@ describe('useFormControl', () => {
       required: false,
       disabled: false,
       invalid: false,
+      readOnly: false,
+      optional: false,
+      positive: false,
+      messageIds: [],
+      hasLabel: false,
     });
   });
 

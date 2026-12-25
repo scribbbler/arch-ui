@@ -5,6 +5,7 @@ import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { CountryMenu } from './CountryMenu';
 import { COUNTRY_DIAL_CODES } from './countries';
@@ -28,8 +29,20 @@ export interface PhoneInputProps {
   defaultCountry?: string;
   /** Called with the ISO 2-letter code when someone chooses another country. The number stays. */
   onCountryChange?: (country: string) => void;
-  /** Disables the component. */
+  /** Disables the component. Also picked up from nearest FormControl context. */
   disabled?: boolean;
+  /** Makes the number and the country read-only. Also picked up from FormControl. */
+  readOnly?: boolean;
+  /** Marks the number as required. Also picked up from FormControl. */
+  required?: boolean;
+  /** Id of the number field. Picked up from FormControl. */
+  id?: string;
+  /** Names the number field when there is no visible label. */
+  'aria-label'?: string;
+  /** Id of a text that names the number field. */
+  'aria-labelledby'?: string;
+  /** Id of a text that explains the number field. Picked up from FormControl. */
+  'aria-describedby'?: string;
   /** Size variant controlling height, padding, and font size. Defaults to 'default'. */
   size?: PhoneInputSize;
   /** Shows an error (invalid) border style. */
@@ -101,10 +114,16 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     country: countryProp,
     defaultCountry = 'US',
     onCountryChange,
-    disabled = false,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    id: idProp,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
     size = 'default',
-    error = false,
-    positive = false,
+    error: errorProp = false,
+    positive: positiveProp = false,
     placeholder = 'Phone number',
     className,
     complete = false,
@@ -116,6 +135,26 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   ref
 ) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const {
+    id,
+    disabled,
+    readOnly,
+    required,
+    invalid: error,
+    positive,
+    describedBy,
+    labelledBy,
+  } = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    positive: positiveProp,
+    invalid: errorProp || undefined,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+  });
   const [ownValue, setOwnValue] = useState(defaultValue);
   const [ownCountry, setOwnCountry] = useState(defaultCountry);
   const country = countryProp ?? ownCountry;
@@ -136,7 +175,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  if (isOpen && (disabled || preloading)) setIsOpen(false);
+  if (isOpen && (disabled || readOnly || preloading)) setIsOpen(false);
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
   const dialCode = COUNTRY_DIAL_CODES[country] ?? '+1';
@@ -186,8 +225,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     isOpen && 'superui-phone-input--open',
     `superui-phone-input--${sizeClass}`,
     error ? 'superui-phone-input--error' : '',
-    positive && !error ? 'superui-phone-input--positive' : '',
+    positive ? 'superui-phone-input--positive' : '',
     disabled ? 'superui-phone-input--disabled' : '',
+    readOnly && !disabled ? 'superui-phone-input--readonly' : '',
     trailingIcon && 'superui-phone-input--has-icon',
     complete && 'superui-phone-input--complete',
     incomplete && 'superui-phone-input--incomplete',
@@ -203,12 +243,18 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   }
 
   return (
-    <div ref={wrapperRef} className={wrapperClasses} role="group" aria-label="Phone number input">
+    <div
+      ref={wrapperRef}
+      className={wrapperClasses}
+      role="group"
+      aria-label={labelledBy ? undefined : (ariaLabel ?? 'Phone number input')}
+      aria-labelledby={labelledBy}
+    >
       <Button
         ref={buttonRef}
         kind="secondary"
         size={BUTTON_SIZE_MAP[size]}
-        disabled={disabled}
+        disabled={disabled || readOnly}
         className="superui-phone-input__country-btn"
         type="button"
         aria-label={`Country code ${country} ${dialCode}`}
@@ -234,15 +280,21 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
       )}
       <input
         ref={ref}
+        id={id}
         type="tel"
         inputMode="tel"
         value={value ?? ownValue}
         onChange={handleInputChange}
         disabled={disabled}
+        readOnly={readOnly}
+        required={required}
         placeholder={placeholder}
+        aria-required={required ? true : undefined}
         aria-invalid={error ? true : undefined}
         aria-disabled={disabled ? true : undefined}
-        aria-label="Phone number"
+        aria-label={labelledBy ? undefined : (ariaLabel ?? 'Phone number')}
+        aria-labelledby={labelledBy}
+        aria-describedby={describedBy}
         className={`superui-phone-input__input superui-phone-input__input--${sizeClass}`}
       />
       {trailingIcon && (

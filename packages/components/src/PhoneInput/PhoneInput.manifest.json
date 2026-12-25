@@ -5,7 +5,17 @@
   "status": "stable",
   "accessibility": {
     "role": "group",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter", "Space", "ArrowDown", "ArrowUp", "Home", "End", "Escape"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter",
+      "Space",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-invalid",
@@ -26,7 +36,8 @@
       "Choosing a country, or Escape, closes the menu and returns focus to the country button. Escape doesn't close a dialog around the field. Tab closes the menu and goes to the number, Shift+Tab to the country button.",
       "When nothing matches, a message says so and is announced with role='status'.",
       "The menu shows above everything else, so a Dialog, Drawer, Modal or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. Browsers without CSS anchor positioning keep it inside the element around the field.",
-      "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit. The country code button shows the same ring."
+      "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit. The country code button shows the same ring.",
+      "Inside a FormControl, the label names the number field and the group, and the messages describe it."
     ]
   },
   "props": {
@@ -114,6 +125,33 @@
       "type": "Partial<PhoneInputLabels>",
       "default": "undefined",
       "description": "Your own text for the country menu: countryMenu, searchCountries, countryList and noCountries. Country names are in English."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Makes the number and the country read-only. Also inherited from FormControl."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the number as required. Also inherited from FormControl."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id of the number field. Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "Phone number",
+      "description": "Names the number field when there is no visible label."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of a text that names the number field."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains the number field."
     }
   },
   "usage": {
@@ -140,9 +178,11 @@
     "color-border-focus",
     "color-field-bg",
     "color-field-bg-disabled",
+    "color-field-bg-readonly",
     "color-field-border",
     "color-field-border-danger",
     "color-field-border-disabled",
+    "color-field-border-readonly",
     "color-field-border-success",
     "color-field-border-typing",
     "color-field-icon",

@@ -34,6 +34,7 @@
 @import '../../../../packages/components/src/FileUploaderBasic/FileUploaderBasic.css';
 @import '../../../../packages/components/src/FlexGrid/FlexGrid.css';
 @import '../../../../packages/components/src/FormControl/FormControl.css';
+@import '../../../../packages/components/src/FormControl/FieldGroup.css';
 @import '../../../../packages/components/src/Grid/Grid.css';
 @import '../../../../packages/components/src/HeaderNavigation/HeaderNavigation.css';
 @import '../../../../packages/components/src/Heading/Heading.css';

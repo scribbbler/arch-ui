@@ -1,0 +1,233 @@
+---
+sidebar_label: Form field
+title: "Form field"
+description: "Give every field a clear name, some help, and a kind word when something goes wrong."
+keywords: [FormControl, label, helper text, error message, character count, joined fields]
+eyebrow: "INPUT AND SELECTION"
+status: "Draft"
+hide_title: true
+---
+
+import { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel, FormHelperText, FormErrorMessage, FormSuccessMessage, FormCounter, FieldGroup } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import { Textarea } from '../../../../packages/components/src/Textarea';
+import { Select } from '../../../../packages/components/src/Select';
+import { Button } from '../../../../packages/components/src/Button';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+export const About = ({start}) => {
+  const [text, setText] = useState(start);
+  const isOver = text.length > 60;
+  return (
+    <FormControl invalid={isOver}>
+      <FormLabel endContent={<FormCounter count={text.length} max={60} />}>About you</FormLabel>
+      <Textarea value={text} onChange={(e) => setText(e.target.value)} />
+      <FormErrorMessage>Make it a little shorter.</FormErrorMessage>
+    </FormControl>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <FormControl>
+    <FormLabel>Email</FormLabel>
+    <Input type="email" autoComplete="email" />
+    <FormHelperText>We'll send your booking here.</FormHelperText>
+  </FormControl>
+</Demo>
+
+A form field puts a name above a field and messages below it. Use it around every field in a form.
+
+## Make it helpful
+
+### Say which fields people can skip
+
+Mark the smaller group. If most fields are needed, mark the optional ones.
+
+<Demo>
+  <FormControl optional><FormLabel>Nickname</FormLabel><Input /></FormControl>
+  <FormControl required><FormLabel>Full name</FormLabel><Input /></FormControl>
+</Demo>
+
+### Say what went wrong, or right
+
+<Demo>
+  <FormControl invalid><FormLabel>Email</FormLabel><Input defaultValue="mia.kiln.example" /><FormErrorMessage>Add the @ sign, like mia@kiln.example.</FormErrorMessage></FormControl>
+  <FormControl positive><FormLabel>Studio name</FormLabel><Input defaultValue="Kiln Street" /><FormSuccessMessage>That name is free.</FormSuccessMessage></FormControl>
+</Demo>
+
+### Show how much room is left
+
+People can keep typing past the end, then shorten it. Nothing is cut off.
+
+<Demo><About start="I make small bowls, large plates, and mugs with odd handles." /></Demo>
+
+### Join fields that make one answer
+
+<Demo>
+  <FormControl><FormLabel>Clay</FormLabel><FieldGroup><Input inputMode="decimal" defaultValue="12.5" /><Select aria-label="Unit"><option>kg</option><option>pounds</option></Select></FieldGroup></FormControl>
+  <FormControl readOnly><FormLabel>Invite link</FormLabel><FieldGroup><Input defaultValue="kiln.example/join/2041" /><Button kind="secondary">Copy</Button></FieldGroup></FormControl>
+</Demo>
+
+### Show what can't be changed
+
+| Look | Choose it when |
+|------|----------------|
+| **White** | People can type. |
+| **Gray, dark text, "(read only)"**<br/><small>`readOnly`</small> | People can read it and copy it. |
+| **Gray, faint text**<br/><small>`disabled`</small> | It doesn't matter right now. People can't reach it with a keyboard, so say why nearby. |
+
+<Demo>
+  <FormControl readOnly><FormLabel>Member number</FormLabel><Input defaultValue="KS-2041" /></FormControl>
+  <FormControl disabled><FormLabel>Locker number</FormLabel><Input defaultValue="12" /></FormControl>
+</Demo>
+
+## Watch out for
+
+- **Errors that come too early.** Wait until people leave the field or send the form.
+- **Joined fields get narrow on a phone.** Two are fine. With three, keep the words short.
+- **Hints inside the field disappear.** Put help below it, where it stays.
+
+## Make it work for everyone
+
+- **Give every field a visible name.** It's read aloud, and pressing it moves people into the field.
+- **Use words as well as red.** The error message does this for you.
+- **Name each joined field.** Only one takes the name above. Give the others one of their own, like "Unit".
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Invalid email | Add the @ sign, like mia@kiln.example |
+| This field is required | Enter your name |
+| Please enter your phone number | Phone |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { FormControl, FormCounter, FormErrorMessage, FormLabel, Textarea } from '@superuikit/components';
+
+export function AboutYou() {
+  const [text, setText] = useState('');
+
+  return (
+    <FormControl invalid={text.length > 160}>
+      <FormLabel endContent={<FormCounter count={text.length} max={160} />}>About you</FormLabel>
+      <Textarea value={text} onChange={(e) => setText(e.target.value)} />
+      <FormErrorMessage>Make it a little shorter.</FormErrorMessage>
+    </FormControl>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use one `FormControl` for each answer. Never put one inside another.
+- Set states on `FormControl`. A field's own prop wins over it.
+- Set `invalid` yourself when `FormCounter` is over the limit.
+- Never set `maxLength` on a field with a `FormCounter`. It cuts pasted text without a word.
+- Always give an `aria-label` to every field in a `FieldGroup` except the main one.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Form field | `<FormControl>` |
+| Name | `<FormLabel>` |
+| Help, error, success | `<FormHelperText>`, `<FormErrorMessage>`, `<FormSuccessMessage>` |
+| Room left | `<FormCounter>` |
+| Joined fields | `<FieldGroup>` |
+
+<h2 id="examples">Examples</h2>
+
+<h3>Joined fields</h3>
+
+```tsx
+<FormControl>
+  <FormLabel>Clay</FormLabel>
+  <FieldGroup>
+    <Input inputMode="decimal" />
+    <Select aria-label="Unit"><option>kg</option><option>pounds</option></Select>
+  </FieldGroup>
+</FormControl>
+```
+
+<h2 id="props">Props</h2>
+
+<h3>FormControl</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `string` | Made for you | Id of the field. The messages get ids from it. |
+| `required` | `boolean` | `false` | Adds an asterisk |
+| `optional` | `boolean` | `false` | Adds "(optional)". Ignored with `required`. |
+| `invalid` | `boolean` | `false` | Shows `FormErrorMessage` |
+| `positive` | `boolean` | `false` | Shows `FormSuccessMessage`. `invalid` wins. |
+| `readOnly` | `boolean` | `false` | Adds "(read only)" |
+| `disabled` | `boolean` | `false` | |
+| `labels` | `Partial<FormControlLabels>` | | `optional`, `readOnly` |
+
+<h3>FormLabel and FormCounter</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `endContent` | `ReactNode` | | `FormLabel`: at the end of the line, outside the name |
+| `count`, `max` | `number` | Required | `FormCounter`: characters used, and how many fit |
+| `announceFrom` | `number` | A tenth of `max` | `FormCounter`: how many are left when it starts to be read aloud |
+| `labels` | `Partial<FormCounterLabels>` | | `FormCounter`: `left(count)`, `over(count)` |
+
+`FieldGroup` takes the attributes of a `div`. Every part also takes `className` and `ref`.
+
+<h2 id="states">States</h2>
+
+These fields take their id, name, description and every state from `FormControl`: `Input`, `Textarea`, `Select`, `Combobox`, `Slider`, `RangeSlider`, `PhoneInput`, `PaymentCard`, `PinCode` and `FileUpload`. `Toggle` takes `id`, `required` and `disabled`.
+
+`Checkbox`, `Radio`, their second versions and their groups have a name of their own. They take only `disabled` and `invalid`.
+
+<h2 id="limits">Known limits</h2>
+
+- Checkboxes, radios and switches have no read-only state.
+- The date and time pickers don't read `FormControl` yet.
+- `FieldGroup` never wraps to a second line.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- An error is announced when it appears. So is a success, unless it was there from the start.
+- `FormCounter` describes the field. It is announced near the limit, one second after the last letter.
+- A `FieldGroup` in a `FormControl` is a group with the same name as its main field.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `color-field-*` | Field colors, shared by every field |
+| `form-control-gap` | Space below a field |
+| `form-control-label-weight` | Name |
+| `spacing-field-label-gap`, `spacing-field-message-gap` | Space around the field |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `optional`, `readOnly`, `positive` and `labels`
+- Added `FormSuccessMessage`, `FormCounter`, `FieldGroup`, and `endContent` on `FormLabel`
+- `Combobox`, `Slider`, `PhoneInput`, `PaymentCard`, `PinCode` and `FileUpload` now read `FormControl`
+
+</TabItem>
+</Tabs>

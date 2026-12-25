@@ -25,6 +25,59 @@
   padding: 0;
 }
 
+/* What the label adds, such as "(optional)". */
+.superui-form-label__note {
+  margin-inline-start: var(--spacing-component-xs);
+  font-weight: var(--typography-emphasis-regular);
+  color: var(--color-text-subtle);
+}
+
+/* ─── Label with something at the end ────────────────────────────────────────── */
+
+.superui-form-label-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-field-label-gap);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+/* As tall as a label by itself, so fields side by side line up. */
+.superui-form-label-row__end .superui-form-counter {
+  line-height: inherit;
+}
+
+.superui-form-label-row .superui-form-label {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin-block-end: 0;
+}
+
+.superui-form-label-row__end {
+  flex-shrink: 0;
+}
+
+/* ─── FormCounter ────────────────────────────────────────────────────────────── */
+
+.superui-form-counter {
+  align-self: flex-end;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-subtle);
+}
+
+/* On a line of its own under the field */
+.superui-form-control > .superui-form-counter {
+  margin-block-start: var(--spacing-field-message-gap);
+}
+
+.superui-form-counter--over {
+  color: var(--color-text-danger);
+}
+
 /* ─── Label container ───────────────────────────────────────────────────────── */
 
 .superui-form-label-container {
@@ -102,10 +155,11 @@
   flex-shrink: 0;
 }
 
-/* ─── FormHelperText and FormErrorMessage ───────────────────────────────────────── */
+/* ─── FormHelperText, FormErrorMessage and FormSuccessMessage ───────────────────── */
 
 .superui-form-helper-text,
-.superui-form-error-message {
+.superui-form-error-message,
+.superui-form-success-message {
   margin-block-start: var(--spacing-field-message-gap);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -121,15 +175,23 @@
   color: var(--color-text-danger);
 }
 
+.superui-form-success-message {
+  display: flex;
+  gap: var(--spacing-control-gap-small);
+  color: var(--color-text-success);
+}
+
 /* Lines up with the first line of text. */
-.superui-form-error-message__icon {
+.superui-form-error-message__icon,
+.superui-form-success-message__icon {
   flex-shrink: 0;
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
   margin-block-start: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2);
 }
 
-.superui-form-error-message__text {
+.superui-form-error-message__text,
+.superui-form-success-message__text {
   min-width: 0;
 }
 

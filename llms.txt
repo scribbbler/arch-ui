@@ -62,13 +62,14 @@ FileUpload — A drag-and-drop file upload zone with size validation.
 FileUploaderBasic — A simple single file upload button.
 FlexGrid — A flexbox-based responsive grid layout.
 FocusTrap — Constrains keyboard Tab cycling within a container.
-FormControl — Connects label, input, helper text, and error message via ARIA context.
+FormControl — Connects a label, a field, help, a counter, and an error or success message. FieldGroup joins fields in a row.
 Grid — CSS Grid wrapper with token-based gap and responsive columns.
 HeaderNavigation — Horizontal header navigation with navigation items grouped into left and right sections.
 Heading — Semantic h1-h6 with independent typographic sizing.
 Icon — A generic icon wrapper that sizes and colors SVG icons consistently.
 Inline — Horizontal flex layout with token-based gap.
-Input — A single-line text input with leading/trailing slots and three sizes.
+Input — A single-line text input with leading and trailing slots, a clear button, show password and four sizes.
+InputMask — Formats a text field while someone types, with useInputMask, or without React with applyMask and removeMask.
 Label — UI text for interactive elements.
 Layer — Manages z-index stacking context layers.
 Layout — Page-level layout with header, sidebar, content, and footer areas.

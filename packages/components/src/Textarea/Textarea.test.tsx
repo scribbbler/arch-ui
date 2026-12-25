@@ -290,3 +290,31 @@ describe('Textarea — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+/* ─── Clear button and height ────────────────────────────────────────────────── */
+
+describe('Textarea — clear button and height', () => {
+  it.each([
+    ['keeps its own text', { defaultValue: 'Raku' }],
+    ['is controlled', { value: 'Raku' }],
+  ])('clears with one change when it %s', async (_name, props) => {
+    const onChange = vi.fn((e: React.ChangeEvent<HTMLTextAreaElement>) => e.target.value);
+    render(<Textarea aria-label="Note" clearable onChange={onChange} {...props} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear textarea' }));
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveReturnedWith('');
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+
+  it('fits text that was there from the start', () => {
+    const height = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(240);
+    render(<Textarea aria-label="Note" autoResize defaultValue="Long" />);
+    expect(screen.getByRole('textbox').style.height).toBe('240px');
+    height.mockRestore();
+  });
+
+  it('says that it is loading', () => {
+    render(<Textarea aria-label="Note" loading labels={{ loading: 'Henter' }} />);
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Henter');
+  });
+});

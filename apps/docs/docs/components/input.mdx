@@ -1,339 +1,215 @@
 ---
 sidebar_label: Input
 title: "Input"
-description: "A single-line text input with multiple sizes, leading/trailing slots, and FormControl integration."
+description: "A field for one line of text, like a name, an email or a search."
+keywords: [text field, text box, search, password]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
 import { Input } from '../../../../packages/components/src/Input';
-import { FormControl, FormLabel, FormHelperText } from '../../../../packages/components/src/FormControl';
-import { StarIcon } from '@superuikit/icons/StarIcon';
 import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import PageHeader from '@site/src/components/PageHeader';
-import { CloseIcon } from '@superuikit/icons/CloseIcon';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+export const Search = (props) => {
+  const [text, setText] = useState('Celadon');
+  return <Input aria-label="Find a glaze" clearable leftElement={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} {...props} />;
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '360px', width: '100%'}}>
-    <FormControl>
-      <FormLabel>Label</FormLabel>
-      <Input placeholder="Enter text…" leftElement={<SearchIcon size={16} />} />
-      <FormHelperText>Must be 3-20 characters.</FormHelperText>
+<Demo>
+  <FormControl><FormLabel>Full name</FormLabel><Input autoComplete="name" /></FormControl>
+</Demo>
+
+## Pick it when
+
+The answer fits on one line, and people know it by heart.
+
+### When something else fits better
+
+| People need to | Use |
+|----------------|-----|
+| Write more than a line | [Textarea](/components/textarea) |
+| Pick from a list | [Select](/components/select) or [Combobox](/components/combobox) |
+| Type a date or a code with a fixed shape | [Typing format](/components/input-mask) |
+| Enter a phone number | [Phone input](/components/phone-input) |
+
+## Make it helpful
+
+### Let people start over
+
+A clear button shows up as soon as there is text.
+
+<Demo><Search /></Demo>
+
+### Let people check their password
+
+<Demo>
+  <FormControl><FormLabel>Password</FormLabel><Input type="password" autoComplete="current-password" revealable defaultValue="celadon-9" /></FormControl>
+</Demo>
+
+### Show that you're looking something up
+
+People can keep typing while it loads.
+
+<Demo><Search loading /></Demo>
+
+### Add a hint of what goes in
+
+A sign before or after the text saves a question.
+
+<Demo>
+  <FormControl><FormLabel>Price of the mug</FormLabel><Input leftElement="€" inputMode="decimal" defaultValue="24" /></FormControl>
+</Demo>
+
+## Watch out for
+
+- **Gray example text disappears** when people start typing. Put anything they need below the field.
+- **Small fields are hard to tap.** Use the standard size or larger on phones.
+- **Long text gets cut off** at the end of the field. People have to scroll inside it.
+
+## Make it work for everyone
+
+- **Always give it a name people can see.** Use a [form field](/components/form-field).
+- **Let the browser help.** Say what kind of answer it is, and phones show the right keys and fill it in.
+
+## Choose the words
+
+Use one to three words for the name. Leave out "Enter your".
+
+| Instead of | Write |
+|------------|-------|
+| Please enter your full name | Full name |
+| E-mail address: | Email |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { FormControl, FormHelperText, FormLabel, Input } from '@superuikit/components';
+
+export function EmailField() {
+  return (
+    <FormControl id="email" required>
+      <FormLabel>Email</FormLabel>
+      <Input type="email" name="email" autoComplete="email" />
+      <FormHelperText>We'll send your booking here.</FormHelperText>
     </FormControl>
-  </div>
-</div>
-
-**Common alternative names**
-
-Input, text input, text box
-
----
-
-## Anatomy
-
-An input is composed of a label, character count, leading and trailing enhancer slots, placeholder text, and an optional hint. The enhancer slots support multiple content configurations.
-
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{position: 'relative', width: '340px'}}>
-    <FormControl>
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-        <FormLabel>Label</FormLabel>
-        <span style={{fontSize: '13px', color: '#727272'}}>0/100</span>
-      </div>
-      <div style={{position: 'absolute', top: '-8px', left: '0', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Label<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
-      <div style={{position: 'absolute', top: '-8px', right: '0', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'right'}}>Char count<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
-      <div style={{position: 'relative'}}>
-        <Input
-          placeholder="Placeholder"
-          leftElement={<><StarIcon size={16} /><span style={{fontWeight: 600}}>$</span></>}
-          rightElement={<><span style={{fontWeight: 600}}>USD</span><StarIcon size={16} /></>}
-        />
-        <div style={{position: 'absolute', top: '-28px', left: '8px', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Leading Enhancers<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
-        <div style={{position: 'absolute', top: '-28px', right: '8px', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'right'}}>Trailing Enhancers<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
-        <div style={{position: 'absolute', bottom: '-28px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center'}}>Placeholder<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-      </div>
-      <FormHelperText>Hint text</FormHelperText>
-    </FormControl>
-    <div style={{position: 'absolute', bottom: '-8px', left: '0', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Hint<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
-  </div>
-</div>
-
-### Leading enhancer (optional)
-
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" leftElement={<StarIcon size={16} />} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Artwork</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" leftElement={<span style={{fontWeight: 600}}>$</span>} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Label</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" leftElement={<><StarIcon size={16} /><span style={{fontWeight: 600}}>$</span></>} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Artwork + label</div>
-  </div>
-</div>
-
----
-
-### Trailing enhancer (optional)
-
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" rightElement={<StarIcon size={16} />} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Artwork</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" rightElement={<span style={{fontWeight: 600}}>USD</span>} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Label</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" rightElement={<><span style={{fontWeight: 600}}>USD</span><StarIcon size={16} /></>} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Label + artwork</div>
-  </div>
-</div>
-
----
-
-### Leading + trailing enhancer (optional)
-
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" leftElement={<StarIcon size={16} />} rightElement={<StarIcon size={16} />} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Artwork</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" leftElement={<span style={{fontWeight: 600}}>$</span>} rightElement={<span style={{fontWeight: 600}}>USD</span>} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Label</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input placeholder="Placeholder" leftElement={<><StarIcon size={16} /><span style={{fontWeight: 600}}>$</span></>} rightElement={<><span style={{fontWeight: 600}}>USD</span><StarIcon size={16} /></>} />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Label and artwork</div>
-  </div>
-</div>
-
----
-
-### Content types (optional)
-
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <FormControl>
-        <FormLabel>Label</FormLabel>
-        <Input defaultValue="Auto" />
-      </FormControl>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Plaintext</div>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#fff', border: '1px solid #E2E2E2', borderRadius: '8px', padding: '10px 12px', display: 'flex', alignItems: 'center', gap: '4px', width: '100%'}}>
-        <span style={{background: '#E2E2E2', borderRadius: '4px', padding: '2px 8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px'}}>Tag <CloseIcon size={16} /></span>
-        <span style={{background: '#E2E2E2', borderRadius: '4px', padding: '2px 8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px'}}>Tag <CloseIcon size={16} /></span>
-      </div>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Tags</div>
-  </div>
-</div>
-
-Usage guidelines coming soon.
-
-</TabItem>
-<TabItem value="specs" label="Specs">
-
-Specs coming soon.
-
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-Import and use `Input` from the component library.
-
-```jsx
-import { Input } from '@superuikit/components';
-
-<Input type="email" placeholder="you@example.com" />
+  );
+}
 ```
 
-### Inside FormControl
+<h2 id="rules">Rules</h2>
 
-When placed inside a FormControl, the Input automatically inherits the field id, required state, disabled state, invalid state, and `aria-describedby` wiring.
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Set `type`, `autoComplete` and `inputMode`, so phones show the right keys.
+- Never put a button in `leftElement` or `rightElement`. They are hidden from screen readers. Join a button with `FieldGroup`.
 
-```jsx
-import { FormControl, FormLabel, FormErrorMessage, Input } from '@superuikit/components';
+<h2 id="examples">Examples</h2>
 
-<FormControl id="email" required invalid={hasError}>
-  <FormLabel>Email</FormLabel>
-  <Input type="email" />
-  <FormErrorMessage>A valid email is required.</FormErrorMessage>
-</FormControl>
-```
+<h3>Search</h3>
 
----
-
-### With leading and trailing elements
-
-Use `leftElement` and `rightElement` to place icons or other decorative content.
-
-```jsx
+```tsx
 <Input
+  aria-label="Find a glaze"
   leftElement={<SearchIcon />}
-  placeholder="Search..."
-/>
-```
-
----
-
-### Clearable
-
-Show a clear button when the input has a value.
-
-```jsx
-<Input
   clearable
+  loading={isSearching}
   value={query}
   onChange={(e) => setQuery(e.target.value)}
-  placeholder="Search..."
 />
 ```
 
----
+<h3>Password</h3>
 
-## Sizes
+```tsx
+<Input type="password" autoComplete="current-password" revealable />
+```
 
-| Size | Min height | Font scale |
-|---|---|---|
-| `xs` | 28px | Paragraph XSmall |
-| `sm` | 36px | Paragraph Small |
-| `md` (default) | 48px | Paragraph Medium |
-| `lg` | 56px | Paragraph Large |
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `type` | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'url' \| 'tel'` | `'text'` | HTML input type. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size variant controlling height, padding, and font size. |
-| `leftElement` | `ReactNode` | `undefined` | Node rendered in the leading (inline-start) slot. |
-| `rightElement` | `ReactNode` | `undefined` | Node rendered in the trailing (inline-end) slot. |
-| `clearable` | `boolean` | `false` | Shows a clear button when the input has a value. |
-| `positive` | `boolean` | `false` | Shows a positive (success) border style. |
-| `disabled` | `boolean` | `false` | Disables the input. Also inherited from FormControl. |
-| `readOnly` | `boolean` | `false` | Makes the input read-only with a subtle background. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the outer wrapper. |
+|------|------|---------|-------------|
+| `type` | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'url' \| 'tel'` | `'text'` | |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | |
+| `leftElement`, `rightElement` | `ReactNode` | | Before and after the text, hidden from screen readers |
+| `clearable` | `boolean` | `false` | A clear button while there is text |
+| `revealable` | `boolean` | `false` | A button that shows the password. Only for `type="password"`. |
+| `loading` | `boolean` | `false` | A spinner at the end |
+| `complete`, `incomplete` | `boolean` | `false` | A check mark or a cross at the end |
+| `positive` | `boolean` | `false` | A green outline |
+| `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
+| `preloading` | `boolean` | `false` | A gray placeholder in place of the field |
+| `labels` | `Partial<InputLabels>` | | `clear`, `showPassword`, `loading` |
+| `className` | `string` | | On the wrapper |
+| `ref` | `Ref` | | Points to the `<input>` |
 
-All standard `InputHTMLAttributes` (except `size` and `type`) are also forwarded.
+Other `<input>` attributes go to the input.
 
----
+<h2 id="sizes">Sizes</h2>
 
-## Accessibility
+| Size | Height | Text |
+|------|--------|------|
+| `xs` | 28px | 12px |
+| `sm` | 36px | 14px |
+| `md` | 48px | 16px |
+| `lg` | 56px | 18px |
 
-- Inherits `id`, `aria-invalid`, `aria-required`, and `aria-describedby` from the nearest FormControl.
-- While you type, the field has a thick outline in the accent color. With Tab it gets a ring in `color-border-focus` instead.
-- The clear button uses `aria-label="Clear input"` and is excluded from the tab order.
-- Leading and trailing elements are marked `aria-hidden="true"` since they are decorative.
-- The component is `forwardRef` compatible.
+<h2 id="states">States</h2>
 
----
+| State | Look |
+|-------|------|
+| Clicked or typing | 2px outline in the accent color |
+| Reached with Tab | Focus ring outside the field |
+| Error, success | Red or green outline |
+| Read-only | Gray, thin outline, normal text |
+| Disabled | Gray, no outline, faint text |
 
-## Best practices
+`loading` replaces `complete`, which replaces `incomplete`, which replaces `rightElement`.
 
-**Do:**
-- Use appropriate `type` values to trigger correct mobile keyboards.
-- Pair with FormControl for proper labelling and error messaging.
+<h2 id="limits">Known limits</h2>
 
-**Don't:**
-- Do not use Input for multi-line text -- use Textarea instead.
-- Do not place interactive elements in the element slots -- they are decorative.
+- The clear and show password buttons are 28px, below the 44px target for touch.
+- A form reset doesn't hide the clear button of a field without `value`.
 
----
+<h2 id="accessibility">Accessibility</h2>
 
-## Design tokens
+- The clear and show password buttons come after the field in the tab order. Clearing keeps the focus in the field.
+- The show password button keeps its name, and says whether it is pressed.
+- While loading, the description ends with "Loading".
 
-| Token | Role |
-|---|---|
-| `color-field-bg` | Background |
-| `color-field-border` | Border |
-| `color-field-border-typing` | Thick outline while you type |
-| `color-border-focus` | Ring when you arrive with Tab |
-| `color-field-border-danger` | Border in the error state |
-| `color-field-border-success` | Border in the positive state |
-| `color-field-text` | Text |
-| `color-field-placeholder` | Placeholder text |
-| `color-field-icon` | Icons |
-| `color-field-bg-disabled`, `color-field-text-disabled` | Disabled |
-| `color-field-bg-readonly`, `color-field-border-readonly` | Read-only |
-| `radius-component-md` | Corners, at every size |
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `color-field-*` | Fill, outline, text and icons |
+| `size-control-*` | Height |
+| `spacing-field-padding-x` | Space at both ends |
+| `radius-component-md` | Corners |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `revealable` and `labels`
+- `clearable` works without `value`, shows next to a status icon, and can be reached with Tab
+- Fixed `onChange` being called twice when people clear the field
 
 </TabItem>
 </Tabs>

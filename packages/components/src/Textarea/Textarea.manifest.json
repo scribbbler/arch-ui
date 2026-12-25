@@ -20,7 +20,9 @@
       "aria-required is set when the FormControl is required.",
       "aria-invalid is set when the FormControl is invalid.",
       "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit. Read-only fields never get the thick outline.",
-      "Minimum touch target is met for md and lg sizes."
+      "Minimum touch target is met for md and lg sizes.",
+      "The clear button is in the tab order, after the field.",
+      "While loading, the description of the field ends with \"Loading\"."
     ]
   },
   "props": {
@@ -42,7 +44,7 @@
     "clearable": {
       "type": "boolean",
       "default": false,
-      "description": "When true, shows a clear button (×) when the textarea has content."
+      "description": "Shows a clear button while there is text. It empties the field with one normal change event and keeps the focus in it."
     },
     "positive": {
       "type": "boolean",
@@ -88,6 +90,10 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "labels": {
+      "type": "Partial<TextareaLabels>",
+      "description": "clear and loading."
     }
   },
   "sizes": {

@@ -1,7 +1,8 @@
 ---
 sidebar_label: Textarea
 title: "Textarea"
-description: "A multi-line text input with auto-resize, clearable mode, and FormControl integration."
+description: "A field for longer text, like a note, a story or a question."
+keywords: [text area, multi-line, comment]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
@@ -9,161 +10,135 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
 import { Textarea } from '../../../../packages/components/src/Textarea';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <Textarea rows={4} placeholder="Leave a comment..." aria-label="Comment" />
-  </div>
-</div>
+<Demo>
+  <FormControl><FormLabel>Anything we should know?</FormLabel><Textarea /><FormHelperText>Allergies, or if you'd like to sit near the door.</FormHelperText></FormControl>
+</Demo>
 
-**Common alternative names**
+## Pick it when
 
-Text area, multi-line input, comment box
+People may write more than one line. For a name or an email, use an [input](/components/input).
 
-Usage guidelines coming soon.
+## Make it helpful
+
+### Make room for the answer
+
+The height hints at how much to write. Three lines suit a short note. This one grows as people type:
+
+<Demo>
+  <FormControl><FormLabel>Your glaze recipe</FormLabel><Textarea autoResize defaultValue={'Feldspar, 40 parts\nSilica, 30 parts\nWhiting, 20 parts\nKaolin, 10 parts'} /></FormControl>
+</Demo>
+
+### Let people start over
+
+<Demo>
+  <FormControl><FormLabel>Note for the kiln</FormLabel><Textarea clearable defaultValue="Top shelf, please." /></FormControl>
+</Demo>
+
+### Say when there's a limit
+
+Show how much room is left with a [counter](/components/form-field).
+
+## Watch out for
+
+- **A field that grows pushes the page down.** Keep the send button easy to find.
+- **Formatting is lost.** People can type lines, but not bold text or lists.
+
+## Make it work for everyone
+
+- **Give it a name people can see.**
+- **Let people stretch it.** They can drag the corner, unless it grows by itself.
+
+## Choose the words
+
+Ask one clear question.
+
+| Instead of | Write |
+|------------|-------|
+| Comments | Anything we should know? |
+| Description | What are you making? |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { FormControl, FormLabel, Textarea } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Textarea } from '@superuikit/components';
-
-<Textarea rows={5} placeholder="Leave a comment..." aria-label="Comment" />
+export function BookingNote() {
+  return (
+    <FormControl optional>
+      <FormLabel>Anything we should know?</FormLabel>
+      <Textarea name="note" autoResize />
+    </FormControl>
+  );
+}
 ```
 
-### Inside FormControl
+<h2 id="rules">Rules</h2>
 
-```jsx
-import { FormControl, FormLabel, FormHelperText, Textarea } from '@superuikit/components';
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Set `rows` to the length you expect.
+- Use `autoResize` or `resize`, not both. `autoResize` wins.
 
-<FormControl id="bio" required>
-  <FormLabel>Bio</FormLabel>
-  <Textarea rows={4} autoResize />
-  <FormHelperText>Tell us a little about yourself.</FormHelperText>
-</FormControl>
-```
-
----
-
-### Auto-resize
-
-When `autoResize` is enabled, the textarea grows to fit its content. The manual resize handle is hidden.
-
-```jsx
-<Textarea autoResize placeholder="Start typing..." />
-```
-
----
-
-### Clearable
-
-Show a clear button in the top-right corner when the textarea has content.
-
-```jsx
-<Textarea
-  clearable
-  value={text}
-  onChange={(e) => setText(e.target.value)}
-  placeholder="Write a message..."
-/>
-```
-
----
-
-## Sizes
-
-| Size | Font scale |
-|---|---|
-| `xs` | Paragraph XSmall |
-| `sm` | Paragraph Small |
-| `md` (default) | Paragraph Medium |
-| `lg` | Paragraph Large |
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `rows` | `number` | `3` | Initial visible number of text lines. |
-| `resize` | `'none' \| 'vertical' \| 'both'` | `'vertical'` | CSS resize behaviour. Overridden to `'none'` when `autoResize` is true. |
-| `autoResize` | `boolean` | `false` | Grows the textarea to fit content by setting height to `scrollHeight`. |
-| `clearable` | `boolean` | `false` | Shows a clear button when the textarea has content. |
-| `positive` | `boolean` | `false` | Shows a positive (success) border style. |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size variant controlling padding and font size. |
-| `disabled` | `boolean` | `false` | Disables the textarea. Also inherited from FormControl. |
-| `readOnly` | `boolean` | `false` | Makes the textarea read-only. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the textarea element. |
+|------|------|---------|-------------|
+| `rows` | `number` | `3` | Lines to start with |
+| `autoResize` | `boolean` | `false` | Grows with the text |
+| `resize` | `'none' \| 'vertical' \| 'both'` | `'vertical'` | How people can stretch it |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Text size and space |
+| `clearable` | `boolean` | `false` | A clear button while there is text |
+| `loading`, `complete`, `incomplete` | `boolean` | `false` | A spinner, check mark or cross at the end of the first line |
+| `positive` | `boolean` | `false` | A green outline |
+| `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
+| `preloading` | `boolean` | `false` | A gray placeholder in place of the field |
+| `labels` | `Partial<TextareaLabels>` | | `clear`, `loading` |
+| `className` | `string` | | On the `<textarea>` |
+| `ref` | `Ref` | | Points to the `<textarea>` |
 
-All standard `TextareaHTMLAttributes` (except `size`) are also forwarded.
+Other `<textarea>` attributes work too.
 
----
+<h2 id="states">States</h2>
 
-## Accessibility
+The same as [Input](/components/input).
 
-- Inherits `id`, `aria-invalid`, `aria-required`, and `aria-describedby` from the nearest FormControl.
-- While you type, the field has a thick outline in the accent color. With Tab it gets a ring in `color-border-focus` instead.
-- The clear button uses `aria-label="Clear textarea"` and is excluded from the tab order.
-- Disabled state sets `cursor: not-allowed` and disables resize.
-- The component is `forwardRef` compatible.
+<h2 id="limits">Known limits</h2>
 
----
+- The clear button is 28px, below the 44px target for touch.
 
-## Best practices
+<h2 id="accessibility">Accessibility</h2>
 
-**Do:**
-- Use Textarea for multi-line content entry (comments, descriptions, messages).
-- Use `autoResize` for chat-style inputs where the field should grow with content.
-- Pair with FormControl for proper labelling and validation.
+- The clear button comes after the field in the tab order. Clearing keeps the focus in the field.
+- While loading, the description ends with "Loading".
 
-**Don't:**
-- Do not use Textarea for single-line fields -- use Input instead.
-- Do not set `rows` to 1 -- use Input for single-line input.
-- Do not combine `autoResize` with a manual `resize` value -- `autoResize` forces `resize: none`.
+<h2 id="tokens">Tokens</h2>
 
----
+The same `color-field-*` tokens as [Input](/components/input).
 
-## Design tokens
+<h2 id="release-notes">Release notes</h2>
 
-| Token | Role |
-|---|---|
-| `color-field-bg` | Background |
-| `color-field-border` | Border |
-| `color-field-border-typing` | Thick outline while you type |
-| `color-border-focus` | Ring when you arrive with Tab |
-| `color-field-border-danger` | Border in the error state |
-| `color-field-border-success` | Border in the positive state |
-| `color-field-text` | Text |
-| `color-field-placeholder` | Placeholder text |
-| `color-field-bg-disabled`, `color-field-text-disabled` | Disabled |
-| `color-field-bg-readonly`, `color-field-border-readonly` | Read-only |
-| `radius-component-md` | Corners, at every size |
+<h3>Unreleased</h3>
+
+- Added `labels`
+- `autoResize` also fits text that is there from the start
+- The clear button empties a field without `value`, and can be reached with Tab
 
 </TabItem>
 </Tabs>

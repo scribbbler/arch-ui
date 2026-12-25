@@ -17,12 +17,20 @@ export {
   FormLabel,
   FormHelperText,
   FormErrorMessage,
+  FormSuccessMessage,
+  FormCounter,
+  FieldGroup,
   useFormControl,
   type FormControlProps,
   type FormLabelProps,
   type FormHelperTextProps,
   type FormErrorMessageProps,
+  type FormSuccessMessageProps,
+  type FormCounterProps,
+  type FieldGroupProps,
   type FormControlContextValue,
+  type FormControlLabels,
+  type FormCounterLabels,
 } from "./FormControl";
 export { Button, type ButtonProps, type ButtonKind, type ButtonSize, type ButtonShape } from "./Button";
 export { ButtonGroup, type ButtonGroupProps, type ButtonGroupMode } from "./ButtonGroup";
@@ -32,12 +40,13 @@ export {
   type SegmentedControlOption,
   type SegmentedControlSize,
 } from "./SegmentedControl";
-export { Input, type InputProps, type InputType, type InputSize } from "./Input";
+export { Input, type InputProps, type InputType, type InputSize, type InputLabels } from "./Input";
 export {
   Textarea,
   type TextareaProps,
   type TextareaResize,
   type TextareaSize,
+  type TextareaLabels,
 } from "./Textarea";
 export { Checkbox, type CheckboxProps } from "./Checkbox";
 export {
@@ -431,3 +440,15 @@ export type {
   WindowItemProps,
   WindowPart,
 } from './windowing';
+
+// --- Input mask ---
+export {
+  applyMask,
+  isMaskComplete,
+  removeMask,
+  useInputMask,
+  type InputMask,
+  type InputMaskFieldProps,
+  type UseInputMaskOptions,
+  type UseInputMaskResult,
+} from "./input-mask";

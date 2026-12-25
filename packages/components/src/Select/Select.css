@@ -80,6 +80,15 @@
   padding: var(--spacing-field-padding-y) var(--spacing-field-padding-x);
 }
 
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+/* Above success and error, so those keep their thin outline on the gray fill. */
+
+.superui-select.superui-select--readonly {
+  background-color: var(--color-field-bg-readonly);
+  border-color: var(--color-field-border-readonly);
+  pointer-events: none;
+}
+
 /* ─── Success and error ──────────────────────────────────────────────────────── */
 
 .superui-select.superui-select--positive {

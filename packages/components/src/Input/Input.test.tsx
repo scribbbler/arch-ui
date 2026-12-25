@@ -303,3 +303,81 @@ describe('Input — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+/* ─── Clear, show password, loading ──────────────────────────────────────────── */
+
+describe('Input — buttons', () => {
+  function Search({ onChange, ...rest }: Partial<React.ComponentProps<typeof Input>>) {
+    const [value, setValue] = React.useState('raku');
+    return (
+      <Input
+        aria-label="Search"
+        clearable
+        value={value}
+        onChange={(e) => {
+          setValue(e.target.value);
+          onChange?.(e);
+        }}
+        {...rest}
+      />
+    );
+  }
+
+  it('clears with one change, and keeps the focus in the field', async () => {
+    const onChange = vi.fn((e: React.ChangeEvent<HTMLInputElement>) => e.target.value);
+    render(<Search onChange={onChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear input' }));
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveReturnedWith('');
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('can be cleared with the keyboard, next to a status icon', async () => {
+    render(<Search loading labels={{ clear: 'Start over' }} />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Start over' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('textbox')).toHaveValue('');
+  });
+
+  it('clears a field that keeps its own text', async () => {
+    render(<Input aria-label="Search" clearable defaultValue="raku" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear input' }));
+    expect(screen.getByRole('textbox')).toHaveValue('');
+    await userEvent.type(screen.getByRole('textbox'), 'a');
+    expect(screen.getByRole('button', { name: 'Clear input' })).toBeInTheDocument();
+  });
+
+  it.each(['disabled', 'readOnly'])('has no clear button when %s', (state) => {
+    render(<Search {...{ [state]: true }} />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('shows and hides the password', async () => {
+    render(<Input aria-label="Password" type="password" revealable defaultValue="celadon" />);
+    const field = screen.getByLabelText('Password');
+    const button = screen.getByRole('button', { name: 'Show password' });
+    expect(field).toHaveAttribute('type', 'password');
+    expect(field).toHaveAttribute('spellcheck', 'false');
+    await userEvent.click(button);
+    expect(field).toHaveAttribute('type', 'text');
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(button);
+    expect(field).toHaveAttribute('type', 'password');
+  });
+
+  it('shows no password button on other fields', () => {
+    render(<Input aria-label="Name" revealable />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('says that it is loading, and can still be typed in', async () => {
+    render(<Input aria-label="Name" loading />);
+    const field = screen.getByRole('textbox');
+    expect(field).toHaveAccessibleDescription('Loading');
+    await userEvent.type(field, 'a');
+    expect(field).toHaveValue('a');
+  });
+});

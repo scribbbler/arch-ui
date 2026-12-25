@@ -19,7 +19,10 @@
       "aria-invalid is set when the FormControl is invalid.",
       "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit. Read-only fields never get the thick outline.",
       "Minimum touch target for md and lg sizes meets the 44x44px requirement.",
-      "leftElement and rightElement are aria-hidden so decorative icons do not pollute the accessible name."
+      "leftElement and rightElement are aria-hidden so decorative icons do not pollute the accessible name.",
+      "The clear and show password buttons are in the tab order, after the field.",
+      "The show password button keeps its name and says whether it is pressed.",
+      "While loading, the description of the field ends with \"Loading\"."
     ]
   },
   "props": {
@@ -46,7 +49,7 @@
     "clearable": {
       "type": "boolean",
       "default": false,
-      "description": "When true, shows a clear button (×) when the input has a value. Fires onChange with an empty value on clear."
+      "description": "Shows a clear button while there is text. It empties the field with one normal change event and keeps the focus in it."
     },
     "positive": {
       "type": "boolean",
@@ -81,12 +84,21 @@
     "loading": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon. People can keep typing."
     },
     "preloading": {
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "revealable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that shows and hides the password. Only for type password."
+    },
+    "labels": {
+      "type": "Partial<InputLabels>",
+      "description": "clear, showPassword and loading."
     }
   },
   "sizes": {
@@ -100,7 +112,8 @@
       "Always pair with a FormLabel (via FormControl) to provide an accessible name.",
       "Use leftElement for leading icons that visually clarify the input purpose (e.g., search icon, currency symbol).",
       "Use rightElement for trailing actions like show/hide password or clear buttons.",
-      "Use size='sm' only in dense UI contexts like data tables where 44px targets are not achievable."
+      "Use size='sm' only in dense UI contexts like data tables where 44px targets are not achievable.",
+      "Set autoComplete, so browsers and password managers can fill in the field."
     ],
     "dont": [
       "Do not place interactive elements in leftElement or rightElement without making them keyboard-accessible separately.",
