@@ -1,7 +1,7 @@
 {
   "name": "RadioGroup",
   "version": "1.0.0",
-  "description": "A group container for Radio components. Renders a <fieldset> with a <legend> for accessible grouping. Provides name, selected value, onChange, and disabled state to child Radio components via context. Implements arrow key navigation per the ARIA radio group pattern.",
+  "description": "A group container for Radio and RadioV2 components. Renders a <fieldset> with a <legend> for accessible grouping. Provides name, selected value, onChange, and disabled state to the radios inside via context. Implements arrow key navigation per the ARIA radio group pattern.",
   "status": "stable",
   "accessibility": {
     "role": "radiogroup",
@@ -22,7 +22,7 @@
     },
     "name": {
       "type": "string",
-      "description": "The name attribute shared by all Radio inputs in the group. Must be unique on the page."
+      "description": "The name attribute shared by all radios in the group. Must be unique on the page."
     },
     "value": {
       "type": "string",
@@ -40,11 +40,11 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables all Radio children in the group."
+      "description": "Disables all radios in the group."
     },
     "children": {
       "type": "ReactNode",
-      "description": "Radio components to render inside the group."
+      "description": "Radio or RadioV2 components to render inside the group."
     },
     "className": {
       "type": "string",

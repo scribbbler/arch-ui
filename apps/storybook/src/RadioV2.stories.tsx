@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { RadioV2 } from '@superuikit/components';
+import { RadioGroup, RadioV2 } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/RadioV2',
@@ -42,6 +42,31 @@ export const Checked: Story = {
     checked: true,
     name: 'options',
     value: 'a',
+  },
+};
+
+export const DefaultChecked: Story = {
+  args: { label: 'Every day' },
+  render: () => (
+    <fieldset>
+      <legend>Email</legend>
+      <RadioV2 name="email" value="daily" label="Every day" defaultChecked />
+      <RadioV2 name="email" value="weekly" label="Every week" />
+    </fieldset>
+  ),
+};
+
+export const InRadioGroup: Story = {
+  args: { label: 'Free' },
+  render: () => {
+    const [plan, setPlan] = useState('free');
+    return (
+      <RadioGroup legend="Plan" name="plan" value={plan} onChange={setPlan}>
+        <RadioV2 value="free" label="Free" description="For trying things out" />
+        <RadioV2 value="pro" label="Pro" description="For small teams" />
+        <RadioV2 value="enterprise" label="Enterprise" description="Coming soon" disabled />
+      </RadioGroup>
+    );
   },
 };
 

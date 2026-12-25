@@ -60,11 +60,6 @@
       "count": 1
     }
   },
-  "apps/storybook/src/RadioV2.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "apps/storybook/src/SystemBanner.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1

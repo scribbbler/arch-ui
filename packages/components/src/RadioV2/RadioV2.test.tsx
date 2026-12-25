@@ -1,8 +1,10 @@
-import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import React, { useState } from 'react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
+import { RadioGroup } from '../RadioGroup';
 import { RadioV2 } from './RadioV2';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -88,6 +90,120 @@ describe('RadioV2 — interactivity', () => {
     render(<RadioV2 label="A" disabled onChange={onChange} />);
     await user.click(screen.getByRole('radio'));
     expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+/* ─── Selected by the browser ────────────────────────────────────────────────── */
+
+describe('RadioV2 — defaultChecked', () => {
+  const resolveStyle = createStyleResolver(['RadioV2/RadioV2.css']);
+  const dot = (radio: HTMLElement) =>
+    resolveStyle(radio.nextElementSibling as Element, 'transform', [], '::after');
+
+  it('starts selected and then keeps track by itself', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <RadioV2 name="size" value="sm" label="Small" defaultChecked />
+        <RadioV2 name="size" value="lg" label="Large" />
+      </>
+    );
+    const [small, large] = screen.getAllByRole('radio');
+    expect(small).toBeChecked();
+    expect(dot(small)).toBe('scale(1)');
+    await user.click(large);
+    expect(large).toBeChecked();
+    expect(small).not.toBeChecked();
+    expect([dot(small), dot(large)]).toEqual(['scale(0)', 'scale(1)']);
+  });
+
+  it('stays unselected with checked={false}', async () => {
+    const user = userEvent.setup();
+    render(<RadioV2 label="A" checked={false} />);
+    await user.click(screen.getByRole('radio'));
+    expect(screen.getByRole('radio')).not.toBeChecked();
+  });
+});
+
+/* ─── Inside a RadioGroup ────────────────────────────────────────────────────── */
+
+describe('RadioV2 — inside a RadioGroup', () => {
+  const onChange = vi.fn();
+  function Example({ disabled = false }) {
+    const [plan, setPlan] = useState('free');
+    return (
+      <RadioGroup
+        legend="Plan"
+        name="plan"
+        value={plan}
+        disabled={disabled}
+        onChange={(value) => {
+          onChange(value);
+          setPlan(value);
+        }}
+      >
+        <RadioV2 value="free" label="Free" />
+        <RadioV2 value="pro" label="Pro" name="other" checked />
+        <RadioV2 value="team" label="Team" disabled />
+        <RadioV2 value="max" label="Max" defaultChecked />
+      </RadioGroup>
+    );
+  }
+  const radios = () => screen.getAllByRole<HTMLInputElement>('radio');
+  const selected = () => radios().filter((radio) => radio.checked).map((radio) => radio.value);
+
+  beforeEach(() => onChange.mockClear());
+
+  it('takes the name and the selection from the group', () => {
+    render(<Example />);
+    expect(selected()).toEqual(['free']);
+    expect(radios()[0].closest('label')).toHaveClass('superui-radio-v2--selected');
+    expect(radios().map((radio) => radio.name)).toEqual(['plan', 'plan', 'plan', 'plan']);
+  });
+
+  it('tells the group once when it is clicked', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(screen.getByText('Pro'));
+    expect(onChange.mock.calls).toEqual([['pro']]);
+    expect(selected()).toEqual(['pro']);
+  });
+
+  it('moves with the arrow keys, past a disabled radio and round the ends', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.tab();
+    expect(radios()[0]).toHaveFocus();
+    for (const value of ['pro', 'max', 'free']) {
+      await user.keyboard('{ArrowDown}');
+      expect(selected()).toEqual([value]);
+      expect(document.activeElement).toHaveAttribute('value', value);
+    }
+    await user.keyboard('{ArrowUp}');
+    expect(onChange.mock.calls).toEqual([['pro'], ['max'], ['free'], ['max']]);
+  });
+
+  it('is disabled when the group is', async () => {
+    const user = userEvent.setup();
+    render(<Example disabled />);
+    radios().forEach((radio) => expect(radio).toBeDisabled());
+    expect(radios()[0].closest('label')).toHaveClass('superui-radio-v2--disabled');
+    await user.click(screen.getByText('Pro'));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('keeps following checked when it has no value', () => {
+    render(
+      <RadioGroup legend="Plan" name="plan" value="" onChange={onChange}>
+        <RadioV2 label="Free" checked onChange={vi.fn()} />
+      </RadioGroup>
+    );
+    expect(radios()[0]).toBeChecked();
+  });
+
+  it('passes axe', async () => {
+    const { container } = render(<Example />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 

@@ -89,7 +89,7 @@ Portal — Renders children into a DOM node outside the React tree.
 ProgressBar — A linear progress indicator for determinate and indeterminate operations.
 ProgressSteps — A step indicator for multi-step flows.
 Radio — A radio input with custom-styled visual overlay.
-RadioGroup — A fieldset container for Radio components with arrow key navigation.
+RadioGroup — A fieldset container for Radio and RadioV2 components with arrow key navigation.
 RadioV2 — An enhanced radio button component with built-in label and description text support.
 Rating — A star rating input component.
 SegmentedControl — A horizontal set of options where one is always selected, functioning as a compact alternative to tabs.
