@@ -846,6 +846,12 @@
   --list-padding-x: var(--spacing-cell-padding-x);
   --list-padding-y: var(--spacing-cell-padding-y-medium);
   --list-divider: var(--color-border-divider);
+  --location-dot-size: var(--size-slot-small);
+  --location-dot-fill: var(--color-accent-border);
+  --location-dot-casing: var(--color-background-default);
+  --location-dot-fill-lost: var(--color-border-control);
+  --location-dot-accuracy: var(--color-background-active);
+  --location-dot-accuracy-border: var(--color-accent-border);
   --map-label-bg: var(--color-surface-raised);
   --map-label-text: var(--color-text-default);
   --map-label-text-detail: var(--color-text-subtle);

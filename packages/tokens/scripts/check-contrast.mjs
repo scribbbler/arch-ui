@@ -92,6 +92,9 @@ const accentPairs = [
   ...on(surfaces, P + 'accent.control', 3, 'checked control'),
   ...on([P + 'background.track'], P + 'accent.border', 3, 'progress on its track'),
   /* A fill and its edge must differ, so one of them shows on a light map and the other on a dark one. */
+  ...on(['location-dot.casing'], 'location-dot.fill', 3, 'location dot and its edge'),
+  ...on(['location-dot.casing'], 'location-dot.fill-lost', 3, 'lost location dot and its edge'),
+  ...on(['location-dot.casing'], 'location-dot.accuracy-border', 3, 'accuracy circle and its edge'),
   ...on(['map-label.bg'], 'map-label.border', 3, 'map label and its edge'),
   ...on(['map-label.bg-selected'], 'map-label.border-selected', 3, 'chosen map label and its edge'),
   ...on(['map-label.bg'], 'map-label.text-detail', 4.5, 'quiet text on a map label'),

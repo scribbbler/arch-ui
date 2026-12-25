@@ -1,0 +1,91 @@
+/* LocationDot — Super UI component styles
+   A fill with an edge in the opposite color, so one of the two shows on any map. See decision 0027. */
+
+.superui-location-dot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--location-dot-size);
+  block-size: var(--location-dot-size);
+  /* What is under the dot can still be pressed. */
+  pointer-events: none;
+}
+
+.superui-location-dot.superui-map-placed {
+  position: absolute;
+}
+
+/* ─── Dot and arrow ──────────────────────────────────────────────────────────── */
+
+.superui-location-dot__drawing {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.superui-location-dot__edge {
+  stroke: var(--location-dot-casing);
+  stroke-width: calc(2 * var(--size-track-medium));
+  stroke-linejoin: round;
+}
+
+.superui-location-dot__fill {
+  fill: var(--location-dot-fill);
+}
+
+.superui-location-dot__turning {
+  transform: rotate(var(--superui-location-heading));
+  transform-origin: 50% 50%;
+}
+
+/* ─── How sure ───────────────────────────────────────────────────────────────── */
+
+.superui-location-dot__accuracy {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: calc(2 * var(--superui-location-accuracy));
+  block-size: calc(2 * var(--superui-location-accuracy));
+  border: var(--border-width-default) solid var(--location-dot-accuracy-border);
+  border-radius: var(--radius-component-full);
+  background-color: var(--location-dot-accuracy);
+  box-shadow: 0 0 0 var(--border-width-default) var(--location-dot-casing);
+}
+
+/* ─── No signal ──────────────────────────────────────────────────────────────── */
+/* Hollow, so it isn't only paler. */
+
+.superui-location-dot--lost .superui-location-dot__edge {
+  stroke: var(--location-dot-fill-lost);
+  stroke-width: var(--size-track-medium);
+}
+
+.superui-location-dot--lost .superui-location-dot__fill {
+  fill: var(--location-dot-casing);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-location-dot__edge {
+    stroke: Canvas;
+  }
+
+  .superui-location-dot__fill {
+    fill: Highlight;
+  }
+
+  .superui-location-dot--lost .superui-location-dot__edge {
+    stroke: CanvasText;
+  }
+
+  .superui-location-dot--lost .superui-location-dot__fill {
+    fill: Canvas;
+  }
+
+  .superui-location-dot__accuracy {
+    border-color: CanvasText;
+    outline: var(--border-width-default) solid Canvas;
+    background-color: transparent;
+  }
+}

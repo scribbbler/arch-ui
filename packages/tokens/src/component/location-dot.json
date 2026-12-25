@@ -1,0 +1,28 @@
+{
+  "location-dot": {
+    "size": {
+      "$value": "{size.slot.small}",
+      "$type": "dimension"
+    },
+    "fill": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "casing": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "fill-lost": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "accuracy": {
+      "$value": "{color.background.active}",
+      "$type": "color"
+    },
+    "accuracy-border": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    }
+  }
+}

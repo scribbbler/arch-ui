@@ -409,6 +409,13 @@ export {
   type PlaceMarkerLabels,
 } from "./PlaceMarker";
 export { MapLabel, getMapLabelAnchor, type MapLabelProps, type MapLabelPlacement } from "./MapLabel";
+export {
+  LocationDot,
+  DEFAULT_LOCATION_DOT_LABELS,
+  type LocationDotProps,
+  type LocationDotKind,
+  type LocationDotLabels,
+} from "./LocationDot";
 
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";
