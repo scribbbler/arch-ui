@@ -134,3 +134,13 @@
     padding-inline: var(--sheet-padding);
   }
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the shadow, so the edge of the sheet needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-sheet {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+}

@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { createStyleResolver, type Pseudo, type State } from './test-utils/cascade';
 import { Accordion } from './Accordion';
 import { AppNavBar } from './AppNavBar';
+import { Banner } from './Banner';
 import { BottomNavigation } from './BottomNavigation';
 import { Button, type ButtonKind } from './Button';
 import { Checkbox } from './Checkbox';
@@ -22,9 +23,12 @@ import { PhoneInput } from './PhoneInput';
 import { Radio } from './Radio';
 import { RadioV2 } from './RadioV2';
 import { SegmentedControl } from './SegmentedControl';
+import { Sheet } from './Sheet';
 import { SideNavigation } from './SideNavigation';
 import { Slider } from './Slider';
+import { Snackbar } from './Snackbar';
 import { Stepper } from './Stepper';
+import { SystemBanner } from './SystemBanner';
 import { Tabs } from './Tabs';
 import { TabsMotion } from './TabsMotion';
 import { Tag } from './Tag';
@@ -32,6 +36,7 @@ import { TagGroup } from './TagGroup';
 import { Tile } from './Tile';
 import { Timepicker } from './Timepicker';
 import { TimezonePicker } from './TimezonePicker';
+import { Toast } from './Toast';
 import { Toggle } from './Toggle';
 import { Tooltip } from './Tooltip';
 import { TreeView } from './TreeView';
@@ -310,5 +315,22 @@ describe('High contrast mode', () => {
     render(<Tooltip content="A" delay={0}><button>B</button></Tooltip>);
     fireEvent.focus(screen.getByRole('button'));
     expect(createResolver('Tooltip')((await screen.findByRole('tooltip')), 'outline').toLowerCase()).toBe(line);
+  });
+
+  it.each([
+    ['Banner', 'banner', <Banner>A</Banner>],
+    ['SystemBanner', 'system-banner', <SystemBanner>A</SystemBanner>],
+    ['Toast', 'toast', <Toast title="A" onClose={noop} />],
+    ['Snackbar', 'snackbar', <Snackbar message="A" onClose={noop} />],
+    ['Sheet', 'sheet', <Sheet isOpen onClose={noop} title="A" />],
+  ])('gives a %s an edge that moves nothing', (folder, name, element) => {
+    render(element);
+    const panel = get(`.superui-${name}`);
+    const resolve = createResolver(folder);
+    expect(resolve(panel, 'outline').toLowerCase()).toBe('var(--border-width-default) solid canvastext');
+    expect(resolve(panel, 'outline-offset')).toBe('calc(-1 * var(--border-width-default))');
+    /* Only in high contrast mode. */
+    const normal = createStyleResolver([`${folder}/${folder}.css`], { queries: { '(width >= 600px)': true } });
+    expect(['', 'none']).toContain(normal(panel, 'outline'));
   });
 });

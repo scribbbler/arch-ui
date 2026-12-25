@@ -98,3 +98,13 @@
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-feedback-danger-text);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the fill, so the banner needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-system-banner {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+}

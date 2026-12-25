@@ -241,3 +241,13 @@
 .superui-toast--danger .superui-toast__icon {
   color: var(--color-icon-danger);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the fill and shadow, so the toast needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-toast {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+}

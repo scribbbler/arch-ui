@@ -228,3 +228,13 @@
 .superui-snackbar--error .superui-snackbar__icon {
   color: var(--color-icon-danger);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the fill and shadow, so the snackbar needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-snackbar {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+}
