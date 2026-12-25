@@ -152,9 +152,7 @@ describe('DataTable — filters', () => {
     expect(within(panel).getByRole('spinbutton', { name: 'Cone from' })).toBeInTheDocument();
     expect(within(panel).getByLabelText('Day to')).toBeInTheDocument();
     expect(within(panel).getByRole('combobox', { name: 'Shared' })).toBeInTheDocument();
-    /* Datepicker itself has aria-expanded on a text field, which axe doesn't allow. */
-    const options = { rules: { 'aria-allowed-attr': { enabled: false } } };
-    expect(await axe(container, options)).toHaveNoViolations();
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('filters while people fill it in, and shows a tag for each', async () => {
