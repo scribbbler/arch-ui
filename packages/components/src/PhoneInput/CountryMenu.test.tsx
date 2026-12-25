@@ -88,6 +88,15 @@ describe('Country menu — keyboard', () => {
     expect(rows()).toEqual(['Japan +81']);
   });
 
+  it.each(['US', 'CA'])('keeps %s when you search for its own dial code', async (country) => {
+    const onCountryChange = vi.fn();
+    const { user } = await openMenu(<PhoneInput defaultCountry={country} onCountryChange={onCountryChange} />);
+    await user.keyboard('+1{Enter}');
+    expect(menu()).not.toBeInTheDocument();
+    expect(onCountryChange).not.toHaveBeenCalled();
+    expect(button()).toHaveAccessibleName(`Country code ${country} +1`);
+  });
+
   it('closes with Escape, changes nothing, and gives focus back', async () => {
     const onCountryChange = vi.fn();
     const { user } = await openMenu(<PhoneInput onCountryChange={onCountryChange} />);
@@ -212,6 +221,38 @@ describe('PhoneInput — who keeps the values', () => {
     await user.keyboard('india{Enter}');
     expect(onCountryChange).toHaveBeenCalledExactlyOnceWith('IN');
     expect(button()).toHaveTextContent('+1');
+  });
+
+  it('clears the field when a parent takes its values away', async () => {
+    const user = userEvent.setup();
+    function Resettable() {
+      const [value, setValue] = useState<string | undefined>();
+      const [country, setCountry] = useState<string | undefined>();
+      return (
+        <>
+          <PhoneInput value={value} onChange={setValue} country={country} onCountryChange={setCountry} />
+          <button onClick={() => { setValue(undefined); setCountry(undefined); }}>Reset</button>
+        </>
+      );
+    }
+    render(<Resettable />);
+    for (const text of ['123', '45']) {
+      await user.type(number(), text);
+      expect(number()).toHaveValue(text);
+      await user.click(button());
+      await user.keyboard('india{Enter}');
+      await user.click(screen.getByRole('button', { name: 'Reset' }));
+      expect(number()).toHaveValue('');
+      expect(button()).toHaveTextContent('+1');
+    }
+  });
+
+  it('keeps what was typed when it renders again without values', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<PhoneInput />);
+    await user.type(number(), '123');
+    rerender(<PhoneInput error />);
+    expect(number()).toHaveValue('123');
   });
 
   it('does not report a country that was already chosen', async () => {

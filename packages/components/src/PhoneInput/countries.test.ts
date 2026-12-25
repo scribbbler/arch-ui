@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { COUNTRIES, COUNTRY_DIAL_CODES, searchCountries } from './countries';
+import { COUNTRIES, COUNTRY_DIAL_CODES, MAIN_COUNTRIES, searchCountries } from './countries';
 
-const codes = (search: string) => searchCountries(search).map(({ code }) => code);
+const codes = (search: string, chosen?: string) => searchCountries(search, chosen).map(({ code }) => code);
 
 describe('Country data', () => {
   it('has each country once, in the order of its name', () => {
@@ -50,11 +50,44 @@ describe('Searching countries', () => {
   });
 
   it.each(['44', '+44', ' + 44 '])('finds the dial code "%s"', (search) => {
-    expect(codes(search)).toEqual(['GG', 'IM', 'JE', 'GB']);
+    expect(codes(search)).toEqual(['GB', 'GG', 'IM', 'JE']);
   });
 
-  it('finds dial codes by how they start, with an exact one first', () => {
-    expect(codes('7')).toEqual(['KZ', 'RU']);
+  it('has a main country for every dial code that places share, and no other', () => {
+    const shared = COUNTRIES.map(({ dialCode }) => dialCode).filter((code, i, all) => all.indexOf(code) !== i);
+    expect(Object.keys(MAIN_COUNTRIES).sort()).toEqual([...new Set(shared)].sort());
+  });
+
+  it.each(Object.entries(MAIN_COUNTRIES))('puts the main country first for %s', (dialCode, main) => {
+    expect(COUNTRY_DIAL_CODES[main]).toBe(dialCode);
+    expect(codes(dialCode)[0]).toBe(main);
+  });
+
+  it('puts the chosen country before the main one, but only if it matches', () => {
+    expect(codes('+1', 'CA').slice(0, 2)).toEqual(['CA', 'US']);
+    expect(codes('+44', 'JE')).toEqual(['JE', 'GB', 'GG', 'IM']);
+    expect(codes('+44', 'CA')).toEqual(['GB', 'GG', 'IM', 'JE']);
+  });
+
+  it.each([
+    ['uk', 'GB'],
+    ['U.K.', 'GB'],
+    ['gb', 'GB'],
+    ['us', 'US'],
+    ['USA', 'US'],
+    ['uae', 'AE'],
+    ['de', 'DE'],
+  ])('puts the country with the short name "%s" first', (search, code) => {
+    expect(codes(search)[0]).toBe(code);
+    expect(codes(search).filter((found) => found === code)).toHaveLength(1);
+  });
+
+  it('still finds names after a short name', () => {
+    expect(codes('uk')).toEqual(['GB', 'UA']);
+  });
+
+  it('finds dial codes by how they start', () => {
+    expect(codes('7')).toEqual(['RU', 'KZ']);
     expect(codes('35')).toContain('PT');
     expect(codes('35')).not.toContain('MA');
   });

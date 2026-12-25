@@ -120,6 +120,19 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   const [ownCountry, setOwnCountry] = useState(defaultCountry);
   const country = countryProp ?? ownCountry;
 
+  /* A parent that takes its value away clears the field. Without this, the field would show
+     what was typed last. */
+  const [lastValue, setLastValue] = useState(value);
+  if (value !== lastValue) {
+    setLastValue(value);
+    if (value == null) setOwnValue('');
+  }
+  const [lastCountry, setLastCountry] = useState(countryProp);
+  if (countryProp !== lastCountry) {
+    setLastCountry(countryProp);
+    if (countryProp == null) setOwnCountry(defaultCountry);
+  }
+
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);

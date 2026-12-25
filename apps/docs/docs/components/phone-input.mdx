@@ -79,9 +79,9 @@ Leave out `value` and `country` when you only need to know about changes.
 
 ### Countries
 
-The button opens a list of 243 countries and territories. People can search by any part of the name, or by the start of the dial code. Choosing a country changes the dial code and keeps the number.
+The button opens a list of 243 countries and territories. People can search by any part of the name, by a short name such as UK or USA, or by the start of the dial code. Choosing a country changes the dial code and keeps the number.
 
-- Places that share a dial code each have their own row. The United States and Canada are both +1.
+- Places that share a dial code each have their own row. The United States and Canada are both +1. A search for a code shows the chosen country first, then the main country for that code.
 - An area code is part of the number, so the Bahamas have +1, not +1 242.
 - `COUNTRY_DIAL_CODES` gives you the dial code for a two-letter country code.
 
@@ -102,10 +102,10 @@ The button opens a list of 243 countries and territories. People can search by a
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `value` | `string` | `undefined` | Phone number value (digits only). Leave it out to let the field keep the number. |
+| `value` | `string` | `undefined` | Phone number value (digits only). Leave it out to let the field keep the number. Going back to `undefined` clears the field. |
 | `defaultValue` | `string` | `''` | The number to start with, when you don't pass `value`. |
 | `onChange` | `(value: string) => void` | `undefined` | Called when the phone number changes. Receives digits only. |
-| `country` | `string` | `undefined` | ISO 2-letter country code. Leave it out to let the field keep the country. |
+| `country` | `string` | `undefined` | ISO 2-letter country code. Leave it out to let the field keep the country. Going back to `undefined` shows `defaultCountry`. |
 | `defaultCountry` | `string` | `'US'` | The country to start with, when you don't pass `country`. |
 | `onCountryChange` | `(country: string) => void` | `undefined` | Called when someone chooses another country. |
 | `disabled` | `boolean` | `false` | Disables the entire component. |

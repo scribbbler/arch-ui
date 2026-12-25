@@ -21,7 +21,7 @@
       "The container has role='group' with aria-label='Phone number input'.",
       "The phone input has aria-label='Phone number' for screen readers.",
       "The country button has an aria-label describing the selected country and dial code. It opens a dialog with a search field (role='combobox') and a list (role='listbox').",
-      "Enter, Space, ArrowDown or ArrowUp on the country button opens the menu on the chosen country, with focus in the search field. Typing searches by any part of the name, or by the start of the dial code.",
+      "Enter, Space, ArrowDown or ArrowUp on the country button opens the menu on the chosen country, with focus in the search field. Typing searches by any part of the name, by a two-letter code or a short name such as UK, or by the start of the dial code. For a dial code, the chosen country comes first, then the main country for that code.",
       "In the menu, ArrowUp, ArrowDown, Home and End move through the countries and Enter chooses one. Focus stays in the search field, which points to the country with aria-activedescendant.",
       "Choosing a country, or Escape, closes the menu and returns focus to the country button. Escape doesn't close a dialog around the field. Tab closes the menu and goes to the number, Shift+Tab to the country button.",
       "When nothing matches, a message says so and is announced with role='status'.",
@@ -33,7 +33,7 @@
     "value": {
       "type": "string",
       "default": "undefined",
-      "description": "Phone number value (digits only). Leave it out to let the field keep the number itself."
+      "description": "Phone number value (digits only). Leave it out to let the field keep the number itself. Going back to undefined clears the field."
     },
     "defaultValue": {
       "type": "string",
@@ -48,7 +48,7 @@
     "country": {
       "type": "string",
       "default": "undefined",
-      "description": "ISO 2-letter country code. Determines the dial code shown. Leave it out to let the field keep the country itself."
+      "description": "ISO 2-letter country code. Determines the dial code shown. Leave it out to let the field keep the country itself. Going back to undefined shows defaultCountry."
     },
     "defaultCountry": {
       "type": "string",

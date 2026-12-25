@@ -26,7 +26,7 @@ export function CountryMenu({ id, country, labels, buttonRef, onChoose, onClose 
   const popover = useTopLayer(menuRef, true);
 
   const [search, setSearch] = useState('');
-  const countries = useMemo(() => searchCountries(search), [search]);
+  const countries = useMemo(() => searchCountries(search, country), [search, country]);
   /* The row the arrow keys are on. Focus stays in the search field. */
   const [activeIndex, setActiveIndex] = useState(() =>
     Math.max(countries.findIndex(({ code }) => code === country), 0)

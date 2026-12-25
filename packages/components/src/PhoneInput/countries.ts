@@ -275,23 +275,61 @@ export const COUNTRY_DIAL_CODES: Record<string, string> = Object.fromEntries(
 const simplify = (text: string) =>
   text.normalize('NFD').replace(/\p{M}/gu, '').replace(/’/g, "'").toLowerCase().trim();
 
+/** The country that people mean by a dial code that more than one place uses. */
+export const MAIN_COUNTRIES: Record<string, string> = {
+  '+1': 'US',
+  '+7': 'RU',
+  '+39': 'IT',
+  '+44': 'GB',
+  '+47': 'NO',
+  '+61': 'AU',
+  '+212': 'MA',
+  '+262': 'RE',
+  '+358': 'FI',
+  '+590': 'GP',
+  '+599': 'CW',
+};
+
+/** Short names that people type and that are not two-letter codes. */
+const SHORT_NAMES: Record<string, string> = { uk: 'GB', usa: 'US', uae: 'AE' };
+
+/** Puts the lowest rank first. Countries of the same rank keep the order of their names. */
+const sortByRank = (countries: Country[], getRank: (country: Country) => number) =>
+  countries
+    .map((country) => ({ country, rank: getRank(country) }))
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ country }) => country);
+
 /**
- * Finds countries by a part of the name, or by the start of the dial code, with or without
- * the plus sign. Names that start with the text, and exact dial codes, come first.
+ * Finds countries by a part of the name, by the two-letter code or a short name such as UK, or by
+ * the start of the dial code, with or without the plus sign.
+ *
+ * By dial code, the chosen country comes first, then the main country of each code. By name, an
+ * exact code or short name comes first, then names that start with the text.
  */
-export function searchCountries(search: string): Country[] {
+export function searchCountries(search: string, chosen?: string): Country[] {
   const query = simplify(search);
   if (!query) return COUNTRIES;
-  const digits = /^\+?[\d\s]*$/.test(query) ? query.replace(/\D/g, '') : null;
 
-  const first: Country[] = [];
-  const rest: Country[] = [];
-  COUNTRIES.forEach((country) => {
-    const text = digits === null ? simplify(country.name) : country.dialCode.slice(1);
-    const isMatch = digits === null ? text.includes(query) : text.startsWith(digits);
-    if (!isMatch) return;
-    const isBest = digits === null ? text.startsWith(query) : text === digits;
-    (isBest ? first : rest).push(country);
-  });
-  return [...first, ...rest];
+  if (/^\+?[\d\s]*$/.test(query)) {
+    const dialCode = `+${query.replace(/\D/g, '')}`;
+    return sortByRank(
+      COUNTRIES.filter((country) => country.dialCode.startsWith(dialCode)),
+      (country) => {
+        if (country.code === chosen) return 0;
+        return (MAIN_COUNTRIES[country.dialCode] ?? country.code) === country.code ? 1 : 2;
+      }
+    );
+  }
+
+  /* So U.K. works too. */
+  const short = query.replace(/\./g, '');
+  const exact = SHORT_NAMES[short] ?? short.toUpperCase();
+  return sortByRank(
+    COUNTRIES.filter(({ code, name }) => code === exact || simplify(name).includes(query)),
+    ({ code, name }) => {
+      if (code === exact) return 0;
+      return simplify(name).startsWith(query) ? 1 : 2;
+    }
+  );
 }
