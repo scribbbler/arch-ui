@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { DoorOpenIcon } from '@superuikit/icons/DoorOpenIcon';
 import { LocationOnIcon } from '@superuikit/icons/LocationOnIcon';
 import { CENTER, placeOnMap, type MapPosition, type MapTextPlacement } from '../map-position/mapPosition';
+import { MapText } from '../map-position/MapText';
 import { DEFAULT_LABELS, type PlaceMarkerLabels } from './PlaceMarker.labels';
 import './PlaceMarker.css';
 
@@ -83,7 +84,7 @@ const PlaceMarker = forwardRef<HTMLDivElement, PlaceMarkerProps>(function PlaceM
       <span className="superui-place-marker__shape" aria-hidden="true">
         {size !== 'small' && (icon ?? (kind === 'entrance' ? <DoorOpenIcon /> : <LocationOnIcon />))}
       </span>
-      {showName && <span className={`superui-map-text superui-map-text--${namePlacement}`}><bdi>{name}</bdi></span>}
+      {showName && <MapText placement={namePlacement}>{name}</MapText>}
     </>
   );
 

@@ -14,8 +14,8 @@
 }
 
 /* ─── Name beside a marker ───────────────────────────────────────────────────── */
-/* It hangs outside the marker, so it never moves the point that touches the map. The edge
-   around the letters keeps them readable on any map. */
+/* It hangs outside the marker, so it never moves the point that touches the map. The
+   plate keeps it readable on any map. */
 
 .superui-map-text {
   position: absolute;
@@ -25,19 +25,20 @@
   font-family: var(--typography-family-body);
   font-size: var(--typography-scale-label-small-font-size);
   font-weight: var(--typography-scale-label-small-font-weight);
-  line-height: var(--typography-scale-label-small-line-height);
+  /* Lines far enough apart that the plate of one doesn't cover the one above. */
+  line-height: var(--typography-scale-paragraph-small-line-height);
   text-align: start;
   white-space: normal;
   overflow-wrap: break-word;
-  text-shadow:
-    var(--border-width-strong) 0 var(--color-background-default),
-    calc(-1 * var(--border-width-strong)) 0 var(--color-background-default),
-    0 var(--border-width-strong) var(--color-background-default),
-    0 calc(-1 * var(--border-width-strong)) var(--color-background-default),
-    var(--border-width-default) var(--border-width-default) var(--color-background-default),
-    calc(-1 * var(--border-width-default)) var(--border-width-default) var(--color-background-default),
-    var(--border-width-default) calc(-1 * var(--border-width-default)) var(--color-background-default),
-    calc(-1 * var(--border-width-default)) calc(-1 * var(--border-width-default)) var(--color-background-default);
+}
+
+/* It hugs each line, also when a long name takes two. */
+.superui-map-text__plate {
+  padding: var(--border-width-strong) var(--spacing-component-xs);
+  border-radius: var(--radius-component-sm);
+  background-color: var(--color-background-default);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .superui-map-text--top,
@@ -75,11 +76,21 @@
   inset-inline-start: calc(100% + var(--spacing-component-xs));
 }
 
+/* A chosen marker is larger, so its name moves out. */
+:is(.superui-map-marker--selected, .superui-place-marker--selected) :is(.superui-map-text--start, .superui-map-text--end) {
+  margin-inline: var(--spacing-component-xs);
+}
+
+:is(.superui-map-marker--selected, .superui-place-marker--selected) :is(.superui-map-text--top, .superui-map-text--bottom) {
+  margin-block: var(--spacing-component-xs);
+}
+
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
-/* The browser removes the edge around the letters, so they get a background. */
 
 @media (forced-colors: active) {
-  .superui-map-text {
+  .superui-map-text__plate {
+    /* The browser would add a square plate of its own. */
+    forced-color-adjust: none;
     background-color: Canvas;
     color: CanvasText;
   }

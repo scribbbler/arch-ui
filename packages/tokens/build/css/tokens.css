@@ -870,7 +870,7 @@
   --map-label-bg-selected: var(--color-background-inverse);
   --map-label-text-selected: var(--color-text-inverse);
   --map-label-border-selected: var(--color-background-default);
-  --map-label-pointer-size: var(--size-mark-large);
+  --map-label-pointer-size: var(--spacing-component-sm);
   --map-label-max-width: var(--size-column-medium);
   --map-label-radius: var(--radius-component-md);
   --map-label-shadow: var(--shadow-component-md);
@@ -891,6 +891,10 @@
   --map-marker-badge-text: var(--color-text-default);
   --map-marker-badge-border: var(--color-border-control);
   --map-marker-casing-muted: var(--color-border-control);
+  --map-marker-fill: var(--color-background-inverse);
+  --map-marker-fill-hover: var(--color-background-inverse-hover);
+  --map-marker-fill-muted: var(--color-background-muted);
+  --map-marker-fill-muted-hover: var(--color-background-hover);
   --map-route-stroke: var(--color-accent-border);
   --map-route-stroke-other: var(--color-border-control);
   --map-route-casing: var(--color-background-default);
@@ -2003,7 +2007,7 @@
   --map-label-bg-selected: var(--color-background-inverse);
   --map-label-text-selected: var(--color-text-inverse);
   --map-label-border-selected: var(--color-background-default);
-  --map-label-pointer-size: var(--size-mark-large);
+  --map-label-pointer-size: var(--spacing-component-sm);
   --map-label-max-width: var(--size-column-medium);
   --map-label-radius: var(--radius-component-md);
   --map-label-shadow: var(--shadow-component-md);
@@ -2024,6 +2028,10 @@
   --map-marker-badge-text: var(--color-text-default);
   --map-marker-badge-border: var(--color-border-control);
   --map-marker-casing-muted: var(--color-border-control);
+  --map-marker-fill: var(--color-background-inverse);
+  --map-marker-fill-hover: var(--color-background-inverse-hover);
+  --map-marker-fill-muted: var(--color-background-muted);
+  --map-marker-fill-muted-hover: var(--color-background-hover);
   --map-route-stroke: var(--color-accent-border);
   --map-route-stroke-other: var(--color-border-control);
   --map-route-casing: var(--color-background-default);

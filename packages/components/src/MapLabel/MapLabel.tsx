@@ -26,6 +26,9 @@ export interface MapLabelProps {
   className?: string;
 }
 
+/* The other sides point with a corner, or not at all. */
+const POINTED: MapLabelPlacement[] = ['top', 'bottom', 'left', 'right'];
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -108,6 +111,12 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
           </>
         )}
       </span>
+      {POINTED.includes(side) && (
+        <svg className="superui-map-label__pointer" viewBox="0 0 16 8" aria-hidden="true">
+          <path className="superui-map-label__pointer-fill" d="M0.5 -1.5 V-0.5 L8 7 L15.5 -0.5 V-1.5 Z" />
+          <path className="superui-map-label__pointer-edge" d="M0 -0.5 H0.5 L8 7 L15.5 -0.5 H16" />
+        </svg>
+      )}
     </>
   );
 

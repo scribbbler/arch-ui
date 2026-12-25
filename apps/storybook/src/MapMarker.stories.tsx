@@ -83,6 +83,30 @@ export const OnALightMap: Story = { render: () => <PictureMap tone="light"><Pins
 
 export const OnADarkMap: Story = { render: () => <PictureMap tone="dark"><Pins hasOutline /></PictureMap> };
 
+const sizes = ['sm', 'md', 'lg'] as const;
+
+const Sizes = () => (
+  <>
+    {sizes.map((size, i) => (
+      <React.Fragment key={size}>
+        <MapMarker hasOutline size={size} label="Studio" position={{ x: 40, y: 60 + i * 65 }} />
+        <MapMarker hasOutline size={size} icon={fire} aria-label="Kiln" position={{ x: 100, y: 60 + i * 65 }} />
+        <MapMarker hasOutline size={size} label="Wheel" badge={3} badgeLabel="3 places left" position={{ x: 160, y: 60 + i * 65 }} />
+        <MapMarker size={size} label="Slab" isSelected position={{ x: 235, y: 60 + i * 65 }} />
+        <MapMarker size={size} icon={fire} aria-label="Kiln" badge={12} badgeLabel="12 places left" isSelected position={{ x: 300, y: 60 + i * 65 }} />
+      </React.Fragment>
+    ))}
+    <MapMarker hasOutline icon={fire} aria-label="Kiln" stem="long" isSelected position={{ x: 40, y: 270 }} />
+    <MapMarker icon={fire} aria-label="Kiln" stem="none" isSelected position={{ x: 100, y: 250 }} />
+    <MapMarker variant="muted" label="Closed" isSelected position={{ x: 180, y: 270 }} />
+    <MapMarker hasOutline label="1" position={{ x: 240, y: 270 }} />
+    <MapMarker label="Plain" position={{ x: 300, y: 270 }} />
+  </>
+);
+
+export const SizesOnALightMap: Story = { render: () => <PictureMap tone="light"><Sizes /></PictureMap> };
+export const SizesOnADarkMap: Story = { render: () => <PictureMap tone="dark"><Sizes /></PictureMap> };
+
 const Choosing = () => {
   const [chosen, setChosen] = useState('Studio');
   return (

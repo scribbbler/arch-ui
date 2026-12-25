@@ -7,6 +7,7 @@ import {
   type MapPosition,
   type MapTextPlacement,
 } from '../map-position/mapPosition';
+import { MapText } from '../map-position/MapText';
 import { useMapDrag } from '../map-position/useMapDrag';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { DEFAULT_LABELS, type MapMarkerLabels } from './MapMarker.labels';
@@ -81,6 +82,38 @@ export function getMapMarkerAnchor({ stem = 'pointer' }: Pick<MapMarkerProps, 's
   return stem === 'none' ? CENTER : { x: 0.5, y: 1 };
 }
 
+/* ─── Drawing ────────────────────────────────────────────────────────────────── */
+
+/* Two units wide and one high, with the tip at the bottom. Both rise behind the head, so no gap
+   shows between them. Under a circle, or a head with hardly a flat side, the sides are steeper, to
+   run into its curve. */
+const TAIL = 'M0 -0.25 V0 L1 1 L2 0 V-0.25 Z';
+const TAIL_UNDER_CURVE = 'M-0.25 -0.75 L1 1 L2.25 -0.75 Z';
+
+function Stem({ stem, isCurved, className }: { stem: MapMarkerStem; isCurved: boolean; className: string }) {
+  if (stem === 'none') return null;
+  if (stem !== 'pointer') {
+    return <span className={`${className} superui-map-marker__needle superui-map-marker__needle--${stem}`} aria-hidden="true" />;
+  }
+  const d = isCurved ? TAIL_UNDER_CURVE : TAIL;
+  return (
+    <svg className={`${className} superui-map-marker__tail`} viewBox="0 0 2 1" aria-hidden="true">
+      <path className="superui-map-marker__tail-fill" d={d} />
+      <path className="superui-map-marker__tail-layer" d={d} />
+    </svg>
+  );
+}
+
+/** The whole shape again, a little larger. It lies behind the marker, so only its rim shows. */
+function Edge({ kind, ...stem }: { kind: 'inner' | 'outer'; stem: MapMarkerStem; isCurved: boolean }) {
+  return (
+    <span className={`superui-map-marker__edge superui-map-marker__edge--${kind}`} aria-hidden="true">
+      <span className="superui-map-marker__edge-head" />
+      <Stem {...stem} className="superui-map-marker__edge-stem" />
+    </span>
+  );
+}
+
 /* ─── MapMarker ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -145,6 +178,8 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
     onMoveEnd: (to) => onMoveEnd?.(to),
   });
 
+  const isCircle = Boolean(icon) && !label;
+  const isCurved = isCircle || (!icon && (label ?? '').length < 2);
   const isButton = Boolean(onClick) || canMove;
   const isLifted = isDragging || isMoving;
   const placed = placeOnMap(position, getMapMarkerAnchor({ stem }));
@@ -154,7 +189,8 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
     'superui-map-marker',
     `superui-map-marker--${size}`,
     `superui-map-marker--${variant}`,
-    icon && !label && 'superui-map-marker--icon-only',
+    isCircle && 'superui-map-marker--icon-only',
+    badge !== undefined && 'superui-map-marker--badged',
     hasOutline && 'superui-map-marker--outlined',
     isSelected && 'superui-map-marker--selected',
     isLifted && 'superui-map-marker--lifted',
@@ -169,17 +205,16 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
     <>
       {isLifted && <span className="superui-map-marker__drag-shadow" aria-hidden="true" />}
       <span className="superui-map-marker__body">
+        {isSelected && <Edge kind="outer" stem={stem} isCurved={isCurved} />}
+        <Edge kind="inner" stem={stem} isCurved={isCurved} />
+        <Stem stem={stem} isCurved={isCurved} className="superui-map-marker__stem" />
         <span className="superui-map-marker__head superui-map-marker__head--rounded">
           {icon && <span className="superui-map-marker__icon" aria-hidden="true">{icon}</span>}
           {label && <span className="superui-map-marker__label">{label}</span>}
         </span>
-        {stem === 'pointer' && <span className="superui-map-marker__tail" aria-hidden="true" />}
-        {(stem === 'short' || stem === 'long') && (
-          <span className={`superui-map-marker__needle superui-map-marker__needle--${stem}`} aria-hidden="true" />
-        )}
         {badge !== undefined && <span className="superui-map-marker__badge"><bdi>{badge}</bdi></span>}
       </span>
-      {caption && <span className={`superui-map-text superui-map-text--${captionPlacement}`}><bdi>{caption}</bdi></span>}
+      {caption && <MapText placement={captionPlacement}>{caption}</MapText>}
     </>
   );
 

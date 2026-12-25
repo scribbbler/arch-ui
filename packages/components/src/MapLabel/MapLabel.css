@@ -3,8 +3,11 @@
    Sides are left and right, not start and end, because a map isn't mirrored. */
 
 .superui-map-label {
-  /* Half of a square on its corner: how far the pointer sticks out. */
-  --superui-map-label-reach: var(--spacing-component-sm);
+  /* How far the pointer sticks out. */
+  --superui-map-label-reach: var(--map-label-pointer-size);
+
+  --superui-map-label-fill: var(--map-label-bg);
+  --superui-map-label-edge: var(--map-label-border);
 
   display: inline-block;
   box-sizing: border-box;
@@ -29,9 +32,9 @@
   inline-size: 100%;
   margin: 0;
   padding: var(--spacing-component-xs) var(--spacing-component-sm);
-  border: var(--border-width-default) solid var(--map-label-border);
+  border: var(--border-width-default) solid var(--superui-map-label-edge);
   border-radius: var(--map-label-radius);
-  background-color: var(--map-label-bg);
+  background-color: var(--superui-map-label-fill);
   box-shadow: var(--map-label-shadow);
   color: var(--map-label-text);
   font-family: var(--typography-family-body);
@@ -75,40 +78,49 @@
 }
 
 /* ─── Pointer ────────────────────────────────────────────────────────────────── */
-/* A square on its corner, half behind the bubble, with an edge on its two outer sides. */
+/* Drawn pointing down, and turned for the other sides. Its fill covers the edge of the bubble
+   where they meet, and its line runs on into that edge, so the two are one shape. */
 
-:where(.superui-map-label--top, .superui-map-label--bottom, .superui-map-label--left, .superui-map-label--right) .superui-map-label__bubble::after {
-  content: '';
+.superui-map-label__pointer {
   position: absolute;
-  box-sizing: border-box;
-  inline-size: var(--map-label-pointer-size);
-  block-size: var(--map-label-pointer-size);
-  border: 0 solid var(--map-label-border);
-  background-color: inherit;
+  inline-size: calc(2 * var(--superui-map-label-reach));
+  block-size: var(--superui-map-label-reach);
+  overflow: visible;
 }
 
-.superui-map-label--top .superui-map-label__bubble::after {
-  inset: auto auto 0 50%;
-  border-width: 0 var(--border-width-default) var(--border-width-default) 0;
-  transform: translate(-50%, 50%) rotate(45deg);
+.superui-map-label__pointer-fill {
+  fill: var(--superui-map-label-fill);
 }
 
-.superui-map-label--bottom .superui-map-label__bubble::after {
-  inset: 0 auto auto 50%;
-  border-width: var(--border-width-default) 0 0 var(--border-width-default);
-  transform: translate(-50%, -50%) rotate(45deg);
+.superui-map-label__pointer-edge {
+  fill: none;
+  stroke: var(--superui-map-label-edge);
+  stroke-width: var(--border-width-default);
+  stroke-linejoin: round;
 }
 
-.superui-map-label--left .superui-map-label__bubble::after {
-  inset: 50% 0 auto auto;
-  border-width: var(--border-width-default) var(--border-width-default) 0 0;
-  transform: translate(50%, -50%) rotate(45deg);
+/* The bubble's own edge counts as outside here, so each side adds it. */
+.superui-map-label--top .superui-map-label__pointer {
+  inset: calc(100% + var(--border-width-default)) auto auto 50%;
+  transform: translateX(-50%);
 }
 
-.superui-map-label--right .superui-map-label__bubble::after {
-  inset: 50% auto auto 0;
-  border-width: 0 0 var(--border-width-default) var(--border-width-default);
-  transform: translate(-50%, -50%) rotate(45deg);
+.superui-map-label--bottom .superui-map-label__pointer {
+  inset: auto auto calc(100% + var(--border-width-default)) 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+/* Turned around the middle of its base, which lies on the edge of the bubble. */
+.superui-map-label--left .superui-map-label__pointer {
+  inset: 50% auto auto calc(100% + var(--border-width-default));
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.superui-map-label--right .superui-map-label__pointer {
+  inset: 50% calc(100% + var(--border-width-default)) auto auto;
+  transform-origin: 50% 0;
+  transform: translateX(50%) rotate(90deg);
 }
 
 /* At a corner the bubble itself is the pointer: the corner on the point is square. In order:
@@ -124,13 +136,12 @@
   z-index: var(--z-semantic-raised);
 }
 
-.superui-map-label--selected .superui-map-label__bubble,
-.superui-map-label--selected .superui-map-label__bubble::after {
-  border-color: var(--map-label-border-selected);
+.superui-map-label--selected {
+  --superui-map-label-fill: var(--map-label-bg-selected);
+  --superui-map-label-edge: var(--map-label-border-selected);
 }
 
 .superui-map-label--selected .superui-map-label__bubble {
-  background-color: var(--map-label-bg-selected);
   color: var(--map-label-text-selected);
 }
 
@@ -172,14 +183,15 @@
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 
 @media (forced-colors: active) {
-  .superui-map-label--selected .superui-map-label__bubble {
-    forced-color-adjust: none;
-    border-color: CanvasText;
-    background-color: Highlight;
-    color: HighlightText;
+  .superui-map-label .superui-map-label__bubble {
+    --superui-map-label-fill: Canvas;
+    --superui-map-label-edge: CanvasText;
   }
 
-  .superui-map-label--selected .superui-map-label__bubble::after {
-    border-color: CanvasText;
+  .superui-map-label--selected .superui-map-label__bubble {
+    --superui-map-label-fill: Highlight;
+
+    forced-color-adjust: none;
+    color: HighlightText;
   }
 }

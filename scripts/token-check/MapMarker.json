@@ -1,7 +1,0 @@
-{
-  "allow": {
-    "MapMarker.css | .superui-map-marker--active .superui-map-marker__tail | border-block-start-color | wrong purpose | var(--color-background-inverse)": "The arrow is drawn with a border and has to match the label it points from.",
-    "MapMarker.css | .superui-map-marker--default .superui-map-marker__tail | border-block-start-color | wrong purpose | var(--color-background-inverse)": "The arrow is drawn with a border and has to match the label it points from.",
-    "MapMarker.css | .superui-map-marker--muted .superui-map-marker__tail | border-block-start-color | wrong purpose | var(--color-background-muted)": "The arrow is drawn with a border and has to match the label it points from."
-  }
-}

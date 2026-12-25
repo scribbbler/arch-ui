@@ -67,6 +67,22 @@
     "casing-muted": {
       "$value": "{color.border.control}",
       "$type": "color"
+    },
+    "fill": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "fill-hover": {
+      "$value": "{color.background.inverse-hover}",
+      "$type": "color"
+    },
+    "fill-muted": {
+      "$value": "{color.background.muted}",
+      "$type": "color"
+    },
+    "fill-muted-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color"
     }
   }
 }

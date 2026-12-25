@@ -29,7 +29,7 @@
       "$type": "color"
     },
     "pointer-size": {
-      "$value": "{size.mark.large}",
+      "$value": "{spacing.component.sm}",
       "$type": "dimension"
     },
     "max-width": {

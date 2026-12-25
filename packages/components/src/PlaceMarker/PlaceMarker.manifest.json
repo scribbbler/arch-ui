@@ -120,7 +120,7 @@
     "typography-family-body",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-font-weight",
-    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-small-line-height",
     "z-semantic-raised"
   ],
   "relatedComponents": [

@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
 import { getMapMarkerAnchor, MapMarker, type MapMarkerProps } from './MapMarker';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -136,6 +137,28 @@ describe('MapMarker — parts', () => {
     expect(container.firstChild).toHaveClass(
       'superui-map-marker--selected', 'superui-map-marker--outlined', 'superui-map-marker--lifted'
     );
+  });
+
+  it('repeats the whole shape for its edge, and once more when selected', () => {
+    const { container, rerender } = render(<MapMarker label="Slab" hasOutline />);
+    const edges = () => [...container.querySelectorAll('.superui-map-marker__edge')];
+    const outline = container.querySelector('.superui-map-marker__stem .superui-map-marker__tail-fill')?.getAttribute('d');
+    expect(edges()).toHaveLength(1);
+    rerender(<MapMarker label="Slab" hasOutline isSelected />);
+    expect(edges()).toHaveLength(2);
+    edges().forEach((edge) => {
+      expect(edge).toHaveAttribute('aria-hidden', 'true');
+      expect(edge.querySelector('.superui-map-marker__tail-fill')).toHaveAttribute('d', outline);
+    });
+  });
+
+  it('keeps its words clear of the badge', () => {
+    const { container } = render(<MapMarker label="Wheel" badge={3} />);
+    const head = container.querySelector('.superui-map-marker__head') as Element;
+    const resolve = createStyleResolver(['MapMarker/MapMarker.css']);
+    /* The badge covers the last 8px of the marker, and the words stop 12px before the end. */
+    expect(resolve(head, 'padding-inline')).toBe('var(--spacing-component-md)');
+    expect(resolve(container.querySelector('.superui-map-marker__badge') as Element, 'inset-inline-start')).toContain('--spacing-component-sm');
   });
 
   it('gives the point that touches the map', () => {

@@ -36,6 +36,15 @@ describe('MapLabel', () => {
     expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('draws a pointer on the four sides only', () => {
+    const { container, rerender } = render(<MapLabel text="Park" placement="left" />);
+    expect(container.querySelector('.superui-map-label__pointer')).toBeInTheDocument();
+    for (const placement of ['center', 'top-left'] as const) {
+      rerender(<MapLabel text="Park" placement={placement} />);
+      expect(container.querySelector('.superui-map-label__pointer')).toBeNull();
+    }
+  });
+
   it('passes ref and className', () => {
     const ref = createRef<HTMLDivElement>();
     const { container } = render(<MapLabel ref={ref} text="12 min" className="mine" />);
