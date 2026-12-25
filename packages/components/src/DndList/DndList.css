@@ -145,3 +145,15 @@
   width: var(--size-text-height);
   height: var(--size-text-height);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes shadows and shows every item's see-through border. The item that is being
+   dragged gets a thick frame in the system's color for what is chosen. */
+
+@media (forced-colors: active) {
+  .superui-dnd-list__item--dragging {
+    border-color: Highlight;
+    outline: var(--border-width-strong) solid Highlight;
+    outline-offset: calc(-2 * var(--border-width-strong));
+  }
+}

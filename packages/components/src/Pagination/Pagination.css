@@ -92,6 +92,7 @@
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
+    outline-color: Highlight;
   }
 
   .superui-pagination__item .superui-button[aria-current="page"]:focus-visible {

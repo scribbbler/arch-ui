@@ -352,9 +352,21 @@
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes fills and shadows. A selected button takes the system's color for what
-   is chosen, and a disabled one, also as a link, the system's gray. */
+   is chosen, and a disabled one, also as a link, the system's gray. The others get a thin frame
+   in the color of their text. It is an outline, so it moves nothing. */
 
 @media (forced-colors: active) {
+  .superui-button.superui-button:where(:not(.superui-button--selected, :focus-visible)),
+  .superui-button.superui-button:where(:not(.superui-button--selected, :focus-visible)):is(:disabled, [aria-disabled="true"]) {
+    outline: var(--border-width-default) solid currentColor;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+
+  /* This one has no padding, so the frame goes around it. */
+  .superui-button.superui-button.superui-button--minimal:where(:not(.superui-button--selected, :focus-visible)) {
+    outline-offset: var(--spacing-focus-offset);
+  }
+
   .superui-button[aria-disabled="true"]:not(.superui-button--loading) {
     color: GrayText;
   }

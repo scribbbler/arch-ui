@@ -10,6 +10,7 @@ import { Checkbox } from './Checkbox';
 import { CheckboxV2 } from './CheckboxV2';
 import { Combobox } from './Combobox';
 import { Datepicker } from './Datepicker';
+import { DndList } from './DndList';
 import { FileUpload } from './FileUpload';
 import { FormControl, FormLabel } from './FormControl';
 import { Menu } from './Menu';
@@ -76,7 +77,7 @@ const cases: Case[] = [
   /* Selected */
   ['the chosen segment', 'SegmentedControl', <SegmentedControl options={options} activeId="b" onChange={noop} />, '[aria-checked="true"]', chosen],
   ['the chosen segment, disabled', 'SegmentedControl', <SegmentedControl disabled options={options} activeId="b" onChange={noop} />, '[aria-checked="true"]', chosenDisabled],
-  ['the current page', 'Pagination', <Pagination totalPages={3} currentPage={2} onChange={noop} />, '[aria-current="page"]', chosen],
+  ['the current page', 'Pagination', <Pagination totalPages={3} currentPage={2} onChange={noop} />, '[aria-current="page"]', { ...chosen, 'outline-color': 'highlight' }],
   ['the current dot', 'PageControl', <PageControl numPages={3} currentPage={1} onChange={noop} />, '[aria-selected="true"]', { 'background-color': 'highlight' }],
   ['another dot', 'PageControl', <PageControl numPages={3} currentPage={1} onChange={noop} />, '[aria-selected="false"]', { 'background-color': 'buttontext' }],
   ['a checked tag', 'Tag', <Tag clickable isChecked variant="primary">A</Tag>, '.superui-tag', chosen],
@@ -144,6 +145,39 @@ describe('High contrast mode', () => {
     }
     /* A ring in the color of the fill could not be seen. */
     expect(resolve(screen.getByRole('button'), 'outline', ['focus-visible']).toLowerCase()).toContain('canvastext');
+  });
+
+  it.each(kinds)('gives a %s button a frame that moves nothing', (kind) => {
+    render(
+      <>
+        <Button kind={kind}>A</Button>
+        <Button kind={kind} disabled>A</Button>
+        <Button kind={kind} as="a" href="#a" disabled>A</Button>
+      </>
+    );
+    const resolve = createResolver('Button');
+    for (const button of [...screen.getAllByRole('button'), get('a')]) {
+      expect(resolve(button, 'outline').toLowerCase()).toBe('var(--border-width-default) solid currentcolor');
+      expect(resolve(button, 'outline-offset')).toBe(
+        kind === 'minimal' ? 'var(--spacing-focus-offset)' : 'calc(-1 * var(--border-width-default))'
+      );
+      if (button.matches(':disabled')) continue;
+      expect(resolve(button, 'outline', ['focus-visible'])).toBe('var(--button-ring-width) solid var(--color-border-focus)');
+      expect(resolve(button, 'outline-offset', ['focus-visible'])).toBe('');
+    }
+    /* Only in high contrast mode. */
+    const normal = createStyleResolver(['Button/Button.css'], { queries: { '(width >= 600px)': true } });
+    expect(normal(screen.getAllByRole('button')[0], 'outline')).toBe('none');
+  });
+
+  it('shows the item of a DndList that is being dragged', () => {
+    render(<DndList items={options} onChange={noop} />);
+    const [item, other] = screen.getAllByRole('listitem');
+    fireEvent.dragStart(item, { dataTransfer: { setData: noop, setDragImage: noop } });
+    const resolve = createResolver('DndList');
+    expect(resolve(item, 'outline').toLowerCase()).toBe('var(--border-width-strong) solid highlight');
+    expect(resolve(item, 'border-color').toLowerCase()).toBe('highlight');
+    expect(resolve(other, 'outline')).toBe('');
   });
 
   it('shows a selected button that is disabled', () => {
