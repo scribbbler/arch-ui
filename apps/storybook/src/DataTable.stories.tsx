@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button, DataTable, EmptyState, type DataTableColumn } from '@superuikit/components';
+import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
+import { Button, DataTable, EmptyState, MenuButton, type DataTableColumn } from '@superuikit/components';
 
 const sampleColumns = [
   { key: 'name', title: 'Name', sortable: true },
@@ -112,9 +113,17 @@ export const SelectAndAct: Story = {
       </Button>
     ),
     renderRowActions: (row) => (
-      <Button kind="tertiary" size="mini" aria-label={`Open ${row.name}`}>
-        Open
-      </Button>
+      <MenuButton
+        kind="tertiary"
+        size="mini"
+        shape="square"
+        align="end"
+        showArrow={false}
+        aria-label={`More for ${row.name}`}
+        items={[{ label: 'Open' }, { label: 'Make a copy' }, { label: 'Delete', danger: true }]}
+      >
+        <MoreHorizIcon />
+      </MenuButton>
     ),
   },
 };

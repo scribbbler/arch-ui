@@ -15,6 +15,7 @@ import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import { DataTable } from '../../../../packages/components/src/DataTable';
 import { EmptyState } from '../../../../packages/components/src/EmptyState';
+import { MenuButton } from '../../../../packages/components/src/MenuButton';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
@@ -57,7 +58,18 @@ export const Selectable = () => {
         <Button kind="dangerSecondary" size="mini" onClick={() => setRows(rows.filter(({ id }) => !selectedIds.includes(id)))}>Delete</Button>
       )}
       renderRowActions={(row) => (
-        <Button kind="tertiary" size="mini" shape="square" aria-label={`More about ${row.name}`} startEnhancer={<MoreHorizIcon />} />
+        <MenuButton
+          kind="tertiary"
+          size="mini"
+          shape="square"
+          align="end"
+          showArrow={false}
+          aria-label={`More for ${row.name}`}
+          items={[{ label: row.isShared ? 'Stop sharing' : 'Share' }]}
+          onItemSelect={() => setRows(rows.map((other) => (other.id === row.id ? { ...row, isShared: !row.isShared } : other)))}
+        >
+          <MoreHorizIcon />
+        </MenuButton>
       )}
     />
   );
@@ -103,6 +115,8 @@ Start with the rows. Add one thing at a time.
 </Demo>
 
 Checking the box at the top selects the rows on this page. People then get a second step to select all pages.
+
+The last column has a [menu button](/components/menu) for each row.
 
 ### Wide tables
 
