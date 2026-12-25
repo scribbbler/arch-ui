@@ -1,4 +1,6 @@
 import React, { forwardRef, useCallback } from 'react';
+import { AddIcon } from '@arch-ui/icons/AddIcon';
+import { RemoveIcon } from '@arch-ui/icons/RemoveIcon';
 import { Button } from '../Button';
 import './Stepper.css';
 
@@ -24,20 +26,6 @@ export interface StepperProps {
   /** Additional CSS class names applied to the outer wrapper. */
   className?: string;
 }
-
-/* ─── Icons ───────────────────────────────────────────────────────────────────── */
-
-const MinusIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    <path d="M3 8a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 8Z" />
-  </svg>
-);
-
-const PlusIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    <path d="M8 3a.75.75 0 0 1 .75.75v3.5h3.5a.75.75 0 0 1 0 1.5h-3.5v3.5a.75.75 0 0 1-1.5 0v-3.5h-3.5a.75.75 0 0 1 0-1.5h3.5v-3.5A.75.75 0 0 1 8 3Z" />
-  </svg>
-);
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -97,7 +85,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         disabled={disabled || atMin}
         onClick={handleDecrement}
         aria-label="Decrease value"
-        startEnhancer={<MinusIcon />}
+        startEnhancer={<RemoveIcon size={16} />}
         className="arch-stepper__button arch-stepper__button--minus"
       />
       <span
@@ -114,7 +102,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         disabled={disabled || atMax}
         onClick={handleIncrement}
         aria-label="Increase value"
-        startEnhancer={<PlusIcon />}
+        startEnhancer={<AddIcon size={16} />}
         className="arch-stepper__button arch-stepper__button--plus"
       />
     </div>

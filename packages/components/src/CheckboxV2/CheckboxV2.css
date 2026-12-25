@@ -62,36 +62,14 @@
   }
 }
 
-/* ─── Checkmark (::after) ────────────────────────────────────────────────────── */
+/* ─── Checkmark and dash icon ────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__box::after {
-  content: '';
-  display: none;
-  position: absolute;
-}
-
-/* Checked: angled checkmark via border trick */
-.arch-checkbox-v2--checked .arch-checkbox-v2__box::after {
-  display: block;
-  inline-size: 35%;
-  block-size: 60%;
-  border-inline-end: var(--border-width-medium) solid var(--color-action-primary-text);
-  border-block-end: var(--border-width-medium) solid var(--color-action-primary-text);
-  transform: rotate(45deg) translate(-10%, -15%);
-}
-
-/* Indeterminate: horizontal dash */
-.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box::after {
-  display: block;
-  inline-size: 55%;
-  block-size: var(--border-width-medium);
-  background-color: var(--color-action-primary-text);
-  border: none;
-  transform: none;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  translate: -50% -50%;
-  position: absolute;
+.arch-checkbox-v2__box svg {
+  flex-shrink: 0;
+  color: var(--color-action-primary-text);
+  /* Thickens the drawing. Without it, the dash is too faint on 1x screens. */
+  stroke: currentColor;
+  stroke-width: var(--border-width-medium);
 }
 
 /* ─── Checked state ──────────────────────────────────────────────────────────── */
@@ -127,10 +105,8 @@
   border-color: var(--color-border-disabled);
 }
 
-.arch-checkbox-v2--disabled.arch-checkbox-v2--checked .arch-checkbox-v2__box::after,
-.arch-checkbox-v2--disabled.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box::after {
-  border-color: var(--color-text-disabled);
-  background-color: var(--color-text-disabled);
+.arch-checkbox-v2--disabled .arch-checkbox-v2__box svg {
+  color: var(--color-text-disabled);
 }
 
 /* ─── Focus visible ──────────────────────────────────────────────────────────── */

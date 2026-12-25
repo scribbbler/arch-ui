@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { ArrowBackIcon } from '@arch-ui/icons/ArrowBackIcon';
 import './MobileHeader.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -58,9 +59,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
               onClick={onBack}
               aria-label={backLabel}
             >
-              <span className="arch-mobile-header__back-arrow" aria-hidden="true">
-                &#8592;
-              </span>
+              <ArrowBackIcon className="arch-mobile-header__back-arrow" />
             </button>
           )}
         </div>

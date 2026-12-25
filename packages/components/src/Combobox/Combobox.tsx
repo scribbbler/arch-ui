@@ -7,6 +7,10 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { CancelIcon } from '@arch-ui/icons/CancelIcon';
+import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { KeyboardArrowDownIcon } from '@arch-ui/icons/KeyboardArrowDownIcon';
 import { Portal } from '../Portal';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -65,51 +69,6 @@ export interface ComboboxProps {
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
-}
-
-/* ─── Icons ───────────────────────────────────────────────────────────────────── */
-
-function ClearIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M3 3L11 11M11 3L3 11"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <polyline
-        points="6 9 12 15 18 9"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
 }
 
 /* ─── Component ───────────────────────────────────────────────────────────────── */
@@ -452,17 +411,9 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   if (loading) {
     stateIcon = <Spinner size="xs" />;
   } else if (complete) {
-    stateIcon = (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-      </svg>
-    );
+    stateIcon = <CheckCircleIcon filled size={20} />;
   } else if (incomplete) {
-    stateIcon = (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
-      </svg>
-    );
+    stateIcon = <CancelIcon filled size={20} />;
   }
 
   const rootClasses = [
@@ -650,11 +601,11 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
               tabIndex={-1}
               onClick={handleClear}
             >
-              <ClearIcon />
+              <CloseIcon size={20} />
             </button>
           )}
           <span className="arch-combobox__chevron">
-            <ChevronIcon />
+            <KeyboardArrowDownIcon size={20} />
           </span>
         </span>
       </div>

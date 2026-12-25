@@ -19,6 +19,7 @@
       "Arrow keys change the rating and move focus to the new star; Enter/Space selects the focused star.",
       "In readOnly mode, the component uses aria-readonly and is not focusable.",
       "aria-valuenow reflects the current numeric rating value.",
+      "Selected stars are filled and the rest are outlined. aria-checked carries the same state for assistive technology.",
       "Focus indicator uses a solid outline with var(--color-border-focus)."
     ]
   },

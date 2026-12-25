@@ -1,12 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Icon } from '@arch-ui/components';
-
-const CircleSvg = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" />
-  </svg>
-);
+import { CircleIcon } from '@arch-ui/icons/CircleIcon';
 
 const meta = {
   title: 'Utilities/Icon',
@@ -24,21 +19,21 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     size: 'md',
-    children: <CircleSvg />,
+    children: <CircleIcon filled />,
   },
 };
 
 export const Small: Story = {
   args: {
     size: 'sm',
-    children: <CircleSvg />,
+    children: <CircleIcon filled />,
   },
 };
 
 export const Large: Story = {
   args: {
     size: 'lg',
-    children: <CircleSvg />,
+    children: <CircleIcon filled />,
   },
 };
 
@@ -46,6 +41,6 @@ export const WithTitle: Story = {
   args: {
     size: 'md',
     title: 'Circle icon',
-    children: <CircleSvg />,
+    children: <CircleIcon filled />,
   },
 };

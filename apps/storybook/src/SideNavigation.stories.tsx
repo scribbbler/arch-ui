@@ -1,8 +1,13 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { SideNavigation } from '@arch-ui/components';
-
-const PlaceholderIcon = () => <span aria-hidden="true">●</span>;
+import { BarChartIcon } from '@arch-ui/icons/BarChartIcon';
+import { DashboardIcon } from '@arch-ui/icons/DashboardIcon';
+import { DraftIcon } from '@arch-ui/icons/DraftIcon';
+import { HomeIcon } from '@arch-ui/icons/HomeIcon';
+import { InboxIcon } from '@arch-ui/icons/InboxIcon';
+import { SendIcon } from '@arch-ui/icons/SendIcon';
+import { SettingsIcon } from '@arch-ui/icons/SettingsIcon';
 
 const meta = {
   title: 'Navigation/SideNavigation',
@@ -20,9 +25,9 @@ export const Default: Story = {
   args: {
     activeItemId: 'home',
     items: [
-      { itemId: 'home', title: 'Home', icon: <PlaceholderIcon /> },
-      { itemId: 'dashboard', title: 'Dashboard', icon: <PlaceholderIcon /> },
-      { itemId: 'settings', title: 'Settings', icon: <PlaceholderIcon /> },
+      { itemId: 'home', title: 'Home', icon: <HomeIcon filled /> },
+      { itemId: 'dashboard', title: 'Dashboard', icon: <DashboardIcon /> },
+      { itemId: 'settings', title: 'Settings', icon: <SettingsIcon /> },
     ],
   },
 };
@@ -31,9 +36,9 @@ export const WithBadges: Story = {
   args: {
     activeItemId: 'inbox',
     items: [
-      { itemId: 'inbox', title: 'Inbox', icon: <PlaceholderIcon />, badge: 12 },
-      { itemId: 'sent', title: 'Sent', icon: <PlaceholderIcon />, badge: 0 },
-      { itemId: 'drafts', title: 'Drafts', icon: <PlaceholderIcon />, badge: 3 },
+      { itemId: 'inbox', title: 'Inbox', icon: <InboxIcon filled />, badge: 12 },
+      { itemId: 'sent', title: 'Sent', icon: <SendIcon />, badge: 0 },
+      { itemId: 'drafts', title: 'Drafts', icon: <DraftIcon />, badge: 3 },
     ],
   },
 };
@@ -43,9 +48,9 @@ export const Collapsed: Story = {
     collapsed: true,
     activeItemId: 'home',
     items: [
-      { itemId: 'home', title: 'Home', icon: <PlaceholderIcon /> },
-      { itemId: 'dashboard', title: 'Dashboard', icon: <PlaceholderIcon /> },
-      { itemId: 'settings', title: 'Settings', icon: <PlaceholderIcon /> },
+      { itemId: 'home', title: 'Home', icon: <HomeIcon filled /> },
+      { itemId: 'dashboard', title: 'Dashboard', icon: <DashboardIcon /> },
+      { itemId: 'settings', title: 'Settings', icon: <SettingsIcon /> },
     ],
   },
 };
@@ -54,11 +59,11 @@ export const WithNestedItems: Story = {
   args: {
     activeItemId: 'profile',
     items: [
-      { itemId: 'home', title: 'Home', icon: <PlaceholderIcon /> },
+      { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
       {
         itemId: 'settings',
         title: 'Settings',
-        icon: <PlaceholderIcon />,
+        icon: <SettingsIcon />,
         subNav: [
           { itemId: 'profile', title: 'Profile' },
           { itemId: 'account', title: 'Account' },
@@ -75,8 +80,8 @@ export const WithHeaderFooter: Story = {
     header: <div><strong>Acme Corp</strong></div>,
     footer: <div><small>v1.0.0</small></div>,
     items: [
-      { itemId: 'home', title: 'Home', icon: <PlaceholderIcon /> },
-      { itemId: 'reports', title: 'Reports', icon: <PlaceholderIcon /> },
+      { itemId: 'home', title: 'Home', icon: <HomeIcon filled /> },
+      { itemId: 'reports', title: 'Reports', icon: <BarChartIcon /> },
     ],
   },
 };

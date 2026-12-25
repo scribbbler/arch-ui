@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { AddIcon } from '@arch-ui/icons/AddIcon';
 import { Tag, type TagVariant } from '../Tag';
 import { Button } from '../Button';
 import './TagGroup.css';
@@ -27,29 +28,6 @@ export interface TagGroupProps {
   disabled?: boolean;
   /** Additional CSS class names. */
   className?: string;
-}
-
-/* ─── Add icon ───────────────────────────────────────────────────────────────── */
-
-function AddIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M6 2v8M2 6h8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -113,7 +91,7 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
           className="arch-tag-group__add"
           onClick={onAdd}
           disabled={disabled}
-          startEnhancer={<AddIcon />}
+          startEnhancer={<AddIcon size={16} />}
         >
           {addLabel}
         </Button>

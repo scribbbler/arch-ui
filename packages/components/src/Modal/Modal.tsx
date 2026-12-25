@@ -1,4 +1,5 @@
 import React, { forwardRef, useEffect, useId, useRef } from 'react';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
 import { FocusTrap, ScrollArea, useBackdropClick, useOverlayEscape } from '../FocusTrap';
@@ -89,7 +90,7 @@ const ModalHeader = forwardRef<HTMLElement, ModalHeaderProps>(function ModalHead
           className="arch-modal__close"
           aria-label={mergedLabels.close}
           onClick={onClose}
-          startEnhancer={<span aria-hidden="true">&#x2715;</span>}
+          startEnhancer={<CloseIcon size={16} />}
         />
       )}
     </header>

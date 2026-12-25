@@ -10,7 +10,7 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Tag } from '../../../../packages/components/src/Tag';
-import { StarIcon } from '../../../../packages/icons/src';
+import { StarIcon } from '@arch-ui/icons/StarIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 <PageHeader />
@@ -56,7 +56,7 @@ A tag is built from a container, a label, and optional leading and trailing icon
 
 <div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
   <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Leading icon<br/><span style={{fontWeight: 400}}>(optional)</span></div>
-  <Tag icon={<StarIcon />} onRemove={() => {}}>Label</Tag>
+  <Tag icon={<StarIcon filled />} onRemove={() => {}}>Label</Tag>
   <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Trailing icon<br/><span style={{fontWeight: 400}}>(required for actionable tags)</span></div>
 </div>
 
@@ -162,7 +162,7 @@ Set `closeable={false}` to suppress the remove button while still handling the `
 Pass an `icon` element to render it before the label. The icon slot is decorative (`aria-hidden`).
 
 ```jsx
-<Tag icon={<StarIcon />} variant="warning">Starred</Tag>
+<Tag icon={<StarIcon filled />} variant="warning">Starred</Tag>
 <Tag icon={<ClockIcon />}>Recent</Tag>
 ```
 

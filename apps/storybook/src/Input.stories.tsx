@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Input, FormControl, FormLabel, FormHelperText, FormErrorMessage } from '@arch-ui/components';
+import { SearchIcon } from '@arch-ui/icons/SearchIcon';
 
 const meta = {
   title: 'Input and Selection/Input',
@@ -69,14 +70,8 @@ export const ReadOnly: Story = {
   args: { readOnly: true, value: 'Read-only value' },
 };
 
-const SearchIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    <path d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm-.82 4.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06l-3.04-3.04Z" />
-  </svg>
-);
-
 export const WithLeftElement: Story = {
-  args: { leftElement: <SearchIcon />, placeholder: 'Search…' },
+  args: { leftElement: <SearchIcon size={16} />, placeholder: 'Search…' },
 };
 
 export const WithRightElement: Story = {

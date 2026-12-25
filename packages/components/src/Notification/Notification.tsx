@@ -1,4 +1,9 @@
 import React, { forwardRef } from 'react';
+import { CancelIcon } from '@arch-ui/icons/CancelIcon';
+import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { InfoIcon } from '@arch-ui/icons/InfoIcon';
+import { WarningIcon } from '@arch-ui/icons/WarningIcon';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
 import './Notification.css';
@@ -24,57 +29,11 @@ export interface NotificationProps {
 
 /* ─── Default icons ──────────────────────────────────────────────────────────── */
 
-function InfoIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 7v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="8" cy="5" r="0.75" fill="currentColor" />
-    </svg>
-  );
-}
-
-function SuccessIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5 8.5l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function WarningIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 2L14.5 13.5H1.5L8 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M8 6.5v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="8" cy="11" r="0.75" fill="currentColor" />
-    </svg>
-  );
-}
-
-function ErrorIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M10 6L6 10M6 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M11 3L3 11M3 3l8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 const defaultIcons: Record<NotificationVariant, React.ReactNode> = {
-  info: <InfoIcon />,
-  success: <SuccessIcon />,
-  warning: <WarningIcon />,
-  error: <ErrorIcon />,
+  info: <InfoIcon filled size={16} />,
+  success: <CheckCircleIcon filled size={16} />,
+  warning: <WarningIcon filled size={16} />,
+  error: <CancelIcon filled size={16} />,
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -129,7 +88,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
           className="arch-notification__close"
           aria-label={locale.notification.close}
           onClick={onClose}
-          startEnhancer={<CloseIcon />}
+          startEnhancer={<CloseIcon size={16} />}
         />
       )}
     </div>

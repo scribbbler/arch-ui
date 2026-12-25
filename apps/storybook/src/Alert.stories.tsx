@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Alert } from '@arch-ui/components';
+import { StarIcon } from '@arch-ui/icons/StarIcon';
 
 const meta = {
   title: 'Messaging/Alert',
@@ -46,11 +47,7 @@ export const CustomIcon: Story = {
     variant: 'info',
     title: 'Custom icon',
     description: 'This alert uses a custom icon.',
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M8 1l2 5h5l-4 3.5 1.5 5L8 11.5 3.5 14.5 5 9.5 1 6h5z" fill="currentColor" />
-      </svg>
-    ),
+    icon: <StarIcon filled size={16} />,
   },
 };
 

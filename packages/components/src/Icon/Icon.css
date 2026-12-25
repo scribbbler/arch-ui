@@ -2,12 +2,12 @@
    Visual design for icon.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Base — display inline-block, fill & color = currentColor ───────────────── */
+/* ─── Base — display inline-block, color = currentColor ───────────────── */
 
 .arch-icon {
   display: inline-block;
   flex-shrink: 0;
-  fill: currentColor;
+  /* No fill here: icons from @arch-ui/icons share this class and set their own. */
   color: currentColor;
 }
 

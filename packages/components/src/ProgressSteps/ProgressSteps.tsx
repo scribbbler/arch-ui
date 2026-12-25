@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { CheckIcon } from '@arch-ui/icons/CheckIcon';
 import './ProgressSteps.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -84,7 +85,7 @@ const ProgressSteps = forwardRef<HTMLOListElement, ProgressStepsProps>(
             >
               <div className="arch-progress-steps__body">
                 <span className="arch-progress-steps__circle" aria-hidden="true">
-                  {state === 'completed' ? '✓' : index + 1}
+                  {state === 'completed' ? <CheckIcon size={16} /> : index + 1}
                 </span>
                 <span className="arch-progress-steps__text">
                   <span className="arch-progress-steps__label">{step.label}</span>

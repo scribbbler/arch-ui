@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
 import { Button } from '../Button';
 import './SystemBanner.css';
 
@@ -19,29 +20,6 @@ export interface SystemBannerProps {
   onClose?: () => void;
   /** Additional CSS class names. */
   className?: string;
-}
-
-/* ─── Close icon ─────────────────────────────────────────────────────────────── */
-
-function CloseIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M11 3L3 11M3 3l8 8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -93,7 +71,7 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
           className="arch-system-banner__close"
           aria-label="Dismiss system banner"
           onClick={onClose}
-          startEnhancer={<CloseIcon />}
+          startEnhancer={<CloseIcon size={16} />}
         />
       )}
     </div>

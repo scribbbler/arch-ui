@@ -1,4 +1,5 @@
 import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
+import { KeyboardArrowDownIcon } from '@arch-ui/icons/KeyboardArrowDownIcon';
 import './Accordion.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -25,30 +26,6 @@ export interface AccordionProps {
   onChange?: (expandedItems: string[]) => void;
   /** Additional CSS class names. */
   className?: string;
-}
-
-/* ─── Chevron icon ───────────────────────────────────────────────────────────── */
-
-function ChevronDownIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-    >
-      <path
-        d="M4 6l4 4 4-4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -152,7 +129,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
               >
                 <span>{item.title}</span>
                 <span className="arch-accordion__icon">
-                  <ChevronDownIcon />
+                  <KeyboardArrowDownIcon size={20} />
                 </span>
               </button>
             </h3>

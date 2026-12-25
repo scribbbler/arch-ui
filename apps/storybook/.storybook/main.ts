@@ -21,7 +21,6 @@ const config: StorybookConfig = {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@arch-ui/components': resolve(__dirname, '../../../packages/components/src'),
-      '@arch-ui/icons': resolve(__dirname, '../../../packages/icons/src'),
       '@arch-ui/tokens': resolve(__dirname, '../../../packages/tokens'),
     };
     if (process.env.STORYBOOK_BASE_PATH) {

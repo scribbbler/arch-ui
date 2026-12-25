@@ -9,7 +9,7 @@
     "notes": [
       "The root element is an <ol> (ordered list) to convey step sequence to screen readers.",
       "The current step item has aria-current='step'.",
-      "Completed steps have a visible checkmark character inside the circle to convey state without relying on colour alone.",
+      "Completed steps have a visible checkmark icon inside the circle to convey state without relying on colour alone.",
       "Step labels and optional descriptions are always visible as text.",
       "The component is not interactive — it is display-only. Navigation is the responsibility of the parent."
     ]

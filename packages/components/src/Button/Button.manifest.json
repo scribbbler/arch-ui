@@ -191,11 +191,11 @@
     },
     {
       "title": "With an icon",
-      "code": "<Button kind=\"secondary\" startEnhancer={<PlusIcon />}>Add item</Button>"
+      "code": "<Button kind=\"secondary\" startEnhancer={<AddIcon />}>Add item</Button>"
     },
     {
       "title": "Icon only",
-      "code": "<Button shape=\"circle\" startEnhancer={<PlusIcon />} aria-label=\"Add item\" />"
+      "code": "<Button shape=\"circle\" startEnhancer={<AddIcon />} aria-label=\"Add item\" />"
     },
     {
       "title": "Loading",

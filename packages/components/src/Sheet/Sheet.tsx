@@ -1,4 +1,5 @@
 import React, { forwardRef, useEffect, useId, useRef } from 'react';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
 import { FocusTrap, ScrollArea, useOutsideClickAction, useOverlayEscape } from '../FocusTrap';
@@ -18,29 +19,6 @@ export interface SheetProps {
   title?: string;
   /** Additional CSS class names. */
   className?: string;
-}
-
-/* ─── Close icon ─────────────────────────────────────────────────────────────── */
-
-function CloseIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M11 3L3 11M3 3l8 8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -105,7 +83,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
               className="arch-sheet__close"
               aria-label="Close sheet"
               onClick={onClose}
-              startEnhancer={<CloseIcon />}
+              startEnhancer={<CloseIcon size={16} />}
             />
           </header>
           <ScrollArea className="arch-sheet__body">{children}</ScrollArea>

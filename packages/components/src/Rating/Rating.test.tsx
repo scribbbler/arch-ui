@@ -52,6 +52,15 @@ describe('Rating — value', () => {
     expect(stars[2]).toHaveAttribute('aria-checked', 'true');
   });
 
+  it('fills selected stars and outlines the rest', () => {
+    render(<Rating aria-label="Rating" value={2} count={3} />);
+    const [first, second, third] = screen
+      .getAllByRole('radio')
+      .map((star) => star.querySelector('path')?.getAttribute('d'));
+    expect(first).toBe(second);
+    expect(third).not.toBe(second);
+  });
+
   it('exposes value via aria-valuenow', () => {
     render(<Rating aria-label="Rating" value={4} />);
     expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-valuenow', '4');

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Tag } from '@arch-ui/components';
+import { CircleIcon } from '@arch-ui/icons/CircleIcon';
+import { StarIcon } from '@arch-ui/icons/StarIcon';
 
 const meta = {
   title: 'Indicators and Status/Tag',
@@ -40,11 +42,7 @@ export const WithIcon: Story = {
   args: {
     variant: 'info',
     children: 'Design',
-    icon: (
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-        <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    ),
+    icon: <CircleIcon size={16} />,
   },
 };
 
@@ -60,11 +58,7 @@ export const WithIconAndOnRemove: Story = {
   args: {
     variant: 'primary',
     children: 'Starred',
-    icon: (
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-        <path d="M6 1l1.5 3.5H11L8.5 7l1 3.5L6 8.5 2.5 10.5l1-3.5L1 4.5h3.5z" fill="currentColor" />
-      </svg>
-    ),
+    icon: <StarIcon filled size={16} />,
     onRemove: () => {},
   },
 };

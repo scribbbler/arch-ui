@@ -18,10 +18,10 @@ import { Radio } from '../../../../packages/components/src/Radio';
 import { Toggle } from '../../../../packages/components/src/Toggle';
 import { Stepper } from '../../../../packages/components/src/Stepper';
 import { Button } from '../../../../packages/components/src/Button';
-import { StarIcon } from '../../../../packages/icons/src';
-import { ChevronRightIcon } from '../../../../packages/icons/src';
-import { PencilOutlineIcon } from '../../../../packages/icons/src';
-import { DeleteOutlineIcon } from '../../../../packages/icons/src';
+import { StarIcon } from '@arch-ui/icons/StarIcon';
+import { ChevronRightIcon } from '@arch-ui/icons/ChevronRightIcon';
+import { EditIcon } from '@arch-ui/icons/EditIcon';
+import { DeleteIcon } from '@arch-ui/icons/DeleteIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 <PageHeader />
@@ -126,7 +126,7 @@ A list item supports a wide range of leading and trailing content configurations
       <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
         <List>
           <ListItem
-            artwork={<StarIcon size={24} />}
+            artwork={<StarIcon filled size={24} />}
             artworkSize="large"
             shape="round"
             endEnhancer={<Toggle checked onChange={() => {}} aria-label="Toggle setting" />}
@@ -149,7 +149,7 @@ A list item supports a wide range of leading and trailing content configurations
       <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
         <List>
           <ListItem
-            artwork={<StarIcon size={20} />}
+            artwork={<StarIcon filled size={20} />}
             artworkSize="medium"
             endEnhancer={<Stepper value={1} onChange={() => {}} min={0} max={10} />}
           >
@@ -171,12 +171,12 @@ A list item supports a wide range of leading and trailing content configurations
       <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
         <List>
           <ListItem
-            artwork={<StarIcon size={16} />}
+            artwork={<StarIcon filled size={16} />}
             artworkSize="small"
             endEnhancer={
               <div style={{display: 'flex', gap: '4px'}}>
-                <Button kind="tertiary" size="compact" shape="circle" aria-label="Edit"><PencilOutlineIcon size={16} /></Button>
-                <Button kind="tertiary" size="compact" shape="circle" aria-label="Delete"><DeleteOutlineIcon size={16} /></Button>
+                <Button kind="tertiary" size="compact" shape="circle" aria-label="Edit"><EditIcon size={16} /></Button>
+                <Button kind="tertiary" size="compact" shape="circle" aria-label="Delete"><DeleteIcon size={16} /></Button>
               </div>
             }
           >

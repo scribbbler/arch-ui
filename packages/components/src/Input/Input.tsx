@@ -1,4 +1,7 @@
 import React, { forwardRef, useCallback, useRef } from 'react';
+import { CancelIcon } from '@arch-ui/icons/CancelIcon';
+import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -143,9 +146,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const stateRightElement = loading ? (
     <Spinner />
   ) : complete ? (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    <CheckCircleIcon filled size={20} />
   ) : incomplete ? (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>
+    <CancelIcon filled size={20} />
   ) : undefined;
 
   const resolvedRightElement = stateRightElement ?? rightElement;
@@ -230,7 +233,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           onClick={handleClear}
           aria-label="Clear input"
           tabIndex={-1}
-          startEnhancer={<span aria-hidden="true">&times;</span>}
+          startEnhancer={<CloseIcon size={16} />}
         />
       )}
 

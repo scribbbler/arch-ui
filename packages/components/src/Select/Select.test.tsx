@@ -137,6 +137,13 @@ describe('Select — error state', () => {
 /* ─── Multiple ───────────────────────────────────────────────────────────────── */
 
 describe('Select — multiple', () => {
+  it('shows a chevron unless multiple=true', () => {
+    const { container, rerender } = render(<Select aria-label="Fruit" />);
+    expect(container.querySelector('.arch-select__chevron')).toHaveAttribute('aria-hidden', 'true');
+    rerender(<Select aria-label="Fruit" multiple />);
+    expect(container.querySelector('.arch-select__chevron')).toBeNull();
+  });
+
   it('renders as a listbox when multiple=true', () => {
     render(<Select aria-label="choose items" multiple />);
     expect(screen.getByRole('listbox')).toBeInTheDocument();

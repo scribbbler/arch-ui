@@ -84,6 +84,18 @@ describe('Checkbox — state classes', () => {
     expect(container.firstChild).toHaveClass('arch-checkbox--error');
   });
 
+  it('shows an icon only when checked or indeterminate', () => {
+    const { container, rerender } = render(<Checkbox onChange={vi.fn()}>Label</Checkbox>);
+    const icon = () => container.querySelector('.arch-checkbox__box path')?.getAttribute('d');
+    expect(icon()).toBeUndefined();
+    rerender(<Checkbox checked onChange={vi.fn()}>Label</Checkbox>);
+    const check = icon();
+    expect(check).toBeTruthy();
+    rerender(<Checkbox indeterminate onChange={vi.fn()}>Label</Checkbox>);
+    expect(icon()).toBeTruthy();
+    expect(icon()).not.toBe(check);
+  });
+
   it('sets aria-checked="mixed" when indeterminate', () => {
     render(<Checkbox indeterminate onChange={vi.fn()}>Mixed</Checkbox>);
     expect(screen.getByRole('checkbox')).toHaveAttribute('aria-checked', 'mixed');

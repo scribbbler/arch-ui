@@ -12,6 +12,7 @@
       "Success and info alerts use role='status' (polite, waits for idle).",
       "When onClose is provided, a dismiss button is rendered with an accessible label.",
       "The icon is aria-hidden — decorative only.",
+      "Default icons are filled Material Symbols with a different shape for each variant, so the variant does not depend on colour or fill alone.",
       "Title is bold and rendered as a strong element."
     ]
   },

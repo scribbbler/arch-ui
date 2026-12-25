@@ -1,4 +1,5 @@
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
+import { OpenInNewIcon } from "@arch-ui/icons/OpenInNewIcon";
 import "./Link.css";
 
 type LinkVariant = "default" | "subtle" | "inverse";
@@ -65,22 +66,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       >
         {children}
         {external && (
-          <svg
-            className="arch-link__external-icon"
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 16 16"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3M9 2h5m0 0v5m0-5L7 9"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <OpenInNewIcon className="arch-link__external-icon" size={16} />
         )}
       </a>
     );

@@ -83,6 +83,7 @@
 }
 
 .arch-data-table__sort-indicator {
+  display: inline-flex;
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-subtle);

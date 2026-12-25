@@ -3,6 +3,11 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
+import { CancelIcon } from '@arch-ui/icons/CancelIcon';
+import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { InfoIcon } from '@arch-ui/icons/InfoIcon';
+import { WarningIcon } from '@arch-ui/icons/WarningIcon';
 import { Alert } from './Alert';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -107,6 +112,27 @@ describe('Alert — icon', () => {
   it('renders a default icon when icon prop is not provided', () => {
     const { container } = render(<Alert title="T" />);
     expect(container.querySelector('.arch-alert__icon')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['info', InfoIcon],
+    ['success', CheckCircleIcon],
+    ['warning', WarningIcon],
+    ['danger', CancelIcon],
+  ] as const)('fills the %s icon and keeps the close icon outlined', (variant, StatusIcon) => {
+    const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
+    const { container } = render(
+      <>
+        <Alert variant={variant} title="T" onClose={vi.fn()} />
+        <span data-testid="filled"><StatusIcon filled /></span>
+        <span data-testid="outlined"><StatusIcon /></span>
+        <span data-testid="close"><CloseIcon /></span>
+      </>,
+    );
+    const statusPath = pathOf(container.querySelector('.arch-alert__icon'));
+    expect(statusPath).toBe(pathOf(screen.getByTestId('filled')));
+    expect(statusPath).not.toBe(pathOf(screen.getByTestId('outlined')));
+    expect(pathOf(container.querySelector('button'))).toBe(pathOf(screen.getByTestId('close')));
   });
 
   it('renders a custom icon when provided', () => {

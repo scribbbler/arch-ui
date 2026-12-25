@@ -88,7 +88,7 @@ export interface DescriptionDetailProps {
  *
  * @example
  * <List>
- *   <ListItem artwork={<UserIcon />} endEnhancer={<ChevronRightIcon />}>
+ *   <ListItem artwork={<PersonIcon />} endEnhancer={<ChevronRightIcon />}>
  *     <ListItemLabel description="Software Engineer">Jane Doe</ListItemLabel>
  *   </ListItem>
  * </List>

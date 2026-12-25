@@ -2,6 +2,11 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { CancelIcon } from '@arch-ui/icons/CancelIcon';
+import { CheckCircleIcon } from '@arch-ui/icons/CheckCircleIcon';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { InfoIcon } from '@arch-ui/icons/InfoIcon';
+import { WarningIcon } from '@arch-ui/icons/WarningIcon';
 import { Notification } from './Notification';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -31,6 +36,31 @@ describe('Notification — rendering', () => {
   it('applies a custom className', () => {
     render(<Notification className="my-notif">Msg</Notification>);
     expect(screen.getByRole('status')).toHaveClass('arch-notification', 'my-notif');
+  });
+});
+
+/* ─── Icons ──────────────────────────────────────────────────────────────────── */
+
+describe('Notification — icons', () => {
+  it.each([
+    ['info', InfoIcon],
+    ['success', CheckCircleIcon],
+    ['warning', WarningIcon],
+    ['error', CancelIcon],
+  ] as const)('fills the %s icon and keeps the close icon outlined', (variant, StatusIcon) => {
+    const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
+    const { container } = render(
+      <>
+        <Notification variant={variant} closeable onClose={vi.fn()}>Message</Notification>
+        <span data-testid="filled"><StatusIcon filled /></span>
+        <span data-testid="outlined"><StatusIcon /></span>
+        <span data-testid="close"><CloseIcon /></span>
+      </>,
+    );
+    const statusPath = pathOf(container.querySelector('.arch-notification__icon'));
+    expect(statusPath).toBe(pathOf(screen.getByTestId('filled')));
+    expect(statusPath).not.toBe(pathOf(screen.getByTestId('outlined')));
+    expect(pathOf(container.querySelector('button'))).toBe(pathOf(screen.getByTestId('close')));
   });
 });
 

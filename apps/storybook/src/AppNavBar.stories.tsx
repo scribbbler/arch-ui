@@ -1,8 +1,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { AppNavBar } from '@arch-ui/components';
-
-const PlaceholderIcon = () => <span aria-hidden="true">●</span>;
+import { DashboardIcon } from '@arch-ui/icons/DashboardIcon';
+import { DeployedCodeIcon } from '@arch-ui/icons/DeployedCodeIcon';
 
 const meta = {
   title: 'Navigation/AppNavBar',
@@ -30,7 +30,7 @@ export const Default: Story = {
 
 export const WithLogo: Story = {
   args: {
-    logo: <PlaceholderIcon />,
+    logo: <DeployedCodeIcon />,
     title: 'Acme Corp',
     items: [
       { label: 'Home', href: '#', active: true },
@@ -44,7 +44,7 @@ export const WithActiveItem: Story = {
     title: 'App',
     items: [
       { label: 'Home', href: '#' },
-      { label: 'Dashboard', href: '#', active: true, icon: <PlaceholderIcon /> },
+      { label: 'Dashboard', href: '#', active: true, icon: <DashboardIcon filled size={20} /> },
       { label: 'Reports', href: '#' },
     ],
     userInfo: <span>Jane</span>,

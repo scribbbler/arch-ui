@@ -17,11 +17,6 @@
       "count": 1
     }
   },
-  "apps/storybook/src/Breadcrumbs.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "apps/storybook/src/ButtonTimed.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -538,14 +533,6 @@
   "packages/eslint-plugin-arch/src/rules/no-hardcoded-values.ts": {
     "no-useless-assignment": {
       "count": 1
-    }
-  },
-  "packages/icons/scripts/generate.ts": {
-    "@typescript-eslint/no-require-imports": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unused-vars": {
-      "count": 2
     }
   }
 }

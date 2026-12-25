@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
 import { Button } from '../Button';
 import './Tag.css';
 
@@ -35,29 +36,6 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   children?: React.ReactNode;
   /** Additional CSS class names. */
   className?: string;
-}
-
-/* ─── Close icon ─────────────────────────────────────────────────────────────── */
-
-function CloseIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M2 2L10 10M10 2L2 10"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -126,7 +104,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
           className="arch-tag__remove"
           aria-label={removeLabel}
           onClick={onRemove}
-          startEnhancer={<CloseIcon />}
+          startEnhancer={<CloseIcon size={16} />}
         />
       )}
     </span>

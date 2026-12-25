@@ -12,10 +12,10 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Guidance from '@site/src/components/Guidance';
 import { Button } from '../../../../packages/components/src/Button';
-import { ArrowRightIcon } from '../../../../packages/icons/src/icons/ArrowRightIcon';
-import { ChevronDownIcon } from '../../../../packages/icons/src/icons/ChevronDownIcon';
-import { HeartIcon } from '../../../../packages/icons/src/icons/HeartIcon';
-import { PlusIcon } from '../../../../packages/icons/src/icons/PlusIcon';
+import { ArrowForwardIcon } from '@arch-ui/icons/ArrowForwardIcon';
+import { KeyboardArrowDownIcon } from '@arch-ui/icons/KeyboardArrowDownIcon';
+import { FavoriteIcon } from '@arch-ui/icons/FavoriteIcon';
+import { AddIcon } from '@arch-ui/icons/AddIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const B = ({children, label, ...rest}) => (
@@ -89,15 +89,15 @@ A button is a container holding a label, an icon, or both. Icons go in the start
   <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>Label only</div>
 </div>
 <div>
-  <B label="Label" startEnhancer={<HeartIcon />} />
+  <B label="Label" startEnhancer={<FavoriteIcon />} />
   <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>Start icon</div>
 </div>
 <div>
-  <B label="Label" endEnhancer={<ArrowRightIcon />} />
+  <B label="Label" endEnhancer={<ArrowForwardIcon />} />
   <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>End icon</div>
 </div>
 <div>
-  <B shape="circle" kind="secondary" startEnhancer={<PlusIcon />} aria-label="Add item" />
+  <B shape="circle" kind="secondary" startEnhancer={<AddIcon />} aria-label="Add item" />
   <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>Icon only</div>
 </div>
 </div>
@@ -122,11 +122,11 @@ A button is a container holding a label, an icon, or both. Icons go in the start
   <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>round</div>
 </div>
 <div>
-  <B kind="secondary" shape="circle" startEnhancer={<HeartIcon />} aria-label="Add to favorites" />
+  <B kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
   <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>circle</div>
 </div>
 <div>
-  <B kind="secondary" shape="square" startEnhancer={<HeartIcon />} aria-label="Add to favorites" />
+  <B kind="secondary" shape="square" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
   <div style={{marginTop: '12px', color: '#727272', fontSize: '13px'}}>square</div>
 </div>
 </div>
@@ -251,8 +251,8 @@ Use a start icon to support the meaning of the label, and an end icon to hint at
 
 <div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
 <div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'center'}}>
-  <B label="Add item" kind="secondary" startEnhancer={<PlusIcon />} />
-  <B label="Sort by" kind="secondary" endEnhancer={<ChevronDownIcon />} />
+  <B label="Add item" kind="secondary" startEnhancer={<AddIcon />} />
+  <B label="Sort by" kind="secondary" endEnhancer={<KeyboardArrowDownIcon />} />
 </div>
 </div>
 
@@ -292,9 +292,9 @@ The spinner sits above the label, so a labelled button gets taller while loading
 <div style={{background: '#F9F9F9', borderRadius: '12px', padding: '32px', margin: '24px 0'}}>
 <div style={{maxWidth: '360px', margin: '0 auto'}}>
   <div style={{color: '#727272', fontSize: '13px', marginBottom: '8px'}}>Content width</div>
-  <B label="Continue" endEnhancer={<ArrowRightIcon />} />
+  <B label="Continue" endEnhancer={<ArrowForwardIcon />} />
   <div style={{color: '#727272', fontSize: '13px', margin: '24px 0 8px'}}>Full width</div>
-  <B label="Continue" endEnhancer={<ArrowRightIcon />} fullWidth />
+  <B label="Continue" endEnhancer={<ArrowForwardIcon />} fullWidth />
 </div>
 </div>
 
@@ -663,10 +663,10 @@ import { Button } from '@arch-ui/components';
 
 ```jsx
 import { Button } from '@arch-ui/components';
-import { ArrowRightIcon, PlusIcon } from '@arch-ui/icons';
+import { ArrowForwardIcon, AddIcon } from '@arch-ui/icons';
 
-<Button startEnhancer={<PlusIcon />}>Add item</Button>
-<Button endEnhancer={<ArrowRightIcon />}>Continue</Button>
+<Button startEnhancer={<AddIcon />}>Add item</Button>
+<Button endEnhancer={<ArrowForwardIcon />}>Continue</Button>
 ```
 
 <h3>Icon only</h3>
@@ -674,8 +674,8 @@ import { ArrowRightIcon, PlusIcon } from '@arch-ui/icons';
 Pass the icon as `startEnhancer`, leave out the children, and name the action with `aria-label`.
 
 ```jsx
-<Button shape="circle" startEnhancer={<PlusIcon />} aria-label="Add item" />
-<Button shape="square" startEnhancer={<PlusIcon />} aria-label="Add item" />
+<Button shape="circle" startEnhancer={<AddIcon />} aria-label="Add item" />
+<Button shape="square" startEnhancer={<AddIcon />} aria-label="Add item" />
 ```
 
 <h2>Loading</h2>

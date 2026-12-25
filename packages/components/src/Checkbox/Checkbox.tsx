@@ -1,4 +1,6 @@
 import React, { forwardRef, useId, useEffect, useRef } from 'react';
+import { CheckIcon } from '@arch-ui/icons/CheckIcon';
+import { RemoveIcon } from '@arch-ui/icons/RemoveIcon';
 import './Checkbox.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -99,7 +101,9 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
         aria-checked={indeterminate ? 'mixed' : checked}
         aria-invalid={isError || undefined}
       />
-      <span className="arch-checkbox__box" aria-hidden="true" />
+      <span className="arch-checkbox__box" aria-hidden="true">
+        {indeterminate ? <RemoveIcon size={16} /> : checked && <CheckIcon size={16} />}
+      </span>
       {children != null && (
         <span className="arch-checkbox__label">{children}</span>
       )}

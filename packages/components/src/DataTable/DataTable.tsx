@@ -1,4 +1,7 @@
 import React, { forwardRef, useState, useCallback } from 'react';
+import { ArrowDownwardIcon } from '@arch-ui/icons/ArrowDownwardIcon';
+import { ArrowUpwardIcon } from '@arch-ui/icons/ArrowUpwardIcon';
+import { SwapVertIcon } from '@arch-ui/icons/SwapVertIcon';
 import { useLocale } from '../Locale';
 import './DataTable.css';
 
@@ -140,9 +143,9 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
                       >
                         {col.title}
                         <span className="arch-data-table__sort-indicator" aria-hidden="true">
-                          {sortKey === col.key && sortDirection === 'asc' && '\u2191'}
-                          {sortKey === col.key && sortDirection === 'desc' && '\u2193'}
-                          {(sortKey !== col.key || sortDirection === 'none') && '\u2195'}
+                          {sortKey === col.key && sortDirection === 'asc' && <ArrowUpwardIcon size={16} />}
+                          {sortKey === col.key && sortDirection === 'desc' && <ArrowDownwardIcon size={16} />}
+                          {(sortKey !== col.key || sortDirection === 'none') && <SwapVertIcon size={16} />}
                         </span>
                       </button>
                     ) : (

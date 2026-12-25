@@ -9,6 +9,7 @@ import React, {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
 import { Button } from '../Button';
 import { useLocale } from '../Locale';
 import {
@@ -77,29 +78,6 @@ interface ToastContextValue {
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
-
-/* ─── Close icon ─────────────────────────────────────────────────────────────── */
-
-function CloseIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M11 3L3 11M3 3l8 8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 /* ─── ToastItem component ────────────────────────────────────────────────────── */
 
@@ -221,7 +199,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
           className="arch-toast__close"
           aria-label={mergedLabels.dismiss}
           onClick={dismiss}
-          startEnhancer={<CloseIcon />}
+          startEnhancer={<CloseIcon size={16} />}
         />
       )}
     </div>

@@ -11,8 +11,8 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Input } from '../../../../packages/components/src/Input';
 import { FormControl, FormLabel, FormHelperText } from '../../../../packages/components/src/FormControl';
-import { StarIcon } from '../../../../packages/icons/src';
-import { MagnifyIcon } from '../../../../packages/icons/src';
+import { StarIcon } from '@arch-ui/icons/StarIcon';
+import { SearchIcon } from '@arch-ui/icons/SearchIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 <PageHeader />
@@ -24,7 +24,7 @@ import PageHeader from '@site/src/components/PageHeader';
   <div style={{maxWidth: '360px', width: '100%'}}>
     <FormControl>
       <FormLabel>Label</FormLabel>
-      <Input placeholder="Enter text…" leftElement={<MagnifyIcon size={16} />} />
+      <Input placeholder="Enter text…" leftElement={<SearchIcon size={16} />} />
       <FormHelperText>Must be 3-20 characters.</FormHelperText>
     </FormControl>
   </div>

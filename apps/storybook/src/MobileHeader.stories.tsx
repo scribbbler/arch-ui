@@ -1,8 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MobileHeader } from '@arch-ui/components';
-
-const PlaceholderIcon = () => <span aria-hidden="true">●</span>;
+import { MoreVertIcon } from '@arch-ui/icons/MoreVertIcon';
 
 const meta = {
   title: 'Navigation/MobileHeader',
@@ -27,7 +26,7 @@ export const WithAction: Story = {
   args: {
     title: 'Profile',
     onBack: () => {},
-    actionIcon: <PlaceholderIcon />,
+    actionIcon: <MoreVertIcon aria-label="More" />,
     onAction: () => {},
   },
 };

@@ -106,7 +106,8 @@ describe('ProgressSteps — step states', () => {
     render(<ProgressSteps steps={STEPS} currentStep={2} />);
     const items = screen.getAllByRole('listitem');
     const completedCircle = items[0].querySelector('.arch-progress-steps__circle');
-    expect(completedCircle?.textContent).toBe('✓');
+    expect(completedCircle?.querySelector('svg')).toBeInTheDocument();
+    expect(completedCircle).toHaveTextContent('');
   });
 
   it('shows step number in current and upcoming circles', () => {

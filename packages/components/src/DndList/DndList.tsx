@@ -1,4 +1,6 @@
 import React, { forwardRef, useState, useCallback } from 'react';
+import { CloseIcon } from '@arch-ui/icons/CloseIcon';
+import { DragIndicatorIcon } from '@arch-ui/icons/DragIndicatorIcon';
 import './DndList.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -19,30 +21,6 @@ export interface DndListProps {
   removable?: boolean;
   /** Additional CSS class names applied to the root wrapper element. */
   className?: string;
-}
-
-/* ─── Icons ──────────────────────────────────────────────────────────────────── */
-
-function GripIcon() {
-  return (
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="currentColor">
-      <circle cx="9" cy="6" r="1.5" />
-      <circle cx="15" cy="6" r="1.5" />
-      <circle cx="9" cy="12" r="1.5" />
-      <circle cx="15" cy="12" r="1.5" />
-      <circle cx="9" cy="18" r="1.5" />
-      <circle cx="15" cy="18" r="1.5" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -184,7 +162,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
               tabIndex={0}
               onKeyDown={(e) => handleKeyDown(e, index)}
             >
-              <GripIcon />
+              <DragIndicatorIcon />
             </button>
             <span className="arch-dnd-list__label">{item.label}</span>
             {removable && (

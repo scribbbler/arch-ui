@@ -1,8 +1,9 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Menu } from '@arch-ui/components';
-
-const PlaceholderIcon = () => <span aria-hidden="true">●</span>;
+import { ContentCopyIcon } from '@arch-ui/icons/ContentCopyIcon';
+import { DriveFileMoveIcon } from '@arch-ui/icons/DriveFileMoveIcon';
+import { EditIcon } from '@arch-ui/icons/EditIcon';
 
 const meta = {
   title: 'Input and Selection/Menu',
@@ -29,9 +30,9 @@ export const Default: Story = {
 export const WithIcons: Story = {
   args: {
     items: [
-      { label: 'Edit', icon: <PlaceholderIcon /> },
-      { label: 'Copy', icon: <PlaceholderIcon /> },
-      { label: 'Move', icon: <PlaceholderIcon /> },
+      { label: 'Edit', icon: <EditIcon /> },
+      { label: 'Copy', icon: <ContentCopyIcon /> },
+      { label: 'Move', icon: <DriveFileMoveIcon /> },
     ],
   },
 };
