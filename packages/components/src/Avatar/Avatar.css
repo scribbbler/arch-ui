@@ -21,11 +21,11 @@
 /* ─── Shape ──────────────────────────────────────────────────────────────────── */
 
 .superui-avatar--circle {
-  border-radius: var(--radius-full);
+  border-radius: var(--avatar-radius);
 }
 
 .superui-avatar--square {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-component-md);
 }
 
 /* ─── Fallback background (behind initials) ──────────────────────────────────── */
@@ -45,37 +45,37 @@
    ──────────────────────────────────────────────────────────────────────────── */
 
 .superui-avatar--xsmall {
-  --superui-avatar-size: var(--spacing-24);
+  --superui-avatar-size: var(--avatar-size-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
 
 .superui-avatar--small {
-  --superui-avatar-size: var(--spacing-36);
+  --superui-avatar-size: var(--avatar-size-small);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
 .superui-avatar--medium {
-  --superui-avatar-size: var(--spacing-48);
+  --superui-avatar-size: var(--avatar-size-medium);
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
 }
 
 .superui-avatar--large {
-  --superui-avatar-size: var(--spacing-64);
+  --superui-avatar-size: var(--avatar-size-large);
   font-size: var(--typography-scale-heading-medium-font-size);
   font-weight: var(--typography-scale-heading-medium-font-weight);
 }
 
 .superui-avatar--xlarge {
-  --superui-avatar-size: var(--spacing-80);
+  --superui-avatar-size: var(--avatar-size-xlarge);
   font-size: var(--typography-scale-heading-xlarge-font-size);
   font-weight: var(--typography-scale-heading-xlarge-font-weight);
 }
 
 .superui-avatar--xxlarge {
-  --superui-avatar-size: var(--spacing-112);
+  --superui-avatar-size: var(--avatar-size-xxlarge);
   font-size: var(--typography-scale-display-medium-font-size);
   font-weight: var(--typography-scale-display-medium-font-weight);
 }
@@ -98,6 +98,6 @@
   justify-content: center;
   height: 100%;
   color: var(--color-text-inverse);
-  line-height: 1;
+  line-height: var(--typography-line-height-single);
   text-transform: uppercase;
 }

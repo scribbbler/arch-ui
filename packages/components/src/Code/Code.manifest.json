@@ -56,10 +56,10 @@
       "typography-scale-code-sm-font-size",
       "typography-scale-code-sm-line-height",
       "typography-scale-code-sm-letter-spacing",
-      "typography-family-mono",
+      "code-family",
       "color-text-default",
-      "color-background-subtle",
-      "radius-component-sm",
+      "code-bg",
+      "code-radius",
       "spacing-inline-xs",
       "spacing-inline-sm"
     ]

@@ -14,8 +14,8 @@ describe('Tile styles', () => {
   it('has a background and a border at rest', () => {
     render(<Tile>Wheel throwing</Tile>);
     const tile = screen.getByRole('button');
-    expect(resolveStyle(tile, 'background-color')).toBe('var(--color-background-default)');
-    expect(resolveStyle(tile, 'box-shadow')).toContain('var(--color-border-default)');
+    expect(resolveStyle(tile, 'background-color')).toBe('var(--color-surface-raised)');
+    expect(resolveStyle(tile, 'box-shadow')).toContain('var(--tile-border)');
   });
 
   it('changes its background on hover, but not when disabled', () => {
@@ -26,13 +26,21 @@ describe('Tile styles', () => {
       </>
     );
     const [open, full] = screen.getAllByRole('button');
-    expect(resolveStyle(open, 'background-color', ['hover'])).toBe('var(--color-background-subtle)');
-    expect(resolveStyle(full, 'background-color', ['hover'])).toBe('var(--color-background-default)');
+    expect(resolveStyle(open, 'background-image', ['hover'])).toContain('var(--color-background-hover)');
+    expect(resolveStyle(open, 'background-image', ['hover', 'active'])).toContain('var(--color-background-active)');
+    expect(resolveStyle(full, 'background-image', ['hover', 'active'])).toBe('');
   });
 
   it.each(themes)('has a clear selected border in the %s theme', (theme) => {
     render(<Tile selected>Wheel throwing</Tile>);
-    const border = resolveStyle(screen.getByRole('button'), 'box-shadow').match(/var\(--color-[\w-]+\)/)?.[0] ?? '';
-    expect(contrast(border, [], theme)).toBeGreaterThanOrEqual(3);
+    const border = resolveStyle(screen.getByRole('button'), 'box-shadow').match(/var\(--(?!border)[\w-]+\)/)?.[0] ?? '';
+    expect(contrast(border, ['var(--tile-bg-selected)'], theme)).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(themes)('has readable text when selected in the %s theme', (theme) => {
+    render(<Tile selected>Wheel throwing</Tile>);
+    const tile = screen.getByRole('button');
+    const colors = [resolveStyle(tile, 'background-color')];
+    expect(contrast(resolveStyle(tile, 'color'), colors, theme)).toBeGreaterThanOrEqual(4.5);
   });
 });

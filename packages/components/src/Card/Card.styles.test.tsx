@@ -7,7 +7,7 @@ import { Card, CardBody, CardFooter, CardHeader } from './Card';
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
 
 const resolveStyle = createStyleResolver(['Card/Card.css']);
-const cardPadding = 'var(--superui-card-padding, var(--spacing-component-md))';
+const cardPadding = 'var(--superui-card-padding, var(--card-padding))';
 
 describe('Card styles', () => {
   it('uses the padding prop in the header, body, and footer', () => {
@@ -22,9 +22,23 @@ describe('Card styles', () => {
     expect(body.parentElement?.style.getPropertyValue('--superui-card-padding')).toBe(
       'var(--spacing-24)'
     );
-    expect(resolveStyle(body, 'padding')).toBe(cardPadding);
-    ['Header', 'Footer'].forEach((text) => {
-      expect(resolveStyle(screen.getByText(text), 'padding-inline')).toBe(cardPadding);
-    });
+    expect(resolveStyle(body, 'padding')).toContain(cardPadding);
+    expect(resolveStyle(screen.getByText('Header'), 'padding-inline')).toBe(cardPadding);
+    expect(resolveStyle(screen.getByText('Footer'), 'padding')).toBe(cardPadding);
+  });
+
+  it('keeps room for the focus ring of a field, even without padding', () => {
+    render(<Card padding="spacing-0"><CardBody>Body</CardBody></Card>);
+    expect(resolveStyle(screen.getByText('Body'), 'padding')).toContain(
+      'calc(var(--border-width-focus) + var(--spacing-focus-offset))'
+    );
+  });
+
+  it('shows hover and pressed layers only when it can be clicked', () => {
+    render(<><Card clickable>Open</Card><Card>Plain</Card></>);
+    const card = screen.getByRole('button');
+    expect(resolveStyle(card, 'background-image', ['hover'])).toContain('var(--card-layer-hover)');
+    expect(resolveStyle(card, 'background-image', ['hover', 'active'])).toContain('var(--card-layer-active)');
+    expect(resolveStyle(screen.getByText('Plain'), 'background-image', ['hover'])).toBe('');
   });
 });

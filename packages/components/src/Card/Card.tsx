@@ -15,7 +15,7 @@ export interface CardProps {
   onClick?: React.MouseEventHandler<HTMLElement>;
   /**
    * CSS custom property name (without '--') for the card padding.
-   * Must be a valid spacing token. Defaults to 'spacing-component-md'.
+   * Must be a valid spacing token. Defaults to 'card-padding'.
    */
   padding?: string;
   /** Card content. */
@@ -104,7 +104,7 @@ const CardFooter = forwardRef<HTMLDivElement, CardSubProps>(function CardFooter(
  * </Card>
  */
 const Card = forwardRef<HTMLElement, CardProps>(function Card(
-  { clickable = false, href, onClick, padding = 'spacing-component-md', children, className },
+  { clickable = false, href, onClick, padding = 'card-padding', children, className },
   ref
 ) {
   const classes = [

@@ -23,8 +23,8 @@
       "description": "Full name of the person. Used as alt text for the image and as the source for initials. Required."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-      "default": "md",
+      "type": "'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge'",
+      "default": "medium",
       "description": "Controls the rendered dimensions via CSS custom properties."
     },
     "shape": {
@@ -51,16 +51,17 @@
     ]
   },
   "tokens": [
+    "avatar-radius",
+    "avatar-size-large",
+    "avatar-size-medium",
+    "avatar-size-small",
+    "avatar-size-xlarge",
+    "avatar-size-xsmall",
+    "avatar-size-xxlarge",
     "color-background-inverse",
     "color-text-inverse",
-    "radius-full",
-    "radius-md",
-    "spacing-112",
-    "spacing-24",
-    "spacing-36",
-    "spacing-48",
-    "spacing-64",
-    "spacing-80",
+    "radius-component-md",
+    "typography-line-height-single",
     "typography-scale-display-medium-font-size",
     "typography-scale-display-medium-font-weight",
     "typography-scale-heading-medium-font-size",

@@ -1,17 +1,29 @@
 /* Table — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for table (custom flex-based table). */
+   Visual design for table. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
+/* It clips the rows at its corners. A shadow shows at an edge while there is more to
+   scroll to: the first two layers move with the table and hide it at the ends. */
 .superui-table-wrapper {
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
-  background-color: var(--color-background-default);
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow-x: auto;
+  border: var(--border-width-default) solid var(--table-border);
+  border-radius: var(--table-radius);
+  background:
+    linear-gradient(to right, var(--color-background-default) 50%, transparent) left / var(--table-scroll-cover) 100% no-repeat local,
+    linear-gradient(to left, var(--color-background-default) 50%, transparent) right / var(--table-scroll-cover) 100% no-repeat local,
+    linear-gradient(to right, var(--table-scroll-shadow), transparent) left / var(--table-scroll-width) 100% no-repeat scroll,
+    linear-gradient(to left, var(--table-scroll-shadow), transparent) right / var(--table-scroll-width) 100% no-repeat scroll;
+}
+
+/* A table wider than its frame scrolls, and then takes focus. */
+.superui-table-wrapper:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Table ──────────────────────────────────────────────────────────────────── */
@@ -19,138 +31,120 @@
 .superui-table {
   inline-size: 100%;
   border-collapse: collapse;
-  background-color: var(--color-background-default);
   color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Caption ────────────────────────────────────────────────────────────────── */
 
 .superui-table__caption {
   caption-side: top;
-  text-align: start;
-  padding-block-end: var(--spacing-4);
-  font-size: var(--typography-scale-paragraph-small-font-size);
+  padding-block: var(--table-padding-y-small);
+  padding-inline: var(--table-padding-x);
   color: var(--color-text-subtle);
-  font-weight: var(--typography-weight-semibold);
+  text-align: start;
 }
 
-/* ─── Sizes ──────────────────────────────────────────────────────────────────── */
+/* ─── Cells ──────────────────────────────────────────────────────────────────── */
+
+.superui-th,
+.superui-td {
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
+  text-align: start;
+  vertical-align: top;
+}
 
 .superui-table--sm .superui-th,
 .superui-table--sm .superui-td {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-}
-
-.superui-table--md .superui-th,
-.superui-table--md .superui-td {
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
-}
-
-/* ─── Header ─────────────────────────────────────────────────────────────────── */
-
-.superui-thead {
-  box-shadow: var(--shadow-sm);
+  padding-block: var(--table-padding-y-small);
 }
 
 .superui-th {
-  text-align: start;
-  font-weight: var(--typography-weight-semibold);
-  color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  color: var(--table-header-text);
+  font-weight: var(--table-header-weight);
   white-space: nowrap;
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
 }
 
-/* ─── Head cell right border ─────────────────────────────────────────────────── */
+.superui-thead .superui-th {
+  border-block-end-color: var(--color-border-strong);
+}
 
-.superui-th:not(:last-child) {
-  border-inline-end: var(--border-width-default) solid var(--color-border-default);
+/* The wrapper draws the last line, so it follows the rounded corners. */
+.superui-table-wrapper > .superui-table > :is(.superui-tbody, .superui-tfoot):last-child > .superui-tr:last-child > * {
+  border-block-end: none;
+}
+
+/* ─── Rows ───────────────────────────────────────────────────────────────────── */
+
+.superui-table--striped .superui-tbody .superui-tr:nth-child(even) {
+  background-color: var(--table-row-striped);
+}
+
+@media (hover: hover) {
+  .superui-tbody .superui-tr:hover {
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+}
+
+.superui-tbody .superui-tr:active {
+  background-image: linear-gradient(var(--table-row-layer-active) 0 0);
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+
+.superui-tfoot .superui-th,
+.superui-tfoot .superui-td {
+  font-weight: var(--table-header-weight);
+}
+
+/* ─── Bordered ───────────────────────────────────────────────────────────────── */
+
+.superui-table--bordered .superui-th:not(:last-child),
+.superui-table--bordered .superui-td:not(:last-child) {
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* ─── Sortable header ────────────────────────────────────────────────────────── */
 
 .superui-th--sortable {
   cursor: pointer;
-  outline: none;
+}
+
+@media (hover: hover) {
+  .superui-th--sortable:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-th--sortable:active {
+  background-color: var(--color-background-active);
 }
 
 .superui-th--sortable:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
-}
-
-.superui-th--sortable:hover {
-  background-color: var(--color-background-subtle);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Sort icon container ────────────────────────────────────────────────────── */
 
 .superui-table__sort-icon {
-  display: flex;
-  align-items: center;
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-end: var(--spacing-12);
+  inset-inline-end: var(--spacing-component-md);
+  display: flex;
+  align-items: center;
   transform: translateY(-50%);
 }
 
-/* ─── Cell ───────────────────────────────────────────────────────────────────── */
+/* ─── Loading and empty messages ─────────────────────────────────────────────── */
 
-.superui-td {
-  vertical-align: top;
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
-  color: var(--color-text-default);
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-}
-
-/* ─── Body row hover ─────────────────────────────────────────────────────────── */
-
-.superui-tbody .superui-tr:hover {
-  background-color: var(--color-background-subtle);
-}
-
-/* ─── Striped ────────────────────────────────────────────────────────────────── */
-
-.superui-table--striped .superui-tbody .superui-tr:nth-child(even) {
-  background-color: var(--color-background-subtle);
-}
-
-/* ─── Bordered ───────────────────────────────────────────────────────────────── */
-
-.superui-table--bordered .superui-th,
-.superui-table--bordered .superui-td {
-  border: var(--border-width-default) solid var(--color-border-default);
-}
-
-/* ─── Footer row ─────────────────────────────────────────────────────────────── */
-
-.superui-tfoot .superui-th,
-.superui-tfoot .superui-td {
-  font-weight: var(--typography-weight-semibold);
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
-  border-block-end: none;
-}
-
-/* ─── Loading message ────────────────────────────────────────────────────────── */
-
-.superui-table__loading-message {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  color: var(--color-text-default);
-  padding: var(--spacing-16);
-}
-
-/* ─── Empty message ──────────────────────────────────────────────────────────── */
-
+.superui-table__loading-message,
 .superui-table__empty-message {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  color: var(--color-text-default);
-  padding: var(--spacing-16);
+  padding: var(--table-padding-x);
+  color: var(--color-text-subtle);
 }
 
 /* ─── Filter button ──────────────────────────────────────────────────────────── */

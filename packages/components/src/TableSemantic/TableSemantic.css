@@ -12,6 +12,12 @@
   transform: scale(1);
 }
 
+/* A table wider than its frame scrolls, and then takes focus. */
+.superui-table-semantic__wrapper:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
 .superui-table-semantic {
@@ -28,13 +34,13 @@
   position: sticky;
   inset-block-start: 0;
   text-align: start;
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-strong);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   background-color: var(--color-background-default);
   white-space: nowrap;
-  z-index: 1;
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  z-index: var(--z-semantic-raised);
+  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
 }
 
 /* ─── Head cell sortable ─────────────────────────────────────────────────────── */
@@ -45,12 +51,19 @@
 }
 
 .superui-table-semantic th[data-sortable]:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-.superui-table-semantic th[data-sortable]:hover {
-  background-color: var(--color-background-subtle);
+/* A layer over the background, because rows scroll under the header. */
+@media (hover: hover) {
+  .superui-table-semantic th[data-sortable]:hover {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-table-semantic th[data-sortable]:active {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
@@ -64,7 +77,7 @@
 /* ─── Divider: horizontal (default) ─────────────────────────────────────────── */
 
 .superui-table-semantic td {
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 .superui-table-semantic tr:last-child td {
@@ -75,18 +88,18 @@
 
 .superui-table-semantic--vertical th:not(:last-child),
 .superui-table-semantic--vertical td:not(:last-child) {
-  border-inline-end: var(--border-width-default) solid var(--color-border-default);
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* ─── Divider: grid ──────────────────────────────────────────────────────────── */
 
 .superui-table-semantic--grid {
-  border: var(--border-width-default) solid var(--color-border-default);
+  border: var(--border-width-divider) solid var(--table-divider);
 }
 
 .superui-table-semantic--grid th,
 .superui-table-semantic--grid td {
-  border: var(--border-width-default) solid var(--color-border-default);
+  border: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* ─── Divider: clean (no borders) ────────────────────────────────────────────── */
@@ -103,29 +116,35 @@
 
 .superui-table-semantic--compact th,
 .superui-table-semantic--compact td {
-  padding: var(--spacing-12);
+  padding: var(--table-padding-y-medium);
 }
 
 .superui-table-semantic--default th,
 .superui-table-semantic--default td {
-  padding: var(--spacing-16);
+  padding: var(--table-padding-x);
 }
 
 .superui-table-semantic--spacious th,
 .superui-table-semantic--spacious td {
-  padding: var(--spacing-24);
+  padding: var(--spacing-component-xl);
 }
 
 /* ─── Row hover ──────────────────────────────────────────────────────────────── */
 
-.superui-table-semantic tbody tr:hover {
-  background-color: var(--color-background-subtle);
+@media (hover: hover) {
+  .superui-table-semantic tbody tr:hover {
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+}
+
+.superui-table-semantic tbody tr:active {
+  background-image: linear-gradient(var(--table-row-layer-active) 0 0);
 }
 
 /* ─── Striped ───────────────────────────────────────────────────────────────── */
 
 .superui-table-semantic--striped tbody tr:nth-child(even) {
-  background-color: var(--color-background-subtle);
+  background-color: var(--table-row-striped);
 }
 
 /* ─── Hoverable (explicit opt-in) ────────────────────────────────────────────── */
@@ -140,5 +159,5 @@
 .superui-table-semantic__empty {
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
-  padding: var(--spacing-16);
+  padding: var(--table-padding-x);
 }

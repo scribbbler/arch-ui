@@ -143,9 +143,9 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
                       >
                         {col.title}
                         <span className="superui-data-table__sort-indicator" aria-hidden="true">
-                          {sortKey === col.key && sortDirection === 'asc' && <ArrowUpwardIcon size={16} />}
-                          {sortKey === col.key && sortDirection === 'desc' && <ArrowDownwardIcon size={16} />}
-                          {(sortKey !== col.key || sortDirection === 'none') && <SwapVertIcon size={16} />}
+                          {sortKey === col.key && sortDirection === 'asc' && <ArrowUpwardIcon className="superui-data-table__sort-icon" />}
+                          {sortKey === col.key && sortDirection === 'desc' && <ArrowDownwardIcon className="superui-data-table__sort-icon" />}
+                          {(sortKey !== col.key || sortDirection === 'none') && <SwapVertIcon className="superui-data-table__sort-icon" />}
                         </span>
                       </button>
                     ) : (

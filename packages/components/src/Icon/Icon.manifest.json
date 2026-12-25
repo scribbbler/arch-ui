@@ -55,11 +55,10 @@
     ]
   },
   "tokens": [
-    "color-text-default",
-    "color-text-subtle",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16"
+    "icon-size-large",
+    "icon-size-medium",
+    "icon-size-small",
+    "icon-size-xlarge",
+    "icon-size-xsmall"
   ]
 }

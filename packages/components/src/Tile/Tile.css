@@ -6,9 +6,9 @@
 
 .superui-tile {
   display: inline-block;
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-16);
-  min-width: var(--spacing-128);
+  border-radius: var(--tile-radius);
+  padding: var(--tile-padding);
+  min-width: var(--tile-min-width);
   text-decoration: none;
   -webkit-appearance: none;
   cursor: pointer;
@@ -16,9 +16,18 @@
   font: inherit;
   text-align: start;
   color: var(--color-text-default);
-  transition:
-    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-normal) var(--motion-semantic-easing-default);
+  transition: box-shadow var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
+}
+
+/* A see-through layer, so it works on every background. */
+@media (hover: hover) {
+  .superui-tile:hover:not(.superui-tile--disabled) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-tile:active:not(.superui-tile--disabled) {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
 /* ─── Tile kind: action (default) ────────────────────────────────────────────── */
@@ -27,40 +36,25 @@
   background-color: var(--color-background-muted);
 }
 
-.superui-tile--action:hover:not(.superui-tile--disabled) {
-  background-color: var(--color-background-subtle);
-}
-
-.superui-tile--action:active:not(.superui-tile--disabled) {
-  background-color: var(--color-background-subtle);
-}
-
 /* ─── Tile kind: selection ───────────────────────────────────────────────────── */
 
 .superui-tile--selection {
-  background-color: var(--color-background-default);
-  box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-border-default);
-}
-
-.superui-tile--selection:hover:not(.superui-tile--disabled) {
-  background-color: var(--color-background-subtle);
-}
-
-.superui-tile--selection:active:not(.superui-tile--disabled) {
-  background-color: var(--color-background-subtle);
+  background-color: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--tile-border);
 }
 
 /* ─── Selected ───────────────────────────────────────────────────────────────── */
 
 .superui-tile--selected {
-  box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-action-primary);
+  background-color: var(--tile-bg-selected);
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--tile-border-selected);
 }
 
 /* ─── Focus ──────────────────────────────────────────────────────────────────── */
 
 .superui-tile:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
@@ -72,7 +66,7 @@
 
 .superui-tile--disabled.superui-tile--selection {
   background-color: var(--color-background-default);
-  box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-border-disabled);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-disabled);
 }
 
 /* ─── Header container ───────────────────────────────────────────────────────── */
@@ -80,7 +74,7 @@
 .superui-tile__header {
   display: flex;
   align-items: center;
-  margin-block-end: var(--spacing-16);
+  margin-block-end: var(--spacing-component-lg);
 }
 
 .superui-tile__header--between {
@@ -102,7 +96,7 @@
 /* ─── Leading / Trailing content ─────────────────────────────────────────────── */
 
 .superui-tile__leading-content {
-  margin-inline-end: var(--spacing-8);
+  margin-inline-end: var(--spacing-component-sm);
   color: inherit;
 }
 
@@ -153,7 +147,7 @@
 
 .superui-tile__paragraph {
   margin: 0;
-  margin-block-start: var(--spacing-4);
+  margin-block-start: var(--spacing-component-xs);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: inherit;
@@ -164,7 +158,7 @@
 .superui-tile-group {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-16);
+  gap: var(--spacing-component-lg);
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */

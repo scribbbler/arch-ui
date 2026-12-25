@@ -105,11 +105,6 @@
       "count": 1
     }
   },
-  "packages/components/src/Card/Card.css": {
-    "superui/no-physical-properties": {
-      "count": 3
-    }
-  },
   "packages/components/src/Card/Card.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 3
@@ -158,19 +153,9 @@
       "count": 5
     }
   },
-  "packages/components/src/Divider/Divider.css": {
-    "superui/no-hardcoded-values": {
-      "count": 1
-    }
-  },
   "packages/components/src/Divider/Divider.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 2
-    }
-  },
-  "packages/components/src/DndList/DndList.css": {
-    "superui/no-hardcoded-values": {
-      "count": 4
     }
   },
   "packages/components/src/FileUpload/FileUpload.css": {

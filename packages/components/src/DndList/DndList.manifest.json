@@ -54,16 +54,21 @@
     ]
   },
   "tokens": [
-    "border-width-medium",
-    "color-background-default",
+    "border-width-focus",
+    "border-width-strong",
     "color-border-focus",
     "color-border-strong",
     "color-text-default",
     "color-text-subtle",
-    "shadow-md",
-    "spacing-16",
-    "spacing-24",
-    "spacing-4",
+    "dnd-list-bg",
+    "dnd-list-handle-size",
+    "dnd-list-shadow-drag",
+    "radius-component-lg",
+    "radius-component-sm",
+    "size-icon-large",
+    "size-text-height",
+    "spacing-component-lg",
+    "spacing-focus-offset",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height"
   ]

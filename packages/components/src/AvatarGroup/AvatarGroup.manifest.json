@@ -19,8 +19,8 @@
       "description": "Maximum number of avatars to display. Extras are collapsed into a '+N' overflow badge."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-      "default": "md",
+      "type": "'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge'",
+      "default": "medium",
       "description": "Size forwarded to each Avatar and the overflow badge. Controls visual dimensions."
     },
     "children": {
@@ -45,17 +45,22 @@
     ]
   },
   "tokens": [
+    "border-width-strong",
     "color-background-default",
     "color-background-muted",
     "color-text-default",
-    "radius-full",
-    "spacing-112",
-    "spacing-2",
-    "spacing-24",
-    "spacing-36",
-    "spacing-48",
-    "spacing-64",
-    "spacing-80",
+    "radius-component-full",
+    "size-media-large",
+    "size-media-medium",
+    "size-media-small",
+    "size-media-xlarge",
+    "size-media-xsmall",
+    "size-media-xxlarge",
+    "spacing-component-lg",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-component-xl",
+    "spacing-component-xs",
     "typography-scale-display-medium-font-size",
     "typography-scale-display-medium-font-weight",
     "typography-scale-heading-medium-font-size",

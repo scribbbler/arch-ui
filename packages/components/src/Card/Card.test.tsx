@@ -48,11 +48,11 @@ describe('Card — padding', () => {
     );
   });
 
-  it('defaults to spacing-component-md', () => {
+  it('defaults to card-padding', () => {
     const { container } = render(<Card>Content</Card>);
     const card = container.firstChild as HTMLElement;
     expect(card.style.getPropertyValue('--superui-card-padding')).toBe(
-      'var(--spacing-component-md)'
+      'var(--card-padding)'
     );
   });
 });

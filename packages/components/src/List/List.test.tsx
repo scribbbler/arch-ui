@@ -277,9 +277,9 @@ describe('ListItem — artwork', () => {
   };
 
   it.each([
-    ['small', 'var(--spacing-24)'],
-    ['medium', 'var(--spacing-36)'],
-    ['large', 'var(--spacing-48)'],
+    ['small', 'var(--size-media-xsmall)'],
+    ['medium', 'var(--size-media-small)'],
+    ['large', 'var(--size-media-medium)'],
   ] as const)('sizes a %s SVG that has no width', (size, expected) => {
     expect(getArtworkWidth(size, <svg viewBox="0 0 24 24" />)).toBe(expected);
   });
@@ -332,7 +332,7 @@ describe('ListItem — interactive', () => {
   it('shows a focus ring on the button', () => {
     renderItem();
     const getStyle = createStyleResolver(['List/List.css']);
-    expect(getStyle(screen.getByRole('button'), 'box-shadow', ['focus-visible'])).toContain(
+    expect(getStyle(screen.getByRole('button'), 'outline', ['focus-visible'])).toContain(
       'var(--color-border-focus)'
     );
   });

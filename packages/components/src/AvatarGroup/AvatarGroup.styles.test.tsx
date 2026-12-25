@@ -8,7 +8,7 @@ import { AvatarGroup } from './AvatarGroup';
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
 
 const resolveStyle = createStyleResolver(['AvatarGroup/AvatarGroup.css']);
-const overlap = 'calc(var(--superui-avatar-group-size) * -0.2)';
+const overlap = 'calc(-1 * var(--superui-avatar-group-overlap))';
 
 describe('AvatarGroup styles', () => {
   it('overlaps every avatar after the first, and the overflow count', () => {
@@ -24,5 +24,18 @@ describe('AvatarGroup styles', () => {
     expect(items[3]).toHaveTextContent('+2');
     const margins = items.map((item) => resolveStyle(item, 'margin-inline-start'));
     expect(margins).toEqual([expect.stringMatching(/^0(px)?$/), overlap, overlap, overlap]);
+  });
+
+  it('overlaps more at larger sizes', () => {
+    const overlapAt = (size: 'xsmall' | 'xxlarge') => {
+      const { container } = render(
+        <AvatarGroup size={size}>
+          <Avatar name="Ann" />
+        </AvatarGroup>
+      );
+      return resolveStyle(container.children[0], '--superui-avatar-group-overlap');
+    };
+    expect(overlapAt('xsmall')).toBe('var(--spacing-component-xs)');
+    expect(overlapAt('xxlarge')).toBe('var(--spacing-component-xl)');
   });
 });

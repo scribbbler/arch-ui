@@ -5,94 +5,105 @@
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
 .superui-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-background-default);
-  border: var(--border-width-strong) solid var(--color-border-default);
-  border-radius: var(--radius-xl);
+  box-sizing: border-box;
   overflow: hidden;
-  position: relative;
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: var(--card-radius);
+  background-color: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  color: var(--color-text-default);
 }
 
 /* ─── Clickable ──────────────────────────────────────────────────────────────── */
 
 .superui-card--clickable {
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
   appearance: none;
   font: inherit;
-  transition:
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.superui-card--clickable:hover {
-  box-shadow: var(--shadow-component-md);
-  background-color: var(--color-background-subtle);
-}
-
-.superui-card--clickable:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+@media (hover: hover) {
+  .superui-card--clickable:hover {
+    background-image: linear-gradient(var(--card-layer-hover) 0 0);
+  }
 }
 
 .superui-card--clickable:active {
-  box-shadow: var(--shadow-component-sm);
+  background-image: linear-gradient(var(--card-layer-active) 0 0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .superui-card--clickable {
-    transition: none;
-  }
+.superui-card--clickable:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Header image ───────────────────────────────────────────────────────────── */
 
 .superui-card__header-image {
   display: block;
-  object-fit: contain;
-  max-width: 100%;
-  border-top-left-radius: var(--radius-xl);
-  border-top-right-radius: var(--radius-xl);
+  max-inline-size: 100%;
+  object-fit: cover;
 }
 
 /* ─── Thumbnail ──────────────────────────────────────────────────────────────── */
 
 .superui-card__thumbnail {
-  float: right;
-  inline-size: var(--spacing-96);
-  block-size: var(--spacing-96);
+  float: inline-end;
+  inline-size: var(--card-thumbnail-size);
+  block-size: var(--card-thumbnail-size);
+  margin-block-end: var(--spacing-component-md);
+  margin-inline-start: var(--spacing-component-md);
   object-fit: cover;
-  border-radius: var(--radius-xl);
-  margin-block-end: var(--spacing-12);
-  margin-inline-start: var(--spacing-12);
+  border-radius: var(--radius-component-lg);
 }
 
 /* ─── Contents ───────────────────────────────────────────────────────────────── */
 
 .superui-card__contents {
-  padding: var(--spacing-16);
+  padding: var(--card-padding);
 }
 
 /* ─── Title ──────────────────────────────────────────────────────────────────── */
 
 .superui-card__title {
   margin: 0;
+  margin-block-end: var(--spacing-component-md);
   padding: 0;
-  margin-block-end: var(--spacing-12);
+  font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-small-font-size);
   font-weight: var(--typography-scale-heading-small-font-weight);
   line-height: var(--typography-scale-heading-small-line-height);
-  color: var(--color-text-default);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.superui-card__header {
+  padding-inline: var(--superui-card-padding, var(--card-padding));
+  padding-block: var(--superui-card-padding, var(--card-padding)) 0;
+  font-family: var(--typography-family-heading);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
+}
+
+/* Nothing below it brings its own space. */
+.superui-card__header:last-child {
+  padding-block-end: var(--superui-card-padding, var(--card-padding));
 }
 
 /* ─── Body ───────────────────────────────────────────────────────────────────── */
 
+/* The card clips at its corners, so there is always room for the focus ring of a full-width field. */
 .superui-card__body {
   flex: 1;
-  padding: var(--superui-card-padding, var(--spacing-component-md));
-  color: var(--color-text-default);
+  padding: max(
+    var(--superui-card-padding, var(--card-padding)),
+    calc(var(--border-width-focus) + var(--spacing-focus-offset))
+  );
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
@@ -104,16 +115,9 @@
   font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
-/* ─── Legacy sub-components (backwards compat) ───────────────────────────────── */
-
-.superui-card__header {
-  padding-inline: var(--superui-card-padding, var(--spacing-component-md));
-  padding-block: var(--spacing-12);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
-}
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
 
 .superui-card__footer {
-  padding-inline: var(--superui-card-padding, var(--spacing-component-md));
-  padding-block: var(--spacing-12);
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+  padding: var(--superui-card-padding, var(--card-padding));
+  border-block-start: var(--border-width-divider) solid var(--card-divider);
 }

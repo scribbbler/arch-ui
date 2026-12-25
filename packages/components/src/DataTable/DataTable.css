@@ -13,8 +13,14 @@
 .superui-data-table__wrapper {
   position: relative;
   overflow-x: auto;
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border: var(--border-width-default) solid var(--table-border);
+  border-radius: var(--table-radius);
+}
+
+/* A table wider than its frame scrolls, and then takes focus. */
+.superui-data-table__wrapper:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Table ─────────────────────────────────────────────────────────────────── */
@@ -34,12 +40,12 @@
 
 .superui-data-table__th {
   text-align: start;
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-strong);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-12);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--spacing-component-md);
+  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
   white-space: nowrap;
 }
 
@@ -51,35 +57,39 @@
   inline-size: var(--superui-data-table-col-width);
 }
 
-/* ─── Header cell hover ─────────────────────────────────────────────────────── */
-
-.superui-data-table__th:hover {
-  background-color: var(--color-background-muted);
-}
-
 /* ─── Sort Button ───────────────────────────────────────────────────────────── */
 
 .superui-data-table__sort-button {
   display: flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   inline-size: 100%;
   height: 100%;
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-12);
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--spacing-component-md);
   background: none;
   border: none;
   font: inherit;
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-strong);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   cursor: pointer;
   text-align: start;
 }
 
+@media (hover: hover) {
+  .superui-data-table__sort-button:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-data-table__sort-button:active {
+  background-color: var(--color-background-active);
+}
+
 .superui-data-table__sort-button:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 .superui-data-table__sort-indicator {
@@ -89,21 +99,33 @@
   color: var(--color-text-subtle);
 }
 
+.superui-data-table__sort-icon {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
 
-.superui-data-table__tbody .superui-data-table__tr:hover {
-  background-color: var(--color-background-subtle);
+@media (hover: hover) {
+  .superui-data-table__tbody .superui-data-table__tr:hover {
+    background-color: var(--table-row-layer-hover);
+  }
+}
+
+.superui-data-table__tbody .superui-data-table__tr:active {
+  background-color: var(--table-row-layer-active);
 }
 
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
 
 .superui-data-table__td {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-12);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  padding-block: var(--table-padding-y-small);
+  padding-inline: var(--spacing-component-md);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
   vertical-align: top;
   color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 .superui-data-table__tbody .superui-data-table__tr:last-child .superui-data-table__td {
@@ -113,7 +135,7 @@
 /* ─── Checkbox column ────────────────────────────────────────────────────────── */
 
 .superui-data-table__checkbox-cell {
-  padding-inline-end: var(--spacing-8);
+  padding-inline-end: var(--spacing-component-sm);
 }
 
 /* ─── Empty State ───────────────────────────────────────────────────────────── */
@@ -121,7 +143,7 @@
 .superui-data-table__empty {
   text-align: center;
   color: var(--color-text-default);
-  padding: var(--spacing-16);
+  padding: var(--table-padding-x);
   font-size: var(--typography-scale-paragraph-small-font-size);
 }
 
