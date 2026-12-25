@@ -441,6 +441,24 @@ export {
 
 // --- AI ---
 export {
+  AiChat,
+  AiStart,
+  AiIntro,
+  AiLauncher,
+  DEFAULT_AI_CHAT_LABELS,
+  DEFAULT_AI_START_LABELS,
+  DEFAULT_AI_INTRO_LABELS,
+  DEFAULT_AI_LAUNCHER_LABELS,
+  type AiChatLabels,
+  type AiChatProps,
+  type AiStartLabels,
+  type AiStartProps,
+  type AiIntroLabels,
+  type AiIntroProps,
+  type AiLauncherLabels,
+  type AiLauncherProps,
+} from "./AiChat";
+export {
   AiMessage,
   AiLabel,
   DEFAULT_AI_MESSAGE_LABELS,
