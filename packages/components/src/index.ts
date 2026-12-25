@@ -450,6 +450,13 @@ export {
   type AiSourceListProps,
   type AiSourceProps,
 } from "./AiSource";
+export {
+  AiFeedback,
+  DEFAULT_AI_FEEDBACK_LABELS,
+  type AiFeedbackLabels,
+  type AiFeedbackProps,
+  type AiFeedbackValue,
+} from "./AiFeedback";
 
 // --- Announcer ---
 export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
