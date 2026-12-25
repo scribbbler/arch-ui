@@ -45,6 +45,9 @@ const show = (props: Partial<DataTableProps<Firing>> = {}) =>
 
 const getNames = () => screen.getAllByRole('rowheader').map((cell) => cell.textContent);
 
+/** The line above the table. The announcer can have the same words. */
+const getCount = () => document.querySelector('.superui-data-table__bar .superui-data-table__count');
+
 afterEach(() => vi.restoreAllMocks());
 
 /* ─── Sorting and column types ───────────────────────────────────────────────── */
@@ -102,7 +105,7 @@ describe('DataTable — search', () => {
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'cafe');
     expect(getNames()).toEqual(['Café mugs']);
     expect(container.querySelector('mark')).toHaveTextContent('Café');
-    expect(screen.getByText('1 of 4 rows')).toBeInTheDocument();
+    expect(getCount()).toHaveTextContent('1 of 4 rows');
   });
 
   it('announces the result once people stop typing', async () => {
@@ -166,7 +169,7 @@ describe('DataTable — filters', () => {
     expect(screen.getByText('Cone: from 7')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Filters (2)' })).toBeInTheDocument();
     await user.selectOptions(screen.getByRole('combobox', { name: 'Shared' }), 'Yes');
-    expect(screen.getByText('0 of 4 rows')).toBeInTheDocument();
+    expect(getCount()).toHaveTextContent('0 of 4 rows');
   });
 
   it('gives focus back when a tag is removed or the panel closes', async () => {
@@ -202,7 +205,7 @@ describe('DataTable — selection', () => {
     const { container } = show({ isSelectable: true, onSelectionChange });
     await user.click(screen.getByRole('checkbox', { name: 'Select Raku' }));
     expect(onSelectionChange).toHaveBeenCalledWith([3]);
-    expect(screen.getByText('1 selected')).toBeInTheDocument();
+    expect(getCount()).toHaveTextContent('1 selected');
     expect(screen.getByRole('checkbox', { name: 'Select all 4 rows' })).toBePartiallyChecked();
     expect(screen.getByRole('row', { name: /Raku/ })).toHaveClass('superui-data-table__tr--selected');
     expect(await axe(container)).toHaveNoViolations();
@@ -212,9 +215,9 @@ describe('DataTable — selection', () => {
     const user = userEvent.setup();
     show({ data: many, isSelectable: true, defaultPageSize: 10 });
     await user.click(screen.getByRole('checkbox', { name: 'Select all 10 rows' }));
-    expect(screen.getByText('10 selected')).toBeInTheDocument();
+    expect(getCount()).toHaveTextContent('10 selected');
     await user.click(screen.getByRole('button', { name: 'Select all 45' }));
-    expect(screen.getByText('45 selected, 35 not shown')).toBeInTheDocument();
+    expect(getCount()).toHaveTextContent('45 selected, 35 not shown');
   });
 
   it('gives actions the selected rows, and focus a place to go', async () => {
@@ -255,7 +258,7 @@ describe('DataTable — selection', () => {
     show({ isSelectable: true, canSelectRow: (row) => row.isShared, getRowName: (row) => `firing ${row.id}` });
     expect(screen.getByRole('checkbox', { name: 'Select firing 2' })).toBeDisabled();
     await user.click(screen.getByRole('checkbox', { name: 'Select all 2 rows' }));
-    expect(screen.getByText('2 selected')).toBeInTheDocument();
+    expect(getCount()).toHaveTextContent('2 selected');
   });
 
   it('has a named column for row actions, and marks a row', () => {
@@ -454,7 +457,7 @@ describe('DataTable — look and words', () => {
       labels: { search: 'Zoeken', rows: (matching) => `${matching} rijen`, selectRow: (row) => `Kies ${row}` },
     });
     expect(screen.getByRole('searchbox', { name: 'Zoeken' })).toBeInTheDocument();
-    expect(screen.getByText('4 rijen')).toBeInTheDocument();
+    expect(getCount()).toHaveTextContent('4 rijen');
     expect(screen.getByRole('checkbox', { name: 'Kies Raku' })).toBeInTheDocument();
   });
 

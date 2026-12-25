@@ -358,7 +358,12 @@
   background-color: var(--color-background-default);
 }
 
-.superui-data-table__tr > .superui-data-table__cell--pinned-last {
+/* Drawn on top, so the cell keeps the width that was measured. */
+.superui-data-table__tr > .superui-data-table__cell--pinned-last::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
   border-inline-end: var(--border-width-divider) solid var(--table-divider);
 }
 

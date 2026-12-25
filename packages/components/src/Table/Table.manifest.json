@@ -142,6 +142,7 @@
     "table-scroll-width",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
-    "z-semantic-raised"
+    "z-semantic-raised",
+    "z-semantic-sticky"
   ]
 }
