@@ -13,6 +13,11 @@
   padding-inline: var(--spacing-component-xs);
 }
 
+/* Pages often put space between list items. Here it would move the lines. */
+.superui-progress-steps__step {
+  margin-block: 0;
+}
+
 /* ─── Horizontal (default) ───────────────────────────────────────────────────── */
 
 .superui-progress-steps--horizontal {
@@ -82,6 +87,12 @@
 .superui-progress-steps--vertical .superui-progress-steps__text {
   min-inline-size: 0;
   padding-block-start: var(--spacing-component-sm);
+}
+
+/* Starts where the words start. */
+.superui-progress-steps__content {
+  margin-block-start: var(--spacing-component-lg);
+  margin-inline-start: calc(var(--progress-steps-marker-size) + var(--spacing-container-gap-medium));
 }
 
 /* ─── Connector: completed ───────────────────────────────────────────────────── */
@@ -154,4 +165,94 @@
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-subtle);
+}
+
+.superui-progress-steps__optional {
+  display: block;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  color: var(--color-text-subtle);
+}
+
+/* ─── Icon ───────────────────────────────────────────────────────────────────── */
+
+.superui-progress-steps__circle > svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+/* ─── Dots ───────────────────────────────────────────────────────────────────── */
+
+.superui-progress-steps--dots {
+  --progress-steps-marker-size: var(--progress-steps-dot-size);
+}
+
+/* An empty circle for what comes next, so it stands out from the page. */
+.superui-progress-steps--dots .superui-progress-steps__step--upcoming .superui-progress-steps__circle {
+  box-sizing: border-box;
+  border: var(--border-width-strong) solid var(--color-icon-subtle);
+  background-color: transparent;
+}
+
+/* The dot sits in the middle of the first line of text. */
+.superui-progress-steps--dots.superui-progress-steps--vertical .superui-progress-steps__circle {
+  margin-block-start: calc((var(--typography-scale-label-medium-line-height) - var(--progress-steps-marker-size)) / 2);
+}
+
+.superui-progress-steps--dots.superui-progress-steps--vertical .superui-progress-steps__text {
+  padding-block-start: 0;
+}
+
+.superui-progress-steps--dots.superui-progress-steps--vertical .superui-progress-steps__step:not(:last-child)::after {
+  inset-block-start: calc((var(--typography-scale-label-medium-line-height) + var(--progress-steps-marker-size)) / 2 + var(--spacing-component-sm));
+  inset-block-end: calc((var(--progress-steps-marker-size) - var(--typography-scale-label-medium-line-height)) / 2 + var(--spacing-component-sm));
+}
+
+/* ─── Error ──────────────────────────────────────────────────────────────────── */
+
+.superui-progress-steps__step--error .superui-progress-steps__circle,
+.superui-progress-steps--dots .superui-progress-steps__step--error .superui-progress-steps__circle {
+  background-color: var(--progress-steps-marker-bg-error);
+  border-color: var(--progress-steps-marker-bg-error);
+  color: var(--progress-steps-marker-text-error);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+}
+
+.superui-progress-steps__step--error .superui-progress-steps__circle::before {
+  border-color: var(--progress-steps-marker-bg-error);
+}
+
+.superui-progress-steps__step--error .superui-progress-steps__label,
+.superui-progress-steps__step--error .superui-progress-steps__description {
+  color: var(--color-text-danger);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so markers get an edge. Lines and dots of steps that are
+   done are drawn in the text color, and the rest is thinner or empty. */
+
+@media (forced-colors: active) {
+  .superui-progress-steps__circle {
+    box-sizing: border-box;
+    border: var(--border-width-default) solid;
+  }
+
+  .superui-progress-steps .superui-progress-steps__step:not(:last-child)::after {
+    background-color: GrayText;
+  }
+
+  .superui-progress-steps .superui-progress-steps__step--completed:not(:last-child)::after {
+    background-color: CanvasText;
+  }
+
+  .superui-progress-steps--dots .superui-progress-steps__step--completed .superui-progress-steps__circle,
+  .superui-progress-steps--dots .superui-progress-steps__step--current .superui-progress-steps__circle {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: CanvasText;
+  }
+
+  .superui-progress-steps--dots .superui-progress-steps__step--current .superui-progress-steps__circle::before {
+    border-color: CanvasText;
+  }
 }

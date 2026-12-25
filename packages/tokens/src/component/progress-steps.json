@@ -23,6 +23,18 @@
     "line-width": {
       "$value": "{size.track.small}",
       "$type": "dimension"
+    },
+    "marker-bg-error": {
+      "$value": "{color.feedback.danger-text}",
+      "$type": "color"
+    },
+    "marker-text-error": {
+      "$value": "{color.feedback.danger-bg}",
+      "$type": "color"
+    },
+    "dot-size": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
     }
   }
 }

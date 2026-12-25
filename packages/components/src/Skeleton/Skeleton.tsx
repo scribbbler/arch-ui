@@ -12,6 +12,10 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLSpanElement> {
   width?: string;
   /** Block size override. Accepts any CSS value. For circular variant, matches width when omitted. */
   height?: string;
+  /** Shows this many lines of text. The last one is shorter, like the end of a paragraph. */
+  rows?: number;
+  /** Takes all the space of the element around it, in both directions. */
+  fillSpace?: boolean;
   /** Whether to show the shimmer animation. Defaults to true. Has no effect when prefers-reduced-motion is set. */
   animated?: boolean;
   /** Additional CSS class names applied to the root element. */
@@ -24,11 +28,11 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLSpanElement> {
  * Skeleton
  *
  * A decorative placeholder shown while content is loading.
- * Always aria-hidden — pair with aria-busy on the parent container
- * so screen readers know content is pending.
+ * Always aria-hidden. Put it in a SkeletonGroup, which tells screen readers
+ * that something is loading.
  *
  * @example
- * <Skeleton variant="text" />
+ * <Skeleton rows={3} />
  * <Skeleton variant="circular" width="40px" height="40px" />
  * <Skeleton variant="rectangular" width="100%" height="120px" />
  */
@@ -37,6 +41,8 @@ const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
     variant = 'text',
     width,
     height,
+    rows = 1,
+    fillSpace = false,
     animated = true,
     className,
     style,
@@ -44,10 +50,13 @@ const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
   },
   ref
 ) {
+  const hasRows = variant === 'text' && rows > 1;
+
   const classes = [
     'superui-skeleton',
-    `superui-skeleton--${variant}`,
-    animated ? 'superui-skeleton--animated' : '',
+    hasRows ? 'superui-skeleton--rows' : `superui-skeleton--${variant}`,
+    fillSpace ? 'superui-skeleton--fill' : '',
+    animated && !hasRows ? 'superui-skeleton--animated' : '',
     className,
   ]
     .filter(Boolean)
@@ -76,7 +85,15 @@ const Skeleton = forwardRef<HTMLSpanElement, SkeletonProps>(function Skeleton(
       aria-hidden="true"
       className={classes}
       style={mergedStyle}
-    />
+    >
+      {hasRows &&
+        Array.from({ length: rows }, (_, index) => (
+          <span
+            key={index}
+            className={`superui-skeleton__row${animated ? ' superui-skeleton__row--animated' : ''}`}
+          />
+        ))}
+    </span>
   );
 });
 

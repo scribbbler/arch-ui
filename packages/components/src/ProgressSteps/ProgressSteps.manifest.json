@@ -5,20 +5,24 @@
   "status": "stable",
   "accessibility": {
     "role": "list",
-    "ariaAttributes": ["aria-current"],
+    "ariaAttributes": [
+      "aria-current"
+    ],
     "notes": [
       "The root element is an <ol> (ordered list) to convey step sequence to screen readers.",
       "The current step item has aria-current='step'.",
       "Completed steps have a visible checkmark icon inside the circle to convey state without relying on colour alone.",
       "Step labels and optional descriptions are always visible as text.",
-      "The component is not interactive — it is display-only. Navigation is the responsibility of the parent."
-    ]
+      "The current step is read as \"Step 2 of 5: Payment\". A step that is done or has a problem says so after its name.",
+      "The content of the current step shows under it, in a vertical list only."
+    ],
+    "keyboardInteraction": []
   },
   "props": {
     "steps": {
-      "type": "Array<{ label: string; description?: string }>",
+      "type": "ProgressStep[]",
       "default": "[]",
-      "description": "Ordered array of step descriptors. Each item must have a label; description is optional."
+      "description": "The steps, in order. Each has a label, and may have a description, icon, hasError, isOptional and content (what people do in the step)."
     },
     "currentStep": {
       "type": "number",
@@ -30,6 +34,15 @@
       "default": "horizontal",
       "description": "Layout direction. horizontal: steps arranged in a row. vertical: steps stacked with connecting line on the inline-start side."
     },
+    "marker": {
+      "type": "'number' | 'dot'",
+      "default": "number",
+      "description": "What marks a step: its number or icon, or a small dot."
+    },
+    "labels": {
+      "type": "Partial<ProgressStepsLabels>",
+      "description": "Replaces the built-in words: position, done, error, optional."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -40,7 +53,8 @@
     "do": [
       "Keep labels short (1–4 words) — long labels overflow in horizontal orientation.",
       "Always set currentStep to the active step index so users know where they are.",
-      "Use vertical orientation when step labels are long or on narrow screens."
+      "Use vertical orientation when step labels are long or on narrow screens.",
+      "Say what is wrong in the description of a step with hasError."
     ],
     "dont": [
       "Do not use ProgressSteps as a navigation component — use Tabs or a custom nav instead.",
@@ -49,18 +63,25 @@
     ]
   },
   "tokens": [
+    "border-width-default",
     "border-width-strong",
     "color-background-subtle",
+    "color-icon-subtle",
+    "color-text-danger",
     "color-text-default",
     "color-text-subtle",
+    "progress-steps-dot-size",
     "progress-steps-line",
     "progress-steps-line-complete",
     "progress-steps-line-width",
     "progress-steps-marker-bg-active",
+    "progress-steps-marker-bg-error",
     "progress-steps-marker-size",
     "progress-steps-marker-text-active",
+    "progress-steps-marker-text-error",
     "radius-component-full",
     "size-icon-small",
+    "spacing-component-lg",
     "spacing-component-sm",
     "spacing-component-xl",
     "spacing-component-xs",

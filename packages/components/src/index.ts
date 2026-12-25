@@ -87,16 +87,27 @@ export {
   type UseFileUploadsOptions,
 } from "./FileUpload";
 export { Spinner, type SpinnerProps, type SpinnerSize } from "./Spinner";
-export { Skeleton, type SkeletonProps, type SkeletonVariant } from "./Skeleton";
+export {
+  Skeleton,
+  SkeletonGroup,
+  type SkeletonGroupLabels,
+  type SkeletonGroupProps,
+  type SkeletonProps,
+  type SkeletonVariant,
+} from "./Skeleton";
 export {
   ProgressBar,
+  type ProgressBarLabels,
   type ProgressBarProps,
   type ProgressBarSize,
+  type ProgressBarStatus,
 } from "./ProgressBar";
 export {
   ProgressSteps,
   type ProgressStepsProps,
   type ProgressStep,
+  type ProgressStepsLabels,
+  type ProgressStepsMarker,
   type ProgressStepsOrientation,
 } from "./ProgressSteps";
 export { Badge, type BadgeProps, type BadgeVariant, type BadgeSize, type BadgeEmphasis, type BadgePlacement } from "./Badge";

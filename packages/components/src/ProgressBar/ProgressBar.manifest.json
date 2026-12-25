@@ -9,21 +9,25 @@
       "aria-valuenow",
       "aria-valuemin",
       "aria-valuemax",
-      "aria-label"
+      "aria-label",
+      "aria-valuetext",
+      "aria-describedby"
     ],
     "notes": [
       "role='progressbar' is always present.",
-      "aria-valuemin is always 0 and aria-valuemax is always 100.",
       "aria-valuenow is set to the value prop when determinate; omitted when indeterminate.",
       "aria-label must be provided via the label prop to give the progress bar an accessible name.",
-      "When prefers-reduced-motion is set, the indeterminate animation is disabled and the bar shows at 50% width instead."
-    ]
+      "When prefers-reduced-motion is set, the indeterminate animation is disabled and the bar shows at 50% width instead.",
+      "With steps, screen readers hear \"2 of 4\".",
+      "A failure is announced once. The error text is linked to the bar."
+    ],
+    "keyboardInteraction": []
   },
   "props": {
     "value": {
       "type": "number",
-      "default": 0,
-      "description": "Current progress value between 0 and 100. Ignored when indeterminate=true."
+      "default": "min",
+      "description": "How far it is, between min and max. Ignored when indeterminate is true."
     },
     "indeterminate": {
       "type": "boolean",
@@ -31,24 +35,54 @@
       "description": "When true, the bar animates continuously to indicate an operation of unknown duration."
     },
     "size": {
-      "type": "'sm' | 'md'",
+      "type": "'sm' | 'md' | 'lg'",
       "default": "md",
-      "description": "Height of the progress bar track. sm=2px, md=4px."
+      "description": "How thick the bar is: 2, 4 or 8 pixels."
     },
     "label": {
       "type": "string",
-      "default": "undefined",
-      "description": "Accessible label applied as aria-label. Always required for screen-reader users."
+      "description": "What is in progress. The name for screen readers. Always give one."
     },
     "successValue": {
       "type": "number",
-      "default": 100,
-      "description": "Value at which the bar switches to a success state (green fill). Defaults to 100."
+      "default": "max",
+      "description": "The value at which the bar turns green."
     },
     "showLabel": {
       "type": "boolean",
-      "default": false,
-      "description": "When true, renders a percentage label alongside the progress bar. Hidden for indeterminate mode."
+      "default": "false",
+      "description": "Shows the value under the bar: a percentage, or steps such as \"2 of 4\"."
+    },
+    "min": {
+      "type": "number",
+      "default": "0",
+      "description": "The value at the start."
+    },
+    "max": {
+      "type": "number",
+      "default": "100",
+      "description": "The value at the end."
+    },
+    "steps": {
+      "type": "number",
+      "description": "Cuts the bar into this many equal parts."
+    },
+    "status": {
+      "type": "'active' | 'paused' | 'done' | 'failed'",
+      "description": "How it is going. Without it, the bar is done at successValue."
+    },
+    "errorMessage": {
+      "type": "ReactNode",
+      "description": "What went wrong and what to do now. Shows under the bar when status is 'failed'."
+    },
+    "hasBackground": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts a solid background behind the bar, for use on a photo or a map."
+    },
+    "labels": {
+      "type": "Partial<ProgressBarLabels>",
+      "description": "Replaces the built-in words: value, step, paused, failed, failedMessage."
     },
     "className": {
       "type": "string",
@@ -60,36 +94,41 @@
     "do": [
       "Always provide a label for screen readers.",
       "Use indeterminate when the operation duration is unknown.",
-      "Clamp the value prop between 0 and 100 before passing it in."
+      "Say what went wrong and what to do now in errorMessage."
     ],
     "dont": [
-      "Do not pass a value outside 0–100 — results are undefined.",
-      "Do not use a ProgressBar for multi-step flows — use ProgressSteps instead.",
-      "Do not apply inline styles — use the className prop and extend via CSS tokens."
+      "Do not apply inline styles — use the className prop and extend via CSS tokens.",
+      "Do not use a ProgressBar when each step needs a name — use ProgressSteps instead."
     ]
   },
   "tokens": [
-    "color-icon-success",
+    "border-width-default",
+    "color-text-danger",
     "color-text-default",
     "motion-semantic-duration-loop",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
+    "progress-bar-bg",
     "progress-bar-fill",
+    "progress-bar-fill-done",
+    "progress-bar-fill-failed",
+    "progress-bar-fill-paused",
     "progress-bar-height",
     "progress-bar-radius",
     "progress-bar-track",
+    "radius-component-md",
+    "shadow-component-sm",
+    "size-icon-small",
     "size-track-large",
     "size-track-small",
     "spacing-component-lg",
+    "spacing-component-md",
+    "spacing-component-xs",
     "spacing-control-gap",
-    "typography-scale-label-large-font-size",
-    "typography-scale-label-large-font-weight",
-    "typography-scale-label-large-line-height",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-font-weight",
     "typography-scale-label-medium-line-height",
-    "typography-scale-label-small-font-size",
-    "typography-scale-label-small-font-weight",
-    "typography-scale-label-small-line-height"
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

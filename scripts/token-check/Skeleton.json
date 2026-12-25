@@ -1,6 +1,6 @@
 {
   "allow": {
-    "Skeleton.css | .superui-skeleton--animated | background-size | raw share | 400%": "Four times as wide as the box, so the shimmer has room to move.",
-    "Skeleton.css | .superui-skeleton__row--animated | background-size | raw share | 400%": "Four times as wide as the box, so the shimmer has room to move."
+    "Skeleton.css | .superui-skeleton--animated, .superui-skeleton__row--animated | background-size | raw share | 400%": "Four times as wide as the box, so the shimmer has room to move.",
+    "Skeleton.css | .superui-skeleton__row:last-child | inline-size | raw share | 60%": "The last line of a paragraph is shorter than the rest, at every width."
   }
 }

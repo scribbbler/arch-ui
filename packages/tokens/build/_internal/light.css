@@ -1034,6 +1034,10 @@
   --progress-bar-radius: var(--radius-component-full);
   --progress-bar-track: var(--color-background-track);
   --progress-bar-fill: var(--color-accent-border);
+  --progress-bar-fill-paused: var(--color-icon-subtle);
+  --progress-bar-fill-done: var(--color-icon-success);
+  --progress-bar-fill-failed: var(--color-icon-danger);
+  --progress-bar-bg: var(--color-surface-overlay);
   --progress-circle-track: var(--color-background-track);
   --progress-circle-fill: var(--color-accent-border);
   --progress-circle-fill-paused: var(--color-icon-subtle);
@@ -1055,6 +1059,9 @@
   --progress-steps-line: var(--color-border-divider);
   --progress-steps-line-complete: var(--color-accent-border);
   --progress-steps-line-width: var(--size-track-small);
+  --progress-steps-marker-bg-error: var(--color-feedback-danger-text);
+  --progress-steps-marker-text-error: var(--color-feedback-danger-bg);
+  --progress-steps-dot-size: var(--size-mark-large);
   --radio-size: var(--size-selection-box);
   --radio-dot-size: var(--size-selection-dot);
   --radio-radius: var(--radius-component-full);

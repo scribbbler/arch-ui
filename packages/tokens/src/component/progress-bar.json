@@ -15,6 +15,22 @@
     "fill": {
       "$value": "{color.accent.border}",
       "$type": "color"
+    },
+    "fill-paused": {
+      "$value": "{color.icon.subtle}",
+      "$type": "color"
+    },
+    "fill-done": {
+      "$value": "{color.icon.success}",
+      "$type": "color"
+    },
+    "fill-failed": {
+      "$value": "{color.icon.danger}",
+      "$type": "color"
+    },
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
     }
   }
 }
