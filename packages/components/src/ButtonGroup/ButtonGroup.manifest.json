@@ -14,7 +14,7 @@
     ],
     "notes": [
       "Each child Button receives isSelected which sets aria-pressed.",
-      "When disabled is true on the group, all child buttons are disabled and show their disabled colors.",
+      "When disabled is true on the group, all child buttons are disabled and show their disabled colors. A child with its own disabled stays disabled when the group isn't.",
       "The root element has role=\"group\" to associate the buttons semantically."
     ]
   },
@@ -50,7 +50,7 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables all buttons in the group."
+      "description": "Disables all buttons in the group. To disable one button, set disabled on that button."
     },
     "children": {
       "type": "ReactNode",

@@ -19,7 +19,7 @@ export interface ButtonGroupProps {
   shape?: ButtonShape;
   /** Kind applied to all child buttons. Defaults to 'secondary'. */
   kind?: ButtonKind;
-  /** Disables the entire group. */
+  /** Disables the entire group. To disable one button, set `disabled` on that button. */
   disabled?: boolean;
   /** Button elements to render inside the group. */
   children?: React.ReactNode;
@@ -96,22 +96,24 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
       {Children.map(flatten(children), (child, index) => {
         if (!isValidElement(child)) return child;
 
+        const button = child as React.ReactElement<Record<string, unknown>>;
         const childSelected = isSelected(index, selected);
+        const childDisabled = disabled || Boolean(button.props.disabled);
 
-        return cloneElement(child as React.ReactElement<Record<string, unknown>>, {
+        return cloneElement(button, {
           kind,
           size,
           shape,
-          disabled,
+          disabled: childDisabled,
           isSelected: childSelected,
           className: [
             'superui-button-group__item',
-            (child as React.ReactElement<Record<string, unknown>>).props.className,
+            button.props.className,
           ]
             .filter(Boolean)
             .join(' '),
           onClick: (event: React.MouseEvent) => {
-            if (!disabled && onChange) {
+            if (!childDisabled && onChange) {
               onChange(event, index);
             }
           },

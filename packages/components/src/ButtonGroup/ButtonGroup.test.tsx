@@ -112,6 +112,36 @@ describe('ButtonGroup — disabled', () => {
     );
     expect(screen.getByRole('group')).toHaveClass('superui-button-group--disabled');
   });
+
+  it('keeps a button disabled that is disabled itself', async () => {
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+    const onChange = vi.fn();
+    render(
+      <ButtonGroup onChange={onChange}>
+        <Button>A</Button>
+        <Button disabled>B</Button>
+        <Button as="a" href="#c" disabled>C</Button>
+      </ButtonGroup>,
+    );
+    expect(screen.getByRole('button', { name: 'A' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'B' })).toBeDisabled();
+    expect(screen.getByText('C').closest('a')).toHaveAttribute('aria-disabled', 'true');
+    await user.click(screen.getByText('B'));
+    await user.click(screen.getByText('C'));
+    expect(onChange).not.toHaveBeenCalled();
+    await user.click(screen.getByText('A'));
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(expect.anything(), 0);
+  });
+
+  it('disables every button of a disabled group, whatever they say themselves', () => {
+    render(
+      <ButtonGroup disabled>
+        <Button disabled={false}>A</Button>
+        <Button>B</Button>
+      </ButtonGroup>,
+    );
+    screen.getAllByRole('button').forEach((button) => expect(button).toBeDisabled());
+  });
 });
 
 /* ─── Accessibility ─────────────────────────────────────────────────────────── */
