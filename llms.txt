@@ -111,9 +111,10 @@ Spinner — A circular loading indicator respecting prefers-reduced-motion.
 Stack — Vertical flex layout with token-based gap.
 Stepper — A numeric input with increment/decrement buttons.
 SystemBanner — A system-level banner displayed at the top of the page for critical system messages, maintenance notices, or service degradation alerts.
-Table — A semantic HTML table with striped rows, bordered cells, and size presets.
-TableGrid — A CSS Grid-based table layout for complex data display.
-TableSemantic — A simple semantic HTML table wrapper with consistent styling.
+Table — A semantic HTML table with line styles, sizes, sortable headers, pinned header and first column, and loading and empty rows. Start here for facts people compare.
+TableGrid — A CSS Grid-based table for columns of any width, cells that span, and cells people edit with the arrow keys.
+TableSemantic — Styles around your own HTML table. Has line styles, sizes, and a header that stays in view.
+TableData — The useTableData hook. Sorts, filters, searches, selects and pages rows for any table. Draws nothing.
 Tabs — Horizontal and vertical tabs with line and enclosed variants.
 TabsMotion — An animated tab component with a sliding underline indicator that transitions smoothly between the active tabs.
 Tag — A removable categorisation label with optional icon.

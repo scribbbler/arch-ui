@@ -1,6 +1,10 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
+import { TableSortButton } from '../Table';
+import { createStyleResolver } from '../test-utils/cascade';
 import { TableSemantic } from './TableSemantic';
 
 /* ─── Smoke ─────────────────────────────────────────────────────────────────── */
@@ -89,5 +93,68 @@ describe('TableSemantic — forwardRef', () => {
     render(<TableSemantic ref={ref} />);
     expect(ref.current).not.toBeNull();
     expect(ref.current?.tagName).toBe('TABLE');
+  });
+});
+
+/* ─── Lines, height and sorting ─────────────────────────────────────────────── */
+
+describe('TableSemantic — lines, height and sorting', () => {
+  const resolveStyle = createStyleResolver(['Table/Table.css', 'TableSemantic/TableSemantic.css']);
+  const renderFirings = (props: React.ComponentProps<typeof TableSemantic> = {}) => {
+    const onSort = vi.fn();
+    const view = render(
+      <TableSemantic {...props}>
+        <caption>Firings</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">
+              <TableSortButton direction="asc" onClick={onSort}>Kiln</TableSortButton>
+            </th>
+            <th scope="col">Cone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Small</td><td>6</td></tr>
+          <tr><td>Large</td><td>10</td></tr>
+        </tbody>
+      </TableSemantic>
+    );
+    return { ...view, onSort };
+  };
+
+  it.each([
+    ['vertical', 'superui-table-semantic--vertical'],
+    ['grid', 'superui-table-semantic--grid'],
+    ['none', 'superui-table-semantic--clean'],
+  ] as const)('draws lines="%s"', (lines, name) => {
+    renderFirings({ lines });
+    expect(screen.getByRole('table')).toHaveClass(name);
+  });
+
+  it('draws only the lines you ask for', () => {
+    const { unmount } = renderFirings({ lines: 'vertical' });
+    expect(resolveStyle(screen.getByText('Small'), 'border-block-end')).toBe('none');
+    expect(resolveStyle(screen.getByText('Small'), 'border-inline-end')).toContain('var(--table-divider)');
+    unmount();
+    renderFirings({ lines: 'grid' });
+    expect(resolveStyle(screen.getByText('Large'), 'border-block-end')).toContain('var(--table-divider)');
+  });
+
+  it('limits its height on the frame, and passes other attributes to the table', () => {
+    renderFirings({ maxHeight: '200px', id: 'firings' });
+    const table = screen.getByRole('table', { name: 'Firings' });
+    expect(table).toHaveAttribute('id', 'firings');
+    expect(table.parentElement?.style.getPropertyValue('--superui-table-semantic-max-height')).toBe('200px');
+  });
+
+  it('has a sort button that fills the header', async () => {
+    const user = userEvent.setup();
+    const { container, onSort } = renderFirings({ size: 'compact' });
+    const button = screen.getByRole('button', { name: 'Kiln' });
+    await user.click(button);
+    expect(onSort).toHaveBeenCalledOnce();
+    expect(resolveStyle(button.parentElement as Element, 'padding')).toBe('0px');
+    expect(resolveStyle(button, 'padding')).toBe('var(--table-padding-y-medium)');
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

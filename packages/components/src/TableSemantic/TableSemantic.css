@@ -12,10 +12,19 @@
   transform: scale(1);
 }
 
+.superui-table-semantic__wrapper--limited {
+  max-block-size: var(--superui-table-semantic-max-height);
+}
+
 /* A table wider than its frame scrolls, and then takes focus. */
 .superui-table-semantic__wrapper:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* Around the frame, because the pinned header would cover a ring inside it. */
+.superui-table-semantic__wrapper--limited:focus-visible {
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
@@ -43,27 +52,13 @@
   border-block-end: var(--border-width-divider) solid var(--color-border-strong);
 }
 
-/* ─── Head cell sortable ─────────────────────────────────────────────────────── */
-
-.superui-table-semantic th[data-sortable] {
-  cursor: pointer;
-  outline: none;
-}
-
-.superui-table-semantic th[data-sortable]:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--border-width-focus));
-}
-
-/* A layer over the background, because rows scroll under the header. */
-@media (hover: hover) {
-  .superui-table-semantic th[data-sortable]:hover {
-    background-image: linear-gradient(var(--color-background-hover) 0 0);
-  }
-}
-
-.superui-table-semantic th[data-sortable]:active {
-  background-image: linear-gradient(var(--color-background-active) 0 0);
+/* A caption in the table's own voice, like Table's. */
+.superui-table-semantic caption {
+  padding: var(--table-padding-y-medium);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  text-align: start;
 }
 
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
@@ -86,20 +81,28 @@
 
 /* ─── Divider: vertical ──────────────────────────────────────────────────────── */
 
+.superui-table-semantic--vertical tbody td {
+  border-block-end: none;
+}
+
 .superui-table-semantic--vertical th:not(:last-child),
 .superui-table-semantic--vertical td:not(:last-child) {
   border-inline-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* ─── Divider: grid ──────────────────────────────────────────────────────────── */
+/* The frame draws the top and the start, and each cell its bottom and end. So no line is double. */
 
 .superui-table-semantic--grid {
-  border: var(--border-width-divider) solid var(--table-divider);
+  border-block-start: var(--border-width-divider) solid var(--table-divider);
+  border-inline-start: var(--border-width-divider) solid var(--table-divider);
 }
 
 .superui-table-semantic--grid th,
-.superui-table-semantic--grid td {
-  border: var(--border-width-divider) solid var(--table-divider);
+.superui-table-semantic--grid td,
+.superui-table-semantic--grid tr:last-child td {
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* ─── Divider: clean (no borders) ────────────────────────────────────────────── */
@@ -129,6 +132,23 @@
   padding: var(--spacing-component-xl);
 }
 
+/* A header people can sort by. The button fills the cell, so all of it can be pressed. */
+.superui-table-semantic th:has(> .superui-table-sort) {
+  padding: 0;
+}
+
+.superui-table-semantic--compact .superui-table-sort {
+  padding: var(--table-padding-y-medium);
+}
+
+.superui-table-semantic--default .superui-table-sort {
+  padding: var(--table-padding-x);
+}
+
+.superui-table-semantic--spacious .superui-table-sort {
+  padding: var(--spacing-component-xl);
+}
+
 /* ─── Row hover ──────────────────────────────────────────────────────────────── */
 
 @media (hover: hover) {
@@ -151,13 +171,4 @@
 
 .superui-table-semantic--hoverable tbody tr:hover {
   background-color: var(--color-background-muted);
-}
-
-/* ─── Loading / Empty messages ───────────────────────────────────────────────── */
-
-.superui-table-semantic__loading,
-.superui-table-semantic__empty {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  color: var(--color-text-default);
-  padding: var(--table-padding-x);
 }

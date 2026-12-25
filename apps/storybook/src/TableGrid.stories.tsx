@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TableGrid, TableGridHeader, TableGridCell } from '@superuikit/components';
+import { Input, TableGrid, TableGridRow, TableGridHeader, TableGridCell } from '@superuikit/components';
 
 const meta = {
   title: 'Data and Tables/TableGrid',
@@ -31,6 +31,29 @@ export const Default: Story = {
       <TableGridCell>Item C</TableGridCell>
       <TableGridCell>A third row for demonstration purposes</TableGridCell>
       <TableGridCell>Pending</TableGridCell>
+    </TableGrid>
+  ),
+};
+
+export const CellsPeopleEdit: Story = {
+  args: { columns: '2fr 1fr 1fr', 'aria-label': 'Clay order', hasCellNavigation: true, lines: 'grid', size: 'md' },
+  render: (args) => (
+    <TableGrid {...args}>
+      <TableGridRow>
+        <TableGridHeader>Clay</TableGridHeader>
+        <TableGridHeader>Bags</TableGridHeader>
+        <TableGridHeader>Price</TableGridHeader>
+      </TableGridRow>
+      <TableGridRow>
+        <TableGridCell rowSpan={2}>Stoneware</TableGridCell>
+        <TableGridCell>
+          <Input size="xs" aria-label="Bags of stoneware" defaultValue="2" />
+        </TableGridCell>
+        <TableGridCell>$36</TableGridCell>
+      </TableGridRow>
+      <TableGridRow>
+        <TableGridCell colSpan={2}>Pick up on Friday</TableGridCell>
+      </TableGridRow>
     </TableGrid>
   ),
 };

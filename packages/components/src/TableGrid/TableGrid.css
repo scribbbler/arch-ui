@@ -11,7 +11,26 @@
   color: var(--color-text-default);
   border: var(--border-width-default) solid var(--table-border);
   border-radius: var(--table-radius);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.superui-table-grid--limited {
+  max-block-size: var(--superui-table-grid-max-height);
+  overflow-y: auto;
+}
+
+/* Inside, because the table cuts off what goes over its edge. */
+.superui-table-grid:focus-visible,
+.superui-table-grid__header:focus-visible,
+.superui-table-grid__cell:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* A row is only there for screen readers. Its cells sit in the grid themselves. */
+.superui-table-grid__row {
+  display: contents;
 }
 
 /* ─── Header Cell ───────────────────────────────────────────────────────────── */
@@ -25,6 +44,23 @@
   border-block-end: var(--border-width-divider) solid var(--color-border-strong);
 }
 
+.superui-table-grid--pinned-header .superui-table-grid__header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-semantic-raised);
+  background-color: var(--color-background-default);
+}
+
+/* So a cell that gets focus isn't left under the header. */
+.superui-table-grid--pinned-header {
+  scroll-padding-block-start: var(--size-control-large);
+}
+
+/* Around the frame, because the pinned header would cover a ring inside it. */
+.superui-table-grid--pinned-header:focus-visible {
+  outline-offset: var(--spacing-focus-offset);
+}
+
 /* ─── Data Cell ─────────────────────────────────────────────────────────────── */
 
 .superui-table-grid__cell {
@@ -35,4 +71,43 @@
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   border-block-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+.superui-table-grid__cell--span {
+  grid-column: span var(--superui-table-grid-col-span);
+  grid-row: span var(--superui-table-grid-row-span);
+}
+
+/* ─── Sizes ─────────────────────────────────────────────────────────────────── */
+
+:is(.superui-table-grid--md, .superui-table-grid--md > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
+.superui-table-grid--md .superui-table-sort {
+  padding-block: var(--table-padding-y-medium);
+}
+
+:is(.superui-table-grid--lg, .superui-table-grid--lg > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
+.superui-table-grid--lg .superui-table-sort {
+  padding-block: var(--table-padding-y-large);
+}
+
+.superui-table-grid--sm .superui-table-sort {
+  padding-block: var(--table-padding-y-small);
+}
+
+/* The button fills the header, so all of it can be pressed. */
+.superui-table-grid .superui-table-grid__header.superui-table-grid__header--sortable {
+  padding: 0;
+}
+
+/* ─── Lines between cells ───────────────────────────────────────────────────── */
+/* The first line of each row is tucked away under the frame. */
+
+:is(.superui-table-grid--lines-vertical, .superui-table-grid--lines-grid) :is(.superui-table-grid__header, .superui-table-grid__cell) {
+  margin-inline-start: calc(-1 * var(--border-width-divider));
+  border-inline-start: var(--border-width-divider) solid var(--table-divider);
+}
+
+:is(.superui-table-grid--lines-vertical, .superui-table-grid--lines-none) .superui-table-grid__cell,
+.superui-table-grid--lines-none .superui-table-grid__header {
+  border-block-end: none;
 }

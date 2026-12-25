@@ -45,3 +45,65 @@ describe('Table styles', () => {
     expect(resolveStyle(row, 'background-image', ['hover'])).toContain('var(--table-row-layer-hover)');
   });
 });
+
+describe('Table styles for lines and rows', () => {
+  const renderRows = (props: Partial<React.ComponentProps<typeof Table>>) =>
+    render(
+      <Table caption="Sales" {...props}>
+        <Tbody>
+          <Tr><Td rowSpan={2}>Kiln 1</Td><Td>May</Td></Tr>
+          <Tr isSelected isMarked><Td>June</Td></Tr>
+        </Tbody>
+      </Table>
+    );
+  const cell = (text: string) => screen.getByText(text);
+
+  it('has no line under a cell that spans down to the last row', () => {
+    renderRows({});
+    expect(resolveStyle(cell('Kiln 1'), 'border-block-end')).toBe('none');
+    expect(resolveStyle(cell('May'), 'border-block-end')).toContain('var(--table-divider)');
+  });
+
+  it('draws the line beside a cell that spans rows in every row', () => {
+    renderRows({ lines: 'grid' });
+    expect(resolveStyle(cell('Kiln 1'), 'border-inline-end')).toContain('var(--table-divider)');
+    expect(resolveStyle(cell('May'), 'border-inline-start')).toContain('var(--table-divider)');
+  });
+
+  it('draws only the lines you ask for', () => {
+    renderRows({ lines: 'vertical' });
+    expect(resolveStyle(cell('May'), 'border-block-end')).toBe('none');
+    expect(resolveStyle(cell('Kiln 1'), 'border-inline-end')).toContain('var(--table-divider)');
+  });
+
+  it('gives a selected row a fill, also when rows are striped', () => {
+    renderRows({ striped: true });
+    expect(resolveStyle(cell('June').parentElement as Element, 'background-color')).toBe('var(--table-row-selected)');
+  });
+
+  it('pins the header and first column over the rows, and nothing shows through', () => {
+    render(
+      <Table caption="Sales" isHeaderPinned isFirstColumnPinned maxHeight="200px" size="lg">
+        <Thead><Tr><Th scope="col">Month</Th></Tr></Thead>
+        <Tbody><Tr><Td>May</Td></Tr></Tbody>
+      </Table>
+    );
+    expect(resolveStyle(screen.getByRole('table'), 'border-collapse')).toBe('separate');
+    expect(resolveStyle(cell('Month').closest('thead') as Element, 'position')).toBe('sticky');
+    expect(resolveStyle(cell('Month'), 'background-color')).toBe('var(--color-background-default)');
+    expect(resolveStyle(cell('May'), 'position')).toBe('sticky');
+    expect(resolveStyle(cell('May'), 'padding-block')).toBe('var(--table-padding-y-large)');
+  });
+
+  it('keeps its size and lines out of a table inside a cell', () => {
+    render(
+      <Table caption="Kilns" size="sm" lines="grid">
+        <Tbody><Tr><Td>
+          <Table caption="Shelves"><Tbody><Tr><Td>Top</Td><Td>Cone 6</Td></Tr></Tbody></Table>
+        </Td></Tr></Tbody>
+      </Table>
+    );
+    expect(resolveStyle(cell('Top'), 'padding-block')).toBe('var(--table-padding-y-medium)');
+    expect(resolveStyle(cell('Top'), 'border-inline-end')).toBe('');
+  });
+});

@@ -964,6 +964,10 @@
   --table-padding-x: var(--spacing-cell-padding-x);
   --table-padding-y-small: var(--spacing-cell-padding-y-small);
   --table-padding-y-medium: var(--spacing-cell-padding-y-medium);
+  --table-row-selected: var(--color-background-selected);
+  --table-marker: var(--color-border-selected);
+  --table-marker-width: var(--size-mark-xsmall);
+  --table-padding-y-large: var(--spacing-cell-padding-y-large);
   --tabs-height: var(--size-control-medium);
   --tabs-padding-x: var(--spacing-component-md);
   --tabs-gap: var(--spacing-component-sm);

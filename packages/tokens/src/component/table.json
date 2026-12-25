@@ -55,6 +55,22 @@
     "padding-y-medium": {
       "$value": "{spacing.cell.padding-y-medium}",
       "$type": "dimension"
+    },
+    "row-selected": {
+      "$value": "{color.background.selected}",
+      "$type": "color"
+    },
+    "marker": {
+      "$value": "{color.border.selected}",
+      "$type": "color"
+    },
+    "marker-width": {
+      "$value": "{size.mark.xsmall}",
+      "$type": "dimension"
+    },
+    "padding-y-large": {
+      "$value": "{spacing.cell.padding-y-large}",
+      "$type": "dimension"
     }
   }
 }

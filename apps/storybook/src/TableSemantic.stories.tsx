@@ -95,3 +95,21 @@ export const Compact: Story = {
     </TableSemantic>
   ),
 };
+
+export const GridLines: Story = {
+  args: { lines: 'grid', size: 'compact' },
+  render: (args) => (
+    <TableSemantic {...args}>
+      <TableContent />
+    </TableSemantic>
+  ),
+};
+
+export const LimitedHeight: Story = {
+  args: { maxHeight: '160px' },
+  render: (args) => (
+    <TableSemantic {...args}>
+      <TableContent />
+    </TableSemantic>
+  ),
+};

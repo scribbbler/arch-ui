@@ -148,12 +148,20 @@ export {
   Tr,
   Th,
   Td,
+  TableSortButton,
+  TableLoadingRows,
+  TableEmptyRow,
   type TableProps,
   type TableSize,
+  type TableLines,
   type TableSectionProps,
   type TrProps,
   type ThProps,
   type TdProps,
+  type TableSortButtonProps,
+  type TableLoadingRowsProps,
+  type TableLoadingRowsLabels,
+  type TableEmptyRowProps,
 } from "./Table";
 export { PhoneInput, type PhoneInputProps, type PhoneInputSize, type PhoneInputLabels, COUNTRY_DIAL_CODES } from "./PhoneInput";
 export { PaymentCard, type PaymentCardProps, type PaymentCardSize, type CardType } from "./PaymentCard";
@@ -256,13 +264,17 @@ export { RadioV2, type RadioV2Props } from "./RadioV2";
 export { DataTable, type DataTableProps, type DataTableColumn } from "./DataTable";
 export {
   TableGrid,
+  TableGridRow,
   TableGridHeader,
   TableGridCell,
   type TableGridProps,
   type TableGridHeaderProps,
   type TableGridCellProps,
+  type TableGridRowProps,
+  type TableGridSize,
+  type TableGridLines,
 } from "./TableGrid";
-export { TableSemantic, type TableSemanticProps, type TableSemanticSize } from "./TableSemantic";
+export { TableSemantic, type TableSemanticProps, type TableSemanticSize, type TableSemanticLines } from "./TableSemantic";
 export { TreeView, type TreeViewProps, type TreeNode } from "./TreeView";
 export { MapMarker, type MapMarkerProps, type MapMarkerSize, type MapMarkerVariant } from "./MapMarker";
 export { MessageCard, type MessageCardProps } from "./MessageCard";
