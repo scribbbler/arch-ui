@@ -62,9 +62,11 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0014 | `0014-use-google-material-symbols.md` | Use Google's Material Symbols as the default icons | Proposed |
 | 0015 | `0015-use-top-layer-for-field-popups.md` | Use the top layer for lists and calendars that fields open | Proposed |
 | 0016 | `0016-use-shared-overlay-behavior.md` | Use shared behavior for overlays: closing, focus and scrolling | Proposed |
+| 0017 | `0017-build-the-component-token-layer.md` | Build the component token layer, with accent and density settings | Proposed |
 | 0018 | `0018-rename-to-super-ui.md` | Rename the design system to Super UI | Proposed |
+| 0019 | `0019-tell-typing-from-tab-focus-in-fields.md` | Tell typing from Tab focus in fields | Proposed |
 
-0013 and 0017 are reserved for the Vercel and component token records.
+0013 is reserved for the Vercel record.
 
 ---
 
