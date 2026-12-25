@@ -19,38 +19,36 @@
 .superui-spinner {
   display: block;
   flex-shrink: 0;
+  box-sizing: border-box;
+  border-width: var(--spinner-width);
   border-style: solid;
   border-radius: var(--radius-component-full);
-  border-color: var(--color-background-subtle);
-  border-block-start-color: var(--color-action-primary);
-  animation: superui-spinner-rotate var(--motion-duration-slow) linear infinite;
+  border-color: var(--spinner-track);
+  border-block-start-color: var(--spinner-color);
+  animation: superui-spinner-rotate var(--spinner-speed) var(--motion-semantic-easing-linear) infinite;
   cursor: wait;
 }
 
-/* ─── Sizes — xs=16px/2px, sm=24px/2px, md=28px/4px, lg=32px/8px ─────────────── */
+/* ─── Sizes — xs=16px, sm=24px, md=28px, lg=32px ─────────────── */
 
 .superui-spinner--xs {
-  inline-size: var(--spacing-16);
-  block-size: var(--spacing-16);
-  border-width: var(--spacing-2);
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
 }
 
 .superui-spinner--sm {
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
-  border-width: var(--spacing-2);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
 .superui-spinner--md {
-  inline-size: var(--spacing-28);
-  block-size: var(--spacing-28);
-  border-width: var(--spacing-4);
+  inline-size: var(--size-icon-emphasis);
+  block-size: var(--size-icon-emphasis);
 }
 
 .superui-spinner--lg {
-  inline-size: var(--spacing-32);
-  block-size: var(--spacing-32);
-  border-width: var(--spacing-8);
+  inline-size: var(--size-icon-xlarge);
+  block-size: var(--size-icon-xlarge);
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
@@ -58,7 +56,5 @@
 @media (prefers-reduced-motion: reduce) {
   .superui-spinner {
     animation: none;
-    border-color: var(--color-background-subtle);
-    border-block-start-color: var(--color-action-primary);
   }
 }

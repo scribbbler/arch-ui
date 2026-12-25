@@ -9,8 +9,8 @@
   list-style: none;
   margin-block: 0;
   margin-inline: 0;
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-4);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-xs);
 }
 
 /* ─── Horizontal (default) ───────────────────────────────────────────────────── */
@@ -31,11 +31,11 @@
 .superui-progress-steps--horizontal .superui-progress-steps__step:not(:last-child)::after {
   content: '';
   position: absolute;
-  inset-block-start: calc((var(--spacing-36) - var(--spacing-2)) / 2);
-  inset-inline-start: calc(50% + var(--spacing-28));
-  inline-size: calc(100% - var(--spacing-56));
-  block-size: var(--spacing-2);
-  background-color: var(--color-border-default);
+  inset-block-start: calc((var(--progress-steps-marker-size) - var(--progress-steps-line-width)) / 2);
+  inset-inline-start: calc(50% + var(--progress-steps-marker-size) / 2 + var(--spacing-component-sm));
+  inline-size: calc(100% - var(--progress-steps-marker-size) - 2 * var(--spacing-component-sm));
+  block-size: var(--progress-steps-line-width);
+  background-color: var(--progress-steps-line);
 }
 
 .superui-progress-steps--horizontal .superui-progress-steps__body {
@@ -45,9 +45,9 @@
 }
 
 .superui-progress-steps--horizontal .superui-progress-steps__text {
-  margin-block-start: var(--spacing-8);
+  margin-block-start: var(--spacing-component-sm);
   max-inline-size: 100%;
-  padding-inline: var(--spacing-4);
+  padding-inline: var(--spacing-component-xs);
   box-sizing: border-box;
   overflow-wrap: break-word;
   text-align: center;
@@ -60,34 +60,34 @@
 }
 
 .superui-progress-steps--vertical .superui-progress-steps__step:not(:last-child) {
-  padding-block-end: var(--spacing-24);
+  padding-block-end: var(--spacing-component-xl);
 }
 
 .superui-progress-steps--vertical .superui-progress-steps__step:not(:last-child)::after {
   content: '';
   position: absolute;
-  inset-block-start: calc(var(--spacing-36) + var(--spacing-10));
-  inset-block-end: var(--spacing-10);
-  inset-inline-start: calc((var(--spacing-36) - var(--spacing-2)) / 2);
-  inline-size: var(--spacing-2);
-  background-color: var(--color-border-default);
+  inset-block-start: calc(var(--progress-steps-marker-size) + var(--spacing-component-sm));
+  inset-block-end: var(--spacing-component-sm);
+  inset-inline-start: calc((var(--progress-steps-marker-size) - var(--progress-steps-line-width)) / 2);
+  inline-size: var(--progress-steps-line-width);
+  background-color: var(--progress-steps-line);
 }
 
 .superui-progress-steps--vertical .superui-progress-steps__body {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-14);
+  gap: var(--spacing-container-gap-medium);
 }
 
 .superui-progress-steps--vertical .superui-progress-steps__text {
   min-inline-size: 0;
-  padding-block-start: var(--spacing-8);
+  padding-block-start: var(--spacing-component-sm);
 }
 
 /* ─── Connector: completed ───────────────────────────────────────────────────── */
 
 .superui-progress-steps .superui-progress-steps__step--completed:not(:last-child)::after {
-  background-color: var(--color-text-default);
+  background-color: var(--progress-steps-line-complete);
 }
 
 /* ─── Circle ─────────────────────────────────────────────────────────────────── */
@@ -97,8 +97,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--spacing-36);
-  block-size: var(--spacing-36);
+  inline-size: var(--progress-steps-marker-size);
+  block-size: var(--progress-steps-marker-size);
   border-radius: var(--radius-component-full);
   background-color: var(--color-background-subtle);
   color: var(--color-text-default);
@@ -108,22 +108,29 @@
 
 .superui-progress-steps__step--current .superui-progress-steps__circle {
   position: relative;
-  background-color: var(--color-action-primary);
-  color: var(--color-text-inverse);
+  background-color: var(--progress-steps-marker-bg-active);
+  color: var(--progress-steps-marker-text-active);
 }
 
 /* Ring around the current step */
 .superui-progress-steps__step--current .superui-progress-steps__circle::before {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--spacing-4));
-  border: var(--border-width-medium) solid var(--color-action-primary);
+  inset: calc(-1 * var(--spacing-component-xs));
+  border: var(--border-width-strong) solid var(--progress-steps-marker-bg-active);
   border-radius: var(--radius-component-full);
 }
 
 .superui-progress-steps__step--completed .superui-progress-steps__circle {
-  background-color: var(--color-text-default);
-  color: var(--color-text-inverse);
+  background-color: var(--progress-steps-marker-bg-active);
+  color: var(--progress-steps-marker-text-active);
+}
+
+/* ─── Check mark ─────────────────────────────────────────────────────────────── */
+
+.superui-progress-steps__check {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
 }
 
 /* ─── Text block ─────────────────────────────────────────────────────────────── */
@@ -143,7 +150,7 @@
 
 .superui-progress-steps__description {
   display: block;
-  margin-block-start: var(--spacing-4);
+  margin-block-start: var(--spacing-component-xs);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-subtle);

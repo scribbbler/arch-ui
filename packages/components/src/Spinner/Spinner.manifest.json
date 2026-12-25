@@ -54,16 +54,15 @@
     ]
   },
   "tokens": [
-    "color-action-primary",
-    "color-background-subtle",
-    "motion-duration-slow",
+    "motion-semantic-easing-linear",
     "radius-component-full",
-    "spacing-16",
-    "spacing-2",
-    "spacing-24",
-    "spacing-28",
-    "spacing-32",
-    "spacing-4",
-    "spacing-8"
+    "size-icon-emphasis",
+    "size-icon-large",
+    "size-icon-small",
+    "size-icon-xlarge",
+    "spinner-color",
+    "spinner-speed",
+    "spinner-track",
+    "spinner-width"
   ]
 }

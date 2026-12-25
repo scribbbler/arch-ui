@@ -12,13 +12,6 @@ const themes: Theme[] = ['light', 'dark'];
 const steps = [{ label: 'Account' }, { label: 'Payment' }, { label: 'Review' }];
 const states = ['completed', 'current', 'upcoming'] as const;
 
-/**
- * In the dark theme, color-action-primary allows only 4.1:1 on the current step.
- * Remove this exception when that token changes.
- */
-const minimumContrast = (state: string, theme: Theme) =>
-  theme === 'dark' && state === 'current' ? 4.1 : 4.5;
-
 function getCircle(index: number) {
   const circle = screen.getAllByRole('listitem')[index].querySelector('.superui-progress-steps__circle');
   if (!circle) throw new Error(`Step ${index} has no circle`);
@@ -29,8 +22,8 @@ describe('ProgressSteps styles', () => {
   it.each(states)('gives the %s step a circle large enough for its number', (state) => {
     render(<ProgressSteps steps={steps} currentStep={1} />);
     const circle = getCircle(states.indexOf(state));
-    expect(resolveStyle(circle, 'inline-size')).toBe('var(--spacing-36)');
-    expect(resolveStyle(circle, 'block-size')).toBe('var(--spacing-36)');
+    expect(resolveStyle(circle, 'inline-size')).toBe('var(--progress-steps-marker-size)');
+    expect(resolveStyle(circle, 'block-size')).toBe('var(--progress-steps-marker-size)');
   });
 
   describe.each(themes)('%s theme', (theme) => {
@@ -38,8 +31,16 @@ describe('ProgressSteps styles', () => {
       render(<ProgressSteps steps={steps} currentStep={1} />);
       const circle = getCircle(states.indexOf(state));
       const ratio = contrast(resolveStyle(circle, 'color'), [resolveStyle(circle, 'background-color')], theme);
-      expect(ratio).toBeGreaterThanOrEqual(minimumContrast(state, theme));
+      expect(ratio).toBeGreaterThanOrEqual(4.5);
     });
+  });
+
+  /* Each accent sets a fill and a text color that go together, so use the pair. */
+  it.each(['completed', 'current'] as const)('gives the %s step the text color made for its fill', (state) => {
+    render(<ProgressSteps steps={steps} currentStep={1} />);
+    const circle = getCircle(states.indexOf(state));
+    expect(resolveStyle(circle, 'background-color')).toBe('var(--progress-steps-marker-bg-active)');
+    expect(resolveStyle(circle, 'color')).toBe('var(--progress-steps-marker-text-active)');
   });
 
   it.each(['horizontal', 'vertical'] as const)('joins %s steps with a line, except the last', (orientation) => {
@@ -47,6 +48,10 @@ describe('ProgressSteps styles', () => {
     const lines = screen
       .getAllByRole('listitem')
       .map((step) => resolveStyle(step, 'background-color', [], '::after'));
-    expect(lines).toEqual(['var(--color-text-default)', 'var(--color-border-default)', '']);
+    expect(lines).toEqual([
+      'var(--progress-steps-line-complete)',
+      'var(--progress-steps-line)',
+      '',
+    ]);
   });
 });

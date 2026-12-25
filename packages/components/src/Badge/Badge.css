@@ -8,28 +8,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   box-sizing: border-box;
 
-  height: var(--spacing-20);
+  height: var(--badge-height);
 
   font-family: inherit;
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--badge-weight);
   white-space: nowrap;
   vertical-align: middle;
-  line-height: 1;
+  line-height: var(--typography-line-height-single);
 }
 
 /* ─── Shapes ────────────────────────────────────────────────────────────────── */
 
 .superui-badge--rectangle {
   border-radius: var(--radius-component-md);
-  padding-inline: var(--spacing-4);
+  padding-inline: var(--spacing-component-xs);
 }
 
 .superui-badge--pill {
-  border-radius: var(--radius-component-full);
-  padding-inline: var(--spacing-8);
+  border-radius: var(--badge-radius);
+  padding-inline: var(--badge-padding-x);
 }
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
@@ -47,8 +47,8 @@
 /* ─── Hierarchy: primary ────────────────────────────────────────────────────── */
 
 .superui-badge--primary.superui-badge--neutral {
-  background-color: var(--color-background-inverse);
-  color: var(--color-text-inverse);
+  background-color: var(--badge-bg-primary);
+  color: var(--badge-text-primary);
 }
 
 .superui-badge--primary.superui-badge--info {
@@ -101,8 +101,8 @@
 /* ─── Notification circle ───────────────────────────────────────────────────── */
 
 .superui-badge--notification-circle {
-  height: var(--spacing-20);
-  width: var(--spacing-20);
+  height: var(--badge-height);
+  width: var(--badge-height);
   border-radius: var(--radius-component-full);
   padding: 0;
   font-size: var(--typography-scale-label-xsmall-font-size);
@@ -112,11 +112,11 @@
 /* ─── Hint dot ──────────────────────────────────────────────────────────────── */
 
 .superui-badge--hint-dot {
-  height: var(--spacing-8);
-  width: var(--spacing-8);
-  border-radius: var(--radius-full);
+  height: var(--badge-dot-size);
+  width: var(--badge-dot-size);
+  border-radius: var(--badge-radius);
   padding: 0;
-  border: var(--spacing-4) solid var(--color-background-default);
+  border: var(--size-track-medium) solid var(--color-background-default);
   box-sizing: content-box;
 }
 
@@ -124,8 +124,8 @@
 
 .superui-badge--dot {
   /* Matches the height, so a dot without a label is a circle. */
-  min-inline-size: var(--spacing-20);
-  padding: var(--spacing-4);
+  min-inline-size: var(--badge-height);
+  padding: var(--spacing-component-xs);
 }
 
 .superui-badge__dot {
@@ -136,13 +136,13 @@
 }
 
 .superui-badge--sm .superui-badge__dot {
-  inline-size: var(--spacing-4);
-  block-size: var(--spacing-4);
+  inline-size: var(--size-mark-xsmall);
+  block-size: var(--size-mark-xsmall);
 }
 
 .superui-badge--md .superui-badge__dot {
-  inline-size: var(--spacing-6);
-  block-size: var(--spacing-6);
+  inline-size: var(--size-mark-small);
+  block-size: var(--size-mark-small);
 }
 
 /* ─── Placement (positioned overlay on anchor) ──────────────────────────────── */
@@ -160,7 +160,7 @@
 .superui-badge--topEdge,
 .superui-badge--bottomEdge {
   position: absolute;
-  z-index: var(--z-raised);
+  z-index: var(--z-semantic-raised);
   line-height: initial;
 }
 
@@ -189,13 +189,13 @@
 }
 
 .superui-badge--topEdge {
-  inset-block-start: calc(-1 * var(--spacing-8));
+  inset-block-start: calc(-1 * var(--spacing-component-sm));
   inset-inline-start: 50%;
   transform: translateX(-50%);
 }
 
 .superui-badge--bottomEdge {
-  inset-block-end: calc(-1 * var(--spacing-8));
+  inset-block-end: calc(-1 * var(--spacing-component-sm));
   inset-inline-start: 50%;
   transform: translateX(-50%);
 }

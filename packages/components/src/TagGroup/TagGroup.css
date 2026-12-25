@@ -8,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--tag-gap);
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
@@ -26,11 +26,11 @@
 .superui-tag-group__add {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-4);
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-8);
+  gap: var(--spacing-control-gap-small);
+  padding-block: var(--spacing-component-xs);
+  padding-inline: var(--tag-padding-x-small);
   border: var(--border-width-default) dashed var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--tag-radius);
   background: none;
   cursor: pointer;
   font-size: var(--typography-scale-label-small-font-size);
@@ -41,12 +41,11 @@
 .superui-tag-group__add:hover {
   color: var(--color-text-default);
   border-color: var(--color-border-strong);
-  background-color: var(--color-background-muted);
 }
 
 .superui-tag-group__add:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 .superui-tag-group__add:disabled {

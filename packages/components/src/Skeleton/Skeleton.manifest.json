@@ -58,13 +58,14 @@
     ]
   },
   "tokens": [
-    "color-background-muted",
-    "color-background-subtle",
-    "motion-duration-slower",
+    "motion-semantic-duration-slower",
+    "motion-semantic-easing-enter",
     "radius-component-full",
-    "radius-component-sm",
-    "spacing-10",
-    "spacing-16",
-    "typography-scale-paragraph-small-font-size"
+    "size-icon-small",
+    "size-text-height",
+    "skeleton-bg",
+    "skeleton-bg-highlight",
+    "skeleton-radius",
+    "spacing-component-sm"
   ]
 }

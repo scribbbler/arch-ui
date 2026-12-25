@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "Badge.css | .superui-badge--hint-dot | border | wrong purpose | var(--color-background-default)": "The ring is the page colour, so the dot looks cut out of what it sits on."
+  }
+}

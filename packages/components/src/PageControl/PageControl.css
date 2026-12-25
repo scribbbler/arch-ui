@@ -6,11 +6,11 @@
 .superui-page-control {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--page-control-gap);
   inline-size: fit-content;
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-12);
-  border-radius: var(--radius-xl);
+  padding-block: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-md);
+  border-radius: var(--radius-component-lg);
 }
 
 /* ─── Background protection kind ───────────────────────────────────────────── */
@@ -28,13 +28,13 @@
   padding: 0;
   border: none;
   cursor: pointer;
-  inline-size: var(--spacing-8);
-  block-size: var(--spacing-8);
-  border-radius: var(--radius-full);
-  background-color: var(--color-background-muted);
+  inline-size: var(--page-control-dot-size);
+  block-size: var(--page-control-dot-size);
+  border-radius: var(--radius-component-full);
+  background-color: var(--page-control-dot);
   transition:
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    transform var(--motion-duration-fast) var(--motion-semantic-easing-default);
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
   position: relative;
 }
 
@@ -42,7 +42,7 @@
 .superui-page-control__dot::before {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--spacing-8));
+  inset: calc(-1 * var(--spacing-component-sm));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -54,52 +54,53 @@
 /* ─── Active dot ────────────────────────────────────────────────────────────── */
 
 .superui-page-control__dot--active {
-  background-color: var(--color-text-default);
+  background-color: var(--page-control-dot-active);
+  /* Larger too, so color is not the only sign of the current page. */
+  transform: scale(var(--size-scale-selected));
 }
 
 /* ─── Disabled dot ──────────────────────────────────────────────────────────── */
 
 .superui-page-control__dot--disabled {
-  background-color: var(--color-text-disabled);
+  background-color: var(--color-icon-disabled);
   cursor: not-allowed;
 }
 
 /* ─── Medium size ──────────────────────────────────────────────────────────── */
 
 .superui-page-control--md .superui-page-control__dot {
-  inline-size: var(--spacing-6);
-  block-size: var(--spacing-6);
+  inline-size: var(--size-mark-small);
+  block-size: var(--size-mark-small);
 }
 
 /* ─── Small size ───────────────────────────────────────────────────────────── */
 
 .superui-page-control--sm .superui-page-control__dot {
-  inline-size: var(--spacing-4);
-  block-size: var(--spacing-4);
+  inline-size: var(--size-mark-xsmall);
+  block-size: var(--size-mark-xsmall);
 }
 
 .superui-page-control--sm {
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
 }
 
 /* ─── Focus visible ────────────────────────────────────────────────────────── */
 
 .superui-page-control__dot:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Hover ────────────────────────────────────────────────────────────────── */
 
 .superui-page-control__dot:not(.superui-page-control__dot--active):not(.superui-page-control__dot--disabled):hover {
-  background-color: var(--color-text-default);
-  opacity: 0.5;
+  background-color: var(--color-accent-control-hover);
 }
 
 /* ─── Inverse kind ─────────────────────────────────────────────────────────── */
 
 .superui-page-control--inverse .superui-page-control__dot--active {
-  background-color: var(--color-text-inverse);
+  background-color: var(--color-icon-inverse);
 }
 
 .superui-page-control--inverse .superui-page-control__dot:not(.superui-page-control__dot--active) {

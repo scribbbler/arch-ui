@@ -85,7 +85,7 @@ const ProgressSteps = forwardRef<HTMLOListElement, ProgressStepsProps>(
             >
               <div className="superui-progress-steps__body">
                 <span className="superui-progress-steps__circle" aria-hidden="true">
-                  {state === 'completed' ? <CheckIcon size={16} /> : index + 1}
+                  {state === 'completed' ? <CheckIcon className="superui-progress-steps__check" /> : index + 1}
                 </span>
                 <span className="superui-progress-steps__text">
                   <span className="superui-progress-steps__label">{step.label}</span>

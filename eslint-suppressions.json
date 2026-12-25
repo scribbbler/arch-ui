@@ -276,11 +276,6 @@
       "count": 4
     }
   },
-  "packages/components/src/PageControl/PageControl.css": {
-    "superui/no-hardcoded-values": {
-      "count": 1
-    }
-  },
   "packages/components/src/Pagination/Pagination.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1

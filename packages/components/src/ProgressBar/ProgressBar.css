@@ -25,7 +25,7 @@
 .superui-progressbar__wrapper {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   inline-size: 100%;
 }
 
@@ -40,23 +40,23 @@
   display: flex;
   position: relative;
   inline-size: 100%;
-  background-color: var(--color-background-subtle);
-  border-radius: var(--radius-xs);
+  background-color: var(--progress-bar-track);
+  border-radius: var(--progress-bar-radius);
   overflow: hidden;
 }
 
 /* ─── Sizes — sm=2px, md=4px, lg=8px ──────────────────────────────── */
 
 .superui-progressbar--sm {
-  block-size: var(--spacing-2);
+  block-size: var(--size-track-small);
 }
 
 .superui-progressbar--md {
-  block-size: var(--spacing-4);
+  block-size: var(--progress-bar-height);
 }
 
 .superui-progressbar--lg {
-  block-size: var(--spacing-8);
+  block-size: var(--size-track-large);
 }
 
 /* ─── Fill bar ───────────────────────────────────────────────────────────────── */
@@ -64,9 +64,9 @@
 .superui-progressbar__fill {
   block-size: 100%;
   inline-size: 100%;
-  background-color: var(--color-action-primary);
-  border-radius: var(--radius-xs);
-  transition: transform var(--motion-duration-normal) var(--motion-semantic-easing-default);
+  background-color: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
   transform: translateX(-102%);
 }
 
@@ -75,31 +75,38 @@
   transform: translateX(calc(-100% + var(--superui-progress-value, 0%)));
 }
 
+/* Fills from the right in a right-to-left page. */
+.superui-progressbar:not(.superui-progressbar--indeterminate):dir(rtl) .superui-progressbar__fill {
+  transform: translateX(calc(100% - var(--superui-progress-value, 0%)));
+}
+
 /* ─── Indeterminate ──────────────────────────────────────────────────────────── */
 
 .superui-progressbar--indeterminate .superui-progressbar__fill {
   position: absolute;
   inset-block-start: 0;
-  animation: superui-progressbar-indeterminate var(--motion-duration-slow) var(--motion-semantic-easing-default) infinite;
+  transform: none;
+  /* One calm sweep and a short rest, twice as long as a turn of Spinner. */
+  animation: superui-progressbar-indeterminate calc(2 * var(--motion-semantic-duration-loop)) var(--motion-semantic-easing-default) infinite;
 }
 
 /* ─── Success state ──────────────────────────────────────────────────────────── */
 
 .superui-progressbar--success .superui-progressbar__fill {
-  background-color: var(--color-feedback-success-text);
+  background-color: var(--color-icon-success);
 }
 
 /* ─── Stepped progress bar — gap between segments ───────────────────────────── */
 
 .superui-progressbar--stepped {
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   background-color: transparent;
 }
 
 .superui-progressbar--stepped .superui-progressbar__segment {
   flex: 1;
-  background-color: var(--color-background-subtle);
-  border-radius: var(--radius-xs);
+  background-color: var(--progress-bar-track);
+  border-radius: var(--progress-bar-radius);
   overflow: hidden;
 }
 
@@ -107,7 +114,7 @@
 
 .superui-progressbar__label {
   text-align: center;
-  padding-inline: var(--spacing-16);
+  padding-inline: var(--spacing-component-lg);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -138,5 +145,21 @@
     animation: none;
     inline-size: 50%;
     inset-inline-start: 0;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. An outline shows the whole bar, and the filled part is
+   drawn in the text color. */
+
+@media (forced-colors: active) {
+  .superui-progressbar {
+    outline: var(--border-width-default) solid currentColor;
+  }
+
+  .superui-progressbar .superui-progressbar__fill {
+    forced-color-adjust: preserve-parent-color;
+    color: inherit;
+    background-color: currentColor;
   }
 }
