@@ -35,7 +35,7 @@ export const firings = makeFirings(48);
 export const many = makeFirings(10000);
 
 export const columns = [
-  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true, minWidth: '112px' },
   { key: 'kiln', title: 'Kiln', type: 'category', sortable: true, isFilterable: true },
   { key: 'cone', title: 'Cone', type: 'number', sortable: true, isFilterable: true },
   { key: 'day', title: 'Day', type: 'date', sortable: true, isFilterable: true },

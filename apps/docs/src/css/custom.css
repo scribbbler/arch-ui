@@ -101,6 +101,24 @@
 @import '../../../../packages/components/src/announcer/announcer.css';
 @import '../../../../packages/components/src/top-layer/top-layer.css';
 
+/* The tables in our examples look like the real ones, without the lines and stripes that the
+   docs give to tables in the text. */
+.superui-table,
+.superui-table-semantic,
+.superui-data-table__table {
+  --ifm-table-background: transparent;
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-border-width: 0;
+  display: table;
+  margin-bottom: 0;
+  overflow: visible;
+}
+.superui-table thead tr,
+.superui-table-semantic thead tr,
+.superui-data-table__table thead tr {
+  border-bottom: 0;
+}
+
 /* Anatomy diagram tables — no borders, tight spacing */
 .anatomy-table,
 .anatomy-table th,
