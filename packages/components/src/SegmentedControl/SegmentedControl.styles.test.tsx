@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver, interactions } from '../test-utils/cascade';
 import { contrast, type Theme } from '../test-utils/contrast';
+import { Badge } from '../Badge';
 import { SegmentedControl, type SegmentedControlSize } from './SegmentedControl';
 
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
@@ -54,6 +55,29 @@ describe('SegmentedControl styles', () => {
           contrast(resolveStyle(segment, 'color', states), [track, ...layers], theme)
         ).toBeGreaterThanOrEqual(4.5);
       });
+    });
+  });
+
+  it.each(themes)('keeps a gray badge apart from the control in the %s theme', (theme) => {
+    const resolve = createStyleResolver(['Badge/Badge.css', 'SegmentedControl/SegmentedControl.css']);
+    render(
+      <SegmentedControl
+        options={[
+          { id: 'day', label: 'Day', badge: <Badge>3</Badge> },
+          { id: 'week', label: 'Week', badge: <Badge>12</Badge> },
+        ]}
+        activeId="day"
+        onChange={() => undefined}
+      />
+    );
+    const track = resolve(screen.getByRole('radiogroup'), 'background-color');
+    ['3', '12'].forEach((text) => {
+      const badge = screen.getByText(text);
+      const segment = resolve(badge.closest('button') as HTMLElement, 'background-color');
+      const own = resolve(badge, 'background-color');
+      const under = contrast(own, [track, segment], theme);
+      expect(under).toBeGreaterThan(1.1);
+      expect(contrast(resolve(badge, 'color'), [track, segment, own], theme)).toBeGreaterThanOrEqual(4.5);
     });
   });
 

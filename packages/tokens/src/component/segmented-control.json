@@ -24,6 +24,11 @@
       "$value": "{color.accent.text}",
       "$type": "color"
     },
+    "badge-bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color",
+      "$description": "A gray badge on a segment that isn't selected. Its own gray is that of the control"
+    },
     "gap": {
       "$value": "{spacing.control.gap-small}",
       "$type": "dimension"

@@ -1054,6 +1054,7 @@ export const tokens = {
   "segmentedControlBgSelected": "var(--segmented-control-bg-selected)",
   "segmentedControlText": "var(--segmented-control-text)",
   "segmentedControlTextSelected": "var(--segmented-control-text-selected)",
+  "segmentedControlBadgeBg": "var(--segmented-control-badge-bg)",
   "segmentedControlGap": "var(--segmented-control-gap)",
   "sheetBg": "var(--sheet-bg)",
   "sheetRadius": "var(--sheet-radius)",

@@ -188,6 +188,12 @@
   justify-content: center;
 }
 
+/* A gray badge has the same gray as the control. */
+.superui-segmented-control__segment:not(.superui-segmented-control__segment--active)
+  .superui-badge--secondary.superui-badge--neutral {
+  background-color: var(--segmented-control-badge-bg);
+}
+
 .superui-segmented-control .superui-segmented-control__segment--with-description {
   align-content: center;
   padding-block: var(--spacing-component-xs);

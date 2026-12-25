@@ -1048,6 +1048,7 @@
   --segmented-control-bg-selected: var(--color-surface-raised);
   --segmented-control-text: var(--color-text-subtle);
   --segmented-control-text-selected: var(--color-accent-text);
+  --segmented-control-badge-bg: var(--color-surface-raised);
   --segmented-control-gap: var(--spacing-control-gap-small);
   --sheet-bg: var(--color-surface-overlay);
   --sheet-radius: var(--radius-component-lg);
