@@ -1,118 +1,133 @@
 ---
 sidebar_label: Page controls
 title: "Page controls"
-description: "A set of indicator dots representing pages or steps in a carousel, onboarding flow, or slideshow."
+description: "Page dots show how many pages there are, and which one people see now."
+keywords: [page dots, carousel dots, page indicator]
 eyebrow: "NAVIGATION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PageControl } from '../../../../packages/components/src/PageControl';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Dots = ({ start = 1, pages = 5, ...props }) => {
+  const [page, setPage] = useState(start);
+  return <PageControl numPages={pages} currentPage={page} onChange={setPage} labels={{ pages: 'Photos of the bowl', page: (n, count) => `Photo ${n} of ${count}` }} {...props} />;
+};
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100px'}}>
-    <PageControl numPages={5} currentPage={1} onChange={() => {}} />
-  </div>
-</div>
+<Demo><Dots /></Demo>
 
-**Common alternative names**
+## Pick a look
 
-Page dots, page indicator, carousel dots
+| Look | Pick it when |
+|------|--------------|
+| **All dots** | There are up to seven pages |
+| **A shorter row** | There are more. Small dots at the ends say that the row goes on |
+| **With a background** | The dots are on top of a photo |
 
-Usage guidelines coming soon.
+<Demo>
+  <Dots pages={20} start={9} maxDots={7} />
+  <div style={{padding: 'var(--spacing-component-lg)', background: 'linear-gradient(90deg, var(--color-text-default), var(--color-background-muted))'}}><Dots hasBackground /></div>
+</Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| Photos or cards that slide | A carousel, which has its own dots |
+| Pages of results | [Pagination](/components/pagination) |
+| Steps to finish | [Progress steps](/components/progress-steps) |
+
+## Watch out for
+
+- **Dots as the only way.** They are small. Let people swipe, or add buttons.
+- **Many pages.** Nobody counts twenty dots. Show a number as well.
+
+## Make it work for everyone
+
+- Give the row a name, such as "Photos of the bowl".
+- The arrow keys go from dot to dot.
+
+## Choose the words
+
+People only hear these words.
+
+| Instead of | Write |
+|------------|-------|
+| Slide indicator | Photos of the bowl |
+| 3 | Photo 3 of 5 |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { PageControl } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { PageControls } from '@superuikit/components';
-
-function ImageCarousel({ images }) {
-  const [current, setCurrent] = useState(0);
-
+export function PhotoDots() {
+  const [page, setPage] = useState(0);
   return (
-    <div>
-      <img src={images[current]} alt="" />
-      <PageControls
-        total={images.length}
-        current={current}
-        onChange={setCurrent}
-      />
-    </div>
+    <PageControl
+      numPages={12}
+      currentPage={page}
+      onChange={setPage}
+      maxDots={7}
+      labels={{ pages: 'Photos of the bowl', page: (number, count) => `Photo ${number} of ${count}` }}
+    />
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Expected props
+- Always count from 0 in `currentPage` and `onChange`. The label counts from 1.
+- Always set `labels.pages`.
+- Set `maxDots` to an odd number, so the current dot can be in the middle.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `total` | `number` | -- | Total number of pages or steps. |
-| `current` | `number` | -- | Zero-indexed active page. |
-| `onChange` | `(index: number) => void` | -- | Called when the user taps a dot to navigate directly. |
-| `size` | `'sm' \| 'md'` | `'md'` | Dot size. |
-| `className` | `string` | -- | Additional class names. |
+| `numPages` | `number` | Required |  |
+| `currentPage` | `number` | Required | The first page is 0 |
+| `onChange` | `(page: number) => void` | Required |  |
+| `size` | `'sm' \| 'md'` | `'md'` |  |
+| `maxDots` | `number` | All pages | The most dots to show |
+| `hasBackground` | `boolean` | `false` | A fill behind the dots |
+| `disabled` | `boolean` | `false` |  |
+| `labels` | `Partial<PageControlLabels>` |  | `pages`, and `page(number, count)` |
+| `className`, `ref` |  |  | Go to the root |
 
----
+<h2 id="limits">Known limits</h2>
 
-## States
+- The dots don't slide when the row moves along.
+- It does not show or move the pages. That is up to you.
 
-- **Active** -- the current dot is filled with the primary accent colour and may be slightly larger than inactive dots.
-- **Inactive** -- remaining dots use a muted fill to indicate available pages.
-- **Interactive** -- each dot is a tappable target that navigates to the corresponding page.
+<h2 id="accessibility">Accessibility</h2>
 
----
+- A `tablist` with one `tab` for each dot. Arrow keys, Home and End change the page.
+- In a right-to-left page, the arrow keys swap.
+- In a shorter row, every dot still says its place among all pages.
 
-## When to use
+<h2 id="tokens">Tokens</h2>
 
-- Carousels and slideshows where the total page count is small (typically fewer than eight).
-- Onboarding flows to show step progress.
-- Content pagers where thumbnails would take too much space.
-
----
-
-## When not to use
-
-- Large data sets with many pages. Use Pagination instead.
-- Flows where the user must complete steps in order. Use a stepper or progress indicator.
-
----
-
-## Accessibility
-
-- Renders as a `<nav>` or list with `aria-label="Page controls"`.
-- Each dot should be a focusable button with an `aria-label` such as "Go to page 3".
-- The active dot should carry `aria-current="true"`.
-- Ensure the tap target for each dot meets the minimum 44x44 px touch target guideline, even if the visual dot is smaller.
+`--page-control-dot`, `--page-control-dot-active`, `--page-control-dot-size`, `--page-control-gap`
 
 </TabItem>
 </Tabs>

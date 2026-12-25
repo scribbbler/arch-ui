@@ -5,12 +5,19 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "ariaAttributes": ["aria-label", "aria-current"],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current",
+      "aria-haspopup",
+      "aria-expanded"
+    ],
     "notes": [
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Active tab is marked with aria-current='page'.",
       "All tabs are keyboard accessible with visible focus indicators.",
-      "Icon-only tabs must include a visible label for accessibility."
+      "Icon-only tabs must include a visible label for accessibility.",
+      "A badge is part of the name of its item. A dot is read as the isNew label.",
+      "The \"More\" place opens a modal sheet. Focus goes back to it when the sheet closes."
     ]
   },
   "props": {
@@ -29,6 +36,21 @@
       "default": "undefined",
       "description": "Callback fired when a tab is selected."
     },
+    "maxItems": {
+      "type": "number",
+      "default": "items.length",
+      "description": "The most places in the bar. With more items, the last place is \"More\" and opens a sheet with the rest."
+    },
+    "linkComponent": {
+      "type": "ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for items with an href."
+    },
+    "labels": {
+      "type": "Partial<BottomNavigationLabels>",
+      "default": "DEFAULT_BOTTOM_NAVIGATION_LABELS",
+      "description": "Words to translate or change: navigation, more, close, isNew."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -38,29 +60,41 @@
   "usage": {
     "do": [
       "Use BottomNavigation for primary mobile navigation between top-level views.",
-      "Limit to 3-5 items for optimal usability.",
+      "Show 3 to 5 places. Set maxItems to 5 when there are more items.",
       "Always provide both icon and label for each item."
     ],
     "dont": [
       "Do not use BottomNavigation on desktop layouts.",
-      "Do not use more than 5 navigation items.",
+      "Do not show more than 5 places in the bar at once.",
       "Do not use BottomNavigation for secondary or nested navigation."
     ]
   },
   "tokens": [
     "border-width-focus",
     "border-width-strong",
+    "bottom-navigation-badge",
+    "bottom-navigation-badge-text",
     "bottom-navigation-bg",
     "bottom-navigation-divider",
     "bottom-navigation-text",
     "bottom-navigation-text-current",
+    "color-background-hover",
     "color-border-focus",
     "color-text-default",
+    "radius-component-full",
+    "radius-component-md",
+    "size-control-large",
+    "size-icon-small",
+    "size-mark-medium",
     "spacing-component-md",
     "spacing-component-sm",
+    "spacing-component-xs",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-focus-offset",
+    "typography-emphasis-strong",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
     "typography-scale-label-xsmall-font-size",
     "typography-scale-label-xsmall-font-weight",
     "typography-scale-label-xsmall-line-height"

@@ -43,6 +43,18 @@
   flex-direction: column;
 }
 
+/* A long menu scrolls between the header and the footer. */
+.superui-side-navigation__list {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.superui-side-navigation__header,
+.superui-side-navigation__footer {
+  flex-shrink: 0;
+}
+
 .superui-side-navigation__sub-list {
   padding-inline-start: 0;
 }
@@ -52,6 +64,13 @@
 .superui-side-navigation__item-wrapper {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* The browser skips the work for items out of view, which keeps very long menus fast. */
+.superui-side-navigation__list > .superui-side-navigation__item-wrapper {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--size-control-large);
 }
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */

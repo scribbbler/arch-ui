@@ -15,6 +15,14 @@
     "divider": {
       "$value": "{color.border.divider}",
       "$type": "color"
+    },
+    "badge": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "badge-text": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
     }
   }
 }

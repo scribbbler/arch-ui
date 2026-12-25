@@ -30,3 +30,30 @@ export const WithAction: Story = {
     onAction: () => {},
   },
 };
+
+export const TwoActions: Story = {
+  args: {
+    title: 'Edit the bowl',
+    onBack: () => {},
+    actions: [
+      { label: 'More', icon: <MoreVertIcon />, onClick: () => {} },
+      { label: 'Save', onClick: () => {} },
+    ],
+  },
+};
+
+export const LargeTitle: Story = {
+  args: { title: 'Your classes', titleSize: 'large', onBack: () => {} },
+  render: (args) => (
+    <div>
+      <MobileHeader {...args} />
+      {Array.from({ length: 40 }, (_, index) => (
+        <p key={index}>Class {index + 1}</p>
+      ))}
+    </div>
+  ),
+};
+
+export const Floating: Story = {
+  args: { title: 'Kilns near you', isFloating: true, onBack: () => {} },
+};

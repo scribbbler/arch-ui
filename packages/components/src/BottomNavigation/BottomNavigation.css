@@ -18,7 +18,8 @@
   grid-auto-columns: 1fr;
   gap: var(--spacing-control-gap);
   inline-size: 100%;
-  padding-block: var(--spacing-component-md);
+  /* Stays above the line at the bottom of some phones. */
+  padding-block: var(--spacing-component-md) max(var(--spacing-component-md), env(safe-area-inset-bottom));
   padding-inline: var(--spacing-component-sm);
   border-block-start: var(--border-width-strong) solid var(--bottom-navigation-divider);
   background-color: var(--bottom-navigation-bg);
@@ -27,6 +28,7 @@
 /* ─── Item (selector button) ───────────────────────────────────────────────── */
 
 .superui-bottom-navigation__item {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -42,6 +44,7 @@
   border: none;
   color: var(--bottom-navigation-text);
   font: inherit;
+  text-decoration: none;
 }
 
 .superui-bottom-navigation__item:hover {
@@ -77,22 +80,92 @@
   white-space: nowrap;
 }
 
-/* ─── Panel ────────────────────────────────────────────────────────────────── */
+/* ─── Badge ────────────────────────────────────────────────────────────────── */
 
-.superui-bottom-navigation__panel {
-  flex: 1;
-  overflow: auto;
+.superui-bottom-navigation__badge {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-inline-size: var(--size-icon-small);
+  padding-inline: var(--spacing-component-xs);
+  border-radius: var(--radius-component-full);
+  background-color: var(--bottom-navigation-badge);
+  color: var(--bottom-navigation-badge-text);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+  text-align: center;
 }
 
-/* ─── Overflow panel ───────────────────────────────────────────────────────── */
-
-.superui-bottom-navigation__overflow-panel {
-  flex: 1;
-  overflow: auto;
+.superui-bottom-navigation .superui-bottom-navigation__badge--dot,
+.superui-bottom-navigation__rows .superui-bottom-navigation__badge--dot {
+  min-inline-size: 0;
+  inline-size: var(--size-mark-medium);
+  block-size: var(--size-mark-medium);
+  padding: 0;
 }
 
-.superui-bottom-navigation__overflow-panel-list {
-  padding-inline: 0;
+/* On the corner of the icon, with a thin edge that keeps the two apart. */
+.superui-bottom-navigation__item .superui-bottom-navigation__badge {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--spacing-component-xs));
+  inset-inline-start: calc(50% + var(--spacing-component-xs));
+  box-shadow: 0 0 0 var(--border-width-strong) var(--bottom-navigation-bg);
+}
+
+.superui-bottom-navigation__item .superui-bottom-navigation__badge--dot {
+  inset-block-start: 0;
+  inset-inline-start: calc(50% + var(--spacing-component-sm));
+}
+
+/* ─── The sheet with the other places ──────────────────────────────────────── */
+
+.superui-bottom-navigation__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-bottom-navigation__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  box-sizing: border-box;
+  /* A little wider than the text, so the fill on hover has room around it. */
+  inline-size: calc(100% + 2 * var(--spacing-component-sm));
+  margin-inline: calc(-1 * var(--spacing-component-sm));
+  min-block-size: var(--size-control-large);
+  padding-block: 0;
+  padding-inline: var(--spacing-component-sm);
+  border: none;
+  border-radius: var(--radius-component-md);
+  background: none;
+  color: var(--color-text-default);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.superui-bottom-navigation__row .superui-bottom-navigation__label {
+  flex: 1;
+  font-size: var(--typography-scale-label-large-font-size);
+  line-height: var(--typography-scale-label-large-line-height);
+  white-space: normal;
+}
+
+@media (hover: hover) {
+  .superui-bottom-navigation__row:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-bottom-navigation__row--active .superui-bottom-navigation__label {
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.superui-bottom-navigation__row:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
@@ -109,5 +182,11 @@
 
   .superui-bottom-navigation__item--active:focus-visible {
     outline-color: CanvasText;
+  }
+
+  .superui-bottom-navigation__badge {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    color: Canvas;
   }
 }

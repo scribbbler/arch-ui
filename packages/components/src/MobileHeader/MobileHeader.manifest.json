@@ -5,11 +5,14 @@
   "status": "stable",
   "accessibility": {
     "role": "banner",
-    "ariaAttributes": ["aria-label"],
+    "ariaAttributes": [
+      "aria-label"
+    ],
     "notes": [
       "The back button includes an accessible label via backLabel prop or defaults to 'Back'.",
       "The title is rendered as a heading element for screen reader navigation.",
-      "Action button must receive an aria-label from the consumer when using an icon-only pattern."
+      "Name the actionIcon button with actionLabel. A button in actions is named by its label.",
+      "With a large title there is one heading. The copy in the bar is hidden from screen readers."
     ]
   },
   "props": {
@@ -38,6 +41,25 @@
       "default": "undefined",
       "description": "Callback fired when the action button is pressed."
     },
+    "actionLabel": {
+      "type": "string",
+      "description": "Names the actionIcon button for screen readers."
+    },
+    "actions": {
+      "type": "MobileHeaderAction[]",
+      "default": "[]",
+      "description": "Up to two actions at the end: { label, icon?, onClick, disabled? }. Without an icon, the label is shown as a word."
+    },
+    "titleSize": {
+      "type": "'small' | 'large'",
+      "default": "'small'",
+      "description": "'large' shows the title under the buttons. It goes into the bar when people scroll, and the bar stays at the top."
+    },
+    "isFloating": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Lies over a map or a photo. The title is then always small."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -48,30 +70,45 @@
     "do": [
       "Use MobileHeader at the top of mobile views that need a back action.",
       "Provide a meaningful backLabel when the default 'Back' is insufficient.",
-      "Provide aria-label on the root element when multiple headers exist on a page."
+      "Provide aria-label on the root element when multiple headers exist on a page.",
+      "Put isFloating in a parent with position: relative, such as the one around the map."
     ],
     "dont": [
       "Do not use MobileHeader on desktop layouts.",
       "Do not use MobileHeader as a replacement for AppNavBar.",
-      "Do not render actionIcon without an onAction handler."
+      "Do not render actionIcon without an onAction handler.",
+      "Do not use more than two actions. Put the others in a menu."
     ]
   },
   "tokens": [
+    "border-width-default",
     "border-width-focus",
     "color-background-hover",
     "color-border-focus",
     "color-text-default",
+    "color-text-disabled",
     "mobile-header-bg",
+    "mobile-header-floating-bg",
+    "mobile-header-floating-shadow",
     "mobile-header-height",
+    "mobile-header-title-height",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
     "radius-component-md",
     "size-control-medium",
+    "size-control-small",
     "spacing-component-lg",
+    "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-focus-offset",
     "typography-emphasis-medium",
     "typography-emphasis-strong",
+    "typography-scale-heading-medium-font-size",
     "typography-scale-label-large-font-size",
-    "typography-scale-label-large-line-height"
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "z-semantic-raised",
+    "z-semantic-sticky"
   ]
 }

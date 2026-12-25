@@ -5,14 +5,26 @@
   "status": "stable",
   "accessibility": {
     "role": "tablist",
-    "keyboardInteraction": ["ArrowLeft", "ArrowRight", "Home", "End"],
-    "ariaAttributes": ["aria-label", "aria-selected", "aria-controls"],
+    "keyboardInteraction": [
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-selected",
+      "aria-disabled",
+      "aria-setsize",
+      "aria-posinset"
+    ],
     "notes": [
       "Each dot is rendered as a button with role='tab' for screen reader compatibility.",
       "Arrow keys navigate between dots. Home and End jump to first and last dot.",
       "Focus indicator uses var(--color-border-focus) via :focus-visible.",
       "The active dot is visually distinguished via background colour and scale.",
-      "Minimum touch target of 44px is maintained on each dot via padding."
+      "The arrow keys swap in a right-to-left page.",
+      "With maxDots, each dot still says its place among all pages."
     ]
   },
   "props": {
@@ -33,6 +45,26 @@
       "default": "md",
       "description": "Size of the dots. 'sm' renders smaller dots; 'md' renders the default size."
     },
+    "maxDots": {
+      "type": "number",
+      "default": "numPages",
+      "description": "The most dots to show. The dots move along, and small ones at the ends say that there are more."
+    },
+    "hasBackground": {
+      "type": "boolean",
+      "default": "false",
+      "description": "A fill behind the dots, for use on a photo."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "When true, people can't change the page."
+    },
+    "labels": {
+      "type": "Partial<PageControlLabels>",
+      "default": "DEFAULT_PAGE_CONTROL_LABELS",
+      "description": "Words to translate or change: pages, page."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -42,8 +74,8 @@
   "usage": {
     "do": [
       "Use for carousel or onboarding step indicators.",
-      "Always provide an accessible label via aria-label on the root.",
-      "Keep numPages reasonable (under 10) for usability."
+      "Name the row with labels.pages, such as \"Photos of the bowl\".",
+      "Set maxDots when there are more than about seven pages."
     ],
     "dont": [
       "Do not use as a replacement for Pagination with numbered pages.",

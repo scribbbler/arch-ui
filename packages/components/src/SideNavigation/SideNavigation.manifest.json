@@ -5,13 +5,18 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "ariaAttributes": ["aria-label", "aria-current", "aria-expanded"],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current",
+      "aria-expanded"
+    ],
     "notes": [
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Active item is marked with aria-current='page'.",
       "Parent items with sub-navigation use aria-expanded to communicate state.",
       "All enabled items are keyboard navigable with visible focus indicators.",
-      "A disabled item with an href is exposed as a disabled link. It has no href, so it can't be focused or followed."
+      "A disabled item with an href is exposed as a disabled link. It has no href, so it can't be focused or followed.",
+      "A branch opens when its page becomes the current one, and a long menu scrolls to it."
     ]
   },
   "props": {
@@ -35,6 +40,11 @@
       "default": false,
       "description": "When true, only icons are shown and labels are hidden."
     },
+    "linkComponent": {
+      "type": "ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for items with an href."
+    },
     "header": {
       "type": "ReactNode",
       "default": "undefined",
@@ -55,12 +65,14 @@
     "do": [
       "Use SideNavigation for primary vertical navigation in dashboard or admin layouts.",
       "Provide a meaningful aria-label to distinguish this navigation from others.",
-      "Keep nesting to a maximum of two levels for usability."
+      "Keep nesting to a maximum of two levels for usability.",
+      "Use an item's content for a name with more than plain text. Keep the title, which the collapsed look uses."
     ],
     "dont": [
       "Do not use SideNavigation for horizontal or mobile bottom navigation.",
       "Do not nest more than two levels of sub-navigation.",
-      "Do not use SideNavigation without an onChange handler for interactive items."
+      "Do not use SideNavigation without an onChange handler for interactive items.",
+      "Do not put links or buttons in an item's content."
     ]
   },
   "tokens": [
@@ -84,6 +96,7 @@
     "side-navigation-indicator-width",
     "side-navigation-text",
     "side-navigation-text-current",
+    "size-control-large",
     "size-icon-medium",
     "spacing-component-lg",
     "spacing-component-md",

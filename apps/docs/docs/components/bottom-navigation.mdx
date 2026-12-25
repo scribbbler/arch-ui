@@ -1,137 +1,155 @@
 ---
 sidebar_label: Bottom navigation
 title: "Bottom navigation"
-description: "A fixed navigation bar anchored to the bottom of the viewport for mobile and small-screen layouts."
+description: "Bottom navigation takes people to the main places of an app, right under their thumb."
+keywords: [tab bar, phone menu]
 eyebrow: "NAVIGATION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { BottomNavigation } from '../../../../packages/components/src/BottomNavigation';
-import PageHeader from '@site/src/components/PageHeader';
+import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
 import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { MailIcon } from '@superuikit/icons/MailIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
-import { SearchIcon } from '@superuikit/icons/SearchIcon';
+import { SettingsIcon } from '@superuikit/icons/SettingsIcon';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Bar = ({ items, ...props }) => {
+  const [key, setKey] = useState('home');
+  const all = [
+    { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
+    { key: 'dates', label: 'Your dates', icon: <CalendarMonthIcon /> },
+    { key: 'mail', label: 'Messages', icon: <MailIcon />, badge: 3 },
+    { key: 'you', label: 'You', icon: <PersonIcon />, badge: true },
+    { key: 'settings', label: 'Settings', icon: <SettingsIcon /> },
+  ];
+  return <div style={{width: '100%', maxWidth: 390}}><BottomNavigation aria-label="Kiln Street app" items={all.slice(0, items)} activeKey={key} onChange={setKey} {...props} /></div>;
+};
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <BottomNavigation
-      items={[
-        { key: 'home', label: 'Home', icon: <HomeIcon filled /> },
-        { key: 'search', label: 'Search', icon: <SearchIcon /> },
-        { key: 'profile', label: 'Profile', icon: <PersonIcon /> },
-      ]}
-      activeKey="home"
-    />
-  </div>
-</div>
+<Demo><Bar items={3} /></Demo>
 
-**Common alternative names**
+## Pick a number of places
 
-Tab bar, bottom tabs, mobile nav
+Three to five places fit well. With more, the last one is More. It opens a list with the rest.
 
-Usage guidelines coming soon.
+<Demo><Bar items={5} maxItems={4} /></Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| A menu on a wide screen | [Side navigation](/components/side-navigation) or [Top navigation](/components/top-navigation) |
+| Parts of one page | [Tabs](/components/tabs) |
+| Something to do, such as Book | [Button](/components/button) |
+
+## Make it helpful
+
+- Put the place people visit most first.
+- Use a number when it helps, such as unread messages. Use a dot when "something is new" is enough.
+- Fill the icon of the current place, so it's clear at a glance.
+
+## Watch out for
+
+- **Icons alone.** People guess wrong. Every place has a word.
+- **Badges everywhere.** If all places ask for attention, none gets it.
+- **Main places under More.** Many people never open it.
+
+## Make it work for everyone
+
+- A screen reader says the badge together with the name, and says which place is the current one.
+- Leave room at the end of the page, so the bar never covers the last line.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| My upcoming bookings | Your dates |
+| Notifications center | Messages |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
 import { BottomNavigation } from '@superuikit/components';
+import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { MailIcon } from '@superuikit/icons/MailIcon';
 
-function AppShell() {
-  const [active, setActive] = useState('home');
-
+export function AppBar() {
+  const [place, setPlace] = useState('home');
   return (
     <BottomNavigation
+      activeKey={place}
+      onChange={setPlace}
       items={[
-        { label: 'Home', value: 'home', icon: <HomeIcon /> },
-        { label: 'Search', value: 'search', icon: <SearchIcon /> },
-        { label: 'Profile', value: 'profile', icon: <ProfileIcon /> },
+        { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
+        { key: 'dates', label: 'Your dates', icon: <CalendarMonthIcon /> },
+        { key: 'mail', label: 'Messages', icon: <MailIcon />, badge: 3 },
       ]}
-      activeValue={active}
-      onChange={setActive}
     />
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Expected props
+- Always put the bar at the bottom of the screen yourself. It has no position of its own.
+- Use `href` when each place has an address. Set `linkComponent` to the link of your router.
+- Set `maxItems={5}` when there can be more than five items.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `BottomNavItem[]` | -- | Array of navigation items (three to five recommended). |
-| `activeValue` | `string` | -- | Value of the currently active item. |
-| `onChange` | `(value: string) => void` | -- | Called when the user taps a navigation item. |
-| `className` | `string` | -- | Additional class names. |
+| `items` | `BottomNavItem[]` | `[]` | See below |
+| `activeKey` | `string` |  | The current place |
+| `onChange` | `(key: string) => void` |  | Also called for links |
+| `maxItems` | `number` | All items | With more items, the last place is "More" |
+| `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
+| `labels` | `Partial<BottomNavigationLabels>` |  | `navigation`, `more`, `close`, `isNew` |
+| `className`, `ref` |  |  | Go to the `<nav>` |
 
-### BottomNavItem
+`BottomNavItem`:
 
 | Prop | Type | Description |
 |---|---|---|
-| `label` | `string` | Short text label displayed below the icon. |
-| `value` | `string` | Unique identifier for this destination. |
-| `icon` | `ReactNode` | Icon rendered above the label. |
-| `badge` | `number \| boolean` | Optional badge indicator for unread counts or notifications. |
+| `key`, `label`, `icon` | | Required |
+| `activeIcon` | `ReactNode` | Icon for the current place |
+| `badge` | `string \| number \| boolean` | `true` is a dot |
+| `href` | `string` | Makes the item a link |
 
----
+<h2 id="limits">Known limits</h2>
 
-## States
+- The sheet behind "More" always shows a list.
+- The bar doesn't hide when people scroll.
 
-- **Active** -- the selected destination is highlighted with an accent colour and bolder weight.
-- **Inactive** -- unselected items use a muted colour.
-- **Badge** -- a small dot or count overlays the icon to indicate new content.
+<h2 id="accessibility">Accessibility</h2>
 
----
+- A `<nav>` with links or buttons. The current one has `aria-current="page"`.
+- "More" opens a modal dialog. Focus goes back to it when the dialog closes.
+- The bar keeps clear of the line at the bottom of some phones. This needs `viewport-fit=cover` on your page.
 
-## When to use
+<h2 id="tokens">Tokens</h2>
 
-- Mobile-first applications with three to five primary destinations.
-- Apps where the main navigation must remain visible at all times on small screens.
-
----
-
-## When not to use
-
-- Desktop layouts where a sidebar or top navigation provides better information density.
-- More than five destinations. Consider grouping secondary items under a "More" overflow menu.
-- Single-page flows or wizards that do not require persistent navigation.
-
----
-
-## Accessibility
-
-- Renders inside a `<nav>` landmark with a descriptive `aria-label` (e.g., "Main navigation").
-- The active item should carry `aria-current="page"` or `aria-current="true"`.
-- Each item is a focusable button or link so keyboard users can navigate with Tab.
-- Icons must be decorative (`aria-hidden="true"`) since each item has a visible text label.
+`--bottom-navigation-bg`, `--bottom-navigation-divider`, `--bottom-navigation-text`, `--bottom-navigation-text-current`, `--bottom-navigation-badge`, `--bottom-navigation-badge-text`
 
 </TabItem>
 </Tabs>

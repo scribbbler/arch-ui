@@ -1,10 +1,11 @@
-import React, { forwardRef, useMemo } from 'react';
+import { forwardRef, useId, useMemo } from 'react';
 import { ChevronLeftIcon } from '@superuikit/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { KeyboardDoubleArrowLeftIcon } from '@superuikit/icons/KeyboardDoubleArrowLeftIcon';
 import { KeyboardDoubleArrowRightIcon } from '@superuikit/icons/KeyboardDoubleArrowRightIcon';
 import { Button, type ButtonSize, type ButtonShape } from '../Button';
 import { useLocale } from '../Locale';
+import { Select, type SelectSize } from '../Select';
 import { DEFAULT_LABELS, type PaginationLabels } from './Pagination.labels';
 import './Pagination.css';
 
@@ -28,8 +29,19 @@ export interface PaginationProps {
   showFirstLast?: boolean;
   /** Number of page buttons to show on each side of the current page. Defaults to 1. */
   siblingCount?: number;
+  /**
+   * When true, people pick the page from a list, such as "3 of 20", instead of numbers in a
+   * row. Good for phones, and for many pages. Defaults to false.
+   */
+  hasPagePicker?: boolean;
+  /** How many rows a page can have, such as [10, 25, 50]. Shows a list to pick from. */
+  pageSizes?: number[];
+  /** How many rows a page has now. */
+  pageSize?: number;
+  /** Called when people pick another number of rows. Go to the right page yourself, mostly the first. */
+  onPageSizeChange?: (pageSize: number) => void;
   /** Override default labels for internationalisation. */
-  labels?: Partial<Omit<PaginationLabels, 'goToPage'>> & { goToPage?: (page: number) => string };
+  labels?: Partial<PaginationLabels>;
   /** Additional class names applied to the nav element. */
   className?: string;
 }
@@ -82,6 +94,8 @@ const sizeClassMap: Record<PaginationSize, string> = {
   large: 'superui-pagination--large',
 };
 
+const selectSizes: Record<PaginationSize, SelectSize> = { mini: 'xs', compact: 'sm', default: 'md', large: 'lg' };
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -110,16 +124,22 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     shape = 'circle',
     showFirstLast = false,
     siblingCount = 1,
+    hasPagePicker = false,
+    pageSizes,
+    pageSize,
+    onPageSizeChange,
     labels,
     className,
   },
   ref
 ) {
+  const id = useId();
   const locale = useLocale();
   const mergedLabels = {
     ...DEFAULT_LABELS,
     previousPage: locale.pagination.prev,
     nextPage: locale.pagination.next,
+    ofPages: (count: number) => `${locale.pagination.preposition ?? 'of'} ${count}`,
     ...labels,
   };
   const pages = useMemo(
@@ -138,6 +158,23 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
 
   return (
     <nav ref={ref} aria-label={mergedLabels.pagination} className={classes}>
+      {pageSizes && pageSizes.length > 0 && (
+        <span className="superui-pagination__picker superui-pagination__rows">
+          <label htmlFor={`${id}-rows`}>{mergedLabels.rowsPerPage}</label>
+          <Select
+            id={`${id}-rows`}
+            size={selectSizes[size]}
+            value={pageSize ?? pageSizes[0]}
+            onChange={(event) => onPageSizeChange?.(Number(event.target.value))}
+          >
+            {pageSizes.map((count) => (
+              <option key={count} value={count}>
+                {count}
+              </option>
+            ))}
+          </Select>
+        </span>
+      )}
       <ol className="superui-pagination__list">
         {/* First page */}
         {showFirstLast && (
@@ -172,7 +209,24 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         </li>
 
         {/* Page numbers and ellipses */}
-        {pages.map((page, index) => {
+        {hasPagePicker && (
+          <li className="superui-pagination__item superui-pagination__picker">
+            <Select
+              aria-label={mergedLabels.page}
+              size={selectSizes[size]}
+              value={currentPage}
+              onChange={(event) => onChange(Number(event.target.value))}
+            >
+              {Array.from({ length: totalPages }, (_, index) => (
+                <option key={index} value={index + 1}>
+                  {index + 1}
+                </option>
+              ))}
+            </Select>
+            <span>{mergedLabels.ofPages(totalPages)}</span>
+          </li>
+        )}
+        {!hasPagePicker && pages.map((page) => {
           if (page === 'ellipsis-start' || page === 'ellipsis-end') {
             return (
               <li key={page} className="superui-pagination__item">

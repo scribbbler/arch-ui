@@ -1,0 +1,80 @@
+import React from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
+import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
+import { MobileHeader } from './MobileHeader';
+
+const resolve = createStyleResolver(['MobileHeader/MobileHeader.css']);
+afterEach(() => vi.restoreAllMocks());
+
+describe('MobileHeader — actions', () => {
+  it('names an icon, and shows a word without one', async () => {
+    const share = vi.fn();
+    const done = vi.fn();
+    const { container } = render(
+      <MobileHeader
+        title="Bowl"
+        actionIcon={<svg />}
+        onAction={() => undefined}
+        actionLabel="More"
+        actions={[
+          { label: 'Share', icon: <svg />, onClick: share },
+          { label: 'Done', onClick: done, disabled: true },
+        ]}
+      />
+    );
+    expect(screen.getAllByRole('button').map((item) => item.getAttribute('aria-label') ?? item.textContent)).toEqual(['More', 'Share', 'Done']);
+    await userEvent.click(screen.getByRole('button', { name: 'Share' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(share).toHaveBeenCalledOnce();
+    expect(done).not.toHaveBeenCalled();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('MobileHeader — large title', () => {
+  const place = (headingTop: number) =>
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const isHeading = this.tagName === 'H1';
+      return { top: isHeading ? headingTop : 0, bottom: isHeading ? headingTop + 48 : 48, height: 48 } as DOMRect;
+    });
+  const copy = () => document.querySelector('.superui-mobile-header__title--copy') as Element;
+
+  it('has one heading, and shows it in the bar once it is covered', () => {
+    place(48);
+    render(<MobileHeader title="Your classes" titleSize="large" />);
+    expect(screen.getAllByRole('heading', { name: 'Your classes' })).toHaveLength(1);
+    expect(copy()).toHaveAttribute('aria-hidden', 'true');
+    expect(resolve(copy(), 'opacity')).toBe('0');
+    place(10);
+    act(() => { fireEvent.scroll(document); });
+    expect(resolve(copy(), 'opacity')).toBe('1');
+    place(48);
+    act(() => { fireEvent.scroll(document); });
+    expect(resolve(copy(), 'opacity')).toBe('0');
+  });
+
+  it('leaves the bar at the top', () => {
+    render(<MobileHeader title="Your classes" titleSize="large" />);
+    expect(resolve(screen.getByRole('banner'), 'position')).toBe('sticky');
+    expect(resolve(screen.getByRole('banner'), 'inset-block-start')).toBe('calc(-1 * var(--mobile-header-title-height))');
+  });
+
+  it('renders on the server', () => {
+    expect(renderToString(<MobileHeader title="Your classes" titleSize="large" />)).toContain('<h1');
+  });
+});
+
+describe('MobileHeader — over a map', () => {
+  it('lets presses through between its parts, and gives each part a fill', () => {
+    render(<MobileHeader title="Kilns" isFloating titleSize="large" onBack={() => undefined} />);
+    expect(resolve(screen.getByRole('banner'), 'pointer-events')).toBe('none');
+    const back = screen.getByRole('button', { name: 'Back' });
+    expect(resolve(back.parentElement as Element, 'pointer-events')).toBe('auto');
+    expect(resolve(back, 'background-color')).toBe('var(--mobile-header-floating-bg)');
+    expect(resolve(screen.getByRole('heading'), 'background-color')).toBe('var(--mobile-header-floating-bg)');
+  });
+});

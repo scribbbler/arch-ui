@@ -59,9 +59,16 @@
   transform: scale(var(--size-scale-selected));
 }
 
+/* ─── Dots at the ends — there are more pages ───────────────────────────────── */
+
+.superui-page-control .superui-page-control__dot--end {
+  inline-size: var(--size-mark-xsmall);
+  block-size: var(--size-mark-xsmall);
+}
+
 /* ─── Disabled dot ──────────────────────────────────────────────────────────── */
 
-.superui-page-control__dot--disabled {
+.superui-page-control .superui-page-control__dot.superui-page-control__dot--disabled {
   background-color: var(--color-icon-disabled);
   cursor: not-allowed;
 }

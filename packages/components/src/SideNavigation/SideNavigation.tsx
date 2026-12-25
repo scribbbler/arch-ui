@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import './SideNavigation.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -8,6 +8,11 @@ export interface SideNavItem {
   itemId: string;
   /** Display title of the navigation item. */
   title: string;
+  /**
+   * Your own content, shown instead of the title. Keep the title: the collapsed look uses it.
+   * It goes inside a link or a button, so it can't have links or buttons of its own.
+   */
+  content?: React.ReactNode;
   /** Optional icon rendered before the title. */
   icon?: React.ReactNode;
   /** Optional URL. When provided, renders as an anchor instead of a button. */
@@ -30,6 +35,8 @@ export interface SideNavigationProps
   onChange?: (itemId: string) => void;
   /** When true, only show icons and hide labels. */
   collapsed?: boolean;
+  /** The link of your router, for items with an `href`. Defaults to a plain link. */
+  linkComponent?: React.ElementType;
   /** Content rendered above the nav list (e.g. avatar/user info). */
   header?: React.ReactNode;
   /** Content rendered below the nav list, pushed to the bottom (e.g. settings/theme toggle). */
@@ -55,14 +62,21 @@ interface SideNavItemRendererProps {
   activeItemId?: string;
   onChange?: (itemId: string) => void;
   collapsed?: boolean;
+  linkComponent: React.ElementType;
   depth: number;
 }
 
-function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }: SideNavItemRendererProps) {
+function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, linkComponent, depth }: SideNavItemRendererProps) {
   const hasSubNav = item.subNav && item.subNav.length > 0;
   const isActive = item.itemId === activeItemId;
   const isExpanded = hasSubNav && containsActiveId(item.subNav!, activeItemId || '');
   const [open, setOpen] = useState(isExpanded);
+  /* Opens when its page becomes the current one, also when the app went there by itself. */
+  const [lastActiveId, setLastActiveId] = useState(activeItemId);
+  if (lastActiveId !== activeItemId) {
+    setLastActiveId(activeItemId);
+    if (isExpanded) setOpen(true);
+  }
 
   const handleClick = (e: React.MouseEvent) => {
     if (item.disabled) return;
@@ -94,14 +108,15 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
           {item.icon}
         </span>
       )}
-      {!collapsed && <span className="superui-side-navigation__title">{item.title}</span>}
+      {!collapsed && <span className="superui-side-navigation__title">{item.content ?? item.title}</span>}
       {!collapsed && item.badge != null && (
         <span className="superui-side-navigation__badge">{item.badge}</span>
       )}
     </>
   );
 
-  const Tag = item.href ? 'a' : 'button';
+  /* A disabled link goes nowhere, so the link of a router has no work there. */
+  const Tag = item.href ? (item.disabled ? 'a' : linkComponent) : 'button';
   /* A disabled link has no href, so no click, key or menu can follow it. */
   const linkProps = item.disabled ? { role: 'link' } : { href: item.href };
   const tagProps = item.href ? linkProps : { type: 'button' as const };
@@ -129,6 +144,7 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
               activeItemId={activeItemId}
               onChange={onChange}
               collapsed={collapsed}
+              linkComponent={linkComponent}
               depth={depth + 1}
             />
           ))}
@@ -162,7 +178,7 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, depth }:
  */
 const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
   function SideNavigation(
-    { items = [], activeItemId, onChange, collapsed = false, header, footer, className, ...rest },
+    { items = [], activeItemId, onChange, collapsed = false, linkComponent = 'a', header, footer, className, ...rest },
     ref
   ) {
     const classes = [
@@ -173,10 +189,23 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
       .filter(Boolean)
       .join(' ');
 
+    /* A long menu scrolls to the current page. */
+    const listRef = useRef<HTMLUListElement>(null);
+    useEffect(() => {
+      const list = listRef.current;
+      const current = list?.querySelector('[aria-current="page"]');
+      if (!list || !current) return;
+      const item = current.getBoundingClientRect();
+      const view = list.getBoundingClientRect();
+      if (item.top < view.top || item.bottom > view.bottom) {
+        list.scrollTop += item.top - view.top - (view.height - item.height) / 2;
+      }
+    }, [activeItemId]);
+
     return (
       <nav ref={ref} className={classes} aria-label="Side navigation" {...rest}>
         {header && <div className="superui-side-navigation__header">{header}</div>}
-        <ul className="superui-side-navigation__list">
+        <ul ref={listRef} className="superui-side-navigation__list">
           {items.map((item) => (
             <SideNavItemRenderer
               key={item.itemId}
@@ -184,6 +213,7 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
               activeItemId={activeItemId}
               onChange={onChange}
               collapsed={collapsed}
+              linkComponent={linkComponent}
               depth={0}
             />
           ))}

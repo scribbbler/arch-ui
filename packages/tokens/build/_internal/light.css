@@ -718,6 +718,8 @@
   --bottom-navigation-text: var(--color-text-subtle);
   --bottom-navigation-text-current: var(--color-accent-text);
   --bottom-navigation-divider: var(--color-border-divider);
+  --bottom-navigation-badge: var(--color-accent-fill);
+  --bottom-navigation-badge-text: var(--color-accent-fill-text);
   --breadcrumbs-text: var(--color-text-subtle);
   --breadcrumbs-text-current: var(--color-text-default);
   --breadcrumbs-gap: var(--spacing-component-sm);
@@ -846,6 +848,9 @@
   --message-card-media-size: var(--size-media-xxlarge);
   --mobile-header-height: var(--size-control-medium);
   --mobile-header-bg: var(--color-surface-base);
+  --mobile-header-title-height: var(--size-control-medium);
+  --mobile-header-floating-bg: var(--color-surface-raised);
+  --mobile-header-floating-shadow: var(--shadow-component-md);
   --modal-bg: var(--color-surface-overlay);
   --modal-radius: var(--radius-component-lg);
   --modal-shadow: var(--shadow-overlay);

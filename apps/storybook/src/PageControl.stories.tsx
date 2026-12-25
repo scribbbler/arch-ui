@@ -39,3 +39,15 @@ export const FivePages: Story = {
     return <PageControl {...args} currentPage={page} onChange={setPage} />;
   },
 };
+
+export const ManyPages: Story = {
+  args: { numPages: 20, currentPage: 8, maxDots: 7, hasBackground: true, onChange: () => {} },
+  render: function Render(args) {
+    const [page, setPage] = useState(args.currentPage);
+    return <PageControl {...args} currentPage={page} onChange={setPage} />;
+  },
+};
+
+export const Disabled: Story = {
+  args: { numPages: 5, currentPage: 1, disabled: true, onChange: () => {} },
+};

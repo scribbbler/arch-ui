@@ -85,3 +85,20 @@ export const WithHeaderFooter: Story = {
     ],
   },
 };
+
+export const LongMenu: Story = {
+  args: {
+    activeItemId: 'class-60',
+    header: <strong>Kiln Street</strong>,
+    items: Array.from({ length: 300 }, (_, index) => ({
+      itemId: `class-${index}`,
+      title: `Class ${index + 1}`,
+      ...(index === 58 && { content: <><strong>Raku</strong> for beginners</> }),
+    })),
+  },
+  render: (args) => (
+    <div style={{ blockSize: '80vh', inlineSize: '16rem' }}>
+      <SideNavigation {...args} />
+    </div>
+  ),
+};

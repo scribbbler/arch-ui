@@ -5,8 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "keyboardInteraction": ["Tab", "Enter", "Space"],
-    "ariaAttributes": ["aria-label", "aria-current", "aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current",
+      "aria-disabled"
+    ],
     "notes": [
       "Wraps all controls in a <nav> element with aria-label=\"Pagination\".",
       "The current page button has aria-current=\"page\".",
@@ -48,6 +56,23 @@
       "default": 1,
       "description": "Number of page buttons to show on each side of the current page before showing an ellipsis."
     },
+    "hasPagePicker": {
+      "type": "boolean",
+      "default": "false",
+      "description": "People pick the page from a list instead of numbers in a row."
+    },
+    "pageSizes": {
+      "type": "number[]",
+      "description": "How many rows a page can have. Shows a list to pick from."
+    },
+    "pageSize": {
+      "type": "number",
+      "description": "How many rows a page has now."
+    },
+    "onPageSizeChange": {
+      "type": "(pageSize: number) => void",
+      "description": "Called when people pick another number of rows."
+    },
     "labels": {
       "type": "Partial<PaginationLabels>",
       "default": "{ pagination: 'Pagination', firstPage: 'Go to first page', previousPage: 'Go to previous page', nextPage: 'Go to next page', lastPage: 'Go to last page', goToPage: (page) => `Go to page ${page}` }",
@@ -63,7 +88,8 @@
     "do": [
       "Keep siblingCount at 1 for compact layouts and increase to 2 for wide layouts.",
       "Always provide an onChange handler — this is a controlled component.",
-      "Show the total number of results adjacent to the pagination control when possible."
+      "Show the total number of results adjacent to the pagination control when possible.",
+      "Go to a page that exists when the number of rows changes. Page 1 is always right."
     ],
     "dont": [
       "Do not use pagination for fewer than 2 pages.",
@@ -73,7 +99,6 @@
   },
   "tokens": [
     "border-width-focus",
-    "color-border-focus",
     "color-text-default",
     "color-text-subtle",
     "size-control-large",
@@ -83,13 +108,15 @@
     "size-icon-large",
     "size-icon-medium",
     "size-icon-xlarge",
-    "spacing-component-lg",
+    "spacing-component-md",
     "spacing-component-sm",
+    "spacing-component-xl",
+    "spacing-control-gap",
     "spacing-control-gap-small",
-    "spacing-focus-offset",
     "typography-scale-label-large-font-size",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
     "typography-scale-label-xsmall-font-size"
   ]
 }

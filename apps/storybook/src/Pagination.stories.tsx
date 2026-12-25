@@ -81,3 +81,7 @@ export const Large: Story = {
 export const FewPages: Story = {
   args: { totalPages: 3 },
 };
+
+export const PickAPage: Story = {
+  args: { totalPages: 40, hasPagePicker: true, pageSizes: [10, 25, 50], pageSize: 25 },
+};

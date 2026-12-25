@@ -79,11 +79,11 @@ MapMarker — A map pin/marker component for location indicators.
 Menu — A list of actions, with submenus, groups, and items to turn on or choose.
 MenuButton — A button that opens a Menu.
 MessageCard — A card component optimized for displaying messages with metadata.
-MobileHeader — Mobile-optimised header with a back button, centred title, and an optional trailing action area.
+MobileHeader — Phone page header with a back button, a title that can be large or float over a map, and up to two actions.
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
 Notification — An inline notification component with icon, title, message, and optional close button.
 Overlay — A fixed-position semi-transparent backdrop.
-PageControl — A dot-based page indicator component for carousels, onboarding flows, and paged content.
+PageControl — A row of dots that shows how many pages there are and which one is current.
 Pagination — Page number buttons with previous/next controls and ellipsis truncation.
 Paragraph — Body text optimised for readability.
 PaymentCard — A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover) from the first digits. For real cards, use the payment provider's own fields.

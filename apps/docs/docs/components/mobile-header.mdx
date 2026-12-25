@@ -1,0 +1,140 @@
+---
+sidebar_label: Mobile header
+title: "Mobile header"
+description: "A mobile header says where people are on a phone, with a way back and one or two actions."
+keywords: [app bar, page header, back button]
+eyebrow: "NAVIGATION"
+status: "Draft"
+hide_title: true
+---
+
+import { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { MobileHeader } from '../../../../packages/components/src/MobileHeader';
+import { MoreVertIcon } from '@superuikit/icons/MoreVertIcon';
+import { ShareIcon } from '@superuikit/icons/ShareIcon';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Phone = ({ children, map }) => (
+  <div style={{position: 'relative', width: 320, height: 220, overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)', background: map ? 'repeating-linear-gradient(45deg, var(--color-background-muted) 0 24px, var(--color-background-default) 24px 48px)' : undefined}} tabIndex={0} role="group" aria-label="Example phone">{children}</div>
+);
+
+export const Lines = () => ['Raku', 'Glazing', 'Bowls', 'Plates', 'Vases', 'Cups', 'Tiles', 'Handles'].map((name) => <p key={name} style={{margin: 'var(--spacing-component-lg)'}}>{name}</p>);
+
+export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {} }, { label: 'More', icon: <MoreVertIcon />, onClick: () => {} }];
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Phone><MobileHeader title="Blue bowl" onBack={() => {}} actions={actions} /></Phone></Demo>
+
+## Pick a look
+
+| Look | Pick it when |
+|------|--------------|
+| **Small title** | Most pages |
+| **Large title** | The first page of a part of your app. The title shrinks when people scroll |
+| **Floating** | The page is a map or a photo |
+
+<Demo>
+  <Phone><MobileHeader title="Your classes" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
+  <Phone map><MobileHeader title="Kilns near you" isFloating onBack={() => {}} actions={actions} /></Phone>
+</Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| A bar on a wide screen | [Top navigation](/components/top-navigation) |
+| The main places of an app | [Bottom navigation](/components/bottom-navigation) |
+
+## Make it helpful
+
+An action can be an icon or a word. Use a word when an icon is not clear, such as Save.
+
+<Demo><Phone><MobileHeader title="Edit the bowl" onBack={() => {}} backLabel="Cancel" actions={[{ label: 'Save', onClick: () => {} }]} /></Phone></Demo>
+
+## Watch out for
+
+- **Long titles.** They are cut off. Two or three words are enough.
+- **Three actions.** Show two at most. Put the rest in a menu.
+- **A back arrow that surprises.** It goes to the page people came from.
+
+## Make it work for everyone
+
+- Every icon needs a name, so a screen reader can say what it does.
+- Over a photo, each part has its own background, so people can always read it.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Edit product details page | Edit the bowl |
+| Submit | Save |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { MobileHeader } from '@superuikit/components';
+import { ShareIcon } from '@superuikit/icons/ShareIcon';
+
+export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; onShare: () => void; onSave: () => void }) {
+  return (
+    <MobileHeader
+      title="Blue bowl"
+      onBack={onBack}
+      actions={[
+        { label: 'Share', icon: <ShareIcon />, onClick: onShare },
+        { label: 'Save', onClick: onSave },
+      ]}
+    />
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use `actions` for new code. If you use `actionIcon`, always set `actionLabel`.
+- Always put a floating header in a parent with `position: relative`, such as the one around the map.
+- Never set `overflow` on a box around a large header, unless that box is the one that scrolls.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` |  | Shown as the `<h1>` |
+| `onBack` | `() => void` |  | Shows the back button |
+| `backLabel` | `string` | `'Back'` | Names the back button |
+| `actions` | `MobileHeaderAction[]` | `[]` | `{ label, icon, onClick, disabled }`. Without an icon, the label shows |
+| `actionIcon`, `onAction`, `actionLabel` |  |  | One action, the older way |
+| `titleSize` | `'small' \| 'large'` | `'small'` | `'large'` also keeps the bar at the top |
+| `isFloating` | `boolean` | `false` | Lies over a map or a photo |
+| `className`, `ref` |  |  | Go to the `<header>` |
+
+<h2 id="limits">Known limits</h2>
+
+- A floating header always has a small title.
+- A small header doesn't stay at the top by itself.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- With a large title there is one heading. The copy in the bar is hidden from screen readers.
+- Presses between the parts of a floating header go to the map.
+
+<h2 id="tokens">Tokens</h2>
+
+`--mobile-header-bg`, `--mobile-header-height`, `--mobile-header-title-height`, `--mobile-header-floating-bg`, `--mobile-header-floating-shadow`
+
+</TabItem>
+</Tabs>

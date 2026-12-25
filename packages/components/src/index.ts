@@ -245,8 +245,8 @@ export {
   type HeaderNavigationSectionProps,
 } from "./HeaderNavigation";
 export { SideNavigation, type SideNavigationProps, type SideNavItem } from "./SideNavigation";
-export { BottomNavigation, type BottomNavigationProps, type BottomNavItem } from "./BottomNavigation";
-export { MobileHeader, type MobileHeaderProps } from "./MobileHeader";
+export { BottomNavigation, type BottomNavigationLabels, type BottomNavigationProps, type BottomNavItem } from "./BottomNavigation";
+export { MobileHeader, type MobileHeaderAction, type MobileHeaderProps } from "./MobileHeader";
 export {
   Menu,
   DEFAULT_MENU_LABELS,
@@ -381,7 +381,7 @@ export { TileGroup, type TileGroupProps } from "./TileGroup";
 export { AppShell, type AppShellProps } from "./AppShell";
 
 // --- Misc ---
-export { PageControl, type PageControlProps, type PageControlSize } from "./PageControl";
+export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";
 export { TabsMotion, type TabsMotionProps, type TabMotionItem, type TabsMotionFill } from "./TabsMotion";
 export { ButtonTimed, type ButtonTimedProps } from "./ButtonTimed";
 

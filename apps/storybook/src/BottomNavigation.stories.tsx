@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { BottomNavigation } from '@superuikit/components';
@@ -37,5 +38,22 @@ export const FourItems: Story = {
       { key: 'notifications', label: 'Alerts', icon: <NotificationsIcon /> },
       { key: 'profile', label: 'Profile', icon: <PersonIcon /> },
     ],
+  },
+};
+
+export const MorePlaces: Story = {
+  args: {
+    maxItems: 4,
+    items: [
+      { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
+      { key: 'search', label: 'Search', icon: <SearchIcon /> },
+      { key: 'notifications', label: 'Alerts', icon: <NotificationsIcon />, badge: 3 },
+      { key: 'profile', label: 'Profile', icon: <PersonIcon />, badge: true },
+      { key: 'classes', label: 'Classes', icon: <HomeIcon /> },
+    ],
+  },
+  render: function Render(args) {
+    const [activeKey, setActiveKey] = useState('home');
+    return <BottomNavigation {...args} activeKey={activeKey} onChange={setActiveKey} />;
   },
 };

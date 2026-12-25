@@ -1,150 +1,162 @@
 ---
 sidebar_label: Side navigation
 title: "Side navigation"
-description: "A vertical navigation panel for sidebar layouts with nested items, collapsible groups, and active-state highlighting."
+description: "Side navigation lists the places of an app next to the page, also when there are many."
+keywords: [sidebar, menu]
 eyebrow: "NAVIGATION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { SideNavigation } from '../../../../packages/components/src/SideNavigation';
+import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { PersonIcon } from '@superuikit/icons/PersonIcon';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Side = ({ items, ...props }) => {
+  const [id, setId] = useState('raku');
+  return <div style={{width: props.collapsed ? 64 : 240, height: 300}}><SideNavigation
+    aria-label="Kiln Street"
+    activeItemId={id}
+    onChange={setId}
+    items={items ?? [
+      { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
+      { itemId: 'classes', title: 'Classes', icon: <CalendarMonthIcon />, badge: 12, subNav: [{ itemId: 'raku', title: 'Raku' }, { itemId: 'glazing', title: 'Glazing' }] },
+      { itemId: 'teachers', title: 'Teachers', icon: <PersonIcon /> },
+    ]}
+    {...props}
+  /></div>;
+};
+
+export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index === 20 ? 'raku' : `class-${index}`, title: `Class ${index + 1}` }));
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{width: '100%', maxWidth: '240px'}}>
-    <SideNavigation
-      items={[
-        { itemId: 'colors', title: 'Colors' },
-        { itemId: 'primary', title: 'Primary' },
-        { itemId: 'shades', title: 'Shades' },
-        { itemId: 'dark', title: 'Dark' },
-        { itemId: 'disabled', title: 'Disabled', disabled: true },
-      ]}
-      activeItemId="colors"
-      onChange={() => {}}
-    />
-  </div>
-</div>
+<Demo><Side /></Demo>
 
-**Common alternative names**
+## Pick a size
 
-Sidebar, nav rail, side menu
+| Size | Pick it when |
+|------|--------------|
+| **Full** | Most of the time |
+| **Icons only** | The page needs the room, and people know the icons |
 
-Usage guidelines coming soon.
+<Demo><Side collapsed /></Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| A menu on a phone | [Bottom navigation](/components/bottom-navigation) |
+| A handful of places | [Top navigation](/components/top-navigation) |
+| Folders and files | [Tree view](/components/tree-view) |
+
+## Make it helpful
+
+- Group places that belong together. The group with the current page opens by itself.
+- A long menu scrolls to the current page. What you put above and below it stays in view.
+
+<Demo><Side items={many} header="Kiln Street" footer="Settings" /></Demo>
+
+## Watch out for
+
+- **Groups in groups.** Two levels are enough.
+- **Long names.** They are cut off. Put the word that matters first.
+- **Icons on some places only.** Give one to all, or to none.
+
+## Make it work for everyone
+
+- Tab goes through the places. Enter opens a page or a group.
+- A screen reader says which page is the current one, and if a group is open.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Class management | Classes |
+| Our team members | Teachers |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import '@superuikit/tokens/css';
 import { SideNavigation } from '@superuikit/components';
 
-function AppSidebar() {
+export function StudioMenu({ page }: { page: string }) {
   return (
     <SideNavigation
+      aria-label="Kiln Street"
+      activeItemId={page}
       items={[
-        { label: 'Dashboard', href: '/dashboard', icon: <DashboardIcon /> },
+        { itemId: 'home', title: 'Home', href: '/' },
         {
-          label: 'Settings',
-          icon: <SettingsIcon />,
-          children: [
-            { label: 'General', href: '/settings/general' },
-            { label: 'Security', href: '/settings/security' },
-          ],
+          itemId: 'classes',
+          title: 'Classes',
+          subNav: [{ itemId: 'raku', title: 'Raku', href: '/raku', content: <><strong>Raku</strong> for beginners</> }],
         },
-        { label: 'Help', href: '/help', icon: <HelpIcon /> },
       ]}
-      activeHref="/settings/general"
     />
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Expected props
+- Always give it a height, such as `100vh` on its parent, so a long menu can scroll.
+- Use `href` for pages. Set `linkComponent` to the link of your router.
+- Never put a link or a button in `content`. The whole item is already one.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `SideNavItem[]` | -- | Array of navigation items, optionally nested. |
-| `activeHref` | `string` | -- | The href of the currently active page, used to highlight the matching item. |
-| `collapsed` | `boolean` | `false` | When true, the sidebar shows only icons (rail mode). |
-| `onNavigate` | `(href: string) => void` | -- | Called when the user clicks a navigation link. |
-| `className` | `string` | -- | Additional class names. |
+| `items` | `SideNavItem[]` | `[]` | See below |
+| `activeItemId` | `string` |  | The current page |
+| `onChange` | `(itemId: string) => void` |  |  |
+| `collapsed` | `boolean` | `false` | Icons only |
+| `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
+| `header`, `footer` | `ReactNode` |  | Stay in view |
+| `className`, `ref` |  |  | Go to the `<nav>` |
 
-### SideNavItem
+`SideNavItem`:
 
 | Prop | Type | Description |
 |---|---|---|
-| `label` | `string` | Visible text for the navigation item. |
-| `href` | `string` | Destination URL. Omit for group headers with children. |
-| `icon` | `ReactNode` | Optional icon rendered before the label. |
-| `children` | `SideNavItem[]` | Nested sub-items rendered in a collapsible group. |
-| `badge` | `ReactNode` | Optional badge or count rendered after the label. |
+| `itemId`, `title` | `string` | Required |
+| `content` | `ReactNode` | Shown instead of the title |
+| `icon`, `badge` | `ReactNode` | |
+| `href` | `string` | Makes the item a link |
+| `disabled` | `boolean` | |
+| `subNav` | `SideNavItem[]` | A group |
 
----
+<h2 id="limits">Known limits</h2>
 
-## Nested groups
+- A collapsed menu doesn't show the items of a group.
+- With thousands of places, add a search field.
 
-Items with a `children` array render as collapsible sections. Clicking the group header expands or collapses the sub-items.
+<h2 id="accessibility">Accessibility</h2>
 
-```jsx
-<SideNavigation
-  items={[
-    {
-      label: 'Components',
-      icon: <ComponentIcon />,
-      children: [
-        { label: 'Button', href: '/components/button' },
-        { label: 'Card', href: '/components/card' },
-        { label: 'Modal', href: '/components/modal' },
-      ],
-    },
-  ]}
-  activeHref="/components/card"
-/>
-```
+- A `<nav>` with lists. The current page has `aria-current="page"`, and a group has `aria-expanded`.
+- A group opens when its page becomes the current one. It stays as people left it otherwise.
+- The browser skips the work for items out of view. The Find command still finds them.
 
----
+<h2 id="tokens">Tokens</h2>
 
-## Collapsed (rail) mode
-
-When `collapsed` is true, the sidebar narrows to show only icons. Hovering or focusing an item can reveal a tooltip with the label. This mode is useful for maximising content area while keeping navigation accessible.
-
----
-
-## Accessibility
-
-- Renders inside a `<nav>` landmark with `aria-label="Side navigation"`.
-- Collapsible groups use `aria-expanded` on the toggle button to communicate their state.
-- The active item carries `aria-current="page"`.
-- In collapsed (rail) mode, each icon-only item needs a tooltip or `aria-label` providing the full label text.
-- Keyboard users can navigate items with Tab and expand/collapse groups with Enter or Space.
+`--side-navigation-bg-current`, `--side-navigation-indicator`, `--side-navigation-indicator-width`, `--side-navigation-indent`, `--side-navigation-text`, `--side-navigation-text-current`
 
 </TabItem>
 </Tabs>

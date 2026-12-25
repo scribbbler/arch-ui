@@ -31,24 +31,30 @@
 .superui-pagination--default .superui-pagination__item .superui-button { min-inline-size: var(--size-control-medium); }
 .superui-pagination--large .superui-pagination__item .superui-button { min-inline-size: var(--size-control-large); }
 
-/* ─── Max label ────────────────────────────────────────────────────────────── */
+/* ─── Lists to pick from ───────────────────────────────────────────────────── */
 
-.superui-pagination__max-label {
-  margin-inline-start: var(--spacing-component-sm);
-  margin-inline-end: var(--spacing-component-lg);
+.superui-pagination__picker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  white-space: nowrap;
 }
 
-/* ─── Dropdown container ───────────────────────────────────────────────────── */
-
-.superui-pagination__dropdown {
-  position: relative;
-  margin-inline-start: var(--spacing-component-lg);
-  margin-inline-end: var(--spacing-component-sm);
+.superui-pagination .superui-pagination__item.superui-pagination__picker {
+  padding-inline: var(--spacing-component-sm);
 }
 
-.superui-pagination__dropdown:focus-visible {
-  outline: var(--border-width-focus) solid var(--color-border-focus);
-  outline-offset: var(--spacing-focus-offset);
+/* Only as wide as the longest number. */
+.superui-pagination__picker > .superui-select-wrapper {
+  inline-size: auto;
+}
+
+/* The two parts go under each other when there is no room. */
+.superui-pagination:has(> .superui-pagination__rows) {
+  flex-wrap: wrap;
+  gap: var(--spacing-component-md) var(--spacing-component-xl);
 }
 
 /* Ellipsis — match button height per size */

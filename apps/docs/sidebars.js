@@ -193,6 +193,7 @@ const sidebars = {
         'components/breadcrumbs',
         'components/bottom-navigation',
         'components/link',
+        'components/mobile-header',
         'components/navigation-header',
         'components/page-controls',
         'components/pagination',
