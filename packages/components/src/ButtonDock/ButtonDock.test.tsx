@@ -6,12 +6,14 @@ import { axe } from 'vitest-axe';
 import { ButtonDock } from './ButtonDock';
 import { createStyleResolver } from '../test-utils/cascade';
 
+const dock = () => document.querySelector('.superui-button-dock');
+
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
 
 describe('ButtonDock — rendering', () => {
   it('renders without crashing', () => {
     render(<ButtonDock primaryAction={<button>Save</button>} />);
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    expect(dock()).toBeInTheDocument();
   });
 
   it('renders primaryAction', () => {
@@ -51,7 +53,7 @@ describe('ButtonDock — rendering', () => {
 
   it('applies a custom className', () => {
     render(<ButtonDock className="custom" primaryAction={<button>Save</button>} />);
-    expect(screen.getByRole('contentinfo')).toHaveClass('custom');
+    expect(dock()).toHaveClass('custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -67,21 +69,23 @@ describe('ButtonDock — rendering', () => {
 describe('ButtonDock — position', () => {
   it('defaults to fixed position class', () => {
     render(<ButtonDock primaryAction={<button>Save</button>} />);
-    expect(screen.getByRole('contentinfo')).toHaveClass('superui-button-dock--fixed');
+    expect(dock()).toHaveClass('superui-button-dock--fixed');
   });
 
   it('applies sticky position class', () => {
     render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
-    expect(screen.getByRole('contentinfo')).toHaveClass('superui-button-dock--sticky');
+    expect(dock()).toHaveClass('superui-button-dock--sticky');
   });
 });
 
 /* ─── Accessibility ──────────────────────────────────────────────────────────── */
 
 describe('ButtonDock — accessibility', () => {
-  it('has role contentinfo', () => {
-    render(<ButtonDock primaryAction={<button>Save</button>} />);
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+  it('is not the footer of the page, so it can be next to one', async () => {
+    const { container } = render(<><ButtonDock primaryAction={<button>Save</button>} /><footer>Studio</footer></>);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Studio');
+    expect(dock()).not.toHaveAttribute('role');
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('passes axe with default props', async () => {

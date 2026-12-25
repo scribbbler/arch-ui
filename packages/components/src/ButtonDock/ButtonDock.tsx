@@ -58,7 +58,7 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
       .join(' ');
 
     return (
-      <div ref={ref} className={classes} role="contentinfo">
+      <div ref={ref} className={classes}>
         {note && <div className="superui-button-dock__note">{note}</div>}
         <div className="superui-button-dock__actions">
           {primaryAction && (

@@ -116,12 +116,12 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 <h2 id="limits">Known limits</h2>
 
 - The dock doesn't measure itself, so it can't add the space below your content.
-- It is a `contentinfo` landmark. A page should have only one, so use one dock at a time, and not next to a page footer.
 
 <h2 id="accessibility">Accessibility</h2>
 
 - The main button is first in tab order in both layouts. In a row, it is drawn at the end.
 - The note comes before the buttons.
+- It has no role. If it is the footer of your page, put it in a `<footer>`.
 
 <h2 id="tokens">Tokens</h2>
 
@@ -136,6 +136,7 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 
 <h3>Unreleased</h3>
 
+- It is no longer a `contentinfo` landmark
 - Added `note`, and room for the phone's home bar
 
 </TabItem>

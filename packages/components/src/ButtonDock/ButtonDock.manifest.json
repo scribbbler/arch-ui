@@ -4,12 +4,13 @@
   "description": "A fixed-position bottom action bar for primary and secondary actions. Commonly used at the bottom of forms, modals, or pages to dock action buttons. Stacks its actions, or puts them in a row when it has 600px or more inside its padding.",
   "status": "stable",
   "accessibility": {
-    "role": "contentinfo",
+    "role": "none",
     "keyboardInteraction": [
       "Tab — navigate between action buttons"
     ],
     "ariaAttributes": [],
     "notes": [
+      "It is not a landmark. For the footer of a page, put it in a <footer>.",
       "The primary action is first in tab order, also in the wide layout, where it sits at the end of the row.",
       "Actions are passed as ReactNode so consumers control the button semantics.",
       "The note comes before the buttons for screen readers and the keyboard.",
