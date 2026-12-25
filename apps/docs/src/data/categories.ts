@@ -260,6 +260,11 @@ export const componentCategories: ComponentCategory[] = [
       'section-heading',
       'tree-view',
       'charts',
+      'location-dot',
+      'map-controls',
+      'map-labels',
+      'map-markers',
+      'map-routes',
     ],
     descriptionOverride:
       'Surfaces for organising, grouping, and laying out content on the page.',

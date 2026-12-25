@@ -1,0 +1,144 @@
+---
+sidebar_label: Location dot
+title: "Location dot"
+description: "Use the location dot to show people where they are on a map."
+keywords: [you are here, blue dot, gps, current location, heading, accuracy, puck]
+eyebrow: "MAPS"
+status: "Draft"
+hide_title: true
+---
+
+import React, { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { LocationDot } from '../../../../packages/components/src/LocationDot';
+import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
+);
+
+export const Dots = () => (
+  <PictureMap>
+    <LocationDot position={{ x: 60, y: 90 }} />
+    <LocationDot position={{ x: 170, y: 90 }} accuracyRadius={44} />
+    <LocationDot position={{ x: 280, y: 90 }} heading={60} />
+    <LocationDot position={{ x: 100, y: 220 }} kind="arrow" heading={60} />
+    <LocationDot position={{ x: 230, y: 220 }} isLost />
+  </PictureMap>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Dots /></Demo>
+
+The dot answers "where am I?". Around it, you can show how sure that is and which way someone faces.
+
+## Pick a look
+
+| Name | Choose it when |
+|------|----------------|
+| **Dot**<br /><small>`dot`</small> | People look around on the map. Not sure which to pick? Start here. |
+| **Dot with a circle**<br /><small>`accuracyRadius`</small> | The place is a guess. They are somewhere in the circle. |
+| **Dot with a point**<br /><small>`heading`</small> | You know which way they face. |
+| **Arrow**<br /><small>`arrow`</small> | People follow a route, and the direction matters most. |
+| **Hollow**<br /><small>`isLost`</small> | The signal is gone. This is the last place you know. |
+
+For other people or things on the map, use a [map marker](./map-markers).
+
+## Watch out for
+
+- **A dot without a circle looks exact.** If you aren't sure, show the circle.
+- **An old place can mislead.** Switch to the hollow dot when the signal is gone, and say so.
+- **Ask first.** Look for someone only after they press [find me](./map-controls).
+
+## Make it work for everyone
+
+- **Say it in words too.** Under the map, write the nearest street.
+- **Announce what matters.** The dot moves without a sound, so tell people when they arrive or go the wrong way.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Current GPS position | You are here |
+| Low accuracy | You are near here |
+| Signal error | Your last known place |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { LocationDot } from '@superuikit/components';
+
+export function YouAreHere() {
+  // Put this in the box over your map. It needs position: relative.
+  return <LocationDot position={{ x: 170, y: 90 }} accuracyRadius={44} heading={60} />;
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Set `position` in pixels, or leave it out if your map places the element by its middle.
+- The browser gives accuracy in meters. Turn it into pixels, again after each zoom.
+- `heading` is 0 at the top of the map and goes clockwise. If people can turn the map, subtract its turn.
+- Set `isLost` yourself when the last place is old.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Dot | `<LocationDot />` |
+| Arrow | `<LocationDot kind="arrow" heading={60} />` |
+| Hollow | `<LocationDot isLost />` |
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `position` | `MapPosition` |  | Where someone is, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
+| `kind` | `'dot' \| 'arrow'` | `'dot'` | 'arrow' is for finding the way, when the direction matters most. |
+| `heading` | `number` |  | Which way someone faces, in degrees clockwise from the top of the map. |
+| `accuracyRadius` | `number` | `0` | How far off the place can be, in pixels. Draws a circle. |
+| `isLost` | `boolean` | `false` | There is no signal, so this is the last known place. Hides the circle and the direction. |
+| `labels` | `Partial<LocationDotLabels>` | English | Override default labels for internationalisation. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+<h2 id="states">States</h2>
+
+- **Lost:** the circle and the direction go away, because they are old too.
+- **Pressed:** nothing. A press goes through to the map.
+
+<h2 id="limits">Known limits</h2>
+
+- The dot doesn't glide between places. It goes where you put it.
+- `labels.facing` gets degrees from 0 to 359, so you can write the direction in any language.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- An image with a name that says how sure the place is and which way someone faces, such as "You are near here, facing east".
+- The name changes silently.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `location-dot-fill`, `location-dot-casing` | Dot and its edge |
+| `location-dot-fill-lost` | Edge without a signal |
+| `location-dot-accuracy`, `location-dot-accuracy-border` | Circle |
+| `location-dot-size` | Room for the drawing |
+
+<h2 id="release-notes">Release notes</h2>
+
+New.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,289 @@
+---
+sidebar_label: Map markers
+title: "Map markers"
+description: "Use map markers to show people where places are, and which door to use."
+keywords: [pin, map pin, marker, poi, point of interest, entrance, location, drag pin]
+eyebrow: "MAPS"
+status: "Draft"
+hide_title: true
+---
+
+import React, { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { MapMarker } from '../../../../packages/components/src/MapMarker';
+import { PlaceMarker } from '../../../../packages/components/src/PlaceMarker';
+import { LocalCafeIcon } from '@superuikit/icons/LocalCafeIcon';
+import { LocalFireDepartmentIcon } from '@superuikit/icons/LocalFireDepartmentIcon';
+import { StorefrontIcon } from '@superuikit/icons/StorefrontIcon';
+import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
+);
+
+export const Choose = () => {
+  const [chosen, setChosen] = useState('Studio');
+  const choose = (name) => ({ isSelected: chosen === name, onClick: () => setChosen(name) });
+  return (
+    <PictureMap>
+      <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 40, y: 50 }} {...choose('Café')} />
+      <PlaceMarker name="Clay shop" icon={<StorefrontIcon />} position={{ x: 200, y: 215 }} {...choose('Clay shop')} />
+      <PlaceMarker kind="entrance" name="North door" position={{ x: 180, y: 112 }} {...choose('North door')} />
+      <MapMarker hasOutline label="Studio" position={{ x: 130, y: 104 }} {...choose('Studio')} />
+      <MapMarker hasOutline label="Kiln" position={{ x: 60, y: 240 }} {...choose('Kiln')} />
+    </PictureMap>
+  );
+};
+
+export const Kinds = () => (
+  <PictureMap>
+    <MapMarker hasOutline label="Studio" position={{ x: 60, y: 76 }} />
+    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} caption="Kiln" position={{ x: 160, y: 70 }} />
+    <MapMarker hasOutline label="Wheel" badge={3} badgeLabel="3 places left" position={{ x: 260, y: 76 }} />
+    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} stem="long" position={{ x: 60, y: 170 }} />
+    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} stem="none" position={{ x: 160, y: 150 }} />
+    <MapMarker hasOutline variant="muted" label="Closed" position={{ x: 260, y: 170 }} />
+    <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 40, y: 236 }} />
+    <PlaceMarker kind="entrance" name="Door" position={{ x: 140, y: 236 }} />
+    <PlaceMarker size="small" name="Bridge" position={{ x: 235, y: 236 }} />
+  </PictureMap>
+);
+
+export const Move = () => {
+  const [at, setAt] = useState({ x: 160, y: 150 });
+  const [saved, setSaved] = useState(at);
+  const where = `${saved.x < 236 ? 'West' : 'East'} side, ${saved.y < 166 ? 'north' : 'south'} of the river`;
+  return (
+    <>
+      <PictureMap>
+        <MapMarker
+          hasOutline
+          aria-label="Meeting point"
+          icon={<LocalFireDepartmentIcon />}
+          isDraggable
+          position={at}
+          onPositionChange={setAt}
+          onMoveEnd={setSaved}
+          positionText={where}
+        />
+      </PictureMap>
+      <p>Meeting point: {where}</p>
+    </>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Choose /></Demo>
+
+A big marker is for the places people came for. A quiet one shows what is around, so they can find their way.
+
+## Pick a marker
+
+<Demo><Kinds /></Demo>
+
+| Name | Choose it when |
+|------|----------------|
+| **Map marker**<br /><small>`MapMarker`</small> | The place is what people are looking for, like a studio. |
+| **Place marker**<br /><small>`PlaceMarker`</small> | The place helps people find their way, like a café or a bridge. |
+| **Entrance marker**<br /><small>`kind="entrance"`</small> | People need to know which door to use. |
+
+### Put something in it
+
+- **A short word** if people know the place by name.
+- **A picture** if the kind of place matters more, like a kiln.
+- **A count** on the corner for what is there, like places left.
+- **A long stem** if the marker would cover what it points at.
+- **The faded look** for places people can't use now.
+
+## Watch out for
+
+- **Too many markers hide the map.** Show the best ten or so, and more when people zoom in. Zoomed out, use the small dots.
+- **Names run into each other.** Leave out the names of quiet places first.
+- **A marker in the middle of a block helps nobody.** Point at the door.
+
+## Make it work for everyone
+
+- **Show the same places in a list.** Some people can't see the map or can't press something that small. See [maps](../patterns/maps).
+- **Don't use color alone** to tell places apart. Change the picture or the word too.
+- **Moving a marker is hard for many people.** They can use the arrow keys, but also let them type an address.
+
+### Let people move it
+
+<Demo><Move /></Demo>
+
+Say where the marker is in words, like an address, so everyone knows it is right.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Location 1 | Studio |
+| POI | Clay shop |
+| Entrance B | North door |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { MapMarker, PlaceMarker } from '@superuikit/components';
+
+export function StudioMarkers() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Put these in the box over your map. It needs position: relative.
+  return (
+    <>
+      <PlaceMarker kind="entrance" name="North door" position={{ x: 180, y: 112 }} />
+      <MapMarker
+        hasOutline
+        label="Studio"
+        position={{ x: 130, y: 104 }}
+        isSelected={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+      />
+    </>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Set `hasOutline` on every `MapMarker` on a real map. Without it, a marker can vanish on a dark map.
+- Set `position` in pixels, or leave it out if your map places the element. Never both.
+- If your map places it, get the point that touches the map from `getMapMarkerAnchor`. It is the middle for `PlaceMarker`.
+- With an icon and no label, set `aria-label`.
+- With `badge`, set `badgeLabel`, such as "3 places left".
+- Pass `onClick` to make it a button. Never wrap it in one.
+- Save in `onMoveEnd`, not in `onPositionChange`.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Map marker | `<MapMarker label="Studio" hasOutline />` |
+| Chosen | `<MapMarker isSelected />` |
+| Faded | `<MapMarker variant="muted" />` |
+| Place marker | `<PlaceMarker name="Café" />` |
+| Entrance marker | `<PlaceMarker kind="entrance" name="North door" />` |
+
+<h2 id="examples">Examples</h2>
+
+**A pin people can move**
+
+```tsx
+<MapMarker
+  hasOutline
+  aria-label="Meeting point"
+  isDraggable
+  position={pixels}
+  onPositionChange={setPixels}
+  onMoveEnd={(at) => save(map.toPlace(at))}
+  positionText={address}
+/>
+```
+
+`map.toPlace` stands for the function of your map that turns pixels into a place.
+
+**A map that places the marker itself**
+
+```tsx
+const { x, y } = getMapMarkerAnchor({ stem: 'pointer' }); // 0.5 and 1
+```
+
+These are shares of the width and height, from the top left corner.
+
+<h2 id="props">Props</h2>
+
+**MapMarker**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` |  | Text label displayed on or near the marker. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Controls the marker size. |
+| `variant` | `'default' \| 'active' \| 'muted'` | `'default'` | Visual variant of the marker. 'active' looks like 'default'. To show the chosen marker, use isSelected. |
+| `icon` | `React.ReactNode` |  | Drawn in the marker, before the label. |
+| `stem` | `'pointer' \| 'short' \| 'long' \| 'none'` | `'pointer'` | What joins the marker to the map. Without a stem, the middle of the marker touches the map. |
+| `caption` | `string` |  | Text beside the marker, such as the name of a place. |
+| `captionPlacement` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | Where the caption goes. |
+| `badge` | `string \| number` |  | A number or short word on the corner. |
+| `badgeLabel` | `string` |  | What the badge means, such as "3 places left". Screen readers say it instead of the badge. |
+| `isSelected` | `boolean` | `false` | The marker people chose. It grows and gets a double edge. |
+| `hasOutline` | `boolean` | `false` | Draws an edge in the opposite color, so the marker shows on light and dark maps. Turn it on for every marker on a real map. |
+| `aria-label` | `string` |  | Replaces the accessible name. |
+| `position` | `MapPosition` |  | Where the marker touches the map, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
+| `defaultPosition` | `MapPosition` |  | Where the marker starts, when it keeps its own position. |
+| `isDraggable` | `boolean` | `false` | Lets people move the marker with a pointer or the arrow keys. Needs position or defaultPosition. |
+| `isDragging` | `boolean` | `false` | Shows the marker lifted. Set it when the map itself does the dragging. |
+| `onPositionChange` | `(position: MapPosition) => void` |  | Called while the marker moves. |
+| `onMoveEnd` | `(position: MapPosition) => void` |  | Called when the marker has stopped, which is the time to save. |
+| `positionText` | `string` |  | Where the marker is, in words, such as an address. Screen readers say each change. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Makes the marker a button. |
+| `labels` | `Partial<MapMarkerLabels>` | English | Override default labels for internationalisation. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+**PlaceMarker**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `name` | `string` | required | What is there, such as "Clay shop" or "North door". |
+| `kind` | `'place' \| 'entrance'` | `'place'` | A place is round. An entrance is square and has a door. |
+| `icon` | `React.ReactNode` |  | Replaces the icon. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | 'small' is a dot without an icon, for a map that shows a large area. |
+| `showName` | `boolean` | `true` | Shows the name beside the marker. Screen readers always say it. |
+| `namePlacement` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'end'` | Where the name goes. |
+| `isSelected` | `boolean` | `false` | The marker people chose. |
+| `position` | `MapPosition` |  | Where the middle of the marker goes, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Makes the marker a button. |
+| `labels` | `Partial<PlaceMarkerLabels>` | English | Override default labels for internationalisation. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+<h2 id="states">States</h2>
+
+- **Selected:** larger, on top, with a double edge.
+- **Lifted:** the marker rises, and a shadow stays where it will land.
+- **Pressed or moved:** a press that slips less than 4px still counts as a press.
+- **At the edge:** a moved marker stops at the edge of the box.
+
+<h2 id="limits">Known limits</h2>
+
+- `variant="active"` looks like `default`. Use `isSelected`.
+- Left and right don't switch in right-to-left pages, because a map doesn't. Names at the `start` or `end` do.
+- Names don't move out of each other's way.
+- With hundreds of markers, let the map draw them.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- Without `onClick` or `isDraggable`, a marker is an image with a name. With one of them, it holds a button.
+- `aria-pressed` follows `isSelected`.
+- Arrow keys move 8px, and 1px with Shift. Escape puts the marker back.
+- `positionText` is announced each time it changes.
+- The area to press is at least 44 by 44px.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `map-marker-casing` | Edge from `hasOutline` |
+| `map-marker-ring-selected` | Second edge of a selected marker |
+| `map-marker-stem-short`, `map-marker-stem-long` | Length of the stem |
+| `place-marker-bg`, `place-marker-border` | Fill and edge |
+| `place-marker-size-small`, `-medium`, `-large` | Sizes |
+
+<h2 id="release-notes">Release notes</h2>
+
+`PlaceMarker` is new. `MapMarker` has new optional props. Nothing you use now changes.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,157 @@
+---
+sidebar_label: Map labels
+title: "Map labels"
+description: "Use a map label for a few words that belong to a spot or a route."
+keywords: [callout, tooltip, bubble, route time, map text]
+eyebrow: "MAPS"
+status: "Draft"
+hide_title: true
+---
+
+import React, { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { MapLabel } from '../../../../packages/components/src/MapLabel';
+import { DirectionsWalkIcon } from '@superuikit/icons/DirectionsWalkIcon';
+import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
+);
+
+export const Labels = () => {
+  const [chosen, setChosen] = useState('river');
+  const choose = (id) => ({ isSelected: chosen === id, onClick: () => setChosen(id) });
+  return (
+    <PictureMap>
+      <MapLabel text="12 min" detail="By the river" icon={<DirectionsWalkIcon />} position={{ x: 92, y: 180 }} {...choose('river')} />
+      <MapLabel text="15 min" detail="Past the shops" icon={<DirectionsWalkIcon />} position={{ x: 236, y: 90 }} {...choose('shops')} />
+      <MapLabel text="Park" placement="center" position={{ x: 290, y: 280 }} />
+    </PictureMap>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Labels /></Demo>
+
+A label says a few words about one spot, like how long a walk takes. It moves to another side by itself when it would fall off the map.
+
+## Pick a label
+
+| Name | Choose it when |
+|------|----------------|
+| **Attached**<br /><small>`top` and other sides</small> | The words are about one exact spot. Not sure which to pick? Start here. |
+| **Free**<br /><small>`center`</small> | The words are about an area, like a park. |
+
+If the words are the name of a place, use a [map marker](./map-markers). If there is more to say than two short lines, open a card next to the map.
+
+## Watch out for
+
+- **Long words are cut off.** Keep each line to three words or so.
+- **Labels can cover each other.** Put them on different parts of the map, and show only what helps people choose.
+
+## Make it work for everyone
+
+- **Say the same next to the map.** Time and distance belong in the list too.
+- **Don't use a label as the only sign.** If a road is closed, say so outside the map as well.
+
+## Choose the words
+
+Start with what differs.
+
+| Instead of | Write |
+|------------|-------|
+| Route 1 | 12 min |
+| Duration: 12 minutes | 12 min |
+| Alternative | Past the shops |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { getMapRoutePoint, MapLabel, MapRoute } from '@superuikit/components';
+
+const river = [{ x: 40, y: 96 }, { x: 92, y: 96 }, { x: 92, y: 236 }, { x: 300, y: 236 }];
+
+export function WalkByTheRiver() {
+  // Put these in the box over your map. It needs position: relative.
+  return (
+    <>
+      <MapRoute points={river} label="Walk by the river, 12 minutes" />
+      <MapLabel text="12 min" detail="By the river" position={getMapRoutePoint(river)} />
+    </>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Set `position` in pixels, or leave it out if your map places the element.
+- If your map places it, set `keepInView={false}` and get the point that touches the map from `getMapLabelAnchor`.
+- Draw labels after routes and markers, so they lie on top.
+- Pass `onClick` to make it a button. Never wrap it in one.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Attached | `<MapLabel text="12 min" />` |
+| Free | `<MapLabel placement="center" text="Park" />` |
+| Chosen | `<MapLabel isSelected text="12 min" />` |
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `text` | `string` | required | The main line, such as "12 min". |
+| `detail` | `string` |  | A quieter second line, such as "By the river". |
+| `icon` | `React.ReactNode` |  | Drawn before the text. |
+| `placement` | `'top' \| 'top-left' \| 'top-right' \| 'bottom' \| 'bottom-left' \| 'bottom-right' \| 'left' \| 'right' \| 'center'` | `'top'` | Where the label sits, seen from its point. 'center' is free, without a pointer. Left is left in every language, as on the map. |
+| `position` | `MapPosition` |  | The point the label belongs to, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
+| `keepInView` | `boolean` | `true` | Moves the label to another side of its point when it would leave the map. Needs a position. |
+| `isSelected` | `boolean` | `false` | The label people chose. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Makes the label a button. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+<h2 id="states">States</h2>
+
+- **At the edge:** the label tries the opposite side first, then every other side. If none has room, it stays.
+- **Free at the edge:** it moves just enough to stay on the map.
+- **Before JavaScript loads:** it sits on the side you asked for.
+
+<h2 id="limits">Known limits</h2>
+
+- `left` is left in every language, because a map isn't mirrored.
+- Labels don't move out of each other's way.
+- A line is cut off at 200px. Screen readers still read all of it.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The words are plain text. With `onClick` they name the button.
+- `aria-pressed` follows `isSelected`.
+- The area to press is at least 44px tall.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `map-label-bg`, `map-label-border` | Fill and edge |
+| `map-label-bg-selected`, `map-label-border-selected` | The same when selected |
+| `map-label-max-width` | Longest line |
+| `map-label-pointer-size` | Pointer |
+
+<h2 id="release-notes">Release notes</h2>
+
+New.
+
+</TabItem>
+</Tabs>

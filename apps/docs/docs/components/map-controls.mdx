@@ -1,0 +1,184 @@
+---
+sidebar_label: Map controls
+title: "Map controls"
+description: "Use map controls to let people zoom, find themselves and choose what a map shows."
+keywords: [zoom buttons, locate me, find me, layers, map buttons]
+eyebrow: "MAPS"
+status: "Draft"
+hide_title: true
+---
+
+import React, { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { LocationDot } from '../../../../packages/components/src/LocationDot';
+import { MapControls } from '../../../../packages/components/src/MapControls';
+import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
+);
+
+export const Controls = ({ answer = 'found' }) => {
+  const [zoom, setZoom] = useState(1);
+  const [status, setStatus] = useState('ready');
+  const findMe = () => {
+    setStatus('busy');
+    setTimeout(() => setStatus(answer), 800);
+  };
+  return (
+    <PictureMap zoom={zoom}>
+      {status === 'found' && <LocationDot position={{ x: 92 * zoom, y: 96 * zoom }} />}
+      <MapControls
+        corner="bottom-end"
+        onZoomIn={() => setZoom(zoom + 0.5)}
+        onZoomOut={() => setZoom(zoom - 0.5)}
+        canZoomIn={zoom < 2}
+        canZoomOut={zoom > 1}
+        onLocate={findMe}
+        locateStatus={status}
+      />
+    </PictureMap>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Controls /></Demo>
+
+Buttons for what people do most on a map. Show only the ones your map needs.
+
+## Pick the buttons
+
+| Name | Show it when |
+|------|----------------|
+| **Zoom**<br /><small>`onZoomIn`, `onZoomOut`</small> | Always, if the map can zoom. |
+| **Find me**<br /><small>`onLocate`</small> | It helps to know where people are. |
+| **Layers**<br /><small>`onLayersClick`</small> | The map can show different things, like bus lines. |
+
+You can add your own button, like one that shows the whole town again.
+
+## Watch out for
+
+- **Don't ask for someone's location as the page opens.** Wait until they press the button, so they know why you ask.
+- **People say no.** Press the button below to see what happens then.
+- **The map may bring its own buttons.** Turn those off, so people see each one once.
+
+<Demo><Controls answer="denied" /></Demo>
+
+## Make it work for everyone
+
+- **Always show the zoom buttons.** Not everyone can pinch or scroll.
+- **Don't depend on a location.** Let people type an address too.
+
+## Choose the words
+
+People hear these words when the screen is read aloud.
+
+| Instead of | Write |
+|------------|-------|
+| Plus | Zoom in |
+| Geolocate | Find me |
+| Permission denied | We can’t see where you are. Allow location for this site in your browser settings. |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { MapControls, type MapLocateStatus } from '@superuikit/components';
+
+export function StudioMapControls() {
+  const [zoom, setZoom] = useState(14);
+  const [status, setStatus] = useState<MapLocateStatus>('ready');
+
+  const findMe = () => {
+    setStatus('busy');
+    navigator.geolocation.getCurrentPosition(
+      () => setStatus('found'),
+      (error) => setStatus(error.code === error.PERMISSION_DENIED ? 'denied' : 'ready')
+    );
+  };
+
+  // Put this in the box around your map. It needs position: relative.
+  return (
+    <MapControls
+      corner="bottom-end"
+      onZoomIn={() => setZoom(zoom + 1)}
+      onZoomOut={() => setZoom(zoom - 1)}
+      canZoomIn={zoom < 20}
+      canZoomOut={zoom > 3}
+      onLocate={findMe}
+      locateStatus={status}
+    />
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Pass a handler for each button you want. Without it, the button isn't there.
+- Set `canZoomIn` and `canZoomOut` at the limits of your map. Don't remove the handler.
+- Set `locateStatus` to `ready` again when people move the map away from where they are.
+- Open your own menu or panel for layers, and set `isLayersOpen`.
+- Keep the name of the map company visible.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `onZoomIn` | `() => void` |  | Shows a zoom in button. |
+| `onZoomOut` | `() => void` |  | Shows a zoom out button. |
+| `canZoomIn` | `boolean` | `true` | Set to false when the map can't zoom in further. |
+| `canZoomOut` | `boolean` | `true` | Set to false when the map can't zoom out further. |
+| `onLocate` | `() => void` |  | Shows a button that finds the person. |
+| `locateStatus` | `'ready' \| 'busy' \| 'found' \| 'denied'` | `'ready'` | How finding the person is going. |
+| `onLayersClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Shows a button for map layers. Open your own menu or panel from it. |
+| `isLayersOpen` | `boolean` |  | Whether that menu or panel is open. |
+| `corner` | `'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` |  | Puts the buttons in a corner of the box around the map. It follows the reading direction. |
+| `children` | `React.ReactNode` |  | More buttons, shown below the others. |
+| `labels` | `Partial<MapControlsLabels>` | English | Override default labels for internationalisation. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+Other HTML attributes go to the root element.
+
+<h2 id="states">States</h2>
+
+- **`busy`:** the button spins and can't be pressed again.
+- **`found`:** the icon is filled.
+- **`denied`:** the icon is crossed out. A message shows after someone presses the button.
+- **Last zoom level:** the button is unavailable, and keeps focus.
+
+<h2 id="limits">Known limits</h2>
+
+- The message needs about 260px next to the buttons.
+- When a location can't be found for another reason, there is no message. Show your own.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- A group named "Map controls". Each button has a name.
+- What happens after "Find me" is announced.
+- Escape closes the message, and focus goes back to the button.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `map-controls-bg`, `map-controls-border` | Fill and edge |
+| `map-controls-radius`, `map-controls-shadow` | Corners and shadow |
+| `map-controls-message-width` | Width of the message |
+
+<h2 id="release-notes">Release notes</h2>
+
+New.
+
+</TabItem>
+</Tabs>

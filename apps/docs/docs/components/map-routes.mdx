@@ -1,0 +1,156 @@
+---
+sidebar_label: Map routes
+title: "Map routes"
+description: "Use a map route to show the way from one place to another."
+keywords: [polyline, path, directions, route line, walking route]
+eyebrow: "MAPS"
+status: "Draft"
+hide_title: true
+---
+
+import React, { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { LocationDot } from '../../../../packages/components/src/LocationDot';
+import { MapLabel } from '../../../../packages/components/src/MapLabel';
+import { MapMarker } from '../../../../packages/components/src/MapMarker';
+import { getMapRoutePoint, MapRoute } from '../../../../packages/components/src/MapRoute';
+import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
+);
+
+export const routes = [
+  { id: 'river', text: '12 min', detail: 'By the river', points: [{ x: 40, y: 96 }, { x: 92, y: 96 }, { x: 92, y: 236 }, { x: 300, y: 236 }] },
+  { id: 'shops', text: '15 min', detail: 'Past the shops', points: [{ x: 40, y: 96 }, { x: 300, y: 96 }, { x: 300, y: 236 }] },
+];
+
+export const Routes = () => {
+  const [chosen, setChosen] = useState('river');
+  const sorted = [...routes].sort((a, b) => (a.id === chosen) - (b.id === chosen));
+  return (
+    <PictureMap>
+      <MapRoute variant="done" points={[{ x: 12, y: 20 }, { x: 40, y: 20 }, { x: 40, y: 96 }]} />
+      {sorted.map(({ id, points }) => (
+        <MapRoute key={id} points={points} variant={id === chosen ? 'chosen' : 'other'} onClick={() => setChosen(id)} />
+      ))}
+      <LocationDot position={{ x: 40, y: 96 }} />
+      <MapMarker hasOutline label="Studio" position={{ x: 300, y: 236 }} />
+      {routes.map(({ id, text, detail, points }) => (
+        <MapLabel key={id} text={text} detail={detail} position={getMapRoutePoint(points, 0.4)} isSelected={id === chosen} onClick={() => setChosen(id)} />
+      ))}
+    </PictureMap>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Routes /></Demo>
+
+The chosen way is thick. Press the other line, or its label, to switch.
+
+## Pick a line
+
+| Name | Choose it when |
+|------|----------------|
+| **Chosen**<br /><small>`chosen`</small> | This is the way people will go. Show one. |
+| **Other**<br /><small>`other`</small> | People could also go this way. Show one or two. |
+| **Done**<br /><small>`done`</small> | This part is behind them. |
+
+## Watch out for
+
+- **Lines on top of each other look like one.** Draw the chosen one last, and put labels where the lines part.
+- **A straight line isn't a route.** Follow the streets, or people will expect to walk through a wall.
+
+## Make it work for everyone
+
+- **Write the steps next to the map.** A line means nothing to someone who can't see it.
+- **Give every line a [label](./map-labels).** It is easier to press than the line, and works with a keyboard.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Route A | By the river |
+| Fastest route | 12 min |
+| Polyline | Walk to the studio |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { getMapRoutePoint, MapLabel, MapRoute } from '@superuikit/components';
+
+const river = [{ x: 40, y: 96 }, { x: 92, y: 96 }, { x: 92, y: 236 }, { x: 300, y: 236 }];
+
+export function WalkByTheRiver() {
+  // Put these in the box over your map. It needs position: relative.
+  return (
+    <>
+      <MapRoute points={river} label="Walk by the river, 12 minutes" />
+      <MapLabel text="12 min" detail="By the river" position={getMapRoutePoint(river)} />
+    </>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Pass `points` in pixels, all from the same corner as the other parts. Update them when the map moves.
+- Draw in this order: done, other, chosen, markers, labels.
+- With `onClick`, always offer the same choice with a `MapLabel` or a list. The line itself can't take focus.
+- Set `label` only if nothing else on the page says the same.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Chosen | `<MapRoute points={points} />` |
+| Other | `<MapRoute variant="other" points={points} />` |
+| Done | `<MapRoute variant="done" points={points} />` |
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `points` | `MapPosition[]` | required | The line, in pixels from the top left corner of the box that holds the parts. |
+| `variant` | `'chosen' \| 'other' \| 'done'` | `'chosen'` | 'chosen' stands out, 'other' is a choice people didn't make, and 'done' is behind them. |
+| `label` | `string` |  | What the line shows, such as "Walk by the river, 12 minutes". |
+| `onClick` | `React.MouseEventHandler<SVGPathElement>` |  | Lets people choose the line with a pointer. The area is 44 pixels wide. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+`getMapRoutePoint(points, share)` gives the point at a share of the line, from 0 at the start to 1 at the end. The default is 0.5.
+
+<h2 id="limits">Known limits</h2>
+
+- Lines with thousands of points get slow. Leave out points that are less than a pixel apart, or let the map draw the line.
+- If the map draws it, use the colors and widths of the tokens below, with the casing as a wider line underneath.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- With `label` the line is an image with that name. Without it, screen readers skip it.
+- The chosen line is thicker and the done line is dotted, so color is never the only sign.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `map-route-stroke`, `map-route-width` | Chosen line |
+| `map-route-stroke-other`, `map-route-width-other` | Other lines |
+| `map-route-casing`, `map-route-casing-width` | Edge |
+
+<h2 id="release-notes">Release notes</h2>
+
+New.
+
+</TabItem>
+</Tabs>

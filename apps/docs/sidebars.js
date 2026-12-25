@@ -156,6 +156,18 @@ const sidebars = {
     },
     {
       type: 'category',
+      label: 'Maps',
+      collapsed: false,
+      items: [
+        'components/location-dot',
+        'components/map-controls',
+        'components/map-labels',
+        'components/map-markers',
+        'components/map-routes',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Messaging',
       collapsed: false,
       items: [
@@ -246,6 +258,7 @@ const sidebars = {
         'patterns/ai-scrolling',
       ],
     },
+    'patterns/maps',
   ],
 };
 

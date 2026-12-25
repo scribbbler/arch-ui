@@ -26,7 +26,7 @@ export const Default: Story = {};
 
 const spots = placements.map((placement, i) => ({
   placement,
-  position: { x: [50, 190, 230][i % 3], y: [60, 160, 260][Math.floor(i / 3)] },
+  position: { x: placement === 'center' ? 300 : [50, 190, 230][i % 3], y: [60, 160, 260][Math.floor(i / 3)] },
 }));
 
 const Sides = () => (
