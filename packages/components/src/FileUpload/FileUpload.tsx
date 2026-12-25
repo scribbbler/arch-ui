@@ -1,4 +1,5 @@
 import React, { forwardRef, useId, useState } from 'react';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { DEFAULT_LABELS, type FileUploadLabels } from './FileUpload.labels';
 import './FileUpload.css';
 
@@ -197,7 +198,8 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
           aria-live="polite"
           className="superui-file-upload__error"
         >
-          {errorMessage}
+          <WarningIcon filled className="superui-file-upload__error-icon" />
+          <span>{errorMessage}</span>
         </div>
       )}
     </div>

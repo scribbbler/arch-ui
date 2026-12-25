@@ -1,9 +1,4 @@
-/* PaymentCard — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for payment-card.
-   Logical properties only: no left/right — use inline-start/inline-end. */
-
-/* ─── Wrapper ────────────────────────────────────────────────────────────────── */
+/* PaymentCard — Super UI component styles */
 
 .superui-payment-card {
   position: relative;
@@ -12,197 +7,200 @@
   width: 100%;
 }
 
-/* ─── Card type indicator (icon wrapper) ──────────────────────────────────────── */
+/* ─── Card brand ─────────────────────────────────────────────────────────────── */
 
 .superui-payment-card__indicator {
   position: absolute;
-  display: flex;
-  align-items: center;
-  block-size: 100%;
-  color: var(--color-text-default);
+  inset-inline-start: var(--spacing-field-padding-x);
+  color: var(--color-field-text);
   pointer-events: none;
 }
 
-/* Size-based indicator margin */
-.superui-payment-card__indicator--mini {
-  inset-inline-start: var(--spacing-8);
-}
-
-.superui-payment-card__indicator--compact {
-  inset-inline-start: var(--spacing-12);
-}
-
-.superui-payment-card__indicator--default {
-  inset-inline-start: var(--spacing-16);
-}
-
-.superui-payment-card__indicator--large {
-  inset-inline-start: var(--spacing-20);
-}
-
-/* ─── Input — same base as Input: 2px border, muted bg ───────────────────────── */
-
-.superui-payment-card__input {
-  /* Layout */
+/* A card, until the brand is known. */
+.superui-payment-card__indicator svg {
   display: block;
-  width: 100%;
-  box-sizing: border-box;
-
-  /* Appearance */
-  appearance: none;
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--radius-component-md);
-  color: var(--color-text-default);
-  caret-color: var(--color-text-default);
-  font-family: inherit;
-
-  /* Padding with space for card indicator */
-  padding-inline-start: calc(var(--spacing-16) + var(--spacing-24) + var(--spacing-8));
-
-  /* Reset */
-  margin: 0;
-  outline: none;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  color: var(--color-field-icon);
 }
 
-/* ─── Placeholder ────────────────────────────────────────────────────────────── */
-
-.superui-payment-card__input::placeholder {
-  color: var(--color-text-placeholder);
-}
-
-/* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
-
-.superui-payment-card__input:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
-}
-
-/* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
-
-.superui-payment-card__input:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
-}
-
-/* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
-
-.superui-payment-card__input:focus-visible {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
-  outline: none;
-}
-
-/* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
-
-.superui-payment-card--error .superui-payment-card__input {
-  border-color: var(--color-border-danger);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-}
-
-.superui-payment-card--error .superui-payment-card__input:focus-visible {
-  border-color: var(--color-border-danger);
-}
-
-/* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
-
-.superui-payment-card--positive .superui-payment-card__input {
-  border-color: var(--color-border-success);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-}
-
-.superui-payment-card--positive .superui-payment-card__input:focus-visible {
-  border-color: var(--color-border-success);
-}
-
-/* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
-
-.superui-payment-card--disabled .superui-payment-card__input {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  -webkit-text-fill-color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.superui-payment-card--disabled .superui-payment-card__input::placeholder {
-  color: var(--color-text-disabled);
+.superui-payment-card--disabled .superui-payment-card__indicator svg {
+  color: var(--color-icon-disabled);
 }
 
 .superui-payment-card--disabled .superui-payment-card__indicator {
-  color: var(--color-text-disabled);
+  color: var(--color-field-text-disabled);
 }
 
-/* ─── Sizes — text field container spacing ───────────────────────────────────
-   mini:    paddingBlock=4   paddingInline=16  font=ParagraphXSmall
-   compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
-   default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
-   large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
-   ──────────────────────────────────────────────────────────────────────────── */
-
-.superui-payment-card__input--mini {
-  padding-block: var(--spacing-4);
-  padding-inline-end: var(--spacing-16);
+.superui-payment-card--mini .superui-payment-card__indicator {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  min-block-size: var(--spacing-28);
 }
 
-.superui-payment-card__input--compact {
-  padding-block: var(--spacing-8);
-  padding-inline-end: var(--spacing-16);
+.superui-payment-card--compact .superui-payment-card__indicator {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  min-block-size: var(--spacing-36);
 }
 
-.superui-payment-card__input--default {
-  padding-block: var(--spacing-12);
-  padding-inline-end: var(--spacing-16);
+.superui-payment-card--default .superui-payment-card__indicator {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  min-block-size: var(--spacing-48);
 }
 
-.superui-payment-card__input--large {
-  padding-block: var(--spacing-16);
-  padding-inline-end: var(--spacing-16);
+.superui-payment-card--large .superui-payment-card__indicator {
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
-  min-block-size: var(--spacing-56);
 }
 
-/* ─── Trailing icon (field state) ───────────────────────────────────────────── */
+/* ─── Field — the same look as Input ─────────────────────────────────────────── */
+
+.superui-payment-card__input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding-block: 0;
+  padding-inline: var(--spacing-field-padding-x);
+  text-overflow: ellipsis;
+  /* Room for the brand. The card icon has the same room, so the number never jumps. */
+  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
+  margin: 0;
+  appearance: none;
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  caret-color: var(--color-field-text);
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-payment-card__input::placeholder {
+  color: var(--color-field-placeholder);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-payment-card__input {
+    transition: none;
+  }
+}
+
+.superui-payment-card--mini .superui-payment-card__input {
+  block-size: var(--size-control-xsmall);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+}
+
+.superui-payment-card--compact .superui-payment-card__input {
+  block-size: var(--size-control-small);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-payment-card--default .superui-payment-card__input {
+  block-size: var(--size-control-medium);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+.superui-payment-card--large .superui-payment-card__input {
+  block-size: var(--size-control-large);
+  font-size: var(--typography-scale-paragraph-large-font-size);
+  line-height: var(--typography-scale-paragraph-large-line-height);
+}
+
+.superui-payment-card--positive .superui-payment-card__input {
+  border-color: var(--color-field-border-success);
+}
+
+.superui-payment-card--error .superui-payment-card__input {
+  border-color: var(--color-field-border-danger);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+/* useFieldFocus sets data-typing. Reached with Tab, the field keeps its own outline
+   and gets the same ring as a button. People also see this if the script has not run. */
+
+.superui-payment-card__input:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Clicked into or typing: a thick outline over the thin one, so nothing moves. */
+.superui-payment-card__input[data-typing]:focus {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-payment-card--positive .superui-payment-card__input[data-typing]:focus {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-payment-card--error .superui-payment-card__input[data-typing]:focus {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-payment-card .superui-payment-card__input:disabled {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.superui-payment-card .superui-payment-card__input:disabled::placeholder {
+  color: var(--color-field-text-disabled);
+}
+
+/* ─── Status icon ────────────────────────────────────────────────────────────── */
 
 .superui-payment-card__trailing-icon {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: var(--spacing-12);
-  transform: translateY(-50%);
+  inset-block: 0;
+  inset-inline-end: var(--spacing-field-padding-x);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   pointer-events: none;
-  line-height: 1;
 }
 
-/* Complete — trailing icon color */
+.superui-payment-card__trailing-icon svg,
+.superui-payment-card__trailing-icon .superui-spinner {
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
 .superui-payment-card--complete .superui-payment-card__trailing-icon {
-  color: var(--color-feedback-success-text);
+  color: var(--color-icon-success);
 }
 
-/* Incomplete — trailing icon color */
 .superui-payment-card--incomplete .superui-payment-card__trailing-icon {
-  color: var(--color-feedback-danger-text);
+  color: var(--color-icon-danger);
 }
 
-/* Loading — muted input text */
-.superui-payment-card--loading .superui-payment-card__input {
-  color: var(--color-text-subtle);
+/* Room for the icon, so text never runs under it. */
+.superui-payment-card--has-icon .superui-payment-card__input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+}
+
+/* ─── Right-to-left pages ────────────────────────────────────────────────────── */
+/* The brand and the icon change sides, but the number still reads left to right, so
+   its groups keep their order. Start and end are swapped here because of that. */
+
+.superui-payment-card__input:dir(rtl) {
+  direction: ltr;
+  text-align: end;
+  padding-inline: var(--spacing-field-padding-x) calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
+}
+
+.superui-payment-card--has-icon .superui-payment-card__input:dir(rtl) {
+  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
 }

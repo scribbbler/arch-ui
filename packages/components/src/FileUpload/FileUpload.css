@@ -1,7 +1,4 @@
-/* FileUpload — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for file-uploader.
-   Logical properties only: no left/right — use inline-start/inline-end. */
+/* FileUpload — Super UI component styles */
 
 /* ─── Parent root ────────────────────────────────────────────────────────────── */
 
@@ -16,11 +13,11 @@
 .superui-file-upload__label {
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--typography-emphasis-medium);
   width: 100%;
   color: var(--color-text-default);
   display: block;
-  margin-block-end: var(--spacing-8);
+  margin-block-end: var(--spacing-component-sm);
 }
 
 .superui-file-upload__label--disabled {
@@ -37,11 +34,11 @@
   gap: var(--spacing-component-sm);
   padding-block: var(--spacing-component-lg);
   padding-inline: var(--spacing-component-md);
-  min-block-size: var(--spacing-128);
+  min-block-size: var(--file-upload-min-height);
 
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-default) dashed var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  background-color: var(--file-upload-bg);
+  border: var(--border-width-default) dashed var(--file-upload-border);
+  border-radius: var(--file-upload-radius);
   cursor: pointer;
   text-align: center;
   color: var(--color-text-subtle);
@@ -49,23 +46,29 @@
   line-height: var(--typography-scale-paragraph-medium-line-height);
 
   transition:
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 /* ─── Hover state ────────────────────────────────────────────────────────────── */
 
-.superui-file-upload__zone:hover:not(.superui-file-upload__zone--disabled) {
-  border-color: var(--color-border-strong);
-  background-color: var(--color-background-muted);
+@media (hover: hover) {
+  .superui-file-upload__zone:hover:not(.superui-file-upload__zone--disabled) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-file-upload__zone:active:not(.superui-file-upload__zone--disabled) {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
 /* ─── Dragover state ─────────────────────────────────────────────────────────── */
 
 .superui-file-upload__zone--dragover {
-  background-color: var(--color-background-muted);
+  background-color: var(--file-upload-bg-active);
   border-style: solid;
-  border-color: var(--color-border-focus);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-subtle-text);
 }
 
 /* ─── Error state ────────────────────────────────────────────────────────────── */
@@ -88,10 +91,9 @@
 
 /* ─── Focus — relay focus-visible from hidden input to the zone ──────────────── */
 
-.superui-file-upload__input:focus-visible ~ .superui-file-upload__zone,
-.superui-file-upload__zone:focus-within {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-file-upload__input:focus-visible ~ .superui-file-upload__zone {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Hidden file input ──────────────────────────────────────────────────────── */
@@ -116,7 +118,7 @@
   list-style: none;
   padding: 0;
   margin-block-start: 0;
-  margin-block-end: var(--spacing-8);
+  margin-block-end: var(--spacing-component-sm);
 }
 
 /* ─── File row ───────────────────────────────────────────────────────────────── */
@@ -124,8 +126,8 @@
 .superui-file-upload__row {
   display: flex;
   align-items: center;
-  padding: var(--spacing-12);
-  gap: var(--spacing-12);
+  padding: var(--spacing-component-md);
+  gap: var(--spacing-container-gap-medium);
   height: fit-content;
 }
 
@@ -144,16 +146,16 @@
   display: flex;
   align-items: center;
   flex-direction: row;
-  gap: var(--spacing-12);
+  gap: var(--spacing-container-gap-medium);
   justify-content: space-between;
   width: 100%;
-  height: var(--spacing-32);
+  height: var(--size-icon-xlarge);
 }
 
 .superui-file-upload__row-filename {
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
   width: 100%;
   text-overflow: ellipsis;
@@ -166,7 +168,7 @@
   flex-direction: column;
   height: 100%;
   width: 100%;
-  gap: var(--spacing-2);
+  gap: var(--spacing-inline-xs);
   flex-grow: 1;
   overflow: auto;
 }
@@ -176,7 +178,7 @@
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
   display: flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   flex-direction: row;
 }
 
@@ -187,8 +189,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--spacing-36);
-  height: var(--spacing-36);
+  width: var(--size-media-small);
+  height: var(--size-media-small);
 }
 
 .superui-file-upload__preview-img {
@@ -209,10 +211,20 @@
 /* ─── Error message ──────────────────────────────────────────────────────────── */
 
 .superui-file-upload__error {
+  display: flex;
+  gap: var(--spacing-control-gap-small);
   color: var(--color-text-danger);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   margin-block-start: var(--spacing-component-xs);
+}
+
+/* Lines up with the first line of text. */
+.superui-file-upload__error-icon {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  margin-block-start: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2);
 }
 
 /* ─── Progress message ───────────────────────────────────────────────────────── */

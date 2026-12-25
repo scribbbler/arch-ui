@@ -14,7 +14,7 @@
       "The visible button triggers a hidden file input on click or Enter/Space.",
       "The hidden input receives the accept attribute for file type filtering.",
       "Disabled state prevents the file dialog from opening and sets aria-disabled.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus)."
+      "The button shows the focus ring when reached with Tab."
     ]
   },
   "props": {
@@ -57,19 +57,24 @@
     ]
   },
   "tokens": [
+    "spacing-control-gap",
     "color-background-default",
-    "color-background-muted",
-    "color-background-disabled",
-    "color-border-default",
-    "color-border-focus",
-    "color-text-default",
-    "color-text-inverse",
-    "color-text-disabled",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
+    "border-width-default",
+    "color-border-control",
     "radius-component-md",
+    "color-text-default",
     "typography-scale-paragraph-small-font-size",
-    "border-width-default"
+    "spacing-component-sm",
+    "spacing-component-md",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "color-background-hover",
+    "color-background-active",
+    "border-width-focus",
+    "color-border-focus",
+    "spacing-focus-offset",
+    "color-background-disabled",
+    "color-text-disabled",
+    "size-text-height"
   ]
 }

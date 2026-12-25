@@ -1,9 +1,10 @@
-import React, { forwardRef, useCallback, useMemo } from 'react';
+import React, { forwardRef, useCallback, useMemo, useRef } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './PhoneInput.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -73,6 +74,14 @@ const BUTTON_SIZE_MAP: Record<PhoneInputSize, 'mini' | 'compact' | 'default' | '
   large: 'large',
 };
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  mini: 'var(--size-control-xsmall)',
+  compact: 'var(--size-control-small)',
+  default: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -122,6 +131,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     [onChange]
   );
 
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  useFieldFocus(wrapperRef);
+
   const sizeClass = SIZE_MAP[size];
 
   /* Determine trailing icon: loading > complete > incomplete */
@@ -129,9 +141,9 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   if (loading) {
     trailingIcon = <Spinner size="xs" />;
   } else if (complete) {
-    trailingIcon = <CheckCircleIcon filled size={20} />;
+    trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    trailingIcon = <CancelIcon filled size={20} />;
+    trailingIcon = <CancelIcon filled />;
   }
 
   const wrapperClasses = [
@@ -140,6 +152,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     error ? 'superui-phone-input--error' : '',
     positive && !error ? 'superui-phone-input--positive' : '',
     disabled ? 'superui-phone-input--disabled' : '',
+    trailingIcon && 'superui-phone-input--has-icon',
     complete && 'superui-phone-input--complete',
     incomplete && 'superui-phone-input--incomplete',
     loading && 'superui-phone-input--loading',
@@ -150,11 +163,11 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   return (
-    <div className={wrapperClasses} role="group" aria-label="Phone number input">
+    <div ref={wrapperRef} className={wrapperClasses} role="group" aria-label="Phone number input">
       <Button
         kind="secondary"
         size={BUTTON_SIZE_MAP[size]}
@@ -163,7 +176,8 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
         type="button"
         aria-label={`Country code ${country} ${dialCode}`}
       >
-        {dialCode}
+        {/* Keeps the plus sign in front in right-to-left pages. */}
+        <span dir="ltr">{dialCode}</span>
       </Button>
       <input
         ref={ref}

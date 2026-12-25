@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './Timepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -57,6 +58,13 @@ function generateTimeSlots(step: number, format: TimepickerFormat): string[] {
   return slots;
 }
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  compact: 'var(--size-control-small)',
+  default: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -94,6 +102,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
 ) {
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  useFieldFocus(wrapperRef);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const popover = useTopLayer(listRef, open);
@@ -125,15 +134,16 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   if (loading) {
     trailingIcon = <Spinner size="xs" />;
   } else if (complete) {
-    trailingIcon = <CheckCircleIcon filled size={20} />;
+    trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    trailingIcon = <CancelIcon filled size={20} />;
+    trailingIcon = <CancelIcon filled />;
   }
 
   const wrapperClasses = [
     'superui-timepicker',
     'superui-popup-scope',
     `superui-timepicker--${size}`,
+    trailingIcon && 'superui-timepicker--has-icon',
     complete && 'superui-timepicker--complete',
     incomplete && 'superui-timepicker--incomplete',
     loading && 'superui-timepicker--loading',
@@ -217,14 +227,16 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     }
   };
 
-  const handleSelect = (slot: string) => {
+  const handleSelect = (slot: string, isClick: boolean) => {
     onChange?.(slot);
     closeList();
+    /* Chosen with the mouse, so the field needs no ring. */
+    if (isClick) inputRef.current?.setAttribute('data-typing', '');
   };
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   return (
@@ -273,7 +285,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
                   .join(' ')}
                 aria-selected={selected}
                 tabIndex={index === initialIndex ? 0 : -1}
-                onClick={() => handleSelect(slot)}
+                onClick={(e) => handleSelect(slot, e.detail > 0)}
               >
                 {slot}
               </button>

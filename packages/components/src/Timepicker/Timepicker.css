@@ -1,6 +1,4 @@
-/* Timepicker — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Logical properties only: no left/right — use inline-start/inline-end. */
+/* Timepicker — Super UI component styles */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
@@ -11,94 +9,102 @@
   width: 100%;
 }
 
-/* ─── Input trigger — same base as Input: 2px border, muted bg ─────────────── */
+/* ─── Field — the same look as Input ─────────────────────────────────────────── */
 
 .superui-timepicker__input {
   display: block;
-  width: 100%;
   box-sizing: border-box;
-  appearance: none;
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--radius-component-md);
-  color: var(--color-text-default);
-  caret-color: var(--color-text-default);
-  font-family: inherit;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding-block: 0;
+  padding-inline: var(--spacing-field-padding-x);
+  text-overflow: ellipsis;
   cursor: pointer;
-  outline: none;
   margin: 0;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  appearance: none;
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 .superui-timepicker__input::placeholder {
-  color: var(--color-text-placeholder);
+  color: var(--color-field-placeholder);
+  opacity: 1;
 }
 
-/* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
-
-.superui-timepicker__input:hover:not(:disabled):not(:focus) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
+@media (prefers-reduced-motion: reduce) {
+  .superui-timepicker__input {
+    transition: none;
+  }
 }
-
-/* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
-
-.superui-timepicker__input:active:not(:disabled):not(:focus) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
-}
-
-/* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
-
-.superui-timepicker__input:focus,
-.superui-timepicker__input:focus-visible {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
-  outline: none;
-}
-
-/* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
-
-.superui-timepicker__input:disabled {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  -webkit-text-fill-color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.superui-timepicker__input:disabled::placeholder {
-  color: var(--color-text-disabled);
-}
-
-/* ─── Sizes — text field container spacing ───────────────────────────────────
-   compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
-   default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
-   large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
-   ──────────────────────────────────────────────────────────────────────────── */
 
 .superui-timepicker--compact .superui-timepicker__input {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
+  block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 .superui-timepicker--default .superui-timepicker__input {
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
+  block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
 .superui-timepicker--large .superui-timepicker__input {
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-16);
+  block-size: var(--size-control-large);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
+}
+
+.superui-timepicker--complete .superui-timepicker__input {
+  border-color: var(--color-field-border-success);
+}
+
+.superui-timepicker__input[aria-invalid="true"] {
+  border-color: var(--color-field-border-danger);
+}
+
+/* useFieldFocus sets data-typing. Reached with Tab, the field keeps its own outline
+   and gets the same ring as a button. */
+.superui-timepicker__input:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* While the list is open: a thick outline over the thin one, so nothing moves.
+   The class is there twice, so this wins over the ring. */
+.superui-timepicker__input.superui-timepicker__input[aria-expanded="true"] {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-timepicker--complete .superui-timepicker__input.superui-timepicker__input[aria-expanded="true"] {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-timepicker__input.superui-timepicker__input[aria-expanded="true"][aria-invalid="true"] {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-timepicker__input:disabled {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.superui-timepicker__input:disabled::placeholder {
+  color: var(--color-field-text-disabled);
 }
 
 /* ─── Dropdown ───────────────────────────────────────────────────────────────── */
@@ -108,20 +114,22 @@
   inset-block-start: 100%;
   inset-inline-start: 0;
   inset-inline-end: 0;
-  z-index: 1000;
-  margin-block-start: var(--spacing-4);
-  background-color: var(--color-background-default);
-  border: var(--border-width-default) solid var(--color-border-subtle);
+  z-index: var(--z-semantic-dropdown);
+  margin-block-start: var(--spacing-component-xs);
+  background-color: var(--color-surface-overlay);
+  border: var(--border-width-default) solid var(--color-border-default);
   border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-sm);
-  max-block-size: 240px;
+  box-shadow: var(--shadow-component-lg);
+  max-block-size: var(--timepicker-max-height);
   overflow-y: auto;
-  padding-block: var(--spacing-4);
+  padding-block: var(--spacing-component-xs);
 }
 
 /* The same height as above, where the padding and border are added to it */
 .superui-timepicker__dropdown[popover] {
-  max-block-size: calc(5 * var(--spacing-48) + 2 * var(--spacing-4) + 2 * var(--border-width-default));
+  max-block-size: calc(
+    var(--timepicker-max-height) + 2 * var(--spacing-component-xs) + 2 * var(--border-width-default)
+  );
 }
 
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
@@ -132,63 +140,65 @@
   box-sizing: border-box;
   background: none;
   border: none;
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-12);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-control-padding-x-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-default);
   cursor: pointer;
   text-align: start;
   font-family: inherit;
 }
 
-.superui-timepicker__option:hover {
-  background-color: var(--color-background-muted);
-}
-
-.superui-timepicker__option:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: -2px;
-}
-
 .superui-timepicker__option--selected {
-  background-color: var(--color-action-primary);
-  color: var(--color-text-inverse);
+  background-color: var(--color-background-selected);
+  font-weight: var(--typography-emphasis-strong);
 }
 
-.superui-timepicker__option--selected:hover {
-  background-color: var(--color-action-primary);
+/* See-through layers, so they also show on the chosen option. */
+@media (hover: hover) {
+  .superui-timepicker__option:hover {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
 }
 
-/* The focus color is hard to see on the selected color */
-.superui-timepicker__option--selected:focus-visible {
-  outline-color: var(--color-text-inverse);
+.superui-timepicker__option:active {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
-/* ─── Trailing icon (field state) ───────────────────────────────────────────── */
+/* Inside the option, because the list cuts off what sticks out. */
+.superui-timepicker__option:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* ─── Status icon ────────────────────────────────────────────────────────────── */
 
 .superui-timepicker__trailing-icon {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: var(--spacing-12);
-  transform: translateY(-50%);
+  inset-block: 0;
+  inset-inline-end: var(--spacing-field-padding-x);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   pointer-events: none;
-  line-height: 1;
 }
 
-/* Complete — trailing icon color */
+.superui-timepicker__trailing-icon svg,
+.superui-timepicker__trailing-icon .superui-spinner {
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
 .superui-timepicker--complete .superui-timepicker__trailing-icon {
-  color: var(--color-feedback-success-text);
+  color: var(--color-icon-success);
 }
 
-/* Incomplete — trailing icon color */
 .superui-timepicker--incomplete .superui-timepicker__trailing-icon {
-  color: var(--color-feedback-danger-text);
+  color: var(--color-icon-danger);
 }
 
-/* Loading — muted input text */
-.superui-timepicker--loading .superui-timepicker__input {
-  color: var(--color-text-subtle);
+/* Room for the icon, so text never runs under it. */
+.superui-timepicker--has-icon .superui-timepicker__input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
 }

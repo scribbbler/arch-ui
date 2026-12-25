@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './TimezonePicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -74,6 +75,13 @@ const TIMEZONES: TimezoneEntry[] = [
   { id: 'Pacific/Auckland', label: 'Auckland', offset: 'UTC+12:00' },
 ];
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  compact: 'var(--size-control-small)',
+  default: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -109,6 +117,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   /* The option the arrow keys are on, or -1. Focus stays in the input. */
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  useFieldFocus(wrapperRef);
   const activeOptionRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
@@ -140,15 +149,16 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   if (loading) {
     trailingIcon = <Spinner size="xs" />;
   } else if (complete) {
-    trailingIcon = <CheckCircleIcon filled size={20} />;
+    trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    trailingIcon = <CancelIcon filled size={20} />;
+    trailingIcon = <CancelIcon filled />;
   }
 
   const wrapperClasses = [
     'superui-timezone-picker',
     'superui-popup-scope',
     `superui-timezone-picker--${size}`,
+    trailingIcon && 'superui-timezone-picker--has-icon',
     complete && 'superui-timezone-picker--complete',
     incomplete && 'superui-timezone-picker--incomplete',
     loading && 'superui-timezone-picker--loading',
@@ -247,7 +257,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   return (

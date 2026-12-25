@@ -1,8 +1,10 @@
-import React, { forwardRef, useCallback, useMemo } from 'react';
+import React, { forwardRef, useCallback, useMemo, useRef } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CreditCardIcon } from '@superuikit/icons/CreditCardIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './PaymentCard.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -84,6 +86,14 @@ const SIZE_MAP: Record<PaymentCardSize, string> = {
   large: 'large',
 };
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  mini: 'var(--size-control-xsmall)',
+  compact: 'var(--size-control-small)',
+  default: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -127,6 +137,9 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     [onChange, maxDigits]
   );
 
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  useFieldFocus(wrapperRef);
+
   const sizeClass = SIZE_MAP[size];
 
   /* Determine trailing icon: loading > complete > incomplete */
@@ -134,9 +147,9 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   if (loading) {
     trailingIcon = <Spinner size="xs" />;
   } else if (complete) {
-    trailingIcon = <CheckCircleIcon filled size={20} />;
+    trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    trailingIcon = <CancelIcon filled size={20} />;
+    trailingIcon = <CancelIcon filled />;
   }
 
   const wrapperClasses = [
@@ -145,6 +158,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     error ? 'superui-payment-card--error' : '',
     positive && !error ? 'superui-payment-card--positive' : '',
     disabled ? 'superui-payment-card--disabled' : '',
+    trailingIcon && 'superui-payment-card--has-icon',
     complete && 'superui-payment-card--complete',
     incomplete && 'superui-payment-card--incomplete',
     loading && 'superui-payment-card--loading',
@@ -158,16 +172,16 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   return (
-    <div className={wrapperClasses}>
+    <div ref={wrapperRef} className={wrapperClasses}>
       <span
         className="superui-payment-card__indicator"
         aria-hidden="true"
       >
-        {cardLabel}
+        {cardLabel || <CreditCardIcon />}
       </span>
       <input
         ref={ref}

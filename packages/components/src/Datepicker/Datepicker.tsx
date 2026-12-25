@@ -7,6 +7,7 @@ import { flushSync } from 'react-dom';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
+import { useFieldFocus } from '../field-focus/fieldFocus';
 import './Datepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -128,6 +129,13 @@ const MONTH_NAMES = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  compact: 'var(--size-control-small)',
+  default: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -168,6 +176,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   /* The one day that can be tabbed to. The calendar shows its month. */
   const [activeDate, setActiveDate] = useState(() => value ?? new Date());
   const wrapperRef = useRef<HTMLDivElement>(null);
+  useFieldFocus(wrapperRef);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const activeDayRef = useRef<HTMLButtonElement>(null);
@@ -200,15 +209,16 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   if (loading) {
     trailingIcon = <Spinner size="xs" />;
   } else if (complete) {
-    trailingIcon = <CheckCircleIcon filled size={20} />;
+    trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    trailingIcon = <CancelIcon filled size={20} />;
+    trailingIcon = <CancelIcon filled />;
   }
 
   const wrapperClasses = [
     'superui-datepicker',
     'superui-popup-scope',
     `superui-datepicker--${size}`,
+    trailingIcon && 'superui-datepicker--has-icon',
     complete && 'superui-datepicker--complete',
     incomplete && 'superui-datepicker--incomplete',
     loading && 'superui-datepicker--loading',
@@ -307,10 +317,12 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     }
   };
 
-  const handleDayClick = (day: Date) => {
+  const handleDayClick = (day: Date, isClick: boolean) => {
     if (isDateDisabled(day, minDate, maxDate)) return;
     onChange?.(day);
     closeCalendar();
+    /* Chosen with the mouse, so the field needs no ring. */
+    if (isClick) inputRef.current?.setAttribute('data-typing', '');
   };
 
   /* Six weeks, starting on the Sunday on or before the 1st */
@@ -345,7 +357,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
           type="button"
           className={dayClasses}
           disabled={isDateDisabled(day, minDate, maxDate)}
-          onClick={() => handleDayClick(day)}
+          onClick={(e) => handleDayClick(day, e.detail > 0)}
           aria-current={today ? 'date' : undefined}
           tabIndex={active ? 0 : -1}
         >
@@ -357,7 +369,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
 
   return (
