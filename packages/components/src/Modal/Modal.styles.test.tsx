@@ -21,8 +21,8 @@ describe('Modal styles', () => {
     render(<Modal isOpen onClose={() => undefined} animate={animate} />);
     const panel = screen.getByRole('dialog');
     expect(resolveStyle(panel, 'animation')).toBe(animate ? 'none' : '');
-    expect(resolveStyle(panel, 'opacity')).toBe('1');
-    expect(resolveStyle(panel, 'transform')).toBe('translateY(0)');
+    expect(resolveStyle(panel, 'opacity')).not.toBe('0');
+    expect(resolveStyle(panel, 'transform')).toBe('');
   });
 
   it('measures the panel against the screen, not its content', () => {

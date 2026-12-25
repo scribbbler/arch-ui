@@ -38,6 +38,11 @@ jobs:
           node --test scripts/check-tokens.test.mjs
           node scripts/check-tokens.mjs
 
+      - name: Check that styles survive minifying and bundling
+        run: |
+          node --test scripts/check-minified-css.test.mjs
+          node scripts/check-minified-css.mjs
+
       - name: Test
         run: pnpm test
 

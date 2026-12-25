@@ -19,6 +19,8 @@
     "@superuikit/icons": "workspace:*",
     "@superuikit/tokens": "workspace:*"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "license": "MIT"
 }

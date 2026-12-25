@@ -21,7 +21,7 @@ describe('Popover styles', () => {
   it('shows the panel once it is placed', async () => {
     renderOpen();
     const panel = screen.getByRole('dialog');
-    await waitFor(() => expect(resolveStyle(panel, 'opacity')).toBe('1'));
+    await waitFor(() => expect(resolveStyle(panel, 'opacity')).not.toBe('0'));
   });
 
   it.each(themes)('has readable text in the %s theme', (theme) => {

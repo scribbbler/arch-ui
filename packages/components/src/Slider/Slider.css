@@ -148,7 +148,7 @@
 }
 
 .superui-slider:disabled,
-.superui-slider--disabled {
+.superui-slider.superui-slider--disabled {
   cursor: not-allowed;
 }
 

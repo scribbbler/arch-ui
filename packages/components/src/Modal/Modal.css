@@ -34,12 +34,12 @@
   background-color: var(--color-background-overlay);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  opacity: 0;
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.superui-modal-backdrop--visible {
-  opacity: 1;
+/* One rule, not a hidden one and a visible one. A minifier can change their order. */
+.superui-modal-backdrop:not(.superui-modal-backdrop--visible) {
+  opacity: 0;
 }
 
 /* ─── Modal — panel ──────────────────────────────────────────────────────────── */
@@ -58,16 +58,14 @@
   flex-direction: column;
   outline: none;
   user-select: text;
-  opacity: 0;
-  transform: translateY(var(--spacing-component-xl));
   transition:
     opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.superui-modal--visible {
-  opacity: 1;
-  transform: translateY(0);
+.superui-modal:not(.superui-modal--visible) {
+  opacity: 0;
+  transform: translateY(var(--spacing-component-xl));
 }
 
 .superui-modal:focus {

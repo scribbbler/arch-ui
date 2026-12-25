@@ -2,6 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 
+/* The usual minifier moves rules in and out of @media, so a pressed button could look hovered. This one keeps
+   their order. scripts/check-minified-css.mjs checks the component styles with it. */
+process.env.USE_SIMPLE_CSS_MINIFIER = 'true';
+
 /**
  * Walks a docs directory at build time and returns a map from relative doc id
  * (e.g. "foundations/tokens") to that file's frontmatter. Exposed to the client

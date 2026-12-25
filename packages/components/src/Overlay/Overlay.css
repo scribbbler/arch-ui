@@ -7,6 +7,6 @@
   background-color: var(--color-background-overlay);
 }
 
-.superui-overlay--transparent {
+.superui-overlay.superui-overlay--transparent {
   background-color: transparent;
 }

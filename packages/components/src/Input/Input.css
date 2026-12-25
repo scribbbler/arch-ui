@@ -11,7 +11,7 @@
 }
 
 /* On a line of text, a skeleton would leave a gap below it, and be taller than the field. */
-.superui-input-wrapper--preloading {
+.superui-input-wrapper.superui-input-wrapper--preloading {
   display: flex;
 }
 

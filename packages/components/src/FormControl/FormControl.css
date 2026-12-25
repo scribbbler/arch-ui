@@ -60,7 +60,7 @@
 
 /* Disabled label */
 .superui-form-label[data-disabled="true"],
-.superui-form-label--disabled {
+.superui-form-label.superui-form-label--disabled {
   color: var(--color-text-subtle);
 }
 
@@ -144,7 +144,7 @@
 
 @media (forced-colors: active) {
   .superui-form-label[data-disabled="true"],
-  .superui-form-label--disabled {
+  .superui-form-label.superui-form-label--disabled {
     color: GrayText;
   }
 }

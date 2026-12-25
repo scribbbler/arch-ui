@@ -27,7 +27,7 @@
   transform: translateY(-50%);
 }
 
-.superui-toggle--disabled {
+.superui-toggle.superui-toggle--disabled {
   cursor: not-allowed;
 }
 

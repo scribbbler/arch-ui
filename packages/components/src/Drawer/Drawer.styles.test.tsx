@@ -13,7 +13,7 @@ describe('Drawer styles', () => {
   it.each(['start', 'end', 'top', 'bottom'] as const)('is visible when open at the %s', (position) => {
     render(<Drawer isOpen onClose={() => undefined} position={position} aria-label="Menu" />);
     const panel = screen.getByRole('dialog');
-    expect(resolveStyle(panel, 'opacity')).toBe('1');
+    expect(resolveStyle(panel, 'opacity')).not.toBe('0');
     expect(resolveStyle(panel, 'transform')).toBe('translate(0, 0)');
   });
 

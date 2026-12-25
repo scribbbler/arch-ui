@@ -15,12 +15,12 @@
   background-color: var(--color-background-overlay);
   -webkit-tap-highlight-color: transparent;
   touch-action: none;
-  opacity: 0;
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.superui-drawer-backdrop--visible {
-  opacity: 1;
+/* One rule, not a hidden one and a visible one. A minifier can change their order. */
+.superui-drawer-backdrop:not(.superui-drawer-backdrop--visible) {
+  opacity: 0;
 }
 
 /* ─── Drawer — base ──────────────────────────────────────────────────────────── */
@@ -39,14 +39,13 @@
   padding: calc(var(--border-width-focus) + var(--spacing-focus-offset));
   overflow-y: auto;
   outline: none;
-  opacity: 0;
   transition:
     opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.superui-drawer--visible {
-  opacity: 1;
+.superui-drawer:not(.superui-drawer--visible) {
+  opacity: 0;
 }
 
 /* Inside the edge, because the panel touches the sides of the window. */

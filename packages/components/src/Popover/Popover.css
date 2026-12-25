@@ -14,14 +14,14 @@
   border: var(--border-width-default) solid var(--color-border-divider);
   box-shadow: var(--popover-shadow);
   outline: none;
-  opacity: 0;
   transition:
     opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.superui-popover--visible {
-  opacity: 1;
+/* One rule, not a hidden one and a visible one. A minifier can change their order. */
+.superui-popover:not(.superui-popover--visible) {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
