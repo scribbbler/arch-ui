@@ -238,7 +238,17 @@ describe('Tooltip — closing and staying', () => {
     const { rerender } = render(<Tooltip content="More"><button>Save</button></Tooltip>);
     expect(document.querySelector('.superui-tooltip__arrow')).toBeNull();
     rerender(<Tooltip content="More" showArrow><button>Save</button></Tooltip>);
+    /* A tooltip that has no place yet is in the corner, where its arrow would make the page scroll. */
+    expect(document.querySelector('.superui-tooltip__arrow')).toBeNull();
+    /* Room for the tooltip, which the test page has none of. */
+    const root = document.documentElement;
+    vi.spyOn(root, 'clientWidth', 'get').mockReturnValue(1000);
+    vi.spyOn(root, 'clientHeight', 'get').mockReturnValue(800);
+    vi.spyOn(screen.getByRole('button'), 'getBoundingClientRect').mockReturnValue(new DOMRect(400, 300, 100, 40));
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    act(() => { vi.advanceTimersByTime(1000); });
     expect(document.querySelector('.superui-tooltip__arrow')).not.toBeNull();
+    vi.restoreAllMocks();
   });
 });
 

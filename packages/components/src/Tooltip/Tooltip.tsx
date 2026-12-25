@@ -224,8 +224,9 @@ function Tooltip({
           style={{ top, left }}
           onMouseLeave={handleLeave}
         >
-          {/* The arrow sits in the middle, so it would miss the trigger anywhere else. */}
-          {showArrow && !coords?.isShifted && <span className="superui-tooltip__arrow" />}
+          {/* The arrow sits in the middle, so it would miss the trigger anywhere else. Before the
+              first time, it would stick out of the corner of the page. */}
+          {showArrow && coords && !coords.isShifted && <span className="superui-tooltip__arrow" />}
           {content}
         </div>
       </Portal>
