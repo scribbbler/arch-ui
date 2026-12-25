@@ -21,6 +21,15 @@
       "type": "ReactNode",
       "description": "Layout sub-components: LayoutHeader, LayoutSidebar, LayoutContent, LayoutFooter."
     },
+    "margins": {
+      "type": "'narrow' | 'fluid' | 'fixed'",
+      "default": "narrow",
+      "description": "The space on both sides. 'narrow' is always 16px. 'fluid' grows with the screen: 16, 24 and 40px. 'fixed' does too, and keeps the content in the middle, at most 1280px wide."
+    },
+    "stackBelow": {
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge'",
+      "description": "On screens narrower than this, the sidebar goes above the content."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -38,7 +47,8 @@
       "Use Layout as the outermost structural wrapper for application pages.",
       "Use LayoutContent for the primary scrollable content region.",
       "Use LayoutSidebar for persistent navigation or secondary content.",
-      "Pair with SkipNav so keyboard users can bypass navigation."
+      "Pair with SkipNav so keyboard users can bypass navigation.",
+      "Set stackBelow when there is a sidebar, so the page fits on a phone."
     ],
     "dont": [
       "Do not nest Layout inside another Layout.",
@@ -51,6 +61,10 @@
     "color-background-default",
     "color-background-muted",
     "color-border-subtle",
+    "layout-content-width",
+    "layout-margin-large",
+    "layout-margin-medium",
+    "layout-margin-small",
     "spacing-component-sm",
     "spacing-layout-page-gutter"
   ]

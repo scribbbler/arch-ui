@@ -1,16 +1,28 @@
 import React, { forwardRef } from 'react';
+import type { ScreenSize } from '../responsive/responsive';
 import './Layout.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export interface LayoutProps {
+/** The space on both sides of the page. */
+export type LayoutMargins = 'narrow' | 'fluid' | 'fixed';
+
+export interface LayoutProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className'> {
+  /**
+   * The space on both sides of the header, content and footer. 'narrow' is always 16px.
+   * 'fluid' grows with the screen: 16, 24 and 40px. 'fixed' does too, and keeps the content
+   * in the middle, at most 1280px wide. Defaults to 'narrow'.
+   */
+  margins?: LayoutMargins;
+  /** On screens narrower than this, the sidebar goes above the content. */
+  stackBelow?: Exclude<ScreenSize, 'base'>;
   /** Layout sub-components. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
   className?: string;
 }
 
-export interface LayoutSectionProps {
+export interface LayoutSectionProps extends Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'className'> {
   /** Section content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -23,12 +35,12 @@ export interface LayoutSectionProps {
  * LayoutHeader — renders a <header> element for the top area of the page.
  */
 const LayoutHeader = forwardRef<HTMLElement, LayoutSectionProps>(
-  function LayoutHeader({ children, className }, ref) {
+  function LayoutHeader({ children, className, ...rest }, ref) {
     const classes = ['superui-layout__header', className]
       .filter(Boolean)
       .join(' ');
     return (
-      <header ref={ref} className={classes}>
+      <header {...rest} ref={ref} className={classes}>
         {children}
       </header>
     );
@@ -41,12 +53,12 @@ LayoutHeader.displayName = 'LayoutHeader';
  * LayoutSidebar — renders an <aside> element for side navigation.
  */
 const LayoutSidebar = forwardRef<HTMLElement, LayoutSectionProps>(
-  function LayoutSidebar({ children, className }, ref) {
+  function LayoutSidebar({ children, className, ...rest }, ref) {
     const classes = ['superui-layout__sidebar', className]
       .filter(Boolean)
       .join(' ');
     return (
-      <aside ref={ref} className={classes}>
+      <aside {...rest} ref={ref} className={classes}>
         {children}
       </aside>
     );
@@ -59,12 +71,12 @@ LayoutSidebar.displayName = 'LayoutSidebar';
  * LayoutContent — renders a <main> element for the primary content area.
  */
 const LayoutContent = forwardRef<HTMLElement, LayoutSectionProps>(
-  function LayoutContent({ children, className }, ref) {
+  function LayoutContent({ children, className, ...rest }, ref) {
     const classes = ['superui-layout__content', className]
       .filter(Boolean)
       .join(' ');
     return (
-      <main ref={ref} className={classes}>
+      <main {...rest} ref={ref} className={classes}>
         {children}
       </main>
     );
@@ -77,12 +89,12 @@ LayoutContent.displayName = 'LayoutContent';
  * LayoutFooter — renders a <footer> element for the bottom area of the page.
  */
 const LayoutFooter = forwardRef<HTMLElement, LayoutSectionProps>(
-  function LayoutFooter({ children, className }, ref) {
+  function LayoutFooter({ children, className, ...rest }, ref) {
     const classes = ['superui-layout__footer', className]
       .filter(Boolean)
       .join(' ');
     return (
-      <footer ref={ref} className={classes}>
+      <footer {...rest} ref={ref} className={classes}>
         {children}
       </footer>
     );
@@ -107,11 +119,18 @@ LayoutFooter.displayName = 'LayoutFooter';
  * </Layout>
  */
 const Layout = forwardRef<HTMLDivElement, LayoutProps>(
-  function Layout({ children, className }, ref) {
-    const classes = ['superui-layout', className].filter(Boolean).join(' ');
+  function Layout({ margins = 'narrow', stackBelow, children, className, ...rest }, ref) {
+    const classes = [
+      'superui-layout',
+      margins !== 'narrow' ? `superui-layout--${margins}` : '',
+      stackBelow ? `superui-layout--stack-below-${stackBelow}` : '',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     return (
-      <div ref={ref} className={classes}>
+      <div {...rest} ref={ref} className={classes}>
         {children}
       </div>
     );

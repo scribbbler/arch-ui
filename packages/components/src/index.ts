@@ -3,7 +3,8 @@
 export { Box, type BoxProps } from "./Box";
 export { Stack, type StackProps } from "./Stack";
 export { Inline, type InlineProps } from "./Inline";
-export { Grid, type GridProps } from "./Grid";
+export { Grid, GridItem, type GridItemProps, type GridProps } from "./Grid";
+export type { Responsive, ScreenSize } from "./responsive/responsive";
 export { VisuallyHidden, type VisuallyHiddenProps } from "./VisuallyHidden";
 export { SkipNav, type SkipNavProps } from "./SkipNav";
 export { Display, type DisplayProps } from "./Display";
@@ -425,6 +426,7 @@ export {
   LayoutSidebar,
   LayoutContent,
   LayoutFooter,
+  type LayoutMargins,
   type LayoutProps,
   type LayoutSectionProps,
 } from "./Layout";

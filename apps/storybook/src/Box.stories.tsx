@@ -63,3 +63,12 @@ export const AsSection: Story = {
     children: 'Rendered as <section>',
   },
 };
+
+export const ByScreenSize: Story = {
+  args: {
+    padding: { base: 'spacing-component-sm', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap' },
+    background: 'color-background-muted',
+    radius: { medium: 'radius-component-md' },
+    children: 'More space on a wider screen',
+  },
+};

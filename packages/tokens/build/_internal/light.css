@@ -420,6 +420,7 @@
   --size-768: 768px;
   --size-800: 800px;
   --size-1024: 1024px;
+  --size-1280: 1280px;
   --size-em: 1em;
   --size-screen-30: 30vh;
   --size-screen-55: 55vh;
@@ -477,6 +478,7 @@
   --size-container-large: var(--size-640);
   --size-container-xlarge: var(--size-800);
   --size-container-xxlarge: var(--size-1024);
+  --size-container-page: var(--size-1280);
   --size-text-height: var(--size-em);
   --size-slot-xsmall: var(--size-40);
   --size-slot-small: var(--size-48);
@@ -930,6 +932,10 @@
   --icon-size-medium: var(--size-icon-medium);
   --icon-size-large: var(--size-icon-large);
   --icon-size-xlarge: var(--size-icon-xlarge);
+  --layout-margin-small: var(--spacing-layout-page-gutter);
+  --layout-margin-medium: var(--spacing-layout-content-gap);
+  --layout-margin-large: var(--spacing-layout-edge);
+  --layout-content-width: var(--size-container-page);
   --link-underline-width: var(--border-width-default);
   --list-row-height: var(--size-control-medium);
   --list-padding-x: var(--spacing-cell-padding-x);

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Grid, Box } from '@superuikit/components';
+import { Grid, GridItem, Box } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Grid',
@@ -100,4 +100,39 @@ export const DifferentRowAndColGap: Story = {
       </>
     ),
   },
+};
+
+/* ─── Screen sizes and items ─────────────────────────────────────────────────── */
+
+export const ByScreenSize: Story = {
+  args: {
+    columns: { base: 1, small: 2, large: 3, xlarge: 4 },
+    gap: { base: 'spacing-component-sm', large: 'spacing-layout-content-gap' },
+    children: Array.from({ length: 8 }, (_, i) => <Cell key={i}>{i + 1}</Cell>),
+  },
+};
+
+export const Items: Story = {
+  render: () => (
+    <Grid columns={{ base: 1, medium: 6, xlarge: 12 }} gap="spacing-component-md">
+      <GridItem span={{ medium: 4, xlarge: 8 }}><Cell>Class</Cell></GridItem>
+      <GridItem span={{ medium: 2, xlarge: 3 }} skip={{ xlarge: 1 }}><Cell>Price</Cell></GridItem>
+      <GridItem span={3} skip={{ medium: 3 }}><Cell>Skips 3</Cell></GridItem>
+      <GridItem span="full"><Cell>The whole row</Cell></GridItem>
+      <GridItem span={3} hide={{ base: true, medium: false }}><Cell>Not on a phone</Cell></GridItem>
+      <GridItem span={3} order={{ medium: -1 }}><Cell>First from 600px</Cell></GridItem>
+    </Grid>
+  ),
+};
+
+export const InAContainer: Story = {
+  render: () => (
+    <div style={{ inlineSize: '520px', maxInlineSize: '100%' }}>
+      <Box isContainer>
+        <Grid columns={{ base: 1, small: 2, large: 4 }} gap="spacing-component-md">
+          {Array.from({ length: 4 }, (_, i) => <Cell key={i}>{i + 1}</Cell>)}
+        </Grid>
+      </Box>
+    </div>
+  ),
 };

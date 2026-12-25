@@ -17,6 +17,19 @@
       "type": "ReactNode",
       "description": "FlexGridItem children that compose the grid layout."
     },
+    "columns": {
+      "type": "Responsive<number>",
+      "description": "How many items next to each other. Then any children work, and span does nothing."
+    },
+    "gap": {
+      "type": "Responsive<string>",
+      "description": "Spacing token for the space between items, and none around them. With columns, 16px unless you set it."
+    },
+    "isLastRowFilled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Stretches the items in the last row, so no space is left. Needs columns."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -24,18 +37,18 @@
     }
   },
   "subcomponents": {
-    "FlexGridItem": "A single cell within the FlexGrid. Uses the span prop (1–12) to control width as a fraction of 12 columns."
+    "FlexGridItem": "Props: span (1 to 12, also for each screen size)."
   },
   "usage": {
     "do": [
       "Use FlexGridItem span values that add up to 12 per row for a full-width layout.",
       "Use FlexGrid for simple column layouts that do not require CSS Grid features.",
-      "Wrap items in FlexGridItem to control column sizing."
+      "Wrap items in FlexGridItem to control column sizing.",
+      "Use columns for a list of cards. The items stay the same size in the last row."
     ],
     "dont": [
       "Do not use FlexGrid for complex two-dimensional layouts — use Grid instead.",
-      "Do not use span values greater than 12.",
-      "Do not place content directly inside FlexGrid without wrapping in FlexGridItem."
+      "Do not use span values greater than 12."
     ]
   },
   "tokens": [

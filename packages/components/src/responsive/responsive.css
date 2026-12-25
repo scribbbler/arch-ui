@@ -1,0 +1,97 @@
+/* Which screen size counts now — Super UI
+   One switch for each screen size. The one that counts has no value, so
+   var(--superui-at-small, X) gives X. The others are empty, so theirs give nothing.
+   responsive.ts writes one value for each size after another, and one is left.
+
+   The screen decides. Inside a container, such as a Box with isContainer, its width does:
+   those rules come later, and the first of them matches at every width. */
+
+.superui-responsive {
+  --superui-at-base: initial;
+  --superui-at-small: ;
+  --superui-at-medium: ;
+  --superui-at-large: ;
+  --superui-at-xlarge: ;
+  --superui-at-xxlarge: ;
+}
+
+@media (width >= 480px) {
+  .superui-responsive {
+    --superui-at-base: ;
+    --superui-at-small: initial;
+  }
+}
+
+@media (width >= 600px) {
+  .superui-responsive {
+    --superui-at-small: ;
+    --superui-at-medium: initial;
+  }
+}
+
+@media (width >= 768px) {
+  .superui-responsive {
+    --superui-at-medium: ;
+    --superui-at-large: initial;
+  }
+}
+
+@media (width >= 1024px) {
+  .superui-responsive {
+    --superui-at-large: ;
+    --superui-at-xlarge: initial;
+  }
+}
+
+@media (width >= 1280px) {
+  .superui-responsive {
+    --superui-at-xlarge: ;
+    --superui-at-xxlarge: initial;
+  }
+}
+
+@container (width) {
+  .superui-responsive {
+    --superui-at-base: initial;
+    --superui-at-small: ;
+    --superui-at-medium: ;
+    --superui-at-large: ;
+    --superui-at-xlarge: ;
+    --superui-at-xxlarge: ;
+  }
+}
+
+@container (width >= 480px) {
+  .superui-responsive {
+    --superui-at-base: ;
+    --superui-at-small: initial;
+  }
+}
+
+@container (width >= 600px) {
+  .superui-responsive {
+    --superui-at-small: ;
+    --superui-at-medium: initial;
+  }
+}
+
+@container (width >= 768px) {
+  .superui-responsive {
+    --superui-at-medium: ;
+    --superui-at-large: initial;
+  }
+}
+
+@container (width >= 1024px) {
+  .superui-responsive {
+    --superui-at-large: ;
+    --superui-at-xlarge: initial;
+  }
+}
+
+@container (width >= 1280px) {
+  .superui-responsive {
+    --superui-at-xlarge: ;
+    --superui-at-xxlarge: initial;
+  }
+}

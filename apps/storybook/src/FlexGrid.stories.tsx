@@ -73,3 +73,24 @@ export const MixedSpans: Story = {
     </FlexGrid>
   ),
 };
+
+const seven = Array.from({ length: 7 }, (_, index) => <Cell key={index}>{index + 1}</Cell>);
+
+export const Columns: Story = {
+  render: () => <FlexGrid columns={{ base: 1, small: 2, large: 4 }}>{seven}</FlexGrid>,
+};
+
+export const FilledLastRow: Story = {
+  render: () => <FlexGrid columns={{ base: 1, small: 2, large: 4 }} isLastRowFilled>{seven}</FlexGrid>,
+};
+
+export const OwnGap: Story = {
+  render: () => (
+    <FlexGrid gap={{ base: 'spacing-component-sm', large: 'spacing-layout-content-gap' }}>
+      <FlexGridItem span={{ base: 12, medium: 8 }}><Cell>8</Cell></FlexGridItem>
+      <FlexGridItem span={{ base: 12, medium: 4 }}><Cell>4</Cell></FlexGridItem>
+      <FlexGridItem span={6}><Cell>6</Cell></FlexGridItem>
+      <FlexGridItem span={6}><Cell>6</Cell></FlexGridItem>
+    </FlexGrid>
+  ),
+};

@@ -1,0 +1,146 @@
+---
+sidebar_label: Stack and inline
+title: "Stack and inline"
+description: "The same space between things, under each other or in a row."
+keywords: [inline, flex, gap, spacing, row, column]
+eyebrow: "CONTAINERS AND LAYOUT"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Stack } from '../../../../packages/components/src/Stack';
+import { Tag } from '../../../../packages/components/src/Tag';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Tile = ({children}) => <Box padding="spacing-component-md" background="color-background-muted" radius="radius-component-md">{children}</Box>;
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Stack gap="spacing-component-sm"><Tile>Wedge the clay</Tile><Tile>Center it</Tile><Tile>Open it up</Tile></Stack></Demo>
+
+Puts the same space between things. A stack goes down, an inline goes across.
+
+## Pick one
+
+| Name | Choose it when |
+|------|----------------|
+| **Stack** | Things go under each other, like the parts of a form. |
+| **Inline** | Small things share a row, like tags. They move to the next row when it's full. |
+
+<Demo><Inline gap="spacing-component-sm"><Tag>Beginner</Tag><Tag>Weekend</Tag><Tag>Glazing</Tag><Tag>With a friend</Tag></Inline></Demo>
+
+## Make it helpful
+
+### Change with the screen
+
+Put things under each other on a phone, and next to each other when there is room.
+
+<Demo><Stack direction={{base: 'column', medium: 'row'}} gap={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap'}}><Tile>Clay</Tile><Tile>Glaze</Tile><Tile>Firing</Tile></Stack></Demo>
+
+### Show what belongs together
+
+Use less space inside a group than between groups.
+
+## Watch out for
+
+- **Every space a bit different.** Two or three sizes are enough for a page.
+
+## Make it work for everyone
+
+Screen readers follow the order in the code, not the one people see. So don't turn things around when the order matters.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, Stack } from '@superuikit/components';
+
+export function Actions() {
+  return (
+    <Stack direction={{ base: 'column', medium: 'row' }} gap="spacing-component-sm">
+      <Button>Book a class</Button>
+      <Button kind="secondary">Ask a question</Button>
+    </Stack>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- `gap` takes the name of a spacing token.
+- For a list, set `as="ul"` and use `<li>` inside.
+- Don't use a reversed `direction` when the order matters.
+
+<h2 id="screen-sizes">Screen sizes</h2>
+
+Every prop with `Responsive` takes one value, or a value from each screen size up.
+
+| Name | From | Usually |
+|------|------|---------|
+| `base` | 0 | A phone |
+| `small` | 480px | A big phone, or a phone on its side |
+| `medium` | 600px | A small tablet |
+| `large` | 768px | A tablet |
+| `xlarge` | 1024px | A laptop |
+| `xxlarge` | 1280px | A wide screen |
+
+They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
+
+<h2 id="props">Props</h2>
+
+<h3>Stack</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `gap` | `Responsive<string>` |  | Spacing token name for gap between children (e.g. 'spacing-component-md'). |
+| `align` | `Responsive<'start' \| 'center' \| 'end' \| 'stretch'>` | `'stretch'` | Cross-axis alignment (maps to align-items). |
+| `justify` | `Responsive<'start' \| 'center' \| 'end' \| 'space-between'>` | `'start'` | Main-axis alignment (maps to justify-content). |
+| `direction` | `Responsive<'column' \| 'column-reverse' \| 'row' \| 'row-reverse'>` | `'column'` | Which way things go. \{ base: 'column', medium: 'row' \} puts them next to each other from 600px. The reversed ones change only the look, not the reading order. |
+| `as` | `React.ElementType` | `div` | HTML element to render. Default: 'div'. |
+| `children` | `React.ReactNode` |  | Content. |
+
+<h3>Inline</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `gap` | `Responsive<string>` |  | Spacing token name for gap between children. |
+| `align` | `Responsive<'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'>` | `'center'` | Cross-axis alignment (maps to align-items). |
+| `justify` | `Responsive<'start' \| 'center' \| 'end' \| 'space-between'>` | `'start'` | Main-axis alignment (maps to justify-content). |
+| `wrap` | `Responsive<boolean>` | `true` | Whether children wrap to next line. Default: true. |
+| `as` | `React.ElementType` | `div` | HTML element to render. Default: 'div'. |
+| `children` | `React.ReactNode` |  | Content. |
+
+Other HTML attributes go to the root element.
+
+<h2 id="limits">Known limits</h2>
+
+- A `Stack` in a `Stack` takes over the `gap`, `align` and `direction` it doesn't set itself. `Inline` does the same.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- They have no role. Set `as` when they mean something, such as `ul` or `nav`.
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added a value for each screen size
+- `Stack` can go across with `direction="row"`
+- HTML attributes are passed on, and `style` no longer removes the look
+
+</TabItem>
+</Tabs>

@@ -86,6 +86,7 @@ Rules:
 - Opacity steps are the percentage: `opacity-25` = 0.25. Scale steps are the percentage too: `size-scale-135` = 1.35
 - Named scales (sm, md, lg) only for radius, shadow, and motion — not colour or spacing
 - CSS can't read a breakpoint token inside `@media` or `@container`. Write its number there, as `(width < 600px)` or `(width >= 600px)`. The token check fails a number that is not in `primitive/breakpoint.json`
+- Props that change with the screen size use the same names, and `base` for everything below: `{ base: 1, medium: 2 }` (ADR 0043)
 
 ---
 

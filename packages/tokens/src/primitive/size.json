@@ -136,6 +136,10 @@
       "$value": "1024px",
       "$type": "dimension"
     },
+    "1280": {
+      "$value": "1280px",
+      "$type": "dimension"
+    },
     "em": {
       "$value": "1em",
       "$type": "dimension",

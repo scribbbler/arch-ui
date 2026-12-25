@@ -4,6 +4,7 @@ export {
   LayoutSidebar,
   LayoutContent,
   LayoutFooter,
+  type LayoutMargins,
   type LayoutProps,
   type LayoutSectionProps,
 } from './Layout';

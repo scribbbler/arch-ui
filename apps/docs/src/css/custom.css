@@ -14,6 +14,7 @@
 @import '../../../../packages/components/src/Badge/Badge.css';
 @import '../../../../packages/components/src/Banner/Banner.css';
 @import '../../../../packages/components/src/BottomNavigation/BottomNavigation.css';
+@import '../../../../packages/components/src/responsive/responsive.css';
 @import '../../../../packages/components/src/Box/Box.css';
 @import '../../../../packages/components/src/Breadcrumbs/Breadcrumbs.css';
 @import '../../../../packages/components/src/Button/Button.css';

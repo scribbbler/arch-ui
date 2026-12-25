@@ -42,7 +42,7 @@ AvatarGroup — Wraps multiple Avatar components in a horizontal stack with over
 Badge — An inline label for status, count, or categorical information. max cuts large numbers, label gives them words.
 Banner — A full-width top-of-page announcement bar.
 BottomNavigation — Mobile bottom tab bar navigation for switching between top-level views.
-Box — Generic container with token-based styling props.
+Box — Generic container with token-based styling props. isContainer makes things inside follow its width.
 Breadcrumbs — An ordered list of links showing the user's location in a hierarchy.
 Button — A button with 7 kinds, 4 sizes, 5 shapes, and a loading state. For an icon-only button use shape="circle" or "square" with an aria-label. On a photo, set hasBackground. For one button in its own color, use colors={{ background, text }}.
 ButtonDock — A bar at the bottom of the screen for the main and secondary actions, with room for a short note above them.
@@ -67,10 +67,10 @@ Drawer — A panel that slides in from a configurable side of the screen.
 EmptyState — Fills the place where content would be, with an icon, a title, a short text and buttons. Kinds: firstUse, allDone, notFound, error.
 FileUpload — An area to drop or choose files, with a list that shows progress, errors, retry, remove and pictures. useFileUploads keeps the list. The app sends the files.
 FileUploaderBasic — A simple single file upload button.
-FlexGrid — A flexbox-based responsive grid layout.
+FlexGrid — Items of the same size with even space, or items with a span of 12.
 FocusTrap — Constrains keyboard Tab cycling within a container.
 FormControl — Connects a label, a field, help, a counter, and an error or success message. FieldGroup joins fields in a row.
-Grid — CSS Grid wrapper with token-based gap and responsive columns.
+Grid — Columns that change with the screen size. GridItem sets span, skip, hide and order.
 HeaderNavigation — Horizontal header navigation with navigation items grouped into left and right sections.
 Heading — Semantic h1-h6 with independent typographic sizing. HeadingSection sets the level by nesting.
 Icon — A generic icon wrapper that sizes and colors SVG icons consistently.
@@ -79,7 +79,7 @@ Input — A single-line text input with leading and trailing slots, a clear butt
 InputMask — Formats a text field while someone types, with useInputMask, or without React with applyMask and removeMask.
 Label — UI text for interactive elements.
 Layer — Manages z-index stacking context layers.
-Layout — Page-level layout with header, sidebar, content, and footer areas.
+Layout — Page-level layout with header, sidebar, content, and footer areas, and narrow, fluid or fixed margins.
 Link — Anchor element with token-based color variants and external link handling.
 List — Semantic list components for bullet, numbered, and description lists. Rows can be links (href), hold a Checkbox, Radio or Toggle (control), be disabled or loading.
 LocationDot — Shows where someone is on a map, how sure that is, and which way they face.
@@ -125,7 +125,7 @@ SlideButton — A button that people slide to confirm something big. A second pr
 Slider — A native range input with an optional visible value, marks, and a word or icon at each end.
 Snackbar — A brief auto-dismissing notification bar anchored to the bottom of the screen.
 Spinner — A circular loading indicator respecting prefers-reduced-motion.
-Stack — Vertical flex layout with token-based gap.
+Stack — Things under each other, or next to each other from a screen size up, with token-based gap.
 Stepper — A number with minus and plus buttons. isEditable lets people type it.
 SystemBanner — A system-level banner displayed at the top of the page for critical system messages, maintenance notices, or service degradation alerts.
 Table — A semantic HTML table with line styles, sizes, sortable headers, pinned header and first column, and loading and empty rows. Start here for facts people compare.

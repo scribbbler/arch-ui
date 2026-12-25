@@ -1,0 +1,129 @@
+---
+sidebar_label: Layout
+title: "Layout"
+description: "The frame of a page, with a header, content, a footer and a sidebar."
+keywords: [page, margins, header, footer, sidebar]
+eyebrow: "CONTAINERS AND LAYOUT"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSidebar } from '../../../../packages/components/src/Layout';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Layout style={{minHeight: 280}} stackBelow="large"><LayoutHeader>Kiln Street</LayoutHeader><LayoutSidebar aria-label="Pages">Classes<br/>Shop<br/>About us</LayoutSidebar><LayoutContent>The classes of this week</LayoutContent><LayoutFooter>Open until 8</LayoutFooter></Layout></Demo>
+
+The frame of a page: something on top, the content, something at the end, and a sidebar if you need one.
+
+## Pick the margins
+
+Margins are the space on both sides of the page.
+
+| Name | Choose it when |
+|------|----------------|
+| **Narrow** | It's an app, and every bit of space counts. |
+| **Fluid**<br/><small>`margins="fluid"`</small> | The content uses the whole screen, like a map or a table. |
+| **Fixed**<br/><small>`margins="fixed"`</small> | People read. Lines never get too long. |
+
+## Make it helpful
+
+### Make room on a phone
+
+A sidebar takes half of a phone. Put it above the content there, or use a [Navigation header](/components/navigation-header) instead.
+
+## Watch out for
+
+- **Two layouts on one page.** One frame is enough.
+- **Fixed margins with a sidebar.** The content then isn't in the middle of the page.
+
+## Make it work for everyone
+
+- Screen readers can jump to each part. Give the sidebar a name, like "Pages".
+- Add a skip link, so people with a keyboard get to the content right away.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSidebar } from '@superuikit/components';
+
+export function Page({ children }: { children: React.ReactNode }) {
+  return (
+    <Layout margins="fluid" stackBelow="large">
+      <LayoutHeader>Kiln Street</LayoutHeader>
+      <LayoutSidebar aria-label="Pages">…</LayoutSidebar>
+      <LayoutContent id="main">{children}</LayoutContent>
+      <LayoutFooter>Open until 8</LayoutFooter>
+    </Layout>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use one `Layout` for a page, and put the parts directly in it.
+- Set `stackBelow` when there is a `LayoutSidebar`.
+
+<h2 id="props">Props</h2>
+
+<h3>Layout</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` |  | Layout sub-components: LayoutHeader, LayoutSidebar, LayoutContent, LayoutFooter. |
+| `margins` | `'narrow' \| 'fluid' \| 'fixed'` | `'narrow'` | The space on both sides. 'narrow' is always 16px. 'fluid' grows with the screen: 16, 24 and 40px. 'fixed' does too, and keeps the content in the middle, at most 1280px wide. |
+| `stackBelow` | `'small' \| 'medium' \| 'large' \| 'xlarge' \| 'xxlarge'` |  | On screens narrower than this, the sidebar goes above the content. |
+| `className` | `string` |  | Additional CSS class names. |
+
+<h3>The parts</h3>
+
+`LayoutHeader`, `LayoutSidebar`, `LayoutContent` and `LayoutFooter` take `children`, `className` and HTML attributes.
+
+<h2 id="margins">Margins</h2>
+
+| Screen | `narrow` | `fluid` | `fixed` |
+|--------|----------|---------|---------|
+| Below 600px | 16px | 16px | 16px |
+| From 600px | 16px | 24px | 24px |
+| From 1024px | 16px | 40px | 40px, and the content is at most 1280px wide |
+
+<h2 id="limits">Known limits</h2>
+
+- `margins` and `stackBelow` follow the screen, not a container.
+- The sidebar has no width of its own. Set one, or it is as wide as its content.
+- It always fills the height of the screen.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The parts are `header`, `aside`, `main` and `footer` elements.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `layout-margin-small`, `layout-margin-medium`, `layout-margin-large` | Margins of the fluid and fixed looks |
+| `layout-content-width` | Widest content with fixed margins, 1280px |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `margins` and `stackBelow`
+- HTML attributes are passed on
+
+</TabItem>
+</Tabs>

@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     align: { control: 'select', options: ['start', 'center', 'end', 'stretch'] },
     justify: { control: 'select', options: ['start', 'center', 'end', 'space-between'] },
-    direction: { control: 'select', options: ['column', 'column-reverse'] },
+    direction: { control: 'select', options: ['column', 'column-reverse', 'row', 'row-reverse'] },
   },
 } satisfies Meta<typeof Stack>;
 
@@ -86,4 +86,13 @@ export const SpaceBetween: Story = {
     ),
   },
   decorators: [(Story) => <div style={{ height: 300 }}><Story /></div>],
+};
+
+export const RowOnWideScreens: Story = {
+  args: {
+    direction: { base: 'column', medium: 'row' },
+    gap: { base: 'spacing-component-sm', medium: 'spacing-layout-content-gap' },
+    align: { medium: 'center' },
+    children: ['Clay', 'Glaze', 'Firing'].map((label) => <Placeholder key={label} label={label} />),
+  },
 };

@@ -217,6 +217,11 @@
       "xxlarge": {
         "$value": "{size.1024}",
         "$type": "dimension"
+      },
+      "page": {
+        "$value": "{size.1280}",
+        "$type": "dimension",
+        "$description": "How wide the content of a page gets when its margins are fixed"
       }
     },
     "text": {

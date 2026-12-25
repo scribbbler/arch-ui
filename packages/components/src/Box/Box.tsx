@@ -1,37 +1,39 @@
-import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
+import { createLayoutVars, tokenVar, type Responsive } from "../responsive/responsive";
 import "./Box.css";
 
-export interface BoxProps {
+/* Every token prop also takes a value for each screen size. */
+type Token = Responsive<string>;
+
+export interface BoxProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** Spacing token for all-sides padding. */
-  padding?: string;
+  padding?: Token;
   /** Spacing token for inline (horizontal) padding. */
-  paddingX?: string;
+  paddingX?: Token;
   /** Spacing token for block (vertical) padding. */
-  paddingY?: string;
+  paddingY?: Token;
   /** Spacing token for all-sides margin. */
-  margin?: string;
+  margin?: Token;
   /** Spacing token for inline (horizontal) margin. */
-  marginX?: string;
+  marginX?: Token;
   /** Spacing token for block (vertical) margin. */
-  marginY?: string;
+  marginY?: Token;
   /** Color token for background. */
-  background?: string;
+  background?: Token;
   /** Color token for border. Sets border-width to default when provided. */
-  border?: string;
+  border?: Token;
   /** Radius token for border-radius. */
-  radius?: string;
+  radius?: Token;
   /** Shadow token for box-shadow. */
-  shadow?: string;
+  shadow?: Token;
+  /** Things inside follow the width of this box, not of the screen. */
+  isContainer?: boolean;
   /** HTML element to render. Default: 'div'. */
   as?: ElementType;
   /** Content. */
   children?: ReactNode;
   /** Additional class name. */
   className?: string;
-}
-
-function tokenVar(name: string | undefined): string | undefined {
-  return name ? `var(--${name})` : undefined;
 }
 
 const Box = forwardRef<HTMLElement, BoxProps>(
@@ -47,34 +49,33 @@ const Box = forwardRef<HTMLElement, BoxProps>(
       border,
       radius,
       shadow,
+      isContainer = false,
       as: Component = "div",
       className,
+      style,
       children,
       ...rest
     },
     ref,
   ) => {
-    const cssVars: CSSProperties & Record<string, string | undefined> = {};
-
-    if (padding) cssVars["--box-padding"] = tokenVar(padding);
-    if (paddingX) cssVars["--box-padding-x"] = tokenVar(paddingX);
-    if (paddingY) cssVars["--box-padding-y"] = tokenVar(paddingY);
-    if (margin) cssVars["--box-margin"] = tokenVar(margin);
-    if (marginX) cssVars["--box-margin-x"] = tokenVar(marginX);
-    if (marginY) cssVars["--box-margin-y"] = tokenVar(marginY);
-    if (background) cssVars["--box-background"] = tokenVar(background);
-    if (border) {
-      cssVars["--box-border"] = tokenVar(border);
-      cssVars["--box-border-width"] = "var(--border-width-default)";
-    }
-    if (radius) cssVars["--box-radius"] = tokenVar(radius);
-    if (shadow) cssVars["--box-shadow"] = tokenVar(shadow);
+    const vars = createLayoutVars();
+    vars.set("--box-padding", padding, tokenVar, "0");
+    vars.set("--box-padding-x", paddingX, tokenVar, "var(--box-padding, 0)");
+    vars.set("--box-padding-y", paddingY, tokenVar, "var(--box-padding, 0)");
+    vars.set("--box-margin", margin, tokenVar, "0");
+    vars.set("--box-margin-x", marginX, tokenVar, "var(--box-margin, 0)");
+    vars.set("--box-margin-y", marginY, tokenVar, "var(--box-margin, 0)");
+    vars.set("--box-background", background, tokenVar, "transparent");
+    vars.set("--box-border", border, tokenVar, "transparent");
+    if (border) vars.set("--box-border-width", "border-width-default", tokenVar, "0");
+    vars.set("--box-radius", radius, tokenVar, "0");
+    vars.set("--box-shadow", shadow, tokenVar, "none");
 
     return (
       <Component
         ref={ref}
-        className={`superui-box${className ? ` ${className}` : ""}`}
-        style={cssVars}
+        className={vars.className("superui-box", isContainer && "superui-box--container", className)}
+        style={vars.style(style)}
         {...rest}
       >
         {children}

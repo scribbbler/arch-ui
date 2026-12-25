@@ -58,9 +58,10 @@ describe('Grid — columns', () => {
   it('sets responsive columns via object', () => {
     const { container } = render(<Grid columns={{ base: 1, md: 2, lg: 3 }} />);
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(1, 1fr)');
-    expect(root.style.getPropertyValue('--grid-columns-md')).toBe('repeat(2, 1fr)');
-    expect(root.style.getPropertyValue('--grid-columns-lg')).toBe('repeat(3, 1fr)');
+    const columns = root.style.getPropertyValue('--grid-columns');
+    expect(columns).toContain('var(--superui-at-base, repeat(1, 1fr))');
+    expect(columns).toContain('var(--superui-at-large, repeat(2, 1fr))');
+    expect(columns).toContain('var(--superui-at-xlarge, repeat(3, 1fr))');
   });
 });
 

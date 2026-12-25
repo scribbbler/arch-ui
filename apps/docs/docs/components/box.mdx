@@ -1,0 +1,146 @@
+---
+sidebar_label: Box
+title: "Box"
+description: "A plain box that gives its content space, a color, a line or a shadow."
+keywords: [container, padding, spacing]
+eyebrow: "CONTAINERS AND LAYOUT"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><Box padding="spacing-layout-content-gap" background="color-background-muted" radius="radius-component-md">Bring an apron, and clothes that may get dirty.</Box></Demo>
+
+A plain box. It gives its content some space, a color, a line or a shadow.
+
+## When to use it
+
+Use it when nothing else fits. Most of the time something does.
+
+| You want to | Use |
+|-------------|-----|
+| Show one thing with a picture and a title | [Card](/components/card) |
+| Tell people something important | [Alert](/components/alert) |
+| Put space between things | [Stack](/components/stack) |
+
+## Make it helpful
+
+### Use more space on a wide screen
+
+On a phone, every bit of width counts. Give the box less space there.
+
+<Demo><Box padding={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap'}} background="color-background-muted" radius="radius-component-md">Make the window wider or narrower to see it change.</Box></Demo>
+
+## Watch out for
+
+- **A box in a box in a box.** Two are enough.
+- **Text on a colored box.** Pick a text color that goes with it.
+
+## Make it work for everyone
+
+A box means nothing to a screen reader. If it holds a part of the page, the person building it can say so.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Box } from '@superuikit/components';
+
+export function Note() {
+  return (
+    <Box
+      padding={{ base: 'spacing-component-sm', medium: 'spacing-layout-content-gap' }}
+      background="color-background-muted"
+      radius="radius-component-md"
+    >
+      Bring an apron.
+    </Box>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Pass names of tokens, without `var()`. Pixels and colors don't work.
+- Set `as` when the box means something: `as="section"`.
+- In a box with a `padding`, set `padding` on a box inside it too. See the limits.
+
+<h2 id="examples">Examples</h2>
+
+<h3>A box that is its own screen</h3>
+
+In a narrow panel, the width of the screen says little. With `isContainer`, things inside follow the width of the box.
+
+```tsx
+<Box isContainer>
+  <Grid columns={{ base: 1, medium: 2 }}>…</Grid>
+</Box>
+```
+
+<h2 id="screen-sizes">Screen sizes</h2>
+
+Every prop with `Responsive` takes one value, or a value from each screen size up.
+
+| Name | From | Usually |
+|------|------|---------|
+| `base` | 0 | A phone |
+| `small` | 480px | A big phone, or a phone on its side |
+| `medium` | 600px | A small tablet |
+| `large` | 768px | A tablet |
+| `xlarge` | 1024px | A laptop |
+| `xxlarge` | 1280px | A wide screen |
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `padding` | `Responsive<string>` |  | Spacing token name for all sides padding (e.g. 'spacing-component-md'). |
+| `paddingX` | `Responsive<string>` |  | Spacing token for inline (horizontal) padding. |
+| `paddingY` | `Responsive<string>` |  | Spacing token for block (vertical) padding. |
+| `margin` | `Responsive<string>` |  | Spacing token name for all sides margin. |
+| `marginX` | `Responsive<string>` |  | Spacing token for inline (horizontal) margin. |
+| `marginY` | `Responsive<string>` |  | Spacing token for block (vertical) margin. |
+| `background` | `Responsive<string>` |  | Color token name for background (e.g. 'color-surface-raised'). |
+| `border` | `Responsive<string>` |  | Color token name for border color. |
+| `radius` | `Responsive<string>` |  | Radius token name (e.g. 'radius-component-md'). |
+| `shadow` | `Responsive<string>` |  | Shadow token name (e.g. 'shadow-component-sm'). |
+| `as` | `React.ElementType` | `div` | HTML element to render. Default: 'div'. |
+| `children` | `React.ReactNode` |  | Content to render inside the box |
+| `isContainer` | `boolean` | `false` | Things inside follow the width of this box, not of the screen. It needs a width from outside. |
+
+Other HTML attributes go to the root element.
+
+<h2 id="limits">Known limits</h2>
+
+- A `Box` in a `Box` takes over the values it doesn't set itself, such as `padding` and `shadow`. Set them on both.
+- A box with `isContainer` doesn't grow with its content. It needs a width from what is around it.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- It has no role. Give it one with `as`, such as `section` or `aside`, and a name.
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added a value for each screen size, and `isContainer`
+- HTML attributes are passed on, and `style` no longer removes the look
+
+</TabItem>
+</Tabs>

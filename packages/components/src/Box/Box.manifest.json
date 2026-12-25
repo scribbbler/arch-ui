@@ -6,53 +6,53 @@
   "version": "0.1.0",
   "props": {
     "padding": {
-      "type": "string",
-      "description": "Spacing token name for all sides padding (e.g. 'spacing-component-md')",
+      "type": "Responsive<string>",
+      "description": "Spacing token name for all sides padding (e.g. 'spacing-component-md').",
       "required": false
     },
     "paddingX": {
-      "type": "string",
-      "description": "Spacing token for inline (horizontal) padding",
+      "type": "Responsive<string>",
+      "description": "Spacing token for inline (horizontal) padding.",
       "required": false
     },
     "paddingY": {
-      "type": "string",
-      "description": "Spacing token for block (vertical) padding",
+      "type": "Responsive<string>",
+      "description": "Spacing token for block (vertical) padding.",
       "required": false
     },
     "margin": {
-      "type": "string",
-      "description": "Spacing token name for all sides margin",
+      "type": "Responsive<string>",
+      "description": "Spacing token name for all sides margin.",
       "required": false
     },
     "marginX": {
-      "type": "string",
-      "description": "Spacing token for inline (horizontal) margin",
+      "type": "Responsive<string>",
+      "description": "Spacing token for inline (horizontal) margin.",
       "required": false
     },
     "marginY": {
-      "type": "string",
-      "description": "Spacing token for block (vertical) margin",
+      "type": "Responsive<string>",
+      "description": "Spacing token for block (vertical) margin.",
       "required": false
     },
     "background": {
-      "type": "string",
-      "description": "Color token name for background (e.g. 'color-surface-raised')",
+      "type": "Responsive<string>",
+      "description": "Color token name for background (e.g. 'color-surface-raised').",
       "required": false
     },
     "border": {
-      "type": "string",
-      "description": "Color token name for border color",
+      "type": "Responsive<string>",
+      "description": "Color token name for border color.",
       "required": false
     },
     "radius": {
-      "type": "string",
-      "description": "Radius token name (e.g. 'radius-component-md')",
+      "type": "Responsive<string>",
+      "description": "Radius token name (e.g. 'radius-component-md').",
       "required": false
     },
     "shadow": {
-      "type": "string",
-      "description": "Shadow token name (e.g. 'shadow-component-sm')",
+      "type": "Responsive<string>",
+      "description": "Shadow token name (e.g. 'shadow-component-sm').",
       "required": false
     },
     "as": {
@@ -65,13 +65,19 @@
       "type": "React.ReactNode",
       "description": "Content to render inside the box",
       "required": false
+    },
+    "isContainer": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Things inside follow the width of this box, not of the screen. It needs a width from outside."
     }
   },
   "usage": {
     "do": [
       "Use Box as the base container for layout composition",
       "Pass semantic token names as prop values",
-      "Use paddingX/paddingY for directional padding (maps to CSS logical properties)"
+      "Use paddingX/paddingY for directional padding (maps to CSS logical properties)",
+      "Give a value for each screen size where it helps: padding={{ base: 'spacing-component-sm', medium: 'spacing-layout-content-gap' }}"
     ],
     "doNot": [
       "Do not pass raw CSS values — only token names",
@@ -80,6 +86,10 @@
     ]
   },
   "accessibility": {
-    "notes": "Box is a layout utility with no inherent semantics. Use the 'as' prop to render semantic elements where appropriate."
+    "notes": [
+      "Box is a layout utility with no inherent semantics. Use the 'as' prop to render semantic elements where appropriate."
+    ],
+    "keyboardInteraction": [],
+    "ariaAttributes": []
   }
 }

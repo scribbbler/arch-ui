@@ -1,0 +1,20 @@
+{
+  "layout": {
+    "margin-small": {
+      "$value": "{spacing.layout.page-gutter}",
+      "$type": "dimension"
+    },
+    "margin-medium": {
+      "$value": "{spacing.layout.content-gap}",
+      "$type": "dimension"
+    },
+    "margin-large": {
+      "$value": "{spacing.layout.edge}",
+      "$type": "dimension"
+    },
+    "content-width": {
+      "$value": "{size.container.page}",
+      "$type": "dimension"
+    }
+  }
+}

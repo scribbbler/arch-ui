@@ -188,14 +188,18 @@ const sidebars = {
       label: 'Containers and layout',
       collapsed: false,
       items: [
+        'components/box',
         'components/card',
         'components/divider',
         'components/drawer',
+        'components/grid',
+        'components/layout',
         'components/modal',
         'components/modal-full-screen',
         'components/modal-sheet',
         'components/popover',
         'components/sheet',
+        'components/stack',
       ],
     },
     {

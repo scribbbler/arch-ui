@@ -12,3 +12,8 @@
   border-radius: var(--box-radius);
   box-shadow: var(--box-shadow);
 }
+
+/* Screen sizes inside count from this box. It needs a width from outside. */
+.superui-box--container {
+  container-type: inline-size;
+}

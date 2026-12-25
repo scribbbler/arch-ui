@@ -87,6 +87,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0040 | `0040-set-sheet-heights-without-a-drag.md` | Set sheet heights without needing a drag | Proposed |
 | 0041 | `0041-update-an-open-message-in-place.md` | Update an open message in place | Proposed |
 | 0042 | `0042-let-people-bring-their-own-colors.md` | Let people bring their own colors and photos | Proposed |
+| 0043 | `0043-use-one-set-of-screen-sizes.md` | Use one set of screen sizes for props | Proposed |
 
 0013 is reserved for the Vercel record.
 

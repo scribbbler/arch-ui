@@ -1,23 +1,24 @@
-import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
+import { createLayoutVars, tokenVar, type Responsive, type ScreenSize } from "../responsive/responsive";
 import "./Grid.css";
 
-interface ResponsiveColumns {
-  base?: number;
+/** The first names of the screen sizes. They still work: sm is small, md is large, lg is xlarge, xl is xxlarge. */
+interface OldScreenSizes {
   sm?: number;
   md?: number;
   lg?: number;
   xl?: number;
 }
 
-export interface GridProps {
-  /** Number of columns (1–12), 'auto', or responsive object. */
-  columns?: number | "auto" | ResponsiveColumns;
+export interface GridProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
+  /** How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size. */
+  columns?: Responsive<number | "auto"> | (OldScreenSizes & { base?: number });
   /** Spacing token for gap. */
-  gap?: string;
+  gap?: Responsive<string>;
   /** Spacing token for row gap. */
-  rowGap?: string;
+  rowGap?: Responsive<string>;
   /** Spacing token for column gap. */
-  colGap?: string;
+  colGap?: Responsive<string>;
   /** HTML element to render. */
   as?: ElementType;
   /** Content. */
@@ -31,6 +32,18 @@ function columnsValue(n: number | "auto"): string {
   return `repeat(${n}, 1fr)`;
 }
 
+function withNewNames(columns: NonNullable<GridProps["columns"]>): Responsive<number | "auto"> {
+  if (typeof columns !== "object") return columns;
+  const { sm, md, lg, xl, ...sizes } = columns as OldScreenSizes & Partial<Record<ScreenSize, number | "auto">>;
+  return {
+    ...sizes,
+    ...(sm && { small: sm }),
+    ...(md && { large: md }),
+    ...(lg && { xlarge: lg }),
+    ...(xl && { xxlarge: xl }),
+  };
+}
+
 const Grid = forwardRef<HTMLElement, GridProps>(
   (
     {
@@ -40,32 +53,26 @@ const Grid = forwardRef<HTMLElement, GridProps>(
       colGap,
       as: Component = "div",
       className,
+      style,
       children,
       ...rest
     },
     ref,
   ) => {
-    const cssVars: CSSProperties & Record<string, string | undefined> = {};
-
-    if (typeof columns === "object") {
-      if (columns.base) cssVars["--grid-columns"] = columnsValue(columns.base);
-      if (columns.sm) cssVars["--grid-columns-sm"] = columnsValue(columns.sm);
-      if (columns.md) cssVars["--grid-columns-md"] = columnsValue(columns.md);
-      if (columns.lg) cssVars["--grid-columns-lg"] = columnsValue(columns.lg);
-      if (columns.xl) cssVars["--grid-columns-xl"] = columnsValue(columns.xl);
-    } else {
-      cssVars["--grid-columns"] = columnsValue(columns);
-    }
-
-    if (gap) cssVars["--grid-gap"] = `var(--${gap})`;
-    if (rowGap) cssVars["--grid-row-gap"] = `var(--${rowGap})`;
-    if (colGap) cssVars["--grid-col-gap"] = `var(--${colGap})`;
+    const vars = createLayoutVars();
+    const sizes = withNewNames(columns);
+    vars.set("--grid-columns", sizes, columnsValue, columnsValue(1));
+    /* So an item can't be wider than the grid. With 'auto' nobody knows, so 12. */
+    vars.set("--grid-count", sizes, (count) => (count === "auto" ? "12" : String(count)), "1");
+    vars.set("--grid-gap", gap, tokenVar, "0px");
+    vars.set("--grid-row-gap", rowGap, tokenVar, "var(--grid-gap, 0px)");
+    vars.set("--grid-col-gap", colGap, tokenVar, "var(--grid-gap, 0px)");
 
     return (
       <Component
         ref={ref}
-        className={`superui-grid${className ? ` ${className}` : ""}`}
-        style={cssVars}
+        className={vars.className("superui-grid", className)}
+        style={vars.style(style)}
         {...rest}
       >
         {children}
