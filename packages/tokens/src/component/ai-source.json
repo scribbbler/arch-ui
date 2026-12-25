@@ -1,0 +1,12 @@
+{
+  "ai-source": {
+    "chip-bg": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "chip-width": {
+      "$value": "{size.column.medium}",
+      "$type": "dimension"
+    }
+  }
+}

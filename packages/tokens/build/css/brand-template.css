@@ -257,6 +257,7 @@
   /* --spacing-container-padding-medium: var(--spacing-16); */
   /* --spacing-container-padding-large: var(--spacing-24); */
   /* --spacing-container-gap-medium: var(--spacing-12); */
+  /* --spacing-container-gap-large: var(--spacing-24); */
   /* --spacing-container-padding-xlarge: var(--spacing-32); */
   /* --spacing-container-gap-xlarge: var(--spacing-40); */
   /* --spacing-cell-padding-x: var(--spacing-16); */
@@ -455,6 +456,7 @@
   /* --spacing-container-padding-medium: var(--spacing-12); */
   /* --spacing-container-padding-large: var(--spacing-16); */
   /* --spacing-container-gap-medium: var(--spacing-8); */
+  /* --spacing-container-gap-large: var(--spacing-16); */
   /* --spacing-cell-padding-x: var(--spacing-12); */
   /* --spacing-cell-padding-y-small: var(--spacing-4); */
   /* --spacing-cell-padding-y-medium: var(--spacing-8); */

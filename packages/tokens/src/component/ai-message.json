@@ -1,0 +1,24 @@
+{
+  "ai-message": {
+    "bubble-bg": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "bubble-radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "code-bg": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "label-bg": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "label-text": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    }
+  }
+}

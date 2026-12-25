@@ -137,10 +137,7 @@
       },
       "gap-large": {
         "$value": "{spacing.24}",
-        "$type": "dimension",
-        "$extensions": {
-          "superui.unused-by-components": true
-        }
+        "$type": "dimension"
       },
       "padding-xlarge": {
         "$value": "{spacing.32}",
