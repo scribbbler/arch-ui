@@ -1,6 +1,6 @@
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TimezonePicker } from './TimezonePicker';
 
@@ -27,7 +27,7 @@ describe('TimezonePicker — rendering', () => {
   });
 
   it('shows the selected timezone label when a value is set', () => {
-    render(<TimezonePicker aria-label="Timezone" value="America/New_York" />);
+    render(<TimezonePicker aria-label="Timezone" value="America/New_York" date={new Date('2025-01-15T12:00:00Z')} />);
     const input = screen.getByRole('combobox');
     expect(input).toHaveValue('Eastern Time (US) (UTC-05:00)');
   });
@@ -149,5 +149,88 @@ describe('TimezonePicker — keyboard', () => {
     await user.tab();
     expect(screen.getByRole('button', { name: 'Next field' })).toHaveFocus();
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+});
+
+/* ─── Offsets ────────────────────────────────────────────────────────────────── */
+
+describe('TimezonePicker — offsets', () => {
+  /* Every date is fixed, so the results never depend on today. */
+  afterEach(() => vi.useRealTimers());
+
+  const show = (value: string, date?: string) => {
+    const { unmount } = render(
+      <TimezonePicker aria-label="Timezone" value={value} date={date ? new Date(date) : undefined} />
+    );
+    const text = (screen.getByRole('combobox') as HTMLInputElement).value;
+    unmount();
+    return text.match(/UTC[+-][\d:]+(?=\)$)/)?.[0];
+  };
+
+  const january = '2025-01-15T12:00:00Z';
+  const july = '2025-07-15T12:00:00Z';
+
+  it.each([
+    { place: 'north', id: 'America/New_York', inJanuary: 'UTC-05:00', inJuly: 'UTC-04:00' },
+    { place: 'north', id: 'Europe/London', inJanuary: 'UTC+00:00', inJuly: 'UTC+01:00' },
+    { place: 'north', id: 'Europe/Berlin', inJanuary: 'UTC+01:00', inJuly: 'UTC+02:00' },
+    { place: 'south', id: 'Australia/Sydney', inJanuary: 'UTC+11:00', inJuly: 'UTC+10:00' },
+    { place: 'south', id: 'Pacific/Auckland', inJanuary: 'UTC+13:00', inJuly: 'UTC+12:00' },
+    { place: 'half an hour, with changes', id: 'America/St_Johns', inJanuary: 'UTC-03:30', inJuly: 'UTC-02:30' },
+    { place: 'half an hour, no changes', id: 'Asia/Kolkata', inJanuary: 'UTC+05:30', inJuly: 'UTC+05:30' },
+    { place: 'three quarters, no changes', id: 'Asia/Kathmandu', inJanuary: 'UTC+05:45', inJuly: 'UTC+05:45' },
+    { place: 'no changes', id: 'Asia/Tokyo', inJanuary: 'UTC+09:00', inJuly: 'UTC+09:00' },
+    { place: 'no changes', id: 'America/Caracas', inJanuary: 'UTC-04:00', inJuly: 'UTC-04:00' },
+    { place: 'no changes', id: 'UTC', inJanuary: 'UTC+00:00', inJuly: 'UTC+00:00' },
+  ])('shows $id ($place) as it is in January and in July', ({ id, inJanuary, inJuly }) => {
+    expect(show(id, january)).toBe(inJanuary);
+    expect(show(id, july)).toBe(inJuly);
+  });
+
+  it.each([
+    { change: 'starts', id: 'America/New_York', at: '2025-03-09T07:00:00Z', before: 'UTC-05:00', after: 'UTC-04:00' },
+    { change: 'ends', id: 'America/New_York', at: '2025-11-02T06:00:00Z', before: 'UTC-04:00', after: 'UTC-05:00' },
+    { change: 'ends', id: 'Australia/Sydney', at: '2025-04-05T16:00:00Z', before: 'UTC+11:00', after: 'UTC+10:00' },
+    { change: 'starts', id: 'Australia/Sydney', at: '2025-10-04T16:00:00Z', before: 'UTC+10:00', after: 'UTC+11:00' },
+  ])('changes $id at the minute daylight saving $change', ({ id, at, before, after }) => {
+    const minuteBefore = new Date(Date.parse(at) - 60_000).toISOString();
+    expect(show(id, minuteBefore)).toBe(before);
+    expect(show(id, at)).toBe(after);
+  });
+
+  it('uses today without a date, and with one that is not valid', () => {
+    vi.useFakeTimers({ now: new Date(july) });
+    expect(show('America/New_York')).toBe('UTC-04:00');
+    expect(show('America/New_York', 'not a date')).toBe('UTC-04:00');
+    vi.setSystemTime(new Date(january));
+    expect(show('America/New_York')).toBe('UTC-05:00');
+  });
+
+  it('is right again when the list opens after a change', () => {
+    vi.useFakeTimers({ now: new Date('2025-03-09T06:59:00Z') });
+    render(<TimezonePicker aria-label="Timezone" />);
+    vi.setSystemTime(new Date('2025-03-09T07:00:00Z'));
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('option', { name: /Eastern/ })).toHaveTextContent('UTC-04:00');
+  });
+
+  it.each([january, july])('lists the places from west to east on %s', async (date) => {
+    render(<TimezonePicker aria-label="Timezone" date={new Date(date)} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    const minutes = screen.getAllByRole('option').map((option) => {
+      const [, sign, hours, rest] = option.textContent?.match(/UTC([+-])(\d\d):(\d\d)$/) ?? [];
+      return Number(`${sign}1`) * (Number(hours) * 60 + Number(rest));
+    });
+    expect(minutes).toHaveLength(31);
+    expect(minutes).toEqual([...minutes].sort((a, b) => a - b));
+  });
+
+  it('finds places by the offset they have on that date', async () => {
+    const user = userEvent.setup();
+    render(<TimezonePicker aria-label="Timezone" date={new Date(july)} />);
+    await user.click(screen.getByRole('combobox'));
+    await user.keyboard('-02:30');
+    expect(screen.getAllByRole('option')).toHaveLength(1);
+    expect(screen.getByRole('option')).toHaveTextContent('Newfoundland');
   });
 });

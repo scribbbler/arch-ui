@@ -17,6 +17,11 @@ export interface TimezonePickerProps {
   value?: string | null;
   /** Callback fired when a timezone is selected. */
   onChange?: (tz: string | null) => void;
+  /**
+   * The moment the offsets are for, such as the date of a meeting. Many places change their
+   * offset for daylight saving. Defaults to now.
+   */
+  date?: Date;
   /** Disables the timezone picker input. */
   disabled?: boolean;
   /** Controls the input height, padding, and font size. Defaults to 'default'. */
@@ -35,45 +40,71 @@ export interface TimezonePickerProps {
 
 /* ─── Timezone data ──────────────────────────────────────────────────────────── */
 
+/* The offsets are worked out for a date, because most of these places change theirs during the year. */
+const TIMEZONES = [
+  { id: 'Pacific/Midway', label: 'Midway Island' },
+  { id: 'Pacific/Honolulu', label: 'Hawaii' },
+  { id: 'America/Anchorage', label: 'Alaska' },
+  { id: 'America/Los_Angeles', label: 'Pacific Time (US)' },
+  { id: 'America/Denver', label: 'Mountain Time (US)' },
+  { id: 'America/Chicago', label: 'Central Time (US)' },
+  { id: 'America/New_York', label: 'Eastern Time (US)' },
+  { id: 'America/Caracas', label: 'Caracas' },
+  { id: 'America/Halifax', label: 'Atlantic Time (Canada)' },
+  { id: 'America/St_Johns', label: 'Newfoundland' },
+  { id: 'America/Sao_Paulo', label: 'Sao Paulo' },
+  { id: 'Atlantic/South_Georgia', label: 'Mid-Atlantic' },
+  { id: 'Atlantic/Azores', label: 'Azores' },
+  { id: 'UTC', label: 'UTC' },
+  { id: 'Europe/London', label: 'London' },
+  { id: 'Europe/Berlin', label: 'Berlin, Frankfurt' },
+  { id: 'Europe/Paris', label: 'Paris, Madrid' },
+  { id: 'Africa/Cairo', label: 'Cairo' },
+  { id: 'Europe/Istanbul', label: 'Istanbul' },
+  { id: 'Europe/Moscow', label: 'Moscow' },
+  { id: 'Asia/Dubai', label: 'Dubai' },
+  { id: 'Asia/Kolkata', label: 'Mumbai, Kolkata' },
+  { id: 'Asia/Kathmandu', label: 'Kathmandu' },
+  { id: 'Asia/Dhaka', label: 'Dhaka' },
+  { id: 'Asia/Bangkok', label: 'Bangkok, Jakarta' },
+  { id: 'Asia/Shanghai', label: 'Beijing, Shanghai' },
+  { id: 'Asia/Singapore', label: 'Singapore' },
+  { id: 'Asia/Tokyo', label: 'Tokyo' },
+  { id: 'Australia/Sydney', label: 'Sydney' },
+  { id: 'Pacific/Noumea', label: 'Noumea' },
+  { id: 'Pacific/Auckland', label: 'Auckland' },
+];
+
 interface TimezoneEntry {
   id: string;
   label: string;
+  /** Written as UTC-05:00. */
   offset: string;
 }
 
-const TIMEZONES: TimezoneEntry[] = [
-  { id: 'Pacific/Midway', label: 'Midway Island', offset: 'UTC-11:00' },
-  { id: 'Pacific/Honolulu', label: 'Hawaii', offset: 'UTC-10:00' },
-  { id: 'America/Anchorage', label: 'Alaska', offset: 'UTC-09:00' },
-  { id: 'America/Los_Angeles', label: 'Pacific Time (US)', offset: 'UTC-08:00' },
-  { id: 'America/Denver', label: 'Mountain Time (US)', offset: 'UTC-07:00' },
-  { id: 'America/Chicago', label: 'Central Time (US)', offset: 'UTC-06:00' },
-  { id: 'America/New_York', label: 'Eastern Time (US)', offset: 'UTC-05:00' },
-  { id: 'America/Caracas', label: 'Caracas', offset: 'UTC-04:30' },
-  { id: 'America/Halifax', label: 'Atlantic Time (Canada)', offset: 'UTC-04:00' },
-  { id: 'America/St_Johns', label: 'Newfoundland', offset: 'UTC-03:30' },
-  { id: 'America/Sao_Paulo', label: 'Sao Paulo', offset: 'UTC-03:00' },
-  { id: 'Atlantic/South_Georgia', label: 'Mid-Atlantic', offset: 'UTC-02:00' },
-  { id: 'Atlantic/Azores', label: 'Azores', offset: 'UTC-01:00' },
-  { id: 'UTC', label: 'UTC', offset: 'UTC+00:00' },
-  { id: 'Europe/London', label: 'London', offset: 'UTC+00:00' },
-  { id: 'Europe/Berlin', label: 'Berlin, Frankfurt', offset: 'UTC+01:00' },
-  { id: 'Europe/Paris', label: 'Paris, Madrid', offset: 'UTC+01:00' },
-  { id: 'Africa/Cairo', label: 'Cairo', offset: 'UTC+02:00' },
-  { id: 'Europe/Istanbul', label: 'Istanbul', offset: 'UTC+03:00' },
-  { id: 'Europe/Moscow', label: 'Moscow', offset: 'UTC+03:00' },
-  { id: 'Asia/Dubai', label: 'Dubai', offset: 'UTC+04:00' },
-  { id: 'Asia/Kolkata', label: 'Mumbai, Kolkata', offset: 'UTC+05:30' },
-  { id: 'Asia/Kathmandu', label: 'Kathmandu', offset: 'UTC+05:45' },
-  { id: 'Asia/Dhaka', label: 'Dhaka', offset: 'UTC+06:00' },
-  { id: 'Asia/Bangkok', label: 'Bangkok, Jakarta', offset: 'UTC+07:00' },
-  { id: 'Asia/Shanghai', label: 'Beijing, Shanghai', offset: 'UTC+08:00' },
-  { id: 'Asia/Singapore', label: 'Singapore', offset: 'UTC+08:00' },
-  { id: 'Asia/Tokyo', label: 'Tokyo', offset: 'UTC+09:00' },
-  { id: 'Australia/Sydney', label: 'Sydney', offset: 'UTC+10:00' },
-  { id: 'Pacific/Noumea', label: 'Noumea', offset: 'UTC+11:00' },
-  { id: 'Pacific/Auckland', label: 'Auckland', offset: 'UTC+12:00' },
-];
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
+/** The offset of a place at one moment, from the browser's own time zone data. */
+function getOffset(id: string, time: number) {
+  let formatter = formatters.get(id);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', { timeZone: id, timeZoneName: 'longOffset' });
+    formatters.set(id, formatter);
+  }
+  /* GMT-05:00, or only GMT when there is no difference. */
+  const name = formatter.formatToParts(time).find((part) => part.type === 'timeZoneName')?.value ?? '';
+  const [sign, hours, minutes] = name.match(/[+-]|\d+/g) ?? ['+', '00', '00'];
+  return {
+    offset: `UTC${sign}${hours}:${minutes}`,
+    minutes: (Number(hours) * 60 + Number(minutes)) * (sign === '-' ? -1 : 1),
+  };
+}
+
+/** Every timezone with its offset at that moment, from west to east. */
+const getEntries = (time: number): TimezoneEntry[] =>
+  TIMEZONES.map((zone) => ({ ...zone, ...getOffset(zone.id, time) })).sort(
+    (a, b) => a.minutes - b.minutes
+  );
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
@@ -88,7 +119,7 @@ const skeletonHeights = {
  * TimezonePicker
  *
  * A searchable timezone selection dropdown. Renders a filterable list of IANA
- * timezone options with UTC offset display.
+ * timezone options with UTC offset display. The offsets include daylight saving.
  *
  * @example
  * <TimezonePicker
@@ -101,6 +132,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   {
     value = null,
     onChange,
+    date,
     disabled = false,
     size = 'default',
     className,
@@ -128,21 +160,27 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     setSearch('');
   }
 
+  /* Without a date it is the moment the list last opened, so it stays right on a page left open. */
+  const [now, setNow] = useState(() => Date.now());
+  const givenTime = date?.getTime();
+  const time = givenTime === undefined || Number.isNaN(givenTime) ? now : givenTime;
+  const timezones = useMemo(() => getEntries(time), [time]);
+
   const selectedEntry = useMemo(
-    () => TIMEZONES.find((tz) => tz.id === value) ?? null,
-    [value]
+    () => timezones.find((tz) => tz.id === value) ?? null,
+    [timezones, value]
   );
 
   const filteredTimezones = useMemo(() => {
-    if (!search.trim()) return TIMEZONES;
+    if (!search.trim()) return timezones;
     const query = search.toLowerCase();
-    return TIMEZONES.filter(
+    return timezones.filter(
       (tz) =>
         tz.label.toLowerCase().includes(query) ||
         tz.id.toLowerCase().includes(query) ||
         tz.offset.toLowerCase().includes(query)
     );
-  }, [search]);
+  }, [search, timezones]);
 
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
@@ -190,6 +228,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
 
   const openList = () => {
     if (disabled || open) return;
+    setNow(Date.now());
     setActiveIndex(-1);
     setOpen(true);
   };
@@ -211,7 +250,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
       if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
         e.preventDefault();
         openList();
-        setActiveIndex(Math.max(TIMEZONES.findIndex((tz) => tz.id === value), 0));
+        setActiveIndex(Math.max(timezones.findIndex((tz) => tz.id === value), 0));
       } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         /* Opening swaps the chosen label for an empty search before the character lands. */
         openList();

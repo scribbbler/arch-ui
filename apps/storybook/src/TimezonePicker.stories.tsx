@@ -33,6 +33,15 @@ export const WithValue: Story = {
   },
 };
 
+/** The offsets are for a day in July, so they include daylight saving. */
+export const ForADate: Story = {
+  args: {
+    value: 'America/New_York',
+    date: new Date('2025-07-15T12:00:00Z'),
+    'aria-label': 'Select timezone',
+  },
+};
+
 export const Disabled: Story = {
   args: {
     disabled: true,

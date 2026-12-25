@@ -1,7 +1,7 @@
 {
   "name": "TimezonePicker",
   "version": "1.0.0",
-  "description": "A searchable timezone selection dropdown. Renders a filterable list of IANA timezone options with UTC offset display.",
+  "description": "A searchable timezone selection dropdown. Renders a filterable list of IANA timezone options with their UTC offset, including daylight saving.",
   "status": "stable",
   "accessibility": {
     "role": "combobox (input), listbox (dropdown), option (timezone entries)",
@@ -35,6 +35,11 @@
       "type": "(tz: string | null) => void",
       "default": "undefined",
       "description": "Callback fired when a timezone is selected."
+    },
+    "date": {
+      "type": "Date",
+      "default": "now",
+      "description": "The moment the offsets are for, such as the date of a meeting. Many places change their offset for daylight saving, so the same place can show another offset in summer. The list goes from west to east on that date."
     },
     "disabled": {
       "type": "boolean",
@@ -76,7 +81,7 @@
     "do": [
       "Always provide an accessible label via aria-label or a linked FormLabel.",
       "Display the UTC offset alongside the timezone name for user clarity.",
-      "Pair with Datepicker and Timepicker for full date-time-zone selection."
+      "Pair with Datepicker and Timepicker for full date-time-zone selection, and pass the chosen date, so that the offsets are right for that day."
     ],
     "dont": [
       "Do not use for simple UTC offset selection — this is for IANA timezone selection.",
