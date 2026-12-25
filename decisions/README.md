@@ -69,6 +69,8 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0021 | `0021-keep-our-own-list-of-countries.md` | Keep our own list of countries and dial codes | Proposed |
 | 0022 | `0022-announce-updates-from-one-place.md` | Announce updates to screen readers from one place | Proposed |
 | 0023 | `0023-let-people-use-the-page-during-a-tour.md` | Let people use the page during a tour | Proposed |
+| 0028 | `0028-pass-ai-answers-as-ready-content.md` | Pass AI answers as ready content, never as raw text to convert | Proposed |
+| 0029 | `0029-announce-ai-answers-once-and-let-people-scroll.md` | Announce an AI answer once, and let people scroll in peace | Proposed |
 | 0030 | `0030-open-menus-where-they-are-in-the-page.md` | Open menus where they are in the page | Proposed |
 | 0031 | `0031-build-dates-on-the-browser.md` | Build dates and calendars on the browser | Proposed |
 | 0033 | `0033-keep-table-logic-apart-from-its-look.md` | Keep table logic apart from its look | Proposed |
