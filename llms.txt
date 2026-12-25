@@ -49,7 +49,7 @@ Checkbox — A checkbox input with checked, indeterminate, disabled, and error s
 CheckboxGroup — A fieldset container for grouping Checkbox components.
 CheckboxV2 — An enhanced checkbox component with built-in label and description text support.
 Code — Inline code snippets or block-level code samples.
-Combobox — A searchable dropdown select that replaces the native select for complex use cases.
+Combobox — A field with a list to search and choose from. Takes one choice or several, groups, pictures, new entries, and results from a server.
 DataTable — A table people can sort, search, filter, select from and act on. Has pages, pinned and resizable columns, and stays quick with thousands of rows.
 Datepicker — A field for a date, with a calendar that opens. DateRangePicker is for a start and an end.
 Dialog — A lightweight confirmation dialog for simple confirm/cancel actions.

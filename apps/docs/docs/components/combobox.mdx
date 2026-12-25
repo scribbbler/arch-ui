@@ -1,7 +1,8 @@
 ---
 sidebar_label: Combobox
 title: "Combobox"
-description: "A searchable dropdown select supporting single and multi-select, creatable options, and keyboard navigation."
+description: "A field for long lists. People type a few letters, then pick one answer or several."
+keywords: [autocomplete, typeahead, multi-select, tags, searchable select]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
@@ -9,196 +10,252 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
 import { Combobox } from '../../../../packages/components/src/Combobox';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+export const Dot = ({token}) => <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill={`var(--color-${token}-300, currentColor)`} /></svg>;
+
+export const glazes = [
+  { id: 'celadon', label: 'Celadon', group: 'Glossy', description: 'Pale green, clear', media: <Dot token="green" /> },
+  { id: 'tenmoku', label: 'Tenmoku', group: 'Glossy', description: 'Dark, breaks to rust', media: <Dot token="orange" /> },
+  { id: 'shino', label: 'Shino', group: 'Matte', description: 'Milky white', media: <Dot token="amber" /> },
+  { id: 'ash', label: 'Ash', group: 'Matte', description: 'Soft gray, a little rough', media: <Dot token="gray" /> },
+];
+
+export const clays = ['Ball clay', 'Bone china', 'Earthenware', 'Paper clay', 'Porcelain', 'Raku', 'Stoneware', 'Terracotta'].map((label) => ({ id: label, label }));
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <Combobox
-      options={[
-        { id: 'us', label: 'United States' },
-        { id: 'ca', label: 'Canada' },
-        { id: 'gb', label: 'United Kingdom' },
-      ]}
-      placeholder="Search..."
-    />
-  </div>
-</div>
+<Demo>
+  <FormControl><FormLabel>Clay</FormLabel><Combobox options={clays} placeholder="Search for a clay" /></FormControl>
+</Demo>
 
-**Common alternative names**
+## Pick it when
 
-Autocomplete, typeahead, searchable select
+- The list is longer than about 15, and people know what they want.
+- People pick several things from a list.
+- A picture or a second line helps people choose.
 
-Usage guidelines coming soon.
+### When something else fits better
+
+| You have | Use |
+|----------|-----|
+| 2 to 4 answers | [Radio](/components/radio) or [checkboxes](/components/checkbox) |
+| 5 to 15 short answers | [Select](/components/select) |
+
+## Make it helpful
+
+### Help people tell things apart
+
+Add a group, a picture or a second line.
+
+<Demo>
+  <FormControl><FormLabel>Glaze</FormLabel><Combobox options={glazes} defaultValue="tenmoku" /></FormControl>
+</Demo>
+
+### Let people pick several
+
+<Demo>
+  <FormControl><FormLabel>Glazes to try</FormLabel><Combobox options={glazes} multi defaultValue={['celadon', 'ash']} /></FormControl>
+</Demo>
+
+### Let people add their own
+
+Type a tool that isn't in the list, then press Enter.
+
+<Demo>
+  <FormControl><FormLabel>Tools you bring</FormLabel><Combobox multi creatable defaultValue={['Sponge']} options={['Sponge', 'Wire', 'Loop tool'].map((label) => ({ id: label, label }))} /></FormControl>
+</Demo>
+
+### Say when the list is still coming
+
+<Demo>
+  <FormControl><FormLabel>Teacher</FormLabel><Combobox options={[]} loading /></FormControl>
+</Demo>
+
+## Watch out for
+
+- **People need to know the word.** If they don't, groups help them look around.
+- **Many choices make the field tall.** Past about 10, show them in a list below it.
+- **"No options" is a dead end.** Say what people can do, like "No glaze with that name. Try a color."
+
+## Make it work for everyone
+
+- **Give it a name people can see.**
+- **Don't rely on the picture.** Say the same thing in words.
+- **Everything works with a keyboard.** Arrow keys move, Enter picks, Escape closes, Backspace removes.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Select... | Search for a clay |
+| No options | No glaze with that name |
+| An error occurred | We couldn't load the glazes. Type again to retry. |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Combobox, FormControl, FormLabel } from '@superuikit/components';
 
-Content guidelines coming soon.
+const clays = [
+  { id: 'stoneware', label: 'Stoneware', group: 'High fire' },
+  { id: 'porcelain', label: 'Porcelain', group: 'High fire' },
+  { id: 'terracotta', label: 'Terracotta', group: 'Low fire' },
+];
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Combobox } from '@superuikit/components';
-
-function Example() {
-  const [selected, setSelected] = React.useState('');
-  const [search, setSearch] = React.useState('');
+export function ClayField() {
+  const [clay, setClay] = useState<string | string[]>('');
 
   return (
-    <Combobox
-      options={[
-        { id: 'us', label: 'United States' },
-        { id: 'ca', label: 'Canada' },
-        { id: 'gb', label: 'United Kingdom' },
-      ]}
-      value={selected}
-      onChange={setSelected}
-      inputValue={search}
-      onInputChange={setSearch}
-    />
+    <FormControl>
+      <FormLabel>Clay</FormLabel>
+      <Combobox options={clays} value={clay} onChange={setClay} />
+    </FormControl>
   );
 }
 ```
 
-### Multi-select
+<h2 id="rules">Rules</h2>
 
-In multi-select mode, selected options appear as removable tags inside the control.
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- The value is an `id`, or a list of them with `multi`. An empty value is `''` or `[]`.
+- Set `filterOptions={false}` when the server searches. Pause a little before each request.
+- Never leave out the option of a value you start with. Its label comes from `options`.
+- Keep `media` decorative. It is hidden from screen readers.
 
-```jsx
+<h2 id="examples">Examples</h2>
+
+<h3>The server searches</h3>
+
+```tsx
 <Combobox
-  multi
-  options={options}
-  value={selectedIds}
-  onChange={setSelectedIds}
-  inputValue={search}
-  onInputChange={setSearch}
-  placeholder="Select countries..."
+  filterOptions={false}
+  options={results}
+  loading={isSearching}
+  loadError={hasFailed ? "We couldn't load the teachers. Type again to retry." : undefined}
+  onInputChange={searchSoon}
 />
 ```
 
----
+<h3>Several choices, and new ones</h3>
 
-### Creatable
+```tsx
+<Combobox multi creatable options={tools} value={chosen} onChange={setChosen} />
+```
 
-Allow users to create new options that don't exist in the list.
+Without `onCreate`, the text itself is the value. With it, add the option and choose it yourself:
 
-```jsx
+```tsx
 <Combobox
   creatable
-  options={options}
-  value={selected}
-  onChange={setSelected}
-  onCreate={(newLabel) => addOption(newLabel)}
-  inputValue={search}
-  onInputChange={setSearch}
+  options={tools}
+  value={tool}
+  onChange={setTool}
+  onCreate={async (label) => {
+    const added = await saveTool(label);
+    setTools((all) => [...all, added]);
+    setTool(added.id);
+  }}
 />
 ```
 
----
-
-## Sizes
-
-| Size | Min height | Font scale |
-|---|---|---|
-| `mini` | 28px | Paragraph XSmall |
-| `compact` | 36px | Paragraph Small |
-| `default` | 48px | Paragraph Medium |
-| `large` | 56px | Paragraph Large |
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `options` | `{ id: string; label: string; disabled?: boolean }[]` | required | The list of selectable options. |
-| `value` | `string \| string[]` | `undefined` | The currently selected option id(s). |
-| `onChange` | `(value: string \| string[]) => void` | `undefined` | Called when the selection changes. |
-| `inputValue` | `string` | `''` | Controlled search text value. |
-| `onInputChange` | `(value: string) => void` | `undefined` | Called when the search input text changes. |
-| `multi` | `boolean` | `false` | Enables multi-select mode with tag display. |
-| `creatable` | `boolean` | `false` | Allows creating new options from the search text. |
-| `onCreate` | `(value: string) => void` | `undefined` | Called when a new option is created. |
-| `clearable` | `boolean` | `true` | Shows a clear button when a selection exists. |
-| `searchable` | `boolean` | `true` | Allows typing to filter options. |
-| `disabled` | `boolean` | `false` | Disables the combobox. |
-| `placeholder` | `string` | `'Select...'` | Placeholder text when no value is selected. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant. |
-| `positive` | `boolean` | `false` | Shows a positive (success) border style. |
-| `error` | `boolean` | `false` | Shows an error border style. |
-| `className` | `string` | `undefined` | Additional CSS class names. |
+|------|------|---------|-------------|
+| `options` | `ComboboxOption[]` | Required | See below |
+| `value` | `string \| string[]` | | Chosen ids |
+| `defaultValue` | `string \| string[]` | | Chosen at first, without `value` |
+| `onChange` | `(value: string \| string[]) => void` | | |
+| `inputValue` | `string` | | Typed text, kept by your app |
+| `onInputChange` | `(text: string) => void` | | |
+| `filterOptions` | `boolean` | `true` | Hides options that don't fit the text |
+| `multi` | `boolean` | `false` | Several choices |
+| `creatable` | `boolean` | `false` | Lets people add something new |
+| `onCreate` | `(text: string) => void` | | |
+| `searchable` | `boolean` | `true` | Without it, letters jump to an option |
+| `clearable` | `boolean` | `true` | |
+| `loading` | `boolean` | `false` | |
+| `loadError` | `string` | | Shown in the list |
+| `placeholder` | `string` | `'Select...'` | |
+| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | 28, 36, 48 or 56px high |
+| `name` | `string` | | Sends each id with the form |
+| `error`, `positive`, `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
+| `complete`, `incomplete`, `preloading` | `boolean` | `false` | As in `Input` |
+| `labels` | `Partial<ComboboxLabels>` | | `noOptions`, `create`, `loading`, `clear`, `results`, `chosen`, `list` |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | | On the input |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the root `div` |
 
----
+<h3>ComboboxOption</h3>
 
-## Accessibility
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `string` | Must be unique |
+| `label` | `string` | |
+| `description` | `string` | Second line. Not searched. |
+| `media` | `ReactNode` | An svg or image, shown at 20px |
+| `group` | `string` | Options with the same name go together |
+| `disabled` | `boolean` | |
 
-- The input uses `role="combobox"` with `aria-expanded`, `aria-autocomplete="list"`, and `aria-controls` pointing to the listbox.
-- The dropdown uses `role="listbox"` with `role="option"` for each item.
-- `aria-activedescendant` tracks the currently focused option for screen readers.
-- In multi-select mode, the listbox uses `aria-multiselectable`.
-- Arrow keys navigate options, Enter selects, Escape closes the dropdown.
-- Backspace in multi-select mode removes the last selected tag when the input is empty.
-- Disabled options are marked with `aria-disabled` and skipped during keyboard navigation.
-- The clear button uses `aria-label="Clear selection"`.
-- The dropdown is rendered via Portal to avoid clipping.
-- The component is `forwardRef` compatible.
+<h2 id="states">States</h2>
 
----
+The same as [Input](/components/input).
 
-## Best practices
+<h2 id="limits">Known limits</h2>
 
-**Do:**
-- Use Combobox when the option list is long enough to benefit from search filtering.
-- Use `multi` for tag-style multi-selection (e.g., categories, skills).
-- Use `creatable` when users should be able to add new values not in the predefined list.
-- Provide controlled `inputValue` and `onInputChange` for server-side filtering.
+- **Long lists:** 100 options are added to the page at a time, as people scroll. A list of 5,000 works. Past that, search on the server.
+- **Load more:** there is no event for the end of the list. Ask people to type more letters.
+- **Form reset:** the browser's reset doesn't empty it. Set `value` yourself.
+- **Leaving the field:** a search without a choice is forgotten, except with your own `inputValue`.
+- **Older browsers:** without CSS anchor positioning, the list always goes below the field.
 
-**Don't:**
-- Do not use Combobox for short lists of 3-5 options -- use Select or Radio instead.
-- Do not use Combobox when the options are static and short -- native Select is simpler and more accessible.
+<h2 id="accessibility">Accessibility</h2>
 
----
+| Key | What it does |
+|-----|--------------|
+| Down or Up arrow | Opens the list, then moves |
+| Page Down, Page Up | Moves 10 options |
+| Home, End | First or last option, without a search field |
+| Enter | Picks the option, or adds the new one |
+| Escape | Closes the list, then empties the search |
+| Backspace | In an empty search, removes the last choice |
 
-## Design tokens
+- The field is a `combobox` with a `listbox`. Focus stays in the field.
+- The number of options is announced shortly after typing. Accents don't matter in a search.
 
-| Token | Role |
-|---|---|
-| `color-field-bg` | Background |
-| `color-field-border` | Border |
-| `color-field-border-typing` | Thick outline while you type |
-| `color-border-focus` | Ring when you arrive with Tab |
-| `color-field-border-danger` | Border in the error state |
-| `color-field-border-success` | Border in the positive state |
-| `color-field-text` | Text |
-| `color-field-placeholder` | Placeholder text |
-| `color-field-icon` | Icons |
-| `color-field-bg-disabled`, `color-field-text-disabled` | Disabled |
-| `radius-component-md` | Corners of the field and the list |
-| `color-surface-overlay` | List background |
-| `color-background-hover` | Option under the pointer or reached with the arrow keys |
-| `color-background-selected` | Selected option |
+<h2 id="tokens">Tokens</h2>
+
+The same `color-field-*` tokens as [Input](/components/input), and:
+
+| Token | Sets |
+|-------|------|
 | `combobox-max-height` | Height of the list before it scrolls |
+| `color-surface-overlay` | List |
+| `color-background-selected`, `color-background-active` | Chosen and highlighted option |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added groups, `description`, `media`, `filterOptions`, `defaultValue`, `loadError`, `readOnly`, `required`, `name` and `labels`
+- `value` and `inputValue` are optional
+- `creatable` works without `onCreate`
+- Fixed the field looking empty after a choice, until people left it
 
 </TabItem>
 </Tabs>

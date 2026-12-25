@@ -245,3 +245,38 @@ export const SizeLarge: Story = {
     );
   },
 };
+
+/* ─── Groups, pictures, long lists ───────────────────────────────────────────── */
+
+const swatch = (
+  <svg viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="currentColor" />
+  </svg>
+);
+
+export const GroupsAndPictures: Story = {
+  args: {
+    'aria-label': 'Glaze',
+    placeholder: 'Search for a glaze',
+    options: [
+      { id: 'celadon', label: 'Celadon', group: 'Glossy', description: 'Pale green', media: swatch },
+      { id: 'tenmoku', label: 'Tenmoku', group: 'Glossy', description: 'Dark brown', media: swatch },
+      { id: 'shino', label: 'Shino', group: 'Matte', description: 'Milky white', media: swatch },
+    ],
+  },
+};
+
+export const SomethingNew: Story = {
+  args: { 'aria-label': 'Tools', multi: true, creatable: true, defaultValue: ['us', 'Sponge'] },
+};
+
+export const FiveThousandOptions: Story = {
+  args: {
+    'aria-label': 'Glaze',
+    options: Array.from({ length: 5000 }, (_, i) => ({ id: String(i), label: `Glaze ${i + 1}` })),
+    defaultValue: '2499',
+  },
+};
+
+export const Loading: Story = { args: { 'aria-label': 'Teacher', options: [], loading: true } };
+export const ReadOnly: Story = { args: { 'aria-label': 'Country', readOnly: true, defaultValue: 'us' } };

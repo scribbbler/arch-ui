@@ -204,7 +204,7 @@ describe('High contrast mode', () => {
       <Combobox aria-label="A" options={[...options, { id: 'c', label: 'c', disabled: true }]} value="b" onChange={noop} />
     );
     fireEvent.click(screen.getByRole('combobox'));
-    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowUp' });
     const resolve = createResolver('Combobox');
     const [first, second, third] = screen.getAllByRole('option', { hidden: true });
     expect(resolve(second, 'background-color').toLowerCase()).toBe('highlight');

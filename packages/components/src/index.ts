@@ -194,6 +194,7 @@ export {
   type ComboboxProps,
   type ComboboxOption,
   type ComboboxSize,
+  type ComboboxLabels,
 } from "./Combobox";
 export {
   ButtonDock,

@@ -166,6 +166,17 @@
   }
 }
 
+/* ─── Read-only ─────────────────────────────────────────────────────────────────── */
+
+.superui-combobox__control--readonly {
+  background-color: var(--color-field-bg-readonly);
+  cursor: default;
+}
+
+.superui-combobox__control--readonly:not(.superui-combobox__control--positive, .superui-combobox__control--error) {
+  border-color: var(--color-field-border-readonly);
+}
+
 /* ─── Disabled ──────────────────────────────────────────────────────────────────── */
 
 .superui-combobox__control.superui-combobox__control--disabled {
@@ -240,6 +251,66 @@
 .superui-combobox__option--disabled {
   color: var(--color-text-disabled);
   cursor: not-allowed;
+}
+
+/* ─── Pictures, second lines and groups ─────────────────────────────────────────── */
+
+.superui-combobox__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-field-icon);
+}
+
+.superui-combobox__option .superui-combobox__media {
+  margin-inline-end: var(--spacing-component-sm);
+}
+
+.superui-combobox__media > svg,
+.superui-combobox__media > img {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  border-radius: var(--radius-component-sm);
+  object-fit: cover;
+}
+
+.superui-combobox__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-combobox__description {
+  display: block;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-regular);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-combobox__option--disabled .superui-combobox__media,
+.superui-combobox__option--disabled .superui-combobox__description {
+  color: inherit;
+}
+
+.superui-combobox__group-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-combobox__group:not(:first-child) {
+  border-block-start: var(--border-width-default) solid var(--color-border-default);
+}
+
+.superui-combobox__group-name {
+  display: block;
+  padding-block: var(--spacing-component-sm) var(--spacing-component-xs);
+  padding-inline: var(--spacing-field-padding-x);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-label-small-line-height);
 }
 
 .superui-combobox__empty {
@@ -353,6 +424,11 @@
   .superui-combobox__option--selected.superui-combobox__option--disabled {
     background-color: GrayText;
     color: Canvas;
+  }
+
+  .superui-combobox__option--selected .superui-combobox__media,
+  .superui-combobox__option--selected .superui-combobox__description {
+    color: inherit;
   }
 
   .superui-combobox__control.superui-combobox__control--disabled {

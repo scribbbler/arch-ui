@@ -75,6 +75,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0034 | `0034-draw-only-the-rows-near-the-screen.md` | Draw only the rows near the screen | Proposed |
 | 0035 | `0035-keep-the-data-table-a-real-table.md` | Keep the data table a real table | Proposed |
 | 0036 | `0036-share-field-behavior.md` | Share one behavior between all fields | Proposed |
+| 0037 | `0037-hold-choices-in-lists-and-groups.md` | Hold choices in lists and groups | Proposed |
 
 0013 is reserved for the Vercel record.
 

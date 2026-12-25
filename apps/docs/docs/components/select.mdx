@@ -1,7 +1,8 @@
 ---
 sidebar_label: Select
 title: "Select"
-description: "A styled native select element with placeholder options, multi-select listbox mode, and FormControl integration."
+description: "A short list to pick one answer from, using the list people know from their own device."
+keywords: [dropdown, picker, select box, native select]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
@@ -9,157 +10,145 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
 import { Select } from '../../../../packages/components/src/Select';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+);
+
+
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{width: '100%', maxWidth: '320px'}}>
-    <Select aria-label="Options" placeholder="Select an option...">
-      <option value="one">Option one</option>
-      <option value="two">Option two</option>
-      <option value="three">Option three</option>
-    </Select>
-  </div>
-</div>
+<Demo>
+  <FormControl><FormLabel>Class</FormLabel><Select placeholder="Choose a class"><option value="wheel">Wheel throwing</option><option value="hand">Hand building</option><option value="glaze">Glazing</option></Select></FormControl>
+</Demo>
 
-**Common alternative names**
+On a phone, it opens the phone's own list. People already know how it works.
 
-Dropdown, picker, native select, select box
+## Pick it when
 
-Usage guidelines coming soon.
+- There are about 5 to 15 answers, and people pick one.
+- The answers are a few words each.
+
+### When something else fits better
+
+| You have | Use |
+|----------|-----|
+| 2 to 4 answers | [Radio](/components/radio), so people see them all |
+| A long list, or pictures | [Combobox](/components/combobox) |
+| Several answers to pick | [Checkboxes](/components/checkbox) or [Combobox](/components/combobox) |
+
+## Make it helpful
+
+### Put a long list in groups
+
+<Demo>
+  <FormControl><FormLabel>Clay</FormLabel><Select defaultValue="stoneware"><optgroup label="High fire"><option value="stoneware">Stoneware</option><option value="porcelain">Porcelain</option></optgroup><optgroup label="Low fire"><option value="terracotta">Terracotta</option><option value="raku">Raku</option></optgroup></Select></FormControl>
+</Demo>
+
+### Start with the likely answer
+
+If most people pick the same thing, choose it for them. If not, start with a hint like "Choose a class".
+
+### Show what's already decided
+
+<Demo>
+  <FormControl readOnly><FormLabel>Studio</FormLabel><Select><option>Kiln Street</option></Select></FormControl>
+</Demo>
+
+## Watch out for
+
+- **People can't see the choices** until they open it.
+- **The open list looks different** on each device. That's on purpose.
+- **Each choice is plain text.** It can't hold a picture or a second line.
+
+## Make it work for everyone
+
+- **Give it a name people can see.**
+- **Put the choices in an order people expect**, like most used, or A to Z.
+- **Don't act right away.** Someone using a keyboard passes every choice on the way.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Please select... | Choose a class |
+| Other (please specify) | Something else |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { FormControl, FormLabel, Select } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Select } from '@superuikit/components';
-
-<Select aria-label="Country" placeholder="Select a country">
-  <option value="us">United States</option>
-  <option value="ca">Canada</option>
-  <option value="gb">United Kingdom</option>
-</Select>
+export function ClassField() {
+  return (
+    <FormControl id="class" required>
+      <FormLabel>Class</FormLabel>
+      <Select name="class" placeholder="Choose a class">
+        <option value="wheel">Wheel throwing</option>
+        <option value="hand">Hand building</option>
+      </Select>
+    </FormControl>
+  );
+}
 ```
 
-### Inside FormControl
+<h2 id="rules">Rules</h2>
 
-```jsx
-import { FormControl, FormLabel, FormErrorMessage, Select } from '@superuikit/components';
+- Use `<option>` and `<optgroup>` as children. It is a native `<select>`.
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Use `Combobox` for search, pictures, several choices, or more than about 15 options. Use `searchable={false}` on it for pictures without search.
+- Never send the form or change the page in `onChange`.
 
-<FormControl id="country" required invalid={hasError}>
-  <FormLabel>Country</FormLabel>
-  <Select placeholder="Select a country">
-    <option value="us">United States</option>
-  </Select>
-  <FormErrorMessage>Please select a country.</FormErrorMessage>
-</FormControl>
-```
-
----
-
-### Multi-select
-
-When `multiple` is set, the component renders as a native multi-select listbox without the custom chevron.
-
-```jsx
-<Select multiple aria-label="Toppings">
-  <option value="cheese">Cheese</option>
-  <option value="pepperoni">Pepperoni</option>
-  <option value="mushrooms">Mushrooms</option>
-</Select>
-```
-
----
-
-## Sizes
-
-| Size | Min height | Font scale |
-|---|---|---|
-| `xs` | 28px | Paragraph XSmall |
-| `sm` | 36px | Paragraph Small |
-| `md` (default) | 48px | Paragraph Medium |
-| `lg` | 56px | Paragraph Large |
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size variant controlling height, padding, and font size. |
-| `placeholder` | `string` | `undefined` | Inserts a disabled empty-value option as a prompt. |
-| `multiple` | `boolean` | `false` | Enables multi-select listbox mode. |
-| `disabled` | `boolean` | `false` | Disables the select. Also inherited from FormControl. |
-| `isError` | `boolean` | `false` | Shows an error border style. |
-| `positive` | `boolean` | `false` | Shows a positive (success) border style. |
-| `children` | `ReactNode` | `undefined` | `<option>` and `<optgroup>` elements. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the wrapper. |
+|------|------|---------|-------------|
+| `placeholder` | `string` | | First option, which can't be chosen again |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | |
+| `isError`, `positive` | `boolean` | From `FormControl` | |
+| `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
+| `loading`, `complete`, `incomplete` | `boolean` | `false` | A spinner, check mark or cross before the arrow |
+| `loadingLabel` | `string` | `'Loading'` | Said while loading |
+| `multiple` | `boolean` | `false` | A native list that takes several choices. Prefer `Combobox`. |
+| `preloading` | `boolean` | `false` | A gray placeholder in place of the field |
+| `className` | `string` | | On the wrapper |
+| `ref` | `Ref` | | Points to the `<select>` |
 
-All standard `SelectHTMLAttributes` (except `size`) are also forwarded.
+Other `<select>` attributes work too.
 
----
+<h2 id="states">States</h2>
 
-## Accessibility
+The same as [Input](/components/input).
 
-- Uses the native `<select>` element, so keyboard navigation and screen reader support come from the browser.
-- Inherits `id`, `aria-invalid`, `aria-required`, and `aria-describedby` from the nearest FormControl.
-- While you type, the field has a thick outline in the accent color. With Tab it gets a ring in `color-border-focus` instead.
-- The component is `forwardRef` compatible.
+<h2 id="limits">Known limits</h2>
 
----
+- The browser draws the open list. It can't be styled.
+- A read-only select keeps its arrow, and still sends its value with the form.
 
-## Best practices
+<h2 id="accessibility">Accessibility</h2>
 
-**Do:**
-- Use Select for 5+ options where the user picks one value.
-- Provide a `placeholder` to prompt the user.
-- Use `<optgroup>` to organise long lists of options.
+- Keys and screen reader support come from the browser.
+- HTML has no read-only select. The keys and the pointer are stopped, and `aria-readonly` says why.
 
-**Don't:**
-- Do not use Select for 2-3 options -- use Radio or SegmentedControl instead.
-- Do not use Select for searchable/filterable lists -- use Combobox instead.
+<h2 id="tokens">Tokens</h2>
 
----
+The same `color-field-*` tokens as [Input](/components/input).
 
-## Design tokens
+<h2 id="release-notes">Release notes</h2>
 
-| Token | Role |
-|---|---|
-| `color-field-bg` | Background |
-| `color-field-border` | Border |
-| `color-field-border-typing` | Thick outline while you type |
-| `color-border-focus` | Ring when you arrive with Tab |
-| `color-field-border-danger` | Border in the error state |
-| `color-field-border-success` | Border in the positive state |
-| `color-field-text` | Text |
-| `color-field-placeholder` | Placeholder text |
-| `color-field-icon` | Arrow |
-| `color-field-bg-disabled`, `color-field-text-disabled` | Disabled |
-| `radius-component-md` | Corners, at every size |
+<h3>Unreleased</h3>
+
+- Added `readOnly` and `loadingLabel`
 
 </TabItem>
 </Tabs>
