@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from '../Button';
+import { MenuButton } from '../MenuButton';
 import { createStyleResolver } from '../test-utils/cascade';
 import { DataTable, type DataTableColumn, type DataTableProps } from './index';
 
@@ -264,6 +265,21 @@ describe('DataTable — selection', () => {
     expect(screen.getByRole('columnheader', { name: 'Actions' })).toBeInTheDocument();
     const row = screen.getByRole('button', { name: 'Open Glaze' }).closest('tr');
     expect(row).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('takes a menu for each row', async () => {
+    const user = userEvent.setup();
+    const onItemSelect = vi.fn();
+    const { container } = show({
+      renderRowActions: (row) => (
+        <MenuButton aria-label={`More for ${row.name}`} items={[{ label: 'Share' }]} onItemSelect={() => onItemSelect(row.id)} />
+      ),
+    });
+    await user.click(screen.getByRole('button', { name: 'More for Raku' }));
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(screen.getByRole('menuitem', { name: 'Share' }));
+    expect(onItemSelect).toHaveBeenCalledWith(3);
+    expect(screen.getByRole('button', { name: 'More for Raku' })).toHaveFocus();
   });
 });
 
