@@ -1,7 +1,7 @@
 # Super UI Design System
 
 ## What this is
-A React component library with 121 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
+A React component library with 122 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
 
 ## MCP Server
 npx @superuikit/mcp-server
@@ -51,6 +51,7 @@ ButtonTimed — A Button with a built-in countdown.
 Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
 Card — A surface container for grouping related content with optional clickability.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.
+Charts — Eight accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart. Each has a title, a summary and a table view.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
 CheckboxGroup — A group of checkboxes with a heading, an error message and an optional "select all" on top.
 CheckboxV2 — An enhanced checkbox component with built-in label and description text support.
