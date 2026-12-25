@@ -1,7 +1,7 @@
 {
   "name": "Slider",
   "version": "1.0.0",
-  "description": "A range slider rendered as a native <input type='range'>. Styled track and thumb use CSS vendor-prefixed pseudo-elements. The filled portion hint uses color-action-primary. Keyboard arrow key interaction is provided natively by the browser.",
+  "description": "A range slider rendered as a native <input type='range'>. Styled track and thumb use CSS vendor-prefixed pseudo-elements. The line is filled up to the handle. Both follow the accent. Keyboard arrow key interaction is provided natively by the browser.",
   "status": "stable",
   "accessibility": {
     "role": "slider",
@@ -22,9 +22,9 @@
     ],
     "notes": [
       "aria-valuemin, aria-valuemax, and aria-valuenow are provided natively by the range input.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
-      "Disabled state reduces opacity and sets cursor: not-allowed.",
-      "Thumb meets the 44x44px minimum touch target via min-block-size and min-inline-size.",
+      "The focus ring goes round the handle, using var(--color-border-focus).",
+      "Disabled state uses the disabled colors and sets cursor: not-allowed. The fill still shows the value.",
+      "The slider is at least 44px tall, so it is easy to press.",
       "Always provide an accessible name via aria-label or by associating with a visible label."
     ]
   },
@@ -83,17 +83,36 @@
     ]
   },
   "tokens": [
-    "color-action-primary",
-    "color-action-primary-hover",
-    "color-action-primary-active",
-    "color-background-muted",
-    "color-background-disabled",
-    "color-border-focus",
-    "color-border-default",
-    "radius-component-full",
+    "spacing-control-gap-small",
+    "spacing-component-lg",
+    "slider-track-size",
     "radius-component-sm",
+    "slider-track-bg",
+    "color-background-disabled",
+    "slider-fill-bg",
+    "color-icon-disabled",
+    "slider-thumb-size",
+    "slider-thumb-radius",
+    "slider-thumb-bg",
+    "shadow-component-sm",
+    "border-width-focus",
+    "color-border-focus",
+    "spacing-focus-offset",
+    "slider-value-offset",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "color-background-inverse",
+    "color-text-inverse",
+    "spacing-component-md",
+    "radius-component-full",
     "spacing-component-sm",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "color-text-default",
+    "size-track-medium",
+    "size-track-small",
+    "color-background-default",
+    "size-control-medium",
+    "size-target-minimum",
+    "color-accent-layer-hover",
+    "color-accent-layer-active"
   ]
 }

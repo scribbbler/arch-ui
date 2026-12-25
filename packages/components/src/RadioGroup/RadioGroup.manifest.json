@@ -69,7 +69,7 @@
     "color-text-default",
     "spacing-component-md",
     "spacing-component-sm",
-    "typography-scale-paragraph-medium-font-size",
-    "typography-weight-medium"
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-font-size"
   ]
 }

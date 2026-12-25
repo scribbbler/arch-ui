@@ -1,6 +1,7 @@
 import React, { forwardRef, useId, useEffect, useRef } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
+import { useCheckboxGroup } from '../CheckboxGroup';
 import './CheckboxV2.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -47,7 +48,7 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
     onChange,
     label,
     description,
-    disabled = false,
+    disabled: disabledProp = false,
     indeterminate = false,
     error = false,
     className,
@@ -55,6 +56,8 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
   ref
 ) {
   const generatedId = useId();
+  const group = useCheckboxGroup();
+  const disabled = disabledProp || group.disabled;
   const inputId = `superui-checkbox-v2-${generatedId}`;
   const descriptionId = description ? `superui-checkbox-v2-desc-${generatedId}` : undefined;
 
@@ -100,7 +103,7 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
         aria-describedby={descriptionId}
       />
       <span className="superui-checkbox-v2__box" aria-hidden="true">
-        {indeterminate ? <RemoveIcon size={16} /> : checked && <CheckIcon size={16} />}
+        {indeterminate ? <RemoveIcon /> : checked && <CheckIcon />}
       </span>
       <span className="superui-checkbox-v2__content">
         <span className="superui-checkbox-v2__label">{label}</span>

@@ -1,6 +1,5 @@
 /* Slider — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for slider.
+   The line is filled up to the handle. Both follow the accent.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
@@ -16,14 +15,14 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
 }
 
-/* ─── Track container — padding 16px (scale600) for thumb overhang ───────────── */
+/* ─── Track container — padding for thumb overhang ─────────────────────────── */
 
 .superui-slider__track {
   display: flex;
-  padding: var(--spacing-16);
+  padding: var(--spacing-component-lg);
   cursor: pointer;
   background-color: transparent;
 }
@@ -36,18 +35,18 @@
   cursor: grabbing;
 }
 
-/* ─── Inner track — 2px height, borderRadius from theme ──────────────────────── */
+/* ─── Inner track — the whole line ───────────────────────────────────────────── */
 
 .superui-slider__inner-track {
-  height: var(--spacing-2);
+  height: var(--slider-track-size);
   width: 100%;
   align-self: center;
   border-radius: var(--radius-component-sm);
-  background-color: var(--color-border-default);
+  background-color: var(--slider-track-bg);
 }
 
 .superui-slider__inner-track--disabled {
-  background-color: var(--color-border-disabled);
+  background-color: var(--color-background-disabled);
 }
 
 /* ─── Inner track fill (selected range) ──────────────────────────────────────── */
@@ -55,48 +54,49 @@
 .superui-slider__fill {
   height: 100%;
   border-radius: var(--radius-component-sm);
-  background-color: var(--color-border-focus);
+  background-color: var(--slider-fill-bg);
 }
 
 .superui-slider__fill--disabled {
-  background-color: var(--color-border-default);
+  background-color: var(--color-icon-disabled);
 }
 
-/* ─── Thumb — 24px circle ────────────────────────────────────────────────────── */
+/* ─── Thumb — the handle ─────────────────────────────────────────────────────── */
 
 .superui-slider__thumb {
   display: flex;
   justify-content: center;
   align-items: center;
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
-  border-radius: var(--radius-component-full);
-  background-color: var(--color-background-default);
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border-radius: var(--slider-thumb-radius);
+  background-color: var(--slider-thumb-bg);
   outline: none;
   box-shadow: var(--shadow-component-sm);
   cursor: inherit;
 }
 
 .superui-slider__thumb--disabled {
-  background-color: var(--color-background-disabled);
+  background-color: var(--color-icon-disabled);
   cursor: not-allowed;
 }
 
 .superui-slider__thumb:focus-visible {
-  box-shadow: 0 0 0 var(--spacing-2) var(--color-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Thumb value tooltip ────────────────────────────────────────────────────── */
 
 .superui-slider__thumb-value {
   position: absolute;
-  top: calc(-1 * var(--spacing-40));
+  top: calc(-1 * var(--slider-value-offset));
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   background-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
-  padding-inline: var(--spacing-16);
-  padding-block: var(--spacing-12);
+  padding-inline: var(--spacing-component-lg);
+  padding-block: var(--spacing-component-md);
   border-radius: var(--radius-component-full);
   white-space: nowrap;
 }
@@ -107,8 +107,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-inline: var(--spacing-16);
-  padding-block-end: var(--spacing-10);
+  padding-inline: var(--spacing-component-lg);
+  padding-block-end: var(--spacing-component-sm);
 }
 
 .superui-slider__tick {
@@ -120,13 +120,13 @@
 /* ─── Mark ───────────────────────────────────────────────────────────────────── */
 
 .superui-slider__mark {
-  width: var(--spacing-4);
-  height: var(--spacing-2);
+  width: var(--size-track-medium);
+  height: var(--size-track-small);
   background-color: var(--color-background-default);
-  margin-inline-start: var(--spacing-16);
+  margin-inline-start: var(--spacing-component-lg);
 }
 
-/* ─── Range input (native fallback) ──────────────────────────────────────────── */
+/* ─── Range input ────────────────────────────────────────────────────────────── */
 
 .superui-slider {
   /* Layout */
@@ -143,118 +143,176 @@
   background: transparent;
   outline: none;
 
-  /* Ensure minimum touch target block-size */
-  min-block-size: var(--spacing-48);
+  /* Leaves room to press */
+  min-block-size: max(var(--size-control-medium), var(--size-target-minimum));
 }
-
-/* ─── Focus ──────────────────────────────────────────────────────────────────── */
-
-.superui-slider:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-4);
-  border-radius: var(--radius-component-sm);
-}
-
-/* ─── Disabled ────────────────────────────────────────────────────────────────── */
 
 .superui-slider:disabled,
 .superui-slider--disabled {
   cursor: not-allowed;
 }
 
-/* ─── WebKit / Blink — Track: 2px tall ───────────────────────────────────────── */
+/* ─── Line ───────────────────────────────────────────────────────────────────── */
+/* Slider.tsx sets --superui-slider-progress, from 0 to 1. The fill ends under the
+   middle of the handle, which travels the width of the line minus its own size. */
 
 .superui-slider::-webkit-slider-runnable-track {
-  block-size: var(--spacing-2);
-  border-radius: var(--radius-component-sm);
-  background-color: var(--color-border-default);
+  block-size: var(--slider-track-size);
   border: none;
+  border-radius: var(--radius-component-full);
+  background-color: var(--slider-track-bg);
+  background-image: linear-gradient(var(--slider-fill-bg) 0 0);
+  background-repeat: no-repeat;
+  background-position: left;
+  background-size: calc(
+      var(--slider-thumb-size) / 2 + var(--superui-slider-progress) * (100% - var(--slider-thumb-size))
+    )
+    100%;
 }
 
-/* ─── WebKit / Blink — Thumb: 24px ───────────────────────────────────────────── */
+.superui-slider:dir(rtl)::-webkit-slider-runnable-track {
+  background-position: right;
+}
+
+.superui-slider:disabled::-webkit-slider-runnable-track {
+  background-color: var(--color-background-disabled);
+  background-image: linear-gradient(var(--color-icon-disabled) 0 0);
+}
+
+/* Firefox has its own part for the fill. */
+.superui-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: none;
+  border-radius: var(--radius-component-full);
+  background-color: var(--slider-track-bg);
+}
+
+.superui-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--radius-component-full);
+  background-color: var(--slider-fill-bg);
+}
+
+.superui-slider:disabled::-moz-range-track {
+  background-color: var(--color-background-disabled);
+}
+
+.superui-slider:disabled::-moz-range-progress {
+  background-color: var(--color-icon-disabled);
+}
+
+/* ─── Handle ─────────────────────────────────────────────────────────────────── */
+/* Browsers drop a rule that lists another browser's part, so each one is written
+   twice. */
 
 .superui-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
-  border-radius: var(--radius-component-full);
-  background-color: var(--color-background-default);
+  box-sizing: border-box;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  /* Centers the handle on the line */
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
   border: none;
-  cursor: pointer;
+  border-radius: var(--slider-thumb-radius);
+  background-color: var(--slider-thumb-bg);
   box-shadow: var(--shadow-component-sm);
-  /* Vertically centre the thumb on the track */
-  margin-block-start: calc((var(--spacing-2) - var(--spacing-24)) / 2);
-  transition:
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  cursor: inherit;
 }
-
-.superui-slider:disabled::-webkit-slider-thumb {
-  background-color: var(--color-background-disabled);
-  cursor: not-allowed;
-}
-
-.superui-slider:not(:disabled)::-webkit-slider-thumb:hover {
-  box-shadow: var(--shadow-component-md);
-}
-
-.superui-slider:not(:disabled)::-webkit-slider-thumb:active {
-  box-shadow: var(--shadow-component-md);
-}
-
-/* ─── Firefox — Track: 2px tall ──────────────────────────────────────────────── */
-
-.superui-slider::-moz-range-track {
-  block-size: var(--spacing-2);
-  border-radius: var(--radius-component-sm);
-  background-color: var(--color-border-default);
-  border: none;
-}
-
-/* ─── Firefox — Thumb: 24px ──────────────────────────────────────────────────── */
 
 .superui-slider::-moz-range-thumb {
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
-  border-radius: var(--radius-component-full);
-  background-color: var(--color-background-default);
+  box-sizing: border-box;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
   border: none;
-  cursor: pointer;
+  border-radius: var(--slider-thumb-radius);
+  background-color: var(--slider-thumb-bg);
   box-shadow: var(--shadow-component-sm);
-  transition:
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  cursor: inherit;
+}
+
+@media (hover: hover) {
+  .superui-slider:hover::-webkit-slider-thumb {
+    background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
+  }
+
+  .superui-slider:hover::-moz-range-thumb {
+    background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
+  }
+}
+
+.superui-slider:active::-webkit-slider-thumb {
+  background-image: linear-gradient(var(--color-accent-layer-active) 0 0);
+}
+
+.superui-slider:active::-moz-range-thumb {
+  background-image: linear-gradient(var(--color-accent-layer-active) 0 0);
+}
+
+/* The ring goes round the handle, not the whole line. */
+.superui-slider:focus-visible::-webkit-slider-thumb {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-slider:focus-visible::-moz-range-thumb {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Keep these last. They win over hover and press. */
+.superui-slider:disabled::-webkit-slider-thumb {
+  background-color: var(--color-icon-disabled);
+  background-image: none;
+  box-shadow: none;
 }
 
 .superui-slider:disabled::-moz-range-thumb {
-  background-color: var(--color-background-disabled);
-  cursor: not-allowed;
+  background-color: var(--color-icon-disabled);
+  background-image: none;
+  box-shadow: none;
 }
 
-.superui-slider:not(:disabled)::-moz-range-thumb:hover {
-  box-shadow: var(--shadow-component-md);
-}
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. An outline shows the whole line, and the filled part and
+   the handle are drawn in the text color. */
 
-.superui-slider:not(:disabled)::-moz-range-thumb:active {
-  box-shadow: var(--shadow-component-md);
-}
+@media (forced-colors: active) {
+  .superui-slider {
+    forced-color-adjust: preserve-parent-color;
+    color: inherit;
+  }
 
-/* ─── Firefox — Progress fill ────────────────────────────────────────────────── */
+  .superui-slider.superui-slider::-webkit-slider-runnable-track {
+    outline: var(--border-width-default) solid currentColor;
+    background-color: transparent;
+    background-image: linear-gradient(currentColor 0 0);
+  }
 
-.superui-slider::-moz-range-progress {
-  block-size: var(--spacing-2);
-  border-radius: var(--radius-component-sm);
-  background-color: var(--color-border-focus);
-}
+  .superui-slider.superui-slider::-moz-range-track {
+    outline: var(--border-width-default) solid currentColor;
+    background-color: transparent;
+  }
 
-.superui-slider:disabled::-moz-range-progress {
-  background-color: var(--color-border-default);
-}
+  .superui-slider.superui-slider::-moz-range-progress {
+    background-color: currentColor;
+  }
 
-/* ─── Reduce motion ──────────────────────────────────────────────────────────── */
+  .superui-slider.superui-slider::-webkit-slider-thumb {
+    background-color: currentColor;
+    background-image: none;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .superui-slider::-webkit-slider-thumb,
-  .superui-slider::-moz-range-thumb {
-    transition: none;
+  .superui-slider.superui-slider::-moz-range-thumb {
+    background-color: currentColor;
+    background-image: none;
+  }
+
+  .superui-slider.superui-slider:focus-visible::-webkit-slider-thumb {
+    outline-color: currentColor;
+  }
+
+  .superui-slider.superui-slider:focus-visible::-moz-range-thumb {
+    outline-color: currentColor;
   }
 }

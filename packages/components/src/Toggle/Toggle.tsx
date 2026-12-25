@@ -16,7 +16,7 @@ export interface ToggleProps
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   /** Optional label text rendered beside the track. */
   children?: React.ReactNode;
-  /** Size variant. sm = 32px wide track, md = 44px wide track. Defaults to 'md'. */
+  /** Size variant. xs = 28px wide track, sm = 40px, md = 52px. Defaults to 'md'. */
   size?: ToggleSize;
   /** Additional CSS class names applied to the outermost wrapper element. */
   className?: string;

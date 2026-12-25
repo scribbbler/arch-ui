@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import './Slider.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -21,6 +21,20 @@ export interface SliderProps
   disabled?: boolean;
   /** Additional CSS class names applied to the wrapper div. */
   className?: string;
+}
+
+/* ─── Helpers ─────────────────────────────────────────────────────────────────── */
+
+/** How far along the line the handle sits, from 0 to 1. Follows the browser's own rules for range inputs. */
+function getProgress(value: number | undefined, min: number, max: number, step: number): number {
+  if (!(max > min)) return 0;
+  const wanted = value === undefined || Number.isNaN(value) ? (min + max) / 2 : value;
+  const clamped = Math.min(Math.max(wanted, min), max);
+  if (!(step > 0)) return (clamped - min) / (max - min);
+  /* Small allowance, because 0.3 / 0.1 is just under 3. */
+  const lastStep = Math.floor((max - min) / step + 1e-9);
+  const steps = Math.min(Math.round((clamped - min) / step + 1e-9), lastStep);
+  return Math.min((steps * step) / (max - min), 1);
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -54,10 +68,31 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
     onChange,
     disabled = false,
     className,
+    style,
     ...rest
   },
   ref
 ) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
+
+  /* Follows the handle when the parent does not control the value. */
+  const [ownValue, setOwnValue] = useState(defaultValue);
+  const progress = getProgress(value ?? ownValue, min, max, step);
+
+  /* A form reset moves the handle without a change event. */
+  useEffect(() => {
+    function handleReset(e: Event) {
+      const input = inputRef.current;
+      if (!input || e.target !== input.form) return;
+      setTimeout(() => {
+        if (!e.defaultPrevented && inputRef.current) setOwnValue(Number(inputRef.current.value));
+      });
+    }
+    document.addEventListener('reset', handleReset);
+    return () => document.removeEventListener('reset', handleReset);
+  }, []);
+
   const wrapperClasses = ['superui-slider-wrapper', className]
     .filter(Boolean)
     .join(' ');
@@ -70,15 +105,20 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
     .join(' ');
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    if (disabled || !onChange) return;
-    onChange(Number(e.target.value));
+    if (disabled) return;
+    const next = Number(e.target.value);
+    setOwnValue(next);
+    onChange?.(next);
   }
+
+  /* The only thing CSS cannot work out: where the fill ends. */
+  const inputStyle = { ...style, '--superui-slider-progress': progress } as React.CSSProperties;
 
   return (
     <div className={wrapperClasses}>
       <input
         {...rest}
-        ref={ref}
+        ref={inputRef}
         type="range"
         value={value}
         defaultValue={defaultValue}
@@ -89,6 +129,7 @@ const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
         aria-disabled={disabled ? true : undefined}
         onChange={handleChange}
         className={inputClasses}
+        style={inputStyle}
       />
     </div>
   );

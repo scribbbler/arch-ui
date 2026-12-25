@@ -1,15 +1,29 @@
 /* Checkbox — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for checkbox. */
+   Sizes and colors come from the checkbox tokens, which CheckboxV2 shares. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
 .superui-checkbox {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: flex-start;
+  gap: var(--checkbox-gap);
   cursor: pointer;
   user-select: none;
-  position: relative;
+}
+
+/* A see-through layer keeps the clickable area 44px tall. It sits behind the
+   label, so a link in the label still works. */
+.superui-checkbox::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-semantic-behind);
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 100%;
+  min-block-size: var(--size-target-minimum);
+  transform: translateY(-50%);
 }
 
 .superui-checkbox--label-start {
@@ -42,35 +56,25 @@
   position: absolute;
 }
 
-/* ─── Visual box — 20px (scale700), 3px border ──────────────────────────────── */
+/* ─── Visual box ─────────────────────────────────────────────────────────────── */
 
 .superui-checkbox__box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 auto;
-
-  inline-size: var(--spacing-20);
-  block-size: var(--spacing-20);
-
-  border: var(--border-width-strong) solid var(--color-border-default);
-  border-radius: var(--radius-component-sm);
-  background-color: var(--color-background-default);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
+  /* Centers the box on the first line of the label. */
+  margin-block-start: calc((var(--typography-scale-paragraph-medium-line-height) - var(--checkbox-size)) / 2);
+  border: var(--checkbox-border-width) solid var(--checkbox-border);
+  border-radius: var(--checkbox-radius);
+  background-color: var(--checkbox-bg);
 
   transition:
-    background-image var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
-
-  /* Margin: scale0 = 2px on all sides */
-  margin: var(--spacing-2);
-
-  position: relative;
-  box-sizing: border-box;
-  vertical-align: middle;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
+    border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -83,107 +87,101 @@
 
 .superui-checkbox__box svg {
   flex-shrink: 0;
-  color: var(--color-action-primary-text);
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  color: var(--checkbox-mark);
   /* Thickens the drawing. Without it, the dash is too faint on 1x screens. */
   stroke: currentColor;
-  stroke-width: var(--border-width-medium);
+  stroke-width: var(--border-width-strong);
 }
 
 /* ─── Checked state ──────────────────────────────────────────────────────────── */
 
 .superui-checkbox--checked .superui-checkbox__box,
 .superui-checkbox--indeterminate .superui-checkbox__box {
-  background-color: var(--color-action-primary);
-  border-color: transparent;
+  border-color: var(--checkbox-bg-checked);
+  background-color: var(--checkbox-bg-checked);
+}
+
+/* ─── Hover and pressed ──────────────────────────────────────────────────────── */
+/* An empty box darkens a little. A checked one moves along its own color. */
+
+@media (hover: hover) {
+  .superui-checkbox:hover .superui-checkbox__box {
+    background-color: var(--checkbox-bg-hover);
+  }
+
+  .superui-checkbox--checked:hover .superui-checkbox__box,
+  .superui-checkbox--indeterminate:hover .superui-checkbox__box {
+    border-color: var(--checkbox-bg-checked-hover);
+    background-color: var(--checkbox-bg-checked-hover);
+  }
+}
+
+.superui-checkbox:active .superui-checkbox__box {
+  background-color: var(--checkbox-bg-active);
+}
+
+.superui-checkbox--checked:active .superui-checkbox__box,
+.superui-checkbox--indeterminate:active .superui-checkbox__box {
+  border-color: var(--checkbox-bg-checked-active);
+  background-color: var(--checkbox-bg-checked-active);
+}
+
+/* ─── Focus visible ──────────────────────────────────────────────────────────── */
+
+.superui-checkbox__input:focus-visible + .superui-checkbox__box {
+  border-color: var(--checkbox-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Error state ────────────────────────────────────────────────────────────── */
+/* Stays red with focus, hover and press. */
 
-.superui-checkbox--error .superui-checkbox__box {
+.superui-checkbox--error .superui-checkbox__input + .superui-checkbox__box {
   border-color: var(--color-border-danger);
 }
 
-.superui-checkbox--error.superui-checkbox--checked .superui-checkbox__box,
-.superui-checkbox--error.superui-checkbox--indeterminate .superui-checkbox__box {
-  background-color: var(--color-action-primary);
-  border-color: transparent;
+.superui-checkbox--error.superui-checkbox--checked .superui-checkbox__input + .superui-checkbox__box,
+.superui-checkbox--error.superui-checkbox--indeterminate .superui-checkbox__input + .superui-checkbox__box {
+  border-color: var(--color-action-destructive);
+  background-color: var(--color-action-destructive);
+}
+
+.superui-checkbox--error .superui-checkbox__box svg {
+  color: var(--color-action-destructive-text);
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
 
-.superui-checkbox--disabled .superui-checkbox__box {
+.superui-checkbox.superui-checkbox--disabled .superui-checkbox__input + .superui-checkbox__box {
+  border-color: var(--color-border-disabled);
   background-color: var(--color-background-disabled);
-  border-color: var(--color-background-disabled);
 }
 
-.superui-checkbox--disabled.superui-checkbox--checked .superui-checkbox__box,
-.superui-checkbox--disabled.superui-checkbox--indeterminate .superui-checkbox__box {
-  background-color: var(--color-background-disabled);
-  border-color: var(--color-background-disabled);
+.superui-checkbox.superui-checkbox--disabled .superui-checkbox__box svg {
+  color: var(--color-icon-disabled);
 }
 
-.superui-checkbox--disabled .superui-checkbox__box svg {
-  color: var(--color-text-disabled);
-}
-
-/* ─── Focus visible — outline on checked box ─────────────────────────────────── */
-
-.superui-checkbox__input:focus-visible + .superui-checkbox__box {
-  outline: var(--border-width-strong) solid var(--color-border-focus);
-  outline-offset: var(--spacing-0);
-}
-
-/* ─── Hover (non-disabled) — tickFillHover / tickFillSelectedHover ──────────── */
-
-.superui-checkbox:not(.superui-checkbox--disabled):hover .superui-checkbox__box {
-  border-color: var(--color-action-primary-hover);
-}
-
-.superui-checkbox:not(.superui-checkbox--disabled).superui-checkbox--checked:hover .superui-checkbox__box,
-.superui-checkbox:not(.superui-checkbox--disabled).superui-checkbox--indeterminate:hover .superui-checkbox__box {
-  background-color: var(--color-action-primary-hover);
-  border-color: transparent;
-}
-
-/* ─── Active (non-disabled) ──────────────────────────────────────────────────── */
-
-.superui-checkbox:not(.superui-checkbox--disabled):active .superui-checkbox__box {
-  border-color: var(--color-action-primary-active);
-}
-
-.superui-checkbox:not(.superui-checkbox--disabled).superui-checkbox--checked:active .superui-checkbox__box,
-.superui-checkbox:not(.superui-checkbox--disabled).superui-checkbox--indeterminate:active .superui-checkbox__box {
-  background-color: var(--color-action-primary-active);
-  border-color: transparent;
-}
-
-/* ─── Label — LabelMedium, lineHeight 24px ───────────────────────────────────── */
+/* ─── Label ──────────────────────────────────────────────────────────────────── */
 
 .superui-checkbox__label {
-  vertical-align: middle;
-  padding-inline-start: var(--spacing-8);
-  font-size: var(--typography-scale-label-medium-font-size);
-  line-height: var(--typography-scale-label-medium-line-height);
-  font-weight: var(--typography-weight-medium);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
-}
-
-/* Label placement padding overrides */
-.superui-checkbox--label-start .superui-checkbox__label {
-  padding-inline-start: 0;
-  padding-inline-end: var(--spacing-8);
-}
-
-.superui-checkbox--label-top .superui-checkbox__label {
-  padding-inline-start: 0;
-  padding-block-end: var(--spacing-8);
-}
-
-.superui-checkbox--label-bottom .superui-checkbox__label {
-  padding-inline-start: 0;
-  padding-block-start: var(--spacing-8);
 }
 
 .superui-checkbox--disabled .superui-checkbox__label {
   color: var(--color-text-disabled);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser empties the box, so the mark takes the text color to stay visible. */
+
+@media (forced-colors: active) {
+  .superui-checkbox .superui-checkbox__box.superui-checkbox__box svg {
+    color: inherit;
+  }
 }

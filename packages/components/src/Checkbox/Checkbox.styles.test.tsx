@@ -25,7 +25,7 @@ describe('Checkbox styles', () => {
     it('is thickened so it stays visible on 1x screens', () => {
       const { mark } = renderMark();
       expect(resolveStyle(mark, 'stroke')).toBe('currentcolor');
-      expect(resolveStyle(mark, 'stroke-width')).toBe('var(--border-width-medium)');
+      expect(resolveStyle(mark, 'stroke-width')).toBe('var(--border-width-strong)');
     });
 
     it.each(themes)('has a color that stands out from the box in the %s theme', (theme) => {
@@ -33,5 +33,65 @@ describe('Checkbox styles', () => {
       const ratio = contrast(resolveStyle(mark, 'color'), [resolveStyle(box, 'background-color')], theme);
       expect(ratio).toBeGreaterThanOrEqual(3);
     });
+  });
+
+  /** Rows: state, props, then the border and fill at rest, hovered and pressed. */
+  const steps = [
+    ['empty', {}, '--checkbox-border', ['--checkbox-bg', '--checkbox-bg-hover', '--checkbox-bg-active']],
+    [
+      'checked',
+      { checked: true },
+      null,
+      ['--checkbox-bg-checked', '--checkbox-bg-checked-hover', '--checkbox-bg-checked-active'],
+    ],
+    [
+      'checked with an error',
+      { checked: true, isError: true },
+      '--color-action-destructive',
+      ['--color-action-destructive', '--color-action-destructive', '--color-action-destructive'],
+    ],
+    [
+      'disabled',
+      { checked: true, disabled: true },
+      '--color-border-disabled',
+      ['--color-background-disabled', '--color-background-disabled', '--color-background-disabled'],
+    ],
+  ] as const;
+
+  const renderBox = (props: object) => {
+    const { container } = render(<Checkbox {...props} onChange={vi.fn()}>Label</Checkbox>);
+    return container.querySelector('.superui-checkbox__box') as HTMLElement;
+  };
+
+  it.each(steps)('colors the box when %s', (_name, props, border, fills) => {
+    const box = renderBox(props);
+    const label = box.closest('label') as HTMLElement;
+    ([[], ['hover'], ['hover', 'active']] as const).forEach((state, i) => {
+      const resolve = (property: string) => resolveStyle(box, property, state, '', label);
+      expect(resolve('background-color')).toBe(`var(${fills[i]})`);
+      /* A checked box has no outline of its own: the border has the color of the fill. */
+      expect(resolve('border-color') || resolve('border')).toContain(`var(${border ?? fills[i]})`);
+    });
+  });
+
+  it('shows the focus ring for the keyboard only', () => {
+    const box = renderBox({});
+    const input = box.previousElementSibling as HTMLElement;
+    expect(resolveStyle(box, 'outline', ['focus-visible'], '', input)).toBe(
+      'var(--border-width-focus) solid var(--color-border-focus)'
+    );
+    expect(resolveStyle(box, 'outline', ['focus'], '', input)).toBe('');
+  });
+
+  it.each(themes)('has an outline you can see on the page in the %s theme', (theme) => {
+    expect(contrast('var(--checkbox-border)', ['var(--color-background-default)'], theme)).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each([{}, { disabled: true }, { error: true }])('shows its mark in high contrast mode (%o)', (props) => {
+    const resolve = createStyleResolver(['Checkbox/Checkbox.css'], {
+      queries: { '(forced-colors: active)': true },
+    });
+    const { container } = render(<Checkbox checked onChange={() => undefined} {...props}>Label</Checkbox>);
+    expect(resolve(container.querySelector('.superui-checkbox__box svg') as Element, 'color')).toBe('inherit');
   });
 });

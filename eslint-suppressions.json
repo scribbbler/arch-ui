@@ -125,14 +125,9 @@
       "count": 3
     }
   },
-  "packages/components/src/CheckboxGroup/CheckboxGroup.test.tsx": {
-    "superui/no-direct-component-import": {
-      "count": 1
-    }
-  },
   "packages/components/src/CheckboxV2/CheckboxV2.css": {
     "superui/no-hardcoded-values": {
-      "count": 5
+      "count": 3
     }
   },
   "packages/components/src/CheckboxV2/CheckboxV2.test.tsx": {
@@ -373,7 +368,7 @@
   },
   "packages/components/src/RadioV2/RadioV2.css": {
     "superui/no-hardcoded-values": {
-      "count": 5
+      "count": 3
     }
   },
   "packages/components/src/RadioV2/RadioV2.test.tsx": {
@@ -467,11 +462,6 @@
   "packages/components/src/Toast/Toast.css": {
     "superui/no-hardcoded-values": {
       "count": 3
-    }
-  },
-  "packages/components/src/Toggle/Toggle.css": {
-    "superui/no-hardcoded-values": {
-      "count": 1
     }
   },
   "packages/components/src/Tooltip/Tooltip.css": {

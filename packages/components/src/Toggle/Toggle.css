@@ -1,6 +1,6 @@
 /* Toggle (Switch) — Super UI component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design for switch.
+   Off looks empty: a light track with a gray outline and thumb. On is filled with
+   the accent.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
@@ -9,7 +9,22 @@
   display: inline-flex;
   vertical-align: middle;
   align-items: flex-start;
+  position: relative;
+  isolation: isolate;
   cursor: pointer;
+}
+
+/* A see-through layer keeps the clickable area 44px tall. It sits behind the
+   label, so a link in the label still works. */
+.superui-toggle::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-semantic-behind);
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 100%;
+  min-block-size: var(--size-target-minimum);
+  transform: translateY(-50%);
 }
 
 .superui-toggle--disabled {
@@ -28,7 +43,7 @@
   position: absolute;
 }
 
-/* ─── Track — default size: 52px wide x 28px tall (scale900) ─────────────────── */
+/* ─── Track ──────────────────────────────────────────────────────────────────── */
 
 .superui-toggle__track {
   position: relative;
@@ -36,138 +51,172 @@
   align-items: center;
   flex: 0 0 auto;
   box-sizing: border-box;
-  background-color: var(--color-background-muted);
-  border: var(--border-width-medium) solid var(--color-text-subtle);
-  border-radius: var(--radius-component-full);
-  padding: var(--spacing-4);
+  background-color: var(--toggle-bg-off);
+  border: var(--border-width-strong) solid var(--toggle-border-off);
+  border-radius: var(--toggle-radius);
+  padding: var(--spacing-component-xs);
   transition:
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-/* Checked state — track becomes inverse/primary, no border */
+/* The fill reaches under the outline, which is still there in high contrast mode. */
 .superui-toggle__input:checked ~ .superui-toggle__track {
-  background-color: var(--color-background-inverse);
   border-color: transparent;
+  background-color: var(--toggle-bg-on);
 }
 
-/* Focus-visible — outline on the track when the hidden input is focused */
+/* ─── Hover and pressed ──────────────────────────────────────────────────────── */
+/* Off gets a see-through layer, one step stronger than usual so it shows on gray.
+   On moves along its own color. */
+
+@media (hover: hover) {
+  .superui-toggle:hover .superui-toggle__track {
+    background-image: linear-gradient(var(--color-background-active) 0 0);
+  }
+
+  .superui-toggle:hover .superui-toggle__input:checked ~ .superui-toggle__track {
+    background-color: var(--toggle-bg-on-hover);
+    background-image: none;
+  }
+}
+
+.superui-toggle:active .superui-toggle__track {
+  background-image:
+    linear-gradient(var(--color-background-active) 0 0),
+    linear-gradient(var(--color-background-active) 0 0);
+}
+
+.superui-toggle:active .superui-toggle__input:checked ~ .superui-toggle__track {
+  background-color: var(--color-accent-control-active);
+  background-image: none;
+}
+
+/* ─── Focus visible ──────────────────────────────────────────────────────────── */
+
 .superui-toggle__input:focus-visible ~ .superui-toggle__track {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-/* Disabled track */
-.superui-toggle--disabled .superui-toggle__track {
-  background-color: var(--color-background-disabled);
-  border-color: var(--color-border-disabled);
-}
-
-.superui-toggle--disabled .superui-toggle__input:checked ~ .superui-toggle__track {
-  background-color: var(--color-background-disabled);
-  border-color: var(--color-border-disabled);
-}
-
-/* Hover — not-disabled, unchecked */
-.superui-toggle:not(.superui-toggle--disabled):hover .superui-toggle__track {
-  border-color: var(--color-text-default);
-}
-
-/* Hover — checked */
-.superui-toggle:not(.superui-toggle--disabled):hover .superui-toggle__input:checked ~ .superui-toggle__track {
-  background-color: var(--color-background-inverse);
-}
-
-/* ─── Thumb ───────────────────────────────────────────────────────────────────── */
+/* ─── Thumb ──────────────────────────────────────────────────────────────────── */
+/* Grows and moves to the other end when on. The gap at the end is the same as
+   above and below. */
 
 .superui-toggle__thumb {
-  background-color: var(--color-text-subtle);
-  border-radius: var(--radius-component-full);
-  outline: none;
-  transition: transform var(--motion-duration-fast) cubic-bezier(0.27, 1.06, 0.18, 1.00);
+  background-color: var(--toggle-thumb-off);
+  border-radius: var(--toggle-thumb-radius);
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-settle);
 }
 
-/* Checked thumb — grows and becomes inverse-colored */
 .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
-  background-color: var(--color-text-inverse);
+  background-color: var(--toggle-thumb-on);
+  transform: translateX(var(--superui-toggle-travel));
 }
 
-/* Disabled thumb */
-.superui-toggle--disabled .superui-toggle__thumb {
-  background-color: var(--color-text-disabled);
+.superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb:dir(rtl) {
+  transform: translateX(calc(-1 * var(--superui-toggle-travel)));
 }
 
-/* ─── Size: md (default) — track 52x28, thumb 24px checked / 16px unchecked ── */
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Wins over on, hover and press. Off keeps an outline, so it still looks empty. */
+
+.superui-toggle.superui-toggle--disabled .superui-toggle__input:disabled ~ .superui-toggle__track {
+  background-color: var(--color-background-disabled);
+  background-image: none;
+}
+
+.superui-toggle.superui-toggle--disabled .superui-toggle__input:not(:checked) ~ .superui-toggle__track {
+  border-color: var(--color-border-default);
+}
+
+.superui-toggle.superui-toggle--disabled .superui-toggle__input:disabled ~ .superui-toggle__track .superui-toggle__thumb {
+  background-color: var(--color-icon-disabled);
+}
+
+/* ─── Size: md (default) ─────────────────────────────────────────────────────── */
 
 .superui-toggle--md .superui-toggle__track {
-  inline-size: calc(var(--spacing-28) + var(--spacing-24));  /* 52px */
-  block-size: var(--spacing-28);  /* 28px (scale900) */
+  inline-size: var(--size-selection-track-x-medium);
+  block-size: var(--size-selection-track-y-medium);
 }
 
 .superui-toggle--md .superui-toggle__thumb {
-  inline-size: var(--spacing-16);  /* 16px unchecked */
-  block-size: var(--spacing-16);
+  --superui-toggle-travel: calc(
+    var(--size-selection-track-x-medium) - (var(--size-selection-track-y-medium) + var(--size-selection-thumb-medium)) / 2 -
+      var(--border-width-strong) - var(--spacing-component-xs)
+  );
+
+  inline-size: var(--size-selection-thumb-medium-off);
+  block-size: var(--size-selection-thumb-medium-off);
 }
 
 .superui-toggle--md .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
-  inline-size: var(--spacing-24);  /* 24px checked (scale800) */
-  block-size: var(--spacing-24);
-  transform: translateX(var(--spacing-20));  /* scale700 = 20px */
+  inline-size: var(--size-selection-thumb-medium);
+  block-size: var(--size-selection-thumb-medium);
 }
 
-/* ─── Size: sm (compact) — track 40x24 (scale1000 x scale800) ────────────────── */
+/* ─── Size: sm ───────────────────────────────────────────────────────────────── */
 
 .superui-toggle--sm .superui-toggle__track {
-  inline-size: var(--spacing-40);  /* 40px (scale1400) */
-  block-size: var(--spacing-24);   /* 24px (scale800) */
+  inline-size: var(--size-selection-track-x-small);
+  block-size: var(--size-selection-track-y-small);
 }
 
 .superui-toggle--sm .superui-toggle__thumb {
-  inline-size: var(--spacing-12);  /* 12px unchecked */
-  block-size: var(--spacing-12);
+  --superui-toggle-travel: calc(
+    var(--size-selection-track-x-small) - (var(--size-selection-track-y-small) + var(--size-selection-thumb-small)) / 2 -
+      var(--border-width-strong) - var(--spacing-component-xs)
+  );
+
+  inline-size: var(--size-selection-thumb-small-off);
+  block-size: var(--size-selection-thumb-small-off);
 }
 
 .superui-toggle--sm .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
-  inline-size: var(--spacing-16);  /* 16px checked (scale600) */
-  block-size: var(--spacing-16);
-  transform: translateX(var(--spacing-16));  /* scale600 = 16px */
+  inline-size: var(--size-selection-thumb-small);
+  block-size: var(--size-selection-thumb-small);
 }
 
-/* ─── Size: xs — track 28x16, thumb 10/8 ─────────────────────────────────────── */
+/* ─── Size: xs ───────────────────────────────────────────────────────────────── */
 
 .superui-toggle--xs .superui-toggle__track {
-  inline-size: var(--spacing-28);
-  block-size: var(--spacing-16);
-  padding: var(--spacing-2);
+  inline-size: var(--size-selection-track-x-xsmall);
+  block-size: var(--size-selection-track-y-xsmall);
+  padding: var(--spacing-inline-xs);
 }
 
 .superui-toggle--xs .superui-toggle__thumb {
-  inline-size: var(--spacing-8);
-  block-size: var(--spacing-8);
+  --superui-toggle-travel: calc(
+    var(--size-selection-track-x-xsmall) - (var(--size-selection-track-y-xsmall) + var(--size-selection-thumb-xsmall)) / 2 -
+      var(--border-width-strong) - var(--spacing-inline-xs)
+  );
+
+  inline-size: var(--size-selection-thumb-xsmall-off);
+  block-size: var(--size-selection-thumb-xsmall-off);
 }
 
 .superui-toggle--xs .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
-  inline-size: var(--spacing-10);
-  block-size: var(--spacing-10);
-  transform: translateX(var(--spacing-14));
+  inline-size: var(--size-selection-thumb-xsmall);
+  block-size: var(--size-selection-thumb-xsmall);
 }
 
-/* ─── Label text — ParagraphMedium (default) or ParagraphSmall (small) ───────── */
+/* ─── Label text ─────────────────────────────────────────────────────────────── */
 
 .superui-toggle__label {
   vertical-align: middle;
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  font-weight: var(--typography-weight-regular);
-  padding-inline-start: var(--spacing-8);
-  padding-block-start: var(--spacing-4);
+  font-weight: var(--typography-emphasis-regular);
+  padding-inline-start: var(--spacing-component-sm);
+  padding-block-start: var(--spacing-component-xs);
 }
 
 .superui-toggle--sm .superui-toggle__label {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  padding-block-start: var(--spacing-2);
+  padding-block-start: var(--spacing-inline-xs);
 }
 
 .superui-toggle--disabled .superui-toggle__label {
@@ -180,5 +229,17 @@
   .superui-toggle__track,
   .superui-toggle__thumb {
     transition: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the thumb is drawn in the text color. The class names
+   are there twice, so this wins over disabled too. */
+
+@media (forced-colors: active) {
+  .superui-toggle.superui-toggle .superui-toggle__input.superui-toggle__input ~ .superui-toggle__track .superui-toggle__thumb {
+    forced-color-adjust: preserve-parent-color;
+    color: inherit;
+    background-color: currentColor;
   }
 }

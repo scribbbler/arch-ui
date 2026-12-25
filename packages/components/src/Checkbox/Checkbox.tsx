@@ -1,6 +1,7 @@
 import React, { forwardRef, useId, useEffect, useRef } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
+import { useCheckboxGroup } from '../CheckboxGroup';
 import './Checkbox.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -47,7 +48,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   {
     checked = false,
     indeterminate = false,
-    disabled = false,
+    disabled: disabledProp = false,
     isError = false,
     onChange,
     children,
@@ -60,6 +61,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   ref
 ) {
   const generatedId = useId();
+  const group = useCheckboxGroup();
+  const disabled = disabledProp || group.disabled;
   const inputId = idProp ?? `superui-checkbox-${generatedId}`;
 
   /* Apply indeterminate DOM property — cannot be done via HTML attribute */
@@ -102,7 +105,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
         aria-invalid={isError || undefined}
       />
       <span className="superui-checkbox__box" aria-hidden="true">
-        {indeterminate ? <RemoveIcon size={16} /> : checked && <CheckIcon size={16} />}
+        {indeterminate ? <RemoveIcon /> : checked && <CheckIcon />}
       </span>
       {children != null && (
         <span className="superui-checkbox__label">{children}</span>
