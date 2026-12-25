@@ -1,0 +1,24 @@
+{
+  "map-controls": {
+    "bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.md}",
+      "$type": "shadow"
+    },
+    "message-width": {
+      "$value": "{size.column.medium}",
+      "$type": "dimension"
+    }
+  }
+}

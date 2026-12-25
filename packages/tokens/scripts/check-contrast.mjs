@@ -104,6 +104,7 @@ const accentPairs = [
   ...on(['place-marker.bg'], 'place-marker.border', 3, 'place marker and its edge'),
   ...on(['place-marker.bg-selected'], 'place-marker.border-selected', 3, 'chosen place marker and its edge'),
   ...on(['map-marker.badge-bg'], 'map-marker.badge-border', 3, 'badge on a map marker and its edge'),
+  ...on(['map-controls.bg'], 'map-controls.border', 3, 'map controls and their edge'),
 ];
 /* Reported even when they pass: the owner chose these, or WCAG exempts them. Those without a target only have a floor. */
 const accepted = [

@@ -417,6 +417,14 @@ export {
   type LocationDotLabels,
 } from "./LocationDot";
 export { MapRoute, getMapRoutePoint, type MapRouteProps, type MapRouteVariant } from "./MapRoute";
+export {
+  MapControls,
+  DEFAULT_MAP_CONTROLS_LABELS,
+  type MapControlsProps,
+  type MapControlsCorner,
+  type MapControlsLabels,
+  type MapLocateStatus,
+} from "./MapControls";
 
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";
