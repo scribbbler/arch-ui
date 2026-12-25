@@ -327,7 +327,6 @@ export {
 } from "./TableGrid";
 export { TableSemantic, type TableSemanticProps, type TableSemanticSize, type TableSemanticLines } from "./TableSemantic";
 export { TreeView, type TreeViewProps, type TreeNode } from "./TreeView";
-export { MapMarker, type MapMarkerProps, type MapMarkerSize, type MapMarkerVariant } from "./MapMarker";
 export { MessageCard, type MessageCardProps } from "./MessageCard";
 export { TagGroup, type TagGroupProps, type TagItem } from "./TagGroup";
 
@@ -388,6 +387,19 @@ export {
   type CarouselItemSize,
   type CarouselLabels,
 } from "./Carousel";
+export {
+  MapMarker,
+  getMapMarkerAnchor,
+  DEFAULT_MAP_MARKER_LABELS,
+  type MapMarkerProps,
+  type MapMarkerSize,
+  type MapMarkerVariant,
+  type MapMarkerStem,
+  type MapMarkerLabels,
+  type MapAnchor,
+  type MapPosition,
+  type MapTextPlacement,
+} from "./MapMarker";
 
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";

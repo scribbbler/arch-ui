@@ -81,7 +81,7 @@ Layer — Manages z-index stacking context layers.
 Layout — Page-level layout with header, sidebar, content, and footer areas.
 Link — Anchor element with token-based color variants and external link handling.
 List — Semantic list components for bullet, numbered, and description lists.
-MapMarker — A map pin/marker component for location indicators.
+MapMarker — A pin for the places that matter most on a map. It can hold a label, icon, badge and caption, be pressed, and be moved with a pointer or the arrow keys.
 Menu — A list of actions, with submenus, groups, and items to turn on or choose.
 MenuButton — A button that opens a Menu.
 MessageCard — A card component optimized for displaying messages with metadata.

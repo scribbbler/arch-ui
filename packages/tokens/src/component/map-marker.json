@@ -23,6 +23,50 @@
     "size-xxsmall": {
       "$value": "{size.icon.small}",
       "$type": "dimension"
+    },
+    "stem-short": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    },
+    "stem-long": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    },
+    "casing": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "ring-selected": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "lift": {
+      "$value": "{spacing.component.sm}",
+      "$type": "dimension"
+    },
+    "ground": {
+      "$value": "{color.background.overlay}",
+      "$type": "color"
+    },
+    "badge-size": {
+      "$value": "{size.tag.xsmall}",
+      "$type": "dimension"
+    },
+    "badge-bg": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "badge-text": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "badge-border": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "casing-muted": {
+      "$value": "{color.border.control}",
+      "$type": "color"
     }
   }
 }

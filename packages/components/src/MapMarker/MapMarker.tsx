@@ -1,10 +1,22 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from 'react';
+import {
+  CENTER,
+  joinWords,
+  placeOnMap,
+  type MapAnchor,
+  type MapPosition,
+  type MapTextPlacement,
+} from '../map-position/mapPosition';
+import { useMapDrag } from '../map-position/useMapDrag';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { DEFAULT_LABELS, type MapMarkerLabels } from './MapMarker.labels';
 import './MapMarker.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type MapMarkerSize = 'sm' | 'md' | 'lg';
 export type MapMarkerVariant = 'default' | 'active' | 'muted';
+export type MapMarkerStem = 'pointer' | 'short' | 'long' | 'none';
 
 export interface MapMarkerProps {
   /** Text label displayed on or near the marker. */
@@ -15,6 +27,58 @@ export interface MapMarkerProps {
   variant?: MapMarkerVariant;
   /** Additional CSS class names. */
   className?: string;
+
+  /** Drawn in the marker, before the label. Use an icon from @superuikit/icons. */
+  icon?: React.ReactNode;
+  /** What joins the marker to the map. Defaults to 'pointer'. */
+  stem?: MapMarkerStem;
+  /** Text beside the marker, such as the name of a place. */
+  caption?: string;
+  /** Where the caption goes. Defaults to 'bottom'. */
+  captionPlacement?: MapTextPlacement;
+  /** A number or short word on the corner. */
+  badge?: string | number;
+  /** What the badge means, such as "3 places left". Screen readers say it instead of the badge. */
+  badgeLabel?: string;
+  /** The marker people chose. It grows and gets a double edge. */
+  isSelected?: boolean;
+  /** Draws an edge in the opposite color, so the marker shows on light and dark maps. */
+  hasOutline?: boolean;
+  /** Replaces the accessible name, which is made from the label, caption and badge. */
+  'aria-label'?: string;
+
+  /** Where the marker touches the map, in pixels. Leave it out if the map places the marker. */
+  position?: MapPosition;
+  /** Where the marker starts, when it keeps its own position. */
+  defaultPosition?: MapPosition;
+  /** Lets people move the marker with a pointer or the arrow keys. Needs a position. */
+  isDraggable?: boolean;
+  /** Shows the marker lifted. Set it when the map itself does the dragging. */
+  isDragging?: boolean;
+  /** Called while the marker moves. */
+  onPositionChange?: (position: MapPosition) => void;
+  /** Called when the marker has stopped, which is the time to save. */
+  onMoveEnd?: (position: MapPosition) => void;
+  /** Where the marker is, in words, such as an address. Screen readers say each change. */
+  positionText?: string;
+
+  /** Makes the marker a button. */
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  /** Override default labels for internationalisation. */
+  labels?: Partial<MapMarkerLabels>;
+}
+
+/* ─── Anchor ─────────────────────────────────────────────────────────────────── */
+
+/**
+ * The point where a marker touches the map, as a share of its width and height from its top
+ * left corner. Pass it to a map that places the marker itself.
+ *
+ * @example
+ * const { x, y } = getMapMarkerAnchor(); // 0.5 and 1: the middle of the bottom edge
+ */
+export function getMapMarkerAnchor({ stem = 'pointer' }: Pick<MapMarkerProps, 'stem'> = {}): MapAnchor {
+  return stem === 'none' ? CENTER : { x: 0.5, y: 1 };
 }
 
 /* ─── MapMarker ──────────────────────────────────────────────────────────────── */
@@ -29,31 +93,133 @@ export interface MapMarkerProps {
  *
  * @example
  * <MapMarker label="Branch" variant="muted" />
+ *
+ * @example
+ * <MapMarker hasOutline label="Kiln Street" position={{ x: 120, y: 80 }} onClick={open} />
  */
 const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
-  { label, size = 'md', variant = 'default', className },
+  {
+    label,
+    size = 'md',
+    variant = 'default',
+    className,
+    icon,
+    stem = 'pointer',
+    caption,
+    captionPlacement = 'bottom',
+    badge,
+    badgeLabel,
+    isSelected = false,
+    hasOutline = false,
+    'aria-label': ariaLabel,
+    position: positionProp,
+    defaultPosition,
+    isDraggable = false,
+    isDragging = false,
+    onPositionChange,
+    onMoveEnd,
+    positionText,
+    onClick,
+    labels: labelsProp,
+  },
   ref
 ) {
+  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const hintId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+
+  const [ownPosition, setOwnPosition] = useState(defaultPosition);
+  const position = positionProp ?? ownPosition;
+  const canMove = isDraggable && position !== undefined;
+  const isMoving = useMapDrag({
+    rootRef,
+    buttonRef,
+    position,
+    isEnabled: canMove,
+    onMove: (to) => {
+      if (!positionProp) setOwnPosition(to);
+      onPositionChange?.(to);
+    },
+    onMoveEnd: (to) => onMoveEnd?.(to),
+  });
+
+  const isButton = Boolean(onClick) || canMove;
+  const isLifted = isDragging || isMoving;
+  const placed = placeOnMap(position, getMapMarkerAnchor({ stem }));
+  const name = ariaLabel || joinWords([label, caption, badgeLabel ?? badge]) || labels.marker;
+
   const classes = [
     'superui-map-marker',
     `superui-map-marker--${size}`,
     `superui-map-marker--${variant}`,
+    icon && !label && 'superui-map-marker--icon-only',
+    hasOutline && 'superui-map-marker--outlined',
+    isSelected && 'superui-map-marker--selected',
+    isLifted && 'superui-map-marker--lifted',
+    canMove && 'superui-map-marker--draggable',
+    placed.className,
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  return (
-    <div ref={ref} className={classes} role="img" aria-label={label || 'Map marker'}>
-      <div className="superui-map-marker__pin">
-        <div className="superui-map-marker__head superui-map-marker__head--rounded">
+  const pin = (
+    <>
+      {isLifted && <span className="superui-map-marker__drag-shadow" aria-hidden="true" />}
+      <span className="superui-map-marker__body">
+        <span className="superui-map-marker__head superui-map-marker__head--rounded">
+          {icon && <span className="superui-map-marker__icon" aria-hidden="true">{icon}</span>}
           {label && <span className="superui-map-marker__label">{label}</span>}
-        </div>
-        <div className="superui-map-marker__tail" aria-hidden="true" />
-      </div>
+        </span>
+        {stem === 'pointer' && <span className="superui-map-marker__tail" aria-hidden="true" />}
+        {(stem === 'short' || stem === 'long') && (
+          <span className={`superui-map-marker__needle superui-map-marker__needle--${stem}`} aria-hidden="true" />
+        )}
+        {badge !== undefined && <span className="superui-map-marker__badge"><bdi>{badge}</bdi></span>}
+      </span>
+      {caption && <span className={`superui-map-text superui-map-text--${captionPlacement}`}><bdi>{caption}</bdi></span>}
+    </>
+  );
+
+  return (
+    <div
+      ref={rootRef}
+      className={classes}
+      style={placed.style}
+      {...(!isButton && { role: 'img', 'aria-label': name })}
+    >
+      {isButton ? (
+        <button
+          ref={buttonRef}
+          type="button"
+          className="superui-map-marker__pin superui-map-marker__pin--button"
+          aria-label={name}
+          aria-pressed={onClick ? isSelected : undefined}
+          aria-describedby={canMove ? hintId : undefined}
+          onClick={onClick}
+        >
+          {pin}
+        </button>
+      ) : (
+        <div className="superui-map-marker__pin">{pin}</div>
+      )}
+      {canMove && (
+        <>
+          <span id={hintId}>
+            <VisuallyHidden>{labels.move}</VisuallyHidden>
+          </span>
+          <span role="status">
+            <VisuallyHidden>{positionText}</VisuallyHidden>
+          </span>
+        </>
+      )}
     </div>
   );
 });
 
 export { MapMarker };
 export default MapMarker;
+export type { MapMarkerLabels } from './MapMarker.labels';
+export { DEFAULT_LABELS as DEFAULT_MAP_MARKER_LABELS } from './MapMarker.labels';

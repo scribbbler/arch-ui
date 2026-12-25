@@ -40,11 +40,6 @@
       "count": 1
     }
   },
-  "apps/storybook/src/MapMarker.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "apps/storybook/src/MessageCard.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -210,11 +205,6 @@
   },
   "packages/components/src/Locale/index.ts": {
     "superui/manifest-required": {
-      "count": 1
-    }
-  },
-  "packages/components/src/MapMarker/MapMarker.css": {
-    "superui/no-physical-properties": {
       "count": 1
     }
   },

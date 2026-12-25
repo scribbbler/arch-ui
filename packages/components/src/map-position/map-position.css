@@ -1,0 +1,86 @@
+/* Shared by the parts that go on a map. See decision 0027.
+   All values must be var(--token-name). */
+
+/* ─── Place ──────────────────────────────────────────────────────────────────── */
+/* A map isn't mirrored in right-to-left pages, so this always counts from the top left. */
+
+.superui-map-placed {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform: translate(
+    calc(var(--superui-map-x) - var(--superui-map-anchor-x)),
+    calc(var(--superui-map-y) - var(--superui-map-anchor-y))
+  );
+}
+
+/* ─── Name beside a marker ───────────────────────────────────────────────────── */
+/* It hangs outside the marker, so it never moves the point that touches the map. The edge
+   around the letters keeps them readable on any map. */
+
+.superui-map-text {
+  position: absolute;
+  inline-size: max-content;
+  max-inline-size: var(--size-container-xxsmall);
+  color: var(--color-text-default);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-label-small-line-height);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-shadow:
+    var(--border-width-strong) 0 var(--color-background-default),
+    calc(-1 * var(--border-width-strong)) 0 var(--color-background-default),
+    0 var(--border-width-strong) var(--color-background-default),
+    0 calc(-1 * var(--border-width-strong)) var(--color-background-default),
+    var(--border-width-default) var(--border-width-default) var(--color-background-default),
+    calc(-1 * var(--border-width-default)) var(--border-width-default) var(--color-background-default),
+    var(--border-width-default) calc(-1 * var(--border-width-default)) var(--color-background-default),
+    calc(-1 * var(--border-width-default)) calc(-1 * var(--border-width-default)) var(--color-background-default);
+}
+
+.superui-map-text--top,
+.superui-map-text--bottom {
+  inset-inline-start: 50%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+[dir='rtl'] .superui-map-text--top,
+[dir='rtl'] .superui-map-text--bottom {
+  transform: translateX(50%);
+}
+
+.superui-map-text--top {
+  inset-block-end: calc(100% + var(--spacing-component-xs));
+}
+
+.superui-map-text--bottom {
+  inset-block-start: calc(100% + var(--spacing-component-xs));
+}
+
+.superui-map-text--start,
+.superui-map-text--end {
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.superui-map-text--start {
+  inset-inline-end: calc(100% + var(--spacing-component-xs));
+  text-align: end;
+}
+
+.superui-map-text--end {
+  inset-inline-start: calc(100% + var(--spacing-component-xs));
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the edge around the letters, so they get a background. */
+
+@media (forced-colors: active) {
+  .superui-map-text {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}

@@ -1,16 +1,33 @@
 {
   "name": "MapMarker",
   "version": "1.0.0",
-  "description": "A map pin/marker component for location indicators. Renders a visual marker with an optional label, available in three sizes and three visual variants.",
+  "description": "A pin for the places that matter most on a map. It can hold a label, icon, badge and caption, be pressed, and be moved with a pointer or the arrow keys.",
   "status": "stable",
   "accessibility": {
-    "role": "img",
-    "keyboardInteraction": [],
-    "ariaAttributes": ["aria-label"],
+    "role": "img, or button when it can be pressed or moved",
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown",
+      "Shift",
+      "Escape"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-pressed",
+      "aria-describedby"
+    ],
     "notes": [
-      "The marker uses role='img' with an aria-label derived from the label prop.",
-      "When label text is visible, aria-label still provides the accessible name for the entire marker graphic.",
-      "The marker is presentational — it does not receive focus unless placed inside an interactive container."
+      "Without onClick or isDraggable the marker is role='img'. Its name is made from the label, caption and badge, or set with aria-label.",
+      "With onClick or isDraggable the marker holds a button with the same name. With onClick it has aria-pressed, which follows isSelected.",
+      "A marker that can be moved listens to the arrow keys: 8 pixels a press, 1 with Shift. Escape puts it back where it was. A hidden hint says so.",
+      "positionText is a polite live region. Pass an address, because pixels mean nothing to people.",
+      "The area that can be pressed is at least 44 by 44 pixels.",
+      "isSelected grows the marker and adds a second edge, so color is never the only sign."
     ]
   },
   "props": {
@@ -27,7 +44,97 @@
     "variant": {
       "type": "'default' | 'active' | 'muted'",
       "default": "default",
-      "description": "Visual variant of the marker."
+      "description": "Visual variant of the marker. 'active' looks like 'default'. To show the chosen marker, use isSelected."
+    },
+    "icon": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Drawn in the marker, before the label."
+    },
+    "stem": {
+      "type": "'pointer' | 'short' | 'long' | 'none'",
+      "default": "pointer",
+      "description": "What joins the marker to the map. Without a stem, the middle of the marker touches the map."
+    },
+    "caption": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Text beside the marker, such as the name of a place."
+    },
+    "captionPlacement": {
+      "type": "'top' | 'bottom' | 'start' | 'end'",
+      "default": "bottom",
+      "description": "Where the caption goes."
+    },
+    "badge": {
+      "type": "string | number",
+      "default": "undefined",
+      "description": "A number or short word on the corner."
+    },
+    "badgeLabel": {
+      "type": "string",
+      "default": "undefined",
+      "description": "What the badge means, such as \"3 places left\". Screen readers say it instead of the badge."
+    },
+    "isSelected": {
+      "type": "boolean",
+      "default": false,
+      "description": "The marker people chose. It grows and gets a double edge."
+    },
+    "hasOutline": {
+      "type": "boolean",
+      "default": false,
+      "description": "Draws an edge in the opposite color, so the marker shows on light and dark maps. Turn it on for every marker on a real map."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Replaces the accessible name."
+    },
+    "position": {
+      "type": "MapPosition",
+      "default": "undefined",
+      "description": "Where the marker touches the map, in pixels, { x, y }, from the top left corner of the box that holds the parts. Leave it out if the map places the element."
+    },
+    "defaultPosition": {
+      "type": "MapPosition",
+      "default": "undefined",
+      "description": "Where the marker starts, when it keeps its own position."
+    },
+    "isDraggable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Lets people move the marker with a pointer or the arrow keys. Needs position or defaultPosition."
+    },
+    "isDragging": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the marker lifted. Set it when the map itself does the dragging."
+    },
+    "onPositionChange": {
+      "type": "(position: MapPosition) => void",
+      "default": "undefined",
+      "description": "Called while the marker moves."
+    },
+    "onMoveEnd": {
+      "type": "(position: MapPosition) => void",
+      "default": "undefined",
+      "description": "Called when the marker has stopped, which is the time to save."
+    },
+    "positionText": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Where the marker is, in words, such as an address. Screen readers say each change."
+    },
+    "onClick": {
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "default": "undefined",
+      "description": "Makes the marker a button."
+    },
+    "labels": {
+      "type": "Partial<MapMarkerLabels>",
+      "default": "{ marker: 'Map marker', move: 'Press the arrow keys to move. Hold Shift for small steps. Press Escape to put it back.' }",
+      "description": "Override default labels for internationalisation."
     },
     "className": {
       "type": "string",
@@ -38,37 +145,78 @@
   "usage": {
     "do": [
       "Provide a label for accessibility when the marker indicates a meaningful location.",
-      "Use the active variant to highlight the currently selected marker.",
+      "Set hasOutline on every marker on a real map.",
+      "Use isSelected for the chosen marker.",
       "Use the muted variant for background or secondary markers.",
-      "Use consistent sizing across markers in the same view."
+      "Use consistent sizing across markers in the same view.",
+      "Use getMapMarkerAnchor to tell a map which point touches the ground.",
+      "Show the same places in a list too. A map is hard to use without sight."
     ],
     "dont": [
       "Do not use MapMarker for general icons — use Icon components instead.",
-      "Do not place interactive elements inside MapMarker — wrap it in a button if it needs to be clickable.",
-      "Do not use MapMarker outside of map or location contexts."
+      "Do not wrap MapMarker in a button — pass onClick.",
+      "Do not use MapMarker outside of map or location contexts.",
+      "Do not make dragging the only way to choose a place. Offer a search field or the middle of the map too."
     ]
   },
   "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-default",
+    "color-background-hover",
     "color-background-inverse",
+    "color-background-inverse-hover",
     "color-background-muted",
+    "color-border-focus",
     "color-text-default",
     "color-text-inverse",
+    "map-marker-badge-bg",
+    "map-marker-badge-border",
+    "map-marker-badge-size",
+    "map-marker-badge-text",
+    "map-marker-casing",
+    "map-marker-ground",
+    "map-marker-lift",
     "map-marker-max-width",
+    "map-marker-ring-selected",
     "map-marker-shadow",
     "map-marker-size-small",
     "map-marker-size-xsmall",
     "map-marker-size-xxsmall",
+    "map-marker-stem-long",
+    "map-marker-stem-short",
     "map-marker-stem-width",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
     "radius-component-full",
     "radius-component-md",
+    "size-container-xxsmall",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-icon-small",
     "size-mark-large",
     "size-mark-medium",
     "size-mark-xsmall",
+    "size-scale-selected-subtle",
+    "size-target-minimum",
     "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xs",
+    "spacing-focus-offset",
+    "typography-family-body",
+    "typography-line-height-single",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-font-weight",
-    "typography-scale-paragraph-small-font-size"
+    "typography-scale-label-small-line-height",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight",
+    "typography-scale-paragraph-small-font-size",
+    "z-semantic-raised"
+  ],
+  "relatedComponents": [
+    "PlaceMarker",
+    "MapLabel",
+    "MapRoute"
   ]
 }
