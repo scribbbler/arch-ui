@@ -1,0 +1,141 @@
+{
+  "name": "AiPrompt",
+  "version": "1.0.0",
+  "description": "The message box of a conversation with AI, with Send and Stop. AiSuggestions offers questions to start with or to ask next.",
+  "category": "ai",
+  "status": "stable",
+  "anatomy": {
+    "description": "A label, a box that grows with its text, and one button at the end.",
+    "parts": [
+      { "name": "label", "description": "What people can ask.", "required": true },
+      { "name": "box", "description": "One line at first. Grows, then scrolls.", "required": true },
+      { "name": "button", "description": "Send, or Stop while an answer comes in.", "required": true },
+      { "name": "note", "description": "A short reminder under the box.", "required": false }
+    ]
+  },
+  "accessibility": {
+    "role": "textbox",
+    "ariaAttributes": [
+      "aria-describedby"
+    ],
+    "keyboardInteraction": [
+      "Enter: sends the message",
+      "Shift+Enter: adds a line",
+      "Enter while typing Japanese, Chinese or Korean: finishes the word, and doesn't send",
+      "Tab: goes to Send or Stop"
+    ],
+    "notes": [
+      "Focus stays in the box after sending and stopping.",
+      "Stop takes the place of Send, so it is always the next Tab stop after the box. A second click right after Send doesn't press it.",
+      "People can go on writing while an answer comes in. Enter then doesn't send, and a short text says why, on screen and to screen readers.",
+      "The label is visible. Hide it with isLabelHidden only when a heading close by says the same.",
+      "After a tap on a suggestion on a touch screen, focus goes to the conversation, so the on-screen keyboard stays closed."
+    ]
+  },
+  "props": {
+    "label": { "type": "string", "required": true, "description": "What people can ask, such as \"Ask about classes or glazes\"." },
+    "isLabelHidden": { "type": "boolean", "default": "false", "description": "Hides the label on screen. Screen readers still say it." },
+    "onSend": { "type": "(message: string) => void", "required": true, "description": "Called with the message, without spaces around it. The box is then emptied." },
+    "value": { "type": "string", "default": "undefined", "description": "The text, if your app keeps it." },
+    "defaultValue": { "type": "string", "default": "''", "description": "The text at the start, if the box keeps it itself." },
+    "onChange": { "type": "(value: string) => void", "default": "undefined", "description": "Called with the new text on every change, and with an empty text after sending." },
+    "isWorking": { "type": "boolean", "default": "false", "description": "An answer is on its way. Shows Stop in place of Send." },
+    "onStop": { "type": "() => void", "default": "undefined", "description": "Called when people press Stop. Without it, the button stays Send, and is off while isWorking." },
+    "note": { "type": "React.ReactNode", "default": "undefined", "description": "A short reminder under the box, such as \"AI can make mistakes\"." },
+    "disabled": { "type": "boolean", "default": "false", "description": "Turns off the box and the button." },
+    "labels": { "type": "Partial<AiPromptLabels>", "default": "undefined", "description": "Replaces the built-in words: send ('Send'), stop ('Stop'), wait ('Wait for the answer, or press Stop.')." },
+    "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+    "ref": { "type": "Ref<HTMLTextAreaElement>", "default": "undefined", "description": "Points to the text box." }
+  },
+  "subComponents": {
+    "AiSuggestions": {
+      "description": "Questions people can ask with one press.",
+      "props": {
+        "items": { "type": "string[]", "required": true, "description": "The questions, in the words a person would use." },
+        "onSelect": { "type": "(question: string) => void", "required": true, "description": "Called with the question that people pressed. Usually you send it." },
+        "label": { "type": "string", "default": "labels.suggestions, hidden", "description": "A few visible words above the questions." },
+        "layout": { "type": "'list' | 'inline'", "default": "list", "description": "list for a start screen, inline for what to ask next." },
+        "labels": { "type": "Partial<AiSuggestionsLabels>", "default": "undefined", "description": "Replaces the built-in words: suggestions ('Suggested questions')." },
+        "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+        "ref": { "type": "Ref<HTMLDivElement>", "default": "undefined", "description": "Points to the root element." }
+      }
+    }
+  },
+  "states": {
+    "empty": "Send is off.",
+    "typing": "Thick outline. Send is on.",
+    "working": "Stop in place of Send. The text stays.",
+    "waiting": "Enter was pressed while working. A text under the box says why nothing was sent.",
+    "disabled": "Gray, and can't be used."
+  },
+  "usage": {
+    "do": [
+      "Say in the label what people can ask about.",
+      "Set isWorking until the answer is done, stopped or failed.",
+      "Put the text back with value if the message could not be sent.",
+      "Offer three or four suggestions that really work."
+    ],
+    "doNot": [
+      "Do not turn off the box while an answer comes in.",
+      "Do not put it inside another form.",
+      "Do not use it for a normal comment field. Use Textarea."
+    ]
+  },
+  "examples": [
+    { "title": "With Stop", "code": "<AiPrompt label=\"Ask about classes or glazes\" onSend={ask} isWorking={isWorking} onStop={stop} />" },
+    { "title": "Suggestions", "code": "<AiSuggestions items={[\"Which class is best for a beginner?\", \"How long does a firing take?\"]} onSelect={ask} />" }
+  ],
+  "relatedComponents": [
+    "AiChat",
+    "AiMessage",
+    "Textarea"
+  ],
+  "tokens": [
+    "ai-prompt-max-height",
+    "ai-prompt-max-height-short",
+    "ai-prompt-radius",
+    "border-width-control",
+    "border-width-default",
+    "border-width-divider",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
+    "color-background-hover",
+    "color-border-control",
+    "color-border-divider",
+    "color-border-focus",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-border",
+    "color-field-border-disabled",
+    "color-field-border-typing",
+    "color-field-label",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-subtle",
+    "color-text-default",
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-md",
+    "size-control-medium",
+    "size-icon-medium",
+    "size-target-minimum",
+    "spacing-component-md",
+    "spacing-component-sm",
+    "spacing-control-gap-small",
+    "spacing-field-label-gap",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "typography-emphasis-medium",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
+  ]
+}

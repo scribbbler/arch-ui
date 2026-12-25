@@ -450,6 +450,16 @@ export {
   type AiMessageStatus,
 } from "./AiMessage";
 export {
+  AiPrompt,
+  AiSuggestions,
+  DEFAULT_AI_PROMPT_LABELS,
+  DEFAULT_AI_SUGGESTIONS_LABELS,
+  type AiPromptLabels,
+  type AiPromptProps,
+  type AiSuggestionsLabels,
+  type AiSuggestionsProps,
+} from "./AiPrompt";
+export {
   AiSource,
   AiSourceList,
   isSafeAiLink,
