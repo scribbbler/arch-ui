@@ -1,0 +1,215 @@
+---
+sidebar_label: Carousel
+title: "Carousel"
+description: "Use a carousel to let people browse a row of cards or pictures without leaving the page."
+keywords: [slider, slideshow, gallery, horizontal scroll, card row]
+eyebrow: "CONTENT DISPLAY"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Carousel } from '../../../../packages/components/src/Carousel';
+import { Card, CardBody } from '../../../../packages/components/src/Card';
+import { Tile } from '../../../../packages/components/src/Tile';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-24)', margin: 'var(--spacing-16) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>{children}</div>
+);
+
+export const classes = [
+  ['Wheel for beginners', 'Monday, 6 pm'], ['Hand building', 'Tuesday, 10 am'], ['Glaze lab', 'Wednesday, 6 pm'],
+  ['Slab plates', 'Thursday, 7 pm'], ['Open studio', 'Friday, 2 pm'], ['Teapots', 'Saturday, 10 am'],
+  ['Family clay', 'Saturday, 2 pm'], ['Raku firing', 'Sunday, 11 am'],
+];
+
+export const cards = classes.map(([name, time]) => (
+  <Card key={name}><CardBody><strong>{name}</strong><br />{time}</CardBody></Card>
+));
+
+export const glazes = ['Celadon', 'Tenmoku', 'Shino', 'Copper red', 'Ash', 'Oribe', 'Matte white', 'Clear'].map((name) => <Tile key={name}>{name}</Tile>);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <Carousel label="Classes this week" header={<strong>Classes this week</strong>}>{cards}</Carousel>
+</Demo>
+
+People swipe, scroll, or press the arrows. The next card peeks in, so they know there is more.
+
+## Pick a size
+
+| Name | Choose it when |
+|------|----------------|
+| **Medium**<br /><small>`medium`</small> | Cards hold a title and a line or two. Not sure which to pick? Start here. |
+| **Small**<br /><small>`small`</small> | Items are mostly a picture or a short word. |
+| **Large**<br /><small>`large`</small> | Cards hold more to read, or a big picture. |
+| **One at a time**<br /><small>`full`</small> | Each item deserves full attention, like photos of one bowl. |
+| **Own width**<br /><small>`auto`</small> | Items differ in width, like glaze names. |
+
+If people need to compare everything, show a grid or a list. If the order matters, like the steps of a booking, use [progress steps](./progress-steps).
+
+### One at a time
+
+<Demo>
+  <Carousel label="Classes, one at a time" itemSize="full">{cards.slice(0, 4)}</Carousel>
+</Demo>
+
+### Own width
+
+<Demo>
+  <Carousel label="Glazes" itemSize="auto">{glazes}</Carousel>
+</Demo>
+
+## Watch out for
+
+- **Many people never reach the end.** Put the best items first, and link to a page with all of them.
+- **Nothing important should hide there.** Keep prices, warnings and deadlines where people see them right away.
+- **The arrows go away when everything fits.** On a wide screen, a short row looks like a plain row of cards.
+- **Searching the page skips hidden items.** The browser only finds words in items that are in view.
+
+## Make it work for everyone
+
+- **Give the row a name.** People who hear the screen read aloud use it to decide if they want to go in.
+- **Let people set the pace.** The row never moves by itself, so nobody has to chase a card.
+- **Describe each picture** that says something the words don't.
+
+## Choose the words
+
+Name the row after what is in it.
+
+| Instead of | Write |
+|------------|-------|
+| Featured | Classes this week |
+| Carousel | Photos of the studio |
+| You may also like | Glazes that suit stoneware |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Card, CardBody, Carousel, Heading } from '@superuikit/components';
+
+const classes = [
+  { name: 'Wheel for beginners', time: 'Monday, 6 pm' },
+  { name: 'Hand building', time: 'Tuesday, 10 am' },
+  { name: 'Glaze lab', time: 'Wednesday, 6 pm' },
+  { name: 'Slab plates', time: 'Thursday, 7 pm' },
+  { name: 'Open studio', time: 'Friday, 2 pm' },
+];
+
+export function ClassesThisWeek() {
+  return (
+    <Carousel
+      label="Classes this week"
+      header={<Heading level={2} size="small">Classes this week</Heading>}
+    >
+      {classes.map(({ name, time }) => (
+        <Card key={name}>
+          <CardBody>
+            <strong>{name}</strong>
+            <br />
+            {time}
+          </CardBody>
+        </Card>
+      ))}
+    </Carousel>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Import `Carousel` from `@superuikit/components`.
+- Always set `label`. It is not shown, so also set `header` if people should see a title.
+- Pass one child per item, each with a `key`.
+- Set `index` and `onIndexChange` together to control it. Use `defaultIndex` only to choose where it starts.
+- Never move `index` on a timer.
+- Never put a carousel in a carousel.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Medium | `<Carousel>` |
+| Small | `<Carousel itemSize="small">` |
+| Large | `<Carousel itemSize="large">` |
+| One at a time | `<Carousel itemSize="full">` |
+| Own width | `<Carousel itemSize="auto">` |
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | required | Name of the row for screen readers |
+| `children` | `ReactNode` | | The items |
+| `header` | `ReactNode` | | Shown on the same line as the buttons |
+| `itemSize` | `'small' \| 'medium' \| 'large' \| 'full' \| 'auto'` | `'medium'` | How wide the items are |
+| `index` | `number` | | First item in view, from 0. Controls the row |
+| `defaultIndex` | `number` | `0` | First item in view at the start |
+| `onIndexChange` | `(index: number) => void` | | Runs after the row stops at another item |
+| `labels` | `Partial<CarouselLabels>` | English | Words: `carousel`, `item`, `previous`, `next`, `position`, `showing` |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref<HTMLElement>` | | Points to the root `<section>` |
+
+Other HTML attributes go to the root element.
+
+<h2 id="sizes">Sizes</h2>
+
+How many items fit side by side. The width is that of the carousel, not the window.
+
+| Width | `small` | `medium` | `large` | `full` |
+|-------|------|------|------|------|
+| Under 480px | 2 | 1 | 1 | 1 |
+| 480px | 3 | 2 | 1 | 1 |
+| 768px | 4 | 3 | 2 | 1 |
+| 1024px | 6 | 4 | 3 | 1 |
+
+At 320px a small item is about 130px wide. Long words don't fit there.
+
+<h2 id="states">States</h2>
+
+- **Start and end:** the button that can't go further is unavailable, and keeps focus.
+- **Everything fits:** no buttons and no count. The header stays.
+- **One item:** as above. Under 480px it fills the width.
+- **Resized:** the first item in view stays first.
+
+<h2 id="limits">Known limits</h2>
+
+- The last items share one stop. With 8 items and room for 4, `onIndexChange` never goes above 4.
+- Items out of view are `inert`, so the browser's search on the page doesn't find them.
+- `inert` needs React 19.
+- Before JavaScript loads, the buttons show even if everything fits.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The root is a named region that a screen reader announces as a carousel. Each item is named by its place, such as "3 of 8".
+- Buttons come before the items. Enter and Space press them.
+- Tab reaches items in view and the one that peeks in, which then moves into view.
+- If the items hold nothing to focus, the row itself takes Tab, and the left and right arrow keys move it.
+- The count is announced after each move.
+- With reduced motion, the row jumps.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `carousel-gap` | Space between items, 12px |
+| `carousel-peek` | How much of the next item shows, 32px |
+| `color-text-subtle` | Count |
+| `color-border-focus` | Ring around a focused row |
+
+<h2 id="release-notes">Release notes</h2>
+
+New.
+
+</TabItem>
+</Tabs>

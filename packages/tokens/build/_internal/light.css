@@ -772,6 +772,8 @@
   --card-shadow: var(--shadow-component-none);
   --card-divider: var(--color-border-divider);
   --card-thumbnail-size: var(--size-slot-xxlarge);
+  --carousel-gap: var(--spacing-container-gap-medium);
+  --carousel-peek: var(--spacing-container-padding-xlarge);
   --checkbox-size: var(--size-selection-box);
   --checkbox-radius: var(--radius-component-sm);
   --checkbox-border-width: var(--border-width-strong);

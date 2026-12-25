@@ -1,0 +1,12 @@
+{
+  "carousel": {
+    "gap": {
+      "$value": "{spacing.container.gap-medium}",
+      "$type": "dimension"
+    },
+    "peek": {
+      "$value": "{spacing.container.padding-xlarge}",
+      "$type": "dimension"
+    }
+  }
+}

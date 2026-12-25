@@ -1,0 +1,99 @@
+{
+  "name": "Carousel",
+  "version": "1.0.0",
+  "description": "A row of cards or pictures that people swipe, scroll, or move with previous and next buttons. The next item peeks in, and the row never moves by itself.",
+  "status": "stable",
+  "accessibility": {
+    "role": "region",
+    "keyboardInteraction": ["Tab", "Enter", "Space", "ArrowLeft", "ArrowRight"],
+    "ariaAttributes": ["aria-label", "aria-roledescription", "aria-live", "aria-disabled", "aria-controls"],
+    "notes": [
+      "The root is a named region with aria-roledescription=\"carousel\". Each item is a group named by its place, such as \"3 of 8\".",
+      "The previous and next buttons come before the items. At the end of the row the button gets aria-disabled, so it keeps focus.",
+      "Items that are out of view are inert: Tab and screen readers skip them until they are shown. An item that peeks in can be reached, and then moves into view.",
+      "An item that has focus is never made inert.",
+      "The count is a polite live region, so a screen reader says what is in view after a move.",
+      "If the items hold nothing to focus, the row itself can be reached with Tab and moved with the left and right arrow keys.",
+      "With reduced motion, the row jumps instead of sliding."
+    ]
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "What the row holds, such as \"Classes this week\". Screen readers say it. It is not shown."
+    },
+    "children": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "The items. Each child is one item."
+    },
+    "header": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Shown on the same line as the buttons, such as a Heading."
+    },
+    "itemSize": {
+      "type": "'small' | 'medium' | 'large' | 'full' | 'auto'",
+      "default": "medium",
+      "description": "How wide the items are. The number side by side follows the width of the carousel, not the window. 'full' shows one at a time. 'auto' keeps the width each item has."
+    },
+    "index": {
+      "type": "number",
+      "default": "undefined",
+      "description": "The first item in view, counted from 0. Set it to control the carousel, together with onIndexChange."
+    },
+    "defaultIndex": {
+      "type": "number",
+      "default": 0,
+      "description": "The first item in view at the start, when you don't control it."
+    },
+    "onIndexChange": {
+      "type": "(index: number) => void",
+      "default": "undefined",
+      "description": "Called with the first item in view, after the row stops at another item. The last items can share one stop, so the highest index is often lower than the number of items minus 1."
+    },
+    "labels": {
+      "type": "Partial<CarouselLabels>",
+      "default": "{ carousel: 'carousel', item: 'slide', previous: 'Previous', next: 'Next', position: (item, total) => `${item} of ${total}`, showing: (first, last, total) => first === last ? `${first} of ${total}` : `${first}–${last} of ${total}` }",
+      "description": "Override default labels for internationalisation."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the root element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Set label to what the row holds.",
+      "Use it for things people browse, such as classes, photos or related items.",
+      "Put the most useful items first. Many people never reach the end.",
+      "Offer a page with all the items when there are more than about ten."
+    ],
+    "dont": [
+      "Do not hide anything people need, such as a price or a warning, in a later item.",
+      "Do not move the row on a timer.",
+      "Do not put a carousel in a carousel.",
+      "Do not use it for steps that have an order. Use ProgressSteps."
+    ]
+  },
+  "tokens": [
+    "border-width-focus",
+    "carousel-gap",
+    "carousel-peek",
+    "color-border-focus",
+    "color-text-default",
+    "color-text-subtle",
+    "motion-semantic-delay-short",
+    "radius-component-md",
+    "spacing-component-lg",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
+  ],
+  "relatedComponents": ["Card", "Tile", "PageControl", "AspectRatioBox"]
+}

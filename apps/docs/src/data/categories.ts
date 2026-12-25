@@ -249,6 +249,7 @@ export const componentCategories: ComponentCategory[] = [
     members: [
       'accordion',
       'card',
+      'carousel',
       'tile',
       'list',
       'list-item',

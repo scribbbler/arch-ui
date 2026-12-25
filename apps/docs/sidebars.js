@@ -146,6 +146,7 @@ const sidebars = {
       items: [
         'components/accordion',
         'components/avatar',
+        'components/carousel',
         'components/draggable-list',
         'components/list-item',
         'components/list',

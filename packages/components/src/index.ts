@@ -380,6 +380,15 @@ export { Tile, type TileProps } from "./Tile";
 export { TileGroup, type TileGroupProps } from "./TileGroup";
 export { AppShell, type AppShellProps } from "./AppShell";
 
+// --- Carousel and maps ---
+export {
+  Carousel,
+  DEFAULT_CAROUSEL_LABELS,
+  type CarouselProps,
+  type CarouselItemSize,
+  type CarouselLabels,
+} from "./Carousel";
+
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";
 export { TabsMotion, type TabsMotionProps, type TabMotionItem, type TabsMotionFill } from "./TabsMotion";

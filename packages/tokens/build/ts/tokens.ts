@@ -778,6 +778,8 @@ export const tokens = {
   "cardShadow": "var(--card-shadow)",
   "cardDivider": "var(--card-divider)",
   "cardThumbnailSize": "var(--card-thumbnail-size)",
+  "carouselGap": "var(--carousel-gap)",
+  "carouselPeek": "var(--carousel-peek)",
   "checkboxSize": "var(--checkbox-size)",
   "checkboxRadius": "var(--checkbox-radius)",
   "checkboxBorderWidth": "var(--checkbox-border-width)",
