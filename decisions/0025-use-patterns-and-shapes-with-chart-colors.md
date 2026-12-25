@@ -31,7 +31,7 @@ Super UI is mostly black and white, with one accent. A chart with several groups
 - **Lines and dots** have shapes. High contrast mode adds dashes.
 - **Bubbles** are all circles, because sizes of different shapes are hard to compare. They have the patterns.
 - **Groups with an order**, such as levels, can use five steps from light to dark with `colors="scale"`.
-- **Up and down** in a waterfall are blue and orange, not green and red. Going down also has a pattern, and going up has a plus.
+- **Up and down** in a waterfall are blue and orange, not green and red. Each has its own pattern, and going up has a plus. Totals are black or near white, never the accent, because a blue accent would look like going up.
 
 The tokens are `color-chart-category-1` to `8`, `color-chart-scale-1` to `5`, five from `color-chart-above-strong` to `color-chart-below-strong`, and `color-chart-rest` for the gray groups. All of them have at least 3:1 contrast with the page, with gray areas and with raised cards. The token checks fail if that changes.
 

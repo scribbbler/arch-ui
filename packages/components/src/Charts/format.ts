@@ -89,7 +89,8 @@ export function createNumbers(format: ChartNumberFormat, locale: string): Number
       const steps = format.style === 'percent' ? step * 100 : step;
       const digits = Math.min(20, Math.max(0, -Math.floor(Math.log10(steps) + 1e-9)));
       const inFull = values.map((value) =>
-        write(value, { ...format, minimumFractionDigits: digits, maximumFractionDigits: digits })
+        /* 0.0000000 is hard to read as zero. */
+        write(value, value === 0 && digits > 3 ? { ...format, maximumFractionDigits: 0 } : { ...format, minimumFractionDigits: digits, maximumFractionDigits: digits })
       );
       const small = size > 0 && size < TINY;
       if (size < 1e4 && !small) return inFull;

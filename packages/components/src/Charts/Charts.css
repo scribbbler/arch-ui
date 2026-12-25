@@ -523,6 +523,11 @@
     --superui-chart-color: CanvasText;
   }
 
+  /* The first group is solid too, so this one needs a color of its own. */
+  .superui-chart .superui-chart-slot--rest {
+    --superui-chart-color: GrayText;
+  }
+
   .superui-chart__pattern,
   .superui-chart__pattern--quiet {
     stroke: Canvas;

@@ -100,6 +100,7 @@ describe('data', () => {
   });
 
   it('spreads groups with an order over the whole scale', () => {
+    expect(toSeries([], ['a', 'b'] as const).map((item) => item.name)).toEqual(['a', 'b']);
     expect(toSeries([], ['a', 'b', 'c'], 'scale').map((item) => item.slot.color)).toEqual(['scale-1', 'scale-3', 'scale-5']);
   });
 
@@ -238,6 +239,7 @@ describe('numbers', () => {
     const { axis } = createNumbers({}, 'en-US');
     expect(axis(niceTicks(0, 9e9, { count: 3 }))).toEqual(['0', '5B', '10B']);
     expect(axis(niceTicks(0, 0.5, { count: 2 }))).toEqual(['0.0', '0.5']);
+    expect(axis(niceTicks(0, 1e-4, { count: 1 }))[0]).toBe('0');
     expect(axis(niceTicks(0, 5e-7, { count: 1 }))).toEqual(['0E0', '5E-7']);
   });
 

@@ -585,6 +585,7 @@ describe('LineChart and AreaChart', () => {
     render(<LineChart {...words} data={[{ d: 'a', ...row(1) }, { d: 'b', ...row(2) }]} x="d" y={many} />);
     expect(all('.superui-chart__line--rest')).toHaveLength(3);
     expect(screen.getAllByRole('listitem').at(-1)).toHaveTextContent('Other');
+    expect(screen.getAllByRole('listitem').at(-1)?.querySelector('.superui-chart__dot')).toBeNull();
   });
 });
 
@@ -678,6 +679,13 @@ describe('WaterfallChart', () => {
     expect(spoken()).toBe('Rent, -2,200, Total 2,800');
     await userEvent.keyboard('{End}');
     expect(spoken()).toBe('Left over, 2,800');
+  });
+
+  it('tells a total, a step up and a step down apart without color or the accent', () => {
+    render(<WaterfallChart {...words} data={money} x="step" y="amount" />);
+    const fills = all('.superui-chart__bar').slice(0, 3).map((bar) => bar.getAttribute('fill'));
+    expect(new Set(fills).size).toBe(3);
+    expect(all('.superui-chart__bar')[0]).toHaveClass('superui-chart-slot--category-1');
   });
 
   it('keeps going after a missing step and below zero', () => {

@@ -54,8 +54,9 @@ interface Step {
 }
 
 const SLOTS = {
-  total: { color: 'single', index: 0 },
-  above: { color: 'above', index: 0 },
+  /* Not the accent: a blue one would look like a step up. */
+  total: { color: 'category-1', index: 0 },
+  above: { color: 'above', index: 2 },
   below: { color: 'below', index: 1 },
 } satisfies Record<string, Slot>;
 
@@ -193,7 +194,7 @@ export const WaterfallChart = forwardRef<HTMLElement, WaterfallChartProps>(funct
       kind="waterfall"
       labels={labels}
       isEmpty={!steps.some((step) => step.value !== null)}
-      slots={[SLOTS.below]}
+      slots={[SLOTS.above, SLOTS.below]}
       table={{
         columns: [xName, column.name ?? column.key, labels.total],
         rows: steps.map((step) => [step.name, inFull(step) ?? labels.noData, numbers.value(step.to) ?? '']),

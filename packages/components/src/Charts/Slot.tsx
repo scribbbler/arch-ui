@@ -134,7 +134,7 @@ export function SlotKey({ slot, kind, id }: { slot: Slot; kind: KeyKind; id: Pat
         <rect width="100%" height="100%" rx={2} className={`superui-chart__fill ${slotClass(slot)}`} fill={slotFill(slot, id)} />
       )}
       {kind === 'line' && <path d="M1 6H23" className={`superui-chart__line ${slotClass(slot)}`} />}
-      {kind !== 'fill' && (
+      {kind !== 'fill' && !(kind === 'line' && slot.color === 'rest') && (
         <Dot
           slot={slot}
           x={kind === 'line' ? 12 : 6}
