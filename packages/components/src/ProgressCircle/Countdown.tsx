@@ -131,7 +131,6 @@ const Countdown = forwardRef<HTMLDivElement, CountdownProps>(function Countdown(
     ref,
     label,
     size,
-    showLabel,
     max,
     now: seconds,
     percent: max > 0 ? (seconds / max) * 100 : 0,
@@ -140,7 +139,7 @@ const Countdown = forwardRef<HTMLDivElement, CountdownProps>(function Countdown(
     words: isPaused && seconds > 0 ? text.paused(inWords) : inWords,
   } as const;
 
-  return shape === 'pill' ? <PillView {...view} /> : <CircleView {...view} hasBackground={hasBackground} />;
+  return shape === 'pill' ? <PillView {...view} text={showLabel ? label : undefined} /> : <CircleView {...view} showLabel={showLabel} hasBackground={hasBackground} />;
 });
 
 export { Countdown };

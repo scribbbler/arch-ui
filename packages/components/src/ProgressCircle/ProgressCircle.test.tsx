@@ -79,7 +79,7 @@ describe.each([
     );
     rerender(<StrictMode><Component label="Uploading" value={100} status="failed" /></StrictMode>);
     act(() => vi.advanceTimersByTime(100));
-    expect(heard()).toEqual(['Uploading, 52%', 'Uploading, Done', 'Uploading, Failed']);
+    expect(heard()).toEqual(['Uploading, 52%', 'Uploading done', 'Uploading failed']);
   });
 
   it('stays quiet when it starts further on, is paused, or is told to', () => {
@@ -192,11 +192,15 @@ describe('ProgressPill only', () => {
     expect(getStyle(filled, 'clip-path')).toMatch(/^inset\(0 0 0 calc/);
   });
 
-  it('replaces the number with Done or Failed', () => {
+  it('says how it ended in one phrase', () => {
     const { rerender } = render(<ProgressPill label="Upload" value={100} showValue />);
-    expect(bar()).toHaveTextContent('UploadDone');
+    expect(bar()).toHaveTextContent(/^Upload done$/);
     rerender(<ProgressPill label="Upload" value={30} showValue status="failed" />);
-    expect(bar()).toHaveTextContent('UploadFailed');
+    expect(bar()).toHaveTextContent(/^Upload failed$/);
+    rerender(<ProgressPill label="Upload" value={30} showValue showLabel={false} status="failed" />);
+    expect(bar()).toHaveTextContent(/^Failed$/);
+    rerender(<ProgressPill label="Envoi" value={30} showValue status="failed" labels={{ failedMessage: () => "L'envoi a échoué" }} />);
+    expect(bar()).toHaveTextContent(/^L'envoi a échoué$/);
   });
 
   it('can show only the number', () => {

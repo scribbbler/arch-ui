@@ -180,7 +180,7 @@ export function HoldWheel({ onRelease }: { onRelease: () => void }) {
 | `showValue` | `boolean` | `false` | Shows the number |
 | `showLabel` | `boolean` | `false`, and `true` in a pill | Shows the label under the circle or in the pill |
 | `isAnnounced` | `boolean` | `true` | Speaks at 50%, done and failed |
-| `labels` | `Partial<ProgressLabels>` | | `value(percent)`, `paused(value)`, `done`, `failed` |
+| `labels` | `Partial<ProgressLabels>` | | `value(percent)`, `paused(value)`, `done`, `failed`, `doneMessage(label)`, `failedMessage(label)` |
 
 Only `ProgressCircle` has these:
 

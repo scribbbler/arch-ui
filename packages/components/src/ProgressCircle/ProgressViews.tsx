@@ -104,17 +104,18 @@ export const CircleView = forwardRef<HTMLDivElement, CircleViewProps>(function C
 /* ─── Pill ───────────────────────────────────────────────────────────────────── */
 
 export interface PillViewProps extends ViewProps {
-  /** Text after the label. */
+  /** The words in the pill. */
+  text?: string;
+  /** The number or time after them. */
   value?: string;
-  showLabel?: boolean;
 }
 
 export const PillView = forwardRef<HTMLDivElement, PillViewProps>(function PillView(props, ref) {
-  const { label, size, status, percent = 0, now, max, words, value, showLabel = true, className, ...rest } = props;
+  const { label, size, status, percent = 0, now, max, words, text, value, className, ...rest } = props;
   const content = (
     <>
       {status !== 'active' && ICONS[status]}
-      {showLabel && <span className="superui-progress-pill__label">{label}</span>}
+      {text && <span className="superui-progress-pill__label">{text}</span>}
       {value && <span className="superui-progress-pill__value">{value}</span>}
     </>
   );

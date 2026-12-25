@@ -103,7 +103,7 @@
     "labels": {
       "type": "Partial<ProgressLabels>",
       "default": "undefined",
-      "description": "Replaces the built-in words: value(percent), paused(value), done, failed."
+      "description": "Replaces the built-in words: value(percent), paused(value), done, failed, doneMessage(label), failedMessage(label)."
     },
     "className": {
       "type": "string",
@@ -158,7 +158,7 @@
         "labels": {
           "type": "Partial<ProgressLabels>",
           "default": "undefined",
-          "description": "Replaces the built-in words: value(percent), paused(value), done, failed."
+          "description": "Replaces the built-in words: value(percent), paused(value), done, failed, doneMessage(label), failedMessage(label)."
         },
         "className": {
           "type": "string",

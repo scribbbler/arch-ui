@@ -3,10 +3,14 @@ export interface ProgressLabels {
   value: (percent: number) => string;
   /** The value of something that is paused. */
   paused: (value: string) => string;
-  /** Said, and shown in a pill, when the task is finished. */
+  /** The value when the task is finished. */
   done: string;
-  /** Said, and shown in a pill, when the task did not work. */
+  /** The value when the task did not work. */
   failed: string;
+  /** Said, and shown in a pill with `showValue`, when the task is finished. */
+  doneMessage: (label: string) => string;
+  /** Said, and shown in a pill with `showValue`, when the task did not work. */
+  failedMessage: (label: string) => string;
 }
 
 export const DEFAULT_PROGRESS_LABELS: ProgressLabels = {
@@ -14,6 +18,8 @@ export const DEFAULT_PROGRESS_LABELS: ProgressLabels = {
   paused: (value) => `${value}, paused`,
   done: 'Done',
   failed: 'Failed',
+  doneMessage: (label) => `${label} done`,
+  failedMessage: (label) => `${label} failed`,
 };
 
 export interface CountdownLabels {

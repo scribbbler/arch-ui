@@ -64,6 +64,8 @@ function useProgress({
     failed: text.failed,
   }[status];
 
+  const message = { done: text.doneMessage(label), failed: text.failedMessage(label) }[status as string];
+
   /* Changes only at a step worth hearing. */
   const step = status === 'active' ? (!isUnknown && percent >= 50 ? 'half' : 'start') : status;
   const lastStep = useRef(step);
@@ -72,10 +74,10 @@ function useProgress({
     const isNew = lastStep.current !== step;
     lastStep.current = step;
     /* Going back to the start, or pausing, is something people do themselves. */
-    if (isNew && isAnnounced && words && step !== 'start' && step !== 'paused') announce(`${label}, ${words}`);
+    if (isNew && isAnnounced && words && step !== 'start' && step !== 'paused') announce(message ?? `${label}, ${words}`);
   });
 
-  return { percent, status, valueText, words };
+  return { percent, status, valueText, words, message };
 }
 
 /* ─── ProgressCircle ─────────────────────────────────────────────────────────── */
@@ -124,10 +126,10 @@ const ProgressCircle = forwardRef<HTMLDivElement, ProgressCircleProps>(function 
  * <ProgressPill label="Uploading photos" value={40} showValue />
  */
 const ProgressPill = forwardRef<HTMLDivElement, ProgressPillProps>(function ProgressPill(
-  { label, value, status: statusProp, size = 'medium', showValue = false, isAnnounced, labels, ...rest },
+  { label, value, status: statusProp, size = 'medium', showValue = false, showLabel = true, isAnnounced, labels, ...rest },
   ref
 ) {
-  const { percent, status, valueText, words } = useProgress({ label, value, status: statusProp, isAnnounced, labels });
+  const { percent, status, valueText, words, message } = useProgress({ label, value, status: statusProp, isAnnounced, labels });
 
   return (
     <PillView
@@ -140,7 +142,9 @@ const ProgressPill = forwardRef<HTMLDivElement, ProgressPillProps>(function Prog
       now={percent}
       max={100}
       words={words}
-      value={showValue ? (status === 'done' || status === 'failed' ? words : valueText) : undefined}
+      /* An ending is one phrase, such as "Upload failed". */
+      text={showLabel ? (showValue && message) || label : undefined}
+      value={!showValue || (showLabel && message) ? undefined : message ? words : valueText}
     />
   );
 });
