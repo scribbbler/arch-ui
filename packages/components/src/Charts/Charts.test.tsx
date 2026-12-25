@@ -1,0 +1,747 @@
+import React, { act, createRef, StrictMode, useState } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
+import {
+  AreaChart,
+  BarChart,
+  Histogram,
+  LineChart,
+  PieChart,
+  ScatterChart,
+  Sparkline,
+  WaterfallChart,
+} from '.';
+
+/* ─── Data ───────────────────────────────────────────────────────────────────── */
+
+const classes = [
+  { class: 'Wheel throwing', bookings: 42 },
+  { class: 'Hand building', bookings: 31 },
+  { class: 'Glazing', bookings: 18 },
+];
+const months = [
+  { month: '2026-01', wheel: 30, hand: 22 },
+  { month: '2026-02', wheel: 34, hand: null },
+  { month: '2026-03', wheel: 42, hand: 28 },
+];
+const groups = [
+  { key: 'wheel', name: 'Wheel' },
+  { key: 'hand', name: 'Hand building' },
+];
+const firings = [
+  { clay: 'Stoneware', temperature: 1220, hours: 11, pieces: 40, name: 'Firing 1' },
+  { clay: 'Stoneware', temperature: 1240, hours: 12, pieces: 10, name: 'Firing 2' },
+  { clay: 'Earthenware', temperature: 1040, hours: 8.5, pieces: 25, name: 'Firing 3' },
+];
+const money = [
+  { step: 'Class fees', amount: 4200, total: true },
+  { step: 'Shop sales', amount: 800 },
+  { step: 'Rent', amount: -2200 },
+  { step: 'Left over', total: true },
+];
+const words = { title: 'Classes booked', summary: 'Wheel throwing is the most popular class.', locale: 'en-US' };
+
+const charts: [string, React.ReactElement<{ data: unknown }>][] = [
+  ['BarChart', <BarChart {...words} data={classes} x="class" y="bookings" />],
+  ['BarChart sideways', <BarChart {...words} data={classes} x="class" y="bookings" direction="sideways" />],
+  ['BarChart stacked', <BarChart {...words} data={months} x="month" y={groups} layout="stacked" />],
+  ['LineChart', <LineChart {...words} data={months} x="month" y={groups} />],
+  ['AreaChart', <AreaChart {...words} data={months} x="month" y={groups} />],
+  ['PieChart', <PieChart {...words} data={classes} x="class" y="bookings" />],
+  ['Histogram', <Histogram {...words} data={firings} x="hours" />],
+  ['ScatterChart', <ScatterChart {...words} data={firings} x="temperature" y="hours" group="clay" name="name" />],
+  ['bubble ScatterChart', <ScatterChart {...words} data={firings} x="temperature" y="hours" bubble="pieces" />],
+  ['WaterfallChart', <WaterfallChart {...words} data={money} x="step" y="amount" />],
+];
+
+/* ─── Helpers ────────────────────────────────────────────────────────────────── */
+
+const plot = () => screen.getByRole('application');
+const spoken = () => plot().querySelector('[aria-live]')?.textContent;
+const details = () => plot().querySelector('.superui-chart__details');
+const all = (selector: string) => Array.from(document.querySelectorAll<SVGElement>(`.superui-chart__svg ${selector}`));
+const texts = (selector = 'text') => all(selector).map((node) => node.textContent);
+const numbersIn = (node: Element | null, attribute: string) =>
+  (node?.getAttribute(attribute)?.match(/-?[\d.]+/g) ?? []).map(Number);
+/** Every number in the drawing, so a NaN or an endless shape can't hide. */
+const drawing = () => document.querySelector('.superui-chart__svg')?.innerHTML ?? '';
+
+/* jsdom has no layout, so the plot has the size a server guesses. */
+const box = (width: number, height: number) =>
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, width, height));
+const point = (type: 'pointerMove' | 'pointerDown', x: number, y: number, pointerType = 'mouse') =>
+  fireEvent[type](plot(), { clientX: x, clientY: y, pointerType });
+
+let errors: ReturnType<typeof vi.spyOn>;
+beforeEach(() => {
+  errors = vi.spyOn(console, 'error');
+  /* jsdom does not know that the Tab key was used. */
+  const matches = Element.prototype.matches;
+  vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selector) {
+    return matches.call(this, selector === ':focus-visible' ? ':focus' : selector);
+  });
+});
+afterEach(() => {
+  cleanup();
+  const calls = errors.mock.calls.slice();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  document.documentElement.removeAttribute('dir');
+  document.documentElement.removeAttribute('lang');
+  expect(calls).toEqual([]);
+});
+
+/* ─── Every chart ────────────────────────────────────────────────────────────── */
+
+describe.each(charts)('%s', (_name, chart) => {
+  const { data } = chart.props;
+
+  it('is a figure with a title and a summary', () => {
+    render(chart);
+    expect(screen.getByRole('figure', { name: 'Classes booked' })).toHaveAccessibleDescription(words.summary);
+    expect(plot()).toHaveAccessibleName('Classes booked');
+    expect(plot()).toHaveAccessibleDescription(/arrow keys/);
+  });
+
+  it('draws something, with real numbers only', () => {
+    render(chart);
+    expect(all('path, rect').length).toBeGreaterThan(3);
+    expect(drawing()).not.toMatch(/NaN|Infinity|undefined/);
+  });
+
+  it('has no accessibility problems, as a chart and as a table', async () => {
+    const { container } = render(chart);
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Show as table' }));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('is one tab stop, after "Show as table"', async () => {
+    render(chart);
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Show as table' })).toHaveFocus();
+    await userEvent.tab();
+    expect(plot()).toHaveFocus();
+    await userEvent.tab();
+    expect(document.body).toHaveFocus();
+  });
+
+  it('shows and says the first point on focus, and moves with the keys', async () => {
+    render(chart);
+    await userEvent.tab();
+    await userEvent.tab();
+    const first = spoken();
+    expect(first).toBeTruthy();
+    expect(details()).toBeInTheDocument();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(spoken()).not.toBe(first);
+    await userEvent.keyboard('{Home}');
+    expect(spoken()).toBe(first);
+    await userEvent.keyboard('{End}');
+    const last = spoken();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(spoken()).toBe(last);
+    await userEvent.keyboard('{Escape}');
+    expect(details()).not.toBeInTheDocument();
+    expect(plot()).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(details()).toBeInTheDocument();
+    expect(spoken()).toBe(last);
+  });
+
+  it('swaps with a table and back', async () => {
+    render(chart);
+    await userEvent.click(screen.getByRole('button', { name: 'Show as table' }));
+    expect(screen.getByRole('table', { name: 'Classes booked' })).toBeInTheDocument();
+    expect(screen.queryByRole('application')).not.toBeInTheDocument();
+    const back = screen.getByRole('button', { name: 'Show as chart' });
+    expect(back).toHaveFocus();
+    await userEvent.click(back);
+    expect(plot()).toBeInTheDocument();
+  });
+
+  it('passes on a class, a ref and other attributes', () => {
+    const ref = createRef<HTMLElement>();
+    render(React.cloneElement(chart as React.ReactElement<Record<string, unknown>>, { ref, className: 'mine', id: 'chart' }));
+    expect(ref.current).toBe(screen.getByRole('figure'));
+    expect(ref.current).toHaveClass('superui-chart', 'mine');
+    expect(ref.current).toHaveAttribute('id', 'chart');
+  });
+
+  it('says so when there is nothing to show', () => {
+    render(React.cloneElement(chart, { data: [] }));
+    expect(screen.getByText('Nothing to show yet')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(screen.queryByRole('application')).not.toBeInTheDocument();
+  });
+
+  it('draws one row, and none without a number', () => {
+    const rows = data as object[];
+    const { rerender } = render(React.cloneElement(chart, { data: rows.slice(0, 1) }));
+    expect(plot()).toBeInTheDocument();
+    expect(drawing()).not.toMatch(/NaN|Infinity|undefined/);
+    rerender(React.cloneElement(chart, { data: [{ class: 'Raku' }] }));
+    expect(screen.queryByRole('application')).not.toBeInTheDocument();
+  });
+
+  it('renders on a server and hydrates without a mismatch', () => {
+    const html = renderToString(<StrictMode>{chart}</StrictMode>);
+    expect(html).toContain('viewBox="0 0 ');
+    expect(html).not.toMatch(/NaN|Infinity|undefined/);
+    const container = document.body.appendChild(document.createElement('div'));
+    container.innerHTML = html;
+    const recovered = vi.fn();
+    let root: ReturnType<typeof hydrateRoot>;
+    act(() => {
+      root = hydrateRoot(container, <StrictMode>{chart}</StrictMode>, { onRecoverableError: recovered });
+    });
+    expect(recovered).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('is a mirror image from right to left', async () => {
+    document.documentElement.dir = 'rtl';
+    /* jsdom does not work out the direction from the attribute. */
+    const real = window.getComputedStyle.bind(window);
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
+      const style = real(element, pseudo);
+      Object.defineProperty(style, 'direction', { value: 'rtl', configurable: true });
+      return style;
+    });
+    render(chart);
+    expect(drawing()).not.toMatch(/NaN|Infinity|undefined/);
+    await userEvent.tab();
+    await userEvent.tab();
+    const first = spoken();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(spoken()).toBe(first);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(spoken()).not.toBe(first);
+  });
+});
+
+/* ─── The frame ──────────────────────────────────────────────────────────────── */
+
+describe('the frame around a chart', () => {
+  const chart = <BarChart {...words} data={classes} x="class" y="bookings" unit="bookings" />;
+
+  it('makes the title a heading only when asked', () => {
+    const { rerender } = render(chart);
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    rerender(React.cloneElement(chart, { headingLevel: 3 }));
+    expect(screen.getByRole('heading', { level: 3, name: 'Classes booked' })).toBeInTheDocument();
+  });
+
+  it('starts as a table when asked', () => {
+    render(React.cloneElement(chart, { defaultView: 'table' }));
+    expect(screen.getByRole('table')).toBeInTheDocument();
+  });
+
+  it('can be controlled', async () => {
+    const onViewChange = vi.fn();
+    const { rerender } = render(React.cloneElement(chart, { view: 'chart', onViewChange }));
+    await userEvent.click(screen.getByRole('button'));
+    expect(onViewChange).toHaveBeenCalledExactlyOnceWith('table');
+    expect(plot()).toBeInTheDocument();
+    rerender(React.cloneElement(chart, { view: 'table', onViewChange }));
+    expect(screen.getByRole('table')).toBeInTheDocument();
+  });
+
+  it('says that it is loading, and keeps a chart that is already there', () => {
+    const { rerender } = render(<BarChart {...words} data={[]} x="class" y="bookings" loading />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading chart');
+    expect(screen.getByRole('figure')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.queryByText('Nothing to show yet')).not.toBeInTheDocument();
+    rerender(React.cloneElement(chart, { loading: true }));
+    expect(plot()).toBeInTheDocument();
+    rerender(chart);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(screen.getByRole('figure')).not.toHaveAttribute('aria-busy');
+  });
+
+  it('shows that something went wrong, or your own message', () => {
+    const { rerender } = render(React.cloneElement(chart, { error: true }));
+    expect(screen.getByRole('status')).toHaveTextContent('This chart didn’t load');
+    expect(screen.queryByRole('application')).not.toBeInTheDocument();
+    rerender(React.cloneElement(chart, { error: <button type="button">Try again</button> }));
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+  });
+
+  it('takes other words', () => {
+    render(React.cloneElement(chart, { labels: { showTable: 'Als Tabelle zeigen' } }));
+    expect(screen.getByRole('button', { name: 'Als Tabelle zeigen' })).toBeInTheDocument();
+  });
+
+  it('follows the language of the page', () => {
+    document.documentElement.lang = 'de';
+    render(<BarChart title="Umsatz" summary="Der März war gut." data={[{ m: '2026-03', v: 1234.5 }]} x="m" y="v" defaultView="table" />);
+    expect(screen.getByRole('rowheader', { name: 'März 2026' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '1.234,5' })).toBeInTheDocument();
+  });
+
+  it('ignores a page language that does not exist', () => {
+    document.documentElement.lang = 'not a language';
+    render(<BarChart title="Sales" summary="Fine." data={classes} x="class" y="bookings" />);
+    expect(plot()).toBeInTheDocument();
+  });
+
+  it('closes its details and not the dialog around it', async () => {
+    const onKeyDown = vi.fn();
+    render(<div onKeyDown={onKeyDown}>{chart}</div>);
+    await userEvent.tab();
+    await userEvent.tab();
+    onKeyDown.mockClear();
+    await userEvent.keyboard('{Escape}');
+    expect(details()).not.toBeInTheDocument();
+    expect(onKeyDown).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    expect(onKeyDown).toHaveBeenCalledOnce();
+  });
+
+  it('leaves shortcuts and other keys alone', async () => {
+    render(chart);
+    act(() => plot().focus());
+    expect(fireEvent.keyDown(plot(), { key: 'ArrowRight', altKey: true })).toBe(true);
+    expect(fireEvent.keyDown(plot(), { key: 'a' })).toBe(true);
+    expect(fireEvent.keyDown(plot(), { key: 'ArrowRight' })).toBe(false);
+  });
+
+  it('keeps working when the data gets shorter while its details are open', async () => {
+    function Shrinks() {
+      const [rows, setRows] = useState(classes);
+      return (
+        <>
+          {React.cloneElement(chart, { data: rows })}
+          <button type="button" onClick={() => setRows(classes.slice(0, 1))}>Less</button>
+        </>
+      );
+    }
+    render(<Shrinks />);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.keyboard('{End}');
+    fireEvent.click(screen.getByRole('button', { name: 'Less' }));
+    expect(details()).not.toBeInTheDocument();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(spoken()).toBe('Wheel throwing, 42 bookings');
+  });
+
+  it('picks another word for one', async () => {
+    render(<BarChart {...words} data={[{ c: 'Raku', n: 1 }, { c: 'Glazing', n: 2 }]} x="c" y="n" unit={(n: number) => (n === 1 ? 'booking' : 'bookings')} />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(spoken()).toBe('Raku, 1 booking');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(spoken()).toBe('Glazing, 2 bookings');
+  });
+});
+
+/* ─── Mouse and touch ────────────────────────────────────────────────────────── */
+
+describe('mouse and touch', () => {
+  const chart = <BarChart {...words} data={classes} x="class" y="bookings" unit="bookings" />;
+
+  it('shows the details of the bar under the mouse, and hides them when it leaves', () => {
+    box(640, 240);
+    render(chart);
+    point('pointerMove', 330, 100);
+    expect(details()).toHaveTextContent('Hand building31 bookings');
+    /* Hover is not spoken: someone who listens did not ask for it. */
+    expect(spoken()).toBe('');
+    fireEvent.pointerLeave(plot(), { pointerType: 'mouse' });
+    expect(details()).not.toBeInTheDocument();
+  });
+
+  it('works on a page that is scaled', () => {
+    box(1280, 480);
+    render(chart);
+    point('pointerMove', 660, 200);
+    expect(details()).toHaveTextContent('Hand building');
+  });
+
+  it('keeps the details after a tap, until a tap somewhere else', () => {
+    box(640, 240);
+    render(<>{chart}<p>Outside</p></>);
+    point('pointerDown', 600, 100, 'touch');
+    fireEvent.pointerLeave(plot(), { pointerType: 'touch' });
+    expect(details()).toHaveTextContent('Glazing18 bookings');
+    expect(spoken()).toBe('Glazing, 18 bookings');
+    fireEvent.pointerDown(screen.getByText('Outside'), { pointerType: 'touch' });
+    expect(details()).not.toBeInTheDocument();
+  });
+
+  it('closes details from the mouse with Escape', () => {
+    box(640, 240);
+    render(chart);
+    point('pointerMove', 330, 100);
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(details()).not.toBeInTheDocument();
+  });
+
+  it('finds the nearest dot', () => {
+    box(640, 240);
+    render(<ScatterChart {...words} data={firings} x="temperature" y="hours" name="name" />);
+    const dot = numbersIn(all('.superui-chart__dot')[0], 'transform');
+    point('pointerMove', dot[0] + 10, dot[1] + 5);
+    expect(details()).toHaveTextContent(/Firing \d/);
+    point('pointerMove', 300, 100);
+    expect(details()).not.toBeInTheDocument();
+  });
+
+  it('finds the slice under the mouse, and nothing in the hole', () => {
+    box(200, 200);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+    render(<PieChart {...words} data={classes} x="class" y="bookings" />);
+    const [, , width, height] = numbersIn(plot().querySelector('svg'), 'viewBox');
+    expect([width, height]).toEqual([200, 200]);
+    point('pointerMove', 185, 100);
+    expect(details()).toHaveTextContent('Wheel throwing42 (46%)');
+    point('pointerMove', 100, 100);
+    expect(details()).not.toBeInTheDocument();
+  });
+});
+
+/* ─── Bars ───────────────────────────────────────────────────────────────────── */
+
+describe('BarChart', () => {
+  const names = () => texts('.superui-chart__label--name');
+  const bars = () => all('.superui-chart__bar');
+
+  it('puts bars in the order you ask for, with missing ones last', () => {
+    const data = [...classes].reverse().concat({ class: 'Raku', bookings: null as never });
+    const { rerender } = render(<BarChart {...words} data={data} x="class" y="bookings" direction="sideways" />);
+    expect(names()).toEqual(['Glazing', 'Hand building', 'Wheel throwing', 'Raku']);
+    rerender(<BarChart {...words} data={data} x="class" y="bookings" direction="sideways" order="most-first" />);
+    expect(names()).toEqual(['Wheel throwing', 'Hand building', 'Glazing', 'Raku']);
+    rerender(<BarChart {...words} data={data} x="class" y="bookings" direction="sideways" order="least-first" />);
+    expect(names()).toEqual(['Glazing', 'Hand building', 'Wheel throwing', 'Raku']);
+  });
+
+  it('has no bar for a missing number, and says "No data"', async () => {
+    render(<BarChart {...words} data={months} x="month" y={groups} />);
+    expect(bars()).toHaveLength(5);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}{ArrowDown}');
+    expect(spoken()).toBe('February 2026, Hand building, No data');
+    fireEvent.click(screen.getByRole('button'));
+    expect(within(screen.getByRole('row', { name: /February/ })).getByText('No data')).toBeInTheDocument();
+  });
+
+  it('starts at zero, also when every number is large', () => {
+    render(<BarChart {...words} data={[{ c: 'a', n: 1000 }, { c: 'b', n: 1010 }]} x="c" y="n" />);
+    expect(texts()).toContain('0');
+  });
+
+  it('goes both ways from zero', () => {
+    render(<BarChart {...words} data={[{ c: 'a', n: -5 }, { c: 'b', n: 5 }]} x="c" y="n" />);
+    /* A bar path starts at zero. The highest bar goes up, and its number is above it. */
+    const [down, up] = all('.superui-chart__label--value').map((label) => Number(label.getAttribute('y')));
+    expect(bars()).toHaveLength(2);
+    expect(down).toBeGreaterThan(up);
+    expect(all('.superui-chart__baseline').length).toBeGreaterThan(0);
+  });
+
+  it('draws all zeros as an empty axis with zeros', () => {
+    render(<BarChart {...words} data={classes.map((row) => ({ ...row, bookings: 0 }))} x="class" y="bookings" />);
+    expect(bars()).toHaveLength(0);
+    expect(texts('.superui-chart__label--value')).toEqual(['0', '0', '0']);
+  });
+
+  it('adds up a stack and gives shares of 100%', async () => {
+    const { rerender } = render(<BarChart {...words} data={months} x="month" y={groups} layout="stacked" />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(details()).toHaveTextContent('Total52');
+    await userEvent.keyboard('{ArrowRight}');
+    /* The sum is not known when a part is missing. */
+    expect(details()).not.toHaveTextContent('Total');
+    rerender(<BarChart {...words} data={months} x="month" y={groups} layout="percent" />);
+    await userEvent.keyboard('{Home}');
+    expect(spoken()).toBe('January 2026, Wheel, 30 (58%)');
+    expect(texts()).toContain('100%');
+  });
+
+  it('adds up everything after the seventh group in a stack, but not in the table', () => {
+    const many = Array.from({ length: 12 }, (_, i) => `Kiln ${i + 1}`);
+    const row = Object.fromEntries(many.map((name) => [name, 1]));
+    render(<BarChart {...words} data={[{ month: '2026-01', ...row }]} x="month" y={many} layout="stacked" />);
+    const legend = within(screen.getByRole('list')).getAllByRole('listitem').map((item) => item.textContent);
+    expect(legend).toEqual([...many.slice(0, 7), 'Other']);
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getAllByRole('columnheader')).toHaveLength(13);
+  });
+
+  it('shortens long names on the picture, not in the details', async () => {
+    const long = 'Introduction to wheel throwing for complete beginners on Saturday mornings';
+    render(<BarChart {...words} data={[{ c: long, n: 3 }, { c: 'Raku', n: 2 }, { c: 'Clay', n: 2 }]} x="c" y="n" direction="sideways" />);
+    expect(names().some((name) => name?.endsWith('…'))).toBe(true);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(details()).toHaveTextContent(long);
+  });
+
+  it('writes numbers at the bars unless told not to', () => {
+    const { rerender } = render(<BarChart {...words} data={classes} x="class" y="bookings" />);
+    expect(texts('.superui-chart__label--value')).toEqual(['42', '31', '18']);
+    rerender(<BarChart {...words} data={classes} x="class" y="bookings" showValues={false} />);
+    expect(texts('.superui-chart__label--value')).toEqual([]);
+  });
+});
+
+/* ─── Lines and areas ────────────────────────────────────────────────────────── */
+
+describe('LineChart and AreaChart', () => {
+  const lines = () => all('.superui-chart__line');
+
+  it('leaves a gap for a missing number', () => {
+    const data = [1, 2, null, 4, null, 6, 7].map((n, i) => ({ day: `2026-03-0${i + 1}`, n }));
+    render(<LineChart {...words} data={data} x="day" y="n" />);
+    expect(lines()).toHaveLength(2);
+    /* The 4 stands alone, so it is a dot. The other dot is the end of the line. */
+    expect(all('.superui-chart__dot')).toHaveLength(2);
+  });
+
+  it('spaces dates by time, and sorts them', async () => {
+    const data = [{ d: '2026-01-31', n: 3 }, { d: '2026-01-01', n: 1 }, { d: '2026-01-02', n: 2 }];
+    render(<LineChart {...words} data={data} x="d" y="n" />);
+    const [a, b, c] = numbersIn(lines()[0], 'd').filter((_, i) => i % 2 === 0);
+    expect((c - b) / (b - a)).toBeCloseTo(29, 0);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(spoken()).toBe('Jan 1, 2026, 1');
+  });
+
+  it('shows small changes when it does not start at zero', () => {
+    const data = [{ d: 'a', n: 1000 }, { d: 'b', n: 1010 }];
+    const { rerender } = render(<LineChart {...words} data={data} x="d" y="n" />);
+    expect(texts()).toContain('0');
+    rerender(<LineChart {...words} data={data} x="d" y="n" startAtZero={false} />);
+    expect(texts()).not.toContain('0');
+  });
+
+  it('names lines at their ends when they fit, and in a legend when not', () => {
+    const apart = [{ d: 'a', Wheel: 1, Glazing: 9 }, { d: 'b', Wheel: 1, Glazing: 9 }];
+    const { rerender } = render(<LineChart {...words} data={apart} x="d" y={['Wheel', 'Glazing']} />);
+    expect(texts('.superui-chart__label--end')).toEqual(['Wheel', 'Glazing']);
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    rerender(<LineChart {...words} data={[{ d: 'a', Wheel: 1, Glazing: 1 }, { d: 'b', Wheel: 1, Glazing: 1.1 }]} x="d" y={['Wheel', 'Glazing']} />);
+    expect(texts('.superui-chart__label--end')).toEqual([]);
+    expect(screen.getByRole('list')).toHaveTextContent('WheelGlazing');
+  });
+
+  it('gives each line its own shape', () => {
+    render(<LineChart {...words} data={months} x="month" y={groups} />);
+    const shapes = new Set(all('.superui-chart__dot').map((dot) => `${dot.getAttribute('d')}`));
+    expect(shapes.size).toBeGreaterThanOrEqual(2);
+  });
+
+  it('leaves out the whole row of a stack when a part is missing', () => {
+    render(<AreaChart {...words} data={months} x="month" y={groups} />);
+    expect(all('.superui-chart__layer')).toHaveLength(0);
+    expect(all('.superui-chart__dot')).toHaveLength(4);
+  });
+
+  it('draws one area from zero, and several on top of each other', () => {
+    const { rerender } = render(<AreaChart {...words} data={months} x="month" y="wheel" />);
+    expect(all('.superui-chart__wash')).toHaveLength(1);
+    const full = months.map((row) => ({ ...row, hand: 5 }));
+    rerender(<AreaChart {...words} data={full} x="month" y={groups} />);
+    expect(all('.superui-chart__layer')).toHaveLength(2);
+    rerender(<AreaChart {...words} data={full} x="month" y={groups} layout="overlap" />);
+    expect(all('.superui-chart__wash')).toHaveLength(2);
+  });
+
+  it('shows times in the time zone you ask for', async () => {
+    render(<LineChart {...words} data={[{ t: new Date(Date.UTC(2026, 9, 25, 0, 30)), n: 1 }, { t: new Date(Date.UTC(2026, 9, 25, 1, 30)), n: 2 }]} x="t" y="n" timeZone="Europe/Paris" />);
+    await userEvent.tab();
+    await userEvent.tab();
+    const first = spoken() ?? '';
+    await userEvent.keyboard('{ArrowRight}');
+    expect(first).toMatch(/2:30/);
+    expect(spoken()).toMatch(/2:30/);
+    expect(spoken()?.replace(/, 2$/, '')).not.toBe(first.replace(/, 1$/, ''));
+  });
+
+  it.each([
+    ['very large', [1e300, 5e307, 1.7e308]],
+    ['very small', [1e-300, 5e-324, 0]],
+    ['below zero', [-3, -2, -1]],
+    ['all the same', [7, 7, 7]],
+  ])('draws %s numbers', (_name, numbers) => {
+    render(<LineChart {...words} data={numbers.map((n, i) => ({ d: `d${i}`, n }))} x="d" y="n" />);
+    expect(drawing()).not.toMatch(/NaN|Infinity/);
+    expect(lines()).toHaveLength(1);
+  });
+
+  it('draws the ninth line and later ones in gray', () => {
+    const many = Array.from({ length: 11 }, (_, i) => `Kiln ${i + 1}`);
+    const row = (n: number) => Object.fromEntries(many.map((name, i) => [name, i + n]));
+    render(<LineChart {...words} data={[{ d: 'a', ...row(1) }, { d: 'b', ...row(2) }]} x="d" y={many} />);
+    expect(all('.superui-chart__line--rest')).toHaveLength(3);
+    expect(screen.getAllByRole('listitem').at(-1)).toHaveTextContent('Other');
+  });
+});
+
+/* ─── The others ─────────────────────────────────────────────────────────────── */
+
+describe('PieChart', () => {
+  it('lists the parts with their numbers and shares, and the total in the middle', () => {
+    render(<PieChart {...words} data={classes} x="class" y="bookings" />);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+      'Wheel throwing4246%',
+      'Hand building3134%',
+      'Glazing1820%',
+    ]);
+    expect(texts()).toEqual(['91', 'Total']);
+  });
+
+  it('has no hole as a pie', () => {
+    render(<PieChart {...words} data={classes} x="class" y="bookings" shape="pie" />);
+    expect(texts()).toEqual([]);
+  });
+
+  it('puts the smallest parts together after six', () => {
+    const data = [5, 50, 3, 40, 30, 2, 20, 10].map((n, i) => ({ c: 'abcdefgh'[i], n }));
+    render(<PieChart {...words} data={data} x="c" y="n" />);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent?.replace(/\d+%$/, '').match(/^\D+/)?.[0])).toEqual([
+      'b', 'd', 'e', 'g', 'h', 'Other',
+    ]);
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getAllByRole('row')).toHaveLength(9);
+  });
+
+  it('leaves out a part below zero, and says so in the table', () => {
+    render(<PieChart {...words} data={[...classes, { class: 'Refunds', bookings: -4 }]} x="class" y="bookings" />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getByRole('row', { name: /Refunds/ })).toHaveTextContent('Refunds-4No data');
+  });
+
+  it('draws one part as a full ring, and zeros as an empty one', () => {
+    const { rerender } = render(<PieChart {...words} data={classes.slice(0, 1)} x="class" y="bookings" />);
+    expect(all('.superui-chart__slice')).toHaveLength(1);
+    rerender(<PieChart {...words} data={[{ class: 'Raku', bookings: 0 }]} x="class" y="bookings" />);
+    expect(all('.superui-chart__empty-ring')).toHaveLength(1);
+    expect(drawing()).not.toMatch(/NaN/);
+  });
+});
+
+describe('Histogram', () => {
+  it('counts for you', async () => {
+    const data = [8.1, 8.6, 9.2, 9.4, 9.9, 11].map((hours) => ({ hours }));
+    render(<Histogram {...words} data={data} x="hours" bins={3} unit="firings" />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(spoken()).toBe('8 to 9, 2 firings');
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getAllByRole('row').slice(1).map((row) => row.textContent)).toEqual(['8 to 92', '9 to 103', '10 to 111']);
+  });
+});
+
+describe('ScatterChart', () => {
+  it('moves between groups with up and down, to the nearest dot', async () => {
+    render(<ScatterChart {...words} data={firings} x="temperature" y="hours" group="clay" name="name" xName="Temperature" yName="Hours" />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(spoken()).toBe('Firing 1, Stoneware, Temperature 1,220, Hours 11');
+    await userEvent.keyboard('{ArrowDown}');
+    expect(spoken()).toBe('Firing 3, Earthenware, Temperature 1,040, Hours 8.5');
+  });
+
+  it('shows a third number as size, and says what it means', () => {
+    render(<ScatterChart {...words} data={firings} x="temperature" y="hours" bubble="pieces" bubbleName="Pieces" />);
+    expect(screen.getByText('Bigger dots mean more: Pieces')).toBeInTheDocument();
+    expect(new Set(all('.superui-chart__dot--bubble').map((dot) => dot.getAttribute('d'))).size).toBe(3);
+  });
+
+  it('leaves out a dot without both numbers, but lists it in the table', () => {
+    render(<ScatterChart {...words} data={[...firings, { temperature: 1000, hours: null }]} x="temperature" y="hours" />);
+    expect(all('.superui-chart__dot')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getAllByRole('row')).toHaveLength(5);
+  });
+});
+
+describe('WaterfallChart', () => {
+  it('works out the total, and marks what goes up and down', async () => {
+    render(<WaterfallChart {...words} data={money} x="step" y="amount" />);
+    expect(texts('.superui-chart__label--value')).toEqual(['4,200', '+800', '-2,200', '2,800']);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    expect(spoken()).toBe('Rent, -2,200, Total 2,800');
+    await userEvent.keyboard('{End}');
+    expect(spoken()).toBe('Left over, 2,800');
+  });
+
+  it('keeps going after a missing step and below zero', () => {
+    render(<WaterfallChart {...words} data={[{ s: 'a', n: 10 }, { s: 'b', n: null }, { s: 'c', n: -30 }, { s: 'd', total: true }]} x="s" y="n" />);
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getAllByRole('row').slice(1).map((row) => row.textContent)).toEqual(['a+1010', 'bNo data10', 'c-30-20', 'd-20-20']);
+  });
+});
+
+describe('Sparkline', () => {
+  it('is hidden from screen readers and passes on what you give it', () => {
+    const ref = createRef<SVGSVGElement>();
+    const { container } = render(<Sparkline ref={ref} className="mine" values={[1, 2, 3]} />);
+    expect(ref.current).toHaveAttribute('aria-hidden', 'true');
+    expect(ref.current).toHaveClass('superui-sparkline', 'mine');
+    expect(container.querySelectorAll('.superui-chart__line')).toHaveLength(1);
+  });
+
+  it.each([[[]], [[5]], [[0, 0, 0]], [[1, null, 3, 4]], [[null]]])('draws %j', (values) => {
+    const { container } = render(<Sparkline values={values} kind="area" />);
+    expect(container.innerHTML).not.toMatch(/NaN|Infinity/);
+  });
+
+  it('renders on a server', () => {
+    expect(renderToString(<Sparkline values={[1, null, 3]} />)).toContain('<svg');
+  });
+});
+
+/* ─── Size ───────────────────────────────────────────────────────────────────── */
+
+describe('size', () => {
+  it.each([1, 40, 120, 320, 2000])('draws every chart at %d pixels wide', (width) => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width);
+    for (const [, chart] of charts) {
+      const { unmount } = render(chart);
+      expect(drawing()).not.toMatch(/NaN|Infinity|undefined/);
+      /* A negative width or height is an error in a browser. */
+      expect(drawing()).not.toMatch(/(width|height|r)="-/);
+      unmount();
+    }
+  });
+
+  it('draws again when its space changes, and stops watching when it goes', () => {
+    let resize = () => {};
+    const disconnect = vi.fn();
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: () => void) { resize = callback; }
+      observe() {}
+      disconnect = disconnect;
+    });
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(600);
+    const { unmount } = render(charts[0][1]);
+    expect(plot().querySelector('svg')).toHaveAttribute('viewBox', '0 0 600 240');
+    width.mockReturnValue(300);
+    act(() => resize());
+    expect(plot().querySelector('svg')).toHaveAttribute('viewBox', '0 0 300 240');
+    unmount();
+    expect(disconnect).toHaveBeenCalled();
+  });
+
+  it('works in strict mode', async () => {
+    render(<StrictMode>{charts[0][1]}</StrictMode>);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(details()).toBeInTheDocument();
+  });
+});

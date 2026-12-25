@@ -1,0 +1,597 @@
+/* Charts — Super UI component styles
+   Shapes in an SVG take their place and size from code. Everything else is here. */
+
+/* ─── Colors ─────────────────────────────────────────────────────────────────── */
+
+.superui-chart-slot--single { --superui-chart-color: var(--chart-single); }
+.superui-chart-slot--category-1 { --superui-chart-color: var(--color-chart-category-1); }
+.superui-chart-slot--category-2 { --superui-chart-color: var(--color-chart-category-2); }
+.superui-chart-slot--category-3 { --superui-chart-color: var(--color-chart-category-3); }
+.superui-chart-slot--category-4 { --superui-chart-color: var(--color-chart-category-4); }
+.superui-chart-slot--category-5 { --superui-chart-color: var(--color-chart-category-5); }
+.superui-chart-slot--category-6 { --superui-chart-color: var(--color-chart-category-6); }
+.superui-chart-slot--category-7 { --superui-chart-color: var(--color-chart-category-7); }
+.superui-chart-slot--category-8 { --superui-chart-color: var(--color-chart-category-8); }
+.superui-chart-slot--scale-1 { --superui-chart-color: var(--color-chart-scale-1); }
+.superui-chart-slot--scale-2 { --superui-chart-color: var(--color-chart-scale-2); }
+.superui-chart-slot--scale-3 { --superui-chart-color: var(--color-chart-scale-3); }
+.superui-chart-slot--scale-4 { --superui-chart-color: var(--color-chart-scale-4); }
+.superui-chart-slot--scale-5 { --superui-chart-color: var(--color-chart-scale-5); }
+.superui-chart-slot--above { --superui-chart-color: var(--color-chart-above); }
+.superui-chart-slot--below { --superui-chart-color: var(--color-chart-below); }
+.superui-chart-slot--rest { --superui-chart-color: var(--color-chart-rest); }
+
+/* ─── Frame ──────────────────────────────────────────────────────────────────── */
+
+.superui-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-component-md);
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  color: var(--color-text-default);
+  font-family: var(--typography-family-body);
+}
+
+/* The title and the button share a line if there is room. The summary goes below both. */
+.superui-chart__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-component-xs) var(--spacing-component-lg);
+}
+
+/* Beats the styles a page gives its own headings and paragraphs. */
+.superui-chart .superui-chart__title {
+  flex: 1 1 var(--size-column-small);
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-label-large-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  line-height: var(--typography-scale-label-large-line-height);
+}
+
+.superui-chart .superui-chart__summary {
+  flex-basis: 100%;
+  order: 1;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-chart__body {
+  min-inline-size: 0;
+}
+
+/* New numbers are on their way. The old ones stay, so nothing jumps. */
+.superui-chart__body--old {
+  opacity: var(--chart-loading-opacity);
+}
+
+/* ─── Legend ─────────────────────────────────────────────────────────────────── */
+
+.superui-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xs) var(--spacing-component-lg);
+  margin-block-end: var(--spacing-component-md);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+}
+
+.superui-chart .superui-chart__legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xs) var(--spacing-component-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-chart .superui-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-sm);
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-chart .superui-chart__note {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.superui-chart__key {
+  flex: none;
+  inline-size: var(--size-icon-xsmall);
+  block-size: var(--size-icon-xsmall);
+  overflow: visible;
+}
+
+.superui-chart__key--line {
+  inline-size: var(--size-icon-large);
+}
+
+.superui-chart__patterns {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+/* ─── Picture ────────────────────────────────────────────────────────────────── */
+
+.superui-chart__picture {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.superui-chart__plot {
+  position: relative;
+  border-radius: var(--radius-component-sm);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  /* A finger moves along the chart sideways, and scrolls the page up and down. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.superui-chart__plot:focus {
+  outline: none;
+}
+
+.superui-chart__plot:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-chart__svg {
+  display: block;
+  overflow: visible;
+}
+
+.superui-chart__label {
+  fill: var(--chart-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-chart__label--value,
+.superui-chart__label--name,
+.superui-chart__label--end {
+  fill: var(--chart-value-text);
+}
+
+/* Keeps a number readable where a line runs behind it. */
+.superui-chart__label--value {
+  stroke: var(--chart-surface);
+  stroke-width: var(--chart-halo-width);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.superui-chart__label--value,
+.superui-chart__label--axis {
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-chart__grid,
+.superui-chart__baseline,
+.superui-chart__axis,
+.superui-chart__link,
+.superui-chart__pointer {
+  fill: none;
+  stroke-width: var(--border-width-divider);
+  shape-rendering: crispEdges;
+}
+
+.superui-chart__grid {
+  stroke: var(--chart-grid);
+}
+
+.superui-chart__baseline,
+.superui-chart__axis,
+.superui-chart__link {
+  stroke: var(--chart-baseline);
+}
+
+.superui-chart__pointer {
+  stroke: var(--chart-pointer-line);
+}
+
+/* ─── Shapes ─────────────────────────────────────────────────────────────────── */
+
+/* A shape with a pattern has it in its `fill` attribute, which any rule here would beat. */
+.superui-chart__fill:not([fill]),
+.superui-chart__dot:not([fill]) {
+  fill: var(--superui-chart-color);
+}
+
+.superui-chart__pattern {
+  fill: none;
+  stroke: var(--chart-surface);
+  stroke-width: var(--chart-pattern-width);
+  stroke-linecap: round;
+  stroke-opacity: var(--chart-pattern-opacity);
+}
+
+/* Dots need to be bigger than lines to show. */
+.superui-chart__pattern--dots {
+  stroke-width: var(--chart-pattern-dot-size);
+}
+
+/* Steps from light to dark already differ without color. */
+.superui-chart__pattern--quiet {
+  stroke: none;
+}
+
+.superui-chart__line {
+  fill: none;
+  stroke: var(--superui-chart-color);
+  stroke-width: var(--chart-line-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.superui-chart__line--rest {
+  stroke-width: var(--border-width-divider);
+}
+
+.superui-chart__wash {
+  fill: var(--superui-chart-color);
+  fill-opacity: var(--chart-area-opacity);
+}
+
+.superui-chart__layer,
+.superui-chart__slice {
+  stroke: var(--chart-surface);
+  stroke-width: var(--chart-gap);
+  stroke-linejoin: round;
+}
+
+.superui-chart__slice--whole {
+  stroke: none;
+}
+
+.superui-chart__dot {
+  stroke: var(--chart-surface);
+  stroke-width: var(--chart-gap);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.superui-chart__key .superui-chart__dot {
+  stroke-width: var(--border-width-divider);
+}
+
+.superui-chart__dot--bubble {
+  fill-opacity: var(--chart-bubble-opacity);
+}
+
+/* Fades with the bubble, so that one behind another still shows. */
+.superui-chart__dot--bubble.superui-chart__dot--active {
+  fill-opacity: 1;
+}
+
+.superui-chart__dot--active {
+  fill-opacity: 1;
+  stroke: var(--chart-surface);
+  stroke-width: var(--chart-gap);
+}
+
+.superui-chart__band {
+  fill: var(--chart-layer-hover);
+}
+
+.superui-chart__chosen {
+  fill: none;
+  stroke: var(--chart-pointer-line);
+  stroke-width: var(--chart-gap);
+}
+
+.superui-chart__empty-ring {
+  fill: var(--chart-empty);
+}
+
+.superui-chart__total {
+  fill: var(--chart-value-text);
+  font-size: var(--typography-scale-heading-small-font-size);
+  font-weight: var(--typography-emphasis-strong);
+}
+
+/* ─── Pie: the picture and its list ──────────────────────────────────────────── */
+
+.superui-chart--pie {
+  container-type: inline-size;
+}
+
+.superui-chart__stage {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.superui-chart--pie .superui-chart__stage {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-component-xl);
+}
+
+.superui-chart--pie .superui-chart__picture {
+  flex: none;
+  max-inline-size: 100%;
+  inline-size: var(--chart-pie-size-medium);
+  margin-inline: auto;
+}
+
+.superui-chart--pie.superui-chart--small .superui-chart__picture {
+  inline-size: var(--chart-pie-size-small);
+}
+
+.superui-chart--pie.superui-chart--large .superui-chart__picture {
+  inline-size: var(--chart-pie-size-large);
+}
+
+.superui-chart .superui-chart__parts {
+  flex: 1 1 var(--size-column-medium);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-chart .superui-chart__part {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-component-sm);
+  margin: 0;
+  padding-block: var(--spacing-component-sm);
+}
+
+.superui-chart .superui-chart__part + .superui-chart__part {
+  border-block-start: var(--border-width-divider) solid var(--chart-grid);
+}
+
+.superui-chart__part-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-chart__part-value,
+.superui-chart__part-share {
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-chart__part-value {
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-chart__part-share {
+  min-inline-size: var(--size-icon-xlarge);
+  color: var(--color-text-subtle);
+  text-align: end;
+}
+
+/* ─── Details box ────────────────────────────────────────────────────────────── */
+
+.superui-chart__details {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-semantic-raised);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(100%, var(--chart-details-max-width));
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-md);
+  border: var(--border-width-default) solid var(--color-border-divider);
+  border-radius: var(--chart-details-radius);
+  background-color: var(--chart-details-bg);
+  box-shadow: var(--chart-details-shadow);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform: translate(var(--superui-chart-details-x, 0), var(--superui-chart-details-y, 0));
+}
+
+.superui-chart__details-title {
+  color: var(--color-text-subtle);
+}
+
+.superui-chart__details-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-sm);
+}
+
+.superui-chart__details-name {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.superui-chart__details-name:empty {
+  display: none;
+}
+
+.superui-chart__details-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.superui-chart__details-row--active .superui-chart__details-name {
+  font-weight: var(--typography-emphasis-strong);
+}
+
+/* ─── Table ──────────────────────────────────────────────────────────────────── */
+
+.superui-chart__table {
+  display: flex;
+  flex-direction: column;
+  max-block-size: var(--chart-table-max-height);
+}
+
+/* The title above already says this. Screen readers still get the caption. */
+.superui-chart__table .superui-table__caption,
+.superui-chart__hidden {
+  position: absolute;
+  inline-size: var(--border-width-default);
+  block-size: var(--border-width-default);
+  margin: calc(-1 * var(--border-width-default));
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.superui-chart__table .superui-chart__number {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.superui-chart__table .superui-chart__row-name {
+  font-weight: var(--typography-emphasis-regular);
+  min-inline-size: var(--size-container-xxsmall);
+  white-space: normal;
+}
+
+/* ─── Loading, empty and error ───────────────────────────────────────────────── */
+
+.superui-chart .superui-chart__state {
+  box-sizing: border-box;
+  margin: 0;
+  block-size: var(--chart-height-medium);
+}
+
+.superui-chart--small .superui-chart__state {
+  block-size: var(--chart-height-small);
+}
+
+.superui-chart--large .superui-chart__state {
+  block-size: var(--chart-height-large);
+}
+
+.superui-chart .superui-chart__state--message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-component-md);
+  padding: var(--spacing-component-lg);
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-background-subtle);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  text-align: center;
+}
+
+/* ─── Sparkline ──────────────────────────────────────────────────────────────── */
+
+.superui-sparkline {
+  inline-size: var(--chart-sparkline-width);
+  block-size: var(--chart-sparkline-height);
+  vertical-align: middle;
+  overflow: visible;
+}
+
+.superui-sparkline:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+/* Browsers keep the colors of an SVG here, so they need changing by hand. Patterns, dashes
+   and shapes tell the groups apart. */
+@media (forced-colors: active) {
+  .superui-chart,
+  .superui-sparkline,
+  .superui-chart__patterns {
+    --superui-chart-color: CanvasText;
+  }
+
+  .superui-chart [class*='superui-chart-slot--'],
+  .superui-sparkline {
+    --superui-chart-color: CanvasText;
+  }
+
+  .superui-chart__pattern,
+  .superui-chart__pattern--quiet {
+    stroke: Canvas;
+    stroke-opacity: 1;
+  }
+
+  .superui-chart__label,
+  .superui-chart__total {
+    fill: CanvasText;
+  }
+
+  .superui-chart__grid {
+    stroke: GrayText;
+  }
+
+  .superui-chart__baseline,
+  .superui-chart__axis,
+  .superui-chart__link {
+    stroke: CanvasText;
+  }
+
+  .superui-chart__layer,
+  .superui-chart__slice,
+  .superui-chart__dot,
+  .superui-chart__dot--active {
+    stroke: Canvas;
+  }
+
+  .superui-chart__dot--bubble {
+    fill-opacity: 1;
+  }
+
+  .superui-chart__dot--active,
+  .superui-chart__dot--active:not([fill]) {
+    fill: Highlight;
+  }
+
+  .superui-chart__label--value {
+    stroke: Canvas;
+  }
+
+  .superui-chart__pointer,
+  .superui-chart__chosen {
+    stroke: Highlight;
+  }
+
+  .superui-chart__band {
+    fill: none;
+    stroke: Highlight;
+    stroke-width: var(--chart-gap);
+  }
+
+  .superui-chart__empty-ring {
+    fill: GrayText;
+  }
+
+  .superui-chart__line--1 { stroke-dasharray: 8 4; }
+  .superui-chart__line--2 { stroke-dasharray: 2 4; }
+  .superui-chart__line--3 { stroke-dasharray: 12 4 2 4; }
+  .superui-chart__line--4 { stroke-dasharray: 4 4; }
+  .superui-chart__line--5 { stroke-dasharray: 12 6; }
+  .superui-chart__line--6 { stroke-dasharray: 2 8; }
+  .superui-chart__line--7 { stroke-dasharray: 8 4 2 4 2 4; }
+
+  .superui-chart__state--message {
+    border: var(--border-width-default) solid CanvasText;
+  }
+
+  .superui-chart__details-row--active .superui-chart__details-name {
+    text-decoration: underline;
+  }
+}

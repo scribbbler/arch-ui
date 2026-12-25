@@ -69,6 +69,8 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0021 | `0021-keep-our-own-list-of-countries.md` | Keep our own list of countries and dial codes | Proposed |
 | 0022 | `0022-announce-updates-from-one-place.md` | Announce updates to screen readers from one place | Proposed |
 | 0023 | `0023-let-people-use-the-page-during-a-tour.md` | Let people use the page during a tour | Proposed |
+| 0024 | `0024-export-one-component-per-chart.md` | Export one component per chart, drawn with our own SVG | Proposed |
+| 0025 | `0025-use-patterns-and-shapes-with-chart-colors.md` | Use patterns and shapes with chart colors | Proposed |
 | 0026 | `0026-use-native-scrolling-for-the-carousel.md` | Use native scrolling for the carousel | Proposed |
 | 0027 | `0027-place-map-parts-by-pixel-over-any-map.md` | Place map parts by pixel over any map | Proposed |
 | 0028 | `0028-pass-ai-answers-as-ready-content.md` | Pass AI answers as ready content, never as raw text to convert | Proposed |

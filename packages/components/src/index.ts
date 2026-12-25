@@ -330,6 +330,42 @@ export { TreeView, type TreeViewProps, type TreeNode } from "./TreeView";
 export { MessageCard, type MessageCardProps } from "./MessageCard";
 export { TagGroup, type TagGroupProps, type TagItem } from "./TagGroup";
 
+// --- Charts ---
+export {
+  BarChart,
+  LineChart,
+  AreaChart,
+  PieChart,
+  Sparkline,
+  Histogram,
+  ScatterChart,
+  WaterfallChart,
+  DEFAULT_CHART_LABELS,
+  type BarChartProps,
+  type BarChartLayout,
+  type BarChartDirection,
+  type BarChartOrder,
+  type LineChartProps,
+  type AreaChartProps,
+  type AreaChartLayout,
+  type PieChartProps,
+  type PieChartShape,
+  type SparklineProps,
+  type HistogramProps,
+  type ScatterChartProps,
+  type WaterfallChartProps,
+  type ChartBaseProps,
+  type ChartColors,
+  type ChartColumns,
+  type ChartLabels,
+  type ChartNumberFormat,
+  type ChartRow,
+  type ChartSeries,
+  type ChartSize,
+  type ChartUnit,
+  type ChartView,
+} from "./Charts";
+
 // --- Overlays ---
 export {
   Dialog,
