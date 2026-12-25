@@ -1,7 +1,8 @@
 ---
 sidebar_label: Section heading
 title: "Section heading"
-description: "A typographic heading used to label and separate sections of content within a page or panel."
+description: "A section heading names a part of a page, so people can find their way at a glance."
+keywords: [section header, title, subtitle, heading]
 eyebrow: "CONTENT DISPLAY"
 status: "Draft"
 hide_title: true
@@ -9,188 +10,159 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Heading } from '../../../../packages/components/src/Heading';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Button } from '../../../../packages/components/src/Button';
-import { Label } from '../../../../packages/components/src/Label';
+import { SectionHeading } from '../../../../packages/components/src/SectionHeading';
 import PageHeader from '@site/src/components/PageHeader';
-import { EditIcon } from '@superuikit/icons/EditIcon';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <Heading level={3}>Account settings</Heading>
-</div>
+<Demo>
+  <SectionHeading title="This week's classes" description="Book by noon the day before." endEnhancer={<Button kind="secondary" size="compact">See all classes</Button>} />
+</Demo>
 
-**Common alternative names**
+Use one above each part of a longer page. If a page has only one part, its page title is enough.
 
-Section title, Group header, Subheader
+## Pick a size
 
----
+| Size | Choose it for |
+|------|---------------|
+| **Large**<br/><small>`large`</small> | The main parts of a page |
+| **Medium**<br/><small>`medium`</small> | Most sections. Not sure which to pick? Start here. |
+| **Small**<br/><small>`small`</small> | A part of a card or panel |
 
-## Anatomy
+Use the same size for sections that matter equally.
 
-A section heading consists of a heading label, an optional sub heading, and an optional trailing content slot that supports multiple configurations.
+## Make it helpful
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '140px 1fr 140px', gap: '0', alignItems: 'start'}}>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '8px', paddingRight: '16px', paddingTop: '4px'}}>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px'}}>Heading<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span><div style={{width: '24px', height: '1px', background: '#DE1135', flexShrink: 0}}></div></div>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px'}}>Sub heading<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span><div style={{width: '24px', height: '1px', background: '#DE1135', flexShrink: 0}}></div></div>
-    </div>
-    <div style={{background: '#fff', borderRadius: '8px', padding: '16px', border: '1px solid #E2E2E2', position: 'relative'}}>
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'}}>
-        <div>
-          <Heading level={4} size="small">Section title</Heading>
-          <Paragraph size="small" color="color-text-secondary">Supporting description text</Paragraph>
-        </div>
-        <Button kind="tertiary" size="compact">Action</Button>
-      </div>
-    </div>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '8px', paddingLeft: '16px', paddingTop: '4px'}}>
-      <div style={{fontSize: '11px', color: '#DE1135', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px'}}><div style={{width: '24px', height: '1px', background: '#DE1135', flexShrink: 0}}></div>Trailing content<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Optional)</span></div>
-    </div>
-  </div>
-</div>
+### Add a second line
 
-### Trailing content
+Use it for something people need before they read on, like a deadline.
 
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', margin: '24px 0'}}>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '14px 16px', border: '1px solid #E2E2E2', width: '100%'}}>
-        <Heading level={4} size="small">Section title</Heading>
-        <Paragraph size="xsmall" color="color-text-secondary">Supporting text</Paragraph>
-      </div>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>None</div>
-    <p style={{fontSize: '13px', color: '#5E5E5E', margin: '4px 0 0'}}>No trailing content displayed.</p>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '14px 16px', border: '1px solid #E2E2E2', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'}}>
-        <div>
-          <Heading level={4} size="small">Section title</Heading>
-          <Paragraph size="xsmall" color="color-text-secondary">Supporting text</Paragraph>
-        </div>
-        <Button kind="tertiary" size="compact">Action</Button>
-      </div>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Text button</div>
-    <p style={{fontSize: '13px', color: '#5E5E5E', margin: '4px 0 0'}}>A tertiary text button for in-context actions.</p>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '14px 16px', border: '1px solid #E2E2E2', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'}}>
-        <div>
-          <Heading level={4} size="small">Section title</Heading>
-          <Paragraph size="xsmall" color="color-text-secondary">Supporting text</Paragraph>
-        </div>
-        <Button kind="tertiary" size="compact" shape="square" aria-label="Edit"><EditIcon size={16} /></Button>
-      </div>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Icon button</div>
-    <p style={{fontSize: '13px', color: '#5E5E5E', margin: '4px 0 0'}}>A single icon button for compact actions.</p>
-  </div>
-  <div>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px 16px', display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '14px 16px', border: '1px solid #E2E2E2', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'}}>
-        <div>
-          <Heading level={4} size="small">Section title</Heading>
-          <Paragraph size="xsmall" color="color-text-secondary">Supporting text</Paragraph>
-        </div>
-        <div style={{textAlign: 'right'}}>
-          <Label>Value</Label>
-          <Paragraph size="xsmall" color="color-text-secondary">Detail</Paragraph>
-        </div>
-      </div>
-    </div>
-    <div style={{fontSize: '14px', fontWeight: 700, marginTop: '8px'}}>Label + paragraph</div>
-    <p style={{fontSize: '13px', color: '#5E5E5E', margin: '4px 0 0'}}>A label with supporting paragraph for displaying metadata.</p>
-  </div>
-</div>
+<Demo>
+  <SectionHeading title="Kiln times" description="Pots go in on Tuesday and come out on Thursday." />
+</Demo>
 
-Usage guidelines coming soon.
+### Offer one thing to do
+
+Put one small button, icon or link at the end of the row. If there isn't room, it moves below the words.
+
+<Demo>
+  <SectionHeading title="Your glaze recipes" endEnhancer={<Button kind="secondary" size="compact">Add recipe</Button>} />
+</Demo>
+
+### Keep the place while it loads
+
+Gray shapes hold the space, so the page doesn't jump when the words arrive.
+
+<Demo>
+  <SectionHeading isLoading title="Classes" description="Loading" />
+</Demo>
+
+## Watch out for
+
+- **Long titles take several lines.** They are never cut off, but they push the page down.
+- **More than one button gets crowded.** Put the rest in the section itself.
+
+## Make it work for everyone
+
+Many people who use a screen reader jump from heading to heading. Tell the person building the page which sections belong inside others, so the levels match. Never skip a level to get smaller text.
+
+## Choose the words
+
+Name what is in the section. Two to four words are plenty. Capitalize only the first word, and leave off the period.
+
+| Instead of | Write |
+|------------|-------|
+| Information | Studio hours |
+| Click here for more | See all classes |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { Button, SectionHeading } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { SectionHeading } from '@superuikit/components';
-
-<SectionHeading>Account settings</SectionHeading>
+export function Classes({ onSeeAll }: { onSeeAll: () => void }) {
+  return (
+    <section aria-labelledby="classes">
+      <SectionHeading
+        titleId="classes"
+        title="This week's classes"
+        description="Book by noon the day before."
+        endEnhancer={
+          <Button kind="secondary" size="compact" onClick={onSeeAll}>
+            See all classes
+          </Button>
+        }
+      />
+    </section>
+  );
+}
 ```
 
-### With description
+<h2 id="rules">Rules</h2>
 
-```jsx
-<SectionHeading description="Manage your personal information and preferences">
-  Profile
-</SectionHeading>
-```
+- Set `level` from the outline of the page. Set `size` for the look. They are independent.
+- Use `endEnhancer` for one thing. Never put a button or link in `title`.
+- Use `ListHeading` inside a `List`.
+- Use [Heading](/foundations/typography) when you need only a title.
 
----
-
-### With end action
-
-```jsx
-<SectionHeading endEnhancer={<Button kind="tertiary" size="compact">Edit</Button>}>
-  Notifications
-</SectionHeading>
-```
-
----
-
-### Heading levels
-
-Adjust the semantic heading level to match your document outline.
-
-```jsx
-<SectionHeading as="h2">Top-level section</SectionHeading>
-<SectionHeading as="h3">Nested subsection</SectionHeading>
-```
-
----
-
-## Expected props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | **required** | Heading text content. |
-| `description` | `ReactNode` | -- | Supporting text rendered below the heading. |
-| `endEnhancer` | `ReactNode` | -- | Action or content aligned to the right. |
-| `as` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'` | `'h3'` | Semantic heading level. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `title` | `ReactNode` | Required | The name of the section |
+| `description` | `ReactNode` | | Text under the title |
+| `endEnhancer` | `ReactNode` | | One thing at the end of the row. Hidden while loading. |
+| `level` | `1` to `6` | `2` | Heading level in the page outline |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How big the text looks |
+| `isLoading` | `boolean` | `false` | Shows placeholders. With a `description`, there are two. |
+| `titleId` | `string` | | `id` of the heading element |
+| `labels` | `Partial<SectionHeadingLabels>` | | `loading`: read by screen readers while loading |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref` | | Points to the root `<div>` |
 
----
+Other HTML attributes go to the root element.
 
-## Accessibility
+<h2 id="sizes">Sizes</h2>
 
-- Renders a semantic heading element (`<h2>`, `<h3>`, etc.) so screen readers can navigate by heading level.
-- Avoid skipping heading levels in the document outline (e.g. jumping from `h2` to `h4`).
-- If the section heading includes an action via `endEnhancer`, ensure the action itself is focusable and labelled.
+| Size | Title | Description |
+|------|-------|-------------|
+| `small` | 20px / 28px | 14px / 20px |
+| `medium` | 24px / 32px | 16px / 24px |
+| `large` | 28px / 36px | 16px / 24px |
+
+<h2 id="limits">Known limits</h2>
+
+- The end moves to its own line when the text would be narrower than 200px.
+- While loading there is no heading element, so `aria-labelledby` finds nothing.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The title is a real `h1` to `h6`. The end is beside it, not inside, so it isn't read as part of the title.
+- While loading, the root has `aria-busy="true"` and holds the hidden text from `labels.loading`.
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `typography-scale-heading-*` | Title text |
+| `typography-scale-paragraph-*`, `color-text-subtle` | Description |
+| `spacing-component-lg` | Space before the end |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
 
 </TabItem>
 </Tabs>

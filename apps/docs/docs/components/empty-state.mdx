@@ -1,7 +1,8 @@
 ---
-sidebar_label: Empty State
-title: "Empty State"
-description: "A content placeholder displayed when a view has no data, guiding users with context and a clear next step."
+sidebar_label: Empty state
+title: "Empty state"
+description: "An empty state says why there is nothing here, and what to do next."
+keywords: [blank state, zero state, no data, no results]
 eyebrow: "INDICATORS AND STATUS"
 status: "Draft"
 hide_title: true
@@ -10,152 +11,178 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
-import { Heading } from '../../../../packages/components/src/Heading';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import { EmptyState } from '../../../../packages/components/src/EmptyState';
 import PageHeader from '@site/src/components/PageHeader';
-import { AssignmentIcon } from '@superuikit/icons/AssignmentIcon';
-import { SearchIcon } from '@superuikit/icons/SearchIcon';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{background: '#fff', borderRadius: '12px', padding: '48px 32px', maxWidth: '400px', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center', border: '1px solid #E2E2E2'}}>
-    <div style={{width: '48px', height: '48px', background: '#F6F6F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px'}}><SearchIcon /></div>
-    <Heading level={3} size="xsmall">No results found</Heading>
-    <Paragraph size="small" color="color-text-subtle">Try adjusting your search or filter criteria.</Paragraph>
-    <div style={{marginTop: '4px'}}><Button kind="primary" size="compact">Clear filters</Button></div>
-  </div>
-</div>
+<Demo>
+  <EmptyState title="No recipes yet" description="Save a glaze recipe to find it here." action={<Button>Add a recipe</Button>} />
+</Demo>
 
-**Common alternative names**
+An empty page looks broken. A few words and one button turn it into a next step.
 
-Blank state, Zero state, No data
+## Pick a kind
 
----
+| Kind | Choose it when |
+|------|----------------|
+| **First use**<br/><small>`firstUse`</small> | People haven't added anything yet. Say what will show up here. |
+| **All done**<br/><small>`allDone`</small> | People have dealt with everything. Say so, and let them enjoy it. |
+| **Nothing found**<br/><small>`notFound`</small> | A search or filter has no results. Offer a way back. |
+| **Something went wrong**<br/><small>`error`</small> | The content couldn't load. Say what to try. |
 
-## Anatomy
+### When something else fits better
 
-An empty state is a vertical stack of optional and required parts that guide the user when no content is available.
+| What is happening | Use |
+|-------------------|-----|
+| It's still loading | The loading look below, or a [skeleton](/components/skeleton) |
+| One field has a mistake | An error beside that field |
+| Something needs attention, but there is content | [Alert](/components/alert) |
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'grid', gridTemplateColumns: '160px auto', gap: '0', alignItems: 'start'}}>
+## Make it helpful
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '24px', paddingTop: '8px'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Badge illustration<br/><span style={{fontWeight: 400}}>(optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Headline<br/><span style={{fontWeight: 400}}>(required)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Paragraph<br/><span style={{fontWeight: 400}}>(optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Button<br/><span style={{fontWeight: 400}}>(optional)</span></div>
-</div>
+### All done
 
-<div style={{background: '#fff', borderRadius: '12px', padding: '32px', border: '1px solid #E2E2E2', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', textAlign: 'center', maxWidth: '320px'}}>
-  <div style={{width: '48px', height: '48px', background: '#F6F6F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', border: '1px solid #DE1135'}}><AssignmentIcon /></div>
-  <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '2px 8px'}}><Heading level={3} size="xsmall">No results found</Heading></div>
-  <div style={{border: '1px solid #DE1135', borderRadius: '4px', padding: '2px 8px'}}><Paragraph size="small" color="color-text-subtle">Try adjusting your search or filter criteria.</Paragraph></div>
-  <div style={{marginTop: '4px', border: '1px solid #DE1135', borderRadius: '4px', padding: '2px'}}><Button kind="primary" size="compact">Clear filters</Button></div>
-</div>
+<Demo>
+  <EmptyState kind="allDone" title="Every pot is fired" description="The next kiln opens on Friday." />
+</Demo>
 
-</div>
-</div>
+### Nothing found
 
-Usage guidelines coming soon.
+Repeat what people searched for. They may spot a typing mistake.
+
+<Demo>
+  <EmptyState kind="notFound" isAnnounced={false} title="No glazes match “blux”" description="Check the spelling, or try a color." action={<Button kind="secondary">Clear search</Button>} />
+</Demo>
+
+### Something went wrong
+
+<Demo>
+  <EmptyState kind="error" isAnnounced={false} title="We can’t load your bookings" description="Check your connection, then try again." action={<Button>Try again</Button>} />
+</Demo>
+
+### Fit a small space
+
+Use the small size inside a card or panel.
+
+<Demo>
+  <EmptyState size="small" title="No photos" description="Add one to remember this glaze." action={<Button kind="secondary" size="compact">Add a photo</Button>} />
+</Demo>
+
+### Wait before you say it's empty
+
+Show the loading look until you know. Otherwise people see "No recipes" for a moment and worry.
+
+<Demo>
+  <EmptyState isLoading title="Recipes" />
+</Demo>
+
+## Watch out for
+
+- **Too many buttons.** One is best. Two is the most.
+- **Blame.** "You haven't added anything" sounds like a telling-off.
+- **A picture that says more than the words.** Some people can't see it.
+
+## Make it work for everyone
+
+"Nothing found" and "Something went wrong" are read aloud when they appear, so people who can't see the screen know that a search ended. First use and All done stay quiet.
+
+## Choose the words
+
+The title says what is missing. The text says why or what to do. The button starts with a verb.
+
+| Instead of | Write |
+|------------|-------|
+| No data | No recipes yet |
+| Error 503 | We can't load your bookings |
+| OK | Try again |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { Button, EmptyState } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { EmptyState } from '@superuikit/components';
-
-function Example() {
+export function NoGlazes({ search, onClear }: { search: string; onClear: () => void }) {
   return (
     <EmptyState
-      title="No results found"
-      description="Try adjusting your search or filters to find what you are looking for."
-      action={{ label: 'Clear filters', onClick: handleClear }}
+      kind="notFound"
+      title={`No glazes match “${search}”`}
+      description="Check the spelling, or try a color."
+      action={<Button kind="secondary" onClick={onClear}>Clear search</Button>}
     />
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Set `kind` to the reason it is empty.
+- Set `level` from the outline of the page.
+- Use `isLoading` until you know that there is nothing to show.
+- Never offer more than two buttons in `action`.
+- Always move focus yourself when the button people pressed disappears.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `title` | `string` | **required** | Primary heading that explains the empty state. |
-| `description` | `string` | `undefined` | Supporting text with additional context or guidance. |
-| `icon` | `ReactNode` | `undefined` | Decorative illustration or icon rendered above the title. |
-| `action` | `{ label: string; onClick: () => void }` | `undefined` | Primary call-to-action button displayed below the description. |
-| `secondaryAction` | `{ label: string; onClick: () => void }` | `undefined` | Optional secondary action rendered alongside the primary action. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the root element. |
+| `title` | `ReactNode` | Required | What is missing |
+| `description` | `ReactNode` | | Why, and what to do |
+| `action` | `ReactNode` | | One or two buttons |
+| `kind` | `'firstUse' \| 'allDone' \| 'notFound' \| 'error'` | `'firstUse'` | Sets the icon, and whether it is announced |
+| `icon` | `ReactNode` | From `kind` | Another icon. `null` shows none. |
+| `level` | `1` to `6` | `2` | Heading level in the page outline |
+| `size` | `'small' \| 'large'` | `'large'` | Large for a page, small for a card |
+| `isLoading` | `boolean` | `false` | Shows placeholders |
+| `isAnnounced` | `boolean` | `true` for `notFound` and `error` | Speaks the title and description when it appears, and when they change |
+| `labels` | `Partial<EmptyStateLabels>` | | `loading`: read by screen readers while loading |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref` | | Points to the root `<div>` |
 
----
+Other HTML attributes go to the root element.
 
-## With icon
+<h2 id="sizes">Sizes</h2>
 
-Provide an icon or illustration to add visual context. The icon is rendered above the title and is decorative (`aria-hidden`).
+| Size | Icon and circle | Title | Text |
+|------|-----------------|-------|------|
+| `small` | 24px in 48px | 20px / 28px | 14px / 20px |
+| `large` | 32px in 64px | 24px / 32px | 16px / 24px |
 
-```jsx
-<EmptyState
-  icon={<SearchIcon />}
-  title="No results"
-  description="We could not find any items matching your query."
-/>
-```
+Text is at most 384px wide.
 
----
+<h2 id="limits">Known limits</h2>
 
-## With actions
+- It is as tall as its content. To center it in a taller area, lay out the area around it.
+- There are no illustrations yet, only icons.
 
-Use `action` for a primary CTA and `secondaryAction` for an alternative path.
+<h2 id="accessibility">Accessibility</h2>
 
-```jsx
-<EmptyState
-  title="No projects yet"
-  description="Create your first project to get started."
-  action={{ label: 'Create project', onClick: handleCreate }}
-  secondaryAction={{ label: 'Learn more', onClick: handleLearnMore }}
-/>
-```
+- The title is a real heading. The icon is hidden from screen readers.
+- Announcements are polite and go through the [announcer](/components/announcer). The same words are spoken once.
+- While loading, the root has `aria-busy="true"` and there is no heading.
 
----
+<h2 id="tokens">Tokens</h2>
 
-## Guidelines
+| Token | Sets |
+|-------|------|
+| `empty-state-icon-bg` | Circle behind the icon |
+| `empty-state-text-width` | Widest the text gets |
+| `color-icon-success`, `color-icon-danger` | Icons of `allDone` and `error` |
 
-- Keep the title short and specific. Tell users what is missing, not what went wrong.
-- Use the description to suggest a next step or explain how to populate the view.
-- Limit actions to two at most. The primary action should solve the empty state directly.
-- Avoid technical language. Write for the end user, not the developer.
+<h2 id="release-notes">Release notes</h2>
 
----
-
-## Accessibility
-
-- The root element uses a semantic landmark so assistive technology can identify the empty region.
-- Icons should be decorative. If the icon conveys meaning on its own, provide an accessible label on the icon element.
-- Action buttons follow standard Button accessibility patterns, including keyboard focus and activation.
+Not released yet.
 
 </TabItem>
 </Tabs>

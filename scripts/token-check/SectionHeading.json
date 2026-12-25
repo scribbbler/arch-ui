@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "SectionHeading.css | .superui-section-heading .superui-section-heading__title-placeholder | inline-size | raw share | 50%": "Stands for a title of a usual length, as a share of the room there is.",
+    "SectionHeading.css | .superui-section-heading .superui-section-heading__description-placeholder | inline-size | raw share | 75%": "Longer than the title, so the two look like text."
+  }
+}

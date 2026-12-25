@@ -1,0 +1,92 @@
+{
+  "name": "EmptyState",
+  "version": "1.0.0",
+  "description": "Fills the place where content would be. Says what is missing, why, and what to do next, with an icon, a title, a short text and one or two buttons.",
+  "category": "feedback",
+  "status": "stable",
+  "anatomy": {
+    "description": "A centered column.",
+    "parts": [
+      { "name": "icon", "description": "A picture that sets the tone. Hidden from screen readers.", "required": false },
+      { "name": "title", "description": "A real heading that says what is missing.", "required": true },
+      { "name": "description", "description": "Why it is empty, or what will show up here.", "required": false },
+      { "name": "action", "description": "One or two buttons with the next step.", "required": false }
+    ]
+  },
+  "accessibility": {
+    "role": "heading",
+    "ariaAttributes": ["aria-busy"],
+    "notes": [
+      "The title is a heading. Set level to match the outline of the page.",
+      "'notFound' and 'error' are announced politely when they appear, and again when their words change, because they often follow a search or a failed load. isAnnounced turns this on or off for any kind.",
+      "The icon is decorative. The title and description must say everything it shows.",
+      "Focus doesn't move. If the button that people pressed is gone, move focus to the title or the action yourself."
+    ]
+  },
+  "props": {
+    "title": { "type": "React.ReactNode", "required": true, "description": "What is missing." },
+    "description": { "type": "React.ReactNode", "default": "undefined", "description": "Why, and what people can do." },
+    "action": { "type": "React.ReactNode", "default": "undefined", "description": "One button, or two next to each other." },
+    "kind": { "type": "'firstUse' | 'allDone' | 'notFound' | 'error'", "default": "firstUse", "description": "Why it is empty. Sets the icon, and whether it is announced." },
+    "icon": { "type": "React.ReactNode", "default": "undefined", "description": "Replaces the icon of the kind. null shows none." },
+    "level": { "type": "1 | 2 | 3 | 4 | 5 | 6", "default": "2", "description": "The heading level in the page outline." },
+    "size": { "type": "'small' | 'large'", "default": "large", "description": "large for a page or its main area, small inside a card, panel or list." },
+    "isLoading": { "type": "boolean", "default": "false", "description": "Shows placeholders until you know whether there is content." },
+    "isAnnounced": { "type": "boolean", "default": "true for notFound and error, otherwise false", "description": "Tells people who use a screen reader when it appears." },
+    "labels": { "type": "Partial<EmptyStateLabels>", "default": "undefined", "description": "Replaces the built-in words: loading ('Loading')." },
+    "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+    "ref": { "type": "Ref<HTMLDivElement>", "default": "undefined", "description": "Points to the root element." }
+  },
+  "variants": {
+    "firstUse": "Nothing has been added yet. Inbox icon.",
+    "allDone": "Everything has been dealt with. Check mark in the success color.",
+    "notFound": "A search or filter has no results. Crossed-out magnifying glass.",
+    "error": "The content could not be loaded. Error icon in the danger color."
+  },
+  "sizes": {
+    "large": "32px icon in a 64px circle, 24px title, 16px text.",
+    "small": "24px icon in a 48px circle, 20px title, 14px text."
+  },
+  "states": {
+    "loading": "Placeholders for the icon, title and text. There is no heading and no button."
+  },
+  "usage": {
+    "do": [
+      "Offer the next step, such as 'Add your first recipe'.",
+      "Repeat what people searched for in the title of notFound.",
+      "Say what went wrong in error, and offer to try again."
+    ],
+    "doNot": [
+      "Do not show it while you are still loading. Use isLoading or a Skeleton.",
+      "Do not use it for a problem with one field or one action. Use an error message or an Alert.",
+      "Do not offer more than two buttons."
+    ]
+  },
+  "examples": [
+    { "title": "First use", "code": "<EmptyState title=\"No recipes yet\" description=\"Save a glaze recipe to find it here.\" action={<Button>Add a recipe</Button>} />" },
+    { "title": "Nothing found", "code": "<EmptyState kind=\"notFound\" title={`No glazes match \"${search}\"`} action={<Button kind=\"secondary\">Clear search</Button>} />" }
+  ],
+  "relatedComponents": ["SectionHeading", "Alert", "Skeleton", "Button"],
+  "tokens": [
+    "color-icon-danger",
+    "color-icon-default",
+    "color-icon-success",
+    "empty-state-icon-bg",
+    "empty-state-text-width",
+    "radius-component-full",
+    "radius-component-sm",
+    "size-icon-large",
+    "size-icon-xlarge",
+    "size-media-large",
+    "size-media-medium",
+    "spacing-component-lg",
+    "spacing-component-sm",
+    "spacing-component-xl",
+    "spacing-component-xs",
+    "spacing-container-gap-xlarge",
+    "typography-scale-heading-small-line-height",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-line-height"
+  ]
+}

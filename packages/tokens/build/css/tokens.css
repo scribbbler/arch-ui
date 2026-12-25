@@ -790,6 +790,8 @@
   --drawer-shadow: var(--shadow-overlay);
   --drawer-padding: var(--spacing-container-padding-large);
   --drawer-width: var(--size-container-small);
+  --empty-state-icon-bg: var(--color-background-subtle);
+  --empty-state-text-width: var(--size-overlay-small);
   --file-upload-radius: var(--radius-component-lg);
   --file-upload-border: var(--color-border-control);
   --file-upload-bg: var(--color-background-subtle);
@@ -1783,6 +1785,8 @@
   --drawer-shadow: var(--shadow-overlay);
   --drawer-padding: var(--spacing-container-padding-large);
   --drawer-width: var(--size-container-small);
+  --empty-state-icon-bg: var(--color-background-subtle);
+  --empty-state-text-width: var(--size-overlay-small);
   --file-upload-radius: var(--radius-component-lg);
   --file-upload-border: var(--color-border-control);
   --file-upload-bg: var(--color-background-subtle);

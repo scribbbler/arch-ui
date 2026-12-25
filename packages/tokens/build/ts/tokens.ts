@@ -790,6 +790,8 @@ export const tokens = {
   "drawerShadow": "var(--drawer-shadow)",
   "drawerPadding": "var(--drawer-padding)",
   "drawerWidth": "var(--drawer-width)",
+  "emptyStateIconBg": "var(--empty-state-icon-bg)",
+  "emptyStateTextWidth": "var(--empty-state-text-width)",
   "fileUploadRadius": "var(--file-upload-radius)",
   "fileUploadBorder": "var(--file-upload-border)",
   "fileUploadBg": "var(--file-upload-bg)",

@@ -264,6 +264,23 @@ export { PageControl, type PageControlProps, type PageControlSize } from "./Page
 export { TabsMotion, type TabsMotionProps, type TabMotionItem, type TabsMotionFill } from "./TabsMotion";
 export { ButtonTimed, type ButtonTimedProps } from "./ButtonTimed";
 
+// --- Headings and empty places ---
+export {
+  SectionHeading,
+  DEFAULT_SECTION_HEADING_LABELS,
+  type SectionHeadingLabels,
+  type SectionHeadingProps,
+  type SectionHeadingSize,
+} from "./SectionHeading";
+export {
+  EmptyState,
+  DEFAULT_EMPTY_STATE_LABELS,
+  type EmptyStateKind,
+  type EmptyStateLabels,
+  type EmptyStateProps,
+  type EmptyStateSize,
+} from "./EmptyState";
+
 // --- Announcer ---
 export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
 
