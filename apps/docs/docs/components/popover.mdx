@@ -80,7 +80,7 @@ function OptionsMenu() {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `content` | `ReactNode` | -- | The interactive content rendered inside the popover panel. Required. |
-| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | Preferred position relative to the trigger. |
+| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | Preferred position relative to the trigger. If there is no room, it goes to another side. |
 | `isOpen` | `boolean` | -- | Controls whether the popover is visible. Required. |
 | `onClose` | `() => void` | -- | Called when the popover should close (Escape, outside click). Required. |
 | `onOpen` | `() => void` | -- | Called when the popover should open. Used with `triggerType="hover"`, on hover and on keyboard focus. |
@@ -127,7 +127,7 @@ For tooltip-like interactions where hovering reveals supplementary content, set 
 
 ## Arrow
 
-Pass `showArrow` to render a small CSS arrow pointing from the popover toward its trigger. The arrow automatically orients based on the `position` value.
+Pass `showArrow` to render a small CSS arrow pointing from the popover toward its trigger. The arrow points at the trigger from the side the popover is on. It is hidden when the popover had to move along the trigger to stay in the window.
 
 ```jsx
 <Popover showArrow position="top" ...>...</Popover>

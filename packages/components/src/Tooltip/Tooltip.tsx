@@ -6,6 +6,7 @@ import React, {
   useEffect,
 } from 'react';
 import { readTime } from '../motion/readTime';
+import { isSamePlace, placeByTrigger, useFollowTrigger, type Place } from '../placement/placeByTrigger';
 import { Portal } from '../Portal';
 import './Tooltip.css';
 
@@ -17,8 +18,8 @@ export interface TooltipProps {
   /** The tooltip content. Must be non-interactive text or static elements. */
   content: React.ReactNode;
   /**
-   * Preferred position of the tooltip relative to the trigger.
-   * Defaults to 'top'.
+   * Preferred position of the tooltip relative to the trigger. If it has no room there, it
+   * goes to another side, so that it stays in the window. Defaults to 'top'.
    */
   position?: TooltipPosition;
   /**
@@ -28,52 +29,6 @@ export interface TooltipProps {
   delay?: number;
   /** The trigger element. Must be a single focusable React element. */
   children: React.ReactElement;
-}
-
-interface TooltipCoords {
-  top: number;
-  left: number;
-}
-
-/* ─── Helpers ────────────────────────────────────────────────────────────────── */
-
-/** Reads a size token from the stylesheet, in pixels. */
-const readLength = (element: Element, token: `--${string}`) =>
-  parseFloat(getComputedStyle(element).getPropertyValue(token)) || 0;
-
-function computePosition(
-  triggerRect: DOMRect,
-  tooltipEl: HTMLElement,
-  position: TooltipPosition
-): TooltipCoords {
-  const tooltipRect = tooltipEl.getBoundingClientRect();
-  const GAP = readLength(tooltipEl, '--spacing-component-sm');
-  const scrollX = window.scrollX;
-  const scrollY = window.scrollY;
-
-  switch (position) {
-    case 'bottom':
-      return {
-        top: triggerRect.bottom + scrollY + GAP,
-        left: triggerRect.left + scrollX + triggerRect.width / 2 - tooltipRect.width / 2,
-      };
-    case 'start':
-      return {
-        top: triggerRect.top + scrollY + triggerRect.height / 2 - tooltipRect.height / 2,
-        left: triggerRect.left + scrollX - tooltipRect.width - GAP,
-      };
-    case 'end':
-      return {
-        top: triggerRect.top + scrollY + triggerRect.height / 2 - tooltipRect.height / 2,
-        left: triggerRect.right + scrollX + GAP,
-      };
-    case 'top':
-    default:
-      return {
-        top: triggerRect.top + scrollY - tooltipRect.height - GAP,
-        left: triggerRect.left + scrollX + triggerRect.width / 2 - tooltipRect.width / 2,
-      };
-  }
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -97,7 +52,7 @@ function Tooltip({
 }: TooltipProps) {
   const tooltipId = useId();
   const [visible, setVisible] = useState(false);
-  const [coords, setCoords] = useState<TooltipCoords>({ top: 0, left: 0 });
+  const [coords, setCoords] = useState<Place | null>(null);
   const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -111,9 +66,8 @@ function Tooltip({
 
   const updatePosition = useCallback(() => {
     if (!triggerRef.current || !tooltipRef.current) return;
-    const triggerRect = triggerRef.current.getBoundingClientRect();
-    const newCoords = computePosition(triggerRect, tooltipRef.current, position);
-    setCoords(newCoords);
+    const next = placeByTrigger(triggerRef.current, tooltipRef.current, position);
+    setCoords((current) => (isSamePlace(current, next) ? current : next));
   }, [position]);
 
   const show = useCallback(() => {
@@ -137,6 +91,7 @@ function Tooltip({
       updatePosition();
     }
   }, [visible, updatePosition]);
+  useFollowTrigger(tooltipRef, visible, updatePosition);
 
   /* Clean up timer on unmount. */
   useEffect(() => {
@@ -177,6 +132,8 @@ function Tooltip({
     },
   } as React.HTMLAttributes<HTMLElement>);
 
+  const { top, left } = coords ?? { top: 0, left: 0 };
+
   return (
     <>
       {cloned}
@@ -186,7 +143,7 @@ function Tooltip({
           ref={tooltipRef}
           role="tooltip"
           className={`superui-tooltip ${visible ? 'superui-tooltip--visible' : 'superui-tooltip--hidden'}`}
-          style={{ top: coords.top, left: coords.left }}
+          style={{ top, left }}
         >
           {content}
         </div>

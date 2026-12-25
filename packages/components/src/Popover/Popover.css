@@ -3,6 +3,10 @@
 .superui-popover {
   position: absolute;
   z-index: var(--z-semantic-popover);
+  box-sizing: border-box;
+  /* As wide as its content, wherever it is, with room at both edges of the window. */
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2 * var(--spacing-component-sm));
   background-color: var(--popover-bg);
   color: var(--color-text-default);
   border-radius: var(--popover-radius);

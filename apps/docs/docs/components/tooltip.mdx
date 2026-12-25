@@ -115,7 +115,7 @@ Tooltips support longer text and will wrap within a maximum width of 20rem.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `content` | `ReactNode` | **required** | Tooltip content. Must be non-interactive text or static elements. |
-| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | Preferred position relative to the trigger. |
+| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | Preferred position relative to the trigger. If there is no room, it goes to another side. |
 | `delay` | `number` | `300` | Milliseconds to wait before showing the tooltip. |
 | `children` | `ReactElement` | **required** | The trigger element. Must be a single focusable React element. |
 

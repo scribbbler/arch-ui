@@ -23,7 +23,7 @@
     "position": {
       "type": "'top' | 'bottom' | 'start' | 'end'",
       "default": "top",
-      "description": "Preferred position of the tooltip relative to the trigger."
+      "description": "Preferred position of the tooltip relative to the trigger. If it has no room there, it goes to another side, and moves along the trigger to stay in the window."
     },
     "delay": {
       "type": "number",
@@ -51,6 +51,7 @@
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "shadow-component-md",
+    "spacing-component-sm",
     "tooltip-arrow-size",
     "tooltip-bg",
     "tooltip-max-width",

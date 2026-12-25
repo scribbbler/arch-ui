@@ -8,6 +8,7 @@ import React, {
 import { readTime } from '../motion/readTime';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
+import { isSamePlace, placeByTrigger, useFollowTrigger, type Place } from '../placement/placeByTrigger';
 import { FocusTrap, getFocusableElements, registerTrap, useOutsideClickAction } from '../FocusTrap';
 import './Popover.css';
 
@@ -20,8 +21,8 @@ export interface PopoverProps {
   /** The interactive content rendered inside the popover panel. */
   content: React.ReactNode;
   /**
-   * Preferred position of the popover relative to the trigger.
-   * Defaults to 'bottom'.
+   * Preferred position of the popover relative to the trigger. If it has no room there, it
+   * goes to another side, so that it stays in the window. Defaults to 'bottom'.
    */
   position?: PopoverPosition;
   /** Controls whether the popover is visible. */
@@ -45,65 +46,11 @@ export interface PopoverProps {
   children: React.ReactElement;
 }
 
-interface Coords {
-  top: number;
-  left: number;
-  /** True when the panel moved sideways to stay in the window. */
-  isShifted?: boolean;
-}
-
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
-
-/** Reads the space between the panel and its trigger from the stylesheet, in pixels. */
-const readGap = (element: Element) =>
-  parseFloat(getComputedStyle(element).getPropertyValue('--spacing-component-sm')) || 0;
 
 /** The wait before a hover opens or closes the panel. */
 const readHoverDelay = (trigger: Element | null) =>
   trigger ? readTime(trigger, '--motion-semantic-delay-short') : 0;
-
-/** Centers the panel on the trigger, but keeps it inside the window. */
-function centerOnTrigger(triggerRect: DOMRect, width: number, gap: number) {
-  const centered = triggerRect.left + triggerRect.width / 2 - width / 2;
-  const furthest = document.documentElement.clientWidth - width - gap;
-  const left = Math.max(gap, Math.min(centered, furthest));
-  return { left: left + window.scrollX, isShifted: left !== centered };
-}
-
-function computePosition(
-  triggerRect: DOMRect,
-  popoverEl: HTMLElement,
-  position: PopoverPosition
-): Coords {
-  const gap = readGap(popoverEl);
-  const popoverRect = popoverEl.getBoundingClientRect();
-  const scrollX = window.scrollX;
-  const scrollY = window.scrollY;
-
-  switch (position) {
-    case 'top':
-      return {
-        top: triggerRect.top + scrollY - popoverRect.height - gap,
-        ...centerOnTrigger(triggerRect, popoverRect.width, gap),
-      };
-    case 'start':
-      return {
-        top: triggerRect.top + scrollY + triggerRect.height / 2 - popoverRect.height / 2,
-        left: triggerRect.left + scrollX - popoverRect.width - gap,
-      };
-    case 'end':
-      return {
-        top: triggerRect.top + scrollY + triggerRect.height / 2 - popoverRect.height / 2,
-        left: triggerRect.right + scrollX + gap,
-      };
-    case 'bottom':
-    default:
-      return {
-        top: triggerRect.bottom + scrollY + gap,
-        ...centerOnTrigger(triggerRect, popoverRect.width, gap),
-      };
-  }
-}
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -144,27 +91,32 @@ function Popover({
   const isFocusInsideRef = useRef(false);
   const isReturningFocusRef = useRef(false);
   /* Empty until the panel is placed, so it never shows in the wrong spot. */
-  const [coords, setCoords] = useState<Coords | null>(null);
+  const [coords, setCoords] = useState<Place | null>(null);
 
   useOutsideClickAction(isHover ? popoverRef : trapRef, onClose);
+
+  const updatePlace = useCallback(() => {
+    if (!triggerRef.current || !popoverRef.current) return;
+    const next = placeByTrigger(triggerRef.current, popoverRef.current, position);
+    setCoords((current) => (isSamePlace(current, next) ? current : next));
+  }, [position]);
 
   /* Portal adds the panel to the page a moment after the popover opens. So place it when
      it arrives, not after a fixed wait. A new position runs this again. */
   const setPanel = useCallback(
     (panel: HTMLDivElement | null) => {
       popoverRef.current = panel;
-      setCoords(
-        panel && triggerRef.current
-          ? computePosition(triggerRef.current.getBoundingClientRect(), panel, position)
-          : null
-      );
+      if (panel) updatePlace();
+      else setCoords(null);
     },
-    [position]
+    [updatePlace]
   );
 
   /* A panel that opens on hover doesn't take focus, so it has no focus trap. It still
      counts as an open overlay, so Escape leaves a dialog around it open. */
   const isPlaced = coords !== null;
+  useFollowTrigger(popoverRef, isPlaced, updatePlace);
+
   useEffect(
     () => (isHover && isPlaced && popoverRef.current ? registerTrap(popoverRef.current) : undefined),
     [isHover, isPlaced]
@@ -322,7 +274,7 @@ function Popover({
     'superui-popover',
     isPlaced && 'superui-popover--visible',
     isHover && 'superui-popover--hover',
-    showArrow && `superui-popover--arrow-${position}`,
+    showArrow && `superui-popover--arrow-${coords?.side ?? position}`,
   ].filter(Boolean).join(' ');
 
   const hoverProps = {

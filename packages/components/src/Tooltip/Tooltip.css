@@ -12,7 +12,12 @@
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   pointer-events: none;
-  max-inline-size: var(--tooltip-max-width);
+  /* As wide as its content, wherever it is, with room at both edges of the window. */
+  inline-size: max-content;
+  max-inline-size: min(
+    var(--tooltip-max-width),
+    calc(100% - 2 * (var(--spacing-component-sm) + var(--tooltip-padding-x)))
+  );
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
