@@ -1,4 +1,7 @@
-import React, { forwardRef, useRef, useCallback } from 'react';
+import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import { isRtl } from '../motion/isRtl';
+import { keepInView } from '../motion/keepInView';
+import { readTime } from '../motion/readTime';
 import './Tabs.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -14,6 +17,10 @@ export interface TabItem {
   disabled?: boolean;
   /** Optional icon or artwork rendered before the tab label. */
   artwork?: React.ReactNode;
+  /** A short second line under the label. */
+  description?: React.ReactNode;
+  /** A Badge or a Tag after the label, such as the number of new messages. */
+  badge?: React.ReactNode;
 }
 
 export type TabsVariant = 'line' | 'enclosed';
@@ -41,8 +48,54 @@ export interface TabsProps {
    * so their content is available for SEO. Defaults to false.
    */
   renderAll?: boolean;
+  /**
+   * What the arrow keys do. 'automatic' opens a tab as soon as it has focus. 'manual' only
+   * moves the focus, and Enter or Space opens the tab. Use 'manual' when a panel is slow to
+   * load. Defaults to 'automatic'.
+   */
+  activation?: 'automatic' | 'manual';
+  /** When true, the active line slides to the next tab. Defaults to false. */
+  isAnimated?: boolean;
+  /**
+   * Something at the end of the row, such as a button. It is not one of the tabs, and stays
+   * in place when they scroll. Only for horizontal tabs.
+   */
+  endContent?: React.ReactNode;
+  /** Names the row of tabs, for screen readers. */
+  'aria-label'?: string;
+  /** The id of the heading that names the row of tabs. */
+  'aria-labelledby'?: string;
   /** Additional class names applied to the root element. */
   className?: string;
+}
+
+/* ─── Sliding line ───────────────────────────────────────────────────────────── */
+
+/**
+ * Lets the active line start where it was, and end where the stylesheet puts it. So the line
+ * is always right when it rests, also after the window or the text changes.
+ */
+function slideLine(from: DOMRect, tab: HTMLElement, isVertical: boolean): void {
+  const duration = readTime(tab, '--motion-semantic-duration-normal');
+  const isStill = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  const to = tab.getBoundingClientRect();
+  if (isStill || duration === 0 || !tab.animate || !to.width || !to.height) return;
+  tab.animate(
+    {
+      transform: [
+        isVertical
+          ? `translateY(${from.top - to.top}px) scaleY(${from.height / to.height})`
+          : `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`,
+        'none',
+      ],
+      transformOrigin: ['0 0', '0 0'],
+    },
+    {
+      duration,
+      easing: getComputedStyle(tab).getPropertyValue('--motion-semantic-easing-default').trim() || undefined,
+      pseudoElement: '::after',
+    }
+  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -74,11 +127,34 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     orientation = 'horizontal',
     fill = 'intrinsic',
     renderAll = false,
+    activation = 'automatic',
+    isAnimated = false,
+    endContent,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
     className,
   },
   ref
 ) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const activeIndex = tabs.findIndex((tab) => tab.value === activeValue);
+  const isVertical = orientation === 'vertical';
+
+  /* A crowded row scrolls to the active tab, and the line slides there. */
+  const lastActiveRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    const active = tabRefs.current[activeIndex] ?? null;
+    const last = lastActiveRef.current;
+    lastActiveRef.current = active;
+    if (!isVertical) keepInView(active);
+    if (isAnimated && active && last?.isConnected && last !== active) {
+      slideLine(last.getBoundingClientRect(), active, isVertical);
+    }
+  }, [activeIndex, isAnimated, isVertical]);
+
+  /* With manual activation, the tab with focus isn't always the active one. */
+  const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
 
   const enabledIndices = tabs
     .map((tab, i) => (tab.disabled ? null : i))
@@ -94,11 +170,23 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     []
   );
 
+  /* When nothing matches activeValue, the first tab stays reachable with Tab. */
+  const tabStop = focusedIndex ?? (activeIndex === -1 ? enabledIndices[0] : activeIndex);
+
+  const moveTo = useCallback(
+    (index: number) => {
+      focusTabAt(index);
+      if (activation === 'automatic') onChange(tabs[index].value);
+    },
+    [activation, focusTabAt, onChange, tabs]
+  );
+
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
       const isHorizontal = orientation === 'horizontal';
-      const prevKey = isHorizontal ? 'ArrowLeft' : 'ArrowUp';
-      const nextKey = isHorizontal ? 'ArrowRight' : 'ArrowDown';
+      const isSwapped = isHorizontal && isRtl(event.currentTarget);
+      const prevKey = isHorizontal ? (isSwapped ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp';
+      const nextKey = isHorizontal ? (isSwapped ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown';
 
       if (event.key === prevKey || event.key === nextKey) {
         event.preventDefault();
@@ -117,17 +205,14 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               ? enabledIndices[0]
               : enabledIndices[currentEnabled + 1];
         }
-        focusTabAt(nextEnabled);
-        onChange(tabs[nextEnabled].value);
+        moveTo(nextEnabled);
         return;
       }
 
       if (event.key === 'Home') {
         event.preventDefault();
         if (enabledIndices.length > 0) {
-          const first = enabledIndices[0];
-          focusTabAt(first);
-          onChange(tabs[first].value);
+          moveTo(enabledIndices[0]);
         }
         return;
       }
@@ -135,20 +220,21 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       if (event.key === 'End') {
         event.preventDefault();
         if (enabledIndices.length > 0) {
-          const last = enabledIndices[enabledIndices.length - 1];
-          focusTabAt(last);
-          onChange(tabs[last].value);
+          moveTo(enabledIndices[enabledIndices.length - 1]);
         }
       }
     },
-    [enabledIndices, focusTabAt, onChange, orientation, tabs]
+    [enabledIndices, moveTo, orientation]
   );
+
+  const hasEnd = !isVertical && endContent !== undefined && endContent !== null;
 
   const rootClasses = [
     'superui-tabs',
     `superui-tabs--${variant}`,
     `superui-tabs--${orientation}`,
     fill === 'fixed' ? 'superui-tabs--fill-fixed' : '',
+    hasEnd ? 'superui-tabs--with-end' : '',
     className,
   ]
     .filter(Boolean)
@@ -159,6 +245,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       <div
         role="tablist"
         aria-orientation={orientation}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
         className="superui-tabs__tablist"
       >
         {tabs.map((tab, index) => {
@@ -177,8 +265,10 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               aria-selected={isSelected}
               aria-controls={panelId}
               aria-disabled={tab.disabled ? 'true' : undefined}
-              tabIndex={isSelected ? 0 : -1}
-              className="superui-tabs__tab"
+              tabIndex={index === tabStop ? 0 : -1}
+              className={`superui-tabs__tab${tab.description ? ' superui-tabs__tab--with-description' : ''}`}
+              onFocus={() => setFocusedIndex(index)}
+              onBlur={() => setFocusedIndex(null)}
               onClick={() => {
                 if (!tab.disabled) {
                   onChange(tab.value);
@@ -192,11 +282,20 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                   {tab.artwork}
                 </span>
               )}
-              {tab.label}
+              {tab.description ? (
+                <span className="superui-tabs__text">
+                  <span>{tab.label}</span>{' '}
+                  <span className="superui-tabs__description">{tab.description}</span>
+                </span>
+              ) : (
+                tab.label
+              )}
+              {tab.badge && <span className="superui-tabs__badge">{tab.badge}</span>}
             </button>
           );
         })}
       </div>
+      {hasEnd && <div className="superui-tabs__end">{endContent}</div>}
 
       {tabs.map((tab) => {
         const tabId = `superui-tab-${tab.value}`;

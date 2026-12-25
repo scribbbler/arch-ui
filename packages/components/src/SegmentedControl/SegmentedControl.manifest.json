@@ -6,25 +6,28 @@
   "accessibility": {
     "role": "radiogroup",
     "keyboardInteraction": [
-      "ArrowLeft / ArrowRight — navigate between segments",
+      "ArrowLeft / ArrowRight — navigate between segments, the other way around in a right-to-left page",
       "ArrowUp / ArrowDown — navigate between segments",
       "Home — move focus to first segment",
       "End — move focus to last segment"
     ],
     "ariaAttributes": [
-      "aria-checked"
+      "aria-checked",
+      "aria-label"
     ],
     "notes": [
       "Each segment is a button with role=\"radio\" and aria-checked for the active state.",
       "Only the active segment has tabIndex=0; inactive segments have tabIndex=-1. When activeId matches no segment, the first one has tabIndex=0.",
       "Arrow keys wrap around from last to first and vice versa.",
-      "When disabled, all segments are disabled and pointer-events are removed."
+      "When disabled, all segments are disabled and pointer-events are removed.",
+      "Arrow keys skip disabled segments.",
+      "A crowded control scrolls, and scrolls to the active segment by itself."
     ]
   },
   "props": {
     "options": {
-      "type": "Array<{ label: string; id: string }>",
-      "description": "Array of segment options. Each option provides a visible label and a unique id."
+      "type": "Array<{ label: string; id: string; artwork?: ReactNode; isLabelHidden?: boolean; description?: ReactNode; badge?: ReactNode; disabled?: boolean }>",
+      "description": "Array of segment options. Each has a label and a unique id. Optional are an icon, a hidden label that still names the segment, a second line, a badge, and a disabled flag."
     },
     "activeId": {
       "type": "string",
@@ -48,6 +51,14 @@
       "type": "boolean",
       "default": false,
       "description": "Stretches the control to fill its container width. Each segment gets equal width."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the control."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "The id of the text that names the control."
     },
     "className": {
       "type": "string",
@@ -93,14 +104,15 @@
     "size-control-medium",
     "size-control-small",
     "size-control-xsmall",
-    "size-icon-small",
     "size-slot-xsmall",
     "spacing-component-lg",
+    "spacing-component-xs",
     "spacing-control-gap-small",
     "spacing-control-padding-x-large",
     "spacing-control-padding-x-medium",
     "spacing-control-padding-x-small",
     "spacing-control-padding-x-xsmall",
+    "typography-emphasis-regular",
     "typography-emphasis-strong",
     "typography-scale-label-large-font-size",
     "typography-scale-label-large-line-height",

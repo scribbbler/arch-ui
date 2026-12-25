@@ -82,3 +82,22 @@ export const Disabled: Story = {
     activeId: 'week',
   },
 };
+
+export const RichSegments: Story = {
+  args: { options: sampleOptions, activeId: sampleOptions[0].id, onChange: () => {} },
+  render: function RichSegmentsStory() {
+    const [id, setId] = useState('day');
+    return (
+      <SegmentedControl
+        aria-label="Period"
+        activeId={id}
+        onChange={setId}
+        options={[
+          { id: 'day', label: 'Day', description: '4 classes' },
+          { id: 'week', label: 'Week', description: '12 classes' },
+          { id: 'month', label: 'Month', description: 'Not yet', disabled: true },
+        ]}
+      />
+    );
+  },
+};

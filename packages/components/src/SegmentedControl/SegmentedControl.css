@@ -11,7 +11,10 @@
   border-radius: var(--segmented-control-radius);
   box-sizing: border-box;
   padding: var(--segmented-control-gap);
-  overflow: hidden;
+  /* A crowded control scrolls. The next segment, cut off, shows that there is more. */
+  overflow: auto hidden;
+  scrollbar-width: none;
+  max-inline-size: 100%;
   isolation: isolate;
 }
 
@@ -22,7 +25,8 @@
 }
 
 .superui-segmented-control--full-width .superui-segmented-control__segment {
-  flex: 1 1 0%;
+  flex: 1 0 0%;
+  min-inline-size: max-content;
 }
 
 /* ─── Sizes — same heights as Button ─────────────────────────────────────────── */
@@ -103,7 +107,7 @@
   text-overflow: ellipsis;
   position: relative;
   margin: 0;
-  flex-grow: 1;
+  flex: 1 0 auto;
   outline: none;
 
   transition:
@@ -181,31 +185,27 @@
   display: flex;
   gap: var(--spacing-control-gap-small);
   align-items: center;
-  position: relative;
   justify-content: center;
-  overflow: hidden;
+}
+
+.superui-segmented-control .superui-segmented-control__segment--with-description {
+  align-content: center;
+  padding-block: var(--spacing-component-xs);
 }
 
 /* ─── Description ───────────────────────────────────────────────────────────── */
 
 .superui-segmented-control__description {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  font-weight: var(--typography-emphasis-regular);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  position: relative;
 }
 
 /* ─── Artwork container ─────────────────────────────────────────────────────── */
 
 .superui-segmented-control__artwork {
-  display: flex;
-  block-size: var(--size-icon-small);
-  inline-size: var(--size-icon-small);
-  align-items: center;
+  display: inline-flex;
+  flex-shrink: 0;
 }
 
 /* ─── Focus ──────────────────────────────────────────────────────────────────── */

@@ -6,30 +6,34 @@
   "accessibility": {
     "role": "tablist",
     "keyboardInteraction": [
-      "ArrowLeft / ArrowRight — navigate tabs in horizontal orientation",
+      "ArrowLeft / ArrowRight — navigate tabs in horizontal orientation, the other way around in a right-to-left page",
       "ArrowUp / ArrowDown — navigate tabs in vertical orientation",
       "Home — move focus to first enabled tab",
       "End — move focus to last enabled tab",
-      "Tab — move focus into the active tab panel"
+      "Tab — move focus into the active tab panel",
+      "Enter / Space — open the tab with focus, with activation='manual'"
     ],
     "ariaAttributes": [
       "aria-selected",
       "aria-controls",
       "aria-labelledby",
       "aria-disabled",
-      "aria-orientation"
+      "aria-orientation",
+      "aria-label"
     ],
     "notes": [
       "Disabled tabs have aria-disabled=\"true\" and are skipped in arrow-key navigation.",
       "Each tab has a unique id and aria-controls pointing to its panel id.",
       "Each panel has role=\"tabpanel\", tabIndex=0, and aria-labelledby pointing to its tab id.",
-      "The tablist has aria-orientation matching the orientation prop."
+      "The tablist has aria-orientation matching the orientation prop.",
+      "endContent sits outside the tablist, so it is not read as a tab.",
+      "A crowded row scrolls, and scrolls to the active tab by itself."
     ]
   },
   "props": {
     "tabs": {
-      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode }>",
-      "description": "Array of tab definitions. Each item provides a label, a unique value, panel content, an optional disabled flag, and an optional artwork (icon) slot rendered before the label."
+      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode; description?: ReactNode; badge?: ReactNode }>",
+      "description": "Array of tab definitions. Each item has a label, a unique value and the panel content. Optional are a disabled flag, an icon before the label, a second line under it, and a badge after it."
     },
     "activeValue": {
       "type": "string",
@@ -58,6 +62,28 @@
       "type": "boolean",
       "default": false,
       "description": "When true, all tab panels are rendered in the DOM (inactive panels hidden with CSS) for SEO purposes."
+    },
+    "activation": {
+      "type": "'automatic' | 'manual'",
+      "default": "automatic",
+      "description": "What the arrow keys do. 'automatic' opens a tab as soon as it has focus. 'manual' only moves the focus, and Enter or Space opens the tab."
+    },
+    "isAnimated": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, the active line slides to the next tab."
+    },
+    "endContent": {
+      "type": "ReactNode",
+      "description": "Something at the end of the row, such as a button. It stays in place when the tabs scroll. Only for horizontal tabs."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the row of tabs."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "The id of the heading that names the row of tabs."
     },
     "className": {
       "type": "string",
@@ -92,8 +118,11 @@
     "color-text-default",
     "color-text-disabled",
     "motion-semantic-duration-fast",
+    "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "size-column-small",
+    "spacing-component-lg",
+    "spacing-component-sm",
     "spacing-control-gap",
     "spacing-focus-offset",
     "tabs-divider",
@@ -107,7 +136,10 @@
     "tabs-text",
     "tabs-text-selected",
     "tabs-weight",
+    "typography-emphasis-regular",
     "typography-scale-label-medium-font-size",
-    "typography-scale-label-medium-line-height"
+    "typography-scale-label-medium-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

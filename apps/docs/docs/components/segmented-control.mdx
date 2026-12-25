@@ -1,203 +1,156 @@
 ---
 sidebar_label: Segmented control
 title: "Segmented control"
-description: "A horizontal set of mutually exclusive options for switching between views or modes."
+description: "A segmented control switches between a few ways to see the same thing."
+keywords: [switch view, toggle group, button group]
 eyebrow: "INPUT AND SELECTION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { SegmentedControl } from '../../../../packages/components/src/SegmentedControl';
+import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { ListIcon } from '@superuikit/icons/ListIcon';
+import { MapIcon } from '@superuikit/icons/MapIcon';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Pick = ({options, ...props}) => {
+  const [id, setId] = useState(options[0].id);
+  return <SegmentedControl options={options} activeId={id} onChange={setId} {...props} />;
+};
+
+export const PERIODS = [{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }];
+export const VIEWS = [
+  { id: 'list', label: 'List', artwork: <ListIcon size={20} /> },
+  { id: 'map', label: 'Map', artwork: <MapIcon size={20} /> },
+  { id: 'dates', label: 'Dates', artwork: <CalendarMonthIcon size={20} /> },
+];
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <SegmentedControl
-    options={[
-      { label: 'Day', id: 'day' },
-      { label: 'Week', id: 'week' },
-      { label: 'Month', id: 'month' },
-    ]}
-    activeId="week"
-    onChange={() => {}}
-  />
-</div>
+<Demo><Pick aria-label="Period" options={PERIODS} /></Demo>
 
-**Common alternative names**
+## Pick a look
 
-Toggle bar, pill tabs, button tabs, view switcher
+| Look | Pick it when |
+|------|--------------|
+| **Words** | Most of the time |
+| **Words with icons** | The icons are well known |
+| **Icons only** | There's little room, and everyone knows the icons |
+| **Two lines** | A number helps people choose |
 
----
+<Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 classes' }, { id: 'week', label: 'Week', description: '12 classes' }]} /></Demo>
 
-## Anatomy
+### When something else fits better
 
-A segmented control consists of a track containing multiple segments, one of which is always active. Segments can include labels and optional leading icons.
+| What you need | Use |
+|---------------|-----|
+| Parts of a page with different things in them | [Tabs](/components/tabs) |
+| A choice in a form | [Radio](/components/radio) |
+| More than five options | [Select](/components/select) |
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '64px 80px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <SegmentedControl
-      options={[
-        { label: 'Day', id: 'day' },
-        { label: 'Week', id: 'week' },
-        { label: 'Month', id: 'month' },
-      ]}
-      activeId="day"
-      onChange={() => {}}
-    />
-    {/* Label annotation */}
-    <div style={{position: 'absolute', top: '-44px', left: '28px', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Label<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', top: '-4px', left: '40px', width: '1px', height: '4px', borderLeft: '1px solid #DE1135'}}></div>
-    {/* Track annotation */}
-    <div style={{position: 'absolute', top: '-44px', right: '-60px', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Track<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', top: '-24px', right: '-36px', width: '1px', height: '24px', borderLeft: '1px solid #DE1135'}}></div>
-    <div style={{position: 'absolute', top: '0px', right: '-36px', width: '36px', borderTop: '1px solid #DE1135'}}></div>
-    {/* Active tile annotation */}
-    <div style={{position: 'absolute', top: '50%', left: '-72px', transform: 'translateY(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', whiteSpace: 'nowrap'}}>Active tile<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', top: '50%', left: '-8px', transform: 'translateY(-50%)', width: '8px', borderTop: '1px solid #DE1135'}}></div>
-    {/* Active segment annotation */}
-    <div style={{position: 'absolute', bottom: '-36px', left: '20px', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Active segment<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-4px', left: '4px', width: '90px', height: '3px', background: '#DE1135', borderRadius: '2px'}}></div>
-    {/* Inactive segments annotation */}
-    <div style={{position: 'absolute', bottom: '-36px', right: '0px', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Inactive segments<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-4px', right: '4px', width: '180px', height: '3px', background: '#DE1135', borderRadius: '2px', opacity: 0.4}}></div>
-  </div>
-</div>
+## Watch out for
 
-Usage guidelines coming soon.
+- **Long words.** Keep each option to one or two words.
+- **A crowded row.** It scrolls when it doesn't fit, but then people miss options.
+- **Slow changes.** The new view should show at once.
+
+## Make it work for everyone
+
+- With the keyboard, the arrow keys go from one option to the next.
+- Give the whole control a name, such as "Period".
+- Icons without words still need a name. People hear it, and see it when they point at the icon.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Weekly view | Week |
+| Display on map | Map |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
 import { SegmentedControl } from '@superuikit/components';
 
-function Example() {
-  const [activeId, setActiveId] = React.useState('week');
-
+export function PeriodControl() {
+  const [period, setPeriod] = useState('week');
   return (
     <SegmentedControl
+      aria-label="Period"
+      activeId={period}
+      onChange={setPeriod}
       options={[
-        { label: 'Day', id: 'day' },
-        { label: 'Week', id: 'week' },
-        { label: 'Month', id: 'month' },
+        { id: 'day', label: 'Day' },
+        { id: 'week', label: 'Week' },
       ]}
-      activeId={activeId}
-      onChange={setActiveId}
     />
   );
 }
 ```
 
-### Full width
+<h2 id="rules">Rules</h2>
 
-Stretch the control to fill its container. Each segment shares equal width.
+- Always give it an `aria-label` or an `aria-labelledby`.
+- Always keep one option chosen.
+- Use `isLabelHidden` instead of an empty `label`. The label is the name.
 
-```jsx
-<SegmentedControl
-  fullWidth
-  options={[
-    { label: 'List', id: 'list' },
-    { label: 'Grid', id: 'grid' },
-  ]}
-  activeId={view}
-  onChange={setView}
-/>
-```
-
----
-
-## Sizes
-
-| Size | Min height | Font scale |
-|---|---|---|
-| `mini` | 28px | Label XSmall |
-| `compact` | 36px | Label Small |
-| `default` | 48px | Label Medium |
-| `large` | 56px | Label Large |
-
-```jsx
-<SegmentedControl size="compact" options={options} activeId={id} onChange={setId} />
-```
-
----
-
-## Props
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `options` | `{ label: string; id: string }[]` | required | Array of segment options. |
-| `activeId` | `string` | required | The id of the currently active segment. |
-| `onChange` | `(id: string) => void` | required | Called when the user selects a segment. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant. |
-| `disabled` | `boolean` | `false` | Disables the entire control. |
-| `fullWidth` | `boolean` | `false` | Stretches the control to full container width. |
-| `className` | `string` | `undefined` | Additional class names applied to the root element. |
+| `options` | `SegmentedControlOption[]` | Required | See below |
+| `activeId` | `string` | Required | The chosen option |
+| `onChange` | `(id: string) => void` | Required | |
+| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | As high as a [Button](/components/button) |
+| `fullWidth` | `boolean` | `false` | Options share the width |
+| `disabled` | `boolean` | `false` | Turns off all options |
+| `aria-label`, `aria-labelledby` | `string` | | Names the control |
+| `className`, `ref` | | | Go to the root |
 
----
+`SegmentedControlOption`:
 
-## Accessibility
+| Prop | Type | Description |
+|---|---|---|
+| `id`, `label` | `string` | Required |
+| `artwork` | `ReactNode` | Icon before the label |
+| `isLabelHidden` | `boolean` | Shows only the icon |
+| `description` | `ReactNode` | Second line |
+| `badge` | `ReactNode` | After the label |
+| `disabled` | `boolean` | Turns off this option |
 
-- Uses `role="radiogroup"` on the root element with each segment as `role="radio"`.
-- Arrow keys (left/right, up/down) move between segments. Home and End jump to first/last.
-- Only the active segment is in the tab order (`tabIndex=0`); others use `tabIndex=-1`.
-- The active segment is indicated by `aria-checked="true"`.
-- Focus is indicated with a visible outline using `color-border-focus`.
-- The component is `forwardRef` compatible.
+<h2 id="accessibility">Accessibility</h2>
 
----
+- It has the roles `radiogroup` and `radio`.
+- The arrow keys choose at once, skip what is disabled, and go around. In a right-to-left page, left and right swap.
+- A crowded control scrolls to the chosen option by itself.
 
-## Best practices
+<h2 id="tokens">Tokens</h2>
 
-**Do:**
-- Use SegmentedControl for 2-5 options where the user switches between views.
-- Keep labels short -- one or two words.
-- Use `fullWidth` in narrow containers like cards or sidebars.
-
-**Don't:**
-- Do not use for more than 5 options -- use Tabs or a Select instead.
-- Do not use for form value selection where the result is submitted -- use Radio or Select.
-- Do not mix with navigation links -- SegmentedControl is for toggling views within a page.
-
----
-
-## Design tokens
-
-| Token | Role |
+| Token | Sets |
 |---|---|
-| `segmented-control-bg` | Track background |
-| `segmented-control-bg-selected` | Background of the selected segment |
-| `segmented-control-text` | Text of the other segments |
-| `segmented-control-text-selected` | Text of the selected segment |
-| `color-background-hover`, `color-background-active` | Hover and pressed |
-| `shadow-component-sm` | Shadow under the selected segment |
-| `color-border-focus` | Focus ring |
-| `segmented-control-radius` | Corners of the track |
-| `segmented-control-segment-radius` | Corners of a segment |
+| `segmented-control-bg`, `segmented-control-bg-selected` | Fill |
+| `segmented-control-text`, `segmented-control-text-selected` | Text |
+| `segmented-control-radius`, `segmented-control-segment-radius`, `segmented-control-gap` | Shape and space |
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet.
 
 </TabItem>
 </Tabs>

@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef, useState, useEffect, useCallback } from 'react';
+import { isRtl } from '../motion/isRtl';
 import './TabsMotion.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -64,8 +65,7 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
     /* Offsets are relative to the tab list, so they stay right when it scrolls.
        The indicator starts at the list's right edge in right-to-left layouts. */
     const { offsetLeft, offsetWidth } = activeTab;
-    const isRtl = getComputedStyle(tabList).direction === 'rtl';
-    const distance = isRtl ? offsetLeft + offsetWidth - tabList.clientWidth : offsetLeft;
+    const distance = isRtl(tabList) ? offsetLeft + offsetWidth - tabList.clientWidth : offsetLeft;
     setIndicatorStyle({
       width: `${offsetWidth}px`,
       transform: `translateX(${distance}px)`,
@@ -91,10 +91,11 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
     (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
       let nextIndex: number | null = null;
 
-      if (event.key === 'ArrowRight') {
+      const isSwapped = isRtl(event.currentTarget);
+      if (event.key === (isSwapped ? 'ArrowLeft' : 'ArrowRight')) {
         event.preventDefault();
         nextIndex = index < tabs.length - 1 ? index + 1 : 0;
-      } else if (event.key === 'ArrowLeft') {
+      } else if (event.key === (isSwapped ? 'ArrowRight' : 'ArrowLeft')) {
         event.preventDefault();
         nextIndex = index > 0 ? index - 1 : tabs.length - 1;
       } else if (event.key === 'Home') {

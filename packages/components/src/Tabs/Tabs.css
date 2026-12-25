@@ -154,6 +154,50 @@
   flex-shrink: 0;
 }
 
+/* ─── Second line and badge ──────────────────────────────────────────────────── */
+
+.superui-tabs .superui-tabs__tab--with-description {
+  padding-block: var(--spacing-component-sm);
+}
+
+.superui-tabs__text {
+  display: grid;
+  text-align: start;
+}
+
+.superui-tabs__description {
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  font-weight: var(--typography-emphasis-regular);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+}
+
+.superui-tabs__badge {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* ─── End of the row ─────────────────────────────────────────────────────────── */
+
+.superui-tabs--horizontal.superui-tabs--with-end {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.superui-tabs--horizontal.superui-tabs--with-end::before {
+  grid-column: 1 / -1;
+}
+
+.superui-tabs__end {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  padding-inline-start: var(--spacing-component-lg);
+}
+
+.superui-tabs--with-end > .superui-tabs__panel {
+  grid-column: 1 / -1;
+}
+
 /* ─── Fill — fixed (equal width tabs) ────────────────────────────────────────── */
 
 .superui-tabs--fill-fixed .superui-tabs__tab {

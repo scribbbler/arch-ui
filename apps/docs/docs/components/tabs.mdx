@@ -1,215 +1,203 @@
 ---
 sidebar_label: Tabs
 title: "Tabs"
-description: "A controlled, accessible tab component for switching between related content panels without navigating to a new page."
+description: "Tabs show one part of a page at a time, with the names of all parts in a row."
+keywords: [tab bar, sections]
 eyebrow: "NAVIGATION"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Tabs as SuperUITabs } from '../../../../packages/components/src/Tabs';
+import { Badge } from '../../../../packages/components/src/Badge';
+import { Button } from '../../../../packages/components/src/Button';
+import { Tabs } from '../../../../packages/components/src/Tabs';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Studio = (props) => {
+  const [value, setValue] = useState('classes');
+  return (
+    <div style={{width: '100%'}}>
+      <Tabs
+        aria-label="Kiln Street studio"
+        activeValue={value}
+        onChange={setValue}
+        tabs={[
+          { value: 'classes', label: 'Classes', content: 'Twelve classes this week.' },
+          { value: 'teachers', label: 'Teachers', content: 'Four people teach here.' },
+          { value: 'kilns', label: 'Kilns', content: 'Two kilns are free.' },
+        ]}
+        {...props}
+      />
+    </div>
+  );
+};
+
+export const Rich = () => (
+  <Studio
+    tabs={[
+      { value: 'classes', label: 'Classes', description: '12 this week', content: 'Twelve classes this week.' },
+      { value: 'teachers', label: 'Teachers', description: '4 people', badge: <Badge hierarchy="primary" content="New" />, content: 'Four people teach here.' },
+      { value: 'kilns', label: 'Kilns', description: '2 are free', content: 'Two kilns are free.' },
+    ]}
+  />
+);
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%'}}>
-    <SuperUITabs
-      tabs={[
-        { label: 'Overview', value: 'overview', content: <p>Profile overview content goes here.</p> },
-        { label: 'Activity', value: 'activity', content: <p>Recent activity content goes here.</p> },
-        { label: 'Settings', value: 'settings', content: <p>Account settings content goes here.</p> },
-      ]}
-      activeValue="overview"
-      onChange={() => {}}
-    />
-  </div>
-</div>
+<Demo><Studio isAnimated /></Demo>
 
-**Common alternative names**
+## Pick a look
 
-Tab bar, tab group, segmented view
+| Look | Pick it when |
+|------|--------------|
+| **Line** | Most of the time |
+| **Enclosed** | The tabs sit on a busy page and need to stand out |
+| **Vertical** | There are many tabs, or their names are long |
 
-Usage guidelines coming soon.
+<Demo><Studio variant="enclosed" /><Studio orientation="vertical" /></Demo>
+
+### When something else fits better
+
+| What you need | Use |
+|---------------|-----|
+| Switch how the same thing shows, such as list or map | [Segmented control](/components/segmented-control) |
+| Steps in an order | [Progress steps](/components/progress-steps) |
+| Go to another page | [Side navigation](/components/side-navigation) |
+
+## Make it helpful
+
+### Say a little more
+
+A second line or a badge can tell people what is inside, so they don't have to look.
+
+<Demo><Rich /></Demo>
+
+### Keep a button at hand
+
+A button at the end of the row stays in place, also when the tabs scroll.
+
+<Demo><Studio endContent={<Button size="compact" kind="secondary">Add</Button>} /></Demo>
+
+## Watch out for
+
+- **Too many tabs.** The row scrolls, but people miss what they can't see. Seven is a lot.
+- **Things to compare.** People can't see two tabs at once. Put both on the page.
+- **Hidden mistakes.** If a form in another tab has an error, say so at the tab.
+
+## Make it work for everyone
+
+- With the keyboard, the arrow keys go through the tabs.
+- Does a tab take a while to load? Then let people open it with Enter, so they can pass by quickly.
+- Give the row a name, so a screen reader can say what the tabs belong to.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| View all of our classes | Classes |
+| Misc | Opening hours |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
-
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Tabs } from '@superuikit/components';
+```tsx
 import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Tabs } from '@superuikit/components';
 
-function ProfilePage() {
-  const [active, setActive] = useState('overview');
-
+export function StudioTabs() {
+  const [value, setValue] = useState('classes');
   return (
     <Tabs
+      aria-label="Kiln Street studio"
+      activeValue={value}
+      onChange={setValue}
       tabs={[
-        { label: 'Overview', value: 'overview', content: <p>Profile overview</p> },
-        { label: 'Activity', value: 'activity', content: <p>Recent activity</p> },
-        { label: 'Settings', value: 'settings', content: <p>Account settings</p> },
+        { value: 'classes', label: 'Classes', description: '12 this week', content: <p>Your classes</p> },
+        { value: 'teachers', label: 'Teachers', description: '4 people', content: <p>Your teachers</p> },
       ]}
-      activeValue={active}
-      onChange={setActive}
     />
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Always give the row an `aria-label` or an `aria-labelledby`.
+- Always use values that are different from those of other `Tabs` on the page. The ids come from them.
+- Use `activation="manual"` when a panel loads its content.
+- Never put a tab in `endContent`. It is outside the list of tabs.
 
-### Tabs
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `tabs` | `TabItem[]` | -- | Array of tab definitions. Required. |
-| `activeValue` | `string` | -- | Value of the currently active tab (controlled). Required. |
-| `onChange` | `(value: string) => void` | -- | Called when the user activates a tab. Required. |
-| `variant` | `'line' \| 'enclosed'` | `'line'` | Visual style of the tab bar. |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction of the tab list. |
-| `fill` | `'fixed' \| 'intrinsic'` | `'intrinsic'` | Tab width behaviour. `'intrinsic'` sizes tabs to their content; `'fixed'` makes all tabs equal width. |
-| `renderAll` | `boolean` | `false` | When true, all tab panels are rendered in the DOM (hidden via CSS) for SEO. |
-| `className` | `string` | -- | Additional class names applied to the root element. |
+| `tabs` | `TabItem[]` | Required | See below |
+| `activeValue` | `string` | Required | The open tab |
+| `onChange` | `(value: string) => void` | Required | |
+| `variant` | `'line' \| 'enclosed'` | `'line'` | |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | |
+| `fill` | `'intrinsic' \| 'fixed'` | `'intrinsic'` | `'fixed'` gives every tab the same width |
+| `activation` | `'automatic' \| 'manual'` | `'automatic'` | `'manual'` opens with Enter or Space |
+| `isAnimated` | `boolean` | `false` | The active line slides |
+| `endContent` | `ReactNode` | | Horizontal tabs only |
+| `renderAll` | `boolean` | `false` | Keeps the hidden panels in the page |
+| `aria-label`, `aria-labelledby` | `string` | | Names the row |
+| `className`, `ref` | | | Go to the root |
 
----
-
-### TabItem
+`TabItem`:
 
 | Prop | Type | Description |
 |---|---|---|
-| `label` | `string` | Visible label shown in the tab button. Required. |
-| `value` | `string` | Unique identifier for this tab. Used as the controlled value. Required. |
-| `content` | `ReactNode` | Content rendered inside the tab panel when this tab is active. Required. |
-| `disabled` | `boolean` | When true, the tab is non-interactive and skipped during keyboard navigation. |
-| `artwork` | `ReactNode` | Optional icon or illustration rendered before the tab label. |
+| `value`, `label`, `content` | | Required |
+| `artwork` | `ReactNode` | Icon before the label |
+| `description` | `ReactNode` | Second line |
+| `badge` | `ReactNode` | After the label |
+| `disabled` | `boolean` | |
 
-Tabs supports `ref` forwarding to the root `<div>`.
+<h2 id="states">States</h2>
 
----
+| Key | What it does |
+|---|---|
+| Left and right, or up and down | The next tab. Skips disabled ones, and goes around. |
+| Home, End | The first and the last tab |
+| Tab | Goes to the open panel |
 
-## Variants
+<h2 id="limits">Known limits</h2>
 
-### Line
+- The line doesn't slide while a tab shows its focus ring, so mostly not with the keyboard.
+- `TabsMotion` is an older row of tabs with a sliding line and no panels. Use `Tabs` with `isAnimated` for new work.
 
-The default variant. A bottom border highlights the active tab.
+<h2 id="accessibility">Accessibility</h2>
 
-```jsx
-<Tabs variant="line" tabs={tabs} activeValue={active} onChange={setActive} />
-```
+- It has the roles `tablist`, `tab` and `tabpanel`.
+- The second line and the badge are part of the name of a tab.
+- A crowded row scrolls to the open tab by itself.
 
----
+<h2 id="tokens">Tokens</h2>
 
-### Enclosed
+| Token | Sets |
+|---|---|
+| `tabs-height`, `tabs-padding-x`, `tabs-gap`, `tabs-radius` | Shape and space |
+| `tabs-text`, `tabs-text-selected`, `tabs-weight` | Text |
+| `tabs-indicator`, `tabs-indicator-width`, `tabs-divider` | Lines |
+| `tabs-panel-padding` | Panel |
 
-Tabs appear as enclosed panels with a connected border, similar to folder tabs.
+<h2 id="release-notes">Release notes</h2>
 
-```jsx
-<Tabs variant="enclosed" tabs={tabs} activeValue={active} onChange={setActive} />
-```
-
----
-
-## Orientation
-
-### Horizontal (default)
-
-The tab list renders as a horizontal row above the content panels.
-
-```jsx
-<Tabs orientation="horizontal" tabs={tabs} activeValue={active} onChange={setActive} />
-```
-
----
-
-### Vertical
-
-The tab list renders as a vertical column to the left of the content panels. Arrow Up/Down replaces Arrow Left/Right for keyboard navigation.
-
-```jsx
-<Tabs orientation="vertical" tabs={tabs} activeValue={active} onChange={setActive} />
-```
-
----
-
-## Fill modes
-
-- **Intrinsic** (default) -- each tab is as wide as its label.
-- **Fixed** -- all tabs share equal width, dividing the available space evenly.
-
-```jsx
-<Tabs fill="fixed" tabs={tabs} activeValue={active} onChange={setActive} />
-```
-
----
-
-## Disabled tabs
-
-Individual tabs can be disabled. Disabled tabs are visually muted and skipped during keyboard navigation.
-
-```jsx
-const tabs = [
-  { label: 'Active', value: 'active', content: <p>Active content</p> },
-  { label: 'Disabled', value: 'disabled', content: <p>Hidden</p>, disabled: true },
-];
-```
-
----
-
-## Tab artwork
-
-Pass an icon or illustration via the `artwork` prop. It renders before the label and is marked `aria-hidden="true"`.
-
-```jsx
-const tabs = [
-  { label: 'Photos', value: 'photos', artwork: <PhotoIcon />, content: <Gallery /> },
-];
-```
-
----
-
-## Render all panels
-
-By default, only the active panel is in the DOM. Set `renderAll` to keep all panels mounted (hidden via CSS) so search engines can index their content.
-
-```jsx
-<Tabs renderAll tabs={tabs} activeValue={active} onChange={setActive} />
-```
-
----
-
-## Accessibility
-
-- The tab list uses `role="tablist"` with `aria-orientation` matching the layout.
-- Each tab button has `role="tab"`, `aria-selected`, and `aria-controls` linking to its panel.
-- Tab panels have `role="tabpanel"`, `aria-labelledby`, and `tabIndex={0}` for focus.
-- Keyboard navigation follows the WAI-ARIA Authoring Practices: Arrow keys move between tabs, Home/End jump to first/last enabled tab, and Tab moves focus into the active panel.
-- Disabled tabs receive `aria-disabled="true"` and are excluded from the arrow-key cycle.
+Not released yet.
 
 </TabItem>
 </Tabs>

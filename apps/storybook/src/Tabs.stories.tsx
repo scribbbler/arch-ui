@@ -47,3 +47,24 @@ export const VerticalEnclosed: Story = {
 export const WithDisabledTab: Story = {
   args: { tabs: tabsWithDisabled, variant: 'line' },
 };
+
+export const RichTabs: Story = {
+  args: { tabs: sampleTabs, activeValue: sampleTabs[0].value, onChange: () => {} },
+  render: function RichTabsStory() {
+    const [value, setValue] = useState('classes');
+    return (
+      <Tabs
+        aria-label="Studio"
+        isAnimated
+        activation="manual"
+        activeValue={value}
+        onChange={setValue}
+        endContent={<button type="button">Add</button>}
+        tabs={[
+          { value: 'classes', label: 'Classes', description: '12 this week', content: 'Classes' },
+          { value: 'teachers', label: 'Teachers', description: '4 people', content: 'Teachers' },
+        ]}
+      />
+    );
+  },
+};
