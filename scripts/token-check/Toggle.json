@@ -1,0 +1,7 @@
+{
+  "allow": {
+    "Toggle.css | @media (forced-colors: active) .superui-toggle.superui-toggle--disabled .superui-toggle__input:disabled ~ .superui-toggle__track.superui-toggle__track | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Toggle.css | @media (forced-colors: active) .superui-toggle.superui-toggle--disabled .superui-toggle__input:disabled ~ .superui-toggle__track.superui-toggle__track | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Toggle.css | @media (forced-colors: active) .superui-toggle--disabled .superui-toggle__label | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
+  }
+}

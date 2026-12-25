@@ -106,3 +106,17 @@
 .superui-page-control--inverse .superui-page-control__dot:not(.superui-page-control__dot--active) {
   background-color: var(--color-background-inverse);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, and the dots are nothing else. The class names are there more
+   than once, so this wins over hover and the inverse kind too. */
+
+@media (forced-colors: active) {
+  .superui-page-control .superui-page-control__dot.superui-page-control__dot.superui-page-control__dot {
+    background-color: ButtonText;
+  }
+
+  .superui-page-control .superui-page-control__dot.superui-page-control__dot.superui-page-control__dot--active {
+    background-color: Highlight;
+  }
+}

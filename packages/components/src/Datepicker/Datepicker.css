@@ -542,3 +542,36 @@
 .superui-datepicker--has-icon .superui-datepicker__input {
   padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, and shows see-through outlines. Only today keeps its outline,
+   and the chosen day takes the system's color for that. */
+
+@media (forced-colors: active) {
+  .superui-datepicker__day:not(.superui-datepicker__day--today)::after {
+    border-color: Canvas;
+  }
+
+  .superui-datepicker__day--selected {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .superui-datepicker__day.superui-datepicker__day--selected::after {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .superui-datepicker__day--selected:focus-visible::after {
+    outline-color: CanvasText;
+  }
+
+  .superui-datepicker__day--selected:disabled {
+    color: Canvas;
+  }
+
+  .superui-datepicker__day.superui-datepicker__day--selected:disabled::after {
+    border-color: GrayText;
+    background-color: GrayText;
+  }
+}

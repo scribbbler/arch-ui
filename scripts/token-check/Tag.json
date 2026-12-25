@@ -1,0 +1,14 @@
+{
+  "allow": {
+    "Tag.css | @media (forced-colors: active) .superui-tag--checked | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--checked | color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--checked | border-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--checked:focus-visible, .superui-tag--checked .superui-tag__action:focus-visible::after | outline-color | raw colour | CanvasText": "High contrast mode: the system's text color, for the focus ring next to a filled control.",
+    "Tag.css | @media (forced-colors: active) .superui-tag.superui-tag--checked .superui-tag__remove:focus-visible | outline-color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--disabled | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--disabled | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--checked.superui-tag--disabled | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--checked.superui-tag--disabled | background-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Tag.css | @media (forced-colors: active) .superui-tag--checked.superui-tag--disabled | color | raw colour | Canvas": "High contrast mode: the system's page color, on GrayText or to hide a line."
+  }
+}

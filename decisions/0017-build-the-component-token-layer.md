@@ -92,6 +92,7 @@ Corners keep today's sizes: 4, 8 and 12px, plus full. They are set in `radius-co
 - A button's spinner takes the button's text colour, with a faint ring of the same colour. Base uses blue on every button. The ring is the text colour at `opacity-faint`, so it needs no `color-mix()`.
 - Some of Base's dark states miss our contrast targets. We keep them, and the contrast script holds the lowest contrast each may have, so none can get worse unnoticed. The nearest step that passes is below.
 - High contrast mode removes fills. A state that shows only as a fill, such as a radio's dot or a slider's value, is then drawn in the text colour with `currentColor`.
+- Also in high contrast mode, what is chosen takes the system colours `Highlight` and `HighlightText`, and what is disabled takes `GrayText`. The browser would replace a token there, so each system colour has an entry in `scripts/token-check/`.
 
 ### Colour
 

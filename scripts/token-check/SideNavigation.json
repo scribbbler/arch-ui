@@ -1,0 +1,8 @@
+{
+  "allow": {
+    "SideNavigation.css | @media (forced-colors: active) .superui-side-navigation__item | border-inline-start-color | raw colour | Canvas": "High contrast mode: the system's page color, on GrayText or to hide a line.",
+    "SideNavigation.css | @media (forced-colors: active) .superui-side-navigation__item--active, .superui-side-navigation__item--active:hover | border-inline-start-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "SideNavigation.css | @media (forced-colors: active) .superui-side-navigation__item--collapsed.superui-side-navigation__item--active | border-block-end-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "SideNavigation.css | @media (forced-colors: active) .superui-side-navigation__item--disabled | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
+  }
+}

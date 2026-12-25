@@ -324,3 +324,42 @@
   padding-inline: var(--spacing-field-padding-x);
   min-block-size: var(--size-control-large);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. The chosen option takes the system's color for that, and the
+   option that the arrow keys are on gets an outline. */
+
+@media (forced-colors: active) {
+  .superui-combobox__option--focused {
+    outline: var(--border-width-focus) solid currentColor;
+    outline-offset: calc(-1 * var(--border-width-focus));
+  }
+
+  .superui-combobox__option--disabled {
+    color: GrayText;
+  }
+
+  .superui-combobox__option--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-combobox__option--selected.superui-combobox__option--focused {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
+
+  .superui-combobox__option--selected.superui-combobox__option--disabled {
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  .superui-combobox__control.superui-combobox__control--disabled {
+    border-color: GrayText;
+  }
+
+  .superui-combobox__control--disabled .superui-combobox__chevron {
+    color: GrayText;
+  }
+}

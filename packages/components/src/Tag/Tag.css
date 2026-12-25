@@ -230,3 +230,40 @@
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: 0;
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, and gives every tag the same outline. */
+
+@media (forced-colors: active) {
+  .superui-tag--checked {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .superui-tag--checked:focus-visible,
+  .superui-tag--checked .superui-tag__action:focus-visible::after {
+    outline-color: CanvasText;
+  }
+
+  .superui-tag.superui-tag--checked .superui-tag__remove:focus-visible {
+    outline-color: HighlightText;
+  }
+
+  .superui-tag--disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .superui-tag--checked.superui-tag--disabled {
+    border-color: GrayText;
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  .superui-tag--checked.superui-tag--disabled .superui-tag__remove:disabled {
+    background-color: transparent;
+    color: inherit;
+  }
+}

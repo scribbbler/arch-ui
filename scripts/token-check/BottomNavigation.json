@@ -1,0 +1,7 @@
+{
+  "allow": {
+    "BottomNavigation.css | @media (forced-colors: active) .superui-bottom-navigation__item--active, .superui-bottom-navigation__item--active:hover | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "BottomNavigation.css | @media (forced-colors: active) .superui-bottom-navigation__item--active, .superui-bottom-navigation__item--active:hover | color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
+    "BottomNavigation.css | @media (forced-colors: active) .superui-bottom-navigation__item--active:focus-visible | outline-color | raw colour | CanvasText": "High contrast mode: the system's text color, for the focus ring next to a filled control."
+  }
+}

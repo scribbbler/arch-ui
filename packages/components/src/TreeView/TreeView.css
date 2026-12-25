@@ -115,3 +115,19 @@
   flex: 1;
   inline-size: 100%;
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the selected item takes the system's color for that. */
+
+@media (forced-colors: active) {
+  .superui-tree-view__node--selected > .superui-tree-view__node-content {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-tree-view__node--selected:focus-visible > .superui-tree-view__node-content {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
+}

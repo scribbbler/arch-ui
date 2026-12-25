@@ -1,0 +1,214 @@
+import type { ReactElement } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { createStyleResolver, type Pseudo, type State } from './test-utils/cascade';
+import { Accordion } from './Accordion';
+import { AppNavBar } from './AppNavBar';
+import { BottomNavigation } from './BottomNavigation';
+import { Button, type ButtonKind } from './Button';
+import { Checkbox } from './Checkbox';
+import { CheckboxV2 } from './CheckboxV2';
+import { Combobox } from './Combobox';
+import { Datepicker } from './Datepicker';
+import { FileUpload } from './FileUpload';
+import { FormControl, FormLabel } from './FormControl';
+import { Menu } from './Menu';
+import { PageControl } from './PageControl';
+import { Pagination } from './Pagination';
+import { Radio } from './Radio';
+import { RadioV2 } from './RadioV2';
+import { SegmentedControl } from './SegmentedControl';
+import { SideNavigation } from './SideNavigation';
+import { Slider } from './Slider';
+import { Tabs } from './Tabs';
+import { TabsMotion } from './TabsMotion';
+import { Tag } from './Tag';
+import { TagGroup } from './TagGroup';
+import { Tile } from './Tile';
+import { Timepicker } from './Timepicker';
+import { Toggle } from './Toggle';
+import { TreeView } from './TreeView';
+
+/**
+ * In high contrast mode the browser removes fills and shadows, and gives everything the same
+ * colors. These tests check that selected and disabled still differ from the rest.
+ * See test-utils/cascade.ts for how styles are resolved. It can't check painting.
+ */
+
+const noop = () => undefined;
+
+const createResolver = (name: string) =>
+  createStyleResolver([...new Set(['Button/Button.css', `${name}/${name}.css`])], {
+    queries: { '(forced-colors: active)': true, '(width >= 600px)': true },
+  });
+
+const get = (selector: string) => {
+  const element = document.querySelector(selector);
+  if (!element) throw new Error(`Nothing matches ${selector}`);
+  return element;
+};
+
+const chosen = { 'background-color': 'highlight', color: 'highlighttext', 'forced-color-adjust': 'none' };
+const chosenDisabled = { 'background-color': 'graytext', color: 'canvas' };
+const gray = { color: 'graytext' };
+
+type Case = [
+  what: string,
+  folder: string,
+  element: ReactElement,
+  selector: string,
+  expected: Record<string, string>,
+  pseudo?: Pseudo,
+];
+
+const options = ['a', 'b'].map((id) => ({ id, label: id }));
+const links = [
+  { itemId: 'a', title: 'A', href: '#a' },
+  { itemId: 'b', title: 'B', href: '#b' },
+  { itemId: 'c', title: 'C', href: '#c', disabled: true },
+];
+const tabs = [
+  { value: 'a', label: 'A', content: 'A' },
+  { value: 'b', label: 'B', content: 'B', disabled: true },
+];
+
+const cases: Case[] = [
+  /* Selected */
+  ['the chosen segment', 'SegmentedControl', <SegmentedControl options={options} activeId="b" onChange={noop} />, '[aria-checked="true"]', chosen],
+  ['the chosen segment, disabled', 'SegmentedControl', <SegmentedControl disabled options={options} activeId="b" onChange={noop} />, '[aria-checked="true"]', chosenDisabled],
+  ['the current page', 'Pagination', <Pagination totalPages={3} currentPage={2} onChange={noop} />, '[aria-current="page"]', chosen],
+  ['the current dot', 'PageControl', <PageControl numPages={3} currentPage={1} onChange={noop} />, '[aria-selected="true"]', { 'background-color': 'highlight' }],
+  ['another dot', 'PageControl', <PageControl numPages={3} currentPage={1} onChange={noop} />, '[aria-selected="false"]', { 'background-color': 'buttontext' }],
+  ['a checked tag', 'Tag', <Tag clickable isChecked variant="primary">A</Tag>, '.superui-tag', chosen],
+  ['a checked tag, disabled', 'Tag', <Tag clickable isChecked disabled>A</Tag>, '.superui-tag', chosenDisabled],
+  ['a selected tile', 'Tile', <Tile selected>A</Tile>, '.superui-tile', { border: 'calc(2 * var(--border-width-strong)) solid highlight' }, '::after'],
+  ['another tile', 'Tile', <Tile>A</Tile>, '.superui-tile', { border: 'var(--border-width-default) solid buttontext' }, '::after'],
+  ['the selected tree item', 'TreeView', <TreeView items={options} selectedId="b" />, '[aria-selected="true"] > .superui-tree-view__node-content', chosen],
+  ['the active tab', 'Tabs', <Tabs tabs={tabs} activeValue="a" onChange={noop} />, '[aria-selected="true"]', { 'border-color': 'highlight' }, '::after'],
+  ['the line of TabsMotion', 'TabsMotion', <TabsMotion tabs={[{ key: 'a', label: 'A' }]} activeKey="a" onChange={noop} />, '.superui-tabs-motion__indicator', { 'background-color': 'highlight' }],
+  ['the current link', 'AppNavBar', <AppNavBar items={[{ label: 'A', active: true }]} />, '.superui-app-nav-bar__item', { 'border-block-end-color': 'highlight' }],
+  ['another link', 'AppNavBar', <AppNavBar items={[{ label: 'A' }]} />, '.superui-app-nav-bar__item', { 'border-block-end-color': 'canvas' }],
+  ['the current side link', 'SideNavigation', <SideNavigation items={links} activeItemId="a" />, '[href="#a"]', { 'border-inline-start-color': 'highlight' }],
+  ['another side link', 'SideNavigation', <SideNavigation items={links} activeItemId="a" />, '[href="#b"]', { 'border-inline-start-color': 'canvas' }],
+  ['the current collapsed side link', 'SideNavigation', <SideNavigation collapsed items={links} activeItemId="a" />, '[href="#a"]', { 'border-block-end-color': 'highlight' }],
+  ['the current bottom item', 'BottomNavigation', <BottomNavigation items={[{ key: 'a', label: 'A', icon: null }]} activeKey="a" />, '.superui-bottom-navigation__item', chosen],
+
+  /* Disabled */
+  ['a disabled link that looks like a button', 'Button', <Button as="a" href="#a" disabled>A</Button>, 'a', gray],
+  ['a disabled tag', 'Tag', <Tag clickable disabled>A</Tag>, '.superui-tag', { ...gray, 'border-color': 'graytext' }],
+  ['a tag in a disabled group', 'TagGroup', <TagGroup disabled tags={options} />, '.superui-tag', { ...gray, 'border-color': 'graytext' }],
+  ['a disabled tile', 'Tile', <Tile disabled>A</Tile>, '.superui-tile', gray],
+  ['the outline of a disabled tile', 'Tile', <Tile selected disabled>A</Tile>, '.superui-tile', { 'border-color': 'graytext' }, '::after'],
+  ['a disabled tab', 'Tabs', <Tabs tabs={tabs} activeValue="a" onChange={noop} />, '[aria-disabled="true"]', gray],
+  ['a disabled side link', 'SideNavigation', <SideNavigation items={links} />, '[aria-disabled="true"]', gray],
+  ['a disabled accordion item', 'Accordion', <Accordion items={[{ title: 'A', content: 'A', disabled: true }]} />, '[aria-disabled="true"]', gray],
+  ['its icon', 'Accordion', <Accordion items={[{ title: 'A', content: 'A', disabled: true }]} />, '.superui-accordion__icon', gray],
+  ['a disabled menu item', 'Menu', <Menu items={[{ label: 'A', disabled: true }]} />, '[aria-disabled="true"]', gray],
+  ['a disabled drop zone', 'FileUpload', <FileUpload disabled label="A">A</FileUpload>, '.superui-file-upload__zone', { ...gray, 'border-color': 'graytext' }],
+  ['a disabled form label', 'FormControl', <FormControl disabled><FormLabel>A</FormLabel></FormControl>, '.superui-form-label', gray],
+  ['a disabled combobox', 'Combobox', <Combobox disabled options={options} value={null} onChange={noop} />, '.superui-combobox__control', { 'border-color': 'graytext' }],
+  ['a disabled slider', 'Slider', <Slider label="A" disabled value={1} onChange={noop} />, 'input', gray],
+  ['a disabled toggle', 'Toggle', <Toggle disabled checked onChange={noop}>A</Toggle>, '.superui-toggle__track', { ...gray, 'border-color': 'graytext' }],
+  ...(
+    [
+      ['Checkbox', 'checkbox__box', <Checkbox disabled checked onChange={noop}>A</Checkbox>],
+      ['CheckboxV2', 'checkbox-v2__box', <CheckboxV2 disabled checked onChange={noop} label="A" />],
+      ['Radio', 'radio__circle', <Radio disabled checked value="a">A</Radio>],
+      ['RadioV2', 'radio-v2__circle', <RadioV2 disabled checked label="A" />],
+    ] as const
+  ).flatMap(([folder, mark, element]): Case[] => [
+    [`a disabled ${folder}`, folder, element, `.superui-${mark}`, { ...gray, 'border-color': 'graytext' }],
+    [`the label of a disabled ${folder}`, folder, element, `.superui-${mark.split('__')[0]}__label`, gray],
+  ]),
+];
+
+describe('High contrast mode', () => {
+  it.each(cases)('shows %s', (_what, folder, element, selector, expected, pseudo) => {
+    render(element);
+    const resolve = createResolver(folder);
+    for (const [property, value] of Object.entries(expected)) {
+      expect(resolve(get(selector), property, [], pseudo).toLowerCase(), property).toBe(value);
+    }
+  });
+
+  const kinds: ButtonKind[] = ['primary', 'secondary', 'tertiary', 'minimal', 'dangerPrimary', 'dangerSecondary', 'dangerTertiary'];
+  const states: State[][] = [[], ['hover'], ['hover', 'active']];
+
+  it.each(kinds)('shows a selected %s button, also while it is pressed', (kind) => {
+    render(<Button kind={kind} isSelected>A</Button>);
+    const resolve = createResolver('Button');
+    for (const state of states) {
+      for (const [property, value] of Object.entries({ ...chosen, 'background-image': 'none' })) {
+        expect(resolve(screen.getByRole('button'), property, state).toLowerCase()).toBe(value);
+      }
+    }
+    /* A ring in the color of the fill could not be seen. */
+    expect(resolve(screen.getByRole('button'), 'outline', ['focus-visible']).toLowerCase()).toContain('canvastext');
+  });
+
+  it('shows a selected button that is disabled', () => {
+    render(<Button kind="secondary" isSelected disabled>A</Button>);
+    const resolve = createResolver('Button');
+    expect(resolve(screen.getByRole('button'), 'background-color').toLowerCase()).toBe('graytext');
+    expect(resolve(screen.getByRole('button'), 'color').toLowerCase()).toBe('canvas');
+  });
+
+  it('shows the chosen, disabled and focused options of a Combobox', () => {
+    render(
+      <Combobox aria-label="A" options={[...options, { id: 'c', label: 'c', disabled: true }]} value="b" onChange={noop} />
+    );
+    fireEvent.click(screen.getByRole('combobox'));
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    const resolve = createResolver('Combobox');
+    const [first, second, third] = screen.getAllByRole('option', { hidden: true });
+    expect(resolve(second, 'background-color').toLowerCase()).toBe('highlight');
+    expect(resolve(second, 'color').toLowerCase()).toBe('highlighttext');
+    expect(resolve(third, 'color').toLowerCase()).toBe('graytext');
+    expect(resolve(first, 'outline').toLowerCase()).toContain('currentcolor');
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    expectRing('Combobox', '.superui-combobox__option--selected');
+  });
+
+  /* The ring is at the edge of the fill. In the text color of the fill it would look like a
+     smaller fill, so it takes the text color of the page, with a gap. */
+  const expectRing = (folder: string, selector: string, within = selector) => {
+    const resolve = createResolver(folder);
+    const read = (property: string) =>
+      resolve(get(selector), property, ['focus-visible'], '', get(within)).toLowerCase();
+    expect(read('outline-color')).toBe('canvastext');
+    expect(read('box-shadow')).toContain('canvas');
+  };
+
+  it('shows the focus ring of the chosen segment', () => {
+    render(<SegmentedControl options={options} activeId="b" onChange={noop} />);
+    expectRing('SegmentedControl', '[aria-checked="true"]');
+  });
+
+  it('shows the focus ring of the selected tree item', () => {
+    render(<TreeView items={options} selectedId="b" />);
+    expectRing('TreeView', '[aria-selected="true"] > .superui-tree-view__node-content', '[aria-selected="true"]');
+  });
+
+  it('shows the chosen time', () => {
+    render(<Timepicker aria-label="A" value="01:00 AM" step={60} onChange={noop} />);
+    fireEvent.click(screen.getByRole('textbox'));
+    const option = get('.superui-timepicker__option--selected');
+    expect(createResolver('Timepicker')(option, 'background-color').toLowerCase()).toBe('highlight');
+    expectRing('Timepicker', '.superui-timepicker__option--selected');
+  });
+
+  it('shows the chosen day, and an outline round today only', () => {
+    vi.useFakeTimers({ now: new Date(2025, 5, 15), toFake: ['Date'] });
+    render(<Datepicker aria-label="A" value={new Date(2025, 5, 12)} onChange={noop} />);
+    fireEvent.click(screen.getByRole('textbox'));
+    vi.useRealTimers();
+    const resolve = createResolver('Datepicker');
+    const day = (extra: string) => get(`.superui-datepicker__day${extra}`);
+    const outline = (extra: string) => resolve(day(extra), 'border-color', [], '::after').toLowerCase();
+    expect(resolve(day('--selected'), 'background-color', [], '::after').toLowerCase()).toBe('highlight');
+    expect(resolve(day('--selected'), 'color').toLowerCase()).toBe('highlighttext');
+    expect(outline(':not(.superui-datepicker__day--selected, .superui-datepicker__day--today)')).toBe('canvas');
+    expect(outline('--today')).toBe('var(--datepicker-cell-border-today)');
+  });
+});

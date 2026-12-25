@@ -315,4 +315,9 @@
   .superui-slider.superui-slider:focus-visible::-moz-range-thumb {
     outline-color: currentColor;
   }
+
+  /* Disabled takes the system's gray. */
+  .superui-slider:disabled {
+    color: GrayText;
+  }
 }

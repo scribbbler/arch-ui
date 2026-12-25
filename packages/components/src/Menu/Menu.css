@@ -196,3 +196,12 @@
     transition: none;
   }
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives disabled the same colors, so this uses the system's gray. */
+
+@media (forced-colors: active) {
+  .superui-menu__item--disabled {
+    color: GrayText;
+  }
+}

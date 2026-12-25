@@ -242,4 +242,14 @@
     color: inherit;
     background-color: currentColor;
   }
+
+  /* Disabled takes the system's gray. */
+  .superui-toggle.superui-toggle--disabled .superui-toggle__input:disabled ~ .superui-toggle__track.superui-toggle__track {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .superui-toggle--disabled .superui-toggle__label {
+    color: GrayText;
+  }
 }

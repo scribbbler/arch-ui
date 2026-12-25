@@ -236,3 +236,25 @@
 .superui-segmented-control__panel--padded {
   padding: var(--spacing-component-lg);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the chosen segment takes the system's color for that. */
+
+@media (forced-colors: active) {
+  .superui-segmented-control .superui-segmented-control__segment--active {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+
+  .superui-segmented-control .superui-segmented-control__segment--active:disabled {
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  .superui-segmented-control .superui-segmented-control__segment--active:focus-visible {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
+}

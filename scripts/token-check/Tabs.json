@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "Tabs.css | @media (forced-colors: active) .superui-tabs__tab[aria-selected=\"true\"]::after | border-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "Tabs.css | @media (forced-colors: active) .superui-tabs__tab[aria-disabled=\"true\"] | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
+  }
+}

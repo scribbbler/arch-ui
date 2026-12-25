@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "TagGroup.css | @media (forced-colors: active) .superui-tag-group--disabled .superui-tag | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "TagGroup.css | @media (forced-colors: active) .superui-tag-group--disabled .superui-tag | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
+  }
+}

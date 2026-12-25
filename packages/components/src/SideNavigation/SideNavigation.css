@@ -184,3 +184,25 @@
   background-color: var(--color-background-default);
   color: var(--color-text-default);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser shows see-through lines, so every item would have the line of the current one. */
+
+@media (forced-colors: active) {
+  .superui-side-navigation__item {
+    border-inline-start-color: Canvas;
+  }
+
+  .superui-side-navigation__item--active,
+  .superui-side-navigation__item--active:hover {
+    border-inline-start-color: Highlight;
+  }
+
+  .superui-side-navigation__item--collapsed.superui-side-navigation__item--active {
+    border-block-end-color: Highlight;
+  }
+
+  .superui-side-navigation__item--disabled {
+    color: GrayText;
+  }
+}

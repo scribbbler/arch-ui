@@ -349,3 +349,40 @@
   outline: var(--button-ring-width) solid var(--color-border-focus);
   box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills and shadows. A selected button takes the system's color for what
+   is chosen, and a disabled one, also as a link, the system's gray. */
+
+@media (forced-colors: active) {
+  .superui-button[aria-disabled="true"]:not(.superui-button--loading) {
+    color: GrayText;
+  }
+
+  .superui-button.superui-button.superui-button--selected:not(:disabled):not([aria-disabled="true"]) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    background-image: none;
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+
+  .superui-button.superui-button--selected:is(:disabled, [aria-disabled="true"]) {
+    forced-color-adjust: none;
+    background-color: GrayText;
+    color: Canvas;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .superui-button.superui-button--selected .superui-button__spinner {
+    color: inherit;
+  }
+
+  /* The gap between the fill and the ring is inside the button, as always. */
+  .superui-button.superui-button.superui-button.superui-button--selected:focus-visible {
+    outline: var(--button-ring-width) solid CanvasText;
+    box-shadow: inset 0 0 0 var(--button-ring-width) Canvas;
+  }
+}

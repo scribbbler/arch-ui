@@ -1,0 +1,8 @@
+{
+  "allow": {
+    "Pagination.css | @media (forced-colors: active) .superui-pagination__item .superui-button[aria-current=\"page\"] | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "Pagination.css | @media (forced-colors: active) .superui-pagination__item .superui-button[aria-current=\"page\"] | color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
+    "Pagination.css | @media (forced-colors: active) .superui-pagination__item .superui-button[aria-current=\"page\"]:focus-visible | outline-color | raw colour | CanvasText": "High contrast mode: the system's text color, for the focus ring next to a filled control.",
+    "Pagination.css | @media (forced-colors: active) .superui-pagination__item .superui-button[aria-current=\"page\"]:focus-visible | box-shadow | raw colour | Canvas": "High contrast mode: the system's page color, on GrayText or to hide a line."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "allow": {
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__option--disabled | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__option--selected | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__option--selected | color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__option--selected.superui-combobox__option--disabled | background-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__option--selected.superui-combobox__option--disabled | color | raw colour | Canvas": "High contrast mode: the system's page color, on GrayText or to hide a line.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__control.superui-combobox__control--disabled | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__control--disabled .superui-combobox__chevron | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__option--selected.superui-combobox__option--focused | outline-color | raw colour | CanvasText": "High contrast mode: the system's text color, for the focus ring next to a filled control.",
+    "Combobox.css | @media (forced-colors: active) .superui-combobox__option--selected.superui-combobox__option--focused | box-shadow | raw colour | Canvas": "High contrast mode: the system's page color, for the gap inside the focus ring."
+  }
+}

@@ -202,3 +202,19 @@
 .superui-timepicker--has-icon .superui-timepicker__input {
   padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the chosen time takes the system's color for that. */
+
+@media (forced-colors: active) {
+  .superui-timepicker__option--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-timepicker__option--selected:focus-visible {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
+}

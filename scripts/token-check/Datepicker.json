@@ -1,6 +1,14 @@
 {
   "allow": {
     "Datepicker.css | .superui-datepicker__day--range-end::before | inline-size | raw share | 50%": "Half a day cell, so the range joins up under the round ends.",
-    "Datepicker.css | .superui-datepicker__day--range-start::before | inline-size | raw share | 50%": "Half a day cell, so the range joins up under the round ends."
+    "Datepicker.css | .superui-datepicker__day--range-start::before | inline-size | raw share | 50%": "Half a day cell, so the range joins up under the round ends.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day:not(.superui-datepicker__day--today)::after | border-color | raw colour | Canvas": "High contrast mode: the system's page color, on GrayText or to hide a line.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day--selected | color | raw colour | HighlightText": "High contrast mode: the system's text color on Highlight.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day.superui-datepicker__day--selected::after | border-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day.superui-datepicker__day--selected::after | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day--selected:focus-visible::after | outline-color | raw colour | CanvasText": "High contrast mode: the system's text color, for the focus ring next to a filled control.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day--selected:disabled | color | raw colour | Canvas": "High contrast mode: the system's page color, on GrayText or to hide a line.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day.superui-datepicker__day--selected:disabled::after | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Datepicker.css | @media (forced-colors: active) .superui-datepicker__day.superui-datepicker__day--selected:disabled::after | background-color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
   }
 }

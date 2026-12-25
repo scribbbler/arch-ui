@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "TabsMotion.css | @media (forced-colors: active) .superui-tabs-motion__indicator | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser."
+  }
+}

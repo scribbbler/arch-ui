@@ -19,6 +19,7 @@ Claude Code must read this document before writing any component. These rules ar
 - All interactive states communicated via aria attributes (not just visually)
 - Keyboard interaction pattern defined and implemented (tab, enter, space, escape, arrow keys where applicable)
 - Focus visible style using `var(--color-border-focus)` token, minimum 3:1 contrast ratio against adjacent colours
+- Selected and disabled can be told apart in high contrast mode, where the browser removes fills and shadows. Inside `@media (forced-colors: active)`, use `Highlight` and `HighlightText` for selected, and `GrayText` for disabled
 - Touch target minimum size: 44×44px for any interactive element
 
 ---

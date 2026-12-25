@@ -204,3 +204,12 @@
 .superui-tabs-motion__panel--padded {
   padding: var(--tabs-panel-padding);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, and the active line is one. */
+
+@media (forced-colors: active) {
+  .superui-tabs-motion__indicator {
+    background-color: Highlight;
+  }
+}

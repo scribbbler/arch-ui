@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "FileUpload.css | @media (forced-colors: active) .superui-file-upload__zone--disabled | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "FileUpload.css | @media (forced-colors: active) .superui-file-upload__zone--disabled | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
+  }
+}

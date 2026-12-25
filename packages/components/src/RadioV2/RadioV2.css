@@ -196,4 +196,15 @@
     color: inherit;
     background-color: currentColor;
   }
+
+  /* Disabled takes the system's gray. */
+  .superui-radio-v2.superui-radio-v2--disabled .superui-radio-v2__input + .superui-radio-v2__circle {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .superui-radio-v2--disabled .superui-radio-v2__label,
+  .superui-radio-v2--disabled .superui-radio-v2__description {
+    color: GrayText;
+  }
 }

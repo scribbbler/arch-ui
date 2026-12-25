@@ -94,3 +94,20 @@
 .superui-bottom-navigation__overflow-panel-list {
   padding-inline: 0;
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives every item the same color, so the current one takes the system's color
+   for what is chosen. */
+
+@media (forced-colors: active) {
+  .superui-bottom-navigation__item--active,
+  .superui-bottom-navigation__item--active:hover {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-bottom-navigation__item--active:focus-visible {
+    outline-color: CanvasText;
+  }
+}

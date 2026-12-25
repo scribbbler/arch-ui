@@ -188,3 +188,16 @@
     transition: none;
   }
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser draws the grey line and the active line in one color, and disabled tabs too. */
+
+@media (forced-colors: active) {
+  .superui-tabs__tab[aria-selected="true"]::after {
+    border-color: Highlight;
+  }
+
+  .superui-tabs__tab[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

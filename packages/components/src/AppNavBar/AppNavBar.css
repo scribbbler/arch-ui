@@ -209,3 +209,17 @@
   margin-inline-start: auto;
   flex-shrink: 0;
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser shows see-through lines, so every item would have the line of the current one. */
+
+@media (forced-colors: active) {
+  .superui-app-nav-bar__item {
+    border-block-end-color: Canvas;
+  }
+
+  .superui-app-nav-bar__item--active,
+  .superui-app-nav-bar__item--active:hover {
+    border-block-end-color: Highlight;
+  }
+}

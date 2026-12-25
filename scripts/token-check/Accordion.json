@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "Accordion.css | @media (forced-colors: active) .superui-accordion__trigger[aria-disabled=\"true\"], .superui-accordion__trigger[aria-disabled=\"true\"] .superui-accordion__icon | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
+  }
+}

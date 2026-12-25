@@ -1,0 +1,7 @@
+{
+  "allow": {
+    "Radio.css | @media (forced-colors: active) .superui-radio.superui-radio--disabled .superui-radio__input + .superui-radio__circle | border-color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Radio.css | @media (forced-colors: active) .superui-radio.superui-radio--disabled .superui-radio__input + .superui-radio__circle | color | raw colour | GrayText": "High contrast mode: the system's color for disabled.",
+    "Radio.css | @media (forced-colors: active) .superui-radio--disabled .superui-radio__label | color | raw colour | GrayText": "High contrast mode: the system's color for disabled."
+  }
+}

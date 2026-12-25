@@ -136,3 +136,13 @@
     transition: none;
   }
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives disabled the same colors, so this uses the system's gray. */
+
+@media (forced-colors: active) {
+  .superui-accordion__trigger[aria-disabled="true"],
+  .superui-accordion__trigger[aria-disabled="true"] .superui-accordion__icon {
+    color: GrayText;
+  }
+}

@@ -168,3 +168,34 @@
     transition: none;
   }
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills and shadows, so each tile gets an outline. A thick one means
+   selected. A fill could hide what someone put in the tile. */
+
+@media (forced-colors: active) {
+  .superui-tile {
+    position: relative;
+  }
+
+  .superui-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--border-width-default) solid ButtonText;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .superui-tile--selected::after {
+    border: calc(2 * var(--border-width-strong)) solid Highlight;
+  }
+
+  .superui-tile--disabled {
+    color: GrayText;
+  }
+
+  .superui-tile--disabled::after {
+    border-color: GrayText;
+  }
+}

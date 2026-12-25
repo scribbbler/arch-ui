@@ -184,4 +184,15 @@
   .superui-checkbox-v2 .superui-checkbox-v2__box.superui-checkbox-v2__box svg {
     color: inherit;
   }
+
+  /* Disabled takes the system's gray. */
+  .superui-checkbox-v2.superui-checkbox-v2--disabled .superui-checkbox-v2__input + .superui-checkbox-v2__box {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .superui-checkbox-v2--disabled .superui-checkbox-v2__label,
+  .superui-checkbox-v2--disabled .superui-checkbox-v2__description {
+    color: GrayText;
+  }
 }

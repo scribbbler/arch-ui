@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "PageControl.css | @media (forced-colors: active) .superui-page-control .superui-page-control__dot.superui-page-control__dot.superui-page-control__dot | background-color | raw colour | ButtonText": "High contrast mode: the system's color for the outline or shape of a control.",
+    "PageControl.css | @media (forced-colors: active) .superui-page-control .superui-page-control__dot.superui-page-control__dot.superui-page-control__dot--active | background-color | raw colour | Highlight": "High contrast mode: the system's color for what is chosen. A token would be replaced by the browser."
+  }
+}

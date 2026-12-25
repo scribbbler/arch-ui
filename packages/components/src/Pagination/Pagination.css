@@ -83,3 +83,19 @@
   block-size: var(--size-control-large);
   font-size: var(--typography-scale-label-large-font-size);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the current page takes the system's color for what is chosen. */
+
+@media (forced-colors: active) {
+  .superui-pagination__item .superui-button[aria-current="page"] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-pagination__item .superui-button[aria-current="page"]:focus-visible {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 var(--border-width-focus) Canvas;
+  }
+}
