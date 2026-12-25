@@ -10,24 +10,30 @@ import { Checkbox } from './Checkbox';
 import { CheckboxV2 } from './CheckboxV2';
 import { Combobox } from './Combobox';
 import { Datepicker } from './Datepicker';
+import { Dialog } from './Dialog';
 import { DndList } from './DndList';
 import { FileUpload } from './FileUpload';
 import { FormControl, FormLabel } from './FormControl';
 import { Menu } from './Menu';
+import { Modal } from './Modal';
 import { PageControl } from './PageControl';
 import { Pagination } from './Pagination';
+import { PhoneInput } from './PhoneInput';
 import { Radio } from './Radio';
 import { RadioV2 } from './RadioV2';
 import { SegmentedControl } from './SegmentedControl';
 import { SideNavigation } from './SideNavigation';
 import { Slider } from './Slider';
+import { Stepper } from './Stepper';
 import { Tabs } from './Tabs';
 import { TabsMotion } from './TabsMotion';
 import { Tag } from './Tag';
 import { TagGroup } from './TagGroup';
 import { Tile } from './Tile';
 import { Timepicker } from './Timepicker';
+import { TimezonePicker } from './TimezonePicker';
 import { Toggle } from './Toggle';
+import { Tooltip } from './Tooltip';
 import { TreeView } from './TreeView';
 
 /**
@@ -244,5 +250,65 @@ describe('High contrast mode', () => {
     expect(resolve(day('--selected'), 'color').toLowerCase()).toBe('highlighttext');
     expect(outline(':not(.superui-datepicker__day--selected, .superui-datepicker__day--today)')).toBe('canvas');
     expect(outline('--today')).toBe('var(--datepicker-cell-border-today)');
+  });
+
+  it('shows the chosen country, and the one that the arrow keys are on', () => {
+    render(<PhoneInput />);
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.change(screen.getByRole('combobox', { hidden: true }), { target: { value: 'united' } });
+    const resolve = createResolver('PhoneInput');
+    const chosenRow = get('.superui-phone-input__country--selected');
+    for (const [property, value] of Object.entries({ ...chosen, 'background-image': 'none' })) {
+      expect(resolve(chosenRow, property, ['hover']).toLowerCase(), property).toBe(value);
+    }
+    expect(resolve(chosenRow.children[1], 'color')).toBe('inherit');
+    expect(resolve(get('.superui-phone-input__country--active'), 'outline').toLowerCase()).toContain('currentcolor');
+
+    fireEvent.change(screen.getByRole('combobox', { hidden: true }), { target: { value: 'united states' } });
+    expectRing('PhoneInput', '.superui-phone-input__country--selected');
+  });
+
+  it('shows the chosen time zone', () => {
+    render(<TimezonePicker aria-label="A" value="America/New_York" />);
+    fireEvent.click(screen.getByRole('combobox'));
+    const resolve = createResolver('TimezonePicker');
+    const option = get('.superui-timezone-picker__option--selected');
+    for (const [property, value] of Object.entries(chosen)) {
+      expect(resolve(option, property).toLowerCase(), property).toBe(value);
+    }
+    expect(resolve(get('.superui-timezone-picker__option--selected .superui-timezone-picker__offset'), 'color')).toBe('inherit');
+  });
+
+  it('gives a button that is part of a field one frame only', () => {
+    render(
+      <>
+        <PhoneInput />
+        <PhoneInput disabled />
+        <Stepper value={1} min={1} onChange={noop} />
+      </>
+    );
+    const [country, disabledCountry, minus, plus] = screen.getAllByRole('button');
+    for (const [folder, button] of [['PhoneInput', country], ['PhoneInput', disabledCountry], ['Stepper', minus], ['Stepper', plus]] as const) {
+      expect(createResolver(folder)(button, 'outline'), folder).toBe('none');
+    }
+    for (const [folder, button] of [['PhoneInput', country], ['Stepper', plus]] as const) {
+      expect(createResolver(folder)(button, 'outline', ['focus-visible']), folder).toContain('--color-border-focus');
+    }
+    fireEvent.click(country);
+    expect(createResolver('PhoneInput')(country, 'outline')).toContain('--border-width-strong');
+  });
+
+  it('gives a Dialog, a Modal and a Tooltip an edge', async () => {
+    const line = 'var(--border-width-default) solid canvastext';
+    const dialog = render(<Dialog isOpen onClose={noop} onConfirm={noop} title="A" />);
+    expect(createResolver('Dialog')(get('.superui-dialog'), 'outline').toLowerCase()).toBe(line);
+    dialog.unmount();
+    const modal = render(<Modal isOpen onClose={noop}>A</Modal>);
+    expect(createResolver('Modal')(get('.superui-modal'), 'outline', ['focus']).toLowerCase()).toBe(line);
+    expect(createResolver('Modal')(get('.superui-modal'), 'outline', ['focus', 'focus-visible'])).toContain('--color-border-focus');
+    modal.unmount();
+    render(<Tooltip content="A" delay={0}><button>B</button></Tooltip>);
+    fireEvent.focus(screen.getByRole('button'));
+    expect(createResolver('Tooltip')((await screen.findByRole('tooltip')), 'outline').toLowerCase()).toBe(line);
   });
 });

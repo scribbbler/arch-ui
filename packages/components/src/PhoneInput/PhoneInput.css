@@ -222,14 +222,6 @@
   background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
-/* High contrast mode removes the fill. */
-@media (forced-colors: active) {
-  .superui-phone-input__country--active {
-    outline: var(--border-width-focus) solid currentColor;
-    outline-offset: calc(-1 * var(--border-width-focus));
-  }
-}
-
 .superui-phone-input__no-countries {
   margin: 0;
   color: var(--color-text-subtle);
@@ -416,4 +408,38 @@
 .superui-phone-input:dir(rtl) .superui-phone-input__input:disabled {
   border-inline-start-color: var(--color-field-border-disabled);
   border-inline-end-color: var(--color-border-default);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. The chosen row takes the system's color for that, and the row
+   that the arrow keys are on gets an outline. */
+
+@media (forced-colors: active) {
+  /* The button has its own border, so it needs no second frame from Button. */
+  .superui-phone-input:not(.superui-phone-input--open) .superui-phone-input__country-btn:where(:not(:focus-visible)) {
+    outline: none;
+  }
+
+  .superui-phone-input__country--active {
+    outline: var(--border-width-focus) solid currentColor;
+    outline-offset: calc(-1 * var(--border-width-focus));
+  }
+
+  .superui-phone-input__country.superui-phone-input__country--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    background-image: none;
+    color: HighlightText;
+  }
+
+  .superui-phone-input__country--selected .superui-phone-input__country-code {
+    color: inherit;
+  }
+
+  /* An outline in the text color of the fill would look like a smaller fill. */
+  .superui-phone-input__country--selected.superui-phone-input__country--active {
+    background-image: none;
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
 }

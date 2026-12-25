@@ -41,3 +41,17 @@
 .superui-tooltip--hidden {
   opacity: 0;
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the fill, so the tooltip needs a line round it. Its arrow would only
+   cut a gap in that line. */
+
+@media (forced-colors: active) {
+  .superui-tooltip {
+    outline: var(--border-width-default) solid CanvasText;
+  }
+
+  .superui-tooltip__arrow {
+    display: none;
+  }
+}

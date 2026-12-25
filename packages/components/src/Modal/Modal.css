@@ -221,3 +221,14 @@
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the shadow, so the edge of the panel needs a line. */
+
+@media (forced-colors: active) {
+  .superui-modal,
+  .superui-modal:focus:not(:focus-visible) {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+}
