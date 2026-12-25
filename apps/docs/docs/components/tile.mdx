@@ -14,7 +14,7 @@ import { Tile } from '../../../../packages/components/src/Tile';
 import { TileGroup } from '../../../../packages/components/src/TileGroup';
 import { BackHandIcon } from '@superuikit/icons/BackHandIcon';
 import { BrushIcon } from '@superuikit/icons/BrushIcon';
-import { CycleIcon } from '@superuikit/icons/CycleIcon';
+import { LocalCafeIcon } from '@superuikit/icons/LocalCafeIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
@@ -30,7 +30,7 @@ export const nothing = () => {};
 
 <Demo>
   <TileGroup legend="Class" defaultValue="wheel">
-    <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" media={<CycleIcon />} />
+    <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" media={<LocalCafeIcon />} />
     <Tile value="hand" label="Hand building" description="Fridays, 4 pm" media={<BackHandIcon />} />
     <Tile value="glaze" label="Glazing" description="Full until May" media={<BrushIcon />} disabled />
   </TileGroup>

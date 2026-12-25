@@ -11,6 +11,7 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Toggle } from '../../../../packages/components/src/Toggle';
+import { Stack } from '../../../../packages/components/src/Stack';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import PageHeader from '@site/src/components/PageHeader';
@@ -48,9 +49,11 @@ export const icons = { onIcon: <CheckIcon />, offIcon: <CloseIcon /> };
 Put the label first and the switch at the end.
 
 <Demo>
-  <Toggle labelPlacement="start" fullWidth defaultChecked>Reminders</Toggle>
-  <Toggle labelPlacement="start" fullWidth>News from the studio</Toggle>
-  <Toggle labelPlacement="start" fullWidth disabled>Text messages</Toggle>
+  <Stack gap="spacing-component-md">
+    <Toggle labelPlacement="start" fullWidth defaultChecked>Reminders</Toggle>
+    <Toggle labelPlacement="start" fullWidth>News from the studio</Toggle>
+    <Toggle labelPlacement="start" fullWidth disabled>Text messages</Toggle>
+  </Stack>
 </Demo>
 
 ### Show the state with an icon
