@@ -275,7 +275,7 @@ export function getCategories<Row>(rows: Row[], column: TableDataColumn<Row>, lo
     const value = getCellValue(row, column);
     if (!isEmptyValue(value)) values.add(String(value));
   }
-  return [...values].sort(new Intl.Collator(locale, { numeric: true }).compare).map((value) => ({ value }));
+  return Array.from(values).sort(new Intl.Collator(locale, { numeric: true }).compare).map((value) => ({ value }));
 }
 
 /* ─── Search ─────────────────────────────────────────────────────────────────── */

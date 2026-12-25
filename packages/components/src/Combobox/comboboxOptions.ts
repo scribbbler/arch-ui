@@ -37,7 +37,8 @@ export function groupOptions(options: ComboboxOption[]): OptionGroup[] {
     if (group) group.options.push(option);
     else groups.set(option.group, { name: option.group, options: [option] });
   });
-  return [...groups.values()];
+  /* Not [...x]: some builds compile that to code that only works for arrays. */
+  return Array.from(groups.values());
 }
 
 /** The first `count` options, still in their groups. */

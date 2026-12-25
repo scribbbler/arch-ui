@@ -26,7 +26,7 @@ const ScrollArea = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
 
       if (typeof ResizeObserver === 'undefined') return undefined;
       const observer = new ResizeObserver(update);
-      [element, ...element.children].forEach((item) => observer.observe(item));
+      [element, ...Array.from(element.children)].forEach((item) => observer.observe(item));
       return () => observer.disconnect();
     });
 

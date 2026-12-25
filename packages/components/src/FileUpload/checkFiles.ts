@@ -111,5 +111,5 @@ export function checkFiles(files: File[], limits: FileLimits, labels: FileUpload
     ...item,
     message: item.message ?? messageFor(item.reason),
   }));
-  return { valid, rejections, messages: [...new Set(rejections.map((item) => item.message))] };
+  return { valid, rejections, messages: Array.from(new Set(rejections.map((item) => item.message))) };
 }

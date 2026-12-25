@@ -153,7 +153,7 @@ function TreeNodeItem({
           const text = (isMore ? typed.current.text : '') + event.key.toLocaleLowerCase();
           typed.current = { text, time: event.timeStamp };
           /* One letter, or the same one again, goes to the next match. A word can stay here. */
-          const isOneLetter = [...text].every((letter) => letter === text[0]);
+          const isOneLetter = Array.from(text).every((letter) => letter === text[0]);
           const start = position + (isOneLetter ? 1 : 0);
           [...visible.slice(start), ...visible.slice(0, start)]
             .find((row) => getText(row).startsWith(isOneLetter ? text[0] : text))

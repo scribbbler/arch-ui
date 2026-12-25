@@ -59,7 +59,7 @@ function useTypeToJump() {
     if (key === ' ' && (isNew || !typed.current.text)) return undefined;
     const text = (isNew ? '' : typed.current.text) + key.toLocaleLowerCase();
     typed.current = { text, time: event.timeStamp };
-    const isRepeat = [...text].every((letter) => letter === text[0]);
+    const isRepeat = Array.from(text).every((letter) => letter === text[0]);
     const wanted = isRepeat ? text[0] : text;
     const start = current + (isRepeat ? 1 : 0);
     return [...items.slice(start), ...items.slice(0, start)].find((item) => {

@@ -316,7 +316,7 @@ export function useTableData<Row>(options: UseTableDataOptions<Row>): TableData<
     (id: RowId) => {
       const next = new Set(latest.current.selected);
       if (!next.delete(id)) next.add(id);
-      setSelectedIds([...next]);
+      setSelectedIds(Array.from(next));
     },
     [latest, setSelectedIds]
   );
@@ -325,7 +325,7 @@ export function useTableData<Row>(options: UseTableDataOptions<Row>): TableData<
     (wanted: TableEntry<Row>[]) => {
       const next = new Set(latest.current.selected);
       wanted.filter(latest.current.isSelectable).forEach(({ id }) => next.add(id));
-      setSelectedIds([...next]);
+      setSelectedIds(Array.from(next));
     },
     [latest, setSelectedIds]
   );
@@ -335,7 +335,7 @@ export function useTableData<Row>(options: UseTableDataOptions<Row>): TableData<
     if (now.visibleSelection !== 'all') return select(now.visible);
     const next = new Set(now.selected);
     now.visible.forEach(({ id }) => next.delete(id));
-    setSelectedIds([...next]);
+    setSelectedIds(Array.from(next));
   }, [latest, select, setSelectedIds]);
 
   const selectMatching = useCallback(() => select(latest.current.matching), [latest, select]);

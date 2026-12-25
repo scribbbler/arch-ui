@@ -41,7 +41,7 @@ const hasFocus = (field: Field) => (field.getRootNode() as Document | ShadowRoot
 const isReadOnly = (field: Field) => 'readOnly' in field && field.readOnly;
 
 function mark(field: Field, last: Last) {
-  const pressed = last.pressed.includes(field) || [...(field.labels ?? [])].some((label) => last.pressed.includes(label));
+  const pressed = last.pressed.includes(field) || Array.from(field.labels ?? []).some((label) => last.pressed.includes(label));
   /* These show nothing in place of the ring, so they lose it only when clicked themselves. */
   const quiet = field.localName === 'select' || isReadOnly(field);
   field.toggleAttribute(TYPING, !last.keyboard && (!quiet || pressed));
