@@ -497,7 +497,7 @@ a:focus {
 .theme-doc-toc-mobile a {
   text-decoration: none !important;
 }
-.superui-card,
+.superui-card:not(.superui-own-colors),
 .home-card,
 .foundation-card,
 .docs-category-card {

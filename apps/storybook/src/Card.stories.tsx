@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Card, CardHeader, CardBody, CardFooter } from '@superuikit/components';
+import { photo } from './photo';
+import { Button, Card, CardMedia, CardHeader, CardBody, CardFooter } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Card',
@@ -82,5 +83,61 @@ export const WithHeaderAndFooter: Story = {
         <button>Dismiss</button>
       </CardFooter>
     </Card>
+  ),
+};
+
+const grid = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+  gap: 'var(--spacing-component-lg)',
+} as const;
+
+const white =
+  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect width="400" height="300" fill="white"/%3E%3C/svg%3E';
+
+export const PicturePlacement: Story = {
+  render: () => (
+    <div style={grid}>
+      {(['top', 'start', 'end'] as const).map((placement) => (
+        <Card key={placement} clickable href="#class">
+          <CardMedia src={photo} alt="" placement={placement} />
+          <CardHeader>Wheel throwing</CardHeader>
+          <CardBody>Friday, 18:00. Clay and an apron are included.</CardBody>
+        </Card>
+      ))}
+    </div>
+  ),
+};
+
+export const PictureBehind: Story = {
+  render: () => (
+    <div style={grid}>
+      <Card backgroundImage={photo} clickable href="#open">
+        <CardHeader>Open studio</CardHeader>
+        <CardBody>Every Sunday, bring a friend.</CardBody>
+      </Card>
+      <Card backgroundImage={white}>
+        <CardHeader>On a white picture</CardHeader>
+        <CardBody>The words can still be read.</CardBody>
+        <CardFooter>
+          <Button size="compact">Book</Button>
+        </CardFooter>
+      </Card>
+    </div>
+  ),
+};
+
+export const OwnColors: Story = {
+  render: () => (
+    <div style={grid}>
+      <Card colors={{ background: '#7a2e1d', text: '#fff4ec' }}>
+        <CardHeader>Terracotta week</CardHeader>
+        <CardBody>Red clay at half the price.</CardBody>
+      </Card>
+      <Card colors={{ background: '#d9e8d2', text: '#1d3a16' }} clickable onClick={() => {}}>
+        <CardHeader>Celadon</CardHeader>
+        <CardBody>A soft green glaze for porcelain.</CardBody>
+      </Card>
+    </div>
   ),
 };

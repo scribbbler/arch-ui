@@ -49,7 +49,7 @@ ButtonDock — A bar at the bottom of the screen for the main and secondary acti
 ButtonGroup — A group of buttons to pick one (radio), pick several (checkbox), or just press. overflow="wrap" or "scroll" when they may not fit.
 ButtonTimed — A Button with a built-in countdown. Set moreTime to let people add seconds, and isPaused to stop the clock.
 Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
-Card — A surface container for grouping related content with optional clickability.
+Card — A surface container for grouping related content with optional clickability. CardMedia puts a picture above or beside the text, backgroundImage behind it.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.
 Charts — Eight accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart. Each has a title, a summary and a table view.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
@@ -81,7 +81,7 @@ Label — UI text for interactive elements.
 Layer — Manages z-index stacking context layers.
 Layout — Page-level layout with header, sidebar, content, and footer areas.
 Link — Anchor element with token-based color variants and external link handling.
-List — Semantic list components for bullet, numbered, and description lists.
+List — Semantic list components for bullet, numbered, and description lists. Rows can be links (href), hold a Checkbox, Radio or Toggle (control), be disabled or loading.
 LocationDot — Shows where someone is on a map, how sure that is, and which way they face.
 MapControls — Buttons on a map: zoom, find me, and layers. Each shows only when you pass its handler.
 MapLabel — One or two lines of text on a map, attached to a point or free. It changes sides to stay on the map.
@@ -89,7 +89,7 @@ MapMarker — A pin for the places that matter most on a map. It can hold a labe
 MapRoute — A line on a map: the way people chose, another way, or the part that is done.
 Menu — A list of actions, with submenus, groups, and items to turn on or choose.
 MenuButton — A button that opens a Menu.
-MessageCard — A card component optimized for displaying messages with metadata.
+MessageCard — A card with a picture, a heading, a short text and one button or link.
 MobileHeader — Phone page header with a back button, a title that can be large or float over a map, and up to two actions.
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
 Notification — An inline notification component with icon, title, message, and optional close button.
@@ -134,8 +134,8 @@ TableGrid — A CSS Grid-based table for columns of any width, cells that span, 
 TableSemantic — Styles around your own HTML table. Has line styles, sizes, and a header that stays in view.
 Tabs — Horizontal and vertical tabs with line and enclosed variants.
 TabsMotion — An animated tab component with a sliding underline indicator that transitions smoothly between the active tabs.
-Tag — A removable categorisation label with optional icon.
-TagGroup — A container for managing a set of Tags with add and remove capabilities.
+Tag — A removable categorisation label with optional icon, four sizes, and a soft or strong look.
+TagGroup — A set of Tags that people can add, remove, or turn on and off as filters (selectionMode).
 Textarea — A multi-line text input with auto-resize mode.
 Tile — A large area to press: a choice in a TileGroup, a link or a button.
 TileGroup — Lets people pick one or several tiles. They are real radios or checkboxes.

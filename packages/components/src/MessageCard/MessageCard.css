@@ -21,46 +21,97 @@
   flex-direction: column;
 }
 
-/* ─── Layout: trailing image ─────────────────────────────────────────────────── */
+/* ─── Layout: narrow image beside the text ───────────────────────────────────── */
 
-.superui-message-card--layout-trailing {
-  flex-direction: row;
+.superui-message-card--layout-side .superui-message-card__image-wrapper {
+  flex-shrink: 0;
+  inline-size: var(--message-card-media-size);
 }
 
-/* ─── Light background style ─────────────────────────────────────────────────── */
-
-.superui-message-card--light {
-  color: var(--color-text-default);
-  border-style: solid;
-  border-width: var(--border-width-strong);
-  border-color: var(--color-border-default);
+/* Doesn't make the card taller than its text. */
+.superui-message-card--layout-side .superui-message-card__image {
+  block-size: 0;
+  min-block-size: 100%;
 }
 
-/* ─── Dark background style ──────────────────────────────────────────────────── */
-
-.superui-message-card--dark {
-  color: var(--color-text-inverse);
-  border: none;
+.superui-message-card--layout-side .superui-message-card__body {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline-end: var(--message-card-padding);
 }
 
-/* ─── Clickable ──────────────────────────────────────────────────────────────── */
+.superui-message-card--layout-trailing .superui-message-card__image-wrapper {
+  order: 1;
+}
 
-.superui-message-card--clickable {
+.superui-message-card--layout-top .superui-message-card__image {
+  aspect-ratio: 16 / 9;
+}
+
+/* ─── The whole card can be pressed ──────────────────────────────────────────── */
+/* The button or link inside is stretched over the card, so there is only one. */
+
+.superui-message-card--clickable :is(.superui-message-card__action, .superui-message-card__styled-button)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-semantic-raised);
+  border-radius: var(--message-card-radius);
   cursor: pointer;
-  appearance: none;
-  font: inherit;
-  text-decoration: none;
 }
 
-.superui-message-card--clickable:focus-visible {
-  outline-width: var(--border-width-focus);
-  outline-style: solid;
-  outline-color: var(--color-border-focus);
-  outline-offset: calc(-1 * var(--border-width-focus));
+.superui-message-card--clickable .superui-message-card__styled-button {
+  position: static;
+}
+
+.superui-message-card__action {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.superui-message-card__action:not(:focus-visible) {
+  outline: none;
+}
+
+.superui-message-card__action:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Around the card, because that is what gets pressed. */
+.superui-message-card--clickable:has(:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+@media (forced-colors: none) {
+  .superui-message-card--clickable :is(
+    .superui-message-card__action,
+    .superui-message-card__styled-button
+  ):focus-visible {
+    outline: none;
+  }
+}
+
+@media (hover: hover) {
+  .superui-message-card__action:hover {
+    text-decoration: underline;
+  }
+
+  .superui-message-card--clickable:hover::before {
+    background-color: var(--color-background-hover);
+  }
 }
 
 /* A layer over the whole card, image included. */
-.superui-message-card--clickable::after {
+.superui-message-card--clickable::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -68,13 +119,7 @@
   pointer-events: none;
 }
 
-@media (hover: hover) {
-  .superui-message-card--clickable:hover::after {
-    background-color: var(--color-background-hover);
-  }
-}
-
-.superui-message-card--clickable:active::after {
+.superui-message-card--clickable:active::before {
   background-color: var(--color-background-active);
 }
 
@@ -88,18 +133,12 @@
   width: 100%;
 }
 
-.superui-message-card--layout-trailing .superui-message-card__image-wrapper {
-  width: var(--message-card-media-size);
-  order: 1;
-}
-
 .superui-message-card__image {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  background-size: cover;
-  background-position: center;
+  object-position: var(--superui-message-card-focal-point, center);
 }
 
 /* ─── Content container ──────────────────────────────────────────────────────── */
@@ -130,6 +169,11 @@
   margin-block-start: var(--spacing-component-xs);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-message-card__styled-button {
+  align-self: flex-start;
+  margin-block-start: var(--spacing-component-md);
 }
 
 /* ─── Button ────────────────────────────────────────────────────────────────── */

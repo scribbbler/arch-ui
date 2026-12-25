@@ -5,15 +5,24 @@
   "status": "stable",
   "accessibility": {
     "role": "generic, or button when clickable",
-    "keyboardInteraction": ["Tab", "Enter", "Space"],
-    "ariaAttributes": ["aria-label", "aria-pressed", "aria-selected", "aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-pressed",
+      "aria-selected",
+      "aria-disabled"
+    ],
     "notes": [
-      "The remove button receives aria-label='Remove {children}' to clearly communicate its action.",
       "When clickable, the tag is a button. Enter and Space call onClick, like a click does. isChecked sets aria-pressed.",
       "When clickable and removable, the label is a <button> that covers the tag, and the close button sits beside it. role, tabIndex and aria attributes go to the label button. Everything else, and the ref, stays on the tag.",
       "For tags in a list box, pass role='option'. isChecked then sets aria-selected.",
       "The icon slot is aria-hidden to prevent redundant announcements.",
-      "When onRemove is provided, the close button is focusable and keyboard-operable."
+      "When onRemove is provided, the close button is focusable and keyboard-operable.",
+      "The remove button is named \"Remove\" and the text of the tag. Change it with labels."
     ]
   },
   "props": {
@@ -56,6 +65,23 @@
       "type": "ReactNode",
       "description": "The label content of the tag."
     },
+    "size": {
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "small",
+      "description": "Height: 20, 24, 32 or 40px."
+    },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "description": "'soft' is a light fill, 'strong' a dark one. Without it, 'primary' is strong and the rest are soft."
+    },
+    "colors": {
+      "type": "OwnColors",
+      "description": "Your own background and text color, as { background, text }. In development, a warning tells you when they are hard to read together."
+    },
+    "labels": {
+      "type": "Partial<TagLabels>",
+      "description": "Replaces the built-in word: remove, a function that gets the text of the tag."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -87,9 +113,13 @@
     "border-width-focus",
     "color-accent-layer-active",
     "color-accent-layer-hover",
+    "color-accent-subtle",
+    "color-accent-subtle-text",
     "color-background-active",
     "color-background-disabled",
     "color-background-hover",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "color-border-default",
     "color-border-focus",
     "color-border-strong",
@@ -110,8 +140,13 @@
     "size-icon-medium",
     "spacing-component-xs",
     "spacing-focus-offset",
+    "tag-bg-danger-strong",
+    "tag-bg-info-strong",
     "tag-bg-neutral",
+    "tag-bg-neutral-strong",
     "tag-bg-primary",
+    "tag-bg-success-strong",
+    "tag-bg-warning-strong",
     "tag-border-neutral",
     "tag-gap",
     "tag-height-large",
@@ -124,8 +159,13 @@
     "tag-padding-x-xsmall",
     "tag-radius",
     "tag-radius-large",
+    "tag-text-danger-strong",
+    "tag-text-info-strong",
     "tag-text-neutral",
+    "tag-text-neutral-strong",
     "tag-text-primary",
+    "tag-text-success-strong",
+    "tag-text-warning-strong",
     "tag-weight",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-small-font-size",

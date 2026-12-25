@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import {
+  Button,
+  Checkbox,
   List,
   ListItem,
   ListItemLabel,
@@ -8,6 +10,9 @@ import {
   DescriptionList,
   DescriptionTerm,
   DescriptionDetail,
+  Radio,
+  RadioGroup,
+  Toggle,
 } from '@superuikit/components';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
@@ -158,5 +163,86 @@ export const Description: Story = {
       <DescriptionTerm>Location</DescriptionTerm>
       <DescriptionDetail>San Francisco</DescriptionDetail>
     </DescriptionList>
+  ),
+};
+
+/* ─── Links, choices, disabled and loading ───────────────────────────────────── */
+
+export const Links: Story = {
+  render: () => (
+    <List>
+      <ListItem href="#glazes" artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
+        <ListItemLabel description="24 recipes">Glazes</ListItemLabel>
+      </ListItem>
+      <ListItem
+        href="#kiln"
+        artwork={<StarIcon />}
+        endEnhancer={
+          <>
+            <Button size="compact" kind="secondary">Reserve</Button>
+            <Button size="compact" kind="tertiary">Hide</Button>
+          </>
+        }
+      >
+        <ListItemLabel description="Free on Friday">Large kiln</ListItemLabel>
+      </ListItem>
+      <ListItem href="#wheel" disabled artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
+        <ListItemLabel description="Closed for repairs">Wheel room</ListItemLabel>
+      </ListItem>
+      <ListItem onClick={() => {}} disabled artwork={<StarIcon />}>
+        <ListItemLabel description="Sold out">Raku evening</ListItemLabel>
+      </ListItem>
+    </List>
+  ),
+};
+
+function ChoiceRows() {
+  const [clay, setClay] = useState(true);
+  const [apron, setApron] = useState(false);
+  const [remind, setRemind] = useState(true);
+  const [day, setDay] = useState('friday');
+  return (
+    <>
+      <List>
+        <ListItem control={<Checkbox checked={clay} onChange={(e) => setClay(e.target.checked)} />} controlPlacement="start">
+          <ListItemLabel description="2 kg of stoneware">Clay</ListItemLabel>
+        </ListItem>
+        <ListItem control={<Checkbox checked={apron} onChange={(e) => setApron(e.target.checked)} />} controlPlacement="start">
+          <ListItemLabel description="One size">Apron</ListItemLabel>
+        </ListItem>
+        <ListItem artwork={<StarIcon />} control={<Toggle checked={remind} onChange={(e) => setRemind(e.target.checked)} />}>
+          <ListItemLabel description="A day before class">Remind me</ListItemLabel>
+        </ListItem>
+        <ListItem artwork={<StarIcon />} disabled control={<Toggle checked={false} onChange={() => {}} />}>
+          <ListItemLabel description="Not in your plan">Early booking</ListItemLabel>
+        </ListItem>
+      </List>
+      <RadioGroup legend="Day" name="day" value={day} onChange={setDay}>
+        <List>
+          <ListItem control={<Radio value="friday" />}>
+            <ListItemLabel description="18:00 to 20:00">Friday</ListItemLabel>
+          </ListItem>
+          <ListItem control={<Radio value="sunday" />}>
+            <ListItemLabel description="10:00 to 12:00">Sunday</ListItemLabel>
+          </ListItem>
+        </List>
+      </RadioGroup>
+    </>
+  );
+}
+
+export const Choices: Story = { render: () => <ChoiceRows /> };
+
+export const Loading: Story = {
+  render: () => (
+    <>
+      <List isLoading>{null}</List>
+      <List>
+        <ListItem artwork={<StarIcon />}>
+          <ListItemLabel description="24 recipes">Glazes</ListItemLabel>
+        </ListItem>
+        <ListItem artwork={<StarIcon />} isLoading>{null}</ListItem>
+      </List>
+    </>
   ),
 };

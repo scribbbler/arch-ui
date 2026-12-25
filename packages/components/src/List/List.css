@@ -94,6 +94,97 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
+/* ─── Link rows ──────────────────────────────────────────────────────────────── */
+/* Clicks fall through the content to the link under it, except on other controls. */
+
+.superui-list-item--link > :not(.superui-list-item__action) {
+  pointer-events: none;
+}
+
+.superui-list-item--link > :not(.superui-list-item__action) :is(a, button, input, select, textarea, label, summary, [tabindex]) {
+  pointer-events: auto;
+}
+
+/* ─── Choice rows ────────────────────────────────────────────────────────────── */
+/* The label covers the row, under the control and what is at the end. */
+
+.superui-list-item--choice .superui-list-item__content {
+  position: static;
+  cursor: inherit;
+}
+
+.superui-list-item--choice .superui-list-item__content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.superui-list-item--choice {
+  position: relative;
+  isolation: isolate;
+}
+
+/* A RadioGroup is as narrow as its content. Rows need the full width, so the controls line up
+   at the edge. */
+:has(> .superui-list > .superui-list-item--choice) {
+  align-self: stretch;
+}
+
+.superui-list-item__control {
+  flex-shrink: 0;
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-list-item--choice .superui-list-item__end-enhancer {
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-list-item__control:first-child {
+  margin-inline-start: var(--list-padding-x);
+}
+
+.superui-list-item__control:last-child {
+  margin-inline-end: var(--list-padding-x);
+}
+
+/* ─── Disabled rows ──────────────────────────────────────────────────────────── */
+
+.superui-list-item--disabled,
+.superui-list-item--disabled .superui-list-item__artwork,
+.superui-list-item--disabled .superui-list-item__end-enhancer,
+.superui-list-item--disabled .superui-list-item-label :is(
+  .superui-list-item-label__content,
+  .superui-list-item-label__description
+) {
+  position: relative;
+  color: var(--color-text-disabled);
+}
+
+.superui-list-item--disabled,
+.superui-list-item--disabled .superui-list-item__action {
+  cursor: not-allowed;
+}
+
+/* ─── Loading rows ───────────────────────────────────────────────────────────── */
+
+.superui-list-item .superui-list-item__artwork-placeholder {
+  flex-shrink: 0;
+  inline-size: var(--size-media-small);
+  block-size: var(--size-media-small);
+  margin-inline-start: var(--list-padding-x);
+}
+
+.superui-list-item__text-placeholder {
+  display: grid;
+  gap: var(--spacing-component-sm);
+  inline-size: 100%;
+  padding-block: var(--list-padding-y);
+}
+
+.superui-list-item__text-placeholder .superui-list-item__description-placeholder {
+  inline-size: 60%;
+}
+
 /* ─── Artwork ────────────────────────────────────────────────────────────────── */
 
 .superui-list-item__artwork {
@@ -300,4 +391,18 @@
 .superui-description-detail {
   margin-inline-start: 0;
   color: var(--color-text-default);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-list-item--disabled,
+  .superui-list-item--disabled .superui-list-item__artwork,
+  .superui-list-item--disabled .superui-list-item__end-enhancer,
+  .superui-list-item--disabled .superui-list-item-label :is(
+    .superui-list-item-label__content,
+    .superui-list-item-label__description
+  ) {
+    color: GrayText;
+  }
 }

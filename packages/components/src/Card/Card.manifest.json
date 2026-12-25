@@ -5,14 +5,19 @@
   "status": "stable",
   "accessibility": {
     "role": "varies — 'button' when clickable without href, link when clickable with href",
-    "keyboardInteraction": ["Enter", "Space"],
+    "keyboardInteraction": [
+      "Enter",
+      "Space"
+    ],
     "ariaAttributes": [],
     "notes": [
       "When clickable and href is provided, the card renders as an <a> element.",
       "When clickable and onClick is provided (no href), the card renders as role='button' with tabIndex=0.",
       "Enter and Space activate clickable cards.",
       "Non-clickable cards have no interactive role.",
-      "Focus indicator uses var(--color-border-focus)."
+      "Focus indicator uses var(--color-border-focus).",
+      "CardMedia needs alt. Use an empty text when the words of the card say it already.",
+      "A background picture has an empty alt. Say what matters in words."
     ]
   },
   "props": {
@@ -40,6 +45,19 @@
       "type": "ReactNode",
       "description": "Card content. Use CardHeader, CardBody, CardFooter sub-components for structure."
     },
+    "colors": {
+      "type": "OwnColors",
+      "description": "Your own background and text color, as { background, text }. In development, a warning tells you when they are hard to read together."
+    },
+    "backgroundImage": {
+      "type": "string",
+      "description": "The address of a picture behind the content. The words go on a dark layer at the bottom, so they can be read on any picture, and use the colors of the dark theme."
+    },
+    "focalPoint": {
+      "type": "string",
+      "default": "'center'",
+      "description": "The part of the background picture to keep in view, such as 'top' or '30% 20%'."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -49,19 +67,22 @@
   "subcomponents": {
     "CardHeader": "Renders a styled header area above card body content.",
     "CardBody": "Renders the primary content area of the card.",
-    "CardFooter": "Renders a styled footer area below card body content."
+    "CardFooter": "Renders a styled footer area below card body content.",
+    "CardMedia": "A picture above or beside the text. Props: src, alt, placement ('top', the default | 'start' | 'end'), focalPoint (the part to keep in view, such as 'top' or '30% 20%'), className."
   },
   "usage": {
     "do": [
       "Use CardHeader, CardBody, and CardFooter to structure content semantically.",
       "Use href for cards that navigate to another page or route.",
       "Use onClick for cards that trigger an action without navigation.",
-      "Ensure clickable cards always have a meaningful accessible name."
+      "Ensure clickable cards always have a meaningful accessible name.",
+      "Put CardMedia first in the card."
     ],
     "dont": [
       "Do not place interactive controls (buttons, links) inside a clickable card — this creates nested interactive elements.",
       "Do not use Card for tabular or list data — use Table or List instead.",
-      "Do not change the padding token to a raw value."
+      "Do not change the padding token to a raw value.",
+      "Do not use backgroundImage for a picture with words in it."
     ]
   },
   "tokens": [
@@ -73,15 +94,23 @@
     "card-divider",
     "card-layer-active",
     "card-layer-hover",
+    "card-media-size",
     "card-padding",
+    "card-photo-height",
     "card-radius",
     "card-shadow",
     "card-thumbnail-size",
+    "color-background-inverse",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
+    "color-background-overlay",
+    "color-background-subtle",
     "color-border-focus",
     "color-text-default",
     "radius-component-lg",
     "spacing-component-md",
     "spacing-focus-offset",
+    "spacing-layout-edge",
     "typography-family-heading",
     "typography-scale-heading-small-font-size",
     "typography-scale-heading-small-font-weight",

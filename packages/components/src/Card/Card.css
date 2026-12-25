@@ -41,6 +41,109 @@
   outline-offset: var(--spacing-focus-offset);
 }
 
+/* ─── Own colors ─────────────────────────────────────────────────────────────── */
+
+.superui-card--own-colors {
+  border-color: transparent;
+}
+
+/* ─── Picture above or beside the text ───────────────────────────────────────── */
+
+.superui-card__media {
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+  object-position: var(--superui-card-focal-point, center);
+  background-color: var(--color-background-subtle);
+}
+
+.superui-card__media--top {
+  aspect-ratio: 16 / 9;
+}
+
+/* The text is one column, and the picture is as tall as all of it. */
+.superui-card:has(> .superui-card__media--start) {
+  display: grid;
+  grid-template-rows: repeat(3, auto) 1fr;
+  grid-template-columns: var(--card-media-size) minmax(0, 1fr);
+}
+
+.superui-card:has(> .superui-card__media--end) {
+  display: grid;
+  grid-template-rows: repeat(3, auto) 1fr;
+  grid-template-columns: minmax(0, 1fr) var(--card-media-size);
+}
+
+.superui-card__media--start,
+.superui-card__media--end {
+  grid-row: 1 / span 4;
+  min-block-size: 100%;
+  /* Doesn't make the card taller than its text. */
+  block-size: 0;
+}
+
+.superui-card__media--start ~ * {
+  grid-column: 2;
+}
+
+.superui-card__media--end {
+  grid-column: 2;
+}
+
+.superui-card__media--end ~ * {
+  grid-column: 1;
+}
+
+/* ─── Picture behind the text ────────────────────────────────────────────────── */
+
+.superui-card--photo {
+  justify-content: flex-end;
+  min-block-size: var(--card-photo-height);
+  background-color: var(--color-background-inverse);
+  background-clip: padding-box;
+}
+
+.superui-card__background {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--superui-card-focal-point, center);
+}
+
+/* The layer is at full strength before the first line of text starts. */
+.superui-card__on-photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block-start: var(--spacing-layout-edge);
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-background-overlay) var(--spacing-layout-edge)
+  );
+  color: var(--color-text-default);
+}
+
+/* The picture hides the usual layer. */
+.superui-card--photo.superui-card--clickable::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .superui-card--photo.superui-card--clickable:hover::after {
+    background-color: var(--color-background-inverse-hover);
+  }
+}
+
+.superui-card--photo.superui-card--clickable:active::after {
+  background-color: var(--color-background-inverse-active);
+}
+
 /* ─── Header image ───────────────────────────────────────────────────────────── */
 
 .superui-card__header-image {
@@ -120,4 +223,13 @@
 .superui-card__footer {
   padding: var(--superui-card-padding, var(--card-padding));
   border-block-start: var(--border-width-divider) solid var(--card-divider);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser puts the page's color behind words on a picture, but not in the gaps. */
+
+@media (forced-colors: active) {
+  .superui-card__on-photo {
+    background: Canvas;
+  }
 }

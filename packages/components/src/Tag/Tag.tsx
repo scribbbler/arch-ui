@@ -1,15 +1,31 @@
 import React, { forwardRef, useRef } from 'react';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
+import { getOwnColorStyle, OWN_COLORS_CLASS, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
+import { DEFAULT_LABELS, type TagLabels } from './Tag.labels';
 import './Tag.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type TagVariant = 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
 
+export type TagSize = 'xsmall' | 'small' | 'medium' | 'large';
+export type TagEmphasis = 'soft' | 'strong';
+
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Colour palette variant. Defaults to 'neutral'. */
   variant?: TagVariant;
+  /** Height: 20, 24, 32 or 40px. Defaults to 'small'. */
+  size?: TagSize;
+  /**
+   * 'soft' is a light fill, 'strong' a dark one. Without it, 'primary' is strong and the rest
+   * are soft.
+   */
+  emphasis?: TagEmphasis;
+  /** Your own background and text color, instead of those of `variant`. */
+  colors?: OwnColors;
+  /** Replaces the built-in words. */
+  labels?: Partial<TagLabels>;
   /**
    * When provided, renders a close button that invokes this callback.
    * The button receives aria-label="Remove {children}".
@@ -53,6 +69,8 @@ const checkedAttribute: Record<string, string> = {
   switch: 'aria-checked',
 };
 
+const sizeClass: Record<TagSize, string> = { xsmall: 'xs', small: 'sm', medium: 'md', large: 'lg' };
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -71,6 +89,11 @@ const checkedAttribute: Record<string, string> = {
 const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
   {
     variant = 'neutral',
+    size = 'small',
+    emphasis,
+    colors,
+    labels,
+    style,
     onRemove,
     closeable,
     clickable = false,
@@ -85,12 +108,17 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
   ref
 ) {
   const isSpaceDown = useRef(false);
+  const rootRef = useOwnColorCheck('Tag', colors, ref);
+  const { remove } = { ...DEFAULT_LABELS, ...labels };
   const showRemove = onRemove != null && closeable !== false;
 
   const classes = [
     'superui-tag',
-    'superui-tag--sm',
+    `superui-tag--${sizeClass[size]}`,
     `superui-tag--${variant}`,
+    emphasis && !colors && `superui-tag--${emphasis}`,
+    colors && (clickable ? OWN_COLORS_PRESSABLE_CLASS : OWN_COLORS_CLASS),
+    colors && 'superui-tag--own-colors',
     clickable && !disabled && 'superui-tag--clickable',
     clickable && isChecked && 'superui-tag--checked',
     disabled && 'superui-tag--disabled',
@@ -98,6 +126,8 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
   ]
     .filter(Boolean)
     .join(' ');
+
+  const rootStyle = getOwnColorStyle(colors, style);
 
   const content = (
     <>
@@ -116,7 +146,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
       size="compact"
       shape="square"
       className="superui-tag__remove"
-      aria-label={typeof children === 'string' ? `Remove ${children}` : 'Remove'}
+      aria-label={remove(typeof children === 'string' ? children : '')}
       onClick={onRemove}
       disabled={disabled}
       startEnhancer={<CloseIcon />}
@@ -125,7 +155,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
 
   if (!clickable) {
     return (
-      <span ref={ref} className={classes} {...rest} onClick={disabled ? undefined : onClick}>
+      <span ref={rootRef} className={classes} style={rootStyle} {...rest} onClick={disabled ? undefined : onClick}>
         {content}
         {removeButton}
       </span>
@@ -149,8 +179,9 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
 
     return (
       <span
-        ref={ref}
+        ref={rootRef}
         className={classes}
+        style={rootStyle}
         {...Object.fromEntries(entries.filter((entry) => !describesControl(entry)))}
         onClick={disabled ? undefined : handleClick}
       >
@@ -202,8 +233,9 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
 
   return (
     <span
-      ref={ref}
+      ref={rootRef}
       className={classes}
+      style={rootStyle}
       role={role}
       tabIndex={disabled ? undefined : (tabIndex ?? 0)}
       aria-disabled={disabled || undefined}

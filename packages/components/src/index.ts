@@ -100,7 +100,7 @@ export {
   type ProgressStepsOrientation,
 } from "./ProgressSteps";
 export { Badge, type BadgeProps, type BadgeVariant, type BadgeSize, type BadgePlacement } from "./Badge";
-export { Tag, type TagProps, type TagVariant } from "./Tag";
+export { Tag, type TagProps, type TagVariant, type TagSize, type TagEmphasis, type TagLabels } from "./Tag";
 export { Avatar, type AvatarProps, type AvatarSize, type AvatarShape } from "./Avatar";
 export { AvatarGroup, type AvatarGroupProps, type AvatarGroupSize } from "./AvatarGroup";
 export { Divider, type DividerProps, type DividerOrientation } from "./Divider";
@@ -151,8 +151,11 @@ export {
   CardHeader,
   CardBody,
   CardFooter,
+  CardMedia,
   type CardProps,
   type CardSubProps,
+  type CardMediaProps,
+  type CardMediaPlacement,
 } from "./Card";
 export {
   List,
@@ -164,6 +167,7 @@ export {
   DescriptionDetail,
   type ListProps,
   type ListVariant,
+  type ListLabels,
   type ListItemProps,
   type ListItemLabelProps,
   type ListHeadingProps,
@@ -328,8 +332,8 @@ export {
 } from "./TableGrid";
 export { TableSemantic, type TableSemanticProps, type TableSemanticSize, type TableSemanticLines } from "./TableSemantic";
 export { TreeView, type TreeViewProps, type TreeNode } from "./TreeView";
-export { MessageCard, type MessageCardProps } from "./MessageCard";
-export { TagGroup, type TagGroupProps, type TagItem } from "./TagGroup";
+export { MessageCard, type MessageCardProps, type MessageCardImagePlacement } from "./MessageCard";
+export { TagGroup, type TagGroupProps, type TagItem, type TagGroupLabels, type TagGroupOverflow, type TagSelectionMode } from "./TagGroup";
 
 // --- Charts ---
 export {

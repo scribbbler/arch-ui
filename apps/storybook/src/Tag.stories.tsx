@@ -100,3 +100,40 @@ export const Accessibility: Story = {
     },
   },
 };
+
+const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-sm)' } as const;
+const kinds = ['neutral', 'primary', 'info', 'success', 'warning', 'danger'] as const;
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={row}>
+      {(['xsmall', 'small', 'medium', 'large'] as const).map((size) => (
+        <Tag key={size} size={size} onRemove={() => {}}>{size}</Tag>
+      ))}
+    </div>
+  ),
+};
+
+export const Emphasis: Story = {
+  render: () => (
+    <>
+      {(['soft', 'strong'] as const).map((emphasis) => (
+        <div key={emphasis} style={{ ...row, marginBlockEnd: 'var(--spacing-component-sm)' }}>
+          {kinds.map((variant) => (
+            <Tag key={variant} variant={variant} emphasis={emphasis} clickable onClick={() => {}} onRemove={() => {}}>{variant}</Tag>
+          ))}
+        </div>
+      ))}
+    </>
+  ),
+};
+
+export const OwnColors: Story = {
+  render: () => (
+    <div style={row}>
+      <Tag colors={{ background: '#7a2e1d', text: '#fff4ec' }}>Terracotta</Tag>
+      <Tag colors={{ background: '#d9e8d2', text: '#1d3a16' }} clickable onClick={() => {}}>Celadon</Tag>
+      <Tag colors={{ background: '#d9e8d2', text: '#1d3a16' }} disabled>Sold out</Tag>
+    </div>
+  ),
+};

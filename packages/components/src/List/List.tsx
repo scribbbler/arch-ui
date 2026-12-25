@@ -1,4 +1,7 @@
-import React, { forwardRef, useId } from 'react';
+import React, { cloneElement, forwardRef, useId } from 'react';
+import { Skeleton } from '../Skeleton';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { DEFAULT_LABELS, type ListLabels } from './List.labels';
 import './List.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -12,6 +15,12 @@ export interface ListProps {
   variant?: ListVariant;
   /** Override the rendered element. Auto-selects based on variant when omitted. */
   as?: 'ul' | 'ol';
+  /** Shows placeholder rows instead of the content. Screen readers hear "Loading" once. */
+  isLoading?: boolean;
+  /** How many placeholder rows to show. Match the number of rows you expect. Defaults to 3. */
+  loadingRows?: number;
+  /** Replaces the built-in words. */
+  labels?: Partial<ListLabels>;
   /** List content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -31,6 +40,25 @@ export interface ListItemProps {
   sublist?: boolean;
   /** Click handler. Puts a button in the row, so it also works with a keyboard. */
   onClick?: (e: React.SyntheticEvent) => void;
+  /** Makes the row a link. Buttons and links at the end of the row still work on their own. */
+  href?: string;
+  /** Where the link opens, such as '_blank'. */
+  target?: string;
+  /** The component that draws the link, such as the one of your router. It gets `href`. Defaults to 'a'. */
+  linkAs?: React.ElementType;
+  /**
+   * A Checkbox, Radio or Toggle without words of its own. The whole row turns it on and off, and
+   * the content of the row is its name.
+   */
+  control?: React.ReactElement<{ id?: string; disabled?: boolean }>;
+  /** Side of the control. Defaults to 'end'. */
+  controlPlacement?: 'start' | 'end';
+  /** Shows that the row can't be used now. Defaults to false. */
+  disabled?: boolean;
+  /** Shows a placeholder for a row that is on its way. For a whole list, use `isLoading` on List. */
+  isLoading?: boolean;
+  /** Replaces the built-in words. */
+  labels?: Partial<ListLabels>;
   /** Item content. Use ListItemLabel for structured content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -94,21 +122,51 @@ export interface DescriptionDetailProps {
  * </List>
  */
 const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
-  function List({ variant = 'none', as, children, className }, ref) {
+  function List(
+    { variant = 'none', as, isLoading = false, loadingRows = 3, labels, children, className },
+    ref
+  ) {
     const Tag = as ?? (variant === 'number' ? 'ol' : 'ul');
     const classes = ['superui-list', `superui-list--${variant}`, className]
       .filter(Boolean)
       .join(' ');
 
     return (
-      <Tag ref={ref as any} className={classes}>
-        {children}
+      <Tag ref={ref as any} className={classes} aria-busy={isLoading || undefined}>
+        {isLoading
+          ? Array.from({ length: loadingRows }, (_, i) => (
+              <LoadingRow key={i} label={i === 0 ? { ...DEFAULT_LABELS, ...labels }.loading : undefined} />
+            ))
+          : children}
       </Tag>
     );
   }
 );
 
 /* ─── ListItem ──────────────────────────────────────────────────────────────── */
+
+/** Only the first row has a label, so the others are nothing to screen readers. */
+const LoadingRow = forwardRef<
+  HTMLLIElement,
+  { label?: string; hasArtwork?: boolean; className?: string }
+>(function LoadingRow({ label, hasArtwork = true, className }, ref) {
+  return (
+    <li
+      ref={ref}
+      className={['superui-list-item superui-list-item--loading', className].filter(Boolean).join(' ')}
+      aria-hidden={label === undefined || undefined}
+    >
+      {label && <VisuallyHidden>{label}</VisuallyHidden>}
+      {hasArtwork && <Skeleton variant="circular" className="superui-list-item__artwork-placeholder" />}
+      <div className="superui-list-item__content">
+        <div className="superui-list-item__text-placeholder">
+          <Skeleton />
+          <Skeleton className="superui-list-item__description-placeholder" />
+        </div>
+      </div>
+    </li>
+  );
+});
 
 /**
  * ListItem
@@ -125,15 +183,49 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
  * </ListItem>
  */
 const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
-  { artwork, artworkSize = 'medium', shape = 'default', endEnhancer, sublist = false, onClick, children, className },
+  {
+    artwork,
+    artworkSize = 'medium',
+    shape = 'default',
+    endEnhancer,
+    sublist = false,
+    onClick,
+    href,
+    target,
+    linkAs: LinkTag = 'a',
+    control,
+    controlPlacement = 'end',
+    disabled: isRowDisabled = false,
+    isLoading = false,
+    labels,
+    children,
+    className,
+  },
   ref
 ) {
-  const isInteractive = Boolean(onClick);
-  const contentId = useId();
+  const ownId = useId();
+  const contentId = `${ownId}content`;
+
+  if (isLoading) {
+    const { loading } = { ...DEFAULT_LABELS, ...labels };
+    return <LoadingRow ref={ref} label={loading} hasArtwork={Boolean(artwork)} className={className} />;
+  }
+
+  const disabled = isRowDisabled || Boolean(control?.props.disabled);
+  const isLink = href !== undefined && !control;
+  const isInteractive = Boolean(onClick) || isLink || Boolean(control);
+  const controlId = control?.props.id ?? `${ownId}control`;
+  const Content = control ? 'label' : 'div';
+  const controlSlot = control && (
+    <div className="superui-list-item__control">{cloneElement(control, { id: controlId, disabled })}</div>
+  );
   const classes = [
     'superui-list-item',
     sublist && 'superui-list-item--sublist',
-    isInteractive && 'superui-list-item--interactive',
+    isInteractive && !disabled && 'superui-list-item--interactive',
+    isLink && 'superui-list-item--link',
+    control && 'superui-list-item--choice',
+    disabled && 'superui-list-item--disabled',
     className,
   ]
     .filter(Boolean)
@@ -151,25 +243,38 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
     <li
       ref={ref}
       className={classes}
-      onClick={onClick}
+      onClick={disabled ? undefined : onClick}
     >
       {/* Covers the row. Its click bubbles to the <li>, as clicks on the content do. */}
-      {isInteractive && (
-        <button type="button" className="superui-list-item__action" aria-labelledby={contentId} />
+      {isLink && !disabled && (
+        <LinkTag href={href} target={target} className="superui-list-item__action" aria-labelledby={contentId} />
       )}
+      {/* Without an address, nobody can follow it. */}
+      {isLink && disabled && (
+        <a role="link" aria-disabled="true" tabIndex={0} className="superui-list-item__action" aria-labelledby={contentId} />
+      )}
+      {onClick && !isLink && !control && (
+        <button type="button" className="superui-list-item__action" aria-labelledby={contentId} disabled={disabled} />
+      )}
+      {controlPlacement === 'start' && controlSlot}
       {artwork && (
         <div className={artworkClasses} aria-hidden="true">
           {artwork}
         </div>
       )}
-      <div id={isInteractive ? contentId : undefined} className={`superui-list-item__content${sublist ? ' superui-list-item__content--sublist' : ''}`}>
+      <Content
+        id={isInteractive ? contentId : undefined}
+        htmlFor={control ? controlId : undefined}
+        className={`superui-list-item__content${sublist ? ' superui-list-item__content--sublist' : ''}`}
+      >
         {children}
-      </div>
+      </Content>
       {endEnhancer && (
         <div className="superui-list-item__end-enhancer">
           {endEnhancer}
         </div>
       )}
+      {controlPlacement === 'end' && controlSlot}
     </li>
   );
 });

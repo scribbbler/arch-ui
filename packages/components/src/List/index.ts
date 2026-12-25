@@ -17,3 +17,4 @@ export {
   type DescriptionTermProps,
   type DescriptionDetailProps,
 } from './List';
+export type { ListLabels } from './List.labels';

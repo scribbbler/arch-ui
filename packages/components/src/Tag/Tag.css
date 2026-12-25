@@ -88,6 +88,43 @@
   color: var(--color-feedback-danger-text);
 }
 
+/* ─── Strong and soft ─────────────────────────────────────────────────────────── */
+
+.superui-tag--neutral.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-neutral-strong);
+  color: var(--tag-text-neutral-strong);
+}
+
+.superui-tag--info.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-info-strong);
+  color: var(--tag-text-info-strong);
+}
+
+.superui-tag--success.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-success-strong);
+  color: var(--tag-text-success-strong);
+}
+
+.superui-tag--warning.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-warning-strong);
+  color: var(--tag-text-warning-strong);
+}
+
+.superui-tag--danger.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-danger-strong);
+  color: var(--tag-text-danger-strong);
+}
+
+.superui-tag--primary.superui-tag--soft {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-subtle-text);
+}
+
 .superui-tag--secondary {
   border-color: var(--color-border-default);
   background-color: transparent;
@@ -129,6 +166,38 @@
 
 .superui-tag--primary.superui-tag--clickable:active::before {
   background-color: var(--color-accent-layer-active);
+}
+
+/* On a strong fill the usual layer would not show. */
+@media (hover: hover) {
+  .superui-tag--strong:not(.superui-tag--primary).superui-tag--clickable:hover::before {
+    background-color: var(--color-background-inverse-hover);
+  }
+
+  .superui-tag--primary.superui-tag--soft.superui-tag--clickable:hover::before {
+    background-color: var(--color-background-hover);
+  }
+
+  /* Own colors bring their own layer. */
+  .superui-tag.superui-tag--own-colors.superui-tag--clickable:hover::before {
+    background-color: transparent;
+  }
+}
+
+.superui-tag--strong:not(.superui-tag--primary).superui-tag--clickable:active::before {
+  background-color: var(--color-background-inverse-active);
+}
+
+.superui-tag--primary.superui-tag--soft.superui-tag--clickable:active::before {
+  background-color: var(--color-background-active);
+}
+
+.superui-tag.superui-tag--own-colors.superui-tag--clickable:active::before {
+  background-color: transparent;
+}
+
+.superui-tag--own-colors {
+  border-color: transparent;
 }
 
 /* ─── Checked (selection mode) ────────────────────────────────────────────────── */
@@ -179,14 +248,14 @@
 
 /* ─── Disabled ────────────────────────────────────────────────────────────────── */
 
-.superui-tag--disabled {
+.superui-tag.superui-tag.superui-tag--disabled {
   border-color: transparent;
   background-color: var(--color-background-disabled);
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.superui-tag--checked.superui-tag--disabled {
+.superui-tag.superui-tag.superui-tag--checked.superui-tag--disabled {
   border-color: currentColor;
 }
 
@@ -235,7 +304,7 @@
 /* The browser removes fills, and gives every tag the same outline. */
 
 @media (forced-colors: active) {
-  .superui-tag--checked {
+  .superui-tag.superui-tag.superui-tag--checked {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
@@ -251,12 +320,12 @@
     outline-color: HighlightText;
   }
 
-  .superui-tag--disabled {
+  .superui-tag.superui-tag.superui-tag--disabled {
     border-color: GrayText;
     color: GrayText;
   }
 
-  .superui-tag--checked.superui-tag--disabled {
+  .superui-tag.superui-tag.superui-tag--checked.superui-tag--disabled {
     border-color: GrayText;
     background-color: GrayText;
     color: Canvas;

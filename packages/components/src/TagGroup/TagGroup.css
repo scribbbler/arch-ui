@@ -11,6 +11,16 @@
   gap: var(--tag-gap);
 }
 
+.superui-tag-group--scroll {
+  flex-wrap: nowrap;
+}
+
+/* Only gets focus when its last tag is removed. */
+.superui-tag-group:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
 .superui-tag-group--disabled {
@@ -19,6 +29,11 @@
 
 .superui-tag-group--disabled .superui-tag {
   cursor: not-allowed;
+}
+
+/* A line of disabled tags can still be scrolled. */
+.superui-tag-group--disabled.superui-tag-group--scroll {
+  pointer-events: auto;
 }
 
 /* ─── Add button ─────────────────────────────────────────────────────────────── */

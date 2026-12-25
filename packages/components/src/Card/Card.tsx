@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { getOwnColorStyle, OWN_COLORS_CLASS, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
 import './Card.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -18,6 +19,15 @@ export interface CardProps {
    * Must be a valid spacing token. Defaults to 'card-padding'.
    */
   padding?: string;
+  /** Your own background and text color. */
+  colors?: OwnColors;
+  /**
+   * The address of a picture behind the content. The words go on a dark layer at the bottom, so
+   * they can be read on any picture, and use the colors of the dark theme.
+   */
+  backgroundImage?: string;
+  /** The part of the picture to keep in view, such as 'top' or '30% 20%'. Defaults to the center. */
+  focalPoint?: string;
   /** Card content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -26,6 +36,21 @@ export interface CardProps {
 
 export interface CardSubProps {
   children?: React.ReactNode;
+  className?: string;
+}
+
+export type CardMediaPlacement = 'top' | 'start' | 'end';
+
+export interface CardMediaProps {
+  /** The address of the picture. */
+  src: string;
+  /** What the picture shows. Use an empty text if the words of the card say it already. */
+  alt: string;
+  /** 'top' fills the width. 'start' and 'end' put it beside the text. Defaults to 'top'. */
+  placement?: CardMediaPlacement;
+  /** The part to keep in view when the picture is cut, such as 'top' or '30% 20%'. Defaults to the center. */
+  focalPoint?: string;
+  /** Additional CSS class names. */
   className?: string;
 }
 
@@ -76,6 +101,23 @@ const CardFooter = forwardRef<HTMLDivElement, CardSubProps>(function CardFooter(
   );
 });
 
+/** The part of a picture to keep in view. It is data, so it can't be written in the stylesheet. */
+const focalStyle = (focalPoint?: string) =>
+  focalPoint ? ({ '--superui-card-focal-point': focalPoint } as React.CSSProperties) : undefined;
+
+/**
+ * CardMedia — a picture above or beside the text. Put it first in the card.
+ */
+const CardMedia = forwardRef<HTMLImageElement, CardMediaProps>(function CardMedia(
+  { src, alt, placement = 'top', focalPoint, className },
+  ref
+) {
+  const classes = ['superui-card__media', `superui-card__media--${placement}`, className]
+    .filter(Boolean)
+    .join(' ');
+  return <img ref={ref} src={src} alt={alt} className={classes} style={focalStyle(focalPoint)} />;
+});
+
 /* ─── Card ───────────────────────────────────────────────────────────────────── */
 
 /**
@@ -92,6 +134,13 @@ const CardFooter = forwardRef<HTMLDivElement, CardSubProps>(function CardFooter(
  * </Card>
  *
  * @example
+ * // A picture beside the text
+ * <Card>
+ *   <CardMedia src="/kiln.jpg" alt="" placement="start" />
+ *   <CardBody>Kiln opening on Friday</CardBody>
+ * </Card>
+ *
+ * @example
  * // Clickable link card
  * <Card clickable href="/details">
  *   <CardBody>View details</CardBody>
@@ -104,29 +153,51 @@ const CardFooter = forwardRef<HTMLDivElement, CardSubProps>(function CardFooter(
  * </Card>
  */
 const Card = forwardRef<HTMLElement, CardProps>(function Card(
-  { clickable = false, href, onClick, padding = 'card-padding', children, className },
+  { clickable = false, href, onClick, padding = 'card-padding', colors, backgroundImage, focalPoint, children, className },
   ref
 ) {
   const classes = [
     'superui-card',
     clickable && 'superui-card--clickable',
+    colors && 'superui-card--own-colors',
+    colors && (clickable ? OWN_COLORS_PRESSABLE_CLASS : OWN_COLORS_CLASS),
+    backgroundImage && 'superui-card--photo',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const style = { '--superui-card-padding': `var(--${padding})` } as React.CSSProperties;
+  const rootRef = useOwnColorCheck('Card', colors, ref);
+  const style = getOwnColorStyle(colors, {
+    '--superui-card-padding': `var(--${padding})`,
+  } as React.CSSProperties);
+
+  const content = backgroundImage ? (
+    <>
+      <img
+        src={backgroundImage}
+        alt=""
+        className="superui-card__background"
+        style={focalStyle(focalPoint)}
+      />
+      <div className="superui-card__on-photo" data-theme="dark">
+        {children}
+      </div>
+    </>
+  ) : (
+    children
+  );
 
   if (clickable && href) {
     return (
       <a
-        ref={ref as any}
+        ref={rootRef as any}
         href={href}
         className={classes}
         style={style}
         onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
       >
-        {children}
+        {content}
       </a>
     );
   }
@@ -141,7 +212,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 
     return (
       <div
-        ref={ref as any}
+        ref={rootRef as any}
         role="button"
         tabIndex={0}
         className={classes}
@@ -149,21 +220,21 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
         onClick={onClick as React.MouseEventHandler<HTMLDivElement>}
         onKeyDown={handleKeyDown}
       >
-        {children}
+        {content}
       </div>
     );
   }
 
   return (
     <div
-      ref={ref as any}
+      ref={rootRef as any}
       className={classes}
       style={style}
     >
-      {children}
+      {content}
     </div>
   );
 });
 
-export { Card, CardHeader, CardBody, CardFooter };
+export { Card, CardMedia, CardHeader, CardBody, CardFooter };
 export default Card;

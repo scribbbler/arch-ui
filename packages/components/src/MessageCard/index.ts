@@ -1,4 +1,4 @@
 export {
   MessageCard,
-  type MessageCardProps,
+  type MessageCardProps, type MessageCardImagePlacement,
 } from './MessageCard';

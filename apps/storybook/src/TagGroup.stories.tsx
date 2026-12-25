@@ -41,3 +41,28 @@ export const Disabled: Story = {
     disabled: true,
   },
 };
+
+const clays = ['Stoneware', 'Porcelain', 'Earthenware', 'Raku', 'Paper clay', 'Terracotta', 'Bone china', 'Ball clay'].map(
+  (label) => ({ id: label, label })
+);
+
+export const Filters: Story = {
+  args: { tags: clays },
+  render: () => (
+    <TagGroup aria-label="Clay" selectionMode="multiple" defaultSelected={['Raku', 'Stoneware']} size="medium" tags={clays} />
+  ),
+};
+
+export const OneLine: Story = {
+  args: { tags: clays },
+  render: () => (
+    <TagGroup aria-label="Clay" selectionMode="single" defaultSelected={['Raku']} overflow="scroll" size="medium" tags={clays} />
+  ),
+};
+
+export const DisabledFilters: Story = {
+  args: { tags: clays },
+  render: () => (
+    <TagGroup aria-label="Clay" selectionMode="multiple" defaultSelected={['Raku']} disabled tags={clays} />
+  ),
+};

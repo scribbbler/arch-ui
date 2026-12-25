@@ -1,7 +1,8 @@
 ---
 sidebar_label: Card
 title: "Card"
-description: "A surface container for grouping related content and actions with optional header, body, and footer regions."
+description: "A box that keeps things about one subject together."
+keywords: [panel, picture card, image card]
 eyebrow: "CONTAINERS AND LAYOUT"
 status: "Draft"
 hide_title: true
@@ -9,136 +10,180 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Card, CardHeader, CardBody } from '../../../../packages/components/src/Card';
+import { Card, CardMedia, CardHeader, CardBody } from '../../../../packages/components/src/Card';
 import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const Grid2 = ({children}) => (
+  <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+);
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <Card>
-      <CardHeader>Product details</CardHeader>
-      <CardBody>Lightweight running shoe with responsive cushioning and breathable mesh upper.</CardBody>
-    </Card>
-  </div>
-</div>
+<Demo><Grid2><Card clickable href="#wheel"><CardMedia src="/img/components/studio-shelf.svg" alt="" /><CardHeader>Wheel throwing</CardHeader><CardBody>Friday, 18:00. Clay and an apron are included.</CardBody></Card><Card clickable href="#open" backgroundImage="/img/components/studio-shelf.svg"><CardHeader>Open studio</CardHeader><CardBody>Every Sunday. Bring a friend.</CardBody></Card></Grid2></Demo>
 
-**Common alternative names**
+A box that keeps things about one subject together, like a class, a recipe or a piece in your shop.
 
-Container, panel, surface
+## Pick a kind
 
-Usage guidelines coming soon.
+| Kind | Choose it when |
+|------|----------------|
+| **Just to read** | It shows something, and maybe has a button inside. |
+| **Press the whole card**<br/><small>`clickable`</small> | The card leads to one place. |
+
+### Where the picture goes
+
+| Place | Choose it when |
+|-------|----------------|
+| **Above** | The picture helps people choose. |
+| **Beside** | The words matter more, or there is little height. |
+| **Behind** | One card should stand out, with few words. |
+
+<Demo><Grid2><Card><CardMedia src="/img/components/studio-shelf.svg" alt="" placement="start" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card><Card><CardMedia src="/img/components/studio-shelf.svg" alt="" placement="end" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card></Grid2></Demo>
+
+### When something else fits better
+
+| People want to | Use |
+|----------------|-----|
+| Scan many short things | [List](/components/list) |
+| Pick an option | [Tile](/components/tile) |
+| Read a message and answer it | [Message card](/components/message-card) |
+
+## Make it helpful
+
+### Put your own color on one card
+
+<Demo><Grid2><Card colors={{background: '#7a2e1d', text: '#fff4ec'}}><CardHeader>Terracotta week</CardHeader><CardBody>Red clay at half the price.</CardBody></Card><Card><CardHeader>Celadon</CardHeader><CardBody>A soft green glaze for porcelain.</CardBody></Card></Grid2></Demo>
+
+### Keep the best part of the picture
+
+Pictures are cut to fit. If the subject isn't in the middle, tell us where it is.
+
+## Watch out for
+
+- **Buttons inside a card you can press.** Nobody knows what they'll hit. Choose one or the other.
+- **Words in a background picture.** They end up under your text.
+- **Cards of very different heights.** Keep titles to one or two lines.
+
+## Make it work for everyone
+
+Describe a picture only if it says something the words don't. A picture behind the text is always skipped by screen readers.
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { Card, CardBody, CardHeader, CardMedia } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Card, CardHeader, CardBody, CardFooter } from '@superuikit/components';
-
-function ProductCard() {
+export function ClassCard({ photo }: { photo: string }) {
   return (
-    <Card>
-      <CardHeader>Product details</CardHeader>
-      <CardBody>
-        <p>Lightweight running shoe with responsive cushioning.</p>
-      </CardBody>
-      <CardFooter>$129.00</CardFooter>
+    <Card clickable href="/classes/wheel">
+      <CardMedia src={photo} alt="" />
+      <CardHeader>Wheel throwing</CardHeader>
+      <CardBody>Friday, 18:00</CardBody>
     </Card>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Put `CardMedia` first.
+- Always give `CardMedia` an `alt`. Use `alt=""` when the words say it already.
+- Never put a button or link in a `clickable` card.
+- Put text in `CardHeader`, `CardBody` or `CardFooter`. The card itself has no padding.
 
-### Card
+<h2 id="examples">Examples</h2>
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `clickable` | `boolean` | `false` | When true, the card becomes interactive (renders as a link or button). |
-| `href` | `string` | -- | When provided alongside `clickable`, renders the card as an `<a>` element. |
-| `onClick` | `MouseEventHandler` | -- | Click handler for cards that trigger actions without navigation. |
-| `padding` | `string` | `'spacing-component-md'` | CSS custom property name (without `--`) for the card padding. Must be a valid spacing token. |
-| `children` | `ReactNode` | -- | Card content. |
-| `className` | `string` | -- | Additional CSS class names. |
+<h3>Picture behind the text</h3>
 
----
-
-### CardHeader / CardBody / CardFooter
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | -- | Section content. |
-| `className` | `string` | -- | Additional CSS class names. |
-
-All sub-components and Card itself support `ref` forwarding.
-
----
-
-## Clickable link card
-
-When the card should navigate to a new page, pass both `clickable` and `href`. The card renders as an anchor element with a light hover layer and a focus ring.
-
-```jsx
-<Card clickable href="/products/shoe-123">
-  <CardBody>View product details</CardBody>
+```tsx
+<Card backgroundImage={photo} focalPoint="30% 20%">
+  <CardHeader>Open studio</CardHeader>
 </Card>
 ```
 
----
+<h3>Own colors</h3>
 
-## Clickable action card
-
-When the card triggers an action without navigation, pass `clickable` and `onClick`. The card renders as a `div` with `role="button"` and keyboard support for Enter and Space.
-
-```jsx
-<Card clickable onClick={() => setSelected('option-a')}>
-  <CardBody>Select this option</CardBody>
+```tsx
+<Card colors={{ background: '#7a2e1d', text: '#fff4ec' }}>
+  <CardBody>Red clay at half the price.</CardBody>
 </Card>
 ```
 
----
+<h2 id="props">Props</h2>
 
-## Anatomy
+<h3>Card</h3>
 
-- **CardHeader** -- top region separated from the body by a border. Suited for titles, icons, or metadata.
-- **CardBody** -- primary content area. Fills available vertical space (`flex: 1`).
-- **CardFooter** -- bottom region separated from the body by a border. Suited for actions, prices, or timestamps.
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `clickable` | `boolean` | `false` | When true, the card is interactive. Use href for navigation, onClick for actions. |
+| `href` | `string` |  | When provided with clickable=true, renders the card as an `<a>` element. |
+| `onClick` | `() => void` |  | Click handler. When clickable=true and no href, renders with role='button'. |
+| `padding` | `string` | `'card-padding'` | CSS custom property name (without --) for the card's internal padding. CardBody uses it on all sides; CardHeader and CardFooter use it at the start and end. Content placed directly in Card has no padding. Must be a valid spacing token. |
+| `children` | `ReactNode` |  | Card content. Use CardHeader, CardBody, CardFooter sub-components for structure. |
+| `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. In development, a warning tells you when they are hard to read together. |
+| `backgroundImage` | `string` |  | The address of a picture behind the content. The words go on a dark layer at the bottom, so they can be read on any picture, and use the colors of the dark theme. |
+| `focalPoint` | `string` | `'center'` | The part of the background picture to keep in view, such as 'top' or '30% 20%'. |
+| `className` | `string` |  | Additional CSS class names. |
 
-All three sub-components are optional; you can use any combination.
+<h3>CardMedia</h3>
 
----
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `src` | `string` | Required | The address of the picture. |
+| `alt` | `string` | Required | What it shows. Use an empty text if the words say it already. |
+| `placement` | `'top' \| 'start' \| 'end'` | `'top'` | Above or beside the text. |
+| `focalPoint` | `string` | `'center'` | The part to keep in view, such as `'top'` or `'30% 20%'`. |
+| `className` | `string` |  | Extra class names. |
 
-## Accessibility
+`CardHeader`, `CardBody` and `CardFooter` take `children` and `className`.
 
-- Static cards render as a plain `<div>`.
-- Clickable cards with `href` render as `<a>`, inheriting native link semantics.
-- Clickable cards without `href` render as `<div role="button" tabIndex={0}>` with Enter and Space key handling.
-- Focus is indicated with a `var(--color-border-focus)` outline via `:focus-visible`.
-- Transitions respect `prefers-reduced-motion`.
+<h2 id="sizes">Sizes</h2>
+
+- A picture on top is 16 by 9. Beside the text it is 112px wide and as tall as the text.
+- A card with a picture behind it is at least 240px tall.
+
+<h2 id="limits">Known limits</h2>
+
+- The dark layer keeps text readable on a white picture. Text you color yourself isn't checked there.
+- A picture beside the text stays beside it on a phone.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- With `clickable` and `href` it is a link. With `clickable` and `onClick` it has `role="button"`.
+- A screen reader reads all the text in a card you can press as its name. Keep it short.
+
+| Key | Result |
+|-----|--------|
+| `Tab` | Moves to a card you can press |
+| `Enter` | Opens or presses it |
+| `Space` | Presses a card with `onClick` |
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Sets |
+|-------|------|
+| `card-padding` | Space inside each part |
+| `card-radius`, `card-border` | Corners and edge |
+| `card-media-size` | Width of a picture beside the text |
+| `card-photo-height` | Smallest height with a picture behind |
+| `color-background-overlay` | The dark layer |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `CardMedia`, `backgroundImage`, `focalPoint` and `colors`
 
 </TabItem>
 </Tabs>

@@ -797,6 +797,8 @@
   --card-shadow: var(--shadow-component-none);
   --card-divider: var(--color-border-divider);
   --card-thumbnail-size: var(--size-slot-xxlarge);
+  --card-media-size: var(--size-media-xxlarge);
+  --card-photo-height: var(--size-container-xsmall);
   --carousel-gap: var(--spacing-container-gap-medium);
   --carousel-peek: var(--spacing-container-padding-xlarge);
   --chart-single: var(--color-accent-border);
@@ -1157,6 +1159,16 @@
   --tag-border-neutral: var(--color-border-subtle);
   --tag-bg-primary: var(--color-accent-fill);
   --tag-text-primary: var(--color-accent-fill-text);
+  --tag-bg-neutral-strong: var(--color-background-inverse);
+  --tag-text-neutral-strong: var(--color-text-inverse);
+  --tag-bg-info-strong: var(--color-feedback-info-text);
+  --tag-text-info-strong: var(--color-feedback-info-bg);
+  --tag-bg-success-strong: var(--color-feedback-success-text);
+  --tag-text-success-strong: var(--color-feedback-success-bg);
+  --tag-bg-warning-strong: var(--color-feedback-warning-text);
+  --tag-text-warning-strong: var(--color-feedback-warning-bg);
+  --tag-bg-danger-strong: var(--color-feedback-danger-text);
+  --tag-text-danger-strong: var(--color-feedback-danger-bg);
   --tile-radius: var(--radius-component-lg);
   --tile-border: var(--color-border-default);
   --tile-border-selected: var(--color-accent-border);

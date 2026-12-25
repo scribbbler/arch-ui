@@ -39,6 +39,14 @@
     "thumbnail-size": {
       "$value": "{size.slot.xxlarge}",
       "$type": "dimension"
+    },
+    "media-size": {
+      "$value": "{size.media.xxlarge}",
+      "$type": "dimension"
+    },
+    "photo-height": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
     }
   }
 }
