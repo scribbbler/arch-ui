@@ -31,8 +31,8 @@ font-size: 14px;
 ```css
 /* Correct */
 background-color: var(--color-action-primary);
-padding: var(--spacing-component-padding-md);
-border-radius: var(--radius-button);
+padding: var(--spacing-component-md);
+border-radius: var(--radius-component-md);
 ```
 
 **Exception:** `0` (zero) and `100%` are allowed without a token. Transitions and transforms that use `translate`, `scale`, or `rotate` with geometric values are allowed.
@@ -41,7 +41,7 @@ border-radius: var(--radius-button);
 
 ### Rule 2: `ds/no-unknown-token`
 
-**What it catches:** A `var(--token-name)` reference in a `.css` file where `token-name` does not exist in `packages/tokens/build/json/tokens.json`.
+**What it catches:** A `var(--token-name)` reference in a `.css` file where `token-name` does not exist in `packages/tokens/build/json/tokens.json`. Names that start with `superui-` are a component's own properties and are left alone. `scripts/check-tokens.mjs` checks that something sets them.
 
 **Applies to:** All `.css` files in `packages/components/`
 

@@ -2,7 +2,8 @@
  * superui/no-unknown-token
  *
  * Disallows var(--token-name) references where the token name does not exist
- * in the built tokens.json.
+ * in the built tokens.json. Names that start with superui- are a component's own
+ * properties, not tokens. scripts/check-tokens.mjs checks that something sets them.
  */
 
 import type { Rule } from 'eslint';
@@ -79,7 +80,7 @@ const rule: Rule.RuleModule = {
 
       while ((match = VAR_PATTERN.exec(line)) !== null) {
         const tokenName = match[1];
-        if (!knownTokens.has(tokenName)) {
+        if (!tokenName.startsWith('superui-') && !knownTokens.has(tokenName)) {
           context.report({
             loc: { line: i + 1, column: match.index },
             messageId: 'unknownToken',

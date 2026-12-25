@@ -88,22 +88,11 @@
   "packages/components/src/AppShell/AppShell.css": {
     "superui/no-physical-properties": {
       "count": 1
-    },
-    "superui/no-unknown-token": {
-      "count": 1
     }
   },
   "packages/components/src/Avatar/Avatar.css": {
     "superui/no-hardcoded-values": {
       "count": 6
-    },
-    "superui/no-unknown-token": {
-      "count": 2
-    }
-  },
-  "packages/components/src/AvatarGroup/AvatarGroup.css": {
-    "superui/no-unknown-token": {
-      "count": 4
     }
   },
   "packages/components/src/Banner/Banner.css": {
@@ -169,11 +158,6 @@
   "packages/components/src/Combobox/Combobox.css": {
     "superui/no-hardcoded-values": {
       "count": 4
-    }
-  },
-  "packages/components/src/DataTable/DataTable.css": {
-    "superui/no-unknown-token": {
-      "count": 1
     }
   },
   "packages/components/src/DataTable/DataTable.test.tsx": {
@@ -425,11 +409,6 @@
       "count": 1
     }
   },
-  "packages/components/src/SideNavigation/SideNavigation.css": {
-    "superui/no-unknown-token": {
-      "count": 1
-    }
-  },
   "packages/components/src/SideNavigation/SideNavigation.test.tsx": {
     "@typescript-eslint/no-non-null-assertion": {
       "count": 1
@@ -463,11 +442,6 @@
   "packages/components/src/SystemBanner/SystemBanner.css": {
     "superui/no-hardcoded-values": {
       "count": 3
-    }
-  },
-  "packages/components/src/TableGrid/TableGrid.css": {
-    "superui/no-unknown-token": {
-      "count": 1
     }
   },
   "packages/components/src/Tabs/Tabs.css": {
