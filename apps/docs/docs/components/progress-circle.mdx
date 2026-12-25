@@ -1,221 +1,260 @@
 ---
 sidebar_label: Progress circle
 title: "Progress circle"
-description: "A circular progress indicator that communicates completion percentage in a compact, radial format."
+description: "A progress circle shows how far something has got, or how much time is left."
+keywords: [circular progress, progress ring, pill, countdown, timer]
 eyebrow: "INDICATORS AND STATUS"
 status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { ProgressBar } from '../../../../packages/components/src/ProgressBar';
+import { Button } from '../../../../packages/components/src/Button';
+import { Countdown, ProgressCircle, ProgressPill } from '../../../../packages/components/src/ProgressCircle';
 import PageHeader from '@site/src/components/PageHeader';
 
-export const CircleTrack = ({ value = 0, size = 72, strokeWidth = 6 }) => {
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (value / 100) * circumference;
+export const Demo = ({children}) => (
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-xl)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+);
+
+export const HoldWheel = () => {
+  const [timeLeft, setTimeLeft] = useState(120);
+  const [isRunning, setIsRunning] = useState(false);
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{display: 'block'}}>
-      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#E2E2E2" strokeWidth={strokeWidth} />
-      {value > 0 && (
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#266EF1" strokeWidth={strokeWidth}
-          strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round"
-          transform={`rotate(-90 ${size / 2} ${size / 2})`} />
-      )}
-      <text x={size / 2} y={size / 2} textAnchor="middle" dominantBaseline="central"
-        style={{fontSize: '14px', fontWeight: 600, fill: '#545454'}}>{value}%</text>
-    </svg>
+    <>
+      <Countdown label="We hold your wheel" size="large" showLabel duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} isPaused={!isRunning} />
+      <Button kind="secondary" size="compact" onClick={() => setTimeLeft((seconds) => seconds + 60)}>I need more time</Button>
+      <Button kind="tertiary" size="compact" onClick={() => setIsRunning((on) => !on)}>{isRunning ? 'Pause' : 'Start'}</Button>
+    </>
   );
 };
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '32px', alignItems: 'center', padding: '24px'}}>
-    <CircleTrack value={25} />
-    <CircleTrack value={50} />
-    <CircleTrack value={75} />
-    <CircleTrack value={100} />
+<Demo>
+  <ProgressCircle label="Uploading photos" size="large" value={40} showValue />
+  <ProgressPill label="Uploading" value={40} showValue />
+  <Countdown label="We hold your wheel" size="large" duration={120} defaultTimeLeft={75} isPaused />
+</Demo>
+
+## Pick a kind
+
+| Kind | Choose it when |
+|------|----------------|
+| **Circle**<br/><small>`ProgressCircle`</small> | Space is tight, like on a photo or beside a name. |
+| **Pill**<br/><small>`ProgressPill`</small> | You want words inside, like "Uploading 40%". |
+| **Countdown**<br/><small>`Countdown`</small> | Time is running out, like when you hold a wheel for someone. |
+
+### When something else fits better
+
+| What is happening | Use |
+|-------------------|-----|
+| It takes a moment, and nobody knows how long | [Spinner](/components/spinner) |
+| There is room for a wide bar, or there are many in a list | [Progress bar](/components/progress-bar) |
+| People go through a few steps | [Progress steps](/components/progress-steps) |
+
+## Make it helpful
+
+### Say how it ended
+
+Each ending has a color and a sign, so nobody has to rely on color.
+
+<Demo>
+  <ProgressCircle label="Uploaded" value={100} />
+  <ProgressCircle label="Upload" value={40} status="failed" />
+  <ProgressCircle label="Upload" value={40} status="paused" />
+  <ProgressPill label="Uploaded" value={100} />
+  <ProgressPill label="Upload" value={40} status="failed" showValue />
+</Demo>
+
+A red circle alone doesn't help. Say what went wrong beside it, and offer to try again.
+
+### Name it
+
+Put the words under the circle when the place doesn't explain it.
+
+<Demo>
+  <ProgressCircle label="Glaze firing" size="large" value={65} showValue showLabel />
+</Demo>
+
+### Give people more time
+
+Some people read slowly or need a break. Let them add time with one press.
+
+<Demo><HoldWheel /></Demo>
+
+### Put it on a photo
+
+Give it a background, or the ring gets lost in the picture.
+
+<Demo>
+  <div style={{padding: 'var(--spacing-component-xl)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}}>
+    <ProgressCircle label="Uploading photo" value={60} showValue hasBackground />
   </div>
-</div>
+</Demo>
 
-**Common alternative names**
+## Watch out for
 
-Circular progress, Radial progress, Donut loader
+- **The smallest circle has no number.** It's too small to read one.
+- **A countdown makes people nervous.** Use it only when the time limit is real.
+- **Several circles at once are hard to compare.** Progress bars line up better.
 
----
+## Make it work for everyone
 
-## Anatomy
+- **Say what is in progress.** Someone who hears the screen read aloud needs "Uploading photos", not only "40%".
+- **It speaks at a few moments:** halfway, done and failed. A countdown speaks at 60, 30 and 10 seconds, and at the end.
+- **Turn that off when several run at once.** Announce one result for all of them.
 
-A progress circle communicates completion in a compact radial format. It comes in two shape variants: circle and pill.
+If someone has asked their device to reduce motion, nothing spins or slides.
 
-### Circle
+## Choose the words
 
-The circle variant uses a circular track with a radial progress indicator. An optional label below describes the operation.
-
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '64px', alignItems: 'flex-start'}}>
-    <div style={{textAlign: 'center', position: 'relative'}}>
-      <div style={{position: 'absolute', top: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Circle track<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-      <CircleTrack value={0} />
-    </div>
-    <div style={{textAlign: 'center', position: 'relative'}}>
-      <div style={{position: 'absolute', top: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Progress indicator<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-      <CircleTrack value={50} />
-    </div>
-  </div>
-</div>
-
-<div style={{textAlign: 'center', marginTop: '-16px', marginBottom: '24px'}}>
-  <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Label <span style={{fontWeight: 400}}>(Optional)</span></span>
-</div>
-
----
-
-### Pill
-
-The pill variant uses a rounded capsule track with a linear progress fill. A label inside or below the pill is recommended.
-
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '64px', alignItems: 'flex-start'}}>
-    <div style={{textAlign: 'center', position: 'relative', width: '120px'}}>
-      <div style={{position: 'absolute', top: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Pill track<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-      <ProgressBar value={0} size="md" label="Empty pill track" />
-    </div>
-    <div style={{textAlign: 'center', position: 'relative', width: '120px'}}>
-      <div style={{position: 'absolute', top: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap'}}>Progress indicator<br/><span style={{fontSize: '10px', fontWeight: 400}}>(Required)</span></div>
-      <ProgressBar value={100} size="md" label="Full pill track" />
-    </div>
-  </div>
-</div>
-
-<div style={{textAlign: 'center', marginTop: '-16px', marginBottom: '24px'}}>
-  <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 600}}>Label <span style={{fontWeight: 400}}>(Recommended)</span></span>
-</div>
-
-Usage guidelines coming soon.
+| Instead of | Write |
+|------------|-------|
+| Please wait | Uploading photos |
+| Session timer | We hold your wheel |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+A countdown that people can extend.
 
-Content guidelines coming soon.
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Countdown } from '@superuikit/components';
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { ProgressCircle } from '@superuikit/components';
-
-function Example() {
+export function HoldWheel({ onRelease }: { onRelease: () => void }) {
+  const [timeLeft, setTimeLeft] = useState(120);
   return (
-    <ProgressCircle value={72} label="Profile completeness" />
+    <>
+      <Countdown
+        label="We hold your wheel"
+        showLabel
+        duration={120}
+        timeLeft={timeLeft}
+        onTimeLeftChange={setTimeLeft}
+        onTimeout={onRelease}
+      />
+      <Button kind="secondary" onClick={() => setTimeLeft((seconds) => seconds + 60)}>
+        I need more time
+      </Button>
+    </>
   );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Always set `label`. It is the name for screen readers, also when it isn't shown.
+- Use `value` from 0 to 100. At 100 it turns to `done` by itself, unless you set `status`.
+- Set `isAnnounced={false}` when several run at once.
+- Always give people a way to stop or extend a `Countdown` (WCAG 2.2.1), unless the limit can't change.
+- Always store the value from `onTimeLeftChange` when you set `timeLeft`. If you don't, the clock stops.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Circle | `<ProgressCircle />` |
+| Pill | `<ProgressPill />` |
+| Countdown | `<Countdown />`, with `shape="pill"` for a pill |
+
+<h2 id="props">Props</h2>
+
+<h3>ProgressCircle and ProgressPill</h3>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `value` | `number` | `0` | Current progress from 0 to 100. Ignored when `indeterminate` is true. |
-| `indeterminate` | `boolean` | `false` | Displays a continuously spinning ring for operations of unknown duration. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Diameter of the circle. |
-| `label` | `string` | `undefined` | Accessible label applied as `aria-label`. Required for screen readers. |
-| `showValue` | `boolean` | `false` | Renders the numeric percentage inside the circle. |
-| `children` | `ReactNode` | `undefined` | Custom content rendered inside the circle, such as an icon. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the root element. |
+| `label` | `string` | Required | What is in progress |
+| `value` | `number` | `0` | From 0 to 100 |
+| `status` | `'active' \| 'paused' \| 'done' \| 'failed'` | From `value` | How it is going |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `showValue` | `boolean` | `false` | Shows the number |
+| `showLabel` | `boolean` | `false`, and `true` in a pill | Shows the label under the circle or in the pill |
+| `isAnnounced` | `boolean` | `true` | Speaks at 50%, done and failed |
+| `labels` | `Partial<ProgressLabels>` | | `value(percent)`, `paused(value)`, `done`, `failed` |
 
----
+Only `ProgressCircle` has these:
 
-## Determinate
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `indeterminate` | `boolean` | `false` | A turning arc, for an unknown length |
+| `hasBackground` | `boolean` | `false` | A solid background, for photos and maps |
+| `children` | `ReactNode` | | Replaces what is in the middle |
 
-Set `value` between 0 and 100. The ring fills clockwise from the top.
+<h3>Countdown</h3>
 
-```jsx
-<ProgressCircle value={25} label="25% complete" />
-<ProgressCircle value={75} label="75% complete" />
-<ProgressCircle value={100} label="Complete" />
-```
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | Required | What the time is for |
+| `duration` | `number` | Required | The whole time, in seconds |
+| `timeLeft` | `number` | | Seconds left, kept by your app |
+| `defaultTimeLeft` | `number` | `duration` | Seconds left at the start, kept by the countdown |
+| `onTimeLeftChange` | `(seconds) => void` | | Called every second |
+| `onTimeout` | `() => void` | | Called once at 0 |
+| `isPaused` | `boolean` | `false` | Stops the clock |
+| `shape` | `'circle' \| 'pill'` | `'circle'` | |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `showLabel` | `boolean` | `true` in a pill | |
+| `hasBackground` | `boolean` | `false` | Circle only |
+| `isAnnounced` | `boolean` | `true` | Speaks at 60, 30, 10 and 0 seconds |
+| `labels` | `Partial<CountdownLabels>` | | `time(seconds)`, `timeLeft(seconds)`, `paused(timeLeft)`, `timeUp` |
 
----
+All three also take `className`, `ref` and other HTML attributes, for the root `<div>`.
 
-## Indeterminate
+<h2 id="sizes">Sizes</h2>
 
-Use `indeterminate` for operations where the total duration is unknown. The ring animates continuously.
+| Size | Circle | Line | Number | Pill height | Pill text |
+|------|--------|------|--------|-------------|-----------|
+| `small` | 24px | 2px | None | 28px | 12px |
+| `medium` | 48px | 4px | 12px | 36px | 14px |
+| `large` | 80px | 6px | 18px | 48px | 16px |
 
-```jsx
-<ProgressCircle indeterminate label="Processing" />
-```
+<h2 id="states">States</h2>
 
----
+| State | Look |
+|-------|------|
+| `active` | Accent color on gray |
+| Unknown length | A quarter of the ring turns, once in 800ms |
+| `paused` | Gray ring and a pause icon. Only the large circle also keeps its number. |
+| `done` | Full green ring and a check mark |
+| `failed` | Full red ring and an exclamation mark |
 
-## Sizes
+<h2 id="limits">Known limits</h2>
 
-```jsx
-<ProgressCircle value={50} size="sm" label="Small" />
-<ProgressCircle value={50} size="md" label="Medium" />
-<ProgressCircle value={50} size="lg" label="Large" />
-```
+- A pill can't show an unknown length. Use the circle.
+- A pill is at least 80px wide. Long labels are cut off with three dots when there is no room.
+- A paused `medium` countdown shows a pause icon in place of the time. Use `large` to keep both.
+- After the time is extended past `duration`, a full circle stands for the new time.
 
----
+<h2 id="accessibility">Accessibility</h2>
 
-## Showing the value
+- Each one is a `progressbar` with `aria-valuenow` and the value in words in `aria-valuetext`.
+- With `indeterminate` there is no value.
+- What you see in the middle or in the pill is hidden from screen readers, because the name and value say the same.
+- In high contrast mode, the filled part is a thick line and the rest a thin one.
 
-Set `showValue` to display the percentage number inside the ring.
+<h2 id="tokens">Tokens</h2>
 
-```jsx
-<ProgressCircle value={68} showValue label="Storage used" />
-```
+| Token | Sets |
+|-------|------|
+| `progress-circle-track`, `progress-circle-fill` | The whole, and the filled part. The fill follows the accent. |
+| `progress-circle-fill-paused`, `-done`, `-failed` | The ring in each state |
+| `progress-circle-pill-fill`, `-pill-fill-text` | Fill of a pill, and the words on it |
+| `progress-circle-size-*`, `progress-circle-line-*` | Size and thickness of the circle |
+| `progress-circle-bg` | Background on a photo |
 
----
+<h2 id="release-notes">Release notes</h2>
 
-## Custom inner content
-
-Pass `children` to render an icon or custom element inside the circle instead of the numeric value.
-
-```jsx
-<ProgressCircle value={100} label="Upload complete">
-  <CheckIcon />
-</ProgressCircle>
-```
-
----
-
-## Guidelines
-
-- Prefer Progress Bar for inline or full-width indicators. Use Progress Circle when the radial shape fits the layout better, such as in dashboards or cards.
-- Avoid placing too many Progress Circles in a single view. They work best as focal points, not repeated inline indicators.
-- When both `showValue` and `children` are provided, `children` takes precedence.
-
----
-
-## Accessibility
-
-- The component uses `role="progressbar"` with `aria-valuemin`, `aria-valuemax`, and `aria-valuenow`.
-- Always provide a `label` prop so screen readers can identify the purpose of the indicator.
-- In indeterminate mode, `aria-valuenow` is omitted.
-- The circle animation respects `prefers-reduced-motion`.
+Not released yet.
 
 </TabItem>
 </Tabs>

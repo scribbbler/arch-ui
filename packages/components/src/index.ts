@@ -281,6 +281,22 @@ export {
   type EmptyStateSize,
 } from "./EmptyState";
 
+// --- Progress circle, pill and countdown ---
+export {
+  ProgressCircle,
+  ProgressPill,
+  Countdown,
+  DEFAULT_COUNTDOWN_LABELS,
+  DEFAULT_PROGRESS_LABELS,
+  type CountdownLabels,
+  type CountdownProps,
+  type ProgressCircleProps,
+  type ProgressLabels,
+  type ProgressPillProps,
+  type ProgressSize,
+  type ProgressStatus,
+} from "./ProgressCircle";
+
 // --- Announcer ---
 export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
 
