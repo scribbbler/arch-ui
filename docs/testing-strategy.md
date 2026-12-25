@@ -114,7 +114,20 @@ Run a validation script in CI that checks:
 4. The CSS output file contains a variable for every token in the JSON output
 5. The TypeScript output exports a constant for every token in the JSON output
 
-This script lives at `packages/tokens/scripts/validate.ts` and runs as part of `pnpm tokens:build`.
+This script lives at `packages/tokens/scripts/validate.ts` and runs as part of `pnpm tokens:build`. `pnpm --filter @superuikit/tokens test` checks the build, and the contrast of every color pair in light, dark and each accent.
+
+---
+
+## Token Use in Components
+
+`scripts/check-tokens.mjs` fails when a component holds a fixed value, or uses a token it should not. It reads stylesheets and component code. Record 0017 has the rules.
+
+```bash
+node scripts/check-tokens.mjs                 # what CI runs
+node scripts/check-tokens.mjs Button Input    # only these
+```
+
+A value that is right without a token goes in `scripts/token-check/<Component>.json` under `allow`, with a reason. Remove the entry when the value goes: an entry that matches nothing also fails.
 
 ---
 

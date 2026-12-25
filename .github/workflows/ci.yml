@@ -33,6 +33,11 @@ jobs:
       - name: Check for the old name
         run: node scripts/rename-check.mjs
 
+      - name: Check that components use tokens
+        run: |
+          node --test scripts/check-tokens.test.mjs
+          node scripts/check-tokens.mjs
+
       - name: Test
         run: pnpm test
 
