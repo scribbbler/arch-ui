@@ -174,7 +174,8 @@ describe.each(charts)('%s', (_name, chart) => {
 
   it('says so when there is nothing to show', () => {
     render(React.cloneElement(chart, { data: [] }));
-    expect(screen.getByText('Nothing to show yet')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Nothing to show yet', level: 3 })).toBeInTheDocument();
+    expect(document.querySelector('.superui-chart .superui-empty-state')).toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(screen.queryByRole('application')).not.toBeInTheDocument();
   });

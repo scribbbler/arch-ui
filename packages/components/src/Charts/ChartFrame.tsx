@@ -1,5 +1,6 @@
 import React, { forwardRef, useId, useState } from 'react';
 import { Button } from '../Button';
+import { EmptyState } from '../EmptyState';
 import { Skeleton } from '../Skeleton';
 import { Table, Tbody, Td, Th, Thead, Tr } from '../Table';
 import { DEFAULT_CHART_LABELS, type ChartLabels } from './Charts.labels';
@@ -198,7 +199,11 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
             <Skeleton variant="rectangular" width="100%" height="100%" />
           </div>
         )}
-        {state === 'empty' && <p className="superui-chart__state superui-chart__state--message">{labels.empty}</p>}
+        {state === 'empty' && (
+          <div className="superui-chart__state superui-chart__state--empty">
+            <EmptyState size="small" level={headingLevel ? (Math.min(headingLevel + 1, 6) as 3 | 4 | 5 | 6) : 3} title={labels.empty} />
+          </div>
+        )}
         {state === 'error' && (
           <div className="superui-chart__state superui-chart__state--message">{error === true ? labels.error : error}</div>
         )}

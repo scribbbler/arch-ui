@@ -494,6 +494,12 @@
   text-align: center;
 }
 
+/* EmptyState sets the rest. */
+.superui-chart .superui-chart__state--empty {
+  display: grid;
+  place-content: center;
+}
+
 /* ─── Sparkline ──────────────────────────────────────────────────────────────── */
 
 .superui-sparkline {
