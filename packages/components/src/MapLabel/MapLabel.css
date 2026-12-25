@@ -1,0 +1,185 @@
+/* MapLabel — Super UI component styles
+   A light fill with a dark edge, so one of the two shows on any map. See decision 0027.
+   Sides are left and right, not start and end, because a map isn't mirrored. */
+
+.superui-map-label {
+  /* Half of a square on its corner: how far the pointer sticks out. */
+  --superui-map-label-reach: var(--spacing-component-sm);
+
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: var(--map-label-max-width);
+}
+
+/* The pointer is part of the box, so the edge of the box touches the map. */
+.superui-map-label--top { padding: 0 0 var(--superui-map-label-reach); }
+.superui-map-label--bottom { padding: var(--superui-map-label-reach) 0 0; }
+.superui-map-label--left { padding: 0 var(--superui-map-label-reach) 0 0; }
+.superui-map-label--right { padding: 0 0 0 var(--superui-map-label-reach); }
+
+/* ─── Bubble ─────────────────────────────────────────────────────────────────── */
+
+.superui-map-label__bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-xs);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  border: var(--border-width-default) solid var(--map-label-border);
+  border-radius: var(--map-label-radius);
+  background-color: var(--map-label-bg);
+  box-shadow: var(--map-label-shadow);
+  color: var(--map-label-text);
+  font-family: var(--typography-family-body);
+  text-align: start;
+}
+
+.superui-map-label__icon {
+  display: flex;
+  flex: none;
+}
+
+.superui-map-label__icon svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-map-label__words {
+  display: block;
+  min-inline-size: 0;
+}
+
+/* One line each. The whole text is still there for screen readers. */
+.superui-map-label__text,
+.superui-map-label__detail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.superui-map-label__text {
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-map-label__detail {
+  color: var(--map-label-text-detail);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+/* ─── Pointer ────────────────────────────────────────────────────────────────── */
+/* A square on its corner, half behind the bubble, with an edge on its two outer sides. */
+
+:where(.superui-map-label--top, .superui-map-label--bottom, .superui-map-label--left, .superui-map-label--right) .superui-map-label__bubble::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--map-label-pointer-size);
+  block-size: var(--map-label-pointer-size);
+  border: 0 solid var(--map-label-border);
+  background-color: inherit;
+}
+
+.superui-map-label--top .superui-map-label__bubble::after {
+  inset: auto auto 0 50%;
+  border-width: 0 var(--border-width-default) var(--border-width-default) 0;
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.superui-map-label--bottom .superui-map-label__bubble::after {
+  inset: 0 auto auto 50%;
+  border-width: var(--border-width-default) 0 0 var(--border-width-default);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.superui-map-label--left .superui-map-label__bubble::after {
+  inset: 50% 0 auto auto;
+  border-width: var(--border-width-default) var(--border-width-default) 0 0;
+  transform: translate(50%, -50%) rotate(45deg);
+}
+
+.superui-map-label--right .superui-map-label__bubble::after {
+  inset: 50% auto auto 0;
+  border-width: 0 0 var(--border-width-default) var(--border-width-default);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* At a corner the bubble itself is the pointer: the corner on the point is square. In order:
+   top left, top right, bottom right, bottom left. */
+.superui-map-label--top-left .superui-map-label__bubble { border-radius: var(--map-label-radius) var(--map-label-radius) 0 var(--map-label-radius); }
+.superui-map-label--top-right .superui-map-label__bubble { border-radius: var(--map-label-radius) var(--map-label-radius) var(--map-label-radius) 0; }
+.superui-map-label--bottom-left .superui-map-label__bubble { border-radius: var(--map-label-radius) 0 var(--map-label-radius) var(--map-label-radius); }
+.superui-map-label--bottom-right .superui-map-label__bubble { border-radius: 0 var(--map-label-radius) var(--map-label-radius) var(--map-label-radius); }
+
+/* ─── Selected ───────────────────────────────────────────────────────────────── */
+
+.superui-map-label--selected {
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-map-label--selected .superui-map-label__bubble,
+.superui-map-label--selected .superui-map-label__bubble::after {
+  border-color: var(--map-label-border-selected);
+}
+
+.superui-map-label--selected .superui-map-label__bubble {
+  background-color: var(--map-label-bg-selected);
+  color: var(--map-label-text-selected);
+}
+
+.superui-map-label--selected .superui-map-label__detail {
+  color: inherit;
+}
+
+/* ─── Button ─────────────────────────────────────────────────────────────────── */
+
+.superui-map-label__bubble--button {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Keeps the area that can be pressed 44px tall or more, without changing the look. */
+.superui-map-label__bubble--button::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  block-size: 100%;
+  min-block-size: var(--size-target-minimum);
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) {
+  .superui-map-label__bubble--button:hover .superui-map-label__text {
+    text-decoration: underline;
+  }
+}
+
+/* The gap is filled, so the ring shows on any map. */
+.superui-map-label__bubble--button:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 calc(var(--spacing-focus-offset) + var(--border-width-focus) + var(--border-width-default)) var(--map-label-border-selected);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-map-label--selected .superui-map-label__bubble {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-map-label--selected .superui-map-label__bubble::after {
+    border-color: CanvasText;
+  }
+}

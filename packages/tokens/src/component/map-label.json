@@ -1,0 +1,48 @@
+{
+  "map-label": {
+    "bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "text-detail": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "bg-selected": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "text-selected": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "border-selected": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "pointer-size": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    },
+    "max-width": {
+      "$value": "{size.column.medium}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.md}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.md}",
+      "$type": "shadow"
+    }
+  }
+}

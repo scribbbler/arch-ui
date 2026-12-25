@@ -55,6 +55,7 @@
 @import '../../../../packages/components/src/map-position/map-position.css';
 @import '../../../../packages/components/src/MapMarker/MapMarker.css';
 @import '../../../../packages/components/src/PlaceMarker/PlaceMarker.css';
+@import '../../../../packages/components/src/MapLabel/MapLabel.css';
 @import '../../../../packages/components/src/Menu/Menu.css';
 @import '../../../../packages/components/src/MenuButton/MenuButton.css';
 @import '../../../../packages/components/src/MessageCard/MessageCard.css';

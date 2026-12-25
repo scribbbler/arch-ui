@@ -1,0 +1,114 @@
+{
+  "name": "MapLabel",
+  "version": "1.0.0",
+  "description": "One or two lines of text on a map, attached to a point or free. It changes sides to stay on the map.",
+  "status": "stable",
+  "accessibility": {
+    "role": "none, or button when it can be pressed",
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-pressed"
+    ],
+    "notes": [
+      "The text is normal text, read in the order it has on the page.",
+      "With onClick it is a button with aria-pressed, which follows isSelected.",
+      "The area that can be pressed is at least 44 pixels tall.",
+      "Text that is cut off with dots is still read in full.",
+      "The part carries its own contrast: a fill and an edge in the opposite color, so one of the two reaches 3:1 on a light or a dark map."
+    ]
+  },
+  "props": {
+    "text": {
+      "type": "string",
+      "required": true,
+      "description": "The main line, such as \"12 min\"."
+    },
+    "detail": {
+      "type": "string",
+      "default": "undefined",
+      "description": "A quieter second line, such as \"By the river\"."
+    },
+    "icon": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Drawn before the text."
+    },
+    "placement": {
+      "type": "'top' | 'top-left' | 'top-right' | 'bottom' | 'bottom-left' | 'bottom-right' | 'left' | 'right' | 'center'",
+      "default": "top",
+      "description": "Where the label sits, seen from its point. 'center' is free, without a pointer. Left is left in every language, as on the map."
+    },
+    "position": {
+      "type": "MapPosition",
+      "default": "undefined",
+      "description": "The point the label belongs to, in pixels, { x, y }, from the top left corner of the box that holds the parts. Leave it out if the map places the element."
+    },
+    "keepInView": {
+      "type": "boolean",
+      "default": true,
+      "description": "Moves the label to another side of its point when it would leave the map. Needs a position."
+    },
+    "isSelected": {
+      "type": "boolean",
+      "default": false,
+      "description": "The label people chose."
+    },
+    "onClick": {
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "default": "undefined",
+      "description": "Makes the label a button."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the root element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Keep it to a few words.",
+      "Put the time or price of a route on its line, with getMapRoutePoint.",
+      "Use getMapLabelAnchor to tell a map which point touches the ground."
+    ],
+    "dont": [
+      "Do not put a sentence on the map. Use a card or a sheet.",
+      "Do not cover the place the label is about."
+    ]
+  },
+  "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "color-border-focus",
+    "map-label-bg",
+    "map-label-bg-selected",
+    "map-label-border",
+    "map-label-border-selected",
+    "map-label-max-width",
+    "map-label-pointer-size",
+    "map-label-radius",
+    "map-label-shadow",
+    "map-label-text",
+    "map-label-text-detail",
+    "map-label-text-selected",
+    "size-icon-small",
+    "size-target-minimum",
+    "spacing-component-sm",
+    "spacing-component-xs",
+    "spacing-focus-offset",
+    "typography-family-body",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-xsmall-line-height",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "z-semantic-raised"
+  ],
+  "relatedComponents": [
+    "MapRoute",
+    "MapMarker"
+  ]
+}

@@ -408,6 +408,7 @@ export {
   type PlaceMarkerSize,
   type PlaceMarkerLabels,
 } from "./PlaceMarker";
+export { MapLabel, getMapLabelAnchor, type MapLabelProps, type MapLabelPlacement } from "./MapLabel";
 
 // --- Misc ---
 export { PageControl, type PageControlLabels, type PageControlProps, type PageControlSize } from "./PageControl";
