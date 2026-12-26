@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
-import { Modal } from '../Modal';
+import { Modal, ModalHeader } from '../Modal';
 import { createStyleResolver } from '../test-utils/cascade';
 import { Tour, type TourProps, type TourStep } from '.';
 
@@ -130,7 +130,8 @@ describe('Tour', () => {
     const example = (isModalOpen: boolean) => (
       <>
         <Tour isOpen steps={steps} onClose={onClose} />
-        <Modal isOpen={isModalOpen} onClose={onCloseModal} title="Book">
+        <Modal isOpen={isModalOpen} onClose={onCloseModal}>
+          <ModalHeader>Book</ModalHeader>
           <button>Book</button>
         </Modal>
       </>
