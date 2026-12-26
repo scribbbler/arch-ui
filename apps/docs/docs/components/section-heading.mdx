@@ -12,6 +12,7 @@ import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import { SectionHeading } from '../../../../packages/components/src/SectionHeading';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -30,11 +31,15 @@ Use one above each section of a longer page. If a page has only one, its page ti
 
 ## Sizes
 
-| Size | When to use |
-|------|-------------|
-| **Large** | The main sections of a page |
-| **Medium** | Most sections. Not sure which to pick? Start here. |
-| **Small** | A section of a card or panel |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Large** | <ExamplePicture label="A large heading"><SectionHeading size="large" title="Recent projects" /></ExamplePicture> | The main sections of a page |
+| **Medium** | <ExamplePicture label="A medium heading"><SectionHeading size="medium" title="Recent projects" /></ExamplePicture> | Most sections. Not sure which to pick? Start here. |
+| **Small** | <ExamplePicture label="A small heading"><SectionHeading size="small" title="Recent projects" /></ExamplePicture> | A section of a card or panel |
+
+</div>
 
 Use the same size for sections that matter equally.
 

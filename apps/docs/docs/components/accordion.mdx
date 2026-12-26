@@ -13,6 +13,9 @@ import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import { Accordion } from '../../../../packages/components/src/Accordion';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+
+export const typeSample = [{title: 'Delivery', content: 'In two or three days.'}, {title: 'Returns', content: 'Within 30 days.'}];
 
 export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -46,11 +49,15 @@ Titles people open to read more. It keeps a long page short.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Default** | It is part of a page, like common questions. |
-| **Inset** | It stands on its own, next to cards or forms. |
-| **Compact** | Space is short, like in a side panel. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <ExamplePicture label="A default accordion"><Accordion items={typeSample} /></ExamplePicture> | It is part of a page, like common questions. |
+| **Inset** | <ExamplePicture label="An inset accordion"><Accordion variant="inset" items={typeSample} /></ExamplePicture> | It stands on its own, next to cards or forms. |
+| **Compact** | <ExamplePicture label="A compact accordion"><Accordion size="compact" items={typeSample} /></ExamplePicture> | Space is short, like in a side panel. |
+
+</div>
 
 <Demo><Accordion variant="inset" size="compact" items={delivery} /></Demo>
 

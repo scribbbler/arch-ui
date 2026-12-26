@@ -14,6 +14,7 @@ import { Badge } from '../../../../packages/components/src/Badge';
 import { Button } from '../../../../packages/components/src/Button';
 import { Tabs } from '../../../../packages/components/src/Tabs';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -57,11 +58,15 @@ export const Rich = () => (
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Line** | Most of the time |
-| **Enclosed** | The tabs sit on a busy page and need to stand out |
-| **Vertical** | There are many tabs, or their names are long |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Line** | <ExamplePicture label="Tabs with a line"><Tabs aria-label="Project" activeValue="line-tasks" onChange={() => {}} tabs={[{ value: 'line-tasks', label: 'Tasks', content: null }, { value: 'line-files', label: 'Files', content: null }]} /></ExamplePicture> | Most of the time |
+| **Enclosed** | <ExamplePicture label="Tabs in a box"><Tabs aria-label="Project" variant="enclosed" activeValue="enclosed-tasks" onChange={() => {}} tabs={[{ value: 'enclosed-tasks', label: 'Tasks', content: null }, { value: 'enclosed-files', label: 'Files', content: null }]} /></ExamplePicture> | The tabs sit on a busy page and need to stand out |
+| **Vertical** | <ExamplePicture label="Tabs under each other"><Tabs aria-label="Project" orientation="vertical" activeValue="vertical-tasks" onChange={() => {}} tabs={[{ value: 'vertical-tasks', label: 'Tasks', content: null }, { value: 'vertical-files', label: 'Files', content: null }]} /></ExamplePicture> | There are many tabs, or their names are long |
+
+</div>
 
 <Demo><Project variant="enclosed" /><Project orientation="vertical" /></Demo>
 

@@ -12,6 +12,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Pagination } from '../../../../packages/components/src/Pagination';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -32,10 +33,14 @@ export const Pages = (props) => {
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Numbers** | Most of the time |
-| **Page picker** | On a phone, or when people often jump far |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Numbers** | <ExamplePicture label="Page numbers"><Pagination aria-label="Results" size="compact" totalPages={3} currentPage={2} onChange={() => {}} /></ExamplePicture> | Most of the time |
+| **Page picker** | <ExamplePicture label="A page picker"><Pagination aria-label="Results" size="compact" totalPages={20} currentPage={2} onChange={() => {}} hasPagePicker /></ExamplePicture> | On a phone, or when people often jump far |
+
+</div>
 
 <Demo><Pages hasPagePicker /></Demo>
 

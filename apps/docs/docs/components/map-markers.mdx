@@ -19,6 +19,7 @@ import { StarIcon } from '@superuikit/icons/StarIcon';
 import { StorefrontIcon } from '@superuikit/icons/StorefrontIcon';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
@@ -111,11 +112,15 @@ A big marker is for the places people came for. A quiet one shows what is around
 
 <Demo><Kinds /></Demo>
 
-| Type | When to use |
-|------|-------------|
-| **Map marker** | The place is what people are looking for, like a library. |
-| **Place marker** | The place helps people find their way, like a café or a bridge. |
-| **Entrance marker** | People need to know which door to use. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Map marker** | <ExamplePicture label="A map marker"><MapMarker hasOutline label="Library" /></ExamplePicture> | The place is what people are looking for, like a library. |
+| **Place marker** | <ExamplePicture label="A place marker"><PlaceMarker name="Café" icon={<LocalCafeIcon />} /></ExamplePicture> | The place helps people find their way, like a café or a bridge. |
+| **Entrance marker** | <ExamplePicture label="An entrance marker"><PlaceMarker kind="entrance" name="Door" /></ExamplePicture> | People need to know which door to use. |
+
+</div>
 
 ### Dots
 

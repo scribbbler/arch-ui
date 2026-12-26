@@ -37,12 +37,16 @@ People say how good something was. Or you show what others thought.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Star** | People rate a thing, like a film or a product. |
-| **Face** | You ask how someone feels. |
-| **Heart** | You ask how much they like it. |
-| **Compact** | You show a score in a list or a card. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Star** | <Rating readOnly value={4} /> | People rate a thing, like a film or a product. |
+| **Face** | <Rating readOnly icon="face" value={4} /> | You ask how someone feels. |
+| **Heart** | <Rating readOnly icon="heart" value={4} /> | You ask how much they like it. |
+| **Compact** | <Rating isCompact value={4.7} reviewCount={1284} /> | You show a score in a list or a card. |
+
+</div>
 
 <Demo><Row><Rate label="How was the delivery?" icon="face" start={4} /><Rate label="How much do you like it?" icon="heart" start={3} /></Row></Demo>
 

@@ -15,6 +15,7 @@ import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
 import { ListIcon } from '@superuikit/icons/ListIcon';
 import { MapIcon } from '@superuikit/icons/MapIcon';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -41,12 +42,16 @@ export const VIEWS = [
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Text** | Most of the time |
-| **Text and icons** | The icons are well known |
-| **Icons only** | There's little room, and everyone knows the icons |
-| **Description** | A number helps people choose |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Text** | <ExamplePicture label="Two options with text"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={[{ id: 'list', label: 'List' }, { id: 'map', label: 'Map' }]} /></ExamplePicture> | Most of the time |
+| **Text and icons** | <ExamplePicture label="Two options with text and icons"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={VIEWS.slice(0, 2)} /></ExamplePicture> | The icons are well known |
+| **Icons only** | <ExamplePicture label="Two options with icons"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={VIEWS.slice(0, 2).map((view) => ({ ...view, isLabelHidden: true }))} /></ExamplePicture> | There's little room, and everyone knows the icons |
+| **Description** | <ExamplePicture label="Two options with a line below the text"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={[{ id: 'list', label: 'Day', description: '4 meetings' }, { id: 'map', label: 'Week', description: '9 meetings' }]} /></ExamplePicture> | A number helps people choose |
+
+</div>
 
 <Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 meetings' }, { id: 'week', label: 'Week', description: '12 meetings' }]} /></Demo>
 

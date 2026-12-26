@@ -12,6 +12,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Banner } from '../../../../packages/components/src/Banner';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -38,12 +39,16 @@ export const Hideable = () => {
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Info** | Something is good to know |
-| **Success** | Something worked |
-| **Warning** | Something needs care soon |
-| **Danger** | Something went wrong |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Info** | <ExamplePicture label="An info banner"><Banner variant="info">Version 2 is here</Banner></ExamplePicture> | Something is good to know |
+| **Success** | <ExamplePicture label="A success banner"><Banner variant="success">Order placed</Banner></ExamplePicture> | Something worked |
+| **Warning** | <ExamplePicture label="A warning banner"><Banner variant="warning">Plan ends soon</Banner></ExamplePicture> | Something needs care soon |
+| **Danger** | <ExamplePicture label="A danger banner"><Banner variant="danger">Payment failed</Banner></ExamplePicture> | Something went wrong |
+
+</div>
 
 ### Emphasis
 

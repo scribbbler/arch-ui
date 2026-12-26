@@ -31,11 +31,15 @@ It shows what is happening, and how far it is.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Determinate** | You know how far it is, like an upload. |
-| **Steps** | You can count the parts, like four questions. |
-| **Indeterminate** | You don't know how long it takes. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Determinate** | <ProgressBar label="Uploading a file" value={65} /> | You know how far it is, like an upload. |
+| **Steps** | <ProgressBar label="Your answers" steps={4} max={4} value={2} /> | You can count the parts, like four questions. |
+| **Indeterminate** | <ProgressBar label="Loading files" indeterminate /> | You don't know how long it takes. |
+
+</div>
 
 <Demo><Column><ProgressBar label="Your profile" steps={4} max={4} value={2} showLabel /><ProgressBar label="Loading messages" indeterminate /></Column></Demo>
 

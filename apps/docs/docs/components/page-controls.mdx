@@ -12,6 +12,8 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PageControl } from '../../../../packages/components/src/PageControl';
 import PageHeader from '@site/src/components/PageHeader';
+import { Box } from '../../../../packages/components/src/Box';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -31,12 +33,16 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **All dots** | There are up to seven pages |
-| **Shorter row** | There are more. Small dots at the ends say that the row goes on |
-| **With a background** | The dots are on top of a photo |
-| **Fixed colors** | What is behind them has one color, in the light and the dark theme |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **All dots** | <ExamplePicture label="Five dots"><PageControl numPages={5} defaultPage={1} /></ExamplePicture> | There are up to seven pages |
+| **Shorter row** | <ExamplePicture label="A shorter row, with small dots at both ends"><PageControl numPages={20} defaultPage={9} maxDots={5} /></ExamplePicture> | There are more. Small dots at the ends say that the row goes on |
+| **With a background** | <ExamplePicture label="Dots with a fill behind them"><Box padding="spacing-component-sm" background="color-background-muted" radius="radius-component-md"><PageControl numPages={5} defaultPage={1} hasBackground /></Box></ExamplePicture> | The dots are on top of a photo |
+| **Fixed colors** | <ExamplePicture label="Dots for a dark background"><Box padding="spacing-component-sm" background="color-background-inverse" radius="radius-component-md"><PageControl numPages={5} defaultPage={1} theme="dark" /></Box></ExamplePicture> | What is behind them has one color, in the light and the dark theme |
+
+</div>
 
 <Demo>
   <Dots pages={20} start={9} maxDots={7} />

@@ -15,6 +15,7 @@ import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { HomeIcon } from '@superuikit/icons/HomeIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -46,10 +47,14 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 
 ## Sizes
 
-| Size | When to use |
-|------|-------------|
-| **Default** | Most of the time |
-| **Collapsed** | The page needs the room, and people know the icons |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <ExamplePicture label="Two places with icons and names"><SideNavigation aria-label="Main" activeItemId="home" onChange={() => {}} items={[{ itemId: 'home', title: 'Home', icon: <HomeIcon /> }, { itemId: 'people', title: 'People', icon: <PersonIcon /> }]} /></ExamplePicture> | Most of the time |
+| **Collapsed** | <ExamplePicture label="Two places with only icons"><div className="docs-variants__rail"><SideNavigation collapsed aria-label="Main" activeItemId="home" onChange={() => {}} items={[{ itemId: 'home', title: 'Home', icon: <HomeIcon /> }, { itemId: 'people', title: 'People', icon: <PersonIcon /> }]} /></div></ExamplePicture> | The page needs the room, and people know the icons |
+
+</div>
 
 <Demo><Side collapsed /></Demo>
 
