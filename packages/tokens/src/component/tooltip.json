@@ -9,15 +9,15 @@
       "$type": "color"
     },
     "radius": {
-      "$value": "{radius.component.sm}",
+      "$value": "{radius.component.md}",
       "$type": "dimension"
     },
     "padding-x": {
-      "$value": "{spacing.component.sm}",
+      "$value": "{spacing.component.md}",
       "$type": "dimension"
     },
     "padding-y": {
-      "$value": "{spacing.component.xs}",
+      "$value": "{spacing.component.sm}",
       "$type": "dimension"
     },
     "max-width": {

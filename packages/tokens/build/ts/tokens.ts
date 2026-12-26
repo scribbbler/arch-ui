@@ -1147,6 +1147,7 @@ export const tokens = {
   "popoverRadius": "var(--popover-radius)",
   "popoverShadow": "var(--popover-shadow)",
   "popoverArrowSize": "var(--popover-arrow-size)",
+  "popoverBorder": "var(--popover-border)",
   "progressBarHeight": "var(--progress-bar-height)",
   "progressBarRadius": "var(--progress-bar-radius)",
   "progressBarTrack": "var(--progress-bar-track)",
