@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { createAgentExample } from './agent-example.js';
 import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getParentLabel } from './component-groups.js';
 import { SOURCE } from './components.js';
 import { getDocId } from './front-matter.js';
@@ -108,6 +109,7 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
       }
 
       files = createLlmsFiles(pages, siteUrl);
+      await actions.createData('agent-example.json', createAgentExample(files));
 
       const list = (found) => found.map(({ page }) => page).join(', ');
       const lost = components.filter(({ group }) => group === 'More');
