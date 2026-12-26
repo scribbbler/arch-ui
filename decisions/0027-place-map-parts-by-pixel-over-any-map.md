@@ -40,7 +40,7 @@ The rules are:
 - **Parts carry their own contrast.** Each has a fill and a casing: an edge in the opposite color. One of the two reaches 3:1 on a light map, the other on a dark one. The map can be dark while the app is light. On a map that is mostly middle gray, neither is certain, so pick a light or a dark map style.
 - **Position is a CSS custom property** set inline, `--superui-map-x` and `--superui-map-y`, because it is data and changes many times a second.
 
-**MapLabel and MapControls rely on their shadow on light maps.** A dark line around a white box made both look heavy, so they no longer have one. A soft shadow sets them apart from a light map, and their light fill does so on a dark one. In a dark theme a shadow hardly shows, so they get a light edge there. High contrast mode always draws an edge. This is the one exception to the casing rule above: their words and icons still reach 4.5:1 and 3:1 on their own fill, but the outline of the box doesn't on a light map.
+**MapLabel, MapControls and PlaceMarker rely on their shadow on light maps.** A dark line around a white box made them look heavy, so they no longer have one. A soft shadow sets them apart from a light map, and their light fill does so on a dark one. In a dark theme a shadow hardly shows, so they get a light edge there. High contrast mode always draws an edge. This is the one exception to the casing rule above: their words and icons still reach 4.5:1 and 3:1 on their own fill, but the outline of the box doesn't on a light map.
 
 **MapMarker keeps its look.** It gets its casing only with `hasOutline` or `isSelected`. Turning it on for everyone would be better for contrast, but it changes a public component, so that is for the owner to decide.
 
