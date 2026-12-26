@@ -7,7 +7,7 @@ import { axe } from 'vitest-axe';
 import { FormControl, FormLabel } from '../FormControl';
 import { Combobox, type ComboboxProps } from '.';
 
-const options = ['Porcelain', 'Raku', 'Red clay', 'Stoneware'].map((label) => ({ id: label.toLowerCase(), label }));
+const options = ['Product', 'Research', 'Retail', 'Support'].map((label) => ({ id: label.toLowerCase(), label }));
 const root = document.documentElement;
 const setWidth = (width: number) => {
   Object.defineProperty(root, 'clientWidth', { configurable: true, value: width });
@@ -27,15 +27,15 @@ const setup = (props: Partial<ComboboxProps> = {}) => {
   render(
     <StrictMode>
       <FormControl required>
-        <FormLabel>Clay</FormLabel>
-        <Combobox options={options} phoneLayout="sheet" defaultValue="raku" onChange={onChange} {...props} />
+        <FormLabel>Team</FormLabel>
+        <Combobox options={options} phoneLayout="sheet" defaultValue="research" onChange={onChange} {...props} />
       </FormControl>
     </StrictMode>
   );
   return onChange;
 };
 const field = () => screen.getAllByRole('combobox', { hidden: true })[0];
-const panel = () => screen.queryByRole('dialog', { name: 'Clay' }) ?? screen.queryByRole('alertdialog', { name: 'Clay' });
+const panel = () => screen.queryByRole('dialog', { name: 'Team' }) ?? screen.queryByRole('alertdialog', { name: 'Team' });
 const inPanel = () => within(panel() as HTMLElement);
 const press = (name: string) => userEvent.click(inPanel().getByRole('button', { name }));
 const pick = (name: string) => userEvent.click(inPanel().getByRole('option', { name }));
@@ -45,34 +45,34 @@ describe('Combobox on a phone', () => {
     setup();
     expect(field()).toHaveAttribute('aria-haspopup', 'dialog');
     expect(field()).toHaveAttribute('readonly');
-    expect(field()).toHaveValue('Raku');
+    expect(field()).toHaveValue('Research');
     await userEvent.click(field());
     expect(field()).toHaveAttribute('aria-expanded', 'true');
-    const search = inPanel().getByRole('combobox', { name: 'Clay' });
+    const search = inPanel().getByRole('combobox', { name: 'Team' });
     expect(search).toHaveFocus();
-    expect(inPanel().getByRole('option', { name: 'Raku' })).toHaveAttribute('aria-selected', 'true');
+    expect(inPanel().getByRole('option', { name: 'Research' })).toHaveAttribute('aria-selected', 'true');
     expect(await axe(panel() as HTMLElement)).toHaveNoViolations();
   });
 
   it.each(['sheet', 'dialog'] as const)('keeps the choice in a %s until Done', async (phoneLayout) => {
     const onChange = setup({ phoneLayout });
     await userEvent.click(field());
-    await userEvent.keyboard('stone');
-    await pick('Stoneware');
-    expect(inPanel().getByRole('option', { name: 'Stoneware' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('supp');
+    await pick('Support');
+    expect(inPanel().getByRole('option', { name: 'Support' })).toHaveAttribute('aria-selected', 'true');
     expect(onChange).not.toHaveBeenCalled();
-    expect(field()).toHaveValue('Raku');
+    expect(field()).toHaveValue('Research');
     await press('Done');
-    expect(onChange.mock.calls).toEqual([['stoneware']]);
+    expect(onChange.mock.calls).toEqual([['support']]);
     await waitFor(() => expect(panel()).toBeNull());
-    expect(field()).toHaveValue('Stoneware');
+    expect(field()).toHaveValue('Support');
     expect(field()).toHaveFocus();
   });
 
   it('changes nothing when people close it', async () => {
-    const onChange = setup({ multi: true, defaultValue: ['raku'] });
+    const onChange = setup({ multi: true, defaultValue: ['research'] });
     await userEvent.click(field());
-    await pick('Porcelain');
+    await pick('Product');
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(panel()).toBeNull());
     expect(onChange).not.toHaveBeenCalled();
@@ -89,38 +89,38 @@ describe('Combobox on a phone', () => {
       const [text, setText] = useState('');
       return (
         <Combobox
-          aria-label="Clay" multi filterOptions={false} phoneLayout="sheet" defaultValue={[]} onChange={onChange}
+          aria-label="Team" multi filterOptions={false} phoneLayout="sheet" defaultValue={[]} onChange={onChange}
           options={options.filter(({ id }) => id.startsWith(text))} onInputChange={setText}
         />
       );
     };
     render(<Search />);
     await userEvent.click(field());
-    for (const name of ['Porcelain', 'Stoneware']) {
+    for (const name of ['Product', 'Support']) {
       await userEvent.keyboard(name.toLowerCase());
       await pick(name);
     }
     await press('Done');
-    expect(onChange.mock.calls).toEqual([[['porcelain', 'stoneware']]]);
-    expect(field()).toHaveAccessibleDescription('Chosen: Porcelain, Stoneware');
+    expect(onChange.mock.calls).toEqual([[['product', 'support']]]);
+    expect(field()).toHaveAccessibleDescription('Chosen: Product, Support');
   });
 
   it('adds what people typed when they press Done', async () => {
     const onChange = setup({ creatable: true });
     await userEvent.click(field());
-    await userEvent.keyboard('Mud');
+    await userEvent.keyboard('Sales');
     await press('Done');
-    expect(onChange).toHaveBeenCalledWith('Mud');
+    expect(onChange).toHaveBeenCalledWith('Sales');
   });
 
   it('takes a new option of the app into the choice', async () => {
     const onChange = vi.fn();
     const App = () => {
-      const [value, setValue] = useState<string | string[]>(['raku']);
+      const [value, setValue] = useState<string | string[]>(['research']);
       const [all, setAll] = useState(options);
       return (
         <Combobox
-          aria-label="Clay" multi creatable phoneLayout="sheet" options={all} value={value}
+          aria-label="Team" multi creatable phoneLayout="sheet" options={all} value={value}
           onChange={(next) => { onChange(next); setValue(next); }}
           onCreate={(label) => { setAll([...all, { id: 'new', label }]); setValue([...value, 'new']); }}
         />
@@ -128,17 +128,17 @@ describe('Combobox on a phone', () => {
     };
     render(<App />);
     await userEvent.click(field());
-    await pick('Porcelain');
-    await userEvent.keyboard('Mud{Enter}');
+    await pick('Product');
+    await userEvent.keyboard('Sales{Enter}');
     await press('Done');
-    expect(onChange).toHaveBeenLastCalledWith(['raku', 'porcelain', 'new']);
+    expect(onChange).toHaveBeenLastCalledWith(['research', 'product', 'new']);
   });
 
   it('opens with a letter, and searches for it', async () => {
     setup();
     field().focus();
-    await userEvent.keyboard('p');
-    expect(inPanel().getByRole('combobox')).toHaveValue('p');
+    await userEvent.keyboard('d');
+    expect(inPanel().getByRole('combobox')).toHaveValue('d');
     expect(inPanel().getAllByRole('option')).toHaveLength(1);
   });
 
@@ -148,7 +148,7 @@ describe('Combobox on a phone', () => {
     await userEvent.keyboard('{Enter}{ArrowDown}{Enter}');
     expect(onChange).not.toHaveBeenCalled();
     await press('Done');
-    expect(onChange).toHaveBeenCalledWith('red clay');
+    expect(onChange).toHaveBeenCalledWith('retail');
   });
 
   it('keeps the list in a wide window, and by default', async () => {
@@ -166,6 +166,6 @@ describe('Combobox on a phone', () => {
     setup({ readOnly: true });
     await userEvent.click(field());
     expect(panel()).toBeNull();
-    expect(renderToString(<Combobox aria-label="Clay" phoneLayout="sheet" options={options} />)).toContain('role="combobox"');
+    expect(renderToString(<Combobox aria-label="Team" phoneLayout="sheet" options={options} />)).toContain('role="combobox"');
   });
 });

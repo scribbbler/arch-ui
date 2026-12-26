@@ -9,7 +9,7 @@ import { createStyleResolver } from '../test-utils/cascade';
 import { Tour, type TourProps, type TourStep } from '.';
 
 const steps: TourStep[] = [
-  { title: 'Find a class', content: 'Search by day.', target: '#search' },
+  { title: 'Find an order', content: 'Search by name.', target: '#search' },
   { title: 'Your bookings', target: () => document.getElementById('bookings') },
   { title: 'That is all', content: 'Have fun.' },
 ];
@@ -72,11 +72,11 @@ describe('Tour', () => {
 
   it('is a dialog that does not block the page', async () => {
     await start();
-    expect(panel()).toHaveAccessibleName('Find a class');
-    expect(panel()).toHaveAccessibleDescription('1 of 3 Search by day.');
+    expect(panel()).toHaveAccessibleName('Find an order');
+    expect(panel()).toHaveAccessibleDescription('1 of 3 Search by name.');
     expect(panel()).not.toHaveAttribute('aria-modal');
-    await userEvent.type(screen.getByLabelText('Search'), 'raku');
-    expect(screen.getByLabelText('Search')).toHaveValue('raku');
+    await userEvent.type(screen.getByLabelText('Search'), 'chairs');
+    expect(screen.getByLabelText('Search')).toHaveValue('chairs');
     expect(panel()).toBeInTheDocument();
   });
 
@@ -161,7 +161,7 @@ describe('Tour', () => {
     await press('Next');
     await press('Skip the tour');
     await press('Start');
-    expect(panel()).toHaveAccessibleName('Find a class');
+    expect(panel()).toHaveAccessibleName('Find an order');
   });
 
   it('says if people do not want to see it again', async () => {
@@ -174,7 +174,7 @@ describe('Tour', () => {
 
   it('is a tip with one step', () => {
     render(<Tour defaultIsOpen steps={[steps[0]]} />);
-    expect(panel()).toHaveAccessibleDescription('Search by day.');
+    expect(panel()).toHaveAccessibleDescription('Search by name.');
     expect(screen.getAllByRole('button').map((button) => button.textContent || button.ariaLabel)).toEqual(['Close', 'Got it']);
     fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -185,7 +185,7 @@ describe('Tour', () => {
     const { rerender } = render(<Tour isOpen steps={steps} step={0} onStepChange={onStepChange} />);
     await press('Next');
     expect(onStepChange).toHaveBeenCalledWith(1);
-    expect(panel()).toHaveAccessibleName('Find a class');
+    expect(panel()).toHaveAccessibleName('Find an order');
     rerender(<Tour isOpen steps={steps} step={9} />);
     expect(panel()).toHaveAccessibleName('That is all');
   });
@@ -205,7 +205,7 @@ describe('Tour', () => {
         return (
           <>
             <button id="search" ref={ref}>Search</button>
-            <Tour isOpen steps={[{ title: 'Find a class', target: ref }]} />
+            <Tour isOpen steps={[{ title: 'Find an order', target: ref }]} />
           </>
         );
       };

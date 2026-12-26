@@ -148,7 +148,7 @@ const onPhoto: React.CSSProperties = {
 export const OnAPhoto: Story = {
   render: () => (
     <div style={onPhoto}>
-      <Button hasBackground>Book a wheel</Button>
+      <Button hasBackground>Add photo</Button>
       <Button hasBackground kind="secondary">Share</Button>
       <Button hasBackground kind="tertiary">See all photos</Button>
       <Button hasBackground kind="minimal">Details</Button>
@@ -162,8 +162,8 @@ export const OnAPhoto: Story = {
 export const OwnColors: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)' }}>
-      <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Terracotta</Button>
-      <Button colors={{ background: '#D9E4CF', text: '#1F3A1C' }} startEnhancer={<AddIcon />}>Celadon</Button>
+      <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Order now</Button>
+      <Button colors={{ background: '#D9E4CF', text: '#1F3A1C' }} startEnhancer={<AddIcon />}>Add item</Button>
       <Button colors={{ background: '#D9E4CF', text: '#1F3A1C' }} isSelected>Chosen</Button>
       <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }} isLoading>Loading</Button>
       <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }} disabled>Disabled</Button>
@@ -182,7 +182,7 @@ export const OnAndOff: Story = {
 export const Accent: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)' }}>
-      <Button accent="blue">Book class</Button>
+      <Button accent="blue">Send invite</Button>
       <Button accent="blue" kind="secondary">Join waitlist</Button>
       <Button accent="blue" kind="tertiary">See dates</Button>
       <Button accent="black">Neutral</Button>

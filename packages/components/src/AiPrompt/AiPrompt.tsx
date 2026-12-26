@@ -27,7 +27,7 @@ export interface AiPromptProps
     React.TextareaHTMLAttributes<HTMLTextAreaElement>,
     'value' | 'defaultValue' | 'onChange' | 'children' | 'rows'
   > {
-  /** What people can ask, such as "Ask about classes or glazes". */
+  /** What people can ask, such as "Ask about orders or invoices". */
   label: string;
   /** Hides the label on screen, when a heading close by says the same. Defaults to false. */
   isLabelHidden?: boolean;
@@ -62,7 +62,7 @@ const isComposing = (event: React.KeyboardEvent) => event.nativeEvent.isComposin
  * The message box of a conversation with AI. Enter sends, Shift+Enter adds a line.
  *
  * @example
- * <AiPrompt label="Ask about classes or glazes" onSend={ask} isWorking={isWorking} onStop={stop} />
+ * <AiPrompt label="Ask about orders or invoices" onSend={ask} isWorking={isWorking} onStop={stop} />
  */
 const AiPrompt = forwardRef<HTMLTextAreaElement, AiPromptProps>(function AiPrompt(
   {

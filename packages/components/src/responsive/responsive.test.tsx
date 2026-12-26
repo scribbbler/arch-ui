@@ -112,8 +112,8 @@ describe('Layout', () => {
   });
 
   it('passes attributes to its parts', () => {
-    render(<Layout><LayoutSidebar aria-label="Classes" /><LayoutContent id="main" /></Layout>);
-    expect(screen.getByRole('complementary', { name: 'Classes' })).toBeInTheDocument();
+    render(<Layout><LayoutSidebar aria-label="Orders" /><LayoutContent id="main" /></Layout>);
+    expect(screen.getByRole('complementary', { name: 'Orders' })).toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main');
   });
 });

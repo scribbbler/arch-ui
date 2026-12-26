@@ -27,7 +27,7 @@ describe('date and time fields in a FormControl', () => {
   it.each(all)('%s takes its messages and states', async (_, field) => {
     const { container, rerender } = render(
       <FormControl id="f" required invalid>
-        <FormLabel>Class</FormLabel>
+        <FormLabel>Meeting</FormLabel>
         {field}
         <FormErrorMessage>Wrong</FormErrorMessage>
         <FormHelperText>Help</FormHelperText>
@@ -44,7 +44,7 @@ describe('date and time fields in a FormControl', () => {
     rerender(<FormControl id="f" disabled>{field}</FormControl>);
     getInputs().forEach((input) => expect(input).toBeDisabled());
 
-    rerender(<FormControl id="f" readOnly><FormLabel>Class</FormLabel>{field}</FormControl>);
+    rerender(<FormControl id="f" readOnly><FormLabel>Meeting</FormLabel>{field}</FormControl>);
     getInputs().forEach((input) => expect(input.readOnly).toBe(true));
     expect(screen.queryByRole('button')).toBeNull();
     fireEvent.focus(getField());
@@ -55,8 +55,8 @@ describe('date and time fields in a FormControl', () => {
   });
 
   it.each(single)('%s takes its label', (_, field) => {
-    render(<FormControl id="f"><FormLabel>Class</FormLabel>{field}</FormControl>);
-    expect(getField()).toHaveAccessibleName('Class');
+    render(<FormControl id="f"><FormLabel>Meeting</FormLabel>{field}</FormControl>);
+    expect(getField()).toHaveAccessibleName('Meeting');
   });
 
   it('names both fields of a range, and the pair', () => {
@@ -82,7 +82,7 @@ describe('date and time fields in a FormControl', () => {
   it('adds its own error to the description', () => {
     render(
       <FormControl id="f">
-        <FormLabel>Class</FormLabel>
+        <FormLabel>Meeting</FormLabel>
         <Datepicker allowTyping />
         <FormHelperText>Help</FormHelperText>
       </FormControl>
@@ -96,7 +96,7 @@ describe('date and time fields in a FormControl', () => {
   it('keeps the fields in the calendar apart from it', async () => {
     const { container } = render(
       <FormControl id="f" invalid required>
-        <FormLabel>Class</FormLabel>
+        <FormLabel>Meeting</FormLabel>
         <Datepicker showTime showMonthLists value={day} />
         <FormErrorMessage>Wrong</FormErrorMessage>
       </FormControl>

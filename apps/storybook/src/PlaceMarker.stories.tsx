@@ -9,7 +9,7 @@ import { PictureMap } from '../../../packages/components/src/test-utils/PictureM
 const meta = {
   title: 'Maps/PlaceMarker',
   component: PlaceMarker,
-  args: { name: 'Clay shop' },
+  args: { name: 'Flower shop' },
   argTypes: {
     kind: { control: 'select', options: ['place', 'entrance'] },
     size: { control: 'select', options: ['small', 'medium', 'large'] },
@@ -30,7 +30,7 @@ const Places = () => {
   const choose = (name: string) => ({ isSelected: chosen === name, onClick: () => setChosen(name) });
   return (
     <>
-      <PlaceMarker name="Clay shop" icon={<StorefrontIcon />} position={{ x: 40, y: 40 }} {...choose('Clay shop')} />
+      <PlaceMarker name="Flower shop" icon={<StorefrontIcon />} position={{ x: 40, y: 40 }} {...choose('Flower shop')} />
       <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 200, y: 44 }} {...choose('Café')} />
       <PlaceMarker name="River stop" icon={<DirectionsBusIcon />} namePlacement="bottom" position={{ x: 70, y: 110 }} {...choose('River stop')} />
       <PlaceMarker name="Old mill" size="large" namePlacement="top" position={{ x: 160, y: 140 }} />

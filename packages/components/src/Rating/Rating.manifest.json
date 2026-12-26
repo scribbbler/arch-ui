@@ -84,7 +84,7 @@
     },
     "aria-label": {
       "type": "string",
-      "description": "What people rate, such as \"Rate this class\"."
+      "description": "What people rate, such as \"Rate this delivery\"."
     },
     "className": {
       "type": "string",

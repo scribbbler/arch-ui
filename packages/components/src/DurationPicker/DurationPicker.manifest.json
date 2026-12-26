@@ -178,12 +178,12 @@
   },
   "examples": [
     {
-      "title": "Length of a class",
+      "title": "Length of a meeting",
       "code": "<DurationPicker aria-label=\"Class length\" value={minutes} onChange={setMinutes} min={30} max={480} step={15} />"
     },
     {
-      "title": "How long a firing takes",
-      "code": "<DurationPicker aria-label=\"Firing\" units={['days', 'hours']} />"
+      "title": "How long delivery takes",
+      "code": "<DurationPicker aria-label=\"Delivery time\" units={['days', 'hours']} />"
     }
   ],
   "relatedComponents": [

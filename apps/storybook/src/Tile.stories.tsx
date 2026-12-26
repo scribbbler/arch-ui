@@ -49,27 +49,27 @@ export const WithContent: Story = {
 
 /* ─── Groups ─────────────────────────────────────────────────────────────────── */
 
-const classes = (
+const options = (
   <>
-    <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" />
-    <Tile value="hand" label="Hand building" description="Fridays, 4 pm" />
-    <Tile value="glaze" label="Glazing" description="Full until May" disabled />
+    <Tile value="standard" label="Standard" description="3 to 5 days" />
+    <Tile value="express" label="Express" description="Tomorrow" />
+    <Tile value="same-day" label="Same day" description="Not in your area" disabled />
   </>
 );
 
 export const PickOne: Story = {
-  render: () => <TileGroup legend="Class" defaultValue="wheel">{classes}</TileGroup>,
+  render: () => <TileGroup legend="Delivery" defaultValue="standard">{options}</TileGroup>,
 };
 
 export const PickSeveral: Story = {
-  render: () => <TileGroup legend="Classes" multiple defaultValue={['wheel']}>{classes}</TileGroup>,
+  render: () => <TileGroup legend="Delivery options" multiple defaultValue={['standard']}>{options}</TileGroup>,
 };
 
 export const GroupError: Story = {
-  render: () => <TileGroup legend="Class" required errorMessage="Pick a class to go on.">{classes}</TileGroup>,
+  render: () => <TileGroup legend="Delivery" required errorMessage="Pick a delivery option to go on.">{options}</TileGroup>,
 };
 
-export const Action: Story = { args: { label: 'Book a class', onClick: () => {} } };
+export const Action: Story = { args: { label: 'Add a photo', onClick: () => {} } };
 
 export const Loading: Story = { args: { label: 'Saving', loading: true, onClick: () => {} } };
 
@@ -77,7 +77,7 @@ export const Alignment: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
       {(['start', 'center', 'end'] as const).map((align) => (
-        <Tile key={align} align={align} label="Raku" description="Fired outside" media={<ArrowForwardIcon />} mediaPlacement="top" onClick={() => {}} />
+        <Tile key={align} align={align} label="Share" description="Send a link" media={<ArrowForwardIcon />} mediaPlacement="top" onClick={() => {}} />
       ))}
     </div>
   ),
@@ -86,18 +86,18 @@ export const Alignment: Story = {
 export const EndContent: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
-      <Tile label="See the studio" href="#tile" endContent={<ArrowForwardIcon />} />
-      <Tile label="Raku" description="Fired outside" onClick={() => {}} endContent={<Tag size="xsmall">New</Tag>} />
+      <Tile label="See the report" href="#tile" endContent={<ArrowForwardIcon />} />
+      <Tile label="Share" description="Send a link" onClick={() => {}} endContent={<Tag size="xsmall">New</Tag>} />
     </div>
   ),
 };
 
 export const Picture: Story = {
   render: () => (
-    <TileGroup legend="Class" defaultValue="wheel">
-      <Tile value="wheel" label="Wheel throwing" description="Mondays" media={<img src={photo} alt="" />} mediaPlacement="cover" />
-      <Tile value="hand" label="Hand building" description="Fridays" media={<img src={photo} alt="" />} mediaPlacement="cover" />
-      <Tile value="glaze" label="Glazing" description="Full until May" media={<img src={photo} alt="" />} mediaPlacement="cover" disabled />
+    <TileGroup legend="Cover photo" defaultValue="lake">
+      <Tile value="lake" label="Lake" description="Added in May" media={<img src={photo} alt="" />} mediaPlacement="cover" />
+      <Tile value="hills" label="Hills" description="Added in June" media={<img src={photo} alt="" />} mediaPlacement="cover" />
+      <Tile value="sky" label="Sky" description="Still uploading" media={<img src={photo} alt="" />} mediaPlacement="cover" disabled />
     </TileGroup>
   ),
 };

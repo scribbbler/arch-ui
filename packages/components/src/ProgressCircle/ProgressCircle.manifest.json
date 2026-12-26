@@ -316,7 +316,7 @@
     },
     {
       "title": "Countdown that people can extend",
-      "code": "<Countdown label=\"We hold your wheel\" duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} onTimeout={releaseWheel} />"
+      "code": "<Countdown label=\"We hold your seat\" duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} onTimeout={releaseSeat} />"
     }
   ],
   "relatedComponents": [

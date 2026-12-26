@@ -169,8 +169,8 @@ function getDefaultId<Row>(row: Row, index: number): RowId {
  * table. Keep `columns` and `rows` the same between renders, or they are worked out again.
  *
  * @example
- * const firings = useTableData({ rows, columns, defaultSort: { key: 'date', direction: 'desc' } });
- * firings.visible.map(({ id, row }) => <Tr key={id}>…</Tr>);
+ * const projects = useTableData({ rows, columns, defaultSort: { key: 'date', direction: 'desc' } });
+ * projects.visible.map(({ id, row }) => <Tr key={id}>…</Tr>);
  */
 export function useTableData<Row>(options: UseTableDataOptions<Row>): TableData<Row> {
   const {

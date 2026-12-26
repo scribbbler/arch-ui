@@ -53,11 +53,11 @@ afterEach(() => {
   Reflect.deleteProperty(HTMLElement.prototype, 'scrollBy');
 });
 
-const classes = (count: number) =>
+const events = (count: number) =>
   Array.from({ length: count }, (_, i) => <a key={i} href={`#${i + 1}`}>Class {i + 1}</a>);
 
 const renderRow = (props: Partial<CarouselProps> = {}, count = 8) =>
-  render(<Carousel label="Classes" {...props}>{classes(count)}</Carousel>);
+  render(<Carousel label="Events" {...props}>{events(count)}</Carousel>);
 
 const getItem = (place: string) => {
   const item = document.querySelector(`[aria-label="${place}"]`);
@@ -79,7 +79,7 @@ const swipeTo = (left: number) =>
 describe('Carousel — structure', () => {
   it('is a named region, with a name and place for each item', () => {
     renderRow();
-    const region = screen.getByRole('region', { name: 'Classes' });
+    const region = screen.getByRole('region', { name: 'Events' });
     expect(region).toHaveAttribute('aria-roledescription', 'carousel');
     expect(getItem('3 of 8')).toHaveAttribute('role', 'group');
     expect(getItem('3 of 8')).toHaveAttribute('aria-roledescription', 'slide');
@@ -104,12 +104,12 @@ describe('Carousel — structure', () => {
   });
 
   it('skips empty children and keeps the count right', () => {
-    render(<Carousel label="Classes">{classes(4)}{null}{false}</Carousel>);
+    render(<Carousel label="Events">{events(4)}{null}{false}</Carousel>);
     expect(getItem('4 of 4')).toBeInTheDocument();
   });
 
   it('has no items without crashing', () => {
-    render(<Carousel label="Classes" />);
+    render(<Carousel label="Events" />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
@@ -206,7 +206,7 @@ describe('Carousel — moving', () => {
 
   it('moves the other way in right-to-left pages', async () => {
     const user = userEvent.setup();
-    render(<div dir="rtl"><style>{'[dir=rtl] * { direction: rtl }'}</style><Carousel label="Classes">{classes(8)}</Carousel></div>);
+    render(<div dir="rtl"><style>{'[dir=rtl] * { direction: rtl }'}</style><Carousel label="Events">{events(8)}</Carousel></div>);
     await user.click(next());
     expect(track().scrollLeft).toBe(-200);
     expect(screen.getByText('3–4 of 8')).toBeInTheDocument();
@@ -226,7 +226,7 @@ describe('Carousel — controlled', () => {
         <>
           <button onClick={() => setIndex(4)}>Friday</button>
           <output>{index}</output>
-          <Carousel label="Classes" index={index} onIndexChange={setIndex}>{classes(8)}</Carousel>
+          <Carousel label="Events" index={index} onIndexChange={setIndex}>{events(8)}</Carousel>
         </>
       );
     }
@@ -324,7 +324,7 @@ describe('Carousel — focus', () => {
 
   it('makes the row reachable when the items are only pictures', async () => {
     const { container } = render(
-      <Carousel label="Photos">{Array.from({ length: 6 }, (_, i) => <img key={i} src="" alt={`Bowl ${i + 1}`} />)}</Carousel>
+      <Carousel label="Photos">{Array.from({ length: 6 }, (_, i) => <img key={i} src="" alt={`Lake ${i + 1}`} />)}</Carousel>
     );
     expect(track()).toHaveAttribute('tabindex', '0');
     expect(screen.getByRole('group', { name: 'Photos' })).toBe(track());
@@ -341,7 +341,7 @@ describe('Carousel — focus', () => {
 
 describe('Carousel — environments', () => {
   it('renders on a server with every item in reach', () => {
-    const html = renderToString(<Carousel label="Classes" defaultIndex={1}>{classes(3)}</Carousel>);
+    const html = renderToString(<Carousel label="Events" defaultIndex={1}>{events(3)}</Carousel>);
     expect(html).toContain('2 of 3');
     expect(html).not.toContain('inert');
   });

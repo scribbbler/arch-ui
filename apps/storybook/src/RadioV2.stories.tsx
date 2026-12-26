@@ -89,5 +89,5 @@ export const Error: Story = {
 };
 
 export const LabelOnTop: Story = {
-  args: { value: 'matte', name: 'top', labelPlacement: 'top', label: 'Matte', description: 'Soft to touch' },
+  args: { value: 'email', name: 'top', labelPlacement: 'top', label: 'Email', description: 'We reply in a day' },
 };

@@ -209,6 +209,8 @@ a:hover:not(html):where(.superui-card--clickable) {
 /* The card clips at its corners, so there is always room for the focus ring of a full-width field. */
 .superui-card__body {
   flex: 1;
+  /* The card cuts off what is wider than it. Here people can scroll to it. */
+  overflow-x: auto;
   padding: max(
     var(--superui-card-padding, var(--card-padding)),
     calc(var(--border-width-focus) + var(--spacing-focus-offset))

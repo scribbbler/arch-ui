@@ -35,7 +35,7 @@ const hasFull = (span: GridItemProps["span"]) =>
  *
  * @example
  * <Grid columns={{ base: 1, large: 12 }} gap="spacing-layout-content-gap">
- *   <GridItem span={8}>Class</GridItem>
+ *   <GridItem span={8}>Product</GridItem>
  *   <GridItem span={3} skip={1}>Price</GridItem>
  * </Grid>
  */

@@ -16,7 +16,7 @@ describe('MobileHeader — actions', () => {
     const done = vi.fn();
     const { container } = render(
       <MobileHeader
-        title="Bowl"
+        title="Photo"
         actionIcon={<svg />}
         onAction={() => undefined}
         actionLabel="More"
@@ -45,8 +45,8 @@ describe('MobileHeader — large title', () => {
 
   it('has one heading, and shows it in the bar once it is covered', () => {
     place(48);
-    render(<MobileHeader title="Your classes" titleSize="large" />);
-    expect(screen.getAllByRole('heading', { name: 'Your classes' })).toHaveLength(1);
+    render(<MobileHeader title="Your orders" titleSize="large" />);
+    expect(screen.getAllByRole('heading', { name: 'Your orders' })).toHaveLength(1);
     expect(copy()).toHaveAttribute('aria-hidden', 'true');
     expect(resolve(copy(), 'opacity')).toBe('0');
     place(10);
@@ -58,23 +58,43 @@ describe('MobileHeader — large title', () => {
   });
 
   it('leaves the bar at the top', () => {
-    render(<MobileHeader title="Your classes" titleSize="large" />);
+    render(<MobileHeader title="Your orders" titleSize="large" />);
     expect(resolve(screen.getByRole('banner'), 'position')).toBe('sticky');
     expect(resolve(screen.getByRole('banner'), 'inset-block-start')).toBe('calc(-1 * var(--mobile-header-title-height))');
   });
 
   it('renders on the server', () => {
-    expect(renderToString(<MobileHeader title="Your classes" titleSize="large" />)).toContain('<h1');
+    expect(renderToString(<MobileHeader title="Your orders" titleSize="large" />)).toContain('<h1');
   });
 });
 
 describe('MobileHeader — over a map', () => {
   it('lets presses through between its parts, and gives each part a fill', () => {
-    render(<MobileHeader title="Kilns" isFloating titleSize="large" onBack={() => undefined} />);
+    render(<MobileHeader title="Cafés" isFloating titleSize="large" onBack={() => undefined} />);
     expect(resolve(screen.getByRole('banner'), 'pointer-events')).toBe('none');
     const back = screen.getByRole('button', { name: 'Back' });
     expect(resolve(back.parentElement as Element, 'pointer-events')).toBe('auto');
     expect(resolve(back, 'background-color')).toBe('var(--mobile-header-floating-bg)');
     expect(resolve(screen.getByRole('heading'), 'background-color')).toBe('var(--mobile-header-floating-bg)');
+  });
+});
+
+describe('MobileHeader — without a back button', () => {
+  const getRoom = (header: React.ReactElement) => {
+    const { container, unmount } = render(header);
+    const start = container.querySelector('.superui-mobile-header__start') as HTMLElement;
+    const room = [resolve(start, 'min-inline-size'), resolve(start, 'padding-inline-start')];
+    unmount();
+    return room;
+  };
+
+  it('starts the title at the edge of the page, not after an empty button', () => {
+    expect(getRoom(<MobileHeader title="Orders" />)).toEqual(['0px', 'var(--spacing-component-lg)']);
+    expect(getRoom(<MobileHeader title="Orders" titleSize="large" />)).toEqual(['0px', 'var(--spacing-component-lg)']);
+    expect(getRoom(<MobileHeader title="Orders" onBack={() => undefined} />)).toEqual(['var(--size-control-medium)', '']);
+  });
+
+  it('adds no room over a map', () => {
+    expect(getRoom(<MobileHeader title="Orders" isFloating />)).toEqual(['0px', '0px']);
   });
 });

@@ -150,7 +150,7 @@
     },
     {
       "title": "Search on a server",
-      "code": "<SearchField aria-label=\"Search glazes\" loading={isSearching} onSearch={findGlazes} />"
+      "code": "<SearchField aria-label=\"Search files\" loading={isSearching} onSearch={findFiles} />"
     }
   ],
   "relatedComponents": [

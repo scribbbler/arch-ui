@@ -143,7 +143,7 @@ function Edge({ kind, ...stem }: { kind: 'inner' | 'outer'; stem: MapMarkerStem;
  * <MapMarker label="Branch" variant="muted" />
  *
  * @example
- * <MapMarker hasOutline label="Kiln Street" position={{ x: 120, y: 80 }} onClick={open} />
+ * <MapMarker hasOutline label="Mill Street" position={{ x: 120, y: 80 }} onClick={open} />
  */
 const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
   {

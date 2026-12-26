@@ -62,9 +62,9 @@ export const Account: Story = {
   args: {
     'aria-label': 'Account',
     items: [
-      { label: 'Mia Okafor', description: 'mia@kilnstreet.example', picture: <Avatar name="Mia Okafor" />, href: '#mia' },
+      { label: 'Mia Okafor', description: 'mia@example.com', picture: <Avatar name="Mia Okafor" />, href: '#mia' },
       { label: '', divider: true },
-      { label: 'Your bookings', href: '#bookings' },
+      { label: 'Your orders', href: '#orders' },
       { label: 'Help', href: '#help', target: '_blank' },
       { label: 'Invoices', href: '#invoices', disabled: true, description: 'Only for owners' },
       { label: '', divider: true },
@@ -75,11 +75,11 @@ export const Account: Story = {
 
 export const Searchable: Story = {
   args: {
-    'aria-label': 'Classes',
+    'aria-label': 'Projects',
     searchable: true,
     items: [
-      { type: 'group', label: 'Wheel', items: [{ label: 'Wheel for beginners' }, { label: 'Raku firing' }] },
-      { type: 'group', label: 'By hand', items: [{ label: 'Pinch pots' }, { label: 'Coil vases' }] },
+      { type: 'group', label: 'Design', items: [{ label: 'Brand colors' }, { label: 'Page layout' }] },
+      { type: 'group', label: 'Sales', items: [{ label: 'Price list' }, { label: 'Customer survey' }] },
       { label: 'Share', items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
     ],
   },
@@ -97,7 +97,7 @@ export const CompactWithASwitch: Story = {
 };
 
 function SortedMenu() {
-  const [items, setItems] = React.useState(['Classes', 'Kiln times', 'Glazes', 'Shop'].map((label) => ({ label })));
+  const [items, setItems] = React.useState(['Orders', 'Calendar', 'Reports', 'Shop'].map((label) => ({ label })));
   return <Menu aria-label="Your pages" items={items} onReorder={setItems} />;
 }
 

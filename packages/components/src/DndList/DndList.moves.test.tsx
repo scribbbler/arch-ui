@@ -302,12 +302,12 @@ describe('DndList — buttons and words', () => {
   it('takes a name, an icon and other words', () => {
     render(
       <DndList
-        items={[{ id: 'a', label: <b>Bowl</b>, name: 'Schale' }, { id: 'b', label: <b>Cup</b> }]}
+        items={[{ id: 'a', label: <b>File</b>, name: 'Datei' }, { id: 'b', label: <b>Photo</b> }]}
         handleIcon={<svg data-testid="own" />}
         labels={{ reorder: (item) => `${item} verschieben` }}
       />
     );
-    expect(button('Schale verschieben')).toContainElement(screen.getAllByTestId('own')[0]);
+    expect(button('Datei verschieben')).toContainElement(screen.getAllByTestId('own')[0]);
     expect(button('item verschieben')).toBeInTheDocument();
   });
 

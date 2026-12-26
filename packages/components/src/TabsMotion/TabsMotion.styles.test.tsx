@@ -13,7 +13,7 @@ const themes: Theme[] = ['light', 'dark'];
 
 function renderIndicator() {
   const { container } = render(
-    <TabsMotion tabs={[{ key: 'a', label: 'Classes' }]} activeKey="a" onChange={() => undefined} />
+    <TabsMotion tabs={[{ key: 'a', label: 'Orders' }]} activeKey="a" onChange={() => undefined} />
   );
   const indicator = container.querySelector('.superui-tabs-motion__indicator');
   if (!indicator) throw new Error('No indicator');

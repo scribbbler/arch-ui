@@ -12,8 +12,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const WithText: Story = { args: { defaultValue: 'Raku' } };
-export const Loading: Story = { args: { defaultValue: 'Raku', loading: true } };
+export const WithText: Story = { args: { defaultValue: 'Invoice' } };
+export const Loading: Story = { args: { defaultValue: 'Invoice', loading: true } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Disabled: Story = { args: { disabled: true } };
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'Raku' } };
+export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'Invoice' } };

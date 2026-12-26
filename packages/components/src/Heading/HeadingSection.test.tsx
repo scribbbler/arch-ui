@@ -10,9 +10,9 @@ const nested = (depth: number): React.ReactNode =>
 
 describe('Heading', () => {
   it('takes an id and other attributes, and keeps its look with a style', () => {
-    render(<Heading id="classes" data-x="1" style={first}>Classes</Heading>);
+    render(<Heading id="orders" data-x="1" style={first}>Orders</Heading>);
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toHaveAttribute('id', 'classes');
+    expect(heading).toHaveAttribute('id', 'orders');
     expect(heading.style.order).toBe('1');
     expect(heading.style.getPropertyValue('--heading-font-size')).not.toBe('');
   });

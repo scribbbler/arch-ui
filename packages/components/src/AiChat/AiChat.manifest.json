@@ -30,7 +30,7 @@
     ]
   },
   "props": {
-    "label": { "type": "string", "required": true, "description": "The name of the conversation for screen readers, such as \"Studio helper\"." },
+    "label": { "type": "string", "required": true, "description": "The name of the conversation for screen readers, such as \"Help assistant\"." },
     "children": { "type": "React.ReactNode", "default": "undefined", "description": "The messages, oldest first." },
     "start": { "type": "React.ReactNode", "default": "undefined", "description": "What shows while there are no messages, usually AiStart." },
     "prompt": { "type": "React.ReactNode", "default": "undefined", "description": "The message box, usually AiPrompt." },
@@ -41,7 +41,7 @@
   "subComponents": {
     "AiStart": {
       "description": "The start screen: a title, a sentence, and questions to start with.",
-      "props": { "title": { "type": "React.ReactNode", "required": true, "description": "What people can do here, such as \"Ask the studio helper\"." },
+      "props": { "title": { "type": "React.ReactNode", "required": true, "description": "What people can do here, such as \"Ask the help assistant\"." },
         "description": { "type": "React.ReactNode", "default": "undefined", "description": "One or two sentences more." },
         "suggestions": { "type": "string[]", "default": "undefined", "description": "Questions to start with." },
         "onSelect": { "type": "(question: string) => void", "default": "undefined", "description": "Called with the question that people pressed." },
@@ -68,7 +68,7 @@
     "AiLauncher": {
       "description": "A way in: a button, or a field that opens the conversation.",
       "props": {
-        "children": { "type": "React.ReactNode", "required": true, "description": "What people can do, such as \"Ask about this class\"." },
+        "children": { "type": "React.ReactNode", "required": true, "description": "What people can do, such as \"Ask about this order\"." },
         "kind": { "type": "'button' | 'field'", "default": "button", "description": "button for next to other actions, field for a wide place where people would start typing." },
         "onClick": { "type": "React.MouseEventHandler", "default": "undefined", "description": "Opens the conversation." },
         "labels": { "type": "Partial<AiLauncherLabels>", "default": "undefined", "description": "Replaces the built-in words: ai ('AI')." },
@@ -98,8 +98,8 @@
     ]
   },
   "examples": [
-    { "title": "Conversation", "code": "<AiChat label=\"Studio helper\" start={<AiStart title=\"Ask the studio helper\" suggestions={questions} onSelect={ask} />} prompt={<AiPrompt label=\"Ask about classes or glazes\" onSend={ask} />}>\n  {messages.map((message) => <AiMessage key={message.id} {...message} />)}\n</AiChat>" },
-    { "title": "Way in", "code": "<AiLauncher kind=\"field\" onClick={open}>Ask about classes, wheels or glazes</AiLauncher>" }
+    { "title": "Conversation", "code": "<AiChat label=\"Help assistant\" start={<AiStart title=\"Ask the help assistant\" suggestions={questions} onSelect={ask} />} prompt={<AiPrompt label=\"Ask about orders or invoices\" onSend={ask} />}>\n  {messages.map((message) => <AiMessage key={message.id} {...message} />)}\n</AiChat>" },
+    { "title": "Way in", "code": "<AiLauncher kind=\"field\" onClick={open}>Ask about orders, invoices or your account</AiLauncher>" }
   ],
   "relatedComponents": [
     "AiMessage",

@@ -50,7 +50,7 @@ export const Sizes: Story = {
 };
 
 export const Typing: Story = {
-  args: { 'aria-label': 'Bowls', isEditable: true, value: 12, min: 1, max: 40 },
+  args: { 'aria-label': 'Copies', isEditable: true, value: 12, min: 1, max: 40 },
 };
 
 const inHours = (minutes: number) =>
@@ -59,7 +59,7 @@ const inHours = (minutes: number) =>
     .join(' ');
 
 export const Minutes: Story = {
-  args: { 'aria-label': 'Firing time', isEditable: true, value: 90, step: 15, max: 600, formatValue: inHours },
+  args: { 'aria-label': 'Meeting length', isEditable: true, value: 90, step: 15, max: 600, formatValue: inHours },
 };
 
 export const KeepsItsOwnValue: Story = {

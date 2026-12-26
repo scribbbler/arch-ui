@@ -12,22 +12,22 @@ const kinds: EmptyStateKind[] = ['firstUse', 'allDone', 'notFound', 'error'];
 
 const full = (
   <EmptyState
-    title="No recipes yet"
-    description="Save a glaze recipe to find it here."
-    action={<Button>Add a recipe</Button>}
+    title="No files yet"
+    description="Upload a file to find it here."
+    action={<Button>Upload a file</Button>}
   />
 );
 
 describe('EmptyState', () => {
   it('shows a heading, the text and the button', () => {
     render(full);
-    expect(screen.getByRole('heading', { level: 2, name: 'No recipes yet' })).toBeInTheDocument();
-    expect(screen.getByText('Save a glaze recipe to find it here.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Add a recipe' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'No files yet' })).toBeInTheDocument();
+    expect(screen.getByText('Upload a file to find it here.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Upload a file' })).toBeInTheDocument();
   });
 
   it('uses the level you ask for', () => {
-    render(<EmptyState title="No recipes yet" level={4} />);
+    render(<EmptyState title="No files yet" level={4} />);
     expect(screen.getByRole('heading', { level: 4 })).toBeInTheDocument();
   });
 
@@ -44,8 +44,8 @@ describe('EmptyState', () => {
   });
 
   it('takes another icon, or none', () => {
-    const { container, rerender } = render(<EmptyState title="Nothing" icon={<svg data-testid="mug" />} />);
-    expect(screen.getByTestId('mug')).toBeInTheDocument();
+    const { container, rerender } = render(<EmptyState title="Nothing" icon={<svg data-testid="picture" />} />);
+    expect(screen.getByTestId('picture')).toBeInTheDocument();
     rerender(<EmptyState title="Nothing" icon={null} />);
     expect(container.querySelector('svg')).toBeNull();
   });
@@ -72,7 +72,7 @@ describe('EmptyState', () => {
   });
 
   it('renders on a server', () => {
-    expect(renderToString(full)).toContain('No recipes yet');
+    expect(renderToString(full)).toContain('No files yet');
   });
 
   it.each(kinds)('has no accessibility violations (%s)', async (kind) => {
@@ -114,9 +114,9 @@ describe('EmptyState announcements', () => {
     ['notFound', true],
     ['error', true],
   ] as const)('%s is announced: %s', (kind, isAnnounced) => {
-    render(<EmptyState title="No glazes found" description="Try another word." kind={kind} />);
+    render(<EmptyState title="No files found" description="Try another word." kind={kind} />);
     wait();
-    expect(heard()).toEqual(isAnnounced ? ['No glazes found. Try another word.'] : []);
+    expect(heard()).toEqual(isAnnounced ? ['No files found. Try another word.'] : []);
   });
 
   it('can be turned on and off', () => {
@@ -128,15 +128,15 @@ describe('EmptyState announcements', () => {
 
   it('speaks once for the same words, and again for new ones', () => {
     const Example = ({ search }: { search: string }) => (
-      <StrictMode><EmptyState kind="notFound" title={`No glazes match "${search}"`} /></StrictMode>
+      <StrictMode><EmptyState kind="notFound" title={`No files match "${search}"`} /></StrictMode>
     );
     const { rerender } = render(<Example search="blu" />);
     rerender(<Example search="blu" />);
     wait();
-    expect(heard()).toEqual(['No glazes match "blu"']);
+    expect(heard()).toEqual(['No files match "blu"']);
     rerender(<Example search="blux" />);
     wait();
-    expect(heard()).toEqual(['No glazes match "blu"', 'No glazes match "blux"']);
+    expect(heard()).toEqual(['No files match "blu"', 'No files match "blux"']);
   });
 
   it('waits until loading is over', () => {

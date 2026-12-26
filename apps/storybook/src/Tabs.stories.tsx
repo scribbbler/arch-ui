@@ -51,18 +51,18 @@ export const WithDisabledTab: Story = {
 export const RichTabs: Story = {
   args: { tabs: sampleTabs, activeValue: sampleTabs[0].value, onChange: () => {} },
   render: function RichTabsStory() {
-    const [value, setValue] = useState('classes');
+    const [value, setValue] = useState('projects');
     return (
       <Tabs
-        aria-label="Studio"
+        aria-label="Workspace"
         isAnimated
         activation="manual"
         activeValue={value}
         onChange={setValue}
         endContent={<button type="button">Add</button>}
         tabs={[
-          { value: 'classes', label: 'Classes', description: '12 this week', content: 'Classes' },
-          { value: 'teachers', label: 'Teachers', description: '4 people', content: 'Teachers' },
+          { value: 'projects', label: 'Projects', description: '12 this week', content: 'Projects' },
+          { value: 'members', label: 'Members', description: '4 people', content: 'Members' },
         ]}
       />
     );

@@ -272,22 +272,22 @@ describe('numbers', () => {
 describe('text', () => {
   it('knows that some letters are wider', () => {
     expect(textWidth('WWW', 12)).toBeGreaterThan(textWidth('iii', 12));
-    expect(textWidth('陶芸教室', 12)).toBeGreaterThanOrEqual(48);
+    expect(textWidth('会議資料', 12)).toBeGreaterThanOrEqual(48);
   });
 
   it('writes a heading from the key of a column', () => {
-    expect(['month', 'first_visit', 'Clay', '_', 'élan'].map(toHeading)).toEqual(['Month', 'First visit', 'Clay', '_', 'Élan']);
+    expect(['month', 'first_visit', 'Folder', '_', 'élan'].map(toHeading)).toEqual(['Month', 'First visit', 'Folder', '_', 'Élan']);
   });
 
   it('shortens with three dots, and never cuts an emoji in half', () => {
     expect(shorten('Donaudampfschifffahrt', 60, 12)).toMatch(/^Donau.*…$/);
     expect(shorten('👩‍🎨👩‍🎨👩‍🎨👩‍🎨', 40, 12)).toBe('👩‍🎨👩‍🎨…');
-    expect(shorten('Clay', 100, 12)).toBe('Clay');
+    expect(shorten('Folder', 100, 12)).toBe('Folder');
   });
 
   it('breaks between words, over two lines at most', () => {
-    expect(wrap('Wheel throwing', 60, 12)).toEqual(['Wheel', 'throwing']);
-    expect(wrap('Hand building with slabs and coils', 80, 12)).toHaveLength(2);
+    expect(wrap('Office chairs', 60, 12)).toEqual(['Office', 'chairs']);
+    expect(wrap('Floor lamps with shades and stands', 80, 12)).toHaveLength(2);
   });
 });
 

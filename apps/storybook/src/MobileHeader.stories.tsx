@@ -31,9 +31,17 @@ export const WithAction: Story = {
   },
 };
 
+/** A main page has no way back, so the title starts at the edge of the page. */
+export const WithoutBackButton: Story = {
+  args: {
+    title: 'Orders',
+    actions: [{ label: 'More', icon: <MoreVertIcon />, onClick: () => {} }],
+  },
+};
+
 export const TwoActions: Story = {
   args: {
-    title: 'Edit the bowl',
+    title: 'Edit photo',
     onBack: () => {},
     actions: [
       { label: 'More', icon: <MoreVertIcon />, onClick: () => {} },
@@ -43,17 +51,17 @@ export const TwoActions: Story = {
 };
 
 export const LargeTitle: Story = {
-  args: { title: 'Your classes', titleSize: 'large', onBack: () => {} },
+  args: { title: 'Your orders', titleSize: 'large', onBack: () => {} },
   render: (args) => (
     <div>
       <MobileHeader {...args} />
       {Array.from({ length: 40 }, (_, index) => (
-        <p key={index}>Class {index + 1}</p>
+        <p key={index}>Order {index + 1}</p>
       ))}
     </div>
   ),
 };
 
 export const Floating: Story = {
-  args: { title: 'Kilns near you', isFloating: true, onBack: () => {} },
+  args: { title: 'Cafés near you', isFloating: true, onBack: () => {} },
 };

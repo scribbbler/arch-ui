@@ -33,6 +33,11 @@ jobs:
       - name: Check for the old name
         run: node scripts/rename-check.mjs
 
+      - name: Check that examples are plain
+        run: |
+          node --test scripts/check-examples.test.mjs
+          node scripts/check-examples.mjs
+
       - name: Check that components use tokens
         run: |
           node --test scripts/check-tokens.test.mjs

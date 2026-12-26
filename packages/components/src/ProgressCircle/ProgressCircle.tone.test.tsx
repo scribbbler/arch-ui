@@ -25,7 +25,7 @@ describe('ProgressCircle — tone and accent', () => {
   });
 
   it.each(['circle', 'pill'] as const)('gives a countdown (%s) a tone and an accent', (shape) => {
-    render(<Countdown label="Wheel" duration={60} shape={shape} tone="warning" accent="teal" isPaused={false} />);
+    render(<Countdown label="Seat" duration={60} shape={shape} tone="warning" accent="teal" isPaused={false} />);
     expect(document.querySelector('[data-own-accent="teal"]')).toHaveClass(`superui-progress-${shape}--warning`);
     expect(screen.getByRole('progressbar')).not.toHaveAttribute('tone');
   });

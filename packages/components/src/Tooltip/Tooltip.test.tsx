@@ -336,7 +336,7 @@ describe('Tooltip — opened by the app', () => {
 
   it('follows isOpen, and tells the app about Escape', () => {
     const onOpenChange = vi.fn();
-    const ui = (isOpen: boolean) => <Tooltip content="New" isOpen={isOpen} onOpenChange={onOpenChange}><button>Kiln</button></Tooltip>;
+    const ui = (isOpen: boolean) => <Tooltip content="New" isOpen={isOpen} onOpenChange={onOpenChange}><button>Share</button></Tooltip>;
     const { rerender } = render(ui(false));
     fireEvent.mouseEnter(screen.getByRole('button'));
     wait(1000);
@@ -350,7 +350,7 @@ describe('Tooltip — opened by the app', () => {
   });
 
   it('stays when the pointer passes by, and goes with a press elsewhere', () => {
-    render(<><Tooltip content="New" defaultIsOpen><button>Kiln</button></Tooltip><p>Page</p></>);
+    render(<><Tooltip content="New" defaultIsOpen><button>Share</button></Tooltip><p>Page</p></>);
     fireEvent.mouseEnter(screen.getByRole('button'));
     fireEvent.mouseLeave(screen.getByRole('button'));
     wait(1000);
@@ -366,7 +366,7 @@ describe('Tooltip — opened by the app', () => {
   });
 
   it('closes after its time, but not while people point at it', () => {
-    render(<Tooltip content="New" defaultIsOpen hideAfter={5000}><button>Kiln</button></Tooltip>);
+    render(<Tooltip content="New" defaultIsOpen hideAfter={5000}><button>Share</button></Tooltip>);
     wait(4000);
     fireEvent.mouseEnter(screen.getByRole('tooltip'));
     wait(20000);
@@ -379,15 +379,15 @@ describe('Tooltip — opened by the app', () => {
   });
 
   it('never takes away a tooltip that people opened themselves', () => {
-    render(<Tooltip content="New" delay={0} hideAfter={1000}><button>Kiln</button></Tooltip>);
+    render(<Tooltip content="New" delay={0} hideAfter={1000}><button>Share</button></Tooltip>);
     fireEvent.mouseEnter(screen.getByRole('button'));
     wait(20000);
     expect(isShown()).toBe(true);
   });
 
   it('has a close button that the Tab key reaches next', () => {
-    render(<><Tooltip content="New" defaultIsOpen hasCloseButton><button>Kiln</button></Tooltip><p>Page</p></>);
-    const trigger = screen.getByRole('button', { name: 'Kiln' });
+    render(<><Tooltip content="New" defaultIsOpen hasCloseButton><button>Share</button></Tooltip><p>Page</p></>);
+    const trigger = screen.getByRole('button', { name: 'Share' });
     const close = screen.getByRole('button', { name: 'Close tip' });
     expect(trigger).toHaveAccessibleDescription('New');
     fireEvent.pointerDown(screen.getByText('Page'));
@@ -419,7 +419,7 @@ describe('Tooltip — lines up with an end', () => {
   const place = (props: object, dir = 'ltr') => {
     Object.defineProperty(document.documentElement, 'clientWidth', { value: 1000, configurable: true });
     Object.defineProperty(document.documentElement, 'clientHeight', { value: 800, configurable: true });
-    render(<Tooltip content="Tip" showArrow {...props}><button>Kiln</button></Tooltip>);
+    render(<Tooltip content="Tip" showArrow {...props}><button>Share</button></Tooltip>);
     box(screen.getByRole('button'), { left: 400, right: 500, width: 100, top: 300, bottom: 348, height: 48 });
     const tip = screen.getByRole('tooltip');
     tip.style.direction = dir;

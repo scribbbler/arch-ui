@@ -51,7 +51,7 @@ describe('Table styles for lines and rows', () => {
     render(
       <Table caption="Sales" {...props}>
         <Tbody>
-          <Tr><Td rowSpan={2}>Kiln 1</Td><Td>May</Td></Tr>
+          <Tr><Td rowSpan={2}>Team 1</Td><Td>May</Td></Tr>
           <Tr isSelected isMarked><Td>June</Td></Tr>
         </Tbody>
       </Table>
@@ -60,20 +60,20 @@ describe('Table styles for lines and rows', () => {
 
   it('has no line under a cell that spans down to the last row', () => {
     renderRows({});
-    expect(resolveStyle(cell('Kiln 1'), 'border-block-end')).toBe('none');
+    expect(resolveStyle(cell('Team 1'), 'border-block-end')).toBe('none');
     expect(resolveStyle(cell('May'), 'border-block-end')).toContain('var(--table-divider)');
   });
 
   it('draws the line beside a cell that spans rows in every row', () => {
     renderRows({ lines: 'grid' });
-    expect(resolveStyle(cell('Kiln 1'), 'border-inline-end')).toContain('var(--table-divider)');
+    expect(resolveStyle(cell('Team 1'), 'border-inline-end')).toContain('var(--table-divider)');
     expect(resolveStyle(cell('May'), 'border-inline-start')).toContain('var(--table-divider)');
   });
 
   it('draws only the lines you ask for', () => {
     renderRows({ lines: 'vertical' });
     expect(resolveStyle(cell('May'), 'border-block-end')).toBe('none');
-    expect(resolveStyle(cell('Kiln 1'), 'border-inline-end')).toContain('var(--table-divider)');
+    expect(resolveStyle(cell('Team 1'), 'border-inline-end')).toContain('var(--table-divider)');
   });
 
   it('gives a selected row a fill, also when rows are striped', () => {
@@ -97,9 +97,9 @@ describe('Table styles for lines and rows', () => {
 
   it('keeps its size and lines out of a table inside a cell', () => {
     render(
-      <Table caption="Kilns" size="sm" lines="grid">
+      <Table caption="Teams" size="sm" lines="grid">
         <Tbody><Tr><Td>
-          <Table caption="Shelves"><Tbody><Tr><Td>Top</Td><Td>Cone 6</Td></Tr></Tbody></Table>
+          <Table caption="Tasks"><Tbody><Tr><Td>Top</Td><Td>6 left</Td></Tr></Tbody></Table>
         </Td></Tr></Tbody>
       </Table>
     );

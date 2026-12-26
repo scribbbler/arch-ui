@@ -115,7 +115,7 @@ export const ByScreenSize: Story = {
 export const Items: Story = {
   render: () => (
     <Grid columns={{ base: 1, medium: 6, xlarge: 12 }} gap="spacing-component-md">
-      <GridItem span={{ medium: 4, xlarge: 8 }}><Cell>Class</Cell></GridItem>
+      <GridItem span={{ medium: 4, xlarge: 8 }}><Cell>Product</Cell></GridItem>
       <GridItem span={{ medium: 2, xlarge: 3 }} skip={{ xlarge: 1 }}><Cell>Price</Cell></GridItem>
       <GridItem span={3} skip={{ medium: 3 }}><Cell>Skips 3</Cell></GridItem>
       <GridItem span="full"><Cell>The whole row</Cell></GridItem>

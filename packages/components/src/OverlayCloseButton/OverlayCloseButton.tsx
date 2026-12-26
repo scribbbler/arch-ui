@@ -14,11 +14,11 @@ export type OverlayCloseButtonProps = Omit<ButtonProps<'button'>, 'as' | 'ref'>;
  *
  * @example
  * <Modal isOpen={isOpen} onClose={close} hasUnsavedChanges={isDirty}>
- *   <ModalHeader onClose={close}>Edit recipe</ModalHeader>
+ *   <ModalHeader onClose={close}>Edit report</ModalHeader>
  *   <ModalBody>…</ModalBody>
  *   <ModalFooter>
  *     <OverlayCloseButton />
- *     <Button onClick={save}>Save recipe</Button>
+ *     <Button onClick={save}>Save report</Button>
  *   </ModalFooter>
  * </Modal>
  */

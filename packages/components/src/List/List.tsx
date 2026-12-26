@@ -46,7 +46,9 @@ export interface ListItemProps {
   href?: string;
   /** Where the link opens, such as '_blank'. */
   target?: string;
-  /** The component that draws the link, such as the one of your router. It gets `href`. Defaults to 'a'. */
+  /** The link of your router, for a row with an `href`. Defaults to a plain link. */
+  linkComponent?: React.ElementType;
+  /** @deprecated Use `linkComponent`. It does the same, and wins if both are set. */
   linkAs?: React.ElementType;
   /**
    * A Checkbox, Radio or Toggle without words of its own. The whole row turns it on and off, and
@@ -195,7 +197,8 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
     onClick,
     href,
     target,
-    linkAs: LinkTag = 'a',
+    linkAs,
+    linkComponent: LinkTag = linkAs ?? 'a',
     control,
     controlPlacement = 'end',
     disabled: isRowDisabled = false,

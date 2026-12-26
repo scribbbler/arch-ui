@@ -256,29 +256,29 @@ const swatch = (
 
 export const GroupsAndPictures: Story = {
   args: {
-    'aria-label': 'Glaze',
-    placeholder: 'Search for a glaze',
+    'aria-label': 'Color',
+    placeholder: 'Search for a color',
     options: [
-      { id: 'celadon', label: 'Celadon', group: 'Glossy', description: 'Pale green', media: swatch },
-      { id: 'tenmoku', label: 'Tenmoku', group: 'Glossy', description: 'Dark brown', media: swatch },
-      { id: 'shino', label: 'Shino', group: 'Matte', description: 'Milky white', media: swatch },
+      { id: 'coral', label: 'Coral', group: 'Warm', description: 'Pale orange', media: swatch },
+      { id: 'amber', label: 'Amber', group: 'Warm', description: 'Dark yellow', media: swatch },
+      { id: 'teal', label: 'Teal', group: 'Cool', description: 'Blue and green', media: swatch },
     ],
   },
 };
 
 export const SomethingNew: Story = {
-  args: { 'aria-label': 'Tools', multi: true, creatable: true, defaultValue: ['us', 'Sponge'] },
+  args: { 'aria-label': 'Countries', multi: true, creatable: true, defaultValue: ['us', 'Iceland'] },
 };
 
 export const FiveThousandOptions: Story = {
   args: {
-    'aria-label': 'Glaze',
-    options: Array.from({ length: 5000 }, (_, i) => ({ id: String(i), label: `Glaze ${i + 1}` })),
+    'aria-label': 'File',
+    options: Array.from({ length: 5000 }, (_, i) => ({ id: String(i), label: `File ${i + 1}` })),
     defaultValue: '2499',
   },
 };
 
-export const Loading: Story = { args: { 'aria-label': 'Teacher', options: [], loading: true } };
+export const Loading: Story = { args: { 'aria-label': 'Team', options: [], loading: true } };
 export const ReadOnly: Story = { args: { 'aria-label': 'Country', readOnly: true, defaultValue: 'us' } };
 
 /** Opens in a sheet when the window is narrower than 600px. */

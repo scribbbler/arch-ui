@@ -54,7 +54,7 @@ export const CustomCount: Story = {
   },
 };
 
-export const Faces: Story = { render: () => <RatingDemo aria-label="How was the class?" icon="face" size="lg" value={4} /> };
+export const Faces: Story = { render: () => <RatingDemo aria-label="How was the delivery?" icon="face" size="lg" value={4} /> };
 
 export const Hearts: Story = { render: () => <RatingDemo aria-label="How much do you like it?" icon="heart" value={3} /> };
 
@@ -76,5 +76,5 @@ export const Compact: Story = {
 };
 
 export const KeepsItsOwnValue: Story = {
-  args: { defaultValue: 3, 'aria-label': 'Rate the class' },
+  args: { defaultValue: 3, 'aria-label': 'Rate the delivery' },
 };

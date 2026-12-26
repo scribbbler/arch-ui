@@ -7,7 +7,7 @@ import { DEFAULT_START_LABELS, type AiStartLabels } from './AiChat.labels';
 import './AiChat.css';
 
 export interface AiStartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'onSelect'> {
-  /** What people can do here, such as "Ask the studio helper". */
+  /** What people can do here, such as "Ask the help assistant". */
   title: React.ReactNode;
   /** One or two sentences more. */
   description?: React.ReactNode;
@@ -29,7 +29,7 @@ export interface AiStartProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
  * The start screen of a conversation with AI.
  *
  * @example
- * <AiStart title="Ask the studio helper" suggestions={['How long does a firing take?']} onSelect={ask} />
+ * <AiStart title="Ask the help assistant" suggestions={['How long does delivery take?']} onSelect={ask} />
  */
 const AiStart = forwardRef<HTMLDivElement, AiStartProps>(function AiStart(
   { title, description, suggestions = [], onSelect, level = 2, children, labels, className, ...rest },

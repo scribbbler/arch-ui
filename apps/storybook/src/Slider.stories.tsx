@@ -108,11 +108,11 @@ export const ValueAndMarks: Story = {
     step: 10,
     defaultValue: 1000,
     showValue: 'always',
-    formatValue: (value: number) => `${value}°`,
+    formatValue: (value: number) => `€${value}`,
     marks: [
-      { value: 600, label: '600°' },
-      { value: 1000, label: 'Terracotta' },
-      { value: 1300, label: '1300°' },
+      { value: 600, label: '€600' },
+      { value: 1000, label: 'Usual' },
+      { value: 1300, label: '€1300' },
     ],
   },
 };
@@ -124,7 +124,7 @@ export const WordsAtTheEnds: Story = {
 export const TwoHandles: Story = {
   render: () => (
     <FormControl>
-      <FormLabel>Price of a class</FormLabel>
+      <FormLabel>Price</FormLabel>
       <RangeSlider
         defaultValue={[20, 60]}
         step={5}

@@ -59,7 +59,7 @@ export const EveryZone: Story = {
 
 export const YourOwnZones: Story = {
   args: {
-    zones: [{ id: 'Europe/Lisbon', label: 'Lisbon studio' }, { id: 'Asia/Tokyo', label: 'Tokyo studio' }],
+    zones: [{ id: 'Europe/Lisbon', label: 'Lisbon office' }, { id: 'Asia/Tokyo', label: 'Tokyo office' }],
     defaultValue: 'Europe/Lisbon',
     'aria-label': 'Timezone',
   },

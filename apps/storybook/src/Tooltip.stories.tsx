@@ -68,16 +68,16 @@ export const LongDelay: Story = {
 };
 
 export const WithArrow: Story = {
-  args: { content: 'Bring an apron', showArrow: true, delay: 0, children: <button>Hover or hold me</button> },
+  args: { content: 'Download as PDF', showArrow: true, delay: 0, children: <button>Hover or hold me</button> },
 };
 
 export const ShownByTheApp: Story = {
-  args: { content: 'New: book the kiln here', defaultIsOpen: true, hasCloseButton: true, showArrow: true, position: 'bottom', children: <button>Kiln times</button> },
+  args: { content: 'New: share reports here', defaultIsOpen: true, hasCloseButton: true, showArrow: true, position: 'bottom', children: <button>Reports</button> },
 };
 
 /** Closes after five seconds, but waits while you point at it. */
 export const HidesAfterAWhile: Story = {
-  args: { content: 'Drag to change the order', defaultIsOpen: true, hideAfter: 5000, children: <button>Shelf 2</button> },
+  args: { content: 'Drag to change the order', defaultIsOpen: true, hideAfter: 5000, children: <button>Folder 2</button> },
 };
 
 export const LinesUpWithAnEnd: Story = {
@@ -86,7 +86,7 @@ export const LinesUpWithAnEnd: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4rem' }}>
       {(['top', 'bottom', 'start', 'end'] as const).flatMap((position) =>
         (['start', 'center', 'end'] as const).map((align) => (
-          <Tooltip key={position + align} content="Bring an apron" showArrow position={position} align={align} delay={0}>
+          <Tooltip key={position + align} content="Download as PDF" showArrow position={position} align={align} delay={0}>
             <button style={{ inlineSize: '12rem', blockSize: '4rem' }}>{position}, {align}</button>
           </Tooltip>
         ))

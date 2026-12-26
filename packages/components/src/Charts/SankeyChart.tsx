@@ -61,7 +61,7 @@ const heightAt = (start: Point, end: Point, x: number) => start.y + (end.y - sta
  *   data={[
  *     { from: 'Website', to: 'Booked', people: 120 },
  *     { from: 'Walked in', to: 'Booked', people: 40 },
- *     { from: 'Booked', to: 'Came to class', people: 145 },
+ *     { from: 'Booked', to: 'Came to the event', people: 145 },
  *     { from: 'Booked', to: 'Canceled', people: 15 },
  *   ]}
  *   from="from"

@@ -72,8 +72,8 @@ const isOnItsWay = (status: AiMessageStatus | null) => status === 'thinking' || 
  * One message in a conversation with AI: a question from a person, or an answer.
  *
  * @example
- * <AiMessage from="person">Which clay is best for mugs?</AiMessage>
- * <AiMessage name="Studio helper" status={status} onRetry={askAgain}>{answer}</AiMessage>
+ * <AiMessage from="person">Which plan is best for a small team?</AiMessage>
+ * <AiMessage name="Help assistant" status={status} onRetry={askAgain}>{answer}</AiMessage>
  */
 const AiMessage = forwardRef<HTMLElement, AiMessageProps>(function AiMessage(
   {

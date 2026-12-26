@@ -171,11 +171,11 @@ export const Description: Story = {
 export const Links: Story = {
   render: () => (
     <List>
-      <ListItem href="#glazes" artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
-        <ListItemLabel description="24 recipes">Glazes</ListItemLabel>
+      <ListItem href="#reports" artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
+        <ListItemLabel description="24 files">Reports</ListItemLabel>
       </ListItem>
       <ListItem
-        href="#kiln"
+        href="#room"
         artwork={<StarIcon />}
         endEnhancer={
           <>
@@ -184,37 +184,37 @@ export const Links: Story = {
           </>
         }
       >
-        <ListItemLabel description="Free on Friday">Large kiln</ListItemLabel>
+        <ListItemLabel description="Free on Friday">Meeting room</ListItemLabel>
       </ListItem>
-      <ListItem href="#wheel" disabled artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
-        <ListItemLabel description="Closed for repairs">Wheel room</ListItemLabel>
+      <ListItem href="#parking" disabled artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
+        <ListItemLabel description="Closed for repairs">Parking</ListItemLabel>
       </ListItem>
       <ListItem onClick={() => {}} disabled artwork={<StarIcon />}>
-        <ListItemLabel description="Sold out">Raku evening</ListItemLabel>
+        <ListItemLabel description="Sold out">Office chair</ListItemLabel>
       </ListItem>
     </List>
   ),
 };
 
 function ChoiceRows() {
-  const [clay, setClay] = useState(true);
-  const [apron, setApron] = useState(false);
+  const [giftWrap, setGiftWrap] = useState(true);
+  const [receipt, setReceipt] = useState(false);
   const [remind, setRemind] = useState(true);
   const [day, setDay] = useState('friday');
   return (
     <>
       <List>
-        <ListItem control={<Checkbox checked={clay} onChange={(e) => setClay(e.target.checked)} />} controlPlacement="start">
-          <ListItemLabel description="2 kg of stoneware">Clay</ListItemLabel>
+        <ListItem control={<Checkbox checked={giftWrap} onChange={(e) => setGiftWrap(e.target.checked)} />} controlPlacement="start">
+          <ListItemLabel description="Paper and a ribbon">Gift wrap</ListItemLabel>
         </ListItem>
-        <ListItem control={<Checkbox checked={apron} onChange={(e) => setApron(e.target.checked)} />} controlPlacement="start">
-          <ListItemLabel description="One size">Apron</ListItemLabel>
+        <ListItem control={<Checkbox checked={receipt} onChange={(e) => setReceipt(e.target.checked)} />} controlPlacement="start">
+          <ListItemLabel description="Without prices">Gift receipt</ListItemLabel>
         </ListItem>
         <ListItem artwork={<StarIcon />} control={<Toggle checked={remind} onChange={(e) => setRemind(e.target.checked)} />}>
-          <ListItemLabel description="A day before class">Remind me</ListItemLabel>
+          <ListItemLabel description="A day before delivery">Remind me</ListItemLabel>
         </ListItem>
         <ListItem artwork={<StarIcon />} disabled control={<Toggle checked={false} onChange={() => {}} />}>
-          <ListItemLabel description="Not in your plan">Early booking</ListItemLabel>
+          <ListItemLabel description="Not in your plan">Express delivery</ListItemLabel>
         </ListItem>
       </List>
       <RadioGroup legend="Day" name="day" value={day} onChange={setDay}>
@@ -239,7 +239,7 @@ export const Loading: Story = {
       <List isLoading>{null}</List>
       <List>
         <ListItem artwork={<StarIcon />}>
-          <ListItemLabel description="24 recipes">Glazes</ListItemLabel>
+          <ListItemLabel description="24 files">Reports</ListItemLabel>
         </ListItem>
         <ListItem artwork={<StarIcon />} isLoading>{null}</ListItem>
       </List>

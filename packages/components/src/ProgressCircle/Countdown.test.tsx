@@ -28,7 +28,7 @@ describe('Countdown', () => {
   it('counts down, and calls back every second and once at the end', () => {
     const onTimeLeftChange = vi.fn();
     const onTimeout = vi.fn();
-    render(<Countdown label="Wheel held" duration={3} onTimeLeftChange={onTimeLeftChange} onTimeout={onTimeout} />);
+    render(<Countdown label="Seat held" duration={3} onTimeLeftChange={onTimeLeftChange} onTimeout={onTimeout} />);
     expect(bar()).toHaveTextContent('0:03');
     expect(bar()).toHaveAttribute('aria-valuemax', '3');
     waitSeconds(2);
@@ -44,18 +44,18 @@ describe('Countdown', () => {
   });
 
   it('runs at the same speed in StrictMode', () => {
-    render(<StrictMode><Countdown label="Wheel held" duration={60} /></StrictMode>);
+    render(<StrictMode><Countdown label="Seat held" duration={60} /></StrictMode>);
     waitSeconds(10);
     expect(bar()).toHaveTextContent('0:50');
   });
 
   it('empties the circle, from where it starts', () => {
-    render(<Countdown label="Wheel held" duration={60} defaultTimeLeft={30} />);
+    render(<Countdown label="Seat held" duration={60} defaultTimeLeft={30} />);
     expect(bar().style.getPropertyValue('--superui-progress-value')).toBe('50');
   });
 
   it('goes on from the same moment after a pause, part-seconds included', () => {
-    const example = (isPaused: boolean) => <Countdown label="Wheel held" duration={10} isPaused={isPaused} />;
+    const example = (isPaused: boolean) => <Countdown label="Seat held" duration={10} isPaused={isPaused} />;
     const { rerender } = render(example(false));
     wait(1600);
     rerender(example(true));
@@ -69,7 +69,7 @@ describe('Countdown', () => {
   });
 
   it('catches up after the browser has held back its timers', () => {
-    render(<Countdown label="Wheel held" duration={60} />);
+    render(<Countdown label="Seat held" duration={60} />);
     const now = performance.now();
     const clock = vi.spyOn(performance, 'now').mockReturnValue(now + 20000);
     act(() => vi.runOnlyPendingTimers());
@@ -81,7 +81,7 @@ describe('Countdown', () => {
     const [timeLeft, setTimeLeft] = useState(5);
     return (
       <>
-        <Countdown label="Wheel held" duration={5} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} onTimeout={onTimeout} />
+        <Countdown label="Seat held" duration={5} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} onTimeout={onTimeout} />
         <button onClick={() => setTimeLeft((seconds) => seconds + 60)}>More time</button>
       </>
     );
@@ -103,35 +103,35 @@ describe('Countdown', () => {
   });
 
   it('says when 60, 30 and 10 seconds are left, and when the time is up', () => {
-    render(<Countdown label="Wheel held" duration={62} />);
+    render(<Countdown label="Seat held" duration={62} />);
     const lines = new Set<string | null>();
     for (let i = 0; i < 64; i++) {
       wait(1000);
       heard().forEach((line) => lines.add(line));
     }
     expect([...lines]).toEqual([
-      'Wheel held, 1 minute left',
-      'Wheel held, 30 seconds left',
-      'Wheel held, 10 seconds left',
-      "Wheel held, Time's up",
+      'Seat held, 1 minute left',
+      'Seat held, 30 seconds left',
+      'Seat held, 10 seconds left',
+      "Seat held, Time's up",
     ]);
   });
 
   it('can stay quiet', () => {
-    render(<Countdown label="Wheel held" duration={2} isAnnounced={false} />);
+    render(<Countdown label="Seat held" duration={2} isAnnounced={false} />);
     waitSeconds(3);
     expect(heard()).toEqual([]);
   });
 
   it('can be a pill, with its label inside', () => {
-    render(<Countdown label="Wheel held" duration={75} shape="pill" />);
+    render(<Countdown label="Seat held" duration={75} shape="pill" />);
     expect(bar()).toHaveClass('superui-progress-pill');
-    expect(bar().firstElementChild).toHaveTextContent('Wheel held1:15');
+    expect(bar().firstElementChild).toHaveTextContent('Seat held1:15');
   });
 
   it('stops when it leaves the page', () => {
     const onTimeout = vi.fn();
-    render(<Countdown label="Wheel held" duration={2} onTimeout={onTimeout} />).unmount();
+    render(<Countdown label="Seat held" duration={2} onTimeout={onTimeout} />).unmount();
     waitSeconds(5);
     expect(onTimeout).not.toHaveBeenCalled();
   });
@@ -153,15 +153,15 @@ describe('Countdown', () => {
 
   it('passes on className, other attributes and the ref, and renders on a server', () => {
     const ref = React.createRef<HTMLDivElement>();
-    render(<Countdown ref={ref} label="Wheel held" duration={9} className="mine" data-testid="root" />);
+    render(<Countdown ref={ref} label="Seat held" duration={9} className="mine" data-testid="root" />);
     expect(screen.getByTestId('root')).toBe(ref.current);
     expect(ref.current).toHaveClass('mine');
-    expect(renderToString(<Countdown label="Wheel held" duration={9} />)).toContain('0:09');
+    expect(renderToString(<Countdown label="Seat held" duration={9} />)).toContain('0:09');
   });
 
   it.each(['circle', 'pill'] as const)('has no accessibility violations (%s)', async (shape) => {
     vi.useRealTimers();
-    const { container } = render(<Countdown label="Wheel held" duration={90} shape={shape} isPaused />);
+    const { container } = render(<Countdown label="Seat held" duration={90} shape={shape} isPaused />);
     expect(await axe(container)).toHaveNoViolations();
   });
 });

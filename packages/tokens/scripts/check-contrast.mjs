@@ -42,6 +42,8 @@ const lookup = (theme, accent) => {
 
 const surfaces = ['color.background.default', 'color.surface.raised'];
 const page = [...surfaces, 'color.background.subtle'];
+/* The greys that words can stand on: two fills, and the layer of a row or an item under the pointer. */
+const greys = ['color.background.subtle', 'color.background.muted', ...surfaces.map((surface) => [surface, 'color.background.hover'])];
 const on = (backs, front, target, use) => backs.map((back) => ({ front, back: [back].flat(), target, use }));
 const P = 'color.';
 const hover = P + 'background.hover', active = P + 'background.active', progress = P + 'background.progress';
@@ -157,10 +159,12 @@ const likeBase = [
   ...on([[P + 'action.destructive', hover], [P + 'action.destructive', active]], P + 'action.destructive-text', 4.5, 'delete button, hover and pressed'),
   ...on([[surfaces[0], hover], [surfaces[0], active], [P + 'action.secondary', hover], [P + 'action.secondary', active]], P + 'action.destructive-quiet-text', 4.5, 'quiet delete button, hover and pressed'),
 ];
+likeBase.push(...on(greys, P + 'text.link-visited', 4.5, 'visited link on grey'));
 const likeBaseAccent = [
   ...on([[P + 'accent.subtle', hover]], P + 'text.default', 7, 'main text on a chosen row, pointer over'),
   ...on([[P + 'accent.fill', P + 'accent.layer-hover'], [P + 'accent.fill', P + 'accent.layer-active']], P + 'accent.fill-text', 4.5, 'main button, hover and pressed'),
   ...on(surfaces, P + 'accent.text-active', 4.5, 'link, pressed'),
+  ...['text', 'text-hover', 'text-active'].flatMap((n) => on(greys, `${P}accent.${n}`, 4.5, `${{ text: 'link', 'text-hover': 'link, pointer over', 'text-active': 'link, pressed' }[n]}, on grey`)),
 ];
 
 /* The lowest contrast each exception may have: what it had when it was accepted, rounded down. Below it, or without
@@ -187,13 +191,50 @@ const floors = {
   'dark teal: color.accent.fill-text on color.accent.fill + color.accent.layer-hover': 4.01,
   'dark teal: color.accent.fill-text on color.accent.fill + color.accent.layer-active': 3.68,
 };
+/* Links on grey that miss their target and wait for the owner's decision, because the fix changes how an accent looks
+   on white too. The numbers only keep them from getting worse. */
+const undecided = {
+  'light black: color.text.link-visited on color.background.subtle': 4.33,
+  'light black: color.text.link-visited on color.background.muted': 3.92,
+  'light black: color.text.link-visited on color.background.default + color.background.hover': 4.40,
+  'light black: color.text.link-visited on color.surface.raised + color.background.hover': 4.40,
+  'light blue: color.accent.text on color.background.subtle': 4.12,
+  'light blue: color.accent.text on color.background.muted': 3.73,
+  'light blue: color.accent.text on color.background.default + color.background.hover': 4.19,
+  'light blue: color.accent.text on color.surface.raised + color.background.hover': 4.19,
+  'light green: color.accent.text on color.background.subtle': 4.34,
+  'light green: color.accent.text on color.background.muted': 3.93,
+  'light green: color.accent.text on color.background.default + color.background.hover': 4.41,
+  'light green: color.accent.text on color.surface.raised + color.background.hover': 4.41,
+  'light magenta: color.accent.text on color.background.subtle': 4.36,
+  'light magenta: color.accent.text on color.background.muted': 3.95,
+  'light magenta: color.accent.text on color.background.default + color.background.hover': 4.43,
+  'light magenta: color.accent.text on color.surface.raised + color.background.hover': 4.43,
+  'light purple: color.accent.text on color.background.subtle': 4.22,
+  'light purple: color.accent.text on color.background.muted': 3.83,
+  'light purple: color.accent.text on color.background.default + color.background.hover': 4.29,
+  'light purple: color.accent.text on color.surface.raised + color.background.hover': 4.29,
+  'light teal: color.accent.text on color.background.subtle': 4.28,
+  'light teal: color.accent.text on color.background.muted': 3.88,
+  'light teal: color.accent.text on color.background.default + color.background.hover': 4.35,
+  'light teal: color.accent.text on color.surface.raised + color.background.hover': 4.35,
+  'dark black: color.accent.text-active on color.background.subtle': 4.32,
+  'dark black: color.accent.text-active on color.background.muted': 3.48,
+  'dark black: color.accent.text-active on color.background.default + color.background.hover': 4.07,
+  'dark black: color.accent.text-active on color.surface.raised + color.background.hover': 3.16,
+  'dark blue: color.accent.text on color.surface.raised + color.background.hover': 4.45,
+  'dark green: color.accent.text on color.surface.raised + color.background.hover': 4.47,
+  'dark magenta: color.accent.text on color.surface.raised + color.background.hover': 4.33,
+  'dark purple: color.accent.text on color.surface.raised + color.background.hover': 4.40,
+  'dark teal: color.accent.text on color.surface.raised + color.background.hover': 4.40,
+};
 const keyOf = ({ theme, accent, front, back }) => `${theme} ${accent}: ${front} on ${back.join(' + ')}`;
 
 const results = [];
 for (const theme of ['light', 'dark']) {
   const run = (set, accent) => {
     const value = lookup(theme, accent);
-    for (const pair of set) results.push({ theme, accent, ...pair, floor: floors[keyOf({ theme, accent, ...pair })], base: likeBase.includes(pair) || likeBaseAccent.includes(pair), ratio: contrast(value(pair.front), value('color.background.default'), ...pair.back.map(value)) });
+    for (const pair of set) results.push({ theme, accent, ...pair, floor: { ...floors, ...undecided }[keyOf({ theme, accent, ...pair })], base: likeBase.includes(pair) || likeBaseAccent.includes(pair), ratio: contrast(value(pair.front), value('color.background.default'), ...pair.back.map(value)) });
   };
   run([...pairs, ...blackPairs, ...likeBase, ...accepted], 'black');
   for (const accent of Object.keys(accents)) run([...accentPairs, ...likeBaseAccent], accent);
@@ -206,8 +247,9 @@ for (const accent of Object.keys(accents)) {
 }
 const missed = results.filter((r) => r.ratio < r.target || !r.target);
 const isKept = (r) => (r.base || !r.target) && r.ratio >= r.floor;
-const failed = missed.filter((r) => !isKept(r)), kept = missed.filter((r) => isKept(r) && r.target);
-const stale = Object.keys(floors).filter((key) => !missed.some((r) => keyOf(r) === key));
+const failed = missed.filter((r) => !isKept(r));
+const [kept, waiting] = [false, true].map((isWaiting) => missed.filter((r) => isKept(r) && r.target && keyOf(r) in undecided === isWaiting));
+const stale = Object.keys({ ...floors, ...undecided }).filter((key) => !missed.some((r) => keyOf(r) === key));
 if (args.includes('--json')) console.log(JSON.stringify(results, null, 1));
 else {
   const show = (r) => `  ${r.ratio.toFixed(2).padStart(5)}  need ${r.base && r.floor ? `${r.target}, floor ${r.floor}` : r.target || `floor ${r.floor}`}  ${r.theme.padEnd(5)} ${r.accent.padEnd(8)} ${r.use}: ${r.front} on ${r.back.join(' + ')}`;
@@ -224,7 +266,8 @@ else {
   }
   console.log('\nBelow target by choice:'); results.filter((r) => !r.target).forEach((r) => console.log(show(r)));
   console.log(`\nAccepted exceptions, below target (${kept.length}):`); kept.forEach((r) => console.log(show(r)));
-  console.log(`\n${results.length} pairs checked, ${failed.length} below target, ${kept.length} accepted exceptions.`); failed.forEach((r) => console.log(show(r)));
+  console.log(`\nWaiting for a decision, below target (${waiting.length}):`); waiting.forEach((r) => console.log(show(r)));
+  console.log(`\n${results.length} pairs checked, ${failed.length} below target, ${kept.length} accepted exceptions, ${waiting.length} waiting for a decision.`); failed.forEach((r) => console.log(show(r)));
   stale.forEach((key) => console.log(`  No longer an exception, so remove its floor: ${key}`));
 }
 process.exitCode = failed.length || stale.length ? 1 : 0;

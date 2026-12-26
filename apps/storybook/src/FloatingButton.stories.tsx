@@ -37,7 +37,7 @@ export const InTheWindow: Story = {
   render: (args) => (
     <div style={{ minBlockSize: '150vh' }}>
       <FloatingButton {...args} />
-      <p>Your bookings</p>
+      <p>Your orders</p>
     </div>
   ),
 };

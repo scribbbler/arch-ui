@@ -22,3 +22,18 @@ describe('Grid — align', () => {
     expect(screen.getByText('Plain')).not.toHaveClass('superui-grid-item--aligned');
   });
 });
+
+describe('Grid — wide content', () => {
+  it('breaks long words and shrinks pictures, unless a class says otherwise', () => {
+    render(
+      <Grid data-testid="grid">
+        <img src="a.png" alt="straight" />
+        <div><img src="a.png" alt="sized" width={600} height={300} /></div>
+      </Grid>
+    );
+    expect(resolveStyle(screen.getByTestId('grid'), 'overflow-wrap')).toBe('break-word');
+    expect(resolveStyle(screen.getByAltText('straight'), 'max-inline-size')).toBe('100%');
+    expect(resolveStyle(screen.getByAltText('straight'), 'block-size')).toBe('');
+    expect(resolveStyle(screen.getByAltText('sized'), 'block-size')).toBe('auto');
+  });
+});

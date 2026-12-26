@@ -9,7 +9,7 @@ const dialog = () => screen.getByRole('dialog');
 describe('Sheet — more heights', () => {
   it('goes up to the whole screen, in order, and says so', () => {
     const onHeightChange = vi.fn();
-    render(<Sheet isOpen onClose={() => {}} title="Classes" heights={['full', 'small', 'xlarge']} onHeightChange={onHeightChange} />);
+    render(<Sheet isOpen onClose={() => {}} title="Orders" heights={['full', 'small', 'xlarge']} onHeightChange={onHeightChange} />);
     const handle = screen.getByRole('button', { name: 'Resize' });
     fireEvent.click(handle);
     fireEvent.click(handle);
@@ -20,13 +20,13 @@ describe('Sheet — more heights', () => {
   });
 
   it('takes sizes of the app, and keeps the names', () => {
-    render(<Sheet isOpen onClose={() => {}} title="Classes" heights={['small', 'medium']} heightSizes={{ small: '12rem' }} />);
+    render(<Sheet isOpen onClose={() => {}} title="Orders" heights={['small', 'medium']} heightSizes={{ small: '12rem' }} />);
     expect(dialog().style.getPropertyValue('--sheet-height-small')).toBe('12rem');
     expect(dialog()).toHaveClass('superui-sheet--height-small');
   });
 
   it('has no inline style without them', () => {
-    render(<Sheet isOpen onClose={() => {}} title="Classes" heights={['small', 'medium']} />);
+    render(<Sheet isOpen onClose={() => {}} title="Orders" heights={['small', 'medium']} />);
     expect(dialog()).not.toHaveAttribute('style');
   });
 
@@ -43,7 +43,7 @@ describe('Sheet — more heights', () => {
 
     it('leaves nothing behind when it closes in the middle, and hides the handle from nobody', () => {
       const ui = (isOpen: boolean) => (
-        <Sheet isOpen={isOpen} onClose={() => {}} title="Classes" heights={['small', 'medium']} heightSizes={{ small: '192px' }} />
+        <Sheet isOpen={isOpen} onClose={() => {}} title="Orders" heights={['small', 'medium']} heightSizes={{ small: '192px' }} />
       );
       const { rerender } = render(ui(true));
       const handle = screen.getByRole('button', { name: 'Resize' });

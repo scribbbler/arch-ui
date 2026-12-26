@@ -76,14 +76,21 @@ describe('ButtonDock — position', () => {
     render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
     expect(dock()).toHaveClass('superui-button-dock--sticky');
   });
+
+  it('keeps its place in the page when sticky, so it covers nothing at the end', () => {
+    const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css']);
+    render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
+    expect(getStyle(dock() as HTMLElement, 'position')).toBe('sticky');
+    expect(getStyle(dock() as HTMLElement, 'inset-block-end')).toBe('0px');
+  });
 });
 
 /* ─── Accessibility ──────────────────────────────────────────────────────────── */
 
 describe('ButtonDock — accessibility', () => {
   it('is not the footer of the page, so it can be next to one', async () => {
-    const { container } = render(<><ButtonDock primaryAction={<button>Save</button>} /><footer>Studio</footer></>);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Studio');
+    const { container } = render(<><ButtonDock primaryAction={<button>Save</button>} /><footer>Contact</footer></>);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Contact');
     expect(dock()).not.toHaveAttribute('role');
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -295,8 +295,8 @@ describe('Textarea — accessibility', () => {
 
 describe('Textarea — clear button and height', () => {
   it.each([
-    ['keeps its own text', { defaultValue: 'Raku' }],
-    ['is controlled', { value: 'Raku' }],
+    ['keeps its own text', { defaultValue: 'Draft' }],
+    ['is controlled', { value: 'Draft' }],
   ])('clears with one change when it %s', async (_name, props) => {
     const onChange = vi.fn((e: React.ChangeEvent<HTMLTextAreaElement>) => e.target.value);
     render(<Textarea aria-label="Note" clearable onChange={onChange} {...props} />);

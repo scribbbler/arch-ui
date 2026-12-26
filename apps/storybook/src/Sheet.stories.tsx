@@ -46,12 +46,12 @@ export const Steps: Story = {
 
 export const SidePanelWhenWide: Story = {
   ...Default,
-  args: { isOpen: true, title: 'Raku for beginners', wideLayout: 'side', children: 'Friday at ten. Bring an apron.' },
+  args: { isOpen: true, title: 'Team meeting', wideLayout: 'side', children: 'Friday at ten. Bring your laptop.' },
 };
 
 export const UpToTheWholeScreen: Story = {
   ...Default,
-  args: { isOpen: true, title: 'All classes', heights: ['medium', 'xlarge', 'full'], closeOnSwipe: true, children: 'Pull it up to fill the screen.' },
+  args: { isOpen: true, title: 'All orders', heights: ['medium', 'xlarge', 'full'], closeOnSwipe: true, children: 'Pull it up to fill the screen.' },
 };
 
 export const OwnSizes: Story = {

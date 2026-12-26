@@ -31,6 +31,11 @@
       "default": "undefined",
       "description": "When provided with clickable=true, renders the card as an <a> element."
     },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for a card with clickable and href. It gets the href."
+    },
     "onClick": {
       "type": "() => void",
       "default": "undefined",

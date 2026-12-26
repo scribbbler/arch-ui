@@ -100,17 +100,17 @@ describe('TableSemantic — forwardRef', () => {
 
 describe('TableSemantic — lines, height and sorting', () => {
   const resolveStyle = createStyleResolver(['Table/Table.css', 'TableSemantic/TableSemantic.css']);
-  const renderFirings = (props: React.ComponentProps<typeof TableSemantic> = {}) => {
+  const renderProjects = (props: React.ComponentProps<typeof TableSemantic> = {}) => {
     const onSort = vi.fn();
     const view = render(
       <TableSemantic {...props}>
-        <caption>Firings</caption>
+        <caption>Projects</caption>
         <thead>
           <tr>
             <th scope="col" aria-sort="ascending">
-              <TableSortButton direction="asc" onClick={onSort}>Kiln</TableSortButton>
+              <TableSortButton direction="asc" onClick={onSort}>Team</TableSortButton>
             </th>
-            <th scope="col">Cone</th>
+            <th scope="col">Tasks</th>
           </tr>
         </thead>
         <tbody>
@@ -127,30 +127,30 @@ describe('TableSemantic — lines, height and sorting', () => {
     ['grid', 'superui-table-semantic--grid'],
     ['none', 'superui-table-semantic--clean'],
   ] as const)('draws lines="%s"', (lines, name) => {
-    renderFirings({ lines });
+    renderProjects({ lines });
     expect(screen.getByRole('table')).toHaveClass(name);
   });
 
   it('draws only the lines you ask for', () => {
-    const { unmount } = renderFirings({ lines: 'vertical' });
+    const { unmount } = renderProjects({ lines: 'vertical' });
     expect(resolveStyle(screen.getByText('Small'), 'border-block-end')).toBe('none');
     expect(resolveStyle(screen.getByText('Small'), 'border-inline-end')).toContain('var(--table-divider)');
     unmount();
-    renderFirings({ lines: 'grid' });
+    renderProjects({ lines: 'grid' });
     expect(resolveStyle(screen.getByText('Large'), 'border-block-end')).toContain('var(--table-divider)');
   });
 
   it('limits its height on the frame, and passes other attributes to the table', () => {
-    renderFirings({ maxHeight: '200px', id: 'firings' });
-    const table = screen.getByRole('table', { name: 'Firings' });
-    expect(table).toHaveAttribute('id', 'firings');
+    renderProjects({ maxHeight: '200px', id: 'projects' });
+    const table = screen.getByRole('table', { name: 'Projects' });
+    expect(table).toHaveAttribute('id', 'projects');
     expect(table.parentElement?.style.getPropertyValue('--superui-table-semantic-max-height')).toBe('200px');
   });
 
   it('has a sort button that fills the header', async () => {
     const user = userEvent.setup();
-    const { container, onSort } = renderFirings({ size: 'compact' });
-    const button = screen.getByRole('button', { name: 'Kiln' });
+    const { container, onSort } = renderProjects({ size: 'compact' });
+    const button = screen.getByRole('button', { name: 'Team' });
     await user.click(button);
     expect(onSort).toHaveBeenCalledOnce();
     expect(resolveStyle(button.parentElement as Element, 'padding')).toBe('0px');

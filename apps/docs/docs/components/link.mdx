@@ -144,6 +144,7 @@ export function FirstSteps() {
 ## Rules
 
 - Always set `href`. Use a `Button` for an action.
+- Set `linkComponent` to the link of your router, so the page doesn't load again.
 - For a new tab, set both `external` and `target="_blank"`. `external` alone only adds the icon.
 - Don't use `animateUnderline` in a sentence. There is no line until people point at it.
 - Use `<Button as="a" href="…">` for a link that looks like a button.
@@ -158,11 +159,22 @@ export function FirstSteps() {
 </Link>
 ```
 
+### Link of your router
+
+```tsx
+import NextLink from 'next/link';
+
+<Link href="/classes" linkComponent={NextLink}>All classes</Link>
+```
+
+It gets the `href`. If your router uses another name, such as `to`, pass a small component that turns one into the other.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `href` | `string` | Required | |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router |
 | `variant` | `'default' \| 'subtle' \| 'inverse'` | `'default'` | |
 | `external` | `boolean` | `false` | Adds the icon. With `target="_blank"` it also adds "(opens in new tab)" for screen readers. |
 | `animateUnderline` | `boolean` | `false` | The line grows in under the mouse. Touch screens always show it. |

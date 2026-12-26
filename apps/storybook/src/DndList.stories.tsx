@@ -48,11 +48,11 @@ export const Removable: Story = {
 };
 
 const steps = [
-  { id: 'wedge', label: 'Wedge the clay' },
-  { id: 'center', label: 'Center it on the wheel' },
-  { id: 'open', label: 'Open it up' },
-  { id: 'pull', label: 'Pull the walls' },
-  { id: 'trim', label: 'Trim the foot' },
+  { id: 'draft', label: 'Write a draft' },
+  { id: 'photos', label: 'Add photos' },
+  { id: 'links', label: 'Check the links' },
+  { id: 'review', label: 'Ask for a review' },
+  { id: 'publish', label: 'Publish the page' },
 ];
 
 export const MoveButtons: Story = {
@@ -61,6 +61,6 @@ export const MoveButtons: Story = {
 
 export const LongList: Story = {
   render: () => (
-    <DndListDemo aria-label="Shelf" items={Array.from({ length: 24 }, (_, i) => ({ id: String(i), label: `Bowl ${i + 1}` }))} />
+    <DndListDemo aria-label="Files" items={Array.from({ length: 24 }, (_, i) => ({ id: String(i), label: `File ${i + 1}` }))} />
   ),
 };

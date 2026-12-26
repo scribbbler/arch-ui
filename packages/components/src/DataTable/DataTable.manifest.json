@@ -231,15 +231,15 @@
   "examples": [
     {
       "title": "Search, sort and filter",
-      "code": "<DataTable caption=\"Firings\" columns={columns} data={firings} sortable isSearchable />"
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} sortable isSearchable />"
     },
     {
       "title": "Select and act",
-      "code": "<DataTable caption=\"Firings\" columns={columns} data={firings} isSelectable renderBulkActions={({ selectedIds }) => <Button size=\"mini\" onClick={() => remove(selectedIds)}>Delete</Button>} />"
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} isSelectable renderBulkActions={({ selectedIds }) => <Button size=\"mini\" onClick={() => remove(selectedIds)}>Delete</Button>} />"
     },
     {
       "title": "Thousands of rows",
-      "code": "<DataTable caption=\"Firings\" columns={columns} data={firings} maxHeight=\"480px\" isSearchable />"
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} maxHeight=\"480px\" isSearchable />"
     }
   ],
   "relatedComponents": [

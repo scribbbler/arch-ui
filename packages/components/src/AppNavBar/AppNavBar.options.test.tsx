@@ -9,18 +9,18 @@ import { AppNavBar, type AppNavBarProps, type NavItem } from './AppNavBar';
 const ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
   {
-    label: 'Classes',
+    label: 'Finance',
     items: [
-      { label: 'Raku', href: '/raku', description: 'Hot and fast' },
-      { label: 'Glazing', href: '/glazing', content: <><b>Glazing</b> for all</> },
+      { label: 'Invoices', href: '/invoices', description: 'Sent and paid' },
+      { label: 'Reports', href: '/reports', content: <><b>Reports</b> for all</> },
     ],
   },
-  { label: 'Teachers', href: '/teachers' },
+  { label: 'Team', href: '/team' },
 ];
-const start = (props: Partial<AppNavBarProps> = {}) => render(<AppNavBar title="Kiln Street" items={ITEMS} {...props} />);
+const start = (props: Partial<AppNavBarProps> = {}) => render(<AppNavBar title="Workspace" items={ITEMS} {...props} />);
 /* The stylesheet hides it on the wide screen of the test page. */
 const menuButton = () => document.querySelector('.superui-app-nav-bar__side-menu-btn') as HTMLButtonElement;
-const group = () => screen.getByRole('button', { name: 'Classes' });
+const group = () => screen.getByRole('button', { name: 'Finance' });
 
 describe('AppNavBar — second level', () => {
   it('shows the links of a group, and hides them again', async () => {
@@ -28,13 +28,13 @@ describe('AppNavBar — second level', () => {
     expect(group()).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(group());
     expect(group()).toHaveAttribute('aria-expanded', 'true');
-    const panel = screen.getByRole('list', { name: 'Classes' });
+    const panel = screen.getByRole('list', { name: 'Finance' });
     expect(group()).toHaveAttribute('aria-controls', panel.id);
     expect(within(panel).getAllByRole('link')).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'Glazing for all' })).toHaveAttribute('href', '/glazing');
+    expect(screen.getByRole('link', { name: 'Reports for all' })).toHaveAttribute('href', '/reports');
     expect(await axe(container)).toHaveNoViolations();
     await userEvent.click(group());
-    expect(screen.queryByRole('list', { name: 'Classes' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'Finance' })).not.toBeInTheDocument();
   });
 
   it('closes with Escape and gives focus back, without closing a dialog around it', async () => {
@@ -42,7 +42,7 @@ describe('AppNavBar — second level', () => {
     render(<div onKeyDown={onKeyDown} role="presentation"><AppNavBar items={ITEMS} /></div>);
     await userEvent.click(group());
     await userEvent.tab();
-    expect(screen.getByRole('link', { name: /Raku/ })).toHaveFocus();
+    expect(screen.getByRole('link', { name: /Invoices/ })).toHaveFocus();
     onKeyDown.mockClear();
     await userEvent.keyboard('{Escape}');
     expect(group()).toHaveFocus();
@@ -53,18 +53,18 @@ describe('AppNavBar — second level', () => {
   it('closes when focus or a press goes elsewhere, and after a link', async () => {
     start();
     await userEvent.click(group());
-    fireEvent.focusIn(screen.getByRole('link', { name: 'Teachers' }));
+    fireEvent.focusIn(screen.getByRole('link', { name: 'Team' }));
     expect(group()).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(group());
     fireEvent.mouseDown(document.body);
     expect(group()).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(group());
-    fireEvent.click(screen.getByRole('link', { name: /Raku/ }));
+    fireEvent.click(screen.getByRole('link', { name: /Invoices/ }));
     expect(group()).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('marks the group of the current page', () => {
-    start({ items: [{ label: 'Classes', items: [{ label: 'Raku', href: '/raku', active: true }] }] });
+    start({ items: [{ label: 'Finance', items: [{ label: 'Invoices', href: '/invoices', active: true }] }] });
     expect(group()).toHaveAttribute('aria-current', 'true');
     expect(group()).toHaveClass('superui-app-nav-bar__item--active');
   });
@@ -94,25 +94,25 @@ describe('AppNavBar — phone menu', () => {
     expect(menuButton()).toHaveAttribute('aria-label', 'Menu');
     expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(menuButton());
-    const dialog = screen.getByRole('dialog', { name: 'Kiln Street' });
+    const dialog = screen.getByRole('dialog', { name: 'Workspace' });
     expect(within(dialog).getByRole('navigation', { name: 'Menu' })).toBeInTheDocument();
-    expect(within(within(dialog).getByRole('list', { name: 'Classes' })).getAllByRole('link')).toHaveLength(2);
+    expect(within(within(dialog).getByRole('list', { name: 'Finance' })).getAllByRole('link')).toHaveLength(2);
     expect(await axe(baseElement, { rules: { region: { enabled: false } } })).toHaveNoViolations();
-    fireEvent.click(within(dialog).getByRole('link', { name: 'Teachers' }));
+    fireEvent.click(within(dialog).getByRole('link', { name: 'Team' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
   it('renders on the server', () => {
-    expect(renderToString(<AppNavBar items={ITEMS} hasPhoneMenu person={{ name: 'Ada Clay', items: [] }} />)).toContain('Ada Clay');
+    expect(renderToString(<AppNavBar items={ITEMS} hasPhoneMenu person={{ name: 'Ada Reed', items: [] }} />)).toContain('Ada Reed');
   });
 });
 
 describe('AppNavBar — person and words', () => {
   it('opens the menu of the person', async () => {
     const onItemSelect = vi.fn();
-    const { container } = start({ person: { name: 'Ada Clay', items: [{ label: 'Sign out' }], onItemSelect } });
+    const { container } = start({ person: { name: 'Ada Reed', items: [{ label: 'Sign out' }], onItemSelect } });
     expect(await axe(container)).toHaveNoViolations();
-    await userEvent.click(screen.getByRole('button', { name: 'Ada Clay, your account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Ada Reed, your account' }));
     await userEvent.click(screen.getByRole('menuitem', { name: 'Sign out' }));
     expect(onItemSelect).toHaveBeenCalledWith(expect.objectContaining({ label: 'Sign out' }));
   });

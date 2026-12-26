@@ -91,7 +91,7 @@ const toSeconds = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
  *
  * @example
  * <ButtonTimed initialTime={60} moreTime={30} onTimeout={release} onClick={confirm}>
- *   Confirm your wheel
+ *   Confirm your seat
  * </ButtonTimed>
  */
 const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function ButtonTimed(

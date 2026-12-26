@@ -121,13 +121,13 @@ export const WORDS: Record<string, [who: string, problem: string, fix: string]> 
 };
 
 const EXAMPLES: Record<string, string> = {
-  'aria-dialog-name': '<div role="dialog" aria-label="Book a class">',
+  'aria-dialog-name': '<div role="dialog" aria-label="Delete file">',
   'aria-input-field-name': '<label for="name">Name</label>\n<input id="name">',
   'button-name': '<button aria-label="Close">',
-  'document-title': '<title>Your bookings</title>',
-  'heading-order': '<h1>Classes</h1>\n<h2>This week</h2>',
+  'document-title': '<title>Your orders</title>',
+  'heading-order': '<h1>Orders</h1>\n<h2>This week</h2>',
   'html-has-lang': '<html lang="en">',
-  'image-alt': '<img src="bowl.jpg" alt="A blue bowl with a crackle glaze">',
+  'image-alt': '<img src="lake.jpg" alt="A lake with hills behind it">',
   label: '<label for="name">Name</label>\n<input id="name">',
   'landmark-one-main': '<main>The main content</main>',
   'link-name': '<a href="/cart" aria-label="Your cart">',

@@ -230,6 +230,7 @@ export function DeliveryPicker() {
 - In a `TileGroup`, give each tile a `value`.
 - With `multiple`, `value` and `onChange` use an array.
 - Use `href` or `onClick` for a shortcut, not in a group.
+- Set `linkComponent` to the link of your router, so the page doesn't load again.
 - Never put another control inside a tile, also not a switch in `endContent`. For a row with a switch, use a [list](/components/list).
 - Use `alt=""` for a picture that repeats the label.
 
@@ -247,6 +248,7 @@ export function DeliveryPicker() {
 | `children` | `ReactNode` | | Your own content, below the text |
 | `value` | `string` | | Needed in a `TileGroup` |
 | `href` | `string` | | Makes it a link |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for a tile with `href` |
 | `onClick` | `(event) => void` | | Makes it a button |
 | `selected` | `boolean` | `false` | For a tile on its own |
 | `defaultSelected` | `boolean` |  | Whether it is selected at the start, if a tile on its own keeps that itself. |

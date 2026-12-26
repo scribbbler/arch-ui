@@ -36,7 +36,7 @@ export interface ScatterChartProps extends Omit<ChartBaseProps, 'unit' | 'format
   bubble?: string;
   /** What those numbers are. Defaults to `bubble`, with a capital letter. */
   bubbleName?: string;
-  /** The column that puts dots into groups, such as a type of clay. */
+  /** The column that puts dots into groups, such as a type of file. */
   group?: string;
   /** The column with the name of each dot. */
   name?: string;
@@ -67,10 +67,10 @@ interface Item {
  *
  * @example
  * <ScatterChart
- *   title="Firing time and temperature"
- *   summary="Hotter firings take longer."
- *   data={[{ temperature: 1000, hours: 8 }, { temperature: 1220, hours: 11 }]}
- *   x="temperature"
+ *   title="Delivery time and distance"
+ *   summary="Longer distances take more time."
+ *   data={[{ distance: 1000, hours: 8 }, { distance: 1220, hours: 11 }]}
+ *   x="distance"
  *   y="hours"
  * />
  */

@@ -49,12 +49,12 @@ const box = () => document.querySelector('.superui-toast');
 describe('Changing an open toast', () => {
   it('goes from saving to saved in the same place, and keeps what you leave out', () => {
     start();
-    const saving = open({ title: 'Saving', description: 'Blue bowl', isLoading: true });
+    const saving = open({ title: 'Saving', description: 'Sales report', isLoading: true });
     const before = box();
     expect(before?.querySelector('.superui-loading-mark--turning')).not.toBeNull();
     expect(update(saving, { title: 'Saved', variant: 'success', isLoading: false })).toBe(true);
     expect(box()).toBe(before);
-    expect(screen.getByRole('status')).toHaveTextContent('SavedBlue bowl');
+    expect(screen.getByRole('status')).toHaveTextContent('SavedSales report');
     expect(before?.querySelector('.superui-loading-mark')).toBeNull();
     expect(before?.querySelector('.superui-toast__status-icon')).not.toBeNull();
   });
@@ -173,7 +173,7 @@ describe('The time stops', () => {
 
   it('for a snackbar too', () => {
     start();
-    act(() => { snackbar({ message: 'Bowl deleted', autoHideDuration: 1000 }); });
+    act(() => { snackbar({ message: 'File deleted', autoHideDuration: 1000 }); });
     const bar = screen.getByRole('status');
     fireEvent.mouseEnter(bar);
     wait(5000);

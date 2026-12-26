@@ -35,16 +35,16 @@ const SINGLE: Slot = { color: 'single', index: 0 };
 /**
  * Histogram
  *
- * Shows how often numbers fall in each range, such as how long firings take.
+ * Shows how often numbers fall in each range, such as how long deliveries take.
  * `format` writes the ranges, and `unit` says what is counted.
  *
  * @example
  * <Histogram
- *   title="How long firings take"
- *   summary="Most firings take 8 to 10 hours."
+ *   title="How long deliveries take"
+ *   summary="Most deliveries take 8 to 10 hours."
  *   data={[{ hours: 8.5 }, { hours: 9.1 }, { hours: 11 }]}
  *   x="hours"
- *   unit="firings"
+ *   unit="deliveries"
  * />
  */
 export const Histogram = forwardRef<HTMLElement, HistogramProps>(function Histogram(

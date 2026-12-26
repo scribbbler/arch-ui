@@ -30,6 +30,20 @@ describe('ProgressBar — rendering', () => {
   });
 });
 
+describe('ProgressBar — name', () => {
+  it('takes aria-label as its name, and label wins', () => {
+    const { rerender } = render(<ProgressBar aria-label="Upload" />);
+    expect(screen.getByRole('progressbar', { name: 'Upload' })).toBeInTheDocument();
+    rerender(<ProgressBar aria-label="Upload" label="Photos" />);
+    expect(screen.getByRole('progressbar', { name: 'Photos' })).toBeInTheDocument();
+  });
+
+  it('can take its name from a visible heading', () => {
+    render(<><h2 id="title">Storage</h2><ProgressBar aria-labelledby="title" /></>);
+    expect(screen.getByRole('progressbar', { name: 'Storage' })).not.toHaveAttribute('aria-label');
+  });
+});
+
 /* ─── Value and width ────────────────────────────────────────────────────────── */
 
 describe('ProgressBar — value', () => {

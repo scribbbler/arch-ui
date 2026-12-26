@@ -36,8 +36,8 @@ export interface AiIntroProps extends Omit<React.HTMLAttributes<HTMLElement>, 't
  *
  * @example
  * <AiIntro
- *   title="Meet the studio helper"
- *   can={['Find a class that suits you']}
+ *   title="Meet the help assistant"
+ *   can={['Find an order or an invoice']}
  *   cannot={['Book or cancel for you']}
  *   onDone={rememberIntro}
  * />

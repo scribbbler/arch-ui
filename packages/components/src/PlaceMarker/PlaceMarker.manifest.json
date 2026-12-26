@@ -25,7 +25,7 @@
     "name": {
       "type": "string",
       "required": true,
-      "description": "What is there, such as \"Clay shop\" or \"North door\"."
+      "description": "What is there, such as \"Flower shop\" or \"North door\"."
     },
     "kind": {
       "type": "'place' | 'entrance'",

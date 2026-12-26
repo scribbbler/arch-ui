@@ -345,9 +345,9 @@ describe('Select — initial selection', () => {
 describe('Select — read-only', () => {
   it('keeps the keys from changing it, and can still be reached', () => {
     render(
-      <Select aria-label="Clay" readOnly defaultValue="b" name="clay">
-        <option value="a">Stoneware</option>
-        <option value="b">Porcelain</option>
+      <Select aria-label="Team" readOnly defaultValue="b" name="team">
+        <option value="a">Design</option>
+        <option value="b">Sales</option>
       </Select>
     );
     const select = screen.getByRole('combobox');

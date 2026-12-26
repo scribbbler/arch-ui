@@ -24,6 +24,8 @@ export interface TileProps {
   value?: string;
   /** Makes it a link to this address. */
   href?: string;
+  /** The link of your router, for a tile with an `href`. Defaults to a plain link. */
+  linkComponent?: React.ElementType;
   /** Makes it a button that does something, without a selected state. */
   onClick?: React.MouseEventHandler<HTMLElement>;
   /** Disables the tile, preventing interaction. */
@@ -62,9 +64,9 @@ export interface TileProps {
  * a link, with `onClick` a button, and otherwise a button that stays pressed.
  *
  * @example
- * <TileGroup legend="Class" value={course} onChange={setCourse}>
- *   <Tile value="wheel" label="Wheel throwing" description="Mondays" />
- *   <Tile value="hand" label="Hand building" description="Fridays" />
+ * <TileGroup legend="Plan" value={plan} onChange={setPlan}>
+ *   <Tile value="basic" label="Basic" description="For one person" />
+ *   <Tile value="team" label="Team" description="For up to 10 people" />
  * </TileGroup>
  *
  * @example
@@ -79,6 +81,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
     onChange,
     value,
     href,
+    linkComponent = 'a',
     onClick,
     disabled: disabledProp = false,
     loading = false,
@@ -200,8 +203,10 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
   };
 
   if (href !== undefined) {
+    /* A disabled link goes nowhere, so the link of a router has no work there. */
+    const LinkTag = disabled ? 'a' : linkComponent;
     return (
-      <a
+      <LinkTag
         ref={ref as unknown as React.Ref<HTMLAnchorElement>}
         className={classes}
         /* A link without an address can't be opened. The role says that it still is one. */
@@ -211,7 +216,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
         onClick={handleClick}
       >
         {content}
-      </a>
+      </LinkTag>
     );
   }
 

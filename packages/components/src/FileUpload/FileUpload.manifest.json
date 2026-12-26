@@ -151,7 +151,7 @@
       "Check the files on the server too.",
       "Pass signal to the request, so a removed file stops.",
       "Use useFileUploads, or keep items yourself.",
-      "Use layout=\"grid\" when people choose by looking, such as photos of a pot."
+      "Use layout=\"grid\" when people choose by looking, such as photos of a product."
     ],
     "dont": [
       "Do not suppress the native file dialog — some users rely on it exclusively.",

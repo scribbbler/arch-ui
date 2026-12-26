@@ -15,7 +15,7 @@ import './TableColumnFilter.css';
 
 export interface TableColumnFilterProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'type' | 'value' | 'defaultValue' | 'onChange' | 'children'> {
-  /** REQUIRED. The name of the column, such as "Kiln". */
+  /** REQUIRED. The name of the column, such as "Team". */
   column: string;
   /** REQUIRED. What people can choose from: words, or a value with a label. */
   options: readonly (string | TableCategory)[];
@@ -41,8 +41,8 @@ const LONG_LIST = 8;
  * which rows to see. The rows follow at once, but filtering them is up to you or useTableData.
  *
  * @example
- * <Th scope="col" action={<TableColumnFilter column="Kiln" options={['Large', 'Small']} value={kilns} onChange={setKilns} />}>
- *   Kiln
+ * <Th scope="col" action={<TableColumnFilter column="Team" options={['Design', 'Sales']} value={teams} onChange={setTeams} />}>
+ *   Team
  * </Th>
  */
 export const TableColumnFilter = forwardRef<HTMLButtonElement, TableColumnFilterProps>(function TableColumnFilter(

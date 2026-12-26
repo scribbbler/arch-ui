@@ -94,5 +94,5 @@ export const Accessibility: Story = {
 export const LabelFirst: Story = { args: { labelPlacement: 'start', fullWidth: true, children: 'Reminders' } };
 
 export const WithIcons: Story = {
-  args: { onIcon: <CheckIcon />, offIcon: <CloseIcon />, defaultChecked: true, children: 'Kiln is open' },
+  args: { onIcon: <CheckIcon />, offIcon: <CloseIcon />, defaultChecked: true, children: 'Notifications' },
 };

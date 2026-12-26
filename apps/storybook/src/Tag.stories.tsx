@@ -132,8 +132,8 @@ export const Emphasis: Story = {
 export const OwnColors: Story = {
   render: () => (
     <div style={row}>
-      <Tag colors={{ background: '#7a2e1d', text: '#fff4ec' }}>Terracotta</Tag>
-      <Tag colors={{ background: '#d9e8d2', text: '#1d3a16' }} clickable onClick={() => {}}>Celadon</Tag>
+      <Tag colors={{ background: '#7a2e1d', text: '#fff4ec' }}>On sale</Tag>
+      <Tag colors={{ background: '#d9e8d2', text: '#1d3a16' }} clickable onClick={() => {}}>New</Tag>
       <Tag colors={{ background: '#d9e8d2', text: '#1d3a16' }} disabled>Sold out</Tag>
     </div>
   ),
@@ -153,5 +153,5 @@ export const OnPhoto: Story = {
 };
 
 export const LongestWidth: Story = {
-  args: { maxWidth: '8rem', children: 'Raku with a crackle glaze', onRemove: () => {} },
+  args: { maxWidth: '8rem', children: 'Quarterly report for the sales team', onRemove: () => {} },
 };
