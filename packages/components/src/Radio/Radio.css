@@ -45,6 +45,23 @@
   transform: translateY(-50%);
 }
 
+.superui-radio--label-start {
+  flex-direction: row-reverse;
+}
+
+.superui-radio--label-top {
+  flex-direction: column-reverse;
+}
+
+.superui-radio--label-bottom {
+  flex-direction: column;
+}
+
+.superui-radio--label-top .superui-radio__label,
+.superui-radio--label-bottom .superui-radio__label {
+  text-align: center;
+}
+
 .superui-radio-group--horizontal .superui-radio {
   margin-inline-end: var(--spacing-component-sm);
 }

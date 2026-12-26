@@ -53,3 +53,7 @@ export const EndTime: Story = {
 export const DeviceControl: Story = {
   args: { deviceControl: true, 'aria-label': 'Select time' },
 };
+
+export const KeepsItsOwnValue: Story = {
+  args: { defaultValue: '09:30 AM', 'aria-label': 'Start' },
+};

@@ -31,6 +31,8 @@ export interface RadioProps {
   error?: boolean;
   /** Label content rendered next to the radio circle. */
   children?: React.ReactNode;
+  /** Position of the label relative to the circle. Defaults to 'end'. */
+  labelPlacement?: 'end' | 'start' | 'top' | 'bottom';
   /** Additional CSS class names for the wrapper. */
   className?: string;
   /** id forwarded to the native input. Auto-generated if not provided. */
@@ -67,6 +69,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
     disabled: disabledProp = false,
     error = false,
     children,
+    labelPlacement = 'end',
     className,
     id: idProp,
   },
@@ -85,6 +88,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
 
   const wrapperClasses = [
     'superui-radio',
+    labelPlacement !== 'end' && `superui-radio--label-${labelPlacement}`,
     isSelected && 'superui-radio--selected',
     isDisabled && 'superui-radio--disabled',
     isInvalid && 'superui-radio--error',

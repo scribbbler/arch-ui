@@ -31,11 +31,13 @@
     },
     "activeId": {
       "type": "string",
-      "description": "The id of the currently active segment. This is a controlled prop."
+      "description": "The id of the currently active segment. This is a controlled prop.",
+      "default": "undefined"
     },
     "onChange": {
       "type": "(id: string) => void",
-      "description": "Called when the user activates a segment. Receives the segment id."
+      "description": "Called when the user activates a segment. Receives the segment id.",
+      "default": "undefined"
     },
     "size": {
       "type": "'mini' | 'compact' | 'default' | 'large'",
@@ -64,6 +66,11 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the root element."
+    },
+    "defaultActiveId": {
+      "type": "string",
+      "default": "\"\"",
+      "description": "The segment that is active at the start, for a control that keeps track itself."
     }
   },
   "usage": {

@@ -79,3 +79,7 @@ export const Accessibility: Story = {
     },
   },
 };
+
+export const LabelOnTop: Story = {
+  args: { value: 'matte', name: 'start', labelPlacement: 'top', children: 'Matte' },
+};

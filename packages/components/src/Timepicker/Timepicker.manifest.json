@@ -141,6 +141,11 @@
       "type": "Partial<TimepickerLabels>",
       "default": "undefined",
       "description": "Words to translate or change."
+    },
+    "defaultValue": {
+      "type": "string | null",
+      "default": "undefined",
+      "description": "The time at the start, for a field that keeps its own. Use null to start empty."
     }
   },
   "usage": {

@@ -89,7 +89,7 @@ export function Bowls() {
 
 <h2 id="rules">Rules</h2>
 
-- Always keep the `value` yourself, and give it an `aria-label` or `aria-labelledby`.
+- Keep the `value` in your app, or let the stepper keep it. Give it an `aria-label` or `aria-labelledby`.
 - Set `min` and `max` when there are limits. `min` is 0 unless you change it.
 - With `isEditable`, people can type numbers between the steps. Round them in `onChange` if you can't use them.
 
@@ -114,8 +114,9 @@ People see "1 h 30 min", and type 90.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `value` | `number` | Required | Current numeric value. |
-| `onChange` | `(value: number) => void` | Required | Called when the value changes. |
+| `value` | `number` | | The number, kept by your app |
+| `defaultValue` | `number` | `min` | The number at the start, for a stepper that keeps its own |
+| `onChange` | `(value: number) => void` | | Called when the value changes. |
 | `min` | `number` | `0` | Minimum allowed value. |
 | `max` | `number` | `Infinity` | Maximum allowed value. |
 | `step` | `number` | `1` | Step increment/decrement amount. |
@@ -169,7 +170,7 @@ Other HTML attributes go to the root element.
 <h3>Unreleased</h3>
 
 - Reads `FormControl`, and added `readOnly`
-- Added `isEditable`, `formatValue`, `labels`, and HTML attributes such as `aria-label`
+- Added `defaultValue`, `isEditable`, `formatValue`, `labels`, and HTML attributes such as `aria-label`
 
 </TabItem>
 </Tabs>

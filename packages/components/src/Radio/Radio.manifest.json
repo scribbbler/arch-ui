@@ -12,7 +12,10 @@
       "ArrowLeft",
       "ArrowRight"
     ],
-    "ariaAttributes": ["aria-checked", "aria-disabled"],
+    "ariaAttributes": [
+      "aria-checked",
+      "aria-disabled"
+    ],
     "notes": [
       "A real <input type=\"radio\"> is rendered and visually hidden; the styled circle is a presentation layer.",
       "Inside a RadioGroup, the group provides name, value, onChange, and disabled via context.",
@@ -70,6 +73,11 @@
       "type": "boolean",
       "default": false,
       "description": "Shows error styling. A RadioGroup or FormControl can do this too."
+    },
+    "labelPlacement": {
+      "type": "'end' | 'start' | 'top' | 'bottom'",
+      "default": "\"end\"",
+      "description": "Position of the label relative to the circle."
     }
   },
   "usage": {

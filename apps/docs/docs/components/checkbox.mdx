@@ -124,7 +124,7 @@ export function DayPicker() {
 <h2 id="rules">Rules</h2>
 
 - In a group with `value`, `defaultValue`, `onChange` or `selectAllLabel`, give each checkbox a `value`. The group then decides what is ticked.
-- On its own, a checkbox needs `checked` and `onChange`.
+- On its own, a checkbox needs `checked` and `onChange`, or `defaultChecked` to keep track itself.
 
 <h2 id="props">Props</h2>
 
@@ -134,6 +134,7 @@ export function DayPicker() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | | Label |
 | `checked`, `indeterminate` | `boolean` | `false` | |
+| `defaultChecked` | `boolean` | | Ticked at the start, for a checkbox that keeps track itself |
 | `onChange` | `(event) => void` | | |
 | `value`, `name` | `string` | | For groups and forms |
 | `isError` | `boolean` | From the group or `FormControl` | |
@@ -144,7 +145,7 @@ export function DayPicker() {
 
 <h3>CheckboxV2</h3>
 
-It takes a `label` and a `description` as text, and `onChange` gets `true` or `false`. `error` turns it red. `checked`, `indeterminate`, `value`, `name`, `disabled` and `className` are the same.
+It takes a `label` and a `description` as text, and `onChange` gets `true` or `false`. `error` turns it red. `checked`, `defaultChecked`, `indeterminate`, `value`, `name`, `disabled` and `className` are the same.
 
 <h3>CheckboxGroup</h3>
 
@@ -187,6 +188,7 @@ It takes a `label` and a `description` as text, and `onChange` gets `true` or `f
 
 - `CheckboxGroup`: added `value`, `defaultValue`, `onChange`, `name`, `selectAllLabel`, `errorMessage` and `required`
 - `CheckboxV2`: added `value` and `name`
+- `Checkbox` and `CheckboxV2`: added `defaultChecked`. They go back to it when the form is reset.
 - They read `disabled` and `invalid` from `FormControl`
 - Fixed: the mark stays visible in high contrast mode
 

@@ -37,13 +37,13 @@
   "props": {
     "value": {
       "type": "number",
-      "required": true,
-      "description": "Current numeric value."
+      "description": "Current numeric value.",
+      "default": "undefined"
     },
     "onChange": {
       "type": "(value: number) => void",
-      "required": true,
-      "description": "Called when the value changes."
+      "description": "Called when the value changes.",
+      "default": "undefined"
     },
     "min": {
       "type": "number",
@@ -96,6 +96,11 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outer wrapper."
+    },
+    "defaultValue": {
+      "type": "number",
+      "default": "min",
+      "description": "The value at the start, for a stepper that keeps its own."
     }
   },
   "usage": {

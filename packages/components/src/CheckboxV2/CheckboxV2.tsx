@@ -1,7 +1,9 @@
-import React, { forwardRef, useId, useEffect, useRef } from 'react';
+import React, { forwardRef, useId, useEffect, useImperativeHandle, useRef } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
 import { useGroupedCheckbox } from '../CheckboxGroup/checkboxGroupContext';
+import { useFormReset } from '../field/useFormReset';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import './CheckboxV2.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -9,6 +11,8 @@ import './CheckboxV2.css';
 export interface CheckboxV2Props {
   /** Whether the checkbox is checked. A CheckboxGroup with a `value` decides this for you. */
   checked?: boolean;
+  /** Whether the checkbox starts out checked, for one that keeps track itself. */
+  defaultChecked?: boolean;
   /** Called with the new checked state when toggled. */
   onChange?: (checked: boolean) => void;
   /** Primary label text rendered next to the checkbox. */
@@ -48,7 +52,8 @@ export interface CheckboxV2Props {
  */
 const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function CheckboxV2(
   {
-    checked: checkedProp = false,
+    checked: checkedProp,
+    defaultChecked,
     onChange,
     label,
     description,
@@ -62,6 +67,13 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
   ref
 ) {
   const generatedId = useId();
+  const [ownChecked, setChecked, resetChecked] = useKeptValue(
+    /* Without checked and defaultChecked the box stays empty, as it always has. */
+    checkedProp === undefined && defaultChecked === undefined ? false : checkedProp,
+    defaultChecked ?? false,
+    undefined,
+    false
+  );
   const {
     name,
     checked,
@@ -71,25 +83,25 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
   } = useGroupedCheckbox({
     value,
     name: nameProp,
-    checked: checkedProp,
+    checked: ownChecked,
     disabled: disabledProp,
     invalid: errorProp,
   });
   const inputId = `superui-checkbox-v2-${generatedId}`;
   const descriptionId = description ? `superui-checkbox-v2-desc-${generatedId}` : undefined;
 
-  /* Apply indeterminate DOM property — cannot be done via HTML attribute */
-  const internalRef = useRef<HTMLInputElement>(null);
-  const resolvedRef = (ref as React.RefObject<HTMLInputElement>) ?? internalRef;
+  const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
+  useFormReset(inputRef, resetChecked);
 
+  /* Apply indeterminate DOM property — cannot be done via HTML attribute */
   useEffect(() => {
-    if (resolvedRef && 'current' in resolvedRef && resolvedRef.current) {
-      resolvedRef.current.indeterminate = indeterminate;
-    }
-  }, [indeterminate, resolvedRef]);
+    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
+  }, [indeterminate]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     toggle(e.target.checked);
+    setChecked(e.target.checked);
     onChange?.(e.target.checked);
   };
 
@@ -107,7 +119,7 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
   return (
     <label htmlFor={inputId} className={wrapperClasses}>
       <input
-        ref={resolvedRef}
+        ref={inputRef}
         id={inputId}
         type="checkbox"
         className="superui-checkbox-v2__input"

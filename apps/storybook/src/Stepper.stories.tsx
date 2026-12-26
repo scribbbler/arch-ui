@@ -61,3 +61,7 @@ const inHours = (minutes: number) =>
 export const Minutes: Story = {
   args: { 'aria-label': 'Firing time', isEditable: true, value: 90, step: 15, max: 600, formatValue: inHours },
 };
+
+export const KeepsItsOwnValue: Story = {
+  args: { value: undefined, defaultValue: 2, 'aria-label': 'Seats' },
+};

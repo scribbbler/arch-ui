@@ -1,8 +1,10 @@
-import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { AddIcon } from '@superuikit/icons/AddIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
 import { useAnnouncer } from '../announcer';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useFormReset } from '../field/useFormReset';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import { useField } from '../field/useField';
 import { Button } from '../Button';
 import { DEFAULT_LABELS, type StepperLabels } from './Stepper.labels';
@@ -12,11 +14,13 @@ import './Stepper.css';
 
 export type StepperSize = 'mini' | 'compact' | 'default' | 'large';
 
-export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  /** Current numeric value. */
-  value: number;
+export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
+  /** Current numeric value. Leave it out to let the stepper keep its own. */
+  value?: number;
+  /** The value at the start, for a stepper that keeps its own. Defaults to `min`. */
+  defaultValue?: number;
   /** Called when the value changes. */
-  onChange: (value: number) => void;
+  onChange?: (value: number) => void;
   /** Minimum allowed value. Defaults to 0. */
   min?: number;
   /** Maximum allowed value. Defaults to Infinity. */
@@ -59,8 +63,9 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
  */
 const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   {
-    value,
-    onChange,
+    value: valueProp,
+    defaultValue,
+    onChange: onChangeProp,
     min = 0,
     max = Infinity,
     step = 1,
@@ -93,20 +98,25 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   });
   const { disabled, readOnly } = field;
   const isLocked = disabled || readOnly;
+  const lowest = Number.isFinite(min) ? min : 0;
+  const [value, onChange, resetValue] = useKeptValue(valueProp, defaultValue ?? lowest, onChangeProp, lowest);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
+  useFormReset(rootRef, resetValue);
 
-  const handleDecrement = useCallback(() => {
+  const handleDecrement = () => {
     const next = value - step;
     if (next >= min) {
       onChange(next);
     }
-  }, [value, step, min, onChange]);
+  };
 
-  const handleIncrement = useCallback(() => {
+  const handleIncrement = () => {
     const next = value + step;
     if (next <= max) {
       onChange(next);
     }
-  }, [value, step, max, onChange]);
+  };
 
   const text = { ...DEFAULT_LABELS, ...labels };
   const announce = useAnnouncer();
@@ -188,7 +198,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
       /* With typing, the id and the messages of a FormControl belong to the field inside. */
       id={idProp ?? (isEditable ? undefined : field.id)}
       aria-describedby={isEditable ? undefined : field.describedBy}
-      ref={ref}
+      ref={rootRef}
       className={classes}
     >
       <Button

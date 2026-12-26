@@ -115,8 +115,9 @@ export function PeriodControl() {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `options` | `SegmentedControlOption[]` | Required | See below |
-| `activeId` | `string` | Required | The chosen option |
-| `onChange` | `(id: string) => void` | Required | |
+| `activeId` | `string` | | The chosen option, kept by your app |
+| `defaultActiveId` | `string` | | Chosen at the start, for a control that keeps track itself. Always set one of the two. |
+| `onChange` | `(id: string) => void` | | |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | As high as a [Button](/components/button) |
 | `fullWidth` | `boolean` | `false` | Options share the width |
 | `disabled` | `boolean` | `false` | Turns off all options |
@@ -150,7 +151,7 @@ export function PeriodControl() {
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet.
+Not released yet. `defaultActiveId` lets the control keep track itself.
 
 </TabItem>
 </Tabs>

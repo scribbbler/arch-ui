@@ -121,8 +121,10 @@ export function SizePicker() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `legend`, `name`, `value` | `string` | Required | Pass an empty `value` for no choice |
-| `onChange` | `(value: string) => void` | Required | |
+| `legend`, `name` | `string` | Required | |
+| `value` | `string` | | Kept by your app. Pass an empty one for no choice. |
+| `defaultValue` | `string` | `''` | Picked at the start, for a group that keeps track itself |
+| `onChange` | `(value: string) => void` | | |
 | `errorMessage` | `ReactNode` | | Also turns the radios red |
 | `required` | `boolean` | From `FormControl` | A form can't be sent without a choice |
 | `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | |
@@ -137,6 +139,7 @@ export function SizePicker() {
 | `value` | `string` | Required | |
 | `children` | `ReactNode` | | Label |
 | `checked`, `defaultChecked` | `boolean` | | Without a group |
+| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | Where the label goes |
 | `onChange` | `(event) => void` | | Without a group |
 | `name` | `string` | | Without a group |
 | `error` | `boolean` | From the group or `FormControl` | |
@@ -170,7 +173,9 @@ It takes a `label` and a `description` as text, and `onChange` gets `true`. The 
 <h3>Unreleased</h3>
 
 - `RadioGroup`: added `errorMessage` and `required`
+- `RadioGroup`: added `defaultValue`. It goes back to it when the form is reset.
 - `Radio`: added `error`
+- `Radio` and `RadioV2`: added `labelPlacement`
 - They read `disabled` and `invalid` from `FormControl`
 
 </TabItem>

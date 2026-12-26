@@ -1,7 +1,8 @@
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from 'react';
 import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
 import { Button } from '../Button';
-import { CalendarView, NO_RANGE, useKeptValue, type DateRange, type QuickChoice } from '../Calendar';
+import { useKeptValue } from '../kept-value/useKeptValue';
+import { CalendarView, NO_RANGE, type DateRange, type QuickChoice } from '../Calendar';
 import { formatDay, formatTime, getPattern, isRangeAllowed, isSameDay, orderRange, parseTime } from '../date-utils/dates';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';

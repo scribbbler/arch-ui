@@ -7,7 +7,8 @@ import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
-import { useKeptValue } from '../Calendar';
+import { useFormReset } from '../field/useFormReset';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import { TypedField } from '../typed-field/TypedField';
 import { getChosen, getEntries, getNewId, type TimezoneEntry, type TimezoneList } from './zones';
 import './TimezonePicker.css';
@@ -135,7 +136,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   ref
 ) {
   const given = rest as PassedFieldProps;
-  const [keptValue, setValue] = useKeptValue<string | null>(
+  const [keptValue, setValue, resetValue] = useKeptValue<string | null>(
     /* Without a value and a default value the field stays empty, as it always has. */
     valueProp === undefined && defaultValue === undefined ? null : valueProp,
     defaultValue ?? null,
@@ -152,6 +153,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   const [activeIndex, setActiveIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   useFieldFocus(wrapperRef);
+  useFormReset(wrapperRef, resetValue);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const setInputRef = useCallback(
     (node: HTMLInputElement | null) => {

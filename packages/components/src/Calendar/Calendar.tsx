@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import type { DateRange } from '../date-utils/dates';
 import type { CalendarLabels } from './Calendar.labels';
 import { CalendarView, type CalendarOptions, type QuickChoice } from './CalendarView';
-import { useKeptValue } from './useKeptValue';
+import { useKeptValue } from '../kept-value/useKeptValue';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 

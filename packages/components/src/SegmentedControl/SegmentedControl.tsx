@@ -1,4 +1,6 @@
-import React, { forwardRef, useCallback, useEffect, useRef } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { useFormReset } from '../field/useFormReset';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import { isRtl } from '../motion/isRtl';
 import { keepInView } from '../motion/keepInView';
 import './SegmentedControl.css';
@@ -27,10 +29,12 @@ export type SegmentedControlSize = 'mini' | 'compact' | 'default' | 'large';
 export interface SegmentedControlProps {
   /** Array of segment options. */
   options: SegmentedControlOption[];
-  /** The id of the currently active segment (controlled). */
-  activeId: string;
+  /** The id of the currently active segment. Leave it out to let the control keep track. */
+  activeId?: string;
+  /** The segment that is active at the start, for a control that keeps track itself. */
+  defaultActiveId?: string;
   /** Called when the user selects a segment. */
-  onChange: (id: string) => void;
+  onChange?: (id: string) => void;
   /** Size of the control. Defaults to 'default'. */
   size?: SegmentedControlSize;
   /** Disables the entire control. */
@@ -78,8 +82,9 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
   function SegmentedControl(
     {
       options,
-      activeId,
-      onChange,
+      activeId: activeIdProp,
+      defaultActiveId = '',
+      onChange: onChangeProp,
       size = 'default',
       disabled = false,
       fullWidth = false,
@@ -89,54 +94,52 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
     },
     ref
   ) {
+    const [activeId, onChange, resetActiveId] = useKeptValue(activeIdProp, defaultActiveId, onChangeProp, '');
+    const rootRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
+    useFormReset(rootRef, resetActiveId);
     const segmentRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-    const focusAt = useCallback((index: number) => {
-      const btn = segmentRefs.current[index];
-      if (btn) btn.focus();
-    }, []);
+    const focusAt = (index: number) => segmentRefs.current[index]?.focus();
 
-    const handleKeyDown = useCallback(
-      (event: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-        const enabledIndices = options
-          .map((_, i) => i)
-          .filter((i) => !disabled && !options[i].disabled);
-        const isSwapped = isRtl(event.currentTarget);
-        const prevKey = isSwapped ? 'ArrowRight' : 'ArrowLeft';
-        const nextKey = isSwapped ? 'ArrowLeft' : 'ArrowRight';
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+      const enabledIndices = options
+        .map((_, i) => i)
+        .filter((i) => !disabled && !options[i].disabled);
+      const isSwapped = isRtl(event.currentTarget);
+      const prevKey = isSwapped ? 'ArrowRight' : 'ArrowLeft';
+      const nextKey = isSwapped ? 'ArrowLeft' : 'ArrowRight';
 
-        const currentPos = enabledIndices.indexOf(currentIndex);
-        if (currentPos === -1) return;
+      const currentPos = enabledIndices.indexOf(currentIndex);
+      if (currentPos === -1) return;
 
-        let nextIndex: number | undefined;
+      let nextIndex: number | undefined;
 
-        if (event.key === prevKey || event.key === 'ArrowUp') {
-          event.preventDefault();
-          nextIndex =
-            currentPos === 0
-              ? enabledIndices[enabledIndices.length - 1]
-              : enabledIndices[currentPos - 1];
-        } else if (event.key === nextKey || event.key === 'ArrowDown') {
-          event.preventDefault();
-          nextIndex =
-            currentPos === enabledIndices.length - 1
-              ? enabledIndices[0]
-              : enabledIndices[currentPos + 1];
-        } else if (event.key === 'Home') {
-          event.preventDefault();
-          nextIndex = enabledIndices[0];
-        } else if (event.key === 'End') {
-          event.preventDefault();
-          nextIndex = enabledIndices[enabledIndices.length - 1];
-        }
+      if (event.key === prevKey || event.key === 'ArrowUp') {
+        event.preventDefault();
+        nextIndex =
+          currentPos === 0
+            ? enabledIndices[enabledIndices.length - 1]
+            : enabledIndices[currentPos - 1];
+      } else if (event.key === nextKey || event.key === 'ArrowDown') {
+        event.preventDefault();
+        nextIndex =
+          currentPos === enabledIndices.length - 1
+            ? enabledIndices[0]
+            : enabledIndices[currentPos + 1];
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        nextIndex = enabledIndices[0];
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        nextIndex = enabledIndices[enabledIndices.length - 1];
+      }
 
-        if (nextIndex !== undefined) {
-          focusAt(nextIndex);
-          onChange(options[nextIndex].id);
-        }
-      },
-      [disabled, focusAt, onChange, options]
-    );
+      if (nextIndex !== undefined) {
+        focusAt(nextIndex);
+        onChange(options[nextIndex].id);
+      }
+    };
 
     /* When nothing matches activeId, the first segment stays reachable with Tab. */
     const activeIndex = options.findIndex((option) => option.id === activeId);
@@ -161,7 +164,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
       .join(' ');
 
     return (
-      <div ref={ref} role="radiogroup" aria-label={ariaLabel} aria-labelledby={ariaLabelledby} className={rootClasses}>
+      <div ref={rootRef} role="radiogroup" aria-label={ariaLabel} aria-labelledby={ariaLabelledby} className={rootClasses}>
         {options.map((option, index) => {
           const isActive = option.id === activeId;
           const isDisabled = disabled || option.disabled;

@@ -2,13 +2,15 @@ import React, {
   createContext,
   forwardRef,
   useContext,
-  useCallback,
   useId,
+  useImperativeHandle,
+  useRef,
 } from 'react';
+import { useFormReset } from '../field/useFormReset';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import { GroupError, useGroupState } from '../field/GroupError';
 import './RadioGroup.css';
 
-/* Plain JavaScript callers can leave out onChange. */
 const noop: RadioGroupContextValue['onChange'] = () => undefined;
 
 /* ─── Context ────────────────────────────────────────────────────────────────── */
@@ -56,10 +58,12 @@ export interface RadioGroupProps {
   legend: string;
   /** Shared name attribute for all radios in the group. */
   name: string;
-  /** Currently selected radio value. */
-  value: string;
+  /** Currently selected radio value. Leave it out to let the group keep track. */
+  value?: string;
+  /** The value selected at the start, for a group that keeps track itself. */
+  defaultValue?: string;
   /** Called when the selected value changes. */
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
   /** Layout direction of radio items. Defaults to 'vertical'. */
   direction?: 'vertical' | 'horizontal';
   /** Disables all radios in the group. Also inherited from FormControl. */
@@ -95,8 +99,9 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     {
       legend,
       name,
-      value,
-      onChange = noop,
+      value: valueProp,
+      defaultValue = '',
+      onChange: onChangeProp,
       direction = 'vertical',
       disabled: disabledProp,
       errorMessage,
@@ -107,6 +112,10 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     ref
   ) {
     const id = useId();
+    const [value, onChange, resetValue] = useKeptValue(valueProp, defaultValue, onChangeProp, '');
+    const groupRef = useRef<HTMLFieldSetElement>(null);
+    useImperativeHandle(ref, () => groupRef.current as HTMLFieldSetElement, []);
+    useFormReset(groupRef, resetValue);
     const { disabled, required, invalid, describedBy } = useGroupState({
       id,
       disabled: disabledProp,
@@ -115,44 +124,41 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     });
 
     /* Arrow key navigation — ARIA radio group pattern */
-    const handleKeyDown = useCallback(
-      (e: React.KeyboardEvent<HTMLFieldSetElement>) => {
-        const isArrow = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(
-          e.key
-        );
-        if (!isArrow) return;
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLFieldSetElement>) => {
+      const isArrow = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(
+        e.key
+      );
+      if (!isArrow) return;
 
-        /* An option can hold other controls, such as a text field or another group. Their
-           arrow keys are theirs. */
-        const group = e.currentTarget;
-        const radios = Array.from(
-          group.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)')
-        ).filter((radio) => radio.name === name && radio.closest('[role="radiogroup"]') === group);
-        if (!radios.includes(e.target as HTMLInputElement)) return;
+      /* An option can hold other controls, such as a text field or another group. Their
+         arrow keys are theirs. */
+      const group = e.currentTarget;
+      const radios = Array.from(
+        group.querySelectorAll<HTMLInputElement>('input[type="radio"]:not(:disabled)')
+      ).filter((radio) => radio.name === name && radio.closest('[role="radiogroup"]') === group);
+      if (!radios.includes(e.target as HTMLInputElement)) return;
 
-        e.preventDefault();
+      e.preventDefault();
 
-        const currentIndex = radios.findIndex((r) => r.checked);
-        const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight';
-        const isPrev = e.key === 'ArrowUp' || e.key === 'ArrowLeft';
+      const currentIndex = radios.findIndex((r) => r.checked);
+      const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight';
+      const isPrev = e.key === 'ArrowUp' || e.key === 'ArrowLeft';
 
-        let nextIndex: number;
-        if (currentIndex === -1) {
-          nextIndex = isNext ? 0 : radios.length - 1;
-        } else if (isNext) {
-          nextIndex = (currentIndex + 1) % radios.length;
-        } else if (isPrev) {
-          nextIndex = (currentIndex - 1 + radios.length) % radios.length;
-        } else {
-          return;
-        }
+      let nextIndex: number;
+      if (currentIndex === -1) {
+        nextIndex = isNext ? 0 : radios.length - 1;
+      } else if (isNext) {
+        nextIndex = (currentIndex + 1) % radios.length;
+      } else if (isPrev) {
+        nextIndex = (currentIndex - 1 + radios.length) % radios.length;
+      } else {
+        return;
+      }
 
-        const nextRadio = radios[nextIndex];
-        nextRadio.focus();
-        onChange(nextRadio.value);
-      },
-      [name, onChange]
-    );
+      const nextRadio = radios[nextIndex];
+      nextRadio.focus();
+      onChange(nextRadio.value);
+    };
 
     const fieldsetClasses = ['superui-radio-group', className]
       .filter(Boolean)
@@ -168,7 +174,7 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     return (
       <RadioGroupContext.Provider value={{ name, value, onChange, disabled, invalid, required }}>
         <fieldset
-          ref={ref}
+          ref={groupRef}
           className={fieldsetClasses}
           role="radiogroup"
           aria-disabled={disabled || undefined}

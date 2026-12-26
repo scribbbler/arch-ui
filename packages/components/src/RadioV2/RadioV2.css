@@ -13,6 +13,28 @@
   position: relative;
 }
 
+.superui-radio-v2--label-start {
+  flex-direction: row-reverse;
+}
+
+.superui-radio-v2--label-top {
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+}
+
+.superui-radio-v2--label-bottom {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Nothing to line up with beside it. */
+.superui-radio-v2--label-top .superui-radio-v2__circle,
+.superui-radio-v2--label-bottom .superui-radio-v2__circle {
+  margin-block-start: 0;
+}
+
 .superui-radio-v2--disabled {
   cursor: not-allowed;
 }

@@ -5,7 +5,9 @@
   "status": "stable",
   "accessibility": {
     "role": "checkbox",
-    "keyboardInteraction": ["Space"],
+    "keyboardInteraction": [
+      "Space"
+    ],
     "ariaAttributes": [
       "aria-checked",
       "aria-disabled",
@@ -70,6 +72,11 @@
       "type": "string",
       "default": "undefined",
       "description": "Name in a form."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether it starts out checked, for a checkbox that keeps track itself."
     }
   },
   "usage": {

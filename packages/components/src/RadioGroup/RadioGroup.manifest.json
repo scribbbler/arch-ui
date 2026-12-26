@@ -12,7 +12,9 @@
       "ArrowLeft",
       "ArrowRight"
     ],
-    "ariaAttributes": ["aria-disabled"],
+    "ariaAttributes": [
+      "aria-disabled"
+    ],
     "notes": [
       "Uses a native <fieldset> with role=radiogroup and a <legend> for accessible group labelling.",
       "Arrow keys (Up/Down/Left/Right) cycle focus and selection through enabled radio options.",
@@ -33,11 +35,13 @@
     },
     "value": {
       "type": "string",
-      "description": "The currently selected radio value."
+      "description": "The currently selected radio value.",
+      "default": "undefined"
     },
     "onChange": {
       "type": "(value: string) => void",
-      "description": "Called when the selected value changes. Receives the new string value."
+      "description": "Called when the selected value changes. Receives the new string value.",
+      "default": "undefined"
     },
     "direction": {
       "type": "'vertical' | 'horizontal'",
@@ -66,6 +70,11 @@
       "type": "boolean",
       "default": false,
       "description": "The form can't be sent until one is chosen. Adds a star. Also inherited from FormControl."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "\"\"",
+      "description": "The value selected at the start, for a group that keeps track itself."
     }
   },
   "usage": {

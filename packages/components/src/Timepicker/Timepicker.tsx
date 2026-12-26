@@ -9,6 +9,8 @@ import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useFormReset } from '../field/useFormReset';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import { ErrorHint } from '../FormControl';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
@@ -25,6 +27,8 @@ export interface TimepickerProps {
   id?: string;
   /** The currently selected time string (e.g. '09:30' or '09:30 AM'). */
   value?: string | null;
+  /** The time at the start, for a field that keeps its own. Use null to start empty. */
+  defaultValue?: string | null;
   /** Callback fired when a time is selected. */
   onChange?: (time: string | null) => void;
   /** Step interval in minutes between each time slot. Defaults to 30. */
@@ -104,7 +108,8 @@ const skeletonHeights = {
  */
 const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepicker(
   {
-    value = null,
+    value: valueProp,
+    defaultValue,
     onChange,
     step = 30,
     format = '12',
@@ -131,9 +136,17 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   const given = rest as PassedFieldProps;
   const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
   const { disabled, readOnly } = field;
+  const [value, setValue, resetValue] = useKeptValue<string | null>(
+    /* Without a value and a default value the field stays empty, as it always has. */
+    valueProp === undefined && defaultValue === undefined ? null : valueProp,
+    defaultValue ?? null,
+    onChange,
+    null
+  );
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   useFieldFocus(wrapperRef);
+  useFormReset(wrapperRef, resetValue);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const popover = useTopLayer(listRef, open);
@@ -167,7 +180,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     value,
     format: (time) => time,
     read,
-    onCommit: (time) => onChange?.(time),
+    onCommit: setValue,
   });
 
   const setInputRef = useCallback(
@@ -293,7 +306,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
 
   const handleSelect = (slot: string, isClick: boolean) => {
     typed.reset();
-    onChange?.(slot);
+    setValue(slot);
     closeList();
     /* Chosen with the mouse, so the field needs no ring. */
     if (isClick) inputRef.current?.setAttribute('data-typing', '');
@@ -323,7 +336,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
       step={step * 60}
       onChange={(e) => {
         const minutes = parseTime(e.target.value);
-        onChange?.(minutes === null ? null : formatTime(minutes, format));
+        setValue(minutes === null ? null : formatTime(minutes, format));
       }}
       {...rest}
       {...fieldProps}
@@ -365,7 +378,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
           clear={clearable && canChange && !typed.isEmpty ? text.clear : undefined}
           onClear={() => {
             typed.reset();
-            onChange?.(null);
+            setValue(null);
             inputRef.current?.focus();
           }}
           opener={

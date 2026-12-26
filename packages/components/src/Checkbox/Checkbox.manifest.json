@@ -5,8 +5,14 @@
   "status": "stable",
   "accessibility": {
     "role": "checkbox",
-    "keyboardInteraction": ["Space"],
-    "ariaAttributes": ["aria-checked", "aria-disabled", "aria-invalid"],
+    "keyboardInteraction": [
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-checked",
+      "aria-disabled",
+      "aria-invalid"
+    ],
     "notes": [
       "A real <input type=\"checkbox\"> is rendered and visually hidden; the styled box is a presentation layer.",
       "The indeterminate state is set via the indeterminate DOM property and aria-checked=\"mixed\".",
@@ -63,6 +69,11 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the wrapper element."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether it starts out checked, for a checkbox that keeps track itself."
     }
   },
   "usage": {

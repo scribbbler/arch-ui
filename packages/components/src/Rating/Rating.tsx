@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useRef } from 'react';
+import React, { forwardRef, useImperativeHandle, useRef } from 'react';
 import { FavoriteIcon } from '@superuikit/icons/FavoriteIcon';
 import { SentimentVeryDissatisfiedIcon } from '@superuikit/icons/SentimentVeryDissatisfiedIcon';
 import { SentimentDissatisfiedIcon } from '@superuikit/icons/SentimentDissatisfiedIcon';
@@ -7,6 +7,8 @@ import { SentimentSatisfiedIcon } from '@superuikit/icons/SentimentSatisfiedIcon
 import { SentimentVerySatisfiedIcon } from '@superuikit/icons/SentimentVerySatisfiedIcon';
 import { StarIcon } from '@superuikit/icons/StarIcon';
 import { DEFAULT_LABELS, type RatingLabels } from './Rating.labels';
+import { useFormReset } from '../field/useFormReset';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import { useField } from '../field/useField';
 import './Rating.css';
 
@@ -16,9 +18,11 @@ export type RatingSize = 'sm' | 'md' | 'lg';
 
 export type RatingIcon = 'star' | 'heart' | 'face' | { empty: React.ReactNode; filled: React.ReactNode };
 
-export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   /** The current rating value. */
   value?: number;
+  /** The rating at the start, for one that keeps its own. Use 0 for none. */
+  defaultValue?: number;
   /** Callback fired when a star is clicked. */
   onChange?: (value: number) => void;
   /** Total number of stars to display. Defaults to 5. */
@@ -52,6 +56,9 @@ const FACES = [
   SentimentVerySatisfiedIcon,
 ];
 
+/** Not rated. A rating of 0 is something else in a compact one. */
+const NONE = -1;
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -72,7 +79,8 @@ const FACES = [
  */
 const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   {
-    value: givenValue,
+    value: valueProp,
+    defaultValue,
     onChange,
     count: givenCount = 5,
     readOnly: readOnlyProp,
@@ -105,6 +113,17 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   });
   const readOnly = field.readOnly ?? false;
   const isLocked = readOnly || Boolean(field.disabled);
+  const [keptValue, setValue, resetValue] = useKeptValue(
+    /* Without a value and a default value it stays empty, as it always has. */
+    valueProp === undefined && defaultValue === undefined ? NONE : valueProp,
+    defaultValue ?? NONE,
+    onChange,
+    NONE
+  );
+  const rootRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, [isCompact]);
+  useFormReset(rootRef, resetValue);
+  const givenValue = keptValue === NONE ? undefined : keptValue;
   const value = givenValue ?? 0;
   const isFace = icon === 'face';
   const count = isFace ? FACES.length : givenCount;
@@ -120,33 +139,25 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     .filter(Boolean)
     .join(' ');
 
-  const handleClick = useCallback(
-    (starValue: number) => {
-      if (!isLocked && onChange) {
-        onChange(starValue);
-      }
-    },
-    [isLocked, onChange]
-  );
+  const handleClick = (starValue: number) => {
+    if (!isLocked) setValue(starValue);
+  };
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent, starValue: number) => {
-      if (isLocked) return;
-      let next: number;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-        next = Math.min(starValue + 1, count);
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-        next = Math.max(starValue - 1, 1);
-      } else {
-        return;
-      }
-      e.preventDefault();
-      /* Focus moves with the value, so the next key press starts from the new star. */
-      starRefs.current[next - 1]?.focus();
-      onChange?.(next);
-    },
-    [isLocked, onChange, count]
-  );
+  const handleKeyDown = (e: React.KeyboardEvent, starValue: number) => {
+    if (isLocked) return;
+    let next: number;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      next = Math.min(starValue + 1, count);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      next = Math.max(starValue - 1, 1);
+    } else {
+      return;
+    }
+    e.preventDefault();
+    /* Focus moves with the value, so the next key press starts from the new star. */
+    starRefs.current[next - 1]?.focus();
+    setValue(next);
+  };
 
   /* The chosen star, or the last one when the value is above the count */
   const checkedStar = Math.min(Math.round(value), count);
@@ -173,7 +184,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
         aria-label={ariaLabel ?? (isRated ? text.summary(value, count, reviewCount) : undefined)}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
-        ref={ref}
+        ref={rootRef}
         className={`${wrapperClasses} superui-rating--compact`}
       >
         <span className="superui-rating__star superui-rating__star--readonly superui-rating__star--filled" aria-hidden="true">
@@ -232,7 +243,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 
   return (
     <div
-      ref={ref}
+      ref={rootRef}
       className={wrapperClasses}
       role="radiogroup"
       {...rest}

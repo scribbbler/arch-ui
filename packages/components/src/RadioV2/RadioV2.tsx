@@ -36,6 +36,8 @@ export interface RadioV2Props {
   disabled?: boolean;
   /** Shows error styling. Border changes to color-border-danger. */
   error?: boolean;
+  /** Position of the label relative to the circle. Defaults to 'end'. */
+  labelPlacement?: 'end' | 'start' | 'top' | 'bottom';
   /** Additional CSS class names for the wrapper. */
   className?: string;
 }
@@ -77,6 +79,7 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
     description,
     disabled: disabledProp = false,
     error = false,
+    labelPlacement = 'end',
     className,
   },
   ref
@@ -102,6 +105,7 @@ const RadioV2 = forwardRef<HTMLInputElement, RadioV2Props>(function RadioV2(
 
   const wrapperClasses = [
     'superui-radio-v2',
+    labelPlacement !== 'end' && `superui-radio-v2--label-${labelPlacement}`,
     checked && 'superui-radio-v2--selected',
     disabled && 'superui-radio-v2--disabled',
     isInvalid && 'superui-radio-v2--error',

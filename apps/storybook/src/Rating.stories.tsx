@@ -74,3 +74,7 @@ export const Compact: Story = {
     </>
   ),
 };
+
+export const KeepsItsOwnValue: Story = {
+  args: { defaultValue: 3, 'aria-label': 'Rate the class' },
+};

@@ -5,10 +5,10 @@ import {
   CalendarView,
   toRange,
   toRangeChoices,
-  useKeptValue,
   type CalendarOptions,
   type QuickChoice,
 } from '../Calendar';
+import { useKeptValue } from '../kept-value/useKeptValue';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import { formatDay, formatTime, getPattern, isDayAllowed, parseTime } from '../date-utils/dates';

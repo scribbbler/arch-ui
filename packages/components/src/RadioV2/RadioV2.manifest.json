@@ -74,6 +74,11 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the wrapper element."
+    },
+    "labelPlacement": {
+      "type": "'end' | 'start' | 'top' | 'bottom'",
+      "default": "\"end\"",
+      "description": "Position of the label relative to the circle."
     }
   },
   "usage": {
