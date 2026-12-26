@@ -28,8 +28,8 @@
     },
     "separator": {
       "type": "ReactNode",
-      "default": "/",
-      "description": "The separator rendered between breadcrumb items. Defaults to a forward slash."
+      "default": "<ChevronRightIcon />",
+      "description": "The separator rendered between breadcrumb items. Defaults to a small arrow, which turns around in a right-to-left page."
     },
     "hasLastSeparator": {
       "type": "boolean",
@@ -65,6 +65,7 @@
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-sm",
+    "size-icon-small",
     "spacing-focus-offset",
     "typography-emphasis-medium"
   ]
