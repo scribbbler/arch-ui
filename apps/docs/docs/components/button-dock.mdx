@@ -21,7 +21,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <ButtonDock position="sticky" note="Free to cancel until Friday" primaryAction={<Button>Book this class</Button>} secondaryAction={<Button kind="secondary">Save for later</Button>} />
@@ -29,23 +29,23 @@ export const Demo = ({children}) => (
 
 People can scroll through a long page, and the button never goes away.
 
-## Pick a place
+## Placement
 
-| Place | Choose it when |
-|-------|----------------|
-| **Always there** | The button belongs to the whole page. It stays at the bottom of the screen. |
-| **Inside a part** | The button belongs to one part, like a panel. It stays until that part ends. |
+| Place | When to use |
+|-------|-------------|
+| **Fixed** | The button belongs to the whole page. It stays at the bottom of the screen. |
+| **Sticky** | The button belongs to one part, like a panel. It stays until that part ends. |
 
-### When something else fits better
+## When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Finish a short form that fits the screen | A [button](/components/button) at the end |
 | Answer a question | [Dialog](/components/dialog) |
 
-## Make it helpful
+## Behavior
 
-### Add a note
+### Note
 
 Say what helps people decide, such as a price or a deadline. A checkbox works too.
 
@@ -53,7 +53,7 @@ Say what helps people decide, such as a price or a deadline. A checkbox works to
   <ButtonDock position="sticky" note={<Checkbox>I have fired clay before</Checkbox>} primaryAction={<Button>Reserve a kiln</Button>} />
 </Demo>
 
-### Offer a way out
+### Secondary button
 
 <Demo>
   <ButtonDock position="sticky" primaryAction={<Button>Save recipe</Button>} secondaryAction={<Button kind="secondary">Save a draft</Button>} dismissAction={<Button kind="tertiary">Discard</Button>} />
@@ -61,7 +61,7 @@ Say what helps people decide, such as a price or a deadline. A checkbox works to
 
 On a phone the buttons are stacked. On a wide screen they share one row.
 
-### Offer more than two things
+### Several buttons
 
 There is room for four buttons. Fewer is easier, so ask yourself if each one is needed here.
 
@@ -69,19 +69,69 @@ There is room for four buttons. Fewer is easier, so ask yourself if each one is 
   <ButtonDock position="sticky" primaryAction={<Button>Fire this piece</Button>} secondaryAction={<Button kind="secondary">Save</Button>} moreActions={<><Button kind="secondary">Print the label</Button><Button kind="secondary">Share</Button></>} />
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **It covers the end of the page.** Leave space below your content when the bar is always there.
-- **A long note takes over a phone screen.** One line is best, two is the most.
+- **Leave space below your content** when the bar is fixed. It covers the end of the page.
+- **Keep the note short.** One line is best, two is the most. A long one takes over a phone screen.
 
-## Make it work for everyone
+## Accessibility
 
 The main button comes first with a keyboard, also when it sits at the end of the row. The note is read before it.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Button](/components/button): does something when people press it
+- [Button group](/components/button-group): a few buttons side by side
+- [Sheet](/components/sheet): a panel that comes up from the bottom
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A bar along the bottom with the main button, one or two more, and an optional note above them.
+
+## Sizes
+
+- Padding: 16px. Space between the note and the buttons: 8px.
+- The buttons share one row when there is 600px or more inside the padding.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Dock: '.superui-button-dock',
+    'Row of buttons': '.superui-button-dock__actions',
+    Note: '.superui-button-dock__note',
+  }}
+  columns={{
+    'Padding at the top': 'padding-block-start ?? None',
+    Gap: 'gap ?? None',
+    'Font size': 'font-size ?? From the buttons',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Start the main button with a verb,** and say what it does: "Book class".
+- **Use the note for one fact** that helps people decide, such as a price or a deadline.
+- **Keep the note to one line.** Two is the most.
+
+| Instead of | Write |
+|------------|-------|
+| Continue | Book class |
+| Please note that you can cancel at no cost until Friday | Free to cancel until Friday |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -98,20 +148,13 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use one `primary` button, and four buttons at most.
 - Always leave room at the end of the page for a `fixed` dock.
 - Set `viewport-fit=cover` in the page's viewport tag if it draws behind the phone's home bar. The dock then makes room for it.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| Always there | `position="fixed"` |
-| Inside a part | `position="sticky"` |
-
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -123,37 +166,26 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 | `note` | `ReactNode` |  | A short note or other content above the buttons, such as a price or a checkbox. |
 | `className` | `string` |  | Additional CSS class names applied to the root element. |
 
-<h2 id="sizes">Sizes</h2>
-
-- Padding: 16px. Space between the note and the buttons: 8px.
-- The buttons share one row when there is 600px or more inside the padding.
-
-<h2 id="limits">Known limits</h2>
-
-- The dock doesn't measure itself, so it can't add the space below your content.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The main button is first in tab order in both layouts. In a row, it is drawn at the end.
 - The note comes before the buttons.
 - It has no role. If it is the footer of your page, put it in a `<footer>`.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `button-dock-padding` | Space inside the edge |
-| `button-dock-gap` | Space between the note and the buttons |
-| `color-background-default` | Background |
-| `z-semantic-sticky` | Keeps it above the page |
+- The dock doesn't measure itself, so it can't add the space below your content.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `moreActions`
-- It is no longer a `contentinfo` landmark
-- Added `note`, and room for the phone's home bar
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

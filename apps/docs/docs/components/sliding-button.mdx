@@ -31,44 +31,44 @@ export const TryIt = ({works = true, children, ...rest}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><TryIt>Slide to book</TryIt></Demo>
 
 A normal button is easy to press by mistake, like with a phone in one hand. This one isn't.
 
-## Pick it when
+## When to use
 
 - The action is physical or important, like opening a kiln or paying.
 - Nothing is lost for good.
 - People do it on the go, often on a phone.
 - A question like "Are you sure?" would slow them down every time.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | Everyday things, like saving | [Button](/components/button) |
 | Something goes away for good | [Dialog](/components/dialog) that names what will be lost |
 | People need to read something before they decide | [Dialog](/components/dialog) |
 | It's easy to undo | A button, and a message with "Undo" |
 
-### Pick a look
+## Types
 
-| Look | Choose it for |
-|------|---------------|
-| **Main** | Most things |
+| Type | When to use |
+|------|-------------|
+| **Primary** | Most things |
 | **Danger** | Something that can hurt people, like a hot kiln |
 
 <Demo><SlideButton kind="danger" status="ready">Slide to open the kiln</SlideButton></Demo>
 
-## Make it helpful
+## Behavior
 
-### Let people press instead
+### Pressing instead of sliding
 
 Not everyone can slide. One press asks "Press again to confirm", and a second press does it. This works by itself.
 
-### Show how it went
+### Loading, done and failed
 
 The button waits with people, then says that it's done.
 
@@ -83,21 +83,76 @@ If it doesn't work, the handle goes back and people can try again.
 
 Tell them what went wrong next to the button.
 
-## Watch out for
+## Best practices
 
-- **Sliding is slower than pressing.** If people do this many times a day, they will get tired of it.
-- **Things that swipe sideways get in the way.** Keep it out of a carousel.
-- **One on a page is enough.** Two make people wonder which one matters.
+- **Use it for rare things.** Sliding is slower than pressing, and people who do it many times a day get tired of it.
+- **Keep it out of a carousel,** and away from other things that swipe sideways.
+- **Use one on a page.** Two make people wonder which one matters.
 
-## Make it work for everyone
+## Accessibility
 
 - **Keyboard and screen reader:** press Enter or Space twice.
 - **Second thoughts:** people can slide back before they let go. After one press, Escape cancels.
 - **Shaky hands:** a quick double press counts as one.
 
-## Choose the words
+## Related components
+
+- [Button](/components/button): does something when people press it
+- [Dialog](/components/dialog): a short question that needs an answer
+- [Toggle](/components/toggle): turns one setting on or off
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A track with a label, and a handle people slide to the other end.
+
+## Sizes
+
+| Size | Height | Handle | Text |
+|------|--------|--------|------|
+| `medium` | 48px | 40px | 16px / 20px |
+| `large` | 56px | 48px | 18px / 24px |
+
+It fills the width it gets, up to 480px. Long labels take more lines.
+
+<SpecTable
+  label="Size"
+  rows={{
+    Medium: '.superui-slide-button',
+    Large: '.superui-slide-button.superui-slide-button--large',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Icon: '.superui-slide-button__handle > svg => inline-size',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| `ready` | Handle at the start, with an arrow |
+| Sliding | Handle follows the pointer. A check mark shows when it is far enough. |
+| Pressed once | The label asks to press again |
+| `loading` | Handle at the end, with a spinner |
+| `done` | Handle at the end, with a check mark |
+| `failed` | Handle at the start. The label says to try again. |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Start with "Slide to" and say what happens. Keep it to one line on a phone.
+
+- Say the amount if people pay.
 
 | Instead of | Write |
 |------------|-------|
@@ -105,9 +160,9 @@ Start with "Slide to" and say what happens. Keep it to one line on a phone.
 | Swipe right to proceed | Slide to pay €20 |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -118,7 +173,7 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Return a promise from `onConfirm` when the action takes time. If it is rejected, the button shows `failed`.
 - Always handle the error itself in your app. The button only shows that something failed.
@@ -127,23 +182,23 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 - Never use it to submit a form by itself. It is always `type="button"`.
 - Never use it to delete something for good. Ask in a [Dialog](/components/dialog) that names what will be lost.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Sliding button | `<SlideButton />` |
-| Main | `kind="primary"` |
-| Danger | `kind="danger"` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>Something urgent</h3>
+### Urgent
 
 ```tsx
 <SlideButton kind="danger" onConfirm={() => stopKiln()}>Slide to stop the kiln</SlideButton>
 ```
 
-<h2 id="props">Props</h2>
+## Props
+
+### Types
+
+| Name | Code |
+|------|------|
+| Sliding button | `<SlideButton />` |
+| Primary | `kind="primary"` |
+| Danger | `kind="danger"` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -161,52 +216,29 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 
 Other button attributes work too, except `onClick` and `type`.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Height | Handle | Text |
-|------|--------|--------|------|
-| `medium` | 48px | 40px | 16px / 20px |
-| `large` | 56px | 48px | 18px / 24px |
-
-It fills the width it gets, up to 480px. Long labels take more lines.
-
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| `ready` | Handle at the start, with an arrow |
-| Sliding | Handle follows the pointer. A check mark shows when it is far enough. |
-| Pressed once | The label asks to press again |
-| `loading` | Handle at the end, with a spinner |
-| `done` | Handle at the end, with a check mark |
-| `failed` | Handle at the start. The label says to try again. |
-
-<h2 id="limits">Known limits</h2>
-
-- Only the handle can be dragged. A press anywhere on the button counts.
-- The second press counts after 500ms.
-- `failed` looks like `ready` apart from the words.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is a real button, described by "Press twice to confirm".
 - After the first press the name also has "Press again to confirm", and it is announced. So are loading, done and failed.
 - Loading and done use `aria-disabled`, so focus stays.
 - The handle lets the page scroll up and down.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `slide-button-bg`, `slide-button-text` | Track and label. They follow the accent. |
-| `slide-button-handle-bg`, `-handle-icon` | Handle |
-| `slide-button-danger-*` | The same four for danger |
-| `slide-button-height-*`, `slide-button-max-width` | Size |
-| `slide-button-radius`, `-handle-radius`, `-handle-gap` | Corners, and space around the handle |
+- Only the handle can be dragged. A press anywhere on the button counts.
+- The second press counts after 500ms.
+- `failed` looks like `ready` apart from the words.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

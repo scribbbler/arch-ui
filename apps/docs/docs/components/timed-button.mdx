@@ -38,48 +38,90 @@ export const Pause = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Hold /></Demo>
 
 Press the button beside it to get more time.
 
-## Pick it when
+## When to use
 
 - Something happens by itself unless people stop it, like "Undo".
 - You hold something for people for a short time, like a wheel.
 
-### When something else fits better
+### When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | Only show the time | [Countdown](/components/progress-circle) |
 | Something big or hard to undo | A [dialog](/components/dialog), with no countdown |
 
-## Make it helpful
+## Behavior
 
-### Offer more time
+### More time
 
 Some people read, type or decide more slowly. If running out of time costs them something, always give them a way to add more.
 
-### Pause it
+### Pause
 
 Stop the clock while people do something else, like reading the rules. They can still press the button.
 
 <Demo><Pause /></Demo>
 
-## Watch out for
+## Best practices
 
-- **Pressing it doesn't stop the clock.** Take the button away once people have pressed it.
-- **Very short times.** Under five seconds, most people can't read and react.
+- **Take the button away once people have pressed it.** Pressing it doesn't stop the clock.
+- **Give people five seconds or more.** In less, most can't read and react.
 
-## Make it work for everyone
+## Accessibility
 
 People who listen to the screen hear the time at the start, near the end, and after adding some. They don't hear every second. If someone has asked for less motion, the bar moves once a second.
 
-## Choose the words
+## Related components
+
+- [Button](/components/button): does something when people press it
+- [Toast](/components/toast): a short message that goes away by itself
+- [Sliding button](/components/sliding-button): an action people confirm by sliding
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A [Button](/components/button) with the time that is left after its words, and a layer that moves across it.
+
+## Colors
+
+<SpecTable
+  label="Type"
+  rows={{
+    Primary: '.superui-button-timed.superui-button-timed--primary',
+    Secondary: '.superui-button-timed.superui-button-timed--secondary',
+    Tertiary: '.superui-button-timed.superui-button-timed--tertiary',
+    'Danger secondary': '.superui-button-timed.superui-button-timed--danger-secondary',
+    'Danger tertiary': '.superui-button-timed.superui-button-timed--danger-tertiary',
+  }}
+  columns={{
+    'Moving layer': '.superui-button-timed__progress::before => background-color',
+  }}
+/>
+
+Danger primary, the only one left, has a see-through black layer over its red: `color-background-progress`.
+
+## Tokens
+
+The rest comes from the tokens of [Button](/components/button?tab=specs#tokens).
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Use the verb for what the button does, not for the time. The seconds are added for you.
+
+- Leave the number out of your words. It changes every second.
 
 | Instead of | Write |
 |------------|-------|
@@ -87,9 +129,9 @@ Use the verb for what the button does, not for the time. The seconds are added f
 | OK | Confirm my wheel |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -112,14 +154,14 @@ export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onR
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always remove the button after a press. The countdown goes on until you do.
 - Use `onTimeout` for what happens at zero. It never calls `onClick`.
 - Set `moreTime` unless nothing is lost at zero.
 - Use `isPaused` to pause. `disabled` pauses too, but nobody can press it then.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -138,32 +180,28 @@ export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onR
 
 `ref` and `className` belong to the main button. With `moreTime`, a `span` holds both buttons.
 
-<h2 id="limits">Known limits</h2>
-
-- The countdown runs in the page. After a reload it starts again.
-- People can add time as often as they like. If you need a limit, count in `onMoreTime`.
-- There is no `minimal` kind.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The seconds left are in the button's name. Announcements come at the start, at 30 and 10 seconds if half the time or more has passed, and after adding time.
 - The bar is hidden from screen readers.
 - A time limit people can't extend fails WCAG 2.2.1.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `color-accent-control-active`, `color-background-track`, `color-feedback-danger-bg` | The bar, by kind |
+- The countdown runs in the page. After a reload it starts again.
+- People can add time as often as they like. If you need a limit, count in `onMoreTime`.
+- There is no `minimal` kind.
 
-The rest comes from [Button](/components/button).
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h2 id="release-notes">Release notes</h2>
+## Status
 
-<h3>Unreleased</h3>
+<ComponentStatus />
 
-- Added `isPaused`, `moreTime`, `onMoreTime` and `labels`
-- Screen readers no longer hear every second
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

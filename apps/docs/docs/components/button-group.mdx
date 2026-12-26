@@ -36,41 +36,41 @@ export const Clays = ({overflow}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Times /></Demo>
 
 Put buttons in a group when they answer the same question, or act on the same thing.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Pick one** | Only one answer makes sense, like a time of day. |
-| **Pick several** | People can mix, like the days they are free. |
-| **Plain actions** | Each button does something right away, like "Print" and "Share". |
+| Type | When to use |
+|------|-------------|
+| **Radio** | Only one answer makes sense, like a time of day. |
+| **Checkbox** | People can mix, like the days they are free. |
+| **Actions** | Each button does something right away, like "Print" and "Share". |
 
-### When something else fits better
+## When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Switch between views | [Segmented control](/components/segmented-control) or [Tabs](/components/tabs) |
 | Pick from more than seven | [Select](/components/select) |
 | Filter a list | [Tags](/components/tag) |
 
-## Make it helpful
+## Behavior
 
-### Pick several
+### Checkbox
 
 <Demo><Days /></Demo>
 
-### Turn off one choice
+### Disabled option
 
 <Demo>
   <ButtonGroup selected={0} aria-label="Time of day"><Button>Morning</Button><Button disabled>Afternoon</Button><Button>Evening</Button></ButtonGroup>
 </Demo>
 
-### Pick a quieter look
+### Outlined and minimal
 
 Lines work well on a gray or busy page. Without padding, the words line up with your text.
 
@@ -80,7 +80,7 @@ Lines work well on a gray or busy page. Without padding, the words line up with 
   <ButtonGroup kind="minimal" aria-label="This class"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
 </Demo>
 
-### Fit a phone
+### Small screens
 
 Let a long group go on a new line, so people see every choice. Where there is only room for one line, let it scroll. The edge fades to show that there is more.
 
@@ -88,19 +88,66 @@ Let a long group go on a new line, so people see every choice. Where there is on
 
 <Demo><Clays overflow="scroll" /></Demo>
 
-## Watch out for
+## Best practices
 
-- **Choices that scroll are easy to miss.** Put the ones people need most at the start.
-- **Long words.** Each button stays on one line.
+- **Put the most important choices first.** Ones that scroll are easy to miss.
+- **Use short words.** Each button stays on one line.
 
-## Make it work for everyone
+## Accessibility
 
 Give the group a name, like "Time of day". It is read aloud before the first button. Every button then says if it's on or off.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Button](/components/button): does something when people press it
+- [Segmented control](/components/segmented-control): switches between a few views
+- [Toggle](/components/toggle): turns one setting on or off
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+The buttons are ordinary buttons. The group adds the space between them, and gives them all the same type, size and shape.
+
+## Spacing
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-button-group',
+    Minimal: '.superui-button-group.superui-button-group--no-padding',
+  }}
+  columns={{
+    'Space between': 'column-gap',
+    'Between lines': 'row-gap',
+  }}
+/>
+
+## Tokens
+
+Colors, sizes and corners come from the tokens of [Button](/components/button?tab=specs#tokens).
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Use one or two words on each button.** They stay on one line.
+- **Use the same kind of word in the whole group:** all times of day, or all verbs.
+- **Name the group** for people who hear the page, like "Time of day".
+
+| Instead of | Write |
+|------------|-------|
+| In the morning | Morning |
+| Print, Sharing, To copy | Print, Share, Copy |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -119,7 +166,7 @@ export function TimeOfDay() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `defaultSelected` to let the group keep the choice, or `selected` to keep it yourself. `onChange` gives the index of the pressed button.
 - Use `[]` while nothing is chosen. Leave both out only for plain actions.
@@ -127,17 +174,9 @@ export function TimeOfDay() {
 - Set `disabled` on one button, or on the group for all of them.
 - Never add anything but `Button`.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Pick one | `mode="radio"` |
-| Pick several | `mode="checkbox"` |
-| Plain actions | Leave out `selected` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>Pick several</h3>
+### Multiple selection
 
 ```tsx
 const [days, setDays] = useState<number[]>([]);
@@ -153,7 +192,15 @@ const [days, setDays] = useState<number[]>([]);
 </ButtonGroup>
 ```
 
-<h2 id="props">Props</h2>
+## Props
+
+### Types
+
+| Name | Code |
+|------|------|
+| Radio | `mode="radio"` |
+| Checkbox | `mode="checkbox"` |
+| Actions | Leave out `selected` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -173,12 +220,7 @@ const [days, setDays] = useState<number[]>([]);
 
 Other HTML attributes go to the root element. The gap between buttons is 8px.
 
-<h2 id="limits">Known limits</h2>
-
-- The group doesn't scroll to the chosen button by itself.
-- Edges fade only in browsers with scroll-driven animations. In others the row scrolls without the fade.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The root has `role="group"`. With `selected`, each button has `aria-pressed` true or false.
 - A row that scrolls follows the focused button. With a mouse, it has a thin scrollbar.
@@ -188,24 +230,21 @@ Other HTML attributes go to the root element. The gap between buttons is 8px.
 | `Tab` | Moves to the next button |
 | `Enter`, `Space` | Presses it |
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `button-group-gap` | Space between buttons |
-| `button-group-radius` | Outer corners of joined buttons |
+- The group doesn't scroll to the chosen button by itself.
+- Edges fade only in browsers with scroll-driven animations. In others the row scrolls without the fade.
 
-Colors and sizes come from [Button](/components/button).
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h2 id="release-notes">Release notes</h2>
+## Status
 
-<h3>Unreleased</h3>
+<ComponentStatus />
 
-- Added `defaultSelected` and `isOutlined`
-- `kind="minimal"` has more space between the words
-- Added `overflow`, and HTML attributes such as `aria-label`
-- Buttons that are off now say so
-- Fixed a button's own `disabled` and `onClick`, which the group replaced
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
