@@ -1,13 +1,16 @@
 /* Checks what the site works out by itself. Run: pnpm test */
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import matter from 'gray-matter';
 
+import { findLocalPaths } from './check-build.js';
 import { COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents } from './component-groups.js';
-import { SOURCE, describePage } from './components.js';
+import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
+import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
 import { toSiteAddress } from './page-links.js';
 import redirects from './redirects.js';
@@ -64,15 +67,10 @@ test('nothing is called Stable before version 1', () => {
   assert.ok(pages.every((page) => describePage(page).status !== 'Stable'));
 });
 
-test('llms.txt names every component, under its own status', () => {
+test('llms.txt names every component, under the status people see', () => {
   const text = readFileSync(path.join(DOCS, '../../../llms.txt'), 'utf8');
-  const headings = { stable: '## Components\n', beta: '## Components — beta\n', draft: '## Components — draft\n' };
-  const manifests = readdirSync(SOURCE)
-    .map((folder) => path.join(SOURCE, folder, `${folder}.manifest.json`))
-    .filter((file) => existsSync(file))
-    .map((file) => ({ name: path.basename(file, '.manifest.json'), ...JSON.parse(readFileSync(file, 'utf8')) }));
-  for (const { name, status } of manifests) {
-    const part = text.split(headings[status] ?? '## Components — deprecated\n')[1]?.split('\n## ')[0] ?? '';
+  for (const { manifest: { name }, status } of readManifests()) {
+    const part = text.split(`## Components — ${status.toLowerCase()}\n`)[1]?.split('\n## ')[0] ?? '';
     const words = name.replaceAll('-', '').toLowerCase();
     assert.ok(part.toLowerCase().includes(`\n${words} — `) || part.toLowerCase().startsWith(`${words} — `), `${name} is not in llms.txt as ${status}`);
   }
@@ -216,7 +214,7 @@ test('a component page says in one sentence what it is, starting with its name',
     const { title, description } = data;
     assert.ok(description.split(/\s+/).length <= 20, `${file}: more than 20 words`);
     assert.match(description, /^[^.!?]+\.$/, `${file}: not one sentence`);
-    /* "Charts" may start with "A chart", and "Modal full screen" with "A full-screen modal". */
+    /* "Charts" may start with "A chart". */
     const name = title.toLowerCase().split(' ')[0].replace(/s$/, '');
     const start = description.toLowerCase().split(' ').slice(0, 4).join(' ');
     assert.ok(start.includes(name), `${file}: "${description}" doesn't start with its name`);
@@ -237,5 +235,90 @@ test('a component page says when to use something else, and agrees with its own 
       assert.ok(hasPage(link.slice(1)), `${page} points to ${link}, which isn't there`);
       if (table) assert.ok(table.includes(`(${link})`), `${page}: ${link} is not in its table`);
     }
+  }
+});
+
+/* ─── Code people copy ───────────────────────────────────────────────────────── */
+
+const ROOT = path.join(SOURCE, '../../..');
+const tokenExports = JSON.parse(readFileSync(path.join(ROOT, 'packages/tokens/package.json'), 'utf8')).exports;
+
+/** The names a file exports. It follows `export *`. */
+function readExports(file) {
+  const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
+  const lists = [...text.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g)].flatMap(([, list]) => list.split(','));
+  const names = lists.map((name) => name.trim().replace(/^type\s+/, '').split(/\s+as\s+/).at(-1));
+  const declared = [...text.matchAll(/export\s+(?:declare\s+)?(?:const|function|class|type|interface|enum)\s+(\w+)/g)].map(([, name]) => name);
+  const others = [...text.matchAll(/export\s+\*\s+from\s+["'](.+?)["']/g)].flatMap(([, from]) => {
+    const target = path.join(path.dirname(file), from);
+    const found = [target, `${target}.ts`, `${target}.tsx`, path.join(target, 'index.ts')].find((name) => /\.tsx?$/.test(name) && existsSync(name));
+    return found ? readExports(found) : [];
+  });
+  return [...names, ...declared, ...others].filter(Boolean);
+}
+
+const componentExports = new Set(readExports(path.join(SOURCE, 'index.ts')));
+
+/** Which imports from our packages in this text aren't there. */
+function findMissingImports(text) {
+  const found = [...text.matchAll(/import\s+(?:type\s+)?(?:([\w*{][^'";]*?)\s+from\s+)?['"]@superuikit\/([^'"]+)['"]/g)];
+  return found.flatMap(([, names = '', from]) => {
+    const wanted = names.replace(/[{}]/g, '').split(',').map((name) => name.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]).filter(Boolean);
+    const [name, ...rest] = from.split('/');
+    if (name === 'components') return rest.length ? [from] : wanted.filter((item) => !componentExports.has(item));
+    if (name === 'tokens') return tokenExports[`./${rest.join('/')}`] ? [] : [from];
+    if (name === 'icons' && rest.length === 1) {
+      const isThere = existsSync(path.join(ROOT, 'packages/icons/dist/icons', `${rest[0]}.js`)) || rest[0].endsWith('.json');
+      return isThere ? wanted.filter((item) => item !== rest[0] && !rest[0].endsWith('.json')) : [from];
+    }
+    return name === 'icons' ? [] : [from];
+  });
+}
+
+test('finds an import that is not there', () => {
+  assert.deepEqual(findMissingImports("import { Button, type ButtonProps } from '@superuikit/components';\nimport '@superuikit/tokens/css';"), []);
+  assert.deepEqual(findMissingImports("import {\n  Button,\n  Nothing,\n} from '@superuikit/components';"), ['Nothing']);
+  assert.deepEqual(findMissingImports("import { NoIcon } from '@superuikit/icons/NoIcon';\nimport '@superuikit/tokens/nothing';"), ['icons/NoIcon', 'tokens/nothing']);
+});
+
+test('everything our pages import from our packages exists', () => {
+  const readmes = ['', 'packages/components/', 'packages/tokens/', 'packages/icons/', 'packages/mcp-server/', 'packages/eslint-plugin/'].map((folder) => `${folder}README.md`);
+  const texts = [...allPages.map(({ file, content }) => [file, content]), ...readmes.map((file) => [file, readFileSync(path.join(ROOT, file), 'utf8')])];
+  assert.deepEqual(texts.flatMap(([file, text]) => findMissingImports(text).map((name) => `${file}: ${name}`)), []);
+});
+
+test('pictures on a page also work when the site is in a folder', () => {
+  const found = allPages.flatMap(({ file, content }) => (content.match(/^.*(?<!useBaseUrl\(')\/img\/.*$/gm) ?? []).map((line) => `${file}: ${line}`));
+  assert.deepEqual(found, []);
+});
+
+/* ─── Files for AI agents and the finished site ──────────────────────────────── */
+
+test('the files for AI agents have the facts of the code', () => {
+  const page = { id: 'components/button', url: '/components/button/', title: 'Button', frontMatter: { component_names: ['Button'] } };
+  const files = createLlmsFiles([page], 'https://example.com');
+  const guide = files['llms.txt'];
+  for (const { manifest: { name, props }, status } of readManifests()) {
+    assert.ok(guide.includes(`- [${name}](https://example.com/llms/${name}.txt) (${status}): `), `${name} is not in llms.txt`);
+    const text = files[`llms/${name}.txt`];
+    for (const prop of Object.keys(props)) assert.ok(text.includes(`- ${prop}`), `${name} doesn't say what ${prop} is`);
+  }
+  assert.match(files['llms/Button.txt'], /- size: 'micro' \| 'mini' .*Default: default\./);
+  assert.match(files['llms/Button.txt'], /https:\/\/example\.com\/components\/button\/\?tab=build/);
+  assert.match(guide, /\bcolor-text-subtle\b/);
+  assert.match(files['llms/tokens.txt'], /^- spacing-component-lg: \d+px$/m);
+  assert.ok(guide.length < 50_000, `llms.txt is ${guide.length} characters: too long to read at once`);
+  assert.doesNotMatch(Object.values(files).join('\n'), /\[object Object\]|: undefined/);
+});
+
+test('finds the folder of the person who made the build', () => {
+  const folder = mkdtempSync(path.join(tmpdir(), 'check-build-'));
+  try {
+    writeFileSync(path.join(folder, 'good.js'), 'const file = "@site/docs/a.mdx"');
+    assert.deepEqual(findLocalPaths(folder, ['/home/ada/work place']), []);
+    writeFileSync(path.join(folder, 'bad.js'), 'const file = "/home/ada/work%20place/a.mdx"');
+    assert.deepEqual(findLocalPaths(folder, ['/home/ada/work place']), ['bad.js: /home/ada/work%20place']);
+  } finally {
+    rmSync(folder, { recursive: true });
   }
 });

@@ -1,13 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE } from './component-groups.js';
 import { SOURCE } from './components.js';
 import { getDocId } from './front-matter.js';
-import { createLlmsText } from './llms-text.js';
+import { findLocalPaths } from './check-build.js';
+import { createLlmsFiles } from './llms-text.js';
 import redirects from './redirects.js';
 import { createSearchEntries } from './search-index.js';
 
+const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const FOLDER_LABELS = {
@@ -24,6 +27,13 @@ const withoutSlash = (url) => url.replace(/(.)\/$/, '$1');
 /** `/components/button` without the base address, so that <Link> can add it. */
 /* With the slash at the end that every address on the site has. */
 const getUrl = (doc, baseUrl) => `/${doc.permalink.slice(baseUrl.length)}`.replace(/\/?$/, '/');
+
+/** Search engines may read a site that knows its own address. A build to try things out stays out of them. */
+const createRobotsText = (siteUrl) =>
+  siteUrl ? `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n';
+
+/** Inter may be served by anyone, as long as its license comes along. */
+const readFontLicense = () => fs.readFileSync(require.resolve('@fontsource-variable/inter/LICENSE'), 'utf8');
 
 /** One entry for each component page, in the order of the menu. */
 function listComponents(pages) {
@@ -45,10 +55,12 @@ function listComponents(pages) {
 
 /**
  * Gives the site what it can work out by itself: the list of components, the search, the
- * addresses of pages that moved, and llms.txt. It needs no list to keep up to date.
+ * addresses of pages that moved, and the files for AI agents. It needs no list to keep up to date.
  */
-export default function superUiSite({ baseUrl, siteConfig, outDir }) {
-  let llmsText = '';
+export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
+  const { hasAddress } = siteConfig.customFields;
+  const siteUrl = (hasAddress ? siteConfig.url : '') + baseUrl.replace(/\/$/, '');
+  let files = {};
 
   return {
     name: 'super-ui-site',
@@ -58,7 +70,7 @@ export default function superUiSite({ baseUrl, siteConfig, outDir }) {
     async allContentLoaded({ allContent, actions }) {
       const { docs } = allContent['docusaurus-plugin-content-docs'].default.loadedVersions[0];
       const pages = docs.map((doc) => {
-        const file = path.join(siteConfig.customFields.siteDir, doc.source.replace('@site/', ''));
+        const file = path.join(siteDir, doc.source.replace('@site/', ''));
         const id = getDocId(file);
         const text = fs.readFileSync(file, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
         const folder = FOLDER_LABELS[id.split('/')[0]];
@@ -94,7 +106,7 @@ export default function superUiSite({ baseUrl, siteConfig, outDir }) {
         });
       }
 
-      llmsText = createLlmsText(pages, components, siteConfig.url + baseUrl.replace(/\/$/, ''));
+      files = createLlmsFiles(pages, siteUrl);
 
       const list = (found) => found.map(({ page }) => page).join(', ');
       const lost = components.filter(({ group }) => group === 'More');
@@ -105,7 +117,14 @@ export default function superUiSite({ baseUrl, siteConfig, outDir }) {
     },
 
     async postBuild() {
-      fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsText);
+      const texts = { ...files, 'robots.txt': createRobotsText(hasAddress && siteUrl), 'fonts/LICENSE.txt': readFontLicense() };
+      for (const [name, text] of Object.entries(texts)) {
+        fs.mkdirSync(path.dirname(path.join(outDir, name)), { recursive: true });
+        fs.writeFileSync(path.join(outDir, name), text);
+      }
+
+      const found = findLocalPaths(outDir);
+      if (found.length) throw new Error(`These files show a folder of this computer:\n${found.join('\n')}`);
     },
   };
 };

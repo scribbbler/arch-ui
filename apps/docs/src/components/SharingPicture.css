@@ -1,0 +1,27 @@
+/* Fills the window, which is as large as the picture. */
+.docs-sharing {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-semantic-modal);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-64);
+  align-items: center;
+  padding: var(--spacing-64);
+  background: var(--color-background-default);
+}
+
+.docs-sharing__title {
+  margin: 0;
+  font-size: var(--typography-scale-display-large-font-size);
+  line-height: var(--typography-scale-display-large-line-height);
+  font-weight: var(--typography-scale-display-large-font-weight);
+  letter-spacing: var(--typography-scale-display-large-letter-spacing);
+}
+
+.docs-sharing__text {
+  margin-block: var(--spacing-component-lg) var(--spacing-layout-section-gap);
+  font-size: var(--typography-scale-heading-large-font-size);
+  line-height: var(--typography-scale-heading-large-line-height);
+  color: var(--color-text-subtle);
+}

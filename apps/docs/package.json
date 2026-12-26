@@ -16,6 +16,7 @@
     "@docusaurus/plugin-content-docs": "^3.9.2",
     "@docusaurus/preset-classic": "^3.9.2",
     "@docusaurus/theme-common": "^3.9.2",
+    "@fontsource-variable/inter": "5.3.2",
     "@superuikit/icons": "workspace:*",
     "clsx": "^2.0.0",
     "gray-matter": "^4.0.3",

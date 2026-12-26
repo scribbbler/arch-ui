@@ -1,20 +1,16 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
 import { addSiteData } from './site/front-matter.js';
 import { codeColors } from './site/code-colors.js';
 import superUiSite from './site/plugin.js';
 import { pageLinks } from './site/page-links.js';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-
 /* The usual minifier moves rules in and out of @media, so a pressed button could look hovered. This one keeps
    their order. scripts/check-minified-css.mjs checks the component styles with it. */
 process.env.USE_SIMPLE_CSS_MINIFIER = 'true';
 
-// DOCS_URL wins. On Vercel, use the project's production domain, also in previews.
+/* DOCS_URL wins. On Vercel, use the project's production domain, also in previews. Without either, the
+   build is one to try things out: it names no website, and asks search engines to stay away. */
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const url = process.env.DOCS_URL || (productionHost ? `https://${productionHost}` : 'https://arch-ui.dev');
+const address = process.env.DOCS_URL || (productionHost && `https://${productionHost}`);
 const baseUrl = process.env.DOCS_BASE_URL || '/';
 const github = 'https://github.com/scribbbler/arch-ui';
 
@@ -22,7 +18,8 @@ const github = 'https://github.com/scribbbler/arch-ui';
 const config = {
   title: 'Super UI',
   tagline: 'Buttons, forms, menus and the other parts an app needs',
-  url,
+  url: address || 'http://localhost:3000',
+  noIndex: !address,
   baseUrl,
   // Storybook needs its trailing slash, and GitHub Pages adds one anyway.
   trailingSlash: true,
@@ -36,8 +33,8 @@ const config = {
   },
 
   customFields: {
-    siteDir: HERE,
     github,
+    hasAddress: Boolean(address),
   },
 
   presets: [
@@ -49,11 +46,11 @@ const config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
           breadcrumbs: false,
-          beforeDefaultRemarkPlugins: [[pageLinks, { docsDir: path.join(HERE, 'docs') }]],
+          beforeDefaultRemarkPlugins: [pageLinks],
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/inter.css', './src/css/custom.css'],
         },
       }),
     ],
@@ -67,6 +64,12 @@ const config = {
       docs: {
         sidebar: { autoCollapseCategories: true },
       },
+      image: 'img/sharing.png',
+      metadata: [
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Super UI, next to buttons, a message and a few choices made with it.' },
+      ],
       prism: { theme: codeColors },
       navbar: {
         title: 'Super UI',

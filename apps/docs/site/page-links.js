@@ -1,12 +1,13 @@
 import path from 'node:path';
+import { DOCS } from './front-matter.js';
 
 /**
  * Lets a page link to its neighbor by name, such as `[Table](./table)`. Every address on the
  * site ends in a slash, so a browser would look for that page one folder too deep.
  */
-function pageLinks({ docsDir }) {
+function pageLinks() {
   return (tree, file) => {
-    const folder = path.posix.join('/', path.relative(docsDir, path.dirname(file.path)));
+    const folder = path.posix.join('/', path.relative(DOCS, path.dirname(file.path)));
     const visit = (node) => {
       if (['link', 'definition'].includes(node.type)) node.url = toSiteAddress(node.url, folder);
       node.children?.forEach(visit);
