@@ -228,7 +228,6 @@ The same as [Input](/components/input).
 
 - **Long lists:** 100 options are added to the page at a time, as people scroll. A list of 5,000 works. Past that, search on the server.
 - **Load more:** there is no event for the end of the list. Ask people to type more letters.
-- **Form reset:** the browser's reset doesn't empty it. Set `value` yourself.
 - **Leaving the field:** a search without a choice is forgotten, except with your own `inputValue`.
 - **Sheet or dialog:** `onChange` comes once, with Done. `onInputChange` and `onCreate` come right away.
 - **Older browsers:** without CSS anchor positioning, the list always goes below the field.
@@ -266,6 +265,7 @@ The same `color-field-*` tokens as [Input](/components/input), and:
 - Added groups, `description`, `media`, `filterOptions`, `defaultValue`, `loadError`, `readOnly`, `required`, `name` and `labels`
 - Added `phoneLayout`, which opens a sheet or dialog on a phone
 - `value` and `inputValue` are optional
+- It goes back to `defaultValue` when its form is reset
 - `creatable` works without `onCreate`
 - Fixed the field looking empty after a choice, until people left it
 

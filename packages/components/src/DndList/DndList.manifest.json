@@ -57,7 +57,7 @@
     },
     "labels": {
       "type": "Partial<DndListLabels>",
-      "description": "Replaces the built-in words: reorder, help, pickedUp, moved, dropped, canceled, moveUp, moveDown, remove, removed, item."
+      "description": "Replaces the built-in words: reorder, sortable, help, pickedUp, moved, dropped, canceled, moveUp, moveDown, remove, removed, item."
     },
     "aria-label": {
       "type": "string",

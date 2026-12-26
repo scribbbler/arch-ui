@@ -63,7 +63,7 @@ Soft is the usual look. Strong fills the banner with color. Keep it for news tha
 
 ### Add something to do
 
-One or two actions, beside the text or under it. Under works better for long text and on phones.
+One or two actions, beside the text or under it. Under works better for long text. On a phone, they always go under it.
 
 <Demo><Wide><Banner variant="warning" title="Your plan ends on Friday" actionText="Renew" onAction={() => {}} secondaryActionText="Compare plans" onSecondaryAction={() => {}} actionPlacement="below">You keep your bookings when you renew.</Banner></Wide></Demo>
 
@@ -111,7 +111,6 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 <h2 id="rules">Rules</h2>
 
 - Always give an action both its words and its function. Without one of them, it doesn't show.
-- Set `actionPlacement="below"` for two actions on a phone.
 - Never put more than one banner on a page.
 
 <h2 id="props">Props</h2>
@@ -126,7 +125,7 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 | `picture` | `ReactNode` | | Shows instead of the icon |
 | `actionText`, `onAction` | | | First action |
 | `secondaryActionText`, `onSecondaryAction` | | | Second action |
-| `actionPlacement` | `'beside' \| 'below'` | `'beside'` | |
+| `actionPlacement` | `'beside' \| 'below'` | `'beside'` | Under 600px wide it is always below |
 | `onClose` | `() => void` | | Adds the close button |
 | `labels` | `Partial<BannerLabels>` | `{ dismiss: 'Dismiss banner' }` | |
 | `className`, `ref` | | | Go to the banner |

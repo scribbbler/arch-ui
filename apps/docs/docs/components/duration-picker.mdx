@@ -107,7 +107,7 @@ export function ClassLength() {
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - The value is a whole number of minutes, or `null` when it is empty. 0 is a length too.
 - Set `min={1}` if 0 makes no sense.
-- The units follow the `lang` of the page. Translate `labels` yourself, and give `formatDuration` a `locale`.
+- The units follow the `lang` of the page. Translate the other words with `durationPicker` in the `locale` of `AppProvider`, or with `labels` for one field. Give `formatDuration` a `locale` too.
 
 <h2 id="props">Props</h2>
 

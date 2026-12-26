@@ -337,7 +337,7 @@ Hold the choices yourself, and pass only the rows of this page.
 | `isColumnWindowed` | `boolean` | `false` | Draws only the columns near what people see |
 | `resizable` | `boolean` | `false` | Lets people change column widths |
 | `columnWidths` | `Record<string, number>` | | Widths in pixels. Also `defaultColumnWidths` and `onColumnWidthsChange`. |
-| `labels` | `Partial<DataTableLabels>` | English | Replaces the built-in words |
+| `labels` | `Partial<DataTableLabels>` | From `AppProvider`, or English | Replaces the built-in words, such as `emptyState` for a table without rows |
 | `paginationLabels` | `Partial<PaginationLabels>` | | Replaces the words of the page buttons |
 | `className`, `ref` | | | Go to the outer `<div>` |
 
@@ -424,7 +424,7 @@ A header has 12px in `sm` and `md`. All sizes follow the density setting.
 - With `isColumnWindowed`, find in the browser misses columns that aren't drawn.
 - When only some rows are drawn, columns get their width from the first rows. Set `minWidth` when later rows are wider.
 - "Show more" is a button. Rows don't load by themselves at the end.
-- Most built-in words are in English. Replace them with `labels`.
+- Built-in words are in English until you change them. Use `datatable` in the `locale` of `AppProvider` for every table, or `labels` for one.
 
 <h2 id="accessibility">Accessibility</h2>
 

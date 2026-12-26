@@ -115,12 +115,14 @@ export function Opening({ date, price, locale }: { date: Date; price: number; lo
 
 <h2 id="built-in">Built-in words</h2>
 
-Some components bring words of their own, such as "Close". They are in English.
+Some components bring words of their own, such as "Close". They are in English until you change them.
 
-| Component | How to change the words |
-|-----------|-------------------------|
-| Alert, Breadcrumbs, Data table, Dialog, Drawer, Modal, Notification, Pagination, Table, Toast | `locale` on `AppProvider`, for all at once |
-| Most others | `labels` on the component |
+| Where | How |
+|-------|-----|
+| In the whole app | `locale` on `AppProvider`. What you leave out stays in English. |
+| In one component | Its `labels`. They win over `locale`. |
+
+[Another language](/get-started/right-to-left?tab=build) has more. Only `AccessibilityChecker` stays in English, because it is for the people who build the page.
 
 </TabItem>
 </Tabs>

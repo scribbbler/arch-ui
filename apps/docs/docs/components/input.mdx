@@ -185,7 +185,6 @@ Other `<input>` attributes go to the input.
 <h2 id="limits">Known limits</h2>
 
 - The clear and show password buttons are 28px, below the 44px target for touch.
-- A form reset doesn't hide the clear button of a field without `value`.
 
 <h2 id="accessibility">Accessibility</h2>
 
@@ -209,6 +208,7 @@ Other `<input>` attributes go to the input.
 - Added `revealable` and `labels`
 - `clearable` works without `value`, shows next to a status icon, and can be reached with Tab
 - Fixed `onChange` being called twice when people clear the field
+- Setting `value` back to `undefined` empties the field
 
 </TabItem>
 </Tabs>

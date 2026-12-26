@@ -52,7 +52,7 @@ Gray is right most of the time. Use green, yellow and red only for good, careful
 
 ### On a photo or a map
 
-A tag on a picture needs a solid look, so people see it on snow and at night.
+A tag on a picture needs a solid look, so people see it on snow and at night. A thin edge keeps a dark tag in sight on a black part of the picture.
 
 <div style={{display: 'flex', alignItems: 'flex-end', minBlockSize: 160, padding: 'var(--spacing-component-md)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: 'url(/img/components/studio-shelf.svg) center / cover'}}><Tag isOnPhoto>Stoneware</Tag><Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag></div>
 
@@ -174,7 +174,7 @@ export function ClayFilter() {
 | `children` | `ReactNode` |  | The label content of the tag. |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'small'` | Height: 20, 24, 32 or 40px. |
 | `emphasis` | `'soft' \| 'strong'` |  | 'soft' is a light fill, 'strong' a dark one. Without it, 'primary' is strong and the rest are soft. |
-| `isOnPhoto` | `boolean` | `false` | For a tag on a photo or a map: a solid fill and a shadow, so it stands out on any picture. |
+| `isOnPhoto` | `boolean` | `false` | For a tag on a photo or a map: a solid fill, a shadow and a thin edge, so it stands out on any picture. |
 | `maxWidth` | `string` |  | The longest the tag gets, such as '12rem'. Longer words end in dots. |
 | `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. In development, a warning tells you when they are hard to read together. |
 | `labels` | `Partial<TagLabels>` |  | Replaces the built-in word: remove, a function that gets the text of the tag. |
@@ -234,6 +234,7 @@ Other HTML attributes go to the root element.
 | `tag-bg-neutral`, `tag-text-neutral` and others | Colors of the soft look |
 | `tag-bg-neutral-strong`, `tag-text-neutral-strong` and others | Colors of the strong look |
 | `tag-bg-on-photo`, `tag-text-on-photo` | Colors on a photo |
+| `tag-edge-on-photo`, `tag-edge-on-photo-strong` | Thin edge on a photo, for the soft and the strong look |
 | `tag-radius` | Corners |
 
 <h2 id="release-notes">Release notes</h2>

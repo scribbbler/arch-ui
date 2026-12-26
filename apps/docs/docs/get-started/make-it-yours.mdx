@@ -104,10 +104,10 @@ export function Root({ children }: { children: React.ReactNode }) {
 
 <h3>Your own words</h3>
 
-Change the ones you need. The others stay in English.
+Every component takes its words from here. Change the ones you need, and the others stay in English. `en_US` lists them all.
 
 ```tsx
-<AppProvider locale={{ dialog: { close: 'Schließen' } }}>…</AppProvider>
+<AppProvider locale={{ modal: { close: 'Schließen' } }}>…</AppProvider>
 ```
 
 <h3>One section with another look</h3>
@@ -153,7 +153,7 @@ It checks page text, buttons, links, fields and messages, in themes with their o
 | `theme` | `Theme` | `LightTheme` | Colors, fonts and corners, from createTheme. |
 | `accent` | `'black' \| 'blue' \| 'purple' \| 'magenta' \| 'teal' \| 'green' \| string` |  | Color of main actions, selected things, links and focus rings. Without it, black. |
 | `density` | `'comfortable' \| 'compact'` |  | Compact makes controls and gaps smaller. Without it, comfortable. |
-| `locale` | `DeepPartial<Locale>` |  | Your words for the built-in ones. Those you leave out stay in English. |
+| `locale` | `PartialLocale` |  | Your words for the built-in ones. Those you leave out stay in English. |
 | `applyToRoot` | `boolean` | `true` | Styles the whole page, also what is outside the app. Set it to false for one part of a page. |
 | `children` | `ReactNode` |  | Your app. |
 
