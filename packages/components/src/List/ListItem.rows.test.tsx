@@ -39,8 +39,17 @@ describe('ListItem as a link', () => {
     const RouterLink = ({ href, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a href={`/app${href}`} {...rest} />
     );
-    render(<List><ListItem href="/kiln" linkAs={RouterLink}>Kiln</ListItem></List>);
+    render(<List><ListItem href="/kiln" linkComponent={RouterLink}>Kiln</ListItem></List>);
     expect(screen.getByRole('link', { name: 'Kiln' })).toHaveAttribute('href', '/app/kiln');
+  });
+
+  it('still takes linkAs, and linkComponent wins', () => {
+    const Old = (props: React.ComponentProps<'a'>) => <a data-link="old" {...props} />;
+    const New = (props: React.ComponentProps<'a'>) => <a data-link="new" {...props} />;
+    const { rerender } = render(<List><ListItem href="/kiln" linkAs={Old}>Kiln</ListItem></List>);
+    expect(screen.getByRole('link')).toHaveAttribute('data-link', 'old');
+    rerender(<List><ListItem href="/kiln" linkAs={Old} linkComponent={New}>Kiln</ListItem></List>);
+    expect(screen.getByRole('link')).toHaveAttribute('data-link', 'new');
   });
 
   it('has no address when disabled, but can still be found with Tab', async () => {

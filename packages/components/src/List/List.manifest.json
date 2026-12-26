@@ -67,7 +67,7 @@
     }
   },
   "subcomponents": {
-    "ListItem": "Renders a single <li> row. Props: artwork, artworkSize ('small' 24px | 'medium' 36px, the default | 'large' 48px; sizes a direct SVG that has no width of its own), shape ('default' | 'round'), endEnhancer, sublist, onClick (makes the row a button), href (makes the row a link), target, linkAs (the link component of your router, 'a' by default), control (a Checkbox, Radio or Toggle without words of its own), controlPlacement ('end', the default | 'start'), disabled, isLoading, labels, children, className.",
+    "ListItem": "Renders a single <li> row. Props: artwork, artworkSize ('small' 24px | 'medium' 36px, the default | 'large' 48px; sizes a direct SVG that has no width of its own), shape ('default' | 'round'), endEnhancer, sublist, onClick (makes the row a button), href (makes the row a link), target, linkComponent (the link of your router, 'a' by default), linkAs (deprecated, the old name of linkComponent), control (a Checkbox, Radio or Toggle without words of its own), controlPlacement ('end', the default | 'start'), disabled, isLoading, labels, children, className.",
     "ListItemLabel": "Renders a label in a ListItem. Props: children, description, sublist, className.",
     "ListHeading": "Renders a heading row as an <li>. Props: heading, subHeading, endEnhancer, endEnhancerDescription, maxLines (1, the default | 2), className.",
     "DescriptionList": "Renders a <dl> description list for term-definition content.",
