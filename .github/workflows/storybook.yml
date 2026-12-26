@@ -1,8 +1,8 @@
 name: Deploy Docs & Storybook
 
+# Only by hand, until the first version is out. Pull requests are built in ci.yml.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm tokens:build
@@ -46,6 +46,9 @@ jobs:
           cp -r apps/docs/build/* _site/
           mkdir -p _site/storybook
           cp -r apps/storybook/storybook-static/* _site/storybook/
+
+      - name: Check that no folder of this computer shows
+        run: node apps/docs/site/check-build.js _site
 
       - uses: actions/upload-pages-artifact@v3
         with:
