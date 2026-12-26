@@ -78,6 +78,11 @@ test('llms.txt names every component, under its own status', () => {
   }
 });
 
+test('llms.txt has no hand-typed number of components', () => {
+  const text = readFileSync(path.join(DOCS, '../../../llms.txt'), 'utf8');
+  assert.doesNotMatch(text, /\d+\+? (react )?components/i);
+});
+
 test('everyday words belong to pages that exist', () => {
   assert.deepEqual(
     Object.keys(everydayWords).filter((id) => !hasPage(id)),
