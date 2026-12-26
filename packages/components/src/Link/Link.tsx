@@ -1,5 +1,6 @@
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { OpenInNewIcon } from "@superuikit/icons/OpenInNewIcon";
+import { DEFAULT_LABELS, type LinkLabels } from "./Link.labels";
 import "./Link.css";
 
 type LinkVariant = "default" | "subtle" | "inverse";
@@ -7,12 +8,14 @@ type LinkVariant = "default" | "subtle" | "inverse";
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** The URL the link points to. */
   href: string;
-  /** When true, appends ' (opens in new tab)' to aria-label. Does NOT auto-set target. */
+  /** Adds the icon for a link to another place. With target="_blank" it also tells screen readers about the new tab. Does NOT set target. */
   external?: boolean;
   /** Color variant. Default: 'default'. */
   variant?: LinkVariant;
-  /** When true, the underline animates in on hover. Defaults to false. */
+  /** The line grows in under the mouse, and there is none before. Touch screens always show it. Not for links inside a sentence. */
   animateUnderline?: boolean;
+  /** Your own words, for example in another language. */
+  labels?: Partial<LinkLabels>;
   /** Link label content. */
   children?: ReactNode;
   /** Additional CSS class names. */
@@ -26,8 +29,10 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       external = false,
       variant = "default",
       animateUnderline = false,
+      labels,
       className,
       children,
+      target,
       "aria-label": ariaLabel,
       ...rest
     },
@@ -42,26 +47,18 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       .filter(Boolean)
       .join(" ");
 
-    const resolvedAriaLabel =
-      external && ariaLabel
-        ? `${ariaLabel} (opens in new tab)`
-        : external && typeof children === "string"
-        ? `${children} (opens in new tab)`
-        : external
-        ? undefined
-        : ariaLabel;
-
-    const externalAriaDescription = external && !resolvedAriaLabel
-      ? "(opens in new tab)"
-      : undefined;
+    const { opensInNewTab } = { ...DEFAULT_LABELS, ...labels };
+    const saysNewTab = external && target?.toLowerCase() === "_blank";
+    const name = ariaLabel ?? (typeof children === "string" ? children : undefined);
 
     return (
       <a
         ref={ref}
         href={href}
+        target={target}
         className={classes}
-        aria-label={resolvedAriaLabel}
-        aria-description={externalAriaDescription}
+        aria-label={saysNewTab && name ? `${name} ${opensInNewTab}` : ariaLabel}
+        aria-description={saysNewTab && !name ? opensInNewTab : undefined}
         {...rest}
       >
         {children}

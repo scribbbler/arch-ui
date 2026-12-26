@@ -89,40 +89,72 @@ describe("Link", () => {
     expect(icon).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("appends (opens in new tab) to aria-label when external and aria-label is provided", () => {
+  it("says that it opens in a new tab after its own aria-label", () => {
     render(
-      <Link href="#" external aria-label="Visit documentation">
+      <Link href="#" external target="_blank" aria-label="Visit documentation">
         Docs
       </Link>,
     );
-    const link = screen.getByRole("link");
-    expect(link).toHaveAttribute(
-      "aria-label",
+    expect(screen.getByRole("link")).toHaveAccessibleName(
       "Visit documentation (opens in new tab)",
     );
   });
 
-  it("sets aria-label with (opens in new tab) when external and children is a string", () => {
+  it("says that it opens in a new tab after its text", () => {
     render(
-      <Link href="#" external>
+      <Link href="#" external target="_blank">
         Visit documentation
       </Link>,
     );
-    const link = screen.getByRole("link");
-    expect(link).toHaveAttribute(
-      "aria-label",
+    expect(screen.getByRole("link")).toHaveAccessibleName(
       "Visit documentation (opens in new tab)",
     );
   });
 
-  it("sets aria-description for external links without a string aria-label", () => {
+  it("says so in the description when the content is more than text", () => {
     render(
-      <Link href="#" external>
+      <Link href="#" external target="_blank">
         <span>Complex children</span>
       </Link>,
     );
-    const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("aria-description", "(opens in new tab)");
+    expect(screen.getByRole("link")).toHaveAttribute("aria-description", "(opens in new tab)");
+  });
+
+  it.each([undefined, "_self"])("doesn't promise a new tab with target %s", (target) => {
+    render(
+      <>
+        <Link href="#" external target={target}>
+          Visit documentation
+        </Link>
+        <Link href="#" external target={target} aria-label="Read the guide">
+          Guide
+        </Link>
+        <Link href="#" external target={target}>
+          <span>Complex children</span>
+        </Link>
+      </>,
+    );
+    const links = screen.getAllByRole("link");
+    expect(links[0]).toHaveAccessibleName("Visit documentation");
+    expect(links[1]).toHaveAccessibleName("Read the guide");
+    links.forEach((link) => expect(link).not.toHaveAttribute("aria-description"));
+  });
+
+  it("takes the words for a new tab from labels", () => {
+    render(
+      <>
+        <Link href="#" external target="_blank" labels={{ opensInNewTab: "(nouvel onglet)" }}>
+          Voir le guide
+        </Link>
+        <Link href="#" external target="_blank" labels={{ opensInNewTab: "(nouvel onglet)" }}>
+          <span>Voir le guide</span>
+        </Link>
+      </>,
+    );
+    const [plain, rich] = screen.getAllByRole("link");
+    expect(plain).toHaveAccessibleName("Voir le guide (nouvel onglet)");
+    expect(plain).not.toHaveAttribute("labels");
+    expect(rich).toHaveAttribute("aria-description", "(nouvel onglet)");
   });
 
   it("does not set aria-description for non-external links", () => {
@@ -171,7 +203,7 @@ describe("Link", () => {
 
   it("passes axe accessibility check for external link", async () => {
     const { container } = render(
-      <Link href="https://example.com" external>
+      <Link href="https://example.com" external target="_blank">
         Visit documentation
       </Link>,
     );
@@ -184,6 +216,7 @@ describe("Link", () => {
       <Link
         href="https://example.com"
         external
+        target="_blank"
         aria-label="Open external documentation"
       >
         Docs

@@ -12,12 +12,13 @@
   transition: color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.superui-link:hover {
-  color: var(--link-color-hover);
-}
-
+/* These are equally strong, so the order decides: a visited link still reacts. */
 .superui-link:visited {
   color: var(--link-color-visited);
+}
+
+.superui-link:hover {
+  color: var(--link-color-hover);
 }
 
 .superui-link:active {
@@ -55,30 +56,44 @@
   --link-color-active: var(--color-text-inverse);
 }
 
-.superui-link--inverse:visited {
-  color: var(--color-text-inverse);
-}
-
-/* Animated underline variant */
+/* Animated underline. The line is a background, because an underline can't grow. */
 .superui-link--animate-underline {
   text-decoration: none;
-  position: relative;
-  will-change: background-size;
+  background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
-  background-size: 0% 100%, 100% 100%;
+  background-position: left bottom;
+  background-size: 0% var(--link-underline-width);
   transition:
     background-size var(--motion-semantic-duration-slower) var(--motion-semantic-easing-default),
     color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
+.superui-link--animate-underline:dir(rtl) {
+  background-position: right bottom;
+}
+
 .superui-link--animate-underline:hover {
-  background-size: 100% 100%, 100% 100%;
+  background-size: 100% var(--link-underline-width);
+}
+
+/* Without a mouse the line would never appear. */
+@media (hover: none) {
+  .superui-link--animate-underline {
+    background-size: 100% var(--link-underline-width);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .superui-link,
   .superui-link--animate-underline {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .superui-link--animate-underline {
+    background-image: none;
+    text-decoration: underline;
   }
 }
 

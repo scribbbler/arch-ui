@@ -12,7 +12,7 @@ export { Heading, HeadingSection, type HeadingProps, type HeadingSectionProps } 
 export { Label, type LabelProps } from "./Label";
 export { Paragraph, type ParagraphProps } from "./Paragraph";
 export { Code, type CodeProps } from "./Code";
-export { Link, type LinkProps } from "./Link";
+export { Link, type LinkLabels, type LinkProps } from "./Link";
 export {
   FormControl,
   FormLabel,

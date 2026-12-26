@@ -32,6 +32,10 @@ export const Inverse: Story = {
   ],
 };
 
+export const AnimatedUnderline: Story = {
+  args: { href: '#', animateUnderline: true, children: 'Point at this link' },
+};
+
 export const External: Story = {
   args: {
     href: 'https://example.com',
