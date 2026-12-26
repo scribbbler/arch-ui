@@ -33,3 +33,10 @@ describe('BottomNavigation styles', () => {
     expect(resolveStyle(search, 'color', ['hover'])).toBe('var(--color-text-default)');
   });
 });
+
+describe('BottomNavigation line', () => {
+  it('is thin', () => {
+    const { container } = render(<div className="superui-bottom-navigation__list" />);
+    expect(resolveStyle(container.firstElementChild as Element, 'border-block-start')).toContain('var(--border-width-divider)');
+  });
+});

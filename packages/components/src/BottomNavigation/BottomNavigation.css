@@ -21,7 +21,7 @@
   /* Stays above the line at the bottom of some phones. */
   padding-block: var(--spacing-component-md) max(var(--spacing-component-md), env(safe-area-inset-bottom));
   padding-inline: var(--spacing-component-sm);
-  border-block-start: var(--border-width-strong) solid var(--bottom-navigation-divider);
+  border-block-start: var(--border-width-divider) solid var(--bottom-navigation-divider);
   background-color: var(--bottom-navigation-bg);
 }
 
@@ -129,12 +129,12 @@
 .superui-bottom-navigation__row {
   display: flex;
   align-items: center;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-lg);
   box-sizing: border-box;
   /* A little wider than the text, so the fill on hover has room around it. */
   inline-size: calc(100% + 2 * var(--spacing-component-sm));
   margin-inline: calc(-1 * var(--spacing-component-sm));
-  min-block-size: var(--size-control-large);
+  min-block-size: var(--size-control-xlarge);
   padding-block: 0;
   padding-inline: var(--spacing-component-sm);
   border: none;
@@ -149,8 +149,8 @@
 
 .superui-bottom-navigation__row .superui-bottom-navigation__label {
   flex: 1;
-  font-size: var(--typography-scale-label-large-font-size);
-  line-height: var(--typography-scale-label-large-line-height);
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
   white-space: normal;
 }
 
@@ -158,10 +158,6 @@
   .superui-bottom-navigation__row:hover {
     background-color: var(--color-background-hover);
   }
-}
-
-.superui-bottom-navigation__row--active .superui-bottom-navigation__label {
-  font-weight: var(--typography-emphasis-strong);
 }
 
 .superui-bottom-navigation__row:focus-visible {

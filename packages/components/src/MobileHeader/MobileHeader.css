@@ -90,7 +90,7 @@
   block-size: var(--mobile-header-title-height);
   padding-inline: var(--spacing-component-lg);
   font-size: var(--typography-scale-heading-medium-font-size);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-scale-heading-medium-font-weight);
   line-height: var(--mobile-header-title-height);
 }
 
