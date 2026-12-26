@@ -22,3 +22,10 @@ describe('Tooltip styles', () => {
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('Tooltip text', () => {
+  it('is medium, so it does not look thin on black', () => {
+    render(<Tooltip isOpen content="Details"><button>Open</button></Tooltip>);
+    expect(resolveStyle(screen.getByRole('tooltip'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+  });
+});

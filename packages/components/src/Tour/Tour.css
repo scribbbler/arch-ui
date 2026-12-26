@@ -67,6 +67,11 @@
   block-size: var(--size-icon-medium);
 }
 
+/* Closer to its title than to the buttons. */
+.superui-tour__header + .superui-tour__content {
+  margin-block-start: calc(-1 * var(--spacing-component-sm));
+}
+
 .superui-tour__content {
   overflow-wrap: anywhere;
   color: var(--color-text-subtle);
@@ -81,6 +86,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-xs);
 }
 
 .superui-tour__count {

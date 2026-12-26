@@ -10,8 +10,8 @@
   background-color: var(--popover-bg);
   color: var(--color-text-default);
   border-radius: var(--popover-radius);
-  /* Keeps an edge over a dark panel, where a shadow doesn't show. */
-  border: var(--border-width-default) solid var(--color-border-divider);
+  /* In light mode the shadow is enough. In dark mode a shadow doesn't show, so there is a line. */
+  border: var(--border-width-default) solid var(--popover-border);
   box-shadow: var(--popover-shadow);
   outline: none;
   transition:
@@ -55,7 +55,7 @@
 /* ─── Popover padding (convenience wrapper) ─────────────────────────────────── */
 
 .superui-popover__padding {
-  padding: var(--spacing-component-md);
+  padding: var(--spacing-component-lg);
 }
 
 /* ─── Popover arrow ──────────────────────────────────────────────────────────── */
@@ -67,7 +67,7 @@
   box-sizing: border-box;
   background-color: var(--popover-bg);
   /* The rules below cut off the two edges that lie inside the panel. */
-  border: var(--border-width-default) solid var(--color-border-divider);
+  border: var(--border-width-default) solid var(--popover-border);
   transform: rotate(45deg);
   pointer-events: none;
 }
