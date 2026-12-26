@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import {
   EmptyState,
   Table,
+  TableColumnFilter,
   TableEmptyRow,
   TableLoadingRows,
   Thead,
@@ -200,6 +201,39 @@ export const CellsThatSpan: Story = {
       </Tbody>
     </Table>
   ),
+};
+
+const firings = [
+  { name: 'Bisque', kiln: 'Large', clay: 'Stoneware' },
+  { name: 'Glaze', kiln: 'Small', clay: 'Porcelain' },
+  { name: 'Raku', kiln: 'Yard', clay: 'Raku' },
+  { name: 'Test tiles', kiln: 'Small', clay: 'Stoneware' },
+];
+const clays = ['Ball clay', 'Bone china', 'Earthenware', 'Fire clay', 'Kaolin', 'Paper clay', 'Porcelain', 'Raku', 'Stoneware', 'Terracotta'];
+
+export const FilterInAColumn: Story = {
+  args: { caption: 'Firings' },
+  render: function Filtered(args) {
+    const [kilns, setKilns] = useState<string[]>(['Small']);
+    const [chosenClays, setClays] = useState<string[]>([]);
+    const passes = (chosen: string[], value: string) => !chosen.length || chosen.includes(value);
+    const rows = firings.filter((row) => passes(kilns, row.kiln) && passes(chosenClays, row.clay));
+    return (
+      <Table {...args}>
+        <Thead>
+          <Tr>
+            <Th scope="col">Firing</Th>
+            <Th scope="col" action={<TableColumnFilter column="Kiln" options={['Large', 'Small', 'Yard']} value={kilns} onChange={setKilns} />}>Kiln</Th>
+            <Th scope="col" action={<TableColumnFilter column="Clay" options={clays} value={chosenClays} onChange={setClays} />}>Clay</Th>
+          </Tr>
+        </Thead>
+        <Tbody>
+          {rows.map((row) => <Tr key={row.name}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.clay}</Td></Tr>)}
+          {!rows.length && <TableEmptyRow columns={3}>No firings match these filters.</TableEmptyRow>}
+        </Tbody>
+      </Table>
+    );
+  },
 };
 
 export const PinnedFirstColumn: Story = {

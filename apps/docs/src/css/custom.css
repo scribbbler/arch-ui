@@ -98,6 +98,7 @@
 @import '../../../../packages/components/src/Stepper/Stepper.css';
 @import '../../../../packages/components/src/SystemBanner/SystemBanner.css';
 @import '../../../../packages/components/src/Table/Table.css';
+@import '../../../../packages/components/src/Table/TableColumnFilter.css';
 @import '../../../../packages/components/src/TableGrid/TableGrid.css';
 @import '../../../../packages/components/src/TableSemantic/TableSemantic.css';
 @import '../../../../packages/components/src/Tabs/Tabs.css';

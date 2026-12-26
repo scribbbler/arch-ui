@@ -202,6 +202,7 @@ export {
   TableSortButton,
   TableLoadingRows,
   TableEmptyRow,
+  TableColumnFilter,
   type TableProps,
   type TableSize,
   type TableLines,
@@ -213,6 +214,8 @@ export {
   type TableLoadingRowsProps,
   type TableLoadingRowsLabels,
   type TableEmptyRowProps,
+  type TableColumnFilterProps,
+  type TableColumnFilterLabels,
 } from "./Table";
 export { PhoneInput, type PhoneInputProps, type PhoneInputSize, type PhoneInputLabels, COUNTRY_DIAL_CODES } from "./PhoneInput";
 export {

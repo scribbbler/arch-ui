@@ -21,3 +21,5 @@ export {
   type TableLoadingRowsLabels,
   type TableEmptyRowProps,
 } from './Table';
+export { TableColumnFilter, type TableColumnFilterProps } from './TableColumnFilter';
+export type { TableColumnFilterLabels } from './TableColumnFilter.labels';

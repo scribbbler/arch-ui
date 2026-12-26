@@ -281,7 +281,7 @@ export function getCategories<Row>(rows: Row[], column: TableDataColumn<Row>, lo
 /* ─── Search ─────────────────────────────────────────────────────────────────── */
 
 /** Without case and accents, so "cafe" finds "Café". */
-function simplify(text: string): string {
+export function simplify(text: string): string {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
 

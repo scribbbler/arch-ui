@@ -1,0 +1,57 @@
+/* TableColumnFilter — Super UI component styles
+   Button, Popover, Checkbox and Input bring their own. */
+
+/* Taller than the words beside it, but the header stays as high as without it. */
+.superui-table-filter {
+  margin-block: calc(-1 * var(--spacing-component-xs));
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-table-filter.superui-button--mini svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-table-filter__panel {
+  display: grid;
+  gap: var(--spacing-component-md);
+  box-sizing: border-box;
+  inline-size: var(--size-container-xsmall);
+  max-inline-size: 100%;
+  padding: var(--spacing-component-lg);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-table-filter__title {
+  font-weight: var(--typography-emphasis-strong);
+  overflow-wrap: anywhere;
+}
+
+/* A long list scrolls, so that the buttons under it stay in view. The space at the edges
+   keeps the focus ring of a checkbox whole. */
+.superui-table-filter__list {
+  display: grid;
+  gap: var(--spacing-component-sm);
+  max-block-size: var(--size-column-medium);
+  margin: calc(-1 * var(--spacing-component-xs));
+  padding: var(--spacing-component-xs);
+  overflow-y: auto;
+}
+
+.superui-table-filter__list:empty {
+  display: none;
+}
+
+.superui-table-filter__status {
+  color: var(--color-text-subtle);
+}
+
+.superui-table-filter__actions {
+  display: flex;
+  gap: var(--spacing-component-sm);
+}
+
+.superui-table-filter__done {
+  margin-inline-start: auto;
+}

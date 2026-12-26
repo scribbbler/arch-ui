@@ -13,7 +13,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import { EmptyState } from '../../../../packages/components/src/EmptyState';
-import { Table, TableEmptyRow, TableLoadingRows, Thead, Tbody, Tfoot, Tr, Th, Td } from '../../../../packages/components/src/Table';
+import { Table, TableColumnFilter, TableEmptyRow, TableLoadingRows, Thead, Tbody, Tfoot, Tr, Th, Td } from '../../../../packages/components/src/Table';
 import { useTableData } from '../../../../packages/components/src/table-data';
 import PageHeader from '@site/src/components/PageHeader';
 
@@ -40,7 +40,7 @@ export const firings = [
   { id: 5, name: 'Test tiles', kiln: 'Small', cone: 6 },
   { id: 6, name: 'Slow cool', kiln: 'Large', cone: 5 },
 ];
-export const firingColumns = [{ key: 'name', type: 'text' }, { key: 'kiln', type: 'text' }, { key: 'cone', type: 'number' }];
+export const firingColumns = [{ key: 'name', type: 'text' }, { key: 'kiln', type: 'category' }, { key: 'cone', type: 'number' }];
 
 export const Firings = () => {
   const { sort, toggleSort, visible } = useTableData({ rows: firings, columns: firingColumns, defaultSort: { key: 'cone', direction: 'desc' } });
@@ -51,6 +51,24 @@ export const Firings = () => {
     <Table caption="Firings this month" maxHeight="240px" isHeaderPinned>
       <Thead><Tr>{header('name', 'Firing')}{header('kiln', 'Kiln')}{header('cone', 'Cone')}</Tr></Thead>
       <Tbody>{visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.cone}</Td></Tr>)}</Tbody>
+    </Table>
+  );
+};
+
+export const FilteredFirings = () => {
+  const { filters, setFilter, visible, sort, toggleSort } = useTableData({ rows: firings, columns: firingColumns, defaultFilters: { kiln: { type: 'category', in: ['Large'] } } });
+  return (
+    <Table caption="Firings by kiln">
+      <Thead>
+        <Tr>
+          <Th scope="col" sort={sort?.key === 'name' ? sort.direction : 'none'} onSort={() => toggleSort('name')}>Firing</Th>
+          <Th scope="col" action={<TableColumnFilter column="Kiln" options={['Large', 'Small', 'Yard']} value={filters.kiln?.in ?? []} onChange={(kilns) => setFilter('kiln', { type: 'category', in: kilns })} />}>Kiln</Th>
+          <Th scope="col">Cone</Th>
+        </Tr>
+      </Thead>
+      <Tbody>
+        {visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.cone}</Td></Tr>)}
+      </Tbody>
     </Table>
   );
 };
@@ -92,7 +110,7 @@ A table lines facts up, so people can look down a column and across a row.
 
 | What people do | Use |
 |----------------|-----|
-| Search, filter, or pick many rows | [Data table](/components/data-table) |
+| Search, filter by numbers or dates, or pick many rows | [Data table](/components/data-table) |
 | Read one fact about each thing | [List](/components/list) |
 | See how a number changes | A [chart](/components/charts) |
 
@@ -107,6 +125,14 @@ Press a column name. The arrow shows which way the rows go. A third press puts t
 </Demo>
 
 The names stay in view while the rows scroll.
+
+### Let people filter a column
+
+The button beside a column name opens a list. The number on it says how many are chosen. Use it for columns where the same few words come back.
+
+<Demo>
+  <FilteredFirings />
+</Demo>
 
 ### Say when rows are on their way
 
@@ -141,6 +167,7 @@ The names stay in view while the rows scroll.
 - **Name every table.** The line above it is read aloud first, so people know if they want the rest.
 - **Name every column,** even one that only holds buttons.
 - People can scroll a table with the arrow keys, and sort it with Enter.
+- **If a filter leaves nothing,** say so, and keep the column names. People need the button to take the filter out.
 
 ## Choose the words
 
@@ -193,6 +220,27 @@ export function Firings({ rows }: { rows: Firing[] }) {
 }
 ```
 
+A filter in a column heading:
+
+```tsx
+const { filters, setFilter, visible } = useTableData({ rows, columns });
+const kilns = filters.kiln?.type === 'category' ? filters.kiln.in : [];
+
+<Th
+  scope="col"
+  action={
+    <TableColumnFilter
+      column="Kiln"
+      options={['Large', 'Small', 'Yard']}
+      value={kilns}
+      onChange={(chosen) => setFilter('kiln', { type: 'category', in: chosen })}
+    />
+  }
+>
+  Kiln
+</Th>
+```
+
 <h2 id="rules">Rules</h2>
 
 - Always set `caption`, and `scope` on every `Th`.
@@ -238,6 +286,7 @@ There are three simple tables. Start with `Table`.
 | `Tr` | `isSelected`, and `isMarked` to point out one row |
 | `TableLoadingRows` | `columns` (required), `rows` (3), `labels.loading` |
 | `TableEmptyRow` | `columns` (required), and text or an [empty state](/components/empty-state) |
+| `TableColumnFilter` | `column` and `options` (required), `value` or `defaultValue`, `onChange`, `isSearchable` (on for more than 8), `labels` |
 | `TableSortButton` | `direction`. For your own `<th aria-sort>` in `TableSemantic` |
 
 All parts take other HTML attributes, `className`, and `ref`, except `TableLoadingRows`.
@@ -285,6 +334,7 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 
 - `Table` and `TableSemantic` are real HTML tables. `Table` always has a `<caption>`.
 - A header people can sort by holds a real button. `aria-sort` is on the header cell.
+- A filter button says its column and how many are chosen. Its list is a dialog: Escape closes it and focus goes back to the button.
 - When a table is bigger than its frame, the frame takes focus and is a region with the name of the table.
 - `TableLoadingRows` says "Loading rows." once. A marked row has `aria-current="true"`.
 - Selected and marked rows have an outline or bar in high contrast mode.

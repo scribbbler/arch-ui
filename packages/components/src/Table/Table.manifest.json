@@ -1,14 +1,15 @@
 {
   "name": "Table",
   "version": "1.1.0",
-  "description": "A semantic HTML table with sub-components for all table sections. Has line styles, three sizes, headers people can sort by, a header and first column that stay in view, and rows for loading and empty. Caption is required for accessibility.",
+  "description": "A semantic HTML table with sub-components for all table sections. Has line styles, three sizes, headers people can sort by, a filter list for the header of a column, a header and first column that stay in view, and rows for loading and empty. Caption is required for accessibility.",
   "status": "stable",
   "accessibility": {
     "role": "table",
     "keyboardInteraction": [
       "Tab reaches a header people can sort by, and a table that scrolls",
       "Enter or Space sorts",
-      "Arrow keys scroll a table that has focus"
+      "Arrow keys scroll a table that has focus",
+      "Enter or Space on a filter button opens its list. Tab moves through it, Space checks a box, and Escape closes it and goes back to the button"
     ],
     "ariaAttributes": [
       "aria-sort on the header the rows are sorted by",
@@ -23,7 +24,8 @@
       "Avoid using the Table for layout — it is strictly for tabular data.",
       "A sortable header is a real button, and the header cell says the direction.",
       "isSelected only changes the look of a row. Put a checkbox in the row, so everyone knows.",
-      "A selected row has an outline in high contrast mode."
+      "A selected row has an outline in high contrast mode.",
+      "The filter button says the column and how many are chosen, such as \"Filter by Kiln, 2 chosen\". The number also shows, so color is not the only sign."
     ]
   },
   "props": {
@@ -86,7 +88,8 @@
     "Td": "Renders <td> — a data cell.",
     "TableSortButton": "The button inside a header people can sort by. Th adds it by itself. Use it in your own <th aria-sort>, such as in TableSemantic.",
     "TableLoadingRows": "Placeholder rows for Tbody. Takes columns, rows (default 3) and labels.",
-    "TableEmptyRow": "One row over all columns that says why there are no others. Takes columns, and text or an EmptyState."
+    "TableEmptyRow": "One row over all columns that says why there are no others. Takes columns, and text or an EmptyState.",
+    "TableColumnFilter": "A button for the action of Th. Opens a list of checkboxes, so people pick which rows to see. Takes column (its name), options (words, or { value, label }), value or defaultValue, onChange with all chosen values, isSearchable (on for more than 8 options) and labels. Filter the rows yourself, or with setFilter of useTableData."
   },
   "usage": {
     "do": [
@@ -95,14 +98,16 @@
       "Use striped for long tables to aid row scanning.",
       "Use size='sm' for dense data tables within compact layouts.",
       "Sort the rows yourself in onSort, or use useTableData.",
-      "Set maxHeight together with isHeaderPinned."
+      "Set maxHeight together with isHeaderPinned.",
+      "Use TableColumnFilter for a column with a few values that repeat, such as a kiln or a status."
     ],
     "dont": [
       "Do not use Table for layout or non-tabular content.",
       "Do not omit the caption prop.",
       "Do not omit the scope attribute on Th elements.",
       "Do not use isFirstColumnPinned when cells in the first column span rows.",
-      "Do not pin a first column wider than half a phone screen."
+      "Do not pin a first column wider than half a phone screen.",
+      "Do not use TableColumnFilter for names or numbers that are all different. Use DataTable, which has a filter for each type."
     ]
   },
   "tokens": [
@@ -117,9 +122,14 @@
     "color-border-strong",
     "color-text-default",
     "color-text-subtle",
+    "size-column-medium",
+    "size-container-xsmall",
     "size-control-large",
     "size-icon-small",
+    "spacing-component-lg",
+    "spacing-component-md",
     "spacing-component-sm",
+    "spacing-component-xs",
     "spacing-control-gap-small",
     "spacing-focus-offset",
     "table-border",
@@ -140,6 +150,7 @@
     "table-scroll-cover",
     "table-scroll-shadow",
     "table-scroll-width",
+    "typography-emphasis-strong",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
     "z-semantic-raised",
