@@ -1,7 +1,7 @@
 ---
 sidebar_label: Dark mode
 title: "Dark mode"
-description: "Every part also has a dark look. You choose when people see it."
+description: "Every component also works in dark mode. You choose when people see it."
 keywords: [night mode, dark theme, light mode, black background, color scheme]
 eyebrow: "Get started"
 status: "Draft"
@@ -25,16 +25,16 @@ import { Sample } from '@site/src/components/Samples';
 export const Screen = () => (
   <Box padding="spacing-component-xl" background="color-background-default" border="color-border-default" radius="radius-component-lg">
     <Stack gap="spacing-component-lg">
-      <Stack gap="spacing-component-xs"><Heading level={2} size="xsmall">Glaze firing</Heading><Paragraph color="color-text-subtle">Friday, on the upper shelf</Paragraph></Stack>
-      <Alert title="Your pots are in the kiln" description="You can pick them up on Sunday." />
-      <Inline gap="spacing-component-sm"><Button>Add a pot</Button><Button kind="secondary">See the kiln</Button></Inline>
+      <Stack gap="spacing-component-xs"><Heading level={2} size="xsmall">Project settings</Heading><Paragraph color="color-text-subtle">Last changed on Friday</Paragraph></Stack>
+      <Alert title="Your changes are saved" description="Everyone in the project can see them." />
+      <Inline gap="spacing-component-sm"><Button>Invite people</Button><Button kind="secondary">See activity</Button></Inline>
     </Stack>
   </Box>
 );
 
 <PageHeader />
 
-Want other colors, not a dark page? Go to [Theming](/get-started/make-it-yours).
+Want your own colors? Go to [Theming](/get-started/make-it-yours).
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
@@ -44,21 +44,21 @@ Want other colors, not a dark page? Go to [Theming](/get-started/make-it-yours).
   <ThemeProvider theme={DarkTheme}><Screen /></ThemeProvider>
 </Sample>
 
-The same page twice. We change the colors, and everything else stays.
+The same screen in light and dark mode. Only the colors change.
 
 ## Theme options
 
-| Choice | Good for |
+| Option | When to use |
 |--------|----------|
-| **The device** | Most products. People set it once, for everything. |
-| **People, with a switch** | Products they use for hours |
-| **Always dark** | A place for photos or video |
+| **System setting** | Most products. The page follows the device, and people set it once for all their apps. |
+| **User setting** | Products people use for hours. They choose the theme in your app. |
+| **Always dark** | Products for photos or video. |
 
-A switch works best with three choices: light, dark, and the same as the device.
+Give a user setting three options: light, dark, and system.
 
 ## Testing
 
-1. Look at every page in the dark, not only the first one.
+1. Look at every page in dark mode, not only the first one.
 2. Check photos and logos. A black logo is gone on a black page.
 3. Check colors you added yourself. Those don't change with ours.
 
@@ -66,14 +66,14 @@ A switch works best with three choices: light, dark, and the same as the device.
 
 - **Ask the person building the page to turn it on.** It doesn't happen by itself.
 - **Prevent a white flash** while a dark page opens. The Code tab shows how.
-- **Use lighter areas to show what is on top.** Shadows hardly show in the dark.
+- **Use lighter areas to show what is on top.** Shadows hardly show in dark mode.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
 ## Quick start
 
-This follows the device, also when people change it:
+This follows the system setting, also when people change it:
 
 ```tsx
 import { useSyncExternalStore } from 'react';
@@ -98,14 +98,14 @@ export function Root({ children }: { children: React.ReactNode }) {
 }
 ```
 
-It worked if the page turns dark when you switch your device to dark.
+It works if the page turns dark when you switch your device to dark mode.
 
 ## Rules
 
-- Use colors by their job, such as `color-text-default`. Primitive colors stay the same in the dark.
-- Use `AppProvider` for the whole page, and `ThemeProvider` for one part of it.
+- Use colors by their job, such as `color-text-default`. Primitive colors stay the same in dark mode.
+- Use `AppProvider` for the whole page, and `ThemeProvider` for one section of it.
 - Make a second theme with `colorScheme: 'dark'` if you have your own colors.
-- Keep the choice of the person, for example in a cookie.
+- Save the user setting, for example in a cookie.
 
 ## Examples
 
@@ -134,7 +134,7 @@ A server can't know what the device prefers. Put this in the `head`, before anyt
 
 ## Known limits
 
-- Super UI doesn't follow the device or remember a choice by itself.
+- Super UI doesn't follow the system setting or remember a user setting by itself.
 
 </TabItem>
 </Tabs>

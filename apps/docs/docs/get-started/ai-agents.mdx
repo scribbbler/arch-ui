@@ -1,7 +1,7 @@
 ---
 sidebar_label: Agent usage
 title: "Agent usage"
-description: "AI agents can read these pages too, and build with the right parts."
+description: "AI agents can read these pages too, and build with the right components."
 keywords: [AI, agent, MCP, llms.txt, Claude, Cursor, Copilot, ChatGPT, prompt, assistant]
 eyebrow: "Get started"
 status: "Draft"
@@ -23,7 +23,7 @@ An agent that doesn't know Super UI makes things up: colors, names, settings. Gi
 
 Give your agent the address of that file, then ask for something like this:
 
-> Build a page to book a pottery class, with Super UI. Read llms.txt first. Before you use a component, open its file. Use only the components, props and tokens you find there, and tell me what is missing.
+> Build a page to invite people to a project, with Super UI. Read llms.txt first. Before you use a component, open its file. Use only the components, props and tokens you find there, and tell me what is missing.
 
 ## MCP server
 
@@ -67,4 +67,4 @@ An agent can be wrong and sound sure. Look at these yourself:
 ## Known limits
 
 - The search knows names and everyday words, such as "dropdown". For a long question it may still give the wrong component first.
-- The check for code (`validate_usage`) looks at one component at a time. For some parts, such as `CardHeader`, it can only say that it didn't check.
+- The check for code (`validate_usage`) looks at one component at a time. For some components, such as `CardHeader`, it can only say that it didn't check.

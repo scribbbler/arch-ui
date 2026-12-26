@@ -18,23 +18,23 @@ import { ThemeProvider, DarkTheme, createTheme } from '../../../../packages/comp
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
-export const kilnStreet = createTheme({name: 'Kiln Street', colorScheme: 'light', primitives: {primaryColor: '#8a3b12', baseRadius: '12px'}});
-export const Parts = () => <Inline gap="spacing-component-md" align="center"><Button>Book a class</Button><Button kind="secondary">Ask a question</Button><Tag>Beginner</Tag></Inline>;
+export const brandTheme = createTheme({name: 'My brand', colorScheme: 'light', primitives: {primaryColor: '#8a3b12', baseRadius: '12px'}});
+export const Actions = () => <Inline gap="spacing-component-md" align="center"><Button>Create project</Button><Button kind="secondary">Invite people</Button><Tag>Active</Tag></Inline>;
 
 <PageHeader />
 
-Only want a dark page? Go to [Dark mode](/get-started/dark-mode).
+Only need dark mode? Go to [Dark mode](/get-started/dark-mode).
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Parts /></Sample>
+<Sample><Actions /></Sample>
 
 Make Super UI look like your brand. One color is often enough.
 
 ## Theming options
 
-| Part | What it does |
+| Option | What it does |
 |------|--------------|
 | **Theme** | Your color, your font and how round the corners are. Light or dark. |
 | **Accent** | A ready-made color for main buttons, links and selected things. |
@@ -47,7 +47,7 @@ Make Super UI look like your brand. One color is often enough.
 
 Pick the color of your brand. We work out the rest, like the text on a button and what it looks like when you press it.
 
-<Sample><ThemeProvider theme={kilnStreet}><Parts /></ThemeProvider></Sample>
+<Sample><ThemeProvider theme={brandTheme}><Actions /></ThemeProvider></Sample>
 
 ### Color emphasis
 
@@ -57,7 +57,7 @@ Black and white do most of the work. Color shows people where to go next.
 
 A color that looks good on white can be hard to see on black. Look at both.
 
-<Sample><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-md" background="color-background-default" radius="radius-component-md"><Parts /></Box></ThemeProvider></Sample>
+<Sample><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-md" background="color-background-default" radius="radius-component-md"><Actions /></Box></ThemeProvider></Sample>
 
 ## Best practices
 
@@ -77,14 +77,14 @@ Text needs a contrast of at least 4.5:1 with what is behind it. That helps peopl
 import '@superuikit/tokens/css';
 import { AppProvider, createTheme } from '@superuikit/components';
 
-const kilnStreet = createTheme({
-  name: 'Kiln Street',
+const brandTheme = createTheme({
+  name: 'My brand',
   colorScheme: 'light',
   primitives: { primaryColor: '#8a3b12', baseRadius: '12px' },
 });
 
 export function Root({ children }: { children: React.ReactNode }) {
-  return <AppProvider theme={kilnStreet}>{children}</AppProvider>;
+  return <AppProvider theme={brandTheme}>{children}</AppProvider>;
 }
 ```
 
@@ -121,7 +121,7 @@ Every component takes its words from here. Change the ones you need, and the oth
 Your class wins over our styles, except for the text color of a link while the mouse is on it. Set that color for `:hover` too. This keeps the link styles of a page out of our components.
 
 ```tsx
-<Button as="a" href="/classes" className="mine">See classes</Button>
+<Button as="a" href="/reports" className="mine">See reports</Button>
 ```
 
 ```css
@@ -135,7 +135,7 @@ The `colors` and `accent` of a [Button](/components/button) don't need this.
 
 ### Server rendering
 
-A server doesn't know the look of the page until the app starts. Write it on the `html` element too, or people see a white flash. [Dark mode](/get-started/dark-mode) has more.
+A server doesn't know the theme of the page until the app starts. Write it on the `html` element too, or people see a white flash. [Dark mode](/get-started/dark-mode) has more.
 
 ```html
 <html lang="en" data-theme="dark">
@@ -156,7 +156,7 @@ Set tokens in your own stylesheet, after ours. `@superuikit/tokens/brand-templat
 While you build, the console tells you when text in your theme is hard to read:
 
 ```text
-[Super UI] Theme "Kiln Street" (light): color-text-subtle on color-background-default has a contrast of 2.3:1. It needs at least 4.5:1, or people can't read it.
+[Super UI] Theme "My brand" (light): color-text-subtle on color-background-default has a contrast of 2.3:1. It needs at least 4.5:1, or people can't read it.
 ```
 
 It checks page text, buttons, links, fields and messages, in themes with their own colors or accent. It says each thing once, and never in production.
@@ -171,7 +171,7 @@ It checks page text, buttons, links, fields and messages, in themes with their o
 | `accent` | `'black' \| 'blue' \| 'purple' \| 'magenta' \| 'teal' \| 'green' \| string` |  | Color of main actions, selected things, links and focus rings. Without it, black. |
 | `density` | `'comfortable' \| 'compact'` |  | Compact makes controls and gaps smaller. Without it, comfortable. |
 | `locale` | `PartialLocale` |  | Your words for the built-in ones. Those you leave out stay in English. |
-| `applyToRoot` | `boolean` | `true` | Styles the whole page, also what is outside the app. Set it to false for one part of a page. |
+| `applyToRoot` | `boolean` | `true` | Styles the whole page, also what is outside the app. Set it to false for one section of a page. |
 | `children` | `ReactNode` |  | Your app. |
 
 ### ThemeProvider
