@@ -106,7 +106,7 @@ export const wide = [
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <DataTable caption="Firings" columns={columns} data={firings} sortable isSearchable defaultPageSize={8} />
@@ -114,7 +114,7 @@ export const wide = [
 
 A data table helps people find the few rows they need, and do something with them.
 
-## Turn on what people need
+## Features
 
 Start with the rows. Add one thing at a time.
 
@@ -125,9 +125,9 @@ Start with the rows. Add one thing at a time.
 | Keep only rows of one kind | **Filters** |
 | Change many rows at once | **Selection** |
 | Do something with one row | **Row actions** |
-| Compare columns that are far apart | **A pinned column** |
+| Compare columns that are far apart | **Pinned column** |
 
-### Filter in more ways
+### Filters
 
 Open the filters below.
 
@@ -145,7 +145,7 @@ Open the filters below.
 - **All except these,** when it's quicker to say what to leave out.
 - **Small bars above a range** show where most rows are, so people don't end up with nothing.
 
-### Select and act
+### Selection and actions
 
 <Demo>
   <Selectable />
@@ -155,7 +155,7 @@ Checking the box at the top selects the rows on this page. People then get a sec
 
 The last column has a [menu button](/components/menu) for each row.
 
-### Wide tables
+### Column width
 
 Drag the edge of a column, or move it with the arrow keys. The first column stays in view.
 
@@ -163,7 +163,7 @@ Drag the edge of a column, or move it with the arrow keys. The first column stay
   <DataTable caption="Kiln log" columns={wide} data={firings.slice(0, 5)} resizable lines="grid" />
 </Demo>
 
-### Thousands of rows
+### Many rows
 
 This table has 10,000 rows. Give it a height, and it only draws the ones near what you see.
 
@@ -171,7 +171,7 @@ This table has 10,000 rows. Give it a height, and it only draws the ones near wh
   <DataTable caption="Every firing" columns={columns} data={many} sortable isSearchable maxHeight="360px" />
 </Demo>
 
-### Dozens of columns
+### Many columns
 
 This log has 60 columns. It only draws the ones near what you see, so it stays quick. Pinned columns always stay.
 
@@ -181,17 +181,17 @@ This log has 60 columns. It only draws the ones near what you see, so it stays q
 
 Most people don't need 60 columns. Ask first which ones they look at.
 
-### When something else fits better
+## When to use something else
 
-| What people do | Use |
-|----------------|-----|
+| Situation | Use |
+|-----------|-----|
 | Compare a few facts | [Table](/components/table) |
 | Pick one thing from a list | [List](/components/list) or [Select](/components/select) |
 | Look at pictures | A grid of [cards](/components/card) |
 
-## Make it helpful
+## Behavior
 
-### Say why it's empty
+### Empty state
 
 "Nothing here yet" and "nothing matches" are different. The table writes the second one for you.
 
@@ -204,26 +204,86 @@ Most people don't need 60 columns. Ask first which ones they look at.
   />
 </Demo>
 
-### Pages or scrolling
+### Pagination
 
 - **Pages** are best for most tables. People know where they are, and can come back.
 - **Scrolling** suits a log that people skim.
 - **Show more** suits a short list that sometimes gets long.
 
-## Watch out for
+## Best practices
 
-- **Selected rows can be out of sight.** The table says how many. Repeat it before you delete anything.
-- **Row actions can wait until people point at a row,** if they make a long table noisy. They always show on a touch screen and can be reached with the Tab key. If people don't know the table yet, keep them in view.
-- **Don't turn on everything.** Ten rows don't need a search field.
-- **Too many columns hide the useful ones.** Put details on the page of the row.
+- **Repeat how many rows are selected** before you delete anything. Some can be out of sight.
+- **Hide row actions until people point at a row** only if they make a long table noisy. They always show on a touch screen and can be reached with the Tab key. If people don't know the table yet, keep them in view.
+- **Turn on only what helps.** Ten rows don't need a search field.
+- **Show few columns.** Put details on the page of the row.
 
-## Make it work for everyone
+## Accessibility
 
 - **Name the table and its rows.** A checkbox is then read as "Select Bisque 1", not "Select".
 - **Results are read aloud** after a search, filter, or sort, like "12 of 340 rows".
 - **Find in the browser** misses rows that aren't drawn. Turn on search in a long table.
 
-## Choose the words
+## Related components
+
+- [Table](/components/table): rows and columns people read
+- [Table data](/components/table-data): sorts, filters and splits rows
+- [Pagination](/components/pagination): splits a long list into pages
+- [Long list](/components/long-list): keeps thousands of rows fast
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+From top to bottom: search and filters, the header, the rows, and a footer with pages. A bar with actions shows when rows are chosen.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Small (sm)': '.superui-data-table',
+    'Medium (md)': '.superui-data-table.superui-data-table--md',
+    'Large (lg)': '.superui-data-table.superui-data-table--lg',
+  }}
+  columns={{
+    'Cell, above and below': '.superui-data-table__td => padding-block',
+    'Header, above and below': '.superui-data-table__th => padding-block',
+    Sides: '.superui-data-table__td => padding-inline',
+    'Font size': '.superui-data-table__td => font-size',
+  }}
+/>
+
+A header has 12px in `sm` and `md`. All sizes follow the density setting.
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-data-table__thead .superui-data-table__th',
+    Cell: '.superui-data-table__td',
+    'Chosen row': '.superui-data-table__tbody .superui-data-table__tr.superui-data-table__tr--selected',
+    'Striped row': '.superui-data-table.superui-data-table--striped .superui-data-table__tr--even',
+    Caption: '.superui-data-table__caption',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Text: 'color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name columns with one or two words, and use the same words in the filters.
+- Say how many rows an action is about, right on its button.
 
 | Instead of | Write |
 |------------|-------|
@@ -232,9 +292,9 @@ Most people don't need 60 columns. Ask first which ones they look at.
 | Shared: true | Shared: Yes |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -269,7 +329,7 @@ export function Firings({ firings, onDelete }: FiringsProps) {
 }
 ```
 
-### With a server
+### Server data
 
 Hold the choices yourself, and pass only the rows of this page.
 
@@ -291,7 +351,7 @@ Hold the choices yourself, and pass only the rows of this page.
 />
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `caption` or `aria-label`, and `isRowHeader` on one column.
 - Set `type` on each column. It decides how values are sorted, filtered, and written.
@@ -302,7 +362,9 @@ Hold the choices yourself, and pass only the rows of this page.
 - With `isServerDriven`, set `options` on every category column you filter.
 - To hold a choice in your app, pass the value and its `on…Change`. To only set where it starts, pass `default…`.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Features
 
 | Name | Code |
 |------|------|
@@ -312,15 +374,13 @@ Hold the choices yourself, and pass only the rows of this page.
 | Selection | `isSelectable` |
 | Bar with actions | `renderBulkActions` |
 | Row actions | `renderRowActions` |
-| A pinned column | `isPinned` on a column |
+| Pinned column | `isPinned` on a column |
 | Only draw the columns near what you see | `isColumnWindowed` |
 | Marked row | `markedRowId` |
 | Pages | `defaultPageSize` |
 | Show more | `onLoadMore` |
 
-<h2 id="props">Props</h2>
-
-### The table
+### Table
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -341,7 +401,7 @@ Hold the choices yourself, and pass only the rows of this page.
 | `paginationLabels` | `Partial<PaginationLabels>` | | Replaces the words of the page buttons |
 | `className`, `ref` | | | Go to the outer `<div>` |
 
-### Find rows
+### Search and filters
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -349,10 +409,10 @@ Hold the choices yourself, and pass only the rows of this page.
 | `isSearchable` | `boolean` | `false` | Adds a search field |
 | `sort` | `{ key, direction } \| null` | | Also `defaultSort` and `onSortChange` |
 | `search` | `string` | | Also `defaultSearch` and `onSearchChange` |
-| `filters` | `Record<string, TableFilter>` | | Also `defaultFilters` and `onFiltersChange`. See [Table data](/components/table-data?tab=build). |
+| `filters` | `Record<string, TableFilter>` | | Also `defaultFilters` and `onFiltersChange`. See [Table data](/components/table-data?tab=specs). |
 | `locale` | `string` | `lang` of the page | The language to sort and write in |
 
-### Select and act
+### Selection and actions
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -366,7 +426,7 @@ Hold the choices yourself, and pass only the rows of this page.
 | `showRowActions` | `'always' \| 'hover'` | `'always'` | With `'hover'` they show when people point at the row or tab to it |
 | `markedRowId` | `string \| number` | | Points out one row, such as the open one |
 
-### Pages and loading
+### Pagination and loading
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -381,7 +441,7 @@ Hold the choices yourself, and pass only the rows of this page.
 | `emptyState` | `ReactNode` | | Replaces `emptyMessage` |
 | `onLoadMore`, `isLoadingMore` | `() => void`, `boolean` | | Adds a "Show more" button |
 
-### A column
+### Column
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -403,17 +463,17 @@ Hold the choices yourself, and pass only the rows of this page.
 | `options` | `{ value, label }[]` | The categories to choose from |
 | `compare` | `(a, b) => number` | Your own order |
 
-<h2 id="sizes">Sizes</h2>
+## Keyboard and screen readers
 
-| Size | Above and below each cell |
-|------|---------------------------|
-| `sm` | 8px |
-| `md` | 12px |
-| `lg` | 16px |
+- It's a real `<table>`, so the reading keys of a screen reader work.
+- `aria-sort` is on the header cell. The button in it sorts.
+- With pages or many rows, `aria-rowcount` and `aria-rowindex` give the real numbers. With `isColumnWindowed`, so do `aria-colcount` and `aria-colindex`.
+- An edge is a separator. Left and Right move it 16px, and with Shift 64px. Home makes the column as narrow as it goes. Escape stops a drag.
+- When a bar, tag, or panel goes away, focus moves to a control that is still there.
+- When the table scrolls, its frame takes focus, so the arrow keys work.
+- Selected and marked rows have an outline or bar in high contrast mode.
 
-A header has 12px in `sm` and `md`. All sizes follow the density setting.
-
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - It sorts by one column at a time.
 - A date filter works in one way at a time, such as by weekday or by time.
@@ -426,29 +486,16 @@ A header has 12px in `sm` and `md`. All sizes follow the density setting.
 - "Show more" is a button. Rows don't load by themselves at the end.
 - Built-in words are in English until you change them. Use `datatable` in the `locale` of `AppProvider` for every table, or `labels` for one.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- It's a real `<table>`, so the reading keys of a screen reader work.
-- `aria-sort` is on the header cell. The button in it sorts.
-- With pages or many rows, `aria-rowcount` and `aria-rowindex` give the real numbers. With `isColumnWindowed`, so do `aria-colcount` and `aria-colindex`.
-- An edge is a separator. Left and Right move it 16px, and with Shift 64px. Home makes the column as narrow as it goes. Escape stops a drag.
-- When a bar, tag, or panel goes away, focus moves to a control that is still there.
-- When the table scrolls, its frame takes focus, so the arrow keys work.
-- Selected and marked rows have an outline or bar in high contrast mode.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-It uses the tokens of [Table](/components/table?tab=build), and a few of its own.
+## Changelog
 
-| Token | Sets |
-|-------|------|
-| `table-match` | Tint of a word that matches the search |
-| `table-filter-bar`, `table-filter-bar-out` | Small bars in and out of the range |
-| `table-filter-bars-height`, `table-filter-bar-gap` | Their height, and the space between them |
-
-<h2 id="release-notes">Release notes</h2>
-
-Not released yet.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

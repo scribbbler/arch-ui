@@ -42,42 +42,66 @@ export const Tests = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Tests />
 
 This list has 10,000 glaze tests. The browser only draws the ones near what you see, so it stays quick.
 
-## When to use it
+## When to use
 
-| How many | Do this |
-|----------|---------|
+| Number of rows | What to do |
+|----------------|------------|
 | **Up to 200** | Show them all. |
 | **More than 200** | Use this, or split them into pages. |
 | **People look for one of them** | Add a search field first. That helps more than speed. |
 
 A [data table](/components/data-table) does this by itself.
 
-## Make it helpful
+## Behavior
 
 - **People can make text bigger.** Rows can grow, and the list keeps their place.
 - **Print shows every row,** not just the ones on screen.
 - **Focus stays put.** When someone scrolls away from a button and presses Tab, they go on from that button.
 
-## Watch out for
+## Best practices
 
-- **Find in the browser misses rows.** It only sees what is drawn. Always offer your own search.
-- **A long list hides what comes after it.** Don't put a footer or a button below one that fills the page.
+- **Always offer your own search.** Find in the browser only sees the rows that are drawn.
+- **Put nothing below a list that fills the page.** It hides a footer or a button that comes after it.
 
-## Make it work for everyone
+## Accessibility
 
 - Screen readers hear "3 of 10,000", not "3 of 30".
 - People can scroll the list with the arrow keys.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [List](/components/list): a simple list of things
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [Pagination](/components/pagination): splits a long list into pages
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+It has no look of its own. The rows you give it look as they do anywhere else, and the scroll area is as tall as you set it.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Say how many there are,** like "10,000 glaze tests". Nobody sees that from the rows.
+- **Name the list** for people who hear the page. They then hear "3 of 10,000" and know of what.
+- **Name your search after the things in the list:** "Search glaze tests".
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useRef, type CSSProperties } from 'react';
@@ -115,7 +139,7 @@ export function Glazes({ names }: { names: string[] }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Give the element that scrolls a height.
 - Give every part its `key`, and every item its `getItemProps`.
@@ -125,7 +149,7 @@ export function Glazes({ names }: { names: string[] }) {
 - In a table, set `headerRows`, and put `aria-rowcount` on the table yourself.
 - Let the frame grow for print, as in the example.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Option | Type | Default | Description |
 |------|------|---------|-------------|
@@ -142,7 +166,7 @@ export function Glazes({ names }: { names: string[] }) {
 
 It returns `parts`, `getItemProps(index)`, `isDrawingAll`, and `scrollToIndex(index, { align })`. `align` is `'nearest'`, `'start'`, `'center'`, or `'end'`.
 
-<h3 id="columns">Many columns</h3>
+### Many columns {#columns}
 
 `useColumnWindowing` does the same sideways, for a table with dozens of columns. A [data table](/components/data-table) has it built in, as `isColumnWindowed`.
 
@@ -175,21 +199,28 @@ const { parts, getCellProps } = useColumnWindowing({ widths, scrollRef, pinnedCo
 - Use the same `parts` for the header and for every row.
 - Put `aria-colcount` on the table yourself.
 
-<h2 id="limits">Known limits</h2>
-
-- A browser can't draw an element taller than about 16 million pixels. With rows of 40px, that is 400,000 rows.
-- It works up and down. For columns, use `useColumnWindowing`.
-- When `itemSize` is a function, sizes are read again only when `count` or `getItemKey` changes.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Items get `aria-posinset` and `aria-setsize`, or `aria-rowindex` in a table.
 - The item with focus stays drawn, with one on each side.
 - A screen reader can only jump between the items that are drawn.
 
-<h2 id="release-notes">Release notes</h2>
+## Known limits
 
-Not released yet.
+- A browser can't draw an element taller than about 16 million pixels. With rows of 40px, that is 400,000 rows.
+- It works up and down. For columns, use `useColumnWindowing`.
+- When `itemSize` is a function, sizes are read again only when `count` or `getItemKey` changes.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

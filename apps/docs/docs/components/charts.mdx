@@ -119,7 +119,7 @@ export const euros = {style: 'currency', currency: 'EUR'};
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <LineChart
@@ -135,31 +135,31 @@ export const euros = {style: 'currency', currency: 'EUR'};
 
 Point at the picture, tap it, or use the arrow keys to see each number.
 
-## Which chart should I use?
+## When to use
 
 Start with what you want people to see.
 
-| You want to show | Use |
-|------------------|-----|
-| Which is biggest | **Bars** |
-| Change over time | **Lines** |
-| Change in a total and its parts | **Areas** |
-| Parts of one whole | **Donut or pie** |
+| Need | Use |
+|------|-----|
+| Which is biggest | **Bar chart** |
+| Change over time | **Line chart** |
+| Change in a total and its parts | **Area chart** |
+| Parts of one whole | **Pie chart** |
 | A hint of change beside a number | **Sparkline** |
 | What is usual, and what is rare | **Histogram** |
-| If two things go together | **Scatter or bubbles** |
-| How you got from one amount to another | **Waterfall** |
-| Many parts of one whole | **Treemap** |
-| Where amounts come from and go to | **Flow chart** |
-| Who is first, and how that changes | **Ranking** |
+| If two things go together | **Scatter chart** |
+| How you got from one amount to another | **Waterfall chart** |
+| Many parts of one whole | **Treemap chart** |
+| Where amounts come from and go to | **Sankey chart** |
+| Who is first, and how that changes | **Ranking chart** |
 
 One or two numbers don't need a chart. Write them in large text. If people need to look up exact numbers, use a [table](./table).
 
-## Pick a chart
+## Types
 
-### Bars
+### Bar chart
 
-Bars are the easiest to compare. Not sure which to pick? Start here. Sideways bars leave room for long names.
+Bars are the easiest to compare. Not sure which to pick? Start here. A sideways bar chart leaves room for long names.
 
 <Compare
   goodWhy="The longest bar comes first, so the answer is at the top."
@@ -168,16 +168,16 @@ Bars are the easiest to compare. Not sure which to pick? Start here. Sideways ba
   poor={<BarChart title="Clay used" summary="Which clay do people like most?" data={clayByMonth} x="month" xName="Month" y={clays} unit="kg" />}
 />
 
-### Lines
+### Line chart
 
 <Compare
   goodWhy="A few lines, far enough apart to follow."
   good={<LineChart title="Bookings by class" summary="Every class is growing." data={months} x="month" xName="Month" y={three} unit="bookings" />}
-  poorWhy="Classes have no order, so the line between them means nothing. Use bars."
+  poorWhy="Classes have no order, so the line between them means nothing. Use a bar chart."
   poor={<LineChart title="Classes booked" summary="Is this going down?" data={classes} x="class" xName="Class" y={{key: 'bookings', name: 'Bookings'}} unit="bookings" />}
 />
 
-### Areas
+### Area chart
 
 <Compare
   goodWhy="You see the total grow, and what it is made of."
@@ -186,12 +186,12 @@ Bars are the easiest to compare. Not sure which to pick? Start here. Sideways ba
   poor={<AreaChart title="Clay used" summary="Which clay is growing?" data={clayByMonth} x="month" xName="Month" y={clays} unit="kg" />}
 />
 
-### Donut or pie
+### Pie chart
 
 <Compare
   goodWhy="Four parts, and one is clearly the largest."
   good={<PieChart title="How people found us" summary="Almost half came through a friend." data={sources} x="source" xName="Source" y={{key: 'members', name: 'Members'}} />}
-  poorWhy="The parts are almost the same size. Bars would show the difference."
+  poorWhy="The parts are almost the same size. A bar chart would show the difference."
   poor={<PieChart title="Clay sold" summary="Which clay sells best?" shape="pie" data={similar} x="clay" xName="Clay" y={{key: 'bags', name: 'Bags'}} />}
 />
 
@@ -215,7 +215,7 @@ It counts for you. Give it a list, such as how long each firing took.
   poor={<Histogram title="How long firings take" summary="What is a normal firing?" data={firings} x="hours" xName="Hours" bins={1} unit="firings" />}
 />
 
-### Scatter or bubbles
+### Scatter chart
 
 <Compare
   goodWhy="The dots climb to one side, so hotter firings take longer."
@@ -224,27 +224,27 @@ It counts for you. Give it a list, such as how long each firing took.
   poor={<ScatterChart title="Firing time and temperature" summary="Do hotter firings take longer?" data={firings.slice(0, 4)} x="temperature" xName="Temperature (°C)" y="hours" yName="Hours" name="name" />}
 />
 
-### Waterfall
+### Waterfall chart
 
 <Compare
   goodWhy="Each step starts where the last one ended."
   good={<WaterfallChart title="Our March money" summary="Rent took the largest part, and we kept €2,250." data={money} x="step" xName="Step" y={{key: 'amount', name: 'Amount'}} format={euros} />}
-  poorWhy="These classes don't lead from one to the next. Use bars."
+  poorWhy="These classes don't lead from one to the next. Use a bar chart."
   poor={<WaterfallChart title="Classes booked" summary="Did we end with 130 bookings?" data={classes} x="class" xName="Class" y={{key: 'bookings', name: 'Bookings'}} />}
 />
 
-### Treemap
+### Treemap chart
 
-Each box is a part, and a bigger box is a bigger part. Groups share a color and stay together. Use it when you have too many parts for a donut.
+Each box is a part, and a bigger box is a bigger part. Groups share a color and stay together. Use it when you have too many parts for a pie chart.
 
 <Compare
   goodWhy="A few large boxes stand out, and you see which family they belong to."
   good={<TreemapChart title="Clay in stock" summary="Stoneware takes up half of our shelves." data={clayInStock} x="clay" xName="Clay" y={{key: 'kilos', name: 'Kilos'}} group="family" groupName="Family" unit="kg" />}
-  poorWhy="Three boxes of almost the same size. Bars would show which is biggest."
+  poorWhy="Three boxes of almost the same size. A bar chart would show which is biggest."
   poor={<TreemapChart title="Tools sold" summary="Which tool sells best?" data={tools} x="tool" xName="Tool" y={{key: 'sold', name: 'Sold'}} />}
 />
 
-### Flow chart
+### Sankey chart
 
 Bands run from one step to the next. A thicker band is a larger amount. Point at a step to see everything that comes in and leaves.
 
@@ -255,7 +255,7 @@ Bands run from one step to the next. A thicker band is a larger amount. Point at
   poor={<SankeyChart title="Trial class to course" summary="120 people went on." data={oneStep} from="from" to="to" y="people" size="small" />}
 />
 
-### Ranking
+### Ranking chart
 
 Number 1 is at the top. The chart works out the places from your numbers.
 
@@ -266,25 +266,98 @@ Number 1 is at the top. The chart works out the places from your numbers.
   poor={<RankingChart title="Most popular classes" summary="Who is winning?" data={close} x="month" xName="Month" y={three.slice(0, 2)} unit="bookings" />}
 />
 
-## Watch out for
+## Best practices
 
-- **Five groups are plenty.** After eight, the rest turn gray or are added up as “Other”. A donut does this after six parts.
-- **A missing number is a gap.** Write zero only if it really was zero.
-- **Long names get cut on small screens.** The full name is in the details and the table.
-- **Small boxes and steps have no name.** Point at them, or open the table.
-- **A flow chart only goes one way.** If something goes back to an earlier step, a line of text says so, and the table has it.
-- **A ranking hides how far apart things are.** Use lines if that matters.
+- **Show five groups at most.** After eight, the rest turn gray or are added up as “Other”. A donut does this after six parts.
+- **Leave a missing number out.** It shows as a gap. Write zero only if it really was zero.
+- **Keep names short.** Long ones get cut on small screens. The full name is in the details and the table.
+- **Keep the table within reach.** Small boxes and steps have no name until people point at them.
+- **Use a Sankey chart for one direction.** If something goes back to an earlier step, a line of text says so, and the table has it.
+- **Use a line chart if distance matters.** A ranking hides how far apart things are.
 
-## Make it work for everyone
+## Accessibility
 
 - **Write the summary every time.** People who can't see the picture hear it first.
 - **Leave “Show as table” where it is.** It has the same numbers, for anyone who prefers to read them.
 - **Don't say “the blue line”.** Use its name. Each group also has its own pattern or shape.
 - **Never let a sparkline stand alone.** It is skipped when the screen is read aloud.
 
-## Choose the words
+## Related components
+
+- [Table](/components/table): rows and columns people read
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A picture of the numbers, a legend, and a table with the same numbers for people who can't see the picture.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Small: '.superui-chart.superui-chart--small.superui-chart--pie',
+    Medium: '.superui-chart.superui-chart--pie',
+    Large: '.superui-chart.superui-chart--large.superui-chart--pie',
+  }}
+  columns={{
+    'Donut and pie': '.superui-chart__picture => inline-size',
+    'Placeholder and messages': '.superui-chart__state => block-size',
+  }}
+/>
+
+| Size | Chart | Donut and pie |
+|------|-------|---------------|
+| `small` | 160px high | 160px |
+| `medium` | 240px high | 200px |
+| `large` | 320px high | 240px |
+
+Charts are as wide as their container. Sideways bars are 40px high each, or more with several groups, so the chart grows with its rows. `SankeyChart` and `RankingChart` get taller when there are more steps or places than fit. A sparkline is 96 by 24px.
+
+## Text
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Axis and labels': '.superui-chart .superui-chart__plot',
+    'Total in a donut': '.superui-chart .superui-chart__total',
+    'Numbers beside a pie': '.superui-chart .superui-chart__parts',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Color: 'color ?? None',
+  }}
+/>
+
+## Colors
+
+Every series takes the next color of the chart colors, in the order you give them. The list is under Tokens.
+
+## States
+
+| State | How | What people get |
+|-------|-----|-----------------|
+| Loading | `loading` with empty `data` | A gray placeholder, and “Loading chart” for screen readers |
+| Loading again | `loading` with `data` | The old chart, faded |
+| Empty | Empty `data`, or no numbers in it | “Nothing to show yet”, as a small [empty state](/components/empty-state) |
+| Error | `error`, or your own message in it | “This chart didn’t load” |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 The title says what the chart shows. The summary says what to notice.
+
+- Put the unit in the title or next to the numbers, once.
 
 | Instead of | Write |
 |------------|-------|
@@ -293,9 +366,9 @@ The title says what the chart shows. The summary says what to notice.
 | val_2 | Hand building |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -321,7 +394,7 @@ export function ClassesBooked() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always write a `title` and a `summary`. The summary says what to notice.
 - Use plain numbers in `data`. Set `format` for money and percent, and `unit` for a word after the number.
@@ -332,31 +405,7 @@ export function ClassesBooked() {
 - Set `color` to keep a group in the same color on every chart.
 - Always put a `Sparkline` next to its number.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| Bars | `<BarChart />` |
-| Sideways bars | `<BarChart direction="sideways" />` |
-| Ordered bars | `<BarChart order="most-first" />` |
-| Stacked bars | `<BarChart layout="stacked" />` |
-| 100% bars | `<BarChart layout="percent" />` |
-| Lines | `<LineChart />` |
-| Areas | `<AreaChart />` |
-| 100% areas | `<AreaChart layout="percent" />` |
-| Donut | `<PieChart />` |
-| Pie | `<PieChart shape="pie" />` |
-| Sparkline | `<Sparkline />` |
-| Histogram | `<Histogram />` |
-| Scatter | `<ScatterChart />` |
-| Bubbles | `<ScatterChart bubble="pieces" />` |
-| Waterfall | `<WaterfallChart />` |
-| Treemap | `<TreemapChart />` |
-| Treemap with groups | `<TreemapChart group="family" />` |
-| Flow chart | `<SankeyChart />` |
-| Ranking | `<RankingChart />` |
-
-<h2 id="examples">Examples</h2>
+## Examples
 
 Several groups, with dates:
 
@@ -438,7 +487,31 @@ One word for 1 and another for the rest:
 <BarChart {...chart} unit={(count) => (count === 1 ? 'booking' : 'bookings')} />
 ```
 
-<h2 id="props">Props</h2>
+## Props
+
+### Charts
+
+| Name | Code |
+|------|------|
+| Bar chart | `<BarChart />` |
+| Sideways bars | `<BarChart direction="sideways" />` |
+| Ordered bars | `<BarChart order="most-first" />` |
+| Stacked bars | `<BarChart layout="stacked" />` |
+| 100% bars | `<BarChart layout="percent" />` |
+| Line chart | `<LineChart />` |
+| Area chart | `<AreaChart />` |
+| 100% areas | `<AreaChart layout="percent" />` |
+| Donut | `<PieChart />` |
+| Pie | `<PieChart shape="pie" />` |
+| Sparkline | `<Sparkline />` |
+| Histogram | `<Histogram />` |
+| Scatter | `<ScatterChart />` |
+| Bubbles | `<ScatterChart bubble="pieces" />` |
+| Waterfall chart | `<WaterfallChart />` |
+| Treemap chart | `<TreemapChart />` |
+| Treemap with groups | `<TreemapChart group="family" />` |
+| Sankey chart | `<SankeyChart />` |
+| Ranking chart | `<RankingChart />` |
 
 Every chart except `Sparkline` takes these:
 
@@ -460,7 +533,7 @@ Every chart except `Sparkline` takes these:
 
 Each has `className` and `ref`, and passes other HTML attributes to its root element: a `<figure>`, or an `<svg>` for `Sparkline`.
 
-<h3 id="barchart-props">BarChart</h3>
+### BarChart {#barchart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -475,7 +548,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `showValues` | `boolean` |  | Writes the number at the end of each bar. By default, when there is one group and every number fits. |
 | `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
 
-<h3 id="linechart-props">LineChart</h3>
+### LineChart {#linechart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -487,7 +560,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
 | `startAtZero` | `boolean` | `true` | Starts the numbers at zero. Turn it off to see small changes in large numbers. |
 
-<h3 id="areachart-props">AreaChart</h3>
+### AreaChart {#areachart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -499,7 +572,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
 | `layout` | `'stacked' \| 'percent' \| 'overlap'` | `'stacked'` | With more than one group: on top of each other, as shares of 100%, or each from zero. |
 
-<h3 id="piechart-props">PieChart</h3>
+### PieChart {#piechart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -509,14 +582,14 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `y` | `string \| ChartSeries` | Required | The column with the numbers. |
 | `shape` | `'donut' \| 'pie'` | `'donut'` | 'donut' has the total in the middle. |
 
-<h3 id="sparkline-props">Sparkline</h3>
+### Sparkline {#sparkline-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `values` | `readonly (number \| null)[]` | Required | The numbers, first to last. `null` leaves a gap. |
 | `kind` | `'line' \| 'area'` | `'line'` | 'area' tints the space under the line. |
 
-<h3 id="histogram-props">Histogram</h3>
+### Histogram {#histogram-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -525,7 +598,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `bins` | `number` |  | About how many ranges to make. The chart picks the nearest number that gives round ends. |
 
-<h3 id="scatterchart-props">ScatterChart</h3>
+### ScatterChart {#scatterchart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -542,7 +615,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `yFormat` | `ChartNumberFormat` |  | How to write the numbers up the side. |
 | `bubbleFormat` | `ChartNumberFormat` |  | How to write the numbers behind the size of a bubble. |
 
-<h3 id="waterfallchart-props">WaterfallChart</h3>
+### WaterfallChart {#waterfallchart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -553,7 +626,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `total` | `string` | `'total'` | The column that marks a total with `true`. A total starts at zero. Without a number of its own it shows the sum so far. |
 | `showValues` | `boolean` |  | Writes the number at each bar. By default, when every number fits. |
 
-<h3 id="treemapchart-props">TreemapChart</h3>
+### TreemapChart {#treemapchart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -564,7 +637,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `group` | `string` |  | The column that puts boxes into groups, such as a type of clay. Boxes of a group sit together. |
 | `groupName` | `string` | `group`, with a capital letter | What to call that column in the table. |
 
-<h3 id="sankeychart-props">SankeyChart</h3>
+### SankeyChart {#sankeychart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -575,7 +648,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `toName` | `string` | `to`, with a capital letter | What to call that column in the table. |
 | `y` | `string \| ChartSeries` | Required | The column with the numbers that set how thick each band is. |
 
-<h3 id="rankingchart-props">RankingChart</h3>
+### RankingChart {#rankingchart-props}
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -586,7 +659,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `order` | `'most-first' \| 'least-first' \| 'given'` | `'most-first'` | Who is number 1: 'most-first' for the highest number, 'least-first' for the lowest, such as the fastest time. 'given' if your numbers are places already. |
 | `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
 
-<h3 id="types">Types</h3>
+### TypeScript types {#types}
 
 | Type | What to pass |
 |------|--------------|
@@ -595,40 +668,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `ChartUnit` | A word, or `(value) => string` |
 | `ChartNumberFormat` | Options for `Intl.NumberFormat`, or `(value) => string` |
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Chart | Donut and pie |
-|------|-------|---------------|
-| `small` | 160px high | 160px |
-| `medium` | 240px high | 200px |
-| `large` | 320px high | 240px |
-
-Charts are as wide as their container. Sideways bars are 40px high each, or more with several groups, so the chart grows with its rows. `SankeyChart` and `RankingChart` get taller when there are more steps or places than fit. A sparkline is 96 by 24px.
-
-<h2 id="states">States</h2>
-
-| State | How | What people get |
-|-------|-----|-----------------|
-| Loading | `loading` with empty `data` | A gray placeholder, and “Loading chart” for screen readers |
-| Loading again | `loading` with `data` | The old chart, faded |
-| Empty | Empty `data`, or no numbers in it | “Nothing to show yet”, as a small [empty state](/components/empty-state) |
-| Error | `error`, or your own message in it | “This chart didn’t load” |
-
-<h2 id="limits">Known limits</h2>
-
-- **Groups:** there are 8 colors. After that, `stacked` and `percent` layouts add up the rest as “Other”. `LineChart`, `overlap` areas and `grouped` bars draw them in one gray. `PieChart` keeps the 5 largest of more than 6 parts.
-- **Missing numbers:** a stacked or percent area leaves out the whole row, because its total isn't known. Percent also leaves out rows with a number below zero.
-- **Names:** up to two lines, then cut with three dots. Text width is estimated, so a name may be cut a little early.
-- **Numbers at bars:** only with one group, if all fit, and for up to 12 upright bars. `showValues` lifts the limit of 12.
-- **Numbers in `x`:** `BarChart`, `LineChart` and `AreaChart` read them as names, evenly spaced. Use `ScatterChart` for two measurements.
-- **Dates:** one cell that isn't a date turns the whole column into names. `BarChart` gives every row the same space, also when dates are missing.
-- **Tables:** all rows are in the page at once. Add up thousands of rows first.
-- **One picture, one kind:** you can't mix bars and lines, use two scales, or hide a group from the legend.
-- **Treemap:** one or two levels. Zero, missing numbers and numbers below zero have no box. After eight groups, the smallest are gray and called “Other”.
-- **Flow chart:** a band that would close a circle isn't drawn. All bands have one color, and names tell the steps apart. If there is no room for a name, the largest steps keep theirs. The details and the table have the rest.
-- **Ranking:** equal numbers share a place, and the next place is skipped: 1, 2, 2, 4. A round mark says how many share it, and the details name them. With `order="given"`, a number below 1 is a gap.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The root is a `<figure>`, named by the title and described by the summary. Set `headingLevel` to make the title a heading.
 - The picture is one tab stop with `role="application"`. Its name is the title.
@@ -641,24 +681,30 @@ Charts are as wide as their container. Sideways bars are 40px high each, or more
 - `Sparkline` has `aria-hidden="true"`.
 - Charts don't move by themselves.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `chart-single` | One group. Follows the accent |
-| `color-chart-category-1` to `-8` | Groups, in order |
-| `color-chart-scale-1` to `-5` | Groups with an order, light to dark |
-| `color-chart-above`, `color-chart-below` | Steps up and down in a waterfall |
-| `color-chart-rest` | Groups after the eighth, and “Other” |
-| `chart-height-small`, `-medium`, `-large` | Height |
-| `chart-pie-size-small`, `-medium`, `-large` | Donut and pie |
-| `chart-bar-max-size`, `chart-bar-radius`, `chart-row-size` | Bars |
-| `chart-line-width`, `chart-dot-size`, `chart-area-opacity` | Lines, dots and areas |
-| `chart-pattern-opacity`, `chart-pattern-width` | Patterns. Set the opacity to 0 for plain fills |
-| `chart-step`, `chart-step-size` | Steps of a flow chart |
-| `chart-flow`, `chart-flow-active`, `chart-flow-edge` | Bands of a flow chart |
-| `chart-text`, `chart-grid`, `chart-baseline` | Text and lines around the chart |
-| `chart-details-bg`, `chart-details-radius`, `chart-details-shadow` | The details box |
+- **Groups:** there are 8 colors. After that, `stacked` and `percent` layouts add up the rest as “Other”. `LineChart`, `overlap` areas and `grouped` bars draw them in one gray. `PieChart` keeps the 5 largest of more than 6 parts.
+- **Missing numbers:** a stacked or percent area leaves out the whole row, because its total isn't known. Percent also leaves out rows with a number below zero.
+- **Names:** up to two lines, then cut with three dots. Text width is estimated, so a name may be cut a little early.
+- **Numbers at bars:** only with one group, if all fit, and for up to 12 upright bars. `showValues` lifts the limit of 12.
+- **Numbers in `x`:** `BarChart`, `LineChart` and `AreaChart` read them as names, evenly spaced. Use `ScatterChart` for two measurements.
+- **Dates:** one cell that isn't a date turns the whole column into names. `BarChart` gives every row the same space, also when dates are missing.
+- **Tables:** all rows are in the page at once. Add up thousands of rows first.
+- **One type per chart:** you can't mix bars and lines, use two scales, or hide a group from the legend.
+- **Treemap chart:** one or two levels. Zero, missing numbers and numbers below zero have no box. After eight groups, the smallest are gray and called “Other”.
+- **Sankey chart:** a band that would close a circle isn't drawn. All bands have one color, and names tell the steps apart. If there is no room for a name, the largest steps keep theirs. The details and the table have the rest.
+- **Ranking chart:** equal numbers share a place, and the next place is skipped: 1, 2, 2, 4. A round mark says how many share it, and the details name them. With `order="given"`, a number below 1 is a gap.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

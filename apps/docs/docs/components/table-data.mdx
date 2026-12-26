@@ -36,32 +36,62 @@ export const Glazes = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Glazes />
 
 This is the thinking behind a table, without the look. A [data table](/components/data-table) already has it inside. Use it alone when you want cards, a map, or a table of your own.
 
-## What it does
+## Features
 
-| People want to | It does this |
-|----------------|--------------|
+| Feature | What it does |
+|---------|--------------|
 | **Sort** | Puts text, numbers, and dates in the order people expect. "Cone 10" comes after "Cone 9". Empty values go last. |
 | **Search** | Finds every word, in any column. Capitals and accents don't matter. |
 | **Filter** | Keeps rows with a word, a range, a date, a yes or no, or a category. Or all rows except those. |
 | **Select** | Remembers rows, also when a filter hides them. |
 | **Turn pages** | Goes back to page 1 when the order or a filter changes. |
 
-## Watch out for
+## Best practices
 
 - **Say how many are left.** After a search, show something like "12 of 340 glazes".
-- **Selected rows can be out of sight.** Say so before people delete or move them.
-- **Selecting all means this page.** Offer "Select all 340" as a separate step.
+- **Say how many rows are selected** before people delete or move them. Some can be out of sight.
+- **Offer "Select all 340" as a separate step.** Selecting all means the rows on this page.
+
+## Accessibility
+
+When a search or a filter changes the rows, say so in words that a screen reader picks up. Otherwise only people who see the table know.
+
+## Related components
+
+- [Table](/components/table): rows and columns people read
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [Pagination](/components/pagination): splits a long list into pages
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="specs" label="Specs">
 
-<h2 id="copy-this">Copy this</h2>
+The helpers sort, filter and split rows. They show nothing, so there are no sizes or colors here. What people see comes from [Table](/components/table) and [Data table](/components/data-table).
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+Table data shows nothing on screen, so the words are yours to write.
+
+- **After a search or a filter,** say how many are left: "12 of 340 glazes".
+- **Before people act on rows,** say how many: "Delete 3 glazes?"
+- **When nothing is left,** say what people searched for, and offer a way back.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { Input, useTableData, type TableDataColumn } from '@superuikit/components';
@@ -85,7 +115,7 @@ export function Glazes({ rows }: { rows: Glaze[] }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Write `columns` outside the component, or in `useMemo`. A new array sorts the rows again.
 - Give each row an `id`, or pass `getRowId`.
@@ -93,7 +123,7 @@ export function Glazes({ rows }: { rows: Glaze[] }) {
 - To hold a choice yourself, pass both `sort` and `onSortChange`. The others work the same way.
 - With `isServerDriven`, pass only the rows of this page, and `totalRows`.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Option | Type | Description |
 |------|------|-------------|
@@ -110,7 +140,7 @@ export function Glazes({ rows }: { rows: Glaze[] }) {
 | `isServerDriven`, `totalRows` | `boolean`, `number` | Your server does the work |
 | `locale` | `string` | Defaults to the `lang` of the page |
 
-### A column
+### Column
 
 | Field | Description |
 |-------|-------------|
@@ -138,26 +168,33 @@ export function Glazes({ rows }: { rows: Glaze[] }) {
 - **Weekdays** go from 0 for Sunday to 6 for Saturday. Months, quarters, and halves start at 1.
 - **Times** can go past midnight, such as from `22:00` to `02:00`.
 
-### What it returns
+### Return value
 
 - **Rows:** `visible` for this page, `matching` for all pages, and `counts`.
 - **Choices now:** `sort`, `filters`, `search`, `page`, `pageSize`, `pageCount`, `selectedIds`, `selectedRows`, and `isNarrowed`.
 - **Changes:** `setSort`, `toggleSort`, `setFilter`, `setSearch`, `clearNarrowing`, `setPage`, and `setPageSize`.
 - **Selection:** `isSelected`, `toggleRow`, `toggleVisible`, `selectMatching`, and `clearSelection`.
 
-<h2 id="limits">Known limits</h2>
+## Keyboard and screen readers
+
+It draws nothing. Put `counts` in an element with `role="status"`, so people hear what a search did.
+
+## Known limits
 
 - It sorts by one column at a time.
 - With `isServerDriven`, `selectMatching` can only select rows it has.
 - A server writes dates and numbers in US English first. The browser then uses the language of the page.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-It draws nothing. Put `counts` in an element with `role="status"`, so people hear what a search did.
+## Status
 
-<h2 id="release-notes">Release notes</h2>
+<ComponentStatus />
 
-Not released yet.
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
