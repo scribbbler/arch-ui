@@ -109,6 +109,22 @@ describe('FloatingButton words on any picture', () => {
     expect(primary).toBeGreaterThanOrEqual(7);
   });
 
+  /* The edge lies on the fill, and the fill on the picture. */
+  it.each([['light', '#000000'], ['dark', '#ffffff']])('primary has an edge on its own color, %s', (theme, picture) => {
+    const edge = at('floating-button-edge', theme);
+    const solid = at('floating-button-bg-primary', theme);
+    const through = fade(solid, opacity('primary'));
+    expect(contrast(edge, solid)).toBeGreaterThanOrEqual(3);
+    expect(contrast(picture, picture, through, edge)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('neutral has an edge on black in dark mode', () => {
+    const edge = at('floating-button-edge-neutral', 'dark');
+    for (const fill of ['floating-button-bg-neutral', 'floating-button-bg-neutral-translucent']) {
+      expect(contrast('#000000', '#000000', at(fill, 'dark'), edge), fill).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it.each(['black', 'blue', 'purple', 'magenta', 'teal', 'green'])('accent %s, also under the pointer and pressed', (accent) => {
     const css = readSource('../../tokens/build/css/tokens.css');
     const rule = css.slice(css.indexOf(`[data-accent="${accent}"]`)).split('}')[0];

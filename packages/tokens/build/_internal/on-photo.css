@@ -139,6 +139,7 @@
   --color-black-alpha-40: rgba(0, 0, 0, 0.04);
   --color-black-alpha-80: rgba(0, 0, 0, 0.08);
   --color-black-alpha-120: rgba(0, 0, 0, 0.12);
+  --color-black-alpha-450: rgba(0, 0, 0, 0.45);
   --color-black-alpha-500: rgba(0, 0, 0, 0.5);
   --color-black-alpha-700: rgba(0, 0, 0, 0.7);
   --color-black-alpha-750: rgba(0, 0, 0, 0.75);
@@ -147,6 +148,7 @@
   --color-white-alpha-100: rgba(255, 255, 255, 0.1);
   --color-white-alpha-150: rgba(255, 255, 255, 0.15);
   --color-white-alpha-200: rgba(255, 255, 255, 0.2);
+  --color-white-alpha-450: rgba(255, 255, 255, 0.45);
   --color-white-alpha-600: rgba(255, 255, 255, 0.6);
   --color-white-alpha-750: rgba(255, 255, 255, 0.75);
   --color-white-alpha-900: rgba(255, 255, 255, 0.9);
@@ -201,6 +203,8 @@
   --color-border-disabled: #f3f3f3;
   --color-border-divider: #dddddd;
   --color-border-control: #5e5e5e;
+  --color-border-on-inverse: rgba(255, 255, 255, 0.45);
+  --color-border-on-surface: rgba(0, 0, 0, 0);
   --color-border-focus: var(--color-accent-focus);
   --color-border-selected: var(--color-accent-border);
   --color-feedback-danger-bg: #fff0ee;

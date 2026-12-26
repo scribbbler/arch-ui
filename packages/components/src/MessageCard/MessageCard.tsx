@@ -16,7 +16,7 @@ export interface MessageCardProps {
   imageAlt?: string;
   /**
    * 'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without
-   * it, the picture and the text share the width.
+   * it, the picture and the text share the width, and the picture goes on top in a narrow place.
    */
   imagePlacement?: MessageCardImagePlacement;
   /** The part of the picture to keep in view, such as 'top' or '30% 20%'. Defaults to the center. */
@@ -166,7 +166,7 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
           shape="circle"
           className={[
             'superui-message-card__close',
-            image && (imagePlacement === 'top' || imagePlacement === 'end') && 'superui-message-card__close--on-image',
+            image && imagePlacement !== 'start' && 'superui-message-card__close--on-image',
           ].filter(Boolean).join(' ')}
           aria-label={labels?.close ?? DEFAULT_LABELS.close}
           aria-describedby={heading ? headingId : undefined}

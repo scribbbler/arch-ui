@@ -103,6 +103,7 @@
     "color-border-subtle",
     "radius-component-full",
     "spacing-component-lg",
+    "spacing-component-md",
     "spacing-component-xs",
     "spacing-container-gap-medium",
     "z-semantic-raised"

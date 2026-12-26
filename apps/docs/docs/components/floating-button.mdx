@@ -81,7 +81,7 @@ On a map or a photo, a see-through button covers less. Its words can be read on 
 - **It covers what's under it.** Leave free space at the end of the page, or people can't reach the last item.
 - **One is enough.** Two floating buttons fight for attention.
 - **It doesn't know about other bars.** With a menu at the bottom of the screen, place it inside the content above.
-- **On a black picture, a black button fades.** Its words stay clear, but its edge doesn't show. Pick Neutral there.
+- **On a black picture, a black button is only a thin line and words.** Pick Neutral there if people must find it fast.
 
 ## Make it work for everyone
 
@@ -214,7 +214,7 @@ It sits 16px from the edges, or at the edge of the safe area when that is furthe
 
 - **Covering content:** it can hide the last item, or a focused one. Add the free space above, and the same `scroll-padding-block-end` on the page.
 - **Bottom bars:** it doesn't move up for `BottomNavigation` or `ButtonDock`. Use `within="parent"` in the content above the bar.
-- **Edges:** there is no outline. On a background of its own color only the shadow and the words show.
+- **Edges:** a thin edge gives the button a shape on a background of its own color: at least 3:1 for a black button on black, and for a white one on white in the dark theme. A white button on white in the light theme has only its shadow.
 - **Blur:** browsers without `backdrop-filter` show no blur. The contrast is the same.
 
 <h2 id="accessibility">Accessibility</h2>

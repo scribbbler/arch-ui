@@ -5,6 +5,7 @@
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
 .superui-message-card {
+  box-sizing: border-box;
   display: flex;
   align-items: stretch;
   border-radius: var(--message-card-radius);
@@ -13,6 +14,27 @@
   position: relative;
   text-align: start;
   width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Looks like a card on any page. Your own colors replace this. */
+.superui-message-card:not(.superui-message-card--own-colors) {
+  border: var(--message-card-border-width) solid var(--message-card-border);
+  background-color: var(--message-card-bg);
+  color: var(--color-text-default);
+}
+
+/* ─── Layout: picture and text share the width ───────────────────────────────── */
+/* The picture goes on top when there is no room for two columns that people can read. */
+
+.superui-message-card:not(.superui-message-card--layout-top, .superui-message-card--layout-side) {
+  flex-wrap: wrap;
+}
+
+.superui-message-card:not(.superui-message-card--layout-top, .superui-message-card--layout-side) > :is(.superui-message-card__image-wrapper, .superui-message-card__body) {
+  flex: 1 1 var(--message-card-column-min);
+  inline-size: auto;
+  min-inline-size: 0;
 }
 
 /* ─── Layout: top image (default) ────────────────────────────────────────────── */
@@ -180,7 +202,7 @@
 
 .superui-message-card__button {
   align-self: flex-start;
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-md);
   padding-block: var(--spacing-component-sm);
   padding-inline: var(--message-card-padding);
   border: none;
@@ -233,5 +255,17 @@
   .superui-message-card .superui-message-card__close--on-image {
     background-color: var(--color-surface-overlay);
     backdrop-filter: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-message-card--own-colors {
+    border: var(--message-card-border-width) solid CanvasText;
+  }
+
+  .superui-message-card__button:not(:focus-visible) {
+    outline: var(--border-width-default) solid ButtonText;
   }
 }

@@ -83,6 +83,18 @@
     "opacity-accent": {
       "$value": "{opacity.dense}",
       "$type": "number"
+    },
+    "edge": {
+      "$value": "{color.border.on-inverse}",
+      "$type": "color"
+    },
+    "edge-width": {
+      "$value": "{border.width.default}",
+      "$type": "dimension"
+    },
+    "edge-neutral": {
+      "$value": "{color.border.on-surface}",
+      "$type": "color"
     }
   }
 }

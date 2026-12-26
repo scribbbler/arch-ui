@@ -14,6 +14,7 @@
 /* ─── Colors ─────────────────────────────────────────────────────────────────── */
 
 .superui-floating-button--primary {
+  --superui-floating-edge: var(--floating-button-edge);
   --superui-floating-bg: var(--floating-button-bg-primary);
   --superui-floating-text: var(--floating-button-text-primary);
   --superui-floating-hover: var(--color-background-inverse-hover);
@@ -21,6 +22,7 @@
 }
 
 .superui-floating-button--neutral {
+  --superui-floating-edge: var(--floating-button-edge-neutral);
   --superui-floating-bg: var(--floating-button-bg-neutral);
   --superui-floating-text: var(--floating-button-text-neutral);
   --superui-floating-hover: var(--color-background-hover);
@@ -28,6 +30,7 @@
 }
 
 .superui-floating-button--accent {
+  --superui-floating-edge: var(--floating-button-edge);
   --superui-floating-bg: var(--floating-button-bg-accent);
   --superui-floating-text: var(--floating-button-text-accent);
   --superui-floating-hover: var(--color-accent-layer-hover);
@@ -46,6 +49,12 @@
 
 .superui-floating-button.superui-floating-button .superui-button__spinner {
   color: inherit;
+}
+
+/* A black button on black would be only words. This edge gives it a shape, 3:1 or more against
+   black, and on white it is hard to see. A disabled button is gray, and needs none. */
+.superui-floating-button.superui-floating-button:where(:not(:disabled, [aria-disabled="true"]), .superui-button--loading) {
+  box-shadow: inset 0 0 0 var(--floating-button-edge-width) var(--superui-floating-edge), var(--floating-button-shadow);
 }
 
 /* ─── See-through ────────────────────────────────────────────────────────────── */

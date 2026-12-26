@@ -49,7 +49,7 @@
     },
     "imagePlacement": {
       "type": "'top' | 'start' | 'end'",
-      "description": "'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width."
+      "description": "'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width, and the picture goes on top in a narrow place."
     },
     "focalPoint": {
       "type": "string",
@@ -107,6 +107,7 @@
     ]
   },
   "tokens": [
+    "border-width-default",
     "border-width-focus",
     "color-background-active",
     "color-background-hover",
@@ -114,6 +115,11 @@
     "color-icon-default",
     "color-surface-overlay",
     "color-surface-translucent-medium",
+    "color-text-default",
+    "message-card-bg",
+    "message-card-border",
+    "message-card-border-width",
+    "message-card-column-min",
     "message-card-media-size",
     "message-card-padding",
     "message-card-radius",

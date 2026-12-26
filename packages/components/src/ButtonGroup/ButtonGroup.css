@@ -156,3 +156,20 @@
 .superui-button-group--disabled.superui-button-group--scroll {
   pointer-events: auto;
 }
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* Every button gets a frame there, so the words need room inside it. */
+
+@media (forced-colors: active) {
+  .superui-button-group--no-padding {
+    column-gap: var(--button-group-gap);
+  }
+
+  .superui-button-group--no-padding .superui-button-group__item.superui-button.superui-button {
+    padding-inline: var(--spacing-component-md);
+  }
+
+  .superui-button-group--no-padding .superui-button-group__item.superui-button.superui-button.superui-button:not(.superui-button--selected, :focus-visible) {
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+}

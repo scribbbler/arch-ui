@@ -133,7 +133,7 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 | `buttonLabel` | `string` |  | Label for the call-to-action button. When omitted, the button is not rendered. |
 | `onClick` | `() => void` |  | Click handler for the call-to-action button. |
 | `imageAlt` | `string` | `''` | What the picture shows. Leave it out if the words of the card say it already. |
-| `imagePlacement` | `'top' \| 'start' \| 'end'` |  | 'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width. |
+| `imagePlacement` | `'top' \| 'start' \| 'end'` |  | 'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width, and the picture goes on top in a narrow place. |
 | `focalPoint` | `string` | `'center'` | The part of the picture to keep in view, such as 'top' or '30% 20%'. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level in the page outline. |
 | `buttonKind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` |  | The look of the button: any kind of Button. |
@@ -173,6 +173,8 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 
 <h3>Unreleased</h3>
 
+- Added a background and a thin border
+- Long text next to a picture no longer gets cut off. In a narrow place the picture goes on top
 - Added `onClose` and `labels` for a close button
 - Added `imagePlacement`, `imageAlt`, `focalPoint`, `level`, `buttonKind`, `href`, `clickable` and `colors`
 
