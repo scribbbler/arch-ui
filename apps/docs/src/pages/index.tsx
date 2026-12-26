@@ -7,6 +7,7 @@ import { Box } from '../../../../packages/components/src/Box';
 import { Button } from '../../../../packages/components/src/Button';
 import { Inline } from '../../../../packages/components/src/Inline';
 import { Tag } from '../../../../packages/components/src/Tag';
+import SiteFile from '../components/SiteFile';
 import SiteFooter from '../components/SiteFooter';
 import SmallPicture from '../components/SmallPicture';
 import { controls } from '../components/pictures/controls';
@@ -18,7 +19,7 @@ const CARDS = [
   {
     title: 'Get started',
     to: '/get-started/welcome',
-    text: 'Set it up, choose your color, and put your first button on a page.',
+    text: 'See what’s here, try it on your computer, and choose your color. You can’t install it yet.',
     picture: (
       <Button startEnhancer={<BrushIcon />}>Your first button</Button>
     ),
@@ -85,7 +86,7 @@ export default function Home(): React.ReactElement {
               See all components
             </Button>
           </div>
-          <p className="docs-home__note">We’re still building it. Each page tells you how ready it is.</p>
+          <p className="docs-home__note">You can’t install it yet, but you can look around and try everything. Each page tells you how ready it is.</p>
         </header>
 
         <ul className="docs-home__cards">
@@ -121,7 +122,7 @@ export default function Home(): React.ReactElement {
         <section aria-label="For AI agents" className="docs-home__agents">
           <p>
             <strong>Working with an AI agent?</strong> Give it our{' '}
-            <a href={useBaseUrl('/llms.txt')}>text guide</a>. It lists every part and the rules for using it.
+            <SiteFile to="/llms.txt">text guide</SiteFile>. It lists every part and how to use it.
           </p>
         </section>
 

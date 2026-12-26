@@ -11,7 +11,8 @@ const STORIES = path.join(ROOT, 'apps/storybook/src');
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const isOwnFile = (name) => !name.startsWith('._');
-const listFiles = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(isOwnFile) : []);
+const isFolder = (dir) => fs.existsSync(dir) && fs.statSync(dir).isDirectory();
+const listFiles = (dir) => (isFolder(dir) ? fs.readdirSync(dir).filter(isOwnFile) : []);
 
 /** What a manifest calls it, and the word people see. */
 const STATUS_LABELS = { deprecated: 'Deprecated', draft: 'Draft', beta: 'Beta', stable: 'Stable' };
@@ -26,9 +27,8 @@ function readManifest(folder) {
 const hasStableVersion = () =>
   Number(readJson(path.join(ROOT, 'packages/components/package.json')).version.split('.')[0]) >= 1;
 
-/** The status of a page: the least ready of the components it is about. */
-function getStatus(folders) {
-  const found = folders.map(readManifest).filter(Boolean);
+/** The status people see for these manifests: that of the least ready one. */
+function getStatus(found) {
   if (!found.length) return undefined;
   const least = LEAST_READY_FIRST.find((status) => found.some((manifest) => manifest.status === status));
   if (least === 'stable' && !hasStableVersion()) return STATUS_LABELS.beta;
@@ -68,6 +68,14 @@ function findStory(folder) {
   return title && first && `${toTitleId(title)}--${toStoryId(first)}`;
 }
 
+/** Every manifest, with the status people see. */
+const readManifests = () =>
+  listFiles(SOURCE)
+    .map((folder) => readManifest(folder))
+    .filter(Boolean)
+    .map((manifest) => ({ manifest, status: getStatus([manifest]) }))
+    .sort((a, b) => a.manifest.name.localeCompare(b.manifest.name));
+
 /**
  * Everything the site knows about the component on a page, from the code itself.
  * A page can name its components in its front matter: `components: [SkipNav, FocusTrap]`.
@@ -78,11 +86,11 @@ function describePage(page, ownFolders) {
   const tests = folders.map(findAccessibilityTest);
   return {
     names: folders.map((folder) => readManifest(folder)?.name).filter(Boolean),
-    status: getStatus(folders),
+    status: getStatus(folders.map(readManifest).filter(Boolean)),
     /* All of them have a test, or we don't mention it. */
     accessibilityTest: tests.every(Boolean) ? tests[0] : undefined,
     story: findStory(folders[0]),
   };
 }
 
-export { SOURCE, describePage };
+export { SOURCE, describePage, readManifests };

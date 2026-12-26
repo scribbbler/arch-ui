@@ -9,6 +9,7 @@ hide_title: true
 ---
 
 import PageHeader from '@site/src/components/PageHeader';
+import SiteFile from '@site/src/components/SiteFile';
 
 <PageHeader />
 
@@ -18,11 +19,11 @@ An agent that doesn't know Super UI makes things up: colors, names, settings. Gi
 
 ## Start with the guide
 
-`llms.txt` lists every component, with one sentence on what it is for. You find it in the top folder of the project.
+<SiteFile to="/llms.txt">llms.txt</SiteFile> lists every component and the main tokens. Each component links to a short file with its props, sizes and tokens. We make those files from the code, so they stay right.
 
-Give the file to your agent, then ask for something like this:
+Give your agent the address of that file, then ask for something like this:
 
-> Build a page to book a pottery class, with Super UI. Read llms.txt first. Use only components and tokens you find there, and tell me what is missing.
+> Build a page to book a pottery class, with Super UI. Read llms.txt first. Before you use a component, open its file. Use only the components, props and tokens you find there, and tell me what is missing.
 
 ## Let it look things up
 
@@ -65,5 +66,6 @@ An agent can be wrong and sound sure. Look at these yourself:
 
 ## Known limits
 
+- The server calls finished parts "stable". Nothing is Stable before version 1, so read that as Beta. See [How ready is it?](/get-started/how-ready)
 - The search knows names and everyday words, such as "dropdown". For a long question it may still give the wrong component first.
 - The check for code (`validate_usage`) looks at one component at a time. For some parts, such as `CardHeader`, it can only say that it didn't check.

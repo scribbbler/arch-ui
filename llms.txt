@@ -8,7 +8,15 @@ Super UI is still being built. The packages are not on npm yet, so an app can't 
 
 ## MCP Server
 Run it from a clone of this repository: pnpm install, then pnpm --filter @superuikit/mcp-server start
+It calls finished components "stable". Nothing is Stable before version 1, so read that as beta.
 Tools: get_component, find_component, list_components, get_token, list_tokens, get_pattern, validate_usage, get_token_alias_chain, list_deprecated
+
+## Exact facts
+This file has names and purposes. Read the props, the values they take, the sizes and the tokens from their source, and never guess them:
+- In this repository: packages/components/src/[Name]/[Name].manifest.json. Some folders have small letters, such as input-mask.
+- Tokens: packages/tokens/build/json/tokens.json, after pnpm tokens:build.
+- On the website: a file for each component, and one for all tokens, linked from its own llms.txt.
+- MCP: get_component and list_tokens.
 
 ## Token architecture
 Three layers: primitive (raw values) → semantic (intent-based, what brands override) → component (per-component usage). All values are CSS custom properties.
@@ -17,7 +25,7 @@ Three layers: primitive (raw values) → semantic (intent-based, what brands ove
 Import @superuikit/tokens/css, then @superuikit/tokens/brand-template. Override semantic tokens in brand-template to apply your brand. It lists every semantic token that changes a component. For one brand color in React, use createTheme({ primitives: { primaryColor } }), which sets the whole accent in light and dark.
 
 ## RTL support
-Set dir="rtl" on the html element. All components use CSS logical properties and respond automatically.
+Set dir="rtl" on the html element. Most components turn around for right-to-left. See the known limits on their pages.
 
 ## Dark mode
 Set data-theme="dark" on the html element or any container, or wrap a section in ThemeProvider. For a whole React app, use AppProvider.
@@ -26,11 +34,12 @@ Set data-theme="dark" on the html element or any container, or wrap a section in
 Set data-accent to black (default), blue, purple, magenta, teal, or green. Set data-density to comfortable (default) or compact. Both work on the html element, on any container, and as the accent and density props of ThemeProvider.
 
 ## Accessibility
-All components target WCAG 2.1 AA. Every interactive component has keyboard and screen reader support.
+Built for keyboards and screen readers. Not yet tested with real screen readers. Most components have an automatic accessibility test.
 
-## Components
-Finished, but names can still change before version 1.
+## Components — beta
+They work. Names and looks can still change before version 1.
 
+AccessibilityChecker — A tool for development. Lists what is wrong on the page, who it affects and how to fix it. Render it once, after the app. An empty list does not mean the page is accessible.
 Accordion — A vertically stacked set of interactive headings that expand or collapse associated content panels. Compact and inset looks.
 AiChat — A conversation with AI: messages, message box and calm scrolling. Also AiStart, AiIntro and AiLauncher.
 AiFeedback — Thumbs up and down for an answer, with an optional comment.
@@ -40,6 +49,7 @@ AiSource — A named source in a sentence. Also AiSourceList, and isSafeAiLink t
 Alert — An inline feedback message for communicating status or important information.
 Announcer — Says a short update to people who use a screen reader, with announce() or useAnnouncer(). Shows nothing on screen.
 AppNavBar — Top-level application navigation bar with a second level, a menu for phones and a menu for the person who is signed in.
+AppProvider — One wrapper around an app for theme, accent, density, words and layers. Use ThemeProvider for one section.
 AppShell — A layout wrapper that provides a sticky sidebar and main content structure.
 AspectRatioBox — A container that maintains a fixed aspect ratio regardless of its content.
 Avatar — A person's picture, or their initials, or an icon when there is no name.
@@ -49,13 +59,13 @@ Banner — A full-width top-of-page announcement bar.
 BottomNavigation — Mobile bottom tab bar navigation for switching between top-level views.
 Box — Generic container with token-based styling props. isContainer makes things inside follow its width.
 Breadcrumbs — An ordered list of links showing the user's location in a hierarchy.
-Button — A button with 7 kinds, 4 sizes, 5 shapes, and a loading state. For an icon-only button use shape="circle" or "square" with an aria-label. On a photo, set hasBackground. For one button in its own color, use colors={{ background, text }}.
+Button — A button in several kinds, sizes and shapes, with a loading state. For an icon-only button use shape="circle" or "square" with an aria-label. On a photo, set hasBackground. For one button in its own color, use colors={{ background, text }}.
 ButtonDock — A bar at the bottom of the screen for the main and secondary actions, with room for a short note above them.
 ButtonGroup — A group of buttons to pick one (radio), pick several (checkbox), or just press. overflow="wrap" or "scroll" when they may not fit.
 ButtonTimed — A Button with a built-in countdown. Set moreTime to let people add seconds, and isPaused to stop the clock.
 Card — A surface container for grouping related content with optional clickability. CardMedia puts a picture above or beside the text, backgroundImage behind it.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.
-Charts — Eleven accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart, TreemapChart, SankeyChart (flows), RankingChart (places over time). Each has a title, a summary and a table view.
+Charts — Accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart, TreemapChart, SankeyChart (flows), RankingChart (places over time). Each has a title, a summary and a table view.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
 CheckboxGroup — A group of checkboxes with a heading, an error message and an optional "select all" on top.
 CheckboxV2 — An enhanced checkbox component with built-in label and description text support.
@@ -74,6 +84,7 @@ EmptyState — Fills the place where content would be, with an icon, a title, a 
 FileUpload — An area to drop or choose files, with a list that shows progress, errors, retry, remove and pictures. useFileUploads keeps the list. The app sends the files.
 FileUploaderBasic — A simple single file upload button.
 FlexGrid — Items of the same size with even space, or items with a span of 12.
+FloatingButton — One button that floats in a corner and stays in reach. label is always required. Solid or see-through (isSeeThrough), in the window or in a box (within="parent").
 FocusTrap — Constrains keyboard Tab cycling within a container.
 FormControl — Connects a label, a field, help, a counter, and an error or success message. FieldGroup joins fields in a row.
 Grid — Columns that change with the screen size. GridItem sets span, skip, hide and order.
@@ -81,7 +92,7 @@ HeaderNavigation — Horizontal header navigation with navigation items grouped 
 Heading — Semantic h1-h6 with independent typographic sizing. HeadingSection sets the level by nesting.
 Icon — A generic icon wrapper that sizes and colors SVG icons consistently.
 Inline — Horizontal flex layout with token-based gap.
-Input — A single-line text input with leading and trailing slots, a clear button, show password and four sizes.
+Input — A single-line text input with leading and trailing slots, a clear button, show password and several sizes.
 InputMask — Formats a text field while someone types, with useInputMask, or without React with applyMask and removeMask.
 Label — UI text for interactive elements.
 Layer — Manages z-index stacking context layers.
@@ -99,6 +110,7 @@ MobileHeader — Phone page header with a back button, a title that can be large
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
 Notification — An inline notification component with icon, title, message, and optional close button.
 Overlay — A fixed-position semi-transparent backdrop.
+OverlayCloseButton — A button for inside a Modal, Drawer or Sheet that asks to close it, also when there are changes to lose.
 PageControl — A row of dots that shows how many pages there are and which one is current.
 Pagination — Page number buttons with previous/next controls and ellipsis truncation.
 Paragraph — Body text optimised for readability.
@@ -139,7 +151,7 @@ TableGrid — A CSS Grid-based table for columns of any width, cells that span, 
 TableSemantic — Styles around your own HTML table. Has line styles, sizes, and a header that stays in view.
 Tabs — Horizontal and vertical tabs with line and enclosed variants.
 TabsMotion — An animated tab component with a sliding underline indicator that transitions smoothly between the active tabs.
-Tag — A removable categorisation label with optional icon, four sizes, and a soft or strong look.
+Tag — A removable categorisation label with optional icon, several sizes, and a soft or strong look.
 TagGroup — A set of Tags that people can add, remove, or turn on and off as filters (selectionMode).
 Textarea — A multi-line text input with auto-resize mode.
 Tile — A large area to press: a choice in a TileGroup, a link or a button.
@@ -153,12 +165,6 @@ Tour — Shows people around a page in a few short steps, or gives one tip. The 
 TreeView — Nested rows people open and close, with guide lines, own icons and buttons in rows.
 VisuallyHidden — Hides content visually while keeping it accessible to screen readers.
 Windowing — The useWindowing hook. Keeps a list or table of thousands fast by drawing only the rows near what people see.
-
-## Components — beta
-AccessibilityChecker — A tool for development. Lists what is wrong on the page, who it affects and how to fix it. Render it once, after the app. An empty list does not mean the page is accessible.
-AppProvider — One wrapper around an app for theme, accent, density, words and layers. Use ThemeProvider for one section.
-FloatingButton — One button that floats in a corner and stays in reach. label is always required. Solid or see-through (isSeeThrough), in the window or in a box (within="parent").
-OverlayCloseButton — A button for inside a Modal, Drawer or Sheet that asks to close it, also when there are changes to lose.
 
 ## Components — draft
 Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
