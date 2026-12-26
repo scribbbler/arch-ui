@@ -79,7 +79,7 @@ const EASINGS: Record<string, { name: string; use: string }> = {
   default: { name: 'Default', use: 'Starts and stops softly' },
   enter: { name: 'Enter', use: 'Arrives fast, then slows down' },
   exit: { name: 'Exit', use: 'Leaves faster and faster' },
-  settle: { name: 'Settle', use: 'Goes a little too far, then back' },
+  settle: { name: 'Settle', use: 'Gets close at once, then slows down' },
 };
 
 /** The path of a movement: time from left to right, the way from bottom to top. */
