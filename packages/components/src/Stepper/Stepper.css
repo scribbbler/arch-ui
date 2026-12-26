@@ -16,7 +16,8 @@
   block-size: var(--size-control-medium);
 }
 
-.superui-stepper--full-width {
+/* Both classes, so it still wins after a minifier has moved the rules */
+.superui-stepper.superui-stepper--full-width {
   inline-size: 100%;
 }
 
