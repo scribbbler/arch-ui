@@ -1,5 +1,9 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+
+const interLicense = createRequire(__filename).resolve('@fontsource-variable/inter/LICENSE');
 
 const config: StorybookConfig = {
   stories: [
@@ -22,6 +26,17 @@ const config: StorybookConfig = {
       ...config.resolve.alias,
       '@superuikit/components': resolve(__dirname, '../../../packages/components/src'),
     };
+    /* The license of Inter comes along with the font. */
+    config.plugins = [
+      ...(config.plugins ?? []),
+      {
+        name: 'inter-license',
+        apply: 'build',
+        generateBundle() {
+          this.emitFile({ type: 'asset', fileName: 'assets/inter-license.txt', source: readFileSync(interLicense) });
+        },
+      },
+    ];
     if (process.env.STORYBOOK_BASE_PATH) {
       config.base = process.env.STORYBOOK_BASE_PATH;
     }

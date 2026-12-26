@@ -8,7 +8,6 @@
 
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
 interface StoryEntry {
@@ -26,14 +25,7 @@ const index = JSON.parse(
 ) as { entries: Record<string, StoryEntry> };
 const stories = Object.values(index.entries).filter((entry) => entry.type === 'story');
 
-// Stories load Inter from Google Fonts and images from placeholder sites.
-// Local copies keep the network out of the screenshots.
-const interFont = readFileSync(
-  createRequire(import.meta.url).resolve(
-    '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
-  ),
-).toString('base64');
-const fontCss = `@font-face { font-family: Inter; font-weight: 100 900; src: url(data:font/woff2;base64,${interFont}) format('woff2'); }`;
+// Some stories load images from placeholder sites. A local one keeps the network out of the screenshots.
 const placeholderImage =
   '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="#999"/></svg>';
 
@@ -42,9 +34,7 @@ test.beforeEach(async ({ page, baseURL }) => {
     (url) => url.protocol.startsWith('http') && url.origin !== baseURL,
     async (route) => {
       const { hostname } = new URL(route.request().url());
-      if (hostname === 'fonts.googleapis.com') {
-        await route.fulfill({ contentType: 'text/css', body: fontCss });
-      } else if (route.request().resourceType() === 'image' && !hostname.endsWith('.invalid')) {
+      if (route.request().resourceType() === 'image' && !hostname.endsWith('.invalid')) {
         await route.fulfill({
           contentType: 'image/svg+xml',
           body: placeholderImage,
