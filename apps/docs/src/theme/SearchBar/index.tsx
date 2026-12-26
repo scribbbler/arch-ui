@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from '@docusaurus/router';
 import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import SiteSearch, { type SearchEntry } from '@site/src/components/SiteSearch';
+import { onOpenSearch } from './openSearch';
 import { Modal } from '../../../../../packages/components/src/Modal';
 
 /**
@@ -27,6 +28,8 @@ export default function SearchBar(): React.ReactElement {
   const close = useCallback(() => setIsOpen(false), []);
 
   useEffect(close, [close, pathname]);
+
+  useEffect(() => onOpenSearch(open), [open]);
 
   /* Ctrl K, or Command K on a Mac. */
   useEffect(() => {

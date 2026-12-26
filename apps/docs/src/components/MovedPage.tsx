@@ -20,8 +20,9 @@ export default function MovedPage({ to, title }: { to: string; title: string }):
       <Head>
         <meta name="robots" content="noindex" />
         <link rel="canonical" href={target} />
-        <noscript>{`<meta http-equiv="refresh" content="0; url=${target}">`}</noscript>
       </Head>
+      {/* Without JavaScript the browser goes there itself. In the head, Docusaurus would leave this out. */}
+      <noscript dangerouslySetInnerHTML={{ __html: `<meta http-equiv="refresh" content="0; url=${target}">` }} />
       <main className="docs-moved">
         <h1>This page has moved</h1>
         <p>
