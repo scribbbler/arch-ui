@@ -9,7 +9,7 @@ export default [
     show: () => (
       <AppNavBar
         aria-label="Pages"
-        title="Website"
+        title="Docs"
         logo={<FolderIcon filled />}
         items={[
           { label: 'Home', href: '#', active: true },

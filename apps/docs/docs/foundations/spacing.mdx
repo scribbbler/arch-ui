@@ -8,7 +8,6 @@ status: "Draft"
 hide_title: true
 ---
 
-import { useColorMode } from '@docusaurus/theme-common';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Box } from '../../../../packages/components/src/Box';
@@ -20,7 +19,6 @@ import { Inline } from '../../../../packages/components/src/Inline';
 import { Input } from '../../../../packages/components/src/Input';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
-import { ThemeProvider, DarkTheme, LightTheme } from '../../../../packages/components/src/Theme';
 import Anatomy from '@site/src/components/Anatomy';
 import { SpacingScale, spacingParts } from '@site/src/components/Figures/FoundationFigures';
 import PageHeader from '@site/src/components/PageHeader';
@@ -33,9 +31,6 @@ export const near = [
   { name: 'Large', token: 'spacing-component-lg' },
   { name: 'Extra large', token: 'spacing-component-xl' },
 ];
-
-{/* A ThemeProvider needs a theme, so it gets the one of the page. */}
-export const InDensity = (props) => <ThemeProvider theme={useColorMode().colorMode === 'dark' ? DarkTheme : LightTheme} {...props} />;
 
 export const Row = ({ name, id }) => (
   <Stack gap="spacing-component-lg">
@@ -89,8 +84,8 @@ People who work with a tool all day may like tighter spacing. Compact makes fiel
 
 <Sample>
   <Box isContainer><Grid columns={{base: 1, medium: 2}} gap="spacing-layout-section-gap">
-    <InDensity density="comfortable"><Row id="name-comfortable" name="Comfortable" /></InDensity>
-    <InDensity density="compact"><Row id="name-compact" name="Compact" /></InDensity>
+    <div data-density="comfortable"><Row id="name-comfortable" name="Comfortable" /></div>
+    <div data-density="compact"><Row id="name-compact" name="Compact" /></div>
   </Grid></Box>
 </Sample>
 

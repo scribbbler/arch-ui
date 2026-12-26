@@ -6,7 +6,6 @@ import type { AnatomyData } from '../components/Anatomy/types';
 export default [
   {
     width: 'medium',
-    scale: 'medium',
     show: () => (
       <List>
         <ListItem artwork={<DescriptionIcon />} endEnhancer="2 MB">

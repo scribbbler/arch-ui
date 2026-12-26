@@ -22,7 +22,7 @@ export const Demo = ({children}) => (
 );
 
 export const Side = ({ items, ...props }) => {
-  const [id, setId] = useState('website');
+  const [id, setId] = useState(props.collapsed ? 'home' : 'website');
   return <div style={{width: props.collapsed ? 64 : 240, height: 300}}><SideNavigation
     aria-label="Example"
     activeItemId={id}

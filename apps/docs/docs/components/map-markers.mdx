@@ -32,8 +32,8 @@ export const Choose = () => {
     <PictureMap>
       <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 40, y: 50 }} {...choose('Café')} />
       <PlaceMarker name="Bookshop" icon={<StorefrontIcon />} position={{ x: 200, y: 215 }} {...choose('Bookshop')} />
-      <PlaceMarker kind="entrance" name="North door" position={{ x: 180, y: 112 }} {...choose('North door')} />
-      <MapMarker hasOutline label="Library" position={{ x: 130, y: 104 }} {...choose('Library')} />
+      <PlaceMarker kind="entrance" name="North door" position={{ x: 192, y: 112 }} {...choose('North door')} />
+      <MapMarker hasOutline label="Library" position={{ x: 192, y: 76 }} {...choose('Library')} />
       <MapMarker hasOutline label="Museum" position={{ x: 60, y: 240 }} {...choose('Museum')} />
     </PictureMap>
   );
@@ -53,7 +53,7 @@ export const Kinds = () => (
   </PictureMap>
 );
 
-export const spots = [[50, 70], [64, 130], [120, 62], [150, 118], [196, 60], [214, 150], [262, 76], [58, 210], [128, 226], [190, 262], [268, 226], [280, 130]];
+export const spots = [[76, 70], [64, 130], [146, 54], [150, 118], [196, 60], [214, 150], [272, 76], [58, 210], [114, 226], [190, 262], [268, 226], [280, 130]];
 
 export const Crowded = () => {
   const [chosen, setChosen] = useState(4);

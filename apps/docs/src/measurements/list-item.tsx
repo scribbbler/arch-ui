@@ -8,7 +8,7 @@ export default {
   show: () => (
     <List>
       <ListItem artwork={<DescriptionIcon />}>
-        <ListItemLabel description="Ada Reed">Report</ListItemLabel>
+        <ListItemLabel>Report</ListItemLabel>
       </ListItem>
     </List>
   ),
