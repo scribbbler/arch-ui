@@ -3,9 +3,24 @@ export interface MenuLabels {
   back: string;
   /** Shown when there are no items. A `Menu` shows nothing unless you set it. */
   empty: string;
+  /** Name of the search field, and the words in it while it is empty. */
+  search: string;
+  /** Name of the button that empties the search. */
+  clearSearch: string;
+  /** Shown and said when nothing fits the search. */
+  noResults: string;
+  /** Said after a search, for people who use a screen reader. */
+  results: (count: number) => string;
+  /** Said after the name of a link that opens a new tab. */
+  newTab: string;
 }
 
 export const DEFAULT_MENU_LABELS: MenuLabels = {
   back: 'Back',
   empty: 'Nothing here',
+  search: 'Search',
+  clearSearch: 'Clear the search',
+  noResults: 'Nothing found',
+  results: (count) => (count === 1 ? '1 result' : `${count} results`),
+  newTab: 'Opens in a new tab',
 };

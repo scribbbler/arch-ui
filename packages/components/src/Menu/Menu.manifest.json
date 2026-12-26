@@ -36,14 +36,17 @@
       "ArrowRight, Enter and Space open a submenu. ArrowLeft and Escape close it. In right-to-left pages the left and right arrows swap.",
       "On a phone, or without room beside the menu, a submenu takes its place. A Back item goes back.",
       "The description, detail and badge of an item describe it. They are not part of its name.",
-      "Menu renders only the list. Use MenuButton to open it from a button."
+      "Menu renders only the list. Use MenuButton to open it from a button.",
+      "An item with an href is a link with role='menuitem'. The browser opens it, so Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open.",
+      "A link with target='_blank' shows an icon and has 'Opens in a new tab' as its description. A disabled link has no href.",
+      "With searchable, the search field is next to the menu, not in it. Down or Enter goes to the first item, and Up on the first item goes back to the field. The number of results is announced."
     ]
   },
   "props": {
     "items": {
       "type": "MenuItem[]",
       "default": "[]",
-      "description": "The items, in order. Fields: label, icon, disabled, divider, id, type ('action', 'checkbox', 'radio' or 'group'), checked, danger, description, detail, badge, items (a submenu, or the items of a group), onSelect, keepOpen."
+      "description": "The items, in order. Fields: label, icon, disabled, divider, id, type ('action', 'checkbox', 'radio' or 'group'), checked, danger, description, detail, badge, items (a submenu, or the items of a group), onSelect, keepOpen, href (a real link), target, picture (an Avatar in place of the icon)."
     },
     "onItemSelect": {
       "type": "(item: MenuItem) => void",
@@ -53,12 +56,22 @@
     "labels": {
       "type": "Partial<MenuLabels>",
       "default": "DEFAULT_MENU_LABELS",
-      "description": "Words to translate or change: back, empty. Menu shows the empty text only if you set it."
+      "description": "Words to translate or change: back, empty, search, clearSearch, noResults, results, newTab. Menu shows the empty text only if you set it."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the root element."
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a search field above the items. With it, ref, className and id of Menu go to the box around the field and the list."
+    },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "\"a\"",
+      "description": "The link of your router, for items with an href."
     }
   },
   "usage": {
@@ -66,12 +79,14 @@
       "Use MenuButton for a menu that opens from a button.",
       "Group related items with a group or a divider.",
       "Give a Menu an aria-label.",
-      "Keep checked in your app, and change it in onSelect."
+      "Keep checked in your app, and change it in onSelect.",
+      "Give an item an href if it goes to a page, so people can open it in a new tab.",
+      "Use searchable for more than about ten items."
     ],
     "dont": [
       "Do not use Menu for primary navigation. Use AppNavBar or SideNavigation instead.",
       "Do not use Menu to fill in a form. Use Select or Combobox.",
-      "Do not put a search box, a switch or reorder handles in a menu.",
+      "Do not put a field or a switch from another component in an item. Use searchable for a search.",
       "Do not go deeper than one submenu if you can avoid it."
     ]
   },

@@ -26,7 +26,11 @@
       "Tab closes the menu and moves on from the button.",
       "A press outside closes the menu.",
       "The button names the menu. A button with only an icon needs an aria-label.",
-      "See Menu for the keys in the menu."
+      "See Menu for the keys in the menu.",
+      "An item with an href is a link with role='menuitem'. The browser opens it, so Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open.",
+      "A link with target='_blank' shows an icon and has 'Opens in a new tab' as its description. A disabled link has no href.",
+      "With searchable, the search field is next to the menu, not in it. Down or Enter goes to the first item, and Up on the first item goes back to the field. The number of results is announced.",
+      "With searchable, the button has aria-haspopup='dialog'. Escape empties the search first, then closes."
     ]
   },
   "props": {
@@ -78,12 +82,22 @@
     "labels": {
       "type": "Partial<MenuLabels>",
       "default": "DEFAULT_MENU_LABELS",
-      "description": "Words to translate or change: back, empty."
+      "description": "Words to translate or change: back, empty, search, clearSearch, noResults, results, newTab."
     },
     "kind": {
       "type": "ButtonKind",
       "default": "'secondary'",
       "description": "The look of the button. See Button."
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a search field above the items. With it, ref, className and id of Menu go to the box around the field and the list."
+    },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "\"a\"",
+      "description": "The link of your router, for items with an href."
     }
   },
   "usage": {

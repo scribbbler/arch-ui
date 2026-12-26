@@ -11,6 +11,7 @@ hide_title: true
 import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { Avatar } from '../../../../packages/components/src/Avatar';
 import { Badge } from '../../../../packages/components/src/Badge';
 import { MenuButton } from '../../../../packages/components/src/MenuButton';
 import PageHeader from '@site/src/components/PageHeader';
@@ -30,6 +31,21 @@ export const classItems = [
   { label: 'Share', icon: <ShareIcon />, items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
   { label: '', divider: true },
   { label: 'Cancel class', icon: <DeleteIcon />, danger: true },
+];
+
+export const accountItems = [
+  { label: 'Mia Okafor', description: 'mia@kilnstreet.example', picture: <Avatar name="Mia Okafor" size="medium" />, href: '#mia' },
+  { label: '', divider: true },
+  { label: 'Your bookings', href: '#bookings' },
+  { label: 'Help', href: '#help', target: '_blank' },
+  { label: '', divider: true },
+  { label: 'Sign out' },
+];
+
+export const classList = [
+  { type: 'group', label: 'Wheel', items: ['Wheel for beginners', 'Large bowls', 'Raku firing'].map((label) => ({ label })) },
+  { type: 'group', label: 'By hand', items: ['Pinch pots', 'Coil vases', 'Slab boxes', 'Tiles'].map((label) => ({ label })) },
+  { type: 'group', label: 'Glaze', items: ['Mixing day', 'Test tiles', 'Brushwork'].map((label) => ({ label })) },
 ];
 
 export const ViewMenu = () => {
@@ -74,7 +90,7 @@ Keep the action people use most outside the menu, as a button.
 | There is only one action | [Button](/components/button) |
 | People choose a value in a form | [Select](/components/select) |
 | People search in a long list | [Combobox](/components/combobox) |
-| People go to other pages | [Side navigation](/components/side-navigation) or a [link](/components/link) |
+| People move around your app | [Side navigation](/components/side-navigation) |
 | The panel holds text or fields | [Popover](/components/popover) |
 
 ## Make it helpful
@@ -93,6 +109,18 @@ Use a line between groups. Add a heading if the group needs a name.
 
 Give an action that removes something the danger look, at the end, after a line. If it can't be undone, ask first with a [dialog](/components/dialog).
 
+### Let people go somewhere
+
+An item can be a link. It opens in a new tab the usual way, and people can copy its address. In an account menu, start with the person.
+
+<Demo><MenuButton items={accountItems}>Account</MenuButton></Demo>
+
+### Add a search to a long menu
+
+People can start typing as soon as it opens. Groups keep their headings.
+
+<Demo><MenuButton searchable items={classList}>Go to a class</MenuButton></Demo>
+
 ### Use submenus with care
 
 One level is fine. Deeper menus are hard to follow. On a phone, a submenu takes the place of the menu, with a way back.
@@ -109,12 +137,12 @@ An item can have an icon, a second line, a shortcut or a badge. Pick one or two.
 
 - **Icon buttons need a name.** "More" isn't enough in a list. "More for Raku firing" is.
 - **Disabled items need a reason.** Say why on the second line, or leave the item out.
-- **Long menus scroll.** More than about ten items is a sign that something else fits better.
+- **Long menus scroll.** With more than about ten items, add a search or pick something else.
 
 ## Make it work for everyone
 
 - **The arrow keys** move through the menu. **Typing** a letter jumps to an item.
-- **Escape** closes the menu and goes back to the button. **Tab** closes it and moves on.
+- **Escape** closes the menu and goes back to the button. In a search it first clears the words. **Tab** closes it and moves on.
 - **Ticks, not color,** show what is on.
 
 ## Choose the words
@@ -157,7 +185,8 @@ export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 - Always give a button with only an icon an `aria-label` and `showArrow={false}`.
 - Keep `checked` in your app, and change it in `onSelect`. The menu doesn't remember it.
 - Give items an `id` if two of them can have the same label.
-- Never put a link, a search box or a switch in a menu. Screen readers expect only menu items there.
+- Always make a link with `href`. Never open a page in `onSelect`, because people then can't open it in a new tab.
+- Set `searchable` for a search. Never put a field in an item. Screen readers expect only menu items there.
 
 <h2 id="names">Names in code</h2>
 
@@ -179,7 +208,9 @@ export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 | `position` | `'bottom' \| 'top'` | `'bottom'` | Used if there is room |
 | `align` | `'start' \| 'end'` | `'start'` | The end of the button to line up with |
 | `showArrow` | `boolean` | `true` | The small arrow on the button |
-| `labels` | `Partial<MenuLabels>` | | `back`, `empty` |
+| `searchable` | `boolean` | `false` | A search above the items |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for items with an `href` |
+| `labels` | `Partial<MenuLabels>` | | `back`, `empty`, `search`, `clearSearch`, `noResults`, `results`, `newTab` |
 | `ref` | `Ref` | | Points to the button |
 
 It also takes the props of [Button](/components/button). `kind` is `'secondary'` unless you change it.
@@ -190,9 +221,11 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 |------|------|---------|-------------|
 | `items` | `MenuItem[]` | `[]` | What is in the menu |
 | `onItemSelect` | `(item) => void` | | Called for items in submenus too |
-| `labels` | `Partial<MenuLabels>` | | `back`, `empty`. An empty menu shows words only if you set them. |
+| `searchable` | `boolean` | `false` | A search above the items |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router |
+| `labels` | `Partial<MenuLabels>` | | The same words as above. An empty menu shows words only if you set them. |
 | `className` | `string` | | |
-| `ref` | `Ref` | | Points to the list |
+| `ref` | `Ref` | | Points to the list. With `searchable`, `ref`, `className` and `id` go to the box around the search and the list. |
 
 <h3>MenuItem</h3>
 
@@ -206,6 +239,9 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | `type` | `'action' \| 'checkbox' \| 'radio' \| 'group'` | `'action'` unless you set it |
 | `checked` | `boolean` | For `checkbox` and `radio` |
 | `danger` | `boolean` | For something that can't be undone |
+| `href` | `string` | Makes it a link. Not for a submenu, `checkbox` or `radio` |
+| `target` | `string` | `'_blank'` opens a new tab, shows an icon and says so |
+| `picture` | `ReactNode` | In place of the icon, such as an `Avatar`. The label is then bold. |
 | `description` | `ReactNode` | A second line |
 | `detail` | `ReactNode` | Short text at the end |
 | `badge` | `ReactNode` | A small mark at the end |
@@ -225,12 +261,14 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | Disabled | Gray text. Keys skip it. |
 | Long | Scrolls |
 | Empty | "Nothing here" |
+| Nothing fits the search | "Nothing found" |
 
 <h2 id="limits">Known limits</h2>
 
 - A menu is 240 to 320px wide and at most 480px tall.
 - Submenus have no triangle for the mouse. A short wait lets people cut the corner.
 - There is no right-click menu.
+- A search looks in `label`, and in `description` and `detail` if they are plain text.
 
 <h2 id="accessibility">Accessibility</h2>
 
@@ -238,6 +276,9 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 - Enter, Space and Down open the menu on the first item. Up opens it on the last.
 - Right opens a submenu and Left closes it. They swap in right-to-left pages.
 - The second line, the shortcut and the badge describe the item. They aren't part of its name.
+- A link is an `a` with `role="menuitem"`. Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open without `onSelect`.
+- With `searchable`, the button has `aria-haspopup="dialog"`, and focus starts in the search. Down or Enter goes to the items. Up on the first item goes back.
+- The number of results is said after a short pause.
 - A menu in a dialog closes first. The dialog stays open.
 
 <h2 id="tokens">Tokens</h2>
@@ -250,7 +291,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet: `MenuButton`, and all fields of an item after `divider`.
+Not released yet: `MenuButton`, `searchable`, `linkComponent`, and all fields of an item after `divider`.
 
 </TabItem>
 </Tabs>

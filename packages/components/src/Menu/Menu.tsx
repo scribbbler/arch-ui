@@ -2,8 +2,14 @@ import React, { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useR
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { ChevronLeftIcon } from '@superuikit/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { OpenInNewIcon } from '@superuikit/icons/OpenInNewIcon';
+import { SearchIcon } from '@superuikit/icons/SearchIcon';
+import { useAnnouncer } from '../announcer';
+import { OutsideFormControl } from '../FormControl';
+import { Input } from '../Input';
 import { readTime } from '../motion/readTime';
 import { useMenuPlace } from '../placement/useMenuPlace';
+import { VisuallyHidden } from '../VisuallyHidden';
 import { DEFAULT_MENU_LABELS, type MenuLabels } from './Menu.labels';
 import {
   closesMenu,
@@ -12,6 +18,8 @@ import {
   hasSubmenu,
   isCheckable,
   isEnabled,
+  isLink,
+  searchItems,
   type MenuEntry,
   type MenuItem,
 } from './menuItems';
@@ -24,6 +32,13 @@ export interface MenuProps extends React.HTMLAttributes<HTMLUListElement> {
   items?: MenuItem[];
   /** Callback fired when a non-disabled menu item is selected, also in a submenu. */
   onItemSelect?: (item: MenuItem) => void;
+  /**
+   * Shows a search field above the items, for a long menu. The `ref`, `className` and `id` then go
+   * to the box around both. Defaults to false.
+   */
+  searchable?: boolean;
+  /** The link of your router, for items with an `href`. Defaults to a plain link. */
+  linkComponent?: React.ElementType;
   /** Words to translate or change. */
   labels?: Partial<MenuLabels>;
   /** Additional CSS class names. */
@@ -44,6 +59,17 @@ const findItems = (menu: Element | null) =>
   );
 
 const isOff = (item: Element) => item.getAttribute('aria-disabled') === 'true';
+
+/** With one of these, the browser opens a link in a new tab or window, or saves it. */
+const hasModifier = (event: React.MouseEvent | React.KeyboardEvent) =>
+  event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
+/** A key that writes something. A space alone chooses an item. */
+const isLetter = (event: React.KeyboardEvent) =>
+  event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey;
+
+/** The number of results waits for a pause, so that it doesn't talk over the letters. */
+const SAID_AFTER = 800;
 
 /** How long typed letters count as one word, in milliseconds. */
 const TYPING_TIME = 500;
@@ -77,12 +103,15 @@ interface MenuListProps extends React.HTMLAttributes<HTMLUListElement> {
   onChoose: (item: MenuItem) => void;
   /** Closes this submenu, and goes back to its item. */
   onLeave?: () => void;
+  /** Goes to the search field above this menu. */
+  toSearch?: () => void;
+  linkComponent?: React.ElementType;
   /** The heading and the back item that a submenu has when it takes the place of its menu. */
   title?: string;
 }
 
 const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
-  { items, labels, onChoose, onLeave, title, className, onBlur, ...rest },
+  { items, labels, onChoose, onLeave, toSearch, linkComponent: LinkTag = 'a', title, className, onBlur, ...rest },
   ref
 ) {
   const baseId = useId();
@@ -170,6 +199,12 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
     /* The focused item stays in the list if it has become disabled, as a starting point. */
     const found = findItems(listRef.current).filter((item) => item === event.currentTarget || !isOff(item));
     const current = found.indexOf(event.currentTarget);
+    if (toSearch && (isLetter(event) || (event.key === 'ArrowUp' && current === 0))) {
+      /* The browser writes the letter in the search field. */
+      if (!isLetter(event)) event.preventDefault();
+      toSearch();
+      return true;
+    }
     const targets: Record<string, number> = {
       ArrowDown: (current + 1) % found.length,
       ArrowUp: (current - 1 + found.length) % found.length,
@@ -188,6 +223,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
     const [onward, backward] = isRtl ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
     /* First, because a space can be part of what people type. */
     if (moveFocus(event)) return;
+    if (event.key === 'Enter' && event.currentTarget.hasAttribute('href')) return; /* The browser sends a click. */
     if (event.key === 'Enter' || event.key === ' ' || (opensSubmenu && event.key === onward)) {
       event.preventDefault();
       choose();
@@ -208,7 +244,14 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
     const opensSubmenu = hasSubmenu(item);
     const isOpen = openEntry === entry;
     const isMarked = isCheckable(item);
-    const extras = [item.description && 'description', item.detail && 'detail', item.badge && 'badge'].filter(Boolean);
+    const isRealLink = isLink(item);
+    const opensTab = isRealLink && item.target === '_blank';
+    const extras = [
+      item.description && 'description',
+      item.detail && 'detail',
+      item.badge && 'badge',
+      opensTab && 'tab',
+    ].filter(Boolean);
 
     const choose = () => {
       if (item.disabled) return;
@@ -225,7 +268,11 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
         {hasMarks && (
           <span className="superui-menu__item-mark">{isMarked && item.checked && <CheckIcon />}</span>
         )}
-        {item.icon && <span className="superui-menu__item-icon">{item.icon}</span>}
+        {(item.picture ?? item.icon) && (
+          <span className="superui-menu__item-icon" aria-hidden={item.picture ? true : undefined}>
+            {item.picture ?? item.icon}
+          </span>
+        )}
         {item.description ? (
           <span className="superui-menu__item-text">
             <span className="superui-menu__item-label" id={`${id}-label`}>{item.label}</span>
@@ -238,6 +285,12 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
         )}
         {item.detail && <span className="superui-menu__item-detail" id={`${id}-detail`}>{item.detail}</span>}
         {item.badge && <span className="superui-menu__item-badge" id={`${id}-badge`}>{item.badge}</span>}
+        {opensTab && (
+          <span className="superui-menu__item-badge" id={`${id}-tab`}>
+            <OpenInNewIcon className="superui-menu__item-tab" />
+            <VisuallyHidden>{labels.newTab ?? DEFAULT_MENU_LABELS.newTab}</VisuallyHidden>
+          </span>
+        )}
         {opensSubmenu && <ChevronRightIcon className="superui-menu__item-chevron" />}
       </>
     );
@@ -250,6 +303,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
         'superui-menu__item',
         item.disabled && 'superui-menu__item--disabled',
         item.danger && 'superui-menu__item--danger',
+        Boolean(item.picture) && 'superui-menu__item--person',
         isOpen && 'superui-menu__item--open'
       ),
       role: getRole(item),
@@ -273,6 +327,29 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
       },
     };
 
+    if (isRealLink) {
+      /* A disabled link has no href, so nothing can follow it. */
+      const Tag = item.disabled ? 'a' : LinkTag;
+      const link = item.disabled ? {} : { href: item.href, target: item.target };
+      return (
+        <li key={key} role="none">
+          <Tag
+            {...props}
+            {...link}
+            onClick={(event: React.MouseEvent) => {
+              /* People open it in a new tab: nothing is chosen here, so the menu stays as it is. */
+              if (!item.disabled && hasModifier(event)) return;
+              choose();
+            }}
+            onKeyDown={(event: React.KeyboardEvent<HTMLElement>) =>
+              handleKeyDown(event, () => event.currentTarget.click(), false)
+            }
+          >
+            {content}
+          </Tag>
+        </li>
+      );
+    }
     if (!opensSubmenu) return <li key={key} {...props}>{content}</li>;
     return (
       /* The submenu is next to its item and not in it, or its words would be part of the item's name. */
@@ -282,6 +359,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
           <Submenu
             items={item.items ?? []}
             labels={{ empty: DEFAULT_MENU_LABELS.empty, ...labels }}
+            linkComponent={LinkTag}
             title={item.label}
             labelledBy={`${id}-label`}
             takesFocus={open?.takesFocus ?? false}
@@ -362,6 +440,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
 interface SubmenuProps {
   items: MenuItem[];
   labels: Partial<MenuLabels>;
+  linkComponent: React.ElementType;
   title: string;
   labelledBy: string;
   takesFocus: boolean;
@@ -406,6 +485,107 @@ function Submenu({ takesFocus, onCover, title, labelledBy, ...rest }: SubmenuPro
   );
 }
 
+/* ─── Search ─────────────────────────────────────────────────────────────────── */
+
+const countItems = (items: MenuItem[]): number =>
+  items.reduce((sum, item) => sum + (item.type === 'group' ? countItems(item.items ?? []) : 1), 0);
+
+/**
+ * A search field and a menu in one box. The field is next to the menu and not in it, because a
+ * menu can only hold menu items. See decisions/0047-put-links-and-search-in-menus.md.
+ */
+const SearchableMenu = forwardRef<HTMLUListElement, MenuListProps>(function SearchableMenu(
+  {
+    items,
+    labels,
+    onChoose,
+    linkComponent,
+    className,
+    onKeyDown,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    ...rest
+  },
+  ref
+) {
+  const text = { ...DEFAULT_MENU_LABELS, ...labels };
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const id = useId();
+  const [search, setSearch] = useState('');
+  const found = searchItems(items, search);
+  const names = { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy };
+
+  const announce = useAnnouncer();
+  const count = countItems(found);
+  const message = !search.trim() ? '' : count ? text.results(count) : text.noResults;
+  useEffect(() => {
+    if (!message) return undefined;
+    const timer = setTimeout(() => announce(message), SAID_AFTER);
+    return () => clearTimeout(timer);
+  }, [message, search, announce]);
+
+  const handleSearchKeyDown = (event: React.KeyboardEvent) => {
+    /* While someone composes a character, the keys belong to that. */
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === 'Escape' && search) {
+      event.preventDefault();
+      event.stopPropagation();
+      setSearch('');
+    } else if (['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) {
+      event.preventDefault();
+      const all = findItems(listRef.current);
+      const enabled = all.filter((item) => !isOff(item));
+      (enabled.at(event.key === 'ArrowUp' ? -1 : 0) ?? all[0])?.focus();
+    }
+  };
+
+  return (
+    /* The public ref type says ul. Without a search field it is one. */
+    <div
+      ref={ref as unknown as React.Ref<HTMLDivElement>}
+      role="group"
+      className={cx('superui-menu-search', className)}
+      onKeyDown={onKeyDown as unknown as React.KeyboardEventHandler<HTMLDivElement>}
+      {...names}
+      {...(rest as React.HTMLAttributes<HTMLElement>)}
+    >
+      <div className="superui-menu-search__field">
+        <OutsideFormControl>
+          <Input
+            ref={inputRef}
+            type="text"
+            role="searchbox"
+            size="sm"
+            id={`${id}-search`}
+            leftElement={<SearchIcon />}
+            aria-label={text.search}
+            placeholder={text.search}
+            aria-controls={`${id}-menu`}
+            autoComplete="off"
+            enterKeyHint="search"
+            clearable
+            labels={{ clear: text.clearSearch }}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={handleSearchKeyDown}
+          />
+        </OutsideFormControl>
+      </div>
+      <MenuList
+        ref={listRef}
+        id={`${id}-menu`}
+        items={found}
+        labels={{ ...labels, empty: search.trim() ? text.noResults : text.empty }}
+        linkComponent={linkComponent}
+        toSearch={() => inputRef.current?.focus()}
+        onChoose={onChoose}
+        {...names}
+      />
+    </div>
+  );
+});
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -427,11 +607,12 @@ function Submenu({ takesFocus, onCover, title, labelledBy, ...rest }: SubmenuPro
  * />
  */
 const Menu = forwardRef<HTMLUListElement, MenuProps>(function Menu(
-  { items = [], onItemSelect, labels = {}, ...rest },
+  { items = [], onItemSelect, labels = {}, searchable = false, ...rest },
   ref
 ) {
+  const List = searchable ? SearchableMenu : MenuList;
   return (
-    <MenuList
+    <List
       ref={ref}
       items={items}
       labels={labels}

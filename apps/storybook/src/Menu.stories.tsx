@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Menu } from '@superuikit/components';
+import { Avatar, Menu } from '@superuikit/components';
 import { ContentCopyIcon } from '@superuikit/icons/ContentCopyIcon';
 import { DriveFileMoveIcon } from '@superuikit/icons/DriveFileMoveIcon';
 import { EditIcon } from '@superuikit/icons/EditIcon';
@@ -54,6 +54,33 @@ export const WithDivider: Story = {
       { label: 'Duplicate' },
       { label: '', divider: true },
       { label: 'Delete' },
+    ],
+  },
+};
+
+export const Account: Story = {
+  args: {
+    'aria-label': 'Account',
+    items: [
+      { label: 'Mia Okafor', description: 'mia@kilnstreet.example', picture: <Avatar name="Mia Okafor" />, href: '#mia' },
+      { label: '', divider: true },
+      { label: 'Your bookings', href: '#bookings' },
+      { label: 'Help', href: '#help', target: '_blank' },
+      { label: 'Invoices', href: '#invoices', disabled: true, description: 'Only for owners' },
+      { label: '', divider: true },
+      { label: 'Sign out' },
+    ],
+  },
+};
+
+export const Searchable: Story = {
+  args: {
+    'aria-label': 'Classes',
+    searchable: true,
+    items: [
+      { type: 'group', label: 'Wheel', items: [{ label: 'Wheel for beginners' }, { label: 'Raku firing' }] },
+      { type: 'group', label: 'By hand', items: [{ label: 'Pinch pots' }, { label: 'Coil vases' }] },
+      { label: 'Share', items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
     ],
   },
 };

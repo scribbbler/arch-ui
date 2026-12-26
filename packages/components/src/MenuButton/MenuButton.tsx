@@ -25,6 +25,10 @@ export interface MenuButtonProps extends Omit<ButtonProps<'button'>, 'as' | 'ref
   align?: 'start' | 'end';
   /** Shows an arrow that says there is a menu. Defaults to true. Turn it off for a button with only an icon. */
   showArrow?: boolean;
+  /** Shows a search field above the items, for a long menu. Defaults to false. */
+  searchable?: boolean;
+  /** The link of your router, for items with an `href`. Defaults to a plain link. */
+  linkComponent?: React.ElementType;
   /** Words to translate or change. */
   labels?: Partial<MenuLabels>;
 }
@@ -40,6 +44,8 @@ interface MenuPanelProps {
   labels: Partial<MenuLabels>;
   position: 'bottom' | 'top';
   align: 'start' | 'end';
+  searchable: boolean;
+  linkComponent?: React.ElementType;
   focusOn: 'first' | 'last';
   onItemSelect: (item: MenuItem) => void;
   onClose: (focus: 'button' | 'stay') => void;
@@ -51,6 +57,11 @@ function MenuPanel({ buttonRef, panelRef, labelledBy, position, align, focusOn, 
 
   useLayoutEffect(() => {
     if (!isPlaced) return;
+    const search = panelRef.current?.querySelector('input');
+    if (search) {
+      search.focus();
+      return;
+    }
     const all = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? []);
     const enabled = all.filter((item) => item.getAttribute('aria-disabled') !== 'true');
     (enabled.at(focusOn === 'last' ? -1 : 0) ?? all[0])?.focus();
@@ -75,9 +86,13 @@ function MenuPanel({ buttonRef, panelRef, labelledBy, position, align, focusOn, 
       ref={panelRef}
       className="superui-menu--floating"
       style={place?.style}
+      /* A search field and a menu together are more than a menu. */
+      {...(rest.searchable && { role: 'dialog' })}
       aria-labelledby={labelledBy}
       labels={{ empty: DEFAULT_MENU_LABELS.empty, ...labels }}
       onKeyDownCapture={(event) => {
+        /* In a search, Escape empties it first. */
+        if (event.key === 'Escape' && event.target instanceof HTMLInputElement && event.target.value) return;
         if (event.key === 'Escape') {
           /* Close only the menu, not a dialog around it. */
           event.preventDefault();
@@ -119,6 +134,8 @@ const MenuButton = forwardRef<HTMLButtonElement, MenuButtonProps>(function MenuB
     position = 'bottom',
     align = 'start',
     showArrow = true,
+    searchable = false,
+    linkComponent,
     labels = {},
     kind = 'secondary',
     endEnhancer,
@@ -172,7 +189,7 @@ const MenuButton = forwardRef<HTMLButtonElement, MenuButtonProps>(function MenuB
         kind={kind}
         disabled={disabled}
         isLoading={isLoading}
-        aria-haspopup="menu"
+        aria-haspopup={searchable ? 'dialog' : 'menu'}
         aria-expanded={isOpen}
         aria-controls={isOpen ? menuId : undefined}
         endEnhancer={
@@ -209,6 +226,8 @@ const MenuButton = forwardRef<HTMLButtonElement, MenuButtonProps>(function MenuB
           labels={labels}
           position={position}
           align={align}
+          searchable={searchable}
+          linkComponent={linkComponent}
           focusOn={focusOn}
           onClose={close}
           onItemSelect={(item) => {
