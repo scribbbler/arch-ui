@@ -34,7 +34,6 @@ const meta: Meta<typeof Pagination> = {
     currentPage: 1,
     onChange: () => {},
     size: "compact",
-    shape: "circle",
   },
   render: (args) => <ControlledPagination {...args} />,
 };
@@ -42,11 +41,7 @@ const meta: Meta<typeof Pagination> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    shape: "square",
-  },
-};
+export const Default: Story = {};
 
 export const Square: Story = {
   args: { shape: "square" },
@@ -89,4 +84,8 @@ export const PickAPage: Story = {
 /** It keeps the page and the number of rows itself. */
 export const KeepsItself: Story = {
   render: () => <Pagination totalPages={12} defaultPage={3} pageSizes={[10, 25, 50]} defaultPageSize={25} />,
+};
+
+export const Round: Story = {
+  args: { shape: "circle" },
 };

@@ -26,7 +26,7 @@ export interface PaginationProps {
   onChange?: (page: number) => void;
   /** Size of the pagination buttons. Defaults to 'compact'. */
   size?: PaginationSize;
-  /** Shape of the pagination buttons. Defaults to 'circle'. */
+  /** Shape of the pagination buttons. Defaults to 'square', which has the corners of any other button. */
   shape?: PaginationShape;
   /** When true, renders buttons to jump to the first and last pages. */
   showFirstLast?: boolean;
@@ -127,7 +127,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     defaultPage = 1,
     onChange: onChangeProp,
     size = 'compact',
-    shape = 'circle',
+    shape = 'square',
     showFirstLast = false,
     siblingCount = 1,
     hasPagePicker = false,
