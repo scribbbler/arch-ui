@@ -41,7 +41,7 @@ export interface ProgressBarProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   indeterminate?: boolean;
   /** Height of the track. sm=2px, md=4px, lg=8px. Defaults to 'md'. */
   size?: ProgressBarSize;
-  /** Accessible label applied as aria-label. Required for screen readers. */
+  /** The name for screen readers. Always give one, here or as `aria-label` or `aria-labelledby`. */
   label?: string;
   /** Value at which the bar shows a success state. Defaults to `max`. */
   successValue?: number;
@@ -79,7 +79,8 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
     style,
     indeterminate = false,
     size = 'md',
-    label,
+    'aria-label': ariaLabel,
+    label = ariaLabel,
     successValue = max,
     showLabel = false,
     className,

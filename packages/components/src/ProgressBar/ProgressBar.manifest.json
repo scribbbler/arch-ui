@@ -41,7 +41,7 @@
     },
     "label": {
       "type": "string",
-      "description": "What is in progress. The name for screen readers. Always give one."
+      "description": "What is in progress. The name for screen readers. Always give one, here or as aria-label. If both are set, label wins."
     },
     "successValue": {
       "type": "number",
