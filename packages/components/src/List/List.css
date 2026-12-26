@@ -303,8 +303,9 @@
 .superui-list-heading__start {
   display: flex;
   flex-direction: column;
+  /* Takes the room that is left, so what is at the end isn't cut. */
   flex-grow: 1;
-  width: 100%;
+  flex-basis: 0;
   min-width: 0;
   padding-block-start: var(--spacing-component-lg);
   padding-block-end: var(--spacing-component-sm);

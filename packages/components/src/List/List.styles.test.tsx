@@ -53,4 +53,11 @@ describe('List styles', () => {
     expect(ends).toEqual([...Array(3).fill('var(--list-padding-x)'), '']);
     expect(resolveStyle(all('heading__end')[0], 'margin-inline-end')).toBe('var(--list-padding-x)');
   });
+
+  it('gives the heading only the room that is left, so the end is not cut', () => {
+    const { container } = render(<List><ListHeading heading="Orders" endEnhancer="12 orders" /></List>);
+    const start = container.querySelector<HTMLElement>('.superui-list-heading__start') as HTMLElement;
+    expect(resolveStyle(start, 'flex-basis')).toBe('0px');
+    expect(resolveStyle(start, 'width')).toBe('');
+  });
 });
