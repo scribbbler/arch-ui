@@ -1,4 +1,5 @@
 import React, { forwardRef, useState } from 'react';
+import { useClearWithParent } from '../field/useClearWithParent';
 import { useInputMask } from '../input-mask';
 import { Input } from '../Input';
 import { INPUT_SIZES, useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
@@ -54,6 +55,7 @@ const PaymentCardExpiry = forwardRef<HTMLInputElement, PaymentCardExpiryProps>(
     } = props;
     const name = useDefaultName('Expiry date', props);
     const [ownValue, setOwnValue] = useState(defaultValue);
+    useClearWithParent(value, () => setOwnValue(''));
 
     const commit = (digits: string) => {
       const next = withZero(digits);

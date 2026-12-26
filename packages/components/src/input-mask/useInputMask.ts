@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { ChangeEvent, ChangeEventHandler } from 'react';
 import { applyMask, getCaret, isMaskComplete, isNumeric, readEdit, removeMask } from './mask';
 import type { InputMask } from './mask';
+import { useClearWithParent } from '../field/useClearWithParent';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -47,6 +48,7 @@ export function useInputMask({
   onChange,
 }: UseInputMaskOptions): UseInputMaskResult {
   const [ownValue, setOwnValue] = useState(defaultValue);
+  useClearWithParent(value, () => setOwnValue(''));
   const plain = removeMask(value ?? ownValue, mask);
   const text = applyMask(plain, mask);
 

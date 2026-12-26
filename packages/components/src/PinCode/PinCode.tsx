@@ -2,6 +2,7 @@ import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'rea
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useAnnouncer } from '../announcer';
+import { useClearWithParent } from '../field/useClearWithParent';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormControl } from '../FormControl';
@@ -132,6 +133,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
     'aria-describedby': ariaDescribedBy,
   });
   const [ownValue, setOwnValue] = useState(defaultValue);
+  useClearWithParent(valueProp, () => setOwnValue(''));
   const value = valueProp ?? ownValue;
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
