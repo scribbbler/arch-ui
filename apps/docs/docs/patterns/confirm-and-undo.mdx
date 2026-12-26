@@ -1,0 +1,198 @@
+---
+sidebar_label: Confirm and undo
+title: "Confirm and undo"
+description: "Protect people from mistakes, without a question at every step."
+keywords: [delete, remove, are you sure, confirmation, undo, cancel, unsaved changes, danger]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Button } from '../../../../packages/components/src/Button';
+import { Dialog } from '../../../../packages/components/src/Dialog';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { List, ListItem } from '../../../../packages/components/src/List';
+import { SnackbarProvider, useSnackbar } from '../../../../packages/components/src/Snackbar';
+import { Stack } from '../../../../packages/components/src/Stack';
+import Guidance from '@site/src/components/Guidance';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const bowls = ['Blue bowl', 'Tea cup', 'Tall vase'];
+
+export const Shelf = () => {
+  const [pots, setPots] = useState(bowls);
+  const { snackbar } = useSnackbar();
+  const remove = (pot) => {
+    const before = pots;
+    setPots(pots.filter((other) => other !== pot));
+    const bar = snackbar({ message: `${pot} removed`, actionLabel: 'Undo', onAction: () => { setPots(before); bar.close(); } });
+  };
+  return pots.length
+    ? <List>{pots.map((pot) => <ListItem key={pot} endEnhancer={<Button kind="tertiary" size="compact" aria-label={`Remove ${pot}`} onClick={() => remove(pot)}>Remove</Button>}>{pot}</ListItem>)}</List>
+    : <Button kind="secondary" onClick={() => setPots(bowls)}>Fill the shelf again</Button>;
+};
+
+export const CloseStudio = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+  return (
+    <>
+      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete the studio</Button>
+      <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" title="Delete Kiln Street?" confirmLabel="Delete studio" cancelLabel="Keep studio">All 24 classes and 310 recipes go away. We can't bring them back.</Dialog>
+    </>
+  );
+};
+
+<PageHeader />
+
+Is it already too late, because something failed? Go to [When something goes wrong](/patterns/errors).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<SnackbarProvider><Sample><Shelf /></Sample></SnackbarProvider>
+
+Remove a pot. It goes at once, and you can bring it back. Nobody had to answer a question.
+
+## Choose how much to ask
+
+| What happens | What to do |
+|--------------|------------|
+| People can easily do it again | Nothing. Just do it. |
+| Something goes away, and you can bring it back | Do it, and offer **Undo** |
+| It can't be brought back, or it costs money | Ask first, in a [dialog](/components/dialog) |
+| It must never happen by accident, like opening a hot kiln | A [sliding button](/components/sliding-button), which needs two presses or a slide |
+
+Undo is best. If you ask each time, people press "Yes" without reading.
+
+## Ask in a good way
+
+<Sample isRow><CloseStudio /></Sample>
+
+1. **Name the thing in the title.** "Delete Kiln Street?"
+2. **Say what people lose,** with numbers if you have them.
+3. **Say if it is for good.**
+4. **Repeat the verb on the button.** "Delete studio".
+5. **Say what the other button does.** "Keep studio".
+
+<Guidance.Grid>
+  <Guidance.Do description="You can choose from the buttons alone."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">Keep recipe</Button><Button kind="dangerPrimary" size="compact">Delete recipe</Button></Inline></Guidance.Do>
+  <Guidance.Dont description="Yes to what? You have to read the question again."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">No</Button><Button kind="dangerPrimary" size="compact">Yes</Button></Inline></Guidance.Dont>
+</Guidance.Grid>
+
+## When people leave before saving
+
+Ask only if they changed something. Better still, save as they go, and nobody has to think about it.
+
+## What can go wrong
+
+- **Undo goes away too fast.** Five seconds is short. For big things, keep a list of what was removed.
+- **Undo that doesn't undo everything.** If you sent an email, you can't take it back. Then ask first.
+- **Two dialogs in a row.** One clear question is enough.
+
+## Make it work for everyone
+
+- Red alone doesn't warn everyone. The words have to do it.
+- Not everyone reaches the Undo button in five seconds. Give them a second place to bring things back.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+Remove at once, with a way back:
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, List, ListItem, SnackbarProvider, useSnackbar } from '@superuikit/components';
+
+function Shelf({ start }: { start: string[] }) {
+  const [pots, setPots] = useState(start);
+  const { snackbar } = useSnackbar();
+
+  const remove = (pot: string) => {
+    const before = pots;
+    setPots(pots.filter((other) => other !== pot));
+    const bar = snackbar({
+      message: `${pot} removed`,
+      actionLabel: 'Undo',
+      onAction: () => {
+        setPots(before);
+        bar.close();
+      },
+    });
+  };
+
+  return (
+    <List>
+      {pots.map((pot) => (
+        <ListItem
+          key={pot}
+          endEnhancer={
+            <Button kind="tertiary" size="compact" aria-label={`Remove ${pot}`} onClick={() => remove(pot)}>
+              Remove
+            </Button>
+          }
+        >
+          {pot}
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+
+export function App() {
+  return (
+    <SnackbarProvider>
+      <Shelf start={['Blue bowl', 'Tea cup', 'Tall vase']} />
+    </SnackbarProvider>
+  );
+}
+```
+
+Ask first, when there is no way back:
+
+```tsx
+import '@superuikit/tokens/css';
+import { Dialog } from '@superuikit/components';
+
+interface DeleteStudioProps { isOpen: boolean; isDeleting: boolean; onClose: () => void; onDelete: () => void }
+
+export function DeleteStudio({ isOpen, isDeleting, onClose, onDelete }: DeleteStudioProps) {
+  return (
+    <Dialog
+      isOpen={isOpen}
+      onClose={onClose}
+      onConfirm={onDelete}
+      isConfirmLoading={isDeleting}
+      variant="danger"
+      title="Delete Kiln Street?"
+      confirmLabel="Delete studio"
+      cancelLabel="Keep studio"
+    >
+      All 24 classes and 310 recipes go away. We can't bring them back.
+    </Dialog>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Close or change the snackbar in `onAction`. It stays open otherwise.
+- Always set `confirmLabel` and `cancelLabel`. Never leave "Confirm" and "Cancel" in a dialog about losing something.
+- Use `hasUnsavedChanges` on `Modal`, `Drawer` or `Sheet` for a form people haven't saved.
+- Keep what was removed on your server until Undo is gone.
+
+<h2 id="limits">Known limits</h2>
+
+- `Dialog` doesn't close itself after `onConfirm`. Set `isOpen` to `false`.
+- A snackbar stays for 5 seconds. Set `autoHideDuration` for longer, or `0` to close it from your code.
+- Nothing warns people who close the browser tab. Use the `beforeunload` event for that.
+
+</TabItem>
+</Tabs>

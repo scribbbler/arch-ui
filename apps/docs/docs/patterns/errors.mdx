@@ -1,0 +1,153 @@
+---
+sidebar_label: Errors
+title: "When something goes wrong"
+description: "How to say what happened and help people go on. Also how to choose a message."
+keywords: [error, failure, warning, alert, message, notification, 404, offline, try again, success]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Alert } from '../../../../packages/components/src/Alert';
+import { Button } from '../../../../packages/components/src/Button';
+import { EmptyState } from '../../../../packages/components/src/EmptyState';
+import { FormControl, FormLabel, FormErrorMessage } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import { Stack } from '../../../../packages/components/src/Stack';
+import Guidance from '@site/src/components/Guidance';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const Classes = () => {
+  const [isBack, setIsBack] = useState(false);
+  return isBack
+    ? <Alert variant="success" title="The classes are back" actionText="Show the error again" onAction={() => setIsBack(false)} />
+    : <EmptyState kind="error" title="We can't show the classes" description="Our side has a problem. Your bookings are safe." action={<Button onClick={() => setIsBack(true)}>Try again</Button>} />;
+};
+
+<PageHeader />
+
+Is a field filled in wrong? [Forms](/patterns/forms) shows a whole form with its errors.
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample><Classes /></Sample>
+
+It says what is wrong, that nothing is lost, and what to do now.
+
+## The steps
+
+1. **Try to prevent it.** A date picker can't give a date that doesn't exist.
+2. **Say it where it happened.** Next to the field, or in the place of the list.
+3. **Say what happened,** in words people use themselves.
+4. **Say what they can do.** Try again, change something, or call you.
+5. **Keep their work.** Nobody should have to type it twice.
+
+## Choose a message
+
+This works for good news too.
+
+| What you want to say | Use |
+|----------------------|-----|
+| This field isn't right | The error text of a [form field](/components/form-field) |
+| Something about this part of the page | [Alert](/components/alert) |
+| Something about the whole page | [Banner](/components/banner) |
+| Something about the whole product, like a day without service | [System banner](/components/system-banner) |
+| It worked | [Toast](/components/toast) |
+| It worked, and people can undo it | [Snackbar](/components/snackbar) |
+| Stop, this needs an answer first | [Dialog](/components/dialog) |
+| There is nothing to show here | [Empty state](/components/empty-state) |
+
+**Don't put bad news only in a message that goes away.** People may be looking at something else.
+
+## Choose the words
+
+<Guidance.Grid>
+  <Guidance.Do description="It names the problem and the way out."><Alert variant="danger" title="We couldn't save your recipe" description="You are offline. We'll keep it on this page until you are back." /></Guidance.Do>
+  <Guidance.Dont description="It blames people, and they still don't know what to do."><Alert variant="danger" title="Error 503" description="Invalid request. Please try again later." /></Guidance.Dont>
+</Guidance.Grid>
+
+| Instead of | Write |
+|------------|-------|
+| Oops! | We couldn't save your recipe |
+| Wrong password | That password doesn't fit this email |
+| Session expired | You were away for an hour. Sign in again to go on. |
+| Payment failed | Your bank said no. Try another card. |
+
+Only promise what is true. Don't write "saved" if it isn't.
+
+## What can go wrong
+
+- **"Try again" never works.** After two times, offer another way.
+- **Five messages at once.** Join them into one.
+- **It takes over the whole page** because of one small part. Show the rest.
+- **Everything is red.** Keep it for things that really stopped people.
+
+## Make it work for everyone
+
+- Red isn't enough. Always write what is wrong.
+- Give people time. Let bad news stay until they close it.
+- Tell listeners too. Our messages are spoken when they appear.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, EmptyState, List, ListItem } from '@superuikit/components';
+
+interface ClassesProps {
+  classes: string[];
+  hasFailed: boolean;
+  isTrying: boolean;
+  onTryAgain: () => void;
+}
+
+export function Classes({ classes, hasFailed, isTrying, onTryAgain }: ClassesProps) {
+  if (hasFailed) {
+    return (
+      <EmptyState
+        kind="error"
+        title="We can't show the classes"
+        description="Our side has a problem. Your bookings are safe."
+        action={<Button isLoading={isTrying} loadingText="Trying again" onClick={onTryAgain}>Try again</Button>}
+      />
+    );
+  }
+  return (
+    <List>
+      {classes.map((name) => <ListItem key={name}>{name}</ListItem>)}
+    </List>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Set `invalid` on `FormControl` for a mistake in a field. Don't use an `Alert` for it.
+- Use `duration: 0` for a toast with bad news, so it stays.
+- Never show the text of an exception to people. Write it to your log.
+- Keep the rest of the page working when one part fails.
+
+<h2 id="names">Names in code</h2>
+
+| Message | Code for bad news |
+|---------|-------------------|
+| Alert, Banner, Toast | `variant="danger"` |
+| Snackbar, System banner | `variant="error"` |
+| Empty state | `kind="error"` |
+
+<h2 id="accessibility">Accessibility</h2>
+
+- Bad news has the role `alert`, so it is spoken right away. Other messages have `status` and wait.
+- A message has to appear after the page is there. One that was there from the start may not be spoken.
+- Don't move focus to a toast or snackbar. Do move it to the first field with a mistake.
+
+</TabItem>
+</Tabs>

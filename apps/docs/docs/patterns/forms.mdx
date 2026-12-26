@@ -1,15 +1,181 @@
 ---
 sidebar_label: Forms
 title: "Forms"
-description: "Consistent patterns for building accessible, validated forms across products."
-eyebrow: "PATTERNS"
+description: "How to ask for things so that people finish, from the first field to the last button."
+keywords: [form, sign up, checkout, questions, fields, validation, required, choose, selection, options]
+eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
 
-
+import { useEffect, useRef, useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Alert } from '../../../../packages/components/src/Alert';
+import { Button } from '../../../../packages/components/src/Button';
+import { Checkbox } from '../../../../packages/components/src/Checkbox';
+import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import { Radio } from '../../../../packages/components/src/Radio';
+import { RadioGroup } from '../../../../packages/components/src/RadioGroup';
+import { Select } from '../../../../packages/components/src/Select';
+import { Stack } from '../../../../packages/components/src/Stack';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const Booking = () => {
+  const form = useRef(null);
+  const [errors, setErrors] = useState({});
+  const [clay, setClay] = useState('ours');
+  const [isBooked, setIsBooked] = useState(false);
+  useEffect(() => { form.current?.querySelector('[aria-invalid="true"]')?.focus(); }, [errors]);
+  const book = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const next = {};
+    if (!data.get('name')) next.name = 'Write your name, so we know who is coming.';
+    if (!/^\S+@\S+\.\S+$/.test(data.get('email'))) next.email = 'Write your whole email address, like noor@kiln.example';
+    if (!data.get('day')) next.day = 'Choose a day.';
+    setErrors(next);
+    setIsBooked(Object.keys(next).length === 0);
+  };
+  return (
+    <form ref={form} noValidate onSubmit={book}>
+      <Stack gap="spacing-component-xl">
+        <FormControl id="booking-name" required invalid={Boolean(errors.name)}><FormLabel>Name</FormLabel><Input name="name" autoComplete="name" /><FormErrorMessage>{errors.name}</FormErrorMessage></FormControl>
+        <FormControl id="booking-email" required invalid={Boolean(errors.email)}><FormLabel>Email</FormLabel><Input name="email" type="email" autoComplete="email" /><FormHelperText>We send your booking here.</FormHelperText><FormErrorMessage>{errors.email}</FormErrorMessage></FormControl>
+        <FormControl id="booking-day" required invalid={Boolean(errors.day)}><FormLabel>Day</FormLabel><Select name="day" placeholder="Choose a day" defaultValue=""><option value="tue">Tuesday evening</option><option value="fri">Friday afternoon</option><option value="sat">Saturday morning</option></Select><FormErrorMessage>{errors.day}</FormErrorMessage></FormControl>
+        <RadioGroup legend="Clay" name="clay" value={clay} onChange={setClay}><Radio value="ours">Use ours, it is included</Radio><Radio value="own">I bring my own</Radio></RadioGroup>
+        <Checkbox name="news">Tell me about new classes</Checkbox>
+        <div><Button type="submit">Book the class</Button></div>
+        {isBooked && <Alert variant="success" title="You are in" description="This is an example, so nothing was sent." />}
+      </Stack>
+    </form>
+  );
+};
 
 <PageHeader />
 
-Documentation coming soon.
+Looking for one field? See [Form field](/components/form-field) and the pages below it in the menu.
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample isNarrow><Booking /></Sample>
+
+Press the button with nothing filled in. You go to the first field that needs you, and it says what to do.
+
+## The steps
+
+1. **Write down what you need to know.** Then cross out what you can do without. Each question makes some people leave.
+2. **Put questions in the order of a conversation.** Name first, small print last.
+3. **Use one column.** People then never miss a field at the side.
+4. **Choose how people answer.** The table below helps.
+5. **Name the button after what it does.** "Book the class", not "Submit".
+6. **Say that it worked,** and what comes next.
+
+## Choose how people pick something
+
+| People choose | Use |
+|---------------|-----|
+| One of 2 to 6 things | [Radio](/components/radio), so they see all of them |
+| One of 5 to 15 things | [Select](/components/select) |
+| One from a long list | [Combobox](/components/combobox), so they can type |
+| Several things | [Checkbox](/components/checkbox) |
+| On or off, right away | [Toggle](/components/toggle) |
+| Between a few views | [Segmented control](/components/segmented-control) |
+| Something they know by its picture | [Tile](/components/tile) |
+
+- **Choose for people if one answer is almost always right.** For anything about money or consent, let them choose.
+- **Put the most common answer first.** If there is none, use the alphabet.
+- **Add "None of these"** if that can be true. A radio can't be turned off again.
+
+## What can go wrong
+
+- **An error while people are still typing.** Wait until they leave the field or press the button.
+- **A gray button that doesn't say why.** Let people press it, and then tell them what is missing.
+- **Everything is gone after a mistake.** Keep what people wrote.
+- **The hint sits inside the field.** It is gone as soon as they type. Put it above or below.
+- **One long page.** Cut it into parts, and show [how far people are](/components/progress-steps).
+
+## Make it work for everyone
+
+- Give every field a name that stays in view.
+- Mark what people can skip, if most fields are needed.
+- Let the browser fill in what it knows, like an address.
+- Never ask for the same thing twice.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import '@superuikit/tokens/css';
+import { Button, FormControl, FormErrorMessage, FormHelperText, FormLabel, Input, Stack } from '@superuikit/components';
+
+interface Errors { name?: string; email?: string }
+
+export function BookingForm({ onBook }: { onBook: (data: FormData) => void }) {
+  const form = useRef<HTMLFormElement>(null);
+  const [errors, setErrors] = useState<Errors>({});
+
+  // After a try with mistakes, go to the first field that needs people.
+  useEffect(() => {
+    form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
+
+  const book = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const next: Errors = {};
+    if (!data.get('name')) next.name = 'Write your name, so we know who is coming.';
+    if (!/^\S+@\S+\.\S+$/.test(String(data.get('email')))) {
+      next.email = 'Write your whole email address, like noor@kiln.example';
+    }
+    setErrors(next);
+    if (Object.keys(next).length === 0) onBook(data);
+  };
+
+  return (
+    <form ref={form} noValidate onSubmit={book}>
+      <Stack gap="spacing-component-xl">
+        <FormControl required invalid={Boolean(errors.name)}>
+          <FormLabel>Name</FormLabel>
+          <Input name="name" autoComplete="name" />
+          <FormErrorMessage>{errors.name}</FormErrorMessage>
+        </FormControl>
+        <FormControl required invalid={Boolean(errors.email)}>
+          <FormLabel>Email</FormLabel>
+          <Input name="email" type="email" autoComplete="email" />
+          <FormHelperText>We send your booking here.</FormHelperText>
+          <FormErrorMessage>{errors.email}</FormErrorMessage>
+        </FormControl>
+        <Button type="submit">Book the class</Button>
+      </Stack>
+    </form>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Put each field in its own `FormControl`, and set `required` and `invalid` there.
+- Use a real `<form>` and a `Button` with `type="submit"`, so Enter works.
+- Set `noValidate`, or the browser shows messages of its own.
+- Set `autoComplete` on every field about a person.
+- Always check again on your server.
+
+<h2 id="limits">Known limits</h2>
+
+- Super UI doesn't check answers or move to the first mistake. The example does both.
+- There is no ready list of all mistakes for the top of a form. Use an [Alert](/components/alert) with links if a form is long.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- `FormErrorMessage` is spoken when it appears, and belongs to its field.
+- `RadioGroup` and `CheckboxGroup` have a `legend`. It is read before the choices.
+
+</TabItem>
+</Tabs>

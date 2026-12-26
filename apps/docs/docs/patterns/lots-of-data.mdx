@@ -1,0 +1,159 @@
+---
+sidebar_label: Lots of data
+title: "Lots of data"
+description: "Help people find, compare and change things in a long list or a big table."
+keywords: [table, data, grid, list, filter, search, sort, pages, select rows, bulk actions, dashboard]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Button } from '../../../../packages/components/src/Button';
+import { DataTable } from '../../../../packages/components/src/DataTable';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const columns = [
+  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true },
+  { key: 'pots', title: 'Pots', type: 'number', sortable: true },
+  { key: 'day', title: 'Day', type: 'date', sortable: true },
+];
+
+export const firings = [
+  { id: 1, name: 'Bisque', kiln: 'Large', pots: 42, day: '2027-05-04' },
+  { id: 2, name: 'Glaze', kiln: 'Small', pots: 18, day: '2027-05-07' },
+  { id: 3, name: 'Raku', kiln: 'Yard', pots: 9, day: '2027-05-08' },
+  { id: 4, name: 'Porcelain', kiln: 'Large', pots: 31, day: '2027-05-11' },
+  { id: 5, name: 'Test tiles', kiln: 'Small', pots: 60, day: '2027-05-12' },
+  { id: 6, name: 'Stoneware', kiln: 'Large', pots: 38, day: '2027-05-18' },
+  { id: 7, name: 'Second glaze', kiln: 'Small', pots: 16, day: '2027-05-21' },
+];
+
+export const Firings = () => (
+  <DataTable caption="Firings in May" columns={columns} data={firings} sortable isSearchable isSelectable defaultPageSize={5} getRowName={(row) => row.name} renderBulkActions={() => <Button kind="secondary" size="mini">Print labels</Button>} />
+);
+
+<PageHeader />
+
+Want to show a trend, not every number? Use a [chart](/components/charts).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample><Firings /></Sample>
+
+Search, sort by the number of pots, and tick two rows. A bar appears with what you can do.
+
+## Choose how to show it
+
+| People want to | Use |
+|----------------|-----|
+| Compare things on several points | [Data table](/components/data-table) |
+| Read a few facts | [Table](/components/table) |
+| Pick one thing and open it | [List](/components/list) |
+| Choose by picture | [Cards](/components/card) |
+| See what goes up or down | [Charts](/components/charts) |
+
+## The steps
+
+1. **Ask what people look for.** That is your first column.
+2. **Show five or six columns.** Put the rest on a page of its own.
+3. **Start with a good order.** The newest first, or what needs work.
+4. **Let people make it shorter.** Search for a name, filter for a kind.
+5. **Let people act.** On one row, or on many at once.
+
+## Let people pick rows
+
+- **Say how many,** right where the actions are. "3 selected" stops mistakes.
+- **"Select all" takes this page first.** Our table then offers all pages, as a second step.
+- **Hide actions that don't fit.** If nothing can be done with a pick, leave the checkboxes out.
+- **Ask or offer undo** before many things go away. See [Confirm and undo](/patterns/confirm-and-undo).
+
+## Pages, or more on the same page
+
+| Way | Good for |
+|-----|----------|
+| **Pages** | Finding something again: "it was on page 3" |
+| **Show more** | Looking around, without a goal |
+| **All rows in a frame that scrolls** | Work where people compare all day |
+
+## What can go wrong
+
+- **Nothing found, and an empty screen.** Say which search gave nothing, and offer to clear it.
+- **Numbers that don't line up.** Put them at the end of the column. Give them all the same number of digits after the dot.
+- **A table on a phone.** It scrolls sideways. If people often use a phone, a list is better.
+- **The picks are gone** after going to the next page. Ours stay.
+
+## Make it work for everyone
+
+- Give the table a name, so people who listen know which one they are in.
+- Make the first column name the row. It is read with every other cell.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, DataTable, type DataTableColumn } from '@superuikit/components';
+
+interface Firing { id: number; name: string; kiln: string; pots: number; day: string }
+
+const columns: DataTableColumn<Firing>[] = [
+  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true },
+  { key: 'pots', title: 'Pots', type: 'number', sortable: true },
+  { key: 'day', title: 'Day', type: 'date', sortable: true },
+];
+
+interface FiringsProps { firings: Firing[]; onPrint: (ids: (string | number)[]) => void }
+
+export function Firings({ firings, onPrint }: FiringsProps) {
+  return (
+    <DataTable
+      caption="Firings in May"
+      columns={columns}
+      data={firings}
+      sortable
+      isSearchable
+      isSelectable
+      defaultPageSize={20}
+      defaultSort={{ key: 'day', direction: 'desc' }}
+      getRowName={(row) => row.name}
+      renderBulkActions={({ selectedIds }) => (
+        <Button kind="secondary" size="mini" onClick={() => onPrint(selectedIds)}>Print labels</Button>
+      )}
+    />
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always set `caption`, and `isRowHeader` on one column.
+- Set `getRowName`, so each checkbox has a clear name.
+- Give every row an `id`. Picks then stay right when rows move.
+- Write `columns` outside the component.
+
+<h2 id="how-many">How many rows</h2>
+
+| Rows | Use |
+|------|-----|
+| Up to a few hundred | All rows in `data`, with `defaultPageSize` |
+| Thousands, all in the browser | `isWindowed` with `maxHeight`, so only rows in view are drawn |
+| More than that | `isServerDriven` with `totalRows`. Your server sorts, filters and searches. |
+
+[Data table](/components/data-table) has the code for each.
+
+<h2 id="limits">Known limits</h2>
+
+- It sorts by one column at a time.
+- With `isServerDriven`, people can't pick the rows of all pages at once.
+- "Show more" is a button. Rows don't load by themselves.
+
+</TabItem>
+</Tabs>
