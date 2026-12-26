@@ -215,7 +215,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
                   )}
                 </>
               ) : (
-                option.label
+                <span>{option.label}</span>
               )}
             </button>
           );

@@ -115,3 +115,19 @@ export const FilledWhenChosen: Story = {
     ],
   },
 };
+
+/* ─── Little room: the space beside the words gets smaller first ─────────────── */
+
+export const LittleRoom: Story = {
+  args: {
+    size: 'large',
+    activeId: 'week',
+    options: [
+      { label: 'Day', id: 'day' },
+      { label: 'Week', id: 'week' },
+      { label: 'Month', id: 'month' },
+      { label: 'Year', id: 'year' },
+    ],
+  },
+  decorators: [(Story) => <div style={{ maxInlineSize: '16rem' }}><Story /></div>],
+};
