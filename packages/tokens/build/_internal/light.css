@@ -1019,6 +1019,7 @@
   --list-padding-x: var(--spacing-cell-padding-x);
   --list-padding-y: var(--spacing-cell-padding-y-large);
   --list-divider: var(--color-border-divider);
+  --list-text-width-min: var(--size-container-xxsmall);
   --location-dot-size: var(--size-slot-small);
   --location-dot-fill: var(--color-accent-border);
   --location-dot-casing: var(--color-background-default);

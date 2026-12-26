@@ -163,10 +163,12 @@ const LoadingRow = forwardRef<
     >
       {label && <VisuallyHidden>{label}</VisuallyHidden>}
       {hasArtwork && <Skeleton variant="circular" className="superui-list-item__artwork-placeholder" />}
-      <div className="superui-list-item__content">
-        <div className="superui-list-item__text-placeholder">
-          <Skeleton />
-          <Skeleton className="superui-list-item__description-placeholder" />
+      <div className="superui-list-item__body">
+        <div className="superui-list-item__content">
+          <div className="superui-list-item__text-placeholder">
+            <Skeleton />
+            <Skeleton className="superui-list-item__description-placeholder" />
+          </div>
         </div>
       </div>
     </li>
@@ -268,18 +270,16 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
           {artwork}
         </div>
       )}
-      <Content
-        id={isInteractive ? contentId : undefined}
-        htmlFor={control ? controlId : undefined}
-        className={`superui-list-item__content${sublist ? ' superui-list-item__content--sublist' : ''}`}
-      >
-        {children}
-      </Content>
-      {endEnhancer && (
-        <div className="superui-list-item__end-enhancer">
-          {endEnhancer}
-        </div>
-      )}
+      <div className="superui-list-item__body">
+        <Content
+          id={isInteractive ? contentId : undefined}
+          htmlFor={control ? controlId : undefined}
+          className={`superui-list-item__content${sublist ? ' superui-list-item__content--sublist' : ''}`}
+        >
+          {children}
+        </Content>
+        {endEnhancer && <div className="superui-list-item__end-enhancer">{endEnhancer}</div>}
+      </div>
       {controlPlacement === 'end' && controlSlot}
     </li>
   );

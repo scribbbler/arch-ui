@@ -1025,6 +1025,7 @@ export const tokens = {
   "listPaddingX": "var(--list-padding-x)",
   "listPaddingY": "var(--list-padding-y)",
   "listDivider": "var(--list-divider)",
+  "listTextWidthMin": "var(--list-text-width-min)",
   "locationDotSize": "var(--location-dot-size)",
   "locationDotFill": "var(--location-dot-fill)",
   "locationDotCasing": "var(--location-dot-casing)",

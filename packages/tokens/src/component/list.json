@@ -23,6 +23,11 @@
     "divider": {
       "$value": "{color.border.divider}",
       "$type": "color"
+    },
+    "text-width-min": {
+      "$value": "{size.container.xxsmall}",
+      "$type": "dimension",
+      "$description": "With less room than this, what is at the end of a row goes below the text"
     }
   }
 }

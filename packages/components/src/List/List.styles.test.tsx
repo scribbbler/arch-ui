@@ -40,7 +40,7 @@ describe('List styles', () => {
         <ListItem>Plain</ListItem>
       </List>
     );
-    const starts = [...container.querySelectorAll<HTMLElement>('.superui-list-item__content')].map((content) => resolveStyle(content, 'margin-inline-start'));
+    const starts = [...container.querySelectorAll<HTMLElement>('.superui-list-item__body')].map((body) => resolveStyle(body, 'margin-inline-start'));
     expect(starts.map((start) => start.replace('0px', '0'))).toEqual(['0', '0', '0', 'var(--list-padding-x)']);
     const width = 'var(--list-picture-width)';
     const find = (part: string) => container.querySelector(`.superui-list-item__${part}`) as HTMLElement;
@@ -58,7 +58,7 @@ describe('List styles', () => {
       </List>
     );
     const [first, last] = [...container.querySelectorAll('.superui-list-item')].map((row) => [...row.children] as HTMLElement[]);
-    expect(first).toHaveLength(3);
+    expect(first).toHaveLength(2);
     const line = 'var(--border-width-default) solid var(--list-divider)';
     for (const part of first) {
       expect(resolveStyle(part, 'border-block-end')).toBe(line);
@@ -67,6 +67,16 @@ describe('List styles', () => {
       expect(resolveStyle(part, 'margin-inline-end')).toBe('');
     }
     for (const part of last) expect(resolveStyle(part, 'border-block-end')).toBe('none');
+  });
+
+  it('moves what is at the end below the text before it squeezes it', () => {
+    const { container } = render(<List><ListItem endEnhancer={<button type="button">Reserve</button>}>Meeting room</ListItem></List>);
+    const find = (part: string) => container.querySelector(`.superui-list-item__${part}`) as HTMLElement;
+    expect(find('body')).toContainElement(find('end-enhancer'));
+    expect(resolveStyle(find('body'), 'flex-wrap')).toBe('wrap');
+    expect(resolveStyle(find('content'), 'flex')).toBe('1 1 var(--list-text-width-min)');
+    /* The space off the content is back around both, so a row on one line keeps its height. */
+    expect(resolveStyle(find('content'), 'margin-block')).toBe(`calc(-1 * ${resolveStyle(find('body'), 'padding-block')})`);
   });
 
   it('has lower rows for a sublist, whatever its label says', () => {
