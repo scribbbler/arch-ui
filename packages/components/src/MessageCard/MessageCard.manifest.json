@@ -74,6 +74,14 @@
       "default": "false",
       "description": "Lets people press anywhere on the card. It is still one button or link for a keyboard and a screen reader."
     },
+    "onClose": {
+      "type": "() => void",
+      "description": "Adds a close button in the corner, and runs when people press it. Take the card away then, and move the focus to what comes next."
+    },
+    "labels": {
+      "type": "Partial<MessageCardLabels>",
+      "description": "Replaces the built-in words: close."
+    },
     "colors": {
       "type": "OwnColors",
       "description": "Your own background and text color, as { background, text }. The button uses them the other way around. In development, a warning tells you when they are hard to read together."
@@ -90,7 +98,8 @@
       "Use buttonLabel and onClick together for actionable messages.",
       "Use meaningful image URLs or omit the image prop for text-only messages.",
       "Keep paragraph text concise for scannability.",
-      "Give clickable cards a heading or a buttonLabel. It is the name of what people press."
+      "Give clickable cards a heading or a buttonLabel. It is the name of what people press.",
+      "Set onClose when the message is an offer or a tip, so people can put it away. Remember that they did."
     ],
     "dont": [
       "Do not use MessageCard for complex form layouts — use Card with form components instead.",
@@ -102,10 +111,15 @@
     "color-background-active",
     "color-background-hover",
     "color-border-focus",
+    "color-icon-default",
+    "color-surface-overlay",
+    "color-surface-translucent-medium",
     "message-card-media-size",
     "message-card-padding",
     "message-card-radius",
     "radius-component-md",
+    "size-blur-surface",
+    "size-control-small",
     "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xs",

@@ -1,6 +1,8 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button, type ButtonKind } from '../Button';
 import { getOwnColorStyle, OWN_COLORS_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
+import { DEFAULT_LABELS, type MessageCardLabels } from './MessageCard.labels';
 import './MessageCard.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -38,6 +40,13 @@ export interface MessageCardProps {
    * screen reader. Defaults to false.
    */
   clickable?: boolean;
+  /**
+   * Adds a close button in the corner, and runs when people press it. Take the card away then,
+   * and move the focus to what comes next.
+   */
+  onClose?: () => void;
+  /** Replaces the built-in words. */
+  labels?: Partial<MessageCardLabels>;
   /** Your own background and text color. The button uses them the other way around. */
   colors?: OwnColors;
   /** Additional CSS class names. */
@@ -74,12 +83,15 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
     onClick,
     href,
     clickable = false,
+    onClose,
+    labels,
     colors,
     className,
   },
   ref
 ) {
   const rootRef = useOwnColorCheck('MessageCard', colors, ref);
+  const headingId = useId();
   const Heading = `h${level}` as const;
   const classes = [
     'superui-message-card',
@@ -87,6 +99,7 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
     (imagePlacement === 'start' || imagePlacement === 'end') && 'superui-message-card--layout-side',
     imagePlacement === 'end' && 'superui-message-card--layout-trailing',
     clickable && 'superui-message-card--clickable',
+    onClose && 'superui-message-card--closable',
     colors && `superui-message-card--own-colors ${OWN_COLORS_CLASS}`,
     className,
   ]
@@ -117,7 +130,7 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
       )}
       <div className="superui-message-card__body">
         {heading && (
-          <Heading className="superui-message-card__heading">
+          <Heading id={onClose ? headingId : undefined} className="superui-message-card__heading">
             {!hasHeadingAction && heading}
             {hasHeadingAction && isLink && <a href={href} {...press}>{heading}</a>}
             {hasHeadingAction && !isLink && <button type="button" {...press}>{heading}</button>}
@@ -146,9 +159,26 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
           </button>
         )}
       </div>
+      {onClose && (
+        <Button
+          kind="tertiary"
+          size="compact"
+          shape="circle"
+          className={[
+            'superui-message-card__close',
+            image && (imagePlacement === 'top' || imagePlacement === 'end') && 'superui-message-card__close--on-image',
+          ].filter(Boolean).join(' ')}
+          aria-label={labels?.close ?? DEFAULT_LABELS.close}
+          aria-describedby={heading ? headingId : undefined}
+          startEnhancer={<CloseIcon />}
+          onClick={onClose}
+        />
+      )}
     </article>
   );
 });
 
+export type { MessageCardLabels } from './MessageCard.labels';
+export { DEFAULT_LABELS as DEFAULT_MESSAGE_CARD_LABELS } from './MessageCard.labels';
 export { MessageCard };
 export default MessageCard;

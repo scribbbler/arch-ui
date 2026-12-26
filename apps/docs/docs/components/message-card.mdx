@@ -8,6 +8,7 @@ status: "Draft"
 hide_title: true
 ---
 
+import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { MessageCard } from '../../../../packages/components/src/MessageCard';
@@ -16,6 +17,13 @@ import PageHeader from '@site/src/components/PageHeader';
 export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
+
+export const Closable = () => {
+  const [isOpen, setIsOpen] = useState(true);
+  return isOpen
+    ? <MessageCard image="/img/components/studio-shelf.svg" imagePlacement="end" heading="Bring a friend" paragraph="Your friend's first class is free in March." buttonLabel="Send an invite" onClose={() => setIsOpen(false)} />
+    : <button type="button" onClick={() => setIsOpen(true)}>Show it again</button>;
+};
 
 <PageHeader />
 
@@ -50,6 +58,12 @@ The heading is the news. One sentence below it says what it means for people.
 ### Press anywhere
 
 <Demo><MessageCard clickable href="#kiln" image="/img/components/studio-shelf.svg" imagePlacement="start" heading="Kiln opening" paragraph="See what came out this week." /></Demo>
+
+### Let people put it away
+
+An offer or a tip needs a close button. Remember that people pressed it, and don't bring the same message back.
+
+<Demo><Closable /></Demo>
 
 ### Use your own colors for a big moment
 
@@ -92,6 +106,7 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 - Always give it a `heading`.
 - Use `href` when it opens a page, `onClick` when it does something here.
 - Set `level` so the heading fits the page. It doesn't change the size.
+- Remove the card in `onClose`, and move the focus to what comes next. The card doesn't do it for you.
 - Set `imageAlt` only if the picture says something the words don't.
 
 <h2 id="examples">Examples</h2>
@@ -100,6 +115,12 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 
 ```tsx
 <MessageCard clickable href="/kiln" heading="Kiln opening" paragraph="See what came out." />
+```
+
+<h3>People can put it away</h3>
+
+```tsx
+{!isSeen && <MessageCard heading="Bring a friend" onClose={markAsSeen} />}
 ```
 
 <h2 id="props">Props</h2>
@@ -118,18 +139,21 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 | `buttonKind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` |  | The look of the button: any kind of Button. |
 | `href` | `string` |  | Makes the button, or the heading when there is no button, a link. |
 | `clickable` | `boolean` | `false` | Lets people press anywhere on the card. It is still one button or link for a keyboard and a screen reader. |
+| `onClose` | `() => void` |  | Adds a close button in the corner, and runs when people press it. Take the card away then, and move the focus to what comes next. |
+| `labels` | `Partial<MessageCardLabels>` |  | Replaces the built-in words: close. |
 | `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. The button uses them the other way around. In development, a warning tells you when they are hard to read together. |
 | `className` | `string` |  | Additional CSS class names on the root element. |
 
 <h2 id="limits">Known limits</h2>
 
-- There is no close button. To let people put it away, use a [Banner](/components/banner).
 - There is room for one button.
 
 <h2 id="accessibility">Accessibility</h2>
 
 - The root is an `article`. The heading is an `h3` unless you set `level`.
 - With `clickable`, the button or link is stretched over the card, and the focus ring goes around the card.
+
+- The close button comes last. Its name is "Close message", and the heading is its description.
 
 | Key | Result |
 |-----|--------|
@@ -149,6 +173,7 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 
 <h3>Unreleased</h3>
 
+- Added `onClose` and `labels` for a close button
 - Added `imagePlacement`, `imageAlt`, `focalPoint`, `level`, `buttonKind`, `href`, `clickable` and `colors`
 
 </TabItem>

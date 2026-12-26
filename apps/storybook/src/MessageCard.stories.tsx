@@ -91,3 +91,13 @@ export const OwnColors: Story = {
     />
   ),
 };
+
+export const Closable: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-lg)' }}>
+      {(['top', 'start', 'end', undefined] as const).map((imagePlacement) => (
+        <MessageCard key={String(imagePlacement)} image={imagePlacement && photo} imagePlacement={imagePlacement} heading="Bring a friend" paragraph="Your friend's first class is free in March." buttonLabel="Send an invite" onClose={() => {}} />
+      ))}
+    </div>
+  ),
+};
