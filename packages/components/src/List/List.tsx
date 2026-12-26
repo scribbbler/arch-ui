@@ -32,13 +32,13 @@ export interface ListProps {
 export interface ListItemProps {
   /** Icon or image rendered on the left. */
   artwork?: React.ReactNode;
-  /** Size of an SVG that has no width of its own: 24, 36, or 48px. Defaults to 'medium'. */
+  /** Size of an icon: 16, 24 or 36px. Without it, an icon keeps its own size, which is 24px for ours. */
   artworkSize?: ArtworkSize;
   /** Shape of the artwork container. 'round' adds border-radius. Defaults to 'default'. */
   shape?: ListItemShape;
-  /** Action or info rendered on the right. */
+  /** Action or info at the end. A ListItemLabel here lines up with the end. */
   endEnhancer?: React.ReactNode;
-  /** Whether this is a sublist item (indented). */
+  /** A lower row, 48px, for rows that belong to the one above or for a dense list. */
   sublist?: boolean;
   /** Click handler. Puts a button in the row, so it also works with a keyboard. */
   onClick?: (e: React.SyntheticEvent) => void;
@@ -74,7 +74,7 @@ export interface ListItemLabelProps {
   children: React.ReactNode;
   /** Secondary description below the label. */
   description?: React.ReactNode;
-  /** Whether this is inside a sublist item. */
+  /** The label of a lower row. A ListItem with `sublist` does this by itself. */
   sublist?: boolean;
   /** Additional CSS class names. */
   className?: string;
@@ -190,7 +190,7 @@ const LoadingRow = forwardRef<
 const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
   {
     artwork,
-    artworkSize = 'medium',
+    artworkSize,
     shape = 'default',
     endEnhancer,
     sublist = false,
@@ -239,7 +239,7 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
 
   const artworkClasses = [
     'superui-list-item__artwork',
-    `superui-list-item__artwork--${artworkSize}`,
+    artworkSize && `superui-list-item__artwork--${artworkSize}`,
     shape === 'round' && 'superui-list-item__artwork--round',
   ]
     .filter(Boolean)

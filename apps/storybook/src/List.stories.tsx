@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import {
+  Avatar,
   Button,
   Checkbox,
   Link,
@@ -16,8 +17,16 @@ import {
   Toggle,
 } from '@superuikit/components';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { CreditCardIcon } from '@superuikit/icons/CreditCardIcon';
+import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
+import { GroupIcon } from '@superuikit/icons/GroupIcon';
+import { LocalShippingIcon } from '@superuikit/icons/LocalShippingIcon';
+import { NotificationsIcon } from '@superuikit/icons/NotificationsIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
+import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
 import { StarIcon } from '@superuikit/icons/StarIcon';
+import { VerifiedUserIcon } from '@superuikit/icons/VerifiedUserIcon';
+import { WorkIcon } from '@superuikit/icons/WorkIcon';
 
 const meta = {
   title: 'Content Display/List',
@@ -32,14 +41,23 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <List>
-      <ListItem artwork={<PersonIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
-        <ListItemLabel description="Software Engineer">Jane Doe</ListItemLabel>
+      <ListItem artwork={<Avatar name="Ada Reed" size="small" />} endEnhancer={<Button kind="secondary" size="compact">Message</Button>}>
+        <ListItemLabel description="Design team">Ada Reed</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<PersonIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
-        <ListItemLabel description="Product Designer">John Smith</ListItemLabel>
+      <ListItem artwork={<WorkIcon />}>
+        <ListItemLabel description="12 Mill Street">Work</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<PersonIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
-        <ListItemLabel description="Engineering Manager">Alice Brown</ListItemLabel>
+      <ListItem
+        artwork={<LocalShippingIcon />}
+        endEnhancer={<ListItemLabel description="Paid by card">€48</ListItemLabel>}
+      >
+        <ListItemLabel description="Arrives on Friday">Desk lamp</ListItemLabel>
+      </ListItem>
+      <ListItem artwork={<NotificationsIcon />} control={<Toggle defaultChecked />}>
+        <ListItemLabel description="A day before delivery">Remind me</ListItemLabel>
+      </ListItem>
+      <ListItem artwork={<VerifiedUserIcon />} href="#devices" endEnhancer={<ChevronRightIcon />}>
+        <ListItemLabel>Your devices</ListItemLabel>
       </ListItem>
     </List>
   ),
@@ -48,14 +66,17 @@ export const Default: Story = {
 export const WithArtworkSizes: Story = {
   render: () => (
     <List>
-      <ListItem artwork={<PersonIcon />} artworkSize="small">
-        <ListItemLabel>Small artwork (24px)</ListItemLabel>
+      <ListItem artwork={<StarIcon />} artworkSize="small">
+        <ListItemLabel description="16px">Small</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<PersonIcon />} artworkSize="medium">
-        <ListItemLabel>Medium artwork (36px)</ListItemLabel>
+      <ListItem artwork={<StarIcon />} artworkSize="medium">
+        <ListItemLabel description="24px">Medium</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<PersonIcon />} artworkSize="large">
-        <ListItemLabel>Large artwork (48px)</ListItemLabel>
+      <ListItem artwork={<StarIcon />} artworkSize="large">
+        <ListItemLabel description="36px">Large</ListItemLabel>
+      </ListItem>
+      <ListItem artwork={<Avatar name="Mei Tanaka" size="medium" />}>
+        <ListItemLabel description="A picture keeps its own size">Mei Tanaka</ListItemLabel>
       </ListItem>
     </List>
   ),
@@ -64,11 +85,11 @@ export const WithArtworkSizes: Story = {
 export const RoundArtwork: Story = {
   render: () => (
     <List>
-      <ListItem artwork={<PersonIcon />} shape="round" endEnhancer="3m ago">
-        <ListItemLabel description="Sent you a message">Jane Doe</ListItemLabel>
+      <ListItem artwork={<Avatar name="Omar Haddad" size="small" />} shape="round" endEnhancer="3 min ago">
+        <ListItemLabel description="Sent you a message">Omar Haddad</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<StarIcon filled />} shape="round" endEnhancer="1h ago">
-        <ListItemLabel description="Left a review">John Smith</ListItemLabel>
+      <ListItem artwork={<Avatar name="Lucia Ferri" size="small" />} shape="round" endEnhancer="1 hour ago">
+        <ListItemLabel description="Shared a file">Lucia Ferri</ListItemLabel>
       </ListItem>
     </List>
   ),
@@ -77,11 +98,11 @@ export const RoundArtwork: Story = {
 export const Interactive: Story = {
   render: () => (
     <List>
-      <ListItem artwork={<PersonIcon />} endEnhancer={<ChevronRightIcon size={20} />} onClick={() => alert('Clicked Jane')}>
-        <ListItemLabel description="View profile">Jane Doe</ListItemLabel>
+      <ListItem artwork={<GroupIcon />} endEnhancer={<ChevronRightIcon />} onClick={() => {}}>
+        <ListItemLabel description="8 people">Team</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<PersonIcon />} endEnhancer={<ChevronRightIcon size={20} />} onClick={() => alert('Clicked John')}>
-        <ListItemLabel description="View profile">John Smith</ListItemLabel>
+      <ListItem artwork={<CreditCardIcon />} endEnhancer={<ChevronRightIcon />} onClick={() => {}}>
+        <ListItemLabel description="Card ending in 4242">Payment</ListItemLabel>
       </ListItem>
     </List>
   ),
@@ -90,14 +111,17 @@ export const Interactive: Story = {
 export const WithSublist: Story = {
   render: () => (
     <List>
-      <ListItem artwork={<PersonIcon />}>
-        <ListItemLabel description="Team Lead">Jane Doe</ListItemLabel>
+      <ListItem artwork={<GroupIcon />} endEnhancer="3 people">
+        <ListItemLabel description="Ada Reed leads">Design team</ListItemLabel>
       </ListItem>
       <ListItem artwork={<PersonIcon />} sublist>
-        <ListItemLabel description="Frontend" sublist>Alice</ListItemLabel>
+        <ListItemLabel description="Icons">Omar Haddad</ListItemLabel>
       </ListItem>
       <ListItem artwork={<PersonIcon />} sublist>
-        <ListItemLabel description="Backend" sublist>Bob</ListItemLabel>
+        <ListItemLabel description="Research">Mei Tanaka</ListItemLabel>
+      </ListItem>
+      <ListItem artwork={<PersonIcon />} sublist>
+        <ListItemLabel>Lucia Ferri</ListItemLabel>
       </ListItem>
     </List>
   ),
@@ -106,15 +130,15 @@ export const WithSublist: Story = {
 export const WithHeading: Story = {
   render: () => (
     <List>
-      <ListHeading heading="Team Members" subHeading="Engineering" endEnhancer="3 people" />
-      <ListItem artwork={<PersonIcon />}>
-        <ListItemLabel description="Software Engineer">Jane Doe</ListItemLabel>
+      <ListHeading heading="Recent files" subHeading="Design team" endEnhancer={<Link href="#files">See all</Link>} />
+      <ListItem artwork={<DescriptionIcon />} endEnhancer="2 MB">
+        <ListItemLabel description="Changed today">Floor plan</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<PersonIcon />}>
-        <ListItemLabel description="Software Engineer">John Smith</ListItemLabel>
+      <ListItem artwork={<DescriptionIcon />} endEnhancer="640 KB">
+        <ListItemLabel description="Changed on Monday">Meeting notes</ListItemLabel>
       </ListItem>
-      <ListItem artwork={<PersonIcon />}>
-        <ListItemLabel description="Engineering Manager">Alice Brown</ListItemLabel>
+      <ListItem artwork={<ScheduleIcon />} endEnhancer="1 page">
+        <ListItemLabel description="Changed in May">Opening hours</ListItemLabel>
       </ListItem>
     </List>
   ),
@@ -183,7 +207,7 @@ export const Description: Story = {
 export const Links: Story = {
   render: () => (
     <List>
-      <ListItem href="#reports" artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
+      <ListItem href="#reports" artwork={<StarIcon />} endEnhancer={<ChevronRightIcon />}>
         <ListItemLabel description="24 files">Reports</ListItemLabel>
       </ListItem>
       <ListItem
@@ -198,7 +222,7 @@ export const Links: Story = {
       >
         <ListItemLabel description="Free on Friday">Meeting room</ListItemLabel>
       </ListItem>
-      <ListItem href="#parking" disabled artwork={<StarIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
+      <ListItem href="#parking" disabled artwork={<StarIcon />} endEnhancer={<ChevronRightIcon />}>
         <ListItemLabel description="Closed for repairs">Parking</ListItemLabel>
       </ListItem>
       <ListItem onClick={() => {}} disabled artwork={<StarIcon />}>
