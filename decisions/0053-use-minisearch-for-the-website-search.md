@@ -39,9 +39,9 @@ It does one thing, has no dependencies of its own, and runs in the browser. The 
 - One package was added, with nothing behind it
 
 ### Negative Consequences
-- We look after about 300 lines of our own: reading the pages, and the search window
+- We look after about 400 lines of our own: reading the pages, and the search window
 - The words are taken from the page files, so text that a component adds on the page is not found
-- The file grows with the site. It is about 70 KB compressed today
+- The file grows with the site. It is about 100 KB compressed today
 
 ---
 

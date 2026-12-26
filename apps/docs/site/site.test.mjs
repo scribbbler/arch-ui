@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { COMPONENT_GROUPS, GUIDE_PAGES, getGroupLabel, getPageComponents } from './component-groups.js';
 import { SOURCE, describePage } from './components.js';
 import everydayWords from './everyday-words.js';
-import { getTabHeadings, readSections } from './page-text.js';
+import { getPageHeadings, readSections } from './page-text.js';
 import { toSiteAddress } from './page-links.js';
 import redirects from './redirects.js';
 import { createSearchEntries } from './search-index.js';
@@ -117,12 +117,19 @@ Text with a [link](/somewhere).
 
 ## Own name {#own}
 
+<h2 id="rules">Rules</h2>
+
 </TabItem>
 </Tabs>
 `;
 
 test('reads the headings of each tab, and skips code', () => {
-  assert.deepEqual(getTabHeadings(PAGE), { use: ['pick-a-kind'], build: ['shapes', 'shapes-1', 'own'] });
+  const { tabs, headings } = getPageHeadings(PAGE);
+  assert.deepEqual(tabs, ['use', 'build']);
+  assert.deepEqual(
+    headings.map(({ id, tab }) => `${tab} ${id}`),
+    ['use pick-a-kind', 'build shapes', 'build shapes-1', 'build own', 'build rules'],
+  );
   const [intro, first] = readSections(PAGE);
   assert.equal(intro.text, 'An intro.');
   assert.equal(first.text, 'Text with a link.');
@@ -140,6 +147,7 @@ test('a heading in "Build it" gets an address that opens that tab', () => {
       '/components/button/?tab=build#shapes',
       '/components/button/?tab=build#shapes-1',
       '/components/button/?tab=build#own',
+      '/components/button/?tab=build#rules',
     ],
   );
 });

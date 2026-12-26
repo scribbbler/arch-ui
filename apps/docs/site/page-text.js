@@ -61,7 +61,7 @@ function readSections(content) {
     }
     if (fence) continue;
     /* Imports, and the examples a page defines at the top. They end with their last bracket. */
-    if (/^(#{1,6}\s|<PageHeader|<Tabs)/.test(line)) codeDepth = 0;
+    if (/^(#{1,6}\s|<h[1-6] |<PageHeader|<Tabs)/.test(line)) codeDepth = 0;
     if (codeDepth > 0 || /^(import|export)\s/.test(line)) {
       codeDepth += countBrackets(line);
       continue;
@@ -69,6 +69,13 @@ function readSections(content) {
     const opened = line.match(/<TabItem[^>]*\bvalue="([^"]+)"/)?.[1];
     if (opened) tab = opened;
     if (line.includes('</TabItem>')) tab = undefined;
+
+    /* The pages write some headings as `<h2 id="rules">Rules</h2>`. */
+    const tag = line.match(/^\s*<h([1-6]) id="([^"]+)">(.*)<\/h\1>\s*$/);
+    if (tag) {
+      sections.push({ level: Number(tag[1]), title: toPlainText(tag[3]), id: tag[2], tab, lines: [] });
+      continue;
+    }
 
     const heading = line.match(/^(#{1,6})\s+(.*?)\s*#*$/);
     if (!heading) {
@@ -82,12 +89,13 @@ function readSections(content) {
   return sections.map(({ lines, ...section }) => ({ ...section, text: toPlainText(lines.join('\n')) }));
 }
 
-/** { use: ['pick-a-button'], build: [] }. Empty for a page without tabs. */
-function getTabHeadings(content) {
-  const headings = {};
-  for (const [, tab] of content.matchAll(/^\s*<TabItem[^>]*\bvalue="([^"]+)"/gm)) headings[tab] = [];
-  for (const { id, tab } of readSections(content)) if (id && tab) (headings[tab] ??= []).push(id);
-  return headings;
+/** The tabs of a page, and every heading with the tab it is in, for "On this page". */
+function getPageHeadings(content) {
+  const tabs = [...content.matchAll(/^\s*<TabItem[^>]*\bvalue="([^"]+)"/gm)].map(([, tab]) => tab);
+  const headings = readSections(content)
+    .filter(({ id }) => id)
+    .map(({ id, title, level, tab }) => ({ id, value: title, level, ...(tab && { tab }) }));
+  return { tabs, headings };
 }
 
-export { getTabHeadings, readSections, toPlainText };
+export { getPageHeadings, readSections, toPlainText };

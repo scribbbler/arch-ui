@@ -335,6 +335,11 @@ button.clean-btn:focus-visible,
   text-align: start;
 }
 
+/* A link to a heading stops below the top menu. */
+.markdown :is(h2, h3)[id] {
+  scroll-margin-block-start: calc(var(--ifm-navbar-height) + var(--spacing-component-lg));
+}
+
 /* White, because green and red words are hard to read on gray. */
 .theme-code-block {
   border: var(--border-width-default) solid var(--color-border-default);
@@ -400,7 +405,7 @@ button.clean-btn:focus-visible,
 }
 
 /* `.markdown h1` of Docusaurus is stronger than one class. */
-.docs-page-header .docs-page-header__title {
+.docs-page-header .docs-page-header__title:first-child {
   margin: 0;
   font-size: var(--typography-scale-heading-xxlarge-font-size);
   line-height: var(--typography-scale-heading-xxlarge-line-height);
@@ -416,7 +421,7 @@ button.clean-btn:focus-visible,
 
 .docs-page-header__description {
   max-inline-size: var(--size-container-large);
-  margin-block: var(--spacing-component-sm) 0;
+  margin-block: var(--spacing-component-lg) 0;
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
