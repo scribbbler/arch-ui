@@ -24,7 +24,8 @@
       "Focus indicator is applied to the hidden input via :focus-visible, with a visible outline on the drop zone.",
       "Refused files are announced with role=\"alert\". Added, uploaded, failed and removed files are announced politely.",
       "After a file is removed, focus goes to the next remove button, or to the input.",
-      "The remove and retry buttons have the name of the file in their name."
+      "The remove and retry buttons have the name of the file in their name.",
+      "When a file takes the place of the zone, focus goes to its remove button. After it is removed, focus goes back to the input."
     ]
   },
   "props": {
@@ -123,6 +124,16 @@
     "aria-describedby": {
       "type": "string",
       "description": "Id of a text that explains the input."
+    },
+    "layout": {
+      "type": "'list' | 'compact' | 'grid'",
+      "default": "\"list\"",
+      "description": "How the files look: a list, compact rows for many files, or a grid of large pictures."
+    },
+    "hideZoneWhenFull": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the file in place of the zone, until people remove it. With multiple, the zone goes away at maxFiles."
     }
   },
   "states": {
@@ -139,12 +150,14 @@
       "Use the error state with a role='alert' message to explain why files were rejected.",
       "Check the files on the server too.",
       "Pass signal to the request, so a removed file stops.",
-      "Use useFileUploads, or keep items yourself."
+      "Use useFileUploads, or keep items yourself.",
+      "Use layout=\"grid\" when people choose by looking, such as photos of a pot."
     ],
     "dont": [
       "Do not suppress the native file dialog — some users rely on it exclusively.",
       "Do not silently reject files — always communicate why a file was not accepted.",
-      "Do not omit the accept prop if only specific file types are valid — it filters the OS file picker."
+      "Do not omit the accept prop if only specific file types are valid — it filters the OS file picker.",
+      "Don't use hideZoneWhenFull without onRemove. People couldn't choose another file."
     ]
   },
   "tokens": [
@@ -173,10 +186,12 @@
     "file-upload-border",
     "file-upload-min-height",
     "file-upload-radius",
+    "file-upload-tile-width",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-lg",
     "radius-component-md",
+    "size-control-small",
     "size-icon-medium",
     "size-icon-small",
     "size-icon-xlarge",

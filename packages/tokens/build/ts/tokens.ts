@@ -972,6 +972,7 @@ export const tokens = {
   "fileUploadBorder": "var(--file-upload-border)",
   "fileUploadBg": "var(--file-upload-bg)",
   "fileUploadBgActive": "var(--file-upload-bg-active)",
+  "fileUploadTileWidth": "var(--file-upload-tile-width)",
   "fileUploadMinHeight": "var(--file-upload-min-height)",
   "floatingButtonSizeXsmall": "var(--floating-button-size-xsmall)",
   "floatingButtonSizeSmall": "var(--floating-button-size-small)",

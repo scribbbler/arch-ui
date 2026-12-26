@@ -1,8 +1,8 @@
-import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from 'react';
+import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { useField } from '../field/useField';
 import { checkFiles, type FileRejection } from './checkFiles';
-import { FileList, type FileUploadItem } from './FileList';
+import { FileList, type FileUploadItem, type FileUploadLayout } from './FileList';
 import { DEFAULT_LABELS, type FileUploadLabels } from './FileUpload.labels';
 import './FileUpload.css';
 
@@ -44,6 +44,16 @@ export interface FileUploadProps {
   onRetry?: (item: FileUploadItem) => void;
   /** Shows a small picture of each image. Defaults to true. */
   showPreviews?: boolean;
+  /**
+   * How the files look: 'list', 'compact' rows for many files, or a 'grid' of large pictures.
+   * Defaults to 'list'.
+   */
+  layout?: FileUploadLayout;
+  /**
+   * Shows the file in place of the zone, until people remove it. With `multiple`, the zone goes
+   * away at `maxFiles`. Give `onRemove` too, or people can't choose another file.
+   */
+  hideZoneWhenFull?: boolean;
   /** Id of the input. Inherited from FormControl. */
   id?: string;
   /** Names the input, together with the text in the zone. */
@@ -100,6 +110,8 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
     onRemove,
     onRetry,
     showPreviews = true,
+    layout = 'list',
+    hideZoneWhenFull = false,
     id: idProp,
     'aria-label': ariaLabel,
     'aria-describedby': ariaDescribedBy,
@@ -126,11 +138,23 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
   const [isDragOver, setIsDragOver] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
 
+  const most = multiple ? (maxFiles ?? Infinity) : 1;
+  const hidesZone = hideZoneWhenFull && (items?.length ?? 0) >= most;
+  /* The file that takes the place of the zone also takes its focus. */
+  const rootRef = useRef<HTMLDivElement>(null);
+  const hadFocus = useRef(false);
+  useEffect(() => {
+    if (hidesZone && hadFocus.current && document.activeElement === document.body) {
+      rootRef.current?.querySelector<HTMLElement>('.superui-file-upload__remove')?.focus();
+    }
+    hadFocus.current = false;
+  }, [hidesZone]);
+
   /* ── Checking ────────────────────────────────────────────────────────────── */
 
   function takeFiles(files: File[], folders?: Set<File>) {
     if (files.length === 0) return;
-    const most = multiple ? (maxFiles ?? Infinity) : 1;
+    hadFocus.current = document.activeElement === inputRef.current;
     /* A single new file can take the place of the old one. */
     const room = multiple ? most - (items?.length ?? 0) : 1;
     const { valid, rejections, messages } = checkFiles(
@@ -208,8 +232,8 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
     .join(' ');
 
   return (
-    <div className={wrapperClasses}>
-      {!readOnly && (
+    <div ref={rootRef} className={wrapperClasses}>
+      {!readOnly && !hidesZone && (
         <>
           {/*
             The hidden input must come BEFORE the label in DOM order so the
@@ -267,6 +291,8 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
           onRemove={readOnly ? undefined : onRemove}
           onRetry={readOnly ? undefined : onRetry}
           showPreviews={showPreviews}
+          layout={layout}
+          isInPlace={hidesZone && !readOnly}
           isDisabled={disabled}
           labels={mergedLabels}
           inputRef={inputRef}

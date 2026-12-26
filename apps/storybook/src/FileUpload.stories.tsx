@@ -177,3 +177,22 @@ function PretendUpload() {
 }
 
 export const WithProgress: Story = { render: () => <PretendUpload /> };
+
+const photos = [
+  { id: '1', name: 'celadon-cup.jpg', size: 1400000 },
+  { id: '2', name: 'tall-vase.jpg', size: 3200000, status: 'uploading' as const, progress: 62 },
+  { id: '3', name: 'moon-jar-with-a-long-name.jpg', size: 210000, status: 'failed' as const },
+];
+const nothing = () => undefined;
+
+export const PictureGrid: Story = {
+  args: { layout: 'grid', multiple: true, items: photos, onRemove: nothing, onRetry: nothing, children: 'Drop photos here, or choose them' },
+};
+
+export const CompactRows: Story = {
+  args: { layout: 'compact', multiple: true, items: photos, onRemove: nothing, onRetry: nothing, children: 'Drop photos here, or choose them' },
+};
+
+export const InPlaceOfTheZone: Story = {
+  args: { hideZoneWhenFull: true, items: photos.slice(0, 1), onRemove: nothing, children: 'Drop a photo here, or choose one' },
+};

@@ -13,6 +13,8 @@ import type { FileUploadLabels } from './FileUpload.labels';
 
 export type FileUploadStatus = 'waiting' | 'uploading' | 'done' | 'failed';
 
+export type FileUploadLayout = 'list' | 'compact' | 'grid';
+
 export interface FileUploadItem {
   /** Must be unique. Two files can have the same name. */
   id: string;
@@ -74,6 +76,9 @@ export interface FileListProps {
   onRemove?: (item: FileUploadItem) => void;
   onRetry?: (item: FileUploadItem) => void;
   showPreviews: boolean;
+  layout: FileUploadLayout;
+  /** The files stand where the zone was. */
+  isInPlace: boolean;
   isDisabled: boolean;
   labels: FileUploadLabels;
   /** Gets the focus after the last file is removed. */
@@ -85,6 +90,8 @@ export function FileList({
   onRemove,
   onRetry,
   showPreviews,
+  layout,
+  isInPlace,
   isDisabled,
   labels,
   inputRef,
@@ -125,7 +132,17 @@ export function FileList({
   if (items.length === 0) return null;
 
   return (
-    <ul ref={listRef} className="superui-file-upload__list" aria-label={labels.files}>
+    <ul
+      ref={listRef}
+      className={[
+        'superui-file-upload__list',
+        `superui-file-upload__list--${layout}`,
+        isInPlace && 'superui-file-upload__list--in-place',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      aria-label={labels.files}
+    >
       {items.map((item, index) => {
         const status = item.status ?? 'done';
         const isUploading = status === 'uploading';
@@ -140,7 +157,7 @@ export function FileList({
         }[status];
         return (
           <li key={item.id} className={`superui-file-upload__item superui-file-upload__item--${status}`}>
-            <Preview item={item} isShown={showPreviews} />
+            <Preview item={item} isShown={showPreviews && layout !== 'compact'} />
             <div className="superui-file-upload__item-text">
               <span className="superui-file-upload__item-name">{item.name}</span>
               <div className="superui-file-upload__item-row">
@@ -175,7 +192,8 @@ export function FileList({
             </div>
             {onRemove && (
               <Button
-                kind="tertiary"
+                /* On top of a picture it needs a background. */
+                kind={layout === 'grid' ? 'secondary' : 'tertiary'}
                 size="compact"
                 shape="square"
                 className="superui-file-upload__remove"

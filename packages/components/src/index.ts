@@ -80,6 +80,7 @@ export {
   type FileUploadProps,
   type FileUploadLabels,
   type FileUploadItem,
+  type FileUploadLayout,
   type FileUploadStatus,
   type FileRejection,
   type FileRejectionReason,

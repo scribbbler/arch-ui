@@ -16,6 +16,10 @@
       "$value": "{color.accent.subtle}",
       "$type": "color"
     },
+    "tile-width": {
+      "$value": "{size.container.xxsmall}",
+      "$type": "dimension"
+    },
     "min-height": {
       "$value": "{size.container.xxsmall}",
       "$type": "dimension"

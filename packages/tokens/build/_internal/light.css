@@ -966,6 +966,7 @@
   --file-upload-border: var(--color-border-control);
   --file-upload-bg: var(--color-background-subtle);
   --file-upload-bg-active: var(--color-accent-subtle);
+  --file-upload-tile-width: var(--size-container-xxsmall);
   --file-upload-min-height: var(--size-container-xxsmall);
   --floating-button-size-xsmall: var(--size-slot-xsmall);
   --floating-button-size-small: var(--size-slot-small);

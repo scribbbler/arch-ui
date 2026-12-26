@@ -213,6 +213,80 @@
   object-fit: cover;
 }
 
+/* ─── Compact rows ───────────────────────────────────────────────────────────── */
+
+.superui-file-upload__list--compact .superui-file-upload__item {
+  gap: var(--spacing-component-sm);
+  min-block-size: var(--size-control-small);
+  padding-block: var(--spacing-component-xs);
+}
+
+.superui-file-upload__list--compact .superui-file-upload__preview {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  background-color: transparent;
+}
+
+/* The name and the status share a line, until there is no room. */
+.superui-file-upload__list--compact .superui-file-upload__item-text {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-inline-xs) var(--spacing-component-md);
+}
+
+/* The progress bar gets a line of its own. */
+.superui-file-upload__list--compact .superui-file-upload__item-row ~ * {
+  flex-basis: 100%;
+}
+
+/* ─── Grid of pictures ───────────────────────────────────────────────────────── */
+
+.superui-file-upload__list--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--file-upload-tile-width)), 1fr));
+  gap: var(--spacing-component-md);
+}
+
+.superui-file-upload__list--grid .superui-file-upload__item {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--spacing-component-sm);
+  padding: 0;
+  border: none;
+}
+
+.superui-file-upload__list--grid .superui-file-upload__item-text {
+  flex: none;
+}
+
+.superui-file-upload__list--grid .superui-file-upload__preview {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+/* Two classes win over the button's own place in the row. */
+.superui-file-upload__list--grid .superui-file-upload__remove {
+  position: absolute;
+  inset-block-start: var(--spacing-component-sm);
+  inset-inline-end: var(--spacing-component-sm);
+}
+
+/* ─── In place of the zone ───────────────────────────────────────────────────── */
+
+.superui-file-upload__list--in-place:not(.superui-file-upload__list--grid) .superui-file-upload__item {
+  padding: var(--spacing-component-md);
+  border: var(--border-width-default) solid var(--file-upload-border);
+  border-radius: var(--file-upload-radius);
+}
+
+.superui-file-upload__list--in-place:not(.superui-file-upload__list--grid) .superui-file-upload__item + .superui-file-upload__item {
+  margin-block-start: var(--spacing-component-sm);
+}
+
 /* ─── Hint text — ParagraphSmall, contentTertiary ────────────────────────────── */
 
 .superui-file-upload__hint {

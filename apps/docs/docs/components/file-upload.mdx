@@ -39,6 +39,20 @@ export const Photos = () => {
   );
 };
 export const nothing = () => {};
+export const OnePhoto = () => {
+  const [items, setItems] = React.useState([{ id: '1', name: 'celadon-cup.jpg', size: 1400000 }]);
+  return (
+    <FileUpload
+      accept="image/*"
+      hideZoneWhenFull
+      items={items}
+      onDrop={([file]) => setItems([{ id: file.name, name: file.name, size: file.size, file }])}
+      onRemove={() => setItems([])}
+    >
+      <span>Drop a photo of the pot here, or <strong>choose one</strong></span>
+    </FileUpload>
+  );
+};
 
 <PageHeader />
 
@@ -82,6 +96,29 @@ Write the kinds of files, the size and the number in the area. People can drop a
 </Demo>
 
 A file that failed stays in the list, so people can try again without looking for it.
+
+### Show large pictures
+
+In a grid, people see which photo is which.
+
+<Demo>
+  <FileUpload layout="grid" multiple onRemove={nothing} items={[
+    { id: '1', name: 'celadon-cup.jpg', size: 1400000 },
+    { id: '2', name: 'tall-vase.jpg', size: 3200000, status: 'uploading', progress: 62 },
+  ]}>
+    <span>Drop photos here, or <strong>choose them</strong></span>
+  </FileUpload>
+</Demo>
+
+For many files without pictures, use compact rows.
+
+### Ask for one file
+
+The file can stand where the area was. When people remove it, the area is back.
+
+<Demo>
+  <OnePhoto />
+</Demo>
 
 ### Show files that can't be changed
 
@@ -197,6 +234,8 @@ const send = (file: File, { onProgress, signal }: SendFileOptions) =>
 | `items` | `FileUploadItem[]` | | Files to list |
 | `onRemove`, `onRetry` | `(item: FileUploadItem) => void` | | Add the buttons |
 | `showPreviews` | `boolean` | `true` | Pictures of images |
+| `layout` | `'list' \| 'compact' \| 'grid'` | `'list'` | How the files look |
+| `hideZoneWhenFull` | `boolean` | `false` | The file takes the place of the area. With `multiple`, at `maxFiles`. Needs `onRemove`. |
 | `progressMessage` | `string` | | A line in the area |
 | `disabled`, `readOnly` | `boolean` | From `FormControl` | |
 | `labels` | `Partial<FileUploadLabels>` | | Every word. `size` writes file sizes |
@@ -246,7 +285,7 @@ It returns `field`, `items` (with the `result` of `send`), `isSettled`, `add`, `
 
 - The area is a label for a native file input. Its name is the `FormLabel`, then the text in the area.
 - Refused files are announced right away. Added, done, failed and removed files are announced politely.
-- After a file is removed, focus goes to the next remove button.
+- After a file is removed, focus goes to the next remove button. With `hideZoneWhenFull`, it goes from the area to the file's button and back.
 
 <h2 id="tokens">Tokens</h2>
 
@@ -255,6 +294,7 @@ It returns `field`, `items` (with the `result` of `send`), `isSettled`, `add`, `
 | `file-upload-bg`, `file-upload-bg-active` | Area, and while a file is held over it |
 | `file-upload-border`, `file-upload-radius` | Outline |
 | `file-upload-min-height` | Height of the area |
+| `file-upload-tile-width` | How narrow a picture in the grid gets |
 
 <h2 id="release-notes">Release notes</h2>
 
@@ -262,6 +302,7 @@ It returns `field`, `items` (with the `result` of `send`), `isSettled`, `add`, `
 
 - Added a list of files with `items`, `onRemove`, `onRetry` and `showPreviews`
 - Added `useFileUploads`
+- Added `layout` and `hideZoneWhenFull`
 - Added `minSize`, `maxFiles`, `validate`, `onReject` and `readOnly`
 - Dropped files are checked against `accept` and `multiple` too
 - Fixed sizes in messages, such as "2 MB" for 1.5 MB
