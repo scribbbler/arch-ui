@@ -21,28 +21,28 @@ import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
-export const bowls = ['Blue bowl', 'Tea cup', 'Tall vase'];
+export const start = ['Budget.xlsx', 'Meeting notes.pdf', 'Team photo.jpg'];
 
-export const Shelf = () => {
-  const [pots, setPots] = useState(bowls);
+export const Files = () => {
+  const [files, setFiles] = useState(start);
   const { snackbar } = useSnackbar();
-  const remove = (pot) => {
-    const before = pots;
-    setPots(pots.filter((other) => other !== pot));
-    const bar = snackbar({ message: `${pot} removed`, actionLabel: 'Undo', onAction: () => { setPots(before); bar.close(); } });
+  const remove = (file) => {
+    const before = files;
+    setFiles(files.filter((other) => other !== file));
+    const bar = snackbar({ message: `${file} removed`, actionLabel: 'Undo', onAction: () => { setFiles(before); bar.close(); } });
   };
-  return pots.length
-    ? <List>{pots.map((pot) => <ListItem key={pot} endEnhancer={<Button kind="tertiary" size="compact" aria-label={`Remove ${pot}`} onClick={() => remove(pot)}>Remove</Button>}>{pot}</ListItem>)}</List>
-    : <Button kind="secondary" onClick={() => setPots(bowls)}>Fill the shelf again</Button>;
+  return files.length
+    ? <List>{files.map((file) => <ListItem key={file} endEnhancer={<Button kind="tertiary" size="compact" aria-label={`Remove ${file}`} onClick={() => remove(file)}>Remove</Button>}>{file}</ListItem>)}</List>
+    : <Button kind="secondary" onClick={() => setFiles(start)}>Bring the files back</Button>;
 };
 
-export const CloseStudio = () => {
+export const DeleteProject = () => {
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
   return (
     <>
-      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete the studio</Button>
-      <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" title="Delete Kiln Street?" confirmLabel="Delete studio" cancelLabel="Keep studio">All 24 classes and 310 recipes go away. We can't bring them back.</Dialog>
+      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete project</Button>
+      <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" title="Delete the project Website?" confirmLabel="Delete project" cancelLabel="Keep project">All 24 tasks and 310 files go away. We can't bring them back.</Dialog>
     </>
   );
 };
@@ -54,9 +54,9 @@ Is it already too late, because something failed? Go to [Error handling](/patter
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<SnackbarProvider><Sample><Shelf /></Sample></SnackbarProvider>
+<SnackbarProvider><Sample><Files /></Sample></SnackbarProvider>
 
-Remove a pot. It goes at once, and you can bring it back. Nobody had to answer a question.
+Remove a file. It goes at once, and you can bring it back. Nobody had to answer a question.
 
 ## Confirmation levels
 
@@ -65,22 +65,22 @@ Remove a pot. It goes at once, and you can bring it back. Nobody had to answer a
 | People can easily do it again | Nothing. Just do it. |
 | Something goes away, and you can bring it back | Do it, and offer **Undo** |
 | It can't be brought back | Ask first, in a [dialog](/components/dialog) that names what will be lost |
-| Nothing is lost, but it is physical or important, like opening a kiln or paying | A [sliding button](/components/sliding-button), which needs a slide or two presses |
+| Nothing is lost, but it is physical or important, like unlocking a door or paying | A [sliding button](/components/sliding-button), which needs a slide or two presses |
 
 Undo is best. If you ask each time, people press "Yes" without reading.
 
 ## Confirmation dialogs
 
-<Sample isRow><CloseStudio /></Sample>
+<Sample isRow><DeleteProject /></Sample>
 
-1. **Name the thing in the title.** "Delete Kiln Street?"
+1. **Name the thing in the title.** "Delete the project Website?"
 2. **Say what people lose,** with numbers if you have them.
 3. **Say if it is for good.**
-4. **Repeat the verb on the button.** "Delete studio".
-5. **Say what the other button does.** "Keep studio".
+4. **Repeat the verb on the button.** "Delete project".
+5. **Say what the other button does.** "Keep project".
 
 <Guidance.Grid>
-  <Guidance.Do description="You can choose from the buttons alone."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">Keep recipe</Button><Button kind="dangerPrimary" size="compact">Delete recipe</Button></Inline></Guidance.Do>
+  <Guidance.Do description="You can choose from the buttons alone."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">Keep file</Button><Button kind="dangerPrimary" size="compact">Delete file</Button></Inline></Guidance.Do>
   <Guidance.Dont description="Yes to what? You have to read the question again."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">No</Button><Button kind="dangerPrimary" size="compact">Yes</Button></Inline></Guidance.Dont>
 </Guidance.Grid>
 
@@ -111,18 +111,18 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Button, List, ListItem, SnackbarProvider, useSnackbar } from '@superuikit/components';
 
-function Shelf({ start }: { start: string[] }) {
-  const [pots, setPots] = useState(start);
+function Files({ start }: { start: string[] }) {
+  const [files, setFiles] = useState(start);
   const { snackbar } = useSnackbar();
 
-  const remove = (pot: string) => {
-    const before = pots;
-    setPots(pots.filter((other) => other !== pot));
+  const remove = (file: string) => {
+    const before = files;
+    setFiles(files.filter((other) => other !== file));
     const bar = snackbar({
-      message: `${pot} removed`,
+      message: `${file} removed`,
       actionLabel: 'Undo',
       onAction: () => {
-        setPots(before);
+        setFiles(before);
         bar.close();
       },
     });
@@ -130,16 +130,16 @@ function Shelf({ start }: { start: string[] }) {
 
   return (
     <List>
-      {pots.map((pot) => (
+      {files.map((file) => (
         <ListItem
-          key={pot}
+          key={file}
           endEnhancer={
-            <Button kind="tertiary" size="compact" aria-label={`Remove ${pot}`} onClick={() => remove(pot)}>
+            <Button kind="tertiary" size="compact" aria-label={`Remove ${file}`} onClick={() => remove(file)}>
               Remove
             </Button>
           }
         >
-          {pot}
+          {file}
         </ListItem>
       ))}
     </List>
@@ -149,7 +149,7 @@ function Shelf({ start }: { start: string[] }) {
 export function App() {
   return (
     <SnackbarProvider>
-      <Shelf start={['Blue bowl', 'Tea cup', 'Tall vase']} />
+      <Files start={['Budget.xlsx', 'Meeting notes.pdf', 'Team photo.jpg']} />
     </SnackbarProvider>
   );
 }
@@ -161,9 +161,9 @@ Ask first, when there is no way back:
 import '@superuikit/tokens/css';
 import { Dialog } from '@superuikit/components';
 
-interface DeleteStudioProps { isOpen: boolean; isDeleting: boolean; onClose: () => void; onDelete: () => void }
+interface DeleteProjectProps { isOpen: boolean; isDeleting: boolean; onClose: () => void; onDelete: () => void }
 
-export function DeleteStudio({ isOpen, isDeleting, onClose, onDelete }: DeleteStudioProps) {
+export function DeleteProject({ isOpen, isDeleting, onClose, onDelete }: DeleteProjectProps) {
   return (
     <Dialog
       isOpen={isOpen}
@@ -171,11 +171,11 @@ export function DeleteStudio({ isOpen, isDeleting, onClose, onDelete }: DeleteSt
       onConfirm={onDelete}
       isConfirmLoading={isDeleting}
       variant="danger"
-      title="Delete Kiln Street?"
-      confirmLabel="Delete studio"
-      cancelLabel="Keep studio"
+      title="Delete the project Website?"
+      confirmLabel="Delete project"
+      cancelLabel="Keep project"
     >
-      All 24 classes and 310 recipes go away. We can't bring them back.
+      All 24 tasks and 310 files go away. We can't bring them back.
     </Dialog>
   );
 }

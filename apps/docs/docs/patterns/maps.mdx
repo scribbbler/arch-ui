@@ -21,13 +21,13 @@ import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
 export const places = [
-  { name: 'Studio', address: 'Kiln Street 4', x: 130, y: 110 },
-  { name: 'Clay yard', address: 'Mill Lane 12', x: 290, y: 150 },
-  { name: 'Kiln', address: 'Bridge Road 1', x: 60, y: 250 },
+  { name: 'Library', address: 'Park Street 4', x: 130, y: 110 },
+  { name: 'Post office', address: 'Mill Lane 12', x: 290, y: 150 },
+  { name: 'Bakery', address: 'Bridge Road 1', x: 60, y: 250 },
 ];
 
 export const Example = () => {
-  const [chosen, setChosen] = useState('Studio');
+  const [chosen, setChosen] = useState('Library');
   const [zoom, setZoom] = useState(1);
   return (
     <>
@@ -109,7 +109,7 @@ Write "north" and "left of the bridge", not only "here" or "on the map".
 
 ## Positioning
 
-Put a box over your map and place the parts in it, in pixels from its top left corner. Your map can turn a place into pixels. The function is often called `project` or something like it.
+Put a box over your map and place the components in it, in pixels from its top left corner. Your map can turn a place into pixels. The function is often called `project` or something like it.
 
 ```tsx
 import { useEffect, useState } from 'react';
@@ -122,7 +122,7 @@ interface Place {
   longitude: number;
 }
 
-// The part of your map that this example needs. Rename to match yours.
+// What this example needs from your map. Rename to match yours.
 interface YourMap {
   toPixels: (place: Place) => MapPosition;
   onMove: (listener: () => void) => () => void;
@@ -163,7 +163,7 @@ The numbers are shares of the width and height from the top left corner. If your
 
 ## Stacking order
 
-Later parts lie on top: routes, place markers, map markers, the location dot, labels, then controls.
+Later components lie on top: routes, place markers, map markers, the location dot, labels, then controls.
 
 ## Movable pins
 
@@ -173,12 +173,12 @@ Later parts lie on top: routes, place markers, map markers, the location dot, la
 
 ## Map colors
 
-Each part has a fill and an edge in the opposite color, so one of them shows on a light or a dark map. `MapMarker` needs `hasOutline` for that. On a map that is mostly middle gray neither is certain, so pick a light or a dark map style.
+Each component has a fill and an edge in the opposite color, so one of them shows on a light or a dark map. `MapMarker` needs `hasOutline` for that. On a map that is mostly middle gray neither is certain, so pick a light or a dark map style.
 
 ## Known limits
 
 - Parts don't group or move out of each other's way.
-- With hundreds of places, let the map draw them, and use these parts for the chosen one.
+- With hundreds of places, let the map draw them, and use these components for the chosen one.
 
 </TabItem>
 </Tabs>
