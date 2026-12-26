@@ -235,7 +235,7 @@ test('a component page says when to use something else, and agrees with its own 
     }
     const links = [...(data.instead ?? '').matchAll(/\]\((\/[^)#?]+)/g)].map(([, url]) => url);
     assert.ok(links.length, `${page} has no \`instead\` with a link`);
-    const table = content.match(/^###? When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
+    const table = content.match(/^## When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
     for (const link of links) {
       assert.ok(hasPage(link.slice(1)), `${page} points to ${link}, which isn't there`);
       if (table) assert.ok(table.includes(`(${link})`), `${page}: ${link} is not in its table`);

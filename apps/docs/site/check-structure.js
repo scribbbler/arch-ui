@@ -51,6 +51,9 @@ function findStructureProblems(content, { isComponent }) {
     const instead = RETIRED_HEADINGS.find(([name]) => name.test(title))?.[1];
     if (instead) problems.push(`the heading "${title}" is retired: use ${instead}`);
   }
+  for (const { title, level } of readSections(content)) {
+    if (title === 'When to use something else' && level !== 2) problems.push(`the heading "${title}" is an H${level}, not an H2`);
+  }
   for (const [name] of content.matchAll(RETIRED_TYPES)) problems.push(`${name} is retired: use the name of the code`);
   if (/["“](Use|Build) it["”] (tab|has|shows)|\btab=(use|build)\b/.test(content)) problems.push('it still names the tabs Use it or Build it');
   return problems;

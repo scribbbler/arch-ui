@@ -49,6 +49,11 @@ test('finds a heading or a name from before', () => {
   assert.deepEqual(check(createPage().replace('Text.', '```md\n## Copy this\n```')), []);
 });
 
+test('finds "When to use something else" at another level', () => {
+  assert.deepEqual(check(createPage().replace('Sizes', 'When to use something else')), []);
+  assert.match(check(createPage().replace('## Sizes', '### When to use something else')).join(), /is an H3, not an H2/);
+});
+
 test('get started, foundations, patterns and the guides use the standard names', () => {
   assert.deepEqual(findAll(false), []);
 });
