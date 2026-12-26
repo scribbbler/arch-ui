@@ -37,6 +37,7 @@ import {
   takeOptions,
   type ComboboxOption,
 } from './comboboxOptions';
+import '../page-styles/pageStyles.css';
 import './Combobox.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -106,7 +107,7 @@ export interface ComboboxProps {
   loadError?: string;
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
-  /** Name of the field in a form. Sends the id of each choice. */
+  /** Name of the field in a form. Sends the id of the choice, or of each one with `multi`. */
   name?: string;
   /** Id of the input. Inherited from FormControl. */
   id?: string;
@@ -1042,8 +1043,8 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
         selectedIds.map((id) => (
           <FormValue key={id} name={name} value={id} disabled={disabled} />
         ))}
-
       {!multi && !hasValue && <FormValue name={name} value="" disabled={disabled} />}
+
       {/* The top layer needs no Portal. Other browsers do, so that overlays don't cut the
           list off. */}
       {isInside && listbox}

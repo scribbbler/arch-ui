@@ -15,6 +15,7 @@ import { RequestCloseContext, useAskBeforeClose, type UnsavedChangesProps } from
 import { Button } from '../Button';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type ModalLabels } from './Modal.labels';
+import '../page-styles/pageStyles.css';
 import './Modal.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

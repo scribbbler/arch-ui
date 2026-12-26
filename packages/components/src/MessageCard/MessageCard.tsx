@@ -4,6 +4,7 @@ import { Button, type ButtonKind } from '../Button';
 import { getOwnColorStyle, OWN_COLORS_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type MessageCardLabels } from './MessageCard.labels';
+import '../page-styles/pageStyles.css';
 import './MessageCard.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

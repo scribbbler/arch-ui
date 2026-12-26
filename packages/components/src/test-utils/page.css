@@ -1,0 +1,23 @@
+/* A page with ordinary styles of its own, for page-styles/pageStyles.test.tsx. */
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, a {
+  margin: 1%;
+  color: red;
+  font-family: cursive;
+  font-size: 1%;
+  font-weight: 1;
+  line-height: 1;
+}
+
+article ul li {
+  color: red;
+}
+
+ul, ol {
+  padding: 1%;
+  list-style: square;
+}
+
+a:hover {
+  color: red;
+  text-decoration: blink;
+}

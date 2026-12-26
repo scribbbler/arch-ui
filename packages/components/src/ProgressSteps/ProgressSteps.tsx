@@ -4,6 +4,7 @@ import { VisuallyHidden } from '../VisuallyHidden';
 import { warnOnce } from '../own-colors/warn';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_PROGRESS_STEPS_LABELS, type ProgressStepsLabels } from './ProgressSteps.labels';
+import '../page-styles/pageStyles.css';
 import './ProgressSteps.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */

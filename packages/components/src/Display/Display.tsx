@@ -1,5 +1,6 @@
 import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 import "./Display.css";
+import '../page-styles/pageStyles.css';
 
 type DisplaySize = "large" | "medium" | "small" | "xsmall";
 

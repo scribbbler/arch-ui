@@ -3,6 +3,7 @@ import { OpenInNewIcon } from "@superuikit/icons/OpenInNewIcon";
 import { useWords } from "../Locale/useWords";
 import { DEFAULT_LABELS, type LinkLabels } from "./Link.labels";
 import "./Link.css";
+import '../page-styles/pageStyles.css';
 
 type LinkVariant = "default" | "subtle" | "inverse";
 

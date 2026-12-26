@@ -49,6 +49,7 @@
 
 .superui-bottom-navigation__item:hover {
   color: var(--color-text-default);
+  text-decoration: none;
 }
 
 .superui-bottom-navigation__item:focus-visible {

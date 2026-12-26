@@ -8,6 +8,7 @@ import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { ProgressBar } from '../ProgressBar';
 import type { FileUploadLabels } from './FileUpload.labels';
+import '../page-styles/pageStyles.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 

@@ -3,6 +3,7 @@ import { Skeleton } from '../Skeleton';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type ListLabels } from './List.labels';
+import '../page-styles/pageStyles.css';
 import './List.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

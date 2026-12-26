@@ -7,6 +7,7 @@ import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type SystemBannerLabels } from './SystemBanner.labels';
+import '../page-styles/pageStyles.css';
 import './SystemBanner.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

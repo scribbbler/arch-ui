@@ -7,6 +7,7 @@ import { useAnnouncer } from '../announcer';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type DndListLabels } from './DndList.labels';
 import { scrollNearEdge } from './scrollNearEdge';
+import '../page-styles/pageStyles.css';
 import './DndList.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */

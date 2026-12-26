@@ -1,5 +1,6 @@
 import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 import "./Paragraph.css";
+import '../page-styles/pageStyles.css';
 
 type ParagraphSize = "large" | "medium" | "small" | "xsmall";
 

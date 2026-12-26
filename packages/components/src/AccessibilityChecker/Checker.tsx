@@ -8,6 +8,7 @@ import type { AccessibilityCheckerCorner, AccessibilityCheckerProps } from './Ac
 import { checkPage, type FoundElement, type Problem } from './check';
 import { keepCorner, nextCorner, readCorner, reveal } from './place';
 import { watchPage } from './watchPage';
+import '../page-styles/pageStyles.css';
 import './AccessibilityChecker.css';
 
 /* How many elements of one problem the list shows. */

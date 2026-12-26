@@ -1,0 +1,26 @@
+/* Keeps the text styles of the page out of our headings, paragraphs, lists and links. Many pages
+   have rules such as `h3 { color: … }`. Without this, they win over the color that our heading
+   gets from its card.
+
+   Four :not() count as four element names. That is more than the rules of most pages, and less
+   than one class, so every style of a component wins, whatever the order of the files.
+   See decisions/0059-keep-page-styles-out-of-components.md. */
+
+:where([class^='superui-'], [class*=' superui-']):where(
+    h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, figcaption, a
+  ):not(html):not(head):not(body):not(title) {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+}
+
+:where([class^='superui-'], [class*=' superui-']):where(ul, ol):not(html):not(head):not(body):not(title) {
+  padding: 0;
+  list-style: none;
+}

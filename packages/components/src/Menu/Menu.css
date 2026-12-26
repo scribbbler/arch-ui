@@ -265,6 +265,12 @@
   color: var(--color-text-danger);
 }
 
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-menu__item--danger) {
+  color: var(--color-text-danger);
+  text-decoration: none;
+}
+
 /* ─── Item: disabled ────────────────────────────────────────────────────────── */
 
 .superui-menu__item--disabled {
@@ -293,6 +299,17 @@
 /* ─── Links and people ─────────────────────────────────────────────────────── */
 
 a.superui-menu__item {
+  text-decoration: none;
+}
+
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-menu__item--disabled) {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+}
+
+a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .superui-menu__item--disabled)) {
+  color: var(--color-text-default);
   text-decoration: none;
 }
 

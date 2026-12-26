@@ -2,6 +2,7 @@ import { forwardRef, type ReactNode } from "react";
 import { useWords } from "../Locale/useWords";
 import { DEFAULT_LABELS, type SkipNavLabels } from "./SkipNav.labels";
 import "./SkipNav.css";
+import '../page-styles/pageStyles.css';
 
 export interface SkipNavProps {
   /** The id of the main content element to skip to. */

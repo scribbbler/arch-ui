@@ -20,6 +20,12 @@
   transition: box-shadow var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-tile:not(.superui-tile--disabled)) {
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
 /* A see-through layer, so it works on every background. */
 @media (hover: hover) {
   .superui-tile:hover:not(.superui-tile--disabled) {

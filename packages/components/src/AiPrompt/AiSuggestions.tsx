@@ -3,6 +3,7 @@ import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 import { AiChatFocusContext, moveChatFocus } from '../ai-chat-focus/chatFocus';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_SUGGESTIONS_LABELS, type AiSuggestionsLabels } from './AiPrompt.labels';
+import '../page-styles/pageStyles.css';
 import './AiPrompt.css';
 
 export interface AiSuggestionsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onSelect'> {

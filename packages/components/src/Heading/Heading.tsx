@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import "./Heading.css";
+import '../page-styles/pageStyles.css';
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 type HeadingSize = "xxlarge" | "xlarge" | "large" | "medium" | "small" | "xsmall";

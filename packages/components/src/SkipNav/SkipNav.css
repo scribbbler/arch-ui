@@ -13,6 +13,12 @@
   background: var(--skip-nav-bg);
 }
 
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-skip-nav) {
+  color: var(--skip-nav-text);
+  text-decoration: none;
+}
+
 .superui-skip-nav:focus-visible {
   position: fixed;
   inset-block-start: var(--spacing-component-sm);

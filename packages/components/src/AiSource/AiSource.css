@@ -21,6 +21,12 @@
   vertical-align: middle;
 }
 
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-ai-source) {
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
 .superui-ai-source__number {
   flex-shrink: 0;
   min-inline-size: var(--size-icon-small);

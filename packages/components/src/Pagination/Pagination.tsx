@@ -7,6 +7,7 @@ import { Button, type ButtonSize, type ButtonShape } from '../Button';
 import { Select, type SelectSize } from '../Select';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type PaginationLabels } from './Pagination.labels';
+import '../page-styles/pageStyles.css';
 import './Pagination.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

@@ -7,6 +7,7 @@ import { Button } from '../Button';
 import { Heading } from '../Heading';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_INTRO_LABELS, type AiIntroLabels } from './AiChat.labels';
+import '../page-styles/pageStyles.css';
 import './AiChat.css';
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;

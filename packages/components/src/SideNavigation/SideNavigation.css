@@ -104,6 +104,12 @@
     border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigation__item--disabled)) {
+  color: var(--side-navigation-text);
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .superui-side-navigation__item {
     transition: none;

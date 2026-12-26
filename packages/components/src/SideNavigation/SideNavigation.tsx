@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { useWords } from '../Locale/useWords';
 import { SIDE_NAVIGATION_WORDS } from './SideNavigation.labels';
+import '../page-styles/pageStyles.css';
 import './SideNavigation.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

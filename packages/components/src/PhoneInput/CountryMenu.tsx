@@ -5,6 +5,7 @@ import { Input } from '../Input';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { searchCountries, type Country } from './countries';
 import type { PhoneInputLabels } from './PhoneInput.labels';
+import '../page-styles/pageStyles.css';
 
 /* The menu behind the country button of PhoneInput. Not part of the public API. */
 

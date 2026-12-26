@@ -124,6 +124,7 @@
 
 @media (hover: hover) {
   .superui-message-card__action:hover {
+    color: inherit;
     text-decoration: underline;
   }
 
@@ -179,6 +180,7 @@
 
 .superui-message-card__heading {
   margin: 0;
+  color: inherit;
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
   line-height: var(--typography-scale-heading-xsmall-line-height);
@@ -188,6 +190,7 @@
 
 .superui-message-card__paragraph {
   margin: 0;
+  color: inherit;
   margin-block-start: var(--spacing-component-xs);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);

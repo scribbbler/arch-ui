@@ -5,6 +5,7 @@ import { VisuallyHidden } from '../VisuallyHidden';
 import { useTileGroup } from '../TileGroup/tileGroupContext';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type TileLabels } from './Tile.labels';
+import '../page-styles/pageStyles.css';
 import './Tile.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

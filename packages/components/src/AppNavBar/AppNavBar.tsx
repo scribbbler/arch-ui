@@ -8,6 +8,7 @@ import { MenuButton } from '../MenuButton';
 import { useMenuPlace } from '../placement/useMenuPlace';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AppNavBarLabels } from './AppNavBar.labels';
+import '../page-styles/pageStyles.css';
 import './AppNavBar.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

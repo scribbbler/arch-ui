@@ -14,6 +14,7 @@ import {
 import { RequestCloseContext, useAskBeforeClose, type UnsavedChangesProps } from '../OverlayCloseButton';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type DrawerLabels } from './Drawer.labels';
+import '../page-styles/pageStyles.css';
 import './Drawer.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

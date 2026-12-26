@@ -66,6 +66,12 @@
   outline: none;
 }
 
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-system-banner__press) {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* Covers the banner, so a press anywhere works. */
 .superui-system-banner__press::after {
   content: '';

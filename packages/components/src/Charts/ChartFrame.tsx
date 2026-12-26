@@ -10,6 +10,7 @@ import type { ChartNumberFormat } from './format';
 import { Plot, type PlotProps } from './Plot';
 import { PatternDefs, SlotKey, type Slot } from './Slot';
 import type { ChartSize } from './usePlotSize';
+import '../page-styles/pageStyles.css';
 import './Charts.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

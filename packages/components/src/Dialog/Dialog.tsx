@@ -13,6 +13,7 @@ import {
 import { Button } from '../Button';
 import { useWords } from '../Locale/useWords';
 import { DIALOG_WORDS } from './Dialog.labels';
+import '../page-styles/pageStyles.css';
 import './Dialog.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

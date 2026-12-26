@@ -32,6 +32,16 @@
   border-radius: var(--radius-component-sm);
 }
 
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-link:not(.superui-link--animate-underline)) {
+  text-decoration: underline;
+  text-decoration-thickness: var(--link-underline-width);
+}
+
+a:hover:not(html):where(.superui-link--animate-underline) {
+  text-decoration: none;
+}
+
 /* Default variant */
 .superui-link--default {
   --link-color: var(--color-text-link);

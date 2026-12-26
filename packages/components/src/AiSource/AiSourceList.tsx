@@ -5,6 +5,7 @@ import { VisuallyHidden } from '../VisuallyHidden';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AiSourceLabels } from './AiSource.labels';
 import { isSafeAiLink } from './isSafeAiLink';
+import '../page-styles/pageStyles.css';
 import './AiSource.css';
 
 export interface AiSourceItem {

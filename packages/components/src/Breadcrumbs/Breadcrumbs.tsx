@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import { useWords } from '../Locale/useWords';
 import { BREADCRUMBS_WORDS } from './Breadcrumbs.labels';
+import '../page-styles/pageStyles.css';
 import './Breadcrumbs.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

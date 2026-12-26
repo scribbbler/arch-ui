@@ -27,6 +27,7 @@ import {
   type MenuItem,
 } from './menuItems';
 import { useReorder } from './useReorder';
+import '../page-styles/pageStyles.css';
 import './Menu.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -395,7 +396,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
       const Tag = item.disabled ? 'a' : LinkTag;
       const link = item.disabled ? {} : { href: item.href, target: item.target };
       return (
-        <li key={key} role="none">
+        <li key={key} className="superui-menu__row" role="none">
           <Tag
             {...props}
             {...link}
@@ -422,7 +423,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
     if (!opensSubmenu) return <li key={key} {...props}>{content}</li>;
     return (
       /* The submenu is next to its item and not in it, or its words would be part of the item's name. */
-      <li key={key} role="none">
+      <li key={key} className="superui-menu__row" role="none">
         <div {...props}>{content}</div>
         {isOpen && (
           <Submenu
@@ -453,7 +454,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
     /* An id can't have spaces. */
     const headingId = `${baseId}-${encodeURIComponent(key)}`;
     return (
-      <li key={key} role="none">
+      <li key={key} className="superui-menu__row" role="none">
         <span className="superui-menu__group-header" id={headingId} role="presentation">{item.label}</span>
         <ul className="superui-menu__group" role="group" aria-labelledby={headingId}>
           {entry.entries.map(renderEntry)}

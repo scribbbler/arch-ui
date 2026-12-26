@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import { getOwnColorStyle, OWN_COLORS_CLASS, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
+import '../page-styles/pageStyles.css';
 import './Card.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

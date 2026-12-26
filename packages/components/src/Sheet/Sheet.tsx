@@ -18,6 +18,7 @@ import { ProgressBar } from '../ProgressBar';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type SheetLabels } from './Sheet.labels';
 import { useSheetDrag } from './useSheetDrag';
+import '../page-styles/pageStyles.css';
 import './Sheet.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

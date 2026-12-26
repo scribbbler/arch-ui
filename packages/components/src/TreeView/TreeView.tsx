@@ -1,4 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import '../page-styles/pageStyles.css';
 import './TreeView.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

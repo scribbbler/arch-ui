@@ -8,6 +8,7 @@ import type { Drawing } from './Plot';
 import { round, slotClass, slotFill, SlotKey, usePatternId, type Slot } from './Slot';
 import { textWidth } from './text';
 import type { PlotSize } from './usePlotSize';
+import '../page-styles/pageStyles.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 

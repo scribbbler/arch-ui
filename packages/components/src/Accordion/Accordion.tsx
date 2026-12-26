@@ -1,5 +1,6 @@
 import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
+import '../page-styles/pageStyles.css';
 import './Accordion.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

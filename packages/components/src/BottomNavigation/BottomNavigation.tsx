@@ -4,6 +4,7 @@ import { Sheet } from '../Sheet';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type BottomNavigationLabels } from './BottomNavigation.labels';
+import '../page-styles/pageStyles.css';
 import './BottomNavigation.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

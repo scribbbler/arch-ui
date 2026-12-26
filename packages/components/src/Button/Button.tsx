@@ -1,6 +1,7 @@
 import React, { forwardRef, ElementType, ComponentPropsWithRef } from 'react';
 import { getOwnColorStyle, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
 import type { Accent } from '../Theme';
+import '../page-styles/pageStyles.css';
 import './Button.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */

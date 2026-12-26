@@ -138,6 +138,32 @@
   color: var(--color-action-destructive-quiet-text);
 }
 
+/* A button that is a link keeps its words when a page has a rule such as `a:hover { color: … }`.
+   This counts a little more than that rule, and less than two classes, so the rules below win. */
+a:hover:not(html):where(.superui-button) {
+  text-decoration: none;
+}
+
+a:hover:not(html):where(.superui-button--primary) {
+  color: var(--color-action-primary-text);
+}
+
+a:hover:not(html):where(.superui-button--secondary) {
+  color: var(--color-action-secondary-text);
+}
+
+a:hover:not(html):where(.superui-button--tertiary, .superui-button--minimal) {
+  color: var(--color-action-ghost-text);
+}
+
+a:hover:not(html):where(.superui-button--danger-primary) {
+  color: var(--color-action-destructive-text);
+}
+
+a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--danger-tertiary) {
+  color: var(--color-action-destructive-quiet-text);
+}
+
 /* ─── Accent on one button ───────────────────────────────────────────────────
    The attribute data-own-accent changes what these tokens hold. Primary uses them already.
    The quiet kinds take the darker text step, which can be read on every hover layer. */

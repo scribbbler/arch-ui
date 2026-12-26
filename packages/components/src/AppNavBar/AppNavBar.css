@@ -132,6 +132,7 @@
 
 .superui-app-nav-bar__item:hover {
   color: var(--color-text-default);
+  text-decoration: none;
 }
 
 .superui-app-nav-bar__item--active,
