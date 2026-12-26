@@ -50,6 +50,8 @@ function findAccessibilityTest(folder) {
 const toStoryId = (text) =>
   text
     .replace(/([a-z\d])([A-Z])/g, '$1-$2')
+    /* `OnALightMap` is on-a-light-map, and `XSmall` is x-small. */
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '');

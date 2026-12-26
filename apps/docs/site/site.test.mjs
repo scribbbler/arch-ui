@@ -43,6 +43,11 @@ test('every component page finds its code, its status and its story', () => {
   }
 });
 
+test('a story with a single capital in its name gets the address of Storybook', () => {
+  assert.equal(describePage('avatar').story, 'content-display-avatar--x-small');
+  assert.equal(describePage('map-routes').story, 'maps-maproute--on-a-light-map');
+});
+
 test('an accessibility test is only named when it is there and runs axe', () => {
   for (const page of pages) {
     const { accessibilityTest } = describePage(page);
