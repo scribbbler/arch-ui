@@ -1020,6 +1020,8 @@ export const tokens = {
   "layoutContentWidth": "var(--layout-content-width)",
   "linkUnderlineWidth": "var(--link-underline-width)",
   "listRowHeight": "var(--list-row-height)",
+  "listRowHeightCompact": "var(--list-row-height-compact)",
+  "listPictureWidth": "var(--list-picture-width)",
   "listPaddingX": "var(--list-padding-x)",
   "listPaddingY": "var(--list-padding-y)",
   "listDivider": "var(--list-divider)",
