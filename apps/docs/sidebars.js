@@ -1,275 +1,94 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { COMPONENT_GROUPS, GUIDE_PAGES } from './site/component-groups.js';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+import matter from 'gray-matter';
+
+const DOCS = path.join(HERE, 'docs');
+const findFile = (id) => ['.mdx', '.md'].map((type) => path.join(DOCS, id + type)).find((file) => fs.existsSync(file));
+
+/** Only pages that are written get a place in the menu. */
+const written = (ids) => ids.filter((id) => findFile(id));
+
+const group = (label, ids) => {
+  const items = written(ids);
+  return items.length ? [{ type: 'category', label, items }] : [];
+};
+
+/** Component pages that nobody put in a group. Their own front matter can name one. */
+const listed = [...GUIDE_PAGES, ...COMPONENT_GROUPS.flatMap(({ pages }) => pages)];
+const unlisted = fs
+  .readdirSync(path.join(DOCS, 'components'))
+  .filter((name) => /^[^._].*\.mdx?$/.test(name))
+  .map((name) => name.replace(/\.mdx?$/, ''))
+  .filter((page) => !listed.includes(page))
+  .map((page) => [page, String(matter.read(findFile(`components/${page}`)).data.eyebrow ?? '').toLowerCase()]);
+const joining = (label) => unlisted.filter(([, hint]) => hint === label.toLowerCase()).map(([page]) => page);
+const isKnown = ([, hint]) => COMPONENT_GROUPS.some(({ label }) => label.toLowerCase() === hint);
+
+const toIds = (pages) => pages.map((page) => `components/${page}`);
+
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
-const sidebars = {
+export default {
+  getStarted: written(
+    [
+      'welcome',
+      'set-it-up',
+      'make-it-yours',
+      'dark-mode',
+      'right-to-left',
+      'ai-agents',
+      'whats-new',
+      'how-ready',
+      'questions',
+    ].map((page) => `get-started/${page}`),
+  ),
+
   foundations: [
-    {
-      type: 'category',
-      label: 'About Super UI',
-      collapsed: false,
-      items: [
-        {
-          type: 'doc',
-          id: 'foundations/index',
-          label: 'Welcome',
-        },
-        'intro',
-        'foundations/faqs',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Getting Started',
-      collapsed: false,
-      items: [
-        'getting-started/installation',
-        'getting-started/theming',
-        'getting-started/dark-mode',
-        'getting-started/rtl',
-        'getting-started/agent-usage',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Styles',
-      collapsed: false,
-      items: [
-        'foundations/tokens',
-        'foundations/color',
-        'foundations/typography',
-        'foundations/spacing',
-        'foundations/layout-grids',
-        'foundations/corner-radius',
-        'foundations/border',
-        'foundations/elevation',
-        'foundations/see-through-surfaces',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Expression',
-      collapsed: false,
-      items: [
-        'foundations/illicons',
-        'foundations/icons',
-        'foundations/motion',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Accessibility',
-      collapsed: false,
-      items: [
-        'foundations/accessibility',
-        'foundations/alt-text',
-        'foundations/a11y-first',
-        'components/accessibility-checker',
-        'foundations/screen-readers',
-        'foundations/text-resizing',
-      ],
-    },
+    ...group('Look', [
+      'foundations/color',
+      'foundations/typography',
+      'foundations/spacing',
+      'foundations/corner-radius',
+      'foundations/border',
+      'foundations/elevation',
+      'foundations/layout-grids',
+      'foundations/icons',
+      'foundations/motion',
+      'foundations/design-tokens',
+    ]),
+    ...group('Words', ['foundations/writing']),
+    ...group('Accessibility', [
+      'foundations/accessibility',
+      'foundations/alternative-text',
+      'foundations/screen-readers',
+      'foundations/text-resizing',
+    ]),
   ],
 
   components: [
-    {
-      type: 'doc',
-      id: 'components/index',
-      label: 'Overview',
-    },
-    'components/changelog',
-    'components/status',
-    {
-      type: 'category',
-      label: 'Buttons',
-      collapsed: false,
-      items: [
-        'components/button',
-        'components/button-dock',
-        'components/button-group',
-        'components/floating-button',
-        'components/sliding-button',
-        'components/timed-button',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Input and selection',
-      collapsed: false,
-      items: [
-        'components/calendar',
-        'components/check',
-        'components/date-picker',
-        'components/file-upload',
-        'components/menu',
-        'components/radio',
-        'components/segmented-control',
-        'components/slider',
-        'components/star-rating',
-        'components/stepper',
-        'components/switch',
-        'components/toggle',
-        'components/time-picker',
-        {
-          type: 'category',
-          label: 'Form fields',
-          collapsed: false,
-          items: [
-            'components/select',
-            'components/form-field',
-            'components/input',
-            'components/input-mask',
-            'components/search-field',
-            'components/textarea',
-            'components/combobox',
-            'components/checkbox',
-            'components/pin-code',
-            'components/payment-card',
-            'components/phone-input',
-            'components/country-picker',
-            'components/duration-picker',
-          ],
-        },
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Indicators and status',
-      collapsed: false,
-      items: [
-        'components/badge',
-        'components/empty-state',
-        'components/placeholder',
-        'components/progress-bar',
-        'components/progress-circle',
-        'components/progress-steps',
-        'components/skeleton',
-        'components/spinner',
-        'components/tag',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Content display',
-      collapsed: false,
-      items: [
-        'components/accordion',
-        'components/avatar',
-        'components/carousel',
-        'components/draggable-list',
-        'components/list-item',
-        'components/list',
-        'components/section-heading',
-        'components/tile',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Maps',
-      collapsed: false,
-      items: [
-        'components/location-dot',
-        'components/map-controls',
-        'components/map-labels',
-        'components/map-markers',
-        'components/map-routes',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Messaging',
-      collapsed: false,
-      items: [
-        'components/alert',
-        'components/announcer',
-        'components/banner',
-        'components/dialog',
-        'components/message-card',
-        'components/snackbar',
-        'components/system-banner',
-        'components/toast',
-        'components/tooltip',
-        'components/tour',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Containers and layout',
-      collapsed: false,
-      items: [
-        'components/box',
-        'components/card',
-        'components/divider',
-        'components/drawer',
-        'components/grid',
-        'components/layout',
-        'components/modal',
-        'components/modal-full-screen',
-        'components/modal-sheet',
-        'components/popover',
-        'components/sheet',
-        'components/stack',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Navigation',
-      collapsed: false,
-      items: [
-        'components/breadcrumbs',
-        'components/bottom-navigation',
-        'components/link',
-        'components/mobile-header',
-        'components/navigation-header',
-        'components/page-controls',
-        'components/pagination',
-        'components/side-navigation',
-        'components/tabs',
-        'components/top-navigation',
-        'components/tree-view',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Data and tables',
-      collapsed: false,
-      items: [
-        'components/charts',
-        'components/data-table',
-        'components/long-list',
-        'components/table',
-        'components/table-data',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'AI',
-      collapsed: false,
-      items: [
-        'components/ai-chat',
-        'components/ai-message',
-        'components/ai-prompt',
-        'components/ai-source',
-        'components/ai-feedback',
-      ],
-    },
+    'components/index',
+    'components/which-one-do-i-need',
+    ...COMPONENT_GROUPS.flatMap(({ label, pages }) => group(label, toIds([...pages, ...joining(label)]))),
+    ...group('More', toIds(unlisted.filter((page) => !isKnown(page)).map(([page]) => page))),
   ],
 
   patterns: [
-    'patterns/forms',
-    'patterns/data-tables',
-    'patterns/loading-states',
-    'patterns/error-handling',
-    'patterns/maps',
-    {
-      type: 'category',
-      label: 'AI',
-      collapsed: false,
-      items: [
-        'patterns/ai-when-to-use',
-        'patterns/ai-unsure-answers',
-        'patterns/ai-cannot-help',
-        'patterns/ai-scrolling',
-      ],
-    },
+    ...written([
+      'patterns/forms',
+      'patterns/errors',
+      'patterns/waiting',
+      'patterns/lots-of-data',
+      'patterns/confirm-and-undo',
+      'patterns/maps',
+    ]),
+    ...group('AI', [
+      'patterns/ai-when-to-use',
+      'patterns/ai-unsure-answers',
+      'patterns/ai-cannot-help',
+      'patterns/ai-scrolling',
+    ]),
   ],
 };
-
-module.exports = sidebars;
