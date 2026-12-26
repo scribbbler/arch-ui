@@ -60,11 +60,11 @@ When two things open at once, the right one is on top. A message covers a dialog
 
 <Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-xl" background="color-background-default" radius="radius-component-md"><Boxes items={heights.slice(2)} /></Box></ThemeProvider></Sample>
 
-The shadow is almost gone. A lighter background shows what is on top.
+Shadows stay dark, and are stronger here. They are still hard to see, so what floats also has a lighter background. If it has no border, it gets a thin light edge.
 
 ## Watch out for
 
-- **Shadows hardly show in the dark.** Don't count on them there.
+- **A shadow alone is hard to see in the dark.** Don't count on it there.
 - **One floating thing on top of another** is hard to follow. Close the first one.
 
 ## Make it work for everyone
@@ -95,6 +95,7 @@ The shadow is almost gone. A lighter background shows what is on top.
 <h2 id="rules">Rules</h2>
 
 - Use a component that floats, such as `Popover` or `Menu`, before you make your own.
+- Use a `shadow-floating-` token if the thing has no border. It adds the light edge in dark mode.
 - Always pair a shadow with `color-surface-raised` or `color-surface-overlay`, so it also works in dark mode.
 - Never write a `z-index` number yourself. Use the names below.
 
@@ -106,6 +107,7 @@ The shadow is almost gone. A lighter background shows what is on top.
 | Low | `shadow-component-sm` |
 | Middle | `shadow-component-md` |
 | High | `shadow-component-lg` |
+| Middle and high, without a border | `shadow-floating-sm`, `shadow-floating-lg` |
 | Highest | `shadow-overlay` |
 
 <h2 id="tokens">Tokens</h2>
@@ -116,9 +118,13 @@ The shadow is almost gone. A lighter background shows what is on top.
 |-------|-------|-----|
 | `shadow-component-sm` | 0 1px 4px hsla(0, 0%, 0%, 0.16) | Place markers on a map |
 | `shadow-component-md` | 0 2px 8px hsla(0, 0%, 0%, 0.16) | Map controls and labels |
-| `shadow-component-lg` | 0 4px 16px hsla(0, 0%, 0%, 0.16) | Menu, popover, toast, snackbar, and rows people drag |
+| `shadow-component-lg` | 0 4px 16px hsla(0, 0%, 0%, 0.16) | Menu, popover, toast and snackbar |
+| `shadow-floating-sm` | The same as `shadow-component-md` | Panels of a navigation bar |
+| `shadow-floating-lg` | The same as `shadow-component-lg` | Calendar, floating button, and rows people drag |
 | `shadow-overlay` | 0 8px 24px hsla(0, 0%, 0%, 0.16) | Dialog, modal and drawer |
 | `shadow-sheet` | 0px -16px 48px rgba(0, 0, 0, 0.22) | A sheet that comes up from the bottom |
+
+These are the values in light mode. In dark mode, shadows are 60 to 80% black. The floating ones, the overlay and the sheet also have a white edge of 1 pixel at 20%.
 
 <h3>Backgrounds</h3>
 
@@ -145,7 +151,6 @@ A higher number is on top.
 
 <h2 id="limits">Known limits</h2>
 
-- Shadows have the same value in light and dark. On a dark page they are close to invisible.
 - An element with `transform` or its own `z-index` starts a new order. What is inside it can't come out on top.
 
 <h2 id="accessibility">Accessibility</h2>

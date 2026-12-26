@@ -60,7 +60,6 @@ You don't need a second design. Check the one you have.
 ## Watch out for
 
 - **We don't bring translations.** You add your own.
-- **Some words can't be changed yet.** The names of countries in a phone field are always in English.
 - **Mixed text.** An English name in an Arabic sentence can put a full stop in the wrong place.
 
 </TabItem>
@@ -105,12 +104,15 @@ It worked if the page starts on the right.
 
 | Component | Language of its dates |
 |-----------|-----------------------|
-| `Calendar`, `Datepicker` | American English, until you set `locale="ar"` on them |
+| Calendars, and fields for dates, times, time zones and lengths of time | The `lang` of the page |
+| `CountryPicker`, `PhoneInput` | The names of countries too: the `lang` of the page |
 | `DataTable`, charts | The `lang` of the page |
+
+Set `locale="ar"` on one of them to give it another language. `Timepicker` has `format` for 12 or 24 hours instead. A page from a server starts in American English, and changes when the app starts.
 
 <h2 id="limits">Known limits</h2>
 
-- `PhoneInput` shows country names in English only. The number itself stays left to right.
+- The number in a `PhoneInput` stays left to right.
 - `TreeView` keeps its arrow keys as they are.
 - Icons that point somewhere turn around. Pass `rtl` to turn another one.
 - Nobody who reads from right to left has tested our components yet.

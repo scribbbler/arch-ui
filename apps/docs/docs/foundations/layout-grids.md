@@ -3,7 +3,7 @@ sidebar_label: Layout grids
 title: Layout grids
 description: "How things line up on a page, from a phone to a wide screen."
 keywords: [breakpoints, columns, responsive, margins]
-eyebrow: Styles
+eyebrow: Look
 status: Draft
 hide_title: true
 ---

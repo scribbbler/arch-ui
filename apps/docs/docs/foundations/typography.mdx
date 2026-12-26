@@ -68,6 +68,15 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 
 <Sample><Display size="xsmall">Make it by hand</Display></Sample>
 
+### Numbers in a column
+
+<Sample>
+  <Label isMono>18:45</Label>
+  <Label isMono>09:11</Label>
+</Sample>
+
+Here every letter and number is equally wide, so prices and times line up.
+
 ## Make it helpful
 
 ### Use fewer sizes
@@ -130,6 +139,7 @@ export function ClassIntro() {
 | Paragraph | `<Paragraph size="small">` |
 | Label | `<Label size="small">` |
 | Display | `<Display size="xsmall">` |
+| Letters of equal width | `isMono`, on `Heading`, `Paragraph`, `Label` and `Display` |
 | Code | `<Code>` in a line, `<Code block>` on its own |
 
 <h2 id="examples">Examples</h2>
@@ -145,6 +155,15 @@ export function ClassIntro() {
   letter-spacing: var(--typography-scale-paragraph-small-letter-spacing);
 }
 ```
+
+<h3>Numbers that line up</h3>
+
+```tsx
+<Heading level={2} isMono>$1,234.00</Heading>
+<Label isMono>18:45</Label>
+```
+
+If only the numbers should line up, write `font-variant-numeric: tabular-nums` in your CSS. The words then keep their usual look.
 
 <h2 id="sizes">Sizes</h2>
 

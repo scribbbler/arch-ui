@@ -54,6 +54,7 @@ export default {
       'foundations/corner-radius',
       'foundations/border',
       'foundations/elevation',
+      'foundations/see-through-surfaces',
       'foundations/layout-grids',
       'foundations/icons',
       'foundations/motion',
