@@ -45,7 +45,13 @@ describe('HeaderNavigation styles', () => {
     const nav = screen.getByRole('navigation');
     const styles = getRules(nav).map(({ style }) => style);
     expect(styles.map(({ color }) => color)).toEqual(['var(--color-text-default)']);
-    expect(styles[0].getPropertyValue('padding-inline')).toBe('var(--spacing-component-lg)');
+    expect(styles[0].getPropertyValue('padding-inline')).toBe('var(--header-navigation-padding-x)');
+  });
+
+  it('has styles only for the classes it uses', () => {
+    const classNames = readSource('HeaderNavigation/HeaderNavigation.css').match(/superui-[\w-]+/g);
+    const component = readSource('HeaderNavigation/HeaderNavigation.tsx');
+    expect([...new Set(classNames)].filter((name) => !component.includes(`'${name}'`))).toEqual([]);
   });
 
   it('keeps the link rules weaker than any class, so styled links keep their look', () => {
