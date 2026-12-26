@@ -55,3 +55,19 @@ describe('ProgressSteps styles', () => {
     ]);
   });
 });
+
+describe('ProgressSteps on a narrow screen', () => {
+  const resolve = createStyleResolver(['ProgressSteps/ProgressSteps.css'], { queries: { '(width < 480px)': true } });
+  const size = (count: number) => {
+    render(<ProgressSteps steps={Array.from({ length: count }, (_, index) => ({ label: `Step ${index + 1}` }))} currentStep={0} />);
+    return resolve(screen.getByText('Step 1'), 'font-size');
+  };
+
+  it('has smaller words with five steps, so they stay whole', () => {
+    expect(size(5)).toBe('var(--typography-scale-label-small-font-size)');
+  });
+
+  it('keeps its size with four', () => {
+    expect(size(4)).toBe('var(--typography-scale-label-medium-font-size)');
+  });
+});

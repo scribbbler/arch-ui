@@ -17,3 +17,4 @@
 - PlaceMarker relies on its shadow, like the other parts of a map.
 - Rating, Slider, PaymentCard, charts and the AI components: small corrections of space, weight and corners.
 - Pagination shows fewer page numbers when the row doesn't fit, so the arrows stay on the same line, such as on a phone.
+- ProgressSteps: with five steps or more on a phone, the text is smaller, so words don't break in the middle.
