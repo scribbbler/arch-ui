@@ -1,0 +1,55 @@
+/* Super UI has everything that goes on a map, but no map. These rules draw one. */
+
+.travel-map {
+  position: relative;
+  overflow: hidden;
+  block-size: 100%;
+  background: var(--color-background-subtle);
+}
+
+/* People move the map by scrolling it, with a finger, a mouse or the arrow keys. */
+.travel-map__scroll {
+  overflow: auto;
+  block-size: 100%;
+  scrollbar-width: none;
+}
+
+.travel-map__scroll:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.travel-map__land {
+  position: relative;
+  inline-size: fit-content;
+  margin: auto;
+}
+
+.travel-map__drawing {
+  display: block;
+}
+
+.travel-map__water {
+  fill: var(--color-accent-dark-text-active);
+}
+
+.travel-map__green {
+  fill: var(--color-background-muted);
+}
+
+.travel-map__house {
+  fill: var(--color-background-track);
+}
+
+.travel-map__street {
+  fill: none;
+  stroke: var(--color-surface-base);
+  stroke-width: var(--size-mark-large);
+}
+
+.travel-map__rail {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: var(--size-track-medium);
+  stroke-dasharray: var(--size-mark-medium) var(--size-mark-xsmall);
+}

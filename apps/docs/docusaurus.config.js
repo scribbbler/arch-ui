@@ -79,6 +79,7 @@ const config = {
           { type: 'docSidebar', sidebarId: 'foundations', position: 'left', label: 'Foundations' },
           { type: 'docSidebar', sidebarId: 'components', position: 'left', label: 'Components' },
           { type: 'docSidebar', sidebarId: 'patterns', position: 'left', label: 'Patterns' },
+          { to: '/examples/', position: 'left', label: 'Examples' },
           { type: 'search', position: 'right' },
           // Published next to the docs, but not a Docusaurus route.
           { href: `pathname://${baseUrl}storybook/`, label: 'Storybook', position: 'right' },

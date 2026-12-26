@@ -1,0 +1,44 @@
+/* The pictures are drawn with the accent color of the theme. Another accent gives other pictures. */
+
+.travel-picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.travel-1 {
+  fill: var(--color-surface-base);
+}
+.travel-2 {
+  fill: var(--color-accent-subtle);
+}
+.travel-3 {
+  fill: var(--color-accent-dark-text-active);
+}
+.travel-4 {
+  fill: var(--color-accent-dark-text-hover);
+}
+.travel-5 {
+  fill: var(--color-accent-fill);
+}
+.travel-6 {
+  fill: var(--color-accent-fill-hover);
+}
+.travel-7 {
+  fill: var(--color-accent-fill-active);
+}
+.travel-8 {
+  fill: var(--color-accent-dark-subtle);
+}
+
+.travel-line {
+  fill: none;
+  stroke: var(--color-accent-dark-subtle);
+  stroke-width: var(--border-width-strong);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.travel-line--light {
+  stroke: var(--color-surface-base);
+}

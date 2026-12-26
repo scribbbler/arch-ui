@@ -10,6 +10,7 @@ import { findLocalPaths } from './check-build.js';
 import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents } from './component-groups.js';
 import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
+import { FOLDER as EXAMPLES, createExampleEntries, createExampleText, findPage, readExamples } from './examples.js';
 import { createFinder } from '../src/components/createFinder.ts';
 import { readExports } from './changes.js';
 import { createLlmsFiles } from './llms-text.js';
@@ -323,7 +324,9 @@ test('the files for AI agents have the facts of the code', () => {
   assert.match(guide, /\bcolor-text-subtle\b/);
   assert.match(files['llms/tokens.txt'], /^- spacing-component-lg: \d+px$/m);
   assert.ok(guide.length < 50_000, `llms.txt is ${guide.length} characters: too long to read at once`);
-  assert.doesNotMatch(Object.values(files).join('\n'), /\[object Object\]|: undefined/);
+  /* The code of an example may say `: undefined` itself. */
+  const facts = Object.keys(files).filter((name) => !name.startsWith('llms/examples/'));
+  assert.doesNotMatch(facts.map((name) => files[name]).join('\n'), /\[object Object\]|: undefined/);
 });
 
 test('finds the folder of the person who made the build', () => {
@@ -336,4 +339,68 @@ test('finds the folder of the person who made the build', () => {
   } finally {
     rmSync(folder, { recursive: true });
   }
+});
+
+/* ─── Examples ───────────────────────────────────────────────────────────────── */
+
+const examples = readExamples();
+const tokenNames = new Set(Object.keys(JSON.parse(readFileSync(path.join(ROOT, 'packages/tokens/build/json/tokens.json'), 'utf8'))));
+const exampleFiles = readdirSync(EXAMPLES, { recursive: true }).filter((name) => /\.(tsx?|css|json)$/.test(name) && !path.basename(name).startsWith('.'));
+
+test('an example has all its code, and nothing is left over', () => {
+  assert.deepEqual(examples.map(({ id }) => id), ['website', 'mobile-app', 'dashboard']);
+  const shown = new Set(examples.flatMap(({ files }) => files.map(({ name }) => name)));
+  assert.deepEqual(exampleFiles.filter((name) => !shown.has(name)), ['examples.json']);
+  for (const { id, files } of examples) {
+    const names = new Set(files.map(({ name }) => name));
+    for (const { name, code } of files) {
+      assert.doesNotMatch(code, /packages\/components/, `${id}: ${name}`);
+      for (const [, target] of code.matchAll(/^import (?:[^'"]*? from )?'(\.[^']+)';$/gm)) {
+        const file = path.posix.join(path.posix.dirname(name), target);
+        assert.ok(['', '.ts', '.tsx'].some((type) => names.has(file + type)), `${name} needs ${target}`);
+      }
+      assert.deepEqual(findMissingImports(code), [], name);
+    }
+  }
+});
+
+test('every component in an example leads to a page or a file', () => {
+  const ids = allPages.map(({ file }) => file.replace(/\.mdx?$/, '')).map((id) => ({ id, url: `/${id}/` }));
+  const found = new Set(examples.flatMap(({ folders }) => folders));
+  const withoutPage = [...found].map((folder) => findPage(folder, ids)).filter(({ url }) => !url);
+  assert.deepEqual(withoutPage.map(({ name }) => name).sort(), ['AppShell', 'AspectRatioBox', 'SkipNav']);
+  const files = createLlmsFiles([], 'https://example.com');
+  for (const { file } of withoutPage) assert.ok(files[file.slice(1)], file);
+});
+
+test('an example has no fixed style values and asks nothing of a server', () => {
+  for (const name of exampleFiles.filter((file) => !file.endsWith('.json'))) {
+    const text = readFileSync(path.join(EXAMPLES, name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(text, /\bstyle=|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|document\.cookie|https?:\/\//, name);
+    if (!name.endsWith('.css')) continue;
+    assert.doesNotMatch(text.replace(/^@media.*$/gm, ''), /#[\da-f]{3,8}\b|\b(rgb|hsl)a?\(|\d(px|rem|em)\b/i, name);
+    for (const [, token] of text.matchAll(/var\(--([\w-]+)/g)) assert.ok(tokenNames.has(token) || text.includes(`--${token}:`), `${name}: --${token}`);
+  }
+});
+
+test('the name of the travel business is in one place', () => {
+  const { name } = JSON.parse(readFileSync(path.join(EXAMPLES, 'travel/business.json'), 'utf8'));
+  const folders = ['src', 'site', 'docs'].map((folder) => path.join(DOCS, '..', folder));
+  const found = folders.flatMap((folder) =>
+    readdirSync(folder, { recursive: true })
+      .map((file) => path.join(folder, file))
+      .filter((file) => /\.(tsx?|m?js|json|css|mdx?)$/.test(file) && readFileSync(file, 'utf8').includes(name)),
+  );
+  assert.deepEqual(found.map((file) => path.basename(file)), ['business.json']);
+});
+
+test('AI agents and the search find the examples', () => {
+  const files = createLlmsFiles([], 'https://example.com');
+  for (const example of examples) {
+    const file = `llms/examples/${example.id}.txt`;
+    assert.ok(files['llms.txt'].includes(`https://example.com/${file}`), file);
+    assert.equal(files[file], createExampleText(example, 'https://example.com'));
+    for (const { code } of example.files) assert.ok(files[file].includes(code.trimEnd()));
+  }
+  assert.deepEqual(createExampleEntries().map(({ url }) => url), examples.map(({ url }) => url));
 });
