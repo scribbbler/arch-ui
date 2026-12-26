@@ -90,7 +90,7 @@ describe.each(['light', 'dark'] as const)('Dialog colors in the %s theme', (them
   it('shows the round surface behind an icon', () => {
     render(<Dialog isOpen onClose={() => undefined} onConfirm={() => undefined} title="Title" icon={<svg data-testid="icon" />} />);
     const resolveStyle = resolverFor(false);
-    const surface = resolveStyle(screen.getByTestId('icon').parentElement!, 'background-color');
+    const surface = resolveStyle(screen.getByTestId('icon').parentElement as HTMLElement, 'background-color');
     const panel = resolveStyle(screen.getByRole('alertdialog'), 'background-color');
     expect(contrast(surface, [panel], theme)).toBeGreaterThan(1.1);
   });
