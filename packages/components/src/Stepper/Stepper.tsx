@@ -169,6 +169,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     'superui-stepper',
     `superui-stepper--${size}`,
     isInvalid && 'superui-stepper--invalid',
+    disabled && 'superui-stepper--disabled',
     className,
   ]
     .filter(Boolean)

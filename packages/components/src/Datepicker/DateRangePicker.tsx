@@ -1,16 +1,18 @@
-import React, { forwardRef, useId, useImperativeHandle, useRef } from 'react';
+import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from 'react';
 import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { Button } from '../Button';
 import { CalendarView, NO_RANGE, useKeptValue, type DateRange, type QuickChoice } from '../Calendar';
-import { formatDay, getPattern, isRangeAllowed, orderRange } from '../date-utils/dates';
+import { formatDay, formatTime, getPattern, isRangeAllowed, isSameDay, orderRange, parseTime } from '../date-utils/dates';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { Skeleton } from '../Skeleton';
+import { Timepicker } from '../Timepicker';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import type { DateFieldOptions } from './Datepicker';
 import { DEFAULT_DATEPICKER_LABELS } from './Datepicker.labels';
-import { getStatus, readDate, skeletonHeights } from './dateField';
+import { FIVE, getLastTime, getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
 import { useCalendarPopup } from './useCalendarPopup';
 import './Datepicker.css';
 
@@ -25,9 +27,21 @@ export interface DateRangePickerProps
   defaultValue?: DateRange;
   /** Called after each choice. After the first one, `end` is null. */
   onChange?: (range: DateRange) => void;
+  /** Asks for a start and an end time as well. The end is always later than the start. */
+  showTime?: boolean;
+  /** 12 or 24 hours, with `showTime`. Defaults to '12'. */
+  timeFormat?: '12' | '24';
+  /** Minutes between the times in the lists, with `showTime`. Defaults to 30. */
+  timeStep?: number;
   /** Buttons that choose a range, such as "Next 7 days". */
   quickChoices?: QuickChoice<DateRange>[];
 }
+
+/* ─── Helpers ────────────────────────────────────────────────────────────────── */
+
+const HOUR = 60;
+
+const addMinutes = (date: Date, count: number) => new Date(date.getTime() + count * 60_000);
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -35,7 +49,7 @@ export interface DateRangePickerProps
  * DateRangePicker
  *
  * Two fields for a start and an end date, with one calendar. People type the dates, or
- * choose both in the calendar. The `id` goes to the first field, so a label can point at it.
+ * choose both in the calendar. With `showTime` they also give a time for each. The `id` goes to the first field, so a label can point at it.
  *
  * @example
  * <DateRangePicker
@@ -58,6 +72,9 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     months = 2,
     showMonthLists,
     quickChoices,
+    showTime = false,
+    timeFormat = '12',
+    timeStep = 30,
     disabled: disabledProp,
     readOnly: readOnlyProp,
     clearable = false,
@@ -95,6 +112,8 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
   const { disabled, readOnly } = field;
   const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange);
   const { start, end } = value;
+  /* The times for days that people haven't chosen yet, in minutes. */
+  const [times, setTimes] = useState({ start: NINE, end: FIVE });
 
   const rootRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
@@ -107,31 +126,71 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
 
   /* ── Text ── */
 
-  const format = (date: Date) => formatDay(date, formatString);
+  const format = (date: Date) =>
+    formatDay(date, formatString) + (showTime ? `, ${formatTime(getMinutes(date), timeFormat)}` : '');
 
-  const read = (typed: string, other: Date | null): Reading<Date> => {
-    const reading = readDate(typed, { pattern: formatString, locale: locale ?? 'en-US', limits, labels: text });
-    if ('value' in reading && other && !isRangeAllowed(reading.value, other, limits)) return { error: text.notAvailable };
-    return reading;
+  const startMinutes = getMinutes(start, times.start);
+  const endMinutes = getMinutes(end, times.end);
+
+  const read = (typed: string, name: 'start' | 'end'): Reading<Date> => {
+    const [dayText, timeText] = showTime ? splitTime(typed) : [typed, null];
+    const reading = readDate(dayText as string, { pattern: formatString, locale: locale ?? 'en-US', limits, labels: text });
+    if ('error' in reading) return reading;
+    const other = name === 'start' ? end : start;
+    if (other && !isRangeAllowed(reading.value, other, limits)) return { error: text.notAvailable };
+    if (!showTime) return reading;
+    const minutes = timeText ? parseTime(timeText) : name === 'start' ? startMinutes : endMinutes;
+    if (minutes === null) return { error: text.notADate(format(withTime(minDate ?? new Date(), NINE))) };
+    const date = withTime(reading.value, minutes);
+    /* A range has to take some time. */
+    if (other && date.getTime() === other.getTime()) {
+      return { error: name === 'start' ? text.tooLate(format(addMinutes(date, -timeStep))) : text.tooEarly(format(addMinutes(date, timeStep))) };
+    }
+    return { value: date };
+  };
+
+  const change = (next: DateRange) => {
+    setTimes({ start: getMinutes(next.start, startMinutes), end: getMinutes(next.end, endMinutes) });
+    setValue(next);
   };
 
   /** Puts a range that was typed backwards the right way around. */
-  const setBoth = (first: Date | null, last: Date | null) =>
-    setValue(first && last ? orderRange(first, last) : { start: first, end: last });
+  const setBoth = (first: Date | null, last: Date | null) => {
+    if (!first || !last) change({ start: first, end: last });
+    else if (showTime) change(first <= last ? { start: first, end: last } : { start: last, end: first });
+    else change(orderRange(first, last));
+  };
+
+  /**
+   * Puts times on the chosen days. On one day, an end that isn't after the start moves along
+   * with it.
+   */
+  const setDaysAndTimes = (days: DateRange, startAt: number, endAt: number) => {
+    const isOneDay = isSameDay(days.start, days.end);
+    const length = endMinutes > startMinutes ? endMinutes - startMinutes : HOUR;
+    const safeEnd = isOneDay && endAt <= startAt ? Math.min(startAt + length, lastTime) : endAt;
+    setTimes({ start: startAt, end: safeEnd });
+    if (!days.start && !days.end) return;
+    setValue({
+      start: days.start && withTime(days.start, startAt),
+      end: days.end && withTime(days.end, safeEnd),
+    });
+  };
 
   const typedStart = useTypedText({
     value: start,
     format,
-    read: (typed) => read(typed, end),
+    read: (typed) => read(typed, 'start'),
     onCommit: (date) => setBoth(date, end),
   });
   const typedEnd = useTypedText({
     value: end,
     format,
-    read: (typed) => read(typed, start),
+    read: (typed) => read(typed, 'end'),
     onCommit: (date) => setBoth(start, date),
   });
   const error = typedStart.error || typedEnd.error;
+  const lastTime = getLastTime(timeStep);
 
   if (preloading) {
     return <Skeleton width="100%" height={skeletonHeights[size]} />;
@@ -175,12 +234,40 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     );
   };
 
+  const renderTime = (name: 'start' | 'end') => {
+    const isOneDay = isSameDay(start, end);
+    const isStart = name === 'start';
+    const labelId = `${errorId}-${name}`;
+    return (
+      <div className="superui-datepicker__time-field">
+        <span id={labelId} className="superui-datepicker__time-label">{isStart ? text.startTime : text.endTime}</span>
+        <Timepicker
+          aria-labelledby={labelId}
+          size="compact"
+          format={timeFormat}
+          step={timeStep}
+          value={formatTime(isStart ? startMinutes : endMinutes, timeFormat)}
+          /* On one day, there has to be a later time left for the end. */
+          maxTime={isStart && isOneDay ? formatTime(lastTime - 1, '24') : undefined}
+          startTime={!isStart && isOneDay ? formatTime(startMinutes, '24') : undefined}
+          onChange={(time) => {
+            const minutes = parseTime(time ?? '');
+            if (minutes === null) return;
+            reset();
+            setDaysAndTimes(value, isStart ? minutes : startMinutes, isStart ? endMinutes : minutes);
+          }}
+        />
+      </div>
+    );
+  };
+
   const classes = [
     'superui-datepicker',
     'superui-datepicker--range',
     'superui-popup-scope',
     `superui-datepicker--${size}`,
     complete && 'superui-datepicker--complete',
+    field.positive && 'superui-datepicker--positive',
     incomplete && 'superui-datepicker--incomplete',
     loading && 'superui-datepicker--loading',
     className,
@@ -214,7 +301,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
           clear={clearable && canChange && !isEmpty ? text.clear : undefined}
           onClear={() => {
             reset();
-            setValue(NO_RANGE);
+            change(NO_RANGE);
             startRef.current?.focus();
           }}
           opener={
@@ -244,13 +331,24 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
               quickChoices={quickChoices}
               labels={text}
               takesFocus
-              onTabOut={popup.handleTabOut}
+              onTabOut={showTime ? undefined : popup.handleTabOut}
               onPick={(next) => {
                 reset();
-                setValue(next);
+                if (showTime) {
+                  setDaysAndTimes(next, startMinutes, endMinutes);
+                  return;
+                }
+                change(next);
                 if (next.start && next.end) popup.close();
               }}
             />
+            {showTime && (
+              <div className="superui-datepicker__time superui-datepicker__time--range">
+                {renderTime('start')}
+                {renderTime('end')}
+                <Button size="compact" onClick={popup.close}>{text.done}</Button>
+              </div>
+            )}
           </div>
         </OutsideFormControl>
       )}

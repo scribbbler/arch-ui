@@ -18,7 +18,7 @@ import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
 import { DEFAULT_DATEPICKER_LABELS, type DatepickerLabels } from './Datepicker.labels';
-import { getStatus, readDate, skeletonHeights } from './dateField';
+import { getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
 import { useCalendarPopup } from './useCalendarPopup';
 import './Datepicker.css';
 
@@ -77,25 +77,6 @@ export interface DatepickerProps extends DateFieldOptions {
   /** Buttons that choose a day, such as "Tomorrow". */
   quickChoices?: QuickChoice<Date>[];
 }
-
-/* ─── Helpers ────────────────────────────────────────────────────────────────── */
-
-/** The time for a day that people choose before they choose a time, in minutes. */
-const NINE = 9 * 60;
-
-const getMinutes = (date: Date | null) => (date ? date.getHours() * 60 + date.getMinutes() : NINE);
-
-const withTime = (day: Date, minutes: number) => {
-  const date = new Date(day);
-  date.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
-  return date;
-};
-
-/** Splits "03/14/2026, 9:30 AM" before its time. */
-const splitTime = (text: string) => {
-  const found = /^(.*?)[\s,]+(\d{1,2}[:.h]\d{2}\s*(?:[ap]\.?m?\.?)?|\d{1,2}\s*[ap]\.?m\.?)$/i.exec(text.trim());
-  return found ? [found[1], found[2]] : [text, null];
-};
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -241,6 +222,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     `superui-datepicker--${size}`,
     status && 'superui-datepicker--has-icon',
     complete && 'superui-datepicker--complete',
+    field.positive && 'superui-datepicker--positive',
     incomplete && 'superui-datepicker--incomplete',
     loading && 'superui-datepicker--loading',
     className,

@@ -200,6 +200,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     `superui-timepicker--${size}`,
     trailingIcon && 'superui-timepicker--has-icon',
     complete && 'superui-timepicker--complete',
+    field.positive && 'superui-timepicker--positive',
     incomplete && 'superui-timepicker--incomplete',
     loading && 'superui-timepicker--loading',
     className,

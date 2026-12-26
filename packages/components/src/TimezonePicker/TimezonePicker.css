@@ -28,6 +28,9 @@
   color: var(--color-field-text);
   caret-color: var(--color-field-text);
   font-family: inherit;
+  /* "London (UTC+00:00)" keeps its order in a page that reads from right to left. */
+  text-align: -webkit-match-parent;
+  unicode-bidi: plaintext;
   outline: none;
   transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
@@ -61,6 +64,7 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
+.superui-timezone-picker--positive .superui-timezone-picker__input,
 .superui-timezone-picker--complete .superui-timezone-picker__input {
   border-color: var(--color-field-border-success);
 }
@@ -83,6 +87,7 @@
   outline-offset: calc(-1 * var(--border-width-strong));
 }
 
+.superui-timezone-picker--positive .superui-timezone-picker__input[data-typing]:focus,
 .superui-timezone-picker--complete .superui-timezone-picker__input[data-typing]:focus {
   outline-color: var(--color-field-border-success);
 }

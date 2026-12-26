@@ -10,6 +10,8 @@ export interface DatepickerLabels extends CalendarLabels {
   startDate: string;
   endDate: string;
   time: string;
+  startTime: string;
+  endTime: string;
   /** Closes the calendar after people choose a day and a time. */
   done: string;
   /** Shown when the typed text isn't a date. `example` is written the right way. */
@@ -30,6 +32,8 @@ export const DEFAULT_DATEPICKER_LABELS: DatepickerLabels = {
   startDate: 'Start date',
   endDate: 'End date',
   time: 'Time',
+  startTime: 'Start time',
+  endTime: 'End time',
   done: 'Done',
   notADate: (example) => `Write a date like ${example}`,
   tooEarly: (first) => `Choose ${first} or later`,

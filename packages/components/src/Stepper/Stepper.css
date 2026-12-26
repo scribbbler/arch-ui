@@ -70,6 +70,11 @@
   padding-inline: var(--spacing-component-sm);
 }
 
+/* Without typing there is no field to turn gray. */
+.superui-stepper--disabled .superui-stepper__value {
+  color: var(--color-field-text-disabled);
+}
+
 /* ─── Value sizes — match button sizes ────────────────────────────────────── */
 
 .superui-stepper--mini .superui-stepper__value {
@@ -143,5 +148,9 @@
 @media (forced-colors: active) {
   .superui-stepper .superui-stepper__button.superui-stepper__button:where(:not(:focus-visible)) {
     outline: none;
+  }
+
+  .superui-stepper--disabled .superui-stepper__value {
+    color: GrayText;
   }
 }

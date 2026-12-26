@@ -56,6 +56,17 @@ export const WithTime: Story = {
   args: { allowTyping: true, showTime: true, 'aria-label': 'Firing' },
 };
 
+export const RangeWithTimes: Story = {
+  render: () => (
+    <DateRangePicker
+      aria-label="Studio booking"
+      showTime
+      clearable
+      defaultValue={{ start: new Date(2026, 2, 12, 10), end: new Date(2026, 2, 12, 13) }}
+    />
+  ),
+};
+
 export const ReadOnly: Story = {
   args: { readOnly: true, value: new Date(2026, 2, 12), 'aria-label': 'Class date' },
 };

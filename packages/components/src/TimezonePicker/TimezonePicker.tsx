@@ -282,6 +282,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     `superui-timezone-picker--${size}`,
     trailingIcon && 'superui-timezone-picker--has-icon',
     complete && 'superui-timezone-picker--complete',
+    field.positive && 'superui-timezone-picker--positive',
     incomplete && 'superui-timezone-picker--incomplete',
     loading && 'superui-timezone-picker--loading',
     className,

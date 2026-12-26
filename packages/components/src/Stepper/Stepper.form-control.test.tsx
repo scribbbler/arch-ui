@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { FormControl, FormErrorMessage, FormHelperText, FormLabel } from '../FormControl';
 import { Rating } from '../Rating';
+import { createStyleResolver } from '../test-utils/cascade';
 import { Stepper } from './Stepper';
 
 const onChange = vi.fn();
@@ -79,4 +80,13 @@ describe('Stepper and Rating in a FormControl', () => {
     render(<FormControl id="f" disabled><FormLabel>Class</FormLabel><Rating isCompact value={4.7} /></FormControl>);
     expect(screen.getByRole('img', { name: '4.7 out of 5' })).not.toHaveAttribute('id');
   });
+});
+
+it('shows its number in gray when disabled, also without typing', () => {
+  const resolveStyle = createStyleResolver(['Stepper/Stepper.css']);
+  const { container, rerender } = render(<Stepper value={2} onChange={() => undefined} />);
+  const number = () => container.querySelector('.superui-stepper__value') as HTMLElement;
+  expect(resolveStyle(number(), 'color')).toBe('var(--color-text-default)');
+  rerender(<Stepper disabled value={2} onChange={() => undefined} />);
+  expect(resolveStyle(number(), 'color')).toBe('var(--color-field-text-disabled)');
 });

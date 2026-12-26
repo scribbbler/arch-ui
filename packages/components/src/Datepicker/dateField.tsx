@@ -25,6 +25,33 @@ export function getStatus({ loading, complete, incomplete }: { loading?: boolean
   );
 }
 
+/* ─── Times ──────────────────────────────────────────────────────────────────── */
+
+/** The time for a day that people choose before they choose a time, in minutes. */
+export const NINE = 9 * 60;
+/** The same, for the end of a range. */
+export const FIVE = 17 * 60;
+
+export const getMinutes = (date: Date | null, otherwise = NINE) =>
+  date ? date.getHours() * 60 + date.getMinutes() : otherwise;
+
+export const withTime = (day: Date, minutes: number) => {
+  const date = new Date(day);
+  date.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
+  return date;
+};
+
+/** The last time in a list with this many minutes between the times. */
+export const getLastTime = (step: number) => Math.floor((24 * 60 - 1) / step) * step;
+
+/** Splits "03/14/2026, 9:30 AM" before its time. */
+export const splitTime = (text: string) => {
+  const found = /^(.*?)[\s,]+(\d{1,2}[:.h]\d{2}\s*(?:[ap]\.?m?\.?)?|\d{1,2}\s*[ap]\.?m\.?)$/i.exec(text.trim());
+  return found ? [found[1], found[2]] : [text, null];
+};
+
+/* ─── Reading ────────────────────────────────────────────────────────────────── */
+
 /** Reads a typed date and checks it against the limits. */
 export function readDate(
   text: string,

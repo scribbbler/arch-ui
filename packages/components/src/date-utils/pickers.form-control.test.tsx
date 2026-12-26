@@ -6,6 +6,7 @@ import { DateRangePicker, Datepicker } from '../Datepicker';
 import { FormControl, FormErrorMessage, FormHelperText, FormLabel } from '../FormControl';
 import { Timepicker } from '../Timepicker';
 import { TimezonePicker } from '../TimezonePicker';
+import { createStyleResolver } from '../test-utils/cascade';
 
 const day = new Date(2026, 2, 12);
 
@@ -109,5 +110,30 @@ describe('date and time fields in a FormControl', () => {
       expect(inner).not.toBeRequired();
     });
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('a FormControl with good news', () => {
+  const resolveStyle = createStyleResolver([
+    'typed-field/typed-field.css',
+    'Datepicker/Datepicker.css',
+    'Timepicker/Timepicker.css',
+    'TimezonePicker/TimezonePicker.css',
+  ]);
+
+  it.each(all)('%s has a green outline, which an error takes away', (_, field) => {
+    const { rerender } = render(<FormControl id="f" positive>{field}</FormControl>);
+    getInputs().forEach((input) =>
+      expect(resolveStyle(input, 'border-color')).toBe('var(--color-field-border-success)')
+    );
+    rerender(<FormControl id="f" positive invalid>{field}</FormControl>);
+    getInputs().forEach((input) =>
+      expect(resolveStyle(input, 'border-color')).toBe('var(--color-field-border-danger)')
+    );
+  });
+
+  it.each(all)('%s keeps numbers in order in a page that reads from right to left', (_, field) => {
+    render(<FormControl id="f">{field}</FormControl>);
+    getInputs().forEach((input) => expect(resolveStyle(input, 'unicode-bidi')).toBe('plaintext'));
   });
 });

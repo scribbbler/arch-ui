@@ -46,7 +46,8 @@
       "DateRangePicker is a group with two named fields. Give it an aria-label or aria-labelledby. After the first day, screen readers hear that the end date comes next.",
       "See Calendar for blocked days and ranges.",
       "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it.",
-      "In a FormControl, the field takes its id, label, messages and states. DateRangePicker gives the label to the pair, and the id to the first field."
+      "In a FormControl, the field takes its id, label, messages and states. DateRangePicker gives the label to the pair, and the id to the first field.",
+      "With showTime, the calendar stays open until people press Done. In a range on one day, the list for the end starts after the start time, and an end that would come first moves along."
     ]
   },
   "props": {
@@ -113,7 +114,7 @@
     "showTime": {
       "type": "boolean",
       "default": false,
-      "description": "Asks for a time as well, below the calendar. Not in DateRangePicker."
+      "description": "Asks for a time as well, below the calendar. DateRangePicker asks for a start and an end time."
     },
     "timeFormat": {
       "type": "'12' | '24'",
@@ -201,7 +202,8 @@
     "dont": [
       "Do not put a Datepicker and a Timepicker side by side for one moment. Use showTime.",
       "Do not omit a label — provide aria-label if no visible label is present.",
-      "Do not set minDate after maxDate."
+      "Do not set minDate after maxDate.",
+      "Do not use minDate and maxDate for opening hours. They are whole days."
     ]
   },
   "tokens": [
@@ -255,6 +257,7 @@
     "size-control-xsmall",
     "size-icon-medium",
     "size-icon-small",
+    "size-slot-large",
     "spacing-component-lg",
     "spacing-component-md",
     "spacing-component-sm",
@@ -273,6 +276,9 @@
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-font-weight",
     "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",
