@@ -40,6 +40,7 @@ const sidebars = {
         'foundations/corner-radius',
         'foundations/border',
         'foundations/elevation',
+        'foundations/see-through-surfaces',
       ],
     },
     {
@@ -82,6 +83,7 @@ const sidebars = {
         'components/button',
         'components/button-dock',
         'components/button-group',
+        'components/floating-button',
         'components/sliding-button',
         'components/timed-button',
       ],

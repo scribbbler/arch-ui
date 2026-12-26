@@ -664,3 +664,11 @@ export {
   type UseInputMaskOptions,
   type UseInputMaskResult,
 } from "./input-mask";
+
+export {
+  FloatingButton,
+  type FloatingButtonProps,
+  type FloatingButtonKind,
+  type FloatingButtonSize,
+  type FloatingButtonCorner,
+} from "./FloatingButton";

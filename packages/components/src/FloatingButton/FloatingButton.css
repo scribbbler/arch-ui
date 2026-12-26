@@ -1,0 +1,202 @@
+/* FloatingButton — Super UI component styles
+   It is a Button with its own colors, sizes and place. The class is repeated, so these rules win
+   over those of Button in any order of the stylesheets. See decisions/0049 and 0050. */
+
+.superui-floating-button.superui-floating-button {
+  gap: var(--floating-button-gap);
+  padding: 0;
+  border-radius: var(--floating-button-radius);
+  box-shadow: var(--floating-button-shadow);
+  background-color: var(--superui-floating-bg);
+  color: var(--superui-floating-text);
+}
+
+/* ─── Colors ─────────────────────────────────────────────────────────────────── */
+
+.superui-floating-button--primary {
+  --superui-floating-bg: var(--floating-button-bg-primary);
+  --superui-floating-text: var(--floating-button-text-primary);
+  --superui-floating-hover: var(--color-background-inverse-hover);
+  --superui-floating-active: var(--color-background-inverse-active);
+}
+
+.superui-floating-button--neutral {
+  --superui-floating-bg: var(--floating-button-bg-neutral);
+  --superui-floating-text: var(--floating-button-text-neutral);
+  --superui-floating-hover: var(--color-background-hover);
+  --superui-floating-active: var(--color-background-active);
+}
+
+.superui-floating-button--accent {
+  --superui-floating-bg: var(--floating-button-bg-accent);
+  --superui-floating-text: var(--floating-button-text-accent);
+  --superui-floating-hover: var(--color-accent-layer-hover);
+  --superui-floating-active: var(--color-accent-layer-active);
+}
+
+@media (hover: hover) {
+  .superui-floating-button.superui-floating-button:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-image: linear-gradient(var(--superui-floating-hover) 0 0);
+  }
+}
+
+.superui-floating-button.superui-floating-button:active:not(:disabled):not([aria-disabled="true"]) {
+  background-image: linear-gradient(var(--superui-floating-active) 0 0);
+}
+
+.superui-floating-button.superui-floating-button .superui-button__spinner {
+  color: inherit;
+}
+
+/* ─── See-through ────────────────────────────────────────────────────────────── */
+/* The blur is only for calm. The words are readable without it, on white and on black. */
+
+.superui-floating-button--see-through {
+  backdrop-filter: blur(var(--size-blur-surface));
+}
+
+.superui-floating-button--see-through.superui-floating-button--neutral {
+  --superui-floating-bg: var(--floating-button-bg-neutral-translucent);
+}
+
+.superui-floating-button--see-through.superui-floating-button--primary {
+  --superui-floating-bg: color-mix(
+    in srgb,
+    var(--floating-button-bg-primary) calc(var(--floating-button-opacity-primary) * 100%),
+    transparent
+  );
+}
+
+/* The darkest step, so words stay readable when a white picture shines through. */
+.superui-floating-button--see-through.superui-floating-button--accent {
+  --superui-floating-bg: color-mix(
+    in srgb,
+    var(--floating-button-bg-accent-translucent) calc(var(--floating-button-opacity-accent) * 100%),
+    transparent
+  );
+  /* A black accent gets lighter under the pointer, which is too much with a picture behind it. */
+  --superui-floating-hover: var(--color-background-hover);
+  --superui-floating-active: var(--color-background-active);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .superui-floating-button--see-through {
+    backdrop-filter: none;
+  }
+
+  .superui-floating-button--see-through.superui-floating-button--neutral {
+    --superui-floating-bg: var(--floating-button-bg-neutral);
+  }
+
+  .superui-floating-button--see-through.superui-floating-button--primary {
+    --superui-floating-bg: var(--floating-button-bg-primary);
+  }
+
+  .superui-floating-button--see-through.superui-floating-button--accent {
+    --superui-floating-bg: var(--floating-button-bg-accent);
+  }
+}
+
+/* ─── Sizes ──────────────────────────────────────────────────────────────────── */
+
+.superui-floating-button--mini { --superui-floating-size: var(--floating-button-size-xsmall); --superui-floating-icon: var(--size-icon-medium); }
+.superui-floating-button--compact { --superui-floating-size: var(--floating-button-size-small); --superui-floating-icon: var(--size-icon-medium); }
+.superui-floating-button--default { --superui-floating-size: var(--floating-button-size-medium); --superui-floating-icon: var(--size-icon-large); }
+.superui-floating-button--large { --superui-floating-size: var(--floating-button-size-large); --superui-floating-icon: var(--size-icon-large); }
+.superui-floating-button--xlarge { --superui-floating-size: var(--floating-button-size-xlarge); --superui-floating-icon: var(--size-icon-xlarge); }
+
+.superui-floating-button.superui-floating-button {
+  min-block-size: var(--superui-floating-size);
+  min-inline-size: var(--superui-floating-size);
+}
+
+.superui-floating-button.superui-floating-button .superui-button__enhancer svg {
+  inline-size: var(--superui-floating-icon);
+  block-size: var(--superui-floating-icon);
+}
+
+/* A long label wraps, so it never leaves the window. */
+.superui-floating-button--with-label.superui-floating-button {
+  max-inline-size: calc(100vw - 2 * var(--floating-button-offset));
+  padding: var(--floating-button-gap) var(--floating-button-padding-x);
+  white-space: normal;
+  text-align: start;
+}
+
+.superui-floating-button--with-label.superui-floating-button:is(.superui-floating-button--large, .superui-floating-button--xlarge) {
+  padding-inline: var(--floating-button-padding-x-large);
+  font-size: var(--typography-scale-label-large-font-size);
+  line-height: var(--typography-scale-label-large-line-height);
+}
+
+.superui-floating-button--with-label.superui-floating-button--mini {
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-floating-button--circle.superui-floating-button {
+  border-radius: var(--radius-component-full);
+}
+
+/* ─── Place ──────────────────────────────────────────────────────────────────── */
+/* The safe area keeps it off the home bar, the camera and round corners. Both sides count, so it
+   works in either reading direction. */
+
+.superui-floating-button--corner.superui-floating-button {
+  position: fixed;
+  z-index: var(--z-semantic-sticky);
+}
+
+.superui-floating-button--in-parent.superui-floating-button {
+  position: absolute;
+  max-inline-size: calc(100% - 2 * var(--floating-button-offset));
+}
+
+.superui-floating-button:is(.superui-floating-button--bottom-end, .superui-floating-button--bottom-start) {
+  inset-block-end: max(var(--floating-button-offset), env(safe-area-inset-bottom));
+}
+
+.superui-floating-button:is(.superui-floating-button--top-end, .superui-floating-button--top-start) {
+  inset-block-start: max(var(--floating-button-offset), env(safe-area-inset-top));
+}
+
+.superui-floating-button:is(.superui-floating-button--bottom-end, .superui-floating-button--top-end) {
+  inset-inline-end: max(var(--floating-button-offset), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.superui-floating-button:is(.superui-floating-button--bottom-start, .superui-floating-button--top-start) {
+  inset-inline-start: max(var(--floating-button-offset), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+/* The box around it is already inside the safe area. */
+.superui-floating-button--in-parent.superui-floating-button:is(.superui-floating-button--bottom-end, .superui-floating-button--bottom-start) { inset-block-end: var(--floating-button-offset); }
+.superui-floating-button--in-parent.superui-floating-button:is(.superui-floating-button--top-end, .superui-floating-button--top-start) { inset-block-start: var(--floating-button-offset); }
+.superui-floating-button--in-parent.superui-floating-button:is(.superui-floating-button--bottom-end, .superui-floating-button--top-end) { inset-inline-end: var(--floating-button-offset); }
+.superui-floating-button--in-parent.superui-floating-button:is(.superui-floating-button--bottom-start, .superui-floating-button--top-start) { inset-inline-start: var(--floating-button-offset); }
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* It still covers the page, so it stays solid. */
+
+.superui-floating-button.superui-floating-button:is(:disabled, [aria-disabled="true"]):not(.superui-button--loading) {
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+/* A second gap around the ring, so it shows on any picture. */
+
+.superui-floating-button.superui-floating-button.superui-floating-button:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  box-shadow:
+    inset 0 0 0 var(--border-width-focus) var(--color-background-default),
+    0 0 0 calc(2 * var(--border-width-focus)) var(--color-background-default);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-floating-button.superui-floating-button.superui-floating-button {
+    background-color: Canvas;
+    backdrop-filter: none;
+  }
+}

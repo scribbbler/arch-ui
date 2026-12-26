@@ -1,0 +1,228 @@
+{
+  "name": "FloatingButton",
+  "version": "1.0.0",
+  "description": "One button that floats in a corner and stays in reach while people scroll. Shows an icon, or an icon with a label. Three colors, five sizes, solid or see-through, and always outside the unsafe edges of a phone.",
+  "category": "action",
+  "status": "beta",
+  "anatomy": {
+    "description": "A Button with its own colors, sizes and place.",
+    "parts": [
+      {
+        "name": "icon",
+        "description": "The picture, hidden from screen readers.",
+        "required": false
+      },
+      {
+        "name": "label",
+        "description": "The words beside the icon with showLabel, or else the name for screen readers.",
+        "required": true
+      }
+    ]
+  },
+  "accessibility": {
+    "role": "button",
+    "keyboardInteraction": [
+      "Tab — reaches the button where it is written in the page, not where it is seen",
+      "Enter — presses the button, or follows the link with as=\"a\"",
+      "Space — presses the button"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-busy",
+      "aria-disabled"
+    ],
+    "notes": [
+      "label is required, so there is always a name. It is written on the button with showLabel, and set as aria-label without it.",
+      "The button is not moved in the document. Put it before the content it adds to, so keyboard and screen reader users meet it early.",
+      "Leave free space at the end of the page, at least the height of the button and 32px, so the button never covers the last item.",
+      "A focused item can hide under the button. Set scroll-padding-bottom on the page to the same space (WCAG 2.4.11).",
+      "The focus ring has a gap on both sides, so it shows on any picture.",
+      "All sizes are 40px or more. mini has a touch area 44px tall.",
+      "See-through colors are tested over pure white and pure black, so the words can be read on every picture, also without the blur.",
+      "With reduced transparency or high contrast on, the button is solid."
+    ]
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "What the button does, such as New booking. Required. Always spoken, and written with showLabel."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "description": "The picture on the button. Leave it out only together with showLabel. Hidden from screen readers."
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Writes the label beside the icon. A long one wraps."
+    },
+    "kind": {
+      "type": "'primary' | 'neutral' | 'accent'",
+      "default": "primary",
+      "description": "primary is black, or white in the dark theme. neutral has the color of the page. accent follows the theme."
+    },
+    "accent": {
+      "type": "'black' | 'blue' | 'purple' | 'magenta' | 'teal' | 'green'",
+      "description": "With kind accent, another accent for this one button."
+    },
+    "size": {
+      "type": "'mini' | 'compact' | 'default' | 'large' | 'xlarge'",
+      "default": "default",
+      "description": "40, 48, 56, 64 or 80px tall. With only an icon it is as wide as it is tall."
+    },
+    "shape": {
+      "type": "'default' | 'circle'",
+      "default": "default",
+      "description": "circle rounds it fully, also with a label."
+    },
+    "isSeeThrough": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets the page, a map or a photo show through a little. The words stay readable on anything."
+    },
+    "corner": {
+      "type": "'bottom-end' | 'bottom-start' | 'top-end' | 'top-start' | 'none'",
+      "default": "bottom-end",
+      "description": "Where it floats. none leaves it where it is in the page."
+    },
+    "within": {
+      "type": "'window' | 'parent'",
+      "default": "window",
+      "description": "What the corner belongs to. parent is the nearest box with a position, such as a map."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a spinner in place of the icon and disables the button."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Grays the button out. It keeps covering the page, so hide it instead when you can."
+    },
+    "type": {
+      "type": "'button' | 'submit' | 'reset'",
+      "default": "button",
+      "description": "HTML button type."
+    },
+    "onClick": {
+      "type": "(event: React.MouseEvent) => void",
+      "description": "Runs when the button is pressed."
+    },
+    "as": {
+      "type": "ElementType",
+      "default": "button",
+      "description": "The element or component to render. Use 'a' with href to go to another page."
+    },
+    "href": {
+      "type": "string",
+      "description": "The address, with as set to 'a'."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class names."
+    },
+    "ref": {
+      "type": "Ref<HTMLButtonElement>",
+      "description": "Points to the button."
+    }
+  },
+  "variants": {
+    "primary": "Black in light, white in dark. The one main thing people do on this screen.",
+    "neutral": "The color of the page. For tools, such as the layers of a map.",
+    "accent": "The accent of the theme, or the one given with accent."
+  },
+  "sizes": {
+    "mini": "40px, 20px icon, 14px label.",
+    "compact": "48px, 20px icon, 16px label.",
+    "default": "56px, 24px icon, 16px label.",
+    "large": "64px, 24px icon, 18px label.",
+    "xlarge": "80px, 32px icon, 18px label."
+  },
+  "states": {
+    "enabled": "Fill and shadow.",
+    "hover": "A light see-through layer over the fill.",
+    "pressed": "A stronger layer.",
+    "focus": "A 2px ring with a gap inside and outside, on keyboard focus only.",
+    "disabled": "Solid gray, no shadow change.",
+    "loading": "A spinner in place of the icon. Keeps its color."
+  },
+  "usage": {
+    "do": [
+      "Use one floating button on a screen, for the thing people do most there.",
+      "Show the label unless the icon is known to everybody, such as a plus or a pencil.",
+      "Use neutral and isSeeThrough for tools on a map or a photo.",
+      "Use within=\"parent\" inside a map, a panel, or above a bottom bar."
+    ],
+    "doNot": [
+      "Do not use it for an action people rarely need, or one that is hard to undo.",
+      "Do not show two in one corner.",
+      "Do not use it when a Button at the top of the list does the same.",
+      "Do not put it in a page that has a ButtonDock."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Add something",
+      "code": "<FloatingButton icon={<AddIcon />} label=\"New booking\" onClick={openForm} />"
+    },
+    {
+      "title": "With words",
+      "code": "<FloatingButton icon={<AddIcon />} label=\"New booking\" showLabel />"
+    },
+    {
+      "title": "On a map",
+      "code": "<FloatingButton icon={<LayersIcon />} label=\"Layers\" kind=\"neutral\" isSeeThrough within=\"parent\" corner=\"top-end\" />"
+    }
+  ],
+  "relatedComponents": [
+    "Button",
+    "ButtonDock",
+    "MapControls"
+  ],
+  "tokens": [
+    "border-width-focus",
+    "color-accent-layer-active",
+    "color-accent-layer-hover",
+    "color-background-active",
+    "color-background-default",
+    "color-background-disabled",
+    "color-background-hover",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
+    "color-border-focus",
+    "color-text-disabled",
+    "floating-button-bg-accent",
+    "floating-button-bg-accent-translucent",
+    "floating-button-bg-neutral",
+    "floating-button-bg-neutral-translucent",
+    "floating-button-bg-primary",
+    "floating-button-gap",
+    "floating-button-offset",
+    "floating-button-opacity-accent",
+    "floating-button-opacity-primary",
+    "floating-button-padding-x",
+    "floating-button-padding-x-large",
+    "floating-button-radius",
+    "floating-button-shadow",
+    "floating-button-size-large",
+    "floating-button-size-medium",
+    "floating-button-size-small",
+    "floating-button-size-xlarge",
+    "floating-button-size-xsmall",
+    "floating-button-text-accent",
+    "floating-button-text-neutral",
+    "floating-button-text-primary",
+    "radius-component-full",
+    "size-blur-surface",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-icon-xlarge",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "z-semantic-sticky"
+  ]
+}

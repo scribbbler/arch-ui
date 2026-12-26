@@ -190,7 +190,7 @@ export const componentCategories: ComponentCategory[] = [
     title: 'Buttons',
     href: '/components/button',
     image: '/img/components/buttons.png',
-    members: ['button', 'button-group', 'button-dock', 'sliding-button', 'timed-button'],
+    members: ['button', 'button-group', 'button-dock', 'floating-button', 'sliding-button', 'timed-button'],
     descriptionOverride:
       'Clickable controls that let people trigger actions, confirm choices, and navigate.',
   },

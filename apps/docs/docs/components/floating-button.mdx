@@ -1,0 +1,254 @@
+---
+sidebar_label: Floating button
+title: "Floating button"
+description: "One button that stays in a corner while people scroll, for the thing they do most."
+keywords: [FAB, floating action button, add, compose, map button]
+eyebrow: "BUTTONS"
+status: "Beta"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { FloatingButton } from '../../../../packages/components/src/FloatingButton';
+import { AddIcon } from '@superuikit/icons/AddIcon';
+import { LayersIcon } from '@superuikit/icons/LayersIcon';
+import { EditIcon } from '@superuikit/icons/EditIcon';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>
+    <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+  </div>
+);
+
+export const Screen = ({children, photo}) => (
+  <div style={{position: 'relative', minHeight: 280, overflow: 'hidden', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)', background: photo ? 'url(/img/components/studio-shelf.svg) center / cover' : undefined}}>{children}</div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Screen>
+  <FloatingButton within="parent" icon={<AddIcon />} label="New booking" showLabel />
+  <strong>Your bookings</strong>
+  <p>Wheel 3, Monday at six</p>
+  <p>Glaze class, Thursday at seven</p>
+</Screen>
+
+## Pick a color
+
+| Color | Choose it when |
+|-------|----------------|
+| <FloatingButton corner="none" icon={<AddIcon />} label="New booking" /><br/>**Main**<br/><small>`primary`</small> | It's the one thing people come here to do. Not sure which to pick? Start here. |
+| <FloatingButton corner="none" kind="neutral" icon={<LayersIcon />} label="Layers" /><br/>**Neutral**<br/><small>`neutral`</small> | It's a tool, like the layers of a map. |
+| <FloatingButton corner="none" kind="accent" accent="blue" icon={<EditIcon />} label="Write a note" /><br/>**Accent**<br/><small>`accent`</small> | Your brand has a color, and this button should wear it. |
+
+### When something else fits better
+
+| People want to | Use |
+|----------------|-----|
+| Add something to a short list | A [button](/components/button) above the list |
+| Finish a form | [Button dock](/components/button-dock) |
+| Zoom, or find themselves on a map | [Map controls](/components/map-controls) |
+
+## Make it helpful
+
+### Show the words
+
+An icon alone is quick to press but easy to misread. Write the words too, unless everybody knows the icon.
+
+<Demo>
+  <FloatingButton corner="none" icon={<AddIcon />} label="New booking" />
+  <FloatingButton corner="none" icon={<AddIcon />} label="New booking" showLabel />
+  <FloatingButton corner="none" shape="circle" icon={<AddIcon />} label="New booking" />
+</Demo>
+
+### Let a picture show through
+
+On a map or a photo, a see-through button covers less. Its words can be read on anything, from snow to night.
+
+<Screen photo>
+  <FloatingButton within="parent" corner="top-end" kind="neutral" isSeeThrough icon={<LayersIcon />} label="Layers" />
+  <FloatingButton within="parent" corner="bottom-start" kind="neutral" isSeeThrough icon={<AddIcon />} label="Add a photo" showLabel />
+  <FloatingButton within="parent" isSeeThrough icon={<EditIcon />} label="Write a note" showLabel />
+</Screen>
+
+## Watch out for
+
+- **It covers what's under it.** Leave free space at the end of the page, or people can't reach the last item.
+- **One is enough.** Two floating buttons fight for attention.
+- **It doesn't know about other bars.** With a menu at the bottom of the screen, place it inside the content above.
+- **On a black picture, a black button fades.** Its words stay clear, but its edge doesn't show. Pick Neutral there.
+
+## Make it work for everyone
+
+- **Think about when people reach it.** With a keyboard or a screen reader, order matters more than corners. Place it before the list it adds to.
+- **Always give it a name.** Say what it does: "New booking", not "Plus".
+- **Keep it calm.** Don't let it move, bounce or hide while people scroll.
+
+If someone has asked their device for less transparency, the button is solid.
+
+## Choose the words
+
+Start with a verb or "New", and stop after two or three words.
+
+| Instead of | Write |
+|------------|-------|
+| Add | New booking |
+| Click to compose | Write a note |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { FloatingButton } from '@superuikit/components';
+import { AddIcon } from '@superuikit/icons';
+
+export function Bookings({ bookings, onAdd }: { bookings: string[]; onAdd: () => void }) {
+  return (
+    <main style={{ paddingBlockEnd: 'calc(var(--floating-button-size-medium) + 2 * var(--floating-button-offset))' }}>
+      <h1>Your bookings</h1>
+      <FloatingButton icon={<AddIcon />} label="New booking" showLabel onClick={onAdd} />
+      <ul>
+        {bookings.map((booking) => <li key={booking}>{booking}</li>)}
+      </ul>
+    </main>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always set `label`. It is the name for screen readers when `showLabel` is off.
+- Use one per screen.
+- Use it before the content it adds to in the code, not at the end.
+- Always leave free space at the end of the page: the height of the button plus 32px.
+- Set `within="parent"` in a map, a panel, or above a bottom bar. The parent needs a `position`.
+- Set `viewport-fit=cover` in the viewport tag, or phones report no safe area.
+
+<h2 id="names">Names in code</h2>
+
+| Name | `kind` |
+|------|--------|
+| Main | `primary` (default) |
+| Neutral | `neutral` |
+| Accent | `accent` |
+
+See-through is `isSeeThrough`.
+
+<h2 id="examples">Examples</h2>
+
+```tsx
+<FloatingButton icon={<LayersIcon />} label="Layers" kind="neutral" isSeeThrough within="parent" corner="top-end" />
+<FloatingButton icon={<EditIcon />} label="Write a note" kind="accent" accent="blue" />
+
+{/* A link */}
+<FloatingButton as="a" href="/bookings/new" icon={<AddIcon />} label="New booking" showLabel />
+
+{/* You place it */}
+<FloatingButton corner="none" className="my-place" icon={<AddIcon />} label="New booking" />
+```
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` |  | What the button does, such as New booking. Required. Always spoken, and written with showLabel. |
+| `icon` | `ReactNode` |  | The picture on the button. Leave it out only together with showLabel. Hidden from screen readers. |
+| `showLabel` | `boolean` | `false` | Writes the label beside the icon. A long one wraps. |
+| `kind` | `'primary' \| 'neutral' \| 'accent'` | `'primary'` | primary is black, or white in the dark theme. neutral has the color of the page. accent follows the theme. |
+| `accent` | `'black' \| 'blue' \| 'purple' \| 'magenta' \| 'teal' \| 'green'` |  | With kind accent, another accent for this one button. |
+| `size` | `'mini' \| 'compact' \| 'default' \| 'large' \| 'xlarge'` | `'default'` | 40, 48, 56, 64 or 80px tall. With only an icon it is as wide as it is tall. |
+| `shape` | `'default' \| 'circle'` | `'default'` | circle rounds it fully, also with a label. |
+| `isSeeThrough` | `boolean` | `false` | Lets the page, a map or a photo show through a little. The words stay readable on anything. |
+| `corner` | `'bottom-end' \| 'bottom-start' \| 'top-end' \| 'top-start' \| 'none'` | `'bottom-end'` | Where it floats. none leaves it where it is in the page. |
+| `within` | `'window' \| 'parent'` | `'window'` | What the corner belongs to. parent is the nearest box with a position, such as a map. |
+| `isLoading` | `boolean` | `false` | Shows a spinner in place of the icon and disables the button. |
+| `disabled` | `boolean` | `false` | Grays the button out. It keeps covering the page, so hide it instead when you can. |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | HTML button type. |
+| `onClick` | `(event: React.MouseEvent) => void` |  | Runs when the button is pressed. |
+| `as` | `ElementType` | `'button'` | The element or component to render. Use 'a' with href to go to another page. |
+| `href` | `string` |  | The address, with as set to 'a'. |
+| `className` | `string` |  | Additional CSS class names. |
+| `ref` | `Ref<HTMLButtonElement>` |  | Points to the button. |
+
+Other props of a native button go to the button. `aria-label` isn't one of them: use `label`.
+
+<h2 id="sizes">Sizes</h2>
+
+<Demo>
+  <FloatingButton corner="none" size="mini" icon={<AddIcon />} label="Mini" showLabel />
+  <FloatingButton corner="none" size="compact" icon={<AddIcon />} label="Compact" showLabel />
+  <FloatingButton corner="none" icon={<AddIcon />} label="Default" showLabel />
+  <FloatingButton corner="none" size="large" icon={<AddIcon />} label="Large" showLabel />
+  <FloatingButton corner="none" size="xlarge" icon={<AddIcon />} label="Xlarge" showLabel />
+</Demo>
+
+| Size | Height | Icon | Label | Side padding with a label |
+|------|--------|------|-------|---------------------------|
+| `mini` | 40px | 20px | 14px / 16px | 16px |
+| `compact` | 48px | 20px | 16px / 20px | 16px |
+| `default` | 56px | 24px | 16px / 20px | 16px |
+| `large` | 64px | 24px | 18px / 24px | 24px |
+| `xlarge` | 80px | 32px | 18px / 24px | 24px |
+
+It sits 16px from the edges, or at the edge of the safe area when that is further in.
+
+<h2 id="states">States</h2>
+
+| State | Visual |
+|-------|--------|
+| Hover | A light layer over the fill |
+| Pressed | A stronger layer |
+| Focus | A blue ring with a gap inside and outside, for keyboard focus only |
+| Disabled | Solid gray |
+| Loading | A spinner in place of the icon |
+
+<h2 id="limits">Known limits</h2>
+
+- **Covering content:** it can hide the last item, or a focused one. Add the free space above, and the same `scroll-padding-block-end` on the page.
+- **Bottom bars:** it doesn't move up for `BottomNavigation` or `ButtonDock`. Use `within="parent"` in the content above the bar.
+- **Edges:** there is no outline. On a background of its own color only the shadow and the words show.
+- **Blur:** browsers without `backdrop-filter` show no blur. The contrast is the same.
+
+<h2 id="accessibility">Accessibility</h2>
+
+Contrast of the words, over pure white and pure black, the two hardest pictures:
+
+| Look | Light | Dark |
+|------|-------|------|
+| Neutral, see-through | 11.4:1 or more | 11.2:1 or more |
+| Main, see-through | 12.6:1 or more | 11.8:1 or more |
+| Accent, see-through | 6.5:1 or more | 6.5:1 or more |
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Reaches the button where it is in the code |
+| `Enter` | Presses it, or follows the link |
+| `Space` | Presses it |
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Purpose |
+|-------|---------|
+| `floating-button-bg-*`, `floating-button-text-*` | Colors |
+| `floating-button-opacity-primary`, `floating-button-opacity-accent` | How solid the see-through looks are |
+| `floating-button-size-*` | Heights |
+| `floating-button-offset` | Distance from the edges |
+| `floating-button-radius`, `floating-button-shadow` | Corners and shadow |
+| `size-blur-surface` | Blur behind a see-through button |
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `FloatingButton`
+
+</TabItem>
+</Tabs>
