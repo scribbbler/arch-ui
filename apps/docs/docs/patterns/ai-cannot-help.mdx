@@ -2,7 +2,8 @@
 sidebar_label: When AI can't help
 title: "When AI can't help"
 description: 'A good "no" is short, kind, and shows another way.'
-eyebrow: "PATTERNS"
+keywords: [AI, refuse, no answer, cannot help, dead end, contact a person]
+eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
@@ -11,16 +12,15 @@ import { AiMessage } from '../../../../packages/components/src/AiMessage';
 import { AiSuggestions } from '../../../../packages/components/src/AiPrompt';
 import { Link } from '../../../../packages/components/src/Link';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
-<Demo>
+Is there an answer, but not a sure one? Go to [When an answer may be wrong](/patterns/ai-unsure-answers).
+
+<Sample>
   <AiMessage name="Studio helper" status="cannotHelp" isAnnounced={false} actions={<AiSuggestions layout="inline" items={['When is my class?', 'What if I miss a class?']} onSelect={() => {}} />}><p>I can’t change a booking. You can do that in <Link href="#your-bookings">your bookings</Link>, or call the desk.</p></AiMessage>
-</Demo>
+</Sample>
 
 People will ask for things it can't do. That is not an error, so don't show it as one.
 

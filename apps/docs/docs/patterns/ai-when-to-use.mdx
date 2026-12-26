@@ -2,7 +2,8 @@
 sidebar_label: When to use AI
 title: "When to use AI"
 description: "AI is good at some jobs and wrong for others. Start with what people need."
-eyebrow: "PATTERNS"
+keywords: [AI, assistant, chatbot, artificial intelligence, good use, trust]
+eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
@@ -10,16 +11,15 @@ hide_title: true
 import { AiLabel } from '../../../../packages/components/src/AiMessage';
 import { AiLauncher } from '../../../../packages/components/src/AiChat';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
-<Demo>
+Know what you want to build? Go to the parts: [AI chat](/components/ai-chat) and [AI message](/components/ai-message).
+
+<Sample>
   <AiLauncher>Ask about this class</AiLauncher>
-</Demo>
+</Sample>
 
 Most problems don't need AI. A clear page, a good search or a short form is faster, and it is right every time.
 
@@ -43,9 +43,9 @@ Most problems don't need AI. A clear page, a good search or a short form is fast
 
 People have a right to know, and it helps them decide what to check. Use the word, right next to the thing AI made.
 
-<Demo>
+<Sample>
   <AiLabel /> Suggested title: Wheel throwing for beginners
-</Demo>
+</Sample>
 
 - **Keep it black and white.** Glitter and bright colors promise magic. People need a tool.
 - **Give it a plain name**, such as "Studio helper". A human name makes people think that someone is there.

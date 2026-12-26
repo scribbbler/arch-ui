@@ -2,7 +2,8 @@
 sidebar_label: Unsure answers
 title: "When an answer may be wrong"
 description: "Help people see how much they can trust an answer."
-eyebrow: "PATTERNS"
+keywords: [AI, wrong answer, mistake, trust, sources, hallucination, confidence]
+eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
@@ -10,16 +11,15 @@ hide_title: true
 import { AiMessage } from '../../../../packages/components/src/AiMessage';
 import { AiSource, AiSourceList } from '../../../../packages/components/src/AiSource';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
-<Demo>
+No answer at all? Go to [When AI can't help](/patterns/ai-cannot-help).
+
+<Sample>
   <AiMessage name="Studio helper" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask at the desk before you eat from it." sources={<AiSourceList items={[{title: 'Glaze safety list', href: '#glaze-list', detail: 'Tested in March', excerpt: 'Blue 4 passed the food test. Blue 7 has not been tested.'}]} />}>The blue glaze is probably safe for food, but I found no test for Blue 7.</AiMessage>
-</Demo>
+</Sample>
 
 AI sounds just as sure when it is wrong. So the page has to show the difference.
 
@@ -51,9 +51,9 @@ The warning stands under the answer. Some people stop reading before that. Start
 
 ## Show where it comes from
 
-<Demo>
+<Sample>
   <p>Blue 4 passed the food test in March. <AiSource number={1} title="Glaze safety list" href="#glaze-list" /></p>
-</Demo>
+</Sample>
 
 Put the source right after the fact. Show the passage, so checking takes seconds.
 

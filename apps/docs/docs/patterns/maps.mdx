@@ -3,7 +3,7 @@ sidebar_label: Maps
 title: "Maps"
 description: "How to put markers, labels, routes and buttons on a map, and make it work for everyone."
 keywords: [map, directions, places, location, map words]
-eyebrow: "PATTERNS"
+eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
@@ -12,15 +12,13 @@ import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
+import { List, ListItem } from '../../../../packages/components/src/List';
 import { MapControls } from '../../../../packages/components/src/MapControls';
 import { MapMarker } from '../../../../packages/components/src/MapMarker';
 import { PlaceMarker } from '../../../../packages/components/src/PlaceMarker';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
 
 export const places = [
   { name: 'Studio', address: 'Kiln Street 4', x: 130, y: 110 },
@@ -40,29 +38,29 @@ export const Example = () => {
         ))}
         <MapControls corner="bottom-end" onZoomIn={() => setZoom(1.5)} onZoomOut={() => setZoom(1)} canZoomIn={zoom === 1} canZoomOut={zoom > 1} />
       </PictureMap>
-      <ul style={{listStyle: 'none', margin: 'var(--spacing-8) 0 0', padding: 0}}>
+      <List>
         {places.map(({ name, address }) => (
-          <li key={name}>
-            <Button kind="tertiary" size="compact" isSelected={chosen === name} aria-pressed={chosen === name} onClick={() => setChosen(name)}>
-              {name}, {address}
-            </Button>
-          </li>
+          <ListItem key={name} endEnhancer={<Button kind="secondary" size="compact" isSelected={chosen === name} aria-label={`Show ${name}`} onClick={() => setChosen(name)}>Show</Button>}>
+            {name}, {address}
+          </ListItem>
         ))}
-      </ul>
+      </List>
     </>
   );
 };
 
 <PageHeader />
 
+Only one address to show? Write it down with a [link](/components/link). Nobody needs a map for that.
+
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><Example /></Demo>
+<Sample><Example /></Sample>
 
 Choose a place on the map or in the list. Both show it.
 
-You bring the map. We bring what goes on top: [markers](../components/map-markers), [labels](../components/map-labels), [routes](../components/map-routes), the [location dot](../components/location-dot) and the [buttons](../components/map-controls).
+You bring the map. We bring what goes on top: [markers](/components/map-markers), [labels](/components/map-labels), [routes](/components/map-routes), the [location dot](/components/location-dot) and the [buttons](/components/map-controls).
 
 ## Do you need a map?
 
@@ -169,7 +167,7 @@ Later parts lie on top: routes, place markers, map markers, the location dot, la
 
 <h2 id="move-a-pin">Let people move a pin</h2>
 
-- **The pin moves:** `isDraggable`, with `positionText` for the address. See [map markers](../components/map-markers).
+- **The pin moves:** `isDraggable`, with `positionText` for the address. See [map markers](/components/map-markers).
 - **The map moves:** keep one `MapMarker` in the middle, set `isDragging` while the map moves, and read the middle of the map when it stops. Most maps already move with the arrow keys.
 - **Always:** a text field for the address.
 
