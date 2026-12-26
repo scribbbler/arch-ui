@@ -12,9 +12,10 @@
 .superui-grid {
   display: grid;
   grid-template-columns: var(--grid-columns, repeat(1, 1fr));
-  gap: var(--grid-gap);
-  row-gap: var(--grid-row-gap, var(--grid-gap));
-  column-gap: var(--grid-col-gap, var(--grid-gap));
+  /* Each ends with a value: a minifier may write them as one, and one empty gap would then empty both. */
+  gap: var(--grid-gap, 0);
+  row-gap: var(--grid-row-gap, var(--grid-gap, 0));
+  column-gap: var(--grid-col-gap, var(--grid-gap, 0));
 }
 
 /* Only with the prop, so a class of your own can still set it. */
