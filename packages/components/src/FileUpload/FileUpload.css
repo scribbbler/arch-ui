@@ -33,8 +33,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-component-sm);
-  padding-block: var(--spacing-component-lg);
-  padding-inline: var(--spacing-component-md);
+  padding: var(--spacing-component-lg);
   min-block-size: var(--file-upload-min-height);
 
   background-color: var(--file-upload-bg);
@@ -49,6 +48,11 @@
   transition:
     background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
     border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+/* Lines of text belong together. The gap keeps them apart, not the browser's own margins. */
+.superui-file-upload__zone :where(p) {
+  margin: 0;
 }
 
 /* ─── Hover state ────────────────────────────────────────────────────────────── */
@@ -143,10 +147,16 @@
 
 .superui-file-upload__item-name {
   color: var(--color-text-default);
-  font-size: var(--typography-scale-label-small-font-size);
+  font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-emphasis-medium);
-  line-height: var(--typography-scale-label-small-line-height);
+  line-height: var(--typography-scale-label-medium-line-height);
   overflow-wrap: anywhere;
+}
+
+/* Less room for each file, so smaller text. */
+:is(.superui-file-upload__list--compact, .superui-file-upload__list--grid) .superui-file-upload__item-name {
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
 }
 
 /* On a narrow screen, "Try again" goes below the problem. */
@@ -268,6 +278,11 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 1;
+}
+
+/* The words of "Try again" start where the other words do. */
+.superui-file-upload__list--grid .superui-file-upload__item-row > .superui-button {
+  margin-inline-start: calc(-1 * var(--spacing-control-padding-x-small));
 }
 
 /* Two classes win over the button's own place in the row. */

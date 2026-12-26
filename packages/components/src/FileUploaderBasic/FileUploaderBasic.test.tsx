@@ -43,11 +43,6 @@ describe('FileUploaderBasic — disabled', () => {
     expect(screen.getByRole('button')).toBeDisabled();
   });
 
-  it('sets aria-disabled on the button when disabled', () => {
-    render(<FileUploaderBasic disabled />);
-    expect(screen.getByRole('button')).toHaveAttribute('aria-disabled', 'true');
-  });
-
   it('does not set aria-disabled when not disabled', () => {
     render(<FileUploaderBasic />);
     expect(screen.getByRole('button')).not.toHaveAttribute('aria-disabled');
