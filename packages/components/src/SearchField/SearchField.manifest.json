@@ -1,0 +1,147 @@
+{
+  "name": "SearchField",
+  "version": "1.0.0",
+  "description": "A field to search with: a magnifying glass, a clear button, and a place that screen readers can jump to.",
+  "category": "input",
+  "status": "stable",
+  "anatomy": {
+    "description": "An Input with a magnifying glass at the start and a clear button at the end.",
+    "parts": [
+      {
+        "name": "icon",
+        "description": "The magnifying glass.",
+        "required": true
+      },
+      {
+        "name": "field",
+        "description": "The text people search for.",
+        "required": true
+      },
+      {
+        "name": "clear",
+        "description": "Empties the field. Shows when there is text.",
+        "required": false
+      }
+    ]
+  },
+  "accessibility": {
+    "role": "search (around the field), searchbox",
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Escape"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-labelledby",
+      "aria-describedby",
+      "aria-invalid"
+    ],
+    "notes": [
+      "The field is in an element with role='search', so people who use a screen reader can jump to it. Turn that off with isLandmark={false} for a search inside something else, such as a list in a panel.",
+      "With more than one search on a page, give each an aria-label. Without a label or a FormControl, its name is 'Search'.",
+      "Enter searches. Escape empties the field, and does not close a dialog around it. In an empty field, Escape does what it does elsewhere.",
+      "On a phone, the Enter key of the keyboard says that it searches.",
+      "See Input for the outline, the ring and the states."
+    ]
+  },
+  "props": {
+    "value": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The text, kept by your app. Leave it out to let the field keep it."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The text at the start, when value is not passed."
+    },
+    "onChange": {
+      "type": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+      "default": "undefined",
+      "description": "Called for every letter, and when the field is emptied."
+    },
+    "onSearch": {
+      "type": "(text: string) => void",
+      "default": "undefined",
+      "description": "Called with Enter, and with '' when the field becomes empty. The spaces around the text are gone."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "The aria-label, or \"Search\"",
+      "description": "Shown in the empty field."
+    },
+    "isLandmark": {
+      "type": "boolean",
+      "default": true,
+      "description": "Lets screen readers jump to the search. Turn it off for a search inside something else."
+    },
+    "size": {
+      "type": "'xs' | 'sm' | 'md' | 'lg'",
+      "default": "\"md\"",
+      "description": "The height: 28, 36, 48 or 56px."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a spinner while results are on their way."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the text, but nobody can change it. Also inherited from FormControl."
+    },
+    "rightElement": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Something at the end, such as a shortcut."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the field."
+    },
+    "labels": {
+      "type": "Partial<SearchFieldLabels>",
+      "default": "DEFAULT_SEARCH_FIELD_LABELS",
+      "description": "Words to translate or change: search, clear, loading."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the element around the field."
+    }
+  },
+  "usage": {
+    "do": [
+      "Say what people can search, such as 'Search classes'.",
+      "Show results while people type, or after Enter. Not both in different places.",
+      "Say how many results there are."
+    ],
+    "dont": [
+      "Do not use it to pick one value from a list. Use Combobox.",
+      "Do not clear the search when people come back to the page."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Search a list",
+      "code": "<SearchField aria-label=\"Search classes\" value={text} onChange={(event) => setText(event.target.value)} />"
+    },
+    {
+      "title": "Search on a server",
+      "code": "<SearchField aria-label=\"Search glazes\" loading={isSearching} onSearch={findGlazes} />"
+    }
+  ],
+  "relatedComponents": [
+    "Input",
+    "Combobox",
+    "Menu"
+  ],
+  "tokens": []
+}

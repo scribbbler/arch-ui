@@ -1,0 +1,169 @@
+---
+sidebar_label: Search field
+title: "Search field"
+description: "A field to find something, with a magnifying glass and a button to start over."
+keywords: [search box, search bar, find, filter]
+eyebrow: "INPUT AND SELECTION"
+status: "Draft"
+hide_title: true
+---
+
+import { useState } from 'react';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { SearchField } from '../../../../packages/components/src/SearchField';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
+);
+
+export const ClassSearch = () => {
+  const [text, setText] = useState('');
+  const classes = ['Bowls for beginners', 'Raku firing', 'Glaze mixing', 'Clay club for kids', 'Coil vases'];
+  const found = classes.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
+  return (
+    <>
+      <SearchField aria-label="Search classes" value={text} onChange={(event) => setText(event.target.value)} />
+      <p role="status">{found.length === 1 ? '1 class' : `${found.length} classes`}</p>
+      <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
+    </>
+  );
+};
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo><ClassSearch /></Demo>
+
+A field to find something. The magnifying glass says what it is for, and one press empties it.
+
+## Pick it when
+
+People look through many things, such as classes, glazes or help pages.
+
+### When something else fits better
+
+| What is happening | Use |
+|-------------------|-----|
+| People pick one answer in a form | [Combobox](/components/combobox) |
+| People search in a menu | [Menu](/components/menu), which has its own search |
+| There are fewer than about ten things | No search. Show them all. |
+
+## Make it helpful
+
+### Show results while people type
+
+It feels quick when the list is already on the page. Say how many there are.
+
+### Wait for Enter when a search takes time
+
+Show that it is working, and keep the old results until the new ones are there.
+
+<Demo><SearchField aria-label="Search glazes" defaultValue="Celadon" loading /></Demo>
+
+### Keep the words
+
+When people open a result and come back, their search should still be there.
+
+## Watch out for
+
+- **An empty page.** If nothing fits, say so, and offer a way on: "No class called Rakku. See all classes."
+- **Two searches on one page.** Say in each what it searches.
+
+## Make it work for everyone
+
+- **Give it a name of its own,** like "Search classes". People who use a screen reader can jump straight to it.
+- **Say how many results there are** in words that a screen reader picks up, not only in the list.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Search... | Search classes |
+| Enter keyword | Search by name or teacher |
+| 0 results found | No class called Rakku |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { SearchField } from '@superuikit/components';
+
+export function ClassSearch({ classes }: { classes: string[] }) {
+  const [text, setText] = useState('');
+  const found = classes.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
+  return (
+    <>
+      <SearchField aria-label="Search classes" value={text} onChange={(event) => setText(event.target.value)} />
+      <p role="status">{found.length} classes</p>
+      <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
+    </>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always say what it searches, with `aria-label` or a `FormLabel`.
+- Use `onChange` for results while people type, and `onSearch` for results after Enter.
+- Set `isLandmark={false}` for a search inside something else, like a list in a panel.
+- Use a `role="status"` for the number of results. The field doesn't know it.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | | The text, kept by your app |
+| `defaultValue` | `string` | | The text at the start |
+| `onChange` | `(event) => void` | | For every letter |
+| `onSearch` | `(text: string) => void` | | With Enter, and with `''` when the field becomes empty. Without the spaces around it. |
+| `placeholder` | `string` | The `aria-label`, or `'Search'` | |
+| `isLandmark` | `boolean` | `true` | Lets screen readers jump to it |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | 28, 36, 48 or 56px high |
+| `loading` | `boolean` | `false` | A spinner at the end |
+| `rightElement` | `ReactNode` | | Something at the end, such as a shortcut |
+| `disabled`, `readOnly` | `boolean` | From `FormControl` | |
+| `preloading` | `boolean` | `false` | A gray shape in its place |
+| `labels` | `Partial<SearchFieldLabels>` | | `search`, `clear`, `loading` |
+| `className` | `string` | | On the element around it |
+| `ref` | `Ref` | | Points to the input |
+
+It also takes the other props of [Input](/components/input) and of an HTML input.
+
+<h2 id="states">States</h2>
+
+The same as [Input](/components/input).
+
+<h2 id="limits">Known limits</h2>
+
+- It doesn't wait between letters. If each one asks a server, add a short pause.
+- It shows no list of its own. For suggestions below the field, use [Combobox](/components/combobox).
+- In a form, Enter also sends the form, as in every field.
+
+<h2 id="accessibility">Accessibility</h2>
+
+| Key | What it does |
+|-----|--------------|
+| Enter | Searches |
+| Escape | Empties the field. A dialog around it stays open. |
+
+- The field is a `searchbox` in an element with `role="search"`. Both have the same name.
+- On a phone, the Enter key says that it searches.
+
+<h2 id="tokens">Tokens</h2>
+
+The same as [Input](/components/input). It has none of its own.
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet: `SearchField`.
+
+</TabItem>
+</Tabs>

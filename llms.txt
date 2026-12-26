@@ -1,7 +1,7 @@
 # Super UI Design System
 
 ## What this is
-A React component library with 125 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
+A React component library with 126 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
 
 ## MCP Server
 npx @superuikit/mcp-server
@@ -119,6 +119,7 @@ RangeSlider — A slider with two handles, for a lowest and a highest value.
 Rating — A rating with stars, hearts, faces or your own icon. isCompact shows one icon and the number.
 SectionHeading — Names a part of a page, with an optional second line and one thing at the end of the row.
 SegmentedControl — A horizontal set of options where one is always selected, functioning as a compact alternative to tabs.
+SearchField — A field to search with: a magnifying glass, a clear button and a search landmark. Enter searches, Escape empties it.
 Select — A native select element styled consistently with Input.
 Sheet — A bottom sheet overlay that slides up from the bottom of the screen.
 SideNavigation — Vertical sidebar navigation with nested items and active state tracking.

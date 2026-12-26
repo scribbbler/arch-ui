@@ -242,6 +242,12 @@ export {
   type ToastPosition,
   type ToastProviderProps,
 } from "./Toast";
+export {
+  SearchField,
+  DEFAULT_SEARCH_FIELD_LABELS,
+  type SearchFieldLabels,
+  type SearchFieldProps,
+} from "./SearchField";
 export { Stepper, type StepperProps, type StepperSize, type StepperLabels } from "./Stepper";
 export { PinCode, type PinCodeProps, type PinCodeSize, type PinCodeLabels } from "./PinCode";
 export {

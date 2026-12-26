@@ -116,6 +116,7 @@ const sidebars = {
             'components/form-field',
             'components/input',
             'components/input-mask',
+            'components/search-field',
             'components/textarea',
             'components/combobox',
             'components/checkbox',
