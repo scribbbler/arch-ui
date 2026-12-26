@@ -58,6 +58,8 @@ describe('List styles', () => {
     const { container } = render(<List><ListHeading heading="Orders" endEnhancer="12 orders" /></List>);
     const start = container.querySelector<HTMLElement>('.superui-list-heading__start') as HTMLElement;
     expect(resolveStyle(start, 'flex-basis')).toBe('0px');
+    /* A cut end would also cut the focus ring of a button in it. */
+    expect(resolveStyle(container.querySelector('.superui-list-heading__end') as HTMLElement, 'overflow')).toBe('');
     expect(resolveStyle(start, 'width')).toBe('');
   });
 });

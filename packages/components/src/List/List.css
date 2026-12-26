@@ -306,7 +306,7 @@
   /* Takes the room that is left, so what is at the end isn't cut. */
   flex-grow: 1;
   flex-basis: 0;
-  min-width: 0;
+  min-inline-size: 40%;
   padding-block-start: var(--spacing-component-lg);
   padding-block-end: var(--spacing-component-sm);
   padding-inline-end: var(--list-padding-x);
@@ -351,9 +351,8 @@
   margin-inline-end: var(--list-padding-x);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Not cut, or the focus ring of a button or link here would be. Long words wrap. */
+  overflow-wrap: anywhere;
 }
 
 .superui-list-heading__end-description {

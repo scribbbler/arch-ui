@@ -31,6 +31,7 @@ Set data-theme="dark" on the html element or any container, or wrap a section in
 
 ## Accent and density
 Set data-accent to black (default), blue, purple, magenta, teal, or green. Set data-density to comfortable (default) or compact. Both work on the html element, on any container, and as the accent and density props of ThemeProvider.
+With AppProvider, or ThemeProvider with applyToRoot, a page made on a server needs the same values on its html element: <html class="superui-theme" data-theme="light" data-accent="blue" data-density="compact">. Without them, people first see the light theme with black buttons. An app that runs only in the browser needs nothing more.
 
 ## Accessibility
 Built for keyboards and screen readers. Not yet tested with real screen readers. Most components have an automatic accessibility test.

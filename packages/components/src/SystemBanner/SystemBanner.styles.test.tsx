@@ -36,6 +36,34 @@ describe('SystemBanner styles', () => {
   });
 });
 
+describe('SystemBanner on a phone', () => {
+  const desktop = createStyleResolver(['Button/Button.css', 'SystemBanner/SystemBanner.css'], { queries: { '(width < 600px)': false } });
+  const phone = createStyleResolver(['Button/Button.css', 'SystemBanner/SystemBanner.css'], { queries: { '(width < 600px)': true } });
+  const view = (
+    <SystemBanner actionLabel="Learn more" onAction={() => undefined} onClose={() => undefined}>
+      Scheduled maintenance
+    </SystemBanner>
+  );
+
+  it('puts the action under the message and keeps the close button at the top', () => {
+    render(view);
+    const actions = screen.getByRole('button', { name: 'Learn more' }).parentElement as HTMLElement;
+    const close = screen.getByRole('button', { name: 'Dismiss system banner' });
+    expect(phone(actions, 'inline-size')).toBe('100%');
+    /* Or its padding makes the page wider than the phone. */
+    expect(phone(actions, 'box-sizing')).toBe('border-box');
+    expect(phone(actions, 'order')).toBe('1');
+    expect(phone(close, 'align-self')).toBe('flex-start');
+    expect(desktop(actions, 'inline-size')).toBe('');
+    expect(desktop(close, 'align-self')).toBe('');
+  });
+
+  it('adds no space between the action and the close button', () => {
+    render(view);
+    expect(desktop(screen.getByRole('button', { name: 'Learn more' }), 'margin-inline-end')).toBe('');
+  });
+});
+
 describe('SystemBanner focus ring', () => {
   it('shows exactly one ring on its close button, whichever way Button draws its own', () => {
     render(<SystemBanner onClose={() => undefined}>Message</SystemBanner>);

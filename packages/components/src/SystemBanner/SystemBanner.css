@@ -46,6 +46,7 @@
   flex: 1;
   min-inline-size: 0;
   padding: var(--system-banner-padding-y) var(--system-banner-padding-x);
+  overflow-wrap: anywhere;
 }
 
 /* ─── The whole banner as a link or a button ──────────────────────────────────── */
@@ -126,7 +127,8 @@ a:hover:not(html):where(.superui-system-banner__press) {
   outline-offset: var(--spacing-focus-offset);
 }
 
-/* Two actions. A narrow window has no room for them, so there they go under the text. */
+/* Two actions, or one and a close button. A narrow window has no room for them, so there the
+   actions go under the text, and the close button stays next to the first line. */
 .superui-system-banner__actions {
   display: flex;
   flex-shrink: 0;
@@ -139,9 +141,15 @@ a:hover:not(html):where(.superui-system-banner__press) {
     row-gap: 0;
   }
 
+  .superui-system-banner__actions ~ .superui-system-banner__close {
+    align-self: flex-start;
+    margin-block-start: var(--system-banner-padding-y);
+  }
+
   .superui-system-banner__actions {
     order: 1;
     flex-wrap: wrap;
+    box-sizing: border-box;
     inline-size: 100%;
     padding-block-end: var(--spacing-component-xs);
     padding-inline: calc(var(--system-banner-padding-x) - var(--spacing-component-sm));
@@ -191,7 +199,8 @@ a:hover:not(html):where(.superui-system-banner__press) {
 /* Button draws the focus ring here. */
 
 /* Keeps the last button off the edge. */
-.superui-system-banner .superui-system-banner__action:last-child,
+.superui-system-banner > .superui-system-banner__action:last-child,
+.superui-system-banner__actions:last-child > .superui-system-banner__action:last-child,
 .superui-system-banner .superui-system-banner__close {
   margin-inline-end: var(--system-banner-padding-x);
 }

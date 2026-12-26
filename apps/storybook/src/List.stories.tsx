@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import {
   Button,
   Checkbox,
+  Link,
   List,
   ListItem,
   ListItemLabel,
@@ -115,6 +116,17 @@ export const WithHeading: Story = {
       <ListItem artwork={<PersonIcon />}>
         <ListItemLabel description="Engineering Manager">Alice Brown</ListItemLabel>
       </ListItem>
+    </List>
+  ),
+};
+
+export const HeadingWithButton: Story = {
+  render: () => (
+    <List>
+      <ListHeading heading="Recent orders" endEnhancer={<Button kind="tertiary" size="compact">See all</Button>} />
+      <ListItem><ListItemLabel description="Arrives on Friday">Desk lamp</ListItemLabel></ListItem>
+      <ListHeading heading="Orders from last year that you can still return" endEnhancer={<Link href="#orders">See all</Link>} />
+      <ListItem><ListItemLabel description="Return by 12 January">Office chair</ListItemLabel></ListItem>
     </List>
   ),
 };

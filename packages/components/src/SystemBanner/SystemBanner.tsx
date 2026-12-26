@@ -139,7 +139,8 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
           children
         )}
       </span>
-      {actions.length > 1 ? (
+      {/* With these buttons the text has little room on a phone, so there they go under it. */}
+      {actions.length > 1 || (actions.length > 0 && onClose) ? (
         <span className="superui-system-banner__actions">{actionButtons}</span>
       ) : (
         actionButtons
