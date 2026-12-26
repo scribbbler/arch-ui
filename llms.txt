@@ -31,7 +31,6 @@ All components target WCAG 2.1 AA. Every interactive component has keyboard and 
 ## Components
 Finished, but names can still change before version 1.
 
-AccessibilityChecker — A tool for development. Lists what is wrong on the page, who it affects and how to fix it. Render it once, after the app. An empty list does not mean the page is accessible.
 Accordion — A vertically stacked set of interactive headings that expand or collapse associated content panels. Compact and inset looks.
 AiChat — A conversation with AI: messages, message box and calm scrolling. Also AiStart, AiIntro and AiLauncher.
 AiFeedback — Thumbs up and down for an answer, with an optional comment.
@@ -75,7 +74,6 @@ EmptyState — Fills the place where content would be, with an icon, a title, a 
 FileUpload — An area to drop or choose files, with a list that shows progress, errors, retry, remove and pictures. useFileUploads keeps the list. The app sends the files.
 FileUploaderBasic — A simple single file upload button.
 FlexGrid — Items of the same size with even space, or items with a span of 12.
-FloatingButton — One button that floats in a corner and stays in reach. label is always required. Solid or see-through (isSeeThrough), in the window or in a box (within="parent").
 FocusTrap — Constrains keyboard Tab cycling within a container.
 FormControl — Connects a label, a field, help, a counter, and an error or success message. FieldGroup joins fields in a row.
 Grid — Columns that change with the screen size. GridItem sets span, skip, hide and order.
@@ -120,9 +118,9 @@ RadioGroup — A group of Radio or RadioV2 with a heading, an error message and 
 RadioV2 — An enhanced radio button component with built-in label and description text support.
 RangeSlider — A slider with two handles, for a lowest and a highest value.
 Rating — A rating with stars, hearts, faces or your own icon. isCompact shows one icon and the number.
+SearchField — A field to search with: a magnifying glass, a clear button and a search landmark. Enter searches, Escape empties it.
 SectionHeading — Names a part of a page, with an optional second line and one thing at the end of the row.
 SegmentedControl — A horizontal set of options where one is always selected, functioning as a compact alternative to tabs.
-SearchField — A field to search with: a magnifying glass, a clear button and a search landmark. Enter searches, Escape empties it.
 Select — A native select element styled consistently with Input.
 Sheet — A bottom sheet overlay that slides up from the bottom of the screen.
 SideNavigation — Vertical sidebar navigation with nested items and active state tracking.
@@ -157,7 +155,9 @@ VisuallyHidden — Hides content visually while keeping it accessible to screen 
 Windowing — The useWindowing hook. Keeps a list or table of thousands fast by drawing only the rows near what people see.
 
 ## Components — beta
+AccessibilityChecker — A tool for development. Lists what is wrong on the page, who it affects and how to fix it. Render it once, after the app. An empty list does not mean the page is accessible.
 AppProvider — One wrapper around an app for theme, accent, density, words and layers. Use ThemeProvider for one section.
+FloatingButton — One button that floats in a corner and stays in reach. label is always required. Solid or see-through (isSeeThrough), in the window or in a box (within="parent").
 OverlayCloseButton — A button for inside a Modal, Drawer or Sheet that asks to close it, also when there are changes to lose.
 
 ## Components — draft
@@ -168,7 +168,7 @@ MenuButton — A button that opens a Menu.
 (none)
 
 ## Foundations
-Color, Typography, Spacing, Corner radius, Border, Elevation, Layout grids, Icons, Motion, Design tokens, Writing, Accessibility, Alternative text, Screen readers, Text resizing
+Color, Typography, Spacing, Corner radius, Border, Elevation, See-through surfaces, Layout grids, Icons, Motion, Design tokens, Writing, Accessibility, Alternative text, Screen readers, Text resizing
 
 ## Do not
 - Do not use primitive tokens directly in components or application code — use semantic tokens
