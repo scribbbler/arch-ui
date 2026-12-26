@@ -81,6 +81,14 @@ Type a tool that isn't in the list, then press Enter.
   <FormControl><FormLabel>Teacher</FormLabel><Combobox options={[]} loading /></FormControl>
 </Demo>
 
+### Give it more room on a phone
+
+A long list is easier to use when it fills the screen. It opens in a sheet or a dialog, and the choice counts when people press Done. If they close it, nothing changes. Try this one in a narrow window.
+
+<Demo>
+  <FormControl><FormLabel>Clay for your class</FormLabel><Combobox options={clays} phoneLayout="sheet" placeholder="Search for a clay" /></FormControl>
+</Demo>
+
 ## Watch out for
 
 - **People need to know the word.** If they don't, groups help them look around.
@@ -189,6 +197,7 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 | `onCreate` | `(text: string) => void` | | |
 | `searchable` | `boolean` | `true` | Without it, letters jump to an option |
 | `clearable` | `boolean` | `true` | |
+| `phoneLayout` | `'list' \| 'sheet' \| 'dialog'` | `'list'` | How it opens in a window narrower than 600px |
 | `loading` | `boolean` | `false` | |
 | `loadError` | `string` | | Shown in the list |
 | `placeholder` | `string` | `'Select...'` | |
@@ -196,7 +205,7 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 | `name` | `string` | | Sends each id with the form |
 | `error`, `positive`, `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
 | `complete`, `incomplete`, `preloading` | `boolean` | `false` | As in `Input` |
-| `labels` | `Partial<ComboboxLabels>` | | `noOptions`, `create`, `loading`, `clear`, `results`, `chosen`, `list` |
+| `labels` | `Partial<ComboboxLabels>` | | `noOptions`, `create`, `loading`, `clear`, `results`, `chosen`, `list`, `done`, `cancel` |
 | `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | | On the input |
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the root `div` |
@@ -222,6 +231,7 @@ The same as [Input](/components/input).
 - **Load more:** there is no event for the end of the list. Ask people to type more letters.
 - **Form reset:** the browser's reset doesn't empty it. Set `value` yourself.
 - **Leaving the field:** a search without a choice is forgotten, except with your own `inputValue`.
+- **Sheet or dialog:** `onChange` comes once, with Done. `onInputChange` and `onCreate` come right away.
 - **Older browsers:** without CSS anchor positioning, the list always goes below the field.
 
 <h2 id="accessibility">Accessibility</h2>
@@ -236,6 +246,8 @@ The same as [Input](/components/input).
 | Backspace | In an empty search, removes the last choice |
 
 - The field is a `combobox` with a `listbox`. Focus stays in the field.
+- In a sheet or dialog, the field on the page opens it and has `aria-haspopup="dialog"`. The search inside has the same name. Without a label, the title is `labels.list`.
+- On a touch screen, focus starts on the sheet and not in the search, so the keyboard doesn't cover the list.
 - The number of options is announced shortly after typing. Accents don't matter in a search.
 
 <h2 id="tokens">Tokens</h2>
@@ -253,6 +265,7 @@ The same `color-field-*` tokens as [Input](/components/input), and:
 <h3>Unreleased</h3>
 
 - Added groups, `description`, `media`, `filterOptions`, `defaultValue`, `loadError`, `readOnly`, `required`, `name` and `labels`
+- Added `phoneLayout`, which opens a sheet or dialog on a phone
 - `value` and `inputValue` are optional
 - `creatable` works without `onCreate`
 - Fixed the field looking empty after a choice, until people left it

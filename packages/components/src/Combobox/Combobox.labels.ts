@@ -13,6 +13,10 @@ export interface ComboboxLabels {
   chosen: (labels: string[]) => string;
   /** Names the list when the field has no label. */
   list: string;
+  /** The button that keeps the choice, in a sheet or dialog on a phone. */
+  done: string;
+  /** The button that closes the dialog and changes nothing. */
+  cancel: string;
 }
 
 /** Default English words. See decisions/0009-use-labels-prop-for-internationalisation.md. */
@@ -24,4 +28,6 @@ export const defaultComboboxLabels: ComboboxLabels = {
   results: (count) => (count === 1 ? '1 option' : `${count} options`),
   chosen: (labels) => `Chosen: ${labels.join(', ')}`,
   list: 'Options',
+  done: 'Done',
+  cancel: 'Cancel',
 };

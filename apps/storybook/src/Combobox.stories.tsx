@@ -280,3 +280,12 @@ export const FiveThousandOptions: Story = {
 
 export const Loading: Story = { args: { 'aria-label': 'Teacher', options: [], loading: true } };
 export const ReadOnly: Story = { args: { 'aria-label': 'Country', readOnly: true, defaultValue: 'us' } };
+
+/** Opens in a sheet when the window is narrower than 600px. */
+export const SheetOnAPhone: Story = {
+  args: { 'aria-label': 'Country', phoneLayout: 'sheet', multi: true, defaultValue: ['us'] },
+};
+
+export const DialogOnAPhone: Story = {
+  args: { 'aria-label': 'Country', phoneLayout: 'dialog' },
+};

@@ -396,6 +396,45 @@
   min-block-size: var(--size-control-large);
 }
 
+/* ─── In a sheet or dialog on a phone ────────────────────────────────────────── */
+/* The list is part of the page there, right below the search. */
+
+.superui-combobox--inside {
+  gap: var(--spacing-component-sm);
+}
+
+.superui-combobox__listbox--inside {
+  position: relative;
+  z-index: auto;
+  max-block-size: var(--combobox-max-height);
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.superui-combobox__listbox--tall {
+  block-size: var(--combobox-max-height);
+}
+
+/* Without a search, the choice shows in the list, and the field is only there for the keys. */
+.superui-combobox--only-list .superui-combobox__control {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.superui-combobox--only-list:has(.superui-combobox__input:focus:not([data-typing])) .superui-combobox__listbox {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* People press the field on the page, and type in the sheet. */
+.superui-combobox__control--panel .superui-combobox__input {
+  cursor: inherit;
+}
+
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes fills. The chosen option takes the system's color for that, and the
    option that the arrow keys are on gets an outline. */

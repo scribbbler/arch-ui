@@ -33,7 +33,9 @@
       "The name comes from FormLabel, or aria-label.",
       "The number of options is announced 0.8 seconds after typing.",
       "In multi mode, the choices are part of the description of the input.",
-      "A long list adds 100 options at a time. aria-setsize and aria-posinset tell the real length."
+      "A long list adds 100 options at a time. aria-setsize and aria-posinset tell the real length.",
+      "With phoneLayout 'sheet' or 'dialog', the field in a narrow window has aria-haspopup='dialog' and opens a panel with a search and the list. The label of the field is the title of the panel.",
+      "On a touch screen, focus starts on the panel and not in the search, so the keyboard does not cover the list."
     ]
   },
   "props": {
@@ -186,6 +188,11 @@
     "labels": {
       "type": "Partial<ComboboxLabels>",
       "description": "clear, noOptions, loading, create(text), results(count), chosen(labels) and list."
+    },
+    "phoneLayout": {
+      "type": "'list' | 'sheet' | 'dialog'",
+      "default": "\"list\"",
+      "description": "How it opens in a window narrower than 600px. In a sheet or dialog, the choice counts when people press Done, and closing it changes nothing."
     }
   },
   "usage": {
@@ -196,7 +203,8 @@
       "Provide a meaningful placeholder to guide users.",
       "Set filterOptions to false when the server searches.",
       "Use searchable={false} for a short list with pictures.",
-      "Include the option of a value you start with. Its label comes from options."
+      "Include the option of a value you start with. Its label comes from options.",
+      "Use phoneLayout='sheet' for a long list or several choices on a phone."
     ],
     "dont": [
       "Do not use for simple lists with fewer than 5 options — use Select instead.",

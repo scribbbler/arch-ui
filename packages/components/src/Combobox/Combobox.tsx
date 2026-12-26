@@ -7,15 +7,21 @@ import React, {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
+  type RefObject,
 } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { useAnnouncer } from '../announcer';
+import { Button } from '../Button';
+import { Dialog } from '../Dialog';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { OutsideFormControl } from '../FormControl';
 import { Portal } from '../Portal';
+import { Sheet } from '../Sheet';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { Tag } from '../Tag';
@@ -34,6 +40,8 @@ import './Combobox.css';
 
 export type { ComboboxOption } from './comboboxOptions';
 export type ComboboxSize = 'mini' | 'compact' | 'default' | 'large';
+
+export type ComboboxPhoneLayout = 'list' | 'sheet' | 'dialog';
 
 export interface ComboboxProps {
   /** The list of selectable options. */
@@ -63,6 +71,12 @@ export interface ComboboxProps {
   clearable?: boolean;
   /** Allows typing to filter options. Defaults to true. */
   searchable?: boolean;
+  /**
+   * How it opens in a window narrower than 600px. A sheet or a dialog has more room than a list
+   * below the field. The choice counts when people press Done. Closing it changes nothing.
+   * Defaults to 'list'.
+   */
+  phoneLayout?: ComboboxPhoneLayout;
   /** Disables the combobox. Also inherited from FormControl. */
   disabled?: boolean;
   /** People can read and copy the choice, but not change it. Also inherited from FormControl. */
@@ -103,6 +117,17 @@ export interface ComboboxProps {
   labels?: Partial<ComboboxLabels>;
 }
 
+/** What the field in a sheet or dialog gets from the field on the page. */
+interface InsideProps {
+  /** The list is always there, below the search. */
+  isInside?: boolean;
+  /** The labels of choices that a search took out of the list. */
+  known?: RefObject<Map<string, ComboboxOption>>;
+  inputRef?: RefObject<HTMLInputElement | null>;
+  /** Opened with a click or a tap, which needs no ring. */
+  isByPointer?: boolean;
+}
+
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
   mini: 'var(--size-control-xsmall)',
@@ -125,22 +150,102 @@ const CREATE = '\0create';
 const toIds = (value?: string | string[]) =>
   Array.isArray(value) ? value : value ? [value] : [];
 
+/* ─── Phones ──────────────────────────────────────────────────────────────────── */
+
+const isNarrow = () => {
+  const root = document.documentElement;
+  return root.clientWidth < parseFloat(getComputedStyle(root).getPropertyValue('--breakpoint-medium'));
+};
+const watchWidth = (onChange: () => void) => {
+  window.addEventListener('resize', onChange);
+  return () => window.removeEventListener('resize', onChange);
+};
+const never = () => () => undefined;
+const no = () => false;
+
+/** The words of the label, without its star. */
+const readLabel = (ids: string | undefined) =>
+  ids
+    ?.split(' ')
+    .map((id) => {
+      const copy = document.getElementById(id)?.cloneNode(true) as HTMLElement | undefined;
+      copy?.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove());
+      return copy?.textContent?.trim();
+    })
+    .filter(Boolean)
+    .join(' ');
+
+/** More options than this always get the same height, so that it doesn't jump in a search. */
+const MANY = 8;
+
+interface ComboboxPanelProps extends ComboboxProps, InsideProps {
+  layout: 'sheet' | 'dialog';
+  title: string;
+  words: ComboboxLabels;
+  value: string | string[];
+  isOpen: boolean;
+  onDone: (value: string | string[]) => void;
+  onClose: () => void;
+}
+
+/** The search and the list in a sheet or dialog. It keeps the choice until people press Done. */
+function ComboboxPanel({ layout, title, words, value, isOpen, onDone, onClose, ...rest }: ComboboxPanelProps) {
+  const [draft, setDraft] = useState(value);
+  const [outside, setOutside] = useState(value);
+  const inputRef = useRef<HTMLInputElement>(null);
+  /* On a touch screen, focus in a text field brings up the keyboard over the list. */
+  const [isTouch] = useState(() => window.matchMedia?.('(pointer: coarse)').matches ?? false);
+
+  /* The app chose something meanwhile, such as an option that people just added. */
+  if (String(value) !== String(outside)) {
+    setOutside(value);
+    const before = toIds(outside);
+    const added = toIds(value).filter((id) => !before.includes(id));
+    setDraft(Array.isArray(value) ? [...new Set([...toIds(draft), ...added])] : value);
+  }
+
+  const shared = {
+    isOpen,
+    title,
+    onClose,
+    initialFocus: isTouch && rest.searchable !== false ? ('panel' as const) : inputRef,
+  };
+  const field = (
+    <OutsideFormControl>
+      <ComboboxField
+        {...rest}
+        isInside
+        inputRef={inputRef}
+        aria-label={title}
+        value={draft}
+        onChange={setDraft}
+      />
+    </OutsideFormControl>
+  );
+  if (layout === 'dialog') {
+    return (
+      <Dialog {...shared} confirmLabel={words.done} cancelLabel={words.cancel} onConfirm={() => onDone(draft)}>
+        {field}
+      </Dialog>
+    );
+  }
+  return (
+    <Sheet
+      {...shared}
+      footer={
+        <Button fullWidth onClick={() => onDone(draft)}>
+          {words.done}
+        </Button>
+      }
+    >
+      {field}
+    </Sheet>
+  );
+}
+
 /* ─── Component ───────────────────────────────────────────────────────────────── */
 
-/**
- * Combobox
- *
- * A field with a list to search and choose from. Takes one choice or several, groups,
- * pictures, and things that are not in the list.
- *
- * @example
- * <Combobox
- *   options={[{ id: 'stoneware', label: 'Stoneware' }, { id: 'porcelain', label: 'Porcelain' }]}
- *   value={clay}
- *   onChange={setClay}
- * />
- */
-const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
+const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(function Combobox(
   {
     options = [],
     value: valueProp,
@@ -173,6 +278,11 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
     labels: labelsProp,
+    phoneLayout = 'list',
+    isInside = false,
+    known,
+    inputRef: inputRefProp,
+    isByPointer = false,
   },
   ref
 ) {
@@ -194,28 +304,38 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const listboxId = useId();
   const ownId = useId();
   const inputId = field.id ?? ownId;
-  const inputRef = useRef<HTMLInputElement>(null);
+  const ownInputRef = useRef<HTMLInputElement>(null);
+  const inputRef = inputRefProp ?? ownInputRef;
   useFieldFocus(inputRef);
   const controlRef = useRef<HTMLDivElement>(null);
   const listboxRef = useRef<HTMLUListElement>(null);
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isListOpen, setIsOpen] = useState(false);
+  const isOpen = isListOpen || isInside;
+
+  /* A field that opens a sheet or dialog is a button in all but its look: people type there. */
+  const canUsePanel = phoneLayout !== 'list' && !isInside;
+  const isPhone = useSyncExternalStore(canUsePanel ? watchWidth : never, canUsePanel ? isNarrow : no, no);
+  const [panel, setPanel] = useState({ isOpen: false, count: 0, title: '', isByPointer: false });
+  const usesPanel = canUsePanel && (isPhone || panel.isOpen);
+  const canType = searchable && !usesPanel;
   /* The option that the arrow keys or the mouse are on, by id: the list can change. */
   const [activeId, setActiveId] = useState<string>();
   const [limit, setLimit] = useState(STEP);
   const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
-  const popover = useTopLayer(listboxRef, isOpen);
+  const popover = useTopLayer(listboxRef, isListOpen);
   const announce = useAnnouncer();
 
   const [isFocused, setIsFocused] = useState(false);
 
   /* The skeleton replaces the input, which then can't report that it lost focus. */
-  if (preloading && (isOpen || isFocused)) {
+  if (preloading && (isListOpen || isFocused)) {
     setIsOpen(false);
     setActiveId(undefined);
     setIsFocused(false);
   }
-  if (isOpen && isFixed) setIsOpen(false);
+  if (isListOpen && isFixed) setIsOpen(false);
+  if (panel.isOpen && (isFixed || preloading)) setPanel({ ...panel, isOpen: false });
 
   /* ── Values ──────────────────────────────────────────────────────────── */
 
@@ -244,7 +364,8 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   };
 
   /* A choice keeps its label when a search takes its option out of the list. */
-  const knownOptions = useRef(new Map<string, ComboboxOption>());
+  const ownKnown = useRef(new Map<string, ComboboxOption>());
+  const knownOptions = known ?? ownKnown;
   const findOption = (id: string): ComboboxOption | undefined =>
     options.find((option) => option.id === id) ??
     knownOptions.current.get(id) ??
@@ -303,11 +424,11 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   /* Runs after every render: tags can wrap and make the control taller. */
   useLayoutEffect(() => {
-    if (isOpen && !popover) updateDropdownPosition();
+    if (isListOpen && !popover) updateDropdownPosition();
   });
 
   useEffect(() => {
-    if (isOpen && !popover) {
+    if (isListOpen && !popover) {
       window.addEventListener('scroll', updateDropdownPosition, true);
       window.addEventListener('resize', updateDropdownPosition);
       return () => {
@@ -316,12 +437,17 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
       };
     }
     return undefined;
-  }, [isOpen, popover, updateDropdownPosition]);
+  }, [isListOpen, popover, updateDropdownPosition]);
 
   /* ── Open / close ────────────────────────────────────────────────────── */
 
-  const open = () => {
+  const open = (isPointer = false) => {
     if (isFixed) return;
+    if (usesPanel) {
+      const title = ariaLabel ?? (readLabel(labelledBy) || labels.list);
+      setPanel({ isOpen: true, count: panel.count + 1, title, isByPointer: isPointer });
+      return;
+    }
     setIsOpen(true);
     setActiveId(undefined);
     setLimit(STEP);
@@ -348,6 +474,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
       return;
     }
     if (target) close();
+    if (usesPanel) return;
     /* Still the active element: the person went to another window. */
     if (document.activeElement === inputRef.current) return;
     if (creatable && !onCreate && trimmed && !isFixed) add();
@@ -357,7 +484,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   /* Click outside to close */
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isListOpen) return undefined;
     function handleClick(e: MouseEvent) {
       const target = e.target as Node;
       if (
@@ -370,7 +497,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     }
     document.addEventListener('mousedown', handleClick);
     return () => document.removeEventListener('mousedown', handleClick);
-  }, [isOpen, close]);
+  }, [isListOpen, close]);
 
   /* ── Selection handlers ──────────────────────────────────────────────── */
 
@@ -384,6 +511,8 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     } else {
       choose(optionId);
       close();
+      /* The search stays, so that people see what they chose before Done. */
+      if (isInside) return;
     }
     changeText('');
   };
@@ -454,8 +583,18 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (disabled || e.nativeEvent.isComposing) return;
     /* Clicked first, then used with the keys: from here the ring is needed. */
-    if (!searchable) inputRef.current?.removeAttribute('data-typing');
+    if (!canType) inputRef.current?.removeAttribute('data-typing');
     if (readOnly) return;
+
+    if (usesPanel) {
+      const isLetter = e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+      if (isLetter || ['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) {
+        e.preventDefault();
+        open();
+        if (searchable && isLetter && e.key !== ' ') changeText(e.key);
+        return;
+      }
+    }
 
     switch (e.key) {
       case 'ArrowDown':
@@ -484,9 +623,9 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
         else if (trimmed && (creatable || sameOption)) add();
         break;
       case 'Escape':
-        if (isOpen) {
+        if (isListOpen) {
           close();
-        } else if (text && searchable) {
+        } else if (text && canType) {
           changeText('');
         } else {
           return;
@@ -561,7 +700,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
   const chosenLabel = multi ? undefined : findOption(selectedIds[0] ?? '')?.label;
   /* The field shows the choice, except in a search. */
-  const showsChoice = hasValue && !multi && text === '' && !(isOpen && searchable);
+  const showsChoice = hasValue && !multi && (usesPanel || (text === '' && !(isOpen && searchable)));
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const next = e.target.value;
@@ -584,11 +723,11 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     const target = e.target as Element;
     inputRef.current?.focus();
     /* Without a search field, the script only counts a click on the input itself. */
-    if (!searchable) inputRef.current?.setAttribute('data-typing', '');
+    if (!searchable && !usesPanel) inputRef.current?.setAttribute('data-typing', '');
     /* A button that removes a choice, or a click to move the cursor. */
     if (target.closest('button') || (isOpen && text && target === inputRef.current)) return;
-    if (isOpen) close();
-    else open();
+    if (isListOpen) close();
+    else open(true);
   };
 
   /* ── Build class names ───────────────────────────────────────────────── */
@@ -610,6 +749,8 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     complete && 'superui-combobox--complete',
     incomplete && 'superui-combobox--incomplete',
     loading && 'superui-combobox--loading',
+    isInside && 'superui-combobox--inside',
+    isInside && !searchable && 'superui-combobox--only-list',
     className,
   ]
     .filter(Boolean)
@@ -619,7 +760,8 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
     'superui-combobox__control',
     'superui-popup-anchor',
     isFocused && 'superui-combobox__control--focused',
-    isOpen && 'superui-combobox__control--open',
+    isListOpen && 'superui-combobox__control--open',
+    usesPanel && 'superui-combobox__control--panel',
     error && 'superui-combobox__control--error',
     positive && 'superui-combobox__control--positive',
     disabled && 'superui-combobox__control--disabled',
@@ -708,9 +850,15 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
       /* Keeps focus in the input when the list is clicked */
       onMouseDown={(e) => e.preventDefault()}
       onScroll={handleScroll}
-      className={`superui-combobox__listbox superui-combobox__listbox--${size} superui-popup superui-popup--list`}
-      popover={popover}
-      style={popover ? undefined : dropdownStyle}
+      className={[
+        `superui-combobox__listbox superui-combobox__listbox--${size}`,
+        isInside ? 'superui-combobox__listbox--inside' : 'superui-popup superui-popup--list',
+        isInside && options.length > MANY && 'superui-combobox__listbox--tall',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      popover={isInside ? undefined : popover}
+      style={popover || isInside ? undefined : dropdownStyle}
     >
       {takeOptions(groups, renderedCount).map((group, groupIndex) =>
         group.name === undefined ? (
@@ -777,7 +925,7 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
   const isClearable = clearable && hasValue && !isFixed;
   const chosenMedia = showsChoice ? chosen[0]?.media : undefined;
 
-  return (
+  const root = (
     <div ref={ref} className={rootClasses} onBlur={handleBlur}>
       {/* Control area */}
       <div
@@ -811,9 +959,10 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
           type="text"
           role="combobox"
           autoComplete="off"
-          inputMode={searchable ? undefined : 'none'}
-          aria-expanded={isOpen}
-          aria-autocomplete={searchable ? 'list' : 'none'}
+          inputMode={canType ? undefined : 'none'}
+          aria-haspopup={usesPanel ? 'dialog' : undefined}
+          aria-expanded={isOpen || panel.isOpen}
+          aria-autocomplete={canType ? 'list' : 'none'}
           aria-controls={isOpen ? listboxId : undefined}
           aria-activedescendant={isOpen && activeIndex >= 0 ? optionId(activeIndex) : undefined}
           aria-label={ariaLabel}
@@ -826,14 +975,17 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
           aria-invalid={error || undefined}
           aria-required={field.required || undefined}
           /* Without a search field, the browser thinks that it can't be changed. */
-          aria-readonly={searchable ? undefined : readOnly}
+          aria-readonly={canType ? undefined : readOnly}
           placeholder={hasValue ? (multi ? undefined : chosenLabel) : placeholder}
-          value={showsChoice ? (chosenLabel ?? '') : text}
+          value={showsChoice ? (chosenLabel ?? '') : usesPanel ? '' : text}
           disabled={disabled}
-          readOnly={!searchable || readOnly}
+          readOnly={!canType || readOnly}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          onFocus={() => setIsFocused(true)}
+          onFocus={(e) => {
+            setIsFocused(true);
+            if (isByPointer && !searchable) e.currentTarget.setAttribute('data-typing', '');
+          }}
           onBlur={() => setIsFocused(false)}
         />
         {multi && hasValue && (
@@ -868,9 +1020,11 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
               <CloseIcon />
             </button>
           )}
-          <span className="superui-combobox__chevron">
-            <KeyboardArrowDownIcon />
-          </span>
+          {!isInside && (
+            <span className="superui-combobox__chevron">
+              <KeyboardArrowDownIcon />
+            </span>
+          )}
         </span>
       </div>
 
@@ -881,10 +1035,66 @@ const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combobox(
 
       {/* The top layer needs no Portal. Other browsers do, so that overlays don't cut the
           list off. */}
-      {isOpen && (popover ? listbox : <Portal>{listbox}</Portal>)}
+      {isInside && listbox}
+      {isListOpen && (popover ? listbox : <Portal>{listbox}</Portal>)}
     </div>
   );
+  if (!canUsePanel || !panel.count) return root;
+
+  const closePanel = () => {
+    setPanel({ ...panel, isOpen: false });
+    if (text) changeText('');
+  };
+  return (
+    <>
+      {root}
+      <ComboboxPanel
+        key={panel.count}
+        layout={phoneLayout}
+        title={panel.title}
+        words={labels}
+        labels={labelsProp}
+        isOpen={panel.isOpen}
+        onClose={closePanel}
+        onDone={(next) => {
+          closePanel();
+          if (String(next) !== String(selectedIds)) choose(next);
+        }}
+        value={multi ? selectedIds : (selectedIds[0] ?? '')}
+        inputValue={text}
+        onInputChange={changeText}
+        known={knownOptions}
+        isByPointer={panel.isByPointer}
+        size={size === 'large' ? 'large' : 'default'}
+        {...{ options, filterOptions, multi, creatable, clearable, searchable, placeholder, loading, loadError }}
+        onCreate={
+          onCreate &&
+          ((next) => {
+            onCreate(next);
+            if (!multi) closePanel();
+          })
+        }
+      />
+    </>
+  );
 });
+
+/**
+ * Combobox
+ *
+ * A field with a list to search and choose from. Takes one choice or several, groups,
+ * pictures, and things that are not in the list.
+ *
+ * @example
+ * <Combobox
+ *   options={[{ id: 'stoneware', label: 'Stoneware' }, { id: 'porcelain', label: 'Porcelain' }]}
+ *   value={clay}
+ *   onChange={setClay}
+ * />
+ */
+const Combobox = ComboboxField as React.ForwardRefExoticComponent<
+  ComboboxProps & React.RefAttributes<HTMLDivElement>
+>;
 
 export { Combobox };
 export default Combobox;
