@@ -54,6 +54,14 @@
 /* ─── Sizes ──────────────────────────────────────────────────────────────────
    The height comes from min-block-size, so there is no block padding. */
 
+.superui-button--micro {
+  padding-inline: var(--button-padding-x-xsmall);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+  min-block-size: var(--button-height-xxsmall);
+  border-radius: var(--button-radius-small);
+}
+
 .superui-button--mini {
   padding-inline: var(--button-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
@@ -82,6 +90,13 @@
   font-size: var(--typography-scale-label-large-font-size);
   line-height: var(--typography-scale-label-large-line-height);
   min-block-size: var(--button-height-large);
+}
+
+.superui-button--xlarge {
+  padding-inline: var(--button-padding-x-xlarge);
+  font-size: var(--typography-scale-label-large-font-size);
+  line-height: var(--typography-scale-label-large-line-height);
+  min-block-size: var(--button-height-xlarge);
 }
 
 /* ─── Kinds ─────────────────────────────────────────────────────────────────── */
@@ -123,6 +138,19 @@
   color: var(--color-action-destructive-quiet-text);
 }
 
+/* ─── Accent on one button ───────────────────────────────────────────────────
+   The attribute data-own-accent changes what these tokens hold. Primary uses them already.
+   The quiet kinds take the darker text step, which can be read on every hover layer. */
+
+.superui-button--accent.superui-button--secondary {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-subtle-text);
+}
+
+.superui-button--accent:is(.superui-button--tertiary, .superui-button--minimal) {
+  color: var(--color-accent-subtle-text);
+}
+
 /* ─── Hover and pressed ──────────────────────────────────────────────────────
    A see-through layer over whatever fill the button has. */
 
@@ -140,6 +168,10 @@
     background-image: none;
     color: var(--color-text-subtle);
   }
+
+  .superui-button--minimal.superui-button--accent:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--color-accent-text);
+  }
 }
 
 .superui-button:active:not(:disabled):not([aria-disabled="true"]) {
@@ -154,6 +186,10 @@
 .superui-button--minimal:active:not(:disabled):not([aria-disabled="true"]) {
   background-image: none;
   color: var(--color-text-subtle);
+}
+
+.superui-button--minimal.superui-button--accent:active:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--color-accent-text);
 }
 
 /* ─── Loading ────────────────────────────────────────────────────────────────── */
@@ -186,7 +222,7 @@
   opacity: var(--button-spinner-ring-opacity);
 }
 
-/* One token for each kind. It matches the text of that kind. */
+/* One token for each kind. It matches the text of that kind. An accent brings its own. */
 .superui-button--primary .superui-button__spinner {
   color: var(--button-spinner-primary);
 }
@@ -217,6 +253,10 @@
   color: var(--button-spinner-danger);
 }
 
+.superui-button--accent:is(.superui-button--secondary, .superui-button--tertiary, .superui-button--minimal):not(.superui-button--selected) .superui-button__spinner {
+  color: inherit;
+}
+
 @keyframes superui-button-spin {
   to { transform: rotate(360deg); }
 }
@@ -236,10 +276,10 @@
 }
 
 /* Icon sizes per button size */
-.superui-button--mini .superui-button__enhancer svg { width: var(--size-icon-xsmall); height: var(--size-icon-xsmall); }
+.superui-button:is(.superui-button--micro, .superui-button--mini) .superui-button__enhancer svg { width: var(--size-icon-xsmall); height: var(--size-icon-xsmall); }
 .superui-button--compact .superui-button__enhancer svg { width: var(--size-icon-small); height: var(--size-icon-small); }
 .superui-button--default .superui-button__enhancer svg { width: var(--size-icon-medium); height: var(--size-icon-medium); }
-.superui-button--large .superui-button__enhancer svg { width: var(--size-icon-large); height: var(--size-icon-large); }
+.superui-button:is(.superui-button--large, .superui-button--xlarge) .superui-button__enhancer svg { width: var(--size-icon-large); height: var(--size-icon-large); }
 
 .superui-button__label { display: inline; }
 
@@ -269,6 +309,12 @@
 }
 
 /* Lock circle/square to exact dimensions per size */
+.superui-button--micro.superui-button--shape-circle,
+.superui-button--micro.superui-button--shape-square {
+  inline-size: var(--button-height-xxsmall);
+  block-size: var(--button-height-xxsmall);
+}
+
 .superui-button--mini.superui-button--shape-circle,
 .superui-button--mini.superui-button--shape-square {
   inline-size: var(--button-height-xsmall);
@@ -291,6 +337,12 @@
 .superui-button--large.superui-button--shape-square {
   inline-size: var(--button-height-large);
   block-size: var(--button-height-large);
+}
+
+.superui-button--xlarge.superui-button--shape-circle,
+.superui-button--xlarge.superui-button--shape-square {
+  inline-size: var(--button-height-xlarge);
+  block-size: var(--button-height-xlarge);
 }
 
 /* ─── Selected ───────────────────────────────────────────────────────────────── */

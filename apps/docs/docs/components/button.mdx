@@ -77,6 +77,7 @@ If people can easily undo it, use a Standard or Quiet button instead. Red works 
 | Pick from a few options | [Button group](/components/button-group) |
 | Switch between views | [Segmented control](/components/segmented-control) |
 | Turn a setting on or off | [Toggle](/components/toggle) |
+| Do the same thing again and again while scrolling | [Floating button](/components/floating-button) |
 | Finish a long form without scrolling to the end | [Button dock](/components/button-dock) |
 | Let an optional step happen by itself after a countdown | [Timed button](/components/timed-button) |
 
@@ -133,6 +134,18 @@ A quiet button gets lost on a picture. Give it a background, and its words stay 
   <Button hasBackground kind="tertiary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Save studio" />
 </Photo>
 
+### Give one button an accent
+
+Most pages need no more than black and white. When one button has to be found at a glance, color only that one. It works in all three strengths.
+
+<Demo><Row>
+  <Button accent="blue">Book class</Button>
+  <Button accent="blue" kind="secondary">Join waitlist</Button>
+  <Button accent="blue" kind="tertiary">See dates</Button>
+</Row></Demo>
+
+It also works the other way. In a colorful section, black keeps one button calm.
+
 ### Use a color of your own
 
 For one special button, bring your own background and text color. If every button should have your color, set it once in the [theme](/getting-started/theming).
@@ -144,7 +157,7 @@ For one special button, bring your own background and text color. If every butto
 
 ## Watch out for
 
-- **Small buttons are hard to tap.** On phones, use the standard size or larger. Keep the two small sizes for busy screens used with a mouse, or leave space around them.
+- **Small buttons are hard to tap.** On phones, use the standard size or larger. Keep the three small sizes for busy screens used with a mouse, or leave space around them.
 - **Long words spill out.** They never wrap to a second line. Translations often run longer, so leave room.
 - **An Inline button can't show that it's on.** Use a Quiet or Standard one.
 - **Your own colors stay the same in the dark theme.** Look at both.
@@ -224,6 +237,7 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 - Use only `tertiary` or `secondary` with `isSelected` for an on/off choice.
 - Always give `isSelected` both `true` and `false` for an on/off choice. Leave it out on every other button.
 - Set `hasBackground` on a photo or a map.
+- Use `accent` to color one button. Never set it on every button.
 - Never use `colors` for a brand color on every button. Set the accent of the theme.
 
 <h2 id="names">Names in code</h2>
@@ -238,7 +252,7 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 | Quiet danger | `dangerTertiary` |
 | Final danger | `dangerPrimary` |
 
-The standard size is `default`. The two small sizes are `mini` and `compact`.
+The standard size is `default`. The small sizes are `compact`, `mini`, and `micro`. The big ones are `large` and `xlarge`.
 
 <h2 id="examples">Examples</h2>
 
@@ -322,6 +336,19 @@ const [isOn, setIsOn] = useState(true);
 <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Terracotta week</Button>
 ```
 
+<h3>Accent on one button</h3>
+
+```tsx
+<Button accent="blue">Book class</Button>
+<Button accent="blue" kind="secondary">Join waitlist</Button>
+
+{/* The accent of the theme around it, for a quieter kind */}
+<Button accent kind="secondary">Join waitlist</Button>
+
+{/* Neutral, in a purple section */}
+<Button accent="black">Book class</Button>
+```
+
 <h3>Link that looks like a button</h3>
 
 `as` takes an element name or a component, such as a router link.
@@ -344,7 +371,7 @@ const [isOn, setIsOn] = useState(true);
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style and emphasis. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Controls height, padding, font, and icon size. |
+| `size` | `'micro' \| 'mini' \| 'compact' \| 'default' \| 'large' \| 'xlarge'` | `default` | Controls height, padding, font, and icon size. |
 | `shape` | `'default' \| 'pill' \| 'round' \| 'circle' \| 'square'` | `'default'` | Corner radius. pill and round look the same. circle and square have fixed equal width and height and suit icon-only buttons. |
 | `isSelected` | `boolean` |  | For a button that turns something on and off. Sets aria-pressed to true or false. Leave it out on every other button. Every kind except minimal has a selected style. Use tertiary or secondary for toggles. |
 | `disabled` | `boolean` | `false` | Prevents interaction and applies the disabled background and text colors. |
@@ -359,6 +386,7 @@ const [isOn, setIsOn] = useState(true);
 | `children` | `ReactNode` |  | Button label. |
 | `hasBackground` | `boolean` | `false` | For use on a photo or a map. Quiet kinds get a solid background, and every kind gets a soft shadow. |
 | `colors` | `{ background: string; text: string }` |  | Your own background and text color for this one button, instead of the usual ones. Any CSS color or token. In development, the console warns when the contrast is under 4.5:1. For every button in a brand color, set the accent of the theme. |
+| `accent` | `'black' \| 'blue' \| 'purple' \| 'magenta' \| 'teal' \| 'green' \| true` |  | An accent color for this one button. primary gets the full color, secondary a soft one, tertiary and minimal colored words. true takes the accent of the theme around it. 'black' makes a neutral button in a colored section. The danger kinds stay red. |
 | `className` | `string` |  | Additional CSS class names for the root element. |
 | `ref` | `Ref` |  | Points to the root element. |
 
@@ -367,18 +395,22 @@ Other native props, such as `id`, `href`, `aria-label` and `data-*`, go to the r
 <h2 id="sizes">Sizes</h2>
 
 <Demo><Row>
+  <Button size="micro">Micro</Button>
   <Button size="mini">Mini</Button>
   <Button size="compact">Compact</Button>
   <Button>Default</Button>
   <Button size="large">Large</Button>
+  <Button size="xlarge">Xlarge</Button>
 </Row></Demo>
 
 | Size | Height| Side padding | Font / line height | Icon | Radius | Circle and square |
 |------|--------|--------------|--------------------|------|--------|-------------------|
+| `micro` | 24px | 8px | 12px / 16px | 12px | 4px | 24 × 24px |
 | `mini` | 28px | 8px | 12px / 16px | 12px | 4px | 28 × 28px |
 | `compact` | 36px | 12px | 14px / 16px | 16px | 4px | 36 × 36px |
 | `default` | 48px | 16px | 16px / 20px | 20px | 8px | 48 × 48px |
 | `large` | 56px | 20px | 18px / 24px | 24px | 8px | 56 × 56px |
+| `xlarge` | 64px | 24px | 18px / 24px | 24px | 8px | 64 × 64px |
 
 - Icons sit 8px from the label at every size. The icon size applies to SVG icons in the start and end slots.
 - The spinner is 16px at every size.
@@ -405,7 +437,7 @@ Background changes take 100ms. The focus ring appears at once.
 
 <h2 id="limits">Known limits</h2>
 
-- **Touch targets:** `mini` and `compact` have a see-through layer that makes them 44px tall to tap, but not wider. `circle` and `square` have none.
+- **Touch targets:** `micro`, `mini` and `compact` have a see-through layer that makes them 44px tall to tap, but not wider. `circle` and `square` have none.
 - **Long labels:** text never wraps or shortens. It overflows a narrow container.
 - **Same look:** `pill` and `round` are identical.
 - **Own colors:** a color name such as `white` works, but its contrast isn't checked.
@@ -435,6 +467,7 @@ Background changes take 100ms. The focus ring appears at once.
 | `color-action-destructive-quiet-text` | Text of danger secondary and danger tertiary |
 | `color-accent-layer-hover`, `color-accent-layer-active` | Hover and pressed for primary and selected secondary |
 | `color-background-hover`, `color-background-active` | Hover and pressed for the other kinds |
+| `color-accent-subtle`, `color-accent-subtle-text` | Secondary with `accent`, and the words of quiet kinds with it |
 | `color-background-disabled`, `color-text-disabled` | Disabled |
 | `color-border-focus` | Focus ring |
 | `color-border-selected` | Ring on a selected button |
@@ -452,6 +485,8 @@ Background changes take 100ms. The focus ring appears at once.
 
 <h3>Unreleased</h3>
 
+- Added `accent`, for one button in another color
+- Added the sizes `micro` and `xlarge`
 - Added `hasBackground` and `colors`
 - `isSelected={false}` now sets `aria-pressed="false"`, and a given `aria-pressed` is kept
 - A disabled link can no longer be followed

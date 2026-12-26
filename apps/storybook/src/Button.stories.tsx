@@ -13,7 +13,7 @@ const meta = {
       control: 'select',
       options: ['primary', 'secondary', 'tertiary', 'dangerPrimary', 'dangerSecondary', 'dangerTertiary'],
     },
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['micro', 'mini', 'compact', 'default', 'large', 'xlarge'] },
     shape: { control: 'radio', options: ['default', 'pill', 'circle', 'square'] },
     isSelected: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -176,4 +176,16 @@ export const OnAndOff: Story = {
     const [isOn, setIsOn] = React.useState(false);
     return <Button kind="secondary" isSelected={isOn} onClick={() => setIsOn(!isOn)}>Remind me</Button>;
   },
+};
+
+/** One button in another color, in three strengths. The rest of the page keeps its own accent. */
+export const Accent: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)' }}>
+      <Button accent="blue">Book class</Button>
+      <Button accent="blue" kind="secondary">Join waitlist</Button>
+      <Button accent="blue" kind="tertiary">See dates</Button>
+      <Button accent="black">Neutral</Button>
+    </div>
+  ),
 };

@@ -1,7 +1,7 @@
 {
   "name": "Button",
   "version": "1.0.0",
-  "description": "A button that lets people take an action. Supports seven kinds, four sizes, five shapes, start and end icons, and selected, disabled, and loading states. Renders a <button> by default, or another element or component through the `as` prop.",
+  "description": "A button that lets people take an action. Supports seven kinds, six sizes, five shapes, start and end icons, and selected, disabled, and loading states. Renders a <button> by default, or another element or component through the `as` prop.",
   "category": "action",
   "status": "stable",
   "anatomy": {
@@ -56,7 +56,8 @@
       "isSelected sets aria-pressed=\"true\" or \"false\". Without it there is no aria-pressed, unless you pass one.",
       "aria-busy and aria-disabled are controlled by the component; values passed by the consumer are ignored.",
       "With colors, a selected button keeps its fill and gets a ring. Disabled and high contrast looks win over colors.",
-      "With hasBackground, the focus ring has a second gap outside it, so it shows on any picture."
+      "With hasBackground, the focus ring has a second gap outside it, so it shows on any picture.",
+      "micro is 24px, the smallest size WCAG 2.2 allows for a target. Its touch area is 44px tall, like that of mini and compact."
     ]
   },
   "props": {
@@ -66,7 +67,7 @@
       "description": "Visual style and emphasis."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
+      "type": "'micro' | 'mini' | 'compact' | 'default' | 'large' | 'xlarge'",
       "default": "default",
       "description": "Controls height, padding, font, and icon size."
     },
@@ -137,6 +138,10 @@
       "type": "{ background: string; text: string }",
       "description": "Your own background and text color for this one button, instead of the usual ones. Any CSS color or token. In development, the console warns when the contrast is under 4.5:1. For every button in a brand color, set the accent of the theme."
     },
+    "accent": {
+      "type": "'black' | 'blue' | 'purple' | 'magenta' | 'teal' | 'green' | true",
+      "description": "An accent color for this one button. primary gets the full color, secondary a soft one, tertiary and minimal colored words. true takes the accent of the theme around it. 'black' makes a neutral button in a colored section. The danger kinds stay red."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -158,10 +163,12 @@
     "dangerTertiary": "Low-emphasis start for an action that is hard to undo, such as in table rows."
   },
   "sizes": {
+    "micro": "24px min height, 12px text and icon, 4px corners. For tight tools used with a mouse; the touch area is 44px tall.",
     "mini": "28px min height, 12px text and icon, 4px corners. For dense layouts; the touch area is 44px tall.",
     "compact": "36px min height, 14px text, 16px icon, 4px corners. For dense layouts; the touch area is 44px tall.",
     "default": "48px min height, 16px text, 20px icon, 8px corners.",
-    "large": "56px min height, 18px text, 24px icon, 8px corners."
+    "large": "56px min height, 18px text, 24px icon, 8px corners.",
+    "xlarge": "64px min height, 18px text, 24px icon, 8px corners. For kiosks and big screens."
   },
   "states": {
     "enabled": "Base colors for the kind. The primary kind follows the accent.",
@@ -184,7 +191,8 @@
       "Use a link, or as=\"a\" with href, to go to another page.",
       "Use fullWidth on narrow screens and in narrow containers, and content width elsewhere.",
       "Give isSelected both true and false for a button that turns something on and off.",
-      "Set hasBackground on a button that sits on a photo or a map."
+      "Set hasBackground on a button that sits on a photo or a map.",
+      "Use accent for one button that must differ from the rest, and keep its kind."
     ],
     "doNot": [
       "Do not use danger kinds for actions that are easy to reverse, such as cancel or log out.",
@@ -195,7 +203,8 @@
       "Do not put links, inputs, or other buttons inside a button.",
       "Do not stretch pill or round buttons to full width.",
       "Do not build a set of options from separate toggles; use ButtonGroup.",
-      "Don't use colors for a brand color on every button. Set the accent of the theme."
+      "Don't use colors for a brand color on every button. Set the accent of the theme.",
+      "Don't set accent on every button. Set the accent of the theme."
     ]
   },
   "examples": [
@@ -230,6 +239,10 @@
     {
       "title": "Confirm a deletion",
       "code": "<Button kind=\"dangerPrimary\" onClick={handleDelete}>Delete project</Button>"
+    },
+    {
+      "title": "One button in another color",
+      "code": "<Button accent=\"blue\" kind=\"secondary\">See the kiln</Button>"
     }
   ],
   "relatedComponents": [
@@ -265,6 +278,9 @@
     "button-weight",
     "color-accent-layer-active",
     "color-accent-layer-hover",
+    "color-accent-subtle",
+    "color-accent-subtle-text",
+    "color-accent-text",
     "color-action-destructive",
     "color-action-destructive-hover",
     "color-action-destructive-quiet-text",

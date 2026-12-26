@@ -1,5 +1,6 @@
 import React, { forwardRef, ElementType, ComponentPropsWithRef } from 'react';
 import { getOwnColorStyle, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
+import type { Accent } from '../Theme';
 import './Button.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -13,7 +14,7 @@ export type ButtonKind =
   | 'dangerSecondary'
   | 'dangerTertiary';
 
-export type ButtonSize = 'mini' | 'compact' | 'default' | 'large';
+export type ButtonSize = 'micro' | 'mini' | 'compact' | 'default' | 'large' | 'xlarge';
 export type ButtonShape = 'default' | 'pill' | 'round' | 'circle' | 'square';
 
 /** Enum-like constants for button props. */
@@ -28,10 +29,12 @@ export const KIND = {
 } as const;
 
 export const SIZE = {
+  micro: 'micro',
   mini: 'mini',
   compact: 'compact',
   default: 'default',
   large: 'large',
+  xlarge: 'xlarge',
 } as const;
 
 export const SHAPE = {
@@ -54,7 +57,7 @@ type PolymorphicRef<E extends ElementType> = ComponentPropsWithRef<E>['ref'];
 export interface BaseButtonProps {
   /** Visual style. Defaults to 'primary'. */
   kind?: ButtonKind;
-  /** Size. Defaults to 'default'. */
+  /** Size. 'micro' is for tight tools used with a mouse, 'xlarge' for screens seen from afar. Defaults to 'default'. */
   size?: ButtonSize;
   /** Shape of the button. Defaults to 'default'. */
   shape?: ButtonShape;
@@ -82,6 +85,12 @@ export interface BaseButtonProps {
    * button in a brand color, set the accent of the theme.
    */
   colors?: OwnColors;
+  /**
+   * An accent color for this one button: a full color for `primary`, a soft one for `secondary`,
+   * and colored words for the quiet kinds. `true` takes the accent of the theme around it, and a
+   * name another one. 'black' makes a neutral button in a colored section. The danger kinds stay red.
+   */
+  accent?: Accent | true;
   /** Stretches button to 100% container width. */
   fullWidth?: boolean;
   /** HTML button type. Defaults to 'button'. */
@@ -116,10 +125,12 @@ const kindClassMap: Record<ButtonKind, string> = {
 };
 
 const sizeClassMap: Record<ButtonSize, string> = {
+  micro: 'superui-button--micro',
   mini: 'superui-button--mini',
   compact: 'superui-button--compact',
   default: 'superui-button--default',
   large: 'superui-button--large',
+  xlarge: 'superui-button--xlarge',
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -154,6 +165,7 @@ const Button = forwardRef(function Button(
     endEnhancer,
     hasBackground = false,
     colors,
+    accent,
     fullWidth = false,
     type = 'button',
     className,
@@ -175,6 +187,7 @@ const Button = forwardRef(function Button(
     isSelected && 'superui-button--selected',
     isLoading && 'superui-button--loading',
     hasBackground && 'superui-button--on-photo',
+    accent && 'superui-button--accent',
     colors && `superui-button--own-colors ${OWN_COLORS_PRESSABLE_CLASS}`,
     fullWidth && 'superui-button--full-width',
     className,
@@ -212,6 +225,7 @@ const Button = forwardRef(function Button(
       disabled={Tag === 'button' ? isDisabled : undefined}
       aria-disabled={isDisabledElement ? true : undefined}
       aria-busy={isLoading ? true : undefined}
+      data-own-accent={typeof accent === 'string' ? accent : undefined}
       aria-pressed={isSelected ?? elementProps['aria-pressed']}
       onClick={isDisabledElement ? stopClick : isDisabled ? undefined : onClick}
     >
