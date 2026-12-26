@@ -125,6 +125,7 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 - Set `status="ready"` to use the button again after `done`, or give it a new `key`.
 - Never put it inside something that scrolls or swipes sideways.
 - Never use it to submit a form by itself. It is always `type="button"`.
+- Never use it to delete something for good. Ask in a [Dialog](/components/dialog) that names what will be lost.
 
 <h2 id="names">Names in code</h2>
 
@@ -133,6 +134,14 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 | Sliding button | `<SlideButton />` |
 | Main | `kind="primary"` |
 | Danger | `kind="danger"` |
+
+<h2 id="examples">Examples</h2>
+
+<h3>Something urgent</h3>
+
+```tsx
+<SlideButton kind="danger" onConfirm={() => stopKiln()}>Slide to stop the kiln</SlideButton>
+```
 
 <h2 id="props">Props</h2>
 

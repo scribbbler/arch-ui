@@ -94,6 +94,7 @@ export function RateClass() {
 
 - Keep the `value` in your app, or set `defaultValue`. Give it an `aria-label` or put it in a `FormControl`.
 - Use whole numbers for people's own choice. Halves show only with `readOnly`.
+- With a `name`, a form receives the number, or an empty text without a rating.
 - `icon="face"` always has five, whatever `count` says.
 
 <h2 id="names">Names in code</h2>
@@ -133,6 +134,7 @@ export function RateClass() {
 | `icon` | `'star' \| 'heart' \| 'face' \| { empty: ReactNode; filled: ReactNode }` | `'star'` | What to choose from. 'face' shows five faces from very bad to very good, and only the chosen one lights up. Or give your own empty and filled icon. |
 | `isCompact` | `boolean` | `false` | Shows one icon and the number, such as "4.7", for a list or a card. It is read-only. |
 | `reviewCount` | `number` |  | How many people rated it. Shown with isCompact. |
+| `name` | `string` |  | Sends the rating with a form. Not with `isCompact`. |
 | `labels` | `Partial<RatingLabels>` |  | Replaces the built-in words, and how numbers are written: icon, faces, score, reviews, summary, none. |
 | `aria-label` | `string` |  | What people rate, such as "Rate this class". |
 | `className` | `string` |  | Additional CSS class names applied to the root wrapper element. |
@@ -166,7 +168,7 @@ Other HTML attributes go to the root element.
 <h3>Unreleased</h3>
 
 - Reads `FormControl`, and added `disabled`
-- Added `defaultValue`, `icon`, `isCompact`, `reviewCount` and `labels`
+- Added `defaultValue`, `name`, `icon`, `isCompact`, `reviewCount` and `labels`
 - Fixed the value for screen readers. It was in `aria-valuenow`, which a radio group can't have
 
 </TabItem>

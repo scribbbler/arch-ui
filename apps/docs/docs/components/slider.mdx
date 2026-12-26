@@ -134,6 +134,7 @@ export function KilnFilters() {
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Set `formatValue` when the number has a unit. Screen readers say it too.
 - Use `onChangeEnd` for slow work, like a request. `onChange` runs on every step.
+- With a `name`, a form receives the number. A `RangeSlider` sends two, with `startName` and `endName`.
 - Never rely on `marks` or `showValue` alone for meaning. They are hidden from screen readers.
 
 <h2 id="names">Names in code</h2>

@@ -123,8 +123,8 @@ export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onR
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `initialTime` | `number` |  | Countdown duration in seconds. Changing it restarts the countdown from the new value. |
-| `onTimeout` | `() => void` |  | Called once when the countdown reaches zero. onClick is not called at zero, so do any automatic action here. |
+| `initialTime` | `number` | Required | Countdown duration in seconds. Changing it restarts the countdown from the new value. |
+| `onTimeout` | `() => void` | Required | Called once when the countdown reaches zero. onClick is not called at zero, so do any automatic action here. |
 | `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style. Same as the matching Button kind. Button's minimal kind is not supported. |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size. Same heights, padding, and text as Button. |
 | `disabled` | `boolean` | `false` | Disables the button, pauses the countdown, and hides the overlay. Enabling it again resumes from the same point. |

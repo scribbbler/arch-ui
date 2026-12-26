@@ -140,6 +140,7 @@ export function ClayField() {
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - The value is an `id`, or a list of them with `multi`. An empty value is `''` or `[]`.
+- With a `name`, a form receives the `id` of each choice, not its label.
 - Set `filterOptions={false}` when the server searches. Pause a little before each request.
 - Never leave out the option of a value you start with. Its label comes from `options`.
 - Keep `media` decorative. It is hidden from screen readers.

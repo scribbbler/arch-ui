@@ -129,7 +129,8 @@ export function CardFields() {
 
 - **Always prefer your payment provider's own fields for real cards.** Whoever handles card data has to follow strict security rules.
 - Never save, log or put card data in an address, in analytics or in an error report. Never keep the security code, not even encrypted.
-- These components keep what people type in memory only. They never store, log or send it, and they have no `name`, so a form can't send it by accident.
+- These components keep what people type in memory only. They never store, log or send it.
+- **A form receives nothing from them, on purpose.** Card data goes to your payment service, never to your own server. So they have no `name`. Read them with `onChange`.
 - Pass digits only, without spaces or a slash.
 - Put `PaymentCard` first in a `FieldGroup`. It gets a row of its own.
 - While you send, use `readOnly` with `loading`. `disabled` would take the focus away.
@@ -157,7 +158,7 @@ export function CardFields() {
 
 <h3>PaymentCardExpiry</h3>
 
-`value` and `onChange` use four digits, such as `0528`. It takes the same `size` and `error`, and everything else that [Input](/components/input) takes. `placeholder` is `MM/YY`.
+`value` and `onChange` use four digits, such as `0528`. It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `MM/YY`.
 
 <h3>PaymentCardCode</h3>
 
@@ -165,7 +166,7 @@ export function CardFields() {
 |------|------|---------|-------------|
 | `cardType` | `CardType` | | Amex takes 4 digits, the others 3. Without it, both fit. |
 
-It takes the same `size` and `error`, and everything else that [Input](/components/input) takes. `placeholder` is `CVC`.
+It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `CVC`.
 
 <h3>getCardType</h3>
 
@@ -181,12 +182,12 @@ It takes the same `size` and `error`, and everything else that [Input](/componen
 | `'maestro'` | Maestro | 12 to 19 | 4 4 4 4 3 | 3 |
 | `'elo'` | Elo | 16 | 4 4 4 4 | 3 |
 | `'uatp'` | UATP | 15 | 4 5 6 | 3 |
-| `'unknown'` | A card icon | Up to 16 | 4 4 4 4 | 3 or 4 |
+| `'unknown'` | A card icon | Up to 19 | 4 4 4 4 3 | 3 or 4 |
 
 <h2 id="limits">Known limits</h2>
 
 - Nothing checks if a number, date or code is real. Your provider does.
-- Other kinds of cards work with up to 16 digits, without a name.
+- Other kinds of cards work with up to 19 digits, without a name.
 - Elo cards share their first digits with Visa, Discover and Maestro. The name changes to Elo at the sixth digit.
 - There is room for about eight letters before the number, so a few names are short.
 - After a name of more than four letters, the number starts a little further on.

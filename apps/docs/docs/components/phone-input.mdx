@@ -113,6 +113,7 @@ export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Save the dial code and the number together, like `+447700900123`. In most countries, a first zero goes away. In Italy it stays.
 - Check the number on your server. This field only makes sure that there are digits.
+- With a `name`, a form receives the digits without the country. Add `countryName` to receive its two-letter code too.
 - The names follow the `lang` of the page. Translate the other words with `phoneInput` in the `locale` of `AppProvider`, or with `labels` for one field.
 
 <h2 id="props">Props</h2>
@@ -131,6 +132,7 @@ export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
 | `placeholder` | `string` | `labels.phoneNumber` | |
 | `error`, `positive`, `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
 | `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |
+| `name`, `countryName` | `string` | | Send the digits and the country with a form |
 | `labels` | `Partial<PhoneInputLabels>` | | `countryMenu`, `searchCountries`, `countryList`, `noCountries`, `countryCode`, `phoneNumber`, `phoneNumberInput` |
 | `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | On the number |
 | `className` | `string` | | |

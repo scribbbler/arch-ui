@@ -77,6 +77,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 
 - Use one `Layout` for a page, and put the parts directly in it.
 - Set `stackBelow` when there is a `LayoutSidebar`.
+- A page has one `main`. If it has one already, set `as="div"` on `LayoutContent`.
 
 <h2 id="names">Names in code</h2>
 
@@ -99,7 +100,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 
 <h3>The parts</h3>
 
-`LayoutHeader`, `LayoutSidebar`, `LayoutContent` and `LayoutFooter` take `children`, `className` and HTML attributes.
+`LayoutHeader`, `LayoutSidebar`, `LayoutContent` and `LayoutFooter` take `children`, `className` and HTML attributes. `LayoutContent` also takes `as`: `'main'` (the default), `'div'`, `'section'` or `'article'`.
 
 <h2 id="margins">Margins</h2>
 

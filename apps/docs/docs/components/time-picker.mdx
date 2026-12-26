@@ -155,6 +155,7 @@ export function ClassStart() {
 - Save the id of a time zone, such as `'Asia/Kolkata'`. Names and offsets change.
 - Set `date` on a `TimezonePicker` when the moment isn't now.
 - Check the time on your server too.
+- With a `name`, a form receives the time with 24 hours, such as `21:30`, and a time zone as its id, such as `Europe/Paris`.
 
 <h2 id="names">Names in code</h2>
 
@@ -184,6 +185,7 @@ export function ClassStart() {
 | `disabled`, `readOnly` | `boolean` | `false` | |
 | `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon in the field |
 | `preloading` | `boolean` | `false` | A gray shape in place of the field |
+| `name` | `string` | | Sends the time with a form |
 | `labels` | `Partial<TimepickerLabels>` | | Words to translate, errors too |
 | `ref` | `Ref` | | Points to the input |
 
@@ -200,6 +202,7 @@ export function ClassStart() {
 | `date` | `Date` | Now | The moment that the offsets are for |
 | `locale` | `string` | `lang` of the page | Language for the names |
 | `clearable` | `boolean` | `false` | A button that empties the field |
+| `name` | `string` | | Sends the id of the zone with a form |
 | `labels` | `Partial<TimezonePickerLabels>` | | Words to translate |
 
 It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading` and `preloading`.

@@ -167,6 +167,26 @@ export function BookingForm({ onBook }: { onBook: (data: FormData) => void }) {
 - Set `autoComplete` on every field about a person.
 - Always check again on your server.
 
+<h2 id="receives">What a form receives</h2>
+
+Give a field a `name`, and its value goes with the form. It is the same in every language.
+
+| Field | Sends |
+|-------|-------|
+| [Date](/components/date-picker) | `2026-03-14`, or `2026-03-14T09:30` with a time |
+| [Time](/components/time-picker) | `21:30` |
+| [Time zone](/components/time-picker) | `Europe/Paris` |
+| [Country](/components/country-picker) | `SE` |
+| [Phone number](/components/phone-input) | The digits, and the country with `countryName` |
+| [Length of time](/components/duration-picker) | Minutes, such as `90` |
+| [Stars](/components/star-rating), [stepper](/components/stepper), [slider](/components/slider) | The number |
+| [Combobox](/components/combobox) | The `id` of each choice |
+| Others | The text people typed, or the `value` of the choice |
+
+- An empty field sends an empty text. A disabled one sends nothing.
+- While a date, time or number is wrong, the form sends the last good one.
+- [Payment cards](/components/payment-card), [files](/components/file-upload) and [segmented controls](/components/segmented-control) send nothing.
+
 <h2 id="limits">Known limits</h2>
 
 - Super UI doesn't check answers or move to the first mistake. The example does both.

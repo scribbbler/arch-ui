@@ -91,6 +91,7 @@ export function Bowls() {
 - Keep the `value` in your app, or let the stepper keep it. Give it an `aria-label` or `aria-labelledby`.
 - Set `min` and `max` when there are limits. `min` is 0 unless you change it.
 - With `isEditable`, people can type numbers between the steps. Round them in `onChange` if you can't use them.
+- With a `name`, a form receives the number, also with `formatValue`.
 
 <h2 id="examples">Examples</h2>
 
@@ -124,6 +125,7 @@ People see "1 h 30 min", and type 90.
 | `readOnly` | `boolean` | `false` | Shows the number, but nobody can change it. |
 | `isEditable` | `boolean` | `false` | Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed. |
 | `formatValue` | `(value: number) => string` |  | How the value is written, such as "1 h 30 min" for 90. While people type, they see the number. |
+| `name` | `string` |  | Sends the number with a form. |
 | `labels` | `Partial<StepperLabels>` |  | Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh. |
 | `aria-label` | `string` |  | What the number is for, such as "Bowls". |
 | `className` | `string` |  | Additional CSS class names applied to the outer wrapper. |
@@ -169,7 +171,7 @@ Other HTML attributes go to the root element.
 <h3>Unreleased</h3>
 
 - Reads `FormControl`, and added `readOnly`
-- Added `defaultValue`, `isEditable`, `formatValue`, `labels`, and HTML attributes such as `aria-label`
+- Added `defaultValue`, `name`, `isEditable`, `formatValue`, `labels`, and HTML attributes such as `aria-label`
 
 </TabItem>
 </Tabs>

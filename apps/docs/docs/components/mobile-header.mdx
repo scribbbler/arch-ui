@@ -106,6 +106,7 @@ export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; on
 <h2 id="rules">Rules</h2>
 
 - Use `actions` for new code. If you use `actionIcon`, always set `actionLabel`.
+- Set `level={2}` when the page has an `<h1>` of its own.
 - Always put a floating header in a parent with `position: relative`, such as the one around the map.
 - Never set `overflow` on a box around a large header, unless that box is the one that scrolls.
 
@@ -113,7 +114,8 @@ export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; on
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `title` | `string` |  | Shown as the `<h1>` |
+| `title` | `string` |  | Shown as a heading |
+| `level` | `1` to `6` | `1` | The level of that heading. The look stays the same. |
 | `onBack` | `() => void` |  | Shows the back button |
 | `backLabel` | `string` | `'Back'` | Names the back button |
 | `actions` | `MobileHeaderAction[]` | `[]` | `{ label, icon, onClick, disabled }`. Without an icon, the label shows |

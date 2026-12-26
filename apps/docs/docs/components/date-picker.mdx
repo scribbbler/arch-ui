@@ -164,6 +164,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 - Always give the field a label. In a [form field](/components/form-field), `FormLabel` is enough. Without one, use `htmlFor` or `aria-label`. A range then also needs `aria-labelledby` or `aria-label`.
 - Set `value`, or set `defaultValue`. With neither, a `Datepicker` stays empty.
 - Check the date on your server too.
+- With a `name`, a form receives the date as `2026-03-14`, or `2026-03-14T09:30` with `showTime`, in every language. A range sends two, with `startName` and `endName`.
 - Never read the date with `toISOString()`. It can give the day before.
 
 <h2 id="names">Names in code</h2>
@@ -213,6 +214,15 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 | `allowTyping` | `boolean` | `false` | People can type |
 | `placeholder` | `string` | `'Select date'` | The format, with `allowTyping` |
 | `ref` | `Ref` | | Points to the input |
+| `name` | `string` | | Sends the date with a form |
+
+<h3>Only DateRangePicker</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isOneField` | `boolean` | `false` | One field for both dates |
+| `lockedDate` | `'start' \| 'end'` | | Lets people change only the other date |
+| `startName`, `endName` | `string` | | Send the two dates with a form |
 
 The `ref` of `DateRangePicker` points to the outer element.
 
@@ -243,7 +253,7 @@ The days look as in [Calendar](/components/calendar?tab=build), under States.
 - The calendar is a `dialog`. Focus goes to the chosen day, or today, and back when it closes.
 - The date is read when people leave the field or press Enter. Enter doesn't send a form with a wrong date.
 - In a wheel, each column is a `listbox`. The arrow keys move, Tab goes to the next one, and typed text goes straight to a choice.
-- An error is announced, and describes the field.
+- An error is announced, and describes the field. It writes the month as a word, because people can read 03/04/2026 in two ways.
 
 <h2 id="tokens">Tokens</h2>
 

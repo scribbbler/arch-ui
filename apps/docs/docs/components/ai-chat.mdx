@@ -210,6 +210,7 @@ export function StudioHelper({ askServer }: { askServer: AskServer }) {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | Required | What people can do |
 | `kind` | `'button' \| 'field'` | `'button'` | What it looks like |
+| `onClick` | `(event) => void` | | Opens the conversation |
 | `labels` | `Partial<AiLauncherLabels>` | | `ai` |
 
 All four take `className`, `ref` and other HTML attributes. They go to the root element.
