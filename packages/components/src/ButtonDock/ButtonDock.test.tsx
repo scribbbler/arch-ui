@@ -81,7 +81,7 @@ describe('ButtonDock — position', () => {
     const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css']);
     render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
     expect(getStyle(dock() as HTMLElement, 'position')).toBe('sticky');
-    expect(getStyle(dock() as HTMLElement, 'inset-block-end')).toBe('0');
+    expect(getStyle(dock() as HTMLElement, 'inset-block-end')).toBe('0px');
   });
 });
 
