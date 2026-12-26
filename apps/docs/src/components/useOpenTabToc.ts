@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
+import { getTab } from '../../site/page-tabs';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 
 interface PageHeadings {
@@ -24,7 +25,8 @@ export function useOpenTabToc() {
   return useMemo(() => {
     if (!page) return toc;
     const asked = isBrowser ? new URLSearchParams(search).get('tab') : null;
-    const open = asked && page.tabs.includes(asked) ? asked : page.tabs[0];
+    const tab = asked && getTab(asked);
+    const open = tab && page.tabs.includes(tab) ? tab : page.tabs[0];
     return page.headings
       .filter(({ level, tab }) => level > 1 && (!tab || tab === open))
       .map(

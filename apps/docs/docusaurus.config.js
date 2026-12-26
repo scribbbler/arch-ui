@@ -2,6 +2,7 @@ import { addSiteData } from './site/front-matter.js';
 import { codeColors } from './site/code-colors.js';
 import superUiSite from './site/plugin.js';
 import { pageLinks } from './site/page-links.js';
+import { pagePieces } from './site/page-pieces.js';
 
 /* The usual minifier moves rules in and out of @media, so a pressed button could look hovered. This one keeps
    their order. scripts/check-minified-css.mjs checks the component styles with it. */
@@ -46,7 +47,7 @@ const config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
           breadcrumbs: false,
-          beforeDefaultRemarkPlugins: [pageLinks],
+          beforeDefaultRemarkPlugins: [pagePieces, pageLinks],
         },
         blog: false,
         theme: {

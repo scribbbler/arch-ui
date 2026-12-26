@@ -1,11 +1,12 @@
 /**
- * The tabs of a page: "Use it" and "Build it". Swizzled from @docusaurus/theme-classic, which has
+ * The tabs of a page, such as "Usage" and "Code". Swizzled from @docusaurus/theme-classic, which has
  * no Space key, no link between a tab and its panel, and does not open the tab a heading is in.
  *
- * An address can open a tab (`?tab=build`), or a heading in it (`#props`).
+ * An address can open a tab (`?tab=code`), or a heading in it (`#props`). Links from
+ * before the tabs and headings had these names still work, see site/page-tabs.js.
  */
 import React, { useEffect, useId, useRef, type ReactElement } from 'react';
-import { useLocation } from '@docusaurus/router';
+import { useHistory, useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import {
   sanitizeTabsChildren,
@@ -14,11 +15,30 @@ import {
   type TabItemProps,
 } from '@docusaurus/theme-common/internal';
 import type { Props } from '@theme/Tabs';
+import { getHeadingId, getTab } from '../../../site/page-tabs';
 
 const isWithHeading = (panel: HTMLElement, hash: string) => {
   const heading = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
   return Boolean(heading) && panel.contains(heading as HTMLElement);
 };
+
+/** Turns an address from before into the one of now, such as `?tab=build#copy-this`. */
+function useOldAddress(values: string[]) {
+  const { hash, pathname, search } = useLocation();
+  const history = useHistory();
+  const known = useRef(values);
+  known.current = values;
+  useEffect(() => {
+    const query = new URLSearchParams(search);
+    const asked = query.get('tab');
+    const tab = asked && getTab(asked);
+    if (tab && tab !== asked && known.current.includes(tab)) query.set('tab', tab);
+    const id = hash && decodeURIComponent(hash.slice(1));
+    const heading = id && getHeadingId(id, asked, (wanted: string) => Boolean(document.getElementById(wanted)));
+    const next = { pathname, search: query.toString() && `?${query}`, hash: heading && `#${heading}` };
+    if (query.get('tab') !== asked || heading !== id) history.replace(next);
+  }, [hash, history, pathname, search]);
+}
 
 function TabSet(props: Props) {
   const { selectedValue, selectValue, tabValues } = useTabs(props);
@@ -32,6 +52,7 @@ function TabSet(props: Props) {
   /* A link to a heading in the other tab opens that tab, then goes to the heading. */
   const select = useRef(selectValue);
   select.current = selectValue;
+  useOldAddress(tabValues.map(({ value }) => value));
   useEffect(() => {
     if (!hash || !panels.current) return undefined;
     const own = Array.from(panels.current.children) as HTMLElement[];
@@ -43,6 +64,16 @@ function TabSet(props: Props) {
     );
     return () => cancelAnimationFrame(frame);
   }, [hash, pathname]);
+
+  /* On a phone the row can be wider than the screen. Only the row moves, not the page. */
+  useEffect(() => {
+    const tab = tabs.current.get(selectedValue);
+    const row = tab?.parentElement;
+    if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
+    const [inside, around] = [tab.getBoundingClientRect(), row.getBoundingClientRect()];
+    if (inside.left < around.left) row.scrollBy({ left: inside.left - around.left });
+    if (inside.right > around.right) row.scrollBy({ left: inside.right - around.right });
+  }, [selectedValue]);
 
   const open = (value: string) => {
     const tab = tabs.current.get(value);

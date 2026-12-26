@@ -10,7 +10,8 @@ export interface SearchEntry extends Findable {
   section?: string;
   /** Set on a heading: the address of its page. */
   page?: string;
-  isBuild?: boolean;
+  /** The tab a heading is in, such as "Code". */
+  tab?: string;
 }
 
 interface Result {
@@ -22,8 +23,8 @@ const MAX_PAGES = 12;
 const MAX_HEADINGS = 2;
 
 const STARTING_POINTS = [
-  { to: '/components/which-one-do-i-need', label: 'Which one do I need?' },
-  { to: '/components', label: 'All components' },
+  { to: '/components/which-one-do-i-need', label: 'Choosing a component' },
+  { to: '/components', label: 'Components overview' },
   { to: '/get-started/welcome', label: 'Welcome' },
 ];
 
@@ -138,7 +139,7 @@ export default function SiteSearch({
                       onClick={onClose}
                     >
                       {heading.title}
-                      {heading.isBuild && <span className="docs-search__section">Build it</span>}
+                      {heading.tab && <span className="docs-search__section">{heading.tab}</span>}
                     </Link>
                   ))}
                 </li>

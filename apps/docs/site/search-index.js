@@ -1,3 +1,4 @@
+import { PAGE_TABS } from './page-tabs.js';
 import { readSections } from './page-text.js';
 
 /** Each word once, because the search only asks if a word is there. It keeps the file small. */
@@ -20,10 +21,10 @@ function createSearchEntries(pages) {
       text: toUniqueWords(`${intro.text} ${parts.map((part) => part.text).join(' ')}`),
     };
     const headings = parts.map((part) => ({
-      url: `${url}${part.tab && part.tab !== 'use' ? `?tab=${part.tab}` : ''}#${part.id}`,
+      url: `${url}${part.tab && part.tab !== 'usage' ? `?tab=${part.tab}` : ''}#${part.id}`,
       page: url,
       title: part.title,
-      isBuild: part.tab === 'build' || undefined,
+      tab: PAGE_TABS.find(({ value }) => value === part.tab)?.label,
     }));
     return [page, ...headings];
   });

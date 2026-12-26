@@ -91,4 +91,4 @@ function describePage(page, ownFolders) {
   };
 }
 
-export { SOURCE, describePage, readManifests };
+export { ROOT, SOURCE, describePage, readManifests, version };

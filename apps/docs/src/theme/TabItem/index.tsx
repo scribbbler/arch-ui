@@ -3,7 +3,7 @@ import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type { Props } from '@theme/TabItem';
 
-/** The last line of "Build it" on a component page. */
+/** The last line of the Code tab on a component page. */
 function StorybookLink() {
   const { frontMatter } = useDoc();
   const { story } = frontMatter as { story?: string };
@@ -21,7 +21,7 @@ export default function TabItem({ children, value }: Props): ReactElement {
   return (
     <>
       {children}
-      {value === 'build' && <StorybookLink />}
+      {value === 'code' && <StorybookLink />}
     </>
   );
 }

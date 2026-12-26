@@ -102,7 +102,7 @@ function createComponentText({ manifest, status }, pageUrl) {
   return [
     `# ${name}`,
     description,
-    [`Status: ${status}`, pageUrl && `Page with examples: ${pageUrl}?tab=build`].filter(Boolean).join('\n'),
+    [`Status: ${status}`, pageUrl && `Page with examples: ${pageUrl}?tab=code`].filter(Boolean).join('\n'),
     ...sections,
     usage.do && `## Do\n${toList(usage.do)}`,
     dont && `## Do not\n${toList(dont)}`,
@@ -151,7 +151,7 @@ function createLlmsFiles(pages, siteUrl) {
     components.join('\n'),
     `## Main tokens\nIn CSS, write var(--name). In a prop that takes a token, write the name alone. [All tokens with their values](${siteUrl}/llms/tokens.txt)`,
     getMainTokens(readTokens()),
-    `## Pages on this site\nEvery component has a page too, with live examples. All of them: ${siteUrl}/components/\nAdd ?tab=build to the address of a page for the tab with code.`,
+    `## Pages on this site\nEvery component has a page too, with live examples. All of them: ${siteUrl}/components/\nAdd ?tab=code to the address of a page for the tab with code.`,
     ...['Get started', 'Foundations', 'Patterns'].map((label) => `### ${label}\n${inFolder(label.toLowerCase().replace(' ', '-'))}`),
     doNot,
     '',

@@ -1,0 +1,200 @@
+/**
+ * Fills in the parts of a component page that come from the code. A page writes one of these
+ * tags, and the build puts a table or a list in its place, so the facts can't get old:
+ *
+ *   <SpecTable rows={{ Mini: '.superui-button.superui-button--mini' }} columns={{ Height: 'min-block-size' }} />
+ *   <TokenTable />
+ *   <ComponentStatus />
+ *   <ComponentChanges />
+ *
+ * They are about the component of the page. `components="Modal, Button"` names other folders
+ * in packages/components/src.
+ */
+import path from 'node:path';
+import { getChanges } from './changes.js';
+import { getPageComponents } from './component-groups.js';
+import { describePage } from './components.js';
+import { isColorToken, listTokens, lookUp } from './css-values.js';
+import { DOCS } from './front-matter.js';
+
+const STATUS_TEXTS = {
+  Draft: 'We are still working on it. It can change a lot.',
+  Beta: 'It works. Its names or its look may still change.',
+  Stable: 'It works, and we won’t break it without a new main version.',
+  Deprecated: 'It is going away. Use something else in new work.',
+};
+
+/* ─── Small pieces of a page ─────────────────────────────────────────────────── */
+
+const text = (value) => ({ type: 'text', value });
+const code = (value) => ({ type: 'inlineCode', value });
+const tag = (name, attributes, children = []) => ({
+  type: 'mdxJsxTextElement',
+  name,
+  attributes: Object.entries(attributes).map(([key, value]) => ({ type: 'mdxJsxAttribute', name: key, value })),
+  children,
+});
+const paragraph = (children) => ({ type: 'paragraph', children });
+const heading = (words) => ({ type: 'heading', depth: 3, children: [text(words)] });
+const cell = (children) => ({ type: 'tableCell', children });
+const row = (cells) => ({ type: 'tableRow', children: cells.map(cell) });
+const table = (rows) => ({ type: 'table', children: rows.map(row) });
+const list = (items) => ({
+  type: 'list',
+  ordered: false,
+  spread: false,
+  children: items.map((children) => ({ type: 'listItem', spread: false, children: [paragraph(children)] })),
+});
+
+/** `code`, **strong** and [links](https://…) in a line of a changeset. */
+function toInline(line) {
+  return line
+    .split(/(`[^`]+`|\*\*.+?\*\*|\[[^\]]+\]\([^)]+\))/)
+    .filter(Boolean)
+    .map((part) => {
+      if (/^`.+`$/.test(part)) return code(part.slice(1, -1));
+      if (/^\*\*.+\*\*$/.test(part)) return { type: 'strong', children: toInline(part.slice(2, -2)) };
+      const [, words, url] = part.match(/^\[(.+)\]\((https?:.+)\)$/) ?? [];
+      return url ? { type: 'link', url, children: [text(words)] } : text(part);
+    });
+}
+
+/* ─── What each tag becomes ──────────────────────────────────────────────────── */
+
+const NOTHING = /^(none|transparent|0(px)?|initial|normal|rgba\(\d+, \d+, \d+, 0\))$/;
+/* A corner of 9999px is as round as it can be. */
+const isFullyRound = (value) => /^9{3,}px$/.test(value);
+/* In a wide table the names of the tokens would hide the values. <TokenTable> lists them all. */
+const MOST_COLUMNS_WITH_NAMES = 3;
+
+/** A value as people read it: the layer of a flat gradient, and "None" for see-through. */
+function toWords(value, property) {
+  if (isFullyRound(value)) return 'Fully round';
+  const flat = value.match(/^linear-gradient\((.+?)(?: 0 0)?\)$/)?.[1];
+  const shown = flat && !/,\s*(?:#|rgb|hsl)/.test(flat.replace(/\([^)]*\)/g, '')) ? flat : value;
+  if (/color|background|shadow|border(-|$)|outline/.test(property) && NOTHING.test(shown)) return 'None';
+  return shown === '0px' ? '0' : shown;
+}
+
+/** `48px`, and in a small table the name of its token below it. A color also gets a sample. */
+function toValueCell(found, property, hasNames) {
+  const color = found.tokens.find(isColorToken);
+  const words = toWords(found.text, property);
+  const sample = color && words !== 'None' ? [tag('ColorSample', { token: color }), text(' ')] : [];
+  const names = (hasNames ? found.tokens : []).flatMap((name) => [tag('br', {}), tag('small', {}, [code(name)])]);
+  return [...sample, text(words), ...names];
+}
+
+/**
+ * `columns` says what to look up: a property, or `.the-part => property` for a part inside the
+ * element. After `??` come the words for when the CSS says nothing.
+ */
+function createSpecTable({ rows, columns, label = 'Size' }, folders) {
+  if (!rows || !columns) throw new Error('needs `rows` and `columns`');
+  const hasNames = Object.keys(columns).length <= MOST_COLUMNS_WITH_NAMES;
+  const lines = Object.entries(rows).map(([name, element]) => [
+    [{ type: 'strong', children: [text(name)] }],
+    ...Object.entries(columns).map(([column, question]) => {
+      const [, part = '', property, otherwise] = question.match(/^(?:(.+?)\s*=>\s*)?([\w-]+)(?:\s*\?\?\s*(.+))?$/) ?? [];
+      if (!property) throw new Error(`can't read the column ${column}: "${question}"`);
+      const target = part.startsWith(':') ? element + part : `${element} ${part}`.trim();
+      const found = lookUp(folders, target, property);
+      if (found) return toValueCell(found, property, hasNames);
+      if (otherwise) return [text(otherwise)];
+      throw new Error(`no rule sets ${property} on ${target}. Write "${question} ?? your words" if that is right`);
+    }),
+  ]);
+  return [table([[label, ...Object.keys(columns)].map((name) => [text(name)]), ...lines])];
+}
+
+/** What a token is for, from the properties it is used in. */
+const PURPOSES = [
+  ['Text and icons', /^(color|fill|stroke|caret-color)$/],
+  ['Background', /^background/],
+  ['Border', /^border(?!.*radius)/],
+  ['Corners', /radius/],
+  ['Focus and selection ring', /^outline/],
+  ['Shadow', /shadow|^filter/],
+  ['Space', /^(padding|margin|gap|row-gap|column-gap|inset|scroll)/],
+  ['Size', /^(min-|max-)?(width|height|inline-size|block-size)$|^flex|^grid|^aspect/],
+  ['Text style', /^(font|line-height|letter-spacing|text)/],
+  ['Movement', /^(transition|animation|transform|translate)/],
+  ['Opacity', /^opacity$/],
+];
+
+function toPurpose(properties) {
+  const found = PURPOSES.filter(([, pattern]) => properties.some((name) => pattern.test(name))).map(([words]) => words);
+  if (found.length) return found.join(', ');
+  return properties.every((name) => name.startsWith('--')) ? 'Set in one place, used in several' : 'Other';
+}
+
+function createTokenTable(_, folders) {
+  const tokens = listTokens(folders);
+  if (!tokens.length) return [paragraph([text('It has no tokens of its own.')])];
+  const hasDark = tokens.some(({ dark }) => dark);
+  const head = ['Token', 'Value', ...(hasDark ? ['In dark mode'] : []), 'Used for'];
+  const rows = tokens.map(({ name, type, value, dark, properties }) => [
+    [code(name)],
+    [...(type === 'color' ? [tag('ColorSample', { token: name }), text(' ')] : []), text(value)],
+    ...(hasDark ? [[text(dark && dark !== value ? dark : 'Same')]] : []),
+    [text(toPurpose(properties))],
+  ]);
+  return [table([head.map((name) => [text(name)]), ...rows])];
+}
+
+function createStatus(_, folders, page) {
+  const { status = 'Draft' } = describePage(page, folders);
+  return [
+    paragraph([
+      { type: 'strong', children: [text(`${status}.`)] },
+      text(` ${STATUS_TEXTS[status]} `),
+      { type: 'link', url: '/get-started/how-ready', children: [text('Component status')] },
+      text(' explains each word.'),
+    ]),
+  ];
+}
+
+function createChanges(_, folders) {
+  const releases = getChanges(folders);
+  if (!releases.length) return [paragraph([text('No changes yet.')])];
+  return releases.flatMap(({ version, lines }) => [
+    ...(version ? [heading(version)] : [paragraph([text('Not released yet. This comes with the next release:')])]),
+    list(lines.map(toInline)),
+  ]);
+}
+
+const PIECES = { SpecTable: createSpecTable, TokenTable: createTokenTable, ComponentStatus: createStatus, ComponentChanges: createChanges };
+
+/** The settings of a tag. They are plain values from our own pages, never something to run. */
+function readSettings({ attributes }) {
+  return Object.fromEntries(
+    attributes.map(({ name, value }) => [name, value && typeof value === 'object' ? new Function(`return (${value.value})`)() : (value ?? true)]),
+  );
+}
+
+/** The remark plugin that puts them in the page. */
+function pagePieces() {
+  return (tree, file) => {
+    const page = path.relative(path.join(DOCS, 'components'), file.path).replace(/\.mdx?$/, '');
+    const visit = (node) => {
+      if (!node.children) return;
+      node.children = node.children.flatMap((child) => {
+        const create = /^mdxJsx/.test(child.type) && PIECES[child.name];
+        if (!create) {
+          visit(child);
+          return [child];
+        }
+        try {
+          const settings = readSettings(child);
+          const folders = settings.components?.split(/[\s,]+/) ?? file.data.frontMatter?.components ?? getPageComponents(page);
+          return create(settings, folders, page);
+        } catch (error) {
+          throw new Error(`<${child.name}> in ${page}.mdx, line ${child.position?.start.line}: ${error.message}`, { cause: error });
+        }
+      });
+    };
+    visit(tree);
+  };
+}
+
+export { pagePieces };
