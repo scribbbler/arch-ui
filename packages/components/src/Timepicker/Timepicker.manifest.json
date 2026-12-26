@@ -34,7 +34,8 @@
       "The input has a thick outline on its own edge while the list is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field.",
       "With allowTyping, a button in the field opens the list, and so do the up and down arrows. The time is read when people leave the field or press Enter. An error shows below the field, with a filled warning icon that screen readers skip, and is announced.",
       "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it.",
-      "In a FormControl, the field takes its id, label, messages and states."
+      "In a FormControl, the field takes its id, label, messages and states.",
+      "With appearance=\"wheel\", each column is a listbox. The arrow keys move in it, Tab goes to the next column, and typed numbers go straight to a time."
     ]
   },
   "props": {
@@ -146,6 +147,11 @@
       "type": "string | null",
       "default": "undefined",
       "description": "The time at the start, for a field that keeps its own. Use null to start empty."
+    },
+    "appearance": {
+      "type": "'list' | 'wheel'",
+      "default": "\"list\"",
+      "description": "A wheel has columns for the hour and the minute that people spin, which is quick on a phone."
     }
   },
   "usage": {
@@ -198,6 +204,7 @@
     "size-control-xsmall",
     "size-icon-medium",
     "size-icon-small",
+    "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xs",
     "spacing-control-gap",
@@ -207,6 +214,7 @@
     "spacing-field-padding-x",
     "spacing-focus-offset",
     "timepicker-max-height",
+    "timepicker-wheel-width",
     "typography-emphasis-strong",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",

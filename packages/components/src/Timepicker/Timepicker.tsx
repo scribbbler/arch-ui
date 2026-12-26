@@ -4,6 +4,7 @@ import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
 import { flushSync } from 'react-dom';
 import { formatTime, parseTime } from '../date-utils/dates';
+import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
@@ -15,6 +16,8 @@ import { ErrorHint } from '../FormControl';
 import { getHourFormat, useLanguage } from '../language/useLanguage';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
+import { getNearestTime, getTimeColumns } from '../wheel/columns';
+import { Wheel } from '../wheel/Wheel';
 import { DEFAULT_TIMEPICKER_LABELS, type TimepickerLabels } from './Timepicker.labels';
 import './Timepicker.css';
 
@@ -46,6 +49,8 @@ export interface TimepickerProps {
   maxTime?: string;
   /** For an end time: the time it starts. The list begins after it and shows how long each choice takes. */
   startTime?: string | null;
+  /** 'wheel' shows columns to spin in place of a list, which is quick on a phone. Defaults to 'list'. */
+  appearance?: 'list' | 'wheel';
   /** Lets people type a time too. The list then opens from a button in the field. */
   allowTyping?: boolean;
   /** Uses the time control of the device, such as the wheel on a phone. It has no list of its own. */
@@ -121,6 +126,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     minTime,
     maxTime,
     startTime,
+    appearance = 'list',
     allowTyping = false,
     deviceControl = false,
     readOnly: readOnlyProp,
@@ -178,6 +184,10 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
      list, the one after it. */
   const chosen = toMinutes(value);
   const initialIndex = Math.max(chosen === null ? -1 : slots.findIndex((minutes) => minutes >= chosen), 0);
+
+  const isWheel = appearance === 'wheel';
+  /* Before people choose, the wheel stands at nine, or as close as it can be. */
+  const wheelTime = chosen ?? getNearestTime(9 * 60, { first, last, step });
 
   const read = (typedText: string): Reading<string> => {
     const minutes = parseTime(typedText);
@@ -287,6 +297,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   const handleListKeyDown = (e: React.KeyboardEvent) => {
     /* Closing puts focus on the input, so Tab moves on from there. The list goes
        at once, so that a focus trap doesn't take it for the last tab stop. */
+    if (isWheel) return;
     if (e.key === 'Tab') {
       flushSync(closeList);
       return;
@@ -321,7 +332,8 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
 
   const handleSelect = (minutes: number, isClick: boolean) => {
     typed.reset();
-    setValue(formatTime(minutes, givenFormat));
+    /* Done on a wheel that already gave this time changes nothing. */
+    if (!isWheel || minutes !== chosen) setValue(formatTime(minutes, givenFormat));
     closeList();
     /* Chosen with the mouse, so the field needs no ring. */
     if (isClick) inputRef.current?.setAttribute('data-typing', '');
@@ -369,7 +381,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
          is open. In a field people type in, the button says it. */
       {...(!allowTyping && !readOnly && {
         role: 'combobox',
-        'aria-haspopup': 'listbox',
+        'aria-haspopup': isWheel ? 'dialog' : 'listbox',
         'aria-expanded': open,
         'aria-controls': open ? popupId : undefined,
       } as const)}
@@ -398,7 +410,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
           }}
           opener={
             allowTyping && !deviceControl && canChange
-              ? { label: text.open, icon: <ScheduleIcon />, popup: 'listbox', isOpen: open, onPress: handleToggle }
+              ? { label: text.open, icon: <ScheduleIcon />, popup: isWheel ? 'dialog' : 'listbox', isOpen: open, onPress: handleToggle }
               : undefined
           }
         >
@@ -417,14 +429,33 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
         <div
           ref={listRef}
           id={popupId}
-          className="superui-timepicker__dropdown superui-popup superui-popup--list"
+          className={isWheel ? 'superui-timepicker__wheel superui-popup' : 'superui-timepicker__dropdown superui-popup superui-popup--list'}
           popover={popover}
-          role="listbox"
+          role={isWheel ? 'dialog' : 'listbox'}
           aria-label={text.options}
           tabIndex={-1}
           onKeyDown={handleListKeyDown}
         >
-          {slots.map((minutes, index) => {
+          {isWheel && wheelTime !== null && (
+            <>
+              <Wheel
+                columns={getTimeColumns({
+                  minutes: wheelTime,
+                  first,
+                  last,
+                  step,
+                  format: shownFormat,
+                  labels: text,
+                  onPick: (minutes) => {
+                    typed.reset();
+                    setValue(formatTime(minutes, givenFormat));
+                  },
+                })}
+              />
+              <Button size="compact" fullWidth onClick={(e) => handleSelect(wheelTime, e.detail > 0)}>{text.done}</Button>
+            </>
+          )}
+          {!isWheel && slots.map((minutes, index) => {
             const slot = formatTime(minutes, shownFormat);
             const selected = minutes === chosen;
             const taken = start === null ? 0 : minutes - start;

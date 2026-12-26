@@ -48,7 +48,8 @@
       "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it.",
       "In a FormControl, the field takes its id, label, messages and states. DateRangePicker gives the label to the pair, and the id to the first field.",
       "With showTime, the calendar stays open until people press Done. In a range on one day, the list for the end starts after the start time, and an end that would come first moves along.",
-      "With needsApply, Escape and a press beside the calendar change nothing, as Cancel does."
+      "With needsApply, Escape and a press beside the calendar change nothing, as Cancel does.",
+      "With appearance=\"wheel\", each column is a listbox. The arrow keys move in it, Tab goes to the next column, and typed text goes straight to a choice."
     ]
   },
   "props": {
@@ -220,6 +221,11 @@
       "type": "boolean",
       "default": false,
       "description": "For a range. One field for both dates, such as 03/14/2026 – 03/20/2026."
+    },
+    "appearance": {
+      "type": "'calendar' | 'wheel'",
+      "default": "\"calendar\"",
+      "description": "A wheel has columns that people spin. With showTime, one column has the days. Without it, the day, month and year have their own."
     }
   },
   "usage": {
@@ -235,7 +241,8 @@
       "Do not put a Datepicker and a Timepicker side by side for one moment. Use showTime.",
       "Do not omit a label — provide aria-label if no visible label is present.",
       "Do not set minDate after maxDate.",
-      "Do not use minDate and maxDate for opening hours. They are whole days."
+      "Do not use minDate and maxDate for opening hours. They are whole days.",
+      "Don't use the wheel when the weekday or free days matter. A calendar shows them at a glance."
     ]
   },
   "tokens": [
@@ -280,6 +287,7 @@
     "datepicker-field-width",
     "datepicker-padding",
     "datepicker-shadow",
+    "datepicker-wheel-width",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-md",

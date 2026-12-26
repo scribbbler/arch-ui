@@ -57,3 +57,7 @@ export const DeviceControl: Story = {
 export const KeepsItsOwnValue: Story = {
   args: { defaultValue: '09:30 AM', 'aria-label': 'Start' },
 };
+
+export const SpinningWheel: Story = {
+  args: { appearance: 'wheel', step: 5, minTime: '08:00', maxTime: '18:00', defaultValue: '09:30 AM', 'aria-label': 'Pick up at' },
+};

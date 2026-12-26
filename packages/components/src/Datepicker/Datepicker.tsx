@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useId, useRef } from 'react';
+import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
 import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
 import { Button } from '../Button';
 import {
@@ -11,7 +11,7 @@ import {
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
-import { formatDay, formatTime, getPattern, isDayAllowed, parseTime } from '../date-utils/dates';
+import { formatDay, formatTime, getPattern, isDayAllowed, parseTime, toDay } from '../date-utils/dates';
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
@@ -20,6 +20,8 @@ import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
 import { DEFAULT_DATEPICKER_LABELS, type DatepickerLabels } from './Datepicker.labels';
 import { ApplyBar, getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
+import { getDateColumn, getDateColumns, getNearestDay, getTimeColumns } from '../wheel/columns';
+import { Wheel } from '../wheel/Wheel';
 import { useDraft } from './useDraft';
 import { useCalendarPopup } from './useCalendarPopup';
 import './Datepicker.css';
@@ -30,6 +32,8 @@ export type DatepickerSize = 'compact' | 'default' | 'large';
 
 /** What Datepicker and DateRangePicker have in common. */
 export interface DateFieldOptions extends CalendarOptions {
+  /** 'wheel' shows columns to spin in place of a calendar, which is quick on a phone. Defaults to 'calendar'. */
+  appearance?: 'calendar' | 'wheel';
   /** Shows Cancel and Apply below the calendar. Nothing changes until people press Apply. */
   needsApply?: boolean;
   /** Disables the datepicker input and prevents opening the calendar. Also inherited from FormControl. */
@@ -114,6 +118,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     cellSize,
     getDayMark,
     showMonthLists,
+    appearance = 'calendar',
     needsApply = false,
     quickChoices,
     allowTyping = false,
@@ -162,6 +167,17 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   const popup = useCalendarPopup(wrapperRef);
 
   const [chosen, setChosen] = useDraft(value, setValue, { ...popup, needsApply });
+
+  const isWheel = appearance === 'wheel';
+  /* Where the wheel stands before people choose: today, or as close as it can be. */
+  const getWheelStart = () => {
+    const day = getNearestDay(new Date(), limits);
+    return day && (showTime ? withTime(day, NINE) : toDay(day));
+  };
+  const wheelDate = isWheel && popup.isOpen ? (chosen ?? getWheelStart()) : null;
+  /* The middle of the column of days, from when the wheel opened. */
+  const [wheelMiddle, setWheelMiddle] = useState({ key: 0, date: new Date(0) });
+  if (wheelDate && wheelMiddle.key !== popup.popupKey) setWheelMiddle({ key: popup.popupKey, date: wheelDate });
 
   if (preloading && popup.isOpen) popup.hide();
 
@@ -220,6 +236,44 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     popup.close();
     /* Chosen with the mouse, so the field needs no ring. */
     if (isClick) inputRef.current?.setAttribute('data-typing', '');
+  };
+
+  const handleSpin = (date: Date) => {
+    if (!needsApply) typed.reset();
+    setChosen(date);
+  };
+
+  /* What the wheel shows counts as chosen when people say they are done. */
+  const handleWheelDone = () => {
+    if (!chosen && wheelDate) handleSpin(wheelDate);
+    popup.close();
+  };
+
+  const renderWheel = (date: Date) => {
+    const shared = { date, limits, locale };
+    const onPick = (day: Date) => handleSpin(showTime ? withTime(day, getMinutes(date)) : day);
+    const columns = showTime
+      ? [
+          getDateColumn({ ...shared, label: text.day, around: wheelMiddle.date, onPick }),
+          ...getTimeColumns({
+            minutes: getMinutes(date),
+            step: timeStep,
+            format: timeFormat,
+            labels: text,
+            onPick: (minutes) => handleSpin(withTime(date, minutes)),
+          }),
+        ]
+      : getDateColumns({ ...shared, labels: text, onPick });
+    return (
+      <>
+        <Wheel key={popup.popupKey} columns={columns} />
+        {!needsApply && (
+          <div className="superui-datepicker__apply">
+            <Button size="compact" onClick={handleWheelDone}>{text.done}</Button>
+          </div>
+        )}
+      </>
+    );
   };
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
@@ -306,7 +360,8 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
       {popup.isOpen && (
         <OutsideFormControl>
           <div {...popup.popupProps} id={popupId} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
-            <CalendarView
+            {wheelDate && renderWheel(wheelDate)}
+            {!isWheel && <CalendarView
               key={popup.popupKey}
               {...limits}
               range={toRange(chosen)}
@@ -323,8 +378,8 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
               takesFocus
               onTabOut={showTime || needsApply ? undefined : popup.handleTabOut}
               onPick={({ start }, isClick) => handlePick(start, isClick)}
-            />
-            {showTime && (
+            />}
+            {showTime && !isWheel && (
               <div className="superui-datepicker__time">
                 <Timepicker
                   aria-label={text.time}
@@ -344,11 +399,11 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
             {needsApply && (
               <ApplyBar
                 labels={text}
-                isReady={chosen !== null}
+                isReady={chosen !== null || wheelDate !== null}
                 onCancel={popup.close}
                 onApply={() => {
                   typed.reset();
-                  setValue(chosen);
+                  setValue(chosen ?? wheelDate);
                   popup.close();
                 }}
               />

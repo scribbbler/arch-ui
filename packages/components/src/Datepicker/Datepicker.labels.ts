@@ -18,6 +18,11 @@ export interface DatepickerLabels extends CalendarLabels {
   apply: string;
   /** Closes the calendar and changes nothing, with `needsApply`. */
   cancel: string;
+  /** Names of the columns of a wheel. `month` and `year` name the others. */
+  day: string;
+  hour: string;
+  minute: string;
+  amPm: string;
   /** Name of the field for both dates, with `isOneField`. */
   bothDates: string;
   /** Shown when the typed text isn't two dates. `example` is written the right way. */
@@ -45,6 +50,10 @@ export const DEFAULT_DATEPICKER_LABELS: DatepickerLabels = {
   done: 'Done',
   apply: 'Apply',
   cancel: 'Cancel',
+  day: 'Day',
+  hour: 'Hour',
+  minute: 'Minute',
+  amPm: 'AM or PM',
   bothDates: 'Start and end date',
   notARange: (example) => `Write two dates like ${example}`,
   notADate: (example) => `Write a date like ${example}`,

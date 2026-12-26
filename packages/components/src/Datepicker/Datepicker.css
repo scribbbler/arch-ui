@@ -197,6 +197,12 @@
   border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
+/* A date and a time next to each other need more room than the calendar's own padding leaves. */
+.superui-datepicker__popover > .superui-wheel {
+  inline-size: var(--datepicker-wheel-width);
+  max-inline-size: 100%;
+}
+
 .superui-datepicker__apply {
   display: flex;
   justify-content: flex-end;
@@ -298,4 +304,13 @@
 
 .superui-datepicker__fields > * {
   flex: 1 1 var(--datepicker-field-width);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes shadows and fills, so the popup needs an edge. */
+
+@media (forced-colors: active) {
+  .superui-datepicker__popover.superui-datepicker__popover {
+    border: var(--border-width-default) solid CanvasText;
+  }
 }

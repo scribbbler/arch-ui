@@ -80,6 +80,14 @@ For a booking, ask for a time at both ends. The end is always later than the sta
   <Field label="Studio booking" id="dp-times"><DateRangePicker id="dp-times" aria-labelledby="dp-times-label" showTime defaultValue={{ start: march(24, 10), end: march(24, 13) }} /></Field>
 </Demo>
 
+### Spin a wheel
+
+On a phone, a wheel is quick for a day soon and a time. Use the calendar when free days or weekdays matter.
+
+<Demo>
+  <Field label="Pick up on" id="dp-wheel"><Datepicker id="dp-wheel" appearance="wheel" showTime timeStep={15} defaultValue={march(14)} /></Field>
+</Demo>
+
 ### Wait for Apply
 
 If a new date makes the page load for a while, let people press a button when they are done.
@@ -202,6 +210,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `appearance` | `'calendar' \| 'wheel'` | `'calendar'` | A calendar, or columns to spin |
 | `allowTyping` | `boolean` | `false` | People can type |
 | `placeholder` | `string` | `'Select date'` | The format, with `allowTyping` |
 | `ref` | `Ref` | | Points to the input |
@@ -234,6 +243,7 @@ The days look as in [Calendar](/components/calendar?tab=build), under States.
 - The field is a `combobox` that says whether the calendar is open. With `allowTyping` it is a text field, and its button says that.
 - The calendar is a `dialog`. Focus goes to the chosen day, or today, and back when it closes.
 - The date is read when people leave the field or press Enter. Enter doesn't send a form with a wrong date.
+- In a wheel, each column is a `listbox`. The arrow keys move, Tab goes to the next one, and typed text goes straight to a choice.
 - An error is announced, and describes the field.
 
 <h2 id="tokens">Tokens</h2>
@@ -246,11 +256,12 @@ The days look as in [Calendar](/components/calendar?tab=build), under States.
 | `datepicker-cell-border-today` | The outline of today |
 | `datepicker-field-width` | How narrow a field of a range gets before the two go below each other |
 | `datepicker-shadow` | Shadow of the calendar |
+| `datepicker-wheel-width` | Width of the wheel |
 
 <h2 id="release-notes">Release notes</h2>
 
 - Not released yet: `DateRangePicker`, and every prop here that isn't in the last release, such as `allowTyping`, `showTime` and `isDateBlocked`.
-- Not released yet: `needsApply`, `isOneField`, `lockedDate`, `monthLayout`, `cellSize` and `getDayMark`.
+- Not released yet: `appearance`, `needsApply`, `isOneField`, `lockedDate`, `monthLayout`, `cellSize` and `getDayMark`.
 - Not released yet: a range with a start and an end time, and the green outline of a form field with good news.
 - Not released yet: screen readers hear the full date of each day, not only its number.
 

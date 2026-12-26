@@ -36,6 +36,10 @@
       "$value": "{size.slot.xsmall}",
       "$type": "dimension"
     },
+    "wheel-width": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    },
     "field-width": {
       "$value": "{size.container.xsmall}",
       "$type": "dimension"

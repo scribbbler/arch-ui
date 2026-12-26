@@ -941,6 +941,7 @@
   --datepicker-padding: var(--spacing-container-padding-medium);
   --datepicker-shadow: var(--shadow-floating-lg);
   --datepicker-cell-size-small: var(--size-slot-xsmall);
+  --datepicker-wheel-width: var(--size-container-small);
   --datepicker-field-width: var(--size-container-xsmall);
   --dialog-bg: var(--color-surface-overlay);
   --dialog-radius: var(--radius-component-lg);
@@ -1307,6 +1308,7 @@
   --tile-padding: var(--spacing-container-padding-medium);
   --tile-min-width: var(--size-container-xxsmall);
   --timepicker-max-height: var(--size-container-xsmall);
+  --timepicker-wheel-width: var(--size-container-xsmall);
   --toast-bg: var(--color-background-inverse);
   --toast-text: var(--color-text-inverse);
   --toast-radius: var(--radius-component-md);
@@ -2306,6 +2308,7 @@
   --datepicker-padding: var(--spacing-container-padding-medium);
   --datepicker-shadow: var(--shadow-floating-lg);
   --datepicker-cell-size-small: var(--size-slot-xsmall);
+  --datepicker-wheel-width: var(--size-container-small);
   --datepicker-field-width: var(--size-container-xsmall);
   --dialog-bg: var(--color-surface-overlay);
   --dialog-radius: var(--radius-component-lg);
@@ -2672,6 +2675,7 @@
   --tile-padding: var(--spacing-container-padding-medium);
   --tile-min-width: var(--size-container-xxsmall);
   --timepicker-max-height: var(--size-container-xsmall);
+  --timepicker-wheel-width: var(--size-container-xsmall);
   --toast-bg: var(--color-background-inverse);
   --toast-text: var(--color-text-inverse);
   --toast-radius: var(--radius-component-md);

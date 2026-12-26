@@ -88,3 +88,7 @@ export const RangeInOneField: Story = {
 export const RangeWithLockedStart: Story = {
   render: () => <DateRangePicker aria-label="Studio rental" lockedDate="start" defaultValue={rental} />,
 };
+
+export const SpinningWheel: Story = {
+  args: { appearance: 'wheel', showTime: true, timeStep: 15, defaultValue: new Date(2026, 2, 14, 14), 'aria-label': 'Pick up on' },
+};

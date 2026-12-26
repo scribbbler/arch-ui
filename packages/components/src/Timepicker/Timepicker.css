@@ -138,6 +138,27 @@
   );
 }
 
+/* ─── Wheel ──────────────────────────────────────────────────────────────────── */
+
+.superui-timepicker__wheel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: var(--z-semantic-dropdown);
+  box-sizing: border-box;
+  inline-size: var(--timepicker-wheel-width);
+  margin-block-start: var(--spacing-component-xs);
+  padding: var(--spacing-component-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-surface-overlay);
+  box-shadow: var(--shadow-component-lg);
+}
+
+.superui-timepicker__wheel .superui-wheel {
+  margin-block-end: var(--spacing-component-md);
+}
+
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
 
 .superui-timepicker__option {

@@ -3,6 +3,10 @@
     "max-height": {
       "$value": "{size.container.xsmall}",
       "$type": "dimension"
+    },
+    "wheel-width": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
     }
   }
 }

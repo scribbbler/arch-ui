@@ -85,6 +85,16 @@ On a phone, its own time control is easy to use, and people know it. Turn it on 
   <Field label="Pickup time" id="tp-device"><Kept as={Timepicker} id="tp-device" deviceControl /></Field>
 </Demo>
 
+### Spin a wheel
+
+Our own wheel looks the same on every device. It is quick with a thumb.
+
+<Demo>
+  <Field label="Pick up at" id="tp-wheel"><Timepicker id="tp-wheel" appearance="wheel" step={5} minTime="08:00" maxTime="18:00" defaultValue="09:30 AM" /></Field>
+</Demo>
+
+For a day and a time in one wheel, see [Date picker](/components/date-picker).
+
 ### Ask for a time zone
 
 If people are in different places, add a time zone. Its name and its offset stand together. Set the date, so that summer time is right.
@@ -166,6 +176,7 @@ export function ClassStart() {
 | `format` | `'12' \| '24'` | From the `lang` of the page | Without it, people see the usual hours, and `onChange` always gets `'09:30 AM'` |
 | `minTime`, `maxTime` | `string` | | First and last time, such as `'09:00'` |
 | `startTime` | `string \| null` | | For an end time: when it starts |
+| `appearance` | `'list' \| 'wheel'` | `'list'` | A list of times, or columns to spin |
 | `allowTyping` | `boolean` | `false` | People can type |
 | `deviceControl` | `boolean` | `false` | The control of the phone or browser |
 | `clearable` | `boolean` | `false` | A button that empties the field |
@@ -219,6 +230,7 @@ It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading
 
 - The field is a `combobox` that says whether the list is open. With `allowTyping` it is a text field, and its button says that.
 - The list is a `listbox`. Focus goes to the chosen time and back when it closes.
+- In a wheel, each column is a `listbox`. The arrow keys move, Tab goes to the next one, and typed numbers go straight to a time.
 - `TimezonePicker` is a `combobox`. Typing searches.
 - The time is read when people leave the field or press Enter. Enter doesn't send a form with a wrong time.
 
@@ -227,10 +239,11 @@ It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading
 | Token | Sets |
 |-------|------|
 | `timepicker-max-height` | Height of the list |
+| `timepicker-wheel-width` | Width of the wheel |
 
 <h2 id="release-notes">Release notes</h2>
 
-- Not released yet, for `Timepicker`: `minTime`, `maxTime`, `startTime`, `allowTyping`, `deviceControl`, `clearable`, `readOnly` and `labels`.
+- Not released yet, for `Timepicker`: `appearance`, `minTime`, `maxTime`, `startTime`, `allowTyping`, `deviceControl`, `clearable`, `readOnly` and `labels`.
 - Not released yet, for `TimezonePicker`: `zones`, `showShortNames`, `defaultValue`, `locale`, `clearable`, `readOnly`, `labels` and zones that aren't in the list.
 
 </TabItem>
