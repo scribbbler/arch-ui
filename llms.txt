@@ -8,7 +8,6 @@ Super UI is still being built. The packages are not on npm yet, so an app can't 
 
 ## MCP Server
 Run it from a clone of this repository: pnpm install, then pnpm --filter @superuikit/mcp-server start
-It calls finished components "stable". Nothing is Stable before version 1, so read that as beta.
 Tools: get_component, find_component, list_components, get_token, list_tokens, get_pattern, validate_usage, get_token_alias_chain, list_deprecated
 
 ## Exact facts
