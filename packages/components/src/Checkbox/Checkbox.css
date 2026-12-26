@@ -169,6 +169,7 @@
 
 .superui-checkbox__label {
   font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
 }

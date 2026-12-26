@@ -208,9 +208,10 @@
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  font-weight: var(--typography-emphasis-regular);
-  padding-inline-start: var(--spacing-component-sm);
-  padding-block-start: var(--spacing-component-xs);
+  font-weight: var(--typography-emphasis-medium);
+  padding-inline-start: var(--spacing-component-md);
+  /* In the middle of the switch. */
+  padding-block-start: var(--spacing-inline-xs);
 }
 
 .superui-toggle--sm .superui-toggle__label {
@@ -224,7 +225,7 @@
 }
 
 .superui-toggle--label-start .superui-toggle__label {
-  padding-inline: 0 var(--spacing-component-sm);
+  padding-inline: 0 var(--spacing-component-md);
 }
 
 /* ─── A row of settings ──────────────────────────────────────────────────────── */

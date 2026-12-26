@@ -5,8 +5,13 @@
   "status": "stable",
   "accessibility": {
     "role": "group",
-    "keyboardInteraction": ["Tab", "Space"],
-    "ariaAttributes": ["aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-disabled"
+    ],
     "notes": [
       "Uses a native <fieldset> and <legend> to provide an accessible group label to screen readers.",
       "The disabled prop is propagated to all Checkbox children via React context.",
@@ -92,8 +97,9 @@
     "checkbox-size",
     "color-text-danger",
     "color-text-default",
+    "spacing-cell-padding-x",
+    "spacing-component-lg",
     "spacing-component-md",
-    "spacing-component-sm",
     "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size"
   ]
