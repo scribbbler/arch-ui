@@ -131,6 +131,24 @@ describe('Sheet — dragging', () => {
   };
   const handle = () => document.querySelector('.superui-sheet__handle') as Element;
 
+  it('forgets a drag when it closes in the middle of one', () => {
+    const onHeightChange = vi.fn();
+    const ui = (isOpen: boolean) => <Sheet isOpen={isOpen} title="Classes" onClose={() => {}} heights={ALL} onHeightChange={onHeightChange} />;
+    const { rerender } = render(ui(true));
+    send('pointerDown', handle(), 700);
+    send('pointerMove', handle(), 500, 200);
+    expect(sheet()).toHaveClass('superui-sheet--dragging');
+    rerender(ui(false));
+    rerender(ui(true));
+    expect(sheet()).not.toHaveClass('superui-sheet--dragging');
+    expect(sheet()).not.toHaveAttribute('style');
+    send('pointerMove', handle(), 400, 200);
+    send('pointerUp', handle(), 400, 200);
+    expect(sheet()).not.toHaveAttribute('style');
+    fireEvent.click(handle());
+    expect(onHeightChange.mock.calls).toEqual([['medium']]);
+  });
+
   it('follows the finger, and stops at the closest height', () => {
     renderSheet({ heights: ALL });
     send('pointerDown', handle(), 700);

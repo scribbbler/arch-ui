@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
 
 /* Drags a Sheet by its handle or header. See decisions/0040-set-sheet-heights-without-a-drag.md. */
 
@@ -8,6 +8,7 @@ const DRAG_AFTER = 4;
 const FLICK = 200;
 
 interface DragOptions<Height extends string> {
+  isOpen: boolean;
   sheetRef: RefObject<HTMLElement | null>;
   /** The heights the sheet can have, from low to high. Empty for one as high as its content. */
   heights: readonly Height[];
@@ -38,6 +39,7 @@ function toPixels(size: string): number {
 }
 
 export function useSheetDrag<Height extends string>({
+  isOpen,
   sheetRef,
   heights,
   closeOnSwipe,
@@ -48,6 +50,13 @@ export function useSheetDrag<Height extends string>({
   const wasDraggedRef = useRef(false);
   /* Null when nobody drags. The stylesheet then sets the height. */
   const [style, setStyle] = useState<CSSProperties | null>(null);
+  /* The sheet can close in the middle of a drag, and then never hears that it ended. */
+  if (!isOpen && style) setStyle(null);
+  useEffect(() => {
+    if (isOpen) return;
+    dragRef.current = null;
+    wasDraggedRef.current = false;
+  }, [isOpen]);
   const isDraggable = heights.length > 1 || closeOnSwipe;
 
   const start = (event: PointerEvent<HTMLElement>) => {

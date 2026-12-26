@@ -165,6 +165,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
 
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const { isDraggable, wasDraggedRef, dragStyle, dragHandlers } = useSheetDrag({
+    isOpen,
     sheetRef,
     heights,
     closeOnSwipe,
