@@ -148,6 +148,7 @@ const darkPairs = [
   ...on(['map-label.bg'], 'map-label.border', 3, 'map label and its edge'),
   ...on(['place-marker.bg'], 'place-marker.border', 3, 'place marker and its edge'),
   ...on(['map-controls.bg'], 'map-controls.border', 3, 'map controls and their edge'),
+  ...on(['segmented-control.bg'], 'segmented-control.border-selected', 3, 'chosen segment and the control'),
 ];
 /* Reported even when they pass: the owner chose these, or WCAG exempts them. Those without a target only have a floor. */
 const accepted = [

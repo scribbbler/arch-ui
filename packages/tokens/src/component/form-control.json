@@ -5,8 +5,14 @@
       "$type": "fontWeight"
     },
     "gap": {
-      "$value": "{spacing.container.padding-large}",
-      "$type": "dimension"
+      "$value": "{spacing.component.lg}",
+      "$type": "dimension",
+      "$description": "Below a field"
+    },
+    "label-gap": {
+      "$value": "{spacing.component.sm}",
+      "$type": "dimension",
+      "$description": "Added to the gap when another field follows, so its label is not too close"
     }
   }
 }

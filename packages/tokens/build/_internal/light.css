@@ -208,6 +208,7 @@
   --color-border-on-inverse: rgba(255, 255, 255, 0.45);
   --color-border-on-surface: rgba(0, 0, 0, 0);
   --color-border-floating: rgba(0, 0, 0, 0);
+  --color-border-raised: rgba(0, 0, 0, 0);
   --color-feedback-danger-bg: #fff0ee;
   --color-feedback-danger-text: #bb032a;
   --color-feedback-danger-border: #ffe1de;
@@ -1010,7 +1011,8 @@
   --floating-button-edge-width: var(--border-width-default);
   --floating-button-edge-neutral: var(--color-border-on-surface);
   --form-control-label-weight: var(--typography-emphasis-medium);
-  --form-control-gap: var(--spacing-container-padding-large);
+  --form-control-gap: var(--spacing-component-lg);
+  --form-control-label-gap: var(--spacing-component-sm);
   --header-navigation-padding-x: var(--spacing-container-padding-large);
   --header-navigation-padding-y: var(--spacing-container-padding-small);
   --header-navigation-divider: var(--color-border-divider);
@@ -1198,7 +1200,8 @@
   --segmented-control-radius: var(--radius-component-lg);
   --segmented-control-segment-radius: var(--radius-component-md);
   --segmented-control-bg: var(--color-action-secondary);
-  --segmented-control-bg-selected: var(--color-surface-raised);
+  --segmented-control-bg-selected: var(--color-surface-base);
+  --segmented-control-border-selected: var(--color-border-raised);
   --segmented-control-text: var(--color-text-subtle);
   --segmented-control-text-selected: var(--color-accent-text);
   --segmented-control-badge-bg: var(--color-surface-raised);
