@@ -76,7 +76,7 @@ export default {
   'move-around': ['actions-and-navigation'],
   'move-for-a-reason': ['purpose'],
   'move-one-thing': ['one-movement-at-a-time'],
-  names: ['props', 'examples', 'icon-names', 'components', 'variants'],
+  names: ['props', 'examples', 'icon-names', 'components', 'variants', 'tokens'],
   'next-the-first-version': ['unreleased'],
   'numbers-in-a-column': ['monospaced-numbers'],
   'on-a-phone': ['mobile-screen-readers'],

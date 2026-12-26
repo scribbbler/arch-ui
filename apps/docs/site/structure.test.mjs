@@ -10,6 +10,7 @@ import { getChanges, pickLines, readChangelog } from './changes.js';
 import { findStructureProblems } from './check-structure.js';
 import { ALL_GROUPS, GUIDE_PAGES, getPageComponents, getParentLabel } from './component-groups.js';
 import { listTokens, lookUp } from './css-values.js';
+import oldComponentHeadings from './old-component-headings.js';
 import oldHeadings from './old-headings.js';
 import { PAGE_TABS, getHeadingId, getTab } from './page-tabs.js';
 import { getPageHeadings } from './page-text.js';
@@ -77,6 +78,17 @@ test('every old heading leads to one that some page has', () => {
   const ids = new Set(pages.flatMap(({ content }) => getPageHeadings(content).headings.map(({ id }) => id)));
   const forComponents = ['quick-start', 'behavior', 'best-practices', 'content-guidelines', 'props', 'changelog', 'known-limits', 'when-to-use', 'when-to-use-something-else', 'accessibility'];
   const lost = Object.values(oldHeadings).flat().filter((id) => !ids.has(id) && !forComponents.includes(id));
+  assert.deepEqual(lost, []);
+});
+
+test('every old heading of a component page leads to its new place there', () => {
+  const lost = Object.entries(oldComponentHeadings).flatMap(([page, pairs]) => {
+    const content = pages.find((found) => found.file === `components/${page}.mdx`)?.content ?? '';
+    const ids = new Set(getPageHeadings(content).headings.map(({ id }) => id));
+    return pairs
+      .filter(([old, now]) => !ids.has(now) || getHeadingId(old, undefined, (id) => ids.has(id), `/components/${page}/`) !== now)
+      .map((pair) => `${page}: ${pair.join('>')}`);
+  });
   assert.deepEqual(lost, []);
 });
 

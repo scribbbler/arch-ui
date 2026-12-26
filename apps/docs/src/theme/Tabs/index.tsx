@@ -34,7 +34,7 @@ function useOldAddress(values: string[]) {
     const tab = asked && getTab(asked);
     if (tab && tab !== asked && known.current.includes(tab)) query.set('tab', tab);
     const id = hash && decodeURIComponent(hash.slice(1));
-    const heading = id && getHeadingId(id, asked, (wanted: string) => Boolean(document.getElementById(wanted)));
+    const heading = id && getHeadingId(id, asked, (wanted: string) => Boolean(document.getElementById(wanted)), pathname);
     const next = { pathname, search: query.toString() && `?${query}`, hash: heading && `#${heading}` };
     if (query.get('tab') !== asked || heading !== id) history.replace(next);
   }, [hash, history, pathname, search]);

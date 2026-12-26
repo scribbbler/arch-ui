@@ -1,3 +1,4 @@
+import OLD_COMPONENT_HEADINGS from './old-component-headings.js';
 import OLD_HEADINGS from './old-headings.js';
 
 /** The tabs of a component page, in this order. Other pages use the ones they need. */
@@ -28,10 +29,15 @@ const OLD_CODE_HEADINGS = {
 
 const getTab = (value) => OLD_TABS[value] ?? value;
 
-/** The heading on this page for one in an address. An old "Pick a button" is under "Types" now. */
-function getHeadingId(id, oldTab, hasHeading) {
+/**
+ * The heading on this page for one in an address. An old "Pick a button" is under "Types" now.
+ * `pathname` says which page it is, such as `/components/alert/`.
+ */
+function getHeadingId(id, oldTab, hasHeading, pathname = '') {
   const own = oldTab === 'build' ? OLD_CODE_HEADINGS[id] : undefined;
-  const wanted = [...(own ?? []), id, ...(OLD_HEADINGS[id] ?? []), ...(id.startsWith('pick-') ? ['types'] : [])];
+  const page = pathname.match(/\/components\/([^/]+)/)?.[1];
+  const onPage = OLD_COMPONENT_HEADINGS[page]?.find(([old]) => old === id)?.slice(1);
+  const wanted = [...(own ?? []), id, ...(onPage ?? []), ...(OLD_HEADINGS[id] ?? []), ...(id.startsWith('pick-') ? ['types'] : [])];
   return wanted.find(hasHeading) ?? id;
 }
 
