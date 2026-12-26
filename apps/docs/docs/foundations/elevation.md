@@ -43,7 +43,7 @@ Don't use shadows to distinguish a component's boundary unless it is elevated ab
 Shadows shouldn't be used to indicate that something is tappable or can be scrolled but can be used to indicate a component is being dragged or picked up from its original position.
 
 <div className="docs-callout docs-callout--warning">
-  Shadows should NOT flip in dark mode.
+  Shadows stay dark in dark mode. They are stronger there, and things without a border get a thin light edge, because a shadow alone is hard to see on a dark page.
 </div>
 
 ---

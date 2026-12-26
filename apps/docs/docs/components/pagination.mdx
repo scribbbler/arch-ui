@@ -111,15 +111,16 @@ export function ClassPages({ classCount }: { classCount: number }) {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `totalPages` | `number` | Required |  |
-| `currentPage` | `number` | Required | The first page is 1 |
-| `onChange` | `(page: number) => void` | Required |  |
+| `currentPage` | `number` |  | The page now, kept by your app. The first page is 1. |
+| `defaultPage` | `number` | `1` | The page at the start, kept by the component |
+| `onChange` | `(page: number) => void` |  |  |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'compact'` |  |
 | `shape` | `'circle' \| 'square'` | `'circle'` |  |
 | `siblingCount` | `number` | `1` | Numbers on each side of the current page |
 | `showFirstLast` | `boolean` | `false` | Buttons for the first and the last page |
 | `hasPagePicker` | `boolean` | `false` | A list instead of numbers |
 | `pageSizes` | `number[]` |  | Shows the list for rows |
-| `pageSize` | `number` | The first of `pageSizes` |  |
+| `pageSize`, `defaultPageSize` | `number` | The first of `pageSizes` | Kept by your app, or by the component |
 | `onPageSizeChange` | `(pageSize: number) => void` |  |  |
 | `labels` | `Partial<PaginationLabels>` |  | All words |
 | `className`, `ref` |  |  | Go to the `<nav>` |
@@ -136,6 +137,12 @@ export function ClassPages({ classCount }: { classCount: number }) {
 <h2 id="tokens">Tokens</h2>
 
 See the manifest. The buttons use the tokens of [Button](/components/button).
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added `defaultPage` and `defaultPageSize`. `currentPage` and `onChange` are no longer required.
 
 </TabItem>
 </Tabs>

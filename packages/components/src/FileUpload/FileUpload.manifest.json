@@ -161,6 +161,7 @@
     "color-border-disabled",
     "color-border-focus",
     "color-feedback-danger-bg",
+    "color-feedback-danger-text",
     "color-icon-default",
     "color-icon-success",
     "color-text-danger",
@@ -205,5 +206,9 @@
       "returns": "{ field, items, isSettled, add, remove, retry }. Spread field on FileUpload."
     }
   },
-  "relatedComponents": ["FileUploaderBasic", "ProgressBar", "FormControl"]
+  "relatedComponents": [
+    "FileUploaderBasic",
+    "ProgressBar",
+    "FormControl"
+  ]
 }

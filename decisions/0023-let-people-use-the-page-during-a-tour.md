@@ -34,6 +34,8 @@ The rules are:
 - **A missing part is not an error.** The step then shows in the middle of the window.
 - **The app remembers.** `onClose` says if people finished or skipped, and if they ticked "Don't show again". Super UI stores nothing.
 
+**Added later (2026-12-26): a tour can block the page.** With `isBlocking`, everything but the part gets darker, the panel is modal, and Tab stays inside. The owner asked for every kind of guided help. It is off by default, for the reasons on this page.
+
 ### Positive Consequences
 - People can try things while they read
 - Popover stays as it is
@@ -59,7 +61,7 @@ The rules are:
 ### A dimmed page with a hole
 - Pro: hard to miss
 - Con: looks as if the page is locked, or does lock it
-- Verdict: ruled out for now. It could be an option later
+- Verdict: ruled out at first. It is an option now, see above
 
 ---
 

@@ -37,7 +37,11 @@
     },
     "activeValue": {
       "type": "string",
-      "description": "The value of the currently active tab. This is a controlled prop — the parent must update it via onChange."
+      "description": "The open tab, if your app keeps it."
+    },
+    "defaultActiveValue": {
+      "type": "string",
+      "description": "The tab that is open at the start, if the tabs keep it themselves. Defaults to the first one."
     },
     "onChange": {
       "type": "(value: string) => void",

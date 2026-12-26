@@ -68,3 +68,9 @@ export const RichTabs: Story = {
     );
   },
 };
+
+/** The tabs keep the open one themselves. */
+export const KeepsItself: Story = {
+  args: { tabs: sampleTabs },
+  render: () => <Tabs aria-label="Account" tabs={sampleTabs} defaultActiveValue="settings" />,
+};

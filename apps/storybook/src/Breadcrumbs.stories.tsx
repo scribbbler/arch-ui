@@ -63,3 +63,10 @@ export const ArrowSeparator: Story = {
     separator: <ArrowForwardIcon size={16} />,
   },
 };
+
+export const PlainStepAndLastSeparator: Story = {
+  args: {
+    hasLastSeparator: true,
+    items: [{ label: 'Kiln Street', href: '/' }, { label: 'Winter term' }, { label: 'Raku for beginners' }],
+  },
+};

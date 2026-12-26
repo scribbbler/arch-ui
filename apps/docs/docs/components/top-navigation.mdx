@@ -124,7 +124,7 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 | `title` | `string` | | Also the title of the phone menu |
 | `logo` | `ReactNode` | | |
 | `items` | `NavItem[]` | `[]` | See below |
-| `person` | `AppNavBarPerson` | | `{ name, src, items, onItemSelect }`. The items are those of [Menu](/components/menu) |
+| `person` | `AppNavBarPerson` | | `{ name, description, src, items, onItemSelect }`. `description` is a second line under the name. The items are those of [Menu](/components/menu) |
 | `userInfo` | `ReactNode` | | Your own content at the end |
 | `hasPhoneMenu` | `boolean` | `false` | A menu below 768 pixels |
 | `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
@@ -156,6 +156,12 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 <h2 id="tokens">Tokens</h2>
 
 `--app-nav-bar-bg`, `--app-nav-bar-divider`, `--app-nav-bar-indicator`, `--app-nav-bar-text-current`, `--app-nav-bar-panel-bg`, `--app-nav-bar-panel-shadow`
+
+<h2 id="release-notes">Release notes</h2>
+
+<h3>Unreleased</h3>
+
+- Added a second line under the name of a person
 
 </TabItem>
 </Tabs>

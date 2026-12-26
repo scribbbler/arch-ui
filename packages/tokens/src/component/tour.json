@@ -7,6 +7,7 @@
     "padding": { "$value": "{spacing.component.lg}", "$type": "dimension" },
     "width": { "$value": "{size.container.small}", "$type": "dimension" },
     "highlight": { "$value": "{color.accent.border}", "$type": "color" },
-    "highlight-radius": { "$value": "{radius.component.md}", "$type": "dimension" }
+    "highlight-radius": { "$value": "{radius.component.md}", "$type": "dimension" },
+    "dim-reach": { "$value": "{size.overlay.reach}", "$type": "dimension" }
   }
 }

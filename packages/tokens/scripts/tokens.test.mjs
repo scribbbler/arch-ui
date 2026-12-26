@@ -44,10 +44,21 @@ test('every var() points to a token that exists', () => {
 test('a token that points to another one is repeated wherever a mode can start', () => {
   const repeated = rule(EVERY_MODE);
   const sized = rule('[data-density="compact"]');
+  const dark = rule('[data-theme="dark"], .dark');
   for (const [name, value] of rule(':root')) {
     /* Density sets its own sizes. Repeating them here would undo compact. */
-    if (value.startsWith('var(')) assert.equal(repeated.has(name), !sized.has(name), name);
+    if (value.startsWith('var(')) assert.equal(repeated.has(name), !sized.has(name) && !dark.has(name), name);
   }
+});
+
+test('dark has shadows of its own, and light gets its own back in a light part', () => {
+  const names = [...rule('[data-theme="dark"], .dark').keys()].filter((name) => name.startsWith('shadow-'));
+  assert.ok(names.length > 0);
+  for (const name of names) {
+    assert.equal(rule('[data-theme="light"]').get(name), rule(':root').get(name), name);
+    assert.ok(tokens[name].dark?.$value, `${name} has a dark value in the JSON`);
+  }
+  assert.match(tokens['dialog-shadow'].dark.$value, /^0 0 0 1px/, 'a dialog has an edge');
 });
 
 test('a semantic token follows its primitive, so overriding the older name still works', () => {

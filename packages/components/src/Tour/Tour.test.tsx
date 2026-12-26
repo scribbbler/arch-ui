@@ -264,3 +264,56 @@ describe('Tour', () => {
     expect(await axe(document.body, { rules: { region: { enabled: false } } })).toHaveNoViolations();
   });
 });
+
+describe('Tour — blocks the page', () => {
+  const cover = () => document.querySelector<HTMLElement>('.superui-tour__cover');
+
+  it('covers the page and is modal, only when asked', async () => {
+    await start();
+    expect(cover()).toBeNull();
+    expect(panel()).not.toHaveAttribute('aria-modal');
+  });
+
+  it('leaves the part of the step light', async () => {
+    await start({ isBlocking: true });
+    expect(panel()).toHaveAttribute('aria-modal', 'true');
+    expect(cover()).not.toHaveClass('superui-tour__cover--dark');
+    const resolveStyle = createStyleResolver(['Tour/Tour.css']);
+    expect(resolveStyle(ring()!, 'box-shadow')).toContain('var(--color-background-overlay)');
+    expect((await axe(document.body, { rules: { region: { enabled: false } } })).violations).toEqual([]);
+  });
+
+  it('is dark all over without a part', async () => {
+    await start({ isBlocking: true, defaultStep: 2 });
+    expect(cover()).toHaveClass('superui-tour__cover--dark');
+  });
+
+  it('keeps Tab in the panel, both ways', async () => {
+    await start({ isBlocking: true });
+    await userEvent.tab({ shift: true });
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+    await userEvent.tab();
+    expect(panel()).toContainElement(document.activeElement as HTMLElement);
+    expect(screen.getByRole('button', { name: 'Next' })).not.toHaveFocus();
+  });
+
+  it('takes focus back from the page, and a press on the page does nothing', async () => {
+    const onClose = vi.fn();
+    await start({ isBlocking: true, onClose });
+    act(() => document.getElementById('search')!.focus());
+    expect(panel()).toHaveFocus();
+    await userEvent.click(cover()!);
+    expect(panel()).toHaveFocus();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('ends with Escape, and lets the page scroll again', async () => {
+    const onClose = vi.fn();
+    await start({ isBlocking: true, onClose });
+    expect(document.body.style.overflow).toBe('hidden');
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledWith({ reason: 'skipped', dontShowAgain: false });
+    expect(document.body.style.overflow).toBe('');
+    expect(screen.getByRole('button', { name: 'Start' })).toHaveFocus();
+  });
+});

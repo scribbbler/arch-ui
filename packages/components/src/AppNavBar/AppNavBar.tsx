@@ -33,6 +33,8 @@ export interface NavItem {
 export interface AppNavBarPerson {
   /** The person's full name. */
   name: string;
+  /** A short second line, such as their studio or their role. */
+  description?: string;
   /** Address of their picture. Without it, people see initials. */
   src?: string;
   /** What is in their menu. See `Menu`. */
@@ -315,10 +317,15 @@ const AppNavBar = forwardRef<HTMLElement, AppNavBarProps>(function AppNavBar(
               align="end"
               items={person.items}
               onItemSelect={person.onItemSelect}
-              aria-label={words.person(person.name)}
+              aria-label={[words.person(person.name), person.description].filter(Boolean).join(', ')}
               startEnhancer={<Avatar name={person.name} src={person.src} size="small" />}
             >
-              <span className="superui-app-nav-bar__person-name">{person.name}</span>
+              <span className="superui-app-nav-bar__person-name">
+                {person.name}
+                {person.description && (
+                  <span className="superui-app-nav-bar__person-description">{person.description}</span>
+                )}
+              </span>
             </MenuButton>
           )}
         </div>

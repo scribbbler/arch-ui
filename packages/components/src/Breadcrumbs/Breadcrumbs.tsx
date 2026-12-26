@@ -7,7 +7,7 @@ import './Breadcrumbs.css';
 export interface BreadcrumbItem {
   /** Visible text for this breadcrumb step. */
   label: string;
-  /** The URL this step links to. Omit for the last (current) item. */
+  /** The URL this step links to. Without it, the step is plain text. The last one never is a link. */
   href?: string;
 }
 
@@ -16,6 +16,8 @@ export interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   /** Separator rendered between items. Defaults to '/'. */
   separator?: React.ReactNode;
+  /** When true, there is a separator after the last item too. Defaults to false. */
+  hasLastSeparator?: boolean;
   /** Additional class names applied to the nav element. */
   className?: string;
 }
@@ -25,7 +27,8 @@ export interface BreadcrumbsProps {
 /**
  * Breadcrumbs
  *
- * Renders an accessible breadcrumb trail inside a `<nav aria-label="Breadcrumb">`.
+ * Renders an accessible breadcrumb trail inside a `<nav>`. Its name comes from the locale:
+ * "Breadcrumbs navigation" in English. An earlier item without an address is plain text.
  * The last item is always the current page: it renders as a `<span>` with
  * `aria-current="page"` rather than a link. Separator elements are `aria-hidden`
  * so screen readers only announce the labels.
@@ -40,7 +43,7 @@ export interface BreadcrumbsProps {
  * />
  */
 const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrumbs(
-  { items, separator = '/', className },
+  { items, separator = '/', hasLastSeparator = false, className },
   ref
 ) {
   const locale = useLocale();
@@ -64,10 +67,17 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrum
                 <span className="superui-breadcrumbs__current" aria-current="page">
                   {item.label}
                 </span>
+              ) : item.href === undefined ? (
+                <span className="superui-breadcrumbs__text">{item.label}</span>
               ) : (
                 <a className="superui-breadcrumbs__link" href={item.href}>
                   {item.label}
                 </a>
+              )}
+              {isLast && hasLastSeparator && (
+                <span className="superui-breadcrumbs__separator" aria-hidden="true">
+                  {separator}
+                </span>
               )}
             </li>
           );

@@ -5,11 +5,17 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "keyboardInteraction": ["Tab"],
-    "ariaAttributes": ["aria-label", "aria-current"],
+    "keyboardInteraction": [
+      "Tab"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current"
+    ],
     "notes": [
-      "Wraps the list in a <nav> element with aria-label=\"Breadcrumb\".",
+      "Wraps the list in a <nav> element. Its name comes from the locale: \"Breadcrumbs navigation\" in English.",
       "The last item (current page) has aria-current=\"page\" and is rendered as a <span>, not a link.",
+      "An earlier item without an href is plain text. It can't be reached with Tab.",
       "Separator elements are aria-hidden to avoid noise for screen readers.",
       "Links have :focus-visible styling using var(--color-border-focus)."
     ]
@@ -17,12 +23,17 @@
   "props": {
     "items": {
       "type": "Array<{ label: string; href?: string }>",
-      "description": "Ordered array of breadcrumb items. The last item is treated as the current page."
+      "description": "The steps, in order. The last one is the current page. An earlier one without an href is plain text."
     },
     "separator": {
       "type": "ReactNode",
       "default": "/",
       "description": "The separator rendered between breadcrumb items. Defaults to a forward slash."
+    },
+    "hasLastSeparator": {
+      "type": "boolean",
+      "default": "false",
+      "description": "When true, there is a separator after the last item too."
     },
     "className": {
       "type": "string",

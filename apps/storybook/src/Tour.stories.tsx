@@ -40,3 +40,4 @@ export const DontShowAgain: Story = { args: { defaultStep: 1, showDontShowAgain:
 export const MissingTarget: Story = {
   args: { steps: [{ title: 'Not here', content: 'Shows in the middle of the window.', target: '#nowhere' }] },
 };
+export const BlocksThePage: Story = { args: { defaultStep: 1, isBlocking: true } };

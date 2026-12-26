@@ -54,6 +54,22 @@ export const GlazeTip = () => {
   );
 };
 
+export const BlockingTour = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>Set up your account</Button>
+      <Button kind="secondary" id="demo-studio">Pick a studio</Button>
+      <Tour
+        isOpen={isOpen}
+        isBlocking
+        onClose={() => setIsOpen(false)}
+        steps={[{ title: 'Pick your studio first', content: 'Classes and prices are different in each one.', target: '#demo-studio' }]}
+      />
+    </>
+  );
+};
+
 <PageHeader />
 
 <Tabs queryString="tab">
@@ -86,6 +102,12 @@ If many people need a tour, the page may be too hard. Try to fix that first.
 For one new thing, use one step. There is no count then, and one button.
 
 <Demo><GlazeTip /></Demo>
+
+### Block the page only when you must
+
+Some first steps can't wait, such as choosing a studio before anything else works. Then the tour can darken the page around the part it's about, and nothing else can be pressed. People can't try things out, so they learn less. Leave it off if you can.
+
+<Demo><BlockingTour /></Demo>
 
 ### Keep it short
 
@@ -156,6 +178,7 @@ export function StudioTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: 
 - Use a ref, a CSS selector or a function as `target`. It is looked up when the step shows, and when the page scrolls or changes size.
 - Never point at something in an open dialog. Screen readers may ignore the tour then.
 - Render one `Tour` at a time.
+- Use `isBlocking` only when people can't go on without the tour. They also can't press the part it is about.
 
 <h2 id="props">Props</h2>
 
@@ -169,6 +192,7 @@ export function StudioTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: 
 | `defaultStep` | `number` | `0` | The step to start with |
 | `onStepChange` | `(step) => void` | | Called after Back or Next |
 | `showDontShowAgain` | `boolean` | `false` | Adds a checkbox |
+| `isBlocking` | `boolean` | `false` | When true, the tour covers the page: all but the part of the step gets darker, people can't use the page, and Tab stays in the panel. Escape and the cross still end the tour. |
 | `labels` | `Partial<TourLabels>` | | `count(step, total)`, `back`, `next`, `done`, `skip`, `close`, `dontShowAgain` |
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the panel |
@@ -192,6 +216,7 @@ Other HTML attributes go to the panel.
 | First step | No Back button |
 | Last step | "Got it" in place of "Next" |
 | Target off screen | The page scrolls until the target is in the middle |
+| `isBlocking` | The page is darker, except for the target |
 | Target missing or hidden | Panel in the middle of the window, no ring |
 
 <h2 id="limits">Known limits</h2>
@@ -207,6 +232,7 @@ Other HTML attributes go to the panel.
 - Focus goes to the panel at each step, and back at the end. If people have moved on, focus stays there.
 - Escape works from anywhere on the page. If something is open above the tour, that closes first.
 - The ring is hidden from screen readers, and presses go through it.
+- With `isBlocking`, it has `aria-modal`, and Tab stays in the panel. In high contrast mode the page doesn't get darker, but the ring is there.
 
 <h2 id="tokens">Tokens</h2>
 
@@ -218,7 +244,9 @@ Other HTML attributes go to the panel.
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet.
+<h3>Unreleased</h3>
+
+- Added `isBlocking`
 
 </TabItem>
 </Tabs>

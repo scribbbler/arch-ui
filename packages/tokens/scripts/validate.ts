@@ -49,7 +49,7 @@ function readLayer(layer: Layer): Entry[] {
 }
 
 const isMode = (file: string) =>
-  /^semantic\/(accent\/|surface\/|color-dark|density-)/.test(file);
+  /^semantic\/(accent\/|surface\/|color-dark|shadow-dark|density-)/.test(file);
 const entries = (["primitive", "semantic", "component"] as const).flatMap(readLayer);
 const base = new Map<string, Entry>();
 for (const entry of entries) {

@@ -403,10 +403,19 @@
   --shadow-deep-above: 0px -16px 48px rgba(0, 0, 0, 0.22);
   --shadow-deep-below: 0px 16px 48px rgba(0, 0, 0, 0.22);
   --shadow-none: 0 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-dark-sm: 0 1px 4px rgba(0, 0, 0, 0.6);
+  --shadow-dark-md: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-dark-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-dark-edge-sm: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-dark-edge-lg: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-dark-edge-xl: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.8);
+  --shadow-dark-edge-above: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 -16px 48px rgba(0, 0, 0, 0.8);
   --shadow-component-sm: var(--shadow-sm);
   --shadow-component-md: var(--shadow-md);
   --shadow-component-lg: var(--shadow-lg);
   --shadow-component-none: var(--shadow-none);
+  --shadow-floating-sm: var(--shadow-md);
+  --shadow-floating-lg: var(--shadow-lg);
   --shadow-overlay: var(--shadow-xl);
   --shadow-sheet: var(--shadow-deep-above);
   --size-2: 2px;
@@ -450,6 +459,7 @@
   --size-screen-85: 85vh;
   --size-screen-95: 95dvh;
   --size-screen-100: 100dvh;
+  --size-screen-beyond: 200vmax;
   --size-scale-110: 1.1;
   --size-scale-135: 1.35;
   --size-scale-selected: var(--size-scale-135);
@@ -524,6 +534,7 @@
   --size-overlay-max-height: var(--size-screen-85);
   --size-overlay-height-xlarge: var(--size-screen-95);
   --size-overlay-height-full: var(--size-screen-100);
+  --size-overlay-reach: var(--size-screen-beyond);
   --size-blur-surface: var(--size-16);
   --spacing-0: 0px;
   --spacing-1: 1px;
@@ -775,7 +786,7 @@
   --app-nav-bar-text-current: var(--color-accent-text);
   --app-nav-bar-indicator: var(--color-accent-border);
   --app-nav-bar-panel-bg: var(--color-surface-raised);
-  --app-nav-bar-panel-shadow: var(--shadow-component-md);
+  --app-nav-bar-panel-shadow: var(--shadow-floating-sm);
   --app-shell-sidebar-width: var(--size-container-xsmall);
   --app-shell-divider: var(--color-border-divider);
   --app-shell-sidebar-width-collapsed: var(--size-slot-large);
@@ -923,7 +934,7 @@
   --datepicker-cell-bg-range: var(--color-accent-subtle);
   --datepicker-cell-border-today: var(--color-accent-border);
   --datepicker-padding: var(--spacing-container-padding-medium);
-  --datepicker-shadow: var(--shadow-component-lg);
+  --datepicker-shadow: var(--shadow-floating-lg);
   --datepicker-cell-size-small: var(--size-slot-xsmall);
   --datepicker-field-width: var(--size-container-xsmall);
   --dialog-bg: var(--color-surface-overlay);
@@ -943,7 +954,7 @@
   --divider-width: var(--border-width-divider);
   --divider-width-strong: var(--size-track-medium);
   --dnd-list-handle-size: var(--size-icon-large);
-  --dnd-list-shadow-drag: var(--shadow-component-lg);
+  --dnd-list-shadow-drag: var(--shadow-floating-lg);
   --dnd-list-bg: var(--color-surface-raised);
   --drawer-bg: var(--color-surface-overlay);
   --drawer-shadow: var(--shadow-overlay);
@@ -966,7 +977,7 @@
   --floating-button-padding-x: var(--spacing-component-lg);
   --floating-button-padding-x-large: var(--spacing-component-xl);
   --floating-button-offset: var(--spacing-layout-page-gutter);
-  --floating-button-shadow: var(--shadow-component-lg);
+  --floating-button-shadow: var(--shadow-floating-lg);
   --floating-button-bg-neutral: var(--color-surface-overlay);
   --floating-button-bg-neutral-translucent: var(--color-surface-translucent-medium);
   --floating-button-text-neutral: var(--color-text-default);
@@ -1061,7 +1072,7 @@
   --mobile-header-bg: var(--color-surface-base);
   --mobile-header-title-height: var(--size-control-medium);
   --mobile-header-floating-bg: var(--color-surface-raised);
-  --mobile-header-floating-shadow: var(--shadow-component-md);
+  --mobile-header-floating-shadow: var(--shadow-floating-sm);
   --modal-bg: var(--color-surface-overlay);
   --modal-radius: var(--radius-component-lg);
   --modal-shadow: var(--shadow-overlay);
@@ -1310,6 +1321,7 @@
   --tour-width: var(--size-container-small);
   --tour-highlight: var(--color-accent-border);
   --tour-highlight-radius: var(--radius-component-md);
+  --tour-dim-reach: var(--size-overlay-reach);
   --tree-view-bg-selected: var(--color-accent-subtle);
   --tree-view-text-selected: var(--color-accent-subtle-text);
 }
@@ -1417,6 +1429,13 @@
   --color-chart-below: #e65300;
   --color-chart-below-strong: #823006;
   --color-chart-rest: #868686;
+  --shadow-component-sm: var(--shadow-sm);
+  --shadow-component-md: var(--shadow-md);
+  --shadow-component-lg: var(--shadow-lg);
+  --shadow-floating-sm: var(--shadow-md);
+  --shadow-floating-lg: var(--shadow-lg);
+  --shadow-overlay: var(--shadow-xl);
+  --shadow-sheet: var(--shadow-deep-above);
 }
 
 [data-theme="dark"],
@@ -1519,6 +1538,13 @@
   --color-chart-below: #e65300;
   --color-chart-below-strong: #ffb48c;
   --color-chart-rest: #8c8c8c;
+  --shadow-component-sm: var(--shadow-dark-sm);
+  --shadow-component-md: var(--shadow-dark-md);
+  --shadow-component-lg: var(--shadow-dark-lg);
+  --shadow-floating-sm: var(--shadow-dark-edge-sm);
+  --shadow-floating-lg: var(--shadow-dark-edge-lg);
+  --shadow-overlay: var(--shadow-dark-edge-xl);
+  --shadow-sheet: var(--shadow-dark-edge-above);
 }
 
 [data-accent="black"],
@@ -1896,12 +1922,7 @@
   --radius-component-md: var(--radius-md);
   --radius-component-lg: var(--radius-lg);
   --radius-component-full: var(--radius-full);
-  --shadow-component-sm: var(--shadow-sm);
-  --shadow-component-md: var(--shadow-md);
-  --shadow-component-lg: var(--shadow-lg);
   --shadow-component-none: var(--shadow-none);
-  --shadow-overlay: var(--shadow-xl);
-  --shadow-sheet: var(--shadow-deep-above);
   --size-scale-selected: var(--size-scale-135);
   --size-scale-selected-subtle: var(--size-scale-110);
   --size-control-xxsmall: var(--size-24);
@@ -1969,6 +1990,7 @@
   --size-overlay-max-height: var(--size-screen-85);
   --size-overlay-height-xlarge: var(--size-screen-95);
   --size-overlay-height-full: var(--size-screen-100);
+  --size-overlay-reach: var(--size-screen-beyond);
   --size-blur-surface: var(--size-16);
   --spacing-layout-page-gutter: var(--spacing-16);
   --spacing-layout-section-gap: var(--spacing-48);
@@ -2114,7 +2136,7 @@
   --app-nav-bar-text-current: var(--color-accent-text);
   --app-nav-bar-indicator: var(--color-accent-border);
   --app-nav-bar-panel-bg: var(--color-surface-raised);
-  --app-nav-bar-panel-shadow: var(--shadow-component-md);
+  --app-nav-bar-panel-shadow: var(--shadow-floating-sm);
   --app-shell-sidebar-width: var(--size-container-xsmall);
   --app-shell-divider: var(--color-border-divider);
   --app-shell-sidebar-width-collapsed: var(--size-slot-large);
@@ -2262,7 +2284,7 @@
   --datepicker-cell-bg-range: var(--color-accent-subtle);
   --datepicker-cell-border-today: var(--color-accent-border);
   --datepicker-padding: var(--spacing-container-padding-medium);
-  --datepicker-shadow: var(--shadow-component-lg);
+  --datepicker-shadow: var(--shadow-floating-lg);
   --datepicker-cell-size-small: var(--size-slot-xsmall);
   --datepicker-field-width: var(--size-container-xsmall);
   --dialog-bg: var(--color-surface-overlay);
@@ -2282,7 +2304,7 @@
   --divider-width: var(--border-width-divider);
   --divider-width-strong: var(--size-track-medium);
   --dnd-list-handle-size: var(--size-icon-large);
-  --dnd-list-shadow-drag: var(--shadow-component-lg);
+  --dnd-list-shadow-drag: var(--shadow-floating-lg);
   --dnd-list-bg: var(--color-surface-raised);
   --drawer-bg: var(--color-surface-overlay);
   --drawer-shadow: var(--shadow-overlay);
@@ -2305,7 +2327,7 @@
   --floating-button-padding-x: var(--spacing-component-lg);
   --floating-button-padding-x-large: var(--spacing-component-xl);
   --floating-button-offset: var(--spacing-layout-page-gutter);
-  --floating-button-shadow: var(--shadow-component-lg);
+  --floating-button-shadow: var(--shadow-floating-lg);
   --floating-button-bg-neutral: var(--color-surface-overlay);
   --floating-button-bg-neutral-translucent: var(--color-surface-translucent-medium);
   --floating-button-text-neutral: var(--color-text-default);
@@ -2400,7 +2422,7 @@
   --mobile-header-bg: var(--color-surface-base);
   --mobile-header-title-height: var(--size-control-medium);
   --mobile-header-floating-bg: var(--color-surface-raised);
-  --mobile-header-floating-shadow: var(--shadow-component-md);
+  --mobile-header-floating-shadow: var(--shadow-floating-sm);
   --modal-bg: var(--color-surface-overlay);
   --modal-radius: var(--radius-component-lg);
   --modal-shadow: var(--shadow-overlay);
@@ -2649,6 +2671,7 @@
   --tour-width: var(--size-container-small);
   --tour-highlight: var(--color-accent-border);
   --tour-highlight-radius: var(--radius-component-md);
+  --tour-dim-reach: var(--size-overlay-reach);
   --tree-view-bg-selected: var(--color-accent-subtle);
   --tree-view-text-selected: var(--color-accent-subtle-text);
 }

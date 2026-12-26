@@ -55,6 +55,12 @@ An item can take several columns, and leave some empty.
 
 <Demo><Box isContainer><Grid columns={{base: 1, small: 6}} gap="spacing-component-md"><GridItem span={{small: 4}}><Tile>Wheel throwing, four evenings</Tile></GridItem><GridItem span={{small: 2}}><Tile>$180</Tile></GridItem><GridItem span={{small: 3}} skip={{small: 3}}><Tile>Two places left</Tile></GridItem><GridItem span="full"><Tile>Clay and glazes are included.</Tile></GridItem></Grid></Box></Demo>
 
+### Line things up
+
+When one thing is higher than the others, put them at the top, in the middle or at the bottom.
+
+<Demo><Box isContainer><Grid columns={3} gap="spacing-component-md" align="center"><Tile>Raku</Tile><Tile>Wheel throwing<br/>Four evenings<br/>Bring an apron</Tile><GridItem align="end"><Tile>At the bottom</Tile></GridItem></Grid></Box></Demo>
+
 ### Keep the last row tidy
 
 By default, the last things keep their size. You can also stretch them.
@@ -140,6 +146,7 @@ They measure the screen. Inside a [Box](/components/box) with `isContainer`, the
 | `gap` | `Responsive<string>` |  | Spacing token for both row and column gap. |
 | `rowGap` | `Responsive<string>` |  | Spacing token for row gap (overrides gap for rows). |
 | `colGap` | `Responsive<string>` |  | Spacing token for column gap (overrides gap for columns). |
+| `align` | `Responsive<'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'>` | `'stretch'` | Where things sit in a row when one of them is higher: at the top, in the middle, at the bottom, or as high as the row. |
 | `as` | `React.ElementType` | `div` | HTML element to render. Default: 'div'. |
 | `children` | `React.ReactNode` |  | Content. |
 
@@ -151,6 +158,7 @@ They measure the screen. Inside a [Box](/components/box) with `isContainer`, the
 | `skip` | `Responsive<number>` | `0` | How many columns to leave empty before it. |
 | `hide` | `Responsive<boolean>` | `false` | Takes it off the page, also for screen readers. |
 | `order` | `Responsive<number>` | `0` | Moves it: lower numbers come first. |
+| `align` | The same as in `Grid` | What the grid says | Where this one sits |
 | `as` | `ElementType` | `'div'` | The HTML element. |
 
 <h3>FlexGrid</h3>
@@ -182,6 +190,7 @@ Other HTML attributes go to the root element.
 <h3>Unreleased</h3>
 
 - Added `GridItem`
+- Added `align` to `Grid` and `GridItem`
 - Added `columns`, `gap` and `isLastRowFilled` to `FlexGrid`
 - Added screen sizes to every space, and the names `small` to `xxlarge`
 - Fixed `columns` with screen sizes, which stayed at the first one

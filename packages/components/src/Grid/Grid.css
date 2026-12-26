@@ -6,6 +6,7 @@
   --grid-gap: initial;
   --grid-row-gap: initial;
   --grid-col-gap: initial;
+  --grid-align: initial;
 }
 
 .superui-grid {
@@ -16,6 +17,11 @@
   column-gap: var(--grid-col-gap, var(--grid-gap));
 }
 
+/* Only with the prop, so a class of your own can still set it. */
+.superui-grid--aligned {
+  align-items: var(--grid-align);
+}
+
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
 
 :where(.superui-grid-item) {
@@ -24,6 +30,7 @@
   --grid-item-skip: initial;
   --grid-item-display: initial;
   --grid-item-order: initial;
+  --grid-item-align: initial;
 }
 
 /* It takes the skipped columns too, and starts after them. Neither can be more than
@@ -38,4 +45,8 @@
   order: var(--grid-item-order, 0);
   min-inline-size: 0;
   margin-inline-start: calc((100% + var(--grid-col-gap, var(--grid-gap, 0%))) * (var(--superui-grid-item-total) - var(--superui-grid-item-size)) / var(--superui-grid-item-total));
+}
+
+.superui-grid-item--aligned {
+  align-self: var(--grid-item-align);
 }

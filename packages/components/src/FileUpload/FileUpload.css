@@ -69,7 +69,8 @@
   background-color: var(--color-feedback-danger-bg);
   border-style: solid;
   border-color: var(--color-border-danger);
-  color: var(--color-text-danger);
+  /* The darker red. The usual one is too light on this pink. */
+  color: var(--color-feedback-danger-text);
 }
 
 /* ─── Dragover state ─────────────────────────────────────────────────────────── */

@@ -197,6 +197,8 @@
   /* --shadow-component-md: var(--shadow-md); */
   /* --shadow-component-lg: var(--shadow-lg); */
   /* --shadow-component-none: var(--shadow-none); */
+  /* --shadow-floating-sm: var(--shadow-md); */
+  /* --shadow-floating-lg: var(--shadow-lg); */
   /* --shadow-overlay: var(--shadow-xl); */
   /* --shadow-sheet: var(--shadow-deep-above); */
   /* --size-scale-selected: var(--size-scale-135); */
@@ -270,6 +272,7 @@
   /* --size-overlay-max-height: var(--size-screen-85); */
   /* --size-overlay-height-xlarge: var(--size-screen-95); */
   /* --size-overlay-height-full: var(--size-screen-100); */
+  /* --size-overlay-reach: var(--size-screen-beyond); */
   /* --size-blur-surface: var(--size-16); */
   /* --spacing-layout-page-gutter: var(--spacing-16); */
   /* --spacing-layout-content-gap: var(--spacing-24); */
@@ -489,6 +492,13 @@
   /* --color-chart-above: #6daafb; */
   /* --color-chart-below: #e65300; */
   /* --color-chart-rest: #8c8c8c; */
+  /* --shadow-component-sm: var(--shadow-dark-sm); */
+  /* --shadow-component-md: var(--shadow-dark-md); */
+  /* --shadow-component-lg: var(--shadow-dark-lg); */
+  /* --shadow-floating-sm: var(--shadow-dark-edge-sm); */
+  /* --shadow-floating-lg: var(--shadow-dark-edge-lg); */
+  /* --shadow-overlay: var(--shadow-dark-edge-xl); */
+  /* --shadow-sheet: var(--shadow-dark-edge-above); */
 }
 
 /* Compact density */

@@ -44,6 +44,12 @@ On a phone, every bit of width counts. Give the box less space there.
 
 <Demo><Box padding={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap'}} background="color-background-muted" radius="radius-component-md">Make the window wider or narrower to see it change.</Box></Demo>
 
+### Keep lines short
+
+Long lines are hard to read. Give the box a widest size, and a text color that goes with its background.
+
+<Demo><Box maxWidth="size-container-small" padding="spacing-layout-content-gap" background="color-background-inverse" color="color-text-inverse" radius="radius-component-md">Your pots are dry. We fire them on Thursday, and you can pick them up on Friday.</Box></Demo>
+
 ## Watch out for
 
 - **A box in a box in a box.** Two are enough.
@@ -77,7 +83,9 @@ export function Note() {
 
 <h2 id="rules">Rules</h2>
 
-- Pass names of tokens, without `var()`. Pixels and colors don't work.
+- Pass names of tokens, without `var()`. Pixels and colors don't work. Sizes also take `'full'` and `'fit'`, and places take `'0'`.
+- With `position="absolute"`, give the box around it `position="relative"`.
+- Never use a fixed `height` for text. People can make text larger, and then it doesn't fit.
 - Set `as` when the box means something: `as="section"`.
 - In a box with a `padding`, set `padding` on a box inside it too. See the limits.
 
@@ -90,6 +98,17 @@ In a narrow panel, the width of the screen says little. With `isContainer`, thin
 ```tsx
 <Box isContainer>
   <Grid columns={{ base: 1, medium: 2 }}>…</Grid>
+</Box>
+```
+
+<h3>A note on a picture</h3>
+
+```tsx
+<Box position="relative" width="full" maxWidth="size-container-small">
+  <img src={shelf} alt="Our shelf" />
+  <Box position="absolute" bottom="spacing-component-sm" start="spacing-component-sm" background="color-background-inverse" color="color-text-inverse">
+    Ready on Friday
+  </Box>
 </Box>
 ```
 
@@ -117,9 +136,21 @@ Every prop with `Responsive` takes one value, or a value from each screen size u
 | `marginX` | `Responsive<string>` |  | Spacing token for inline (horizontal) margin. |
 | `marginY` | `Responsive<string>` |  | Spacing token for block (vertical) margin. |
 | `background` | `Responsive<string>` |  | Color token name for background (e.g. 'color-surface-raised'). |
+| `color` | `Responsive<string>` |  | Color token for the text. Pick one that is easy to read on the background. |
 | `border` | `Responsive<string>` |  | Color token name for border color. |
 | `radius` | `Responsive<string>` |  | Radius token name (e.g. 'radius-component-md'). |
 | `shadow` | `Responsive<string>` |  | Shadow token name (e.g. 'shadow-component-sm'). |
+| `width` | `Responsive<string>` |  | Size token for the width, 'full' for all the room there is, or 'fit' for as much as the content needs. |
+| `maxWidth` | `Responsive<string>` |  | The most it can be wide. |
+| `height` | `Responsive<string>` |  | Size token for the height, or 'full' or 'fit'. Text can need more, so prefer minHeight. |
+| `minHeight` | `Responsive<string>` |  | The least it is high. |
+| `maxHeight` | `Responsive<string>` |  | The most it can be high. |
+| `position` | `Responsive<'static' \| 'relative' \| 'absolute' \| 'sticky' \| 'fixed'>` |  | How it is placed. 'relative' is also what a box inside with 'absolute' counts from. |
+| `top` | `Responsive<string>` |  | Space to the top of what it is placed in: a spacing token, or '0'. Needs position. |
+| `bottom` | `Responsive<string>` |  | The same for the bottom. |
+| `start` | `Responsive<string>` |  | The same for the side where a line of text starts. |
+| `end` | `Responsive<string>` |  | The same for the side where a line of text ends. |
+| `zIndex` | `Responsive<string>` |  | Layer token, such as 'z-semantic-raised'. Needs position. |
 | `as` | `React.ElementType` | `div` | HTML element to render. Default: 'div'. |
 | `children` | `React.ReactNode` |  | Content to render inside the box |
 | `isContainer` | `boolean` | `false` | Things inside follow the width of this box, not of the screen. It needs a width from outside. |
@@ -138,6 +169,7 @@ Other HTML attributes go to the root element.
 
 <h3>Unreleased</h3>
 
+- Added `color`, sizes such as `width` and `minHeight`, and `position` with its places
 - Added a value for each screen size, and `isContainer`
 - Fixed a `Box` in a `Box` taking over the outer one's padding, colors, border and shadow
 - HTML attributes are passed on, and `style` no longer removes the look

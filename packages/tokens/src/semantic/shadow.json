@@ -18,6 +18,18 @@
         "$type": "shadow"
       }
     },
+    "floating": {
+      "sm": {
+        "$value": "{shadow.md}",
+        "$type": "shadow",
+        "$description": "Something small without a border that floats over the page. In dark mode it gets a thin light edge"
+      },
+      "lg": {
+        "$value": "{shadow.lg}",
+        "$type": "shadow",
+        "$description": "Something without a border that floats over the page. In dark mode it gets a thin light edge"
+      }
+    },
     "overlay": {
       "$value": "{shadow.xl}",
       "$type": "shadow"

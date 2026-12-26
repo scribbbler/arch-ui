@@ -282,8 +282,19 @@ button.superui-app-nav-bar__item {
   display: block;
   max-inline-size: var(--size-container-xxsmall);
   overflow: hidden;
+  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.superui-app-nav-bar__person-description {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-weight: var(--typography-emphasis-regular);
+  line-height: var(--typography-scale-label-xsmall-line-height);
 }
 
 /* ─── End (user info) ───────────────────────────────────────────────────────── */

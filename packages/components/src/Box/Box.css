@@ -12,6 +12,18 @@
   --box-border-width: initial;
   --box-radius: initial;
   --box-shadow: initial;
+  --box-color: initial;
+  --box-width: initial;
+  --box-max-width: initial;
+  --box-height: initial;
+  --box-min-height: initial;
+  --box-max-height: initial;
+  --box-position: initial;
+  --box-top: initial;
+  --box-bottom: initial;
+  --box-start: initial;
+  --box-end: initial;
+  --box-z-index: initial;
 }
 
 .superui-box {
@@ -27,6 +39,26 @@
   border-width: var(--box-border-width, 0);
   border-radius: var(--box-radius);
   box-shadow: var(--box-shadow);
+}
+
+.superui-box--colored {
+  color: var(--box-color);
+}
+
+.superui-box--sized {
+  box-sizing: border-box;
+  inline-size: var(--box-width, auto);
+  max-inline-size: var(--box-max-width, none);
+  block-size: var(--box-height, auto);
+  min-block-size: var(--box-min-height, auto);
+  max-block-size: var(--box-max-height, none);
+}
+
+.superui-box--placed {
+  position: var(--box-position);
+  inset-block: var(--box-top, auto) var(--box-bottom, auto);
+  inset-inline: var(--box-start, auto) var(--box-end, auto);
+  z-index: var(--box-z-index, auto);
 }
 
 /* Screen sizes inside count from this box. It needs a width from outside. */

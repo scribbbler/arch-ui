@@ -170,6 +170,11 @@
       "$type": "dimension",
       "$description": "100% of the screen height that is free of the bars of a phone's browser"
     },
+    "screen-beyond": {
+      "$value": "200vmax",
+      "$type": "dimension",
+      "$description": "Past every edge of the screen, from any point on it"
+    },
     "scale": {
       "110": {
         "$value": "1.1",

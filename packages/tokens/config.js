@@ -215,7 +215,10 @@ function flatten(node, path = []) {
 
 const lightCSS = readBuilt("light.css");
 const light = declarations(lightCSS);
-const darkLines = await buildMode("color-dark", "dark");
+const darkLines = [
+  ...(await buildMode("color-dark", "dark")),
+  ...(await buildMode("shadow-dark", "shadow-dark")),
+];
 const compactLines = await buildMode("density-compact", "density-compact");
 
 const nameIn = (line) => line.match(/--([\w-]+)/)[1];
@@ -238,7 +241,8 @@ const same = (lines) =>
 // Every token that points to another one, written again wherever a mode starts,
 // because the browser fixes var() on the element that declares it. Sizes that density
 // changes are left out: they are set where density starts, and inherited from there.
-const sized = new Set(compactLines.map(nameIn));
+// So are the shadows that dark changes.
+const sized = new Set([...compactLines, ...plainDark].map(nameIn));
 const linked = Array.from(light)
   .filter(([name, value]) => (value.startsWith("var(") && !sized.has(name)) || isAccent(name))
   .map(([name, value]) => `  --${name}: ${isAccent(name) ? pick(name) : value};`);
@@ -303,15 +307,26 @@ if (motionLines.length > 0) {
 
 const jsonPath = resolve(__dirname, "build/json/tokens.json");
 const json = JSON.parse(readFileSync(jsonPath, "utf-8"));
-const darkValues = declarations(readBuilt("dark.css"));
+const darkValues = new Map([
+  ...declarations(readBuilt("dark.css")),
+  ...declarations(plainDark.join("\n")),
+]);
 const resolveDark = (name) => {
   const value = darkValues.get(name) ?? light.get(name);
   const link = value.match(/^var\(--([\w-]+)\)$/)?.[1];
   return link ? resolveDark(link) : value;
 };
+const resolveLight = (name) => {
+  const link = light.get(name).match(/^var\(--([\w-]+)\)$/)?.[1];
+  return link ? resolveLight(link) : light.get(name);
+};
 for (const [name, entry] of Object.entries(json)) {
-  if (entry.$type !== "color") continue;
+  if (entry.$type !== "color" && entry.$type !== "shadow") continue;
   const value = resolveDark(name);
+  if (entry.$type === "shadow") {
+    if (darkValues.has(name) || value !== resolveLight(name)) entry.dark = { $value: value };
+    continue;
+  }
   if (toHex(value) !== entry.hex) entry.dark = { $value: value, hex: toHex(value) };
 }
 writeFileSync(jsonPath, JSON.stringify(json, null, 2) + "\n");

@@ -1,6 +1,7 @@
 export { FocusTrap, type FocusTrapProps } from './FocusTrap';
 export {
   getFocusableElements,
+  isTopmost,
   registerTrap,
   useBackdropClick,
   useOutsideClickAction,

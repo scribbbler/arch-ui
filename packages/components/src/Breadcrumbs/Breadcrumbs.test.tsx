@@ -160,3 +160,21 @@ describe('Breadcrumbs — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+describe('Breadcrumbs — plain steps and the last separator', () => {
+  const items = [{ label: 'Home', href: '/' }, { label: 'Winter term' }, { label: 'Raku', href: '/raku' }];
+
+  it('shows a step without an address as text', () => {
+    render(<Breadcrumbs items={items} />);
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Home']);
+    expect(screen.getByText('Winter term').tagName).toBe('SPAN');
+    expect(screen.getByText('Winter term')).not.toHaveAttribute('aria-current');
+  });
+
+  it('can end with a separator', () => {
+    const { rerender } = render(<Breadcrumbs items={items} />);
+    expect(screen.getAllByText('/')).toHaveLength(2);
+    rerender(<Breadcrumbs items={items} hasLastSeparator />);
+    expect(screen.getAllByText('/')).toHaveLength(3);
+  });
+});

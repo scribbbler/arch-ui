@@ -40,6 +40,10 @@
       "description": "Color token name for background (e.g. 'color-surface-raised').",
       "required": false
     },
+    "color": {
+      "type": "Responsive<string>",
+      "description": "Color token for the text. Pick one that is easy to read on the background."
+    },
     "border": {
       "type": "Responsive<string>",
       "description": "Color token name for border color.",
@@ -54,6 +58,50 @@
       "type": "Responsive<string>",
       "description": "Shadow token name (e.g. 'shadow-component-sm').",
       "required": false
+    },
+    "width": {
+      "type": "Responsive<string>",
+      "description": "Size token for the width, 'full' for all the room there is, or 'fit' for as much as the content needs."
+    },
+    "maxWidth": {
+      "type": "Responsive<string>",
+      "description": "The most it can be wide."
+    },
+    "height": {
+      "type": "Responsive<string>",
+      "description": "Size token for the height, or 'full' or 'fit'. Text can need more, so prefer minHeight."
+    },
+    "minHeight": {
+      "type": "Responsive<string>",
+      "description": "The least it is high."
+    },
+    "maxHeight": {
+      "type": "Responsive<string>",
+      "description": "The most it can be high."
+    },
+    "position": {
+      "type": "Responsive<'static' | 'relative' | 'absolute' | 'sticky' | 'fixed'>",
+      "description": "How it is placed. 'relative' is also what a box inside with 'absolute' counts from."
+    },
+    "top": {
+      "type": "Responsive<string>",
+      "description": "Space to the top of what it is placed in: a spacing token, or '0'. Needs position."
+    },
+    "bottom": {
+      "type": "Responsive<string>",
+      "description": "The same for the bottom."
+    },
+    "start": {
+      "type": "Responsive<string>",
+      "description": "The same for the side where a line of text starts."
+    },
+    "end": {
+      "type": "Responsive<string>",
+      "description": "The same for the side where a line of text ends."
+    },
+    "zIndex": {
+      "type": "Responsive<string>",
+      "description": "Layer token, such as 'z-semantic-raised'. Needs position."
     },
     "as": {
       "type": "React.ElementType",

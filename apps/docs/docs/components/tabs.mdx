@@ -145,8 +145,9 @@ export function StudioTabs() {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `tabs` | `TabItem[]` | Required | See below |
-| `activeValue` | `string` | Required | The open tab |
-| `onChange` | `(value: string) => void` | Required | |
+| `activeValue` | `string` | | The open tab, kept by your app |
+| `defaultActiveValue` | `string` | The first tab | The open tab at the start, kept by the tabs |
+| `onChange` | `(value: string) => void` | | |
 | `variant` | `'line' \| 'enclosed'` | `'line'` | |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | |
 | `fill` | `'intrinsic' \| 'fixed'` | `'intrinsic'` | `'fixed'` gives every tab the same width |
@@ -197,7 +198,9 @@ export function StudioTabs() {
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet.
+<h3>Unreleased</h3>
+
+- Added `defaultActiveValue`. `activeValue` and `onChange` are no longer required.
 
 </TabItem>
 </PageTabs>

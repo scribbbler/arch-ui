@@ -136,3 +136,14 @@ export const InAContainer: Story = {
     </div>
   ),
 };
+
+export const LinedUp: Story = {
+  render: () => (
+    <Grid columns={4} gap="spacing-component-md" align="center">
+      <Cell>High<br />thing<br />here</Cell>
+      <Cell>Middle</Cell>
+      <GridItem align="start"><Cell>Top</Cell></GridItem>
+      <GridItem align="end"><Cell>Bottom</Cell></GridItem>
+    </Grid>
+  ),
+};

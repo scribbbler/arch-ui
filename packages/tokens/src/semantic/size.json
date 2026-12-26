@@ -320,6 +320,11 @@
         "$value": "{size.screen-100}",
         "$type": "dimension",
         "$description": "A panel over the whole screen"
+      },
+      "reach": {
+        "$value": "{size.screen-beyond}",
+        "$type": "dimension",
+        "$description": "How far the dark part around a highlighted thing goes"
       }
     },
     "scale": {

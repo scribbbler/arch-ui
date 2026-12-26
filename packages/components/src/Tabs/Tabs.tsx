@@ -30,10 +30,12 @@ export type TabsFill = 'fixed' | 'intrinsic';
 export interface TabsProps {
   /** Array of tab definitions. */
   tabs: TabItem[];
-  /** Value of the currently active tab (controlled). */
-  activeValue: string;
+  /** The open tab, if your app keeps it. */
+  activeValue?: string;
+  /** The tab that is open at the start, if the tabs keep it themselves. Defaults to the first one. */
+  defaultActiveValue?: string;
   /** Called when the user activates a tab. */
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
   /** Visual style of the tab bar. Defaults to 'line'. */
   variant?: TabsVariant;
   /** Layout direction. Defaults to 'horizontal'. */
@@ -103,7 +105,7 @@ function slideLine(from: DOMRect, tab: HTMLElement, isVertical: boolean): void {
 /**
  * Tabs
  *
- * A controlled, accessible tab component. Supports horizontal and vertical
+ * An accessible tab component. Your app can keep the open tab, or the tabs do. Supports horizontal and vertical
  * layouts plus two visual variants. Keyboard navigation follows the ARIA
  * Authoring Practices Guide: arrow keys move between tabs, Home/End jump to
  * the first/last enabled tab, and Tab moves focus into the active panel.
@@ -121,7 +123,8 @@ function slideLine(from: DOMRect, tab: HTMLElement, isVertical: boolean): void {
 const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   {
     tabs,
-    activeValue,
+    activeValue: activeValueProp,
+    defaultActiveValue,
     onChange,
     variant = 'line',
     orientation = 'horizontal',
@@ -137,6 +140,18 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   ref
 ) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const [ownValue, setOwnValue] = useState(
+    () => defaultActiveValue ?? tabs.find((tab) => !tab.disabled)?.value
+  );
+  const activeValue = activeValueProp ?? ownValue;
+  const open = useCallback(
+    (value: string) => {
+      setOwnValue(value);
+      onChange?.(value);
+    },
+    [onChange]
+  );
 
   const activeIndex = tabs.findIndex((tab) => tab.value === activeValue);
   const isVertical = orientation === 'vertical';
@@ -176,9 +191,9 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   const moveTo = useCallback(
     (index: number) => {
       focusTabAt(index);
-      if (activation === 'automatic') onChange(tabs[index].value);
+      if (activation === 'automatic') open(tabs[index].value);
     },
-    [activation, focusTabAt, onChange, tabs]
+    [activation, focusTabAt, open, tabs]
   );
 
   const handleKeyDown = useCallback(
@@ -271,7 +286,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               onBlur={() => setFocusedIndex(null)}
               onClick={() => {
                 if (!tab.disabled) {
-                  onChange(tab.value);
+                  open(tab.value);
                 }
               }}
               onKeyDown={(e) => handleKeyDown(e, index)}

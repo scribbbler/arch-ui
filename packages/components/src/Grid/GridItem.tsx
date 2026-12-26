@@ -14,6 +14,8 @@ export interface GridItemProps extends Omit<HTMLAttributes<HTMLElement>, "childr
    * and reached with Tab, in the order of the code.
    */
   order?: Responsive<number>;
+  /** Where this one sits when something else in the row is higher. Default: what the grid says. */
+  align?: Responsive<"start" | "center" | "end" | "stretch" | "baseline">;
   /** HTML element to render. Default: 'div'. */
   as?: ElementType;
   /** Content. */
@@ -38,7 +40,7 @@ const hasFull = (span: GridItemProps["span"]) =>
  * </Grid>
  */
 const GridItem = forwardRef<HTMLElement, GridItemProps>(function GridItem(
-  { span, skip, hide, order, as: Component = "div", className, style, children, ...rest },
+  { span, skip, hide, order, align, as: Component = "div", className, style, children, ...rest },
   ref,
 ) {
   const vars = createLayoutVars();
@@ -50,11 +52,12 @@ const GridItem = forwardRef<HTMLElement, GridItemProps>(function GridItem(
   vars.set("--grid-item-skip", skip, asIs, "0");
   vars.set("--grid-item-display", hide, (isHidden) => (isHidden ? "none" : "block"), "block");
   vars.set("--grid-item-order", order, asIs, "0");
+  vars.set("--grid-item-align", align, asIs, "auto");
 
   return (
     <Component
       ref={ref}
-      className={vars.className("superui-grid-item", className)}
+      className={vars.className("superui-grid-item", align !== undefined && "superui-grid-item--aligned", className)}
       style={vars.style(style)}
       {...rest}
     >

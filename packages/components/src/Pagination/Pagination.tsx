@@ -1,4 +1,4 @@
-import { forwardRef, useId, useMemo } from 'react';
+import { forwardRef, useId, useMemo, useState } from 'react';
 import { ChevronLeftIcon } from '@superuikit/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { KeyboardDoubleArrowLeftIcon } from '@superuikit/icons/KeyboardDoubleArrowLeftIcon';
@@ -17,10 +17,12 @@ export type PaginationShape = 'circle' | 'square';
 export interface PaginationProps {
   /** Total number of pages. */
   totalPages: number;
-  /** The currently active page (1-indexed). */
-  currentPage: number;
+  /** The page now, from 1, if your app keeps it. */
+  currentPage?: number;
+  /** The page at the start, from 1, if the component keeps it itself. Defaults to 1. */
+  defaultPage?: number;
   /** Called with the target page number when the user navigates. */
-  onChange: (page: number) => void;
+  onChange?: (page: number) => void;
   /** Size of the pagination buttons. Defaults to 'compact'. */
   size?: PaginationSize;
   /** Shape of the pagination buttons. Defaults to 'circle'. */
@@ -36,8 +38,10 @@ export interface PaginationProps {
   hasPagePicker?: boolean;
   /** How many rows a page can have, such as [10, 25, 50]. Shows a list to pick from. */
   pageSizes?: number[];
-  /** How many rows a page has now. */
+  /** How many rows a page has now, if your app keeps it. */
   pageSize?: number;
+  /** How many rows a page has at the start, if the component keeps it. Defaults to the first of `pageSizes`. */
+  defaultPageSize?: number;
   /** Called when people pick another number of rows. Go to the right page yourself, mostly the first. */
   onPageSizeChange?: (pageSize: number) => void;
   /** Override default labels for internationalisation. */
@@ -118,21 +122,33 @@ const selectSizes: Record<PaginationSize, SelectSize> = { mini: 'xs', compact: '
 const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   {
     totalPages,
-    currentPage,
-    onChange,
+    currentPage: currentPageProp,
+    defaultPage = 1,
+    onChange: onChangeProp,
     size = 'compact',
     shape = 'circle',
     showFirstLast = false,
     siblingCount = 1,
     hasPagePicker = false,
     pageSizes,
-    pageSize,
+    pageSize: pageSizeProp,
+    defaultPageSize,
     onPageSizeChange,
     labels,
     className,
   },
   ref
 ) {
+  const [ownPage, setOwnPage] = useState(defaultPage);
+  const [ownPageSize, setOwnPageSize] = useState(defaultPageSize);
+  /* With fewer pages than before, the last one is the closest. */
+  const currentPage = currentPageProp ?? Math.max(1, Math.min(ownPage, totalPages));
+  const pageSize = pageSizeProp ?? ownPageSize;
+  const onChange = (page: number) => {
+    setOwnPage(page);
+    onChangeProp?.(page);
+  };
+
   const id = useId();
   const locale = useLocale();
   const mergedLabels = {
@@ -165,7 +181,11 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
             id={`${id}-rows`}
             size={selectSizes[size]}
             value={pageSize ?? pageSizes[0]}
-            onChange={(event) => onPageSizeChange?.(Number(event.target.value))}
+            onChange={(event) => {
+              const count = Number(event.target.value);
+              setOwnPageSize(count);
+              onPageSizeChange?.(count);
+            }}
           >
             {pageSizes.map((count) => (
               <option key={count} value={count}>

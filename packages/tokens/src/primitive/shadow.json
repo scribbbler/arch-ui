@@ -47,6 +47,34 @@
     "none": {
       "$value": "0 0 0 0 rgba(0, 0, 0, 0)",
       "$type": "shadow"
+    },
+    "dark-sm": {
+      "$value": "0 1px 4px rgba(0, 0, 0, 0.6)",
+      "$type": "shadow"
+    },
+    "dark-md": {
+      "$value": "0 2px 8px rgba(0, 0, 0, 0.6)",
+      "$type": "shadow"
+    },
+    "dark-lg": {
+      "$value": "0 4px 16px rgba(0, 0, 0, 0.7)",
+      "$type": "shadow"
+    },
+    "dark-edge-sm": {
+      "$value": "0 0 0 1px rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.6)",
+      "$type": "shadow"
+    },
+    "dark-edge-lg": {
+      "$value": "0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.7)",
+      "$type": "shadow"
+    },
+    "dark-edge-xl": {
+      "$value": "0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.8)",
+      "$type": "shadow"
+    },
+    "dark-edge-above": {
+      "$value": "0 0 0 1px rgba(255, 255, 255, 0.2), 0 -16px 48px rgba(0, 0, 0, 0.8)",
+      "$type": "shadow"
     }
   }
 }

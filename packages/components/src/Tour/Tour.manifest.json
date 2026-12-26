@@ -48,7 +48,8 @@
     "role": "dialog",
     "ariaAttributes": [
       "aria-labelledby",
-      "aria-describedby"
+      "aria-describedby",
+      "aria-modal"
     ],
     "notes": [
       "Each step is a dialog that doesn't block the page. It is named by its title, and described by the count and the content.",
@@ -56,7 +57,8 @@
       "Tab after the last button goes to the target. Shift+Tab from the target goes back to the panel.",
       "Escape ends the tour from anywhere on the page, unless something above it is open.",
       "The highlight is hidden from screen readers and lets presses through. The target stays as it is.",
-      "With reduced motion, the page jumps to the target instead of scrolling to it."
+      "With reduced motion, the page jumps to the target instead of scrolling to it.",
+      "With isBlocking, the panel has aria-modal, Tab stays inside it, and presses on the page do nothing."
     ]
   },
   "props": {
@@ -99,6 +101,11 @@
       "type": "boolean",
       "default": "false",
       "description": "Adds a \"Don't show again\" checkbox. The answer comes with onClose."
+    },
+    "isBlocking": {
+      "type": "boolean",
+      "default": "false",
+      "description": "When true, the tour covers the page: all but the part of the step gets darker, people can't use the page, and Tab stays in the panel. Escape and the cross still end the tour."
     },
     "labels": {
       "type": "Partial<TourLabels>",
@@ -151,6 +158,7 @@
     "border-width-default",
     "border-width-focus",
     "border-width-strong",
+    "color-background-overlay",
     "color-border-focus",
     "color-text-default",
     "color-text-subtle",
@@ -164,6 +172,7 @@
     "spacing-focus-offset",
     "tour-bg",
     "tour-border",
+    "tour-dim-reach",
     "tour-highlight",
     "tour-highlight-radius",
     "tour-padding",

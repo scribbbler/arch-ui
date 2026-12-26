@@ -104,6 +104,24 @@
   pointer-events: none;
 }
 
+/* ─── Blocking the page ──────────────────────────────────────────────────────── */
+
+/* Catches every press. The highlight makes the page darker, or this does without a target. */
+.superui-tour__cover {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-semantic-popover);
+}
+
+.superui-tour__cover--dark {
+  background-color: var(--color-background-overlay);
+}
+
+/* A shadow so wide that it covers the whole page, with the part of the step left out. */
+.superui-tour__highlight--in-the-dark {
+  box-shadow: 0 0 0 var(--tour-dim-reach) var(--color-background-overlay);
+}
+
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {

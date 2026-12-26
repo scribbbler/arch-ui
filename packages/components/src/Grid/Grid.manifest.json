@@ -25,6 +25,11 @@
       "description": "Spacing token for column gap (overrides gap for columns).",
       "required": false
     },
+    "align": {
+      "type": "Responsive<'start' | 'center' | 'end' | 'stretch' | 'baseline'>",
+      "default": "stretch",
+      "description": "Where things sit in a row when one of them is higher: at the top, in the middle, at the bottom, or as high as the row."
+    },
     "as": {
       "type": "React.ElementType",
       "description": "HTML element to render. Default: 'div'.",
@@ -57,6 +62,6 @@
     "ariaAttributes": []
   },
   "subcomponents": {
-    "GridItem": "Something in a Grid that takes more than one column, or moves with the screen size. Props: span (a number or 'full'), skip, hide, order, as. All but as take a value for each screen size."
+    "GridItem": "Something in a Grid that takes more than one column, or moves with the screen size. Props: span (a number or 'full'), skip, hide, order, align, as. All but as take a value for each screen size."
   }
 }

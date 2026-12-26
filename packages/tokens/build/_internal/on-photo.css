@@ -397,10 +397,19 @@
   --shadow-deep-above: 0px -16px 48px rgba(0, 0, 0, 0.22);
   --shadow-deep-below: 0px 16px 48px rgba(0, 0, 0, 0.22);
   --shadow-none: 0 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-dark-sm: 0 1px 4px rgba(0, 0, 0, 0.6);
+  --shadow-dark-md: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-dark-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-dark-edge-sm: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-dark-edge-lg: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-dark-edge-xl: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.8);
+  --shadow-dark-edge-above: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 -16px 48px rgba(0, 0, 0, 0.8);
   --shadow-component-sm: var(--shadow-sm);
   --shadow-component-md: var(--shadow-md);
   --shadow-component-lg: var(--shadow-lg);
   --shadow-component-none: var(--shadow-none);
+  --shadow-floating-sm: var(--shadow-md);
+  --shadow-floating-lg: var(--shadow-lg);
   --shadow-overlay: var(--shadow-xl);
   --shadow-sheet: var(--shadow-deep-above);
   --size-2: 2px;
@@ -444,6 +453,7 @@
   --size-screen-85: 85vh;
   --size-screen-95: 95dvh;
   --size-screen-100: 100dvh;
+  --size-screen-beyond: 200vmax;
   --size-scale-110: 1.1;
   --size-scale-135: 1.35;
   --size-scale-selected: var(--size-scale-135);
@@ -518,6 +528,7 @@
   --size-overlay-max-height: var(--size-screen-85);
   --size-overlay-height-xlarge: var(--size-screen-95);
   --size-overlay-height-full: var(--size-screen-100);
+  --size-overlay-reach: var(--size-screen-beyond);
   --size-blur-surface: var(--size-16);
   --spacing-0: 0px;
   --spacing-1: 1px;

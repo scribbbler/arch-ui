@@ -72,3 +72,13 @@ export const ByScreenSize: Story = {
     children: 'More space on a wider screen',
   },
 };
+
+export const SizeAndPlace: Story = {
+  render: () => (
+    <Box position="relative" width="full" maxWidth="size-container-small" minHeight="size-container-xxsmall" background="color-background-muted" radius="radius-component-md">
+      <Box position="absolute" bottom="spacing-component-sm" end="spacing-component-sm" padding="spacing-component-sm" background="color-background-inverse" color="color-text-inverse" radius="radius-component-sm">
+        Ready on Friday
+      </Box>
+    </Box>
+  ),
+};

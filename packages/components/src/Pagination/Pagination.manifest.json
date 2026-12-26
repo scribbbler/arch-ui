@@ -30,7 +30,12 @@
     },
     "currentPage": {
       "type": "number",
-      "description": "The currently active page (1-indexed)."
+      "description": "The page now, from 1, if your app keeps it."
+    },
+    "defaultPage": {
+      "type": "number",
+      "default": "1",
+      "description": "The page at the start, from 1, if the component keeps it itself."
     },
     "onChange": {
       "type": "(page: number) => void",
@@ -68,6 +73,10 @@
     "pageSize": {
       "type": "number",
       "description": "How many rows a page has now."
+    },
+    "defaultPageSize": {
+      "type": "number",
+      "description": "How many rows a page has at the start, if the component keeps it. Defaults to the first of pageSizes."
     },
     "onPageSizeChange": {
       "type": "(pageSize: number) => void",

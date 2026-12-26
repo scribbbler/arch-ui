@@ -67,6 +67,6 @@ export const WithMenus: Story = {
       },
       { label: 'Teachers', href: '#teachers' },
     ],
-    person: { name: 'Ada Clay', items: [{ label: 'Your bookings' }, { label: 'Sign out' }] },
+    person: { name: 'Ada Clay', description: 'Kiln Street, North', items: [{ label: 'Your bookings' }, { label: 'Sign out' }] },
   },
 };

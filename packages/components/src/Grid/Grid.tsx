@@ -1,5 +1,5 @@
 import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
-import { createLayoutVars, tokenVar, type Responsive, type ScreenSize } from "../responsive/responsive";
+import { asIs, createLayoutVars, tokenVar, type Responsive, type ScreenSize } from "../responsive/responsive";
 import "./Grid.css";
 
 /** The first names of the screen sizes. They still work: sm is small, md is large, lg is xlarge, xl is xxlarge. */
@@ -19,6 +19,11 @@ export interface GridProps extends Omit<HTMLAttributes<HTMLElement>, "children" 
   rowGap?: Responsive<string>;
   /** Spacing token for column gap. */
   colGap?: Responsive<string>;
+  /**
+   * Where things sit in a row when one of them is higher: at the top, in the middle, at the
+   * bottom, or as high as the row. Default: "stretch".
+   */
+  align?: Responsive<"start" | "center" | "end" | "stretch" | "baseline">;
   /** HTML element to render. */
   as?: ElementType;
   /** Content. */
@@ -51,6 +56,7 @@ const Grid = forwardRef<HTMLElement, GridProps>(
       gap,
       rowGap,
       colGap,
+      align,
       as: Component = "div",
       className,
       style,
@@ -67,11 +73,12 @@ const Grid = forwardRef<HTMLElement, GridProps>(
     vars.set("--grid-gap", gap, tokenVar, "0px");
     vars.set("--grid-row-gap", rowGap, tokenVar, "var(--grid-gap, 0px)");
     vars.set("--grid-col-gap", colGap, tokenVar, "var(--grid-gap, 0px)");
+    vars.set("--grid-align", align, asIs, "stretch");
 
     return (
       <Component
         ref={ref}
-        className={vars.className("superui-grid", className)}
+        className={vars.className("superui-grid", align !== undefined && "superui-grid--aligned", className)}
         style={vars.style(style)}
         {...rest}
       >

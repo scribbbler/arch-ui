@@ -85,3 +85,8 @@ export const FewPages: Story = {
 export const PickAPage: Story = {
   args: { totalPages: 40, hasPagePicker: true, pageSizes: [10, 25, 50], pageSize: 25 },
 };
+
+/** It keeps the page and the number of rows itself. */
+export const KeepsItself: Story = {
+  render: () => <Pagination totalPages={12} defaultPage={3} pageSizes={[10, 25, 50]} defaultPageSize={25} />,
+};

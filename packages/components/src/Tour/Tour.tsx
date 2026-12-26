@@ -2,7 +2,7 @@ import React, { forwardRef, useCallback, useEffect, useId, useRef, useState } fr
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import { Checkbox } from '../Checkbox';
-import { getFocusableElements, registerTrap, useOverlayEscape } from '../FocusTrap';
+import { getFocusableElements, isTopmost, registerTrap, useOverlayEscape, useScrollLock } from '../FocusTrap';
 import { Heading } from '../Heading';
 import { isSamePlace, placeByTrigger, useFollowTrigger, type Place, type Side } from '../placement/placeByTrigger';
 import { Portal } from '../Portal';
@@ -51,6 +51,12 @@ export interface TourProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'c
   onStepChange?: (step: number) => void;
   /** Adds a "Don't show again" checkbox. Defaults to false. */
   showDontShowAgain?: boolean;
+  /**
+   * When true, the tour covers the page: all but the part of the step gets darker, people can't
+   * use the page, and Tab stays in the panel. Escape and the cross still end the tour.
+   * Defaults to false.
+   */
+  isBlocking?: boolean;
   /** Replaces the built-in words. */
   labels?: Partial<TourLabels>;
 }
@@ -110,7 +116,7 @@ type OpenTourProps = Omit<TourProps, 'isOpen' | 'defaultIsOpen' | 'onClose'> & {
 
 /** Is there only while the tour is open, so the next time starts from the first step. */
 const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
-  { steps, onClose, step: stepProp, defaultStep = 0, onStepChange, showDontShowAgain = false, labels, className, onKeyDown, ...rest },
+  { steps, onClose, step: stepProp, defaultStep = 0, onStepChange, showDontShowAgain = false, isBlocking = false, labels, className, onKeyDown, ...rest },
   ref
 ) {
   const text = { ...DEFAULT_TOUR_LABELS, ...labels };
@@ -205,14 +211,40 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
   /* The panel is at the end of the page, so Tab needs help to get to the target and back. */
   const handlePanelTab = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
-    if (event.key !== 'Tab' || event.defaultPrevented || event.shiftKey || !panelRef.current) return;
+    if (event.key !== 'Tab' || event.defaultPrevented || !panelRef.current) return;
+    if (isBlocking) {
+      const stops = getFocusableElements(panelRef.current);
+      const isAtStart = document.activeElement === stops[0] || document.activeElement === panelRef.current;
+      const isAtEnd = document.activeElement === stops.at(-1);
+      if (event.shiftKey ? !isAtStart : !isAtEnd) return;
+      event.preventDefault();
+      stops.at(event.shiftKey ? -1 : 0)?.focus();
+      return;
+    }
+    if (event.shiftKey) return;
     const stop = getStop(findTarget(target));
     if (!stop || document.activeElement !== getFocusableElements(panelRef.current).at(-1)) return;
     event.preventDefault();
     stop.focus();
   };
 
+  /* The page still scrolls to each part, because the tour does that itself. */
+  useScrollLock(isBlocking);
+
+  /* Focus that lands on the covered page comes back, unless something above the tour has it. */
   useEffect(() => {
+    if (!isBlocking) return undefined;
+    const handleFocus = (event: FocusEvent) => {
+      const panel = panelRef.current;
+      if (!panel || !isTopmost(panel) || panel.contains(event.target as Node)) return;
+      panel.focus({ preventScroll: true });
+    };
+    document.addEventListener('focusin', handleFocus);
+    return () => document.removeEventListener('focusin', handleFocus);
+  }, [isBlocking]);
+
+  useEffect(() => {
+    if (isBlocking) return undefined;
     const handleTargetTab = (event: KeyboardEvent) => {
       if (event.key !== 'Tab' || !event.shiftKey || event.defaultPrevented) return;
       const stop = getStop(findTarget(targetRef.current));
@@ -222,7 +254,7 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
     };
     document.addEventListener('keydown', handleTargetTab);
     return () => document.removeEventListener('keydown', handleTargetTab);
-  }, []);
+  }, [isBlocking]);
 
   /* ─── Look ─── */
 
@@ -243,11 +275,26 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
 
   return (
     <Portal>
-      {ringPlace && <div className="superui-tour__highlight" style={ringPlace} aria-hidden="true" />}
+      {isBlocking && (
+        <div
+          className={`superui-tour__cover${ringPlace ? '' : ' superui-tour__cover--dark'}`}
+          aria-hidden="true"
+          /* A press on the page doesn't take focus out of the panel. */
+          onMouseDown={(event) => event.preventDefault()}
+        />
+      )}
+      {ringPlace && (
+        <div
+          className={`superui-tour__highlight${isBlocking ? ' superui-tour__highlight--in-the-dark' : ''}`}
+          style={ringPlace}
+          aria-hidden="true"
+        />
+      )}
       <div
         {...rest}
         ref={setPanel}
         role="dialog"
+        aria-modal={isBlocking || undefined}
         aria-labelledby={`${id}-title`}
         aria-describedby={[!isSingle && `${id}-count`, content && `${id}-content`].filter(Boolean).join(' ') || undefined}
         tabIndex={-1}
@@ -308,7 +355,8 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
 /**
  * Tour
  *
- * Shows people around in a few short steps, or gives one tip. The page stays usable.
+ * Shows people around in a few short steps, or gives one tip. The page stays usable, unless
+ * `isBlocking` is set.
  *
  * @example
  * <Tour
