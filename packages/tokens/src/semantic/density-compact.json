@@ -66,7 +66,7 @@
     },
     "field": {
       "padding-x": {
-        "$value": "{spacing.10}",
+        "$value": "{spacing.12}",
         "$type": "dimension"
       },
       "padding-y": {
@@ -79,6 +79,10 @@
       },
       "message-gap": {
         "$value": "{spacing.6}",
+        "$type": "dimension"
+      },
+      "icon-gap": {
+        "$value": "{spacing.8}",
         "$type": "dimension"
       }
     },

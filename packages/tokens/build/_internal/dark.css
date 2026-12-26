@@ -501,6 +501,7 @@
   --size-tag-medium: var(--size-32);
   --size-tag-large: var(--size-40);
   --size-tag-xsmall: var(--size-20);
+  --size-tag-xxsmall: var(--size-16);
   --size-media-xsmall: var(--size-24);
   --size-media-small: var(--size-36);
   --size-media-medium: var(--size-48);
@@ -572,10 +573,11 @@
   --spacing-control-padding-x-xlarge: var(--spacing-24);
   --spacing-control-gap: var(--spacing-8);
   --spacing-control-gap-small: var(--spacing-4);
-  --spacing-field-padding-x: var(--spacing-12);
+  --spacing-field-padding-x: var(--spacing-16);
   --spacing-field-padding-y: var(--spacing-12);
   --spacing-field-label-gap: var(--spacing-8);
   --spacing-field-message-gap: var(--spacing-8);
+  --spacing-field-icon-gap: var(--spacing-12);
   --spacing-container-padding-small: var(--spacing-12);
   --spacing-container-padding-medium: var(--spacing-16);
   --spacing-container-padding-large: var(--spacing-24);

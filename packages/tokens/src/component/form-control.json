@@ -5,7 +5,7 @@
       "$type": "fontWeight"
     },
     "gap": {
-      "$value": "{spacing.container.padding-medium}",
+      "$value": "{spacing.container.padding-large}",
       "$type": "dimension"
     }
   }

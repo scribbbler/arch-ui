@@ -244,6 +244,7 @@
   /* --size-tag-medium: var(--size-32); */
   /* --size-tag-large: var(--size-40); */
   /* --size-tag-xsmall: var(--size-20); */
+  /* --size-tag-xxsmall: var(--size-16); */
   /* --size-media-xsmall: var(--size-24); */
   /* --size-media-small: var(--size-36); */
   /* --size-media-medium: var(--size-48); */
@@ -295,10 +296,11 @@
   /* --spacing-control-padding-x-medium: var(--spacing-16); */
   /* --spacing-control-padding-x-large: var(--spacing-20); */
   /* --spacing-control-padding-x-xlarge: var(--spacing-24); */
-  /* --spacing-field-padding-x: var(--spacing-12); */
+  /* --spacing-field-padding-x: var(--spacing-16); */
   /* --spacing-field-padding-y: var(--spacing-12); */
   /* --spacing-field-label-gap: var(--spacing-8); */
   /* --spacing-field-message-gap: var(--spacing-8); */
+  /* --spacing-field-icon-gap: var(--spacing-12); */
   /* --spacing-container-padding-small: var(--spacing-12); */
   /* --spacing-container-padding-medium: var(--spacing-16); */
   /* --spacing-container-padding-large: var(--spacing-24); */
@@ -315,7 +317,6 @@
   /* --typography-family-heading: var(--typography-family-sans); */
   /* --typography-family-code: var(--typography-family-mono); */
   /* --typography-line-height-single: var(--typography-line-height-none); */
-  /* --typography-line-height-text: var(--typography-line-height-normal); */
   /* --typography-letter-spacing-caps: var(--typography-letter-spacing-wider); */
   /* --typography-scale-display-large-font-size: var(--typography-size-96); */
   /* --typography-scale-display-large-line-height: var(--typography-line-height-112); */
@@ -523,10 +524,11 @@
   /* --spacing-control-padding-x-medium: var(--spacing-12); */
   /* --spacing-control-padding-x-large: var(--spacing-16); */
   /* --spacing-control-padding-x-xlarge: var(--spacing-20); */
-  /* --spacing-field-padding-x: var(--spacing-10); */
+  /* --spacing-field-padding-x: var(--spacing-12); */
   /* --spacing-field-padding-y: var(--spacing-8); */
   /* --spacing-field-label-gap: var(--spacing-6); */
   /* --spacing-field-message-gap: var(--spacing-6); */
+  /* --spacing-field-icon-gap: var(--spacing-8); */
   /* --spacing-container-padding-small: var(--spacing-8); */
   /* --spacing-container-padding-medium: var(--spacing-12); */
   /* --spacing-container-padding-large: var(--spacing-16); */
