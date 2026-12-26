@@ -7,6 +7,7 @@ import { Button, type ButtonSize, type ButtonShape } from '../Button';
 import { Select, type SelectSize } from '../Select';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type PaginationLabels } from './Pagination.labels';
+import { useFewerPages } from './useFewerPages';
 import '../page-styles/pageStyles.css';
 import './Pagination.css';
 
@@ -30,7 +31,10 @@ export interface PaginationProps {
   shape?: PaginationShape;
   /** When true, renders buttons to jump to the first and last pages. */
   showFirstLast?: boolean;
-  /** Number of page buttons to show on each side of the current page. Defaults to 1. */
+  /**
+   * Number of page buttons to show on each side of the current page. Defaults to 1. When the row
+   * doesn't fit on one line, it shows fewer.
+   */
   siblingCount?: number;
   /**
    * When true, people pick the page from a list, such as "3 of 20", instead of numbers in a
@@ -88,6 +92,20 @@ function buildPageRange(
   result.push(totalPages);
 
   return result;
+}
+
+/** The pages for a row that is too long: fewer beside the current one, then the current and the last, then only the current one. */
+function shortenPageRange(
+  currentPage: number,
+  totalPages: number,
+  siblingCount: number,
+  times: number
+): ReturnType<typeof buildPageRange> {
+  if (times <= siblingCount) return buildPageRange(currentPage, totalPages, siblingCount - times);
+  if (times > siblingCount + 1) return [currentPage];
+  const [from, to] = currentPage === totalPages ? [1, totalPages] : [currentPage, totalPages];
+  const hasGap = to - from > 1;
+  return [from, ...(hasGap ? ['ellipsis-end' as const] : []), ...(to > from ? [to] : [])];
 }
 
 /* ─── Size class map for CSS ─────────────────────────────────────────────────── */
@@ -152,9 +170,13 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
 
   const id = useId();
   const mergedLabels = useWords('pagination', DEFAULT_LABELS, labels);
+  const [listRef, times] = useFewerPages(
+    [currentPage, totalPages, siblingCount, size, showFirstLast].join(),
+    hasPagePicker ? 0 : siblingCount + 2
+  );
   const pages = useMemo(
-    () => buildPageRange(currentPage, totalPages, siblingCount),
-    [currentPage, totalPages, siblingCount]
+    () => shortenPageRange(currentPage, totalPages, siblingCount, times),
+    [currentPage, totalPages, siblingCount, times]
   );
 
   const isPrevDisabled = currentPage <= 1;
@@ -189,7 +211,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           </Select>
         </span>
       )}
-      <ol className="superui-pagination__list">
+      <ol ref={listRef} className="superui-pagination__list">
         {/* First page */}
         {showFirstLast && (
           <li className="superui-pagination__item">

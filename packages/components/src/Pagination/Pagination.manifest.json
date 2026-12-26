@@ -60,7 +60,7 @@
     "siblingCount": {
       "type": "number",
       "default": 1,
-      "description": "Number of page buttons to show on each side of the current page before showing an ellipsis."
+      "description": "Number of page buttons to show on each side of the current page before showing an ellipsis. When the row doesn't fit on one line, it shows fewer."
     },
     "hasPagePicker": {
       "type": "boolean",

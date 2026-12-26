@@ -16,3 +16,4 @@
 - FileUploaderBasic looks like a secondary `Button`. FileUpload has larger file names.
 - PlaceMarker relies on its shadow, like the other parts of a map.
 - Rating, Slider, PaymentCard, charts and the AI components: small corrections of space, weight and corners.
+- Pagination shows fewer page numbers when the row doesn't fit, so the arrows stay on the same line, such as on a phone.
