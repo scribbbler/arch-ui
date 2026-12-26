@@ -7,15 +7,18 @@
   color: var(--superui-own-text);
 }
 
-/* Hover and pressed add a thin layer of the text color, so it shows on light and dark. */
-@media (hover: hover) {
+/* Hover and pressed add a thin layer of the text color, so it shows on light and dark. Not in high
+   contrast mode, where a component takes the system's colors. */
+@media (hover: hover) and (forced-colors: none) {
   .superui-own-colors.superui-own-colors--pressable:hover:not(:disabled):not([aria-disabled="true"]) {
     background-image: linear-gradient(color-mix(in srgb, var(--superui-own-text) 8%, transparent) 0 0);
     color: var(--superui-own-text);
   }
 }
 
-.superui-own-colors.superui-own-colors--pressable:active:not(:disabled):not([aria-disabled="true"]) {
-  background-image: linear-gradient(color-mix(in srgb, var(--superui-own-text) 16%, transparent) 0 0);
-  color: var(--superui-own-text);
+@media (forced-colors: none) {
+  .superui-own-colors.superui-own-colors--pressable:active:not(:disabled):not([aria-disabled="true"]) {
+    background-image: linear-gradient(color-mix(in srgb, var(--superui-own-text) 16%, transparent) 0 0);
+    color: var(--superui-own-text);
+  }
 }

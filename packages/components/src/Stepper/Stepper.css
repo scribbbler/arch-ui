@@ -25,9 +25,12 @@
 /* As tall as the space inside the outline. The extra class outranks the fixed
    size of a square Button. */
 
+.superui-stepper .superui-stepper__button.superui-stepper__button {
+  block-size: auto;
+}
+
 .superui-stepper .superui-stepper__button {
   flex-shrink: 0;
-  block-size: auto;
   min-block-size: 0;
   aspect-ratio: auto;
   border-radius: 0;

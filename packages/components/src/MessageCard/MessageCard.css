@@ -196,7 +196,7 @@
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-message-card__styled-button {
+.superui-button.superui-message-card__styled-button {
   align-self: flex-start;
   margin-block-start: var(--spacing-component-md);
 }

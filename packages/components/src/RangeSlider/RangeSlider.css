@@ -44,12 +44,13 @@
   pointer-events: none;
 }
 
-.superui-range-slider__area > .superui-slider::-webkit-slider-runnable-track {
+/* The class is written twice, so these win over Slider's own line in any order of the stylesheets. */
+.superui-range-slider__area > .superui-slider.superui-slider::-webkit-slider-runnable-track {
   background: none;
 }
 
-.superui-range-slider__area > .superui-slider::-moz-range-track,
-.superui-range-slider__area > .superui-slider::-moz-range-progress {
+.superui-range-slider__area > .superui-slider.superui-slider::-moz-range-track,
+.superui-range-slider__area > .superui-slider.superui-slider::-moz-range-progress {
   background: none;
 }
 

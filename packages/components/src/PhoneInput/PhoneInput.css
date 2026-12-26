@@ -41,7 +41,8 @@
   border-color: var(--color-field-border-danger);
 }
 
-.superui-phone-input .superui-phone-input__country-btn:disabled {
+/* The class is written twice, so this wins over a disabled Button in any order of the stylesheets. */
+.superui-phone-input .superui-phone-input__country-btn.superui-phone-input__country-btn:disabled {
   border-color: var(--color-field-border-disabled);
   background-color: var(--color-field-bg-disabled);
   color: var(--color-field-text-disabled);
@@ -109,7 +110,7 @@
 /* ─── Country menu ───────────────────────────────────────────────────────────── */
 
 /* A thick outline while the menu is open, like a list that a field opens. */
-.superui-phone-input--open .superui-phone-input__country-btn {
+.superui-phone-input.superui-phone-input--open .superui-phone-input__country-btn {
   outline: var(--border-width-strong) solid var(--color-field-border-typing);
   outline-offset: calc(-1 * var(--border-width-strong));
 }

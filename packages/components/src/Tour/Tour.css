@@ -56,7 +56,7 @@
 }
 
 /* The cross lines up with the edge of the text, and with the first line of the title. */
-.superui-tour__close {
+.superui-button.superui-tour__close {
   flex-shrink: 0;
   margin-block: calc(-1 * var(--spacing-component-xs));
   margin-inline-end: calc(-1 * var(--spacing-component-sm));

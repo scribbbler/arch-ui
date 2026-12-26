@@ -108,9 +108,13 @@
   inset-inline-end: var(--spacing-field-padding-x);
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
-  color: var(--color-field-icon);
   pointer-events: none;
   transition: rotate var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
+}
+
+/* Icon has a color too. With both classes, this one wins in any order of the stylesheets. */
+.superui-icon.superui-select__chevron {
+  color: var(--color-field-icon);
 }
 
 @media (prefers-reduced-motion: reduce) {

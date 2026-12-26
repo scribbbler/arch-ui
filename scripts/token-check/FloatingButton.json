@@ -1,7 +1,7 @@
 {
   "allow": {
-    "FloatingButton.css | .superui-floating-button.superui-floating-button | background-color | wrong purpose | var(--floating-button-opacity-primary) through --superui-floating-bg": "The opacity is a share inside color-mix(), so only the fill gets see-through and the words stay solid.",
-    "FloatingButton.css | .superui-floating-button.superui-floating-button | background-color | wrong purpose | var(--floating-button-opacity-accent) through --superui-floating-bg": "The opacity is a share inside color-mix(), so only the fill gets see-through and the words stay solid.",
+    "FloatingButton.css | .superui-floating-button.superui-floating-button.superui-floating-button | background-color | wrong purpose | var(--floating-button-opacity-primary) through --superui-floating-bg": "The opacity is a share inside color-mix(), so only the fill gets see-through and the words stay solid.",
+    "FloatingButton.css | .superui-floating-button.superui-floating-button.superui-floating-button | background-color | wrong purpose | var(--floating-button-opacity-accent) through --superui-floating-bg": "The opacity is a share inside color-mix(), so only the fill gets see-through and the words stay solid.",
     "FloatingButton.css | .superui-floating-button--see-through.superui-floating-button--primary | --superui-floating-bg | raw colour | color-mix( in srgb, var() calc(var() * 100%), transparent )": "Mixes two tokens: the fill and how solid it is. The fill follows the accent, so no single token can hold the result.",
     "FloatingButton.css | .superui-floating-button--see-through.superui-floating-button--accent | --superui-floating-bg | raw colour | color-mix( in srgb, var() calc(var() * 100%), transparent )": "Mixes two tokens: the fill and how solid it is. The fill follows the accent, so no single token can hold the result."
   }

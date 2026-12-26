@@ -46,7 +46,8 @@
   position: static;
 }
 
-.superui-typed-field__end .superui-button {
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-typed-field__end .superui-button.superui-button {
   inline-size: var(--size-control-xsmall);
   min-inline-size: 0;
   block-size: var(--size-control-xsmall);

@@ -37,8 +37,9 @@
 }
 
 /* ─── Add button ─────────────────────────────────────────────────────────────── */
+/* With both classes, these win over Button's in any order of the stylesheets. */
 
-.superui-tag-group__add {
+.superui-button.superui-tag-group__add {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-control-gap-small);
@@ -53,17 +54,17 @@
   color: var(--color-text-subtle);
 }
 
-.superui-tag-group__add:hover {
+.superui-button.superui-tag-group__add:hover {
   color: var(--color-text-default);
   border-color: var(--color-border-strong);
 }
 
-.superui-tag-group__add:focus-visible {
+.superui-button.superui-tag-group__add:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
 }
 
-.superui-tag-group__add:disabled {
+.superui-button.superui-tag-group__add:disabled {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }

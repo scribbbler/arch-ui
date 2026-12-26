@@ -2,7 +2,7 @@
    Button, Popover, Checkbox and Input bring their own. */
 
 /* Taller than the words beside it, but the header stays as high as without it. */
-.superui-table-filter {
+.superui-button.superui-table-filter {
   margin-block: calc(-1 * var(--spacing-component-xs));
   font-variant-numeric: tabular-nums;
 }
@@ -61,7 +61,7 @@
   gap: var(--spacing-component-sm);
 }
 
-.superui-table-filter__done {
+.superui-button.superui-table-filter__done {
   margin-inline-start: auto;
 }
 

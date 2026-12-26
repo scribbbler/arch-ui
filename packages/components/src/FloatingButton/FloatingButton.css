@@ -7,6 +7,10 @@
   padding: 0;
   border-radius: var(--floating-button-radius);
   box-shadow: var(--floating-button-shadow);
+}
+
+/* Once more, because an accent Button has two classes as well. */
+.superui-floating-button.superui-floating-button.superui-floating-button {
   background-color: var(--superui-floating-bg);
   color: var(--superui-floating-text);
 }
