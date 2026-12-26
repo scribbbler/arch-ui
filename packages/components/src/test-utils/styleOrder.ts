@@ -25,6 +25,8 @@ interface Declaration {
 }
 
 const STATE = /:(hover|active|focus-visible|focus-within|focus|open)(?![\w-])/g;
+/* A state in here has to be off, not on. */
+const NOT = /:not\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g;
 
 const SIDES = ['block-start', 'block-end', 'inline-start', 'inline-end'];
 const LOGICAL: Record<string, string> = { top: 'block-start', bottom: 'block-end', left: 'inline-start', right: 'inline-end' };
@@ -83,7 +85,7 @@ function read([file, source]: [string, string]): Declaration[] {
       const declarations = splitDeclarations(body);
       for (const written of splitList(head).map(clean)) {
         const [plain, pseudo = ''] = written.split('::');
-        const states = [...plain.matchAll(STATE)].map(([, state]) => state);
+        const states = [...plain.replace(NOT, '').matchAll(STATE)].map(([, state]) => state);
         for (const [property, value] of declarations) {
           for (const one of expand(property)) {
             found.push({

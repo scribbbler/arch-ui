@@ -467,7 +467,7 @@
 
 @media (forced-colors: active) {
   /* The button has its own border, so it needs no second frame from Button. */
-  .superui-phone-input:not(.superui-phone-input--open) .superui-phone-input__country-btn:where(:not(:focus-visible)) {
+  .superui-phone-input:not(.superui-phone-input--open) .superui-phone-input__country-btn.superui-phone-input__country-btn:where(:not(:focus-visible)) {
     outline: none;
   }
 

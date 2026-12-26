@@ -32,3 +32,11 @@ it.each([
 ])('says nothing about %s', (_, banner) => {
   expect(check(banner)).toEqual([]);
 });
+
+it('knows that a state in :not() has to be off', () => {
+  const rule = '.superui-banner .superui-banner__close:where(:not(:focus-visible)) { inline-size: 24%; }';
+  expect(check(rule)).toHaveLength(1);
+  /* A disabled button is never in that state, so the rule counts there too. */
+  expect(check(rule, 'disabled')).toHaveLength(1);
+  expect(check('.superui-banner__close:not(:disabled, :hover) { inline-size: 24%; }', 'disabled')).toEqual([]);
+});

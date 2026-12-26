@@ -149,7 +149,7 @@
 /* The Stepper has its own outline and lines, so its buttons need no frame from Button. */
 
 @media (forced-colors: active) {
-  .superui-stepper .superui-stepper__button.superui-stepper__button:where(:not(:focus-visible)) {
+  .superui-stepper .superui-stepper__button.superui-stepper__button.superui-stepper__button:where(:not(:focus-visible)) {
     outline: none;
   }
 
