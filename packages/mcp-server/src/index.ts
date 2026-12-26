@@ -70,7 +70,7 @@ server.tool(
   listComponents.definition.description,
   {
     category: z.string().optional().describe('Filter by category.'),
-    status: z.string().optional().describe('Filter by status.'),
+    status: z.string().optional().describe('Filter by status. Before version 1, nothing is "stable".'),
   },
   async ({ category, status }) => {
     try {

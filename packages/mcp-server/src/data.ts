@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getShownStatus } from '../../components/status.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..', '..', '..');
@@ -71,6 +72,7 @@ function loadTokens(): void {
 
 function loadComponents(): void {
   const componentsDir = resolve(REPO_ROOT, 'packages/components/src');
+  const { version } = JSON.parse(readFileSync(resolve(componentsDir, '../package.json'), 'utf-8'));
   components = {};
 
   const dirs = readdirSync(componentsDir).filter((d) => {
@@ -83,6 +85,7 @@ function loadComponents(): void {
     try {
       const raw = readFileSync(manifestPath, 'utf-8');
       const manifest: ComponentManifest = JSON.parse(raw);
+      manifest.status = getShownStatus(manifest.status, version);
       components[manifest.name.toLowerCase()] = manifest;
     } catch {
       // No manifest for this component — skip
@@ -114,7 +117,9 @@ export function getParts(manifest: ComponentManifest): Record<string, PropSpecs 
       partNames.map((part) => [part, (props as Record<string, PropSpecs>)[part]]),
     );
   }
-  const parts: Record<string, PropSpecs | undefined> = { [name]: props as PropSpecs };
+  /* Some keys name several props: "sort, defaultSort, onSortChange". */
+  const own = Object.entries(props as PropSpecs).flatMap(([key, spec]) => key.split(', ').map((prop) => [prop, spec] as const));
+  const parts: Record<string, PropSpecs | undefined> = { [name]: Object.fromEntries(own) };
   for (const [part, details] of Object.entries({ ...manifest.subComponents, ...manifest.subcomponents })) {
     parts[part] = (details as { props?: PropSpecs } | undefined)?.props;
   }

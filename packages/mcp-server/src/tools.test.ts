@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getComponents, getParts, getTokens, loadAll } from './data.js';
 import { everydayWords } from './everyday-words.js';
 import * as findComponent from './tools/find-component.js';
 import * as getComponent from './tools/get-component.js';
+import * as listComponents from './tools/list-components.js';
+import { getShownStatus } from '../../components/status.mjs';
 import * as getPattern from './tools/get-pattern.js';
 import * as validateUsage from './tools/validate-usage.js';
 
@@ -24,6 +27,8 @@ describe('validate_usage', () => {
     ['FormCounter', { count: 3, max: 100 }],
     ['ModalHeader', { onClose: 'closeModal' }],
     ['Button', { kind: 'primary', size: 'large' }],
+    ['ButtonGroup', { size: 'xlarge', shape: 'round' }],
+    ['DataTable', { columns: 'columns', data: 'rows', defaultSort: 'sort', onSortChange: 'setSort' }],
   ])('accepts correct %s code', (component, props) => {
     expect(validate(component, props)).toEqual({ valid: true, errors: [], warnings: [] });
   });
@@ -136,5 +141,31 @@ describe('get_pattern', () => {
       expect.arrayContaining(['columns', 'gap']),
     );
     expect(getTokens()).toHaveProperty(example.match(/gap="([^"]+)"/)?.[1] ?? 'no gap');
+  });
+});
+
+describe('status', () => {
+  it.each([
+    ['stable', '0.0.0', 'beta'],
+    ['stable', '0.9.3', 'beta'],
+    ['stable', '1.0.0-rc.1', 'stable'],
+    ['stable', '12.4.0', 'stable'],
+    ['draft', '0.0.0', 'draft'],
+    ['deprecated', '1.0.0', 'deprecated'],
+    [undefined, '0.0.0', undefined],
+  ])('shows %s in version %s as %s', (status, version, shown) => {
+    expect(getShownStatus(status, version)).toBe(shown);
+  });
+
+  it('is the same in every tool', () => {
+    const { version } = JSON.parse(readFileSync(new URL('../../components/package.json', import.meta.url), 'utf8'));
+    const finished = getShownStatus('stable', version);
+    const { components } = listComponents.handler({}) as { components: Array<{ name: string; status: string }> };
+    expect(components.find(({ name }) => name === 'Button')).toMatchObject({ status: finished });
+    expect(getComponent.handler({ name: 'Button' })).toMatchObject({ status: finished });
+    expect(findComponent.handler({ intent: 'button' })).toMatchObject({
+      matches: expect.arrayContaining([expect.objectContaining({ name: 'Button', status: finished })]),
+    });
+    expect(listComponents.handler({ status: 'stable' })).toMatchObject({ count: finished === 'stable' ? expect.any(Number) : 0 });
   });
 });
