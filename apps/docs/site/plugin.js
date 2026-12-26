@@ -10,6 +10,7 @@ import { getDocId } from './front-matter.js';
 import { findLocalPaths } from './check-build.js';
 import { createLlmsFiles } from './llms-text.js';
 import { createHomeData } from './home-data.js';
+import { getSourcesVersion } from './page-sources.js';
 import redirects from './redirects.js';
 import { createSearchEntries } from './search-index.js';
 
@@ -70,6 +71,9 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
     name: 'super-ui-site',
 
     getPathsToWatch: () => [path.join(SOURCE, '*/*.manifest.json'), path.join(HERE, '../../../llms.txt'), path.join(HERE, '../src/examples/**/*')],
+
+    // Pages are kept between builds. They are made again when something they show has changed.
+    configureWebpack: ({ cache }) => (cache?.version ? { cache: { version: `${cache.version}-${getSourcesVersion()}` } } : {}),
 
     async allContentLoaded({ allContent, actions }) {
       const { docs } = allContent['docusaurus-plugin-content-docs'].default.loadedVersions[0];

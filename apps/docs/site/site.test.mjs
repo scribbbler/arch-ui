@@ -18,6 +18,7 @@ import { createHomeData, getContrast } from './home-data.js';
 import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
 import { toSiteAddress } from './page-links.js';
+import { getSourcesVersion } from './page-sources.js';
 import redirects from './redirects.js';
 import { createSearchEntries } from './search-index.js';
 
@@ -474,4 +475,20 @@ test('AI agents and the search find the examples', () => {
     for (const { code } of example.files) assert.ok(files[file].includes(code.trimEnd()));
   }
   assert.deepEqual(createExampleEntries().map(({ url }) => url), examples.map(({ url }) => url));
+});
+
+test('pages are made again when a size they show has changed', () => {
+  const folder = mkdtempSync(path.join(tmpdir(), 'sources-'));
+  const file = path.join(folder, 'Tooltip.css');
+  const source = [path.relative(path.join(SOURCE, '../../..'), folder)];
+  try {
+    writeFileSync(file, 'a { padding: 4px }');
+    const before = getSourcesVersion(source);
+    assert.equal(getSourcesVersion(source), before);
+    writeFileSync(file, 'a { padding: 8px }');
+    assert.notEqual(getSourcesVersion(source), before);
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
+  assert.match(getSourcesVersion(), /^[0-9a-f]{16}$/);
 });
