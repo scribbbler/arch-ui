@@ -10,7 +10,7 @@ export function CoastPicture() {
   return (
     <svg className="travel-picture" viewBox="0 -170 1600 730" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <rect y="-170" width="1600" height="730" {...tone(2)} />
-      <circle cx="1270" cy="40" r="56" {...tone(1)} />
+      <circle cx="1270" cy="120" r="56" {...tone(1)} />
       <path d="M0 330c180-90 330-60 520-30s300-70 480-60 380 60 600-20v340H0z" {...tone(3)} />
       <path d="M0 372c200-50 380-20 560-14s360-40 560-30 320 20 480-10v242H0z" {...tone(4)} />
       {/* The village */}

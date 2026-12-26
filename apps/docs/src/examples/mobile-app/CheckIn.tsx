@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { DirectionsWalkIcon } from '@superuikit/icons/DirectionsWalkIcon';
 import { DoorFrontIcon } from '@superuikit/icons/DoorFrontIcon';
@@ -36,6 +36,15 @@ const help = [
 
 export function CheckIn({ isCheckedIn, onCheckIn }: CheckInProps) {
   const [isShown, setIsShown] = useState(false);
+  const wasCheckedIn = useRef(isCheckedIn);
+  const statusRef = useRef<HTMLSpanElement>(null);
+
+  /* The button is gone after checking in, so the focus and the page move to the news. */
+  useEffect(() => {
+    if (isCheckedIn && !wasCheckedIn.current) statusRef.current?.focus();
+    wasCheckedIn.current = isCheckedIn;
+  }, [isCheckedIn]);
+
   return (
     <Stack gap="spacing-component-xl">
       <Card>
@@ -46,6 +55,8 @@ export function CheckIn({ isCheckedIn, onCheckIn }: CheckInProps) {
           <Stack gap="spacing-component-md" align="start">
             {isCheckedIn && (
               <Tag
+                ref={statusRef}
+                tabIndex={-1}
                 variant="success"
                 icon={
                   <Icon size="sm">
