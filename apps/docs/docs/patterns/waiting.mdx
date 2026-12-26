@@ -1,8 +1,8 @@
 ---
-sidebar_label: Waiting
-title: "While people wait"
+sidebar_label: Loading states
+title: "Loading states"
 description: "Show that something is happening, and make waiting feel short."
-keywords: [loading, spinner, skeleton, progress, slow, busy, please wait]
+keywords: [waiting, while people wait, loading, spinner, skeleton, progress, slow, busy, please wait]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
@@ -39,16 +39,16 @@ export const Classes = () => {
 
 <PageHeader />
 
-Is it taking so long because it failed? Go to [When something goes wrong](/patterns/errors).
+Is it taking so long because it failed? Go to [Error handling](/patterns/errors).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Classes /></Sample>
 
 Press the button. Gray shapes hold the place of the list, so the page doesn't jump.
 
-## The steps
+## Steps
 
 1. **Measure how long it takes,** on a slow phone too.
 2. **Show what you have.** The title and the menu can be there right away.
@@ -56,7 +56,7 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 4. **Say what is going on** if it takes more than a few seconds.
 5. **Say when it is done,** or when it failed.
 
-## Choose a sign
+## Loading indicators
 
 | How long, and what you know | Use |
 |-----------------------------|-----|
@@ -69,13 +69,13 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 
 <Sample><Label size="small">Uploading 8 photos</Label><ProgressBar label="Uploading 8 photos" value={60} showLabel /></Sample>
 
-## Make it feel shorter
+## Perceived performance
 
 - **Show small changes at once.** Add the pot to the list, and save it after. If saving fails, put it back and say so.
 - **Load the next thing early,** while people read this one.
 - **Never add waiting time** to look busy.
 
-## Choose the words
+## Content guidelines
 
 | Instead of | Write |
 |------------|-------|
@@ -83,22 +83,22 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 | Processing | Uploading 8 photos |
 | 99% for a long time | Almost done, checking the photos |
 
-## What can go wrong
+## Best practices
 
-- **Six spinners on one page.** Use one sign for the whole part.
-- **A page that jumps** when the content comes. Keep the place with a skeleton.
-- **It never ends.** After a while, say that it takes long and offer "Try again".
-- **People press twice.** A button that is busy should not work again. Ours doesn't.
+- **Use one sign for the whole part.** Six spinners on one page are too many.
+- **Keep the place with a skeleton.** The page then doesn't jump when the content comes.
+- **Offer "Try again" after a while,** and say that it takes long.
+- **Block a second press.** A button that is busy should not work again. Ours doesn't.
 
-## Make it work for everyone
+## Accessibility
 
 - Say it in words. A turning circle says nothing to someone who listens.
 - Some people turn movement off. The spinner then stands still, so the words have to do it.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -123,22 +123,22 @@ export function Classes({ classes }: { classes?: string[] }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Put one `SkeletonGroup` around a part. It tells screen readers when loading starts and ends.
 - Use `isLoading` and `loadingText` on `Button`. Don't put a `Spinner` in it yourself.
 - Give `ProgressBar` a `label`, and set `indeterminate` when you don't know how far it is.
 - Give a `Spinner` its own `aria-label` when "Loading" isn't clear enough.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>A button that is busy</h3>
+### Loading button
 
 ```tsx
 <Button isLoading={isSaving} loadingText="Saving" onClick={save}>Save recipe</Button>
 ```
 
-<h3>Going on while it saves</h3>
+### Optimistic updates
 
 ```tsx
 const { toast } = useToast();
@@ -154,11 +154,11 @@ const upload = async () => {
 };
 ```
 
-<h3>A table</h3>
+### Loading table
 
 `DataTable` has `loading` and `loadingRows`, so it needs no skeleton of yours.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Nothing waits a second before it shows. If your part is often quick, set `isLoading` a little later.
 - With reduced motion, spinners and skeletons stand still.

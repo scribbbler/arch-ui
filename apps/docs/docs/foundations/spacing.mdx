@@ -3,7 +3,7 @@ sidebar_label: Spacing
 title: "Spacing"
 description: "Space shows what belongs together. The same few steps are used everywhere."
 keywords: [gap, padding, margin, whitespace, density, compact, distance]
-eyebrow: "Look"
+eyebrow: "Styles"
 status: "Draft"
 hide_title: true
 ---
@@ -43,15 +43,15 @@ export const Row = ({ name, id }) => (
 Placing things in columns? Go to [Layout grids](/foundations/layout-grids).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Spaces steps={near} /></Sample>
 
 Things that belong together sit close. Things that don't are further apart. People see it before they read a word.
 
-## Pick a step
+## Sizes
 
-| Step | Choose it for |
+| Size | Choose it for |
 |------|---------------|
 | **Extra small** | An icon and its word |
 | **Small** | A title and its text, or two buttons |
@@ -60,9 +60,9 @@ Things that belong together sit close. Things that don't are further apart. Peop
 | **Extra large** | The inside of a card or panel |
 | **Section** | Two parts of a page |
 
-## Make it helpful
+## Guidelines
 
-### Put a title close to its text
+### Grouping
 
 <Sample>
   <Stack gap="spacing-layout-content-gap">
@@ -73,7 +73,7 @@ Things that belong together sit close. Things that don't are further apart. Peop
 
 You see two groups, without a line or a box.
 
-### Fit more on the screen
+### Density
 
 People who work with a tool all day may like a tighter look. Compact makes fields, buttons and gaps smaller.
 
@@ -84,21 +84,21 @@ People who work with a tool all day may like a tighter look. Compact makes field
   </Grid></Box>
 </Sample>
 
-## Watch out for
+## Best practices
 
-- **The same space everywhere.** Then nothing belongs together.
-- **Two steps that are almost equal.** It looks like a mistake. Skip a step to make a difference people can see.
-- **Compact on a phone.** Fingers need room. Use the comfortable look there.
+- **Use more than one size.** With the same space everywhere, nothing belongs together.
+- **Make a difference people can see.** Two sizes that are almost equal look like a mistake. Skip one.
+- **Use Comfortable on a phone.** Fingers need room.
 
-## Make it work for everyone
+## Accessibility
 
 - Leave room between things people press, so nobody hits the wrong one.
 - People who zoom in see only a small part of the page. Keep a name close to its field, not at the other side.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -120,22 +120,16 @@ export function Firings() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `Stack` for things under each other and `Inline` for things in a row.
 - Set the space on the parent with `gap`. Never put a margin on each child.
 - Always pass the name of a token, without `var()`.
-- Never use a raw step such as `spacing-16`. It doesn't follow the density.
+- Never use a primitive step such as `spacing-16`. It doesn't follow the density.
+- Set `density="compact"` on `AppProvider` for the whole app.
+- Set `as="ul"` on `Stack` or `Inline` for a list. Without it they have no meaning for screen readers.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| Extra small to extra large | `spacing-component-xs`, `-sm`, `-md`, `-lg`, `-xl` |
-| Section | `spacing-layout-section-gap` |
-| Compact | `<AppProvider density="compact">` |
-
-<h2 id="tokens">Tokens</h2>
+## Tokens
 
 | Token | Comfortable | Compact |
 |-------|-------------|---------|
@@ -145,7 +139,7 @@ export function Firings() {
 | `spacing-component-lg` | 16px | 12px |
 | `spacing-component-xl` | 24px | 16px |
 
-<h3>Around parts of a page</h3>
+### Layout
 
 These stay the same in both.
 
@@ -156,7 +150,7 @@ These stay the same in both.
 | `spacing-layout-edge` | 40px | Edges of a page on a wide screen |
 | `spacing-layout-section-gap` | 48px | Between two parts of a page |
 
-<h3>Inside parts</h3>
+### Components
 
 | Token | Comfortable | Compact |
 |-------|-------------|---------|
@@ -167,7 +161,7 @@ These stay the same in both.
 | `spacing-field-label-gap` | 8px | 6px |
 | `spacing-cell-padding-x` | 16px | 12px |
 
-<h2 id="sizes">Sizes in compact</h2>
+## Compact sizes
 
 | Control | Comfortable | Compact |
 |---------|-------------|---------|
@@ -176,15 +170,14 @@ These stay the same in both.
 | Medium | 48px | 40px |
 | Large | 56px | 48px |
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Compact changes sizes and gaps, not text.
 - A step is one value. For less space on a phone, pass a value for each screen size: `gap={{ base: 'spacing-component-md', medium: 'spacing-component-xl' }}`.
 
-<h2 id="accessibility">Accessibility</h2>
+## Target size
 
 - A small `Button` keeps an area of at least 44px high to press, also in compact. Two rows closer than that share it.
-- `Stack` and `Inline` have no meaning for screen readers. Set `as="ul"` for a list.
 
 </TabItem>
 </Tabs>

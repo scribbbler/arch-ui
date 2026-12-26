@@ -54,7 +54,7 @@ export const Example = () => {
 Only one address to show? Write it down with a [link](/components/link). Nobody needs a map for that.
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Example /></Sample>
 
@@ -62,11 +62,11 @@ Choose a place on the map or in the list. Both show it.
 
 You bring the map. We bring what goes on top: [markers](/components/map-markers), [labels](/components/map-labels), [routes](/components/map-routes), the [location dot](/components/location-dot) and the [buttons](/components/map-controls).
 
-## Do you need a map?
+## When to use
 
 A map helps when people ask "which one is near me?" or "how do I get there?". If they already know the place, an address with a link is quicker.
 
-## Put it together
+## Steps
 
 1. **Start with the list.** Name, address, and what helps people choose.
 2. **Add the map next to it,** with the same places.
@@ -75,19 +75,19 @@ A map helps when people ask "which one is near me?" or "how do I get there?". If
 
 On a phone, put the list below the map and leave room next to the map, so people can still scroll the page.
 
-## Watch out for
+## Best practices
 
-- **Everything can't stand out.** Use one chosen marker, a few big ones, and small dots for the rest.
-- **A map that jumps is hard to follow.** Move it only when people ask.
-- **Some maps load slowly or not at all.** The list still works then.
+- **Let a few things stand out.** Use one chosen marker, a few big ones, and small dots for the rest.
+- **Move the map only when people ask.** A map that jumps is hard to follow.
+- **Always keep the list.** It still works when the map loads slowly or not at all.
 
-## Make it work for everyone
+## Accessibility
 
 - **Everything on the map is also in the list.** That is the most important rule on this page.
 - **Dragging always has another way.** Let people type an address, use the arrow keys, or move the map under a marker that stays in the middle.
 - **Offer zoom buttons.** Not everyone can pinch.
 
-## Choose the words
+## Content guidelines
 
 Use the same word for the same thing everywhere.
 
@@ -105,9 +105,9 @@ Use the same word for the same thing everywhere.
 Write "north" and "left of the bridge", not only "here" or "on the map".
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="how">How the parts find their place</h2>
+## Positioning
 
 Put a box over your map and place the parts in it, in pixels from its top left corner. Your map can turn a place into pixels. The function is often called `project` or something like it.
 
@@ -149,7 +149,7 @@ export function Places({ map, places }: { map: YourMap; places: Place[] }) {
 }
 ```
 
-<h2 id="own-markers">When the map places markers itself</h2>
+## Markers placed by the map
 
 Many maps take an element and keep it on its place. Then leave `position` out, and tell the map which point of the element touches the ground.
 
@@ -161,21 +161,21 @@ Many maps take an element and keep it on its place. Then leave `position` out, a
 
 The numbers are shares of the width and height from the top left corner. If your map wants pixels, multiply them by the size of the element.
 
-<h2 id="order">Order</h2>
+## Stacking order
 
 Later parts lie on top: routes, place markers, map markers, the location dot, labels, then controls.
 
-<h2 id="move-a-pin">Let people move a pin</h2>
+## Movable pins
 
 - **The pin moves:** `isDraggable`, with `positionText` for the address. See [map markers](/components/map-markers).
 - **The map moves:** keep one `MapMarker` in the middle, set `isDragging` while the map moves, and read the middle of the map when it stops. Most maps already move with the arrow keys.
 - **Always:** a text field for the address.
 
-<h2 id="colors">Light and dark maps</h2>
+## Map colors
 
 Each part has a fill and an edge in the opposite color, so one of them shows on a light or a dark map. `MapMarker` needs `hasOutline` for that. On a map that is mostly middle gray neither is certain, so pick a light or a dark map style.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Parts don't group or move out of each other's way.
 - With hundreds of places, let the map draw them, and use these parts for the chosen one.

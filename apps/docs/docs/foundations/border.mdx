@@ -3,7 +3,7 @@ sidebar_label: Border
 title: "Border"
 description: "A line shows where something ends, what people can use and where the keyboard is."
 keywords: [line, outline, stroke, divider, focus ring, separator]
-eyebrow: "Look"
+eyebrow: "Styles"
 status: "Draft"
 hide_title: true
 ---
@@ -25,27 +25,27 @@ export const Line = ({ kind }) => <div className={kind ? `docs-line docs-line--$
 Splitting a list or a page in two? Use a [divider](/components/divider).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample>
-  <Stack gap="spacing-component-sm"><Label size="small">Thin</Label><Line /></Stack>
+  <Stack gap="spacing-component-sm"><Label size="small">Default</Label><Line /></Stack>
   <Stack gap="spacing-component-sm"><Label size="small">Strong</Label><Line kind="strong" /></Stack>
   <Stack gap="spacing-component-sm"><Label size="small">Focus</Label><Line kind="focus" /></Stack>
 </Sample>
 
 Lines are quiet helpers. Try more space first, and add a line only if things still run together.
 
-## Pick a line
+## Types
 
-| Line | Choose it when |
+| Type | Choose it when |
 |------|----------------|
-| **Thin** | Something needs an edge, like a card. Not sure which to pick? Start here. |
+| **Default** | Something needs an edge, like a card. Not sure which to pick? Start here. |
 | **Strong** | Something is chosen, or people are typing in it |
 | **Focus** | You don't choose this one. It appears when people use the keyboard. |
 
-## Make it helpful
+## Guidelines
 
-### Let the line say what is going on
+### States
 
 <Sample isNarrow>
   <FormControl id="border-glaze"><FormLabel>Name of the glaze</FormLabel><Input /></FormControl>
@@ -54,24 +54,24 @@ Lines are quiet helpers. Try more space first, and add a line only if things sti
 
 Click in a field, and its line turns thick and black. Reach it with the Tab key, and a blue ring appears around it. An error turns the line red and adds words.
 
-### Use a line or a shadow, not both
+### Borders and shadows
 
 A line suits things that lie on the page. A [shadow](/foundations/elevation) suits things that float above it.
 
-## Watch out for
+## Best practices
 
-- **A box in a box in a box.** Many lines make a page look busy. Take one away.
-- **Lines are faint on purpose.** Some people don't see them, so space has to do its work too.
+- **Use few lines.** A box in a box in a box looks busy. Take one away.
+- **Let space do its work too.** Lines are faint on purpose, and some people don't see them.
 
-## Make it work for everyone
+## Accessibility
 
 - Never remove the blue ring. People without a mouse have no other way to see where they are.
 - A red line is not enough. Always say what is wrong.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```css
 .recipe-row {
@@ -84,25 +84,17 @@ A line suits things that lie on the page. A [shadow](/foundations/elevation) sui
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
-- Always combine a width and a color token.
+- Always combine a width and a color token. The strong line is `border-width-strong` with `color-border-selected`.
 - Use `outline` for the focus ring, never `border`. The page then doesn't move.
 - Use `:focus-visible`, so a mouse click doesn't show the ring.
 - Never write `outline: none` without another sign.
 - Use `border-block-end` and `border-inline-start`, not bottom and left. They follow the reading direction.
 
-<h2 id="names">Names in code</h2>
+## Tokens
 
-| Name | Width | Color |
-|------|-------|-------|
-| Thin | `border-width-default` | `color-border-default` |
-| Strong | `border-width-strong` | `color-border-selected` |
-| Focus | `border-width-focus` | `color-border-focus` |
-
-<h2 id="tokens">Tokens</h2>
-
-<h3>Widths</h3>
+### Widths
 
 | Token | Value | For |
 |-------|-------|-----|
@@ -112,7 +104,7 @@ A line suits things that lie on the page. A [shadow](/foundations/elevation) sui
 | `border-width-strong` | 2px | Chosen things, and a field people type in |
 | `border-width-focus` | 2px | The ring for the keyboard |
 
-<h3>Colors</h3>
+### Colors
 
 | Token | Light | Dark | For |
 |-------|-------|------|-----|
@@ -128,12 +120,12 @@ A line suits things that lie on the page. A [shadow](/foundations/elevation) sui
 | `color-field-border` | `#C6C6C6` | `#5D5D5D` | A field at rest |
 | `color-field-border-typing` | `#000000` | `#DEDEDE` | A field people type in |
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - `Box` draws a thin line on all four sides. For one side, or a thicker line, write CSS.
 - `color-border-default` has 1.4:1 contrast in light and 2:1 in dark. `color-field-border` has 1.7:1 and 2.8:1. Both are below 3:1. Use `color-border-control`, with 6.4:1 and 7.8:1, for a line people need to see.
 
-<h2 id="accessibility">Accessibility</h2>
+## Contrast
 
 - The focus ring is 2px wide with a gap of 2px. It has 4.5:1 contrast with the page in light and 7.5:1 in dark.
 - In high contrast mode, the browser uses its own line colors.

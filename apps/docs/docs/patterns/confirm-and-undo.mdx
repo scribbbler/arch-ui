@@ -49,16 +49,16 @@ export const CloseStudio = () => {
 
 <PageHeader />
 
-Is it already too late, because something failed? Go to [When something goes wrong](/patterns/errors).
+Is it already too late, because something failed? Go to [Error handling](/patterns/errors).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <SnackbarProvider><Sample><Shelf /></Sample></SnackbarProvider>
 
 Remove a pot. It goes at once, and you can bring it back. Nobody had to answer a question.
 
-## Choose how much to ask
+## Confirmation levels
 
 | What happens | What to do |
 |--------------|------------|
@@ -69,7 +69,7 @@ Remove a pot. It goes at once, and you can bring it back. Nobody had to answer a
 
 Undo is best. If you ask each time, people press "Yes" without reading.
 
-## Ask in a good way
+## Confirmation dialogs
 
 <Sample isRow><CloseStudio /></Sample>
 
@@ -84,25 +84,25 @@ Undo is best. If you ask each time, people press "Yes" without reading.
   <Guidance.Dont description="Yes to what? You have to read the question again."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">No</Button><Button kind="dangerPrimary" size="compact">Yes</Button></Inline></Guidance.Dont>
 </Guidance.Grid>
 
-## When people leave before saving
+## Unsaved changes
 
 Ask only if they changed something. Better still, save as they go, and nobody has to think about it.
 
-## What can go wrong
+## Best practices
 
-- **Undo goes away too fast.** Five seconds is short. For big things, keep a list of what was removed.
-- **Undo that doesn't undo everything.** If you sent an email, you can't take it back. Then ask first.
-- **Two dialogs in a row.** One clear question is enough.
+- **Keep a list of what was removed, for big things.** Undo goes away after five seconds, and that is short.
+- **Ask first when undo can't undo everything.** You can't take back an email.
+- **Ask once.** One clear question is enough, never two dialogs in a row.
 
-## Make it work for everyone
+## Accessibility
 
 - Red alone doesn't warn everyone. The words have to do it.
 - Not everyone reaches the Undo button in five seconds. Give them a second place to bring things back.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 Remove at once, with a way back:
 
@@ -181,14 +181,14 @@ export function DeleteStudio({ isOpen, isDeleting, onClose, onDelete }: DeleteSt
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Close or change the snackbar in `onAction`. It stays open otherwise.
 - Always set `confirmLabel` and `cancelLabel`. Never leave "Confirm" and "Cancel" in a dialog about losing something.
 - Use `hasUnsavedChanges` on `Modal`, `Drawer` or `Sheet` for a form people haven't saved.
 - Keep what was removed on your server until Undo is gone.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - `Dialog` doesn't close itself after `onConfirm`. Set `isOpen` to `false`.
 - A snackbar stays for 5 seconds. Set `autoHideDuration` for longer, or `0` to close it from your code.

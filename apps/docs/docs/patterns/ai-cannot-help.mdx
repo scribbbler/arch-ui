@@ -1,8 +1,8 @@
 ---
-sidebar_label: When AI can't help
-title: "When AI can't help"
+sidebar_label: Refusals
+title: "Refusals"
 description: 'A good "no" is short, kind, and shows another way.'
-keywords: [AI, refuse, no answer, cannot help, dead end, contact a person]
+keywords: [AI, when AI can't help, refuse, no answer, cannot help, dead end, contact a person]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
@@ -16,7 +16,7 @@ import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
-Is there an answer, but not a sure one? Go to [When an answer may be wrong](/patterns/ai-unsure-answers).
+Is there an answer, but not a sure one? Go to [Uncertain answers](/patterns/ai-unsure-answers).
 
 <Sample>
   <AiMessage name="Studio helper" status="cannotHelp" isAnnounced={false} actions={<AiSuggestions layout="inline" items={['When is my class?', 'What if I miss a class?']} onSelect={() => {}} />}><p>I can’t change a booking. You can do that in <Link href="#your-bookings">your bookings</Link>, or call the desk.</p></AiMessage>
@@ -24,14 +24,14 @@ Is there an answer, but not a sure one? Go to [When an answer may be wrong](/pat
 
 People will ask for things it can't do. That is not an error, so don't show it as one.
 
-## Four parts of a good "no"
+## Anatomy
 
 1. **Say what it can't do**, in the words people used.
 2. **Say who or what can**, with a link or a phone number.
 3. **Offer a question** that does work.
 4. **Stop there.** One or two sentences are enough.
 
-## Know which "no" it is
+## Types
 
 | What happened | What to do |
 |---------------|------------|
@@ -41,7 +41,7 @@ People will ask for things it can't do. That is not an error, so don't show it a
 | **The question isn't clear** | Ask one short question back. This is a normal answer. |
 | **Something broke** | Show the error with Try again. This is a failure, not a "no". |
 
-## Choose the words
+## Content guidelines
 
 | Instead of | Write |
 |------------|-------|
@@ -51,13 +51,13 @@ People will ask for things it can't do. That is not an error, so don't show it a
 
 Say sorry when you broke something. Not here.
 
-## What can go wrong
+## Best practices
 
-- **A dead end.** "I can't help with that" on its own leaves people stuck. Always add another way.
-- **A lecture.** Don't explain rules that people didn't ask about.
-- **The same "no" again and again.** After two, offer a person.
-- **A surprise.** Tell people what it can't do before they ask, in the [introduction](/components/ai-chat).
+- **Always add another way.** "I can't help with that" on its own leaves people stuck.
+- **Skip the lecture.** Don't explain rules that people didn't ask about.
+- **Offer a person after two "no"s.** The same answer again and again helps nobody.
+- **Prevent surprises.** Tell people what it can't do before they ask, in the [introduction](/components/ai-chat).
 
-## Learn from it
+## Monitoring
 
 Write down which questions end in a "no". The most common ones show you what to add next, or which page is hard to find.

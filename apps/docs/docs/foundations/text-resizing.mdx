@@ -23,7 +23,7 @@ import { Sample } from '@site/src/components/Samples';
 Choosing the size of a title or text? Go to [Typography](/foundations/typography).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample>
   <Inline gap="spacing-component-md"><Tag>Beginner</Tag><Tag>Saturday morning</Tag><Tag>Clay included</Tag></Inline>
@@ -32,7 +32,7 @@ Choosing the size of a title or text? Go to [Typography](/foundations/typography
 
 Zoom in on this page. The buttons move to a new line instead of falling off the screen.
 
-## How people make text larger
+## Resizing methods
 
 | Way | Does it work? |
 |-----|---------------|
@@ -42,21 +42,21 @@ Zoom in on this page. The buttons move to a new line instead of falling off the 
 
 We are honest about the last one, because some people depend on it. Zoom is the way that works now.
 
-## Make it helpful
+## Guidelines
 
-### Let things grow
+### Flexible height
 
 Don't make a box just high enough for its text. With larger letters, the last line gets cut in half.
 
-### Let things wrap
+### Wrapping
 
 Put buttons and tags in a row that can become two rows.
 
-### Keep the whole text within reach
+### Truncation
 
 If you cut a long name with three dots, show all of it somewhere else.
 
-## Test it
+## Testing
 
 1. Make your window as wide as half a screen.
 2. Zoom in to 400%.
@@ -64,15 +64,15 @@ If you cut a long name with three dots, show all of it somewhere else.
 
 You should only have to scroll down, never sideways. A large table or map is allowed to scroll.
 
-## Watch out for
+## Best practices
 
-- **Bars that stay in place.** A header and a footer that never move can cover the whole page at 400%.
-- **Words in a picture.** They get blurry, and don't wrap.
+- **Let bars scroll away in a low window.** A header and a footer that never move can cover the whole page at 400%.
+- **Use real text, not words in a picture.** Those get blurry, and don't wrap.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -88,18 +88,18 @@ export function ClassActions() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `min-height`, never `height`, around text.
 - Use `Inline` for things in a row. It wraps by itself.
 - Never turn off zoom. Leave `maximum-scale` and `user-scalable=no` out of the viewport tag.
 - Stop bars from staying in place in a low window, with `@media (max-height: …)`.
 
-<h2 id="reflow">What to test</h2>
+## Reflow
 
 A window of 1280 pixels at 400% has 320 pixels of room. That is the width WCAG 1.4.10 asks for.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Text sizes are in pixels, so the font size in the browser settings has no effect. The same goes for the text size of a phone.
 - `HeaderNavigation` doesn't wrap. On a small or zoomed screen use [Top navigation](/components/top-navigation), which has a menu for it.

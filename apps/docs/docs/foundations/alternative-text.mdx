@@ -32,7 +32,7 @@ export const Bowl = ({ label }) => (
 Naming a button or a field? Go to [Writing](/foundations/writing).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample>
   <Bowl label="A round bowl with a crack from the rim to the middle" />
@@ -41,7 +41,7 @@ Naming a button or a field? Go to [Writing](/foundations/writing).
 
 Think of a phone call. How would you tell the other person what the picture shows?
 
-## Pick what fits the picture
+## Image types
 
 | The picture | What to write |
 |-------------|---------------|
@@ -52,23 +52,23 @@ Think of a phone call. How would you tell the other person what the picture show
 | **Is a chart** | The main point. Put the numbers in a table. |
 | **Is only there to look nice** | Nothing. Leave it empty on purpose. |
 
-## Make it helpful
+## Guidelines
 
-### Think of why it is there
+### Context
 
 The same photo needs other words in another place. In a shop, a bowl is "Blue bowl, 14 cm wide". In a lesson about cracks, it is the text above.
 
-### Keep it short
+### Length
 
 One sentence is enough most of the time. If you need more, put it on the page, where it helps everyone.
 
-### Stay quiet when the text says it already
+### Repeated text
 
 <Sample isRow><Avatar name="Noor Clay" /><Label>Noor Clay, teaches on Saturday</Label></Sample>
 
 If a photo stands next to a name, you don't have to say the name twice.
 
-## Choose the words
+## Content guidelines
 
 | Instead of | Write |
 |------------|-------|
@@ -77,16 +77,16 @@ If a photo stands next to a name, you don't have to say the name twice.
 | Magnifying glass | Search |
 | Chart | Bookings doubled between March and June |
 
-## Watch out for
+## Best practices
 
-- **No text at all.** Some screen readers then read the name of the file, letter by letter.
-- **Words inside a picture.** They can't be made larger or translated. Use real text.
-- **Guessing about people.** Say what they do. Don't guess their age or where they are from.
+- **Always decide what to write, even if it is nothing.** Otherwise some screen readers read the name of the file, letter by letter.
+- **Use real text for words.** Words inside a picture can't be made larger or translated.
+- **Say what people do.** Don't guess their age or where they are from.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -104,14 +104,14 @@ export function CrackedBowl() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `alt` on an `<img>`. For a picture that is only nice, write `alt=""`. Never leave `alt` out.
 - Never put `alt` text and the same text next to it.
 - Never write "image of". Screen readers say that already.
 - Give an `<svg>` that means something `role="img"` and `aria-label`. Give any other `aria-hidden="true"`.
 
-<h2 id="components">In our components</h2>
+## Components
 
 | Component | How it gets its text |
 |-----------|----------------------|

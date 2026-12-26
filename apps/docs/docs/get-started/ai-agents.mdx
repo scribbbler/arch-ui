@@ -1,6 +1,6 @@
 ---
-sidebar_label: Use it with an AI agent
-title: "Use it with an AI agent"
+sidebar_label: Agent usage
+title: "Agent usage"
 description: "AI agents can read these pages too, and build with the right parts."
 keywords: [AI, agent, MCP, llms.txt, Claude, Cursor, Copilot, ChatGPT, prompt, assistant]
 eyebrow: "Get started"
@@ -17,7 +17,7 @@ Putting AI in your own product? Go to [When to use AI](/patterns/ai-when-to-use)
 
 An agent that doesn't know Super UI makes things up: colors, names, settings. Give it our guide, and it uses what is really there.
 
-## Start with the guide
+## Agent guide
 
 <SiteFile to="/llms.txt">llms.txt</SiteFile> lists every component and the main tokens. Each component links to a short file with its props, sizes and tokens. We make those files from the code, so they stay right.
 
@@ -25,13 +25,13 @@ Give your agent the address of that file, then ask for something like this:
 
 > Build a page to book a pottery class, with Super UI. Read llms.txt first. Before you use a component, open its file. Use only the components, props and tokens you find there, and tell me what is missing.
 
-## Let it look things up
+## MCP server
 
 The project also has a server that answers questions, such as "which colors can text have?". It uses MCP, a common way for agents to use tools.
 
 It works from a copy of the project only.
 
-1. Get a copy and run `pnpm install`, as in [Set it up](/get-started/set-it-up).
+1. Get a copy and run `pnpm install`, as in [Installation](/get-started/set-it-up).
 2. Add this to the MCP settings of your agent, with your own folder:
 
 ```json
@@ -56,7 +56,7 @@ It works from a copy of the project only.
 
 **It worked** if you ask "Which props does the Super UI Button have?" and it answers with `kind` and `size`.
 
-## Check its work
+## Output review
 
 An agent can be wrong and sound sure. Look at these yourself:
 

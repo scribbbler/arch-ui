@@ -3,7 +3,7 @@ sidebar_label: Typography
 title: "Typography"
 description: "Four kinds of text, each with a clear job, so people can find what they need."
 keywords: [font, text, type, heading, headline, paragraph, body text, Inter, font size]
-eyebrow: "Look"
+eyebrow: "Styles"
 status: "Draft"
 hide_title: true
 ---
@@ -26,7 +26,7 @@ import { Sample } from '@site/src/components/Samples';
 Looking for what to write, not how it looks? Go to [Writing](/foundations/writing).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample>
   <Stack gap="spacing-component-sm">
@@ -38,9 +38,9 @@ Looking for what to write, not how it looks? Go to [Writing](/foundations/writin
 
 Big and bold says what it is about. Plain text explains. Small text adds a detail.
 
-## Pick a kind of text
+## Types
 
-| Kind | Choose it for |
+| Type | Choose it for |
 |------|---------------|
 | **Heading** | The name of a page or a part of it |
 | **Paragraph** | Sentences. Not sure which to pick? Start here. |
@@ -68,7 +68,7 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 
 <Sample><Display size="xsmall">Make it by hand</Display></Sample>
 
-### Numbers in a column
+### Monospaced numbers
 
 <Sample>
   <Label isMono>18:45</Label>
@@ -77,36 +77,36 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 
 Here every letter and number is equally wide, so prices and times line up.
 
-## Make it helpful
+## Guidelines
 
-### Use fewer sizes
+### Number of sizes
 
 Three sizes on a page are usually enough. If everything is large, nothing leads.
 
-### Keep lines short
+### Line length
 
 About 60 to 80 letters on a line are easy to follow. On a wide screen, stop the text before the edge.
 
-### Give a heading to its text
+### Heading spacing
 
 Put less space below a heading than above it. People then see what belongs together.
 
-## Watch out for
+## Best practices
 
-- **Text doesn't shrink on a phone.** A very large line can fill the whole screen. Pick a smaller size for phones.
-- **Extra small text is hard to read.** Never use it for something people need.
-- **Our font may be missing.** People then see the font of their own device. The person building the page has to load it.
+- **Use a smaller size on phones.** Text doesn't shrink by itself, and a very large line can fill the whole screen.
+- **Keep extra small text for details.** It is hard to read, so never use it for something people need.
+- **Load our font.** Without it, people see the font of their own device. This is for the person building the page.
 
-## Make it work for everyone
+## Accessibility
 
 - People who listen to a page jump from heading to heading. Make every title a real heading.
 - Don't skip a level to get a smaller title. Size and level are two separate choices.
 - Avoid all capitals. The shapes of words get lost.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -123,17 +123,17 @@ export function ClassIntro() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use the components. Never set a font size yourself.
 - Set `level` on `Heading` from the outline of the page, and `size` from how it should look.
 - Use `HeadingSection` when a part can move. Headings inside it go one level down.
-- Always load Inter yourself. See [Set it up](/get-started/set-it-up).
+- Always load Inter yourself. See [Installation](/get-started/set-it-up).
 - In your own CSS, use all four values of a size together.
 
-<h2 id="names">Names in code</h2>
+## Components
 
-| Name | Code |
+| Type | Code |
 |------|------|
 | Heading | `<Heading level={2} size="medium">` |
 | Paragraph | `<Paragraph size="small">` |
@@ -142,9 +142,9 @@ export function ClassIntro() {
 | Letters of equal width | `isMono`, on `Heading`, `Paragraph`, `Label` and `Display` |
 | Code | `<Code>` in a line, `<Code block>` on its own |
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>In your own CSS</h3>
+### Custom CSS
 
 ```css
 .class-note {
@@ -156,7 +156,7 @@ export function ClassIntro() {
 }
 ```
 
-<h3>Numbers that line up</h3>
+### Tabular numbers
 
 ```tsx
 <Heading level={2} isMono>$1,234.00</Heading>
@@ -165,7 +165,7 @@ export function ClassIntro() {
 
 If only the numbers should line up, write `font-variant-numeric: tabular-nums` in your CSS. The words then keep their usual look.
 
-<h2 id="sizes">Sizes</h2>
+## Sizes
 
 Letters / line, in pixels:
 
@@ -181,7 +181,7 @@ Letters / line, in pixels:
 - **Heading without a `size`:** level 1 is `xxlarge`, level 2 `xlarge`, and so on to level 6 with `xsmall`.
 - **Without a `size`:** `Paragraph` and `Label` are `medium`, `Display` is `large`.
 
-<h2 id="tokens">Tokens</h2>
+## Tokens
 
 Each size has four, named `typography-scale-[kind]-[size]-` with `font-size`, `line-height`, `font-weight` or `letter-spacing` at the end.
 
@@ -191,19 +191,19 @@ Each size has four, named `typography-scale-[kind]-[size]-` with `font-size`, `l
 | `typography-family-code` | The code font of the device |
 | `typography-emphasis-regular`, `typography-emphasis-medium`, `typography-emphasis-strong` | 400, 500, 600 |
 
-To use another font, see [Make it yours](/get-started/make-it-yours).
+To use another font, see [Theming](/get-started/make-it-yours).
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - `size` takes one value, not one for each screen size. For a smaller line on phones, write your own CSS with the tokens.
 - Sizes are in pixels. They grow when people zoom, but not with a larger font size in the browser settings. See [Text resizing](/foundations/text-resizing).
 - `Paragraph` with `truncate` cuts to one line. The rest can't be reached, so repeat it somewhere.
 
-<h2 id="accessibility">Accessibility</h2>
+## Semantics and contrast
 
 - `Heading` is a real `<h1>` to `<h6>`. `Paragraph` and `Display` are a `<p>`, and `Label` is a `<span>`.
 - `Label` doesn't name a field. Use `FormLabel` in a [Form field](/components/form-field).
-- Main text has 21:1 contrast on the page and quiet text 6.4:1, in the light theme.
+- Default text has 21:1 contrast on the page and subtle text 6.4:1, in the light theme.
 
 </TabItem>
 </Tabs>

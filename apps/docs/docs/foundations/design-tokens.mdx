@@ -3,7 +3,7 @@ sidebar_label: Design tokens
 title: "Design tokens"
 description: "A token is a name for a choice, like a color or a space, so it's the same everywhere."
 keywords: [variables, css variables, custom properties, theme, brand, Figma, values]
-eyebrow: "Look"
+eyebrow: "Styles"
 status: "Draft"
 hide_title: true
 ---
@@ -31,54 +31,54 @@ export const Parts = () => <Inline gap="spacing-component-md"><Button>Book a cla
 
 <PageHeader />
 
-Only want to use your own color or font? [Make it yours](/get-started/make-it-yours) is the short way.
+Only want to use your own color or font? [Theming](/get-started/make-it-yours) is the short way.
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Swatches colors={names} /></Sample>
 
 A token works like a label on a jar. You ask for "main text", not for a certain black. When the color changes, the name stays.
 
-## Why it helps
+## Benefits
 
 <Sample><Parts /><ThemeProvider theme={clay}><Parts /></ThemeProvider></Sample>
 
 One name got another color, and both buttons followed. Nobody had to look for every button.
 
-## Three kinds of names
+## Token types
 
-| Kind | What it says |
+| Type | What it says |
 |------|--------------|
-| **Raw** | What it is, like gray, step 100 |
-| **By job** | What it is for, like the background of a quiet area |
-| **By component** | Where it is used, like the corner of a button |
+| **Primitive** | What it is, like gray, step 100 |
+| **Semantic** | What it is for, like the background of a quiet area |
+| **Component** | Where it is used, like the corner of a button |
 
-Choose a name **by job**. It fits in light and in dark, and with every brand.
+Choose a **semantic** name. It fits in light and in dark, and with every brand.
 
-## Read a name
+## Naming
 
 Names go from big to small. First comes "color", then "text", then "subtle": a color, for text, a quiet one. If you know one name, you can guess the next.
 
-## Make it helpful
+## Guidelines
 
-### Talk in names
+### Shared names
 
 Designers, writers and AI agents can all say "subtle text" and mean the same thing. Nobody has to copy a color code.
 
-### Keep the job
+### Meaning before color
 
 Don't use the color for danger because you like red. When it changes one day, your heading changes with it.
 
-## Watch out for
+## Best practices
 
-- **A name that is almost right.** If nothing fits, ask for a new one. Don't take the closest color.
-- **Raw names.** They look handy, but they don't change in dark mode.
+- **Ask for a new name if nothing fits.** Don't take the closest color.
+- **Leave primitive names alone.** They look handy, but they don't change in dark mode.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```css
 @import '@superuikit/tokens/css';
@@ -91,26 +91,26 @@ Don't use the color for danger because you like red. When it changes one day, yo
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Write `var(--name)`. Never write a hex value or a number of pixels for something that has a token.
-- Use names by job first, and names by component only to change that component.
-- Never use raw names such as `--color-gray-100` in your own styles.
+- Use semantic names first, and component names only to change that component.
+- Never use primitive names such as `--color-gray-100` in your own styles.
 - Never guess a name. Look it up in `@superuikit/tokens/json`.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Kind | Example |
+| Type | Example |
 |------|---------|
-| Raw | `color-gray-100`, `spacing-16` |
-| By job | `color-background-subtle`, `spacing-component-lg` |
-| By component | `button-radius`, `card-border` |
+| Primitive | `color-gray-100`, `spacing-16` |
+| Semantic | `color-background-subtle`, `spacing-component-lg` |
+| Component | `button-radius`, `card-border` |
 
-A name by component points to one by job, and that points to a raw one:
+A component name points to a semantic one, and that points to a primitive one:
 
 `card-border` → `color-border-default` → `color-gray-200`
 
-<h2 id="groups">All groups</h2>
+## Token groups
 
 | Starts with | Page |
 |-------------|------|
@@ -122,9 +122,9 @@ A name by component points to one by job, and that points to a raw one:
 | `shadow-`, `z-semantic-` | [Elevation](/foundations/elevation) |
 | `motion-` | [Motion](/foundations/motion) |
 | `size-` | Heights of controls, sizes of icons and widths of containers |
-| The name of a component | The Tokens part of each component page |
+| The name of a component | The Specs tab of each component page |
 
-<h2 id="files">Files</h2>
+## Files
 
 | Import | What it is |
 |--------|------------|
@@ -135,13 +135,13 @@ A name by component points to one by job, and that points to a raw one:
 
 In a copy of the project, `packages/tokens/build/tokens-studio.json` holds the tokens for Tokens Studio, a Figma plugin. We haven't tried it in Figma yet.
 
-<h2 id="change">How to change them</h2>
+## Customization
 
-- **For your app:** use `createTheme`. See [Make it yours](/get-started/make-it-yours).
+- **For your app:** use `createTheme`. See [Theming](/get-started/make-it-yours).
 - **In CSS:** set the value again in your own stylesheet, after ours.
 - **In Super UI itself:** edit `packages/tokens/src`, then run `pnpm tokens:build`.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Sizes, spaces and text are in pixels.
 - There is no component library for Figma yet.

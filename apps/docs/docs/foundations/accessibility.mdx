@@ -22,7 +22,7 @@ import { Sample } from '@site/src/components/Samples';
 Looking for one topic? See [Alternative text](/foundations/alternative-text), [Screen readers](/foundations/screen-readers) or [Text resizing](/foundations/text-resizing).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample isNarrow>
   <FormControl id="a11y-email" invalid required><FormLabel>Email</FormLabel><Input type="email" defaultValue="noor@kiln" /><FormErrorMessage>{'Add the part after the dot, like noor@kiln.example'}</FormErrorMessage></FormControl>
@@ -32,7 +32,7 @@ Looking for one topic? See [Alternative text](/foundations/alternative-text), [S
 
 Try this without your mouse. Press Tab to move, Space to tick the box and Enter to press the button. A blue ring shows where you are.
 
-## Who this is for
+## Audience
 
 - Someone who is blind and listens to the page.
 - Someone who can't hold a mouse still.
@@ -40,14 +40,16 @@ Try this without your mouse. Press Tab to move, Space to tick the box and Enter 
 
 What helps the first two nearly always helps the third.
 
-## What you get from us
+## Built-in support
 
 - Everything is made to work with a keyboard.
 - Text is easy to read on its background, with a few [exceptions](/foundations/color).
 - Fields, buttons and messages say what they are.
 - Movement stops for people who asked for less of it.
 
-## What only you can do
+## Checklist
+
+These are up to you.
 
 | Check | Ask yourself |
 |-------|--------------|
@@ -58,7 +60,7 @@ What helps the first two nearly always helps the third.
 | **Color** | Is there also a word or a sign? |
 | **Time** | Can people take as long as they need? |
 
-## Test it in five minutes
+## Testing
 
 1. Put your mouse away. Can you do everything?
 2. Can you always see where you are?
@@ -66,16 +68,16 @@ What helps the first two nearly always helps the third.
 4. Take the color away. Can you still see what is wrong?
 5. Turn on a [screen reader](/foundations/screen-readers) and listen to one page.
 
-## Watch out for
+## Best practices
 
-- **Good parts can make a bad page.** A perfect button with the word "OK" still doesn't help.
-- **Text inside a field instead of above it.** It is gone when people start to type.
-- **Leaving it until the end.** It takes longer, and people can't wait.
+- **Look at the whole page.** A perfect button with the word "OK" still doesn't help.
+- **Put a name above each field.** Text inside it is gone when people start to type.
+- **Start on the first day.** Fixing things at the end takes longer, and people can't wait.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 A page that people can move through:
 
@@ -97,7 +99,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use a real `<button>` for actions and a real link for going somewhere. Our `Button` and `Link` are.
 - Never remove the focus ring.
@@ -107,7 +109,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 - Add ARIA only when HTML can't say it. Wrong ARIA is worse than none.
 - Keep the [accessibility checker](/components/accessibility-checker) on the page while you build. It lists common mistakes.
 
-<h2 id="keyboard">Keys that work</h2>
+## Keyboard
 
 | Key | What it does |
 |-----|--------------|
@@ -117,7 +119,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 | Arrow keys | Move inside tabs, menus, lists and sliders |
 | Escape | Closes what is on top |
 
-<h2 id="goal">What we aim for</h2>
+## Standards
 
 WCAG 2.1, level AA.
 
@@ -127,14 +129,14 @@ WCAG 2.1, level AA.
 | Large text, icons and lines people need | 3:1 contrast |
 | Things to press | 44 by 44 pixels for the main controls |
 
-<h2 id="tested">What we tested</h2>
+## Test coverage
 
 - **Automatic checks:** most components have a test with axe, a tool that finds common mistakes.
 - **Keyboard:** tested in Chromium.
 - **Colors:** a script checks the contrast of the pairs we use.
 - **High contrast mode:** checked in Chromium, not on a Windows computer.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - We haven't tested with a real screen reader yet, nor in Safari, Firefox or on phones.
 - Automatic checks find only part of the problems. We don't claim that every page you make passes.

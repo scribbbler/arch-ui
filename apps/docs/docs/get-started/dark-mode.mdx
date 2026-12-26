@@ -34,10 +34,10 @@ export const Screen = () => (
 
 <PageHeader />
 
-Want other colors, not a dark page? Go to [Make it yours](/get-started/make-it-yours).
+Want other colors, not a dark page? Go to [Theming](/get-started/make-it-yours).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample>
   <ThemeProvider theme={LightTheme}><Screen /></ThemeProvider>
@@ -46,7 +46,7 @@ Want other colors, not a dark page? Go to [Make it yours](/get-started/make-it-y
 
 The same page twice. We change the colors, and everything else stays.
 
-## Decide who chooses
+## Theme options
 
 | Choice | Good for |
 |--------|----------|
@@ -56,22 +56,22 @@ The same page twice. We change the colors, and everything else stays.
 
 A switch works best with three choices: light, dark, and the same as the device.
 
-## Make it helpful
+## Testing
 
 1. Look at every page in the dark, not only the first one.
 2. Check photos and logos. A black logo is gone on a black page.
 3. Check colors you added yourself. Those don't change with ours.
 
-## Watch out for
+## Best practices
 
-- **It doesn't happen by itself.** The person building the page has to turn it on.
-- **A white flash** while a dark page opens. "Build it" shows how to stop it.
-- **Shadows** hardly show in the dark. Lighter areas show what is on top.
+- **Ask the person building the page to turn it on.** It doesn't happen by itself.
+- **Prevent a white flash** while a dark page opens. The Code tab shows how.
+- **Use lighter areas to show what is on top.** Shadows hardly show in the dark.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 This follows the device, also when people change it:
 
@@ -100,16 +100,16 @@ export function Root({ children }: { children: React.ReactNode }) {
 
 It worked if the page turns dark when you switch your device to dark.
 
-<h2 id="rules">Rules</h2>
+## Rules
 
-- Use colors by their job, such as `color-text-default`. Raw colors stay the same in the dark.
+- Use colors by their job, such as `color-text-default`. Primitive colors stay the same in the dark.
 - Use `AppProvider` for the whole page, and `ThemeProvider` for one part of it.
 - Make a second theme with `colorScheme: 'dark'` if you have your own colors.
 - Keep the choice of the person, for example in a cookie.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>No white flash</h3>
+### Flash prevention
 
 A server can't know what the device prefers. Put this in the `head`, before anything is drawn:
 
@@ -120,22 +120,21 @@ A server can't know what the device prefers. Put this in the `head`, before anyt
 </script>
 ```
 
-<h3>One dark part</h3>
+### Single section
 
 ```tsx
 <ThemeProvider theme={DarkTheme}>…</ThemeProvider>
 ```
 
-<h3>Without React</h3>
+### Plain HTML
 
 ```html
 <section data-theme="dark">…</section>
 ```
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Super UI doesn't follow the device or remember a choice by itself.
-- Shadows have the same value in light and dark.
 
 </TabItem>
 </Tabs>

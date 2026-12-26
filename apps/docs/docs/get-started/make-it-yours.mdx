@@ -1,6 +1,6 @@
 ---
-sidebar_label: Make it yours
-title: "Make it yours"
+sidebar_label: Theming
+title: "Theming"
 description: "Make Super UI look like your brand, with your color, font and corners."
 keywords: [brand, theme, theming, logo color, font, accent, density, customize, AppProvider]
 eyebrow: "Get started"
@@ -26,13 +26,13 @@ export const Parts = () => <Inline gap="spacing-component-md" align="center"><Bu
 Only want a dark page? Go to [Dark mode](/get-started/dark-mode).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Parts /></Sample>
 
 Make Super UI look like your brand. One color is often enough.
 
-## What you can change
+## Theming options
 
 | Part | What it does |
 |------|--------------|
@@ -41,37 +41,37 @@ Make Super UI look like your brand. One color is often enough.
 | **Density** | Compact makes things smaller, so more fits on the screen. |
 | **Words** | Your own words, or [another language](/get-started/right-to-left). |
 
-## Make it helpful
+## Guidelines
 
-### Start with one color
+### Brand color
 
 Pick the color of your brand. We work out the rest, like the text on a button and what it looks like when you press it.
 
 <Sample><ThemeProvider theme={kilnStreet}><Parts /></ThemeProvider></Sample>
 
-### Use color for what matters
+### Color emphasis
 
 Black and white do most of the work. Color shows people where to go next.
 
-### Check light and dark
+### Light and dark
 
 A color that looks good on white can be hard to see on black. Look at both.
 
 <Sample><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-md" background="color-background-default" radius="radius-component-md"><Parts /></Box></ThemeProvider></Sample>
 
-## Watch out for
+## Best practices
 
-- **Pale text.** It looks calm, but many people can't read it. The person building the page sees a warning.
-- **A color for everything.** If everything stands out, nothing does.
+- **Keep text dark enough to read.** Pale text looks calm, but many people can't read it. The person building the page sees a warning.
+- **Color only a few things.** If everything stands out, nothing does.
 
-## Make it work for everyone
+## Accessibility
 
 Text needs a contrast of at least 4.5:1 with what is behind it. That helps people who see less, and everyone in the sun.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -88,21 +88,21 @@ export function Root({ children }: { children: React.ReactNode }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Put one `AppProvider` around the whole app.
 - Create the theme outside the component, so it isn't made again and again.
 - Set `lang` and `dir` on the `html` element. `AppProvider` doesn't.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>A ready-made color, and more on the screen</h3>
+### Accent and density
 
 ```tsx
 <AppProvider accent="blue" density="compact">…</AppProvider>
 ```
 
-<h3>Your own words</h3>
+### Custom text
 
 Every component takes its words from here. Change the ones you need, and the others stay in English. `en_US` lists them all.
 
@@ -110,13 +110,13 @@ Every component takes its words from here. Change the ones you need, and the oth
 <AppProvider locale={{ modal: { close: 'Schließen' } }}>…</AppProvider>
 ```
 
-<h3>One section with another look</h3>
+### Section theme
 
 ```tsx
 <ThemeProvider theme={DarkTheme}>…</ThemeProvider>
 ```
 
-<h3>A class of your own</h3>
+### Custom class
 
 Your class wins over our styles, except for the text color of a link while the mouse is on it. Set that color for `:hover` too. This keeps the link styles of a page out of our components.
 
@@ -133,7 +133,7 @@ Your class wins over our styles, except for the text color of a link while the m
 
 The `colors` and `accent` of a [Button](/components/button) don't need this.
 
-<h3>Dark from the first moment</h3>
+### Server rendering
 
 A server doesn't know the look of the page until the app starts. Write it on the `html` element too, or people see a white flash. [Dark mode](/get-started/dark-mode) has more.
 
@@ -141,7 +141,7 @@ A server doesn't know the look of the page until the app starts. Write it on the
 <html lang="en" data-theme="dark">
 ```
 
-<h3>Without React</h3>
+### Plain CSS
 
 Set tokens in your own stylesheet, after ours. `@superuikit/tokens/brand-template` lists all that you can change.
 
@@ -151,7 +151,7 @@ Set tokens in your own stylesheet, after ours. `@superuikit/tokens/brand-templat
 }
 ```
 
-<h2 id="pale-text">Pale text</h2>
+## Contrast warnings
 
 While you build, the console tells you when text in your theme is hard to read:
 
@@ -161,9 +161,9 @@ While you build, the console tells you when text in your theme is hard to read:
 
 It checks page text, buttons, links, fields and messages, in themes with their own colors or accent. It says each thing once, and never in production.
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>AppProvider</h3>
+### AppProvider
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -174,7 +174,7 @@ It checks page text, buttons, links, fields and messages, in themes with their o
 | `applyToRoot` | `boolean` | `true` | Styles the whole page, also what is outside the app. Set it to false for one part of a page. |
 | `children` | `ReactNode` |  | Your app. |
 
-<h3>ThemeProvider</h3>
+### ThemeProvider
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -183,7 +183,7 @@ It checks page text, buttons, links, fields and messages, in themes with their o
 | `density` | `'comfortable' \| 'compact'` | | Like in `AppProvider`. Without it, the one around it stays. |
 | `applyToRoot` | `boolean` | `false` | Styles the whole page and not only what is inside. |
 
-<h3>Settings for createTheme</h3>
+### createTheme settings
 
 | In `primitives` | Changes |
 |-----------------|---------|
@@ -194,17 +194,10 @@ It checks page text, buttons, links, fields and messages, in themes with their o
 
 For anything else, use `overrides` with the name of a token, without the two dashes.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - A color name such as `silver`, or `var()`, can't be checked for contrast.
 - Only the pairs people read most are checked. Look at the rest yourself.
-
-<h2 id="release-notes">Release notes</h2>
-
-<h3>Unreleased</h3>
-
-- Added `AppProvider`
-- `ThemeProvider` warns about text that is hard to read
 
 </TabItem>
 </Tabs>

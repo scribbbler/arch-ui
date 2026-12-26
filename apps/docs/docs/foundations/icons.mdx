@@ -3,7 +3,7 @@ sidebar_label: Icons
 title: "Icons"
 description: "Small pictures that help people find an action fast."
 keywords: [icon, symbol, pictogram, glyph, svg, Material Symbols, search icon]
-eyebrow: "Look"
+eyebrow: "Styles"
 status: "Draft"
 hide_title: true
 ---
@@ -31,7 +31,7 @@ import { Sample } from '@site/src/components/Samples';
 Nothing to show yet on a page? An [empty state](/components/empty-state) brings its own icon and words.
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample isRow>
   <Button startEnhancer={<AddIcon size={20} />}>Add a recipe</Button>
@@ -40,25 +40,25 @@ Nothing to show yet on a page? An [empty state](/components/empty-state) brings 
 
 The word says what the button does. The icon helps people find it again next time.
 
-## Find an icon
+## Icon library
 
 <IconSearch />
 
-## Pick a look
+## Styles
 
 <Sample isRow>
   <Inline gap="spacing-component-sm" align="center"><FavoriteIcon /><Label>Outlined</Label></Inline>
   <Inline gap="spacing-component-sm" align="center"><FavoriteIcon filled /><Label>Filled</Label></Inline>
 </Sample>
 
-| Look | Choose it for |
+| Style | Choose it for |
 |------|---------------|
 | **Outlined** | Almost everything. Not sure which to pick? Start here. |
 | **Filled** | The thing that is chosen now, and signs for messages |
 
 Some icons, like a cross, have nothing to fill. Both looks are the same.
 
-### Pick a size
+### Sizes
 
 | Size | Choose it for |
 |------|---------------|
@@ -66,9 +66,9 @@ Some icons, like a cross, have nothing to fill. Both looks are the same.
 | **Medium** | Icons in buttons and fields |
 | **Small** | Icons next to small text |
 
-## Make it helpful
+## Guidelines
 
-### Add a word
+### Labels
 
 People agree on very few icons: a cross to close, a magnifying glass to search. For the rest, use a word too.
 
@@ -77,25 +77,25 @@ People agree on very few icons: a cross to close, a magnifying glass to search. 
   <Guidance.Dont description="Is it hot, popular or dangerous? People have to guess."><Button kind="secondary" shape="square" aria-label="Plan a firing"><LocalFireDepartmentIcon size={20} /></Button></Guidance.Dont>
 </Guidance.Grid>
 
-### Use one icon for one meaning
+### Consistency
 
 If a bin removes a recipe, don't use it to empty a form as well.
 
-## Watch out for
+## Best practices
 
-- **An icon in front of every line.** Then nobody looks at them anymore.
-- **Pictures that differ by country.** A post box or a hand sign means something else elsewhere.
+- **Use an icon only where it helps.** With one in front of every line, nobody looks at them anymore.
+- **Choose pictures that people know everywhere.** A post box or a hand sign means something else in another country.
 
-## Make it work for everyone
+## Accessibility
 
 - An icon next to a word is silent. People who listen to the page hear the word only.
 - A button with only an icon needs a name they can hear. Say what it does: "Close", not "Cross".
 - Arrows that point forward turn around by themselves in languages that read from the right.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -117,66 +117,60 @@ export function RecipeActions({ onAdd, onClose }: { onAdd: () => void; onClose: 
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Import from `@superuikit/icons/AddIcon`, one icon at a time. The full list makes a development server slow.
 - Set `aria-label` on the button, not on the icon in it.
 - Set `aria-label` on the icon only when it stands alone and means something.
 - Never put `onClick` on an icon. Put the icon in a `Button`.
 - Leave `color` out, so the icon takes the color of its text.
+- Set `rtl={false}` on an icon that shouldn't turn around in right-to-left pages.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| Outlined | `<FavoriteIcon />` |
-| Filled | `<FavoriteIcon filled />` |
-| Small, medium, large | `size={16}`, `size={20}`, `size={24}` |
+## Icon names
 
 Names come from Google's Material Symbols: `calendar_month` is `CalendarMonthIcon`. A name that starts with a digit gets an underscore, such as `_360Icon`.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `size` | `16 \| 20 \| 24` | `24` | Width and height in pixels |
-| `filled` | `boolean` | `false` | The solid look |
+| `size` | `16 \| 20 \| 24` | `24` | Width and height in pixels: small, medium and large |
+| `filled` | `boolean` | `false` | The filled style |
 | `color` | `string` | `'currentColor'` | Any CSS color. Use a token. |
 | `aria-label` | `string` | | The name of an icon that stands alone |
 | `rtl` | `boolean` | Set for each icon | Turns the icon around in right-to-left pages |
 
 Other SVG attributes and `ref` go to the `<svg>`.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>Your own icon</h3>
+### Custom icons
 
 Every place for an icon takes any React element, so your own SVG works too. Draw it with `currentColor`, and set `aria-hidden="true"`.
 
-<h2 id="tokens">Tokens</h2>
+## Tokens
 
 Colors for an icon that stands apart from text:
 
 | Token | Light | Dark | For |
 |-------|-------|------|-----|
-| `color-icon-default` | `#000000` | `#DEDEDE` | Main icons |
-| `color-icon-subtle` | `#727272` | `#ABABAB` | Quiet icons |
+| `color-icon-default` | `#000000` | `#DEDEDE` | Default icons |
+| `color-icon-subtle` | `#727272` | `#ABABAB` | Subtle icons |
 | `color-icon-danger` | `#DE1135` | `#FC7F79` | Danger |
 | `color-icon-warning` | `#9F6402` | `#D79900` | Warning |
 | `color-icon-success` | `#0E8345` | `#06C167` | Success |
 | `color-icon-info` | `#276EF1` | `#6DAAFB` | Info |
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - There are three sizes. Drawings have one line thickness, made for 24px.
 - Older names such as `PlusIcon` still work, but are marked as deprecated. The search finds icons by both names.
 
-<h2 id="accessibility">Accessibility</h2>
+## Screen readers
 
 - An icon is hidden from screen readers until it has an `aria-label`. Then it is an image with that name.
-- Icons that point forward or back turn around in right-to-left pages. Set `rtl={false}` to stop it.
 
-<h2 id="license">License</h2>
+## License
 
 Icons come from Google's Material Symbols, under Apache License 2.0. You can use them in products you sell.
 

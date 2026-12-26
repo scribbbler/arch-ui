@@ -1,8 +1,8 @@
 ---
-sidebar_label: Lots of data
-title: "Lots of data"
+sidebar_label: Data tables
+title: "Data tables"
 description: "Help people find, compare and change things in a long list or a big table."
-keywords: [table, data, grid, list, filter, search, sort, pages, select rows, bulk actions, dashboard]
+keywords: [lots of data, table, data, grid, list, filter, search, sort, pages, select rows, bulk actions, dashboard]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
@@ -41,13 +41,13 @@ export const Firings = () => (
 Want to show a trend, not every number? Use a [chart](/components/charts).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Firings /></Sample>
 
 Search, sort by the number of pots, and tick two rows. A bar appears with what you can do.
 
-## Choose how to show it
+## Display options
 
 | People want to | Use |
 |----------------|-----|
@@ -57,7 +57,7 @@ Search, sort by the number of pots, and tick two rows. A bar appears with what y
 | Choose by picture | [Cards](/components/card) |
 | See what goes up or down | [Charts](/components/charts) |
 
-## The steps
+## Steps
 
 1. **Ask what people look for.** That is your first column.
 2. **Show five or six columns.** Put the rest on a page of its own.
@@ -65,14 +65,14 @@ Search, sort by the number of pots, and tick two rows. A bar appears with what y
 4. **Let people make it shorter.** Search for a name, filter for a kind.
 5. **Let people act.** On one row, or on many at once.
 
-## Let people pick rows
+## Row selection
 
 - **Say how many,** right where the actions are. "3 selected" stops mistakes.
 - **"Select all" takes this page first.** Our table then offers all pages, as a second step.
 - **Hide actions that don't fit.** If nothing can be done with a pick, leave the checkboxes out.
 - **Ask or offer undo** before many things go away. See [Confirm and undo](/patterns/confirm-and-undo).
 
-## Pages, or more on the same page
+## Pagination
 
 | Way | Good for |
 |-----|----------|
@@ -80,22 +80,22 @@ Search, sort by the number of pots, and tick two rows. A bar appears with what y
 | **Show more** | Looking around, without a goal |
 | **All rows in a frame that scrolls** | Work where people compare all day |
 
-## What can go wrong
+## Best practices
 
-- **Nothing found, and an empty screen.** Say which search gave nothing, and offer to clear it.
-- **Numbers that don't line up.** Put them at the end of the column. Give them all the same number of digits after the dot.
-- **A table on a phone.** It scrolls sideways. If people often use a phone, a list is better.
-- **The picks are gone** after going to the next page. Ours stay.
+- **Never leave an empty screen.** Say which search gave nothing, and offer to clear it.
+- **Line up the numbers.** Put them at the end of the column, all with the same number of digits after the dot.
+- **Use a list if people often use a phone.** A table scrolls sideways there.
+- **Keep the chosen rows** when people go to the next page. Ours stay.
 
-## Make it work for everyone
+## Accessibility
 
 - Give the table a name, so people who listen know which one they are in.
 - Make the first column name the row. It is read with every other cell.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -132,14 +132,14 @@ export function Firings({ firings, onPrint }: FiringsProps) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `caption`, and `isRowHeader` on one column.
 - Set `getRowName`, so each checkbox has a clear name.
 - Give every row an `id`. Picks then stay right when rows move.
 - Write `columns` outside the component.
 
-<h2 id="how-many">How many rows</h2>
+## Large datasets
 
 | Rows | Use |
 |------|-----|
@@ -149,7 +149,7 @@ export function Firings({ firings, onPrint }: FiringsProps) {
 
 [Data table](/components/data-table) has the code for each.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - It sorts by one column at a time.
 - With `isServerDriven`, people can't pick the rows of all pages at once.

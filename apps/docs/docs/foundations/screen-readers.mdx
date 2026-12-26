@@ -17,7 +17,7 @@ import PageHeader from '@site/src/components/PageHeader';
 Writing words for a picture? Go to [Alternative text](/foundations/alternative-text).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 | On the screen | What people hear, more or less |
 |---------------|--------------------------------|
@@ -27,7 +27,7 @@ Writing words for a picture? Go to [Alternative text](/foundations/alternative-t
 
 Each screen reader says it a little differently. They all need the same: a name, and what kind of thing it is.
 
-## How people use one
+## Navigation
 
 Most people don't listen from start to end. They jump:
 
@@ -37,21 +37,21 @@ Most people don't listen from start to end. They jump:
 
 So each part has to make sense by itself.
 
-## Make it helpful
+## Guidelines
 
-### Give every part a clear name
+### Accessible names
 
 Five links called "Read more" sound the same. "Read about bisque firing" doesn't.
 
-### Say it when something changes
+### Announcements
 
 People may not notice a message in the corner. Our toasts, snackbars and error texts are spoken when they appear. If you change part of a page yourself, ask for an announcement.
 
-### Keep it short
+### Fewer announcements
 
 Don't announce every small change. It interrupts what people are listening to.
 
-## On a phone
+## Mobile screen readers
 
 Test on a phone too. People touch there instead of type, so other things go wrong.
 
@@ -65,21 +65,21 @@ Test on a phone too. People touch there instead of type, so other things go wron
 
 Check that nothing needs a drag, a long press or a shake as the only way. Our [draggable list](/components/draggable-list) can show buttons for it too. Turn them on.
 
-## Try it yourself
+## Testing
 
 1. Turn on the screen reader. On a Mac, press Command and F5.
 2. Look away from the screen, or turn it off.
 3. Find one class and book it.
 4. Write down where you got lost. That is what to fix.
 
-## Watch out for
+## Best practices
 
-- **We haven't tested with real screen readers yet.** We built for them, and checked what the browser tells them. Test your own pages.
+- **Test your own pages.** We built for screen readers and checked what the browser tells them. We haven't tested with real ones yet.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 Say something that changed on the page:
 
@@ -102,7 +102,7 @@ export function AddClay({ onAdd }: { onAdd: () => void }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Give every control a name: with its text, a `FormLabel` or `aria-label`.
 - Start an `aria-label` with the words on the screen. People who speak to their device say those.
@@ -112,9 +112,9 @@ export function AddClay({ onAdd }: { onAdd: () => void }) {
 - Use headings in order, one `h1` on a page.
 - Never set `aria-hidden` on something that can take focus.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>Words only for listeners</h3>
+### Hidden text
 
 ```tsx
 <Link href="/classes/12">
@@ -122,13 +122,13 @@ export function AddClay({ onAdd }: { onAdd: () => void }) {
 </Link>
 ```
 
-<h3>Urgent news</h3>
+### Urgent announcements
 
 ```tsx
 announce('The kiln is too hot. Turn it off now.', { isUrgent: true });
 ```
 
-<h2 id="spoken">What our components say by themselves</h2>
+## Built-in announcements
 
 | Component | When | How |
 |-----------|------|-----|
@@ -138,7 +138,7 @@ announce('The kiln is too hot. Turn it off now.', { isUrgent: true });
 | `Spinner` | When it appears | "Loading", or your own words |
 | Data table | After sorting, searching or a new page | After what is being read |
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Not tested yet with VoiceOver, TalkBack, NVDA or JAWS.
 - Built-in words are in English until you change them. See [Writing](/foundations/writing).

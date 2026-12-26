@@ -3,7 +3,7 @@ sidebar_label: Corner radius
 title: "Corner radius"
 description: "Round corners make parts look soft and easy to press. Bigger parts get rounder corners."
 keywords: [rounded corners, border radius, round, pill, square, shape]
-eyebrow: "Look"
+eyebrow: "Styles"
 status: "Draft"
 hide_title: true
 ---
@@ -35,28 +35,28 @@ export const Parts = () => <Inline gap="spacing-component-md"><Button>Book a cla
 Looking for the line around something? Go to [Border](/foundations/border).
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Boxes items={corners} /></Sample>
 
 You rarely choose a corner yourself. Every part already has the right one.
 
-## Pick a corner
+## Sizes
 
-| Corner | Choose it for |
+| Size | Choose it for |
 |--------|---------------|
 | **Small** | Small things, like a checkbox or a tooltip |
 | **Medium** | Things people press or fill in, like buttons and fields. Not sure? Start here. |
 | **Large** | Things that hold other things, like cards and dialogs |
 | **Full** | Round things, like a person's picture or a count |
 
-## Make it helpful
+## Guidelines
 
-### Match what is inside
+### Nested corners
 
 A part inside a card gets a smaller corner than the card. The two lines then follow each other.
 
-### Change them all at once
+### Customization
 
 Corners say something about your product. Round feels friendly, and straight feels strict. Change them in one place.
 
@@ -64,19 +64,19 @@ Corners say something about your product. Round feels friendly, and straight fee
 
 People's pictures stay round in this example, because only the first three corners changed.
 
-## Watch out for
+## Best practices
 
-- **Large corners on small things.** A tag turns into a pill, and people may think it is a button.
-- **Pictures that stick out.** If a photo fills a card, its corners need to be cut too. Our card does this for you.
+- **Give small things small corners.** With large ones a tag turns into a pill, and people may think it is a button.
+- **Cut the corners of a photo that fills a card.** Our card does this for you.
 
-## Make it work for everyone
+## Accessibility
 
 A corner has no meaning for people who don't see it. Never use a different shape as the only sign.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -101,13 +101,13 @@ export function App() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
-- Use `radius-component-*`. Never use a raw step such as `radius-xl` in your own parts.
+- Use `radius-component-*`. Never use a primitive step such as `radius-xl` in your own parts.
 - Use `overrides` to set each corner. `baseRadius` gives small and medium the same one, and leaves large as it is.
 - Always write a unit, also for zero: `0px`.
 
-<h2 id="tokens">Tokens</h2>
+## Tokens
 
 | Token | Value | For |
 |-------|-------|-----|
@@ -118,7 +118,7 @@ export function App() {
 
 Most components also have a token of their own, such as `button-radius` or `card-radius`. Set it to change one kind of part.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - `Box` takes one corner for all four sides.
 - Corners don't change with the density or the screen size.

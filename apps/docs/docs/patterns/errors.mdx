@@ -1,8 +1,8 @@
 ---
-sidebar_label: Errors
-title: "When something goes wrong"
+sidebar_label: Error handling
+title: "Error handling"
 description: "How to say what happened and help people go on. Also how to choose a message."
-keywords: [error, failure, warning, alert, message, notification, 404, offline, try again, success]
+keywords: [when something goes wrong, errors, error, failure, warning, alert, message, notification, 404, offline, try again, success]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
@@ -33,13 +33,13 @@ export const Classes = () => {
 Is a field filled in wrong? [Forms](/patterns/forms) shows a whole form with its errors.
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Classes /></Sample>
 
 It says what is wrong, that nothing is lost, and what to do now.
 
-## The steps
+## Steps
 
 1. **Try to prevent it.** A date picker can't give a date that doesn't exist.
 2. **Say it where it happened.** Next to the field, or in the place of the list.
@@ -47,7 +47,7 @@ It says what is wrong, that nothing is lost, and what to do now.
 4. **Say what they can do.** Try again, change something, or call you.
 5. **Keep their work.** Nobody should have to type it twice.
 
-## Choose a message
+## Message types
 
 This works for good news too.
 
@@ -64,7 +64,7 @@ This works for good news too.
 
 **Don't put bad news only in a message that goes away.** People may be looking at something else.
 
-## Choose the words
+## Content guidelines
 
 <Guidance.Grid>
   <Guidance.Do description="It names the problem and the way out."><Alert variant="danger" title="We couldn't save your recipe" description="You are offline. We'll keep it on this page until you are back." /></Guidance.Do>
@@ -80,23 +80,23 @@ This works for good news too.
 
 Only promise what is true. Don't write "saved" if it isn't.
 
-## What can go wrong
+## Best practices
 
-- **"Try again" never works.** After two times, offer another way.
-- **Five messages at once.** Join them into one.
-- **It takes over the whole page** because of one small part. Show the rest.
-- **Everything is red.** Keep it for things that really stopped people.
+- **Offer another way after two tries.** "Try again" doesn't always work.
+- **Show one message.** If five things failed, join them.
+- **Keep the rest of the page.** One small part that failed shouldn't take over everything.
+- **Keep red for things that really stopped people.** If everything is red, nothing stands out.
 
-## Make it work for everyone
+## Accessibility
 
 - Red isn't enough. Always write what is wrong.
 - Give people time. Let bad news stay until they close it.
 - Tell listeners too. Our messages are spoken when they appear.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -128,22 +128,22 @@ export function Classes({ classes, hasFailed, isTrying, onTryAgain }: ClassesPro
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `invalid` on `FormControl` for a mistake in a field. Don't use an `Alert` for it.
 - Use `duration: 0` for a toast with bad news, so it stays.
 - Never show the text of an exception to people. Write it to your log.
 - Keep the rest of the page working when one part fails.
 
-<h2 id="names">Names in code</h2>
+## Variants
 
-| Message | Code for bad news |
+| Component | For bad news |
 |---------|-------------------|
 | Alert, Banner, Toast | `variant="danger"` |
 | Snackbar, System banner | `variant="error"` |
 | Empty state | `kind="error"` |
 
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Bad news has the role `alert`, so it is spoken right away. Other messages have `status` and wait.
 - A message has to appear after the page is there. One that was there from the start may not be spoken.

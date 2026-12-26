@@ -3,7 +3,7 @@ sidebar_label: Elevation
 title: "Elevation"
 description: "A shadow shows that something floats above the page, like a menu or a dialog."
 keywords: [shadow, depth, layers, z-index, floating, drop shadow]
-eyebrow: "Look"
+eyebrow: "Styles"
 status: "Draft"
 hide_title: true
 ---
@@ -17,10 +17,10 @@ import PageHeader from '@site/src/components/PageHeader';
 import { Sample, Boxes } from '@site/src/components/Samples';
 
 export const heights = [
-  { name: 'Low', shadow: 'shadow-component-sm' },
-  { name: 'Middle', shadow: 'shadow-component-md' },
-  { name: 'High', shadow: 'shadow-component-lg' },
-  { name: 'Highest', shadow: 'shadow-overlay' },
+  { name: 'Small', shadow: 'shadow-component-sm' },
+  { name: 'Medium', shadow: 'shadow-component-md' },
+  { name: 'Large', shadow: 'shadow-component-lg' },
+  { name: 'Overlay', shadow: 'shadow-overlay' },
 ];
 
 <PageHeader />
@@ -28,54 +28,54 @@ export const heights = [
 Only want to set something apart from the page? A [border](/foundations/border) or some [space](/foundations/spacing) is calmer.
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Boxes items={heights} /></Sample>
 
 The page itself is flat. A shadow means that something came on top, and will go away again.
 
-## Pick a height
+## Levels
 
-| Height | Choose it for |
+| Level | Choose it for |
 |--------|---------------|
 | **None** | Everything that is part of the page, also cards |
-| **Low** | Small marks, like a place on a map |
-| **Middle** | Controls that float over a map or photo |
-| **High** | Things people open for a moment, like a menu or a message |
-| **Highest** | Things that take over, like a dialog |
+| **Small** | Small marks, like a place on a map |
+| **Medium** | Controls that float over a map or photo |
+| **Large** | Things people open for a moment, like a menu or a message |
+| **Overlay** | Things that take over, like a dialog |
 
-## Make it helpful
+## Guidelines
 
-### Keep cards flat
+### Cards
 
 A page with ten floating cards has no quiet place. Our cards have a thin line and no shadow.
 
 <Sample><Card><CardBody>Wheel throwing for beginners, Saturday at ten</CardBody></Card></Sample>
 
-### Trust the order
+### Stacking order
 
 When two things open at once, the right one is on top. A message covers a dialog, and a dialog covers a menu that belongs to the page.
 
-### Look at it in the dark
+### Dark mode
 
 <Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-xl" background="color-background-default" radius="radius-component-md"><Boxes items={heights.slice(2)} /></Box></ThemeProvider></Sample>
 
 Shadows stay dark, and are stronger here. They are still hard to see, so what floats also has a lighter background. If it has no border, it gets a thin light edge.
 
-## Watch out for
+## Best practices
 
-- **A shadow alone is hard to see in the dark.** Don't count on it there.
-- **One floating thing on top of another** is hard to follow. Close the first one.
+- **Use a lighter background in the dark too.** A shadow alone is hard to see there.
+- **Float one thing at a time.** Close the first one before the next one opens.
 
-## Make it work for everyone
+## Accessibility
 
 - People who zoom in may not see that something opened. Our menus and dialogs also move the keyboard there.
 - Some people turn on high contrast, and all shadows go away. A thin edge should stay.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```css
 .map-note {
@@ -92,30 +92,20 @@ Shadows stay dark, and are stronger here. They are still hard to see, so what fl
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use a component that floats, such as `Popover` or `Menu`, before you make your own.
 - Use a `shadow-floating-` token if the thing has no border. It adds the light edge in dark mode.
 - Always pair a shadow with `color-surface-raised` or `color-surface-overlay`, so it also works in dark mode.
 - Never write a `z-index` number yourself. Use the names below.
 
-<h2 id="names">Names in code</h2>
+## Tokens
 
-| Name | Code |
-|------|------|
-| None | `shadow-component-none` |
-| Low | `shadow-component-sm` |
-| Middle | `shadow-component-md` |
-| High | `shadow-component-lg` |
-| Middle and high, without a border | `shadow-floating-sm`, `shadow-floating-lg` |
-| Highest | `shadow-overlay` |
-
-<h2 id="tokens">Tokens</h2>
-
-<h3>Shadows</h3>
+### Shadows
 
 | Token | Value | For |
 |-------|-------|-----|
+| `shadow-component-none` | No shadow | Everything that is part of the page |
 | `shadow-component-sm` | 0 1px 4px hsla(0, 0%, 0%, 0.16) | Place markers on a map |
 | `shadow-component-md` | 0 2px 8px hsla(0, 0%, 0%, 0.16) | Map controls and labels |
 | `shadow-component-lg` | 0 4px 16px hsla(0, 0%, 0%, 0.16) | Menu, popover, toast and snackbar |
@@ -126,7 +116,7 @@ Shadows stay dark, and are stronger here. They are still hard to see, so what fl
 
 These are the values in light mode. In dark mode, shadows are 60 to 80% black. The floating ones, the overlay and the sheet also have a white edge of 1 pixel at 20%.
 
-<h3>Backgrounds</h3>
+### Backgrounds
 
 | Token | Light | Dark | For |
 |-------|-------|------|-----|
@@ -135,7 +125,7 @@ These are the values in light mode. In dark mode, shadows are 60 to 80% black. T
 | `color-surface-overlay` | `#FFFFFF` | `#292929` | Dialogs, drawers and sheets |
 | `color-surface-sunken` | `#F3F3F3` | `#000000` | An area behind the page |
 
-<h3>Order</h3>
+### Z-index
 
 A higher number is on top.
 
@@ -149,11 +139,11 @@ A higher number is on top.
 | `z-semantic-toast` | 600 | Toast and snackbar |
 | `z-semantic-tooltip` | 700 | Tooltip |
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - An element with `transform` or its own `z-index` starts a new order. What is inside it can't come out on top.
 
-<h2 id="accessibility">Accessibility</h2>
+## Screen readers
 
 A shadow has no meaning for screen readers. A floating part needs a role and a name, and its components have both.
 

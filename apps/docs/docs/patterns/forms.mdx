@@ -59,13 +59,13 @@ export const Booking = () => {
 Looking for one field? See [Form field](/components/form-field) and the pages below it in the menu.
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample isNarrow><Booking /></Sample>
 
 Press the button with nothing filled in. You go to the first field that needs you, and it says what to do.
 
-## The steps
+## Steps
 
 1. **Write down what you need to know.** Then cross out what you can do without. Each question makes some people leave.
 2. **Put questions in the order of a conversation.** Name first, small print last.
@@ -74,7 +74,7 @@ Press the button with nothing filled in. You go to the first field that needs yo
 5. **Name the button after what it does.** "Book the class", not "Submit".
 6. **Say that it worked,** and what comes next.
 
-## Choose how people pick something
+## Selection controls
 
 | People choose | Use |
 |---------------|-----|
@@ -90,15 +90,15 @@ Press the button with nothing filled in. You go to the first field that needs yo
 - **Put the most common answer first.** If there is none, use the alphabet.
 - **Add "None of these"** if that can be true. A radio can't be turned off again.
 
-## What can go wrong
+## Best practices
 
-- **An error while people are still typing.** Wait until they leave the field or press the button.
-- **A gray button that doesn't say why.** Let people press it, and then tell them what is missing.
-- **Everything is gone after a mistake.** Keep what people wrote.
-- **The hint sits inside the field.** It is gone as soon as they type. Put it above or below.
-- **One long page.** Cut it into parts, and show [how far people are](/components/progress-steps).
+- **Wait with an error.** Show it when people leave the field or press the button, not while they type.
+- **Let people press the button.** Then tell them what is missing. A gray button doesn't say why.
+- **Keep what people wrote,** also after a mistake.
+- **Put a hint above or below the field.** Inside it, the hint is gone as soon as they type.
+- **Cut a long page into parts,** and show [how far people are](/components/progress-steps).
 
-## Make it work for everyone
+## Accessibility
 
 - Give every field a name that stays in view.
 - Mark what people can skip, if most fields are needed.
@@ -106,9 +106,9 @@ Press the button with nothing filled in. You go to the first field that needs yo
 - Never ask for the same thing twice.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -159,7 +159,7 @@ export function BookingForm({ onBook }: { onBook: (data: FormData) => void }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Put each field in its own `FormControl`, and set `required` and `invalid` there.
 - Use a real `<form>` and a `Button` with `type="submit"`, so Enter works.
@@ -167,7 +167,7 @@ export function BookingForm({ onBook }: { onBook: (data: FormData) => void }) {
 - Set `autoComplete` on every field about a person.
 - Always check again on your server.
 
-<h2 id="receives">What a form receives</h2>
+## Submitted values
 
 Give a field a `name`, and its value goes with the form. It is the same in every language.
 
@@ -188,12 +188,12 @@ Give a field a `name`, and its value goes with the form. It is the same in every
 - While a date, time or number is wrong, the form sends the last good one.
 - [Payment cards](/components/payment-card), [files](/components/file-upload) and [segmented controls](/components/segmented-control) send nothing.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Super UI doesn't check answers or move to the first mistake. The example does both.
 - There is no ready list of all mistakes for the top of a form. Use an [Alert](/components/alert) with links if a form is long.
 
-<h2 id="accessibility">Accessibility</h2>
+## Screen readers
 
 - `FormErrorMessage` is spoken when it appears, and belongs to its field.
 - `RadioGroup` and `CheckboxGroup` have a `legend`. It is read before the choices.
