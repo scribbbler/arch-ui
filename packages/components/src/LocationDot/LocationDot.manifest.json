@@ -28,6 +28,11 @@
       "default": "dot",
       "description": "'arrow' is for finding the way, when the direction matters most."
     },
+    "size": {
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "description": "How large the drawing is."
+    },
     "heading": {
       "type": "number",
       "default": "undefined",
@@ -73,6 +78,8 @@
     "location-dot-fill",
     "location-dot-fill-lost",
     "location-dot-size",
+    "location-dot-size-large",
+    "location-dot-size-small",
     "radius-component-full",
     "size-track-medium"
   ],

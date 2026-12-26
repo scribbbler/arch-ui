@@ -23,6 +23,14 @@
     "accuracy-border": {
       "$value": "{color.accent.border}",
       "$type": "color"
+    },
+    "size-small": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    },
+    "size-large": {
+      "$value": "{size.slot.large}",
+      "$type": "dimension"
     }
   }
 }

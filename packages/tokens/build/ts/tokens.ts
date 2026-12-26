@@ -1017,6 +1017,8 @@ export const tokens = {
   "locationDotFillLost": "var(--location-dot-fill-lost)",
   "locationDotAccuracy": "var(--location-dot-accuracy)",
   "locationDotAccuracyBorder": "var(--location-dot-accuracy-border)",
+  "locationDotSizeSmall": "var(--location-dot-size-small)",
+  "locationDotSizeLarge": "var(--location-dot-size-large)",
   "mapControlsBg": "var(--map-controls-bg)",
   "mapControlsBorder": "var(--map-controls-border)",
   "mapControlsRadius": "var(--map-controls-radius)",

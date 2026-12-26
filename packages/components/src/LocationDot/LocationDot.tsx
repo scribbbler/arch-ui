@@ -6,12 +6,15 @@ import './LocationDot.css';
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type LocationDotKind = 'dot' | 'arrow';
+export type LocationDotSize = 'sm' | 'md' | 'lg';
 
 export interface LocationDotProps {
   /** Where someone is, in pixels. Leave it out if the map places the dot. */
   position?: MapPosition;
   /** `arrow` is for finding the way, when the direction matters most. Defaults to 'dot'. */
   kind?: LocationDotKind;
+  /** How large the drawing is. Defaults to 'md'. */
+  size?: LocationDotSize;
   /** Which way someone faces, in degrees clockwise from the top of the map. */
   heading?: number;
   /** How far off the place can be, in pixels. Draws a circle. */
@@ -39,7 +42,7 @@ const ARROW = 'M24 8 L36 37 L24 31 L12 37 Z';
  * <LocationDot position={{ x: 120, y: 80 }} accuracyRadius={40} heading={90} />
  */
 const LocationDot = forwardRef<HTMLDivElement, LocationDotProps>(function LocationDot(
-  { position, kind = 'dot', heading, accuracyRadius = 0, isLost = false, labels: labelsProp, className },
+  { position, kind = 'dot', size = 'md', heading, accuracyRadius = 0, isLost = false, labels: labelsProp, className },
   ref
 ) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
@@ -61,7 +64,7 @@ const LocationDot = forwardRef<HTMLDivElement, LocationDotProps>(function Locati
   return (
     <div
       ref={ref}
-      className={['superui-location-dot', isLost && 'superui-location-dot--lost', placed.className, className]
+      className={['superui-location-dot', size !== 'md' && `superui-location-dot--${size}`, isLost && 'superui-location-dot--lost', placed.className, className]
         .filter(Boolean)
         .join(' ')}
       style={style}

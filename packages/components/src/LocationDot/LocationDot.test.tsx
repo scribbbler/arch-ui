@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
 import { LocationDot } from './LocationDot';
 
 const name = () => screen.getByRole('img').getAttribute('aria-label');
@@ -44,6 +45,18 @@ describe('LocationDot', () => {
     const { container } = render(<LocationDot kind="arrow" />);
     expect(container.querySelector('circle')).toBeNull();
     expect(container.querySelector('path')).toBeInTheDocument();
+  });
+
+  it('comes in three sizes, around the same place', () => {
+    const resolve = createStyleResolver(['LocationDot/LocationDot.css']);
+    const { container, rerender } = render(<LocationDot kind="arrow" size="sm" />);
+    const root = () => container.firstChild as Element;
+    expect(resolve(root(), 'inline-size')).toBe('var(--location-dot-size-small)');
+    rerender(<LocationDot kind="arrow" size="lg" position={{ x: 1, y: 2 }} />);
+    expect(resolve(root(), 'inline-size')).toBe('var(--location-dot-size-large)');
+    expect((root() as HTMLElement).style.getPropertyValue('--superui-map-anchor-x')).toBe('50%');
+    rerender(<LocationDot />);
+    expect(resolve(root(), 'inline-size')).toBe('var(--location-dot-size)');
   });
 
   it('passes ref, className and position', () => {

@@ -484,6 +484,7 @@ export {
   DEFAULT_LOCATION_DOT_LABELS,
   type LocationDotProps,
   type LocationDotKind,
+  type LocationDotSize,
   type LocationDotLabels,
 } from "./LocationDot";
 export { MapRoute, getMapRoutePoint, type MapRouteProps, type MapRouteVariant } from "./MapRoute";

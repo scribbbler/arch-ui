@@ -8,6 +8,7 @@ const meta = {
   component: LocationDot,
   argTypes: {
     kind: { control: 'select', options: ['dot', 'arrow'] },
+    size: { control: 'select', options: ['sm', 'md', 'lg'] },
     heading: { control: { type: 'range', min: 0, max: 360 } },
     position: { control: false },
   },
@@ -32,3 +33,17 @@ const Dots = () => (
 
 export const OnALightMap: Story = { render: () => <PictureMap tone="light"><Dots /></PictureMap> };
 export const OnADarkMap: Story = { render: () => <PictureMap tone="dark"><Dots /></PictureMap> };
+
+const Sizes = () => (
+  <>
+    {(['sm', 'md', 'lg'] as const).map((size, i) => (
+      <React.Fragment key={size}>
+        <LocationDot kind="arrow" size={size} heading={45} position={{ x: 60 + i * 100, y: 80 }} />
+        <LocationDot size={size} heading={45} position={{ x: 60 + i * 100, y: 190 }} />
+      </React.Fragment>
+    ))}
+  </>
+);
+
+export const SizesOnALightMap: Story = { render: () => <PictureMap tone="light"><Sizes /></PictureMap> };
+export const SizesOnADarkMap: Story = { render: () => <PictureMap tone="dark"><Sizes /></PictureMap> };

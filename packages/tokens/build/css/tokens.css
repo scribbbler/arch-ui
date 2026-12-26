@@ -1017,6 +1017,8 @@
   --location-dot-fill-lost: var(--color-border-control);
   --location-dot-accuracy: var(--color-background-active);
   --location-dot-accuracy-border: var(--color-accent-border);
+  --location-dot-size-small: var(--size-icon-xlarge);
+  --location-dot-size-large: var(--size-slot-large);
   --map-controls-bg: var(--color-surface-raised);
   --map-controls-border: var(--color-border-control);
   --map-controls-radius: var(--radius-component-md);
@@ -2378,6 +2380,8 @@
   --location-dot-fill-lost: var(--color-border-control);
   --location-dot-accuracy: var(--color-background-active);
   --location-dot-accuracy-border: var(--color-accent-border);
+  --location-dot-size-small: var(--size-icon-xlarge);
+  --location-dot-size-large: var(--size-slot-large);
   --map-controls-bg: var(--color-surface-raised);
   --map-controls-border: var(--color-border-control);
   --map-controls-radius: var(--radius-component-md);

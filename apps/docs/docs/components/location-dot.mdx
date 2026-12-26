@@ -48,6 +48,20 @@ The dot answers "where am I?". Around it, you can show how sure that is and whic
 | **Arrow**<br /><small>`arrow`</small> | People follow a route, and the direction matters most. |
 | **Hollow**<br /><small>`isLost`</small> | The signal is gone. This is the last place you know. |
 
+### Pick a size
+
+<Demo>
+  <PictureMap>
+    <LocationDot position={{ x: 60, y: 160 }} kind="arrow" size="sm" heading={45} />
+    <LocationDot position={{ x: 160, y: 160 }} kind="arrow" heading={45} />
+    <LocationDot position={{ x: 270, y: 160 }} kind="arrow" size="lg" heading={45} />
+  </PictureMap>
+</Demo>
+
+- **Small** for a little map in a card.
+- **Medium** for most maps.
+- **Large** while people follow a route and only glance at the screen.
+
 For other people or things on the map, use a [map marker](./map-markers).
 
 ## Watch out for
@@ -105,6 +119,7 @@ export function YouAreHere() {
 |------|------|---------|-------------|
 | `position` | `MapPosition` |  | Where someone is, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
 | `kind` | `'dot' \| 'arrow'` | `'dot'` | 'arrow' is for finding the way, when the direction matters most. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | How large the drawing is. |
 | `heading` | `number` |  | Which way someone faces, in degrees clockwise from the top of the map. |
 | `accuracyRadius` | `number` | `0` | How far off the place can be, in pixels. Draws a circle. |
 | `isLost` | `boolean` | `false` | There is no signal, so this is the last known place. Hides the circle and the direction. |
@@ -134,7 +149,7 @@ export function YouAreHere() {
 | `location-dot-fill`, `location-dot-casing` | Dot and its edge |
 | `location-dot-fill-lost` | Edge without a signal |
 | `location-dot-accuracy`, `location-dot-accuracy-border` | Circle |
-| `location-dot-size` | Room for the drawing |
+| `location-dot-size`, `-small`, `-large` | Room for the drawing: 48, 32 and 64px |
 
 <h2 id="release-notes">Release notes</h2>
 
