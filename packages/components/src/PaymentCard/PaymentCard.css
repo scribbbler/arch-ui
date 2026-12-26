@@ -27,7 +27,7 @@
 .superui-payment-card__indicator {
   position: absolute;
   inset-inline-start: var(--spacing-field-padding-x);
-  color: var(--color-field-text);
+  color: var(--color-text-subtle);
   pointer-events: none;
 }
 

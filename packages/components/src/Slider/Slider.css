@@ -63,11 +63,12 @@
 .superui-slider__value {
   flex: none;
   padding-block: var(--spacing-component-xs);
-  padding-inline: var(--spacing-component-sm);
-  border-radius: var(--radius-component-sm);
+  padding-inline: var(--spacing-component-md);
+  border-radius: var(--radius-component-md);
   background-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
   font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-emphasis-medium);
   font-variant-numeric: tabular-nums;
   line-height: var(--typography-scale-label-small-line-height);
   white-space: nowrap;

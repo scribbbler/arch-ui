@@ -35,6 +35,11 @@
   margin-inline-end: 0;
 }
 
+/* Small stars stay together. */
+.superui-rating--sm .superui-rating__star:not(:last-of-type) {
+  margin-inline-end: var(--spacing-component-xs);
+}
+
 /* Focus */
 .superui-rating__star:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);

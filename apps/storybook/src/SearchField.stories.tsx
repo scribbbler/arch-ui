@@ -4,7 +4,7 @@ import { SearchField } from '@superuikit/components';
 const meta = {
   title: 'Input and Selection/SearchField',
   component: SearchField,
-  args: { 'aria-label': 'Search classes' },
+  args: { 'aria-label': 'Search orders' },
   argTypes: { size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] } },
 } satisfies Meta<typeof SearchField>;
 

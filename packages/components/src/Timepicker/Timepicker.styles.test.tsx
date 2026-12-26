@@ -67,3 +67,11 @@ describe('Timepicker styles', () => {
     expect(contrast('var(--color-text-default)', layers, theme)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('Timepicker list', () => {
+  it('has text as large as the field', () => {
+    render(<button className="superui-timepicker__option">09:00</button>);
+    const resolve = createStyleResolver(['Timepicker/Timepicker.css']);
+    expect(resolve(screen.getByText('09:00'), 'font-size')).toBe('var(--typography-scale-paragraph-medium-font-size)');
+  });
+});
