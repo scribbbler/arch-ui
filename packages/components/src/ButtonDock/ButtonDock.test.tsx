@@ -76,6 +76,13 @@ describe('ButtonDock — position', () => {
     render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
     expect(dock()).toHaveClass('superui-button-dock--sticky');
   });
+
+  it('keeps its place in the page when sticky, so it covers nothing at the end', () => {
+    const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css']);
+    render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
+    expect(getStyle(dock() as HTMLElement, 'position')).toBe('sticky');
+    expect(getStyle(dock() as HTMLElement, 'inset-block-end')).toBe('0');
+  });
 });
 
 /* ─── Accessibility ──────────────────────────────────────────────────────────── */

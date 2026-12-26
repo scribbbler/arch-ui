@@ -85,6 +85,20 @@ export const Sticky: Story = {
   ),
 };
 
+/** The dock leaves room for itself, so the last line of the page can always be read. */
+export const AtTheEndOfAPage: Story = {
+  args: { position: 'sticky' },
+  render: (args) => (
+    <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, padding: 'var(--spacing-component-lg)' }}>
+        {Array.from({ length: 30 }, (_, index) => <p key={index}>Order {index + 1}</p>)}
+        <p>This is the last line of the page.</p>
+      </div>
+      <ButtonDock {...args} primaryAction={<Button>Place order</Button>} />
+    </div>
+  ),
+};
+
 export const WithNote: Story = {
   args: {
     position: 'sticky',
