@@ -442,6 +442,8 @@
   --size-screen-30: 30vh;
   --size-screen-55: 55vh;
   --size-screen-85: 85vh;
+  --size-screen-95: 95dvh;
+  --size-screen-100: 100dvh;
   --size-scale-110: 1.1;
   --size-scale-135: 1.35;
   --size-scale-selected: var(--size-scale-135);
@@ -514,6 +516,8 @@
   --size-overlay-height-small: var(--size-screen-30);
   --size-overlay-height-medium: var(--size-screen-55);
   --size-overlay-max-height: var(--size-screen-85);
+  --size-overlay-height-xlarge: var(--size-screen-95);
+  --size-overlay-height-full: var(--size-screen-100);
   --size-blur-surface: var(--size-16);
   --spacing-0: 0px;
   --spacing-1: 1px;

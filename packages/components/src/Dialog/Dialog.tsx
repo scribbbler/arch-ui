@@ -17,7 +17,9 @@ import './Dialog.css';
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type DialogVariant = 'default' | 'danger';
-export type DialogSize = 'small' | 'medium' | 'large';
+export type DialogSize = 'xsmall' | 'small' | 'medium' | 'large';
+/** 'top' and 'bottom' are in the middle of that edge. */
+export type DialogPlacement = OverlayPlacement | 'top' | 'bottom';
 export type DialogInitialFocus = InitialFocus | 'cancel' | 'confirm';
 
 export interface DialogProps {
@@ -55,7 +57,7 @@ export interface DialogProps {
    * Where it goes. A corner suits one that doesn't block the page. On a phone it is as wide as
    * the screen, at the top or the bottom. Defaults to 'center'.
    */
-  placement?: OverlayPlacement;
+  placement?: DialogPlacement;
   /**
    * When false, people can use the page while it is open: no backdrop, and Tab can leave.
    * Defaults to true.
@@ -139,7 +141,8 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     'superui-dialog',
     variant !== 'default' && `superui-dialog--${variant}`,
     size !== 'medium' && `superui-dialog--${size}`,
-    placement !== 'center' && `superui-dialog--corner superui-dialog--${placement}`,
+    placement !== 'center' &&
+      `superui-dialog--${placement === 'top' || placement === 'bottom' ? 'edge' : 'corner'} superui-dialog--${placement}`,
     className,
   ]
     .filter(Boolean)

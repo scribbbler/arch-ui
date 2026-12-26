@@ -28,6 +28,10 @@
       "$value": "{size.container.medium}",
       "$type": "dimension"
     },
+    "width-xsmall": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
     "width-small": {
       "$value": "{size.container.small}",
       "$type": "dimension"

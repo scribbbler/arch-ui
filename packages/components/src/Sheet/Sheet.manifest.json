@@ -48,15 +48,19 @@
       "description": "Heading text for the sheet, rendered in the header."
     },
     "heights": {
-      "type": "('small' | 'medium' | 'large')[]",
-      "description": "The heights people can choose: 30%, 55% or 85% of the screen. With two or more, the handle is a button and can be dragged. Without any, the sheet is as high as its content."
+      "type": "('small' | 'medium' | 'large' | 'xlarge' | 'full')[]",
+      "description": "The heights people can choose: 30%, 55%, 85%, 95% or 100% of the screen. xlarge and full go over the header of the page. With two or more, the handle is a button and can be dragged. Without any, the sheet is as high as its content."
+    },
+    "heightSizes": {
+      "type": "Partial<Record<SheetHeight, string>>",
+      "description": "Your own sizes for the heights, in vh, dvh, px or rem, such as { small: '12rem' }. Keep them in order, from low to high. The names stay the same, because a screen reader says them."
     },
     "height": {
-      "type": "'small' | 'medium' | 'large'",
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'full'",
       "description": "The height now, kept by your app."
     },
     "defaultHeight": {
-      "type": "'small' | 'medium' | 'large'",
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'full'",
       "default": "the lowest of heights",
       "description": "The height it opens with. The sheet keeps it from there."
     },
@@ -150,9 +154,11 @@
     "sheet-handle",
     "sheet-handle-height",
     "sheet-handle-width",
+    "sheet-height-full",
     "sheet-height-large",
     "sheet-height-medium",
     "sheet-height-small",
+    "sheet-height-xlarge",
     "sheet-padding",
     "sheet-radius",
     "sheet-shadow",

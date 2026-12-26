@@ -310,6 +310,16 @@
         "$value": "{size.screen-85}",
         "$type": "dimension",
         "$description": "Tallest a sheet gets, so the page behind stays visible"
+      },
+      "height-xlarge": {
+        "$value": "{size.screen-95}",
+        "$type": "dimension",
+        "$description": "A panel over the header of the page, with a strip of it left"
+      },
+      "height-full": {
+        "$value": "{size.screen-100}",
+        "$type": "dimension",
+        "$description": "A panel over the whole screen"
       }
     },
     "scale": {

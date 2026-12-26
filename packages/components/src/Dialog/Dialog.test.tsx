@@ -133,3 +133,12 @@ describe('Dialog — interaction', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Dialog — middle of an edge, and extra small', () => {
+  it.each(['top', 'bottom'] as const)('goes to the middle of the %s', (placement) => {
+    render(<Dialog isOpen onClose={() => {}} onConfirm={() => {}} title="Keep it?" placement={placement} size="xsmall" />);
+    const panel = screen.getByRole('alertdialog');
+    expect(panel).toHaveClass('superui-dialog--edge', `superui-dialog--${placement}`, 'superui-dialog--xsmall');
+    expect(panel).not.toHaveClass('superui-dialog--corner');
+  });
+});

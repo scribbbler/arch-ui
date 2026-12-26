@@ -67,3 +67,7 @@ export const ThreeButtons: Story = {
 export const InACorner: Story = {
   args: { ...base, title: 'How was your class?', placement: 'bottom-end', isBlocking: false, size: 'small', cancelLabel: 'Not now', confirmLabel: 'Rate it' },
 };
+
+export const AtTheBottom: Story = {
+  args: { ...base, title: 'Keep this layout?', placement: 'bottom', isBlocking: false, size: 'xsmall', cancelLabel: 'Undo', confirmLabel: 'Keep it' },
+};

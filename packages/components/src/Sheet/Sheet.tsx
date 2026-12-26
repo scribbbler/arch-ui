@@ -21,7 +21,7 @@ import './Sheet.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type SheetHeight = 'small' | 'medium' | 'large';
+export type SheetHeight = 'small' | 'medium' | 'large' | 'xlarge' | 'full';
 export type SheetWideLayout = 'bottom' | 'center' | 'side';
 
 export interface SheetProps extends UnsavedChangesProps {
@@ -38,6 +38,11 @@ export interface SheetProps extends UnsavedChangesProps {
    * next one, and people can drag it. Without any, the sheet is as high as its content.
    */
   heights?: SheetHeight[];
+  /**
+   * Your own sizes for the heights, in vh, dvh, px or rem, such as { small: '12rem' }. Keep them
+   * in order, from low to high. The names stay the same, because a screen reader says them.
+   */
+  heightSizes?: Partial<Record<SheetHeight, string>>;
   /** The height now, kept by your app. */
   height?: SheetHeight;
   /** The height it opens with. The sheet keeps it from there. Defaults to the lowest. */
@@ -81,7 +86,7 @@ export interface SheetProps extends UnsavedChangesProps {
   className?: string;
 }
 
-const ORDER: SheetHeight[] = ['small', 'medium', 'large'];
+const ORDER: SheetHeight[] = ['small', 'medium', 'large', 'xlarge', 'full'];
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -110,6 +115,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
     children,
     title,
     heights: heightsProp,
+    heightSizes,
     height: heightProp,
     defaultHeight,
     onHeightChange,
@@ -219,6 +225,11 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
 
   if (!isOpen) return null;
 
+  /* The stylesheet and the drag both read the height from these. */
+  const sizeStyle = Object.fromEntries(
+    Object.entries(heightSizes ?? {}).map(([name, size]) => [`--sheet-height-${name}`, size])
+  ) as React.CSSProperties;
+
   const classes = [
     'superui-sheet',
     height && `superui-sheet--height-${height}`,
@@ -246,7 +257,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
             aria-modal={isBlocking || undefined}
             aria-labelledby={titleId}
             className={classes}
-            style={dragStyle ?? undefined}
+            style={heightSizes || dragStyle ? { ...sizeStyle, ...dragStyle } : undefined}
           >
             <div className="superui-sheet__top" {...dragHandlers}>
               {canResize ? (

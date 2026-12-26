@@ -48,3 +48,13 @@ export const SidePanelWhenWide: Story = {
   ...Default,
   args: { isOpen: true, title: 'Raku for beginners', wideLayout: 'side', children: 'Friday at ten. Bring an apron.' },
 };
+
+export const UpToTheWholeScreen: Story = {
+  ...Default,
+  args: { isOpen: true, title: 'All classes', heights: ['medium', 'xlarge', 'full'], closeOnSwipe: true, children: 'Pull it up to fill the screen.' },
+};
+
+export const OwnSizes: Story = {
+  ...Default,
+  args: { isOpen: true, title: 'Classes near you', heights: ['small', 'medium'], heightSizes: { small: '12rem', medium: '70vh' }, children: 'The low height always shows two classes.' },
+};

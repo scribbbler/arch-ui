@@ -57,6 +57,18 @@ export const Booking = () => {
   );
 };
 
+export const Tall = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>All classes</Button>
+      <Sheet isOpen={isOpen} onClose={() => setIsOpen(false)} title="All classes" heights={['medium', 'full']} closeOnSwipe>
+        Pull it up to fill the screen.
+      </Sheet>
+    </>
+  );
+};
+
 <PageHeader />
 
 <Tabs queryString="tab">
@@ -93,6 +105,12 @@ A sheet over the full width of a laptop looks lost. Show it in the center for a 
 Each step has a title, one question and one button. The bar shows how far along people are.
 
 <Demo><Booking /></Demo>
+
+### Take the whole screen
+
+A long list or a map with details may need all the space. Let it open lower, so people see where it came from.
+
+<Demo><Tall /></Demo>
 
 ### Leave the page free
 
@@ -150,6 +168,7 @@ export function ClassesNearYou() {
 
 - Always give it a `title`.
 - Always keep `heights` outside the component, or the same between renders, if it is long to work out.
+- Set `heightSizes` in order, from low to high. If you change what a height means, change its word in `labels` too.
 - Set `step` and change the `title` with it. Focus moves only when `step` changes.
 - Set `onBack` to `undefined` at the first step, so there is no back button.
 - Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
@@ -161,7 +180,8 @@ export function ClassesNearYou() {
 | `isOpen` | `boolean` | Required | Open or not |
 | `onClose` | `() => void` | Required | Called to close, after the question if there is one |
 | `title` | `string` | | Names the sheet |
-| `heights` | `SheetHeight[]` | | `'small'`, `'medium'`, `'large'` |
+| `heights` | `SheetHeight[]` | | `'small'`, `'medium'`, `'large'`, `'xlarge'`, `'full'` |
+| `heightSizes` | `Partial<Record<SheetHeight, string>>` | | Your own sizes, such as `{ small: '12rem' }`. In `vh`, `dvh`, `px` or `rem`. |
 | `height`, `defaultHeight`, `onHeightChange` | | The lowest | Kept by your app, or by the sheet |
 | `closeOnSwipe` | `boolean` | `false` | |
 | `step`, `stepCount` | `number` | | From 1. Both show the bar. |
@@ -171,7 +191,7 @@ export function ClassesNearYou() {
 | `isBlocking` | `boolean` | `true` | `false` lets people use the page |
 | `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'`, or `'panel'` with two heights or more | |
 | `hasUnsavedChanges`, `unsavedChangesLabels` | | `false` | Asks before closing. See [Modal](/components/modal). |
-| `labels` | `Partial<SheetLabels>` | | `close`, `back`, `resize`, `small`, `medium`, `large`, `progress`, `step(step, stepCount)` |
+| `labels` | `Partial<SheetLabels>` | | `close`, `back`, `resize`, `small`, `medium`, `large`, `xlarge`, `full`, `progress`, `step(step, stepCount)` |
 | `className`, `ref` | | | Go to the panel |
 
 <h2 id="sizes">Sizes</h2>
@@ -180,7 +200,9 @@ export function ClassesNearYou() {
 |---|---|
 | `small` | 30% |
 | `medium` | 55% |
-| `large` | 85%. No sheet gets higher. |
+| `large` | 85%. A sheet without set heights stops here too. |
+| `xlarge` | 95%, over the header of the page |
+| `full` | All of it. The corners are square, and the header keeps clear of a phone's clock. |
 
 `center` is up to 576px wide, and `side` 480px. Both ignore `heights` and `closeOnSwipe`, and have no handle.
 
@@ -211,13 +233,15 @@ export function ClassesNearYou() {
 | Token | Sets |
 |---|---|
 | `sheet-bg`, `sheet-radius`, `sheet-shadow`, `sheet-padding` | Panel |
-| `sheet-height-small`, `sheet-height-medium`, `sheet-height-large` | Heights. Use `vh`, `px` or `rem`. |
+| `sheet-height-small` to `sheet-height-full` | Heights. Use `vh`, `dvh`, `px` or `rem`. |
 | `sheet-width-center`, `sheet-width-side` | Wide screens |
 | `sheet-handle`, `sheet-handle-width`, `sheet-handle-height` | Handle |
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet.
+<h3>Unreleased</h3>
+
+- Added the heights `xlarge` and `full`, and your own sizes with `heightSizes`
 
 </TabItem>
 </Tabs>

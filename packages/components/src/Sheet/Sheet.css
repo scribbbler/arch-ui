@@ -64,6 +64,29 @@
   block-size: var(--sheet-height-large);
 }
 
+/* These two go over the header of the page, past the height where other sheets stop. */
+.superui-sheet--height-xlarge {
+  block-size: var(--sheet-height-xlarge);
+}
+
+.superui-sheet--height-full {
+  block-size: var(--sheet-height-full);
+}
+
+/* A set height, also one of the app's own, can be as high as the screen. */
+.superui-sheet[class*='superui-sheet--height-'] {
+  max-block-size: 100%;
+}
+
+/* Over the whole screen there is no page to see at the corners, and a phone's clock needs room. */
+.superui-sheet--height-full:not(.superui-sheet--dragging) {
+  border-radius: 0;
+}
+
+.superui-sheet--height-full > .superui-sheet__top {
+  padding-block-start: env(safe-area-inset-top);
+}
+
 /* Follows the finger at once. */
 .superui-sheet.superui-sheet--dragging {
   transition: none;
@@ -274,6 +297,7 @@ button.superui-sheet__handle:focus-visible::after {
     inline-size: calc(100% - 2 * var(--spacing-component-xl));
     max-inline-size: var(--sheet-width-center);
     block-size: fit-content;
+    max-block-size: var(--size-overlay-max-height);
     border-radius: var(--sheet-radius);
     animation-name: superui-sheet-enter-center;
   }

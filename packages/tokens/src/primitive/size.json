@@ -160,6 +160,16 @@
       "$type": "dimension",
       "$description": "85% of the screen height"
     },
+    "screen-95": {
+      "$value": "95dvh",
+      "$type": "dimension",
+      "$description": "95% of the screen height that is free of the bars of a phone's browser"
+    },
+    "screen-100": {
+      "$value": "100dvh",
+      "$type": "dimension",
+      "$description": "100% of the screen height that is free of the bars of a phone's browser"
+    },
     "scale": {
       "110": {
         "$value": "1.1",

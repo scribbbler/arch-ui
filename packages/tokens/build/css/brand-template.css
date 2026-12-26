@@ -268,6 +268,8 @@
   /* --size-overlay-height-small: var(--size-screen-30); */
   /* --size-overlay-height-medium: var(--size-screen-55); */
   /* --size-overlay-max-height: var(--size-screen-85); */
+  /* --size-overlay-height-xlarge: var(--size-screen-95); */
+  /* --size-overlay-height-full: var(--size-screen-100); */
   /* --size-blur-surface: var(--size-16); */
   /* --spacing-layout-page-gutter: var(--spacing-16); */
   /* --spacing-layout-content-gap: var(--spacing-24); */

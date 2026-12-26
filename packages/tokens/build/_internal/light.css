@@ -442,6 +442,8 @@
   --size-screen-30: 30vh;
   --size-screen-55: 55vh;
   --size-screen-85: 85vh;
+  --size-screen-95: 95dvh;
+  --size-screen-100: 100dvh;
   --size-scale-110: 1.1;
   --size-scale-135: 1.35;
   --size-scale-selected: var(--size-scale-135);
@@ -514,6 +516,8 @@
   --size-overlay-height-small: var(--size-screen-30);
   --size-overlay-height-medium: var(--size-screen-55);
   --size-overlay-max-height: var(--size-screen-85);
+  --size-overlay-height-xlarge: var(--size-screen-95);
+  --size-overlay-height-full: var(--size-screen-100);
   --size-blur-surface: var(--size-16);
   --spacing-0: 0px;
   --spacing-1: 1px;
@@ -923,6 +927,7 @@
   --dialog-gap: var(--spacing-container-gap-medium);
   --dialog-edge: var(--spacing-layout-edge);
   --dialog-width: var(--size-container-medium);
+  --dialog-width-xsmall: var(--size-container-xsmall);
   --dialog-width-small: var(--size-container-small);
   --dialog-width-large: var(--size-container-large);
   --dialog-picture-height: var(--size-container-xsmall);
@@ -1147,6 +1152,8 @@
   --sheet-height-small: var(--size-overlay-height-small);
   --sheet-height-medium: var(--size-overlay-height-medium);
   --sheet-height-large: var(--size-overlay-max-height);
+  --sheet-height-xlarge: var(--size-overlay-height-xlarge);
+  --sheet-height-full: var(--size-overlay-height-full);
   --sheet-width-center: var(--size-overlay-medium);
   --sheet-width-side: var(--size-container-medium);
   --side-navigation-indent: var(--spacing-container-padding-xlarge);

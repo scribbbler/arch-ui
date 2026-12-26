@@ -81,6 +81,16 @@ If the answer can wait, put the question in a corner. People keep working, and a
   )}</Show>
 </Demo>
 
+### Keep the page in view
+
+At the top or the bottom, a dialog leaves the middle of the page free. That helps when the question is about what people see there.
+
+<Demo>
+  <Show label="Ask at the bottom">{(isOpen, close) => (
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom" isBlocking={false} size="small" cancelLabel="Undo" confirmLabel="Keep it" title="Keep this layout?">You moved three shelves.</Dialog>
+  )}</Show>
+</Demo>
+
 ### Add an icon or a picture
 
 An icon says what kind of question it is. A picture suits good news. Leave both out when they add nothing.
@@ -164,8 +174,8 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
 | `isConfirmLoading` | `boolean` | `false` | Shows a spinner on the main button |
 | `variant` | `'default' \| 'danger'` | `'default'` | |
 | `icon`, `picture` | `ReactNode` | | Above the title |
-| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | |
-| `placement` | `'center' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'center'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `placement` | `'center' \| 'top' \| 'bottom' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'center'` | `top` and `bottom` are in the middle of that edge |
 | `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
 | `initialFocus` | `'first' \| 'cancel' \| 'confirm' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
 | `className`, `ref` | | | Go to the panel |
@@ -174,6 +184,7 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
 
 | Size | Width |
 |---|---|
+| `xsmall` | 240px. For a few words and one button. |
 | `small` | 320px |
 | `medium` | 480px |
 | `large` | 640px |
@@ -198,12 +209,14 @@ On a window under 600px wide it leaves 16px at each side. The picture is 240px h
 |---|---|
 | `dialog-bg`, `dialog-radius`, `dialog-shadow` | Panel |
 | `dialog-padding`, `dialog-gap`, `dialog-edge` | Space |
-| `dialog-width-small`, `dialog-width`, `dialog-width-large` | Width |
+| `dialog-width-xsmall`, `dialog-width-small`, `dialog-width`, `dialog-width-large` | Width |
 | `dialog-icon-size`, `dialog-picture-height` | Icon and picture |
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet.
+<h3>Unreleased</h3>
+
+- Added the places `top` and `bottom`, and the size `xsmall`
 
 </TabItem>
 </Tabs>

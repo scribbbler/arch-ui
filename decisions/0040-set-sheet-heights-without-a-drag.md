@@ -32,12 +32,14 @@ A sheet showed a handle that did nothing. People expect to pull it up for more, 
 
 **An inline style while dragging.** The height under the finger is measured, so it can't be a token. `Sheet` sets `block-size` and `transform` inline during the drag only. When people let go, a class sets the height again.
 
+**Added later (2026-12-26): two more names, and sizes of the app's own.** `xlarge` (95%) and `full` go over the header of the page. `heightSizes` changes what a name means, such as `{ small: '12rem' }`. The names stay, so a screen reader still has something to say.
+
 ### Positive Consequences
 - Dragging is an extra, never the only way
 - Names can be translated and spoken, and one token changes a height everywhere
 
 ### Negative Consequences
-- An app can't have a fourth height
+- An app can't have a sixth height
 - People can't pull the sheet up from its content, as some phone apps allow
 
 ---

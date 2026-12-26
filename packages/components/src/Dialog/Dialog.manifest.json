@@ -93,14 +93,14 @@
       "description": "A picture at the top, from edge to edge. An img fills the space and is cropped to fit."
     },
     "size": {
-      "type": "'small' | 'medium' | 'large'",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
       "default": "medium",
       "description": "How wide it is: 320, 480 or 640px."
     },
     "placement": {
-      "type": "'center' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'",
+      "type": "'center' | 'top' | 'bottom' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'",
       "default": "center",
-      "description": "Where it goes. A corner suits one that doesn't block the page. On a phone it is as wide as the screen."
+      "description": "Where it goes. A corner suits one that doesn't block the page. On a phone it is as wide as the screen. top and bottom are in the middle of that edge."
     },
     "isBlocking": {
       "type": "boolean",
@@ -150,6 +150,7 @@
     "dialog-width",
     "dialog-width-large",
     "dialog-width-small",
+    "dialog-width-xsmall",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "spacing-component-lg",

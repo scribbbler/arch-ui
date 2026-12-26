@@ -86,6 +86,10 @@
 
 /* ─── Sizes ─────────────────────────────────────────────────────────────────── */
 
+.superui-dialog.superui-dialog--xsmall {
+  inline-size: var(--dialog-width-xsmall);
+}
+
 .superui-dialog.superui-dialog--small {
   inline-size: var(--dialog-width-small);
 }
@@ -137,6 +141,27 @@
   from {
     opacity: 0;
     transform: translateY(var(--spacing-component-lg));
+  }
+}
+
+/* ─── Middle of the top or the bottom ────────────────────────────────────────── */
+
+.superui-dialog.superui-dialog--edge.superui-dialog--top {
+  inset-block: var(--spacing-container-padding-large) auto;
+  transform: translateX(-50%);
+  animation-name: superui-dialog-enter-edge;
+}
+
+.superui-dialog.superui-dialog--edge.superui-dialog--bottom {
+  inset-block: auto var(--spacing-container-padding-large);
+  transform: translateX(-50%);
+  animation-name: superui-dialog-enter-edge;
+}
+
+@keyframes superui-dialog-enter-edge {
+  from {
+    opacity: 0;
+    transform: translate(-50%, var(--spacing-component-lg));
   }
 }
 

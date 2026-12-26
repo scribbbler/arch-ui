@@ -40,6 +40,14 @@
       "$value": "{size.overlay.max-height}",
       "$type": "dimension"
     },
+    "height-xlarge": {
+      "$value": "{size.overlay.height-xlarge}",
+      "$type": "dimension"
+    },
+    "height-full": {
+      "$value": "{size.overlay.height-full}",
+      "$type": "dimension"
+    },
     "width-center": {
       "$value": "{size.overlay.medium}",
       "$type": "dimension"

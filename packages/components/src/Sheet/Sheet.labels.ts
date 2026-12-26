@@ -9,6 +9,8 @@ export interface SheetLabels {
   small: string;
   medium: string;
   large: string;
+  xlarge: string;
+  full: string;
   /** Name of the bar that shows how far along the steps people are. */
   progress: string;
   /** Says which step it is. */
@@ -22,6 +24,8 @@ export const DEFAULT_LABELS: SheetLabels = {
   small: 'Small',
   medium: 'Half the screen',
   large: 'Nearly the whole screen',
+  xlarge: 'Up to the top',
+  full: 'The whole screen',
   progress: 'Progress',
   step: (step, stepCount) => `Step ${step} of ${stepCount}`,
 };
