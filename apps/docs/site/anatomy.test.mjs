@@ -1,6 +1,6 @@
-/* Checks that a drawing names the parts that its component really has. Run: pnpm test */
+/* Checks that a drawing shows what its component really has. Run: pnpm test */
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire, registerHooks } from 'node:module';
 import path from 'node:path';
 import { after, test } from 'node:test';
@@ -8,8 +8,12 @@ import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { register } from 'tsx/cjs/api';
 
-import { WITHOUT_DRAWING, listDrawings } from './anatomy.js';
-import { GUIDE_PAGES } from './component-groups.js';
+import { WITHOUT_DRAWING, listDrawings, listFiles } from './anatomy.js';
+import { GUIDE_PAGES, getPageComponents } from './component-groups.js';
+import { lookUp } from './css-values.js';
+import { DOCS } from './front-matter.js';
+import { MEASUREMENTS, readValues } from './measurements.js';
+import { PAIRS } from './pairs.js';
 
 /* The components run from their source, as on the site: with the React of the site, and no styles. */
 const require = createRequire(import.meta.url);
@@ -169,6 +173,67 @@ for (const page of drawn) {
       }
       assert.deepEqual(await findMissing(show, parts), [], 'not found in the drawing');
       if (real) assert.deepEqual(await findMissing(real, parts), [], 'not found in the real component');
+    }
+  });
+}
+
+/* ─── Measurements ───────────────────────────────────────────────────────────── */
+
+/** Every cell of the tables of sizes on a page: the element, the property and the value. */
+function readSizes(page, folders) {
+  const source = readFileSync(path.join(DOCS, 'components', `${page}.mdx`), 'utf8');
+  const tables = [...source.matchAll(/<SpecTable\b([\s\S]*?)\/>/g)];
+  return tables.flatMap(([, settings]) => {
+    const read = (name) =>
+      new Function(`return (${settings.match(new RegExp(`${name}=\\{(\\{[\\s\\S]*?\\})\\}`))[1]})`)();
+    const from = settings.match(/components="([^"]+)"/)?.[1].split(/[\s,]+/) ?? folders;
+    return Object.values(read('rows')).flatMap((element) =>
+      Object.values(read('columns')).map((question) => {
+        const [, part = '', property] = question.match(/^(?:(.+?)\s*=>\s*)?([\w-]+)/);
+        const find = part.startsWith(':') ? element + part : `${element} ${part}`.trim();
+        return { find, property, text: lookUp(from, find, property)?.text };
+      }),
+    );
+  });
+}
+
+/** `padding-inline` for `padding-inline-end`, and `padding` for both. */
+const isSameProperty = (one, other) => one === other || one.startsWith(`${other}-`);
+const getLast = (find) => find.split(/\s+/).at(-1);
+const getClasses = (find) => find.match(/\.[\w-]+/g) ?? [];
+/** The table can be about the same element with fewer words, or about another size of it. */
+const isSameElement = (find, other) =>
+  getLast(find) === getLast(other) && getClasses(other).every((name) => getClasses(find).includes(name));
+
+for (const page of listFiles(MEASUREMENTS)) {
+  const { measures, show } = load(`measurements/${page}.tsx`).default;
+
+  test(`the sizes on the page ${page} are of parts that the component has`, async () => {
+    assert.deepEqual(await findMissing(show, measures), [], 'these are not in the component');
+    assert.equal(readValues(page).length, measures.length);
+  });
+
+  test(`the drawing on the page ${page} agrees with its table of sizes`, () => {
+    const sizes = readSizes(page, getPageComponents(page)).filter(({ text }) => text);
+    const values = readValues(page);
+    measures.forEach(({ name, find, property }, index) => {
+      const same = sizes.filter((size) => isSameElement(find, size.find) && isSameProperty(property, size.property));
+      for (const size of same) assert.equal(values[index].text, size.text, `${name}: ${size.find}`);
+    });
+  });
+}
+
+/* ─── Do and don't ───────────────────────────────────────────────────────────── */
+
+for (const page of listFiles(PAIRS)) {
+  test(`the examples on the page ${page} work`, async () => {
+    const pairs = load(`pairs/${page}.tsx`).default;
+    assert.ok(pairs.length <= 2, 'two pairs are the most');
+    for (const pair of pairs) {
+      for (const { show, reason } of [pair.do, pair.dont]) {
+        assert.deepEqual(await findMissing(show, [{ name: 'anything', find: '*' }]), []);
+        assert.ok(reason.split(' ').length <= 20 && /[.!?]$/.test(reason), reason);
+      }
     }
   });
 }

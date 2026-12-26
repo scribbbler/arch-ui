@@ -17,6 +17,10 @@ import { CloseIcon } from '@superuikit/icons/CloseIcon';
  *     </Guidance.Dont>
  *   </Guidance.Grid>
  */
+/* A mistake can't be used, and nobody hears it: the reason says what is wrong. React 18 only
+   knows `inert` as text. */
+const LOCKED = { inert: '', 'aria-hidden': true } as Record<string, string | boolean>;
+
 interface SideProps {
   /** The example. */
   children: React.ReactNode;
@@ -44,7 +48,9 @@ function Do({ children, description }: SideProps): React.ReactElement {
 function Dont({ children, description }: SideProps): React.ReactElement {
   return (
     <div className="docs-guidance__side docs-guidance__side--dont">
-      <div className="docs-guidance__example">{children}</div>
+      <div className="docs-guidance__example" {...LOCKED}>
+        {children}
+      </div>
       <p className="docs-guidance__label">
         <CloseIcon size={20} />
         Don’t
