@@ -95,6 +95,8 @@
     "color-border-focus",
     "color-text-default",
     "size-control-large",
+    "size-control-small",
+    "size-control-xsmall",
     "spacing-focus-offset",
     "table-border",
     "table-divider",
@@ -106,6 +108,7 @@
     "table-padding-y-small",
     "table-radius",
     "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
     "z-semantic-raised"
   ]
 }

@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { createStyleResolver } from '../test-utils/cascade';
+import { Input } from '../Input';
 import { TableGrid, TableGridRow, TableGridHeader, TableGridCell } from './TableGrid';
 
 /* ─── Smoke ─────────────────────────────────────────────────────────────────── */
@@ -265,5 +266,23 @@ describe('TableGrid — arrow keys', () => {
   it('leaves the cells alone unless you ask for it', () => {
     renderTeams();
     expect(screen.getByRole('gridcell', { name: 'Large' })).not.toHaveAttribute('tabindex');
+  });
+});
+
+/* ─── Fields in cells ───────────────────────────────────────────────────────── */
+
+describe('TableGrid — fields in cells', () => {
+  it('lines the words in a small field up with the words beside it', () => {
+    const resolveStyle = createStyleResolver(['Input/Input.css', 'TableGrid/TableGrid.css']);
+    const { container } = render(
+      <TableGrid columns="1fr" aria-label="Order">
+        <TableGridRow>
+          <TableGridCell>
+            <Input size="xs" aria-label="Boxes" />
+          </TableGridCell>
+        </TableGridRow>
+      </TableGrid>
+    );
+    expect(resolveStyle(container.querySelector('.superui-input-wrapper') as Element, 'margin-block')).toContain('var(--size-control-xsmall)');
   });
 });
