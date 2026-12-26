@@ -1,4 +1,5 @@
 import { addSiteData } from './site/front-matter.js';
+import { anatomy } from './site/anatomy.js';
 import { codeColors } from './site/code-colors.js';
 import superUiSite from './site/plugin.js';
 import { pageLinks } from './site/page-links.js';
@@ -47,7 +48,7 @@ const config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
           breadcrumbs: false,
-          beforeDefaultRemarkPlugins: [pagePieces, pageLinks],
+          beforeDefaultRemarkPlugins: [pagePieces, anatomy, pageLinks],
         },
         blog: false,
         theme: {
