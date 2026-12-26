@@ -72,13 +72,26 @@ describe('PaymentCard styles', () => {
     expect(field).toHaveValue('4111 1111 1111 1234');
     expect(resolveStyle(field, 'direction')).toBe('ltr');
     expect(resolveStyle(field, 'text-align')).toBe('end');
-    expect(resolveStyle(field, 'padding-inline-end')).toContain('var(--size-slot-small)');
+    expect(resolveStyle(field, 'padding-inline-end')).toContain('var(--superui-payment-card-brand-room)');
     expect(resolveStyle(field, 'padding-inline-start')).toContain('var(--size-icon-medium)');
+  });
+
+  it('has more room for a long name, and in the large size', () => {
+    const room = (props: Partial<React.ComponentProps<typeof PaymentCard>>) => {
+      const { container, unmount } = render(<PaymentCard {...props} />);
+      const found = resolveStyle(container.firstElementChild as Element, '--superui-payment-card-brand-room');
+      unmount();
+      return found;
+    };
+    expect(room({ value: '4' })).toContain('var(--size-slot-small)');
+    expect(room({ value: '4', size: 'large' })).toContain('var(--size-slot-large)');
+    expect(room({ value: '62' })).toContain('var(--size-slot-xlarge)');
+    expect(room({ value: '62', size: 'large' })).toContain('var(--size-slot-xxlarge)');
   });
 
   it('keeps the brand away from the edge', () => {
     const { root } = setup({ value: '4111' });
-    const brand = screen.getByText('Visa');
+    const brand = screen.getByText('Visa', { ignore: '.superui-visually-hidden' });
     expect(root).toContainElement(brand);
     expect(resolveStyle(brand, 'inset-inline-start')).toBe('var(--spacing-field-padding-x)');
   });

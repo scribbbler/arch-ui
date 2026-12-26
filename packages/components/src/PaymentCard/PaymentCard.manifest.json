@@ -18,7 +18,8 @@
       "Without a FormLabel, the input is called 'Credit card number'.",
       "The card type indicator is aria-hidden so it does not pollute the accessible name.",
       "autocomplete='cc-number' is set for browser autofill support.",
-      "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit."
+      "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit.",
+      "The full name of the card describes the field, and is announced when it changes while people type."
     ]
   },
   "props": {
@@ -125,7 +126,7 @@
     },
     "labels": {
       "type": "Partial<PaymentCardLabels>",
-      "description": "Words to translate or change: cardNumber, clear, loading, and brands for the short name of each kind of card."
+      "description": "Words to translate or change: cardNumber, clear, loading, brands for the name in front of the number, and brandNames for the full names that screen readers say."
     }
   },
   "usage": {
@@ -173,7 +174,10 @@
     "size-control-xsmall",
     "size-icon-medium",
     "size-icon-small",
+    "size-slot-large",
     "size-slot-small",
+    "size-slot-xlarge",
+    "size-slot-xxlarge",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-field-padding-x",

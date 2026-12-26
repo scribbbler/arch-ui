@@ -1,8 +1,9 @@
-import React, { forwardRef, useId, useImperativeHandle, useRef } from 'react';
+import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { CreditCardIcon } from '@superuikit/icons/CreditCardIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
@@ -148,7 +149,9 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   const { field, value: digits } = useInputMask({ mask: cardMask, value, defaultValue, onChange });
   const cardType = getCardType(digits);
   const cardLabel = { ...DEFAULT_PAYMENT_CARD_LABELS.brands, ...labelsProp?.brands }[cardType];
+  const cardName = { ...DEFAULT_PAYMENT_CARD_LABELS.brandNames, ...labelsProp?.brandNames }[cardType];
   const loadingId = useId();
+  const brandId = useId();
   /* An id of its own means that a label points to it. */
   const defaultName = labelledBy || idProp ? undefined : labels.cardNumber;
 
@@ -156,6 +159,15 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
   useFieldFocus(wrapperRef);
+
+  /* A new description isn't read while people type, so the name is also said when it changes. */
+  const announce = useAnnouncer();
+  const saidName = useRef(cardName);
+  useEffect(() => {
+    if (saidName.current === cardName) return;
+    saidName.current = cardName;
+    if (cardName && document.activeElement === inputRef.current) announce(cardName);
+  }, [cardName, announce]);
 
   const sizeClass = SIZE_MAP[size];
 
@@ -177,6 +189,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     error ? 'superui-payment-card--error' : '',
     positive ? 'superui-payment-card--positive' : '',
     disabled ? 'superui-payment-card--disabled' : '',
+    cardLabel && cardLabel.length > 4 && 'superui-payment-card--long-brand',
     showClear && 'superui-payment-card--has-clear',
     trailingIcon && 'superui-payment-card--has-icon',
     complete && 'superui-payment-card--complete',
@@ -216,7 +229,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
         aria-disabled={disabled ? true : undefined}
         aria-label={ariaLabel ?? defaultName}
         aria-labelledby={labelledBy}
-        aria-describedby={[describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined}
+        aria-describedby={[cardName && brandId, describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined}
         className={`superui-payment-card__input superui-payment-card__input--${sizeClass}`}
       />
       {showClear && (
@@ -233,6 +246,11 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
       {trailingIcon && (
         <span className="superui-payment-card__trailing-icon" aria-hidden="true">
           {trailingIcon}
+        </span>
+      )}
+      {cardName && (
+        <span id={brandId}>
+          <VisuallyHidden>{cardName}</VisuallyHidden>
         </span>
       )}
       {loading && (

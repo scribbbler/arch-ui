@@ -7,8 +7,10 @@ export interface PaymentCardLabels {
   clear: string;
   /** Said to people who use a screen reader, while the card is checked or sent. */
   loading: string;
-  /** The short name of each kind of card, before the number. There is room for about four letters. */
+  /** The name of each kind of card, before the number. There is room for about eight letters. */
   brands: Partial<Record<CardType, string>>;
+  /** The full name of each kind of card, for people who use a screen reader. */
+  brandNames: Partial<Record<CardType, string>>;
 }
 
 export const DEFAULT_PAYMENT_CARD_LABELS: PaymentCardLabels = {
@@ -19,11 +21,23 @@ export const DEFAULT_PAYMENT_CARD_LABELS: PaymentCardLabels = {
     visa: 'Visa',
     mastercard: 'MC',
     amex: 'Amex',
-    discover: 'Disc',
-    diners: 'DC',
+    discover: 'Discover',
+    diners: 'Diners',
     jcb: 'JCB',
-    unionpay: 'UPay',
-    maestro: 'Maes',
+    unionpay: 'UnionPay',
+    maestro: 'Maestro',
+    elo: 'Elo',
+    uatp: 'UATP',
+  },
+  brandNames: {
+    visa: 'Visa',
+    mastercard: 'Mastercard',
+    amex: 'American Express',
+    discover: 'Discover',
+    diners: 'Diners Club',
+    jcb: 'JCB',
+    unionpay: 'UnionPay',
+    maestro: 'Maestro',
     elo: 'Elo',
     uatp: 'UATP',
   },

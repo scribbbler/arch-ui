@@ -5,6 +5,21 @@
   display: inline-flex;
   align-items: center;
   width: 100%;
+  /* From the start of the brand to the number. */
+  --superui-payment-card-brand-room: calc(var(--size-slot-small) + var(--spacing-control-gap-small));
+}
+
+.superui-payment-card--large {
+  --superui-payment-card-brand-room: calc(var(--size-slot-large) + var(--spacing-control-gap-small));
+}
+
+/* Names such as UnionPay. The number moves once, when the brand is known. */
+.superui-payment-card--long-brand {
+  --superui-payment-card-brand-room: calc(var(--size-slot-xlarge) + 2 * var(--spacing-control-gap-small));
+}
+
+.superui-payment-card--large.superui-payment-card--long-brand {
+  --superui-payment-card-brand-room: calc(var(--size-slot-xxlarge) + var(--spacing-control-gap-small));
 }
 
 /* ─── Card brand ─────────────────────────────────────────────────────────────── */
@@ -63,8 +78,8 @@
   padding-block: 0;
   padding-inline: var(--spacing-field-padding-x);
   text-overflow: ellipsis;
-  /* Room for the brand. The card icon has the same room, so the number never jumps. */
-  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
+  /* The card icon has the same room as a short name, so the number stays in place for those. */
+  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--superui-payment-card-brand-room));
   margin: 0;
   appearance: none;
   border: var(--border-width-control) solid var(--color-field-border);
@@ -234,12 +249,12 @@
 .superui-payment-card__input:dir(rtl) {
   direction: ltr;
   text-align: end;
-  padding-inline: var(--spacing-field-padding-x) calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
+  padding-inline: var(--spacing-field-padding-x) calc(var(--spacing-field-padding-x) + var(--superui-payment-card-brand-room));
 }
 
 .superui-payment-card:is(.superui-payment-card--has-icon, .superui-payment-card--has-clear) .superui-payment-card__input:dir(rtl) {
   padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-slot-small) + var(--spacing-control-gap-small));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--superui-payment-card-brand-room));
 }
 
 .superui-payment-card--has-clear.superui-payment-card--has-icon .superui-payment-card__input:dir(rtl) {

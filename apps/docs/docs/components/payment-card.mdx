@@ -78,7 +78,7 @@ People read them from one card, so one label and one message are enough.
 
 - **Browsers and phones can fill in all three fields.**
 - **Each field has a name of its own** for screen readers, also when they share a label.
-- **The kind of card is only a hint.** It isn't read aloud.
+- **The kind of card is only a hint.** Screen readers say its full name, such as American Express.
 
 ## Choose the words
 
@@ -151,7 +151,7 @@ export function CardFields() {
 | `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
 | `placeholder` | `string` | `'Card number'` | |
 | `preloading` | `boolean` | `false` | Grey shape while the page loads |
-| `labels` | `Partial<PaymentCardLabels>` | | `cardNumber`, `clear`, `loading`, and `brands` for the short names |
+| `labels` | `Partial<PaymentCardLabels>` | | `cardNumber`, `clear`, `loading`, `brands` for the names in the field, and `brandNames` for the full ones |
 | `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<input>` |
@@ -174,12 +174,12 @@ It takes the same `size` and `error`, and everything else that [Input](/componen
 
 | It returns | Name in the field | Digits | Groups | Code |
 |------------|------------------|--------|--------|------|
-| `'visa'`, `'mastercard'`, `'discover'` | Visa, MC, Disc | 16 | 4 4 4 4 | 3 |
+| `'visa'`, `'mastercard'`, `'discover'` | Visa, MC, Discover | 16 | 4 4 4 4 | 3 |
 | `'amex'` | Amex | 15 | 4 6 5 | 4 |
-| `'diners'` (Diners Club) | DC | 14 | 4 6 4 | 3 |
+| `'diners'` (Diners Club) | Diners | 14 | 4 6 4 | 3 |
 | `'jcb'` | JCB | 16 | 4 4 4 4 | 3 |
-| `'unionpay'` | UPay | 16 to 19 | 4 4 4 4 3 | 3 |
-| `'maestro'` | Maes | 12 to 19 | 4 4 4 4 3 | 3 |
+| `'unionpay'` | UnionPay | 16 to 19 | 4 4 4 4 3 | 3 |
+| `'maestro'` | Maestro | 12 to 19 | 4 4 4 4 3 | 3 |
 | `'elo'` | Elo | 16 | 4 4 4 4 | 3 |
 | `'uatp'` | UATP | 15 | 4 5 6 | 3 |
 | `'unknown'` | A card icon | Up to 16 | 4 4 4 4 | 3 or 4 |
@@ -189,11 +189,13 @@ It takes the same `size` and `error`, and everything else that [Input](/componen
 - Nothing checks if a number, date or code is real. Your provider does.
 - Other kinds of cards work with up to 16 digits, without a name.
 - Elo cards share their first digits with Visa, Discover and Maestro. The name changes to Elo at the sixth digit.
-- There is room for about four letters before the number, so some names are short.
+- There is room for about eight letters before the number, so a few names are short.
+- After a name of more than four letters, the number starts a little further on.
 - "12/2028" and a missing zero, like "5/28", are understood.
 
 <h2 id="accessibility">Accessibility</h2>
 
+- The full name of the card describes the field, and is announced when it changes.
 - The fields have `autocomplete` set to `cc-number`, `cc-exp` and `cc-csc`.
 - In a `FieldGroup`, the `FormLabel` names the card number. The other two are "Expiry date" and "Security code". Use `aria-label` for another language.
 

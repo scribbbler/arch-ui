@@ -1,6 +1,6 @@
 import React, { StrictMode, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
@@ -44,7 +44,7 @@ describe('PaymentCard', () => {
 
   it('says that it is being checked', () => {
     render(<PaymentCard value="4" loading />);
-    expect(field()).toHaveAccessibleDescription('Loading');
+    expect(field()).toHaveAccessibleDescription('Visa Loading');
   });
 
   it('never writes card data to the console or into a form', () => {
@@ -192,22 +192,22 @@ describe('PaymentCardExpiry and PaymentCardCode', () => {
 
 describe('PaymentCard — brands from around the world', () => {
   it.each([
-    ['30569309025904', '3056 930902 5904', 'DC'],
+    ['30569309025904', '3056 930902 5904', 'Diners'],
     ['3530111333300000', '3530 1113 3330 0000', 'JCB'],
-    ['6200000000000005', '6200 0000 0000 0005', 'UPay'],
-    ['6205500000000000004', '6205 5000 0000 0000 004', 'UPay'],
-    ['675964982643', '6759 6498 2643', 'Maes'],
-    ['6759649826438453000', '6759 6498 2643 8453 000', 'Maes'],
+    ['6200000000000005', '6200 0000 0000 0005', 'UnionPay'],
+    ['6205500000000000004', '6205 5000 0000 0000 004', 'UnionPay'],
+    ['675964982643', '6759 6498 2643', 'Maestro'],
+    ['6759649826438453000', '6759 6498 2643 8453 000', 'Maestro'],
     ['5066991111111118', '5066 9911 1111 1118', 'Elo'],
     ['135410014004955', '1354 10014 004955', 'UATP'],
   ])('groups %s as on the card', async (digits, written, name) => {
     const onChange = vi.fn();
     const { container } = render(<PaymentCard onChange={onChange} />);
     const field = screen.getByRole('textbox');
-    await userEvent.type(field, `${digits}99999999`.slice(0, name === 'Maes' && digits.length < 16 ? digits.length : undefined));
+    await userEvent.type(field, `${digits}99999999`.slice(0, name === 'Maestro' && digits.length < 16 ? digits.length : undefined));
     expect((field as HTMLInputElement).value.startsWith(written)).toBe(true);
     expect(container.querySelector('.superui-payment-card__indicator')).toHaveTextContent(name);
-    const lengths: Record<string, number> = { DC: 14, UATP: 15, UPay: 19, Maes: 19 };
+    const lengths: Record<string, number> = { Diners: 14, UATP: 15, UnionPay: 19, Maestro: 19 };
     const most = lengths[name] ?? 16;
     expect(onChange.mock.lastCall?.[0].length).toBe(digits.length < 14 ? digits.length : most);
   });
@@ -215,5 +215,20 @@ describe('PaymentCard — brands from around the world', () => {
   it('takes other short names', () => {
     render(<PaymentCard value="3530111333300000" labels={{ brands: { jcb: 'J' } }} />);
     expect(screen.getByText('J')).toBeInTheDocument();
+  });
+
+  it('says the full name to screen readers, on the field and when it changes', async () => {
+    const { container } = render(<><PaymentCard aria-describedby="hint" /><p id="hint">No spaces</p></>);
+    const field = screen.getByRole('textbox');
+    expect(field).toHaveAccessibleDescription('No spaces');
+    await userEvent.type(field, '34');
+    expect(container.querySelector('.superui-payment-card__indicator')).toHaveTextContent('Amex');
+    expect(field).toHaveAccessibleDescription('American Express No spaces');
+    await waitFor(() => expect(document.querySelector('.superui-announcer')).toHaveTextContent('American Express'));
+  });
+
+  it('can translate the full name', () => {
+    render(<PaymentCard defaultValue="620000" labels={{ brandNames: { unionpay: 'Yinlian' } }} />);
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Yinlian');
   });
 });
