@@ -346,6 +346,12 @@ button.clean-btn:focus-visible,
   margin: 0;
 }
 
+/* Live examples stay below the top menu, the sidebar and open menus. Dialogs, menus and tooltips
+   that open from an example are drawn on top of the page, so they still show in full. */
+main {
+  isolation: isolate;
+}
+
 /* A table with a live example of each type: Type, Component variant, When to use. The columns have
    the same widths in every such table. On a phone it keeps them and scrolls in its own box. */
 .docs-variants table {
