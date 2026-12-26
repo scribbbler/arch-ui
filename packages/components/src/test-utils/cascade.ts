@@ -49,7 +49,7 @@ export const listSources = (): string[] =>
 /* ─── Cascade ────────────────────────────────────────────────────────────────── */
 
 /** Splits at commas, but not at those inside parentheses, brackets or quotes. */
-function splitList(list: string): string[] {
+export function splitList(list: string): string[] {
   const parts = [''];
   let depth = 0;
   let quote = '';
@@ -72,7 +72,7 @@ function splitList(list: string): string[] {
  * as 1 each. :is(), :not() and :has() count as their most specific selector, and
  * :where() as nothing.
  */
-function getSpecificity(selector: string): number {
+export function getSpecificity(selector: string): number {
   let nested = 0;
   let plain = selector;
   /* Innermost first, so a list inside a list has already been counted. */
@@ -91,6 +91,13 @@ function getSpecificity(selector: string): number {
 
 const normalizeQuery = (query: string) => query.replace(/\s/g, '');
 
+/** Reads a query made of others, such as `(hover: hover) and (forced-colors: none)`. */
+function getMatchOfParts(query: string, queries: Map<string, boolean>): boolean | undefined {
+  const parts = query.split(' and ').map((part) => queries.get(normalizeQuery(part)));
+  if (parts.includes(false)) return false;
+  return parts.includes(undefined) ? undefined : true;
+}
+
 function flatten(
   rules: CSSRuleList,
   queries: Map<string, boolean>,
@@ -102,7 +109,7 @@ function flatten(
       const { cssRules, conditionText, containerQuery } = rule as CSSContainerRule;
       const query = containerQuery ?? conditionText;
       if (!cssRules || !query) return [];
-      const isMatch = queries.get(normalizeQuery(query));
+      const isMatch = queries.get(normalizeQuery(query)) ?? getMatchOfParts(query, queries);
       if (isMatch === false) return [];
       return flatten(cssRules, queries, isMatch ? unknownQuery : query);
     }
@@ -175,6 +182,7 @@ export function createStyleResolver(
       '(hover: hover)': true,
       '(prefers-reduced-motion: reduce)': reducedMotion,
       '(forced-colors: active)': false,
+      '(forced-colors: none)': !queries['(forced-colors: active)'],
       'not selector(:open)': false,
       ...queries,
     }).map(([query, isMatch]) => [normalizeQuery(query), isMatch])
