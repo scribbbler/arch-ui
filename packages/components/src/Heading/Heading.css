@@ -9,7 +9,7 @@
 }
 
 /* Every letter takes the same room already, so none are pulled together. */
-.superui-heading--mono {
+.superui-heading.superui-heading--mono {
   font-family: var(--typography-family-code);
   letter-spacing: var(--typography-scale-paragraph-medium-letter-spacing);
 }

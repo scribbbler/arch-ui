@@ -203,7 +203,7 @@ export const CellsThatSpan: Story = {
   ),
 };
 
-const firings = [
+const filterableFirings = [
   { name: 'Bisque', kiln: 'Large', clay: 'Stoneware' },
   { name: 'Glaze', kiln: 'Small', clay: 'Porcelain' },
   { name: 'Raku', kiln: 'Yard', clay: 'Raku' },
@@ -217,7 +217,7 @@ export const FilterInAColumn: Story = {
     const [kilns, setKilns] = useState<string[]>(['Small']);
     const [chosenClays, setClays] = useState<string[]>([]);
     const passes = (chosen: string[], value: string) => !chosen.length || chosen.includes(value);
-    const rows = firings.filter((row) => passes(kilns, row.kiln) && passes(chosenClays, row.clay));
+    const rows = filterableFirings.filter((row) => passes(kilns, row.kiln) && passes(chosenClays, row.clay));
     return (
       <Table {...args}>
         <Thead>
