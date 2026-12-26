@@ -363,9 +363,10 @@ describe('Toast — labels (i18n)', () => {
         <ToastTrigger title="T" />
       </ToastProvider>
     );
+    /* An empty place would only be in the way. */
+    expect(screen.queryByRole('region')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Add toast' }));
-    const container = document.querySelector('[aria-label="Avis"]');
-    expect(container).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Avis' })).toContainElement(screen.getByRole('status'));
   });
 });
 

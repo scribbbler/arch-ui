@@ -16,18 +16,21 @@ const getRings = (element: Element, resolve: typeof resolveStyle) =>
     ...resolve(element, 'box-shadow', ['focus-visible']).split(/,(?![^(]*\))/),
   ].filter((ring) => ring.includes('--color-border-focus'));
 
+const show = () => {
+  render(<SnackbarProvider>Page</SnackbarProvider>);
+  return document.querySelector('.superui-snackbar-container') as HTMLElement;
+};
+
 describe('Snackbar styles', () => {
   it('keeps the container at the bottom of the screen', () => {
-    render(<SnackbarProvider>Page</SnackbarProvider>);
-    const container = screen.getByLabelText('Notifications');
+    const container = show();
     expect(resolveStyle(container, 'position')).toBe('fixed');
     expect(resolveStyle(container, 'inset-block-end')).toMatch(/^0(px)?$/);
     expect(resolveStyle(container, 'align-items')).toBe('center');
   });
 
   it('leaves a gap between stacked snackbars', () => {
-    render(<SnackbarProvider>Page</SnackbarProvider>);
-    expect(resolveStyle(screen.getByLabelText('Notifications'), 'gap')).toBe('var(--spacing-control-gap)');
+    expect(resolveStyle(show(), 'gap')).toBe('var(--spacing-control-gap)');
   });
 });
 

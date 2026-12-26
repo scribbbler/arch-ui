@@ -352,7 +352,14 @@ describe('SnackbarProvider — in a section with its own look', () => {
 
 describe('SnackbarProvider — labels', () => {
   it('can name its place in another language', () => {
-    render(<SnackbarProvider labels={{ notifications: 'Avis' }}><p>Page</p></SnackbarProvider>);
-    expect(screen.getByRole('group', { name: 'Avis' })).toBeInTheDocument();
+    const Show = () => {
+      const { snackbar } = useSnackbar();
+      return <button type="button" onClick={() => snackbar({ message: 'Saved' })}>Show</button>;
+    };
+    render(<SnackbarProvider labels={{ notifications: 'Avis' }}><Show /></SnackbarProvider>);
+    /* An empty place would only be in the way. */
+    expect(screen.queryByRole('region')).toBeNull();
+    act(() => screen.getByRole('button', { name: 'Show' }).click());
+    expect(screen.getByRole('region', { name: 'Avis' })).toBeInTheDocument();
   });
 });

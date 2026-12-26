@@ -108,6 +108,12 @@ const day = new Date(2026, 2, 14);
 const chart = { title: '1', summary: '1', data: [{ x: '1', y: 1 }], x: 'x', y: 'y', xName: '2' };
 const file = { id: '1', name: '1', status: 'uploading' as const, progress: 10 };
 
+/** Shows a message after a press. The place for messages has a name only while there is one. */
+function Show({ with: useMessage }: { with: typeof Ui.useSnackbar | typeof Ui.useToast }) {
+  const show = Object.values(useMessage())[0] as (message: { message: string; title: string }) => void;
+  return <button type="button" onClick={() => show({ message: '1', title: '1' })}>3</button>;
+}
+
 /** Shows the words of each section. The app itself writes only digits. */
 const cases: Record<keyof Ui.Locale, ReactElement> = {
   aiChat: <Ui.AiChat label="1"><Ui.AiMessage name="1">2</Ui.AiMessage></Ui.AiChat>,
@@ -188,7 +194,7 @@ const cases: Record<keyof Ui.Locale, ReactElement> = {
   skeletonGroup: <Ui.SkeletonGroup placeholder="1" />,
   skipNav: <Ui.SkipNav />,
   slideButton: <><Ui.SlideButton>1</Ui.SlideButton><Ui.SlideButton status="failed">1</Ui.SlideButton></>,
-  snackbar: <Ui.SnackbarProvider>1</Ui.SnackbarProvider>,
+  snackbar: <Ui.SnackbarProvider><Show with={Ui.useSnackbar} /></Ui.SnackbarProvider>,
   spinner: <Ui.Spinner />,
   stepper: <Ui.Stepper value={1} onChange={no} />,
   systemBanner: <Ui.SystemBanner onClose={no}>1</Ui.SystemBanner>,
@@ -199,7 +205,7 @@ const cases: Record<keyof Ui.Locale, ReactElement> = {
   tile: <Ui.Tile label="1" loading />,
   timepicker: <Ui.Timepicker aria-label="1" />,
   timezonePicker: <Ui.TimezonePicker aria-label="1" value={null} />,
-  toast: <><Ui.ToastProvider>1</Ui.ToastProvider><Ui.Toast title="1" onClose={no} /></>,
+  toast: <><Ui.ToastProvider><Show with={Ui.useToast} /></Ui.ToastProvider><Ui.Toast title="1" onClose={no} /></>,
   tooltip: <Ui.Tooltip content="1" isOpen hasCloseButton><button type="button">2</button></Ui.Tooltip>,
   tour: <Ui.Tour isOpen steps={[{ title: '1', content: '1' }, { title: '2', content: '2' }]} showDontShowAgain />,
   /* After people try to close it. */
@@ -215,6 +221,7 @@ describe('the words of the app', () => {
   it.each(Object.entries(cases))('replace the English ones of %s', async (section, element) => {
     render(<AppProvider locale={marked}>{element}</AppProvider>);
     if (section === 'unsavedChanges') await userEvent.keyboard('{Escape}');
+    if (section === 'snackbar' || section === 'toast') await userEvent.click(screen.getByRole('button', { name: '3' }));
     if (section === 'aiChat') {
       const log = screen.getByRole('log');
       Object.defineProperty(log, 'scrollHeight', { value: 1000 });

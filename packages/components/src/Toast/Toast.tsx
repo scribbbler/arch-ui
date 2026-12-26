@@ -221,7 +221,12 @@ function ToastProvider({ position = 'top-right', labels, children }: ToastProvid
     <ToastContext.Provider value={{ toast: addToast }}>
       {children}
       <Portal>
-        <div role="group" className={containerClasses} aria-label={mergedProviderLabels.notifications}>
+        {/* A part of the page only while it has something to say, so that nobody finds an empty one. */}
+        <div
+          role={toasts.length ? 'region' : undefined}
+          className={containerClasses}
+          aria-label={toasts.length ? mergedProviderLabels.notifications : undefined}
+        >
           {toasts.map((item) => (
             <Toast
               key={item.id}

@@ -197,7 +197,12 @@ function SnackbarProvider({ children, position = 'bottom-center', labels }: Snac
     <SnackbarContext.Provider value={{ snackbar: addSnackbar }}>
       {children}
       <Portal>
-        <div role="group" className={`superui-snackbar-container superui-snackbar-container--${place}`} aria-label={notifications}>
+        {/* A part of the page only while it has something to say, so that nobody finds an empty one. */}
+        <div
+          role={snackbars.length ? 'region' : undefined}
+          className={`superui-snackbar-container superui-snackbar-container--${place}`}
+          aria-label={snackbars.length ? notifications : undefined}
+        >
           {snackbars.map((item) => (
             <Snackbar
               key={item.id}
