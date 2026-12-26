@@ -39,7 +39,7 @@ What should a field send, so that a server can read it without knowing the page?
 | `Combobox` | the id of each choice | `coffee` |
 | Others | the text people typed, or the `value` of the choice | `Mug` |
 
-An empty field sends an empty text, as the fields of the browser do. A disabled one sends nothing. While the text in a field is wrong, the form sends the last good value.
+An empty field sends an empty text, as the fields of the browser do. Only a `Combobox` with `multi` sends nothing then, because it sends one value for each choice. A disabled one sends nothing. While the text in a field is wrong, the form sends the last good value.
 
 Dates and times are those that the reader sees, without a time zone. Ask for the zone with a `TimezonePicker`.
 
