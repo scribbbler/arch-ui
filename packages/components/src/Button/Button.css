@@ -334,6 +334,11 @@ a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--dang
   border-radius: var(--button-radius-small);
 }
 
+/* An icon in place of the words sits in the middle, not on a line of text. */
+:is(.superui-button--shape-circle, .superui-button--shape-square) > .superui-button__label {
+  display: flex;
+}
+
 /* Lock circle/square to exact dimensions per size */
 .superui-button--micro.superui-button--shape-circle,
 .superui-button--micro.superui-button--shape-square {

@@ -96,6 +96,12 @@ describe('Button styles — colors', () => {
       });
     });
   });
+
+  it('puts an icon in place of the words in the middle', () => {
+    render(<Button shape="square" aria-label="More"><svg /></Button>);
+    const label = screen.getByRole('button').querySelector('.superui-button__label') as Element;
+    expect(resolveStyle(label, 'display')).toBe('flex');
+  });
 });
 
 describe('Button styles — selected contrast', () => {
