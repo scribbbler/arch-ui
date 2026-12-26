@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run (no actual publish)'
-        required: false
-        default: 'false'
+        description: 'Dry run (no actual publish). Untick it to publish for real.'
+        type: boolean
+        default: true
 
 concurrency:
   group: publish-${{ github.ref }}
