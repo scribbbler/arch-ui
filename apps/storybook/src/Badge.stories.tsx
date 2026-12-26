@@ -112,3 +112,30 @@ export const OnAnAvatar: Story = {
     </div>
   ),
 };
+
+const PLACES = ['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'] as const;
+
+export const Places: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-xl)', justifyItems: 'start' }}>
+      {[false, true].map((isInside) => (
+        <div
+          key={String(isInside)}
+          style={{
+            position: 'relative',
+            inlineSize: 'var(--size-container-xsmall)',
+            blockSize: 'var(--size-container-xxsmall)',
+            borderRadius: 'var(--radius-component-md)',
+            background: 'var(--color-background-muted)',
+          }}
+        >
+          {PLACES.map((place, index) => (
+            <Badge key={place} placement={place} isInside={isInside} variant="info" emphasis="strong">
+              {index + 1}
+            </Badge>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};

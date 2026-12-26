@@ -33,9 +33,14 @@
       "description": "When true, renders a small circular indicator instead of text content. Requires aria-label when children are absent."
     },
     "placement": {
-      "type": "'topRight' | 'topLeft' | 'bottomRight' | 'bottomLeft'",
+      "type": "'topRight' | 'topLeft' | 'bottomRight' | 'bottomLeft' | 'top' | 'bottom' | 'left' | 'right'",
       "default": "undefined",
-      "description": "Positions the badge as an overlay at the specified corner of a parent element. The parent must have position: relative."
+      "description": "Puts the badge over a corner, or the middle of an edge, of the element around it. That element must have position: relative. Left and right swap from right to left."
+    },
+    "isInside": {
+      "type": "boolean",
+      "default": "false",
+      "description": "With placement, keeps the whole badge inside, such as on a photo."
     },
     "content": {
       "type": "ReactNode",

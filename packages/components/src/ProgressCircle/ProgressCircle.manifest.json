@@ -65,6 +65,15 @@
       "default": "undefined",
       "description": "How it is going. Without it, a value of 100 is 'done' and anything less is 'active'."
     },
+    "tone": {
+      "type": "'default' | 'warning'",
+      "default": "default",
+      "description": "'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors."
+    },
+    "accent": {
+      "type": "'black' | 'blue' | 'green' | 'magenta' | 'purple' | 'teal'",
+      "description": "An accent color for this one alone. Without it, it has the accent of the theme."
+    },
     "size": {
       "type": "'small' | 'medium' | 'large'",
       "default": "medium",
@@ -314,11 +323,14 @@
     "progress-circle-fill-done",
     "progress-circle-fill-failed",
     "progress-circle-fill-paused",
+    "progress-circle-fill-warning",
     "progress-circle-line-large",
     "progress-circle-line-medium",
     "progress-circle-line-small",
     "progress-circle-pill-fill",
     "progress-circle-pill-fill-text",
+    "progress-circle-pill-fill-warning",
+    "progress-circle-pill-fill-warning-text",
     "progress-circle-pill-radius",
     "progress-circle-size-large",
     "progress-circle-size-medium",

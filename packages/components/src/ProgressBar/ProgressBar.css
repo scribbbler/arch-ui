@@ -96,6 +96,10 @@
   background-color: var(--progress-bar-fill-done);
 }
 
+.superui-progressbar--warning .superui-progressbar__fill {
+  background-color: var(--progress-bar-fill-warning);
+}
+
 .superui-progressbar--paused .superui-progressbar__fill {
   background-color: var(--progress-bar-fill-paused);
 }

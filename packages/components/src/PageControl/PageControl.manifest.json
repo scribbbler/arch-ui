@@ -34,21 +34,30 @@
     },
     "currentPage": {
       "type": "number",
-      "description": "Zero-based index of the currently active page."
+      "description": "The page now, from 0, if your app keeps it."
+    },
+    "defaultPage": {
+      "type": "number",
+      "default": "0",
+      "description": "The page to start with, from 0, if the dots keep it themselves."
     },
     "onChange": {
       "type": "(page: number) => void",
       "description": "Called when the user selects a different page dot."
     },
     "size": {
-      "type": "'sm' | 'md'",
+      "type": "'sm' | 'md' | 'lg'",
       "default": "md",
-      "description": "Size of the dots. 'sm' renders smaller dots; 'md' renders the default size."
+      "description": "Size of the dots: 4, 8 or 12 pixels."
     },
     "maxDots": {
       "type": "number",
       "default": "numPages",
       "description": "The most dots to show. The dots move along, and small ones at the ends say that there are more."
+    },
+    "theme": {
+      "type": "'light' | 'dark'",
+      "description": "Keeps the dots the same in both themes, for a background that doesn't change with them: 'light' for a light one, 'dark' for a dark one. Follows the theme of the page without it."
     },
     "hasBackground": {
       "type": "boolean",
@@ -95,6 +104,7 @@
     "page-control-dot",
     "page-control-dot-active",
     "page-control-dot-size",
+    "page-control-dot-size-large",
     "page-control-gap",
     "radius-component-full",
     "radius-component-lg",

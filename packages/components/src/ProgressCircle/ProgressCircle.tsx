@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useRef } from 'react';
 import { useAnnouncer } from '../announcer';
 import { DEFAULT_PROGRESS_LABELS, type ProgressLabels } from './ProgressCircle.labels';
+import type { Accent } from '../Theme';
 import { CircleView, PillView, type ProgressSize, type ProgressStatus } from './ProgressViews';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -12,6 +13,13 @@ interface ProgressBaseProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   value?: number;
   /** How it is going. Without it, a value of 100 is 'done' and anything less is 'active'. */
   status?: ProgressStatus;
+  /**
+   * 'warning' turns the filled part yellow while it is going, such as for storage that is almost
+   * full. Say why in words too. The states keep their own colors.
+   */
+  tone?: 'default' | 'warning';
+  /** An accent color for this one alone. Without it, it has the accent of the theme. */
+  accent?: Accent;
   /** Defaults to 'medium'. */
   size?: ProgressSize;
   /** Shows the value as a number. */

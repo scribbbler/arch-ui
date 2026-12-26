@@ -51,3 +51,15 @@ export const ManyPages: Story = {
 export const Disabled: Story = {
   args: { numPages: 5, currentPage: 1, disabled: true, onChange: () => {} },
 };
+
+/** It keeps the page itself, and stays the same when the theme changes. */
+export const LargeOnADarkBackground: Story = {
+  args: { numPages: 5, size: 'lg', theme: 'dark', defaultPage: 2 },
+  decorators: [
+    (StoryComponent) => (
+      <div data-theme="dark" style={{ inlineSize: 'fit-content', padding: 'var(--spacing-component-lg)', background: 'var(--color-background-default)' }}>
+        <StoryComponent />
+      </div>
+    ),
+  ],
+};

@@ -6,7 +6,16 @@ import './Badge.css';
 
 export type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 export type BadgeSize = 'sm' | 'md';
-export type BadgePlacement = 'topRight' | 'topLeft' | 'bottomRight' | 'bottomLeft';
+/** 'top', 'bottom', 'left' and 'right' are the middle of that edge. Left and right swap from right to left. */
+export type BadgePlacement =
+  | 'topRight'
+  | 'topLeft'
+  | 'bottomRight'
+  | 'bottomLeft'
+  | 'top'
+  | 'bottom'
+  | 'left'
+  | 'right';
 
 export type BadgeEmphasis = 'soft' | 'strong';
 
@@ -22,10 +31,12 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 
   dot?: boolean;
   /**
    * Positions the badge as an overlay on an anchor element.
-   * When set, the badge is rendered with position: absolute at the specified corner.
+   * When set, the badge is rendered with position: absolute at that corner or edge.
    * The parent element must have position: relative.
    */
   placement?: BadgePlacement;
+  /** With `placement`, keeps the whole badge inside, such as on a photo. Defaults to false. */
+  isInside?: boolean;
   /** 'soft' is a light fill, 'strong' a dark one that stands out. Defaults to 'soft'. */
   emphasis?: BadgeEmphasis;
   /** The highest number to show. With 99, 120 becomes "99+". */
@@ -73,6 +84,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     size = 'md',
     dot = false,
     placement,
+    isInside = false,
     emphasis = 'soft',
     max,
     label,
@@ -106,7 +118,9 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     `superui-badge--${variant}`,
     `superui-badge--${size}`,
     dot && 'superui-badge--dot',
+    placement && 'superui-badge--placed',
     placement && `superui-badge--${placement}`,
+    placement && isInside && 'superui-badge--inside',
     placement && anchorShape === 'circle' && 'superui-badge--on-circle',
     placement && offset && 'superui-badge--moved',
     className,

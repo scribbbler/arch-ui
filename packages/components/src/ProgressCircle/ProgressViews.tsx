@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { PauseIcon } from '@superuikit/icons/PauseIcon';
 import { PriorityHighIcon } from '@superuikit/icons/PriorityHighIcon';
+import type { Accent } from '../Theme';
 import './ProgressCircle.css';
 
 /* What ProgressCircle, ProgressPill and Countdown look like. Not part of the public API. */
@@ -19,6 +20,8 @@ export interface ViewProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'c
   now?: number;
   max: number;
   words?: string;
+  tone?: 'default' | 'warning';
+  accent?: Accent;
 }
 
 const ICONS = {
@@ -50,7 +53,7 @@ export interface CircleViewProps extends ViewProps {
 }
 
 export const CircleView = forwardRef<HTMLDivElement, CircleViewProps>(function CircleView(props, ref) {
-  const { label, size, status, percent, now, max, words, value, children, showLabel, hasBackground, className, ...rest } = props;
+  const { label, size, status, percent, now, max, words, value, children, showLabel, hasBackground, tone, accent, className, ...rest } = props;
   const isUnknown = percent === undefined;
   const cssVars = { '--superui-progress-value': percent ?? 25 } as React.CSSProperties;
   const icon = status === 'active' ? null : ICONS[status];
@@ -61,10 +64,12 @@ export const CircleView = forwardRef<HTMLDivElement, CircleViewProps>(function C
     <div
       {...rest}
       ref={ref}
+      data-own-accent={accent}
       className={join(
         'superui-progress-circle',
         `superui-progress-circle--${size}`,
         `superui-progress-circle--${status}`,
+        tone === 'warning' && status === 'active' && 'superui-progress-circle--warning',
         hasBackground && 'superui-progress-circle--on-photo',
         showLabel && 'superui-progress-circle--labeled',
         className
@@ -111,7 +116,7 @@ export interface PillViewProps extends ViewProps {
 }
 
 export const PillView = forwardRef<HTMLDivElement, PillViewProps>(function PillView(props, ref) {
-  const { label, size, status, percent = 0, now, max, words, text, value, className, ...rest } = props;
+  const { label, size, status, percent = 0, now, max, words, text, value, tone, accent, className, ...rest } = props;
   const content = (
     <>
       {status !== 'active' && ICONS[status]}
@@ -125,7 +130,8 @@ export const PillView = forwardRef<HTMLDivElement, PillViewProps>(function PillV
       {...rest}
       {...getAria({ label, size, status, now, max, words })}
       ref={ref}
-      className={join('superui-progress-pill', `superui-progress-pill--${size}`, `superui-progress-pill--${status}`, className)}
+      className={join('superui-progress-pill', `superui-progress-pill--${size}`, `superui-progress-pill--${status}`, tone === 'warning' && status === 'active' && 'superui-progress-pill--warning', className)}
+      data-own-accent={accent}
     >
       <div className="superui-progress-pill__words" aria-hidden="true">
         {content}

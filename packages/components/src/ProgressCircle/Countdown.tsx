@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { useAnnouncer } from '../announcer';
 import { DEFAULT_COUNTDOWN_LABELS, type CountdownLabels } from './ProgressCircle.labels';
+import type { Accent } from '../Theme';
 import { CircleView, PillView, type ProgressSize } from './ProgressViews';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -22,6 +23,13 @@ export interface CountdownProps extends Omit<React.HTMLAttributes<HTMLDivElement
   isPaused?: boolean;
   /** Defaults to 'circle'. */
   shape?: 'circle' | 'pill';
+  /**
+   * 'warning' turns the filled part yellow while it is going, such as for storage that is almost
+   * full. Say why in words too. The states keep their own colors.
+   */
+  tone?: 'default' | 'warning';
+  /** An accent color for this one alone. Without it, it has the accent of the theme. */
+  accent?: Accent;
   /** Defaults to 'medium'. A small circle has no room for the time. */
   size?: ProgressSize;
   /** Shows the label, under the circle or in the pill. Defaults to true in a pill. */

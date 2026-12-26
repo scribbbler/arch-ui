@@ -91,6 +91,19 @@
   gap: var(--spacing-control-gap-small);
 }
 
+/* ─── Large size ───────────────────────────────────────────────────────────── */
+
+.superui-page-control--lg .superui-page-control__dot {
+  inline-size: var(--page-control-dot-size-large);
+  block-size: var(--page-control-dot-size-large);
+}
+
+/* The small dots at the ends grow along. */
+.superui-page-control--lg .superui-page-control__dot--end[class] {
+  inline-size: var(--page-control-dot-size);
+  block-size: var(--page-control-dot-size);
+}
+
 /* ─── Focus visible ────────────────────────────────────────────────────────── */
 
 .superui-page-control__dot:focus-visible {

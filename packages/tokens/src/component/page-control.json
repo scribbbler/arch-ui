@@ -4,6 +4,10 @@
       "$value": "{size.mark.medium}",
       "$type": "dimension"
     },
+    "dot-size-large": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    },
     "dot": {
       "$value": "{color.border.control}",
       "$type": "color"

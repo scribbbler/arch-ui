@@ -209,29 +209,79 @@
   transform: translateX(calc(var(--superui-badge-side) * -50%));
 }
 
+/* The middle of an edge. */
+.superui-badge--placed {
+  position: absolute;
+  z-index: var(--z-semantic-raised);
+  line-height: initial;
+}
+
+.superui-badge--top {
+  inset-block-start: var(--superui-badge-inset, 0);
+  inset-inline-start: 50%;
+  transform: translate(calc(var(--superui-badge-side) * -50%), -50%);
+}
+
+.superui-badge--bottom {
+  inset-block-end: var(--superui-badge-inset, 0);
+  inset-inline-start: 50%;
+  transform: translate(calc(var(--superui-badge-side) * -50%), 50%);
+}
+
+.superui-badge--left {
+  inset-block-start: 50%;
+  inset-inline-start: var(--superui-badge-inset, 0);
+  transform: translate(calc(var(--superui-badge-side) * -50%), -50%);
+}
+
+.superui-badge--right {
+  inset-block-start: 50%;
+  inset-inline-end: var(--superui-badge-inset, 0);
+  transform: translate(calc(var(--superui-badge-side) * 50%), -50%);
+}
+
+/* Inside, the badge keeps a small space to the edge, and doesn't hang over it. */
+.superui-badge--inside.superui-badge--inside {
+  --superui-badge-inset: var(--spacing-component-sm);
+  transform: none;
+}
+
+.superui-badge--inside:is(.superui-badge--top, .superui-badge--bottom) {
+  transform: translateX(calc(var(--superui-badge-side) * -50%));
+}
+
+.superui-badge--inside:is(.superui-badge--left, .superui-badge--right) {
+  transform: translateY(-50%);
+}
+
 /* Where a line from the middle of a circle to the corner crosses its edge. */
 .superui-badge--on-circle {
   --superui-badge-inset: 15%;
 }
 
+/* A circle touches its box in the middle of each edge. */
+.superui-badge--on-circle:is(.superui-badge--top, .superui-badge--bottom, .superui-badge--left, .superui-badge--right) {
+  --superui-badge-inset: 0;
+}
+
 /* Outward and down, from any corner. */
-.superui-badge--moved:is(.superui-badge--topRight, .superui-badge--bottomRight) {
+.superui-badge--moved:is(.superui-badge--topRight, .superui-badge--bottomRight, .superui-badge--right) {
   margin-inline-end: calc(-1 * var(--superui-badge-offset-x));
 }
 
-.superui-badge--moved:is(.superui-badge--topLeft, .superui-badge--bottomLeft) {
+.superui-badge--moved:is(.superui-badge--topLeft, .superui-badge--bottomLeft, .superui-badge--left) {
   margin-inline-start: calc(-1 * var(--superui-badge-offset-x));
 }
 
-.superui-badge--moved:is(.superui-badge--topEdge, .superui-badge--bottomEdge) {
+.superui-badge--moved:is(.superui-badge--topEdge, .superui-badge--bottomEdge, .superui-badge--top, .superui-badge--bottom) {
   margin-inline-start: var(--superui-badge-offset-x);
 }
 
-.superui-badge--moved:is(.superui-badge--topRight, .superui-badge--topLeft, .superui-badge--topEdge) {
+.superui-badge--moved:is(.superui-badge--topRight, .superui-badge--topLeft, .superui-badge--topEdge, .superui-badge--top, .superui-badge--left, .superui-badge--right) {
   margin-block-start: var(--superui-badge-offset-y);
 }
 
-.superui-badge--moved:is(.superui-badge--bottomRight, .superui-badge--bottomLeft, .superui-badge--bottomEdge) {
+.superui-badge--moved:is(.superui-badge--bottomRight, .superui-badge--bottomLeft, .superui-badge--bottomEdge, .superui-badge--bottom) {
   margin-block-end: calc(-1 * var(--superui-badge-offset-y));
 }
 

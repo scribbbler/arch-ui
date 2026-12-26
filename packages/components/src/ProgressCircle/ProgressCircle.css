@@ -62,6 +62,10 @@
   transition: stroke-dasharray var(--motion-semantic-duration-slow) var(--motion-semantic-easing-default);
 }
 
+.superui-progress-circle--warning .superui-progress-circle__fill {
+  stroke: var(--progress-circle-fill-warning);
+}
+
 .superui-progress-circle--paused .superui-progress-circle__fill {
   stroke: var(--progress-circle-fill-paused);
 }
@@ -242,6 +246,11 @@
   clip-path: inset(0 0 0 calc(100% - var(--superui-progress-share)));
 }
 
+.superui-progress-pill--warning .superui-progress-pill__fill {
+  background-color: var(--progress-circle-pill-fill-warning);
+  color: var(--progress-circle-pill-fill-warning-text);
+}
+
 .superui-progress-pill--done {
   background-color: var(--color-feedback-success-bg);
   color: var(--color-feedback-success-text);
@@ -287,7 +296,7 @@
     border: var(--border-width-default) solid CanvasText;
   }
 
-  .superui-progress-pill__fill {
+  .superui-progress-pill .superui-progress-pill__fill.superui-progress-pill__fill {
     forced-color-adjust: none;
     background-color: CanvasText;
     color: Canvas;

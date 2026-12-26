@@ -59,6 +59,12 @@ The bar turns red. Say what went wrong and what people can do now.
 
 <Demo><ProgressBar label="Uploading photos" value={65} status="failed" errorMessage="The connection was lost. Try again." /></Demo>
 
+### Warn in time
+
+Turn it yellow when people should act soon, such as when a shelf is almost full. Say it in words too.
+
+<Demo><ProgressBar label="Shelf space" value={92} tone="warning" showLabel labels={{ value: () => 'Almost full: 2 places left' }} /></Demo>
+
 ### Keep it readable on a picture
 
 <Demo><Photo><ProgressBar label="Uploading the photo" value={40} hasBackground /></Photo></Demo>
@@ -130,6 +136,8 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 | `max` | `number` | `100` | The value at the end. |
 | `steps` | `number` |  | Cuts the bar into this many equal parts. |
 | `status` | `'active' \| 'paused' \| 'done' \| 'failed'` |  | How it is going. Without it, the bar is done at successValue. |
+| `tone` | `'default' \| 'warning'` | `'default'` | 'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors. |
+| `accent` | `'black' \| 'blue' \| 'green' \| 'magenta' \| 'purple' \| 'teal'` |  | An accent color for this one alone. Without it, it has the accent of the theme. |
 | `errorMessage` | `ReactNode` |  | What went wrong and what to do now. Shows under the bar when status is 'failed'. |
 | `hasBackground` | `boolean` | `false` | Puts a solid background behind the bar, for use on a photo or a map. |
 | `labels` | `Partial<ProgressBarLabels>` |  | Replaces the built-in words: value, step, paused, failed, failedMessage. |
@@ -156,6 +164,7 @@ Other HTML attributes go to the root element.
 | `progress-bar-height` | Medium height |
 | `progress-bar-track` | Empty part |
 | `progress-bar-fill` | Filled part |
+| `progress-bar-fill-warning` | Filled part with `tone="warning"` |
 | `progress-bar-fill-paused`, `progress-bar-fill-done`, `progress-bar-fill-failed` | Filled part in other states |
 | `progress-bar-bg` | Background on a photo |
 
@@ -163,6 +172,7 @@ Other HTML attributes go to the root element.
 
 <h3>Unreleased</h3>
 
+- Added `tone` and `accent`
 - Added `min`, `max`, `steps`, `status`, `errorMessage`, `hasBackground`, `labels` and the `lg` size
 - Fixed `style`, which was ignored
 

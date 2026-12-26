@@ -8,6 +8,18 @@
       "$value": "{color.accent.border}",
       "$type": "color"
     },
+    "fill-warning": {
+      "$value": "{color.icon.warning}",
+      "$type": "color"
+    },
+    "pill-fill-warning": {
+      "$value": "{color.feedback.warning-strong}",
+      "$type": "color"
+    },
+    "pill-fill-warning-text": {
+      "$value": "{color.feedback.warning-strong-text}",
+      "$type": "color"
+    },
     "fill-paused": {
       "$value": "{color.icon.subtle}",
       "$type": "color"

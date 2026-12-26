@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useId, useRef } from 'react';
 import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { useAnnouncer } from '../announcer';
+import type { Accent } from '../Theme';
 import { DEFAULT_PROGRESS_BAR_LABELS, type ProgressBarLabels } from './ProgressBar.labels';
 import './ProgressBar.css';
 
@@ -22,6 +23,13 @@ export interface ProgressBarProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   steps?: number;
   /** How it is going. Without it, the bar is done at `successValue`. */
   status?: ProgressBarStatus;
+  /**
+   * 'warning' turns the filled part yellow while it is going, such as for storage that is almost
+   * full. Say why in words too. The states keep their own colors.
+   */
+  tone?: 'default' | 'warning';
+  /** An accent color for this one alone. Without it, it has the accent of the theme. */
+  accent?: Accent;
   /** What went wrong and what to do now. Shows under the bar when `status` is 'failed'. */
   errorMessage?: React.ReactNode;
   /** Puts a solid background behind the bar, for use on a photo or a map. */
@@ -62,6 +70,8 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
     value = min,
     steps = 1,
     status: statusProp,
+    tone = 'default',
+    accent,
     errorMessage,
     hasBackground = false,
     labels,
@@ -118,6 +128,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
     `superui-progressbar--${size}`,
     isUnknown ? 'superui-progressbar--indeterminate' : '',
     isStepped ? 'superui-progressbar--stepped' : '',
+    tone === 'warning' && status === 'active' ? 'superui-progressbar--warning' : '',
     status === 'done' ? 'superui-progressbar--success' : '',
     status === 'paused' || isFailed ? `superui-progressbar--${status}` : '',
     className,
@@ -141,6 +152,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
       <div
         {...rest}
         ref={ref}
+        data-own-accent={accent}
         role="progressbar"
         aria-label={label}
         aria-valuemin={min}

@@ -16,6 +16,10 @@
       "$value": "{color.accent.border}",
       "$type": "color"
     },
+    "fill-warning": {
+      "$value": "{color.icon.warning}",
+      "$type": "color"
+    },
     "fill-paused": {
       "$value": "{color.icon.subtle}",
       "$type": "color"

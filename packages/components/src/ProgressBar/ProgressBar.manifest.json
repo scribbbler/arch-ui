@@ -71,6 +71,15 @@
       "type": "'active' | 'paused' | 'done' | 'failed'",
       "description": "How it is going. Without it, the bar is done at successValue."
     },
+    "tone": {
+      "type": "'default' | 'warning'",
+      "default": "default",
+      "description": "'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors."
+    },
+    "accent": {
+      "type": "'black' | 'blue' | 'green' | 'magenta' | 'purple' | 'teal'",
+      "description": "An accent color for this one alone. Without it, it has the accent of the theme."
+    },
     "errorMessage": {
       "type": "ReactNode",
       "description": "What went wrong and what to do now. Shows under the bar when status is 'failed'."
@@ -113,6 +122,7 @@
     "progress-bar-fill-done",
     "progress-bar-fill-failed",
     "progress-bar-fill-paused",
+    "progress-bar-fill-warning",
     "progress-bar-height",
     "progress-bar-radius",
     "progress-bar-track",

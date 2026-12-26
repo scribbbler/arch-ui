@@ -1,19 +1,21 @@
-import { forwardRef, useCallback, useLayoutEffect, useRef, type KeyboardEvent } from 'react';
+import { forwardRef, useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { isRtl } from '../motion/isRtl';
 import { DEFAULT_LABELS, type PageControlLabels } from './PageControl.labels';
 import './PageControl.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type PageControlSize = 'sm' | 'md';
+export type PageControlSize = 'sm' | 'md' | 'lg';
 
 export interface PageControlProps {
   /** Total number of pages (dots) to render. */
   numPages: number;
-  /** Zero-based index of the currently active page. */
-  currentPage: number;
+  /** The page now, from 0, if your app keeps it. */
+  currentPage?: number;
+  /** The page to start with, from 0, if the dots keep it themselves. Defaults to 0. */
+  defaultPage?: number;
   /** Called when the user selects a different page dot. */
-  onChange: (page: number) => void;
+  onChange?: (page: number) => void;
   /** Size of the dots. Defaults to 'md'. */
   size?: PageControlSize;
   /**
@@ -21,6 +23,11 @@ export interface PageControlProps {
    * say that there are more. Defaults to all pages.
    */
   maxDots?: number;
+  /**
+   * Keeps the dots the same in both themes, for a background that doesn't change with them:
+   * 'light' for a light one, 'dark' for a dark one. Follows the theme of the page without it.
+   */
+  theme?: 'light' | 'dark';
   /** When true, a fill behind the dots keeps them easy to see on a photo. Defaults to false. */
   hasBackground?: boolean;
   /** When true, people can't change the page. Defaults to false. */
@@ -43,9 +50,31 @@ export interface PageControlProps {
  * <PageControl numPages={5} currentPage={currentPage} onChange={setCurrentPage} />
  */
 const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageControl(
-  { numPages, currentPage, onChange, size = 'md', maxDots, hasBackground = false, disabled = false, labels, className },
+  {
+    numPages,
+    currentPage: currentPageProp,
+    defaultPage = 0,
+    onChange,
+    size = 'md',
+    maxDots,
+    theme,
+    hasBackground = false,
+    disabled = false,
+    labels,
+    className,
+  },
   ref
 ) {
+  const [ownPage, setOwnPage] = useState(defaultPage);
+  const currentPage = currentPageProp ?? ownPage;
+  const goTo = useCallback(
+    (page: number) => {
+      setOwnPage(page);
+      onChange?.(page);
+    },
+    [onChange]
+  );
+
   const dotRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const focusDot = useCallback((index: number) => {
@@ -90,15 +119,15 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
       if (nextIndex !== null) {
         wantsFocusRef.current = nextIndex !== currentPage;
         focusDot(nextIndex);
-        onChange(nextIndex);
+        goTo(nextIndex);
       }
     },
-    [numPages, currentPage, onChange, focusDot]
+    [numPages, currentPage, goTo, focusDot]
   );
 
   const rootClasses = [
     'superui-page-control',
-    size === 'sm' && 'superui-page-control--sm',
+    size !== 'md' && `superui-page-control--${size}`,
     hasBackground && 'superui-page-control--bg-protection',
     className,
   ]
@@ -109,6 +138,7 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
     <div
       ref={ref}
       className={rootClasses}
+      data-theme={theme}
       role="tablist"
       aria-label={words.pages}
       aria-disabled={disabled || undefined}
@@ -140,7 +170,7 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
             aria-posinset={isWindow ? index + 1 : undefined}
             disabled={disabled}
             tabIndex={isActive ? 0 : -1}
-            onClick={() => onChange(index)}
+            onClick={() => goTo(index)}
             onKeyDown={(e) => handleKeyDown(e, index)}
           />
         );

@@ -76,3 +76,14 @@ export const TimeLeft: Story = { render: () => <HoldWheel /> };
 export const TimeLeftPill: Story = {
   render: () => <Countdown label="Wheel held" shape="pill" duration={120} defaultTimeLeft={65} isPaused />,
 };
+
+export const WarningAndOwnColor: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-lg)' }}>
+      <ProgressCircle label="Kiln almost full" tone="warning" value={92} showValue />
+      <ProgressPill label="Kiln almost full" tone="warning" value={92} showValue />
+      <ProgressCircle label="Purple progress" accent="purple" value={40} showValue />
+      <ProgressPill label="Purple progress" accent="purple" value={40} showValue />
+    </div>
+  ),
+};

@@ -104,3 +104,13 @@ export const OnAPhoto: Story = {
     </div>
   ),
 };
+
+export const WarningAndOwnColor: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-lg)' }}>
+      <ProgressBar label="Shelf space" value={92} tone="warning" showLabel />
+      <ProgressBar label="Purple progress" value={40} accent="purple" />
+      <ProgressBar label="Teal progress" value={40} accent="teal" />
+    </div>
+  ),
+};

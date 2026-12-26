@@ -62,6 +62,12 @@ Nobody needs to know that it's 1,204. "99+" says enough.
 
 <Demo><Row><Badge max={99} label="1,204 unread messages">1204</Badge></Row></Demo>
 
+### Put it where it fits
+
+A badge can hang over any corner or the middle of any edge. On a photo, keep it inside, so nothing cuts it off.
+
+<Demo><Row>{['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'].map((place, index) => <Spot key={place}><span style={{inlineSize: 'var(--size-media-large)', blockSize: 'var(--size-media-large)', borderRadius: 'var(--radius-component-md)', background: 'var(--color-background-muted)'}} /><Badge placement={place} variant="info" emphasis="strong">{index + 1}</Badge></Spot>)}</Row><br/><Spot><span style={{inlineSize: 'var(--size-container-xsmall)', blockSize: 'var(--size-media-xxlarge)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}} /><Badge placement="topLeft" isInside>New glaze</Badge></Spot></Demo>
+
 ### Take it away
 
 Remove the badge when the number is zero, or once people have looked.
@@ -112,7 +118,8 @@ export function Inbox({ unread }: { unread: number }) {
 | `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Controls the colour palette of the badge. Maps to feedback colour tokens, except neutral which uses muted background. |
 | `size` | `'sm' \| 'md'` | `'md'` | Controls the font size of the badge. Height and padding are the same for both sizes. |
 | `dot` | `boolean` | `false` | When true, renders a small circular indicator instead of text content. Requires aria-label when children are absent. |
-| `placement` | `'topRight' \| 'topLeft' \| 'bottomRight' \| 'bottomLeft'` |  | Positions the badge as an overlay at the specified corner of a parent element. The parent must have position: relative. |
+| `placement` | `'topRight' \| 'topLeft' \| 'bottomRight' \| 'bottomLeft' \| 'top' \| 'bottom' \| 'left' \| 'right'` |  | Puts the badge over a corner, or the middle of an edge, of the element around it. That element must have position: relative. Left and right swap from right to left.
+| `isInside` | `boolean` | `false` | With placement, keeps the whole badge inside, such as on a photo. |
 | `content` | `ReactNode` |  | Content to display inside the badge. Alternative to children. When both content and children are provided, content takes precedence. |
 | `children` | `ReactNode` |  | Label content displayed inside the badge. |
 | `aria-label` | `string` |  | Required when dot=true and no children are provided, to give screen readers a textual description. |
@@ -149,6 +156,7 @@ The soft look uses `color-feedback-info-bg`, `color-feedback-info-text` and so o
 <h3>Unreleased</h3>
 
 - Added `emphasis`, `max`, `label`, `anchorShape` and `offset`
+- Added four places in the middle of an edge, and `isInside`
 - Fixed the place of a badge in a corner from right to left
 
 </TabItem>
