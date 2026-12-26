@@ -81,7 +81,7 @@ A line after the last name shows that what follows is inside it.
 
 ## Anatomy
 
-Links in a row with a sign between them. The last one is the page people are on, and it isn't a link.
+Links in a row with a small arrow between them. The last one is the page people are on, and it isn't a link.
 
 ## Text
 
@@ -151,7 +151,7 @@ export function InvoicePath() {
 ### Custom separator
 
 ```tsx
-<Breadcrumbs items={items} separator="·" />
+<Breadcrumbs items={items} separator="/" />
 ```
 
 ## Props
@@ -159,7 +159,7 @@ export function InvoicePath() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `items` | `BreadcrumbItem[]` | Required | `label` and `href` of each page, from the top down. Without an `href`, a step is plain text. |
-| `separator` | `ReactNode` | `'/'` | What stands between the words |
+| `separator` | `ReactNode` | A small arrow | What stands between the words. For a slash, set `separator="/"`. |
 | `hasLastSeparator` | `boolean` | `false` | One after the last item too |
 | `className` | `string` | | |
 

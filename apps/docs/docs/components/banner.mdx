@@ -147,6 +147,8 @@ An icon or a small picture, a title and message, and at the end an action and a 
   }}
 />
 
+The words are black, and light in dark mode. The background and the icon show the kind of news.
+
 ### Strong
 
 The icon takes the color of the text.
@@ -200,6 +202,7 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 
 ## Rules
 
+- Add the space around it yourself, for example with a `Stack`. The banner has none, so it lines up with the page.
 - Always give an action both its words and its function. Without one of them, it doesn't show.
 - Never put more than one banner on a page.
 
@@ -227,7 +230,6 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 
 ## Known limits
 
-- It has a margin of its own on every side.
 - It doesn't hide itself. Your app does, in `onClose`.
 
 </TabItem>

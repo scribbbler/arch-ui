@@ -53,6 +53,12 @@ export const Pages = (props) => {
 
 ## Behavior
 
+### Shape
+
+The buttons have the corners of any other button. They can also be circles.
+
+<Demo><Pages shape="circle" /></Demo>
+
 ### Rows per page
 
 Let people choose how much they see at once.
@@ -163,7 +169,7 @@ export function ResultPages({ resultCount }: { resultCount: number }) {
 | `defaultPage` | `number` | `1` | The page at the start, kept by the component |
 | `onChange` | `(page: number) => void` |  |  |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'compact'` |  |
-| `shape` | `'circle' \| 'square'` | `'circle'` |  |
+| `shape` | `'circle' \| 'square'` | `'square'` | `'square'` has the corners of any other button |
 | `siblingCount` | `number` | `1` | Numbers on each side of the current page |
 | `showFirstLast` | `boolean` | `false` | Buttons for the first and the last page |
 | `hasPagePicker` | `boolean` | `false` | A list instead of numbers |
