@@ -70,8 +70,8 @@
     ]
   },
   "examples": [
-    { "title": "In a sentence", "code": "<p>A bisque firing takes about 10 hours. <AiSource number={1} title=\"Firing guide\" href=\"/guides/firing\" /></p>" },
-    { "title": "List", "code": "<AiSourceList items={[{ title: \"Firing guide\", href: \"/guides/firing\", detail: \"Studio handbook, page 12\", excerpt: \"Bisque firings take 9 to 11 hours.\" }]} />" }
+    { "title": "In a sentence", "code": "<p>Standard delivery takes about 3 days. <AiSource number={1} title=\"Delivery guide\" href=\"/guides/delivery\" /></p>" },
+    { "title": "List", "code": "<AiSourceList items={[{ title: \"Delivery guide\", href: \"/guides/delivery\", detail: \"Help center, page 12\", excerpt: \"Standard orders arrive in 2 to 4 days.\" }]} />" }
   ],
   "relatedComponents": [
     "AiMessage",

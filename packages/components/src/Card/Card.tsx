@@ -139,8 +139,8 @@ const CardMedia = forwardRef<HTMLImageElement, CardMediaProps>(function CardMedi
  * @example
  * // A picture beside the text
  * <Card>
- *   <CardMedia src="/kiln.jpg" alt="" placement="start" />
- *   <CardBody>Kiln opening on Friday</CardBody>
+ *   <CardMedia src="/event.jpg" alt="" placement="start" />
+ *   <CardBody>Open house on Friday</CardBody>
  * </Card>
  *
  * @example

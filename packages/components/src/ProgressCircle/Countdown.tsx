@@ -59,10 +59,10 @@ const toSeconds = (value: number) => Math.max(0, Math.ceil(value) || 0);
  * Shows how much time is left, as a circle or a pill that empties.
  *
  * @example
- * <Countdown label="We hold your wheel" duration={120} onTimeout={releaseWheel} />
+ * <Countdown label="We hold your seat" duration={120} onTimeout={releaseSeat} />
  *
  * @example
- * <Countdown label="We hold your wheel" duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} />
+ * <Countdown label="We hold your seat" duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} />
  * <Button onClick={() => setTimeLeft((seconds) => seconds + 60)}>I need more time</Button>
  */
 const Countdown = forwardRef<HTMLDivElement, CountdownProps>(function Countdown(

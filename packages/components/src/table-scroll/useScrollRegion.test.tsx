@@ -49,7 +49,7 @@ function Frame({ caption, ...table }: { caption?: string } & React.TableHTMLAttr
 
 describe('useScrollRegion', () => {
   it('is no stop for Tab while everything fits', () => {
-    render(<Frame caption="Firings" />);
+    render(<Frame caption="Projects" />);
     setSize(100);
     expect(screen.getByTestId('frame')).not.toHaveAttribute('tabindex');
     expect(screen.queryByRole('region')).not.toBeInTheDocument();
@@ -59,28 +59,28 @@ describe('useScrollRegion', () => {
     ['sideways', 300, 100],
     ['down', 100, 300],
   ])('takes focus and the name of the table when it scrolls %s', async (_, width, height) => {
-    const { container } = render(<Frame caption="Firings" />);
+    const { container } = render(<Frame caption="Projects" />);
     setSize(width, height);
-    expect(screen.getByRole('region', { name: 'Firings' })).toHaveAttribute('tabindex', '0');
+    expect(screen.getByRole('region', { name: 'Projects' })).toHaveAttribute('tabindex', '0');
     expect(await axe(container)).toHaveNoViolations();
     setSize(100);
     expect(screen.queryByRole('region')).not.toBeInTheDocument();
   });
 
   it('knows a table that is named in another way, also when the name changes', () => {
-    const { rerender } = render(<Frame aria-label="Glazes" />);
+    const { rerender } = render(<Frame aria-label="Files" />);
     setSize(300);
-    expect(screen.getByRole('region', { name: 'Glazes' })).toBeInTheDocument();
-    rerender(<Frame aria-label="Clays" />);
-    expect(screen.getByRole('region', { name: 'Clays' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Files' })).toBeInTheDocument();
+    rerender(<Frame aria-label="Photos" />);
+    expect(screen.getByRole('region', { name: 'Photos' })).toBeInTheDocument();
     rerender(
       <>
-        <h2 id="title">Kilns</h2>
+        <h2 id="title">Teams</h2>
         <Frame aria-labelledby="title" />
       </>
     );
     setSize(300);
-    expect(screen.getByRole('region', { name: 'Kilns' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Teams' })).toBeInTheDocument();
   });
 
   it('can still be scrolled without a name', () => {

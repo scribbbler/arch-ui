@@ -82,8 +82,8 @@ describe('ButtonDock — position', () => {
 
 describe('ButtonDock — accessibility', () => {
   it('is not the footer of the page, so it can be next to one', async () => {
-    const { container } = render(<><ButtonDock primaryAction={<button>Save</button>} /><footer>Studio</footer></>);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Studio');
+    const { container } = render(<><ButtonDock primaryAction={<button>Save</button>} /><footer>Contact</footer></>);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Contact');
     expect(dock()).not.toHaveAttribute('role');
     expect(await axe(container)).toHaveNoViolations();
   });

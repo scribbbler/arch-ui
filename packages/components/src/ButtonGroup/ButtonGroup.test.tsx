@@ -273,21 +273,21 @@ describe('ButtonGroup — when the buttons do not fit', () => {
     ['scroll', 'superui-scroll-row'],
   ] as const)('can %s', async (overflow, name) => {
     const { container } = render(
-      <ButtonGroup overflow={overflow} aria-label="Clay"><Button>Raku</Button></ButtonGroup>
+      <ButtonGroup overflow={overflow} aria-label="Team"><Button>Research</Button></ButtonGroup>
     );
-    expect(screen.getByRole('group', { name: 'Clay' })).toHaveClass(name);
+    expect(screen.getByRole('group', { name: 'Team' })).toHaveClass(name);
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it('does neither unless asked', () => {
-    render(<ButtonGroup><Button>Raku</Button></ButtonGroup>);
+    render(<ButtonGroup><Button>Research</Button></ButtonGroup>);
     expect(screen.getByRole('group')).not.toHaveClass('superui-button-group--wrap', 'superui-scroll-row');
   });
 });
 
 describe('ButtonGroup — what is on', () => {
   const pressed = () => screen.getAllByRole('button').map((item) => item.getAttribute('aria-pressed'));
-  const buttons = [<Button key="a">Raku</Button>, <Button key="b">Bone china</Button>];
+  const buttons = [<Button key="a">Research</Button>, <Button key="b">Billing</Button>];
 
   it('says which buttons are off as well', () => {
     const { rerender } = render(<ButtonGroup selected={1}>{buttons}</ButtonGroup>);

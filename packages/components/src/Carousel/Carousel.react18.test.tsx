@@ -33,10 +33,10 @@ it('keeps items out of view out of reach in React 18', async () => {
   const root = createRoot(box);
   act(() =>
     root.render(
-      <Carousel label="Classes">
-        <button type="button">Wheel</button>
-        <button type="button">Glaze</button>
-        <button type="button">Raku</button>
+      <Carousel label="Reports">
+        <button type="button">Sales</button>
+        <button type="button">Visits</button>
+        <button type="button">Storage</button>
       </Carousel>
     )
   );

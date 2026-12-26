@@ -35,7 +35,7 @@ export interface NavItem {
 export interface AppNavBarPerson {
   /** The person's full name. */
   name: string;
-  /** A short second line, such as their studio or their role. */
+  /** A short second line, such as their team or their role. */
   description?: string;
   /** Address of their picture. Without it, people see initials. */
   src?: string;

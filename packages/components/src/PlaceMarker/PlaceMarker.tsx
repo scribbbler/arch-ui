@@ -13,7 +13,7 @@ export type PlaceMarkerKind = 'place' | 'entrance';
 export type PlaceMarkerSize = 'small' | 'medium' | 'large';
 
 export interface PlaceMarkerProps {
-  /** What is there, such as "Clay shop" or "North door". */
+  /** What is there, such as "Flower shop" or "North door". */
   name: string;
   /** A place is round. An entrance is square and has a door. Defaults to 'place'. */
   kind?: PlaceMarkerKind;
@@ -46,7 +46,7 @@ export interface PlaceMarkerProps {
  * touches the map. For the few places that matter most, use MapMarker.
  *
  * @example
- * <PlaceMarker name="Clay shop" icon={<StorefrontIcon />} position={{ x: 120, y: 80 }} />
+ * <PlaceMarker name="Flower shop" icon={<StorefrontIcon />} position={{ x: 120, y: 80 }} />
  * <PlaceMarker kind="entrance" name="North door" />
  */
 const PlaceMarker = forwardRef<HTMLDivElement, PlaceMarkerProps>(function PlaceMarker(

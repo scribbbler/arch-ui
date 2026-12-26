@@ -31,26 +31,26 @@ describe('SearchField', () => {
   it('takes the name, messages and states of a FormControl', async () => {
     const { container } = render(
       <FormControl disabled>
-        <FormLabel>Find a glaze</FormLabel>
+        <FormLabel>Find a file</FormLabel>
         <SearchField />
         <FormHelperText>By name or color</FormHelperText>
       </FormControl>
     );
-    expect(screen.getByRole('searchbox', { name: 'Find a glaze' })).toBeDisabled();
+    expect(screen.getByRole('searchbox', { name: 'Find a file' })).toBeDisabled();
     expect(field()).toHaveAccessibleDescription('By name or color');
-    expect(screen.getByRole('search', { name: 'Find a glaze' })).toBeInTheDocument();
+    expect(screen.getByRole('search', { name: 'Find a file' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it('searches with Enter, and when it becomes empty', async () => {
     const onSearch = vi.fn();
     render(<SearchField onSearch={onSearch} />);
-    await userEvent.type(field(), ' raku {Enter}');
-    expect(onSearch.mock.calls).toEqual([['raku']]);
+    await userEvent.type(field(), ' report {Enter}');
+    expect(onSearch.mock.calls).toEqual([['report']]);
     await userEvent.click(screen.getByRole('button', { name: 'Clear the search' }));
     expect(field()).toHaveValue('');
     expect(field()).toHaveFocus();
-    expect(onSearch.mock.calls).toEqual([['raku'], ['']]);
+    expect(onSearch.mock.calls).toEqual([['report'], ['']]);
   });
 
   it('leaves Enter alone while someone composes a character', () => {
@@ -63,9 +63,9 @@ describe('SearchField', () => {
   it('empties with Escape, and only then lets a dialog close', async () => {
     const onClose = vi.fn();
     const App = () => {
-      const [text, setText] = useState('raku');
+      const [text, setText] = useState('report');
       return (
-        <Dialog isOpen title="Classes" onClose={onClose} onConfirm={vi.fn()} initialFocus="first">
+        <Dialog isOpen title="Files" onClose={onClose} onConfirm={vi.fn()} initialFocus="first">
           <SearchField value={text} onChange={(event) => setText(event.target.value)} />
         </Dialog>
       );
@@ -81,11 +81,11 @@ describe('SearchField', () => {
 
   it('keeps its text when it is read-only, and lets the app stop a key', async () => {
     const onSearch = vi.fn();
-    const { rerender } = render(<SearchField readOnly defaultValue="raku" onSearch={onSearch} />);
+    const { rerender } = render(<SearchField readOnly defaultValue="report" onSearch={onSearch} />);
     field().focus();
     await userEvent.keyboard('{Escape}{Enter}');
-    expect(field()).toHaveValue('raku');
-    rerender(<SearchField defaultValue="raku" onSearch={onSearch} onKeyDown={(event) => event.preventDefault()} />);
+    expect(field()).toHaveValue('report');
+    rerender(<SearchField defaultValue="report" onSearch={onSearch} onKeyDown={(event) => event.preventDefault()} />);
     await userEvent.keyboard('{Enter}');
     expect(onSearch).not.toHaveBeenCalled();
   });

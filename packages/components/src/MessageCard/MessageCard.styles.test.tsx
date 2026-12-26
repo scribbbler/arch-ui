@@ -14,7 +14,7 @@ describe('MessageCard styles', () => {
   it.each(['background-color', 'color'])('gives a plain button the %s of a secondary Button', (property) => {
     render(
       <>
-        <MessageCard heading="New glaze" buttonLabel="See colors" />
+        <MessageCard heading="New chairs" buttonLabel="See colors" />
         <Button kind="secondary">Reference</Button>
       </>
     );

@@ -71,7 +71,7 @@ describe.each(['light', 'dark'] as const)('Banner contrast in the %s theme', (th
 describe('Banner in a narrow window', () => {
   const inWindow = (isNarrow: boolean) => createStyleResolver(['Button/Button.css', 'Banner/Banner.css'], { queries: { '(width < 600px)': isNarrow } });
   const view = (
-    <Banner title="Kiln 2 is closed" actionText="See dates" onAction={() => undefined} onClose={() => undefined}>
+    <Banner title="Room 2 is closed" actionText="See dates" onAction={() => undefined} onClose={() => undefined}>
       We are fixing it.
     </Banner>
   );

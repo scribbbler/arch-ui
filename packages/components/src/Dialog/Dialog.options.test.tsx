@@ -104,13 +104,13 @@ describe('Dialog — look and names', () => {
   it('hides the icon from screen readers, and passes axe with everything on', async () => {
     const { baseElement } = renderDialog({
       icon: <svg data-testid="icon" />,
-      picture: <img src="data:," alt="A finished bowl" />,
+      picture: <img src="data:," alt="A finished report" />,
       size: 'large',
       alternativeLabel: "Don't save",
-      children: 'You changed the glaze.',
+      children: 'You changed the title.',
     });
     expect(screen.getByTestId('icon').closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(screen.getByRole('alertdialog')).toHaveAccessibleDescription('You changed the glaze.');
+    expect(screen.getByRole('alertdialog')).toHaveAccessibleDescription('You changed the title.');
     expect(await axe(baseElement, { rules: { region: { enabled: false } } })).toHaveNoViolations();
   });
 });

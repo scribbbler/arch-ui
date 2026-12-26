@@ -205,10 +205,10 @@ describe('Card — the link of a router', () => {
   it('draws a card with an address', async () => {
     const ref = React.createRef<HTMLElement>();
     const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
-    render(<Card ref={ref} clickable href="/wheel" linkComponent={RouterLink} onClick={onClick}>Wheel</Card>);
-    const link = screen.getByRole('link', { name: 'Wheel' });
+    render(<Card ref={ref} clickable href="/report" linkComponent={RouterLink} onClick={onClick}>Report</Card>);
+    const link = screen.getByRole('link', { name: 'Report' });
     expect(link).toHaveAttribute('data-router');
-    expect(link).toHaveAttribute('href', '/wheel');
+    expect(link).toHaveAttribute('href', '/report');
     expect(link).toHaveClass('superui-card--clickable');
     expect(ref.current).toBe(link);
     await userEvent.click(link);

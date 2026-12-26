@@ -74,8 +74,8 @@ const slotOf = ({ isTotal, value }: Step) => (isTotal ? SLOTS.total : (value ?? 
  *   title="Where the money went in March"
  *   summary="We kept 900 of the 4,200 we earned."
  *   data={[
- *     { step: 'Class fees', amount: 4200, total: true },
- *     { step: 'Clay', amount: -1100 },
+ *     { step: 'Subscriptions', amount: 4200, total: true },
+ *     { step: 'Supplies', amount: -1100 },
  *     { step: 'Rent', amount: -2200 },
  *     { step: 'Left over', total: true },
  *   ]}

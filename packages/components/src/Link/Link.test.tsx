@@ -252,10 +252,10 @@ describe("Link", () => {
 describe("Link — the link of a router", () => {
   it("draws it, with everything a plain link gets", () => {
     const RouterLink = (props: React.ComponentProps<"a">) => <a data-router {...props} />;
-    render(<Link href="/classes" linkComponent={RouterLink} external target="_blank" rel="noopener">Classes</Link>);
-    const link = screen.getByRole("link", { name: "Classes (opens in new tab)" });
+    render(<Link href="/orders" linkComponent={RouterLink} external target="_blank" rel="noopener">Orders</Link>);
+    const link = screen.getByRole("link", { name: "Orders (opens in new tab)" });
     expect(link).toHaveAttribute("data-router");
-    expect(link).toHaveAttribute("href", "/classes");
+    expect(link).toHaveAttribute("href", "/orders");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveClass("superui-link--default");
   });

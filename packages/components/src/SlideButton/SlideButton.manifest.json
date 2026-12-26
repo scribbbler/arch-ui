@@ -64,7 +64,7 @@
     "kind": {
       "type": "'primary' | 'danger'",
       "default": "primary",
-      "description": "'danger' is red, for something urgent that people can start again, such as stopping a kiln. Never for deleting."
+      "description": "'danger' is red, for something urgent that people can start again, such as stopping an export. Never for deleting."
     },
     "effort": {
       "type": "'easy' | 'firm'",
@@ -125,12 +125,12 @@
   },
   "examples": [
     {
-      "title": "Book a class",
+      "title": "Place an order",
       "code": "<SlideButton onConfirm={() => bookClass()}>Slide to book</SlideButton>"
     },
     {
       "title": "Something urgent",
-      "code": "<SlideButton kind=\"danger\" onConfirm={() => stopKiln()}>Slide to stop the kiln</SlideButton>"
+      "code": "<SlideButton kind=\"danger\" onConfirm={() => stopExport()}>Slide to stop the export</SlideButton>"
     }
   ],
   "relatedComponents": [

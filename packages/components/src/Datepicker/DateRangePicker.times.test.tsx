@@ -21,7 +21,7 @@ function setup(props: Partial<React.ComponentProps<typeof DateRangePicker>> = {}
   const onChange = vi.fn();
   const view = render(
     <DateRangePicker
-      aria-label="Studio rental"
+      aria-label="Project dates"
       showTime
       months={1}
       defaultValue={{ start: march(12, 9, 30), end: march(14, 17) }}

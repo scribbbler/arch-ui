@@ -70,9 +70,9 @@ describe('announce', () => {
   });
 
   it('shows markup as text', () => {
-    announce('<b>Glaze</b>');
+    announce('<b>Report</b>');
     wait(100);
-    expect(messages(regions('polite')[0])).toEqual(['<b>Glaze</b>']);
+    expect(messages(regions('polite')[0])).toEqual(['<b>Report</b>']);
   });
 
   it('stays quiet when the page is gone before the message', () => {
@@ -109,7 +109,7 @@ describe('With a dialog', () => {
     return (
       <>
         <button onClick={() => setIsOpen(true)}>Open</button>
-        <Dialog isOpen={isOpen} title="Delete recipe?" onClose={() => setIsOpen(false)} onConfirm={() => undefined} />
+        <Dialog isOpen={isOpen} title="Delete report?" onClose={() => setIsOpen(false)} onConfirm={() => undefined} />
       </>
     );
   };
@@ -134,10 +134,10 @@ describe('With a dialog', () => {
     render(<Example />);
     fireEvent.click(screen.getByText('Open'));
     wait(10);
-    announce('Recipe deleted');
+    announce('Report deleted');
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     wait(200);
-    expect(messages(regions('polite')[0])).toEqual(['Recipe deleted']);
+    expect(messages(regions('polite')[0])).toEqual(['Report deleted']);
   });
 });
 

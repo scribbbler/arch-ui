@@ -127,13 +127,13 @@ describe('TableGrid — forwardRef', () => {
 
 /* ─── Rows, roles and spans ─────────────────────────────────────────────────── */
 
-const renderKilns = (props: Partial<React.ComponentProps<typeof TableGrid>> = {}, onSort = vi.fn()) =>
+const renderTeams = (props: Partial<React.ComponentProps<typeof TableGrid>> = {}, onSort = vi.fn()) =>
   render(
-    <TableGrid columns="1fr 1fr 1fr" aria-label="Kilns" {...props}>
+    <TableGrid columns="1fr 1fr 1fr" aria-label="Teams" {...props}>
       <TableGridRow>
-        <TableGridHeader sort="asc" onSort={onSort}>Kiln</TableGridHeader>
-        <TableGridHeader>Cone</TableGridHeader>
-        <TableGridHeader>Shelves</TableGridHeader>
+        <TableGridHeader sort="asc" onSort={onSort}>Team</TableGridHeader>
+        <TableGridHeader>Tasks</TableGridHeader>
+        <TableGridHeader>People</TableGridHeader>
       </TableGridRow>
       <TableGridRow>
         <TableGridCell rowSpan={2}>Large</TableGridCell>
@@ -148,15 +148,15 @@ const renderKilns = (props: Partial<React.ComponentProps<typeof TableGrid>> = {}
 
 describe('TableGrid — rows, roles and spans', () => {
   it('is a table for facts people read', async () => {
-    const { container } = renderKilns({ role: 'table' });
-    expect(screen.getByRole('table', { name: 'Kilns' })).toBeInTheDocument();
+    const { container } = renderTeams({ role: 'table' });
+    expect(screen.getByRole('table', { name: 'Teams' })).toBeInTheDocument();
     expect(screen.getAllByRole('row')).toHaveLength(3);
     expect(screen.getAllByRole('cell')).toHaveLength(4);
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it('says how many columns and rows a cell covers', () => {
-    renderKilns();
+    renderTeams();
     const large = screen.getByRole('gridcell', { name: 'Large' });
     expect(large).toHaveAttribute('aria-rowspan', '2');
     expect(large).not.toHaveAttribute('aria-colspan');
@@ -166,14 +166,14 @@ describe('TableGrid — rows, roles and spans', () => {
   it('sorts with a button in the header', async () => {
     const user = userEvent.setup();
     const onSort = vi.fn();
-    renderKilns({}, onSort);
-    expect(screen.getByRole('columnheader', { name: 'Kiln' })).toHaveAttribute('aria-sort', 'ascending');
-    await user.click(screen.getByRole('button', { name: 'Kiln' }));
+    renderTeams({}, onSort);
+    expect(screen.getByRole('columnheader', { name: 'Team' })).toHaveAttribute('aria-sort', 'ascending');
+    await user.click(screen.getByRole('button', { name: 'Team' }));
     expect(onSort).toHaveBeenCalledOnce();
   });
 
   it('takes a size, lines, a height and a pinned header', () => {
-    renderKilns({ size: 'lg', lines: 'grid', maxHeight: '200px', isHeaderPinned: true });
+    renderTeams({ size: 'lg', lines: 'grid', maxHeight: '200px', isHeaderPinned: true });
     const grid = screen.getByRole('grid');
     expect(grid).toHaveClass(
       'superui-table-grid--lg',
@@ -186,7 +186,7 @@ describe('TableGrid — rows, roles and spans', () => {
 
   it('keeps the padding it had, and scrolls sideways instead of cutting off', () => {
     const resolveStyle = createStyleResolver(['Table/Table.css', 'TableGrid/TableGrid.css']);
-    renderKilns();
+    renderTeams();
     expect(resolveStyle(screen.getByRole('grid'), 'overflow-x')).toBe('auto');
     expect(resolveStyle(screen.getByText('10'), 'padding-block')).toBe('var(--table-padding-y-small)');
   });
@@ -199,11 +199,11 @@ describe('TableGrid — arrow keys', () => {
 
   it('has one stop for Tab, and moves between cells', async () => {
     const user = userEvent.setup();
-    const { container } = renderKilns({ hasCellNavigation: true });
+    const { container } = renderTeams({ hasCellNavigation: true });
     await user.tab();
-    expect(document.activeElement).toBe(screen.getByRole('columnheader', { name: 'Kiln' }));
+    expect(document.activeElement).toBe(screen.getByRole('columnheader', { name: 'Team' }));
     await user.keyboard('{ArrowRight}');
-    expect(focused()).toBe('Cone');
+    expect(focused()).toBe('Tasks');
     await user.keyboard('{ArrowDown}');
     expect(focused()).toBe('10');
     await user.keyboard('{End}');
@@ -211,14 +211,14 @@ describe('TableGrid — arrow keys', () => {
     await user.keyboard('{Home}');
     expect(focused()).toBe('Large');
     await user.keyboard('{ArrowUp}{ArrowUp}{ArrowLeft}');
-    expect(document.activeElement).toBe(screen.getByRole('columnheader', { name: 'Kiln' }));
+    expect(document.activeElement).toBe(screen.getByRole('columnheader', { name: 'Team' }));
     expect(container.querySelectorAll('[role][tabindex="0"]')).toHaveLength(1);
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it('steps over a cell that covers more than one place', async () => {
     const user = userEvent.setup();
-    renderKilns({ hasCellNavigation: true });
+    renderTeams({ hasCellNavigation: true });
     screen.getByRole('gridcell', { name: 'Large' }).focus();
     await user.keyboard('{ArrowRight}{ArrowRight}{ArrowDown}');
     expect(document.activeElement).toHaveAttribute('aria-colspan', '2');
@@ -227,12 +227,12 @@ describe('TableGrid — arrow keys', () => {
     await user.keyboard('{Control>}{End}{/Control}');
     expect(document.activeElement).toHaveAttribute('aria-colspan', '2');
     await user.keyboard('{Control>}{Home}{/Control}');
-    expect(focused()).toBe('Kiln');
+    expect(focused()).toBe('Team');
   });
 
   it('goes into a field with Enter, leaves the arrows to it, and comes back with Escape', async () => {
     const user = userEvent.setup();
-    renderKilns({ hasCellNavigation: true });
+    renderTeams({ hasCellNavigation: true });
     const cell = screen.getByLabelText('Notes').parentElement as HTMLElement;
     cell.focus();
     await user.keyboard('{Enter}');
@@ -247,23 +247,23 @@ describe('TableGrid — arrow keys', () => {
   it('turns left and right around in right-to-left text', async () => {
     const user = userEvent.setup();
     /* jsdom doesn't pass the direction on to children. */
-    render(<><style>{'div { direction: rtl; }'}</style><TwoKilns /></>);
-    screen.getByRole('columnheader', { name: 'Kiln' }).focus();
+    render(<><style>{'div { direction: rtl; }'}</style><TwoTeams /></>);
+    screen.getByRole('columnheader', { name: 'Team' }).focus();
     await user.keyboard('{ArrowLeft}');
-    expect(focused()).toBe('Cone');
+    expect(focused()).toBe('Tasks');
   });
 
-  const TwoKilns = () => (
-    <TableGrid columns="1fr 1fr" aria-label="Kilns" hasCellNavigation>
+  const TwoTeams = () => (
+    <TableGrid columns="1fr 1fr" aria-label="Teams" hasCellNavigation>
       <TableGridRow>
-        <TableGridHeader>Kiln</TableGridHeader>
-        <TableGridHeader>Cone</TableGridHeader>
+        <TableGridHeader>Team</TableGridHeader>
+        <TableGridHeader>Tasks</TableGridHeader>
       </TableGridRow>
     </TableGrid>
   );
 
   it('leaves the cells alone unless you ask for it', () => {
-    renderKilns();
+    renderTeams();
     expect(screen.getByRole('gridcell', { name: 'Large' })).not.toHaveAttribute('tabindex');
   });
 });

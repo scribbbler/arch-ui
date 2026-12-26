@@ -242,7 +242,7 @@
     },
     {
       "title": "One button in another color",
-      "code": "<Button accent=\"blue\" kind=\"secondary\">See the kiln</Button>"
+      "code": "<Button accent=\"blue\" kind=\"secondary\">See the report</Button>"
     }
   ],
   "relatedComponents": [

@@ -22,7 +22,7 @@ export interface TreemapChartProps extends ChartBaseProps {
   xName?: string;
   /** REQUIRED. The column with the numbers that set the size of each box. */
   y: string | ChartSeries;
-  /** The column that puts boxes into groups, such as a type of clay. Boxes of a group sit together. */
+  /** The column that puts boxes into groups, such as a type of file. Boxes of a group sit together. */
   group?: string;
   /** What to call that column in the table. Defaults to `group`, with a capital letter. */
   groupName?: string;
@@ -79,16 +79,16 @@ function toGroups(items: Item[], isGrouped: boolean, otherName: string): Group[]
  *
  * @example
  * <TreemapChart
- *   title="Clay in stock"
- *   summary="Stoneware takes up half of our shelves."
+ *   title="Storage used"
+ *   summary="Photos take up two thirds of our storage."
  *   data={[
- *     { clay: 'Speckled', family: 'Stoneware', kilos: 120 },
- *     { clay: 'White', family: 'Porcelain', kilos: 60 },
+ *     { folder: 'Products', kind: 'Photos', size: 120 },
+ *     { folder: 'Ads', kind: 'Videos', size: 60 },
  *   ]}
- *   x="clay"
- *   y="kilos"
- *   group="family"
- *   unit="kg"
+ *   x="folder"
+ *   y="size"
+ *   group="kind"
+ *   unit="GB"
  * />
  */
 export const TreemapChart = forwardRef<HTMLElement, TreemapChartProps>(function TreemapChart(

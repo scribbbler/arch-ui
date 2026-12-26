@@ -7,7 +7,7 @@ import { DEFAULT_LAUNCHER_LABELS, type AiLauncherLabels } from './AiChat.labels'
 import './AiChat.css';
 
 export interface AiLauncherProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** What people can do, such as "Ask about this class". */
+  /** What people can do, such as "Ask about this order". */
   children: React.ReactNode;
   /** 'button' next to other actions, 'field' for a wide place to start typing. Defaults to 'button'. */
   kind?: 'button' | 'field';
@@ -21,7 +21,7 @@ export interface AiLauncherProps extends React.ButtonHTMLAttributes<HTMLButtonEl
  * A way into a conversation with AI. It opens nothing by itself.
  *
  * @example
- * <AiLauncher kind="field" onClick={open}>Ask about classes, wheels or glazes</AiLauncher>
+ * <AiLauncher kind="field" onClick={open}>Ask about orders, invoices or your account</AiLauncher>
  */
 const AiLauncher = forwardRef<HTMLButtonElement, AiLauncherProps>(function AiLauncher(
   { children, kind = 'button', labels, className, type = 'button', ...rest },

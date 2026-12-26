@@ -164,14 +164,14 @@ const CELLS = '[role="columnheader"], [role="gridcell"], [role="cell"]';
  * A CSS Grid-based table layout for complex data display.
  *
  * @example
- * <TableGrid columns="1fr 2fr 1fr" role="table" aria-label="Glazes">
+ * <TableGrid columns="1fr 2fr 1fr" role="table" aria-label="Projects">
  *   <TableGridRow>
  *     <TableGridHeader>Name</TableGridHeader>
  *     <TableGridHeader>Description</TableGridHeader>
  *     <TableGridHeader>Status</TableGridHeader>
  *   </TableGridRow>
  *   <TableGridRow>
- *     <TableGridCell>Celadon</TableGridCell>
+ *     <TableGridCell>Website</TableGridCell>
  *     <TableGridCell>A pale green that pools in carved lines</TableGridCell>
  *     <TableGridCell>In stock</TableGridCell>
  *   </TableGridRow>

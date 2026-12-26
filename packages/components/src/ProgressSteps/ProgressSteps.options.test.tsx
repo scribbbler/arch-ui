@@ -5,8 +5,8 @@ import { axe } from 'vitest-axe';
 import { ProgressSteps } from './ProgressSteps';
 
 const steps = [
-  { label: 'Clay' },
-  { label: 'Glaze', hasError: true, description: 'Pick a color' },
+  { label: 'Size' },
+  { label: 'Color', hasError: true, description: 'Pick a color' },
   { label: 'Note', isOptional: true, icon: <svg data-testid="pen" />, content: <button type="button">Skip</button> },
   { label: 'Payment', icon: <svg data-testid="card" />, content: <button type="button">Pay</button> },
 ];
@@ -17,8 +17,8 @@ afterEach(() => { vi.restoreAllMocks(); });
 describe('ProgressSteps options', () => {
   it('says each step in words', () => {
     render(<ProgressSteps steps={steps} currentStep={2} orientation="vertical" />);
-    expect(items()[0]).toHaveTextContent('Clay, Done');
-    expect(items()[1]).toHaveTextContent('Glaze, Has a problem');
+    expect(items()[0]).toHaveTextContent('Size, Done');
+    expect(items()[1]).toHaveTextContent('Color, Has a problem');
     expect(items()[2]).toHaveTextContent('Step 3 of 4: NoteOptional');
     expect(items()[3]).not.toHaveTextContent('Step');
   });

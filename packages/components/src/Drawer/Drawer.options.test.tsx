@@ -53,12 +53,12 @@ describe('Drawer — keepMounted', () => {
     );
     const { rerender } = render(drawer(true));
     await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus());
-    await userEvent.type(screen.getByLabelText('Name'), 'Bowl');
+    await userEvent.type(screen.getByLabelText('Name'), 'Report');
     rerender(drawer(false));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Name')).not.toBeVisible();
     expect(document.querySelector('.superui-overlay')).toBeNull();
     rerender(drawer(true));
-    expect(screen.getByLabelText('Name')).toHaveValue('Bowl');
+    expect(screen.getByLabelText('Name')).toHaveValue('Report');
   });
 });

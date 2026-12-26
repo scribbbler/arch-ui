@@ -13,7 +13,7 @@ export interface AiSourceItem {
   title: string;
   /** Where it is. Anything but a normal web address, mail, phone or the same site gets no link. */
   href?: string;
-  /** Who wrote it, or which page, such as "Studio handbook, page 12". */
+  /** Who wrote it, or which page, such as "Help center, page 12". */
   detail?: React.ReactNode;
   /** The sentences that the answer used. Opens in the row. */
   excerpt?: React.ReactNode;
@@ -107,7 +107,7 @@ function Row({ item, number, words }: RowProps) {
  * The sources under an answer. A row can open to show the passage that the answer used.
  *
  * @example
- * <AiSourceList items={[{ title: 'Firing guide', href: '/guides/firing', detail: 'Studio handbook, page 12' }]} />
+ * <AiSourceList items={[{ title: 'Delivery guide', href: '/guides/delivery', detail: 'Help center, page 12' }]} />
  */
 const AiSourceList = forwardRef<HTMLElement, AiSourceListProps>(function AiSourceList(
   { items, label, labels, className, ...rest },

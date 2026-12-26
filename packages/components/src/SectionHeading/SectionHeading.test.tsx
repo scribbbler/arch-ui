@@ -9,48 +9,48 @@ import { SectionHeading } from './SectionHeading';
 
 const full = (
   <SectionHeading
-    title="This week's classes"
+    title="This week's orders"
     description="Book by noon the day before."
-    endEnhancer={<Button>See all classes</Button>}
+    endEnhancer={<Button>See all orders</Button>}
   />
 );
 
 describe('SectionHeading', () => {
   it('is a level 2 heading by default', () => {
-    render(<SectionHeading title="Classes" />);
-    expect(screen.getByRole('heading', { level: 2, name: 'Classes' })).toBeInTheDocument();
+    render(<SectionHeading title="Orders" />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Orders' })).toBeInTheDocument();
   });
 
   it.each([1, 2, 3, 4, 5, 6] as const)('uses level %i', (level) => {
-    render(<SectionHeading title="Classes" level={level} />);
+    render(<SectionHeading title="Orders" level={level} />);
     expect(screen.getByRole('heading', { level })).toBeInTheDocument();
   });
 
   it.each(['small', 'medium', 'large'] as const)('changes only the look with size %s', (size) => {
-    const { container } = render(<SectionHeading title="Classes" size={size} />);
+    const { container } = render(<SectionHeading title="Orders" size={size} />);
     expect(container.firstChild).toHaveClass(`superui-section-heading--${size}`);
     expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
   });
 
   it('keeps the description and the button out of the heading', () => {
     render(full);
-    expect(screen.getByRole('heading')).toHaveTextContent(/^This week's classes$/);
+    expect(screen.getByRole('heading')).toHaveTextContent(/^This week's orders$/);
     expect(screen.getByRole('heading')).not.toContainElement(screen.getByRole('button'));
     expect(screen.getByText('Book by noon the day before.')).toBeInTheDocument();
   });
 
   it('names a section through titleId', () => {
     render(
-      <section aria-labelledby="classes">
-        <SectionHeading title="Classes" titleId="classes" />
+      <section aria-labelledby="orders">
+        <SectionHeading title="Orders" titleId="orders" />
       </section>
     );
-    expect(screen.getByRole('region', { name: 'Classes' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Orders' })).toBeInTheDocument();
   });
 
   it('passes on className, other attributes and the ref', () => {
     const ref = React.createRef<HTMLDivElement>();
-    render(<SectionHeading ref={ref} title="Classes" className="mine" data-testid="root" />);
+    render(<SectionHeading ref={ref} title="Orders" className="mine" data-testid="root" />);
     expect(screen.getByTestId('root')).toBe(ref.current);
     expect(ref.current).toHaveClass('superui-section-heading', 'mine');
   });

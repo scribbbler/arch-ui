@@ -3,10 +3,10 @@ import { render } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
 import { BarChart, LineChart, PieChart, SankeyChart } from '.';
 
-const many = Array.from({ length: 8 }, (_, i) => `Kiln ${i + 1}`);
+const many = Array.from({ length: 8 }, (_, i) => `Team ${i + 1}`);
 const row = (month: string, more: number) => ({ month, ...Object.fromEntries(many.map((name, i) => [name, i + more])) });
 const data = [row('2026-01', 1), row('2026-02', 3)];
-const words = { title: 'Firings', summary: 'Every kiln was busier in February.', locale: 'en-US' };
+const words = { title: 'Orders', summary: 'Every team had more orders in February.', locale: 'en-US' };
 
 const files = ['Charts/Charts.css'];
 const resolve = createStyleResolver(files, { queries: { '(forced-colors: active)': false } });

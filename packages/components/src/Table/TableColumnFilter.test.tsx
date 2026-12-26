@@ -7,22 +7,22 @@ import { axe } from 'vitest-axe';
 import { createStyleResolver } from '../test-utils/cascade';
 import { Table, TableColumnFilter, Tbody, Td, Th, Thead, Tr, type TableColumnFilterProps } from '.';
 
-const many = ['Ball clay', 'Bone china', 'Café', 'Fire clay', 'Kaolin', 'Paper clay', 'Porcelain', 'Raku', 'Stoneware'];
+const many = ['Accounts', 'Billing', 'Café', 'Finance', 'Legal', 'Marketing', 'Product', 'Research', 'Support'];
 
 const renderFilter = (props: Partial<TableColumnFilterProps> = {}, th: Partial<React.ComponentProps<typeof Th>> = {}) =>
   render(
-    <Table caption="Firings">
+    <Table caption="Projects">
       <Thead>
         <Tr>
-          <Th scope="col" {...th} action={<TableColumnFilter column="Kiln" options={['Large', { value: 's', label: 'Small' }]} {...props} />}>
-            Kiln
+          <Th scope="col" {...th} action={<TableColumnFilter column="Team" options={['Design', { value: 's', label: 'Sales' }]} {...props} />}>
+            Team
           </Th>
         </Tr>
       </Thead>
-      <Tbody><Tr><Td>Large</Td></Tr></Tbody>
+      <Tbody><Tr><Td>Design</Td></Tr></Tbody>
     </Table>
   );
-const button = () => screen.getByRole('button', { name: /^Filter by Kiln/ });
+const button = () => screen.getByRole('button', { name: /^Filter by Team/ });
 const names = () => screen.queryAllByRole('checkbox').map((box) => box.closest('label')?.textContent);
 
 describe('TableColumnFilter', () => {
@@ -31,26 +31,26 @@ describe('TableColumnFilter', () => {
     renderFilter({ onChange });
     expect(button()).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(button());
-    const dialog = screen.getByRole('dialog', { name: 'Filter by Kiln' });
-    expect(within(dialog).getByRole('group', { name: 'Filter by Kiln' })).toBeInTheDocument();
-    expect(names()).toEqual(['Large', 'Small']);
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Small' }));
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Large' }));
-    expect(onChange.mock.calls).toEqual([[['s']], [['s', 'Large']]]);
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Small' }));
-    expect(onChange).toHaveBeenLastCalledWith(['Large']);
+    const dialog = screen.getByRole('dialog', { name: 'Filter by Team' });
+    expect(within(dialog).getByRole('group', { name: 'Filter by Team' })).toBeInTheDocument();
+    expect(names()).toEqual(['Design', 'Sales']);
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Sales' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Design' }));
+    expect(onChange.mock.calls).toEqual([[['s']], [['s', 'Design']]]);
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Sales' }));
+    expect(onChange).toHaveBeenLastCalledWith(['Design']);
   });
 
   it('says and shows how many are chosen', async () => {
-    renderFilter({ defaultValue: ['Large', 's'] });
-    expect(button()).toHaveAccessibleName('Filter by Kiln, 2 chosen');
+    renderFilter({ defaultValue: ['Design', 's'] });
+    expect(button()).toHaveAccessibleName('Filter by Team, 2 chosen');
     expect(button()).toHaveTextContent('2');
     await userEvent.click(button());
     await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
     expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Done' })).toHaveFocus();
     await userEvent.click(screen.getByRole('button', { name: 'Done' }));
-    expect(button()).toHaveAccessibleName('Filter by Kiln');
+    expect(button()).toHaveAccessibleName('Filter by Team');
   });
 
   it('scrolls only when there are more than eight choices', async () => {
@@ -58,18 +58,18 @@ describe('TableColumnFilter', () => {
     await userEvent.click(button());
     expect(screen.getByRole('group')).not.toHaveClass('superui-table-filter__list--long');
     await userEvent.click(screen.getByRole('button', { name: 'Done' }));
-    renderFilter({ options: many, column: 'Clay' });
-    await userEvent.click(screen.getByRole('button', { name: 'Filter by Clay' }));
+    renderFilter({ options: many, column: 'Group' });
+    await userEvent.click(screen.getByRole('button', { name: 'Filter by Group' }));
     expect(screen.getByRole('group')).toHaveClass('superui-table-filter__list--long');
   });
 
   it('can be controlled', async () => {
     const onChange = vi.fn();
-    renderFilter({ value: ['Large'], onChange });
+    renderFilter({ value: ['Design'], onChange });
     await userEvent.click(button());
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Large' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Design' }));
     expect(onChange).toHaveBeenCalledExactlyOnceWith([]);
-    expect(screen.getByRole('checkbox', { name: 'Large' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Design' })).toBeChecked();
   });
 
   it('works with the keyboard, and gives focus back', async () => {
@@ -77,9 +77,9 @@ describe('TableColumnFilter', () => {
     await userEvent.tab();
     expect(button()).toHaveFocus();
     await userEvent.keyboard('{Enter}');
-    expect(screen.getByRole('checkbox', { name: 'Large' })).toHaveFocus();
+    expect(screen.getByRole('checkbox', { name: 'Design' })).toHaveFocus();
     await userEvent.keyboard(' ');
-    expect(screen.getByRole('checkbox', { name: 'Large' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Design' })).toBeChecked();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(button()).toHaveFocus();
@@ -104,7 +104,7 @@ describe('TableColumnFilter', () => {
     const onSort = vi.fn();
     renderFilter({}, { onSort });
     await userEvent.click(button());
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Large' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Design' }));
     await userEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(onSort).not.toHaveBeenCalled();
   });
@@ -113,7 +113,7 @@ describe('TableColumnFilter', () => {
     const ref = createRef<HTMLButtonElement>();
     const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
     renderFilter({ ref, className: 'mine', onClick, labels: { button: (column) => `Filter by ${column} please` } } as Partial<TableColumnFilterProps>);
-    expect(ref.current).toHaveAccessibleName('Filter by Kiln please');
+    expect(ref.current).toHaveAccessibleName('Filter by Team please');
     expect(ref.current).toHaveClass('superui-table-filter', 'mine');
     await userEvent.click(button());
     expect(onClick).toHaveBeenCalledOnce();
@@ -121,14 +121,14 @@ describe('TableColumnFilter', () => {
   });
 
   it('has no accessibility problems, closed and open', async () => {
-    const { baseElement } = renderFilter({ options: many, defaultValue: ['Raku'] });
+    const { baseElement } = renderFilter({ options: many, defaultValue: ['Research'] });
     expect(await axe(baseElement, { rules: { region: { enabled: false } } })).toHaveNoViolations();
     await userEvent.click(button());
     expect(await axe(baseElement, { rules: { region: { enabled: false } } })).toHaveNoViolations();
   });
 
   it('renders on a server', () => {
-    expect(renderToString(<TableColumnFilter column="Kiln" options={many} />)).toContain('Filter by Kiln');
+    expect(renderToString(<TableColumnFilter column="Team" options={many} />)).toContain('Filter by Team');
   });
 
   it('does not make the header taller', () => {

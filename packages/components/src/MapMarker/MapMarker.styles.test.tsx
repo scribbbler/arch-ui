@@ -12,8 +12,8 @@ const themes: Theme[] = ['light', 'dark'];
 const variants: MapMarkerVariant[] = ['default', 'active', 'muted'];
 
 function renderMarker(variant: MapMarkerVariant) {
-  render(<MapMarker label="Studio" variant={variant} />);
-  const label = screen.getByText('Studio');
+  render(<MapMarker label="Office" variant={variant} />);
+  const label = screen.getByText('Office');
   const head = label.parentElement;
   if (!head) throw new Error('The label has no parent');
   return { label, head };

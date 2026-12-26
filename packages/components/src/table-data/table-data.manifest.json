@@ -38,7 +38,7 @@
     ]
   },
   "examples": [
-    { "title": "With Table", "code": "const firings = useTableData({ rows, columns, defaultPageSize: 20 });\nfirings.visible.map(({ id, row }) => <Tr key={id}><Td>{row.piece}</Td></Tr>)" },
+    { "title": "With Table", "code": "const projects = useTableData({ rows, columns, defaultPageSize: 20 });\nfirings.visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td></Tr>)" },
     { "title": "With a server", "code": "useTableData({ rows: result.rows, totalRows: result.total, isServerDriven: true, columns, sort, onSortChange: setSort, page, onPageChange: setPage, pageSize: 20 })" }
   ],
   "relatedComponents": ["DataTable", "Table", "Pagination"],

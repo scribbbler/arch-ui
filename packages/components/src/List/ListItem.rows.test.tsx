@@ -10,11 +10,11 @@ import { RadioGroup } from '../RadioGroup';
 import { Toggle } from '../Toggle';
 import { List, ListItem, ListItemLabel } from './List';
 
-function ClayRow({ disabled }: { disabled?: boolean }) {
+function PaperRow({ disabled }: { disabled?: boolean }) {
   const [checked, setChecked] = useState(false);
   return (
     <ListItem disabled={disabled} control={<Checkbox checked={checked} onChange={(e) => setChecked(e.target.checked)} />}>
-      <ListItemLabel description="2 kg">Clay</ListItemLabel>
+      <ListItemLabel description="2 boxes">Paper</ListItemLabel>
     </ListItem>
   );
 }
@@ -23,13 +23,13 @@ describe('ListItem as a link', () => {
   it('has one link, named by the row, and leaves other controls alone', () => {
     render(
       <List>
-        <ListItem href="/kiln" target="_blank" endEnhancer={<button type="button">Reserve</button>}>
-          Large kiln
+        <ListItem href="/room" target="_blank" endEnhancer={<button type="button">Reserve</button>}>
+          Meeting room
         </ListItem>
       </List>
     );
-    const link = screen.getByRole('link', { name: 'Large kiln' });
-    expect(link).toHaveAttribute('href', '/kiln');
+    const link = screen.getByRole('link', { name: 'Meeting room' });
+    expect(link).toHaveAttribute('href', '/room');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).not.toContainElement(screen.getByRole('button', { name: 'Reserve' }));
     expect(screen.getByRole('listitem')).toContainElement(link);
@@ -39,23 +39,23 @@ describe('ListItem as a link', () => {
     const RouterLink = ({ href, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a href={`/app${href}`} {...rest} />
     );
-    render(<List><ListItem href="/kiln" linkComponent={RouterLink}>Kiln</ListItem></List>);
-    expect(screen.getByRole('link', { name: 'Kiln' })).toHaveAttribute('href', '/app/kiln');
+    render(<List><ListItem href="/room" linkComponent={RouterLink}>Room</ListItem></List>);
+    expect(screen.getByRole('link', { name: 'Room' })).toHaveAttribute('href', '/app/room');
   });
 
   it('still takes linkAs, and linkComponent wins', () => {
     const Old = (props: React.ComponentProps<'a'>) => <a data-link="old" {...props} />;
     const New = (props: React.ComponentProps<'a'>) => <a data-link="new" {...props} />;
-    const { rerender } = render(<List><ListItem href="/kiln" linkAs={Old}>Kiln</ListItem></List>);
+    const { rerender } = render(<List><ListItem href="/room" linkAs={Old}>Room</ListItem></List>);
     expect(screen.getByRole('link')).toHaveAttribute('data-link', 'old');
-    rerender(<List><ListItem href="/kiln" linkAs={Old} linkComponent={New}>Kiln</ListItem></List>);
+    rerender(<List><ListItem href="/room" linkAs={Old} linkComponent={New}>Room</ListItem></List>);
     expect(screen.getByRole('link')).toHaveAttribute('data-link', 'new');
   });
 
   it('has no address when disabled, but can still be found with Tab', async () => {
     const onClick = vi.fn();
-    render(<List><ListItem href="/kiln" disabled onClick={onClick}>Kiln</ListItem></List>);
-    const link = screen.getByRole('link', { name: 'Kiln' });
+    render(<List><ListItem href="/room" disabled onClick={onClick}>Room</ListItem></List>);
+    const link = screen.getByRole('link', { name: 'Room' });
     expect(link).not.toHaveAttribute('href');
     expect(link).toHaveAttribute('aria-disabled', 'true');
     await userEvent.tab();
@@ -66,18 +66,18 @@ describe('ListItem as a link', () => {
 
   it('disables a row that is a button', async () => {
     const onClick = vi.fn();
-    render(<List><ListItem disabled onClick={onClick}>Kiln</ListItem></List>);
-    expect(screen.getByRole('button', { name: 'Kiln' })).toBeDisabled();
-    await userEvent.click(screen.getByText('Kiln'));
+    render(<List><ListItem disabled onClick={onClick}>Room</ListItem></List>);
+    expect(screen.getByRole('button', { name: 'Room' })).toBeDisabled();
+    await userEvent.click(screen.getByText('Room'));
     expect(onClick).not.toHaveBeenCalled();
   });
 });
 
 describe('ListItem with a control', () => {
   it('turns on once from the words, the control and Space', async () => {
-    render(<List><ClayRow /></List>);
-    const box = screen.getByRole('checkbox', { name: 'Clay 2 kg' });
-    await userEvent.click(screen.getByText('Clay'));
+    render(<List><PaperRow /></List>);
+    const box = screen.getByRole('checkbox', { name: 'Paper 2 boxes' });
+    await userEvent.click(screen.getByText('Paper'));
     expect(box).toBeChecked();
     await userEvent.click(box);
     expect(box).not.toBeChecked();
@@ -118,18 +118,18 @@ describe('ListItem with a control', () => {
   it('disables the control with the row, and the row with the control', async () => {
     const { container } = render(
       <List>
-        <ClayRow disabled />
-        <ListItem control={<Checkbox checked={false} disabled />}>Apron</ListItem>
+        <PaperRow disabled />
+        <ListItem control={<Checkbox checked={false} disabled />}>Pens</ListItem>
       </List>
     );
     screen.getAllByRole('checkbox').forEach((box) => expect(box).toBeDisabled());
     expect(container.querySelectorAll('.superui-list-item--disabled')).toHaveLength(2);
-    await userEvent.click(screen.getByText('Clay'));
-    expect(screen.getByRole('checkbox', { name: 'Clay 2 kg' })).not.toBeChecked();
+    await userEvent.click(screen.getByText('Paper'));
+    expect(screen.getByRole('checkbox', { name: 'Paper 2 boxes' })).not.toBeChecked();
   });
 
   it('puts the control first when asked', () => {
-    render(<List><ListItem controlPlacement="start" control={<Checkbox checked={false} />}>Clay</ListItem></List>);
+    render(<List><ListItem controlPlacement="start" control={<Checkbox checked={false} />}>Paper</ListItem></List>);
     expect(screen.getByRole('listitem').firstElementChild).toHaveClass('superui-list-item__control');
   });
 });
@@ -147,11 +147,11 @@ describe('List while loading', () => {
   it('takes other words, for the list and for one row', () => {
     render(
       <>
-        <List isLoading loadingRows={1} labels={{ loading: 'Glazes laden' }}>{null}</List>
+        <List isLoading loadingRows={1} labels={{ loading: 'Dateien laden' }}>{null}</List>
         <List><ListItem isLoading labels={{ loading: 'Noch einer' }}>{null}</ListItem></List>
       </>
     );
-    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Glazes laden', 'Noch einer']);
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Dateien laden', 'Noch einer']);
   });
 });
 
@@ -161,7 +161,7 @@ describe('ListItem rows in general', () => {
       <List>
         <ListItem href="/a" endEnhancer={<button type="button">Hide</button>}>Link</ListItem>
         <ListItem href="/b" disabled>Off</ListItem>
-        <ClayRow />
+        <PaperRow />
       </List>
       <List isLoading>{null}</List>
     </>

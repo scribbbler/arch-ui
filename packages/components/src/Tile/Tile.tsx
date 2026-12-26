@@ -64,9 +64,9 @@ export interface TileProps {
  * a link, with `onClick` a button, and otherwise a button that stays pressed.
  *
  * @example
- * <TileGroup legend="Class" value={course} onChange={setCourse}>
- *   <Tile value="wheel" label="Wheel throwing" description="Mondays" />
- *   <Tile value="hand" label="Hand building" description="Fridays" />
+ * <TileGroup legend="Plan" value={plan} onChange={setPlan}>
+ *   <Tile value="basic" label="Basic" description="For one person" />
+ *   <Tile value="team" label="Team" description="For up to 10 people" />
  * </TileGroup>
  *
  * @example

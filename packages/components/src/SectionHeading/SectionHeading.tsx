@@ -46,7 +46,7 @@ const HEADING_SIZES: Record<SectionHeadingSize, HeadingProps['size']> = {
  * @example
  * <SectionHeading
  *   title="This week's classes"
- *   endEnhancer={<Button kind="secondary" size="compact">See all classes</Button>}
+ *   endEnhancer={<Button kind="secondary" size="compact">See all orders</Button>}
  * />
  */
 const SectionHeading = forwardRef<HTMLDivElement, SectionHeadingProps>(function SectionHeading(

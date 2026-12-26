@@ -21,7 +21,7 @@
       "aria-busy"
     ],
     "notes": [
-      "Each point is spoken with its name, group and number, such as \"June, Hand building, 36 bookings\".",
+      "Each point is spoken with its name, group and number, such as \"June, Lamps, 36 orders\".",
       "The table has the same numbers as the picture. It is always one press away.",
       "Color is never alone: fills have patterns, lines have shapes and names, and high contrast adds dashes.",
       "Lines and shapes have at least 3:1 contrast with the page, in light and dark.",
@@ -36,7 +36,7 @@
     "title": {
       "type": "string",
       "required": true,
-      "description": "What the chart shows, such as \"Classes booked\"."
+      "description": "What the chart shows, such as \"Orders by product\"."
     },
     "summary": {
       "type": "string",
@@ -114,7 +114,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -235,7 +235,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -341,7 +341,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -447,7 +447,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -559,7 +559,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -650,7 +650,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -740,7 +740,7 @@
         "group": {
           "type": "string",
           "default": "undefined",
-          "description": "The column that puts dots into groups, such as a type of clay."
+          "description": "The column that puts dots into groups, such as a type of file."
         },
         "name": {
           "type": "string",
@@ -771,7 +771,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -872,7 +872,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -957,7 +957,7 @@
         "group": {
           "type": "string",
           "default": "undefined",
-          "description": "The column that puts boxes into groups, such as a type of clay. Boxes of a group sit together."
+          "description": "The column that puts boxes into groups, such as a type of file. Boxes of a group sit together."
         },
         "groupName": {
           "type": "string",
@@ -973,7 +973,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",
@@ -1074,7 +1074,7 @@
         "title": {
           "type": "string",
           "required": true,
-          "description": "What the chart shows, such as \"Classes booked\"."
+          "description": "What the chart shows, such as \"Orders by product\"."
         },
         "summary": {
           "type": "string",

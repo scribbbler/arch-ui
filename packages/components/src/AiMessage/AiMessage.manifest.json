@@ -77,7 +77,7 @@
     ]
   },
   "examples": [
-    { "title": "Question and answer", "code": "<AiMessage from=\"person\">Which clay is best for mugs?</AiMessage>\n<AiMessage name=\"Studio helper\" status=\"done\" actions={<AiFeedback />}>Stoneware. It is strong and holds heat well.</AiMessage>" },
+    { "title": "Question and answer", "code": "<AiMessage from=\"person\">Which plan is best for a small team?</AiMessage>\n<AiMessage name=\"Help assistant\" status=\"done\" actions={<AiFeedback />}>The Team plan. It has shared folders and works for up to 10 people.</AiMessage>" },
     { "title": "Failed", "code": "<AiMessage status=\"failed\" onRetry={askAgain} />" }
   ],
   "relatedComponents": [

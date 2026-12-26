@@ -79,10 +79,10 @@ export interface TagGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * @example
  * <TagGroup
- *   aria-label="Clay"
+ *   aria-label="Team"
  *   selectionMode="multiple"
  *   overflow="scroll"
- *   tags={clays}
+ *   tags={teams}
  *   onSelectedChange={setFilters}
  * />
  */

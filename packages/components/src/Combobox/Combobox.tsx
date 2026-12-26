@@ -1099,9 +1099,9 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
  *
  * @example
  * <Combobox
- *   options={[{ id: 'stoneware', label: 'Stoneware' }, { id: 'porcelain', label: 'Porcelain' }]}
- *   value={clay}
- *   onChange={setClay}
+ *   options={[{ id: 'design', label: 'Design' }, { id: 'sales', label: 'Sales' }]}
+ *   value={team}
+ *   onChange={setTeam}
  * />
  */
 const Combobox = ComboboxField as React.ForwardRefExoticComponent<

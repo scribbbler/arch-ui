@@ -9,16 +9,16 @@ import { clearAnnouncer, heard } from '../test-utils/announcements';
 import { Menu, type MenuItem } from '.';
 
 const account: MenuItem[] = [
-  { label: 'Mia Okafor', description: 'mia@kiln.example', picture: <img src="mia.png" alt="Mia" />, href: '#profile' },
+  { label: 'Mia Okafor', description: 'mia@example.com', picture: <img src="mia.png" alt="Mia" />, href: '#profile' },
   { label: 'Help', href: '#help', target: '_blank' },
   { label: 'Invoices', href: '#invoices', disabled: true },
   { label: 'Sign out' },
 ];
-const classes: MenuItem[] = [
-  { type: 'group', label: 'Wheel', items: [{ label: 'Raku firing' }, { label: 'Large bowls', description: 'With Zoë' }] },
+const projects: MenuItem[] = [
+  { type: 'group', label: 'Product', items: [{ label: 'Brand meeting' }, { label: 'Page layout', description: 'With Zoë' }] },
   { label: '', divider: true },
   { label: 'Share', items: [{ label: 'Copy link' }, { label: 'Print' }] },
-  { label: 'Glaze day' },
+  { label: 'Budget day' },
 ];
 const item = (name: string) => screen.getByRole('menuitem', { name });
 const names = () => screen.getAllByRole('menuitem').map((node) => node.textContent);
@@ -35,7 +35,7 @@ describe('Menu — links', () => {
     const { container } = render(<Menu aria-label="Account" items={account} />);
     expect(item('Mia Okafor').tagName).toBe('A');
     expect(item('Mia Okafor')).toHaveAttribute('href', '#profile');
-    expect(item('Mia Okafor')).toHaveAccessibleDescription('mia@kiln.example');
+    expect(item('Mia Okafor')).toHaveAccessibleDescription('mia@example.com');
     expect(item('Help')).toHaveAttribute('target', '_blank');
     expect(item('Help')).toHaveAccessibleDescription('Opens in a new tab');
     expect(item('Sign out').tagName).toBe('LI');
@@ -99,20 +99,20 @@ describe('Menu — links', () => {
 describe('Menu — search', () => {
   const setup = (props: Partial<React.ComponentProps<typeof MenuButton>> = {}) => {
     const onItemSelect = vi.fn();
-    render(<StrictMode><MenuButton items={classes} searchable onItemSelect={onItemSelect} {...props}>Classes</MenuButton></StrictMode>);
+    render(<StrictMode><MenuButton items={projects} searchable onItemSelect={onItemSelect} {...props}>Projects</MenuButton></StrictMode>);
     return onItemSelect;
   };
   const search = () => screen.getByRole('searchbox', { name: 'Search' });
-  const open = () => userEvent.click(screen.getByRole('button', { name: 'Classes' }));
+  const open = () => userEvent.click(screen.getByRole('button', { name: 'Projects' }));
 
   it('opens a dialog with the field in focus, and the menu beside it', async () => {
     setup();
     expect(screen.getByRole('button')).toHaveAttribute('aria-haspopup', 'dialog');
     await open();
-    const box = screen.getByRole('dialog', { name: 'Classes' });
-    expect(screen.getByRole('button', { name: 'Classes' })).toHaveAttribute('aria-controls', box.id);
+    const box = screen.getByRole('dialog', { name: 'Projects' });
+    expect(screen.getByRole('button', { name: 'Projects' })).toHaveAttribute('aria-controls', box.id);
     expect(search()).toHaveFocus();
-    const menu = screen.getByRole('menu', { name: 'Classes' });
+    const menu = screen.getByRole('menu', { name: 'Projects' });
     expect(menu).not.toContainElement(search());
     expect(await axe(box)).toHaveNoViolations();
   });
@@ -121,8 +121,8 @@ describe('Menu — search', () => {
     setup();
     await open();
     await userEvent.keyboard('zoe');
-    expect(names()).toEqual(['Large bowlsWith Zoë']);
-    expect(screen.getByRole('group', { name: 'Wheel' })).toBeInTheDocument();
+    expect(names()).toEqual(['Page layoutWith Zoë']);
+    expect(screen.getByRole('group', { name: 'Product' })).toBeInTheDocument();
     await userEvent.clear(search());
     await userEvent.keyboard('copy');
     expect(names()).toEqual(['Share']);
@@ -130,7 +130,7 @@ describe('Menu — search', () => {
     await userEvent.click(item('Share'));
     expect(screen.queryByRole('menuitem', { name: 'Print' })).toBeNull();
     await userEvent.clear(search());
-    await userEvent.keyboard('WHEEL');
+    await userEvent.keyboard('PRODUCT');
     expect(names()).toHaveLength(2);
   });
 
@@ -138,24 +138,24 @@ describe('Menu — search', () => {
     const onItemSelect = setup();
     await open();
     await userEvent.keyboard('{ArrowDown}');
-    expect(item('Raku firing')).toHaveFocus();
+    expect(item('Brand meeting')).toHaveFocus();
     await userEvent.keyboard('{ArrowUp}');
     expect(search()).toHaveFocus();
     await userEvent.keyboard('{ArrowUp}');
-    expect(item('Glaze day')).toHaveFocus();
+    expect(item('Budget day')).toHaveFocus();
     await userEvent.keyboard('ra');
     expect(search()).toHaveValue('ra');
     await userEvent.keyboard('{Enter}');
-    expect(item('Raku firing')).toHaveFocus();
+    expect(item('Brand meeting')).toHaveFocus();
     await userEvent.keyboard('{Enter}');
-    expect(onItemSelect.mock.calls[0][0]).toBe(classes[0].items?.[0]);
+    expect(onItemSelect.mock.calls[0][0]).toBe(projects[0].items?.[0]);
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('empties the search with Escape first, then closes', async () => {
     setup();
     await open();
-    await userEvent.keyboard('raku{Escape}');
+    await userEvent.keyboard('brand{Escape}');
     expect(search()).toHaveValue('');
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -163,20 +163,20 @@ describe('Menu — search', () => {
   });
 
   it('says how many it found, or that there is nothing', async () => {
-    setup({ labels: { noResults: 'No class with that name' } });
+    setup({ labels: { noResults: 'No project with that name' } });
     await open();
     await userEvent.keyboard('g');
     await waitFor(() => expect(heard()).toContain('3 results'), { timeout: 2000 });
     await userEvent.keyboard('q');
-    expect(names()).toEqual(['No class with that name']);
-    await waitFor(() => expect(heard()).toContain('No class with that name'), { timeout: 2000 });
+    expect(names()).toEqual(['No project with that name']);
+    await waitFor(() => expect(heard()).toContain('No project with that name'), { timeout: 2000 });
   });
 
   it('works without a button, and on a server', async () => {
-    const { container } = render(<Menu searchable aria-label="Classes" items={classes} className="mine" />);
+    const { container } = render(<Menu searchable aria-label="Projects" items={projects} className="mine" />);
     expect(container.firstChild).toHaveClass('mine');
-    expect(screen.getByRole('group', { name: 'Classes' })).toBe(container.firstChild);
+    expect(screen.getByRole('group', { name: 'Projects' })).toBe(container.firstChild);
     expect(await axe(container)).toHaveNoViolations();
-    expect(renderToString(<Menu searchable aria-label="Classes" items={classes} />)).toContain('role="searchbox"');
+    expect(renderToString(<Menu searchable aria-label="Projects" items={projects} />)).toContain('role="searchbox"');
   });
 });

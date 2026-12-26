@@ -48,7 +48,7 @@ describe('Button accent and sizes', () => {
   });
 
   it('fills with the main color when a secondary one is selected', () => {
-    render(<Button accent="teal" kind="secondary" isSelected>Wheel</Button>);
+    render(<Button accent="teal" kind="secondary" isSelected>Week</Button>);
     expect(resolveStyle(screen.getByRole('button'), 'background-color')).toBe('var(--color-action-primary)');
     expect(resolveStyle(screen.getByRole('button'), 'color')).toBe('var(--color-action-primary-text)');
   });

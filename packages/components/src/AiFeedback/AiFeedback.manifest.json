@@ -55,7 +55,7 @@
     "doNot": [
       "Do not ask after every answer if people give many short questions.",
       "Do not make the comment required.",
-      "Do not use it to rate a class or a product. Use Rating."
+      "Do not use it to rate an order or a product. Use Rating."
     ]
   },
   "examples": [

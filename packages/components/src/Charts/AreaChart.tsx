@@ -15,11 +15,11 @@ export interface AreaChartProps extends LineBaseProps {
  *
  * @example
  * <AreaChart
- *   title="Clay used"
- *   summary="Stoneware is most of what we use."
- *   data={[{ month: '2026-03', stoneware: 80, porcelain: 20 }]}
+ *   title="Storage used"
+ *   summary="Photos take up most of the space."
+ *   data={[{ month: '2026-03', photos: 80, videos: 20 }]}
  *   x="month"
- *   y={['stoneware', 'porcelain']}
+ *   y={['photos', 'videos']}
  * />
  */
 export const AreaChart = forwardRef<HTMLElement, AreaChartProps>(function AreaChart(

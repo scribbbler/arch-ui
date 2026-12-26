@@ -24,9 +24,9 @@ describe('Tile layout and own state', () => {
 
   it('shows content at the end, before the mark, and reads it with the label', async () => {
     const { container } = render(
-      <TileGroup legend="Class"><Tile value="raku" label="Raku" endContent="New" mediaPlacement="cover" media={<img src="data:," alt="" />} align="center" /></TileGroup>
+      <TileGroup legend="Plan"><Tile value="team" label="Team" endContent="New" mediaPlacement="cover" media={<img src="data:," alt="" />} align="center" /></TileGroup>
     );
-    expect(screen.getByRole('radio')).toHaveAccessibleName('Raku New');
+    expect(screen.getByRole('radio')).toHaveAccessibleName('Team New');
     expect(screen.getByText('New').nextElementSibling).toHaveClass('superui-tile__mark');
     expect(container.querySelector('.superui-tile')).toHaveClass('superui-tile--media-cover', 'superui-tile--align-center');
     expect(await axe(container)).toHaveNoViolations();
@@ -37,9 +37,9 @@ describe('Tile — the link of a router', () => {
   const RouterLink = (props: React.ComponentProps<'a'>) => <a data-router {...props} />;
 
   it('draws a tile with an address, but not a disabled one', () => {
-    render(<><Tile label="Studio" href="/studio" linkComponent={RouterLink} /><Tile label="Closed" href="/closed" disabled linkComponent={RouterLink} /></>);
-    expect(screen.getByRole('link', { name: 'Studio' })).toHaveAttribute('data-router');
-    expect(screen.getByRole('link', { name: 'Studio' })).toHaveAttribute('href', '/studio');
+    render(<><Tile label="Office" href="/office" linkComponent={RouterLink} /><Tile label="Closed" href="/closed" disabled linkComponent={RouterLink} /></>);
+    expect(screen.getByRole('link', { name: 'Office' })).toHaveAttribute('data-router');
+    expect(screen.getByRole('link', { name: 'Office' })).toHaveAttribute('href', '/office');
     expect(screen.getByRole('link', { name: 'Closed' })).not.toHaveAttribute('data-router');
   });
 
@@ -48,7 +48,7 @@ describe('Tile — the link of a router', () => {
     const Router = ({ onClick, ...props }: React.ComponentProps<'a'>) => (
       <a {...props} onClick={(event) => { onClick?.(event); seen(event.defaultPrevented); event.preventDefault(); }} />
     );
-    render(<Tile label="Studio" href="/studio" loading linkComponent={Router} />);
+    render(<Tile label="Office" href="/office" loading linkComponent={Router} />);
     await userEvent.click(screen.getByRole('link'));
     expect(seen).toHaveBeenCalledWith(true);
   });

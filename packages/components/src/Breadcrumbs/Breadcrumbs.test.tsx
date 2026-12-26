@@ -162,13 +162,13 @@ describe('Breadcrumbs — accessibility', () => {
 });
 
 describe('Breadcrumbs — plain steps and the last separator', () => {
-  const items = [{ label: 'Home', href: '/' }, { label: 'Winter term' }, { label: 'Raku', href: '/raku' }];
+  const items = [{ label: 'Home', href: '/' }, { label: 'Reports' }, { label: 'Sales', href: '/sales' }];
 
   it('shows a step without an address as text', () => {
     render(<Breadcrumbs items={items} />);
     expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Home']);
-    expect(screen.getByText('Winter term').tagName).toBe('SPAN');
-    expect(screen.getByText('Winter term')).not.toHaveAttribute('aria-current');
+    expect(screen.getByText('Reports').tagName).toBe('SPAN');
+    expect(screen.getByText('Reports')).not.toHaveAttribute('aria-current');
   });
 
   it('can end with a separator', () => {

@@ -6,25 +6,25 @@ import { SideNavigation, type SideNavItem } from './SideNavigation';
 
 const ITEMS: SideNavItem[] = [
   { itemId: 'home', title: 'Home', href: '/' },
-  { itemId: 'classes', title: 'Classes', subNav: [{ itemId: 'raku', title: 'Raku', href: '/raku', content: <><b>Raku</b> for beginners</> }] },
+  { itemId: 'projects', title: 'Projects', subNav: [{ itemId: 'website', title: 'Website', href: '/website', content: <><b>Website</b> for customers</> }] },
   { itemId: 'old', title: 'Old', href: '/old', disabled: true },
 ];
-const branch = () => screen.getByRole('button', { name: 'Classes' });
+const branch = () => screen.getByRole('button', { name: 'Projects' });
 afterEach(() => vi.restoreAllMocks());
 
 describe('SideNavigation — branches', () => {
   it('opens a branch when its page becomes the current one', () => {
     const { rerender } = render(<SideNavigation items={ITEMS} activeItemId="home" />);
     expect(branch()).toHaveAttribute('aria-expanded', 'false');
-    rerender(<SideNavigation items={ITEMS} activeItemId="raku" />);
+    rerender(<SideNavigation items={ITEMS} activeItemId="website" />);
     expect(branch()).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('link', { name: 'Raku for beginners' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Website for customers' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('stays as people left it otherwise', async () => {
-    const { rerender } = render(<SideNavigation items={ITEMS} activeItemId="raku" />);
+    const { rerender } = render(<SideNavigation items={ITEMS} activeItemId="website" />);
     await userEvent.click(branch());
-    rerender(<SideNavigation items={[...ITEMS]} activeItemId="raku" />);
+    rerender(<SideNavigation items={[...ITEMS]} activeItemId="website" />);
     expect(branch()).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(branch());
     rerender(<SideNavigation items={ITEMS} activeItemId="home" />);
@@ -35,15 +35,15 @@ describe('SideNavigation — branches', () => {
 describe('SideNavigation — links', () => {
   it('uses the link of a router, but not for a disabled link', () => {
     const RouterLink = (props: React.ComponentProps<'a'>) => <a data-router {...props} />;
-    render(<SideNavigation items={ITEMS} activeItemId="raku" linkComponent={RouterLink} />);
+    render(<SideNavigation items={ITEMS} activeItemId="website" linkComponent={RouterLink} />);
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('data-router');
-    expect(screen.getByRole('link', { name: 'Raku for beginners' })).toHaveAttribute('data-router');
+    expect(screen.getByRole('link', { name: 'Website for customers' })).toHaveAttribute('data-router');
     expect(screen.getByRole('link', { name: 'Old' })).not.toHaveAttribute('data-router');
   });
 
   it('keeps the title as the name when collapsed', () => {
-    render(<SideNavigation collapsed items={[{ itemId: 'raku', title: 'Raku', content: <b>Long text</b>, href: '/raku' }]} />);
-    expect(screen.getByRole('link', { name: 'Raku' })).toBeInTheDocument();
+    render(<SideNavigation collapsed items={[{ itemId: 'website', title: 'Website', content: <b>Long text</b>, href: '/website' }]} />);
+    expect(screen.getByRole('link', { name: 'Website' })).toBeInTheDocument();
   });
 });
 

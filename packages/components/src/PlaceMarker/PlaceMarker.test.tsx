@@ -10,15 +10,15 @@ const root = (container: HTMLElement) => container.firstElementChild as HTMLElem
 
 describe('PlaceMarker', () => {
   it('shows and says its name', () => {
-    render(<PlaceMarker name="Clay shop" />);
-    expect(screen.getByText('Clay shop')).toBeInTheDocument();
-    expect(screen.getByRole('img')).toHaveAccessibleName('Clay shop');
+    render(<PlaceMarker name="Flower shop" />);
+    expect(screen.getByText('Flower shop')).toBeInTheDocument();
+    expect(screen.getByRole('img')).toHaveAccessibleName('Flower shop');
   });
 
   it('says its name when it does not show it', () => {
-    render(<PlaceMarker name="Clay shop" showName={false} />);
-    expect(screen.queryByText('Clay shop')).toBeNull();
-    expect(screen.getByRole('img')).toHaveAccessibleName('Clay shop');
+    render(<PlaceMarker name="Flower shop" showName={false} />);
+    expect(screen.queryByText('Flower shop')).toBeNull();
+    expect(screen.getByRole('img')).toHaveAccessibleName('Flower shop');
   });
 
   it('says that an entrance is one, in your words', () => {

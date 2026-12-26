@@ -52,7 +52,7 @@
   },
   "usage": {
     "do": [
-      "Offer the next step, such as 'Add your first recipe'.",
+      "Offer the next step, such as 'Upload your first file'.",
       "Repeat what people searched for in the title of notFound.",
       "Say what went wrong in error, and offer to try again."
     ],
@@ -63,8 +63,8 @@
     ]
   },
   "examples": [
-    { "title": "First use", "code": "<EmptyState title=\"No recipes yet\" description=\"Save a glaze recipe to find it here.\" action={<Button>Add a recipe</Button>} />" },
-    { "title": "Nothing found", "code": "<EmptyState kind=\"notFound\" title={`No glazes match \"${search}\"`} action={<Button kind=\"secondary\">Clear search</Button>} />" }
+    { "title": "First use", "code": "<EmptyState title=\"No files yet\" description=\"Upload a file to find it here.\" action={<Button>Upload a file</Button>} />" },
+    { "title": "Nothing found", "code": "<EmptyState kind=\"notFound\" title={`No files match \"${search}\"`} action={<Button kind=\"secondary\">Clear search</Button>} />" }
   ],
   "relatedComponents": ["SectionHeading", "Alert", "Skeleton", "Button"],
   "tokens": [

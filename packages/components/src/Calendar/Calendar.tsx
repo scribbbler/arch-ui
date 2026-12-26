@@ -95,7 +95,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
  * A calendar on the page, for choosing the days from one date to another.
  *
  * @example
- * <RangeCalendar aria-label="Studio rental" value={range} onChange={setRange} months={2} />
+ * <RangeCalendar aria-label="Project dates" value={range} onChange={setRange} months={2} />
  */
 const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(function RangeCalendar(
   { value: valueProp, defaultValue = NO_RANGE, onChange, quickChoices, lockedDate, ...props },

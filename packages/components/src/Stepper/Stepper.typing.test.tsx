@@ -6,16 +6,16 @@ import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Stepper, type StepperProps } from './Stepper';
 
-function Bowls({ start = 5, onChange, ...rest }: Partial<StepperProps> & { start?: number }) {
+function Copies({ start = 5, onChange, ...rest }: Partial<StepperProps> & { start?: number }) {
   const [value, setValue] = useState(start);
-  return <Stepper aria-label="Bowls" isEditable min={1} max={40} {...rest} value={value} onChange={(next) => { setValue(next); onChange?.(next); }} />;
+  return <Stepper aria-label="Copies" isEditable min={1} max={40} {...rest} value={value} onChange={(next) => { setValue(next); onChange?.(next); }} />;
 }
-const field = () => screen.getByRole('spinbutton', { name: 'Bowls' });
+const field = () => screen.getByRole('spinbutton', { name: 'Copies' });
 
 describe('Stepper — typing', () => {
   it('takes a number on Enter or when people leave, not on every key', async () => {
     const onChange = vi.fn();
-    render(<Bowls onChange={onChange} />);
+    render(<Copies onChange={onChange} />);
     await userEvent.click(field());
     await userEvent.keyboard('12');
     expect(onChange).not.toHaveBeenCalled();
@@ -29,7 +29,7 @@ describe('Stepper — typing', () => {
   });
 
   it.each([['99', 40, 'The highest is 40'], ['0', 1, 'The lowest is 1']])('turns %s into %i and says why', async (typed, result, message) => {
-    render(<Bowls />);
+    render(<Copies />);
     await userEvent.click(field());
     await userEvent.keyboard(typed);
     expect(field()).toHaveAttribute('aria-invalid', 'true');
@@ -41,7 +41,7 @@ describe('Stepper — typing', () => {
 
   it('keeps the old value for words, nothing and Escape', async () => {
     const onChange = vi.fn();
-    render(<Bowls onChange={onChange} />);
+    render(<Copies onChange={onChange} />);
     for (const keys of ['many{Enter}', '{Backspace}{Enter}', '9{Escape}{Enter}']) {
       field().blur();
       await userEvent.click(field());
@@ -52,7 +52,7 @@ describe('Stepper — typing', () => {
   });
 
   it('reads a comma', async () => {
-    render(<Bowls step={0.5} />);
+    render(<Copies step={0.5} />);
     await userEvent.click(field());
     await userEvent.keyboard('2,5{Enter}');
     expect(field()).toHaveAttribute('aria-valuenow', '2.5');
@@ -60,7 +60,7 @@ describe('Stepper — typing', () => {
   });
 
   it('moves with the arrows, pages, Home and End, inside the limits', async () => {
-    render(<Bowls step={2} />);
+    render(<Copies step={2} />);
     field().focus();
     const now = () => field().getAttribute('aria-valuenow');
     await userEvent.keyboard('{ArrowUp}'); expect(now()).toBe('7');
@@ -72,7 +72,7 @@ describe('Stepper — typing', () => {
   });
 
   it('shows and says a written value, and the number while people type', async () => {
-    render(<Bowls formatValue={(n) => `${n} min`} />);
+    render(<Copies formatValue={(n) => `${n} min`} />);
     expect(field()).toHaveValue('5 min');
     expect(field()).toHaveAttribute('aria-valuetext', '5 min');
     await userEvent.click(field());
@@ -80,7 +80,7 @@ describe('Stepper — typing', () => {
   });
 
   it('can be disabled', () => {
-    render(<Bowls disabled />);
+    render(<Copies disabled />);
     expect(field()).toBeDisabled();
   });
 });
@@ -100,9 +100,9 @@ describe('Stepper — the rest', () => {
   });
 
   it('passes axe, and renders on a server', async () => {
-    const { container } = render(<Bowls />);
+    const { container } = render(<Copies />);
     expect(await axe(container)).toHaveNoViolations();
-    expect(renderToString(<Bowls />)).toContain('role="spinbutton"');
+    expect(renderToString(<Copies />)).toContain('role="spinbutton"');
   });
 });
 

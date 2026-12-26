@@ -74,7 +74,7 @@ const USUAL_TIMES = { start: NINE, end: FIVE };
  *
  * @example
  * <DateRangePicker
- *   aria-label="Studio rental"
+ *   aria-label="Project dates"
  *   value={range}
  *   onChange={setRange}
  *   quickChoices={[{ label: 'Next 7 days', value: () => nextDays(7) }]}

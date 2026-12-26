@@ -110,7 +110,7 @@ describe('Datepicker that people type in', () => {
 describe('Datepicker with a time', () => {
   it('keeps the calendar open for the time', async () => {
     const onChange = vi.fn();
-    render(<Datepicker aria-label="Firing" showTime defaultValue={march(12, 14, 30)} onChange={onChange} />);
+    render(<Datepicker aria-label="Meeting" showTime defaultValue={march(12, 14, 30)} onChange={onChange} />);
     expect(screen.getByRole('combobox')).toHaveValue('03/12/2026, 02:30 PM');
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(dayButton('Friday, March 13, 2026'));

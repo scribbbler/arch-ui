@@ -45,8 +45,8 @@ describe('Tag looks', () => {
   });
 
   it('takes other words for the close button', () => {
-    render(<><Tag onRemove={() => {}} labels={{ remove: (t) => `Quitar ${t}`.trim() }}>Raku</Tag><Tag onRemove={() => {}}><b>Bold</b></Tag></>);
-    expect(screen.getByRole('button', { name: 'Quitar Raku' })).toBeInTheDocument();
+    render(<><Tag onRemove={() => {}} labels={{ remove: (t) => `Quitar ${t}`.trim() }}>Draft</Tag><Tag onRemove={() => {}}><b>Bold</b></Tag></>);
+    expect(screen.getByRole('button', { name: 'Quitar Draft' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove' })).toBeInTheDocument();
   });
 });

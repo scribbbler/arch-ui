@@ -308,7 +308,7 @@ describe('Input — accessibility', () => {
 
 describe('Input — buttons', () => {
   function Search({ onChange, ...rest }: Partial<React.ComponentProps<typeof Input>>) {
-    const [value, setValue] = React.useState('raku');
+    const [value, setValue] = React.useState('report');
     return (
       <Input
         aria-label="Search"
@@ -343,7 +343,7 @@ describe('Input — buttons', () => {
   });
 
   it('clears a field that keeps its own text', async () => {
-    render(<Input aria-label="Search" clearable defaultValue="raku" />);
+    render(<Input aria-label="Search" clearable defaultValue="report" />);
     await userEvent.click(screen.getByRole('button', { name: 'Clear input' }));
     expect(screen.getByRole('textbox')).toHaveValue('');
     await userEvent.type(screen.getByRole('textbox'), 'a');
@@ -356,7 +356,7 @@ describe('Input — buttons', () => {
   });
 
   it('shows and hides the password', async () => {
-    render(<Input aria-label="Password" type="password" revealable defaultValue="celadon" />);
+    render(<Input aria-label="Password" type="password" revealable defaultValue="sunny-day" />);
     const field = screen.getByLabelText('Password');
     const button = screen.getByRole('button', { name: 'Show password' });
     expect(field).toHaveAttribute('type', 'password');

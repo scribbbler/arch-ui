@@ -84,7 +84,7 @@
   "usage": {
     "do": [
       "Use for carousel or onboarding step indicators.",
-      "Name the row with labels.pages, such as \"Photos of the bowl\".",
+      "Name the row with labels.pages, such as \"Photos of the product\".",
       "Set maxDots when there are more than about seven pages."
     ],
     "dont": [

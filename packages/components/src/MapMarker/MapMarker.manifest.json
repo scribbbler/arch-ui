@@ -167,7 +167,7 @@
       "Use getMapMarkerAnchor to tell a map which point touches the ground.",
       "Show the same places in a list too. A map is hard to use without sight.",
       "Use size 'xs' or 'xxs' when many places show at once, and a larger one for the chosen place.",
-      "Say what endEnhancer means in aria-label, such as \"Studio, 4.8 stars\"."
+      "Say what endEnhancer means in aria-label, such as \"Café, 4.8 stars\"."
     ],
     "dont": [
       "Do not use MapMarker for general icons — use Icon components instead.",

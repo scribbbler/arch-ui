@@ -12,7 +12,7 @@ const themes: Theme[] = ['light', 'dark'];
 
 describe('Tile styles', () => {
   it('has a background and a border at rest', () => {
-    render(<Tile>Wheel throwing</Tile>);
+    render(<Tile>Team plan</Tile>);
     const tile = screen.getByRole('button');
     expect(resolveStyle(tile, 'background-color')).toBe('var(--color-surface-raised)');
     expect(resolveStyle(tile, 'box-shadow')).toContain('var(--tile-border)');
@@ -31,9 +31,9 @@ describe('Tile styles', () => {
     expect(resolveStyle(full, 'background-image', ['hover', 'active'])).toBe('');
   });
 
-  it.each([['of its own', <Tile key="a">Kiln</Tile>], ['as a label', <Tile key="b" label="Kiln" />]])('breaks a very long word %s', (_, tile) => {
+  it.each([['of its own', <Tile key="a">Team</Tile>], ['as a label', <Tile key="b" label="Team" />]])('breaks a very long word %s', (_, tile) => {
     render(tile);
-    const text = screen.getByText('Kiln');
+    const text = screen.getByText('Team');
     expect(resolveStyle(screen.getByRole('button'), 'overflow-wrap')).toBe('anywhere');
     /* Nothing in between puts it back. */
     for (let item = text; !item.matches('.superui-tile'); item = item.parentElement as HTMLElement) {
@@ -42,13 +42,13 @@ describe('Tile styles', () => {
   });
 
   it.each(themes)('has a clear selected border in the %s theme', (theme) => {
-    render(<Tile selected>Wheel throwing</Tile>);
+    render(<Tile selected>Team plan</Tile>);
     const border = resolveStyle(screen.getByRole('button'), 'box-shadow').match(/var\(--(?!border)[\w-]+\)/)?.[0] ?? '';
     expect(contrast(border, ['var(--tile-bg-selected)'], theme)).toBeGreaterThanOrEqual(3);
   });
 
   it.each(themes)('has readable text when selected in the %s theme', (theme) => {
-    render(<Tile selected>Wheel throwing</Tile>);
+    render(<Tile selected>Team plan</Tile>);
     const tile = screen.getByRole('button');
     const colors = [resolveStyle(tile, 'background-color')];
     expect(contrast(resolveStyle(tile, 'color'), colors, theme)).toBeGreaterThanOrEqual(4.5);

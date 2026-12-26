@@ -72,11 +72,11 @@ interface Bar extends Box {
  *
  * @example
  * <BarChart
- *   title="Classes booked"
- *   summary="Wheel throwing is the most popular class."
- *   data={[{ class: 'Wheel throwing', bookings: 42 }, { class: 'Glazing', bookings: 18 }]}
- *   x="class"
- *   y="bookings"
+ *   title="Orders by product"
+ *   summary="Chairs sell the most."
+ *   data={[{ product: 'Chairs', orders: 42 }, { product: 'Desks', orders: 18 }]}
+ *   x="product"
+ *   y="orders"
  * />
  */
 export const BarChart = forwardRef<HTMLElement, BarChartProps>(function BarChart(

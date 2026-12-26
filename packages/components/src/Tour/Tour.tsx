@@ -364,7 +364,7 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
  *   isOpen={isOpen}
  *   onClose={() => setIsOpen(false)}
  *   steps={[
- *     { title: 'Find a class', content: 'Search by day or teacher.', target: '#search' },
+ *     { title: 'Find an order', content: 'Search by name or date.', target: '#search' },
  *     { title: 'Your bookings', content: 'Change or cancel them here.', target: bookingsRef },
  *   ]}
  * />

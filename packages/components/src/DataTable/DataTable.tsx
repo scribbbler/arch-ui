@@ -194,12 +194,12 @@ function useAnnounceChanges(message: string, isPaused: boolean) {
  *
  * @example
  * <DataTable
- *   caption="Firings"
+ *   caption="Projects"
  *   columns={[
  *     { key: 'name', title: 'Name', sortable: true, isRowHeader: true },
- *     { key: 'cone', title: 'Cone', type: 'number', sortable: true, isFilterable: true },
+ *     { key: 'tasks', title: 'Tasks', type: 'number', sortable: true, isFilterable: true },
  *   ]}
- *   data={firings}
+ *   data={projects}
  *   sortable
  *   isSearchable
  * />

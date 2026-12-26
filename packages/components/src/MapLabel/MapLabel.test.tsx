@@ -123,9 +123,9 @@ describe('keepOnMap', () => {
 
 describe('MapLabel looks', () => {
   it('draws the exact spot, but not for a free label', () => {
-    const { container, rerender } = render(<MapLabel text="Kiln" spot="square" />);
+    const { container, rerender } = render(<MapLabel text="Café" spot="square" />);
     expect(container.querySelector('.superui-map-label__spot--square')).toHaveAttribute('aria-hidden', 'true');
-    rerender(<MapLabel text="Kiln" spot="square" placement="center" />);
+    rerender(<MapLabel text="Café" spot="square" placement="center" />);
     expect(container.querySelector('.superui-map-label__spot')).toBeNull();
   });
 

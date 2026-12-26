@@ -90,7 +90,7 @@
     },
     "aria-label": {
       "type": "string",
-      "description": "What the number is for, such as \"Bowls\"."
+      "description": "What the number is for, such as \"Copies\"."
     },
     "className": {
       "type": "string",

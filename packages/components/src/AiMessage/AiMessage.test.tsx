@@ -17,18 +17,18 @@ const article = () => screen.getByRole('article');
 
 describe('AiMessage', () => {
   it('says in words that AI wrote it, and who', () => {
-    render(<AiMessage name="Studio helper">Use stoneware.</AiMessage>);
-    expect(article()).toHaveAccessibleName('AI Studio helper');
+    render(<AiMessage name="Help assistant">Use the Team plan.</AiMessage>);
+    expect(article()).toHaveAccessibleName('AI Help assistant');
     expect(screen.getByText('AI')).toBeVisible();
   });
 
   it('has names of its own when you give none', () => {
-    const { rerender } = render(<AiMessage>Use stoneware.</AiMessage>);
+    const { rerender } = render(<AiMessage>Use the Team plan.</AiMessage>);
     expect(article()).toHaveAccessibleName('AI Answer');
-    rerender(<AiMessage from="person">Which clay?</AiMessage>);
+    rerender(<AiMessage from="person">Which plan?</AiMessage>);
     expect(article()).toHaveAccessibleName('You');
     expect(screen.queryByText('AI')).toBeNull();
-    rerender(<AiMessage from="person" name="Mina">Which clay?</AiMessage>);
+    rerender(<AiMessage from="person" name="Mina">Which plan?</AiMessage>);
     expect(article()).toHaveAccessibleName('Mina');
   });
 
@@ -47,8 +47,8 @@ describe('AiMessage', () => {
   });
 
   it('shows no extra words when it is done, or cannot help in your own words', () => {
-    const { rerender } = render(<AiMessage>Use stoneware.</AiMessage>);
-    expect(article()).toHaveTextContent(/^AI AnswerUse stoneware\.$/);
+    const { rerender } = render(<AiMessage>Use the Team plan.</AiMessage>);
+    expect(article()).toHaveTextContent(/^AI AnswerUse the Team plan\.$/);
     rerender(<AiMessage status="cannotHelp">Ask at the desk.</AiMessage>);
     expect(article()).toHaveTextContent(/^AI AnswerAsk at the desk\.$/);
   });
@@ -91,7 +91,7 @@ describe('AiMessage', () => {
     const content = article().querySelector('.superui-ai-message__content');
     expect(content).toHaveAttribute('dir', 'auto');
     expect(content).toHaveClass('superui-ai-message__content--plain');
-    rerender(<AiMessage><p>Stoneware</p></AiMessage>);
+    rerender(<AiMessage><p>Team plan</p></AiMessage>);
     expect(article().querySelector('.superui-ai-message__content--plain')).toBeNull();
   });
 
@@ -110,8 +110,8 @@ describe('AiMessage', () => {
   });
 
   it.each(statuses)('renders on a server, and has no accessibility violations (%s)', async (status) => {
-    const message = <AiMessage status={status} onRetry={() => undefined}>Use stoneware.</AiMessage>;
-    expect(renderToString(message)).toContain('Use stoneware.');
+    const message = <AiMessage status={status} onRetry={() => undefined}>Use the Team plan.</AiMessage>;
+    expect(renderToString(message)).toContain('Use the Team plan.');
     const { container } = render(<div dir="rtl">{message}</div>);
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -159,18 +159,18 @@ describe('readContent', () => {
   it('pauses between blocks, and leaves out what is not part of the answer', () => {
     const { container } = render(
       <div>
-        <h3>Firing</h3>
+        <h3>Backup</h3>
         <p>
-          Takes <strong>10</strong> hours. <AiSource title="Firing guide" />
+          Takes <strong>10</strong> hours. <AiSource title="Backup guide" />
         </p>
         <ul>
-          <li>Load</li>
-          <li>Close the lid</li>
+          <li>Save your work</li>
+          <li>Close the app</li>
         </ul>
         <svg aria-hidden="true"><text>star</text></svg>
       </div>
     );
-    expect(readContent(container)).toBe('Firing. Takes 10 hours. Load. Close the lid');
+    expect(readContent(container)).toBe('Backup. Takes 10 hours. Save your work. Close the app');
   });
 });
 
@@ -202,10 +202,10 @@ describe('AiMessage announcements', () => {
         { status: 'thinking' },
         { status: 'streaming', children: 'Use' },
         { status: 'streaming', children: 'Use stone' },
-        { status: 'done', children: 'Use stoneware.' },
-        { status: 'done', children: 'Use stoneware.' }
+        { status: 'done', children: 'Use the Team plan.' },
+        { status: 'done', children: 'Use the Team plan.' }
       )
-    ).toEqual(['Working on it', 'AI answer: Use stoneware.']);
+    ).toEqual(['Working on it', 'AI answer: Use the Team plan.']);
   });
 
   it('says a warning with the answer', () => {
@@ -237,7 +237,7 @@ describe('AiMessage announcements', () => {
   });
 
   it.each(['done', 'failed', 'unsure', 'stopped'] as const)('stays quiet in an old conversation (%s)', (status) => {
-    expect(play({ status, children: 'Use stoneware.' })).toEqual([]);
+    expect(play({ status, children: 'Use the Team plan.' })).toEqual([]);
   });
 
   it('can be turned off', () => {

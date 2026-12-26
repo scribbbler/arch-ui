@@ -85,14 +85,14 @@ describe('Calendar', () => {
         aria-label="A"
         defaultMonth={march(1)}
         isDateBlocked={(date) => date.getDate() === 9}
-        quickChoices={[{ label: 'Workshop', value: () => march(20) }, { label: 'Blocked', value: march(9) }]}
+        quickChoices={[{ label: 'Meeting', value: () => march(20) }, { label: 'Blocked', value: march(9) }]}
         onChange={onChange}
       />
     );
     expect(dayButton('Blocked')).toBeDisabled();
-    await userEvent.click(dayButton('Workshop'));
+    await userEvent.click(dayButton('Meeting'));
     expect(onChange).toHaveBeenCalledWith(march(20));
-    expect(dayButton('Workshop')).toHaveAttribute('aria-pressed', 'true');
+    expect(dayButton('Meeting')).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('speaks another language, with its first day of the week', () => {

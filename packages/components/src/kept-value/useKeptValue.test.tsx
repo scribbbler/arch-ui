@@ -17,7 +17,7 @@ const days = [
   { id: 'mon', label: 'Monday' },
   { id: 'tue', label: 'Tuesday' },
 ];
-const glazes = [<Radio key="matte" value="matte">Matte</Radio>, <RadioV2 key="gloss" value="gloss" label="Gloss" />];
+const choices = [<Radio key="email" value="email">Email</Radio>, <RadioV2 key="phone" value="phone" label="Phone" />];
 const radio = (name: string) => screen.getByRole('radio', { name });
 const isOn = (node: HTMLElement) => (node instanceof HTMLInputElement ? node.checked : node.ariaChecked === 'true');
 
@@ -36,28 +36,28 @@ interface Kept {
 const cases: Kept[] = [
   {
     name: 'Checkbox',
-    show: ({ start, given, onChange }) => <Checkbox {...(start && { defaultChecked: true })} {...(given && { checked: true })} onChange={onChange}>Apron</Checkbox>,
+    show: ({ start, given, onChange }) => <Checkbox {...(start && { defaultChecked: true })} {...(given && { checked: true })} onChange={onChange}>Reminders</Checkbox>,
     change: () => userEvent.click(screen.getByRole('checkbox')),
     read: () => isOn(screen.getByRole('checkbox')),
     start: true, after: false, empty: false,
   },
   {
     name: 'CheckboxV2',
-    show: ({ start, given, onChange }) => <CheckboxV2 {...(start && { defaultChecked: true })} {...(given && { checked: true })} onChange={onChange} label="Apron" />,
+    show: ({ start, given, onChange }) => <CheckboxV2 {...(start && { defaultChecked: true })} {...(given && { checked: true })} onChange={onChange} label="Reminders" />,
     change: () => userEvent.click(screen.getByRole('checkbox')),
     read: () => isOn(screen.getByRole('checkbox')),
     start: true, after: false, empty: false,
   },
   {
     name: 'RadioGroup',
-    show: ({ start, given, onChange }) => <RadioGroup legend="Glaze" name="glaze" {...(start && { defaultValue: 'matte' })} {...(given && { value: 'matte' })} onChange={onChange}>{glazes}</RadioGroup>,
-    change: () => userEvent.click(radio('Gloss')),
-    read: () => [isOn(radio('Matte')), isOn(radio('Gloss'))],
+    show: ({ start, given, onChange }) => <RadioGroup legend="Contact" name="contact" {...(start && { defaultValue: 'email' })} {...(given && { value: 'email' })} onChange={onChange}>{choices}</RadioGroup>,
+    change: () => userEvent.click(radio('Phone')),
+    read: () => [isOn(radio('Email')), isOn(radio('Phone'))],
     start: [true, false], after: [false, true], empty: [false, false],
   },
   {
     name: 'Rating',
-    show: ({ start, given, onChange }) => <Rating aria-label="Class" {...(start && { defaultValue: 2 })} {...(given && { value: 2 })} onChange={onChange} />,
+    show: ({ start, given, onChange }) => <Rating aria-label="Delivery" {...(start && { defaultValue: 2 })} {...(given && { value: 2 })} onChange={onChange} />,
     change: () => userEvent.click(screen.getAllByRole('radio')[3]),
     read: () => screen.getAllByRole('radio').findIndex(isOn),
     start: 1, after: 3, empty: -1,
@@ -122,7 +122,7 @@ describe.each(cases)('$name', ({ show, change, read, start, after, empty }) => {
 
 it('gives a ref the same element as before', () => {
   const box = vi.fn();
-  render(<Checkbox ref={box} indeterminate>Apron</Checkbox>);
+  render(<Checkbox ref={box} indeterminate>Reminders</Checkbox>);
   expect(box).toHaveBeenCalledWith(screen.getByRole('checkbox'));
   expect(screen.getByRole('checkbox')).toBePartiallyChecked();
   const compact = vi.fn();
@@ -134,11 +134,11 @@ describe('the label of a radio', () => {
   it.each(['start', 'top', 'bottom'] as const)('can be at the %s', (labelPlacement) => {
     render(
       <>
-        <Radio value="a" labelPlacement={labelPlacement}>Matte</Radio>
-        <RadioV2 label="Gloss" labelPlacement={labelPlacement} />
+        <Radio value="a" labelPlacement={labelPlacement}>Email</Radio>
+        <RadioV2 label="Phone" labelPlacement={labelPlacement} />
       </>
     );
-    expect(radio('Matte').parentElement).toHaveClass(`superui-radio--label-${labelPlacement}`);
-    expect(radio('Gloss').parentElement).toHaveClass(`superui-radio-v2--label-${labelPlacement}`);
+    expect(radio('Email').parentElement).toHaveClass(`superui-radio--label-${labelPlacement}`);
+    expect(radio('Phone').parentElement).toHaveClass(`superui-radio-v2--label-${labelPlacement}`);
   });
 });

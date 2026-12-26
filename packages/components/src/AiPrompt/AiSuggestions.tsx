@@ -25,7 +25,7 @@ export interface AiSuggestionsProps extends Omit<React.HTMLAttributes<HTMLDivEle
  * Questions people can ask with one press.
  *
  * @example
- * <AiSuggestions items={['How long does a firing take?']} onSelect={ask} />
+ * <AiSuggestions items={['How long does delivery take?']} onSelect={ask} />
  */
 const AiSuggestions = forwardRef<HTMLDivElement, AiSuggestionsProps>(function AiSuggestions(
   { items, onSelect, label, layout = 'list', labels, className, ...rest },

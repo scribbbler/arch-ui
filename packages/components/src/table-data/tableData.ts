@@ -271,7 +271,7 @@ function passesDate(value: unknown, filter: TableDateFilter): boolean {
   return from <= to ? time >= from && time <= to : time >= from || time <= to;
 }
 
-/** An empty value passes no filter. So "all except Large" keeps the rows without a kiln. */
+/** An empty value passes no filter. So "all except Design" keeps the rows without a team. */
 function passesFilter(value: unknown, text: () => string, filter: TableFilter): boolean {
   return matchesFilter(value, text, filter) !== (filter.type !== 'boolean' && Boolean(filter.isExcept));
 }

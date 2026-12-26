@@ -5,7 +5,7 @@ const SAFE = ['http:', 'https:', 'mailto:', 'tel:'];
  * a page on the same site. It doesn't say if the page behind it can be trusted.
  *
  * @example
- * isSafeAiLink('/guides/firing'); // true
+ * isSafeAiLink('/guides/delivery'); // true
  * isSafeAiLink('javascript:alert(1)'); // false
  */
 export function isSafeAiLink(href: string | undefined): href is string {
