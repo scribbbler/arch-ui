@@ -50,6 +50,23 @@
   inset-block-start: calc(50% - var(--tooltip-arrow-size) / 2);
 }
 
+/* Near the end that lines up with the trigger. */
+.superui-tooltip--align-start:is(.superui-tooltip--top, .superui-tooltip--bottom) .superui-tooltip__arrow {
+  inset-inline-start: var(--tooltip-padding-x);
+}
+
+.superui-tooltip--align-end:is(.superui-tooltip--top, .superui-tooltip--bottom) .superui-tooltip__arrow {
+  inset-inline: auto var(--tooltip-padding-x);
+}
+
+.superui-tooltip--align-start:is(.superui-tooltip--start, .superui-tooltip--end) .superui-tooltip__arrow {
+  inset-block-start: var(--tooltip-padding-x);
+}
+
+.superui-tooltip--align-end:is(.superui-tooltip--start, .superui-tooltip--end) .superui-tooltip__arrow {
+  inset-block: auto var(--tooltip-padding-x);
+}
+
 .superui-tooltip--top .superui-tooltip__arrow {
   inset-block-end: calc(-1 * var(--tooltip-arrow-size) / 2);
 }
@@ -72,6 +89,41 @@
 
 .superui-tooltip--end:dir(rtl) .superui-tooltip__arrow {
   inset-inline: auto calc(-1 * var(--tooltip-arrow-size) / 2);
+}
+
+/* ─── Close button ───────────────────────────────────────────────────────────── */
+
+.superui-tooltip--closable {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-component-xs);
+}
+
+.superui-tooltip__text {
+  flex: 1;
+  min-inline-size: 0;
+  /* One line sits in the middle of the button. */
+  padding-block: calc((var(--size-control-xxsmall) - var(--typography-scale-paragraph-small-line-height)) / 2);
+}
+
+.superui-tooltip .superui-tooltip__close {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .superui-tooltip .superui-tooltip__close:hover {
+    background-color: var(--color-background-inverse-hover);
+  }
+}
+
+.superui-tooltip .superui-tooltip__close:active {
+  background-color: var(--color-background-inverse-active);
+}
+
+.superui-tooltip .superui-tooltip__close:focus-visible {
+  outline: var(--border-width-focus) solid currentColor;
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Visibility ─────────────────────────────────────────────────────────────── */

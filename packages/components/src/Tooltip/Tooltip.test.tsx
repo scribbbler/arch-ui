@@ -327,3 +327,118 @@ describe('Tooltip — default delay', () => {
     tokens.remove();
   });
 });
+
+/* ─── Tooltip — opened by the app ────────────────────────────────────────────── */
+
+describe('Tooltip — opened by the app', () => {
+  const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+  const isShown = () => screen.getByRole('tooltip', { hidden: true }).closest('.superui-tooltip')!.classList.contains('superui-tooltip--visible');
+
+  it('follows isOpen, and tells the app about Escape', () => {
+    const onOpenChange = vi.fn();
+    const ui = (isOpen: boolean) => <Tooltip content="New" isOpen={isOpen} onOpenChange={onOpenChange}><button>Kiln</button></Tooltip>;
+    const { rerender } = render(ui(false));
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    wait(1000);
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(isShown()).toBe(false);
+    rerender(ui(true));
+    expect(isShown()).toBe(true);
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(isShown()).toBe(true);
+  });
+
+  it('stays when the pointer passes by, and goes with a press elsewhere', () => {
+    render(<><Tooltip content="New" defaultIsOpen><button>Kiln</button></Tooltip><p>Page</p></>);
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    fireEvent.mouseLeave(screen.getByRole('button'));
+    wait(1000);
+    expect(isShown()).toBe(true);
+    fireEvent.pointerDown(screen.getByText('Page'));
+    expect(isShown()).toBe(false);
+    /* From now on it is a usual tooltip. */
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    wait(1000);
+    expect(isShown()).toBe(true);
+    fireEvent.mouseLeave(screen.getByRole('button'));
+    expect(isShown()).toBe(false);
+  });
+
+  it('closes after its time, but not while people point at it', () => {
+    render(<Tooltip content="New" defaultIsOpen hideAfter={5000}><button>Kiln</button></Tooltip>);
+    wait(4000);
+    fireEvent.mouseEnter(screen.getByRole('tooltip'));
+    wait(20000);
+    expect(isShown()).toBe(true);
+    fireEvent.mouseLeave(screen.getByRole('tooltip'));
+    wait(4999);
+    expect(isShown()).toBe(true);
+    wait(1);
+    expect(isShown()).toBe(false);
+  });
+
+  it('never takes away a tooltip that people opened themselves', () => {
+    render(<Tooltip content="New" delay={0} hideAfter={1000}><button>Kiln</button></Tooltip>);
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    wait(20000);
+    expect(isShown()).toBe(true);
+  });
+
+  it('has a close button that the Tab key reaches next', () => {
+    render(<><Tooltip content="New" defaultIsOpen hasCloseButton><button>Kiln</button></Tooltip><p>Page</p></>);
+    const trigger = screen.getByRole('button', { name: 'Kiln' });
+    const close = screen.getByRole('button', { name: 'Close tip' });
+    expect(trigger).toHaveAccessibleDescription('New');
+    fireEvent.pointerDown(screen.getByText('Page'));
+    expect(isShown()).toBe(true);
+    act(() => trigger.focus());
+    fireEvent.keyDown(trigger, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(trigger).toHaveFocus();
+    act(() => close.focus());
+    fireEvent.click(close);
+    wait(1000);
+    expect(trigger).toHaveFocus();
+    expect(isShown()).toBe(false);
+    expect(screen.queryByRole('button', { name: 'Close tip' })).toBeNull();
+  });
+
+  it('takes other words, and passes axe', async () => {
+    vi.useRealTimers();
+    const { baseElement } = render(<Tooltip content="Neu" defaultIsOpen hasCloseButton labels={{ close: 'Tipp schließen' }}><button>Ofen</button></Tooltip>);
+    expect(screen.getByRole('button', { name: 'Tipp schließen' })).toBeInTheDocument();
+    expect(await axe(baseElement, { rules: { region: { enabled: false } } })).toHaveNoViolations();
+    vi.useFakeTimers();
+  });
+});
+
+describe('Tooltip — lines up with an end', () => {
+  const box = (el: Element, rect: Partial<DOMRect>) => { el.getBoundingClientRect = () => ({ ...rect } as DOMRect); };
+  const place = (props: object, dir = 'ltr') => {
+    Object.defineProperty(document.documentElement, 'clientWidth', { value: 1000, configurable: true });
+    Object.defineProperty(document.documentElement, 'clientHeight', { value: 800, configurable: true });
+    render(<Tooltip content="Tip" showArrow {...props}><button>Kiln</button></Tooltip>);
+    box(screen.getByRole('button'), { left: 400, right: 500, width: 100, top: 300, bottom: 348, height: 48 });
+    const tip = screen.getByRole('tooltip');
+    tip.style.direction = dir;
+    box(tip, { width: 60, height: 20 });
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    act(() => { vi.advanceTimersByTime(1000); });
+    return tip;
+  };
+
+  it.each([
+    [{ position: 'bottom', align: 'start' }, 'ltr', 'left', 400],
+    [{ position: 'bottom', align: 'end' }, 'ltr', 'left', 440],
+    [{ position: 'top', align: 'start' }, 'rtl', 'left', 440],
+    [{ position: 'end', align: 'start' }, 'ltr', 'top', 300],
+    [{ position: 'end', align: 'center' }, 'ltr', 'top', 314],
+    [{ position: 'start', align: 'end' }, 'ltr', 'top', 328],
+  ] as const)('%o in %s', (props, dir, side, at) => {
+    const tip = place(props, dir);
+    expect(tip.style[side]).toBe(`${at}px`);
+    expect(tip.querySelector('.superui-tooltip__arrow')).not.toBeNull();
+  });
+});

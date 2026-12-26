@@ -45,7 +45,9 @@ export function placeByTrigger(
   trigger: Element,
   panel: Element,
   preferred: Side,
-  align: Align = 'center'
+  align: Align = 'center',
+  /** The same for a panel beside the trigger, when it should line up with the bottom. */
+  alignBeside: 'center' | 'top' | 'bottom' = align === 'center' ? 'center' : 'top'
 ): Place {
   const gap = readGap(panel);
   const box = trigger.getBoundingClientRect();
@@ -69,7 +71,11 @@ export function placeByTrigger(
     left: box.left,
     right: box.right - width,
   }[align];
-  const alignedTop = align === 'center' ? box.top + box.height / 2 - height / 2 : box.top;
+  const alignedTop = {
+    center: box.top + box.height / 2 - height / 2,
+    top: box.top,
+    bottom: box.bottom - height,
+  }[alignBeside];
   const wanted = {
     top: { top: box.top - height - gap, left: alignedLeft },
     bottom: { top: box.bottom + gap, left: alignedLeft },

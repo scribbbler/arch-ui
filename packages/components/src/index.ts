@@ -119,7 +119,7 @@ export { Divider, type DividerProps, type DividerOrientation } from "./Divider";
 export { Portal, type PortalProps } from "./Portal";
 export { FocusTrap, type FocusTrapProps, type InitialFocus, type OverlayPlacement } from "./FocusTrap";
 export { Overlay, type OverlayProps } from "./Overlay";
-export { Tooltip, type TooltipProps, type TooltipPosition } from "./Tooltip";
+export { Tooltip, DEFAULT_TOOLTIP_LABELS, type TooltipProps, type TooltipPosition, type TooltipAlign, type TooltipLabels } from "./Tooltip";
 export { Popover, type PopoverProps, type PopoverPosition, type PopoverAlign, type PopoverTriggerType } from "./Popover";
 export {
   Modal,

@@ -65,10 +65,21 @@ When buttons are close together, a small arrow shows which one the words belong 
   <Tooltip showArrow position="bottom" content="Costs $5 within a day"><Button kind="secondary">Cancel class</Button></Tooltip>
 </Demo>
 
+### Show something new
+
+Your app can open a tooltip before anybody asks. Give it a close button, and show it once.
+
+<Demo>
+  <Tooltip defaultIsOpen hasCloseButton showArrow position="bottom" align="start" content="New: book the kiln here"><Button kind="secondary">Kiln times</Button></Tooltip>
+</Demo>
+
+For more than one step, use a [tour](/components/tour).
+
 ## Watch out for
 
 - **Many people never see it.** Don't put a price, a rule or a warning only in a tooltip.
 - **On a phone** people hold the button to read it. A tap presses the button right away, and shows the words too.
+- **Tips that vanish.** A tip that closes by itself is gone for slow readers. Only do it when missing it does no harm.
 - **A disabled button** can't be reached with the keyboard, so its tooltip can't either. Explain it on the page.
 
 ## Make it work for everyone
@@ -112,14 +123,44 @@ export function ShareRecipe() {
 - Always name a button with only an icon with `aria-label`. The tooltip is a description, not a name.
 - Never put links, buttons or fields in `content`.
 
+- Use `isOpen` together with `onOpenChange`.
+- Set `hideAfter` to 5000 or more.
+
+<h2 id="examples">Examples</h2>
+
+```tsx
+{/* Shown once, until people close it */}
+<Tooltip
+  content="New: book the kiln here"
+  isOpen={isNew}
+  onOpenChange={(isOpen) => !isOpen && markAsSeen()}
+  hasCloseButton
+  showArrow
+  position="bottom"
+  align="start"
+>
+  <Button kind="secondary">Kiln times</Button>
+</Tooltip>
+
+{/* Shown at first, for eight seconds */}
+<Tooltip content="Drag to change the order" defaultIsOpen hideAfter={8000}>…</Tooltip>
+```
+
 <h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `content` | `ReactNode` | Required | Words only |
 | `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | The side to use if there is room. `start` is always left and `end` always right. |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | The end of the trigger it lines up with. Above and below, start is where reading starts. Beside the trigger, start is the top and end the bottom. |
 | `delay` | `number` | `300` | Wait in milliseconds, on hover and focus |
 | `showArrow` | `boolean` | `false` | Hidden when the tooltip had to move along the trigger |
+| `isOpen` | `boolean` |  | Shows or hides it from your app. Listen to onOpenChange too, or people can't close it. |
+| `defaultIsOpen` | `boolean` | `false` | Shows it at once, before anybody asks. It still closes by itself. |
+| `onOpenChange` | `(isOpen: boolean) => void` |  | Runs when people open or close it, or when its time is up. |
+| `hideAfter` | `number` |  | Milliseconds after which a tooltip that your app opened closes. The time stops while people point at it or have the focus in it. One that people opened themselves stays. |
+| `hasCloseButton` | `boolean` | `false` | Adds a close button. The tooltip then stays until people close it. |
+| `labels` | `Partial<TooltipLabels>` |  | Replaces the built-in words: close. |
 | `children` | `ReactElement` | Required | The trigger |
 
 <h2 id="states">States</h2>
@@ -130,17 +171,21 @@ export function ShareRecipe() {
 | Focus on the trigger | Open until focus leaves |
 | Finger held for half a second | Open, and the trigger isn't pressed. Stays after the finger lifts. |
 | Tap | Presses the trigger, then opens |
+| Opened by your app | Stays when the pointer passes by. Closes with Escape, a press anywhere else, or after `hideAfter`. |
+| With a close button | Stays until people press the button or Escape |
 | Press anywhere else, or Escape | Closed |
 
 <h2 id="limits">Known limits</h2>
 
 - It is 320px wide at most, and wraps.
 - While it is open, it covers what is under it, also for the pointer.
+- When your app opens it, screen readers don't read it out. They read it when people reach the trigger.
 - Holding a link on a phone can also open the phone's own menu.
 
 <h2 id="accessibility">Accessibility</h2>
 
 - The tooltip has `role="tooltip"`. The trigger gets its id in `aria-describedby`, next to any it already has.
+- The close button sits right after the trigger for the Tab key, and gives the focus back to the trigger.
 - Escape is kept from everything else while a tooltip is open. So in a dialog, the first Escape closes the tooltip and the second the dialog.
 - It meets WCAG 1.4.13: people can dismiss it, point at it, and it stays.
 
@@ -155,7 +200,10 @@ export function ShareRecipe() {
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet.
+<h3>Unreleased</h3>
+
+- Added `isOpen`, `defaultIsOpen`, `onOpenChange` and `hideAfter`, so your app can show a tooltip
+- Added `hasCloseButton` and `align`
 
 </TabItem>
 </Tabs>

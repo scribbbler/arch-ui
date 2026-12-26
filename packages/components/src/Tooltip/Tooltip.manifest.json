@@ -17,7 +17,10 @@
       "Tooltip must NOT contain buttons, links, or any interactive content.",
       "It stays open while the pointer is over the trigger or the tooltip, and while the trigger has keyboard focus.",
       "On a touch screen, holding the trigger shows it without pressing the trigger. A tap presses the trigger and shows it. A press anywhere else closes it.",
-      "Tooltip is rendered in a Portal to avoid clipping by overflow:hidden ancestors."
+      "Tooltip is rendered in a Portal to avoid clipping by overflow:hidden ancestors.",
+      "A tooltip that the app opened does not go when the pointer passes by. Escape, a press elsewhere, its time or its close button closes it.",
+      "With hasCloseButton, the Tab key goes from the trigger to the close button, and from there to what comes after the trigger. Closing gives the focus back to the trigger.",
+      "A tooltip that opens by itself is not read out at that moment. Screen readers read it when people reach the trigger."
     ]
   },
   "props": {
@@ -30,6 +33,11 @@
       "default": "top",
       "description": "Preferred position of the tooltip relative to the trigger. 'start' is always left and 'end' always right, also on right-to-left pages. If it has no room there, it goes to another side, and moves along the trigger to stay in the window."
     },
+    "align": {
+      "type": "'start' | 'center' | 'end'",
+      "default": "center",
+      "description": "The end of the trigger it lines up with. Above and below, start is where reading starts. Beside the trigger, start is the top and end the bottom."
+    },
     "delay": {
       "type": "number",
       "default": "300 (--motion-semantic-delay-long)",
@@ -40,6 +48,32 @@
       "default": false,
       "description": "Shows a small arrow that points at the trigger. It is hidden when the tooltip had to move along the trigger to stay in the window."
     },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Shows or hides it from your app. Listen to onOpenChange too, or people can't close it."
+    },
+    "defaultIsOpen": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows it at once, before anybody asks. It still closes by itself."
+    },
+    "onOpenChange": {
+      "type": "(isOpen: boolean) => void",
+      "description": "Runs when people open or close it, or when its time is up."
+    },
+    "hideAfter": {
+      "type": "number",
+      "description": "Milliseconds after which a tooltip that your app opened closes. The time stops while people point at it or have the focus in it. One that people opened themselves stays."
+    },
+    "hasCloseButton": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a close button. The tooltip then stays until people close it."
+    },
+    "labels": {
+      "type": "Partial<TooltipLabels>",
+      "description": "Replaces the built-in words: close."
+    },
     "children": {
       "type": "ReactElement",
       "description": "The trigger element. Must be a single React element that can receive event handler props."
@@ -49,22 +83,29 @@
     "do": [
       "Use tooltips to supplement icon buttons with a text label.",
       "Keep tooltip content concise — one sentence or less.",
-      "Ensure the trigger element is keyboard focusable so tooltip content is accessible to keyboard users."
+      "Ensure the trigger element is keyboard focusable so tooltip content is accessible to keyboard users.",
+      "Open a tooltip from your app to point out something new, and only one at a time."
     ],
     "dont": [
       "Do not put interactive elements (links, buttons) inside a tooltip.",
       "Do not use tooltips as the only way to convey essential information.",
-      "Do not use tooltips on disabled elements — screen readers may not reach them."
+      "Do not use tooltips on disabled elements — screen readers may not reach them.",
+      "Do not use hideAfter for words people need. Give at least 5 seconds."
     ]
   },
   "tokens": [
     "border-width-default",
+    "border-width-focus",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "motion-semantic-delay-hold",
     "motion-semantic-delay-long",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "shadow-component-md",
+    "size-control-xxsmall",
     "spacing-component-sm",
+    "spacing-component-xs",
     "tooltip-arrow-size",
     "tooltip-bg",
     "tooltip-max-width",

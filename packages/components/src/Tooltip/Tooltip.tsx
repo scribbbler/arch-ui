@@ -6,13 +6,17 @@ import React, {
   useEffect,
 } from 'react';
 import { readTime } from '../motion/readTime';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { Button } from '../Button';
 import { isSamePlace, placeByTrigger, useFollowTrigger, type Place } from '../placement/placeByTrigger';
 import { Portal } from '../Portal';
+import { DEFAULT_LABELS, type TooltipLabels } from './Tooltip.labels';
 import './Tooltip.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type TooltipPosition = 'top' | 'bottom' | 'start' | 'end';
+export type TooltipAlign = 'start' | 'center' | 'end';
 
 export interface TooltipProps {
   /** The tooltip content. Must be non-interactive text or static elements. */
@@ -23,12 +27,35 @@ export interface TooltipProps {
    */
   position?: TooltipPosition;
   /**
+   * Which end of the trigger it lines up with. Above and below, 'start' is where reading starts.
+   * Beside the trigger, 'start' is the top and 'end' the bottom. Defaults to 'center'.
+   */
+  align?: TooltipAlign;
+  /**
    * Milliseconds to wait before showing the tooltip after hover or focus.
    * Defaults to the `--motion-semantic-delay-long` token, 300.
    */
   delay?: number;
   /** When true, shows a small arrow that points at the trigger. Defaults to false. */
   showArrow?: boolean;
+  /**
+   * Shows or hides it from your app. Without it, the tooltip opens and closes by itself. Listen
+   * to `onOpenChange` too, or people can't close it.
+   */
+  isOpen?: boolean;
+  /** Shows it at once, before anybody asks. It still closes by itself. Defaults to false. */
+  defaultIsOpen?: boolean;
+  /** Runs when people open or close it, or when its time is up. */
+  onOpenChange?: (isOpen: boolean) => void;
+  /**
+   * Milliseconds after which a tooltip that your app opened closes. The time stops while people
+   * point at it or have the focus in it. One that people opened themselves stays.
+   */
+  hideAfter?: number;
+  /** Adds a close button. The tooltip then stays until people close it. Defaults to false. */
+  hasCloseButton?: boolean;
+  /** Replaces the built-in words. */
+  labels?: Partial<TooltipLabels>;
   /** The trigger element. Must be a single focusable React element. */
   children: React.ReactElement;
 }
@@ -53,15 +80,49 @@ function Tooltip({
   position = 'top',
   delay,
   showArrow = false,
+  align = 'center',
+  isOpen,
+  defaultIsOpen = false,
+  onOpenChange,
+  hideAfter,
+  hasCloseButton = false,
+  labels,
   children,
 }: TooltipProps) {
   const tooltipId = useId();
-  const [visible, setVisible] = useState(false);
+  const [ownIsOpen, setOwnIsOpen] = useState(defaultIsOpen);
+  const visible = isOpen ?? ownIsOpen;
   const [coords, setCoords] = useState<Place | null>(null);
   const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  /* The Portal adds the panel a moment later, so what measures it waits for it. */
+  const [isMounted, setIsMounted] = useState(false);
+  const setTooltip = useCallback((node: HTMLDivElement | null) => {
+    tooltipRef.current = node;
+    setIsMounted(node !== null);
+  }, []);
   const triggerRef = useRef<HTMLElement | null>(null);
   const isHoldRef = useRef(false);
+  /* True when people opened it, by pointing, focus or holding. Then it goes when they leave.
+     One that the app opened isn't about the pointer, so it stays. */
+  const isAskedForRef = useRef(false);
+
+  /* Closing it gives the focus back to the trigger, which must not open it again. */
+  const isReturningRef = useRef(false);
+
+  const latest = useRef({ visible, isOpen, onOpenChange });
+  useEffect(() => {
+    latest.current = { visible, isOpen, onOpenChange };
+    if (!visible) isAskedForRef.current = false;
+  });
+
+  const setVisible = useCallback((next: boolean) => {
+    if (latest.current.visible === next) return;
+    if (next) isAskedForRef.current = true;
+    if (latest.current.isOpen === undefined) setOwnIsOpen(next);
+    latest.current.onOpenChange?.(next);
+  }, []);
 
   const clearShowTimer = useCallback(() => {
     if (showTimerRef.current !== null) {
@@ -72,9 +133,17 @@ function Tooltip({
 
   const updatePosition = useCallback(() => {
     if (!triggerRef.current || !tooltipRef.current) return;
-    const next = placeByTrigger(triggerRef.current, tooltipRef.current, position);
+    const isRtl = getComputedStyle(tooltipRef.current).direction === 'rtl';
+    const edge = align === 'center' ? align : (align === 'start') !== isRtl ? 'left' : 'right';
+    const next = placeByTrigger(
+      triggerRef.current,
+      tooltipRef.current,
+      position,
+      edge,
+      ({ start: 'top', center: 'center', end: 'bottom' } as const)[align]
+    );
     setCoords((current) => (isSamePlace(current, next) ? current : next));
-  }, [position]);
+  }, [position, align]);
 
   const show = useCallback(() => {
     clearShowTimer();
@@ -84,20 +153,26 @@ function Tooltip({
     showTimerRef.current = setTimeout(() => {
       setVisible(true);
     }, wait);
-  }, [delay, clearShowTimer]);
+  }, [delay, clearShowTimer, setVisible]);
 
   const hide = useCallback(() => {
     clearShowTimer();
     setVisible(false);
-  }, [clearShowTimer]);
+  }, [clearShowTimer, setVisible]);
+
+  /* When the pointer or the focus leaves. */
+  const leave = () => {
+    clearShowTimer();
+    if (isAskedForRef.current && !hasCloseButton) hide();
+  };
 
   /* Re-compute position after tooltip becomes visible. */
   useEffect(() => {
-    if (visible) {
+    if (visible && isMounted) {
       updatePosition();
     }
-  }, [visible, updatePosition]);
-  useFollowTrigger(tooltipRef, visible, updatePosition);
+  }, [visible, isMounted, updatePosition]);
+  useFollowTrigger(tooltipRef, visible && isMounted, updatePosition);
 
   /* Escape closes only the tooltip, not a dialog around it, so nothing else hears the key.
      A press anywhere else closes it too, because a finger never "leaves" the trigger. */
@@ -111,7 +186,7 @@ function Tooltip({
     };
     const handlePress = (event: Event) => {
       const isInside = [triggerRef, tooltipRef].some((ref) => ref.current?.contains(event.target as Node));
-      if (!isInside) hide();
+      if (!isInside && !hasCloseButton) hide();
     };
     window.addEventListener('keydown', handleKeyDown, true);
     document.addEventListener('pointerdown', handlePress, true);
@@ -119,7 +194,15 @@ function Tooltip({
       window.removeEventListener('keydown', handleKeyDown, true);
       document.removeEventListener('pointerdown', handlePress, true);
     };
-  }, [visible, hide]);
+  }, [visible, hide, hasCloseButton]);
+
+  /* Its time only runs while nobody is reading it. */
+  const [isHeld, setIsHeld] = useState(false);
+  useEffect(() => {
+    if (!visible || !hideAfter || isHeld || isAskedForRef.current) return undefined;
+    const timer = setTimeout(hide, hideAfter);
+    return () => clearTimeout(timer);
+  }, [visible, hideAfter, isHeld, hide]);
 
   /* Clean up timer on unmount. */
   useEffect(() => {
@@ -137,7 +220,14 @@ function Tooltip({
       next instanceof Node &&
       (triggerRef.current?.contains(next) || tooltipRef.current?.contains(next));
     if (isStillOver || (visible && triggerRef.current?.matches(':focus-visible'))) return;
-    hide();
+    leave();
+  };
+
+  const handleCloseKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key !== 'Tab') return;
+    /* Forward, the browser goes on from the trigger to what comes after it. */
+    triggerRef.current?.focus();
+    if (event.shiftKey) event.preventDefault();
   };
 
   const describedBy = [child.props['aria-describedby'], tooltipId].filter(Boolean).join(' ');
@@ -155,10 +245,12 @@ function Tooltip({
       }
     },
     onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
+      setIsHeld(true);
       show();
       child.props.onMouseEnter?.(e);
     },
     onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
+      setIsHeld(false);
       handleLeave(e);
       child.props.onMouseLeave?.(e);
     },
@@ -195,12 +287,22 @@ function Tooltip({
       child.props.onClickCapture?.(e);
     },
     onFocus: (e: React.FocusEvent<HTMLElement>) => {
-      show();
+      setIsHeld(true);
+      if (!isReturningRef.current) show();
+      isReturningRef.current = false;
       child.props.onFocus?.(e);
     },
     onBlur: (e: React.FocusEvent<HTMLElement>) => {
-      hide();
+      setIsHeld(false);
+      leave();
       child.props.onBlur?.(e);
+    },
+    /* The close button is at the end of the page. The Tab key goes there as if it came next. */
+    onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+      child.props.onKeyDown?.(e);
+      if (e.key !== 'Tab' || e.shiftKey || e.defaultPrevented || !visible || !closeRef.current) return;
+      e.preventDefault();
+      closeRef.current.focus();
     },
   } as React.HTMLAttributes<HTMLElement>);
 
@@ -208,7 +310,11 @@ function Tooltip({
     'superui-tooltip',
     visible ? 'superui-tooltip--visible' : 'superui-tooltip--hidden',
     `superui-tooltip--${coords?.side ?? position}`,
-  ].join(' ');
+    align !== 'center' && `superui-tooltip--align-${align}`,
+    hasCloseButton && 'superui-tooltip--closable',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const { top, left } = coords ?? { top: 0, left: 0 };
 
@@ -217,22 +323,57 @@ function Tooltip({
       {cloned}
       <Portal>
         <div
-          id={tooltipId}
-          ref={tooltipRef}
-          role="tooltip"
+          id={hasCloseButton ? undefined : tooltipId}
+          ref={setTooltip}
+          role={hasCloseButton ? undefined : 'tooltip'}
           className={classes}
           style={{ top, left }}
-          onMouseLeave={handleLeave}
+          onMouseEnter={() => setIsHeld(true)}
+          onMouseLeave={(event) => {
+            setIsHeld(false);
+            handleLeave(event);
+          }}
         >
           {/* The arrow sits in the middle, so it would miss the trigger anywhere else. Before the
               first time, it would stick out of the corner of the page. */}
           {showArrow && coords && !coords.isShifted && <span className="superui-tooltip__arrow" />}
-          {content}
+          {hasCloseButton ? (
+            <>
+              <div id={tooltipId} role="tooltip" className="superui-tooltip__text">{content}</div>
+              {visible && (
+                <Button
+                  ref={closeRef}
+                  kind="tertiary"
+                  size="micro"
+                  shape="circle"
+                  className="superui-tooltip__close"
+                  aria-label={labels?.close ?? DEFAULT_LABELS.close}
+                  startEnhancer={<CloseIcon />}
+                  onKeyDown={handleCloseKeyDown}
+                  onFocus={() => setIsHeld(true)}
+                  onBlur={() => setIsHeld(false)}
+                  onClick={() => {
+                    if (closeRef.current === document.activeElement) {
+                      isReturningRef.current = true;
+                      triggerRef.current?.focus();
+                      isReturningRef.current = false;
+                    }
+                    setIsHeld(false);
+                    hide();
+                  }}
+                />
+              )}
+            </>
+          ) : (
+            content
+          )}
         </div>
       </Portal>
     </>
   );
 }
 
+export type { TooltipLabels } from './Tooltip.labels';
+export { DEFAULT_LABELS as DEFAULT_TOOLTIP_LABELS } from './Tooltip.labels';
 export { Tooltip };
 export default Tooltip;
