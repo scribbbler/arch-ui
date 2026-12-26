@@ -324,6 +324,13 @@ function listTokens(folders) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** `[name, value]` of one token, or of all that start with what is before the `*`. */
+function findTokens(question) {
+  const names = Object.keys(TOKENS).filter((name) => (question.endsWith('*') ? name.startsWith(question.slice(0, -1)) : name === question));
+  if (!names.length) throw new Error(`there is no token ${question}`);
+  return names.map((name) => [name, String(TOKENS[name].$value)]);
+}
+
 const isColorToken = (name) => TOKENS[name]?.$type === 'color';
 
-export { isColorToken, listTokens, lookUp };
+export { findTokens, isColorToken, listTokens, lookUp };

@@ -1,0 +1,332 @@
+/* The pictures on the foundation pages. Every value is a token, so a picture changes with it. */
+.docs-figure {
+  container-type: inline-size;
+  margin-block: var(--spacing-component-xl);
+  border-radius: var(--radius-component-lg);
+  background: var(--color-background-subtle);
+}
+
+.docs-figure,
+.docs-grid {
+  /* One color for each part of a grid, in every picture. */
+  --docs-grid-margin: var(--color-yellow-200);
+  --docs-grid-column: var(--color-blue-300);
+  --docs-grid-gap: var(--color-green-200);
+}
+
+.docs-figure__content {
+  padding: var(--spacing-component-xl);
+}
+
+.docs-figure__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-component-xl);
+}
+
+.docs-figure__row--end {
+  align-items: flex-end;
+}
+
+.docs-figure__panel {
+  min-inline-size: 0;
+}
+
+.docs-figure__caption {
+  margin-block-start: var(--spacing-component-md);
+  text-align: center;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+/* ─── A page with its margins, columns and gaps ──────────────────────────────── */
+
+.docs-grid {
+  display: grid;
+  grid-template-columns:
+    var(--spacing-component-xl)
+    repeat(5, 1fr var(--spacing-layout-page-gutter))
+    1fr var(--spacing-component-xl);
+  block-size: var(--size-column-medium);
+  background: var(--color-background-default);
+}
+
+.docs-grid__margin {
+  background: var(--docs-grid-margin);
+}
+
+.docs-grid__gap {
+  background: var(--docs-grid-gap);
+}
+
+.docs-grid__column {
+  background: var(--docs-grid-column);
+}
+
+/* ─── Whole screens, much smaller ────────────────────────────────────────────── */
+
+.docs-screen {
+  /* A ratio, so there is no token for it. */
+  zoom: 0.25;
+  box-sizing: border-box;
+  block-size: var(--breakpoint-medium);
+  border-radius: var(--spacing-component-xl);
+  background: var(--color-background-default);
+  overflow: hidden;
+}
+
+.docs-screen--phone {
+  inline-size: var(--breakpoint-short);
+  padding-inline: var(--spacing-layout-page-gutter);
+}
+
+.docs-screen--tablet {
+  inline-size: var(--breakpoint-large);
+  padding-inline: var(--spacing-component-xl);
+}
+
+.docs-screen--laptop {
+  inline-size: var(--breakpoint-xxlarge);
+  padding-inline: var(--spacing-layout-edge);
+}
+
+.docs-screen:not(.docs-screen--wide),
+.docs-screen__page {
+  background: var(--docs-grid-margin);
+}
+
+.docs-screen .superui-grid,
+.docs-spans .docs-spans__columns {
+  background: var(--docs-grid-gap);
+}
+
+.docs-screen--wide {
+  zoom: 0.16;
+  inline-size: calc(1.5 * var(--size-container-page));
+}
+
+.docs-screen__page {
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding-inline: var(--spacing-layout-edge);
+}
+
+.docs-screen__page--fixed {
+  max-inline-size: var(--size-container-page);
+}
+
+.docs-screen__column {
+  block-size: var(--breakpoint-medium);
+  background: var(--docs-grid-column);
+}
+
+/* ─── Content across columns ─────────────────────────────────────────────────── */
+
+.docs-spans {
+  position: relative;
+  display: grid;
+  gap: var(--spacing-component-md);
+  padding-block: var(--spacing-component-lg);
+}
+
+.docs-spans .docs-spans__columns {
+  position: absolute;
+  inset: 0;
+}
+
+.docs-spans__columns > * {
+  background: var(--docs-grid-column);
+}
+
+.docs-spans__block {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--spacing-component-md);
+  border-radius: var(--radius-component-sm);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+/* ─── On a phone ─────────────────────────────────────────────────────────────── */
+
+@container (width < 600px) {
+  .docs-screen {
+    zoom: 0.18;
+  }
+
+  .docs-screen--wide {
+    zoom: 0.12;
+  }
+
+  .docs-spans__block {
+    padding-inline: var(--spacing-component-xs);
+  }
+}
+
+/* ─── The space between things ───────────────────────────────────────────────── */
+
+.docs-scale {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: var(--spacing-component-sm) var(--spacing-component-lg);
+}
+
+.docs-scale__bar {
+  block-size: var(--spacing-component-lg);
+  background: var(--color-blue-300);
+}
+
+.docs-scale__bar--spacing-component-xs {
+  inline-size: var(--spacing-component-xs);
+}
+
+.docs-scale__bar--spacing-component-sm {
+  inline-size: var(--spacing-component-sm);
+}
+
+.docs-scale__bar--spacing-component-md {
+  inline-size: var(--spacing-component-md);
+}
+
+.docs-scale__bar--spacing-component-lg {
+  inline-size: var(--spacing-component-lg);
+}
+
+.docs-scale__bar--spacing-component-xl {
+  inline-size: var(--spacing-component-xl);
+}
+
+.docs-scale__bar--spacing-layout-section-gap {
+  inline-size: var(--spacing-layout-section-gap);
+}
+
+/* ─── How a movement goes ────────────────────────────────────────────────────── */
+
+.docs-figure__row--fill {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-container-xxsmall), 1fr));
+}
+
+.docs-curve {
+  display: block;
+  inline-size: var(--size-container-xxsmall);
+  margin-inline: auto;
+  fill: none;
+}
+
+.docs-curve__frame {
+  fill: var(--color-background-default);
+}
+
+.docs-curve__handle {
+  stroke: var(--color-border-control);
+}
+
+.docs-curve__line {
+  stroke: var(--color-feedback-info-text);
+  stroke-width: var(--border-width-strong);
+}
+
+.docs-curve__end {
+  fill: var(--color-feedback-info-text);
+}
+
+/* ─── What covers what ───────────────────────────────────────────────────────── */
+
+.docs-layers {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: repeat(9, var(--spacing-32));
+  isolation: isolate;
+}
+
+.docs-layers__layer {
+  display: flex;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: var(--spacing-component-xs) var(--spacing-component-md);
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-component-md);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+.docs-layers__layer--base {
+  grid-area: 1 / 1 / span 2 / span 9;
+  z-index: var(--z-semantic-base);
+}
+
+.docs-layers__layer--dropdown {
+  grid-area: 2 / 2 / span 2 / span 9;
+  z-index: var(--z-semantic-dropdown);
+}
+
+.docs-layers__layer--sticky {
+  grid-area: 3 / 3 / span 2 / span 9;
+  z-index: var(--z-semantic-sticky);
+}
+
+.docs-layers__layer--overlay {
+  grid-area: 4 / 4 / span 2 / span 9;
+  z-index: var(--z-semantic-overlay);
+}
+
+.docs-layers__layer--modal {
+  grid-area: 5 / 5 / span 2 / span 9;
+  z-index: var(--z-semantic-modal);
+}
+
+.docs-layers__layer--popover {
+  grid-area: 6 / 6 / span 2 / span 9;
+  z-index: var(--z-semantic-popover);
+}
+
+.docs-layers__layer--toast {
+  grid-area: 7 / 7 / span 2 / span 9;
+  z-index: var(--z-semantic-toast);
+}
+
+.docs-layers__layer--tooltip {
+  grid-area: 8 / 8 / span 2 / span 9;
+  z-index: var(--z-semantic-tooltip);
+}
+
+/* ─── A word with its lines ──────────────────────────────────────────────────── */
+
+.docs-word {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: var(--size-container-large);
+  margin-inline: auto;
+}
+
+.docs-word__word {
+  fill: var(--color-text-default);
+  font-family: var(--typography-family-body);
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.docs-word__line {
+  stroke: var(--color-feedback-info-text);
+}
+
+.docs-word__name {
+  fill: var(--color-feedback-info-text);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+.docs-word__name--start {
+  text-anchor: end;
+}
+
+/* The picture shrinks on a phone, so its words start out larger. */
+@container (width < 600px) {
+  .docs-word__name {
+    font-size: var(--typography-scale-heading-xsmall-font-size);
+  }
+}
