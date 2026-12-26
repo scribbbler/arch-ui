@@ -24,38 +24,38 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const classItems = [
-  { label: 'Edit class', icon: <EditIcon /> },
-  { label: 'Copy class', icon: <ContentCopyIcon />, description: 'Same day, next week' },
+export const eventItems = [
+  { label: 'Edit event', icon: <EditIcon /> },
+  { label: 'Copy event', icon: <ContentCopyIcon />, description: 'Same day, next week' },
   { label: 'Share', icon: <ShareIcon />, items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
   { label: '', divider: true },
-  { label: 'Cancel class', icon: <DeleteIcon />, danger: true },
+  { label: 'Cancel event', icon: <DeleteIcon />, danger: true },
 ];
 
 export const accountItems = [
-  { label: 'Mia Okafor', description: 'mia@kilnstreet.example', picture: <Avatar name="Mia Okafor" size="medium" />, href: '#mia' },
+  { label: 'Mia Okafor', description: 'mia@example.com', picture: <Avatar name="Mia Okafor" size="medium" />, href: '#mia' },
   { label: '', divider: true },
-  { label: 'Your bookings', href: '#bookings' },
+  { label: 'Your orders', href: '#orders' },
   { label: 'Help', href: '#help', target: '_blank' },
   { label: '', divider: true },
   { label: 'Sign out' },
 ];
 
-export const classList = [
-  { type: 'group', label: 'Wheel', items: ['Wheel for beginners', 'Large bowls', 'Raku firing'].map((label) => ({ label })) },
-  { type: 'group', label: 'By hand', items: ['Pinch pots', 'Coil vases', 'Slab boxes', 'Tiles'].map((label) => ({ label })) },
-  { type: 'group', label: 'Glaze', items: ['Mixing day', 'Test tiles', 'Brushwork'].map((label) => ({ label })) },
+export const projectList = [
+  { type: 'group', label: 'Design', items: ['Website', 'Logo', 'Packaging'].map((label) => ({ label })) },
+  { type: 'group', label: 'Research', items: ['Interviews', 'Survey', 'Price study', 'Test results'].map((label) => ({ label })) },
+  { type: 'group', label: 'Sales', items: ['Spring offer', 'New customers', 'Trade fair'].map((label) => ({ label })) },
 ];
 
 export const ViewMenu = () => {
   const [photos, setPhotos] = useState(true);
-  const [sort, setSort] = useState('Day');
+  const [sort, setSort] = useState('Date');
   return (
     <MenuButton
       items={[
         { type: 'checkbox', label: 'Show photos', checked: photos, onSelect: () => setPhotos(!photos) },
         { label: '', divider: true },
-        { type: 'group', label: 'Sort by', items: ['Day', 'Teacher', 'Price'].map((label) => ({ type: 'radio', label, checked: label === sort, onSelect: () => setSort(label) })) },
+        { type: 'group', label: 'Sort by', items: ['Date', 'Name', 'Size'].map((label) => ({ type: 'radio', label, checked: label === sort, onSelect: () => setSort(label) })) },
       ]}
     >
       View
@@ -64,12 +64,12 @@ export const ViewMenu = () => {
 };
 
 export const SortedMenu = () => {
-  const [pages, setPages] = useState(['Classes', 'Kiln times', 'Glazes', 'Shop'].map((label) => ({ label })));
+  const [pages, setPages] = useState(['Projects', 'Calendar', 'Files', 'Reports'].map((label) => ({ label })));
   const [isOn, setIsOn] = useState(true);
   return (
     <>
       <MenuButton density="compact" items={pages} onReorder={setPages}>Your pages</MenuButton>
-      <MenuButton items={[{ type: 'checkbox', mark: 'switch', label: 'Class reminders', checked: isOn, onSelect: () => setIsOn(!isOn) }, { label: 'All settings', href: '#settings' }]}>Settings</MenuButton>
+      <MenuButton items={[{ type: 'checkbox', mark: 'switch', label: 'Event reminders', checked: isOn, onSelect: () => setIsOn(!isOn) }, { label: 'All settings', href: '#settings' }]}>Settings</MenuButton>
     </>
   );
 };
@@ -80,8 +80,8 @@ export const SortedMenu = () => {
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <MenuButton items={classItems}>Actions</MenuButton>
-  <MenuButton aria-label="More for Raku firing" showArrow={false} shape="circle" items={classItems}><MoreHorizIcon /></MenuButton>
+  <MenuButton items={eventItems}>Actions</MenuButton>
+  <MenuButton aria-label="More for Team meeting" showArrow={false} shape="circle" items={eventItems}><MoreHorizIcon /></MenuButton>
 </Demo>
 
 A menu is a short list of things people can do. It opens from a button and closes after a choice.
@@ -89,7 +89,7 @@ A menu is a short list of things people can do. It opens from a button and close
 ## When to use
 
 - There are more actions than the page has room for.
-- The actions are about one thing, such as one class in a list.
+- The actions are about one thing, such as one event in a list.
 
 Keep the action people use most outside the menu, as a button.
 
@@ -117,7 +117,7 @@ Use a line between groups. Add a heading if the group needs a name.
 
 ### Danger items
 
-Give an action that removes something the danger look, at the end, after a line. If it can't be undone, ask first with a [dialog](/components/dialog).
+Give an action that removes something the danger style, at the end, after a line. If it can't be undone, ask first with a [dialog](/components/dialog).
 
 ### Links
 
@@ -129,7 +129,7 @@ An item can be a link. It opens in a new tab the usual way, and people can copy 
 
 People can start typing as soon as it opens. Groups keep their headings.
 
-<Demo><MenuButton searchable items={classList}>Go to a class</MenuButton></Demo>
+<Demo><MenuButton searchable items={projectList}>Go to a project</MenuButton></Demo>
 
 ### Reordering
 
@@ -146,12 +146,12 @@ One level is fine. Deeper menus are hard to follow. On a phone, a submenu takes 
 An item can have an icon, a second line, a shortcut or a badge. Pick one or two. If you use icons, give every item one.
 
 <Demo>
-  <MenuButton items={[{ label: 'Waiting list', badge: <Badge size="sm">3</Badge> }, { label: 'Print', detail: 'Ctrl P' }, { label: 'Move to spring', disabled: true, description: 'Spring opens in January' }]}>Raku firing</MenuButton>
+  <MenuButton items={[{ label: 'Waiting list', badge: <Badge size="sm">3</Badge> }, { label: 'Print', detail: 'Ctrl P' }, { label: 'Move to June', disabled: true, description: 'June opens in May' }]}>Team meeting</MenuButton>
 </Demo>
 
 ## Best practices
 
-- **Name icon buttons.** "More" isn't enough in a list. "More for Raku firing" is.
+- **Name icon buttons.** "More" isn't enough in a list. "More for Team meeting" is.
 - **Give disabled items a reason.** Say why on the second line, or leave the item out.
 - **Keep menus short.** Long ones scroll. With more than about ten items, add a search or pick something else.
 
@@ -250,8 +250,8 @@ Start with a verb. Keep it to one, two or three words.
 | Instead of | Write |
 |------------|-------|
 | Options | Actions, or Sort by |
-| Class cancellation | Cancel class |
-| Are you sure you want to copy? | Copy class |
+| Event cancellation | Cancel event |
+| Are you sure you want to copy? | Copy event |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -262,14 +262,14 @@ Start with a verb. Keep it to one, two or three words.
 import '@superuikit/tokens/css';
 import { MenuButton } from '@superuikit/components';
 
-export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => void; onCopyLink: () => void; onCancel: () => void }) {
+export function EventActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => void; onCopyLink: () => void; onCancel: () => void }) {
   return (
     <MenuButton
       items={[
-        { label: 'Edit class', onSelect: onEdit },
+        { label: 'Edit event', onSelect: onEdit },
         { label: 'Share', items: [{ label: 'Copy link', onSelect: onCopyLink }] },
         { label: '', divider: true },
-        { label: 'Cancel class', danger: true, onSelect: onCancel },
+        { label: 'Cancel event', danger: true, onSelect: onCancel },
       ]}
     >
       Actions

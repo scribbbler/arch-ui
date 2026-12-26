@@ -22,7 +22,7 @@ export const Demo = ({children}) => (
 export const Size = (props) => {
   const [size, setSize] = useState(props.start ?? 'm');
   return (
-    <RadioGroup legend="Size of the bowl" name={props.name} value={size} onChange={setSize} required={props.required} errorMessage={size ? undefined : props.errorMessage}>
+    <RadioGroup legend="Size of the box" name={props.name} value={size} onChange={setSize} required={props.required} errorMessage={size ? undefined : props.errorMessage}>
       <Radio value="s">Small</Radio>
       <Radio value="m">Medium</Radio>
       <Radio value="l">Large</Radio>
@@ -65,8 +65,8 @@ The message goes away when people pick one.
 ### Description
 
 <Demo>
-  <RadioV2 name="fire" value="low" label="Low fire" description="Bright colors. For decoration." defaultChecked />
-  <RadioV2 name="fire" value="high" label="High fire" description="Strong and safe for food." />
+  <RadioV2 name="delivery" value="standard" label="Standard" description="In 3 to 5 days. Free." defaultChecked />
+  <RadioV2 name="delivery" value="express" label="Express" description="Tomorrow, for €9." />
 </Demo>
 
 ## Best practices
@@ -177,7 +177,7 @@ export function SizePicker() {
   const [size, setSize] = useState('m');
 
   return (
-    <RadioGroup legend="Size of the bowl" name="size" value={size} onChange={setSize}>
+    <RadioGroup legend="Size of the box" name="size" value={size} onChange={setSize}>
       <Radio value="s">Small</Radio>
       <Radio value="m">Medium</Radio>
       <Radio value="l">Large</Radio>

@@ -26,9 +26,9 @@ export const Grid2 = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Grid2><Card clickable href="#wheel"><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" /><CardHeader>Wheel throwing</CardHeader><CardBody>Friday, 18:00. Clay and an apron are included.</CardBody></Card><Card clickable href="#open" backgroundImage={useBaseUrl('/img/components/studio-shelf.svg')}><CardHeader>Open studio</CardHeader><CardBody>Every Sunday. Bring a friend.</CardBody></Card></Grid2></Demo>
+<Demo><Grid2><Card clickable href="#lake"><CardMedia src={useBaseUrl('/img/components/landscape.svg')} alt="" /><CardHeader>A weekend at the lake</CardHeader><CardBody>12 photos, shared by Mei Tanaka.</CardBody></Card><Card clickable href="#mountains" backgroundImage={useBaseUrl('/img/components/landscape.svg')}><CardHeader>Mountains in spring</CardHeader><CardBody>31 photos, shared by Omar Haddad.</CardBody></Card></Grid2></Demo>
 
-The subject can be a class, a recipe or a piece in your shop.
+The subject can be a project, an article or a product.
 
 ## Types
 
@@ -45,7 +45,7 @@ The subject can be a class, a recipe or a piece in your shop.
 | **Start or end** | The words matter more, or there is little height. |
 | **Background** | One card should stand out, with few words. |
 
-<Demo><Grid2><Card><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" placement="start" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card><Card><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" placement="end" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card></Grid2></Demo>
+<Demo><Grid2><Card><CardMedia src={useBaseUrl('/img/components/landscape.svg')} alt="" placement="start" /><CardHeader>Five quiet lakes</CardHeader><CardBody>Easy to reach by train, also in winter.</CardBody></Card><Card><CardMedia src={useBaseUrl('/img/components/landscape.svg')} alt="" placement="end" /><CardHeader>Five quiet lakes</CardHeader><CardBody>Easy to reach by train, also in winter.</CardBody></Card></Grid2></Demo>
 
 ## When to use something else
 
@@ -59,7 +59,7 @@ The subject can be a class, a recipe or a piece in your shop.
 
 ### Custom colors
 
-<Demo><Grid2><Card colors={{background: '#7a2e1d', text: '#fff4ec'}}><CardHeader>Terracotta week</CardHeader><CardBody>Red clay at half the price.</CardBody></Card><Card><CardHeader>Celadon</CardHeader><CardBody>A soft green glaze for porcelain.</CardBody></Card></Grid2></Demo>
+<Demo><Grid2><Card colors={{background: '#7a2e1d', text: '#fff4ec'}}><CardHeader>Autumn sale</CardHeader><CardBody>All desk lamps at half the price.</CardBody></Card><Card><CardHeader>New in the shop</CardHeader><CardBody>A desk lamp that follows the daylight.</CardBody></Card></Grid2></Demo>
 
 ### Picture cropping
 
@@ -157,13 +157,13 @@ Words on that picture use the dark theme, so they are light.
 
 ## Content guidelines
 
-- **Put the subject in the title:** the name of the class, recipe or piece.
+- **Put the subject in the title:** the name of the project, article or product.
 - **Keep the title to one or two lines** and the text to two or three.
 - **Say what differs first.** In a row of cards, people compare the same line.
 
 | Instead of | Write |
 |------------|-------|
-| Class details | Wheel throwing for beginners |
+| Product details | Desk lamp, green |
 | Price information: €45 per person | €45 per person |
 
 </TabItem>
@@ -175,12 +175,12 @@ Words on that picture use the dark theme, so they are light.
 import '@superuikit/tokens/css';
 import { Card, CardBody, CardHeader, CardMedia } from '@superuikit/components';
 
-export function ClassCard({ photo }: { photo: string }) {
+export function AlbumCard({ photo }: { photo: string }) {
   return (
-    <Card clickable href="/classes/wheel">
+    <Card clickable href="/albums/lake">
       <CardMedia src={photo} alt="" />
-      <CardHeader>Wheel throwing</CardHeader>
-      <CardBody>Friday, 18:00</CardBody>
+      <CardHeader>A weekend at the lake</CardHeader>
+      <CardBody>12 photos</CardBody>
     </Card>
   );
 }
@@ -199,7 +199,7 @@ export function ClassCard({ photo }: { photo: string }) {
 
 ```tsx
 <Card backgroundImage={photo} focalPoint="30% 20%">
-  <CardHeader>Open studio</CardHeader>
+  <CardHeader>Mountains in spring</CardHeader>
 </Card>
 ```
 
@@ -207,7 +207,7 @@ export function ClassCard({ photo }: { photo: string }) {
 
 ```tsx
 <Card colors={{ background: '#7a2e1d', text: '#fff4ec' }}>
-  <CardBody>Red clay at half the price.</CardBody>
+  <CardBody>All desk lamps at half the price.</CardBody>
 </Card>
 ```
 

@@ -39,7 +39,7 @@ export const Photos = () => {
 };
 export const nothing = () => {};
 export const OnePhoto = () => {
-  const [items, setItems] = useState([{ id: '1', name: 'celadon-cup.jpg', size: 1400000 }]);
+  const [items, setItems] = useState([{ id: '1', name: 'front-door.jpg', size: 1400000 }]);
   return (
     <FileUpload
       accept="image/*"
@@ -48,7 +48,7 @@ export const OnePhoto = () => {
       onDrop={([file]) => setItems([{ id: file.name, name: file.name, size: file.size, file }])}
       onRemove={() => setItems([])}
     >
-      <span>Drop a photo of the pot here, or <strong>choose one</strong></span>
+      <span>Drop a photo here, or <strong>choose one</strong></span>
     </FileUpload>
   );
 };
@@ -85,9 +85,9 @@ Write the kinds of files, the size and the number in the area. People can drop a
     onRemove={nothing}
     onRetry={nothing}
     items={[
-      { id: '1', name: 'celadon-cup.jpg', size: 1400000 },
-      { id: '2', name: 'tall-vase.jpg', size: 3200000, status: 'uploading', progress: 62 },
-      { id: '3', name: 'glaze-recipe.pdf', size: 210000, status: 'failed', error: 'You went offline.' },
+      { id: '1', name: 'front-door.jpg', size: 1400000 },
+      { id: '2', name: 'kitchen.jpg', size: 3200000, status: 'uploading', progress: 62 },
+      { id: '3', name: 'rental-contract.pdf', size: 210000, status: 'failed', error: 'You went offline.' },
     ]}
   >
     <span>Drop files here, or <strong>choose them</strong></span>
@@ -102,8 +102,8 @@ In a grid, people see which photo is which.
 
 <Demo>
   <FileUpload layout="grid" multiple onRemove={nothing} items={[
-    { id: '1', name: 'celadon-cup.jpg', size: 1400000 },
-    { id: '2', name: 'tall-vase.jpg', size: 3200000, status: 'uploading', progress: 62 },
+    { id: '1', name: 'front-door.jpg', size: 1400000 },
+    { id: '2', name: 'kitchen.jpg', size: 3200000, status: 'uploading', progress: 62 },
   ]}>
     <span>Drop photos here, or <strong>choose them</strong></span>
   </FileUpload>
@@ -122,7 +122,7 @@ The file can stand where the area was. When people remove it, the area is back.
 ### Read-only
 
 <Demo>
-  <FormControl readOnly><FormLabel>Photos you sent</FormLabel><FileUpload items={[{ id: '1', name: 'celadon-cup.jpg', size: 1400000 }]} /></FormControl>
+  <FormControl readOnly><FormLabel>Photos you sent</FormLabel><FileUpload items={[{ id: '1', name: 'front-door.jpg', size: 1400000 }]} /></FormControl>
 </Demo>
 
 ## Best practices

@@ -20,16 +20,16 @@ export const Demo = ({children}) => (
 
 export const items = [
   { label: 'Home', href: '#home', active: true },
-  { label: 'Classes', items: [
-    { label: 'Raku', href: '#raku', description: 'Hot, fast and smoky' },
-    { label: 'Glazing', href: '#glazing', description: 'Color for your bowls' },
+  { label: 'Projects', items: [
+    { label: 'Website', href: '#website', description: 'Pages, blog and shop' },
+    { label: 'Yearly report', href: '#report', description: 'Numbers from last year' },
   ] },
-  { label: 'Teachers', href: '#teachers' },
+  { label: 'People', href: '#people' },
 ];
 
-export const person = { name: 'Ada Clay', items: [{ label: 'Your bookings' }, { label: 'Sign out' }] };
+export const person = { name: 'Ada Reed', items: [{ label: 'Your account' }, { label: 'Sign out' }] };
 
-export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label="Kiln Street" title="Kiln Street" hasPhoneMenu items={items} {...props} /></div>;
+export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label="Main" title="My app" hasPhoneMenu items={items} {...props} /></div>;
 
 <PageHeader />
 
@@ -54,7 +54,7 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 |------|-----|
 | Many places in an app | [Side navigation](/components/side-navigation) |
 | The main places of a phone app | [Bottom navigation](/components/bottom-navigation) |
-| Parts of one page | [Tabs](/components/tabs) |
+| Sections of one page | [Tabs](/components/tabs) |
 
 ## Behavior
 
@@ -144,7 +144,7 @@ The name or logo, the places in the middle, and the person's menu at the end. On
 
 | Instead of | Write |
 |------------|-------|
-| Our offering | Classes |
+| Our offering | Products |
 | Log out of your account | Sign out |
 
 </TabItem>
@@ -159,19 +159,19 @@ import { AppNavBar } from '@superuikit/components';
 export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
   return (
     <AppNavBar
-      title="Kiln Street"
+      title="My app"
       hasPhoneMenu
       items={[
         { label: 'Home', href: '/', active: true },
         {
-          label: 'Classes',
+          label: 'Projects',
           items: [
-            { label: 'Raku', href: '/raku', description: 'Hot, fast and smoky' },
-            { label: 'Glazing', href: '/glazing' },
+            { label: 'Website', href: '/website', description: 'Pages, blog and shop' },
+            { label: 'Yearly report', href: '/report' },
           ],
         },
       ]}
-      person={{ name: 'Ada Clay', items: [{ label: 'Sign out', onSelect: onSignOut }] }}
+      person={{ name: 'Ada Reed', items: [{ label: 'Sign out', onSelect: onSignOut }] }}
     />
   );
 }

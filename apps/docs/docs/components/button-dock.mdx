@@ -24,7 +24,7 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <ButtonDock position="sticky" note="Free to cancel until Friday" primaryAction={<Button>Book this class</Button>} secondaryAction={<Button kind="secondary">Save for later</Button>} />
+  <ButtonDock position="sticky" note="Total: €48.00" primaryAction={<Button>Place order</Button>} secondaryAction={<Button kind="secondary">Save for later</Button>} />
 </Demo>
 
 People can scroll through a long page, and the button never goes away.
@@ -50,13 +50,13 @@ People can scroll through a long page, and the button never goes away.
 Say what helps people decide, such as a price or a deadline. A checkbox works too.
 
 <Demo>
-  <ButtonDock position="sticky" note={<Checkbox>I have fired clay before</Checkbox>} primaryAction={<Button>Reserve a kiln</Button>} />
+  <ButtonDock position="sticky" note={<Checkbox>I have read the rental terms</Checkbox>} primaryAction={<Button>Rent this car</Button>} />
 </Demo>
 
 ### Secondary button
 
 <Demo>
-  <ButtonDock position="sticky" primaryAction={<Button>Save recipe</Button>} secondaryAction={<Button kind="secondary">Save a draft</Button>} dismissAction={<Button kind="tertiary">Discard</Button>} />
+  <ButtonDock position="sticky" primaryAction={<Button>Publish</Button>} secondaryAction={<Button kind="secondary">Save a draft</Button>} dismissAction={<Button kind="tertiary">Discard</Button>} />
 </Demo>
 
 On a phone the buttons are stacked. On a wide screen they share one row.
@@ -66,7 +66,7 @@ On a phone the buttons are stacked. On a wide screen they share one row.
 There is room for four buttons. Fewer is easier, so ask yourself if each one is needed here.
 
 <Demo>
-  <ButtonDock position="sticky" primaryAction={<Button>Fire this piece</Button>} secondaryAction={<Button kind="secondary">Save</Button>} moreActions={<><Button kind="secondary">Print the label</Button><Button kind="secondary">Share</Button></>} />
+  <ButtonDock position="sticky" primaryAction={<Button>Pay invoice</Button>} secondaryAction={<Button kind="secondary">Save</Button>} moreActions={<><Button kind="secondary">Print</Button><Button kind="secondary">Share</Button></>} />
 </Demo>
 
 ## Best practices
@@ -119,13 +119,13 @@ A bar along the bottom with the main button, one or two more, and an optional no
 
 ## Content guidelines
 
-- **Start the main button with a verb,** and say what it does: "Book class".
+- **Start the main button with a verb,** and say what it does: "Place order".
 - **Use the note for one fact** that helps people decide, such as a price or a deadline.
 - **Keep the note to one line.** Two is the most.
 
 | Instead of | Write |
 |------------|-------|
-| Continue | Book class |
+| Continue | Place order |
 | Please note that you can cancel at no cost until Friday | Free to cancel until Friday |
 
 </TabItem>
@@ -137,11 +137,11 @@ A bar along the bottom with the main button, one or two more, and an optional no
 import '@superuikit/tokens/css';
 import { Button, ButtonDock } from '@superuikit/components';
 
-export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () => void }) {
+export function BookingBar({ onOrder, onSave }: { onOrder: () => void; onSave: () => void }) {
   return (
     <ButtonDock
       note="Free to cancel until Friday"
-      primaryAction={<Button fullWidth onClick={onBook}>Book this class</Button>}
+      primaryAction={<Button fullWidth onClick={onOrder}>Place order</Button>}
       secondaryAction={<Button kind="secondary" fullWidth onClick={onSave}>Save for later</Button>}
     />
   );

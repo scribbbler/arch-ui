@@ -1,7 +1,7 @@
 ---
 sidebar_label: Tree view
 title: "Tree view"
-description: "A tree view shows things inside other things, like recipes in folders."
+description: "A tree view shows things inside other things, like files in folders."
 instead: "Is there only one level? Use a [list](/components/list)."
 keywords: [folders, hierarchy, nested list]
 hide_title: true
@@ -18,11 +18,11 @@ export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Recipes = () => {
-  const [open, setOpen] = useState(['glazes']);
-  const [selected, setSelected] = useState('celadon');
+export const Files = () => {
+  const [open, setOpen] = useState(['photos']);
+  const [selected, setSelected] = useState('summer');
   const row = (id, label, more) => ({id, label, isExpanded: open.includes(id), ...more});
-  return <TreeView aria-label="Recipes" showGuides selectedId={selected} onSelect={setSelected} onToggle={(id) => setOpen(open.includes(id) ? open.filter((o) => o !== id) : [...open, id])} items={[row('glazes', 'Glazes', {children: [row('celadon', 'Celadon', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>}), row('shino', 'Shino', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>})]}), row('clays', 'Clays', {children: [row('stoneware', 'Stoneware'), row('porcelain', 'Porcelain')]})]} />;
+  return <TreeView aria-label="Files" showGuides selectedId={selected} onSelect={setSelected} onToggle={(id) => setOpen(open.includes(id) ? open.filter((o) => o !== id) : [...open, id])} items={[row('photos', 'Photos', {children: [row('summer', 'Summer', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>}), row('team', 'Team', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>})]}), row('invoices', 'Invoices', {children: [row('march', 'March'), row('april', 'April')]})]} />;
 };
 
 <PageHeader />
@@ -30,9 +30,9 @@ export const Recipes = () => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Recipes /></Demo>
+<Demo><Files /></Demo>
 
-Things inside other things, like recipes in folders. People open only what they need.
+Things inside other things, like files in folders. People open only what they need.
 
 ## When to use
 
@@ -144,8 +144,8 @@ Rows that open to show more rows. An arrow marks a row that opens, and each leve
 
 | Instead of | Write |
 |------------|-------|
-| Recipe folder 2 | Celadon recipes |
-| Misc | Test tiles |
+| Folder 2 | Summer photos |
+| Misc | Old invoices |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -157,22 +157,22 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { TreeView } from '@superuikit/components';
 
-export function Recipes() {
-  const [open, setOpen] = useState(['glazes']);
-  const [selected, setSelected] = useState('celadon');
+export function Files() {
+  const [open, setOpen] = useState(['photos']);
+  const [selected, setSelected] = useState('summer');
   return (
     <TreeView
-      aria-label="Recipes"
+      aria-label="Files"
       showGuides
       selectedId={selected}
       onSelect={setSelected}
       onToggle={(id) => setOpen(open.includes(id) ? open.filter((item) => item !== id) : [...open, id])}
       items={[
         {
-          id: 'glazes',
-          label: 'Glazes',
-          isExpanded: open.includes('glazes'),
-          children: [{ id: 'celadon', label: 'Celadon' }],
+          id: 'photos',
+          label: 'Photos',
+          isExpanded: open.includes('photos'),
+          children: [{ id: 'summer', label: 'Summer' }],
         },
       ]}
     />
@@ -192,7 +192,7 @@ export function Recipes() {
 ### Row actions
 
 ```tsx
-{ id: 'celadon', label: 'Celadon', endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }
+{ id: 'summer', label: 'Summer', endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }
 ```
 
 ### Custom icons

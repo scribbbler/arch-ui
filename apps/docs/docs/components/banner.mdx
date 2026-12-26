@@ -2,7 +2,7 @@
 sidebar_label: Banner
 title: "Banner"
 description: "A banner is a message at the top of a page, about that page."
-instead: "Is it about one part of the page? Use an [alert](/components/alert)."
+instead: "Is it about one section of the page? Use an [alert](/components/alert)."
 keywords: [message, announcement, notice]
 hide_title: true
 ---
@@ -17,8 +17,8 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Bowl = () => (
-  <svg viewBox="0 0 64 64" role="img" aria-label="A blue bowl"><rect width="64" height="64" fill="#e8e8e8"/><path d="M12 28h40c0 14-8 22-20 22S12 42 12 28z" fill="#276ef1"/></svg>
+export const Devices = () => (
+  <svg viewBox="0 0 64 64" role="img" aria-label="A laptop and a phone"><rect width="64" height="64" fill="#e8e8e8"/><path d="M12 18h34v24H12zM8 44h36v4H8z" fill="#276ef1"/><path d="M42 26h14v24H42z" fill="#0d2e66"/></svg>
 );
 
 export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div>;
@@ -26,7 +26,7 @@ export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div
 export const Hideable = () => {
   const [isOpen, setIsOpen] = useState(true);
   if (!isOpen) return <button type="button" onClick={() => setIsOpen(true)}>Show the banner again</button>;
-  return <Banner title="The studio is closed on Monday" actionText="See dates" onAction={() => {}} onClose={() => setIsOpen(false)}>We are fixing the big kiln.</Banner>;
+  return <Banner title="Our office is closed on Monday" actionText="See dates" onAction={() => {}} onClose={() => setIsOpen(false)}>You can still place orders. We send them on Tuesday.</Banner>;
 };
 
 <PageHeader />
@@ -47,7 +47,7 @@ export const Hideable = () => {
 
 ### Emphasis
 
-Soft is the usual look. Strong fills the banner with color. Keep it for news that people must not miss.
+Soft is the default. Strong fills the banner with color. Keep it for news that people must not miss.
 
 <Demo><Wide><Banner variant="warning" emphasis="strong">Your plan ends tomorrow.</Banner></Wide></Demo>
 
@@ -65,13 +65,13 @@ Soft is the usual look. Strong fills the banner with color. Keep it for news tha
 
 One or two actions, beside the text or under it. Under works better for long text. On a phone, they always go under it.
 
-<Demo><Wide><Banner variant="warning" title="Your plan ends on Friday" actionText="Renew" onAction={() => {}} secondaryActionText="Compare plans" onSecondaryAction={() => {}} actionPlacement="below">You keep your bookings when you renew.</Banner></Wide></Demo>
+<Demo><Wide><Banner variant="warning" title="Your plan ends on Friday" actionText="Renew" onAction={() => {}} secondaryActionText="Compare plans" onSecondaryAction={() => {}} actionPlacement="below">You keep all your files when you renew.</Banner></Wide></Demo>
 
 ### Picture
 
 For good news, a small picture says more than an icon.
 
-<Demo><Wide><Banner picture={<Bowl />} title="New: raku evenings" actionText="Book a place" onAction={() => {}} actionPlacement="below">Every Friday, for up to eight people.</Banner></Wide></Demo>
+<Demo><Wide><Banner picture={<Devices />} title="New: work on two screens" actionText="See how it works" onAction={() => {}} actionPlacement="below">Start on your laptop, and go on with your phone.</Banner></Wide></Demo>
 
 ## Best practices
 
@@ -174,7 +174,7 @@ The icon takes the color of the text.
 
 | Instead of | Write |
 |------------|-------|
-| Important notice | The studio is closed on Monday |
+| Important notice | Our office is closed on Monday |
 | Click here | See dates |
 
 </TabItem>
@@ -187,8 +187,8 @@ import '@superuikit/tokens/css';
 import { Banner } from '@superuikit/components';
 
 export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; onClose: () => void }) => (
-  <Banner variant="warning" title="The studio is closed on Monday" actionText="See dates" onAction={onSeeDates} onClose={onClose}>
-    We are fixing the big kiln.
+  <Banner variant="warning" title="Our office is closed on Monday" actionText="See dates" onAction={onSeeDates} onClose={onClose}>
+    You can still place orders. We send them on Tuesday.
   </Banner>
 );
 ```

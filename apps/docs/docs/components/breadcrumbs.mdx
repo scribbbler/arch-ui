@@ -18,7 +18,7 @@ import { Sample } from '@site/src/components/Samples';
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Glaze recipes', href: '#recipes' }, { label: 'Celadon' }]} /></Sample>
+<Sample><Breadcrumbs items={[{ label: 'Home', href: '#home' }, { label: 'Invoices', href: '#invoices' }, { label: 'March' }]} /></Sample>
 
 Useful for people who came from a search and landed in the middle. The last word is the page they are on.
 
@@ -31,7 +31,7 @@ Your pages have three levels or more, like a shop, a library or a help center.
 | Situation | Use |
 |-----------|-----|
 | People go through steps, one by one | [Progress steps](/components/progress-steps) |
-| People switch between parts of one page | [Tabs](/components/tabs) |
+| People switch between sections of one page | [Tabs](/components/tabs) |
 | The main menu | [Top navigation](/components/top-navigation) |
 
 ## Behavior
@@ -46,19 +46,19 @@ Two people on the same page see the same line, whatever they opened before. For 
 
 ### Names
 
-If the page is called "Glaze recipes", say so here too.
+If the page is called "Invoices", say so here too.
 
 ### Levels without a page
 
 A group of pages may have no page of its own. Show its name as plain text.
 
-<Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Winter term' }, { label: 'Raku for beginners' }]} /></Sample>
+<Sample><Breadcrumbs items={[{ label: 'Home', href: '#home' }, { label: 'Archive' }, { label: 'Website, first version' }]} /></Sample>
 
 ### Trailing separator
 
 A line after the last name shows that what follows is inside it.
 
-<Sample><Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Glaze photos' }]} /></Sample>
+<Sample><Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Holiday photos' }]} /></Sample>
 
 ## Best practices
 
@@ -115,8 +115,8 @@ The text size comes from the small paragraph style or from around it.
 
 | Instead of | Write |
 |------------|-------|
-| Click here for glazes | Glazes |
-| You are here: Celadon | Celadon |
+| Click here for invoices | Invoices |
+| You are here: March | March |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -127,13 +127,13 @@ The text size comes from the small paragraph style or from around it.
 import '@superuikit/tokens/css';
 import { Breadcrumbs } from '@superuikit/components';
 
-export function RecipePath() {
+export function InvoicePath() {
   return (
     <Breadcrumbs
       items={[
-        { label: 'Studio', href: '/' },
-        { label: 'Glaze recipes', href: '/recipes' },
-        { label: 'Celadon' },
+        { label: 'Home', href: '/' },
+        { label: 'Invoices', href: '/invoices' },
+        { label: 'March' },
       ]}
     />
   );

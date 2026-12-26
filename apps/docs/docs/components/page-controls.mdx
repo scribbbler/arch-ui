@@ -19,7 +19,7 @@ export const Demo = ({children}) => (
 
 export const Dots = ({ start = 1, pages = 5, ...props }) => {
   const [page, setPage] = useState(start);
-  return <PageControl numPages={pages} currentPage={page} onChange={setPage} labels={{ pages: 'Photos of the bowl', page: (n, count) => `Photo ${n} of ${count}` }} {...props} />;
+  return <PageControl numPages={pages} currentPage={page} onChange={setPage} labels={{ pages: 'Photos of the house', page: (n, count) => `Photo ${n} of ${count}` }} {...props} />;
 };
 
 <PageHeader />
@@ -59,7 +59,7 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 
 ## Accessibility
 
-- Give the row a name, such as "Photos of the bowl".
+- Give the row a name, such as "Photos of the house".
 - The arrow keys go from dot to dot.
 
 ## Related components
@@ -123,7 +123,7 @@ People only hear these words.
 
 | Instead of | Write |
 |------------|-------|
-| Slide indicator | Photos of the bowl |
+| Slide indicator | Photos of the house |
 | 3 | Photo 3 of 5 |
 
 </TabItem>
@@ -144,7 +144,7 @@ export function PhotoDots() {
       currentPage={page}
       onChange={setPage}
       maxDots={7}
-      labels={{ pages: 'Photos of the bowl', page: (number, count) => `Photo ${number} of ${count}` }}
+      labels={{ pages: 'Photos of the house', page: (number, count) => `Photo ${number} of ${count}` }}
     />
   );
 }

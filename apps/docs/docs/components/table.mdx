@@ -1,7 +1,7 @@
 ---
 sidebar_label: Table
 title: "Table"
-description: "A table helps people compare facts in rows and columns, like which firing was hottest."
+description: "A table helps people compare facts in rows and columns, like which plan costs the least."
 instead: "Do people search, filter or pick many rows? Use a [data table](/components/data-table)."
 keywords: [simple table, grid, rows and columns, tabular data]
 hide_title: true
@@ -20,53 +20,53 @@ export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-component-lg) 0'}}>{children}</div>
 );
 
-export const Clays = (props) => (
-  <Table caption="Clays in stock" {...props}>
-    <Thead><Tr><Th scope="col">Clay</Th><Th scope="col">Cone</Th><Th scope="col">Price</Th></Tr></Thead>
+export const Plans = (props) => (
+  <Table caption="Plans" {...props}>
+    <Thead><Tr><Th scope="col">Plan</Th><Th scope="col">People</Th><Th scope="col">Price</Th></Tr></Thead>
     <Tbody>
-      <Tr><Td>Stoneware</Td><Td>6</Td><Td>$18</Td></Tr>
-      <Tr><Td>Porcelain</Td><Td>10</Td><Td>$32</Td></Tr>
-      <Tr><Td>Raku</Td><Td>-6</Td><Td>$24</Td></Tr>
+      <Tr><Td>Basic</Td><Td>5</Td><Td>$18</Td></Tr>
+      <Tr><Td>Team</Td><Td>20</Td><Td>$24</Td></Tr>
+      <Tr><Td>Business</Td><Td>100</Td><Td>$32</Td></Tr>
     </Tbody>
   </Table>
 );
 
-export const firings = [
-  { id: 1, name: 'Bisque', kiln: 'Large', cone: 4 },
-  { id: 2, name: 'Glaze', kiln: 'Small', cone: 6 },
-  { id: 3, name: 'Raku', kiln: 'Yard', cone: -6 },
-  { id: 4, name: 'Porcelain', kiln: 'Large', cone: 10 },
-  { id: 5, name: 'Test tiles', kiln: 'Small', cone: 6 },
-  { id: 6, name: 'Slow cool', kiln: 'Large', cone: 5 },
+export const members = [
+  { id: 1, name: 'Ada Reed', team: 'Design', tasks: 4 },
+  { id: 2, name: 'Omar Haddad', team: 'Sales', tasks: 6 },
+  { id: 3, name: 'Mei Tanaka', team: 'Support', tasks: 1 },
+  { id: 4, name: 'Lucia Ferri', team: 'Design', tasks: 10 },
+  { id: 5, name: 'Jonas Berg', team: 'Sales', tasks: 7 },
+  { id: 6, name: 'Priya Nair', team: 'Design', tasks: 5 },
 ];
-export const firingColumns = [{ key: 'name', type: 'text' }, { key: 'kiln', type: 'category' }, { key: 'cone', type: 'number' }];
+export const memberColumns = [{ key: 'name', type: 'text' }, { key: 'team', type: 'category' }, { key: 'tasks', type: 'number' }];
 
-export const Firings = () => {
-  const { sort, toggleSort, visible } = useTableData({ rows: firings, columns: firingColumns, defaultSort: { key: 'cone', direction: 'desc' } });
+export const SortedTasks = () => {
+  const { sort, toggleSort, visible } = useTableData({ rows: members, columns: memberColumns, defaultSort: { key: 'tasks', direction: 'desc' } });
   const header = (key, title) => (
     <Th scope="col" sort={sort?.key === key ? sort.direction : 'none'} onSort={() => toggleSort(key)}>{title}</Th>
   );
   return (
-    <Table caption="Firings this month" maxHeight="240px" isHeaderPinned>
-      <Thead><Tr>{header('name', 'Firing')}{header('kiln', 'Kiln')}{header('cone', 'Cone')}</Tr></Thead>
-      <Tbody>{visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.cone}</Td></Tr>)}</Tbody>
+    <Table caption="Tasks this month" maxHeight="240px" isHeaderPinned>
+      <Thead><Tr>{header('name', 'Name')}{header('team', 'Team')}{header('tasks', 'Tasks')}</Tr></Thead>
+      <Tbody>{visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.team}</Td><Td>{row.tasks}</Td></Tr>)}</Tbody>
     </Table>
   );
 };
 
-export const FilteredFirings = () => {
-  const { filters, setFilter, visible, sort, toggleSort } = useTableData({ rows: firings, columns: firingColumns, defaultFilters: { kiln: { type: 'category', in: ['Large'] } } });
+export const FilteredTasks = () => {
+  const { filters, setFilter, visible, sort, toggleSort } = useTableData({ rows: members, columns: memberColumns, defaultFilters: { team: { type: 'category', in: ['Design'] } } });
   return (
-    <Table caption="Firings by kiln">
+    <Table caption="Tasks by team">
       <Thead>
         <Tr>
-          <Th scope="col" sort={sort?.key === 'name' ? sort.direction : 'none'} onSort={() => toggleSort('name')}>Firing</Th>
-          <Th scope="col" action={<TableColumnFilter column="Kiln" options={['Large', 'Small', 'Yard']} value={filters.kiln?.in ?? []} onChange={(kilns) => setFilter('kiln', { type: 'category', in: kilns })} />}>Kiln</Th>
-          <Th scope="col">Cone</Th>
+          <Th scope="col" sort={sort?.key === 'name' ? sort.direction : 'none'} onSort={() => toggleSort('name')}>Name</Th>
+          <Th scope="col" action={<TableColumnFilter column="Team" options={['Design', 'Sales', 'Support']} value={filters.team?.in ?? []} onChange={(teams) => setFilter('team', { type: 'category', in: teams })} />}>Team</Th>
+          <Th scope="col">Tasks</Th>
         </Tr>
       </Thead>
       <Tbody>
-        {visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.cone}</Td></Tr>)}
+        {visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.team}</Td><Td>{row.tasks}</Td></Tr>)}
       </Tbody>
     </Table>
   );
@@ -78,7 +78,7 @@ export const FilteredFirings = () => {
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <Clays />
+  <Plans />
 </Demo>
 
 A table lines facts up, so people can look down a column and across a row.
@@ -89,18 +89,18 @@ A table lines facts up, so people can look down a column and across a row.
 |-------|-------------|
 | **Horizontal** | People read across. Not sure which to pick? Start here. |
 | **Vertical** | People read down, like a list of prices. |
-| **Grid** | Some cells cover two rows or columns, like a class schedule. |
+| **Grid** | Some cells cover two rows or columns, like a schedule. |
 | **None** | The table is tiny, or every other row has a tint. |
 
 ### Grid
 
 <Demo>
-  <Table caption="Classes this week" lines="grid">
+  <Table caption="Plans for this week" lines="grid">
     <Thead><Tr><Th scope="col">Day</Th><Th scope="col">Morning</Th><Th scope="col">Evening</Th></Tr></Thead>
     <Tbody>
-      <Tr><Th scope="row" rowSpan={2}>Monday</Th><Td>Wheel</Td><Td>Glazing</Td></Tr>
-      <Tr><Td colSpan={2}>Open studio</Td></Tr>
-      <Tr><Th scope="row">Tuesday</Th><Td>Handbuilding</Td><Td>Wheel</Td></Tr>
+      <Tr><Th scope="row" rowSpan={2}>Monday</Th><Td>Interviews</Td><Td>Workshop</Td></Tr>
+      <Tr><Td colSpan={2}>Team day</Td></Tr>
+      <Tr><Th scope="row">Tuesday</Th><Td>Training</Td><Td>Interviews</Td></Tr>
     </Tbody>
   </Table>
 </Demo>
@@ -120,7 +120,7 @@ A table lines facts up, so people can look down a column and across a row.
 Press a column name. The arrow shows which way the rows go. A third press puts them back.
 
 <Demo>
-  <Firings />
+  <SortedTasks />
 </Demo>
 
 The names stay in view while the rows scroll.
@@ -130,14 +130,14 @@ The names stay in view while the rows scroll.
 The button beside a column name opens a list. The number on it says how many are chosen. Use it for columns where the same few words come back.
 
 <Demo>
-  <FilteredFirings />
+  <FilteredTasks />
 </Demo>
 
 ### Loading
 
 <Demo>
-  <Table caption="Bookings" isLoading>
-    <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Class</Th></Tr></Thead>
+  <Table caption="Guests" isLoading>
+    <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Event</Th></Tr></Thead>
     <Tbody><TableLoadingRows columns={2} /></Tbody>
   </Table>
 </Demo>
@@ -145,11 +145,11 @@ The button beside a column name opens a list. The number on it says how many are
 ### Empty state
 
 <Demo>
-  <Table caption="Bookings">
-    <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Class</Th></Tr></Thead>
+  <Table caption="Guests">
+    <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Event</Th></Tr></Thead>
     <Tbody>
       <TableEmptyRow columns={2}>
-        <EmptyState size="small" level={4} title="No bookings yet" description="Share the class to get your first." action={<Button size="compact">Share class</Button>} />
+        <EmptyState size="small" level={4} title="No guests yet" description="Share the event to invite people." action={<Button size="compact">Share event</Button>} />
       </TableEmptyRow>
     </Tbody>
   </Table>
@@ -252,8 +252,8 @@ Keep column names to one or two words. Put the unit there, not in every cell.
 
 | Instead of | Write |
 |------------|-------|
-| Table 1 | Firings this month |
-| Temperature reached at the top of the kiln | Top heat (°C) |
+| Table 1 | Tasks this month |
+| Number of gigabytes that are in use | Storage (GB) |
 | N/A | Leave it empty, or say why |
 
 </TabItem>
@@ -265,30 +265,30 @@ Keep column names to one or two words. Put the unit there, not in every cell.
 import '@superuikit/tokens/css';
 import { Table, Tbody, Td, Th, Thead, Tr, useTableData, type TableDataColumn } from '@superuikit/components';
 
-interface Firing { id: number; name: string; cone: number }
+interface Member { id: number; name: string; tasks: number }
 
-const columns: TableDataColumn<Firing>[] = [
+const columns: TableDataColumn<Member>[] = [
   { key: 'name', type: 'text' },
-  { key: 'cone', type: 'number' },
+  { key: 'tasks', type: 'number' },
 ];
 
-export function Firings({ rows }: { rows: Firing[] }) {
+export function TaskCount({ rows }: { rows: Member[] }) {
   const { sort, toggleSort, visible } = useTableData({ rows, columns });
   const getSort = (key: string) => (sort?.key === key ? sort.direction : 'none');
 
   return (
-    <Table caption="Firings this month" maxHeight="320px" isHeaderPinned>
+    <Table caption="Tasks this month" maxHeight="320px" isHeaderPinned>
       <Thead>
         <Tr>
-          <Th scope="col" sort={getSort('name')} onSort={() => toggleSort('name')}>Firing</Th>
-          <Th scope="col" sort={getSort('cone')} onSort={() => toggleSort('cone')}>Cone</Th>
+          <Th scope="col" sort={getSort('name')} onSort={() => toggleSort('name')}>Name</Th>
+          <Th scope="col" sort={getSort('tasks')} onSort={() => toggleSort('tasks')}>Tasks</Th>
         </Tr>
       </Thead>
       <Tbody>
         {visible.map(({ id, row }) => (
           <Tr key={id}>
             <Td>{row.name}</Td>
-            <Td>{row.cone}</Td>
+            <Td>{row.tasks}</Td>
           </Tr>
         ))}
       </Tbody>
@@ -301,20 +301,20 @@ A filter in a column heading:
 
 ```tsx
 const { filters, setFilter, visible } = useTableData({ rows, columns });
-const kilns = filters.kiln?.type === 'category' ? filters.kiln.in : [];
+const teams = filters.team?.type === 'category' ? filters.team.in : [];
 
 <Th
   scope="col"
   action={
     <TableColumnFilter
-      column="Kiln"
-      options={['Large', 'Small', 'Yard']}
-      value={kilns}
-      onChange={(chosen) => setFilter('kiln', { type: 'category', in: chosen })}
+      column="Team"
+      options={['Design', 'Sales', 'Support']}
+      value={teams}
+      onChange={(chosen) => setFilter('team', { type: 'category', in: chosen })}
     />
   }
 >
-  Kiln
+  Team
 </Th>
 ```
 

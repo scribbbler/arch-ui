@@ -2,7 +2,7 @@
 sidebar_label: Accordion
 title: "Accordion"
 description: "An accordion is a list of titles that people open to read more."
-instead: "Switching between parts of the same size? Use [tabs](/components/tabs)."
+instead: "Switching between sections of the same size? Use [tabs](/components/tabs)."
 keywords: [faq, collapse, expand, disclosure]
 hide_title: true
 ---
@@ -18,19 +18,19 @@ export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const care = [{title: 'Can I use it in the oven?', content: 'Yes, up to 200 degrees. Let it warm up with the oven.'}, {title: 'How do I wash it?', content: 'By hand, with warm water.'}, {title: 'What if it breaks?', content: 'Bring it in. We repair it with gold.'}];
+export const care = [{title: 'Can I leave it outside?', content: 'Yes, all year. Rain and sun don't harm it.'}, {title: 'How do I clean it?', content: 'With a soft cloth and warm water.'}, {title: 'What if it breaks?', content: 'Send it back. We repair it for free for two years.'}];
 
-export const visit = [{title: 'Where do I park?', content: 'Behind the studio, for free.'}, {title: 'What do I wear?', content: 'Something that can get dirty.'}, {title: 'Can I bring a friend?', content: 'Yes. Book two places.'}];
+export const delivery = [{title: 'When will my order arrive?', content: 'In two or three days.'}, {title: 'Can I change the address?', content: 'Yes, until we send it.'}, {title: 'How do I send something back?', content: 'Print the label, and bring the box to a post office.'}];
 
-export const firing = [{title: 'When is the kiln on?', content: 'On Tuesday and Friday.'}, {title: 'How long does it take?', content: 'Two days, with the time to cool down.'}, {title: 'Who loads the kiln?', content: 'We do. Leave your pots on the shelf.'}];
+export const account = [{title: 'How do I change my password?', content: 'Go to Settings, then Security.'}, {title: 'Can two people share an account?', content: 'No. Invite them instead, it is free.'}, {title: 'How do I close my account?', content: 'Go to Settings, then Account. You have 30 days to come back.'}];
 
 export const OpenAll = () => {
   const [open, setOpen] = useState([]);
-  const isAll = open.length === firing.length;
+  const isAll = open.length === account.length;
   return (
     <>
       <Button kind="tertiary" size="compact" onClick={() => setOpen(isAll ? [] : [0, 1, 2])}>{isAll ? 'Close all' : 'Open all'}</Button>
-      <Accordion allowMultiple arrowPlacement="start" items={firing} expanded={open} onChange={setOpen} />
+      <Accordion allowMultiple arrowPlacement="start" items={account} expanded={open} onChange={setOpen} />
     </>
   );
 };
@@ -52,13 +52,13 @@ Titles people open to read more. It keeps a long page short.
 | **Inset** | It stands on its own, next to cards or forms. |
 | **Compact** | Space is short, like in a side panel. |
 
-<Demo><Accordion variant="inset" size="compact" items={visit} /></Demo>
+<Demo><Accordion variant="inset" size="compact" items={delivery} /></Demo>
 
 ## When to use something else
 
 | Need | Use |
 |------|-----|
-| Switch between parts of the same size | [Tabs](/components/tabs) |
+| Switch between sections of the same size | [Tabs](/components/tabs) |
 | Open folders inside folders | [Tree view](/components/tree-view) |
 | Read everything | Headings and text |
 
@@ -89,7 +89,7 @@ Each title is a heading, so people can jump between them. Set the level to fit t
 
 ## Related components
 
-- [Tabs](/components/tabs): switches between parts of one page
+- [Tabs](/components/tabs): switches between sections of one page
 - [Card](/components/card): things that belong together, in one box
 - [Tree view](/components/tree-view): folders inside folders
 
@@ -178,8 +178,8 @@ export function CareTips() {
     <Accordion
       allowMultiple
       items={[
-        { title: 'Can I use it in the oven?', content: 'Yes, up to 200 degrees.' },
-        { title: 'How do I wash it?', content: 'By hand, with warm water.' },
+        { title: 'Can I leave it outside?', content: 'Yes, all year.' },
+        { title: 'How do I clean it?', content: 'With a soft cloth and warm water.' },
       ]}
     />
   );

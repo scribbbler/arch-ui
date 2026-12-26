@@ -23,15 +23,15 @@ export const Save = () => {
     const saving = toast({ title: 'Saving', isLoading: true });
     setTimeout(() => saving.update({ title: 'Saved', variant: 'success', isLoading: false }), 1500);
   };
-  return <Button onClick={save}>Save the bowl</Button>;
+  return <Button onClick={save}>Save changes</Button>;
 };
 
 export const Kinds = () => {
   const { toast } = useToast();
   return (
     <>
-      <Button kind="secondary" onClick={() => toast({ title: 'New booking', description: 'Friday at ten' })}>Default</Button>
-      <Button kind="secondary" onClick={() => toast({ title: 'Booking saved', variant: 'success' })}>Success</Button>
+      <Button kind="secondary" onClick={() => toast({ title: 'New event', description: 'Friday at ten' })}>Default</Button>
+      <Button kind="secondary" onClick={() => toast({ title: 'Event saved', variant: 'success' })}>Success</Button>
       <Button kind="secondary" onClick={() => toast({ title: 'Your plan ends on Friday', variant: 'warning' })}>Warning</Button>
       <Button kind="secondary" onClick={() => toast({ title: "Couldn't save", description: 'Check your connection.', variant: 'danger', duration: 0 })}>Danger</Button>
     </>
@@ -167,7 +167,7 @@ A status icon, a title, a description, and at the end an action or a Close butto
 
 | Instead of | Write |
 |------------|-------|
-| Success! | Booking saved |
+| Success! | Event saved |
 | An error occurred | Couldn't save |
 
 </TabItem>

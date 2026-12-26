@@ -52,7 +52,7 @@ export const euros = (value) => `€${value}`;
 Show it all the time, or only while people move the handle.
 
 <Demo>
-  <FormControl><FormLabel>Kiln temperature</FormLabel><Slider min={600} max={1300} step={10} defaultValue={1000} showValue="always" formatValue={degrees} /></FormControl>
+  <FormControl><FormLabel>Room temperature</FormLabel><Slider min={10} max={30} defaultValue={20} showValue="always" formatValue={degrees} /></FormControl>
   <FormControl><FormLabel>Most you'd pay</FormLabel><Slider defaultValue={40} showValue="drag" formatValue={euros} /></FormControl>
 </Demo>
 
@@ -61,14 +61,14 @@ Show it all the time, or only while people move the handle.
 Use words or [icons](/foundations/icons).
 
 <Demo>
-  <FormControl><FormLabel>Finish</FormLabel><Slider defaultValue={30} startContent="Matte" endContent="Glossy" /></FormControl>
+  <FormControl><FormLabel>Photo quality</FormLabel><Slider defaultValue={30} startContent="Small file" endContent="Sharp photo" /></FormControl>
   <Slider aria-label="Volume" defaultValue={40} startContent={<VolumeDownIcon />} endContent={<VolumeUpIcon />} />
 </Demo>
 
 ### Marks
 
 <Demo>
-  <FormControl><FormLabel>Kiln temperature</FormLabel><Slider min={600} max={1300} step={10} defaultValue={1000} formatValue={degrees} marks={[{ value: 600, label: '600°' }, { value: 1000, label: 'Terracotta' }, { value: 1300, label: '1300°' }]} /></FormControl>
+  <FormControl><FormLabel>Room temperature</FormLabel><Slider min={10} max={30} defaultValue={20} formatValue={degrees} marks={[{ value: 10, label: '10°' }, { value: 20, label: 'Comfortable' }, { value: 30, label: '30°' }]} /></FormControl>
 </Demo>
 
 ### Range
@@ -76,7 +76,7 @@ Use words or [icons](/foundations/icons).
 With two handles, press anywhere and the nearest one comes to you.
 
 <Demo>
-  <FormControl><FormLabel>Price of a class</FormLabel><RangeSlider defaultValue={[20, 60]} step={5} showValue="always" formatValue={euros} /></FormControl>
+  <FormControl><FormLabel>Price per night</FormLabel><RangeSlider defaultValue={[20, 60]} step={5} showValue="always" formatValue={euros} /></FormControl>
 </Demo>
 
 ## Best practices
@@ -156,7 +156,7 @@ A track, a fill, and a handle people drag. Marks, words at the ends and the valu
 | Instead of | Write |
 |------------|-------|
 | Min / Max | Quiet / Loud |
-| Price range filter | Price of a class |
+| Price range filter | Price per night |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -168,19 +168,19 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { FormControl, FormLabel, RangeSlider, Slider } from '@superuikit/components';
 
-export function KilnFilters() {
-  const [heat, setHeat] = useState(1000);
+export function RoomFilters() {
+  const [temperature, setTemperature] = useState(20);
   const [price, setPrice] = useState<[number, number]>([20, 60]);
 
   return (
     <>
       <FormControl>
-        <FormLabel>Kiln temperature</FormLabel>
-        <Slider min={600} max={1300} step={10} value={heat} onChange={setHeat}
+        <FormLabel>Room temperature</FormLabel>
+        <Slider min={10} max={30} value={temperature} onChange={setTemperature}
           showValue="always" formatValue={(value) => `${value}°`} />
       </FormControl>
       <FormControl>
-        <FormLabel>Price of a class</FormLabel>
+        <FormLabel>Price per night</FormLabel>
         <RangeSlider step={5} value={price} onChange={setPrice}
           showValue="always" formatValue={(value) => `€${value}`} />
       </FormControl>

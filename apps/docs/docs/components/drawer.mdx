@@ -47,8 +47,8 @@ export const Days = () => {
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <Show label="Filter classes">{(isOpen, close) => (
-    <Drawer isOpen={isOpen} onClose={close} title="Filter classes" footer={<><OverlayCloseButton kind="secondary">Clear</OverlayCloseButton><Button onClick={close}>Show 12 classes</Button></>}><Days /></Drawer>
+  <Show label="Filter events">{(isOpen, close) => (
+    <Drawer isOpen={isOpen} onClose={close} title="Filter events" footer={<><OverlayCloseButton kind="secondary">Clear</OverlayCloseButton><Button onClick={close}>Show 12 events</Button></>}><Days /></Drawer>
   )}</Show>
 </Demo>
 
@@ -63,7 +63,7 @@ Use a drawer when people need more room than a popover gives, and should still k
 
 <Demo>
   <Show label="Open next to the page">{(isOpen, close) => (
-    <Drawer isOpen={isOpen} onClose={close} isBlocking={false} title="Raku for beginners">Friday at ten. Bring an apron.</Drawer>
+    <Drawer isOpen={isOpen} onClose={close} isBlocking={false} title="Team meeting">Friday at ten, in the large room.</Drawer>
   )}</Show>
 </Demo>
 
@@ -159,14 +159,14 @@ A panel at one edge of the window, with a page behind it that goes darker. Insid
 
 ## Content guidelines
 
-- **Title it after the task or the thing:** "Filter classes", or the name of the class.
+- **Title it after the task or the thing:** "Filter events", or the name of the event.
 - **Start the main button with a verb** that matches the title.
 - **Keep the title to a few words.** It stays in view while the rest scrolls.
 
 | Instead of | Write |
 |------------|-------|
-| Options | Filter classes |
-| Apply | Show 12 classes |
+| Options | Filter events |
+| Apply | Show 12 events |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -178,7 +178,7 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Button, Drawer } from '@superuikit/components';
 
-export function ClassFilters({ count }: { count: number }) {
+export function EventFilters({ count }: { count: number }) {
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
   return (
@@ -187,8 +187,8 @@ export function ClassFilters({ count }: { count: number }) {
       <Drawer
         isOpen={isOpen}
         onClose={close}
-        title="Filter classes"
-        footer={<Button onClick={close}>Show {count} classes</Button>}
+        title="Filter events"
+        footer={<Button onClick={close}>Show {count} events</Button>}
       >
         Your filters
       </Drawer>

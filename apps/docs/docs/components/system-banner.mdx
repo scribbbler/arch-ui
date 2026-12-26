@@ -23,7 +23,7 @@ export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Wide><SystemBanner variant="warning" icon href="#types" onClose={() => {}}>Online booking is slow right now. See the status.</SystemBanner></Wide></Demo>
+<Demo><Wide><SystemBanner variant="warning" icon href="#types" onClose={() => {}}>Uploads are slow right now. See the status.</SystemBanner></Wide></Demo>
 
 ## Types
 
@@ -38,7 +38,7 @@ export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div
 
 Use strong when people can't do their work.
 
-<Demo><Wide><SystemBanner variant="error" emphasis="strong" icon actionLabel="See status" onAction={() => {}}>Online booking doesn't work right now.</SystemBanner></Wide></Demo>
+<Demo><Wide><SystemBanner variant="error" emphasis="strong" icon actionLabel="See status" onAction={() => {}}>Uploads don't work right now.</SystemBanner></Wide></Demo>
 
 ## When to use something else
 
@@ -57,7 +57,7 @@ When there is one page with more news, make the whole banner a link. When people
 
 People who saw the problem want to know that it works again. Show a success banner for a while.
 
-<Demo><Wide><SystemBanner variant="success" icon onClose={() => {}}>Online booking works again.</SystemBanner></Wide></Demo>
+<Demo><Wide><SystemBanner variant="success" icon onClose={() => {}}>Uploads work again.</SystemBanner></Wide></Demo>
 
 ## Best practices
 
@@ -149,8 +149,8 @@ The icon takes the color of the text.
 
 | Instead of | Write |
 |------------|-------|
-| Degraded performance | Online booking is slow right now |
-| Incident resolved | Online booking works again |
+| Degraded performance | Uploads are slow right now |
+| Incident resolved | Uploads work again |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -163,7 +163,7 @@ import { SystemBanner } from '@superuikit/components';
 
 export const SlowBanner = ({ onClose }: { onClose: () => void }) => (
   <SystemBanner variant="warning" icon href="/status" onClose={onClose}>
-    Online booking is slow right now. See the status.
+    Uploads are slow right now. See the status.
   </SystemBanner>
 );
 ```

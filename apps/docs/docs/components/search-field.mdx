@@ -17,14 +17,14 @@ export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
 );
 
-export const ClassSearch = () => {
+export const FileSearch = () => {
   const [text, setText] = useState('');
-  const classes = ['Bowls for beginners', 'Raku firing', 'Glaze mixing', 'Clay club for kids', 'Coil vases'];
-  const found = classes.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
+  const files = ['Budget', 'Meeting notes', 'Travel costs', 'Team photo', 'Yearly report'];
+  const found = files.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
   return (
     <>
-      <SearchField aria-label="Search classes" value={text} onChange={(event) => setText(event.target.value)} />
-      <p role="status">{found.length === 1 ? '1 class' : `${found.length} classes`}</p>
+      <SearchField aria-label="Search files" value={text} onChange={(event) => setText(event.target.value)} />
+      <p role="status">{found.length === 1 ? '1 file' : `${found.length} files`}</p>
       <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
     </>
   );
@@ -35,13 +35,13 @@ export const ClassSearch = () => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><ClassSearch /></Demo>
+<Demo><FileSearch /></Demo>
 
 The magnifying glass says what it is for, and one press empties it.
 
 ## When to use
 
-People look through many things, such as classes, glazes or help pages.
+People look through many things, such as products, people or help pages.
 
 ## When to use something else
 
@@ -61,7 +61,7 @@ It feels quick when the list is already on the page. Say how many there are.
 
 Show that it is working, and keep the old results until the new ones are there.
 
-<Demo><SearchField aria-label="Search glazes" defaultValue="Celadon" loading /></Demo>
+<Demo><SearchField aria-label="Search help pages" defaultValue="Password" loading /></Demo>
 
 ### Saved search
 
@@ -69,12 +69,12 @@ When people open a result and come back, their search should still be there.
 
 ## Best practices
 
-- **Never show an empty page.** If nothing fits, say so, and offer a way on: "No class called Rakku. See all classes."
+- **Never show an empty page.** If nothing fits, say so, and offer a way on: "No file called Bugdet. See all files."
 - **Say what each one searches** when there are two on a page.
 
 ## Accessibility
 
-- **Give it a name of its own,** like "Search classes". People who use a screen reader can jump straight to it.
+- **Give it a name of its own,** like "Search files". People who use a screen reader can jump straight to it.
 - **Say how many results there are** in words that a screen reader picks up, not only in the list.
 
 ## Related components
@@ -123,14 +123,14 @@ It uses the tokens of [Input](/components/input?tab=specs#tokens).
 
 ## Content guidelines
 
-- Name what people can search, such as classes or glazes.
+- Name what people can search, such as products or people.
 - When nothing fits, repeat what they typed. They may spot a mistake.
 
 | Instead of | Write |
 |------------|-------|
-| Search... | Search classes |
-| Enter keyword | Search by name or teacher |
-| 0 results found | No class called Rakku |
+| Search... | Search files |
+| Enter keyword | Search by name or date |
+| 0 results found | No file called Bugdet |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -142,13 +142,13 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { SearchField } from '@superuikit/components';
 
-export function ClassSearch({ classes }: { classes: string[] }) {
+export function FileSearch({ files }: { files: string[] }) {
   const [text, setText] = useState('');
-  const found = classes.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
+  const found = files.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
   return (
     <>
-      <SearchField aria-label="Search classes" value={text} onChange={(event) => setText(event.target.value)} />
-      <p role="status">{found.length} classes</p>
+      <SearchField aria-label="Search files" value={text} onChange={(event) => setText(event.target.value)} />
+      <p role="status">{found.length} files</p>
       <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
     </>
   );

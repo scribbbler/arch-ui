@@ -21,7 +21,7 @@ export const Demo = ({children}) => (
 
 export const Tile = ({children}) => <Box padding="spacing-component-md" background="color-background-muted" radius="radius-component-md">{children}</Box>;
 
-export const things = ['Bowls', 'Cups', 'Plates', 'Vases', 'Tiles', 'Teapots'];
+export const things = ['Photos', 'Videos', 'Music', 'Reports', 'Invoices', 'Notes'];
 
 <PageHeader />
 
@@ -36,7 +36,7 @@ Columns that line up. There are fewer on a phone and more on a wide screen.
 
 | Type | When to use |
 |------|-------------|
-| **Grid** | Parts of a page have different widths, or you want full control. |
+| **Grid** | Sections of a page have different widths, or you want full control. |
 | **Flex grid** | All things are the same size, like cards. The last row stays tidy. |
 
 ## When to use something else
@@ -52,13 +52,13 @@ Columns that line up. There are fewer on a phone and more on a wide screen.
 
 An item can take several columns, and leave some empty.
 
-<Demo><Box isContainer><Grid columns={{base: 1, small: 6}} gap="spacing-component-md"><GridItem span={{small: 4}}><Tile>Wheel throwing, four evenings</Tile></GridItem><GridItem span={{small: 2}}><Tile>$180</Tile></GridItem><GridItem span={{small: 3}} skip={{small: 3}}><Tile>Two places left</Tile></GridItem><GridItem span="full"><Tile>Clay and glazes are included.</Tile></GridItem></Grid></Box></Demo>
+<Demo><Box isContainer><Grid columns={{base: 1, small: 6}} gap="spacing-component-md"><GridItem span={{small: 4}}><Tile>Desk lamp, green</Tile></GridItem><GridItem span={{small: 2}}><Tile>$45</Tile></GridItem><GridItem span={{small: 3}} skip={{small: 3}}><Tile>Two left in stock</Tile></GridItem><GridItem span="full"><Tile>Delivery is included.</Tile></GridItem></Grid></Box></Demo>
 
 ### Alignment
 
 When one thing is higher than the others, put them at the top, in the middle or at the bottom.
 
-<Demo><Box isContainer><Grid columns={3} gap="spacing-component-md" align="center"><Tile>Raku</Tile><Tile>Wheel throwing<br/>Four evenings<br/>Bring an apron</Tile><GridItem align="end"><Tile>At the bottom</Tile></GridItem></Grid></Box></Demo>
+<Demo><Box isContainer><Grid columns={3} gap="spacing-component-md" align="center"><Tile>Free</Tile><Tile>Team<br/>Five seats<br/>10 GB</Tile><GridItem align="end"><Tile>Pro</Tile></GridItem></Grid></Box></Demo>
 
 ### Last row
 
@@ -123,10 +123,10 @@ A grid has no words of its own. It decides how much room yours get. Text needs a
 import '@superuikit/tokens/css';
 import { Grid, GridItem } from '@superuikit/components';
 
-export function ClassPage() {
+export function ProductPage() {
   return (
     <Grid columns={{ base: 1, large: 12 }} gap="spacing-layout-content-gap">
-      <GridItem span={8}>About this class</GridItem>
+      <GridItem span={8}>About this product</GridItem>
       <GridItem span={3} skip={1}>Price</GridItem>
     </Grid>
   );
@@ -147,7 +147,7 @@ On a phone there is one column, so each item takes one.
 
 ```tsx
 <FlexGrid columns={{ base: 1, medium: 2, xlarge: 4 }}>
-  {classes.map((item) => <ClassCard key={item.id} {...item} />)}
+  {products.map((item) => <ProductCard key={item.id} {...item} />)}
 </FlexGrid>
 ```
 

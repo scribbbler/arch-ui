@@ -21,37 +21,37 @@ export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-component-lg) 0'}}>{children}</div>
 );
 
-export const kinds = ['Bisque', 'Glaze', 'Raku', 'Porcelain', 'Test tiles', 'Slow cool', 'Salt'];
-export const kilns = ['Large', 'Small', 'Yard'];
-export const makeFirings = (count) => Array.from({ length: count }, (_, index) => ({
+export const kinds = ['Report', 'Invoice', 'Contract', 'Photo', 'Budget', 'Plan', 'Notes'];
+export const folders = ['Finance', 'Design', 'Legal'];
+export const makeFiles = (count) => Array.from({ length: count }, (_, index) => ({
   id: index + 1,
   name: `${kinds[index % 7]} ${index + 1}`,
-  kiln: kilns[index % 3],
-  cone: [4, 6, -6, 10, 6, 5, 10][index % 7],
+  folder: folders[index % 3],
+  size: [4, 6, 2, 10, 6, 5, 10][index % 7],
   day: `2026-0${1 + (index % 9)}-${String(1 + ((index * 5) % 28)).padStart(2, '0')}`,
   isShared: index % 4 === 0,
 }));
-export const firings = makeFirings(48);
-export const many = makeFirings(10000);
+export const files = makeFiles(48);
+export const many = makeFiles(10000);
 
 export const columns = [
-  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true, minWidth: '112px' },
-  { key: 'kiln', title: 'Kiln', type: 'category', sortable: true, isFilterable: true },
-  { key: 'cone', title: 'Cone', type: 'number', sortable: true, isFilterable: true },
-  { key: 'day', title: 'Day', type: 'date', sortable: true, isFilterable: true },
+  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true, minWidth: '112px' },
+  { key: 'folder', title: 'Folder', type: 'category', sortable: true, isFilterable: true },
+  { key: 'size', title: 'Size (MB)', type: 'number', sortable: true, isFilterable: true },
+  { key: 'day', title: 'Changed', type: 'date', sortable: true, isFilterable: true },
   { key: 'isShared', title: 'Shared', type: 'boolean', isFilterable: true },
 ];
 
-export const lit = many.slice(0, 200).map((row) => ({ ...row, lit: `${row.day}T${String(7 + (row.id % 14)).padStart(2, '0')}:30` }));
+export const uploaded = many.slice(0, 200).map((row) => ({ ...row, uploaded: `${row.day}T${String(7 + (row.id % 14)).padStart(2, '0')}:30` }));
 export const filterColumns = [
-  { key: 'name', title: 'Firing', type: 'text', isRowHeader: true },
-  { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true, canFilterExcept: true },
-  { key: 'cone', title: 'Cone', type: 'number', isFilterable: true, filterBars: true },
-  { key: 'lit', title: 'Lit on', type: 'date', isFilterable: true, dateFilters: ['weekday', 'month', 'quarter', 'time'] },
+  { key: 'name', title: 'File', type: 'text', isRowHeader: true },
+  { key: 'folder', title: 'Folder', type: 'category', isFilterable: true, canFilterExcept: true },
+  { key: 'size', title: 'Size (MB)', type: 'number', isFilterable: true, filterBars: true },
+  { key: 'uploaded', title: 'Uploaded', type: 'date', isFilterable: true, dateFilters: ['weekday', 'month', 'quarter', 'time'] },
 ];
 
-export const heatColumns = [
-  { key: 'name', title: 'Firing', type: 'text', isRowHeader: true, isPinned: true, minWidth: '112px' },
+export const visitColumns = [
+  { key: 'name', title: 'Page', type: 'text', isRowHeader: true, isPinned: true, minWidth: '112px' },
   ...Array.from({ length: 59 }, (_, index) => ({
     key: `t${index}`,
     title: `${Math.floor(index / 6)}:${(index % 6)}0`,
@@ -60,13 +60,13 @@ export const heatColumns = [
     minWidth: '72px',
   })),
 ];
-export const heatRows = firings.slice(0, 6);
+export const visitRows = ['Home', 'Prices', 'Blog', 'Support', 'About us', 'Contact'].map((name, index) => ({ id: index + 1, name }));
 
 export const Selectable = () => {
-  const [rows, setRows] = useState(firings);
+  const [rows, setRows] = useState(files);
   return (
     <DataTable
-      caption="Firings to clean up"
+      caption="Files to clean up"
       columns={columns.map((column) => ({ ...column, isFilterable: false }))}
       data={rows}
       sortable
@@ -95,12 +95,12 @@ export const Selectable = () => {
 };
 
 export const wide = [
-  { key: 'name', title: 'Firing', type: 'text', isRowHeader: true, isPinned: true, minWidth: '120px' },
-  { key: 'kiln', title: 'Kiln', type: 'category', minWidth: '120px' },
-  { key: 'cone', title: 'Cone', type: 'number', minWidth: '80px' },
-  { key: 'day', title: 'Day', type: 'date', minWidth: '140px' },
-  { key: 'by', title: 'Fired by', getValue: (row) => ['Noor', 'Ada', 'Bo', 'Cleo'][row.id % 4], minWidth: '120px' },
-  { key: 'notes', title: 'Notes', getValue: (row) => (row.id % 3 ? '' : 'Leave more room on the lower shelf next time.'), minWidth: '320px' },
+  { key: 'name', title: 'File', type: 'text', isRowHeader: true, isPinned: true, minWidth: '120px' },
+  { key: 'folder', title: 'Folder', type: 'category', minWidth: '120px' },
+  { key: 'size', title: 'Size (MB)', type: 'number', minWidth: '80px' },
+  { key: 'day', title: 'Changed', type: 'date', minWidth: '140px' },
+  { key: 'by', title: 'Added by', getValue: (row) => ['Ada', 'Omar', 'Mei', 'Lucia'][row.id % 4], minWidth: '120px' },
+  { key: 'notes', title: 'Notes', getValue: (row) => (row.id % 3 ? '' : 'Ask Omar before you share this one.'), minWidth: '320px' },
 ];
 
 <PageHeader />
@@ -109,7 +109,7 @@ export const wide = [
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <DataTable caption="Firings" columns={columns} data={firings} sortable isSearchable defaultPageSize={8} />
+  <DataTable caption="Files" columns={columns} data={files} sortable isSearchable defaultPageSize={8} />
 </Demo>
 
 A data table helps people find the few rows they need, and do something with them.
@@ -133,11 +133,11 @@ Open the filters below.
 
 <Demo>
   <DataTable
-    caption="This year's firings"
+    caption="Files from this year"
     columns={filterColumns}
-    data={lit}
+    data={uploaded}
     defaultPageSize={5}
-    defaultFilters={{ kiln: { type: 'category', in: ['Yard'], isExcept: true }, lit: { type: 'date', part: 'weekday', in: [6, 0] } }}
+    defaultFilters={{ folder: { type: 'category', in: ['Legal'], isExcept: true }, uploaded: { type: 'date', part: 'weekday', in: [6, 0] } }}
   />
 </Demo>
 
@@ -160,7 +160,7 @@ The last column has a [menu button](/components/menu) for each row.
 Drag the edge of a column, or move it with the arrow keys. The first column stays in view.
 
 <Demo>
-  <DataTable caption="Kiln log" columns={wide} data={firings.slice(0, 5)} resizable lines="grid" />
+  <DataTable caption="Shared files" columns={wide} data={files.slice(0, 5)} resizable lines="grid" />
 </Demo>
 
 ### Many rows
@@ -168,15 +168,15 @@ Drag the edge of a column, or move it with the arrow keys. The first column stay
 This table has 10,000 rows. Give it a height, and it only draws the ones near what you see.
 
 <Demo>
-  <DataTable caption="Every firing" columns={columns} data={many} sortable isSearchable maxHeight="360px" />
+  <DataTable caption="All files" columns={columns} data={many} sortable isSearchable maxHeight="360px" />
 </Demo>
 
 ### Many columns
 
-This log has 60 columns. It only draws the ones near what you see, so it stays quick. Pinned columns always stay.
+This table has 60 columns. It only draws the ones near what you see, so it stays quick. Pinned columns always stay.
 
 <Demo>
-  <DataTable caption="Heat every ten minutes" columns={heatColumns} data={heatRows} isColumnWindowed lines="vertical" />
+  <DataTable caption="Visits every ten minutes" columns={visitColumns} data={visitRows} isColumnWindowed lines="vertical" />
 </Demo>
 
 Most people don't need 60 columns. Ask first which ones they look at.
@@ -197,10 +197,10 @@ Most people don't need 60 columns. Ask first which ones they look at.
 
 <Demo>
   <DataTable
-    caption="Firings"
+    caption="Files"
     columns={columns}
     data={[]}
-    emptyState={<EmptyState size="small" level={4} title="No firings yet" description="Plan one to see it here." action={<Button size="compact">Plan a firing</Button>} />}
+    emptyState={<EmptyState size="small" level={4} title="No files yet" description="Upload one to see it here." action={<Button size="compact">Upload file</Button>} />}
   />
 </Demo>
 
@@ -219,7 +219,7 @@ Most people don't need 60 columns. Ask first which ones they look at.
 
 ## Accessibility
 
-- **Name the table and its rows.** A checkbox is then read as "Select Bisque 1", not "Select".
+- **Name the table and its rows.** A checkbox is then read as "Select Report 1", not "Select".
 - **Results are read aloud** after a search, filter, or sort, like "12 of 340 rows".
 - **Find in the browser** misses rows that aren't drawn. Turn on search in a long table.
 
@@ -287,8 +287,8 @@ A header has 12px in `sm` and `md`. All sizes follow the density setting.
 
 | Instead of | Write |
 |------------|-------|
-| No data | No firings yet |
-| Execute | Delete 3 firings |
+| No data | No files yet |
+| Execute | Delete 3 files |
 | Shared: true | Shared: Yes |
 
 </TabItem>
@@ -300,23 +300,23 @@ A header has 12px in `sm` and `md`. All sizes follow the density setting.
 import '@superuikit/tokens/css';
 import { Button, DataTable, type DataTableColumn } from '@superuikit/components';
 
-interface Firing { id: number; name: string; kiln: string; cone: number; day: string }
+interface FileRow { id: number; name: string; folder: string; size: number; day: string }
 
-const columns: DataTableColumn<Firing>[] = [
-  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true },
-  { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true },
-  { key: 'cone', title: 'Cone', type: 'number', sortable: true, isFilterable: true },
-  { key: 'day', title: 'Day', type: 'date', sortable: true, isFilterable: true },
+const columns: DataTableColumn<FileRow>[] = [
+  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'folder', title: 'Folder', type: 'category', isFilterable: true },
+  { key: 'size', title: 'Size (MB)', type: 'number', sortable: true, isFilterable: true },
+  { key: 'day', title: 'Changed', type: 'date', sortable: true, isFilterable: true },
 ];
 
-interface FiringsProps { firings: Firing[]; onDelete: (ids: (string | number)[]) => void }
+interface FilesProps { files: FileRow[]; onDelete: (ids: (string | number)[]) => void }
 
-export function Firings({ firings, onDelete }: FiringsProps) {
+export function Files({ files, onDelete }: FilesProps) {
   return (
     <DataTable
-      caption="Firings"
+      caption="Files"
       columns={columns}
-      data={firings}
+      data={files}
       sortable
       isSearchable
       isSelectable
@@ -335,7 +335,7 @@ Hold the choices yourself, and pass only the rows of this page.
 
 ```tsx
 <DataTable
-  caption="Firings"
+  caption="Files"
   columns={columns}
   data={result.rows}
   totalRows={result.total}

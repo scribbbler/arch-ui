@@ -23,7 +23,7 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <EmptyState title="No recipes yet" description="Save a glaze recipe to find it here." action={<Button>Add a recipe</Button>} />
+  <EmptyState title="No contacts yet" description="Add the people you write to most." action={<Button>Add contact</Button>} />
 </Demo>
 
 An empty page looks broken. A few words and one button turn it into a next step.
@@ -41,7 +41,7 @@ An empty page looks broken. A few words and one button turn it into a next step.
 
 | Situation | Use |
 |-----------|-----|
-| It's still loading | The loading look below, or a [skeleton](/components/skeleton) |
+| It's still loading | The loading state below, or a [skeleton](/components/skeleton) |
 | One field has a mistake | An error beside that field |
 | Something needs attention, but there is content | [Alert](/components/alert) |
 
@@ -50,7 +50,7 @@ An empty page looks broken. A few words and one button turn it into a next step.
 ### All done
 
 <Demo>
-  <EmptyState kind="allDone" title="Every pot is fired" description="The next kiln opens on Friday." />
+  <EmptyState kind="allDone" title="All tasks are done" description="Your next deadline is on Friday." />
 </Demo>
 
 ### Not found
@@ -58,13 +58,13 @@ An empty page looks broken. A few words and one button turn it into a next step.
 Repeat what people searched for. They may spot a typing mistake.
 
 <Demo>
-  <EmptyState kind="notFound" isAnnounced={false} title="No glazes match “blux”" description="Check the spelling, or try a color." action={<Button kind="secondary">Clear search</Button>} />
+  <EmptyState kind="notFound" isAnnounced={false} title="No products match “lamb”" description="Check the spelling, or try another word." action={<Button kind="secondary">Clear search</Button>} />
 </Demo>
 
 ### Error
 
 <Demo>
-  <EmptyState kind="error" isAnnounced={false} title="We can’t load your bookings" description="Check your connection, then try again." action={<Button>Try again</Button>} />
+  <EmptyState kind="error" isAnnounced={false} title="We can’t load your messages" description="Check your connection, then try again." action={<Button>Try again</Button>} />
 </Demo>
 
 ### Small size
@@ -72,15 +72,15 @@ Repeat what people searched for. They may spot a typing mistake.
 Use the small size inside a card or panel.
 
 <Demo>
-  <EmptyState size="small" title="No photos" description="Add one to remember this glaze." action={<Button kind="secondary" size="compact">Add a photo</Button>} />
+  <EmptyState size="small" title="No photos" description="Add one, so people recognize this place." action={<Button kind="secondary" size="compact">Add a photo</Button>} />
 </Demo>
 
 ### Loading
 
-Show the loading look until you know. Otherwise people see "No recipes" for a moment and worry.
+Show the loading state until you know. Otherwise people see "No contacts" for a moment and worry.
 
 <Demo>
-  <EmptyState isLoading title="Recipes" />
+  <EmptyState isLoading title="Contacts" />
 </Demo>
 
 ## Best practices
@@ -159,8 +159,8 @@ The title says what is missing. The text says why or what to do. The button star
 
 | Instead of | Write |
 |------------|-------|
-| No data | No recipes yet |
-| Error 503 | We can't load your bookings |
+| No data | No contacts yet |
+| Error 503 | We can't load your messages |
 | OK | Try again |
 
 </TabItem>
@@ -172,12 +172,12 @@ The title says what is missing. The text says why or what to do. The button star
 import '@superuikit/tokens/css';
 import { Button, EmptyState } from '@superuikit/components';
 
-export function NoGlazes({ search, onClear }: { search: string; onClear: () => void }) {
+export function NoProducts({ search, onClear }: { search: string; onClear: () => void }) {
   return (
     <EmptyState
       kind="notFound"
-      title={`No glazes match “${search}”`}
-      description="Check the spelling, or try a color."
+      title={`No products match “${search}”`}
+      description="Check the spelling, or try another word."
       action={<Button kind="secondary" onClick={onClear}>Clear search</Button>}
     />
   );

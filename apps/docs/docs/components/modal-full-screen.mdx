@@ -21,21 +21,21 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const EditRecipe = ({size = 'md', label}) => {
+export const EditArticle = ({size = 'md', label}) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [name, setName] = useState('Celadon');
-  const close = () => { setIsOpen(false); setName('Celadon'); };
+  const [name, setName] = useState('Five quiet lakes');
+  const close = () => { setIsOpen(false); setName('Five quiet lakes'); };
   return (
     <>
       <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
-      <Modal isOpen={isOpen} onClose={close} size={size} hasUnsavedChanges={name !== 'Celadon'}>
-        <ModalHeader onClose={close}>Edit recipe</ModalHeader>
+      <Modal isOpen={isOpen} onClose={close} size={size} hasUnsavedChanges={name !== 'Five quiet lakes'}>
+        <ModalHeader onClose={close}>Edit article</ModalHeader>
         <ModalBody>
-          <FormControl><FormLabel>Name of the glaze</FormLabel><Input value={name} onChange={(event) => setName(event.target.value)} /></FormControl>
+          <FormControl><FormLabel>Title</FormLabel><Input value={name} onChange={(event) => setName(event.target.value)} /></FormControl>
         </ModalBody>
         <ModalFooter>
           <OverlayCloseButton />
-          <Button onClick={close}>Save recipe</Button>
+          <Button onClick={close}>Save article</Button>
         </ModalFooter>
       </Modal>
     </>
@@ -47,14 +47,14 @@ export const EditRecipe = ({size = 'md', label}) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><EditRecipe size="full" label="Edit on a full screen" /></Demo>
+<Demo><EditArticle size="full" label="Edit on a full screen" /></Demo>
 
 Use it for work that needs all the space, or on a phone, where a small panel would be cramped.
 
 ## When to use
 
-- The task takes several minutes, such as writing a recipe.
-- There is something large to look at, such as a photo of a glaze.
+- The task takes several minutes, such as writing an article.
+- There is something large to look at, such as a photo or a map.
 
 For less, use the usual [Modal](/components/modal). To keep the page in sight, use a [Drawer](/components/drawer).
 
@@ -113,14 +113,14 @@ It uses the tokens of [Modal](/components/modal?tab=specs#tokens).
 
 ## Content guidelines
 
-- **Title it after the task:** "New recipe", "Photo of the glaze".
+- **Title it after the task:** "New article", "Photo of the house".
 - **Keep the title short.** With large text, less fits between it and the buttons.
 - **Repeat the task in the main button,** and say what is lost when you ask before closing.
 
 | Instead of | Write |
 |------------|-------|
-| Editor | New recipe |
-| Done | Save recipe |
+| Editor | New article |
+| Done | Save article |
 | Are you sure? | Leave without saving? |
 
 </TabItem>
@@ -132,21 +132,21 @@ It uses the tokens of [Modal](/components/modal?tab=specs#tokens).
 import '@superuikit/tokens/css';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader, OverlayCloseButton } from '@superuikit/components';
 
-interface WriteRecipeProps {
+interface WriteArticleProps {
   isOpen: boolean;
   isChanged: boolean;
   onClose: () => void;
   onSave: () => void;
 }
 
-export function WriteRecipe({ isOpen, isChanged, onClose, onSave }: WriteRecipeProps) {
+export function WriteArticle({ isOpen, isChanged, onClose, onSave }: WriteArticleProps) {
   return (
     <Modal size="full" isOpen={isOpen} onClose={onClose} hasUnsavedChanges={isChanged}>
-      <ModalHeader onClose={onClose}>New recipe</ModalHeader>
+      <ModalHeader onClose={onClose}>New article</ModalHeader>
       <ModalBody>Your form</ModalBody>
       <ModalFooter>
         <OverlayCloseButton />
-        <Button onClick={onSave}>Save recipe</Button>
+        <Button onClick={onSave}>Save article</Button>
       </ModalFooter>
     </Modal>
   );

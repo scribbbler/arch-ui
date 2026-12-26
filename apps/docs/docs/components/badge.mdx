@@ -28,7 +28,7 @@ export const Spot = ({children}) => <span style={{position: 'relative', display:
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Row><Spot><Avatar name="Ada Park" /><Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" label="3 unread messages">3</Badge></Spot><Badge variant="success">Open</Badge><Badge label="12 classes">12</Badge></Row></Demo>
+<Demo><Row><Spot><Avatar name="Ada Reed" /><Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" label="3 unread messages">3</Badge></Spot><Badge variant="success">Open</Badge><Badge label="12 tasks">12</Badge></Row></Demo>
 
 It says how many, or how things are.
 
@@ -42,7 +42,7 @@ It says how many, or how things are.
 
 ### Colors and emphasis
 
-<Demo><Row><Badge>Draft</Badge><Badge variant="info">New</Badge><Badge variant="success">Fired</Badge><Badge variant="warning">Drying</Badge><Badge variant="danger">Cracked</Badge></Row><br/><Row><Badge emphasis="strong">Draft</Badge><Badge emphasis="strong" variant="info">New</Badge><Badge emphasis="strong" variant="success">Fired</Badge><Badge emphasis="strong" variant="warning">Drying</Badge><Badge emphasis="strong" variant="danger">Cracked</Badge></Row></Demo>
+<Demo><Row><Badge>Draft</Badge><Badge variant="info">New</Badge><Badge variant="success">Paid</Badge><Badge variant="warning">Due soon</Badge><Badge variant="danger">Overdue</Badge></Row><br/><Row><Badge emphasis="strong">Draft</Badge><Badge emphasis="strong" variant="info">New</Badge><Badge emphasis="strong" variant="success">Paid</Badge><Badge emphasis="strong" variant="warning">Due soon</Badge><Badge emphasis="strong" variant="danger">Overdue</Badge></Row></Demo>
 
 Soft is right in text and tables. Use strong on a picture or an icon, where it must stand out.
 
@@ -65,7 +65,7 @@ Nobody needs to know that it's 1,204. "99+" says enough.
 
 A badge can hang over any corner or the middle of any edge. On a photo, keep it inside, so nothing cuts it off.
 
-<Demo><Row>{['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'].map((place, index) => <Spot key={place}><span style={{inlineSize: 'var(--size-media-large)', blockSize: 'var(--size-media-large)', borderRadius: 'var(--radius-component-md)', background: 'var(--color-background-muted)'}} /><Badge placement={place} variant="info" emphasis="strong">{index + 1}</Badge></Spot>)}</Row><br/><Spot><span style={{inlineSize: 'var(--size-container-xsmall)', blockSize: 'var(--size-media-xxlarge)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}} /><Badge placement="topLeft" isInside>New glaze</Badge></Spot></Demo>
+<Demo><Row>{['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'].map((place, index) => <Spot key={place}><span style={{inlineSize: 'var(--size-media-large)', blockSize: 'var(--size-media-large)', borderRadius: 'var(--radius-component-md)', background: 'var(--color-background-muted)'}} /><Badge placement={place} variant="info" emphasis="strong">{index + 1}</Badge></Spot>)}</Row><br/><Spot><span style={{inlineSize: 'var(--size-container-xsmall)', blockSize: 'var(--size-media-xxlarge)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}} /><Badge placement="topLeft" isInside>New photo</Badge></Spot></Demo>
 
 ### Removal
 
@@ -192,7 +192,7 @@ import { Avatar, Badge } from '@superuikit/components';
 export function Inbox({ unread }: { unread: number }) {
   return (
     <span style={{ position: 'relative', display: 'inline-flex' }}>
-      <Avatar name="Ada Park" />
+      <Avatar name="Ada Reed" />
       {unread > 0 && (
         <Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" max={99} label={`${unread} unread messages`}>
           {unread}

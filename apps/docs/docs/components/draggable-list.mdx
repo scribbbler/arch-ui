@@ -18,8 +18,8 @@ export const Demo = ({children}) => (
 );
 
 export const Steps = (props) => {
-  const [items, setItems] = useState([{id: 'wedge', label: 'Wedge'}, {id: 'center', label: 'Center'}, {id: 'open', label: 'Open'}, {id: 'pull', label: 'Pull'}]);
-  return <DndList aria-label="Steps" {...props} items={items} onChange={setItems} />;
+  const [items, setItems] = useState([{id: 'design', label: 'Design'}, {id: 'write', label: 'Write'}, {id: 'review', label: 'Review'}, {id: 'publish', label: 'Publish'}]);
+  return <DndList aria-label="Tasks" {...props} items={items} onChange={setItems} />;
 };
 
 <PageHeader />
@@ -33,7 +33,7 @@ People drag a row with a mouse or a finger, or move it with the keyboard.
 
 ## When to use
 
-Use it when the order is a choice, like the steps of a recipe or what to do first.
+Use it when the order is a choice, like the songs in a playlist or what to do first.
 
 ## When to use something else
 
@@ -65,7 +65,7 @@ When a row can be removed, show a [Snackbar](/components/snackbar) with "Undo".
 
 ## Accessibility
 
-Screen readers hear every move, like "Center moved to 2 of 4". Give the list a name, so people know what they're sorting.
+Screen readers hear every move, like "Write moved to 2 of 4". Give the list a name, so people know what they're sorting.
 
 ## Related components
 
@@ -124,13 +124,13 @@ Each row has a handle, a label, and an optional Remove button.
 ## Content guidelines
 
 - **Put the word that differs first.** A name is cut after one line.
-- **Use the same kind of name in every row,** such as all verbs: "Center", "Open", "Shape".
-- **Name the list after what people sort,** like "Steps of the recipe".
+- **Use the same kind of name in every row,** such as all verbs: "Pack", "Weigh", "Send".
+- **Name the list after what people sort,** like "Tasks for this week".
 
 | Instead of | Write |
 |------------|-------|
-| Step where you center the clay | Center |
-| List | Steps of the recipe |
+| Task where you write the text | Write the text |
+| List | Tasks for this week |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -144,10 +144,10 @@ import { DndList, type DndItem } from '@superuikit/components';
 
 export function Steps() {
   const [steps, setSteps] = useState<DndItem[]>([
-    { id: 'wedge', label: 'Wedge' },
-    { id: 'center', label: 'Center' },
+    { id: 'pack', label: 'Pack' },
+    { id: 'weigh', label: 'Weigh' },
   ]);
-  return <DndList aria-label="Steps" items={steps} onChange={setSteps} hasMoveButtons />;
+  return <DndList aria-label="Tasks" items={steps} onChange={setSteps} hasMoveButtons />;
 }
 ```
 

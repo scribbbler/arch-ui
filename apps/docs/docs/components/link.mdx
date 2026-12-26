@@ -22,7 +22,7 @@ import { Sample } from '@site/src/components/Samples';
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Paragraph>New to clay? Read <Link href="#first">how to center your first bowl</Link> before you come.</Paragraph></Sample>
+<Sample><Paragraph>New here? Read <Link href="#first">how to invite your team</Link> before you start.</Paragraph></Sample>
 
 A line under the words shows that people can press them. It is there from the start, not only under the mouse.
 
@@ -35,9 +35,9 @@ A line under the words shows that people can press them. It is there from the st
 | **Inverse** | A dark area in a light page |
 
 <Sample isRow>
-  <Link href="#classes">All classes</Link>
+  <Link href="#projects">All projects</Link>
   <Link href="#terms" variant="subtle">Terms</Link>
-  <Box padding="spacing-component-md" background="color-background-inverse" radius="radius-component-md"><Link href="#visit" variant="inverse">Plan your visit</Link></Box>
+  <Box padding="spacing-component-md" background="color-background-inverse" radius="radius-component-md"><Link href="#contact" variant="inverse">Contact us</Link></Box>
 </Sample>
 
 ## When to use something else
@@ -53,13 +53,13 @@ A line under the words shows that people can press them. It is there from the st
 ### Link text
 
 <Guidance.Grid>
-  <Guidance.Do description="It makes sense, even if you only read the link."><Link href="#kiln">See when the kiln is free</Link></Guidance.Do>
+  <Guidance.Do description="It makes sense, even if you only read the link."><Link href="#hours">See when we are open</Link></Guidance.Do>
   <Guidance.Dont description="Many people jump from link to link. This says nothing."><Link href="#here">Click here</Link></Guidance.Dont>
 </Guidance.Grid>
 
 ### New tab
 
-<Sample><Paragraph>Watch the <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">video about glazing</Link>.</Paragraph></Sample>
+<Sample><Paragraph>Watch the <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">video about sharing files</Link>.</Paragraph></Sample>
 
 Open a new tab only if people would lose their work otherwise. The Back button doesn't work there.
 
@@ -119,9 +119,9 @@ The thickness of the line under the words is `link-underline-width`.
 
 | Instead of | Write |
 |------------|-------|
-| Click here | See all classes |
-| Read more | Read about bisque firing |
-| example.com/glaze/12 | Celadon recipe |
+| Click here | See all orders |
+| Read more | Read about refunds |
+| example.com/report/12 | Yearly report |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -132,10 +132,10 @@ The thickness of the line under the words is `link-underline-width`.
 import '@superuikit/tokens/css';
 import { Link, Paragraph } from '@superuikit/components';
 
-export function FirstVisit() {
+export function FirstSteps() {
   return (
     <Paragraph>
-      New to clay? Read <Link href="/first-bowl">how to center your first bowl</Link> before you come.
+      New here? Read <Link href="/invite">how to invite your team</Link> before you start.
     </Paragraph>
   );
 }
@@ -154,7 +154,7 @@ export function FirstVisit() {
 
 ```tsx
 <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">
-  Video about glazing
+  Video about sharing files
 </Link>
 ```
 

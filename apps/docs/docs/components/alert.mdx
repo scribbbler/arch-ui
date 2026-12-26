@@ -21,7 +21,7 @@ export const Demo = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Alert variant="danger" title="Your card was declined" description="Use another card to keep your place on Friday." actionText="Use another card" onAction={() => {}} secondaryActionText="Get help" onSecondaryAction={() => {}} /></Demo>
+<Demo><Alert variant="danger" title="Your card was declined" description="Use another card to finish your order." actionText="Use another card" onAction={() => {}} secondaryActionText="Get help" onSecondaryAction={() => {}} /></Demo>
 
 ## Types
 
@@ -34,9 +34,9 @@ export const Demo = ({children}) => (
 
 ### Emphasis
 
-Soft is the usual look. Use strong for one alert on a page at most.
+Soft is the default. Use strong for one alert on a page at most.
 
-<Demo><Alert variant="success" title="You are booked" description="See you on Friday at ten." /><Alert variant="success" emphasis="strong" title="You are booked" description="See you on Friday at ten." /></Demo>
+<Demo><Alert variant="success" title="Your order is placed" description="It arrives on Friday." /><Alert variant="success" emphasis="strong" title="Your order is placed" description="It arrives on Friday." /></Demo>
 
 ## When to use something else
 
@@ -162,7 +162,7 @@ export const DeclinedAlert = ({ onChangeCard }: { onChangeCard: () => void }) =>
   <Alert
     variant="danger"
     title="Your card was declined"
-    description="Use another card to keep your place on Friday."
+    description="Use another card to finish your order."
     actionText="Use another card"
     onAction={onChangeCard}
   />

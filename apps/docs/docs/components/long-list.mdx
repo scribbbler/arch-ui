@@ -14,26 +14,26 @@ import { useWindowing } from '../../../../packages/components/src/windowing';
 import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
 
-export const names = ['Tenmoku', 'Shino', 'Celadon', 'Ash', 'Oribe', 'Chun'];
-export const notes = ['Runs a little.', 'Keep it off the foot of the pot. It runs a lot in a hot firing, and it sticks to the shelf.', ''];
+export const names = ['Ada Reed', 'Omar Haddad', 'Mei Tanaka', 'Lucia Ferri', 'Jonas Berg', 'Priya Nair'];
+export const notes = ['Thank you!', 'Can we move the meeting to Thursday? Two people are away on Wednesday, and we need everyone there.', ''];
 
-export const Tests = () => {
+export const Messages = () => {
   const frame = useRef(null);
   const list = useRef(null);
   const { parts, getItemProps, scrollToIndex } = useWindowing({ count: 10000, scrollRef: frame, listRef: list, itemSize: 48, hasChangingSizes: true });
   return (
     <div style={{margin: 'var(--spacing-component-lg) 0'}}>
-      <div ref={frame} role="region" aria-label="Glaze tests" tabIndex={0} style={{height: '320px', overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>
+      <div ref={frame} role="region" aria-label="Messages" tabIndex={0} style={{height: '320px', overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>
         <ul ref={list} style={{margin: 0, padding: 0, listStyle: 'none'}}>
           {parts.map((part) => part.type === 'gap'
             ? <li key={part.key} aria-hidden="true" style={{height: part.size, margin: 0}} />
             : <li key={part.key} {...getItemProps(part.index)} style={{margin: 0, padding: 'var(--spacing-component-md) var(--spacing-component-lg)', borderBottom: 'var(--border-width-default) solid var(--color-border-subtle)'}}>
-                Test {part.index + 1}: {names[part.index % 6]}. {notes[part.index % 3]}
+                Message {part.index + 1}: {names[part.index % 6]}. {notes[part.index % 3]}
               </li>)}
         </ul>
       </div>
       <div style={{marginTop: 'var(--spacing-component-md)'}}>
-        <Button kind="secondary" size="compact" onClick={() => scrollToIndex(4999, { align: 'start' })}>Go to test 5,000</Button>
+        <Button kind="secondary" size="compact" onClick={() => scrollToIndex(4999, { align: 'start' })}>Go to message 5,000</Button>
       </div>
     </div>
   );
@@ -44,9 +44,9 @@ export const Tests = () => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Tests />
+<Messages />
 
-This list has 10,000 glaze tests. The browser only draws the ones near what you see, so it stays quick.
+This list has 10,000 messages. The browser only draws the ones near what you see, so it stays quick.
 
 ## When to use
 
@@ -83,7 +83,7 @@ A [data table](/components/data-table) does this by itself.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-It has no look of its own. The rows you give it look as they do anywhere else, and the scroll area is as tall as you set it.
+It has no style of its own. The rows you give it look as they do anywhere else, and the scroll area is as tall as you set it.
 
 ## Tokens
 
@@ -94,9 +94,9 @@ It has no look of its own. The rows you give it look as they do anywhere else, a
 
 ## Content guidelines
 
-- **Say how many there are,** like "10,000 glaze tests". Nobody sees that from the rows.
+- **Say how many there are,** like "10,000 messages". Nobody sees that from the rows.
 - **Name the list** for people who hear the page. They then hear "3 of 10,000" and know of what.
-- **Name your search after the things in the list:** "Search glaze tests".
+- **Name your search after the things in the list:** "Search messages".
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -107,19 +107,19 @@ It has no look of its own. The rows you give it look as they do anywhere else, a
 import { useRef, type CSSProperties } from 'react';
 import { useWindowing } from '@superuikit/components';
 
-export function Glazes({ names }: { names: string[] }) {
+export function Messages({ messages }: { messages: string[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const { parts, getItemProps } = useWindowing({ count: names.length, scrollRef, listRef, itemSize: 44 });
+  const { parts, getItemProps } = useWindowing({ count: messages.length, scrollRef, listRef, itemSize: 44 });
 
   return (
-    <div ref={scrollRef} className="glazes" role="region" aria-label="Glazes" tabIndex={0}>
+    <div ref={scrollRef} className="messages" role="region" aria-label="Messages" tabIndex={0}>
       <ul ref={listRef}>
         {parts.map((part) =>
           part.type === 'gap' ? (
             <li key={part.key} aria-hidden="true" className="gap" style={{ '--gap': `${part.size}px` } as CSSProperties} />
           ) : (
-            <li key={part.key} {...getItemProps(part.index)}>{names[part.index]}</li>
+            <li key={part.key} {...getItemProps(part.index)}>{messages[part.index]}</li>
           )
         )}
       </ul>
@@ -129,13 +129,13 @@ export function Glazes({ names }: { names: string[] }) {
 ```
 
 ```css
-.glazes { block-size: 320px; overflow: auto; }
-.glazes ul { margin: 0; padding: 0; list-style: none; }
-.glazes li { box-sizing: border-box; block-size: 44px; }
-.glazes .gap { block-size: var(--gap); }
+.messages { block-size: 320px; overflow: auto; }
+.messages ul { margin: 0; padding: 0; list-style: none; }
+.messages li { box-sizing: border-box; block-size: 44px; }
+.messages .gap { block-size: var(--gap); }
 
 @media print {
-  .glazes { block-size: auto; overflow: visible; }
+  .messages { block-size: auto; overflow: visible; }
 }
 ```
 

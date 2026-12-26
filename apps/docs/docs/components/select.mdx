@@ -23,7 +23,7 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <FormControl><FormLabel>Class</FormLabel><Select placeholder="Choose a class"><option value="wheel">Wheel throwing</option><option value="hand">Hand building</option><option value="glaze">Glazing</option></Select></FormControl>
+  <FormControl><FormLabel>Team</FormLabel><Select placeholder="Choose a team"><option value="design">Design</option><option value="sales">Sales</option><option value="support">Support</option></Select></FormControl>
 </Demo>
 
 On a phone, it opens the phone's own list. People already know how it works.
@@ -46,17 +46,17 @@ On a phone, it opens the phone's own list. People already know how it works.
 ### Groups
 
 <Demo>
-  <FormControl><FormLabel>Clay</FormLabel><Select defaultValue="stoneware"><optgroup label="High fire"><option value="stoneware">Stoneware</option><option value="porcelain">Porcelain</option></optgroup><optgroup label="Low fire"><option value="terracotta">Terracotta</option><option value="raku">Raku</option></optgroup></Select></FormControl>
+  <FormControl><FormLabel>City</FormLabel><Select defaultValue="berlin"><optgroup label="Europe"><option value="berlin">Berlin</option><option value="lisbon">Lisbon</option></optgroup><optgroup label="Asia"><option value="osaka">Osaka</option><option value="singapore">Singapore</option></optgroup></Select></FormControl>
 </Demo>
 
 ### Default answer
 
-If most people pick the same thing, choose it for them. If not, start with a hint like "Choose a class".
+If most people pick the same thing, choose it for them. If not, start with a hint like "Choose a team".
 
 ### Read-only
 
 <Demo>
-  <FormControl readOnly><FormLabel>Studio</FormLabel><Select><option>Kiln Street</option></Select></FormControl>
+  <FormControl readOnly><FormLabel>Plan</FormLabel><Select><option>Team</option></Select></FormControl>
 </Demo>
 
 ## Best practices
@@ -116,12 +116,12 @@ The same as [Input](/components/input).
 
 ## Content guidelines
 
-- Start the hint with a verb, like "Choose a class".
+- Start the hint with a verb, like "Choose a team".
 - Put the word that differs first in each choice.
 
 | Instead of | Write |
 |------------|-------|
-| Please select... | Choose a class |
+| Please select... | Choose a team |
 | Other (please specify) | Something else |
 
 </TabItem>
@@ -133,13 +133,13 @@ The same as [Input](/components/input).
 import '@superuikit/tokens/css';
 import { FormControl, FormLabel, Select } from '@superuikit/components';
 
-export function ClassField() {
+export function TeamField() {
   return (
-    <FormControl id="class" required>
-      <FormLabel>Class</FormLabel>
-      <Select name="class" placeholder="Choose a class">
-        <option value="wheel">Wheel throwing</option>
-        <option value="hand">Hand building</option>
+    <FormControl id="team" required>
+      <FormLabel>Team</FormLabel>
+      <Select name="team" placeholder="Choose a team">
+        <option value="design">Design</option>
+        <option value="sales">Sales</option>
       </Select>
     </FormControl>
   );

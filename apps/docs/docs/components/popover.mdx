@@ -26,16 +26,16 @@ export const Panel = ({children, onDone}) => (
   </div>
 );
 
-export const GlazePopover = () => {
+export const OptionsPopover = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isFood, setIsFood] = useState(true);
+  const [isUnread, setIsUnread] = useState(true);
   return (
     <Popover isOpen={isOpen} onClose={() => setIsOpen(false)} content={
       <Panel onDone={() => setIsOpen(false)}>
-        <Checkbox checked={isFood} onChange={() => setIsFood(!isFood)}>Only food safe</Checkbox>
+        <Checkbox checked={isUnread} onChange={() => setIsUnread(!isUnread)}>Only unread</Checkbox>
       </Panel>
     }>
-      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Glaze options</Button>
+      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Filter messages</Button>
     </Popover>
   );
 };
@@ -54,7 +54,7 @@ export const FilterPopover = () => {
       }>
         <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Days</Button>
       </Popover>
-      <span>Classes on: {Object.keys(days).filter((day) => days[day]).join(', ') || 'no days'}</span>
+      <span>Meetings on: {Object.keys(days).filter((day) => days[day]).join(', ') || 'no days'}</span>
     </>
   );
 };
@@ -64,7 +64,7 @@ export const FilterPopover = () => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><GlazePopover /></Demo>
+<Demo><OptionsPopover /></Demo>
 
 Use a popover for one small thing that belongs to a button. People stay where they are, and the panel goes away when they're done.
 
@@ -192,23 +192,23 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Button, Checkbox, Popover } from '@superuikit/components';
 
-export function GlazeOptions() {
+export function MessageFilter() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isFoodSafe, setIsFoodSafe] = useState(true);
+  const [isUnread, setIsUnread] = useState(true);
   return (
     <Popover
       isOpen={isOpen}
       onClose={() => setIsOpen(false)}
       content={
-        <div className="glaze-options">
-          <Checkbox checked={isFoodSafe} onChange={() => setIsFoodSafe(!isFoodSafe)}>
-            Only food safe
+        <div className="message-filter">
+          <Checkbox checked={isUnread} onChange={() => setIsUnread(!isUnread)}>
+            Only unread
           </Checkbox>
           <Button size="compact" onClick={() => setIsOpen(false)}>Done</Button>
         </div>
       }
     >
-      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Glaze options</Button>
+      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Filter messages</Button>
     </Popover>
   );
 }

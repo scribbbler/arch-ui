@@ -24,8 +24,8 @@ export const Cards = () => {
   return (
     <div style={{display: 'grid', gap: 'var(--spacing-16)', maxInlineSize: 320}}>
       <SkeletonGroup isLoading={isLoading} placeholder={<div style={{display: 'grid', gap: 'var(--spacing-16)'}}><Skeleton variant="rectangular" height="120px" /><Skeleton rows={3} /></div>}>
-        <img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="Bowls on a shelf" style={{display: 'block', inlineSize: '100%', blockSize: 120, objectFit: 'cover'}} />
-        <div style={{marginBlockStart: 'var(--spacing-16)'}}>Wheel throwing, Tuesday at 6. Two places left.</div>
+        <img src={useBaseUrl('/img/components/landscape.svg')} alt="A lake with mountains behind it" style={{display: 'block', inlineSize: '100%', blockSize: 120, objectFit: 'cover'}} />
+        <div style={{marginBlockStart: 'var(--spacing-16)'}}>A weekend at the lake. 12 photos, shared by Mei Tanaka.</div>
       </SkeletonGroup>
       <Button size="compact" kind="secondary" onClick={() => setIsLoading(!isLoading)}>{isLoading ? 'Finish loading' : 'Load again'}</Button>
     </div>
@@ -137,8 +137,8 @@ Gray shapes in the place of what is coming.
 
 A skeleton shows no words. A group around it says "Loading" once to screen readers, and "Loaded" when it's done.
 
-- **Say what is loading** if there is more than one part, like "Loading classes".
-- **When loading fails,** put words in its place: "We couldn't load the classes. Try again."
+- **Say what is loading** if there is more than one section, like "Loading projects".
+- **When loading fails,** put words in its place: "We couldn't load the projects. Try again."
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -149,10 +149,10 @@ A skeleton shows no words. A group around it says "Loading" once to screen reade
 import '@superuikit/tokens/css';
 import { Skeleton, SkeletonGroup } from '@superuikit/components';
 
-export function ClassList({ classes }: { classes?: string[] }) {
+export function ProjectList({ projects }: { projects?: string[] }) {
   return (
-    <SkeletonGroup isLoading={!classes} placeholder={<Skeleton rows={3} />}>
-      <ul>{classes?.map((name) => <li key={name}>{name}</li>)}</ul>
+    <SkeletonGroup isLoading={!projects} placeholder={<Skeleton rows={3} />}>
+      <ul>{projects?.map((name) => <li key={name}>{name}</li>)}</ul>
     </SkeletonGroup>
   );
 }

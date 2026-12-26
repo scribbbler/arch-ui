@@ -28,7 +28,7 @@ export const Photos = () => {
   return (
     <>
       <Button kind="secondary" onClick={add}>Add photo</Button>
-      <span>Photos of your bowl: {count}</span>
+      <span>Photos in this album: {count}</span>
     </>
   );
 };
@@ -48,7 +48,7 @@ It shows nothing on screen. To hear the example, turn on your screen reader and 
 
 | Type | When to use |
 |------|-------------|
-| **Default** | Something finished or moved, like "Mug moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
+| **Default** | Something finished or moved, like "Task moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
 | **Urgent** | People must know right now, like "Connection lost". It cuts off whatever is being read. |
 
 ## When to use something else
@@ -61,7 +61,7 @@ It shows nothing on screen. To hear the example, turn on your screen reader and 
 
 ## Best practices
 
-- **Show a message too.** If a recipe didn't save, everyone needs to know.
+- **Show a message too.** If a file didn't save, everyone needs to know.
 - **Announce little.** Say the result, not every step on the way.
 - **Don't repeat what people already heard.** The name of the button they pressed was read when they reached it.
 
@@ -79,7 +79,7 @@ It shows nothing on screen. To hear the example, turn on your screen reader and 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-An announcer has no look. It is one hidden line that screen readers can reach, so there are no sizes or colors to choose.
+An announcer shows nothing. It is one hidden line that screen readers can reach, so there are no sizes or colors to choose.
 
 ## Tokens
 
@@ -95,8 +95,8 @@ Write one short sentence. Say what changed and how much.
 | Instead of | Write |
 |------------|-------|
 | Success | 2 photos added |
-| Item reordered | Mug moved to place 3 |
-| Error | Connection lost. Your recipe isn't saved. |
+| Item reordered | Task moved to place 3 |
+| Error | Connection lost. Your changes aren't saved. |
 
 </TabItem>
 <TabItem value="code" label="Code">

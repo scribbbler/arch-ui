@@ -31,7 +31,7 @@ export const Rate = ({label, start, icon}) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Rate label="Rate this class" start={4} /></Demo>
+<Demo><Rate label="Rate this product" start={4} /></Demo>
 
 People say how good something was. Or you show what others thought.
 
@@ -39,12 +39,12 @@ People say how good something was. Or you show what others thought.
 
 | Type | When to use |
 |------|-------------|
-| **Star** | People rate a thing, like a class or a bowl. |
+| **Star** | People rate a thing, like a film or a product. |
 | **Face** | You ask how someone feels. |
 | **Heart** | You ask how much they like it. |
 | **Compact** | You show a score in a list or a card. |
 
-<Demo><Row><Rate label="How was the class?" icon="face" start={4} /><Rate label="How much do you like it?" icon="heart" start={3} /></Row></Demo>
+<Demo><Row><Rate label="How was the delivery?" icon="face" start={4} /><Rate label="How much do you like it?" icon="heart" start={3} /></Row></Demo>
 
 <Demo><Rating isCompact value={4.7} reviewCount={1284} /></Demo>
 
@@ -59,7 +59,7 @@ People say how good something was. Or you show what others thought.
 
 ### Question
 
-Put a question above it, like "How was the class?"
+Put a question above it, like "How was the delivery?"
 
 ### Number of votes
 
@@ -142,7 +142,7 @@ A row of stars. The short form is one star with a score and the number of review
 
 | Instead of | Write |
 |------------|-------|
-| Rating | How was the class? |
+| Rating | How was the delivery? |
 | 4.7 | 4.7 from 1,284 people |
 
 </TabItem>
@@ -155,9 +155,9 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Rating } from '@superuikit/components';
 
-export function RateClass() {
+export function RateProduct() {
   const [stars, setStars] = useState(0);
-  return <Rating aria-label="Rate this class" value={stars} onChange={setStars} />;
+  return <Rating aria-label="Rate this product" value={stars} onChange={setStars} />;
 }
 ```
 
@@ -207,7 +207,7 @@ export function RateClass() {
 | `reviewCount` | `number` |  | How many people rated it. Shown with isCompact. |
 | `name` | `string` |  | Sends the rating with a form. Not with `isCompact`. |
 | `labels` | `Partial<RatingLabels>` |  | Replaces the built-in words, and how numbers are written: icon, faces, score, reviews, summary, none. |
-| `aria-label` | `string` |  | What people rate, such as "Rate this class". |
+| `aria-label` | `string` |  | What people rate, such as "Rate this product". |
 | `className` | `string` |  | Additional CSS class names applied to the root wrapper element. |
 
 Other HTML attributes go to the root element.

@@ -26,7 +26,7 @@ export const Row = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><List><ListHeading heading="This week" subHeading="Kiln Street studio" /><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 18:00">Wheel throwing</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Saturday, 10:00">Glazing for beginners</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Sunday, all day">Open studio</ListItemLabel></ListItem></List></Demo>
+<Demo><List><ListHeading heading="This week" subHeading="Three meetings" /><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Tuesday, 14:00">Project review</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Thursday, 9:30">Customer call</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel></ListItem></List></Demo>
 
 Rows of the same kind of thing, one under the other. Easy to run your eyes down.
 
@@ -36,14 +36,14 @@ Rows of the same kind of thing, one under the other. Easy to run your eyes down.
 |------|-------------|
 | **Rows** | Each thing has a name and maybe a picture, a detail or a button. See [List item](/components/list-item). |
 | **Bullets** | Short points in a text, in any order. |
-| **Numbers** | The order matters, like the steps of a recipe. |
+| **Numbers** | The order matters, like steps to follow. |
 | **Names and values** | Facts about one thing, like size and price. |
 
 <Demo>
   <Row>
-    <List variant="bullet"><li>Stoneware</li><li>Porcelain</li></List>
-    <List variant="number"><li>Center the clay</li><li>Open it up</li></List>
-    <DescriptionList><DescriptionTerm>Height</DescriptionTerm><DescriptionDetail>12 cm</DescriptionDetail><DescriptionTerm>Glaze</DescriptionTerm><DescriptionDetail>Celadon</DescriptionDetail></DescriptionList>
+    <List variant="bullet"><li>Passport</li><li>Tickets</li></List>
+    <List variant="number"><li>Choose a file</li><li>Press Upload</li></List>
+    <DescriptionList><DescriptionTerm>Height</DescriptionTerm><DescriptionDetail>12 cm</DescriptionDetail><DescriptionTerm>Color</DescriptionTerm><DescriptionDetail>Green</DescriptionDetail></DescriptionList>
   </Row>
 </Demo>
 
@@ -129,14 +129,14 @@ Rows, one under the other. A heading above them is optional.
 
 ## Content guidelines
 
-- **Give the list a heading** that says what is in it, like "Your bookings".
+- **Give the list a heading** that says what is in it, like "Your orders".
 - **Write all rows the same way:** the name first, then the detail.
 - **Say why a list is empty,** and what to do next.
 
 | Instead of | Write |
 |------------|-------|
-| Items | Your bookings |
-| Nothing to display | No bookings yet |
+| Items | Your orders |
+| Nothing to display | No orders yet |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -147,12 +147,12 @@ Rows, one under the other. A heading above them is optional.
 import '@superuikit/tokens/css';
 import { List, ListHeading, ListItem, ListItemLabel } from '@superuikit/components';
 
-export function Classes({ classes, isLoading }: { classes: { id: string; name: string; time: string }[]; isLoading: boolean }) {
+export function Meetings({ meetings, isLoading }: { meetings: { id: string; name: string; time: string }[]; isLoading: boolean }) {
   return (
     <List isLoading={isLoading} loadingRows={4}>
       <ListHeading heading="This week" />
-      {classes.map((item) => (
-        <ListItem key={item.id} href={`/classes/${item.id}`}>
+      {meetings.map((item) => (
+        <ListItem key={item.id} href={`/meetings/${item.id}`}>
           <ListItemLabel description={item.time}>{item.name}</ListItemLabel>
         </ListItem>
       ))}
@@ -213,7 +213,7 @@ export function Classes({ classes, isLoading }: { classes: { id: string; name: s
 ## Known limits
 
 - `ListHeading` is a row with large text, not a heading element. Add a real heading above the list if people should find it by headings.
-- Every row is in the page. For hundreds of rows, load them in parts.
+- Every row is in the page. For hundreds of rows, load a few at a time.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

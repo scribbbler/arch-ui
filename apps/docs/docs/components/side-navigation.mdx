@@ -21,21 +21,21 @@ export const Demo = ({children}) => (
 );
 
 export const Side = ({ items, ...props }) => {
-  const [id, setId] = useState('raku');
+  const [id, setId] = useState('website');
   return <div style={{width: props.collapsed ? 64 : 240, height: 300}}><SideNavigation
-    aria-label="Kiln Street"
+    aria-label="Main"
     activeItemId={id}
     onChange={setId}
     items={items ?? [
       { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
-      { itemId: 'classes', title: 'Classes', icon: <CalendarMonthIcon />, badge: 12, subNav: [{ itemId: 'raku', title: 'Raku' }, { itemId: 'glazing', title: 'Glazing' }] },
-      { itemId: 'teachers', title: 'Teachers', icon: <PersonIcon /> },
+      { itemId: 'projects', title: 'Projects', icon: <CalendarMonthIcon />, badge: 12, subNav: [{ itemId: 'website', title: 'Website' }, { itemId: 'report', title: 'Yearly report' }] },
+      { itemId: 'people', title: 'People', icon: <PersonIcon /> },
     ]}
     {...props}
   /></div>;
 };
 
-export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index === 20 ? 'raku' : `class-${index}`, title: `Class ${index + 1}` }));
+export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index === 20 ? 'website' : `project-${index}`, title: `Project ${index + 1}` }));
 
 <PageHeader />
 
@@ -66,7 +66,7 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 - Group places that belong together. The group with the current page opens by itself.
 - A long menu scrolls to the current page. What you put above and below it stays in view.
 
-<Demo><Side items={many} header="Kiln Street" footer="Settings" /></Demo>
+<Demo><Side items={many} header="My app" footer="Settings" /></Demo>
 
 ## Best practices
 
@@ -139,8 +139,8 @@ Each level inside a group starts a little further in.
 
 | Instead of | Write |
 |------------|-------|
-| Class management | Classes |
-| Our team members | Teachers |
+| Project management | Projects |
+| Our team members | People |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -151,17 +151,17 @@ Each level inside a group starts a little further in.
 import '@superuikit/tokens/css';
 import { SideNavigation } from '@superuikit/components';
 
-export function StudioMenu({ page }: { page: string }) {
+export function MainMenu({ page }: { page: string }) {
   return (
     <SideNavigation
-      aria-label="Kiln Street"
+      aria-label="Main"
       activeItemId={page}
       items={[
         { itemId: 'home', title: 'Home', href: '/' },
         {
-          itemId: 'classes',
-          title: 'Classes',
-          subNav: [{ itemId: 'raku', title: 'Raku', href: '/raku', content: <><strong>Raku</strong> for beginners</> }],
+          itemId: 'projects',
+          title: 'Projects',
+          subNav: [{ itemId: 'website', title: 'Website', href: '/website', content: <><strong>Website</strong> in review</> }],
         },
       ]}
     />

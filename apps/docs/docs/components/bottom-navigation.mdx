@@ -26,12 +26,12 @@ export const Bar = ({ items, ...props }) => {
   const [key, setKey] = useState('home');
   const all = [
     { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
-    { key: 'dates', label: 'Your dates', icon: <CalendarMonthIcon /> },
+    { key: 'dates', label: 'Calendar', icon: <CalendarMonthIcon /> },
     { key: 'mail', label: 'Messages', icon: <MailIcon />, badge: 3 },
     { key: 'you', label: 'You', icon: <PersonIcon />, badge: true },
     { key: 'settings', label: 'Settings', icon: <SettingsIcon /> },
   ];
-  return <div style={{width: '100%', maxWidth: 390}}><BottomNavigation aria-label="Kiln Street app" items={all.slice(0, items)} activeKey={key} onChange={setKey} {...props} /></div>;
+  return <div style={{width: '100%', maxWidth: 390}}><BottomNavigation aria-label="Main" items={all.slice(0, items)} activeKey={key} onChange={setKey} {...props} /></div>;
 };
 
 <PageHeader />
@@ -52,8 +52,8 @@ Three to five places fit well. With more, the last one is More. It opens a list 
 | Need | Use |
 |------|-----|
 | A menu on a wide screen | [Side navigation](/components/side-navigation) or [Top navigation](/components/top-navigation) |
-| Parts of one page | [Tabs](/components/tabs) |
-| Something to do, such as Book | [Button](/components/button) |
+| Sections of one page | [Tabs](/components/tabs) |
+| Something to do, such as New message | [Button](/components/button) |
 
 ## Behavior
 
@@ -141,7 +141,7 @@ A row of places, each with an icon and a word under it. A badge can sit on the i
 
 | Instead of | Write |
 |------------|-------|
-| My upcoming bookings | Your dates |
+| My upcoming meetings | Calendar |
 | Notifications center | Messages |
 
 </TabItem>
@@ -165,7 +165,7 @@ export function AppBar() {
       onChange={setPlace}
       items={[
         { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
-        { key: 'dates', label: 'Your dates', icon: <CalendarMonthIcon /> },
+        { key: 'dates', label: 'Calendar', icon: <CalendarMonthIcon /> },
         { key: 'mail', label: 'Messages', icon: <MailIcon />, badge: 3 },
       ]}
     />

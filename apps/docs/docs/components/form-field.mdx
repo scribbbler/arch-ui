@@ -41,7 +41,7 @@ export const About = ({start}) => {
   <FormControl>
     <FormLabel>Email</FormLabel>
     <Input type="email" autoComplete="email" />
-    <FormHelperText>We'll send your booking here.</FormHelperText>
+    <FormHelperText>We'll send your receipt here.</FormHelperText>
   </FormControl>
 </Demo>
 
@@ -61,21 +61,21 @@ Mark the smaller group. If most fields are needed, mark the optional ones.
 ### Error and success
 
 <Demo>
-  <FormControl invalid><FormLabel>Email</FormLabel><Input defaultValue="mia.kiln.example" /><FormErrorMessage>Add the @ sign, like mia@kiln.example.</FormErrorMessage></FormControl>
-  <FormControl positive><FormLabel>Studio name</FormLabel><Input defaultValue="Kiln Street" /><FormSuccessMessage>That name is free.</FormSuccessMessage></FormControl>
+  <FormControl invalid><FormLabel>Email</FormLabel><Input defaultValue="mia.example.com" /><FormErrorMessage>Add the @ sign, like mia@example.com.</FormErrorMessage></FormControl>
+  <FormControl positive><FormLabel>Team name</FormLabel><Input defaultValue="Blue team" /><FormSuccessMessage>That name is free.</FormSuccessMessage></FormControl>
 </Demo>
 
 ### Character counter
 
 People can keep typing past the end, then shorten it. Nothing is cut off.
 
-<Demo><About start="I make small bowls, large plates, and mugs with odd handles." /></Demo>
+<Demo><About start="I design websites, and I write about lakes and long walks." /></Demo>
 
 ### Joined fields
 
 <Demo>
-  <FormControl><FormLabel>Clay</FormLabel><FieldGroup><Input inputMode="decimal" defaultValue="12.5" /><Select aria-label="Unit"><option>kg</option><option>pounds</option></Select></FieldGroup></FormControl>
-  <FormControl readOnly><FormLabel>Invite link</FormLabel><FieldGroup><Input defaultValue="kiln.example/join/2041" /><Button kind="secondary">Copy</Button></FieldGroup></FormControl>
+  <FormControl><FormLabel>Weight</FormLabel><FieldGroup><Input inputMode="decimal" defaultValue="12.5" /><Select aria-label="Unit"><option>kg</option><option>pounds</option></Select></FieldGroup></FormControl>
+  <FormControl readOnly><FormLabel>Invite link</FormLabel><FieldGroup><Input defaultValue="example.com/join/2041" /><Button kind="secondary">Copy</Button></FieldGroup></FormControl>
 </Demo>
 
 ### Read-only and disabled
@@ -87,7 +87,7 @@ People can keep typing past the end, then shorten it. Nothing is cut off.
 | **Disabled** | Gray, faint text | It doesn't matter right now. People can't reach it with a keyboard, so say why nearby. |
 
 <Demo>
-  <FormControl readOnly><FormLabel>Member number</FormLabel><Input defaultValue="KS-2041" /></FormControl>
+  <FormControl readOnly><FormLabel>Member number</FormLabel><Input defaultValue="AB-2041" /></FormControl>
   <FormControl disabled><FormLabel>Locker number</FormLabel><Input defaultValue="12" /></FormControl>
 </Demo>
 
@@ -169,7 +169,7 @@ These fields take their id, name, description and every state from `FormControl`
 
 | Instead of | Write |
 |------------|-------|
-| Invalid email | Add the @ sign, like mia@kiln.example |
+| Invalid email | Add the @ sign, like mia@example.com |
 | This field is required | Enter your name |
 | Please enter your phone number | Phone |
 
@@ -210,7 +210,7 @@ export function AboutYou() {
 
 ```tsx
 <FormControl>
-  <FormLabel>Clay</FormLabel>
+  <FormLabel>Weight</FormLabel>
   <FieldGroup>
     <Input inputMode="decimal" />
     <Select aria-label="Unit"><option>kg</option><option>pounds</option></Select>

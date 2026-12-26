@@ -31,7 +31,7 @@ export const march = (day, hour = 0) => new Date(2026, 2, day, hour);
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <Field label="Class date" id="dp-one"><Datepicker id="dp-one" allowTyping clearable defaultValue={march(12)} /></Field>
+  <Field label="Due date" id="dp-one"><Datepicker id="dp-one" allowTyping clearable defaultValue={march(12)} /></Field>
 </Demo>
 
 A date picker takes one line in a form. A calendar opens when people want one.
@@ -39,7 +39,7 @@ A date picker takes one line in a form. A calendar opens when people want one.
 ## When to use
 
 - People give a date in a form.
-- They need a start and an end, such as a rental.
+- They need a start and an end, such as a vacation.
 
 ## When to use something else
 
@@ -62,21 +62,21 @@ If the text isn't a date, the field says how to write one.
 Two fields share one calendar. If people type the dates the wrong way around, the fields swap them.
 
 <Demo>
-  <Field label="Studio rental" id="dp-range"><DateRangePicker id="dp-range" aria-labelledby="dp-range-label" clearable defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} /></Field>
+  <Field label="Vacation" id="dp-range"><DateRangePicker id="dp-range" aria-labelledby="dp-range-label" clearable defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} /></Field>
 </Demo>
 
 ### Date and time
 
-For one moment, such as a kiln firing, ask for the day and the time in one field.
+For one moment, such as a delivery, ask for the day and the time in one field.
 
 <Demo>
-  <Field label="Kiln firing" id="dp-time"><Datepicker id="dp-time" allowTyping showTime defaultValue={march(12, 14)} /></Field>
+  <Field label="Delivery" id="dp-time"><Datepicker id="dp-time" allowTyping showTime defaultValue={march(12, 14)} /></Field>
 </Demo>
 
-For a booking, ask for a time at both ends. The end is always later than the start. If the start moves past it on the same day, the end moves along.
+For a meeting, ask for a time at both ends. The end is always later than the start. If the start moves past it on the same day, the end moves along.
 
 <Demo>
-  <Field label="Studio booking" id="dp-times"><DateRangePicker id="dp-times" aria-labelledby="dp-times-label" showTime defaultValue={{ start: march(24, 10), end: march(24, 13) }} /></Field>
+  <Field label="Meeting room" id="dp-times"><DateRangePicker id="dp-times" aria-labelledby="dp-times-label" showTime defaultValue={{ start: march(24, 10), end: march(24, 13) }} /></Field>
 </Demo>
 
 ### Wheel
@@ -92,15 +92,15 @@ On a phone, a wheel is quick for a day soon and a time. Use the calendar when fr
 If a new date makes the page load for a while, let people press a button when they are done.
 
 <Demo>
-  <Field label="Bookings between" id="dp-apply"><DateRangePicker id="dp-apply" aria-label="Bookings between" isOneField needsApply cellSize="compact" defaultValue={{ start: march(2), end: march(8) }} /></Field>
+  <Field label="Orders between" id="dp-apply"><DateRangePicker id="dp-apply" aria-label="Orders between" isOneField needsApply cellSize="compact" defaultValue={{ start: march(2), end: march(8) }} /></Field>
 </Demo>
 
 ### Locked date
 
-When a rental has begun, only its end can change.
+When a vacation has begun, only its end can change.
 
 <Demo>
-  <Field label="Shelf rental" id="dp-locked"><DateRangePicker id="dp-locked" aria-label="Shelf rental" lockedDate="start" defaultValue={{ start: march(2), end: march(20) }} /></Field>
+  <Field label="Car vacation" id="dp-locked"><DateRangePicker id="dp-locked" aria-label="Car vacation" lockedDate="start" defaultValue={{ start: march(2), end: march(20) }} /></Field>
 </Demo>
 
 ### Language
@@ -108,7 +108,7 @@ When a rental has begun, only its end can change.
 The names, the order of the date and the first day of the week follow the language of your page. You can also choose one.
 
 <Demo>
-  <Field label="Date du cours" id="dp-fr"><Datepicker id="dp-fr" allowTyping locale="fr" defaultValue={march(12)} /></Field>
+  <Field label="Date du rendez-vous" id="dp-fr"><Datepicker id="dp-fr" allowTyping locale="fr" defaultValue={march(12)} /></Field>
 </Demo>
 
 ## Best practices
@@ -194,7 +194,7 @@ The days look as in [Calendar](/components/calendar?tab=specs), under States.
 
 | Instead of | Write |
 |------------|-------|
-| Enter date | Class date |
+| Enter date | Due date |
 | Invalid date | Write a date like 3 April 2026 |
 | Date out of range | Choose 3 April 2026 or later |
 
@@ -212,10 +212,10 @@ export function Rental() {
   const [range, setRange] = useState<DateRange>({ start: null, end: null });
   return (
     <>
-      <label id="rental-label" htmlFor="rental">Studio rental</label>
+      <label id="vacation-label" htmlFor="vacation">Vacation</label>
       <DateRangePicker
-        id="rental"
-        aria-labelledby="rental-label"
+        id="vacation"
+        aria-labelledby="vacation-label"
         value={range}
         onChange={setRange}
         minDate={new Date()}

@@ -2,7 +2,7 @@
 sidebar_label: AI feedback
 title: "AI feedback"
 description: "AI feedback lets people say if an answer helped, with one press."
-instead: "Rating a class or a product, not an answer? Use a [star rating](/components/star-rating)."
+instead: "Rating a product or a video, not an answer? Use a [star rating](/components/star-rating)."
 keywords: [thumbs up, thumbs down, rating, helpful]
 hide_title: true
 ---
@@ -34,7 +34,7 @@ Try it. One press is enough. The comment is up to people.
 | **Thumbs** | You want to see which answers work. |
 | **Thumbs with a comment** | Someone on your team reads the comments. |
 
-For stars on a class or a product, use a [star rating](/components/star-rating).
+For stars on a product or a video, use a [star rating](/components/star-rating).
 
 ## Behavior
 
@@ -144,7 +144,7 @@ interface Props {
 
 export function RatedAnswer({ answer, onRate, onComment }: Props) {
   return (
-    <AiMessage name="Studio helper" actions={<AiFeedback onChange={onRate} onComment={onComment} />}>
+    <AiMessage name="Help assistant" actions={<AiFeedback onChange={onRate} onComment={onComment} />}>
       {answer}
     </AiMessage>
   );

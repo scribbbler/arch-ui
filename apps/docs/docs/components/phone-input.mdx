@@ -23,7 +23,7 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <FormControl id="phone-demo"><FormLabel>Your phone number</FormLabel><PhoneInput defaultCountry="GB" /><FormHelperText>We only call if a class is canceled.</FormHelperText></FormControl>
+  <FormControl id="phone-demo"><FormLabel>Your phone number</FormLabel><PhoneInput defaultCountry="GB" /><FormHelperText>We only call about your delivery.</FormHelperText></FormControl>
 </Demo>
 
 The first part shows the code of the country, and opens a list to search.
@@ -50,7 +50,7 @@ Choose the one most people are in, or the one from their address. People then on
 A short list is quicker. With one country there is no list at all, and the code just stands in front.
 
 <Demo>
-  <FormControl id="phone-nordic"><FormLabel>Studio phone</FormLabel><PhoneInput countries={['DK', 'FI', 'IS', 'NO', 'SE']} /></FormControl>
+  <FormControl id="phone-nordic"><FormLabel>Work phone</FormLabel><PhoneInput countries={['DK', 'FI', 'IS', 'NO', 'SE']} /></FormControl>
 </Demo>
 
 <Demo>

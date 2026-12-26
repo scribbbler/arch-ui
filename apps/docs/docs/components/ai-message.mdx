@@ -26,13 +26,13 @@ export const Demo = ({children}) => (
 
 <Demo>
   <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
-    <AiMessage from="person">Which clay is best for mugs?</AiMessage>
-    <AiMessage name="Studio helper" sources={<AiSourceList items={[{title: 'Clay guide', href: '#clay-guide', detail: 'Studio handbook, page 8'}]} />} actions={<AiFeedback />}>
-      <p>Stoneware is a good choice. It is strong, and it holds heat well. <AiSource number={1} title="Clay guide" href="#clay-guide" /></p>
-      <p>We keep two kinds on the shelf by the door:</p>
+    <AiMessage from="person">What do I need for the Berlin trip?</AiMessage>
+    <AiMessage name="Help assistant" sources={<AiSourceList items={[{title: 'Trip plan', href: '#trip-plan', detail: 'Shared by Omar Haddad'}]} />} actions={<AiFeedback />}>
+      <p>You leave on Monday at 9:15, and the meeting starts at 14:00. <AiSource number={1} title="Trip plan" href="#trip-plan" /></p>
+      <p>Two things are still open:</p>
       <ul>
-        <li>Buff stoneware, which turns warm and sandy</li>
-        <li>White stoneware, which shows bright glazes best</li>
+        <li>The hotel, which needs an answer by Thursday</li>
+        <li>The slides, which Mei is still checking</li>
       </ul>
     </AiMessage>
   </div>
@@ -60,8 +60,8 @@ A person's message can also be Sending or Failed.
 
 <Demo>
   <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
-    <AiMessage name="Studio helper" status="thinking" isAnnounced={false} />
-    <AiMessage name="Studio helper" status="streaming" isAnnounced={false}>Stoneware is a good choice. It is strong, and it</AiMessage>
+    <AiMessage name="Help assistant" status="thinking" isAnnounced={false} />
+    <AiMessage name="Help assistant" status="streaming" isAnnounced={false}>You leave on Monday at 9:15, and the meeting</AiMessage>
   </div>
 </Demo>
 
@@ -71,15 +71,15 @@ Say what happened, and let people try again without typing.
 
 <Demo>
   <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
-    <AiMessage from="person" status="failed" onRetry={() => {}} isAnnounced={false}>Which clay is best for mugs?</AiMessage>
-    <AiMessage name="Studio helper" status="failed" onRetry={() => {}} isAnnounced={false} />
+    <AiMessage from="person" status="failed" onRetry={() => {}} isAnnounced={false}>What do I need for the Berlin trip?</AiMessage>
+    <AiMessage name="Help assistant" status="failed" onRetry={() => {}} isAnnounced={false} />
   </div>
 </Demo>
 
 ### Unsure
 
 <Demo>
-  <AiMessage name="Studio helper" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask at the desk before you eat from it.">The blue glaze is probably safe for food, but I found no test for it.</AiMessage>
+  <AiMessage name="Help assistant" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask the shop before you order.">Charger A probably works with your phone, but I found no test for Model 7.</AiMessage>
 </Demo>
 
 Read [Uncertain answers](/patterns/ai-unsure-answers).
@@ -87,7 +87,7 @@ Read [Uncertain answers](/patterns/ai-unsure-answers).
 ### Can't help
 
 <Demo>
-  <AiMessage name="Studio helper" status="cannotHelp" isAnnounced={false}><p>I can’t change a booking. You can do that in <Link href="#your-bookings">your bookings</Link>.</p></AiMessage>
+  <AiMessage name="Help assistant" status="cannotHelp" isAnnounced={false}><p>I can’t change an order. You can do that in <Link href="#your-orders">your orders</Link>.</p></AiMessage>
 </Demo>
 
 Read [Refusals](/patterns/ai-cannot-help).
@@ -95,7 +95,7 @@ Read [Refusals](/patterns/ai-cannot-help).
 ### AI label
 
 <Demo>
-  <AiLabel /> Suggested title: Wheel throwing for beginners
+  <AiLabel /> Suggested title: Orders per month, January to June
 </Demo>
 
 ## Best practices
@@ -185,7 +185,7 @@ Only a person's message has a bubble.
 |------------|-------|
 | Error 500 | Something went wrong, so there is no full answer |
 | Low confidence | I'm not sure about this |
-| Request denied | I can't change a booking. You can do that in your bookings. |
+| Request denied | I can't change an order. You can do that in your orders. |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -207,7 +207,7 @@ export function QuestionAndAnswer({ question, answer, status, onRetry }: Props) 
   return (
     <>
       <AiMessage from="person">{question}</AiMessage>
-      <AiMessage name="Studio helper" status={status} onRetry={onRetry} actions={<AiFeedback />}>
+      <AiMessage name="Help assistant" status={status} onRetry={onRetry} actions={<AiFeedback />}>
         {answer}
       </AiMessage>
     </>
@@ -227,7 +227,7 @@ export function QuestionAndAnswer({ question, answer, status, onRetry }: Props) 
 
 ### Formatted answers
 
-Plain elements get the right look: paragraphs, headings, lists, tables, quotes and code. If your answers are Markdown, choose a library that makes React elements and leaves HTML out. You can also ask for answers in parts, and build them yourself:
+Plain elements get the right style: paragraphs, headings, lists, tables, quotes and code. If your answers are Markdown, choose a library that makes React elements and leaves HTML out. You can also ask for answers in parts, and build them yourself:
 
 ```tsx
 import { AiMessage, Link, isSafeAiLink } from '@superuikit/components';
@@ -239,7 +239,7 @@ type Part =
 
 export function Answer({ parts }: { parts: Part[] }) {
   return (
-    <AiMessage name="Studio helper">
+    <AiMessage name="Help assistant">
       {parts.map((part, index) => {
         if (part.type === 'steps') {
           return <ol key={index}>{part.items.map((item) => <li key={item}>{item}</li>)}</ol>;

@@ -23,11 +23,11 @@ export const Row = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
 );
 
-export const clays = ['Stoneware', 'Porcelain', 'Earthenware', 'Raku', 'Terracotta', 'Bone china', 'Slipware', 'Majolica'].map((label) => ({id: label, label}));
+export const topics = ['Design', 'Research', 'Marketing', 'Sales', 'Support', 'Finance', 'Legal', 'Travel'].map((label) => ({id: label, label}));
 
 export const Mine = () => {
-  const [tags, setTags] = useState(clays.slice(0, 4));
-  return <TagGroup aria-label="My clays" size="medium" tags={tags} onRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />;
+  const [tags, setTags] = useState(topics.slice(0, 4));
+  return <TagGroup aria-label="My topics" size="medium" tags={tags} onRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />;
 };
 
 <PageHeader />
@@ -35,7 +35,7 @@ export const Mine = () => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Row><Tag>Stoneware</Tag><Tag variant="success">In stock</Tag><Tag variant="warning">Last two</Tag><Tag variant="danger">Sold out</Tag><Tag emphasis="strong">New</Tag></Row></Demo>
+<Demo><Row><Tag>Office</Tag><Tag variant="success">In stock</Tag><Tag variant="warning">Last two</Tag><Tag variant="danger">Sold out</Tag><Tag emphasis="strong">New</Tag></Row></Demo>
 
 ## Types
 
@@ -49,13 +49,13 @@ export const Mine = () => {
 
 Gray is right most of the time. Use green, yellow and red only for good, careful and bad. A strong tag draws the eye, so use one at a time.
 
-<Demo><Row><Tag>Soft</Tag><Tag emphasis="strong">Strong</Tag><Tag variant="info">Info</Tag><Tag variant="info" emphasis="strong">Info</Tag><Tag colors={{background: '#7a2e1d', text: '#fff4ec'}}>Terracotta</Tag></Row></Demo>
+<Demo><Row><Tag>Soft</Tag><Tag emphasis="strong">Strong</Tag><Tag variant="info">Info</Tag><Tag variant="info" emphasis="strong">Info</Tag><Tag colors={{background: '#7a2e1d', text: '#fff4ec'}}>Autumn offer</Tag></Row></Demo>
 
 ### On a photo
 
-A tag on a picture needs a solid look, so people see it on snow and at night. A thin edge keeps a dark tag in sight on a black part of the picture.
+A tag on a picture needs a solid background, so people see it on snow and at night. A thin edge keeps a dark tag in sight on a black part of the picture.
 
-<div style={{display: 'flex', alignItems: 'flex-end', minBlockSize: 160, padding: 'var(--spacing-component-md)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: `url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`}}><Tag isOnPhoto>Stoneware</Tag><Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag></div>
+<div style={{display: 'flex', alignItems: 'flex-end', minBlockSize: 160, padding: 'var(--spacing-component-md)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: `url(${useBaseUrl('/img/components/landscape.svg')}) center / cover`}}><Tag isOnPhoto>Photo print</Tag><Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag></div>
 
 ## When to use something else
 
@@ -71,13 +71,13 @@ A tag on a picture needs a solid look, so people see it on snow and at night. A 
 
 Show the result right away. There's no need for an "Apply" button.
 
-<Demo><TagGroup aria-label="Clay" selectionMode="multiple" defaultSelected={['Raku']} size="medium" tags={clays} /></Demo>
+<Demo><TagGroup aria-label="Topic" selectionMode="multiple" defaultSelected={['Sales']} size="medium" tags={topics} /></Demo>
 
 ### Overflow
 
 On a phone, a line that scrolls leaves more room for what people look for.
 
-<Demo><TagGroup aria-label="Clay" selectionMode="multiple" overflow="scroll" size="medium" tags={clays} /></Demo>
+<Demo><TagGroup aria-label="Topic" selectionMode="multiple" overflow="scroll" size="medium" tags={topics} /></Demo>
 
 ### Removable
 
@@ -91,7 +91,7 @@ On a phone, a line that scrolls leaves more room for what people look for.
 
 ## Accessibility
 
-Name each group, like "Clay". When someone removes a tag, the next one gets focus, and a screen reader says which one is gone.
+Name each group, like "Topic". When someone removes a tag, the next one gets focus, and a screen reader says which one is gone.
 
 ## Related components
 
@@ -170,13 +170,13 @@ A short word, with an optional icon or picture before it and a Remove button aft
 ## Content guidelines
 
 - **Use one to three words.** Capitalize only the first, and leave off the period.
-- **Use the word people would search for,** like the name of a clay.
-- **Name a group of tags** after what they have in common, like "Clay".
+- **Use the word people would search for,** like the name of a topic.
+- **Name a group of tags** after what they have in common, like "Topic".
 
 | Instead of | Write |
 |------------|-------|
 | This item is sold out | Sold out |
-| Filter 1 | Raku |
+| Filter 1 | Research |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -188,19 +188,19 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { TagGroup } from '@superuikit/components';
 
-const clays = [
-  { id: 'raku', label: 'Raku' },
-  { id: 'porcelain', label: 'Porcelain' },
+const topics = [
+  { id: 'design', label: 'Design' },
+  { id: 'research', label: 'Research' },
 ];
 
-export function ClayFilter() {
+export function TopicFilter() {
   const [selected, setSelected] = useState<string[]>([]);
   return (
     <TagGroup
-      aria-label="Clay"
+      aria-label="Topic"
       selectionMode="multiple"
       size="medium"
-      tags={clays}
+      tags={topics}
       selected={selected}
       onSelectedChange={setSelected}
     />
@@ -220,13 +220,13 @@ export function ClayFilter() {
 ### Removable tags
 
 ```tsx
-<TagGroup aria-label="My glazes" tags={tags} onRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />
+<TagGroup aria-label="My topics" tags={tags} onRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />
 ```
 
 ### On a photo
 
 ```tsx
-<Tag isOnPhoto endIcon={<ArrowForwardIcon />} maxWidth="12rem">Fired in the big kiln</Tag>
+<Tag isOnPhoto endIcon={<ArrowForwardIcon />} maxWidth="12rem">Photo by Mei Tanaka</Tag>
 ```
 
 ### Language
@@ -282,7 +282,7 @@ export function ClayFilter() {
 | `overflow` | `'wrap' \| 'scroll'` | `'wrap'` | What happens when the tags don't fit: go on a new line, or scroll sideways. |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'small'` | Size of every tag. |
 | `labels` | `Partial<TagGroupLabels>` |  | Replaces the built-in words: group, remove, removed. |
-| `aria-label` | `string` |  | What the tags are for, such as "Clay". Screen readers say it before the first tag. |
+| `aria-label` | `string` |  | What the tags are for, such as "Topic". Screen readers say it before the first tag. |
 | `className` | `string` |  | Additional CSS class names. |
 
 Other HTML attributes go to the root element.

@@ -14,9 +14,10 @@ import { Tile } from '../../../../packages/components/src/Tile';
 import { Tag } from '../../../../packages/components/src/Tag';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 import { TileGroup } from '../../../../packages/components/src/TileGroup';
-import { BackHandIcon } from '@superuikit/icons/BackHandIcon';
-import { BrushIcon } from '@superuikit/icons/BrushIcon';
-import { LocalCafeIcon } from '@superuikit/icons/LocalCafeIcon';
+import { BarChartIcon } from '@superuikit/icons/BarChartIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { LockIcon } from '@superuikit/icons/LockIcon';
+import { StorefrontIcon } from '@superuikit/icons/StorefrontIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
@@ -31,17 +32,17 @@ export const nothing = () => {};
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <TileGroup legend="Class" defaultValue="wheel">
-    <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" media={<LocalCafeIcon />} />
-    <Tile value="hand" label="Hand building" description="Fridays, 4 pm" media={<BackHandIcon />} />
-    <Tile value="glaze" label="Glazing" description="Full until May" media={<BrushIcon />} disabled />
+  <TileGroup legend="Delivery" defaultValue="home">
+    <Tile value="home" label="At home" description="In 2 or 3 days" media={<HomeIcon />} />
+    <Tile value="shop" label="In a shop" description="From tomorrow" media={<StorefrontIcon />} />
+    <Tile value="locker" label="In a locker" description="Full until Monday" media={<LockIcon />} disabled />
   </TileGroup>
 </Demo>
 
 ## When to use
 
 - There are two to six options, and a line of text or a picture helps people choose.
-- The choice matters, like a plan or a class.
+- The choice matters, like a plan or a way to pay.
 
 ## When to use something else
 
@@ -58,28 +59,28 @@ export const nothing = () => {};
 Squares in place of circles show that more than one is fine.
 
 <Demo>
-  <TileGroup legend="What do you want to make?" multiple defaultValue={['cups']}>
-    <Tile value="cups" label="Cups" />
-    <Tile value="bowls" label="Bowls" />
-    <Tile value="vases" label="Vases" />
+  <TileGroup legend="What should we write to you about?" multiple defaultValue={['features']}>
+    <Tile value="features" label="New features" />
+    <Tile value="offers" label="Offers" />
+    <Tile value="events" label="Events" />
   </TileGroup>
 </Demo>
 
 ### Error
 
 <Demo>
-  <TileGroup legend="Class" required errorMessage="Pick a class to go on.">
-    <Tile value="wheel" label="Wheel throwing" />
-    <Tile value="hand" label="Hand building" />
+  <TileGroup legend="Delivery" required errorMessage="Pick a delivery to go on.">
+    <Tile value="home" label="At home" />
+    <Tile value="shop" label="In a shop" />
   </TileGroup>
 </Demo>
 
 ### Pictures
 
 <Demo>
-  <TileGroup legend="Class" defaultValue="wheel">
-    <Tile value="wheel" label="Wheel throwing" description="Mondays" media={<img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" />} mediaPlacement="cover" />
-    <Tile value="hand" label="Hand building" description="Fridays" media={<img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" />} mediaPlacement="cover" />
+  <TileGroup legend="Cover photo" defaultValue="lake">
+    <Tile value="lake" label="Lake" description="By Mei Tanaka" media={<img src={useBaseUrl('/img/components/landscape.svg')} alt="" />} mediaPlacement="cover" />
+    <Tile value="mountains" label="Mountains" description="By Omar Haddad" media={<img src={useBaseUrl('/img/components/landscape.svg')} alt="" />} mediaPlacement="cover" />
   </TileGroup>
 </Demo>
 
@@ -88,8 +89,8 @@ Squares in place of circles show that more than one is fine.
 An arrow says that a page opens. A tag says what is new.
 
 <Demo>
-  <Tile label="See the studio" href="#tile" endContent={<ArrowForwardIcon />} />{' '}
-  <Tile label="Raku" onClick={nothing} media={<BrushIcon />} mediaPlacement="top" align="center" endContent={<Tag size="xsmall">New</Tag>} />
+  <Tile label="See all orders" href="#tile" endContent={<ArrowForwardIcon />} />{' '}
+  <Tile label="Reports" onClick={nothing} media={<BarChartIcon />} mediaPlacement="top" align="center" endContent={<Tag size="xsmall">New</Tag>} />
 </Demo>
 
 ### Shortcut
@@ -97,8 +98,8 @@ An arrow says that a page opens. A tag says what is new.
 A gray tile does something right away, or opens a page.
 
 <Demo>
-  <Tile label="Book a class" description="Next one is on Monday" onClick={nothing} />{' '}
-  <Tile label="See the studio" href="#tile" />{' '}
+  <Tile label="Create invoice" description="Your last one is from Monday" onClick={nothing} />{' '}
+  <Tile label="See all orders" href="#tile" />{' '}
   <Tile label="Saving" loading onClick={nothing} />
 </Demo>
 
@@ -112,7 +113,7 @@ A gray tile does something right away, or opens a page.
 
 - **Tiles in a group are real radios and checkboxes.** The arrow keys, Space and forms work as people know them.
 - **The mark shows what is picked,** not only the color.
-- **Say why a tile can't be picked,** like "Full until May".
+- **Say why a tile can't be picked,** like "Full until Monday".
 
 ## Related components
 
@@ -198,9 +199,9 @@ An icon or a picture, a label, and a description. A tile people choose has a box
 
 | Instead of | Write |
 |------------|-------|
-| Option 1 | Wheel throwing |
-| Not available | Full until May |
-| Selection required | Pick a class to go on. |
+| Option 1 | At home |
+| Not available | Full until Monday |
+| Selection required | Pick a delivery to go on. |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -212,13 +213,13 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Tile, TileGroup } from '@superuikit/components';
 
-export function ClassPicker() {
-  const [course, setCourse] = useState('wheel');
+export function DeliveryPicker() {
+  const [delivery, setDelivery] = useState('home');
 
   return (
-    <TileGroup legend="Class" value={course} onChange={setCourse}>
-      <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" />
-      <Tile value="hand" label="Hand building" description="Fridays, 4 pm" />
+    <TileGroup legend="Delivery" value={delivery} onChange={setDelivery}>
+      <Tile value="home" label="At home" description="In 2 or 3 days" />
+      <Tile value="shop" label="In a shop" description="From tomorrow" />
     </TileGroup>
   );
 }

@@ -20,7 +20,7 @@ export const Demo = ({children}) => (
 export const Pages = (props) => {
   const [page, setPage] = useState(3);
   const [rows, setRows] = useState(25);
-  return <Pagination aria-label="Classes" totalPages={20} currentPage={page} onChange={setPage} pageSize={rows} onPageSizeChange={(next) => { setRows(next); setPage(1); }} {...props} />;
+  return <Pagination aria-label="Search results" totalPages={20} currentPage={page} onChange={setPage} pageSize={rows} onPageSizeChange={(next) => { setRows(next); setPage(1); }} {...props} />;
 };
 
 <PageHeader />
@@ -124,12 +124,12 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Pagination } from '@superuikit/components';
 
-export function ClassPages({ classCount }: { classCount: number }) {
+export function ResultPages({ resultCount }: { resultCount: number }) {
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState(25);
   return (
     <Pagination
-      totalPages={Math.ceil(classCount / rows)}
+      totalPages={Math.ceil(resultCount / rows)}
       currentPage={page}
       onChange={setPage}
       pageSizes={[10, 25, 50]}

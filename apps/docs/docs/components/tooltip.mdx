@@ -21,8 +21,8 @@ export const Demo = ({children}) => (
 
 export const IconTips = () => (
   <>
-    <Tooltip content="Share this recipe"><Button kind="secondary" aria-label="Share" startEnhancer={<ShareIcon />} /></Tooltip>
-    <Tooltip content="Delete this recipe"><Button kind="secondary" aria-label="Delete" startEnhancer={<DeleteIcon />} /></Tooltip>
+    <Tooltip content="Share this file"><Button kind="secondary" aria-label="Share" startEnhancer={<ShareIcon />} /></Tooltip>
+    <Tooltip content="Delete this file"><Button kind="secondary" aria-label="Delete" startEnhancer={<DeleteIcon />} /></Tooltip>
   </>
 );
 
@@ -60,8 +60,8 @@ If the button says "Share", the tooltip can say with whom. Repeating the same wo
 When buttons are close together, a small arrow shows which one the words belong to.
 
 <Demo>
-  <Tooltip showArrow position="bottom" content="Free until the day before"><Button kind="secondary">Move class</Button></Tooltip>
-  <Tooltip showArrow position="bottom" content="Costs $5 within a day"><Button kind="secondary">Cancel class</Button></Tooltip>
+  <Tooltip showArrow position="bottom" content="Free until the day before"><Button kind="secondary">Move delivery</Button></Tooltip>
+  <Tooltip showArrow position="bottom" content="Costs $5 within a day"><Button kind="secondary">Cancel delivery</Button></Tooltip>
 </Demo>
 
 ### New features
@@ -69,7 +69,7 @@ When buttons are close together, a small arrow shows which one the words belong 
 Your app can open a tooltip before anybody asks. Give it a close button, and show it once.
 
 <Demo>
-  <Tooltip defaultIsOpen hasCloseButton showArrow position="bottom" align="start" content="New: book the kiln here"><Button kind="secondary">Kiln times</Button></Tooltip>
+  <Tooltip defaultIsOpen hasCloseButton showArrow position="bottom" align="start" content="New: share your calendar here"><Button kind="secondary">Calendar</Button></Tooltip>
 </Demo>
 
 For more than one step, use a [tour](/components/tour).
@@ -169,8 +169,8 @@ One short sentence, without a full stop if it's only a few words.
 
 | Instead of | Write |
 |------------|-------|
-| Click here to share | Share this recipe |
-| Information | Glazes that are safe for food |
+| Click here to share | Share this file |
+| Information | Files that other people can see |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -182,9 +182,9 @@ import '@superuikit/tokens/css';
 import { Button, Tooltip } from '@superuikit/components';
 import { ShareIcon } from '@superuikit/icons/ShareIcon';
 
-export function ShareRecipe() {
+export function ShareFile() {
   return (
-    <Tooltip content="Share this recipe">
+    <Tooltip content="Share this file">
       <Button kind="secondary" aria-label="Share" startEnhancer={<ShareIcon />} />
     </Tooltip>
   );
@@ -205,7 +205,7 @@ export function ShareRecipe() {
 ```tsx
 {/* Shown once, until people close it */}
 <Tooltip
-  content="New: book the kiln here"
+  content="New: share your calendar here"
   isOpen={isNew}
   onOpenChange={(isOpen) => !isOpen && markAsSeen()}
   hasCloseButton
@@ -213,7 +213,7 @@ export function ShareRecipe() {
   position="bottom"
   align="start"
 >
-  <Button kind="secondary">Kiln times</Button>
+  <Button kind="secondary">Calendar</Button>
 </Tooltip>
 
 {/* Shown at first, for eight seconds */}

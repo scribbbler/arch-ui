@@ -1,7 +1,7 @@
 ---
 sidebar_label: Tabs
 title: "Tabs"
-description: "Tabs show one part of a page at a time, with the names of all parts in a row."
+description: "Tabs show one section of a page at a time, with the names of all sections in a row."
 instead: "Showing the same thing another way, such as list or map? Use a [segmented control](/components/segmented-control)."
 keywords: [tab bar, sections]
 hide_title: true
@@ -19,18 +19,18 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Studio = (props) => {
-  const [value, setValue] = useState('classes');
+export const Project = (props) => {
+  const [value, setValue] = useState('tasks');
   return (
     <div style={{width: '100%'}}>
       <Tabs
-        aria-label="Kiln Street studio"
+        aria-label="Project"
         activeValue={value}
         onChange={setValue}
         tabs={[
-          { value: 'classes', label: 'Classes', content: 'Twelve classes this week.' },
-          { value: 'teachers', label: 'Teachers', content: 'Four people teach here.' },
-          { value: 'kilns', label: 'Kilns', content: 'Two kilns are free.' },
+          { value: 'tasks', label: 'Tasks', content: 'Twelve tasks this week.' },
+          { value: 'people', label: 'People', content: 'Four people work on this project.' },
+          { value: 'files', label: 'Files', content: 'Two files are new.' },
         ]}
         {...props}
       />
@@ -39,11 +39,11 @@ export const Studio = (props) => {
 };
 
 export const Rich = () => (
-  <Studio
+  <Project
     tabs={[
-      { value: 'classes', label: 'Classes', description: '12 this week', content: 'Twelve classes this week.' },
-      { value: 'teachers', label: 'Teachers', description: '4 people', badge: <Badge content="New" />, content: 'Four people teach here.' },
-      { value: 'kilns', label: 'Kilns', description: '2 are free', content: 'Two kilns are free.' },
+      { value: 'tasks', label: 'Tasks', description: '12 this week', content: 'Twelve tasks this week.' },
+      { value: 'people', label: 'People', description: '4 people', badge: <Badge content="New" />, content: 'Four people work on this project.' },
+      { value: 'files', label: 'Files', description: '2 are new', content: 'Two files are new.' },
     ]}
   />
 );
@@ -53,7 +53,7 @@ export const Rich = () => (
 <PageTabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Studio isAnimated /></Demo>
+<Demo><Project isAnimated /></Demo>
 
 ## Types
 
@@ -63,7 +63,7 @@ export const Rich = () => (
 | **Enclosed** | The tabs sit on a busy page and need to stand out |
 | **Vertical** | There are many tabs, or their names are long |
 
-<Demo><Studio variant="enclosed" /><Studio orientation="vertical" /></Demo>
+<Demo><Project variant="enclosed" /><Project orientation="vertical" /></Demo>
 
 ## When to use something else
 
@@ -85,7 +85,7 @@ A second line or a badge can tell people what is inside, so they don't have to l
 
 A button at the end of the row stays in place, also when the tabs scroll.
 
-<Demo><Studio endContent={<Button size="compact" kind="secondary">Add</Button>} /></Demo>
+<Demo><Project endContent={<Button size="compact" kind="secondary">Add</Button>} /></Demo>
 
 ## Best practices
 
@@ -158,7 +158,7 @@ A row of tabs with a line under the open one, and the panel that belongs to it. 
 
 | Instead of | Write |
 |------------|-------|
-| View all of our classes | Classes |
+| View all of our tasks | Tasks |
 | Misc | Opening hours |
 
 </TabItem>
@@ -171,16 +171,16 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Tabs } from '@superuikit/components';
 
-export function StudioTabs() {
-  const [value, setValue] = useState('classes');
+export function ProjectTabs() {
+  const [value, setValue] = useState('tasks');
   return (
     <Tabs
-      aria-label="Kiln Street studio"
+      aria-label="Project"
       activeValue={value}
       onChange={setValue}
       tabs={[
-        { value: 'classes', label: 'Classes', description: '12 this week', content: <p>Your classes</p> },
-        { value: 'teachers', label: 'Teachers', description: '4 people', content: <p>Your teachers</p> },
+        { value: 'tasks', label: 'Tasks', description: '12 this week', content: <p>Your tasks</p> },
+        { value: 'people', label: 'People', description: '4 people', content: <p>Your team</p> },
       ]}
     />
   );

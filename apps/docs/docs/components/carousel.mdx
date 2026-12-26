@@ -18,17 +18,17 @@ export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-24)', margin: 'var(--spacing-16) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>{children}</div>
 );
 
-export const classes = [
-  ['Wheel for beginners', 'Monday, 6 pm'], ['Hand building', 'Tuesday, 10 am'], ['Glaze lab', 'Wednesday, 6 pm'],
-  ['Slab plates', 'Thursday, 7 pm'], ['Open studio', 'Friday, 2 pm'], ['Teapots', 'Saturday, 10 am'],
-  ['Family clay', 'Saturday, 2 pm'], ['Raku firing', 'Sunday, 11 am'],
+export const events = [
+  ['Product demo', 'Monday, 6 pm'], ['Design review', 'Tuesday, 10 am'], ['Book club', 'Wednesday, 6 pm'],
+  ['Language exchange', 'Thursday, 7 pm'], ['Office tour', 'Friday, 2 pm'], ['City walk', 'Saturday, 10 am'],
+  ['Family day', 'Saturday, 2 pm'], ['Running group', 'Sunday, 11 am'],
 ];
 
-export const cards = classes.map(([name, time]) => (
+export const cards = events.map(([name, time]) => (
   <Card key={name}><CardBody><strong>{name}</strong><br />{time}</CardBody></Card>
 ));
 
-export const glazes = ['Celadon', 'Tenmoku', 'Shino', 'Copper red', 'Ash', 'Oribe', 'Matte white', 'Clear'].map((name) => <Tile key={name}>{name}</Tile>);
+export const topics = ['Travel', 'Food and drink', 'Art', 'Home and garden', 'Music', 'Books', 'Health and sleep', 'Sports'].map((name) => <Tile key={name}>{name}</Tile>);
 
 <PageHeader />
 
@@ -36,7 +36,7 @@ export const glazes = ['Celadon', 'Tenmoku', 'Shino', 'Copper red', 'Ash', 'Orib
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <Carousel label="Classes this week" header={<strong>Classes this week</strong>}>{cards}</Carousel>
+  <Carousel label="Events this week" header={<strong>Events this week</strong>}>{cards}</Carousel>
 </Demo>
 
 People swipe, scroll, or press the arrows. The next card peeks in, so they know there is more.
@@ -48,21 +48,21 @@ People swipe, scroll, or press the arrows. The next card peeks in, so they know 
 | **Medium** | Cards hold a title and a line or two. Not sure which to pick? Start here. |
 | **Small** | Items are mostly a picture or a short word. |
 | **Large** | Cards hold more to read, or a big picture. |
-| **Full** | Each item deserves full attention, like photos of one bowl. |
-| **Auto** | Items differ in width, like glaze names. |
+| **Full** | Each item deserves full attention, like photos of one product. |
+| **Auto** | Items differ in width, like topics. |
 
-If people need to compare everything, show a grid or a list. If the order matters, like the steps of a booking, use [progress steps](./progress-steps).
+If people need to compare everything, show a grid or a list. If the order matters, like the steps of an order, use [progress steps](./progress-steps).
 
 ### Full
 
 <Demo>
-  <Carousel label="Classes, one at a time" itemSize="full">{cards.slice(0, 4)}</Carousel>
+  <Carousel label="Events, one at a time" itemSize="full">{cards.slice(0, 4)}</Carousel>
 </Demo>
 
 ### Auto
 
 <Demo>
-  <Carousel label="Glazes" itemSize="auto">{glazes}</Carousel>
+  <Carousel label="Topics" itemSize="auto">{topics}</Carousel>
 </Demo>
 
 ## Best practices
@@ -140,9 +140,9 @@ Name the row after what is in it.
 
 | Instead of | Write |
 |------------|-------|
-| Featured | Classes this week |
-| Carousel | Photos of the studio |
-| You may also like | Glazes that suit stoneware |
+| Featured | Events this week |
+| Carousel | Photos of the lake |
+| You may also like | Lamps that go with this desk |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -153,21 +153,21 @@ Name the row after what is in it.
 import '@superuikit/tokens/css';
 import { Card, CardBody, Carousel, Heading } from '@superuikit/components';
 
-const classes = [
-  { name: 'Wheel for beginners', time: 'Monday, 6 pm' },
-  { name: 'Hand building', time: 'Tuesday, 10 am' },
-  { name: 'Glaze lab', time: 'Wednesday, 6 pm' },
-  { name: 'Slab plates', time: 'Thursday, 7 pm' },
-  { name: 'Open studio', time: 'Friday, 2 pm' },
+const events = [
+  { name: 'Product demo', time: 'Monday, 6 pm' },
+  { name: 'Design review', time: 'Tuesday, 10 am' },
+  { name: 'Book club', time: 'Wednesday, 6 pm' },
+  { name: 'Language exchange', time: 'Thursday, 7 pm' },
+  { name: 'Office tour', time: 'Friday, 2 pm' },
 ];
 
-export function ClassesThisWeek() {
+export function EventsThisWeek() {
   return (
     <Carousel
-      label="Classes this week"
-      header={<Heading level={2} size="small">Classes this week</Heading>}
+      label="Events this week"
+      header={<Heading level={2} size="small">Events this week</Heading>}
     >
-      {classes.map(({ name, time }) => (
+      {events.map(({ name, time }) => (
         <Card key={name}>
           <CardBody>
             <strong>{name}</strong>

@@ -26,7 +26,7 @@ export const Tile = ({children}) => <Box padding="spacing-component-md" backgrou
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Stack gap="spacing-component-sm"><Tile>Wedge the clay</Tile><Tile>Center it</Tile><Tile>Open it up</Tile></Stack></Demo>
+<Demo><Stack gap="spacing-component-sm"><Tile>Choose a plan</Tile><Tile>Invite your team</Tile><Tile>Start a project</Tile></Stack></Demo>
 
 Puts the same space between things. A stack goes down, an inline goes across.
 
@@ -34,10 +34,10 @@ Puts the same space between things. A stack goes down, an inline goes across.
 
 | Type | When to use |
 |------|-------------|
-| **Stack** | Things go under each other, like the parts of a form. |
+| **Stack** | Things go under each other, like the fields of a form. |
 | **Inline** | Small things share a row, like tags. They move to the next row when it's full. |
 
-<Demo><Inline gap="spacing-component-sm"><Tag>Beginner</Tag><Tag>Weekend</Tag><Tag>Glazing</Tag><Tag>With a friend</Tag></Inline></Demo>
+<Demo><Inline gap="spacing-component-sm"><Tag>Design</Tag><Tag>Urgent</Tag><Tag>This week</Tag><Tag>Shared with me</Tag></Inline></Demo>
 
 ## Behavior
 
@@ -45,7 +45,7 @@ Puts the same space between things. A stack goes down, an inline goes across.
 
 Put things under each other on a phone, and next to each other when there is room.
 
-<Demo><Stack direction={{base: 'column', medium: 'row'}} gap={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap'}}><Tile>Clay</Tile><Tile>Glaze</Tile><Tile>Firing</Tile></Stack></Demo>
+<Demo><Stack direction={{base: 'column', medium: 'row'}} gap={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap'}}><Tile>Photos</Tile><Tile>Videos</Tile><Tile>Music</Tile></Stack></Demo>
 
 ### Grouping
 
@@ -63,7 +63,7 @@ Screen readers follow the order in the code, not the one people see. So don't tu
 
 - [Grid](/components/grid): puts things in columns
 - [Box](/components/box): one container with its own padding and color
-- [Divider](/components/divider): a thin line between two parts
+- [Divider](/components/divider): a thin line between two sections
 
 </TabItem>
 <TabItem value="specs" label="Specs">
@@ -114,8 +114,8 @@ import { Button, Stack } from '@superuikit/components';
 export function Actions() {
   return (
     <Stack direction={{ base: 'column', medium: 'row' }} gap="spacing-component-sm">
-      <Button>Book a class</Button>
-      <Button kind="secondary">Ask a question</Button>
+      <Button>Create project</Button>
+      <Button kind="secondary">Invite people</Button>
     </Stack>
   );
 }

@@ -27,7 +27,7 @@ export const Hold = () => {
   const [round, setRound] = useState(0);
   const [isDone, setIsDone] = useState(false);
   if (isDone) return <Button kind="secondary" onClick={() => { setIsDone(false); setRound(round + 1); }}>Start again</Button>;
-  return <ButtonTimed key={round} initialTime={30} moreTime={30} onTimeout={() => setIsDone(true)} onClick={() => setIsDone(true)}>Confirm my wheel</ButtonTimed>;
+  return <ButtonTimed key={round} initialTime={30} moreTime={30} onTimeout={() => setIsDone(true)} onClick={() => setIsDone(true)}>Confirm my seat</ButtonTimed>;
 };
 
 export const Pause = () => {
@@ -47,7 +47,7 @@ Press the button beside it to get more time.
 ## When to use
 
 - Something happens by itself unless people stop it, like "Undo".
-- You hold something for people for a short time, like a wheel.
+- You hold something for people for a short time, like a seat or a ticket.
 
 ## When to use something else
 
@@ -126,7 +126,7 @@ Use the verb for what the button does, not for the time. The seconds are added f
 | Instead of | Write |
 |------------|-------|
 | 10 seconds left | Undo |
-| OK | Confirm my wheel |
+| OK | Confirm my seat |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -148,7 +148,7 @@ export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onR
       onTimeout={() => { setIsOpen(false); onRelease(); }}
       onClick={() => { setIsOpen(false); onConfirm(); }}
     >
-      Confirm my wheel
+      Confirm my seat
     </ButtonTimed>
   );
 }

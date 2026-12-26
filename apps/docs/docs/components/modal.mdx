@@ -21,21 +21,21 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const EditRecipe = ({size = 'md', label}) => {
+export const EditProject = ({size = 'md', label}) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [name, setName] = useState('Celadon');
-  const close = () => { setIsOpen(false); setName('Celadon'); };
+  const [name, setName] = useState('Website');
+  const close = () => { setIsOpen(false); setName('Website'); };
   return (
     <>
       <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
-      <Modal isOpen={isOpen} onClose={close} size={size} hasUnsavedChanges={name !== 'Celadon'}>
-        <ModalHeader onClose={close}>Edit recipe</ModalHeader>
+      <Modal isOpen={isOpen} onClose={close} size={size} hasUnsavedChanges={name !== 'Website'}>
+        <ModalHeader onClose={close}>Edit project</ModalHeader>
         <ModalBody>
-          <FormControl><FormLabel>Name of the glaze</FormLabel><Input value={name} onChange={(event) => setName(event.target.value)} /></FormControl>
+          <FormControl><FormLabel>Project name</FormLabel><Input value={name} onChange={(event) => setName(event.target.value)} /></FormControl>
         </ModalBody>
         <ModalFooter>
           <OverlayCloseButton />
-          <Button onClick={close}>Save recipe</Button>
+          <Button onClick={close}>Save changes</Button>
         </ModalFooter>
       </Modal>
     </>
@@ -47,9 +47,9 @@ export const EditRecipe = ({size = 'md', label}) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><EditRecipe label="Edit recipe" /></Demo>
+<Demo><EditProject label="Edit project" /></Demo>
 
-Use a modal for one task with a clear end, such as editing a recipe. Change the name in the example, then try to close it.
+Use a modal for one task with a clear end, such as editing a project. Change the name in the example, then try to close it.
 
 ## Sizes
 
@@ -166,8 +166,8 @@ It keeps 16px free on each side, except at `full`.
 
 | Instead of | Write |
 |------------|-------|
-| Form | Edit recipe |
-| OK | Save recipe |
+| Form | Edit project |
+| OK | Save changes |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -181,7 +181,7 @@ import {
   Button, FormControl, FormLabel, Input, Modal, ModalBody, ModalFooter, ModalHeader, OverlayCloseButton,
 } from '@superuikit/components';
 
-export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: string) => void }) {
+export function EditProject({ saved, onSave }: { saved: string; onSave: (name: string) => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState(saved);
   const fieldRef = useRef<HTMLInputElement>(null);
@@ -191,18 +191,18 @@ export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: st
   };
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Edit recipe</Button>
+      <Button onClick={() => setIsOpen(true)}>Edit project</Button>
       <Modal isOpen={isOpen} onClose={close} hasUnsavedChanges={name !== saved} initialFocus={fieldRef}>
-        <ModalHeader onClose={close}>Edit recipe</ModalHeader>
+        <ModalHeader onClose={close}>Edit project</ModalHeader>
         <ModalBody>
           <FormControl>
-            <FormLabel>Name of the glaze</FormLabel>
+            <FormLabel>Project name</FormLabel>
             <Input ref={fieldRef} value={name} onChange={(event) => setName(event.target.value)} />
           </FormControl>
         </ModalBody>
         <ModalFooter>
           <OverlayCloseButton />
-          <Button onClick={() => { onSave(name); setIsOpen(false); }}>Save recipe</Button>
+          <Button onClick={() => { onSave(name); setIsOpen(false); }}>Save changes</Button>
         </ModalFooter>
       </Modal>
     </>

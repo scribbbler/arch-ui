@@ -1,7 +1,7 @@
 ---
 sidebar_label: Input mask
 title: "Input mask"
-description: "An input mask helps people write things with a fixed shape, like a date or a class code."
+description: "An input mask helps people write things with a fixed shape, like a date or an order number."
 instead: "Do people need to look the date up? Use a [date picker](/components/date-picker)."
 keywords: [typing format, useInputMask, format, date]
 hide_title: true
@@ -34,16 +34,16 @@ export const Masked = ({label, mask, help, start}) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Masked label="Date of your first class" mask="00/00/0000" help="Day, month and year, like 24/09/2027." /></Demo>
+<Demo><Masked label="First day of your trip" mask="00/00/0000" help="Day, month and year, like 24/09/2027." /></Demo>
 
 Type eight digits and the slashes appear by themselves. People can also type the slashes, paste a date, or fix a digit in the middle.
 
 ## When to use
 
 - Every answer has the same number of letters or digits.
-- People copy it from somewhere, like a card, a letter or a ticket.
+- People copy it from somewhere, like a card, a letter or a receipt.
 
-<Demo><Masked label="Class code" mask="aa-0000" help="Two letters and four digits, like KS-2041. It's on your ticket." start="ks20" /></Demo>
+<Demo><Masked label="Order number" mask="aa-0000" help="Two letters and four digits, like AB-2041. It's on your receipt." start="ab20" /></Demo>
 
 ## When to use something else
 
@@ -104,13 +104,13 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { FormControl, FormHelperText, FormLabel, Input, useInputMask } from '@superuikit/components';
 
-export function FirstClass() {
+export function TripDate() {
   const [date, setDate] = useState(''); // '24092027'
   const { field } = useInputMask({ mask: '00/00/0000', value: date, onChange: setDate });
 
   return (
     <FormControl>
-      <FormLabel>Date of your first class</FormLabel>
+      <FormLabel>First day of your trip</FormLabel>
       <Input {...field} />
       <FormHelperText>Day, month and year, like 24/09/2027.</FormHelperText>
     </FormControl>

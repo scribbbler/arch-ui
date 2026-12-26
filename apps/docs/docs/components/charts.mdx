@@ -39,80 +39,80 @@ export const Compare = ({good, goodWhy, poor, poorWhy}) => (
   </div>
 );
 
-export const classes = [
-  {class: 'Wheel throwing', bookings: 42},
-  {class: 'Hand building', bookings: 31},
-  {class: 'Kids’ club', bookings: 27},
-  {class: 'Glazing', bookings: 18},
-  {class: 'Raku', bookings: 12},
+export const countries = [
+  {country: 'Spain', orders: 42},
+  {country: 'Japan', orders: 31},
+  {country: 'Brazil', orders: 27},
+  {country: 'Kenya', orders: 18},
+  {country: 'Canada', orders: 12},
 ];
 export const months = [
-  {month: '2026-01', wheel: 30, hand: 22, glazing: 12},
-  {month: '2026-02', wheel: 34, hand: 20, glazing: 15},
-  {month: '2026-03', wheel: 42, hand: 28, glazing: 14},
-  {month: '2026-04', wheel: 48, hand: 31, glazing: 18},
-  {month: '2026-05', wheel: 46, hand: 33, glazing: 22},
-  {month: '2026-06', wheel: 58, hand: 36, glazing: 25},
+  {month: '2026-01', spain: 30, japan: 22, kenya: 12},
+  {month: '2026-02', spain: 34, japan: 20, kenya: 15},
+  {month: '2026-03', spain: 42, japan: 28, kenya: 14},
+  {month: '2026-04', spain: 48, japan: 31, kenya: 18},
+  {month: '2026-05', spain: 46, japan: 33, kenya: 22},
+  {month: '2026-06', spain: 58, japan: 36, kenya: 25},
 ];
 export const three = [
-  {key: 'wheel', name: 'Wheel throwing'},
-  {key: 'hand', name: 'Hand building'},
-  {key: 'glazing', name: 'Glazing'},
+  {key: 'spain', name: 'Spain'},
+  {key: 'japan', name: 'Japan'},
+  {key: 'kenya', name: 'Kenya'},
 ];
-export const clays = ['Stoneware', 'Porcelain', 'Earthenware', 'Raku', 'Paper clay', 'Terracotta', 'Bone china'];
-export const clayByMonth = months.map(({month}, i) => ({month, ...Object.fromEntries(clays.map((clay, j) => [clay, 20 + ((i * 7 + j * 11) % 23)]))}));
+export const teams = ['Sales', 'Support', 'Design', 'Finance', 'Legal', 'Marketing', 'Research'];
+export const storageByMonth = months.map(({month}, i) => ({month, ...Object.fromEntries(teams.map((team, j) => [team, 20 + ((i * 7 + j * 11) % 23)]))}));
 export const sources = [
-  {source: 'A friend', members: 52},
-  {source: 'Walked past', members: 30},
-  {source: 'Search', members: 24},
-  {source: 'Open day', members: 14},
+  {source: 'A friend', customers: 52},
+  {source: 'Search', customers: 30},
+  {source: 'Social media', customers: 24},
+  {source: 'An event', customers: 14},
 ];
-export const similar = ['Stoneware', 'Porcelain', 'Earthenware', 'Raku', 'Terracotta', 'Bone china'].map((clay, i) => ({clay, bags: [21, 20, 22, 19, 20, 21][i]}));
-export const firings = Array.from({length: 48}, (_, i) => {
-  const temperature = [1220, 1040, 1130][i % 3] + ((i * 37) % 60) - 30;
-  return {name: `Firing ${i + 1}`, clay: ['Stoneware', 'Earthenware', 'Porcelain'][i % 3], temperature, hours: Number((temperature / 125 + ((i * 13) % 17) / 8).toFixed(1))};
+export const similar = teams.slice(0, 6).map((team, i) => ({team, requests: [21, 20, 22, 19, 20, 21][i]}));
+export const uploads = Array.from({length: 48}, (_, i) => {
+  const size = [1220, 1040, 1130][i % 3] + ((i * 37) % 60) - 30;
+  return {name: `Upload ${i + 1}`, kind: ['Video', 'Photo album', 'Backup'][i % 3], size, seconds: Number((size / 125 + ((i * 13) % 17) / 8).toFixed(1))};
 });
 export const money = [
-  {step: 'Class fees', amount: 4200, total: true},
-  {step: 'Shop sales', amount: 1350},
-  {step: 'Clay', amount: -1100},
+  {step: 'Orders', amount: 4200, total: true},
+  {step: 'Subscriptions', amount: 1350},
+  {step: 'Shipping', amount: -1100},
   {step: 'Rent', amount: -2200},
   {step: 'Left over', total: true},
 ];
-export const clayInStock = [
-  {clay: 'Speckled', family: 'Stoneware', kilos: 120},
-  {clay: 'Toasted', family: 'Stoneware', kilos: 84},
-  {clay: 'Dark', family: 'Stoneware', kilos: 46},
-  {clay: 'White', family: 'Porcelain', kilos: 74},
-  {clay: 'Translucent', family: 'Porcelain', kilos: 31},
-  {clay: 'Red', family: 'Earthenware', kilos: 58},
-  {clay: 'Terracotta', family: 'Earthenware', kilos: 40},
-  {clay: 'Buff', family: 'Earthenware', kilos: 14},
+export const storage = [
+  {folder: 'Trips', kind: 'Videos', gigabytes: 120},
+  {folder: 'Meetings', kind: 'Videos', gigabytes: 84},
+  {folder: 'Lessons', kind: 'Videos', gigabytes: 46},
+  {folder: 'Family', kind: 'Photos', gigabytes: 74},
+  {folder: 'Work', kind: 'Photos', gigabytes: 31},
+  {folder: 'Reports', kind: 'Documents', gigabytes: 58},
+  {folder: 'Invoices', kind: 'Documents', gigabytes: 40},
+  {folder: 'Contracts', kind: 'Documents', gigabytes: 14},
 ];
-export const tools = [
-  {tool: 'Sponges', sold: 21},
-  {tool: 'Wire cutters', sold: 19},
-  {tool: 'Ribs', sold: 20},
+export const supplies = [
+  {item: 'Notebooks', sold: 21},
+  {item: 'Folders', sold: 19},
+  {item: 'Pens', sold: 20},
 ];
 export const visits = [
-  {from: 'Website', to: 'Trial class', people: 140},
-  {from: 'A friend', to: 'Trial class', people: 90},
-  {from: 'Trial class', to: 'Course', people: 120},
-  {from: 'Trial class', to: 'Left', people: 110},
-  {from: 'A friend', to: 'Course', people: 35},
+  {from: 'Website', to: 'Free trial', people: 140},
+  {from: 'A friend', to: 'Free trial', people: 90},
+  {from: 'Free trial', to: 'Paid plan', people: 120},
+  {from: 'Free trial', to: 'Left', people: 110},
+  {from: 'A friend', to: 'Paid plan', people: 35},
 ];
-export const oneStep = [{from: 'Trial class', to: 'Course', people: 120}];
+export const oneStep = [{from: 'Free trial', to: 'Paid plan', people: 120}];
 export const popular = [
-  {month: '2026-01', wheel: 30, hand: 22, glazing: 12, kids: 8},
-  {month: '2026-02', wheel: 34, hand: 31, glazing: 15, kids: 9},
-  {month: '2026-03', wheel: 33, hand: 38, glazing: 14, kids: 20},
-  {month: '2026-04', wheel: 38, hand: 35, glazing: 18, kids: 27},
-  {month: '2026-05', wheel: 40, hand: 33, glazing: 22, kids: 29},
+  {month: '2026-01', spain: 30, japan: 22, kenya: 12, brazil: 8},
+  {month: '2026-02', spain: 34, japan: 31, kenya: 15, brazil: 9},
+  {month: '2026-03', spain: 33, japan: 38, kenya: 14, brazil: 20},
+  {month: '2026-04', spain: 38, japan: 35, kenya: 18, brazil: 27},
+  {month: '2026-05', spain: 40, japan: 33, kenya: 22, brazil: 29},
 ];
 export const close = [
-  {month: '2026-01', wheel: 41, hand: 40},
-  {month: '2026-02', wheel: 40, hand: 41},
-  {month: '2026-03', wheel: 42, hand: 41},
+  {month: '2026-01', spain: 41, japan: 40},
+  {month: '2026-02', spain: 40, japan: 41},
+  {month: '2026-03', spain: 42, japan: 41},
 ];
 export const euros = {style: 'currency', currency: 'EUR'};
 
@@ -123,13 +123,13 @@ export const euros = {style: 'currency', currency: 'EUR'};
 
 <Demo>
   <LineChart
-    title="Bookings by class"
-    summary="Every class grew from January to June, and wheel throwing grew most."
+    title="Orders by country"
+    summary="Orders grew in all three countries from January to June, and most of all in Spain."
     data={months}
     x="month"
     xName="Month"
     y={three}
-    unit="bookings"
+    unit="orders"
   />
 </Demo>
 
@@ -163,65 +163,65 @@ Bars are the easiest to compare. Not sure which to pick? Start here. A sideways 
 
 <Compare
   goodWhy="The longest bar comes first, so the answer is at the top."
-  good={<BarChart title="Classes booked" summary="Wheel throwing is the favorite." data={classes} x="class" xName="Class" y={{key: 'bookings', name: 'Bookings'}} direction="sideways" order="most-first" unit="bookings" />}
+  good={<BarChart title="Orders in March" summary="Most orders come from Spain." data={countries} x="country" xName="Country" y={{key: 'orders', name: 'Orders'}} direction="sideways" order="most-first" unit="orders" />}
   poorWhy="Seven groups side by side are too many to follow."
-  poor={<BarChart title="Clay used" summary="Which clay do people like most?" data={clayByMonth} x="month" xName="Month" y={clays} unit="kg" />}
+  poor={<BarChart title="Storage used" summary="Which team uses the most?" data={storageByMonth} x="month" xName="Month" y={teams} unit="GB" />}
 />
 
 ### Line chart
 
 <Compare
   goodWhy="A few lines, far enough apart to follow."
-  good={<LineChart title="Bookings by class" summary="Every class is growing." data={months} x="month" xName="Month" y={three} unit="bookings" />}
-  poorWhy="Classes have no order, so the line between them means nothing. Use a bar chart."
-  poor={<LineChart title="Classes booked" summary="Is this going down?" data={classes} x="class" xName="Class" y={{key: 'bookings', name: 'Bookings'}} unit="bookings" />}
+  good={<LineChart title="Orders by country" summary="Orders are growing in every country." data={months} x="month" xName="Month" y={three} unit="orders" />}
+  poorWhy="Countries have no order, so the line between them means nothing. Use a bar chart."
+  poor={<LineChart title="Orders in March" summary="Is this going down?" data={countries} x="country" xName="Country" y={{key: 'orders', name: 'Orders'}} unit="orders" />}
 />
 
 ### Area chart
 
 <Compare
   goodWhy="You see the total grow, and what it is made of."
-  good={<AreaChart title="All bookings" summary="We passed 100 bookings in May." data={months} x="month" xName="Month" y={three} unit="bookings" />}
+  good={<AreaChart title="All orders" summary="We passed 100 orders in May." data={months} x="month" xName="Month" y={three} unit="orders" />}
   poorWhy="Only the lowest layer starts on a straight line. The others are hard to compare."
-  poor={<AreaChart title="Clay used" summary="Which clay is growing?" data={clayByMonth} x="month" xName="Month" y={clays} unit="kg" />}
+  poor={<AreaChart title="Storage used" summary="Which team is growing?" data={storageByMonth} x="month" xName="Month" y={teams} unit="GB" />}
 />
 
 ### Pie chart
 
 <Compare
   goodWhy="Four parts, and one is clearly the largest."
-  good={<PieChart title="How people found us" summary="Almost half came through a friend." data={sources} x="source" xName="Source" y={{key: 'members', name: 'Members'}} />}
+  good={<PieChart title="How people found us" summary="Almost half came through a friend." data={sources} x="source" xName="Source" y={{key: 'customers', name: 'Customers'}} />}
   poorWhy="The parts are almost the same size. A bar chart would show the difference."
-  poor={<PieChart title="Clay sold" summary="Which clay sells best?" shape="pie" data={similar} x="clay" xName="Clay" y={{key: 'bags', name: 'Bags'}} />}
+  poor={<PieChart title="Requests by team" summary="Which team gets the most?" shape="pie" data={similar} x="team" xName="Team" y={{key: 'requests', name: 'Requests'}} />}
 />
 
 ### Sparkline
 
 <Compare
   goodWhy="The number says how many. The line says where it is going."
-  good={<p>58 bookings in June <Sparkline values={[30, 34, 42, 48, 46, 58]} /></p>}
+  good={<p>58 orders in June <Sparkline values={[30, 34, 42, 48, 46, 58]} /></p>}
   poorWhy="Without its number, nobody knows what this means."
   poor={<p><Sparkline values={[30, 34, 42, 48, 46, 58]} /></p>}
 />
 
 ### Histogram
 
-It counts for you. Give it a list, such as how long each firing took.
+It counts for you. Give it a list, such as how long each upload took.
 
 <Compare
-  goodWhy="Most firings are in the middle, and long ones are rare."
-  good={<Histogram title="How long firings take" summary="Most firings take 9 to 11 hours." data={firings} x="hours" xName="Hours" unit="firings" />}
+  goodWhy="Most uploads are in the middle, and long ones are rare."
+  good={<Histogram title="How long uploads take" summary="Most uploads take 9 to 11 seconds." data={uploads} x="seconds" xName="Seconds" unit="uploads" />}
   poorWhy="Too few ranges hide what is usual."
-  poor={<Histogram title="How long firings take" summary="What is a normal firing?" data={firings} x="hours" xName="Hours" bins={1} unit="firings" />}
+  poor={<Histogram title="How long uploads take" summary="What is a normal upload?" data={uploads} x="seconds" xName="Seconds" bins={1} unit="uploads" />}
 />
 
 ### Scatter chart
 
 <Compare
-  goodWhy="The dots climb to one side, so hotter firings take longer."
-  good={<ScatterChart title="Firing time and temperature" summary="Hotter firings take longer." data={firings} x="temperature" xName="Temperature (°C)" y="hours" yName="Hours" group="clay" name="name" />}
+  goodWhy="The dots climb to one side, so larger files take longer."
+  good={<ScatterChart title="File size and upload time" summary="Larger files take longer." data={uploads} x="size" xName="Size (MB)" y="seconds" yName="Seconds" group="kind" name="name" />}
   poorWhy="Four dots are too few to show that two things go together."
-  poor={<ScatterChart title="Firing time and temperature" summary="Do hotter firings take longer?" data={firings.slice(0, 4)} x="temperature" xName="Temperature (°C)" y="hours" yName="Hours" name="name" />}
+  poor={<ScatterChart title="File size and upload time" summary="Do larger files take longer?" data={uploads.slice(0, 4)} x="size" xName="Size (MB)" y="seconds" yName="Seconds" name="name" />}
 />
 
 ### Waterfall chart
@@ -229,8 +229,8 @@ It counts for you. Give it a list, such as how long each firing took.
 <Compare
   goodWhy="Each step starts where the last one ended."
   good={<WaterfallChart title="Our March money" summary="Rent took the largest part, and we kept €2,250." data={money} x="step" xName="Step" y={{key: 'amount', name: 'Amount'}} format={euros} />}
-  poorWhy="These classes don't lead from one to the next. Use a bar chart."
-  poor={<WaterfallChart title="Classes booked" summary="Did we end with 130 bookings?" data={classes} x="class" xName="Class" y={{key: 'bookings', name: 'Bookings'}} />}
+  poorWhy="These countries don't lead from one to the next. Use a bar chart."
+  poor={<WaterfallChart title="Orders in March" summary="Did we end with 130 orders?" data={countries} x="country" xName="Country" y={{key: 'orders', name: 'Orders'}} />}
 />
 
 ### Treemap chart
@@ -238,10 +238,10 @@ It counts for you. Give it a list, such as how long each firing took.
 Each box is a part, and a bigger box is a bigger part. Groups share a color and stay together. Use it when you have too many parts for a pie chart.
 
 <Compare
-  goodWhy="A few large boxes stand out, and you see which family they belong to."
-  good={<TreemapChart title="Clay in stock" summary="Stoneware takes up half of our shelves." data={clayInStock} x="clay" xName="Clay" y={{key: 'kilos', name: 'Kilos'}} group="family" groupName="Family" unit="kg" />}
+  goodWhy="A few large boxes stand out, and you see which kind they belong to."
+  good={<TreemapChart title="Storage by folder" summary="Videos take up more than half of the storage." data={storage} x="folder" xName="Folder" y={{key: 'gigabytes', name: 'Gigabytes'}} group="kind" groupName="Kind" unit="GB" />}
   poorWhy="Three boxes of almost the same size. A bar chart would show which is biggest."
-  poor={<TreemapChart title="Tools sold" summary="Which tool sells best?" data={tools} x="tool" xName="Tool" y={{key: 'sold', name: 'Sold'}} />}
+  poor={<TreemapChart title="Supplies sold" summary="What sells best?" data={supplies} x="item" xName="Item" y={{key: 'sold', name: 'Sold'}} />}
 />
 
 ### Sankey chart
@@ -250,9 +250,9 @@ Bands run from one step to the next. A thicker band is a larger amount. Point at
 
 <Compare
   goodWhy="You see where people come from, and where you lose them."
-  good={<SankeyChart title="From first visit to course" summary="Almost half of the people leave after a trial class." data={visits} from="from" fromName="From" to="to" toName="To" y={{key: 'people', name: 'People'}} unit="people" />}
+  good={<SankeyChart title="From first visit to paid plan" summary="Almost half of the people leave after a free trial." data={visits} from="from" fromName="From" to="to" toName="To" y={{key: 'people', name: 'People'}} unit="people" />}
   poorWhy="One band between two steps is just a number. Write it as text."
-  poor={<SankeyChart title="Trial class to course" summary="120 people went on." data={oneStep} from="from" to="to" y="people" size="small" />}
+  poor={<SankeyChart title="Free trial to paid plan" summary="120 people went on." data={oneStep} from="from" to="to" y="people" size="small" />}
 />
 
 ### Ranking chart
@@ -260,10 +260,10 @@ Bands run from one step to the next. A thicker band is a larger amount. Point at
 Number 1 is at the top. The chart works out the places from your numbers.
 
 <Compare
-  goodWhy="Kids’ club climbs from fourth to third, and everyone can see when."
-  good={<RankingChart title="Most popular classes" summary="Hand building was first in March, and wheel throwing won it back." data={popular} x="month" xName="Month" y={[...three, {key: 'kids', name: 'Kids’ club'}]} unit="bookings" />}
-  poorWhy="These two are one booking apart. A ranking makes that look like a big change."
-  poor={<RankingChart title="Most popular classes" summary="Who is winning?" data={close} x="month" xName="Month" y={three.slice(0, 2)} unit="bookings" />}
+  goodWhy="Brazil climbs from fourth to third, and everyone can see when."
+  good={<RankingChart title="Countries with the most orders" summary="Japan was first in March, and Spain won it back." data={popular} x="month" xName="Month" y={[...three, {key: 'brazil', name: 'Brazil'}]} unit="orders" />}
+  poorWhy="These two are one order apart. A ranking makes that look like a big change."
+  poor={<RankingChart title="Countries with the most orders" summary="Who is winning?" data={close} x="month" xName="Month" y={three.slice(0, 2)} unit="orders" />}
 />
 
 ## Best practices
@@ -361,9 +361,9 @@ The title says what the chart shows. The summary says what to notice.
 
 | Instead of | Write |
 |------------|-------|
-| Bookings data | Bookings by class |
-| This chart shows our bookings. | Wheel throwing grew most. |
-| val_2 | Hand building |
+| Orders data | Orders by country |
+| This chart shows our orders. | Orders grew most in Spain. |
+| val_2 | Japan |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -374,21 +374,21 @@ The title says what the chart shows. The summary says what to notice.
 import '@superuikit/tokens/css';
 import { BarChart } from '@superuikit/components';
 
-const classes = [
-  { class: 'Wheel throwing', bookings: 42 },
-  { class: 'Hand building', bookings: 31 },
-  { class: 'Glazing', bookings: 18 },
+const countries = [
+  { country: 'Spain', orders: 42 },
+  { country: 'Japan', orders: 31 },
+  { country: 'Kenya', orders: 18 },
 ];
 
-export function ClassesBooked() {
+export function OrdersByCountry() {
   return (
     <BarChart
-      title="Classes booked"
-      summary="Wheel throwing is the most popular class, with 42 bookings."
-      data={classes}
-      x="class"
-      y="bookings"
-      unit="bookings"
+      title="Orders by country"
+      summary="Most orders come from Spain: 42 of 91."
+      data={countries}
+      x="country"
+      y="orders"
+      unit="orders"
     />
   );
 }
@@ -401,7 +401,7 @@ export function ClassesBooked() {
 - Never replace a missing number with `0`. Leave it out, or pass `null`.
 - Use `Date` objects for moments, and text such as `'2026-03-14'` or `'2026-03'` for days and months.
 - Set `locale` and `timeZone` when a server makes the page. Without them, it draws with `en-US` and UTC until the browser takes over.
-- Use `y={{ key: 'hand', name: 'Hand building' }}` when the column name isn't what people should read.
+- Use `y={{ key: 'japan', name: 'Japan' }}` when the column name isn't what people should read.
 - Set `color` to keep a group in the same color on every chart.
 - Always put a `Sparkline` next to its number.
 
@@ -411,17 +411,17 @@ Several groups, with dates:
 
 ```tsx
 <LineChart
-  title="Bookings by class"
-  summary="Every class grew from January to March."
+  title="Orders by country"
+  summary="Orders grew in both countries from January to March."
   data={[
-    { month: '2026-01', wheel: 30, hand: 22 },
-    { month: '2026-02', wheel: 34, hand: null },
-    { month: '2026-03', wheel: 42, hand: 28 },
+    { month: '2026-01', spain: 30, japan: 22 },
+    { month: '2026-02', spain: 34, japan: null },
+    { month: '2026-03', spain: 42, japan: 28 },
   ]}
   x="month"
   y={[
-    { key: 'wheel', name: 'Wheel throwing' },
-    { key: 'hand', name: 'Hand building' },
+    { key: 'spain', name: 'Spain' },
+    { key: 'japan', name: 'Japan' },
   ]}
 />
 ```
@@ -433,8 +433,8 @@ A waterfall. `total: true` starts at zero, and works out its own number if you l
   title="Our March money"
   summary="We kept €900 of the €4,200 we earned."
   data={[
-    { step: 'Class fees', amount: 4200, total: true },
-    { step: 'Clay', amount: -1100 },
+    { step: 'Orders', amount: 4200, total: true },
+    { step: 'Shipping', amount: -1100 },
     { step: 'Rent', amount: -2200 },
     { step: 'Left over', total: true },
   ]}
@@ -448,12 +448,12 @@ A flow chart. Each row is a band, and the same name in both columns is the same 
 
 ```tsx
 <SankeyChart
-  title="From first visit to course"
-  summary="Most people who visit book a trial class."
+  title="From first visit to paid plan"
+  summary="Most people who start a free trial choose a paid plan."
   data={[
-    { from: 'Website', to: 'Trial class', people: 140 },
-    { from: 'Trial class', to: 'Course', people: 90 },
-    { from: 'Trial class', to: 'Left', people: 50 },
+    { from: 'Website', to: 'Free trial', people: 140 },
+    { from: 'Free trial', to: 'Paid plan', people: 90 },
+    { from: 'Free trial', to: 'Left', people: 50 },
   ]}
   from="from"
   to="to"
@@ -465,16 +465,16 @@ A ranking. Pass the numbers, not the places:
 
 ```tsx
 <RankingChart
-  title="Most popular classes"
-  summary="Hand building passed wheel throwing in February."
+  title="Countries with the most orders"
+  summary="Japan passed Spain in February."
   data={[
-    { month: '2026-01', wheel: 30, hand: 22 },
-    { month: '2026-02', wheel: 31, hand: 38 },
+    { month: '2026-01', spain: 30, japan: 22 },
+    { month: '2026-02', spain: 31, japan: 38 },
   ]}
   x="month"
   y={[
-    { key: 'wheel', name: 'Wheel throwing' },
-    { key: 'hand', name: 'Hand building' },
+    { key: 'spain', name: 'Spain' },
+    { key: 'japan', name: 'Japan' },
   ]}
 />
 ```
@@ -484,7 +484,7 @@ If the fastest time wins, set `order="least-first"`. If your numbers are places 
 One word for 1 and another for the rest:
 
 ```tsx
-<BarChart {...chart} unit={(count) => (count === 1 ? 'booking' : 'bookings')} />
+<BarChart {...chart} unit={(count) => (count === 1 ? 'order' : 'orders')} />
 ```
 
 ## Props
@@ -509,7 +509,7 @@ One word for 1 and another for the rest:
 | Bubbles | `<ScatterChart bubble="pieces" />` |
 | Waterfall chart | `<WaterfallChart />` |
 | Treemap chart | `<TreemapChart />` |
-| Treemap with groups | `<TreemapChart group="family" />` |
+| Treemap with groups | `<TreemapChart group="kind" />` |
 | Sankey chart | `<SankeyChart />` |
 | Ranking chart | `<RankingChart />` |
 
@@ -517,8 +517,8 @@ Every chart except `Sparkline` takes these:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `title` | `string` | Required | What the chart shows, such as "Classes booked". |
-| `summary` | `string` | Required | One sentence that says what people should notice, such as "Bookings doubled from March to June". |
+| `title` | `string` | Required | What the chart shows, such as "Orders by country". |
+| `summary` | `string` | Required | One sentence that says what people should notice, such as "Orders doubled from March to June". |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` |  | Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text. |
 | `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How tall the chart is. Sideways bars grow with their rows instead. |
 | `loading` | `boolean` |  | Shows that the numbers are on their way. A chart that is already there stays, but fades. |
@@ -527,7 +527,7 @@ Every chart except `Sparkline` takes these:
 | `defaultView` | `'chart' \| 'table'` | `'chart'` | What to show first. |
 | `onViewChange` | `(view: ChartView) => void` |  | Called when someone presses "Show as table" or "Show as chart". |
 | `format` | `ChartNumberFormat` |  | How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function. |
-| `unit` | `ChartUnit` |  | What is counted, such as "bookings", or a function that picks "booking" for 1. It follows the number in the details. |
+| `unit` | `ChartUnit` |  | What is counted, such as "orders", or a function that picks "order" for 1. It follows the number in the details. |
 | `locale` | `string` | The page's, then the reader's | A language tag such as 'de-DE', for numbers and dates. |
 | `labels` | `Partial<ChartLabels>` |  | Replaces the words in the chart. |
 
@@ -609,7 +609,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `yName` | `string` | `y`, with a capital letter | What those numbers are. Shown on the chart. |
 | `bubble` | `string` |  | Turns the dots into bubbles: the column whose numbers set their size. |
 | `bubbleName` | `string` | `bubble`, with a capital letter | What those numbers are. |
-| `group` | `string` |  | The column that puts dots into groups, such as a type of clay. |
+| `group` | `string` |  | The column that puts dots into groups, such as a type of file. |
 | `name` | `string` |  | The column with the name of each dot. |
 | `xFormat` | `ChartNumberFormat` |  | How to write the numbers along the bottom. |
 | `yFormat` | `ChartNumberFormat` |  | How to write the numbers up the side. |
@@ -634,7 +634,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `x` | `string` | Required | The column with the names of the boxes. |
 | `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `y` | `string \| ChartSeries` | Required | The column with the numbers that set the size of each box. |
-| `group` | `string` |  | The column that puts boxes into groups, such as a type of clay. Boxes of a group sit together. |
+| `group` | `string` |  | The column that puts boxes into groups, such as a type of file. Boxes of a group sit together. |
 | `groupName` | `string` | `group`, with a capital letter | What to call that column in the table. |
 
 ### SankeyChart {#sankeychart-props}
@@ -675,7 +675,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 - Left and right arrow keys move between points, as you see them. Up and down move between groups. Home and End go to the first and last point.
 - In a flow chart, up and down move between steps. Right goes through the bands that leave a step, and left goes back.
 - Escape closes the details without closing a dialog around the chart.
-- Each point is spoken with its name, group and number, such as “June, Hand building, 36 bookings”. Hover is not spoken.
+- Each point is spoken with its name, group and number, such as “June, Japan, 36 orders”. Hover is not spoken.
 - A tap shows the same details as the mouse. They stay until the next tap.
 - Lines and shapes have at least 3:1 contrast with the page. Fills have patterns, lines have shapes, and high contrast mode adds dashes.
 - `Sparkline` has `aria-hidden="true"`.

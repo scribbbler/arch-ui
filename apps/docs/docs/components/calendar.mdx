@@ -31,14 +31,14 @@ export const march = (day) => new Date(2026, 2, day);
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <Calendar aria-label="Class date" defaultValue={march(12)} minDate={march(4)} isDateBlocked={(date) => date.getDay() === 0} />
+  <Calendar aria-label="Pickup date" defaultValue={march(12)} minDate={march(4)} isDateBlocked={(date) => date.getDay() === 0} />
 </Demo>
 
 A calendar stays open on the page. People see the days next to each other, and which ones are taken.
 
 ## When to use
 
-- Choosing a date is the main thing on the page, such as booking a class.
+- Choosing a date is the main thing on the page, such as planning a pickup.
 - It helps to see weekdays, or which days are free.
 
 ## When to use something else
@@ -53,14 +53,14 @@ A calendar stays open on the page. People see the days next to each other, and w
 
 ### Blocked days
 
-Blocked days are crossed out. Say on the page why they are blocked. "The studio is closed on Sundays" is enough.
+Blocked days are crossed out. Say on the page why they are blocked. "We are closed on Sundays" is enough.
 
 ### Marked days
 
 A dot says that something is on that day. Tell people nearby what it means.
 
 <Demo>
-  <Calendar aria-label="Your classes" cellSize="compact" defaultValue={march(12)} getDayMark={(date) => ([10, 17, 24].includes(date.getDate()) ? 'Raku class' : null)} />
+  <Calendar aria-label="Your meetings" cellSize="compact" defaultValue={march(12)} getDayMark={(date) => ([10, 17, 24].includes(date.getDate()) ? 'Team meeting' : null)} />
 </Demo>
 
 ### Range
@@ -68,7 +68,7 @@ A dot says that something is on that day. Tell people nearby what it means.
 People choose the first day, then the last. The days between fill in as they go. If they start with the last day, that works too.
 
 <Demo>
-  <RangeCalendar aria-label="Studio rental" months={2} defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} />
+  <RangeCalendar aria-label="Vacation" months={2} defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} />
 </Demo>
 
 A range can't go over a blocked day. A new choice behind one starts again from there.
@@ -175,8 +175,8 @@ A header with the month and two arrows, a row of weekdays, and the days. A small
 
 | Instead of | Write |
 |------------|-------|
-| Date selection | Class date |
-| Unavailable | The studio is closed on Sundays |
+| Date selection | Pickup date |
+| Unavailable | We are closed on Sundays |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -188,11 +188,11 @@ import '@superuikit/tokens/css';
 import { useState } from 'react';
 import { Calendar } from '@superuikit/components';
 
-export function ClassDate() {
+export function PickupDate() {
   const [date, setDate] = useState<Date | null>(null);
   return (
     <Calendar
-      aria-label="Class date"
+      aria-label="Pickup date"
       value={date}
       onChange={setDate}
       minDate={new Date()}

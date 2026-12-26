@@ -28,9 +28,9 @@ export const Days = () => {
   return <ButtonGroup mode="checkbox" aria-label="Days" overflow="wrap" selected={days} onChange={(_, i) => setDays(days.includes(i) ? days.filter((d) => d !== i) : [...days, i])}>{['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day) => <Button key={day}>{day}</Button>)}</ButtonGroup>;
 };
 
-export const Clays = ({overflow}) => {
+export const Topics = ({overflow}) => {
   const [selected, setSelected] = useState(0);
-  return <ButtonGroup aria-label="Clay" overflow={overflow} selected={selected} onChange={(_, i) => setSelected(i)}>{['Stoneware', 'Porcelain', 'Earthenware', 'Raku', 'Terracotta', 'Bone china', 'Slipware', 'Majolica'].map((clay) => <Button key={clay}>{clay}</Button>)}</ButtonGroup>;
+  return <ButtonGroup aria-label="Topic" overflow={overflow} selected={selected} onChange={(_, i) => setSelected(i)}>{['News', 'Politics', 'Business', 'Science', 'Technology', 'Culture', 'Sports', 'Weather'].map((topic) => <Button key={topic}>{topic}</Button>)}</ButtonGroup>;
 };
 
 <PageHeader />
@@ -77,16 +77,16 @@ Lines work well on a gray or busy page. Without padding, the words line up with 
 <Demo>
   <ButtonGroup isOutlined defaultSelected={0} aria-label="Time of day"><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>
   <br />
-  <ButtonGroup kind="minimal" aria-label="This class"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
+  <ButtonGroup kind="minimal" aria-label="This page"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
 </Demo>
 
 ### Small screens
 
 Let a long group go on a new line, so people see every choice. Where there is only room for one line, let it scroll. The edge fades to show that there is more.
 
-<Demo><Clays overflow="wrap" /></Demo>
+<Demo><Topics overflow="wrap" /></Demo>
 
-<Demo><Clays overflow="scroll" /></Demo>
+<Demo><Topics overflow="scroll" /></Demo>
 
 ## Best practices
 

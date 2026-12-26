@@ -36,7 +36,7 @@ export const Kept = ({as: As, start = null, ...props}) => {
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <Field label="Class starts" id="tp-one"><Kept as={Timepicker} id="tp-one" start="09:30 AM" allowTyping clearable /></Field>
+  <Field label="Meeting starts" id="tp-one"><Kept as={Timepicker} id="tp-one" start="09:30 AM" allowTyping clearable /></Field>
 </Demo>
 
 A time picker takes a time of day. The list shows the usual times, and people can type any other.
@@ -65,7 +65,7 @@ A time picker takes a time of day. The list shows the usual times, and people ca
 Set the first and last time. Typed times outside get an explanation.
 
 <Demo>
-  <Field label="Kiln slot, 9 to 5" id="tp-limits"><Kept as={Timepicker} id="tp-limits" allowTyping minTime="09:00" maxTime="17:00" /></Field>
+  <Field label="Delivery, 9 to 5" id="tp-limits"><Kept as={Timepicker} id="tp-limits" allowTyping minTime="09:00" maxTime="17:00" /></Field>
 </Demo>
 
 ### Length of time
@@ -73,7 +73,7 @@ Set the first and last time. Typed times outside get an explanation.
 For an end time, tell the field when it starts. The list then shows the length of each choice.
 
 <Demo>
-  <Field label="Class ends (starts at 10)" id="tp-end"><Kept as={Timepicker} id="tp-end" startTime="10:00 AM" /></Field>
+  <Field label="Meeting ends (starts at 10)" id="tp-end"><Kept as={Timepicker} id="tp-end" startTime="10:00 AM" /></Field>
 </Demo>
 
 ### Device control
@@ -169,12 +169,12 @@ A field people can type in, with a list or a wheel that opens under it.
 
 ## Content guidelines
 
-- Say what happens at that time, like "Class starts".
+- Say what happens at that time, like "Meeting starts".
 - In an error, show a time that works.
 
 | Instead of | Write |
 |------------|-------|
-| Time | Class starts |
+| Time | Meeting starts |
 | Invalid input | Write a time like 09:00 AM |
 | Timezone offset | Time zone |
 
@@ -188,11 +188,11 @@ import '@superuikit/tokens/css';
 import { useState } from 'react';
 import { Timepicker } from '@superuikit/components';
 
-export function ClassStart() {
+export function MeetingStart() {
   const [time, setTime] = useState<string | null>(null);
   return (
     <>
-      <label htmlFor="start">Class starts</label>
+      <label htmlFor="start">Meeting starts</label>
       <Timepicker id="start" allowTyping value={time} onChange={setTime} minTime="09:00" maxTime="17:00" />
     </>
   );

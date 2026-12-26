@@ -22,7 +22,7 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <AiPrompt label="Ask about classes, wheels or glazes" note="AI can make mistakes. Check what matters." onSend={() => {}} />
+  <AiPrompt label="Ask about projects, files or your account" note="AI can make mistakes. Check what matters." onSend={() => {}} />
 </Demo>
 
 Enter sends. Shift and Enter together start a new line. The box grows with the text.
@@ -44,13 +44,13 @@ For a normal comment or a message to a person, use a [textarea](/components/text
 While an answer comes in, Stop takes the place of Send. People can already write the next question.
 
 <Demo>
-  <AiPrompt label="Ask about classes, wheels or glazes" defaultValue="And a glaze firing?" onSend={() => {}} onStop={() => {}} isWorking />
+  <AiPrompt label="Ask about projects, files or your account" defaultValue="And for a whole folder?" onSend={() => {}} onStop={() => {}} isWorking />
 </Demo>
 
 ### Suggestions as a list
 
 <Demo>
-  <AiSuggestions label="Try asking" items={['Which class is best for a beginner?', 'How long does a firing take?', 'Is the blue glaze safe for food?']} onSelect={() => {}} />
+  <AiSuggestions label="Try asking" items={['How do I share a file?', 'Who can see my projects?', 'How do I change my password?']} onSelect={() => {}} />
 </Demo>
 
 Show three or four, and test that each gets a good answer.
@@ -58,7 +58,7 @@ Show three or four, and test that each gets a good answer.
 ### Suggestions in a row
 
 <Demo>
-  <AiSuggestions layout="inline" items={['When is the next firing?', 'How do I book a wheel?']} onSelect={() => {}} />
+  <AiSuggestions layout="inline" items={['Can I set an end date?', 'How do I stop sharing?']} onSelect={() => {}} />
 </Demo>
 
 ## Best practices
@@ -138,8 +138,8 @@ A label, the box with the text and the Send button inside, and a small note belo
 
 | Instead of | Write |
 |------------|-------|
-| Type here | Ask about classes, wheels or glazes |
-| Learn about firing | How long does a firing take? |
+| Type here | Ask about projects, files or your account |
+| Learn about sharing | How do I share a file? |
 | AI-generated content may be inaccurate | AI can make mistakes. Check what matters. |
 
 </TabItem>
@@ -157,12 +157,12 @@ interface Props {
   isWorking: boolean;
 }
 
-export function AskTheStudio({ onAsk, onStop, isWorking }: Props) {
+export function AskForHelp({ onAsk, onStop, isWorking }: Props) {
   return (
     <>
-      <AiSuggestions items={['How long does a firing take?']} onSelect={onAsk} />
+      <AiSuggestions items={['How do I share a file?']} onSelect={onAsk} />
       <AiPrompt
-        label="Ask about classes, wheels or glazes"
+        label="Ask about projects, files or your account"
         note="AI can make mistakes. Check what matters."
         onSend={onAsk}
         onStop={onStop}

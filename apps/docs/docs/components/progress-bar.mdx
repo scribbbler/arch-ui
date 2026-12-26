@@ -18,7 +18,7 @@ export const Demo = ({children}) => (
 );
 
 export const Column = ({children}) => <div style={{display: 'grid', gap: 'var(--spacing-24)'}}>{children}</div>;
-export const Photo = ({children}) => <div style={{padding: '96px 16px 16px', background: `url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`}}>{children}</div>;
+export const Photo = ({children}) => <div style={{padding: '96px 16px 16px', background: `url(${useBaseUrl('/img/components/landscape.svg')}) center / cover`}}>{children}</div>;
 
 <PageHeader />
 
@@ -37,7 +37,7 @@ It shows what is happening, and how far it is.
 | **Steps** | You can count the parts, like four questions. |
 | **Indeterminate** | You don't know how long it takes. |
 
-<Demo><Column><ProgressBar label="Your profile" steps={4} max={4} value={2} showLabel /><ProgressBar label="Loading classes" indeterminate /></Column></Demo>
+<Demo><Column><ProgressBar label="Your profile" steps={4} max={4} value={2} showLabel /><ProgressBar label="Loading messages" indeterminate /></Column></Demo>
 
 ## When to use something else
 
@@ -61,9 +61,9 @@ The bar turns red. Say what went wrong and what people can do now.
 
 ### Warning
 
-Turn it yellow when people should act soon, such as when a shelf is almost full. Say it in words too.
+Turn it yellow when people should act soon, such as when the storage is almost full. Say it in words too.
 
-<Demo><ProgressBar label="Shelf space" value={92} tone="warning" showLabel labels={{ value: () => 'Almost full: 2 places left' }} /></Demo>
+<Demo><ProgressBar label="Storage" value={92} tone="warning" showLabel labels={{ value: () => 'Almost full: 2 GB left' }} /></Demo>
 
 ### On a photo
 
@@ -189,12 +189,12 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 
 ```tsx
 <ProgressBar
-  label="Kiln temperature"
-  min={20}
-  max={1240}
-  value={870}
+  label="Steps today"
+  min={0}
+  max={8000}
+  value={5200}
   showLabel
-  labels={{ value: (percent, value) => `${value} of 1240 degrees` }}
+  labels={{ value: (percent, value) => `${value} of 8000 steps` }}
 />
 ```
 

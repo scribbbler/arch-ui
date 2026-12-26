@@ -23,14 +23,14 @@ export const Demo = ({children}) => (
 );
 
 export const Choices = () => {
-  const [on, setOn] = useState({clay: true, apron: false});
+  const [on, setOn] = useState({insurance: true, gift: false});
   const box = (name) => <Checkbox checked={on[name]} onChange={(e) => setOn({...on, [name]: e.target.checked})} />;
-  return <List><ListItem control={box('clay')} controlPlacement="start"><ListItemLabel description="2 kg of stoneware">Clay</ListItemLabel></ListItem><ListItem control={box('apron')} controlPlacement="start"><ListItemLabel description="One size">Apron</ListItemLabel></ListItem></List>;
+  return <List><ListItem control={box('insurance')} controlPlacement="start"><ListItemLabel description="Covers loss and damage">Insurance</ListItemLabel></ListItem><ListItem control={box('gift')} controlPlacement="start"><ListItemLabel description="With a card">Gift wrap</ListItemLabel></ListItem></List>;
 };
 
 export const Mixed = () => {
   const [on, setOn] = useState(true);
-  return <List><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 18:00">Wheel throwing</ListItemLabel></ListItem><ListItem href="#details" artwork={<ScheduleIcon />} endEnhancer={<ChevronRightIcon size={20} />}><ListItemLabel description="Clay, tools, parking">What to bring</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />} control={<Toggle checked={on} onChange={(e) => setOn(e.target.checked)} />}><ListItemLabel description="A day before class">Remind me</ListItemLabel></ListItem></List>;
+  return <List><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel></ListItem><ListItem href="#details" artwork={<ScheduleIcon />} endEnhancer={<ChevronRightIcon size={20} />}><ListItemLabel description="Agenda, slides, notes">What to read first</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />} control={<Toggle checked={on} onChange={(e) => setOn(e.target.checked)} />}><ListItemLabel description="An hour before">Remind me</ListItemLabel></ListItem></List>;
 };
 
 <PageHeader />
@@ -70,11 +70,11 @@ A checkbox is small. In a row with a control, people can press the name, the pic
 
 They work on their own, so pressing "Reserve" doesn't open the row.
 
-<Demo><List><ListItem href="#kiln" artwork={<ScheduleIcon />} endEnhancer={<><Button size="compact" kind="secondary">Reserve</Button><Button size="compact" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large kiln</ListItemLabel></ListItem></List></Demo>
+<Demo><List><ListItem href="#large-room" artwork={<ScheduleIcon />} endEnhancer={<><Button size="compact" kind="secondary">Reserve</Button><Button size="compact" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large room</ListItemLabel></ListItem></List></Demo>
 
 ### Disabled
 
-<Demo><List><ListItem href="#raku" disabled artwork={<ScheduleIcon />}><ListItemLabel description="Sold out, next one in May">Raku evening</ListItemLabel></ListItem></List></Demo>
+<Demo><List><ListItem href="#concert" disabled artwork={<ScheduleIcon />}><ListItemLabel description="Sold out, next one in May">Concert in the park</ListItemLabel></ListItem></List></Demo>
 
 ## Best practices
 
@@ -83,7 +83,7 @@ They work on their own, so pressing "Reserve" doesn't open the row.
 
 ## Accessibility
 
-The name of the row is the name of the link, button or choice. Make sure it makes sense by itself: "Large kiln", not "More".
+The name of the row is the name of the link, button or choice. Make sure it makes sense by itself: "Large room", not "More".
 
 ## Related components
 
@@ -160,7 +160,7 @@ A picture or icon at the start, a label with a description under it, and somethi
 
 | Instead of | Write |
 |------------|-------|
-| More | Large kiln |
+| More | Large room |
 | Unavailable | Full until May |
 
 </TabItem>
@@ -174,14 +174,14 @@ import '@superuikit/tokens/css';
 import { Checkbox, List, ListItem, ListItemLabel } from '@superuikit/components';
 
 export function Extras() {
-  const [apron, setApron] = useState(false);
+  const [isGift, setIsGift] = useState(false);
   return (
     <List>
-      <ListItem href="/kiln">
-        <ListItemLabel description="Free on Friday">Large kiln</ListItemLabel>
+      <ListItem href="/rooms/large">
+        <ListItemLabel description="Free on Friday">Large room</ListItemLabel>
       </ListItem>
-      <ListItem control={<Checkbox checked={apron} onChange={(e) => setApron(e.target.checked)} />}>
-        <ListItemLabel description="One size">Apron</ListItemLabel>
+      <ListItem control={<Checkbox checked={isGift} onChange={(e) => setIsGift(e.target.checked)} />}>
+        <ListItemLabel description="With a card">Gift wrap</ListItemLabel>
       </ListItem>
     </List>
   );
@@ -200,7 +200,7 @@ export function Extras() {
 ### Router links
 
 ```tsx
-<ListItem href="/kiln" linkAs={RouterLink}>Large kiln</ListItem>
+<ListItem href="/rooms/large" linkAs={RouterLink}>Large room</ListItem>
 ```
 
 `linkAs` gets `href`, `target`, `className` and `aria-labelledby`, and must pass them to the link.

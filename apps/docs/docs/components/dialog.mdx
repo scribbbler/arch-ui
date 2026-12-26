@@ -35,8 +35,8 @@ export const Show = ({label, children}) => {
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <Show label="Delete recipe">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" icon={<DeleteIcon />} title="Delete this recipe?" confirmLabel="Delete recipe" cancelLabel="Keep it">Everyone in the studio loses access to it.</Dialog>
+  <Show label="Delete file">{(isOpen, close) => (
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" icon={<DeleteIcon />} title="Delete this file?" confirmLabel="Delete file" cancelLabel="Keep it">Everyone in the project loses access to it.</Dialog>
   )}</Show>
 </Demo>
 
@@ -53,10 +53,10 @@ A dialog stops people for a moment. Use it only when that's worth it.
 
 <Demo>
   <Show label="One button">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} size="small" showCancel={false} confirmLabel="Got it" title="Your pots are done">Collect them from shelf 4 this week.</Dialog>
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} size="small" showCancel={false} confirmLabel="Got it" title="Your export is ready">You can download it for seven days.</Dialog>
   )}</Show>
   <Show label="Three buttons">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} onAlternative={close} alternativeLabel="Don’t save" confirmLabel="Save" title="Save your recipe?">You changed the glaze.</Dialog>
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} onAlternative={close} alternativeLabel="Don’t save" confirmLabel="Save" title="Save your changes?">You changed the title and the due date.</Dialog>
   )}</Show>
 </Demo>
 
@@ -66,7 +66,7 @@ A dialog stops people for a moment. Use it only when that's worth it.
 |------|-----|
 | A form, or more than a few lines | [Modal](/components/modal) |
 | News that doesn't need an answer | [Toast](/components/toast) or [Snackbar](/components/snackbar) |
-| Something about one part of the page | [Popover](/components/popover) |
+| Something about one thing on the page | [Popover](/components/popover) |
 
 ## Behavior
 
@@ -76,7 +76,7 @@ If the answer can wait, put the question in a corner. People keep working, and a
 
 <Demo>
   <Show label="Ask in the corner">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom-end" isBlocking={false} size="small" cancelLabel="Not now" confirmLabel="Rate it" title="How was your class?">It takes a few seconds.</Dialog>
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom-end" isBlocking={false} size="small" cancelLabel="Not now" confirmLabel="Rate it" title="How was the video call?">It takes a few seconds.</Dialog>
   )}</Show>
 </Demo>
 
@@ -86,7 +86,7 @@ At the top or the bottom, a dialog leaves the middle of the page free. That help
 
 <Demo>
   <Show label="Ask at the bottom">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom" isBlocking={false} size="small" cancelLabel="Undo" confirmLabel="Keep it" title="Keep this layout?">You moved three shelves.</Dialog>
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom" isBlocking={false} size="small" cancelLabel="Undo" confirmLabel="Keep it" title="Keep this layout?">You moved three columns.</Dialog>
   )}</Show>
 </Demo>
 
@@ -183,13 +183,13 @@ On a window under 600px wide it leaves 16px at each side. The picture is 240px h
 
 The title is the question. The main button repeats its verb.
 
-- Name the thing in the title, so people know which recipe goes away.
+- Name the thing in the title, so people know which file goes away.
 - In the text, say what people lose, and if they can get it back.
 
 | Instead of | Write |
 |------------|-------|
-| Are you sure? | Delete this recipe? |
-| Yes / No | Delete recipe / Keep it |
+| Are you sure? | Delete this file? |
+| Yes / No | Delete file / Keep it |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -202,11 +202,11 @@ import '@superuikit/tokens/css';
 import { Button, Dialog } from '@superuikit/components';
 import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
 
-export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
+export function DeleteFile({ onDelete }: { onDelete: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete recipe</Button>
+      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete file</Button>
       <Dialog
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
@@ -216,11 +216,11 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
         }}
         variant="danger"
         icon={<DeleteIcon />}
-        title="Delete this recipe?"
-        confirmLabel="Delete recipe"
+        title="Delete this file?"
+        confirmLabel="Delete file"
         cancelLabel="Keep it"
       >
-        Everyone in the studio loses access to it.
+        Everyone in the project loses access to it.
       </Dialog>
     </>
   );

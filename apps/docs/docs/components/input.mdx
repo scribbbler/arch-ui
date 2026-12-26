@@ -20,8 +20,8 @@ export const Demo = ({children}) => (
 );
 
 export const Search = (props) => {
-  const [text, setText] = useState('Celadon');
-  return <Input aria-label="Find a glaze" clearable leftElement={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} {...props} />;
+  const [text, setText] = useState('Budget');
+  return <Input aria-label="Find a file" clearable leftElement={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} {...props} />;
 };
 
 <PageHeader />
@@ -57,7 +57,7 @@ A clear button shows up as soon as there is text.
 ### Password
 
 <Demo>
-  <FormControl><FormLabel>Password</FormLabel><Input type="password" autoComplete="current-password" revealable defaultValue="celadon-9" /></FormControl>
+  <FormControl><FormLabel>Password</FormLabel><Input type="password" autoComplete="current-password" revealable defaultValue="blue-lake-9" /></FormControl>
 </Demo>
 
 ### Loading
@@ -71,7 +71,7 @@ People can keep typing while it loads.
 A sign before or after the text saves a question.
 
 <Demo>
-  <FormControl><FormLabel>Price of the mug</FormLabel><Input leftElement="€" inputMode="decimal" defaultValue="24" /></FormControl>
+  <FormControl><FormLabel>Price</FormLabel><Input leftElement="€" inputMode="decimal" defaultValue="24" /></FormControl>
 </Demo>
 
 ## Best practices
@@ -161,7 +161,7 @@ A box people type in. An icon can sit at either end, and a Clear or Show button 
 Use one to three words for the name. Leave out "Enter your".
 
 - Capitalize only the first word, and leave off the colon.
-- Put an example in the hint, like "mia@kiln.example".
+- Put an example in the hint, like "mia@example.com".
 
 | Instead of | Write |
 |------------|-------|
@@ -182,7 +182,7 @@ export function EmailField() {
     <FormControl id="email" required>
       <FormLabel>Email</FormLabel>
       <Input type="email" name="email" autoComplete="email" />
-      <FormHelperText>We'll send your booking here.</FormHelperText>
+      <FormHelperText>We'll send your receipt here.</FormHelperText>
     </FormControl>
   );
 }
@@ -200,7 +200,7 @@ export function EmailField() {
 
 ```tsx
 <Input
-  aria-label="Find a glaze"
+  aria-label="Find a file"
   leftElement={<SearchIcon />}
   clearable
   loading={isSearching}

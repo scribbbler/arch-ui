@@ -2,7 +2,7 @@
 sidebar_label: Segmented control
 title: "Segmented control"
 description: "A segmented control switches between a few ways to see the same thing."
-instead: "Does each part have different things in it? Use [tabs](/components/tabs)."
+instead: "Does each option show different content? Use [tabs](/components/tabs)."
 keywords: [switch view, toggle group, button group]
 hide_title: true
 ---
@@ -48,7 +48,7 @@ export const VIEWS = [
 | **Icons only** | There's little room, and everyone knows the icons |
 | **Description** | A number helps people choose |
 
-<Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 classes' }, { id: 'week', label: 'Week', description: '12 classes' }]} /></Demo>
+<Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 meetings' }, { id: 'week', label: 'Week', description: '12 meetings' }]} /></Demo>
 
 ## When to use something else
 
@@ -72,7 +72,7 @@ export const VIEWS = [
 
 ## Related components
 
-- [Tabs](/components/tabs): switches between parts of one page
+- [Tabs](/components/tabs): switches between sections of one page
 - [Button group](/components/button-group): a few buttons side by side
 - [Radio](/components/radio): one choice from a few
 

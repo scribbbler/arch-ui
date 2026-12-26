@@ -24,7 +24,7 @@ export const Phone = ({ children, label, map, scrolls }) => (
   <div {...(scrolls ? { className: 'docs-scroll-example', tabIndex: 0, role: 'group', 'aria-label': 'Example you can scroll' } : {})} style={{position: 'relative', width: 320, height: 220, overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)', background: map ? 'repeating-linear-gradient(45deg, var(--color-background-muted) 0 24px, var(--color-background-default) 24px 48px)' : undefined}}><ExamplePicture label={label}>{children}</ExamplePicture></div>
 );
 
-export const Lines = () => ['Raku', 'Glazing', 'Bowls', 'Plates', 'Vases', 'Cups', 'Tiles', 'Handles'].map((name) => <p key={name} style={{margin: 'var(--spacing-component-lg)'}}>{name}</p>);
+export const Lines = () => ['Website', 'Logo', 'Yearly report', 'Interviews', 'Packaging', 'Survey', 'Trade fair', 'Office move'].map((name) => <p key={name} style={{margin: 'var(--spacing-component-lg)'}}>{name}</p>);
 
 export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {} }, { label: 'More', icon: <MoreVertIcon />, onClick: () => {} }];
 
@@ -33,7 +33,7 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Phone label="A small title between a back button and two actions."><MobileHeader title="Blue bowl" onBack={() => {}} actions={actions} /></Phone></Demo>
+<Demo><Phone label="A small title between a back button and two actions."><MobileHeader title="Summer photos" onBack={() => {}} actions={actions} /></Phone></Demo>
 
 ## Types
 
@@ -44,8 +44,8 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 | **Floating** | The page is a map or a photo |
 
 <Demo>
-  <Phone scrolls label="A large title under the buttons, with a list below it."><MobileHeader title="Your classes" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
-  <Phone map label="A title and buttons that float over a map."><MobileHeader title="Kilns near you" isFloating onBack={() => {}} actions={actions} /></Phone>
+  <Phone scrolls label="A large title under the buttons, with a list below it."><MobileHeader title="Your projects" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
+  <Phone map label="A title and buttons that float over a map."><MobileHeader title="Shops near you" isFloating onBack={() => {}} actions={actions} /></Phone>
 </Demo>
 
 ## When to use something else
@@ -61,7 +61,7 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 
 An action can be an icon or a word. Use a word when an icon is not clear, such as Save.
 
-<Demo><Phone label="A title with the word Save at the end."><MobileHeader title="Edit the bowl" onBack={() => {}} backLabel="Cancel" actions={[{ label: 'Save', onClick: () => {} }]} /></Phone></Demo>
+<Demo><Phone label="A title with the word Save at the end."><MobileHeader title="Edit product" onBack={() => {}} backLabel="Cancel" actions={[{ label: 'Save', onClick: () => {} }]} /></Phone></Demo>
 
 ## Best practices
 
@@ -132,7 +132,7 @@ Back at the start, the title in the middle, and one or two actions at the end. T
 
 | Instead of | Write |
 |------------|-------|
-| Edit product details page | Edit the bowl |
+| Edit product details page | Edit product |
 | Submit | Save |
 
 </TabItem>
@@ -145,10 +145,10 @@ import '@superuikit/tokens/css';
 import { MobileHeader } from '@superuikit/components';
 import { ShareIcon } from '@superuikit/icons/ShareIcon';
 
-export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; onShare: () => void; onSave: () => void }) {
+export function AlbumHeader({ onBack, onShare, onSave }: { onBack: () => void; onShare: () => void; onSave: () => void }) {
   return (
     <MobileHeader
-      title="Blue bowl"
+      title="Summer photos"
       onBack={onBack}
       actions={[
         { label: 'Share', icon: <ShareIcon />, onClick: onShare },

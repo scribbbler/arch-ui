@@ -1,8 +1,8 @@
 ---
 sidebar_label: Section heading
 title: "Section heading"
-description: "A section heading names a part of a page, so people can find their way at a glance."
-instead: "Do the parts need a line between them, but no name? Use a [divider](/components/divider)."
+description: "A section heading names a section of a page, so people can find their way at a glance."
+instead: "Do the sections need a line between them, but no name? Use a [divider](/components/divider)."
 keywords: [section header, title, subtitle, heading]
 hide_title: true
 ---
@@ -23,18 +23,18 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <SectionHeading title="This week's classes" description="Book by noon the day before." endEnhancer={<Button kind="secondary" size="compact">See all classes</Button>} />
+  <SectionHeading title="Recent projects" description="Opened in the last seven days." endEnhancer={<Button kind="secondary" size="compact">See all projects</Button>} />
 </Demo>
 
-Use one above each part of a longer page. If a page has only one part, its page title is enough.
+Use one above each section of a longer page. If a page has only one, its page title is enough.
 
 ## Sizes
 
 | Size | When to use |
 |------|-------------|
-| **Large** | The main parts of a page |
+| **Large** | The main sections of a page |
 | **Medium** | Most sections. Not sure which to pick? Start here. |
-| **Small** | A part of a card or panel |
+| **Small** | A section of a card or panel |
 
 Use the same size for sections that matter equally.
 
@@ -45,7 +45,7 @@ Use the same size for sections that matter equally.
 Use it for something people need before they read on, like a deadline.
 
 <Demo>
-  <SectionHeading title="Kiln times" description="Pots go in on Tuesday and come out on Thursday." />
+  <SectionHeading title="Opening hours" description="We are open from Monday to Friday, 9 to 5." />
 </Demo>
 
 ### Action
@@ -53,7 +53,7 @@ Use it for something people need before they read on, like a deadline.
 Put one small button, icon or link at the end of the row. If there isn't room, it moves below the words.
 
 <Demo>
-  <SectionHeading title="Your glaze recipes" endEnhancer={<Button kind="secondary" size="compact">Add recipe</Button>} />
+  <SectionHeading title="Team members" endEnhancer={<Button kind="secondary" size="compact">Invite</Button>} />
 </Demo>
 
 ### Loading
@@ -61,7 +61,7 @@ Put one small button, icon or link at the end of the row. If there isn't room, i
 Gray shapes hold the space, so the page doesn't jump when the words arrive.
 
 <Demo>
-  <SectionHeading isLoading title="Classes" description="Loading" />
+  <SectionHeading isLoading title="Projects" description="Loading" />
 </Demo>
 
 ## Best practices
@@ -75,7 +75,7 @@ Many people who use a screen reader jump from heading to heading. Tell the perso
 
 ## Related components
 
-- [Divider](/components/divider): a thin line between two parts
+- [Divider](/components/divider): a thin line between two sections
 - [List](/components/list): a simple list of things
 - [Card](/components/card): things that belong together, in one box
 
@@ -131,8 +131,8 @@ Name what is in the section. Two to four words are plenty. Capitalize only the f
 
 | Instead of | Write |
 |------------|-------|
-| Information | Studio hours |
-| Click here for more | See all classes |
+| Information | Opening hours |
+| Click here for more | See all projects |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -143,16 +143,16 @@ Name what is in the section. Two to four words are plenty. Capitalize only the f
 import '@superuikit/tokens/css';
 import { Button, SectionHeading } from '@superuikit/components';
 
-export function Classes({ onSeeAll }: { onSeeAll: () => void }) {
+export function RecentProjects({ onSeeAll }: { onSeeAll: () => void }) {
   return (
-    <section aria-labelledby="classes">
+    <section aria-labelledby="recent-projects">
       <SectionHeading
-        titleId="classes"
-        title="This week's classes"
-        description="Book by noon the day before."
+        titleId="recent-projects"
+        title="Recent projects"
+        description="Opened in the last seven days."
         endEnhancer={
           <Button kind="secondary" size="compact" onClick={onSeeAll}>
-            See all classes
+            See all projects
           </Button>
         }
       />
@@ -163,7 +163,7 @@ export function Classes({ onSeeAll }: { onSeeAll: () => void }) {
 
 ## Rules
 
-- Set `level` from the outline of the page. Set `size` for the look. They are independent.
+- Set `level` from the outline of the page. Set `size` for how big it is. They are independent.
 - Use `endEnhancer` for one thing. Never put a button or link in `title`.
 - Use `ListHeading` inside a `List`.
 - Use [Heading](/foundations/typography) when you need only a title.

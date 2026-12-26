@@ -2,7 +2,7 @@
 sidebar_label: Layout
 title: "Layout"
 description: "A layout is the frame of a page, with a header, content, a footer and a sidebar."
-instead: "Dividing a part of the page into columns? Use a [grid](/components/grid)."
+instead: "Dividing a section of the page into columns? Use a [grid](/components/grid)."
 keywords: [page, margins, header, footer, sidebar]
 hide_title: true
 ---
@@ -22,7 +22,7 @@ export const Demo = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><ExamplePicture label="A page with a header, a list of pages at the side, the content and a footer."><Layout style={{minHeight: 280}} stackBelow="large"><LayoutHeader>Kiln Street</LayoutHeader><LayoutSidebar aria-label="Pages">Classes<br/>Shop<br/>About us</LayoutSidebar><LayoutContent>The classes of this week</LayoutContent><LayoutFooter>Open until 8</LayoutFooter></Layout></ExamplePicture></Demo>
+<Demo><ExamplePicture label="A page with a header, a list of pages at the side, the content and a footer."><Layout style={{minHeight: 280}} stackBelow="large"><LayoutHeader>My app</LayoutHeader><LayoutSidebar aria-label="Pages">Projects<br/>Reports<br/>Settings</LayoutSidebar><LayoutContent>All projects</LayoutContent><LayoutFooter>Terms and privacy</LayoutFooter></Layout></ExamplePicture></Demo>
 
 Only the content is a must. Add the other parts when you need them.
 
@@ -117,10 +117,10 @@ import { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSidebar } from
 export function Page({ children }: { children: React.ReactNode }) {
   return (
     <Layout margins="fluid" stackBelow="large">
-      <LayoutHeader>Kiln Street</LayoutHeader>
+      <LayoutHeader>My app</LayoutHeader>
       <LayoutSidebar aria-label="Pages">…</LayoutSidebar>
       <LayoutContent id="main">{children}</LayoutContent>
-      <LayoutFooter>Open until 8</LayoutFooter>
+      <LayoutFooter>Terms and privacy</LayoutFooter>
     </Layout>
   );
 }

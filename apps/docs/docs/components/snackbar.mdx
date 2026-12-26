@@ -23,13 +23,13 @@ export const Delete = () => {
     <Button
       onClick={() => {
         const bar = snackbar({
-          message: 'Bowl deleted',
+          message: 'Photo deleted',
           actionLabel: 'Undo',
-          onAction: () => bar.update({ message: 'Bowl is back', actionLabel: undefined }),
+          onAction: () => bar.update({ message: 'Photo is back', actionLabel: undefined }),
         });
       }}
     >
-      Delete the bowl
+      Delete photo
     </Button>
   );
 };
@@ -170,7 +170,7 @@ A short message with an optional icon and one action.
 
 | Instead of | Write |
 |------------|-------|
-| Item successfully removed | Bowl deleted |
+| Item successfully removed | Photo deleted |
 | OK | Undo |
 
 </TabItem>
@@ -187,7 +187,7 @@ function DeleteButton({ onDelete, onUndo }: { onDelete: () => void; onUndo: () =
   const handleDelete = () => {
     onDelete();
     const bar = snackbar({
-      message: 'Bowl deleted',
+      message: 'Photo deleted',
       actionLabel: 'Undo',
       onAction: () => {
         onUndo();

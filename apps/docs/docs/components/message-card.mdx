@@ -20,9 +20,9 @@ export const Demo = ({children}) => (
 
 export const Closable = () => {
   const [isOpen, setIsOpen] = useState(true);
-  const picture = useBaseUrl('/img/components/studio-shelf.svg');
+  const picture = useBaseUrl('/img/components/landscape.svg');
   return isOpen
-    ? <MessageCard image={picture} imagePlacement="end" heading="Bring a friend" paragraph="Your friend's first class is free in March." buttonLabel="Send an invite" onClose={() => setIsOpen(false)} />
+    ? <MessageCard image={picture} imagePlacement="end" heading="Invite a friend" paragraph="Your friend gets the first month for free." buttonLabel="Send an invite" onClose={() => setIsOpen(false)} />
     : <button type="button" onClick={() => setIsOpen(true)}>Show it again</button>;
 };
 
@@ -31,7 +31,7 @@ export const Closable = () => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><MessageCard image={useBaseUrl('/img/components/studio-shelf.svg')} level={2} imagePlacement="end" heading="Your bowl is ready" paragraph="It came out of the kiln this morning. Pick it up before Friday." buttonLabel="Plan a pickup" /></Demo>
+<Demo><MessageCard image={useBaseUrl('/img/components/landscape.svg')} level={2} imagePlacement="end" heading="Your photo book is ready" paragraph="We printed it this morning. Pick it up before Friday." buttonLabel="Plan a pickup" /></Demo>
 
 It sits in the page, between other things.
 
@@ -58,7 +58,7 @@ The heading is the news. One sentence below it says what it means for people.
 
 ### Clickable
 
-<Demo><MessageCard clickable href="#kiln" image={useBaseUrl('/img/components/studio-shelf.svg')} imagePlacement="start" heading="Kiln opening" paragraph="See what came out this week." /></Demo>
+<Demo><MessageCard clickable href="#lakes" image={useBaseUrl('/img/components/landscape.svg')} imagePlacement="start" heading="Five quiet lakes" paragraph="A short read for the weekend." /></Demo>
 
 ### Close button
 
@@ -68,7 +68,7 @@ An offer or a tip needs a close button. Remember that people pressed it, and don
 
 ### Custom colors
 
-<Demo><MessageCard colors={{background: '#7a2e1d', text: '#fff4ec'}} heading="Terracotta week" paragraph="Red clay at half the price until Sunday." buttonLabel="Shop clay" /></Demo>
+<Demo><MessageCard colors={{background: '#7a2e1d', text: '#fff4ec'}} heading="Autumn sale" paragraph="All desk lamps at half the price until Sunday." buttonLabel="See the lamps" /></Demo>
 
 ## Best practices
 
@@ -147,9 +147,9 @@ A picture on top or beside, a heading, a short text, and one button.
 
 | Instead of | Write |
 |------------|-------|
-| Notification | Your bowl is ready |
+| Notification | Your photo book is ready |
 | OK | Plan a pickup |
-| More | See the kiln opening |
+| More | Read the article |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -165,7 +165,7 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
     <MessageCard
       image={photo}
       imagePlacement="end"
-      heading="Your bowl is ready"
+      heading="Your photo book is ready"
       paragraph="Pick it up before Friday."
       buttonLabel="Plan a pickup"
       onClick={onPlan}
@@ -187,13 +187,13 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 ### Clickable card
 
 ```tsx
-<MessageCard clickable href="/kiln" heading="Kiln opening" paragraph="See what came out." />
+<MessageCard clickable href="/articles/lakes" heading="Five quiet lakes" paragraph="A short read." />
 ```
 
 ### Dismissible
 
 ```tsx
-{!isSeen && <MessageCard heading="Bring a friend" onClose={markAsSeen} />}
+{!isSeen && <MessageCard heading="Invite a friend" onClose={markAsSeen} />}
 ```
 
 ## Props
@@ -216,7 +216,7 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 | `imagePlacement` | `'top' \| 'start' \| 'end'` |  | 'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width, and the picture goes on top in a narrow place. |
 | `focalPoint` | `string` | `'center'` | The part of the picture to keep in view, such as 'top' or '30% 20%'. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level in the page outline. |
-| `buttonKind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` |  | The look of the button: any kind of Button. |
+| `buttonKind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` |  | The kind of the button, as in Button. |
 | `href` | `string` |  | Makes the button, or the heading when there is no button, a link. |
 | `clickable` | `boolean` | `false` | Lets people press anywhere on the card. It is still one button or link for a keyboard and a screen reader. |
 | `onClose` | `() => void` |  | Adds a close button in the corner, and runs when people press it. Take the card away then, and move the focus to what comes next. |

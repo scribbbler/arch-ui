@@ -21,9 +21,9 @@ export const Demo = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Box padding="spacing-layout-content-gap" background="color-background-muted" radius="radius-component-md">Bring an apron, and clothes that may get dirty.</Box></Demo>
+<Demo><Box padding="spacing-layout-content-gap" background="color-background-muted" radius="radius-component-md">Your free trial ends on Friday. You can choose a plan until then.</Box></Demo>
 
-A box has no look of its own. You choose what it gives.
+A box has no style of its own. You choose what it gives.
 
 ## When to use
 
@@ -47,7 +47,7 @@ On a phone, every bit of width counts. Give the box less space there.
 
 Long lines are hard to read. Give the box a widest size, and a text color that goes with its background.
 
-<Demo><Box maxWidth="size-container-small" padding="spacing-layout-content-gap" background="color-background-inverse" color="color-text-inverse" radius="radius-component-md">Your pots are dry. We fire them on Thursday, and you can pick them up on Friday.</Box></Demo>
+<Demo><Box maxWidth="size-container-small" padding="spacing-layout-content-gap" background="color-background-inverse" color="color-text-inverse" radius="radius-component-md">Your order is packed. We send it on Thursday, and you can pick it up on Friday.</Box></Demo>
 
 ## Best practices
 
@@ -69,7 +69,7 @@ A box means nothing to a screen reader. If it holds a part of the page, the pers
 
 ## Anatomy
 
-A box has no look until you give it one. Its padding, border, corners and background come from the tokens you name in its props, and [Design tokens](/foundations/design-tokens) lists them.
+A box has no style until you give it one. Its padding, border, corners and background come from the tokens you name in its props, and [Design tokens](/foundations/design-tokens) lists them.
 
 ## Screen sizes
 
@@ -111,7 +111,7 @@ export function Note() {
       background="color-background-muted"
       radius="radius-component-md"
     >
-      Bring an apron.
+      Your free trial ends on Friday.
     </Box>
   );
 }
@@ -141,9 +141,9 @@ In a narrow panel, the width of the screen says little. With `isContainer`, thin
 
 ```tsx
 <Box position="relative" width="full" maxWidth="size-container-small">
-  <img src={shelf} alt="Our shelf" />
+  <img src={photo} alt="A lake with mountains behind it" />
   <Box position="absolute" bottom="spacing-component-sm" start="spacing-component-sm" background="color-background-inverse" color="color-text-inverse">
-    Ready on Friday
+    Lake, 12 photos
   </Box>
 </Box>
 ```

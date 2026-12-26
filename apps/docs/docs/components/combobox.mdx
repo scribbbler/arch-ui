@@ -19,14 +19,14 @@ export const Demo = ({children}) => (
 
 export const Dot = ({token}) => <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill={`var(--color-${token}-300, currentColor)`} /></svg>;
 
-export const glazes = [
-  { id: 'celadon', label: 'Celadon', group: 'Glossy', description: 'Pale green, clear', media: <Dot token="green" /> },
-  { id: 'tenmoku', label: 'Tenmoku', group: 'Glossy', description: 'Dark, breaks to rust', media: <Dot token="orange" /> },
-  { id: 'shino', label: 'Shino', group: 'Matte', description: 'Milky white', media: <Dot token="amber" /> },
-  { id: 'ash', label: 'Ash', group: 'Matte', description: 'Soft gray, a little rough', media: <Dot token="gray" /> },
+export const labels = [
+  { id: 'idea', label: 'Idea', group: 'Plans', description: 'Something we could add', media: <Dot token="green" /> },
+  { id: 'design', label: 'Design', group: 'Plans', description: 'How it should look', media: <Dot token="orange" /> },
+  { id: 'question', label: 'Question', group: 'Problems', description: 'Someone needs an answer', media: <Dot token="amber" /> },
+  { id: 'bug', label: 'Bug', group: 'Problems', description: 'Something doesn’t work', media: <Dot token="gray" /> },
 ];
 
-export const clays = ['Ball clay', 'Bone china', 'Earthenware', 'Paper clay', 'Porcelain', 'Raku', 'Stoneware', 'Terracotta'].map((label) => ({ id: label, label }));
+export const cities = ['Athens', 'Berlin', 'Buenos Aires', 'Lisbon', 'Nairobi', 'Osaka', 'Toronto', 'Warsaw'].map((label) => ({ id: label, label }));
 
 <PageHeader />
 
@@ -34,7 +34,7 @@ export const clays = ['Ball clay', 'Bone china', 'Earthenware', 'Paper clay', 'P
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <FormControl><FormLabel>Clay</FormLabel><Combobox options={clays} placeholder="Search for a clay" /></FormControl>
+  <FormControl><FormLabel>City</FormLabel><Combobox options={cities} placeholder="Search for a city" /></FormControl>
 </Demo>
 
 ## When to use
@@ -57,27 +57,27 @@ export const clays = ['Ball clay', 'Bone china', 'Earthenware', 'Paper clay', 'P
 Add a group, a picture or a second line.
 
 <Demo>
-  <FormControl><FormLabel>Glaze</FormLabel><Combobox options={glazes} defaultValue="tenmoku" /></FormControl>
+  <FormControl><FormLabel>Label</FormLabel><Combobox options={labels} defaultValue="design" /></FormControl>
 </Demo>
 
 ### Multiple selection
 
 <Demo>
-  <FormControl><FormLabel>Glazes to try</FormLabel><Combobox options={glazes} multi defaultValue={['celadon', 'ash']} /></FormControl>
+  <FormControl><FormLabel>Labels</FormLabel><Combobox options={labels} multi defaultValue={['idea', 'bug']} /></FormControl>
 </Demo>
 
 ### Custom options
 
-Type a tool that isn't in the list, then press Enter.
+Type a skill that isn't in the list, then press Enter.
 
 <Demo>
-  <FormControl><FormLabel>Tools you bring</FormLabel><Combobox multi creatable defaultValue={['Sponge']} options={['Sponge', 'Wire', 'Loop tool'].map((label) => ({ id: label, label }))} /></FormControl>
+  <FormControl><FormLabel>Your skills</FormLabel><Combobox multi creatable defaultValue={['Writing']} options={['Writing', 'Design', 'Translation'].map((label) => ({ id: label, label }))} /></FormControl>
 </Demo>
 
 ### Loading
 
 <Demo>
-  <FormControl><FormLabel>Teacher</FormLabel><Combobox options={[]} loading /></FormControl>
+  <FormControl><FormLabel>Reviewer</FormLabel><Combobox options={[]} loading /></FormControl>
 </Demo>
 
 ### Small screens
@@ -85,14 +85,14 @@ Type a tool that isn't in the list, then press Enter.
 A long list is easier to use when it fills the screen. It opens in a sheet or a dialog, and the choice counts when people press Done. If they close it, nothing changes. Try this one in a narrow window.
 
 <Demo>
-  <FormControl><FormLabel>Clay for your class</FormLabel><Combobox options={clays} phoneLayout="sheet" placeholder="Search for a clay" /></FormControl>
+  <FormControl><FormLabel>City</FormLabel><Combobox options={cities} phoneLayout="sheet" placeholder="Search for a city" /></FormControl>
 </Demo>
 
 ## Best practices
 
 - **Use groups when people may not know the word.** They can then look around.
 - **Show more than about 10 choices in a list below the field.** Otherwise the field gets tall.
-- **Give a way on when nothing fits.** Say what people can do, like "No glaze with that name. Try a color."
+- **Give a way on when nothing fits.** Say what people can do, like "No city with that name. Try the country."
 
 ## Accessibility
 
@@ -183,9 +183,9 @@ The same as [Input](/components/input).
 
 | Instead of | Write |
 |------------|-------|
-| Select... | Search for a clay |
-| No options | No glaze with that name |
-| An error occurred | We couldn't load the glazes. Type again to retry. |
+| Select... | Search for a city |
+| No options | No city with that name |
+| An error occurred | We couldn't load the cities. Type again to retry. |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -197,19 +197,19 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Combobox, FormControl, FormLabel } from '@superuikit/components';
 
-const clays = [
-  { id: 'stoneware', label: 'Stoneware', group: 'High fire' },
-  { id: 'porcelain', label: 'Porcelain', group: 'High fire' },
-  { id: 'terracotta', label: 'Terracotta', group: 'Low fire' },
+const cities = [
+  { id: 'berlin', label: 'Berlin', group: 'Europe' },
+  { id: 'lisbon', label: 'Lisbon', group: 'Europe' },
+  { id: 'osaka', label: 'Osaka', group: 'Asia' },
 ];
 
-export function ClayField() {
-  const [clay, setClay] = useState<string | string[]>('');
+export function CityField() {
+  const [city, setCity] = useState<string | string[]>('');
 
   return (
     <FormControl>
-      <FormLabel>Clay</FormLabel>
-      <Combobox options={clays} value={clay} onChange={setClay} />
+      <FormLabel>City</FormLabel>
+      <Combobox options={cities} value={city} onChange={setCity} />
     </FormControl>
   );
 }
@@ -233,7 +233,7 @@ export function ClayField() {
   filterOptions={false}
   options={results}
   loading={isSearching}
-  loadError={hasFailed ? "We couldn't load the teachers. Type again to retry." : undefined}
+  loadError={hasFailed ? "We couldn't load the people. Type again to retry." : undefined}
   onInputChange={searchSoon}
 />
 ```
@@ -241,7 +241,7 @@ export function ClayField() {
 ### Multiple and custom options
 
 ```tsx
-<Combobox multi creatable options={tools} value={chosen} onChange={setChosen} />
+<Combobox multi creatable options={skills} value={chosen} onChange={setChosen} />
 ```
 
 Without `onCreate`, the text itself is the value. With it, add the option and choose it yourself:
@@ -249,13 +249,13 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 ```tsx
 <Combobox
   creatable
-  options={tools}
-  value={tool}
-  onChange={setTool}
+  options={skills}
+  value={skill}
+  onChange={setSkill}
   onCreate={async (label) => {
-    const added = await saveTool(label);
-    setTools((all) => [...all, added]);
-    setTool(added.id);
+    const added = await saveSkill(label);
+    setSkills((all) => [...all, added]);
+    setSkill(added.id);
   }}
 />
 ```

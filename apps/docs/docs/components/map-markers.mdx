@@ -24,26 +24,26 @@ export const Demo = ({children}) => (
 );
 
 export const Choose = () => {
-  const [chosen, setChosen] = useState('Studio');
+  const [chosen, setChosen] = useState('Library');
   const choose = (name) => ({ isSelected: chosen === name, onClick: () => setChosen(name) });
   return (
     <PictureMap>
       <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 40, y: 50 }} {...choose('Café')} />
-      <PlaceMarker name="Clay shop" icon={<StorefrontIcon />} position={{ x: 200, y: 215 }} {...choose('Clay shop')} />
+      <PlaceMarker name="Bookshop" icon={<StorefrontIcon />} position={{ x: 200, y: 215 }} {...choose('Bookshop')} />
       <PlaceMarker kind="entrance" name="North door" position={{ x: 180, y: 112 }} {...choose('North door')} />
-      <MapMarker hasOutline label="Studio" position={{ x: 130, y: 104 }} {...choose('Studio')} />
-      <MapMarker hasOutline label="Kiln" position={{ x: 60, y: 240 }} {...choose('Kiln')} />
+      <MapMarker hasOutline label="Library" position={{ x: 130, y: 104 }} {...choose('Library')} />
+      <MapMarker hasOutline label="Museum" position={{ x: 60, y: 240 }} {...choose('Museum')} />
     </PictureMap>
   );
 };
 
 export const Kinds = () => (
   <PictureMap>
-    <MapMarker hasOutline label="Studio" position={{ x: 60, y: 76 }} />
-    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} caption="Kiln" position={{ x: 160, y: 70 }} />
-    <MapMarker hasOutline label="Wheel" badge={3} badgeLabel="3 places left" position={{ x: 260, y: 76 }} />
-    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} stem="long" position={{ x: 60, y: 170 }} />
-    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} stem="none" position={{ x: 160, y: 150 }} />
+    <MapMarker hasOutline label="Library" position={{ x: 60, y: 76 }} />
+    <MapMarker hasOutline aria-label="Fire station" icon={<LocalFireDepartmentIcon />} caption="Fire station" position={{ x: 160, y: 70 }} />
+    <MapMarker hasOutline label="Parking" badge={3} badgeLabel="3 spaces left" position={{ x: 260, y: 76 }} />
+    <MapMarker hasOutline aria-label="Fire station" icon={<LocalFireDepartmentIcon />} stem="long" position={{ x: 60, y: 170 }} />
+    <MapMarker hasOutline aria-label="Fire station" icon={<LocalFireDepartmentIcon />} stem="none" position={{ x: 160, y: 150 }} />
     <MapMarker hasOutline variant="muted" label="Closed" position={{ x: 260, y: 170 }} />
     <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 40, y: 236 }} />
     <PlaceMarker kind="entrance" name="Door" position={{ x: 140, y: 236 }} />
@@ -51,14 +51,14 @@ export const Kinds = () => (
   </PictureMap>
 );
 
-export const pots = [[50, 70], [64, 130], [120, 62], [150, 118], [196, 60], [214, 150], [262, 76], [58, 210], [128, 226], [190, 262], [268, 226], [280, 130]];
+export const spots = [[50, 70], [64, 130], [120, 62], [150, 118], [196, 60], [214, 150], [262, 76], [58, 210], [128, 226], [190, 262], [268, 226], [280, 130]];
 
 export const Crowded = () => {
   const [chosen, setChosen] = useState(4);
   return (
     <PictureMap>
-      {pots.map(([x, y], i) => {
-        const name = `${i % 3 ? 'Studio' : 'Clay shop'} ${i + 1}`;
+      {spots.map(([x, y], i) => {
+        const name = `${i % 3 ? 'Café' : 'Bookshop'} ${i + 1}`;
         const look = i === chosen ? { label: name, isSelected: true } : { size: i % 3 ? 'xs' : 'xxs', shape: i % 3 ? 'circle' : 'square' };
         return <MapMarker key={i} hasOutline aria-label={name} position={{ x, y }} onClick={() => setChosen(i)} {...look} />;
       })}
@@ -68,9 +68,9 @@ export const Crowded = () => {
 
 export const Looks = () => (
   <PictureMap>
-    <MapMarker hasOutline label="4.8" aria-label="Studio, 4.8 stars" endEnhancer={<StarIcon />} position={{ x: 60, y: 100 }} />
+    <MapMarker hasOutline label="4.8" aria-label="Hotel, 4.8 stars" endEnhancer={<StarIcon />} position={{ x: 60, y: 100 }} />
     <MapMarker hasOutline label="Open day" colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 170, y: 100 }} />
-    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} stem="medium" position={{ x: 275, y: 110 }} />
+    <MapMarker hasOutline aria-label="Fire station" icon={<LocalFireDepartmentIcon />} stem="medium" position={{ x: 275, y: 110 }} />
   </PictureMap>
 );
 
@@ -112,7 +112,7 @@ A big marker is for the places people came for. A quiet one shows what is around
 
 | Type | When to use |
 |------|-------------|
-| **Map marker** | The place is what people are looking for, like a studio. |
+| **Map marker** | The place is what people are looking for, like a library. |
 | **Place marker** | The place helps people find their way, like a café or a bridge. |
 | **Entrance marker** | People need to know which door to use. |
 
@@ -125,11 +125,11 @@ Small dots leave the map in view. Use a circle for one kind of place and a squar
 ### Content of a marker
 
 - **A short word** if people know the place by name.
-- **A picture** if the kind of place matters more, like a kiln.
+- **A picture** if the kind of place matters more, like a fire station.
 - **A count** on the corner for what is there, like places left.
 - **A star or a few digits** after the word, like 4.8 ★.
 - **A medium or long stem** if the marker would cover what it points at.
-- **The muted look** for places people can't use now.
+- **The muted style** for places people can't use now.
 
 ### Custom colors
 
@@ -256,12 +256,12 @@ A head with an icon or words, and a stem that points at the place. Small ones ar
 ## Content guidelines
 
 - Use the name on the door, so people recognize the place when they arrive.
-- Say what a number means for people who hear it: "3 places left".
+- Say what a number means for people who hear it: "3 spaces left".
 
 | Instead of | Write |
 |------------|-------|
-| Location 1 | Studio |
-| POI | Clay shop |
+| Location 1 | Library |
+| POI | Bookshop |
 | Entrance B | North door |
 
 </TabItem>
@@ -274,7 +274,7 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { MapMarker, PlaceMarker } from '@superuikit/components';
 
-export function StudioMarkers() {
+export function LibraryMarkers() {
   const [isOpen, setIsOpen] = useState(false);
 
   // Put these in the box over your map. It needs position: relative.
@@ -283,7 +283,7 @@ export function StudioMarkers() {
       <PlaceMarker kind="entrance" name="North door" position={{ x: 180, y: 112 }} />
       <MapMarker
         hasOutline
-        label="Studio"
+        label="Library"
         position={{ x: 130, y: 104 }}
         isSelected={isOpen}
         onClick={() => setIsOpen(!isOpen)}
@@ -299,7 +299,7 @@ export function StudioMarkers() {
 - Set `position` in pixels, or leave it out if your map places the element. Never both.
 - If your map places it, get the point that touches the map from `getMapMarkerAnchor`. It is the middle for `PlaceMarker`.
 - With an icon and no label, set `aria-label`.
-- With `badge`, set `badgeLabel`, such as "3 places left".
+- With `badge`, set `badgeLabel`, such as "3 spaces left".
 - `endEnhancer` isn't read aloud. Put its meaning in `aria-label`.
 - `size="xs"` and `"xxs"` show no label, icon or badge. A label still names the dot.
 - Pass `onClick` to make it a button. Never wrap it in one.
@@ -337,7 +337,7 @@ These are shares of the width and height, from the top left corner.
 
 | Name | Code |
 |------|------|
-| Map marker | `<MapMarker label="Studio" hasOutline />` |
+| Map marker | `<MapMarker label="Library" hasOutline />` |
 | Selected | `<MapMarker isSelected />` |
 | Dot | `<MapMarker size="xs" shape="square" />` |
 | Muted | `<MapMarker variant="muted" />` |
@@ -359,7 +359,7 @@ These are shares of the width and height, from the top left corner.
 | `caption` | `string` |  | Text beside the marker, such as the name of a place. |
 | `captionPlacement` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | Where the caption goes. |
 | `badge` | `string \| number` |  | A number or short word on the corner. |
-| `badgeLabel` | `string` |  | What the badge means, such as "3 places left". Screen readers say it instead of the badge. |
+| `badgeLabel` | `string` |  | What the badge means, such as "3 spaces left". Screen readers say it instead of the badge. |
 | `isSelected` | `boolean` | `false` | The marker people chose. It grows and gets a double edge. |
 | `hasOutline` | `boolean` | `false` | Draws an edge in the opposite color, so the marker shows on light and dark maps. Turn it on for every marker on a real map. |
 | `aria-label` | `string` |  | Replaces the accessible name. |
@@ -379,7 +379,7 @@ These are shares of the width and height, from the top left corner.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `name` | `string` | required | What is there, such as "Clay shop" or "North door". |
+| `name` | `string` | required | What is there, such as "Bookshop" or "North door". |
 | `kind` | `'place' \| 'entrance'` | `'place'` | A place is round. An entrance is square and has a door. |
 | `icon` | `React.ReactNode` |  | Replaces the icon. |
 | `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | 'small' is a dot without an icon, for a map that shows a large area. |

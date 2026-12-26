@@ -2,7 +2,7 @@
 sidebar_label: Divider
 title: "Divider"
 description: "A divider is a line that shows where one thing ends and the next begins."
-instead: "Does a new part of the page start here? Use a [section heading](/components/section-heading)."
+instead: "Does a new section of the page start here? Use a [section heading](/components/section-heading)."
 keywords: [separator, rule, horizontal rule]
 hide_title: true
 ---
@@ -21,7 +21,7 @@ export const Demo = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><div>Bisque firing, Tuesday</div><Divider /><div>Glaze firing, Friday</div></Demo>
+<Demo><div>Project review, Tuesday</div><Divider /><div>Team meeting, Friday</div></Demo>
 
 Try more space or a heading first. Add a line only if things still run together.
 
@@ -30,9 +30,9 @@ Try more space or a heading first. Add a line only if things still run together.
 | Type | When to use |
 |------|-------------|
 | **Default** | One item ends and another begins. Not sure which to pick? Start here. |
-| **Thick** | A big part of the page ends, like today's classes before next week's. |
+| **Thick** | A big section of the page ends, like today's events before next week's. |
 | **Labeled** | A word helps explain the break, like "or" between two ways to sign in. |
-| **Vertical** | Short items share a row, like a clay and its firing temperature. |
+| **Vertical** | Short items share a row, like a file type and its size. |
 
 ### Thick
 
@@ -44,7 +44,7 @@ Try more space or a heading first. Add a line only if things still run together.
 
 ### Vertical
 
-<Demo><span>Stoneware</span><Divider orientation="vertical" /><span>Cone 6</span></Demo>
+<Demo><span>PDF</span><Divider orientation="vertical" /><span>2.4 MB</span></Demo>
 
 ## Best practices
 
@@ -59,7 +59,7 @@ Try more space or a heading first. Add a line only if things still run together.
 
 ## Related components
 
-- [Section heading](/components/section-heading): the title of one part of a page
+- [Section heading](/components/section-heading): the title of a section
 - [Box](/components/box): one container with its own padding and color
 - [Stack and inline](/components/stack): puts even space between things
 
@@ -127,12 +127,12 @@ Keep a label to one to three words. It always stays on one line.
 import '@superuikit/tokens/css';
 import { Divider } from '@superuikit/components';
 
-export function FiringSchedule() {
+export function MeetingList() {
   return (
     <section>
-      <p>Bisque firing, Tuesday</p>
+      <p>Project review, Tuesday</p>
       <Divider />
-      <p>Glaze firing, Friday</p>
+      <p>Team meeting, Friday</p>
     </section>
   );
 }
@@ -159,8 +159,8 @@ export function FiringSchedule() {
 |------|------|---------|-------------|
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Orientation of the divider. Horizontal renders a full-width rule; vertical renders an inline rule. |
 | `label` | `string` |  | Optional text label displayed at the centre of the divider. Only supported for horizontal orientation. |
-| `weight` | `'thin' \| 'thick'` | `'thin'` | 'thin' (1px) between rows, 'thick' (4px) between big parts of a page. |
-| `isDecorative` | `boolean` | `false` | Hides the line from screen readers. Use it when headings or space already show where a new part starts. A label is still read, as text. |
+| `weight` | `'thin' \| 'thick'` | `'thin'` | 'thin' (1px) between rows, 'thick' (4px) between big sections of a page. |
+| `isDecorative` | `boolean` | `false` | Hides the line from screen readers. Use it when headings or space already show where a new section starts. A label is still read, as text. |
 | `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
 Other HTML attributes go to the root element: an `<hr>`, or a `<div>` when there is a label.

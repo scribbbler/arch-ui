@@ -23,7 +23,7 @@ export const Demo = ({children}) => (
 );
 
 export const Screen = ({children, photo}) => {
-  const picture = useBaseUrl('/img/components/studio-shelf.svg');
+  const picture = useBaseUrl('/img/components/landscape.svg');
   return <div style={{position: 'relative', minHeight: 280, overflow: 'hidden', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)', background: photo ? `url(${picture}) center / cover` : undefined}}>{children}</div>;
 };
 
@@ -33,17 +33,17 @@ export const Screen = ({children, photo}) => {
 <TabItem value="usage" label="Usage" default>
 
 <Screen>
-  <FloatingButton within="parent" icon={<AddIcon />} label="New booking" showLabel />
-  <strong>Your bookings</strong>
-  <p>Wheel 3, Monday at six</p>
-  <p>Glaze class, Thursday at seven</p>
+  <FloatingButton within="parent" icon={<AddIcon />} label="New message" showLabel />
+  <strong>Messages</strong>
+  <p>Ada Reed: See you on Friday</p>
+  <p>Omar Haddad: The report is ready</p>
 </Screen>
 
 ## Types
 
 | Type | When to use |
 |------|-------------|
-| <FloatingButton corner="none" icon={<AddIcon />} label="New booking" /><br/>**Primary** | It's the one thing people come here to do. Not sure which to pick? Start here. |
+| <FloatingButton corner="none" icon={<AddIcon />} label="New message" /><br/>**Primary** | It's the one thing people come here to do. Not sure which to pick? Start here. |
 | <FloatingButton corner="none" kind="neutral" icon={<LayersIcon />} label="Layers" /><br/>**Neutral** | It's a tool, like the layers of a map. |
 | <FloatingButton corner="none" kind="accent" accent="blue" icon={<EditIcon />} label="Write a note" /><br/>**Accent** | Your brand has a color, and this button should wear it. |
 
@@ -62,9 +62,9 @@ export const Screen = ({children, photo}) => {
 An icon alone is quick to press but easy to misread. Write the words too, unless everybody knows the icon.
 
 <Demo>
-  <FloatingButton corner="none" icon={<AddIcon />} label="New booking" />
-  <FloatingButton corner="none" icon={<AddIcon />} label="New booking" showLabel />
-  <FloatingButton corner="none" shape="circle" icon={<AddIcon />} label="New booking" />
+  <FloatingButton corner="none" icon={<AddIcon />} label="New message" />
+  <FloatingButton corner="none" icon={<AddIcon />} label="New message" showLabel />
+  <FloatingButton corner="none" shape="circle" icon={<AddIcon />} label="New message" />
 </Demo>
 
 ### See-through
@@ -87,7 +87,7 @@ On a map or a photo, a see-through button covers less. Its words can be read on 
 ## Accessibility
 
 - **Think about when people reach it.** With a keyboard or a screen reader, order matters more than corners. Place it before the list it adds to.
-- **Always give it a name.** Say what it does: "New booking", not "Plus".
+- **Always give it a name.** Say what it does: "New message", not "Plus".
 - **Keep it calm.** Don't let it move, bounce or hide while people scroll.
 
 If someone has asked their device for less transparency, the button is solid.
@@ -171,7 +171,7 @@ Start with a verb or "New", and stop after two or three words.
 
 | Instead of | Write |
 |------------|-------|
-| Add | New booking |
+| Add | New message |
 | Click to compose | Write a note |
 
 </TabItem>
@@ -184,13 +184,13 @@ import '@superuikit/tokens/css';
 import { FloatingButton } from '@superuikit/components';
 import { AddIcon } from '@superuikit/icons';
 
-export function Bookings({ bookings, onAdd }: { bookings: string[]; onAdd: () => void }) {
+export function Messages({ messages, onAdd }: { messages: string[]; onAdd: () => void }) {
   return (
     <main style={{ paddingBlockEnd: 'calc(var(--floating-button-size-medium) + 2 * var(--floating-button-offset))' }}>
-      <h1>Your bookings</h1>
-      <FloatingButton icon={<AddIcon />} label="New booking" showLabel onClick={onAdd} />
+      <h1>Messages</h1>
+      <FloatingButton icon={<AddIcon />} label="New message" showLabel onClick={onAdd} />
       <ul>
-        {bookings.map((booking) => <li key={booking}>{booking}</li>)}
+        {messages.map((message) => <li key={message}>{message}</li>)}
       </ul>
     </main>
   );
@@ -213,17 +213,17 @@ export function Bookings({ bookings, onAdd }: { bookings: string[]; onAdd: () =>
 <FloatingButton icon={<EditIcon />} label="Write a note" kind="accent" accent="blue" />
 
 {/* A link */}
-<FloatingButton as="a" href="/bookings/new" icon={<AddIcon />} label="New booking" showLabel />
+<FloatingButton as="a" href="/messages/new" icon={<AddIcon />} label="New message" showLabel />
 
 {/* You place it */}
-<FloatingButton corner="none" className="my-place" icon={<AddIcon />} label="New booking" />
+<FloatingButton corner="none" className="my-place" icon={<AddIcon />} label="New message" />
 ```
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `label` | `string` |  | What the button does, such as New booking. Required. Always spoken, and written with showLabel. |
+| `label` | `string` |  | What the button does, such as New message. Required. Always spoken, and written with showLabel. |
 | `icon` | `ReactNode` |  | The picture on the button. Leave it out only together with showLabel. Hidden from screen readers. |
 | `showLabel` | `boolean` | `false` | Writes the label beside the icon. A long one wraps. |
 | `kind` | `'primary' \| 'neutral' \| 'accent'` | `'primary'` | primary is black, or white in the dark theme. neutral has the color of the page. accent follows the theme. |

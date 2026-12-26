@@ -21,7 +21,7 @@ import { Sample } from '@site/src/components/Samples';
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample isRow><Spinner aria-label="Loading classes" /><Paragraph>Loading classes</Paragraph></Sample>
+<Sample isRow><Spinner aria-label="Loading messages" /><Paragraph>Loading messages</Paragraph></Sample>
 
 It tells people that you are working on it. It can't say how long it takes.
 
@@ -33,8 +33,8 @@ It tells people that you are working on it. It can't say how long it takes.
 |------|-------------|
 | **Extra small** | Next to small text |
 | **Small** | Next to normal text |
-| **Medium** | A small part of a page. Not sure which to pick? Start here. |
-| **Large** | A bigger part, on its own |
+| **Medium** | A small area of a page. Not sure which to pick? Start here. |
+| **Large** | A bigger area, on its own |
 
 ## When to use something else
 
@@ -49,11 +49,11 @@ It tells people that you are working on it. It can't say how long it takes.
 
 ### Label
 
-After a few seconds people start to wonder. "Loading classes" tells them they are in the right place.
+After a few seconds people start to wonder. "Loading messages" tells them they are in the right place.
 
-### One for each part
+### One for each section
 
-Three circles on a page look like three problems. Use one for the whole part.
+Three circles on a page look like three problems. Use one for the whole section.
 
 ## Best practices
 
@@ -108,8 +108,8 @@ A ring with one stronger part that turns.
 
 | Instead of | Write |
 |------------|-------|
-| Please wait | Loading classes |
-| Processing | Saving your recipe |
+| Please wait | Loading messages |
+| Processing | Saving your changes |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -123,8 +123,8 @@ import { Inline, Spinner } from '@superuikit/components';
 export function LoadingClasses() {
   return (
     <Inline gap="spacing-component-md" align="center">
-      <Spinner size="sm" aria-label="Loading classes" />
-      <span aria-hidden="true">Loading classes</span>
+      <Spinner size="sm" aria-label="Loading messages" />
+      <span aria-hidden="true">Loading messages</span>
     </Inline>
   );
 }

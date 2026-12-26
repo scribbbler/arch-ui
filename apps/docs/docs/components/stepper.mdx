@@ -29,9 +29,9 @@ export const Count = ({label, start, ...rest}) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><div style={{maxInlineSize: 240}}><Count label="Bowls" start={2} min={1} max={12} /></div></Demo>
+<Demo><div style={{maxInlineSize: 240}}><Count label="Guests" start={2} min={1} max={12} /></div></Demo>
 
-It is good for small changes, like two bowls instead of one.
+It is good for small changes, like two guests instead of one.
 
 ## When to use
 
@@ -51,11 +51,11 @@ Use it when most people need a small number, close to where it starts.
 
 Pressing plus 30 times is no fun. When a number can be large, let people type it.
 
-<Demo><div style={{maxInlineSize: 240}}><Count label="Tiles" start={24} min={1} max={500} isEditable /></div></Demo>
+<Demo><div style={{maxInlineSize: 240}}><Count label="Copies" start={24} min={1} max={500} isEditable /></div></Demo>
 
 ### Value format
 
-<Demo><div style={{maxInlineSize: 240}}><Count label="Firing time" start={90} step={15} max={600} isEditable formatValue={inHours} /></div></Demo>
+<Demo><div style={{maxInlineSize: 240}}><Count label="Meeting length" start={90} step={15} max={600} isEditable formatValue={inHours} /></div></Demo>
 
 ### Default number
 
@@ -124,13 +124,13 @@ A minus button, the number, and a plus button in one box. The number can be a fi
 
 ## Content guidelines
 
-- **Label it with what people count,** like "Bowls".
+- **Label it with what people count,** like "Guests".
 - **Write the limits next to it,** like "Up to 12".
 - **Write the value the way people say it,** with its unit.
 
 | Instead of | Write |
 |------------|-------|
-| Quantity | Bowls |
+| Quantity | Guests |
 | Max. 12 | Up to 12 |
 | 90 | 1 h 30 min |
 
@@ -144,9 +144,9 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Stepper } from '@superuikit/components';
 
-export function Bowls() {
-  const [bowls, setBowls] = useState(2);
-  return <Stepper aria-label="Bowls" isEditable value={bowls} onChange={setBowls} min={1} max={40} />;
+export function Guests() {
+  const [guests, setGuests] = useState(2);
+  return <Stepper aria-label="Guests" isEditable value={guests} onChange={setGuests} min={1} max={40} />;
 }
 ```
 
@@ -163,7 +163,7 @@ export function Bowls() {
 
 ```tsx
 <Stepper
-  aria-label="Firing time"
+  aria-label="Meeting length"
   isEditable
   value={minutes}
   onChange={setMinutes}
@@ -191,7 +191,7 @@ People see "1 h 30 min", and type 90.
 | `formatValue` | `(value: number) => string` |  | How the value is written, such as "1 h 30 min" for 90. While people type, they see the number. |
 | `name` | `string` |  | Sends the number with a form. |
 | `labels` | `Partial<StepperLabels>` |  | Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh. |
-| `aria-label` | `string` |  | What the number is for, such as "Bowls". |
+| `aria-label` | `string` |  | What the number is for, such as "Guests". |
 | `className` | `string` |  | Additional CSS class names applied to the outer wrapper. |
 
 Other HTML attributes go to the root element.

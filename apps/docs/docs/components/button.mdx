@@ -2,7 +2,7 @@
 sidebar_label: Button
 sidebar_position: 1
 title: "Button"
-description: "A button does something when people press it, like booking a class or deleting a recipe."
+description: "A button does something when people press it, like sending a message or deleting a file."
 instead: "Going to another page? Use a [link](/components/link)."
 keywords: [action, call to action, CTA, quiet button]
 hide_title: true
@@ -27,7 +27,7 @@ export const Row = ({children}) => (
 );
 
 export const Photo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: `url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: `url(${useBaseUrl('/img/components/landscape.svg')}) center / cover`}}>{children}</div>
 );
 
 export const EmailToggle = () => {
@@ -43,24 +43,24 @@ export const EmailToggle = () => {
 <TabItem value="usage" label="Usage" default>
 
 <Demo><Row>
-  <Button>Book class</Button>
-  <Button kind="secondary">Join waitlist</Button>
+  <Button>Send invoice</Button>
+  <Button kind="secondary">Save draft</Button>
   <Button kind="tertiary">Skip</Button>
 </Row></Demo>
 
 ## When to use
 
-- People are about to do something, like booking a class or saving a recipe.
+- People are about to do something, like sending an invoice or saving a change.
 - It happens right here, or it sends a form.
 
 ## Types
 
 | Type | When to use |
 |------|-------------|
-| <Button size="compact">Book class</Button><br/>**Primary** | It's the one thing most people came to do. Use only one on a page. |
-| <Button size="compact" kind="secondary">Join waitlist</Button><br/>**Secondary** | It's useful, but not the main thing. Not sure which to pick? Start here. |
+| <Button size="compact">Send invoice</Button><br/>**Primary** | It's the one thing most people came to do. Use only one on a page. |
+| <Button size="compact" kind="secondary">Save draft</Button><br/>**Secondary** | It's useful, but not the main thing. Not sure which to pick? Start here. |
 | <Button size="compact" kind="tertiary">Skip</Button><br/>**Tertiary** | People need an easy way out, like "Skip" or "Cancel". |
-| <Button size="compact" kind="minimal">Show firing times</Button><br/>**Minimal** | It sits in a line of text. It has no box around it, so it lines up with the words. |
+| <Button size="compact" kind="minimal">Show details</Button><br/>**Minimal** | It sits in a line of text. It has no box around it, so it lines up with the words. |
 
 ### Danger types
 
@@ -68,9 +68,9 @@ Always ask people to confirm first. That takes two buttons, one after the other.
 
 | Type | When to use |
 |------|-------------|
-| <Button size="compact" kind="dangerSecondary">Delete recipe</Button><br/>**Danger secondary** | It's the first step. Pressing it opens a [dialog](/components/dialog), a small window that asks people to confirm. |
+| <Button size="compact" kind="dangerSecondary">Delete file</Button><br/>**Danger secondary** | It's the first step. Pressing it opens a [dialog](/components/dialog), a small window that asks people to confirm. |
 | <Button size="compact" kind="dangerTertiary">Delete</Button><br/>**Danger tertiary** | It's also a first step, but space is tight or it repeats on every row. |
-| <Button size="compact" kind="dangerPrimary">Delete recipe</Button><br/>**Danger primary** | It's the last step, inside that dialog. |
+| <Button size="compact" kind="dangerPrimary">Delete file</Button><br/>**Danger primary** | It's the last step, inside that dialog. |
 
 If people can easily undo it, use Secondary or Tertiary instead. Red works best when it's rare.
 
@@ -90,11 +90,11 @@ If people can easily undo it, use Secondary or Tertiary instead. Red works best 
 
 ### Loading
 
-Say what it is: "Booking…" is better than "Please wait". The button can't be pressed again until it's done.
+Say what it is: "Sending…" is better than "Please wait". The button can't be pressed again until it's done.
 
 <Demo><Row>
-  <Button>Book class</Button>
-  <Button isLoading loadingText="Booking…">Book class</Button>
+  <Button>Send invoice</Button>
+  <Button isLoading loadingText="Sending…">Send invoice</Button>
 </Row></Demo>
 
 ### Icons
@@ -102,15 +102,15 @@ Say what it is: "Booking…" is better than "Please wait". The button can't be p
 An icon before the words shows the action. An icon after them hints at what comes next.
 
 <Demo><Row>
-  <Button kind="secondary" startEnhancer={<AddIcon />}>Add firing</Button>
-  <Button kind="secondary" endEnhancer={<ArrowForwardIcon />}>Choose a glaze</Button>
+  <Button kind="secondary" startEnhancer={<AddIcon />}>Add item</Button>
+  <Button kind="secondary" endEnhancer={<ArrowForwardIcon />}>Continue</Button>
 </Row></Demo>
 
 You can leave out the words when space is tight and the icon is well known, like a heart for saving.
 
 <Demo><Row>
-  <Button kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Save glaze" />
-  <Button kind="secondary" shape="square" startEnhancer={<FavoriteIcon />} aria-label="Save glaze" />
+  <Button kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
+  <Button kind="secondary" shape="square" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
 </Row></Demo>
 
 ### Full width
@@ -118,7 +118,7 @@ You can leave out the words when space is tight and the icon is well known, like
 On phones and in small cards, let the button stretch from edge to edge. Leave pill-shaped buttons at their natural width.
 
 <Demo><Row>
-  <Button fullWidth endEnhancer={<ArrowForwardIcon />}>Reserve a wheel</Button>
+  <Button fullWidth endEnhancer={<ArrowForwardIcon />}>Continue to payment</Button>
 </Row></Demo>
 
 ### On and off
@@ -134,9 +134,9 @@ A button can stay pressed to show that a choice is on. Keep the same words wheth
 A Tertiary button gets lost on a picture. Give it a background, and its words stay easy to read on anything.
 
 <Photo>
-  <Button hasBackground>Book this studio</Button>
+  <Button hasBackground>Share photo</Button>
   <Button hasBackground kind="tertiary">See all photos</Button>
-  <Button hasBackground kind="tertiary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Save studio" />
+  <Button hasBackground kind="tertiary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
 </Photo>
 
 ### Accent
@@ -144,9 +144,9 @@ A Tertiary button gets lost on a picture. Give it a background, and its words st
 Most pages need no more than black and white. When one button has to be found at a glance, color only that one. It works for Primary, Secondary and Tertiary.
 
 <Demo><Row>
-  <Button accent="blue">Book class</Button>
-  <Button accent="blue" kind="secondary">Join waitlist</Button>
-  <Button accent="blue" kind="tertiary">See dates</Button>
+  <Button accent="blue">Create project</Button>
+  <Button accent="blue" kind="secondary">Invite people</Button>
+  <Button accent="blue" kind="tertiary">See activity</Button>
 </Row></Demo>
 
 It also works the other way. In a colorful section, black keeps one button calm.
@@ -156,8 +156,8 @@ It also works the other way. In a colorful section, black keeps one button calm.
 For one special button, bring your own background and text color. If every button should have your color, set it once in the [theme](/get-started/make-it-yours).
 
 <Demo><Row>
-  <Button colors={{background: '#7A3B2E', text: '#FFFFFF'}}>Terracotta week</Button>
-  <Button colors={{background: '#D9E4CF', text: '#1F3A1C'}}>Celadon week</Button>
+  <Button colors={{background: '#7A3B2E', text: '#FFFFFF'}}>Autumn offer</Button>
+  <Button colors={{background: '#D9E4CF', text: '#1F3A1C'}}>Spring offer</Button>
 </Row></Demo>
 
 ## Best practices
@@ -345,45 +345,45 @@ Start with a verb and say what it affects. One to three words is plenty. Capital
 
 | Instead of | Write |
 |------------|-------|
-| Class booking | Book class |
-| Please wait | Booking… |
-| Yes / No | Delete recipe / Keep recipe |
+| Invoice creation | Create invoice |
+| Please wait | Sending… |
+| Yes / No | Delete file / Keep file |
 
-When two buttons are opposites, make them look different too. "Delete recipe" can be Danger primary and "Keep recipe" can be Tertiary. Actions that go together, like "Print" and "Share", can match.
+When two buttons are opposites, make them look different too. "Delete file" can be Danger primary and "Keep file" can be Tertiary. Actions that go together, like "Print" and "Share", can match.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
 ## Quick start
 
-A complete booking button. It shows progress, then announces the result.
+A complete Send button. It shows progress, then announces the result.
 
 ```tsx
 import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Button } from '@superuikit/components';
 
-export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
-  const [isBooking, setIsBooking] = useState(false);
+export function SendInvoice({ onSend }: { onSend: () => Promise<void> }) {
+  const [isSending, setIsSending] = useState(false);
   const [message, setMessage] = useState('');
 
-  async function bookClass() {
-    setIsBooking(true);
+  async function sendInvoice() {
+    setIsSending(true);
     setMessage('');
     try {
-      await onBook();
-      setMessage('Your class is booked.');
+      await onSend();
+      setMessage('Your invoice is sent.');
     } catch {
-      setMessage('We couldn’t book your class. Try again.');
+      setMessage('We couldn’t send your invoice. Try again.');
     } finally {
-      setIsBooking(false);
+      setIsSending(false);
     }
   }
 
   return (
     <>
-      <Button isLoading={isBooking} loadingText="Booking…" onClick={bookClass}>
-        Book class
+      <Button isLoading={isSending} loadingText="Sending…" onClick={sendInvoice}>
+        Send invoice
       </Button>
       <p role="status">{message}</p>
     </>
@@ -414,9 +414,9 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 ```tsx
 import { ArrowForwardIcon, FavoriteIcon, AddIcon } from '@superuikit/icons';
 
-<Button kind="secondary" startEnhancer={<AddIcon />}>Add firing</Button>
-<Button kind="secondary" endEnhancer={<ArrowForwardIcon />}>Choose a glaze</Button>
-<Button kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Save glaze" />
+<Button kind="secondary" startEnhancer={<AddIcon />}>Add item</Button>
+<Button kind="secondary" endEnhancer={<ArrowForwardIcon />}>Continue</Button>
+<Button kind="secondary" shape="circle" startEnhancer={<FavoriteIcon />} aria-label="Add to favorites" />
 ```
 
 ### Confirmation
@@ -427,13 +427,13 @@ import { ArrowForwardIcon, FavoriteIcon, AddIcon } from '@superuikit/icons';
 import { useState } from 'react';
 import { Button, Dialog } from '@superuikit/components';
 
-export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
+export function DeleteFile({ onDelete }: { onDelete: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
       <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>
-        Delete recipe
+        Delete file
       </Button>
       <Dialog
         isOpen={isOpen}
@@ -442,10 +442,10 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
           onDelete();
           setIsOpen(false);
         }}
-        title="Delete this recipe?"
+        title="Delete this file?"
         variant="danger"
-        confirmLabel="Delete recipe"
-        cancelLabel="Keep recipe"
+        confirmLabel="Delete file"
+        cancelLabel="Keep file"
       >
         You can’t get it back.
       </Dialog>
@@ -459,7 +459,7 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
 The button never changes width by itself, and there is no phone-only option. Set `fullWidth` from your own layout code, for example under 600px.
 
 ```tsx
-<Button fullWidth>Reserve a wheel</Button>
+<Button fullWidth>Continue to payment</Button>
 ```
 
 ### On and off
@@ -486,20 +486,20 @@ const [isOn, setIsOn] = useState(true);
 
 ```tsx
 <Button hasBackground kind="tertiary">See all photos</Button>
-<Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Terracotta week</Button>
+<Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Autumn offer</Button>
 ```
 
 ### Accent
 
 ```tsx
-<Button accent="blue">Book class</Button>
-<Button accent="blue" kind="secondary">Join waitlist</Button>
+<Button accent="blue">Create project</Button>
+<Button accent="blue" kind="secondary">Invite people</Button>
 
 {/* The accent of the theme around it, for a quieter kind */}
-<Button accent kind="secondary">Join waitlist</Button>
+<Button accent kind="secondary">Invite people</Button>
 
 {/* Neutral, in a purple section */}
-<Button accent="black">Book class</Button>
+<Button accent="black">Create project</Button>
 ```
 
 ### Link
@@ -507,14 +507,14 @@ const [isOn, setIsOn] = useState(true);
 `as` takes an element name or a component, such as a router link.
 
 ```tsx
-<Button as="a" href="/classes" kind="secondary">See classes</Button>
+<Button as="a" href="/reports" kind="secondary">See reports</Button>
 ```
 
 ### Form
 
 ```tsx
-<form onSubmit={saveRecipe}>
-  <Button type="submit">Save recipe</Button>
+<form onSubmit={saveChanges}>
+  <Button type="submit">Save changes</Button>
   <Button kind="tertiary" onClick={closeForm}>Cancel</Button>
 </form>
 ```

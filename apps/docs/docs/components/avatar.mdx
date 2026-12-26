@@ -21,14 +21,14 @@ export const Row = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
 );
 
-export const people = ['Ada Park', 'Bo Lindqvist', 'Chen Wei', 'Dina Osei', 'Eli Romero', 'Fay Novak', 'Hana Berg'];
+export const people = ['Ada Reed', 'Omar Haddad', 'Chen Wei', 'Dina Osei', 'Eli Romero', 'Fay Novak', 'Hana Berg'];
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Row><Avatar name="Ada Park" src={useBaseUrl('/img/components/studio-shelf.svg')} /><Avatar name="Bo Lindqvist" /><Avatar /></Row></Demo>
+<Demo><Row><Avatar name="Ada Reed" src={useBaseUrl('/img/components/landscape.svg')} /><Avatar name="Omar Haddad" /><Avatar /></Row></Demo>
 
 If there is no picture, their initials show. If there is no name either, an icon does.
 
@@ -146,8 +146,8 @@ A circle or a square with a picture, two initials, or a person icon.
 
 | Instead of | Write |
 |------------|-------|
-| Profile picture | Mia Berg |
-| Logo | Kiln Street |
+| Profile picture | Mei Tanaka |
+| Logo | Finance team |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -158,7 +158,7 @@ A circle or a square with a picture, two initials, or a person icon.
 import '@superuikit/tokens/css';
 import { Avatar } from '@superuikit/components';
 
-export function Teacher({ name, photo }: { name: string; photo?: string }) {
+export function Member({ name, photo }: { name: string; photo?: string }) {
   return (
     <div>
       <Avatar name={name} src={photo} isColored aria-hidden="true" />

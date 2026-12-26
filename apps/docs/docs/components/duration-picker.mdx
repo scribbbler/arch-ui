@@ -23,14 +23,14 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <FormControl id="du-demo"><FormLabel>How long is your class?</FormLabel><DurationPicker defaultValue={90} min={30} max={480} step={15} /><FormHelperText>30 minutes to 8 hours</FormHelperText></FormControl>
+  <FormControl id="du-demo"><FormLabel>How long is your meeting?</FormLabel><DurationPicker defaultValue={90} min={30} max={480} step={15} /><FormHelperText>30 minutes to 8 hours</FormHelperText></FormControl>
 </Demo>
 
 People fill in hours and minutes in one field. If they type 90 minutes, it becomes 1 hour and 30 minutes.
 
 ## When to use
 
-You ask how long something takes: a class, a firing, a break.
+You ask how long something takes: a meeting, a trip, a break.
 
 ## When to use something else
 
@@ -45,10 +45,10 @@ You ask how long something takes: a class, a firing, a break.
 
 ### Units
 
-A firing takes days and hours. A break takes only minutes. Leave out what nobody needs.
+A trip takes days and hours. A break takes only minutes. Leave out what nobody needs.
 
 <Demo>
-  <FormControl id="du-firing"><FormLabel>Wood firing</FormLabel><DurationPicker units={['days', 'hours']} defaultValue={3000} /></FormControl>
+  <FormControl id="du-trip"><FormLabel>Length of the trip</FormLabel><DurationPicker units={['days', 'hours']} defaultValue={3000} /></FormControl>
 </Demo>
 
 ### Default length
@@ -58,7 +58,7 @@ Most people then don't have to do anything.
 ### Language
 
 <Demo>
-  <FormControl id="du-french"><FormLabel>Durée du cours</FormLabel><DurationPicker locale="fr" defaultValue={90} /></FormControl>
+  <FormControl id="du-french"><FormLabel>Durée de la réunion</FormLabel><DurationPicker locale="fr" defaultValue={90} /></FormControl>
 </Demo>
 
 ## Best practices
@@ -115,12 +115,12 @@ The same as [Input](/components/input). The number with focus also has a light g
 
 ## Content guidelines
 
-- Ask the question people can answer, like "How long is your class?"
+- Ask the question people can answer, like "How long is your meeting?"
 - In an error, say the shortest or the longest length.
 
 | Instead of | Write |
 |------------|-------|
-| Duration | How long is your class? |
+| Duration | How long is your meeting? |
 | Value out of range | Choose 30 min or more |
 
 </TabItem>
@@ -133,14 +133,14 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { DurationPicker, FormControl, FormHelperText, FormLabel, formatDuration } from '@superuikit/components';
 
-export function ClassLength() {
+export function MeetingLength() {
   const [minutes, setMinutes] = useState<number | null>(90);
 
   return (
     <FormControl id="length">
-      <FormLabel>How long is your class?</FormLabel>
+      <FormLabel>How long is your meeting?</FormLabel>
       <DurationPicker value={minutes} onChange={setMinutes} min={30} max={480} step={15} />
-      <FormHelperText>{minutes === null ? '30 minutes to 8 hours' : `Your class takes ${formatDuration(minutes)}.`}</FormHelperText>
+      <FormHelperText>{minutes === null ? '30 minutes to 8 hours' : `Your meeting takes ${formatDuration(minutes)}.`}</FormHelperText>
     </FormControl>
   );
 }

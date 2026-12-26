@@ -2,7 +2,7 @@
 sidebar_label: AI source
 title: "AI source"
 description: "An AI source shows where an answer comes from, so people can check it."
-instead: "Sending people somewhere, such as to a booking page? Use a [link](/components/link)."
+instead: "Sending people somewhere, such as to a payment page? Use a [link](/components/link)."
 keywords: [citation, reference, sources, links in answers]
 hide_title: true
 ---
@@ -23,8 +23,8 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <p>A bisque firing takes about 10 hours. <AiSource number={1} title="Firing guide" href="#firing-guide" /></p>
-  <AiSourceList items={[{title: 'Firing guide', href: '#firing-guide', detail: 'Studio handbook, page 12', excerpt: 'Bisque firings take 9 to 11 hours, and the kiln cools for another 12.'}, {title: 'Kiln calendar', href: '#kiln-calendar', detail: 'Updated today'}]} />
+  <p>You have 30 days to send in your travel costs. <AiSource number={1} title="Travel costs" href="#travel-costs" /></p>
+  <AiSourceList items={[{title: 'Travel costs', href: '#travel-costs', detail: 'Staff handbook, page 12', excerpt: 'Send in travel costs within 30 days, with a photo of each receipt.'}, {title: 'Payment dates', href: '#payment-dates', detail: 'Updated today'}]} />
 </Demo>
 
 AI can sound sure and still be wrong. A source lets people see for themselves.
@@ -35,7 +35,7 @@ AI can sound sure and still be wrong. A source lets people see for themselves.
 |------|-------------|
 | **Source** | One sentence rests on one source. |
 | **Source list** | People may want to read more, or check several facts. |
-| **[Link](/components/link)** | The answer sends people somewhere, such as to a booking page. |
+| **[Link](/components/link)** | The answer sends people somewhere, such as to a payment page. |
 
 Use the first two together. The numbers match.
 
@@ -46,7 +46,7 @@ Use the first two together. The numbers match.
 Add the passage that the answer used. People can check it without leaving.
 
 <Demo>
-  <AiSourceList items={[{title: 'Glaze safety list', href: '#glaze-list', detail: 'Tested in March', excerpt: 'Blue 4 passed the food test. Blue 7 has not been tested.'}]} />
+  <AiSourceList items={[{title: 'Charger test results', href: '#charger-tests', detail: 'Tested in March', excerpt: 'Charger A works with Model 4. Model 7 has not been tested.'}]} />
 </Demo>
 
 ### Missing source
@@ -54,13 +54,13 @@ Add the passage that the answer used. People can check it without leaving.
 Keep it in the list, and say so.
 
 <Demo>
-  <AiSourceList items={[{title: 'Winter firing times', detail: 'Notice board', isUnavailable: true}]} />
+  <AiSourceList items={[{title: 'Travel costs, last year', detail: 'Staff handbook', isUnavailable: true}]} />
 </Demo>
 
 ### Links in an answer
 
 <Demo>
-  <p>You can change the day in <Link href="#your-bookings">your bookings</Link>.</p>
+  <p>You can change the address in <Link href="#your-orders">your orders</Link>.</p>
 </Demo>
 
 Use words that say where the link goes.
@@ -73,7 +73,7 @@ Use words that say where the link goes.
 
 ## Accessibility
 
-Each source has a name, not only a number. "Firing guide" makes sense when read aloud. "1" doesn't.
+Each source has a name, not only a number. "Travel costs" makes sense when read aloud. "1" doesn't.
 
 ## Related components
 
@@ -134,9 +134,9 @@ A source in the text is 24px high and at most 200px wide.
 
 | Instead of | Write |
 |------------|-------|
-| [1] | Firing guide |
-| handbook_v3.pdf | Studio handbook, page 12 |
-| Click here | your bookings |
+| [1] | Travel costs |
+| handbook_v3.pdf | Staff handbook, page 12 |
+| Click here | your orders |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -149,18 +149,18 @@ import { AiMessage, AiSource, AiSourceList, type AiSourceItem } from '@superuiki
 
 const sources: AiSourceItem[] = [
   {
-    title: 'Firing guide',
-    href: '/guides/firing',
-    detail: 'Studio handbook, page 12',
-    excerpt: 'Bisque firings take 9 to 11 hours.',
+    title: 'Travel costs',
+    href: '/guides/travel-costs',
+    detail: 'Staff handbook, page 12',
+    excerpt: 'Send in travel costs within 30 days.',
   },
 ];
 
-export function FiringAnswer() {
+export function CostAnswer() {
   return (
-    <AiMessage name="Studio helper" sources={<AiSourceList items={sources} />}>
+    <AiMessage name="Help assistant" sources={<AiSourceList items={sources} />}>
       <p>
-        A bisque firing takes about 10 hours. <AiSource number={1} title={sources[0].title} href={sources[0].href} />
+        You have 30 days to send in your travel costs. <AiSource number={1} title={sources[0].title} href={sources[0].href} />
       </p>
     </AiMessage>
   );
@@ -211,7 +211,7 @@ Both take `className`, `ref` and other HTML attributes. They go to the root elem
 
 ## Keyboard and screen readers
 
-- A source in the text is read as "Source 1 Firing guide".
+- A source in the text is read as "Source 1 Travel costs".
 - "Show the passage" is a button with `aria-expanded`, and its name includes the title.
 - Links that open a new tab say so.
 

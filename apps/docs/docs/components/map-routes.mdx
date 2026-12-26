@@ -36,7 +36,7 @@ export const Routes = () => {
         <MapRoute key={id} points={points} variant={id === chosen ? 'chosen' : 'other'} onClick={() => setChosen(id)} />
       ))}
       <LocationDot position={{ x: 40, y: 96 }} />
-      <MapMarker hasOutline label="Studio" position={{ x: 300, y: 236 }} />
+      <MapMarker hasOutline label="Library" position={{ x: 300, y: 236 }} />
       {routes.map(({ id, text, detail, points }) => (
         <MapLabel key={id} text={text} detail={detail} position={getMapRoutePoint(points, 0.4)} isSelected={id === chosen} onClick={() => setChosen(id)} />
       ))}
@@ -115,7 +115,7 @@ A line with a lighter edge around it, so it shows on any map. A wider see-throug
 |------------|-------|
 | Route A | By the river |
 | Fastest route | 12 min |
-| Polyline | Walk to the studio |
+| Polyline | Walk to the library |
 
 </TabItem>
 <TabItem value="code" label="Code">

@@ -18,12 +18,12 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-xl)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const HoldWheel = () => {
+export const HoldTickets = () => {
   const [timeLeft, setTimeLeft] = useState(120);
   const [isRunning, setIsRunning] = useState(false);
   return (
     <>
-      <Countdown label="We hold your wheel" size="large" showLabel duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} isPaused={!isRunning} />
+      <Countdown label="We hold your tickets" size="large" showLabel duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} isPaused={!isRunning} />
       <Button kind="secondary" size="compact" onClick={() => setTimeLeft((seconds) => seconds + 60)}>I need more time</Button>
       <Button kind="tertiary" size="compact" onClick={() => setIsRunning((on) => !on)}>{isRunning ? 'Pause' : 'Start'}</Button>
     </>
@@ -38,7 +38,7 @@ export const HoldWheel = () => {
 <Demo>
   <ProgressCircle label="Uploading photos" size="large" value={40} showValue />
   <ProgressPill label="Uploading" value={40} showValue />
-  <Countdown label="We hold your wheel" size="large" duration={120} defaultTimeLeft={75} isPaused />
+  <Countdown label="We hold your tickets" size="large" duration={120} defaultTimeLeft={75} isPaused />
 </Demo>
 
 ## Types
@@ -47,7 +47,7 @@ export const HoldWheel = () => {
 |------|-------------|
 | **Circle** | Space is tight, like on a photo or beside a name. |
 | **Pill** | You want words inside, like "Uploading 40%". |
-| **Countdown** | Time is running out, like when you hold a wheel for someone. |
+| **Countdown** | Time is running out, like when you hold tickets for someone. |
 
 ## When to use something else
 
@@ -78,14 +78,14 @@ A red circle alone doesn't help. Say what went wrong beside it, and offer to try
 Put the words under the circle when the place doesn't explain it.
 
 <Demo>
-  <ProgressCircle label="Glaze firing" size="large" value={65} showValue showLabel />
+  <ProgressCircle label="Storage used" size="large" value={65} showValue showLabel />
 </Demo>
 
 ### More time
 
 Some people read slowly or need a break. Let them add time with one press.
 
-<Demo><HoldWheel /></Demo>
+<Demo><HoldTickets /></Demo>
 
 ### On a photo
 
@@ -103,8 +103,8 @@ Turn it yellow when people should act soon. The color doesn't say why, so the wo
 
 <Demo>
   <ProgressCircle label="Almost full" size="large" tone="warning" value={92} showValue showLabel />
-  <ProgressPill label="Kiln almost full" tone="warning" value={92} showValue />
-  <ProgressPill label="Wheel class" accent="purple" value={40} showValue />
+  <ProgressPill label="Storage almost full" tone="warning" value={92} showValue />
+  <ProgressPill label="Yearly report" accent="purple" value={40} showValue />
 </Demo>
 
 ## Best practices
@@ -197,7 +197,7 @@ A ring that fills up, with a number or an icon inside. The pill is the same idea
 | Instead of | Write |
 |------------|-------|
 | Please wait | Uploading photos |
-| Session timer | We hold your wheel |
+| Session timer | We hold your tickets |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -211,12 +211,12 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { Button, Countdown } from '@superuikit/components';
 
-export function HoldWheel({ onRelease }: { onRelease: () => void }) {
+export function HoldTickets({ onRelease }: { onRelease: () => void }) {
   const [timeLeft, setTimeLeft] = useState(120);
   return (
     <>
       <Countdown
-        label="We hold your wheel"
+        label="We hold your tickets"
         showLabel
         duration={120}
         timeLeft={timeLeft}

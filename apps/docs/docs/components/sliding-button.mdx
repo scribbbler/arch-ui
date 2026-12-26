@@ -33,13 +33,13 @@ export const TryIt = ({works = true, children, ...rest}) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><TryIt>Slide to book</TryIt></Demo>
+<Demo><TryIt>Slide to pay</TryIt></Demo>
 
 A normal button is easy to press by mistake, like with a phone in one hand. This one isn't.
 
 ## When to use
 
-- The action is physical or important, like opening a kiln or paying.
+- The action is physical or important, like opening a gate or paying.
 - Nothing is lost for good.
 - People do it on the go, often on a phone.
 - A question like "Are you sure?" would slow them down every time.
@@ -58,9 +58,9 @@ A normal button is easy to press by mistake, like with a phone in one hand. This
 | Type | When to use |
 |------|-------------|
 | **Primary** | Most things |
-| **Danger** | Something that can hurt people, like a hot kiln |
+| **Danger** | Something that can hurt people, like a machine that starts |
 
-<Demo><SlideButton kind="danger" status="ready">Slide to open the kiln</SlideButton></Demo>
+<Demo><SlideButton kind="danger" status="ready">Slide to start the machine</SlideButton></Demo>
 
 ## Behavior
 
@@ -73,8 +73,8 @@ Not everyone can slide. One press asks "Press again to confirm", and a second pr
 The button waits with people, then says that it's done.
 
 <Demo>
-  <SlideButton status="loading">Slide to book</SlideButton>
-  <SlideButton status="done">Slide to book</SlideButton>
+  <SlideButton status="loading">Slide to pay</SlideButton>
+  <SlideButton status="done">Slide to pay</SlideButton>
 </Demo>
 
 If it doesn't work, the handle goes back and people can try again.
@@ -156,7 +156,7 @@ Start with "Slide to" and say what happens. Keep it to one line on a phone.
 
 | Instead of | Write |
 |------------|-------|
-| Confirm | Slide to book |
+| Confirm | Slide to pay |
 | Swipe right to proceed | Slide to pay €20 |
 
 </TabItem>
@@ -168,8 +168,8 @@ Start with "Slide to" and say what happens. Keep it to one line on a phone.
 import '@superuikit/tokens/css';
 import { SlideButton } from '@superuikit/components';
 
-export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
-  return <SlideButton onConfirm={onBook}>Slide to book</SlideButton>;
+export function PayInvoice({ onPay }: { onPay: () => Promise<void> }) {
+  return <SlideButton onConfirm={onPay}>Slide to pay</SlideButton>;
 }
 ```
 
@@ -187,7 +187,7 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 ### Urgent
 
 ```tsx
-<SlideButton kind="danger" onConfirm={() => stopKiln()}>Slide to stop the kiln</SlideButton>
+<SlideButton kind="danger" onConfirm={() => stopMachine()}>Slide to stop the machine</SlideButton>
 ```
 
 ## Props
