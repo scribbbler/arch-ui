@@ -2,7 +2,7 @@ import React from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { Button } from '../Button';
-import { formatDay, isDayAllowed, isWithinLimits, parseDay, type DayLimits } from '../date-utils/dates';
+import { getDateExample, getDateInWords, isDayAllowed, isWithinLimits, parseDay, type DayLimits } from '../date-utils/dates';
 import { Spinner } from '../Spinner';
 import type { Reading } from '../typed-field/useTypedText';
 import type { DatepickerLabels } from './Datepicker.labels';
@@ -77,12 +77,12 @@ export function readDate(
   { pattern, locale, limits, labels }: { pattern: string; locale: string; limits: DayLimits; labels: DatepickerLabels }
 ): Reading<Date> {
   const date = parseDay(text, pattern, locale);
-  if (!date) return { error: labels.notADate(formatDay(limits.minDate ?? new Date(), pattern)) };
+  if (!date) return { error: labels.notADate(getDateExample(limits.minDate ?? new Date(), pattern, locale)) };
   if (isDayAllowed(date, limits)) return { value: date };
   if (isWithinLimits(date, limits)) return { error: labels.notAvailable };
   return {
     error: isWithinLimits(date, { minDate: limits.minDate })
-      ? labels.tooLate(formatDay(limits.maxDate as Date, pattern))
-      : labels.tooEarly(formatDay(limits.minDate as Date, pattern)),
+      ? labels.tooLate(getDateInWords(limits.maxDate as Date, locale))
+      : labels.tooEarly(getDateInWords(limits.minDate as Date, locale)),
   };
 }

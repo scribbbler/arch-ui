@@ -101,7 +101,7 @@ describe('DateRangePicker with times', () => {
   });
 
   it.each([
-    ['03/12/2026, 09:30 AM', 'Choose 03/12/2026, 10:00 AM or later'],
+    ['03/12/2026, 09:30 AM', 'Choose March 12, 2026, 10:00 AM or later'],
     ['03/12/2026, 99:99 PM', /Write a date like/],
   ])('explains what is wrong with an end of %s', async (typed, message) => {
     const { onChange } = setup();

@@ -100,7 +100,7 @@ describe('with one end locked', () => {
     expect(end).toHaveAccessibleDescription("This date isn't available");
     await userEvent.clear(end);
     await userEvent.type(end, '03/02/2026{Enter}');
-    expect(end).toHaveAccessibleDescription('Choose 03/10/2026 or later');
+    expect(end).toHaveAccessibleDescription('Choose March 10, 2026 or later');
     expect(onChange).not.toHaveBeenCalled();
   });
 
@@ -140,7 +140,7 @@ describe('in one field', () => {
     expect(onChange).toHaveBeenLastCalledWith({ start: march(14, 9, 30), end: march(14, 17) });
     await userEvent.clear(field);
     await userEvent.type(field, '03/14/2026{Enter}');
-    expect(field).toHaveAccessibleDescription('Write two dates like 03/01/2026, 09:00 AM – 03/01/2026, 05:00 PM');
+    expect(field).toHaveAccessibleDescription('Write two dates like March 1, 2026, 09:00 AM – March 1, 2026, 05:00 PM');
     expect(onChange).toHaveBeenCalledOnce();
   });
 
@@ -186,4 +186,72 @@ describe('how the calendar looks', () => {
     expect(first).toContainElement(button('Previous month'));
     expect(first).toContainElement(button('Next month'));
   });
+});
+
+describe('a locked date with a time', () => {
+  const at = (first: Date | null, last: Date | null) => ({ start: first, end: last });
+  const setup = (props: Partial<DateRangePickerProps>) => {
+    const onChange = vi.fn();
+    render(<DateRangePicker aria-label="Rental" locale="en-US" showTime timeFormat="24" months={1} onChange={onChange} {...props} />);
+    return onChange;
+  };
+  const type = async (name: string, text: string) => {
+    const field = screen.getByRole('textbox', { name });
+    await userEvent.clear(field);
+    await userEvent.type(field, `${text}{Enter}`);
+    return field;
+  };
+
+  it('is never swapped with an end that is too early', async () => {
+    const onChange = setup({ lockedDate: 'start', defaultValue: at(march(4, 10), march(6, 10)) });
+    const field = await type('End date', '03/04/2026, 09:00');
+    expect(field).toHaveAccessibleDescription('Choose March 4, 2026, 10:30 or later');
+    expect(onChange).not.toHaveBeenCalled();
+    await type('End date', '03/04/2026, 12:00');
+    expect(onChange).toHaveBeenLastCalledWith(at(march(4, 10), march(4, 12)));
+  });
+
+  it('is never swapped with a start that is too late', async () => {
+    const onChange = setup({ lockedDate: 'end', defaultValue: at(march(2, 9), march(4, 17)) });
+    const field = await type('Start date', '03/04/2026, 18:00');
+    expect(field).toHaveAccessibleDescription('Choose March 4, 2026, 16:30 or earlier');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('is never swapped in one field', async () => {
+    const onChange = setup({ isOneField: true, lockedDate: 'end', defaultValue: at(march(2, 9), march(4, 17)) });
+    await type('Start and end date', '03/04/2026, 18:00 – 03/04/2026, 17:00');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('limits the times in the list, and moves the start instead', async () => {
+    /* The seconds of the date that stays are kept too. */
+    const end = new Date(2026, 2, 4, 8, 0, 30);
+    const onChange = setup({ lockedDate: 'end', defaultValue: at(march(2, 9), end) });
+    await userEvent.click(button('Open the calendar'));
+    await userEvent.click(day(/^\D*March 4, 2026/));
+    expect(onChange).toHaveBeenLastCalledWith(at(march(4, 7), end));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Start time' }));
+    const times = screen.getAllByRole('option').map((option) => option.textContent);
+    expect(times.at(-1)).toBe('07:30');
+    await userEvent.click(screen.getByRole('option', { name: '07:30' }));
+    expect(onChange).toHaveBeenLastCalledWith(at(march(4, 7, 30), end));
+  });
+
+  it.each([
+    ['start', at(march(4, 23, 45), march(6, 10))],
+    ['end', at(march(2, 9), march(4))],
+  ] as const)('offers no day without time left beside a locked %s', async (lockedDate, defaultValue) => {
+    setup({ lockedDate, defaultValue });
+    await userEvent.click(button('Open the calendar'));
+    expect(day(/March 4, 2026/)).toBeDisabled();
+  });
+});
+
+it('keeps the days of another month readable', () => {
+  render(<Calendar aria-label="Classes" value={march(4)} />);
+  const outside = document.querySelector('.superui-datepicker__day--outside:not(:disabled)') as Element;
+  const getStyle = createStyleResolver(['Calendar/Calendar.css'], { queries: { '(width < 1024px)': false } });
+  expect(getStyle(outside, 'color')).toBe('var(--datepicker-cell-text-outside)');
+  expect(getStyle(outside, 'color', ['active'])).toBe('var(--color-text-default)');
 });

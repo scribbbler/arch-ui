@@ -161,8 +161,10 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
 
   /* ── Text ── */
 
-  const format = (date: Date) =>
-    formatDay(date, formatString) + (showTime ? `, ${formatTime(getMinutes(date), timeFormat)}` : '');
+  const addTime = (day: string, date: Date) => (showTime ? `${day}, ${formatTime(getMinutes(date), timeFormat)}` : day);
+  const format = (date: Date) => addTime(formatDay(date, formatString), date);
+  const getExample = (date: Date) => addTime(getDateExample(date, formatString, locale), date);
+  const inWords = (date: Date) => addTime(getDateInWords(date, locale), date);
 
   const startMinutes = getMinutes(start, times.start);
   const endMinutes = getMinutes(end, times.end);
@@ -170,6 +172,8 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
   /* The date that stays, and the limits that it gives the other one. */
   const locked = lockedDate ? value[lockedDate] : null;
   const ownLimits = locked && lockedDate ? getLimitsBeside(locked, lockedDate, limits) : limits;
+  const isLocked = (name: 'start' | 'end' | 'both') => name === lockedDate && locked !== null;
+  const keepLocked = (range: DateRange): DateRange => (locked && lockedDate ? { ...range, [lockedDate]: locked } : range);
 
   const read = (typed: string, name: 'start' | 'end', other = name === 'start' ? end : start): Reading<Date> => {
     const [dayText, timeText] = showTime ? splitTime(typed) : [typed, null];
@@ -178,11 +182,13 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     if (!locked && other && !isRangeAllowed(reading.value, other, limits)) return { error: text.notAvailable };
     if (!showTime) return reading;
     const minutes = timeText ? parseTime(timeText) : name === 'start' ? startMinutes : endMinutes;
-    if (minutes === null) return { error: text.notADate(format(withTime(minDate ?? new Date(), NINE))) };
+    if (minutes === null) return { error: text.notADate(getExample(withTime(minDate ?? new Date(), NINE))) };
     const date = withTime(reading.value, minutes);
-    /* A range has to take some time. */
-    if (other && date.getTime() === other.getTime()) {
-      return { error: name === 'start' ? text.tooLate(format(addMinutes(date, -timeStep))) : text.tooEarly(format(addMinutes(date, timeStep))) };
+    /* A range has to take some time. Two dates in the wrong order are turned around later, but
+       not when one of them can't change. */
+    const isWrong = other && (locked ? (name === 'start' ? date >= other : date <= other) : date.getTime() === other.getTime());
+    if (isWrong) {
+      return { error: name === 'start' ? text.tooLate(inWords(addMinutes(other, -timeStep))) : text.tooEarly(inWords(addMinutes(other, timeStep))) };
     }
     return { value: date };
   };
@@ -192,7 +198,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     const texts = splitDates(typed);
     if (texts.length !== 2) {
       const first = minDate ?? new Date();
-      return { error: text.notARange([withTime(first, NINE), withTime(first, FIVE)].map(format).join(DASH)) };
+      return { error: text.notARange([withTime(first, NINE), withTime(first, FIVE)].map(getExample).join(DASH)) };
     }
     const found: DateRange = { start: null, end: null };
     for (const [name, typedDate] of [['start', texts[0]], ['end', texts[1]]] as const) {
@@ -202,7 +208,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
         if (typedDate.trim() !== format(kept)) return { error: text.notAvailable };
         found[name] = kept;
       } else {
-        const reading = read(typedDate, name, name === 'end' ? found.start : null);
+        const reading = read(typedDate, name, name === 'end' ? found.start : locked);
         if ('error' in reading) return reading;
         found[name] = reading.value;
       }
@@ -210,36 +216,54 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     return { value: found };
   };
 
-  const change = (next: DateRange) => {
+  const change = (wanted: DateRange) => {
+    const next = keepLocked(wanted);
     setTimes({ start: getMinutes(next.start, startMinutes), end: getMinutes(next.end, endMinutes) });
     setValue(next);
   };
 
   /** Puts a range that was typed backwards the right way around. */
   const setBoth = (first: Date | null, last: Date | null) => {
-    if (!first || !last) change({ start: first, end: last });
+    if (!first || !last || locked) change({ start: first, end: last });
     else if (showTime) change(first <= last ? { start: first, end: last } : { start: last, end: first });
     else change(orderRange(first, last));
   };
 
+  const lastTime = getLastTime(timeStep);
   /* In the calendar, where people may still have to press Apply. */
   const chosenStart = getMinutes(chosen.start, times.start);
   const chosenEnd = getMinutes(chosen.end, times.end);
 
+  /* A calendar can't offer the day of the date that stays when no time is left on it. */
+  const calendarLimits = { ...limits };
+  if (showTime && locked && lockedDate === 'start' && getMinutes(locked) >= lastTime) {
+    const next = addDays(locked, 1);
+    if (!minDate || minDate < next) calendarLimits.minDate = next;
+  }
+  if (showTime && locked && lockedDate === 'end' && getMinutes(locked) === 0) {
+    const before = addDays(locked, -1);
+    if (!maxDate || maxDate > before) calendarLimits.maxDate = before;
+  }
+
   /**
    * Puts times on the chosen days. On one day, an end that isn't after the start moves along
-   * with it.
+   * with it. An end that can't change moves the start instead.
    */
   const setDaysAndTimes = (days: DateRange, startAt: number, endAt: number) => {
     const isOneDay = isSameDay(days.start, days.end);
     const length = chosenEnd > chosenStart ? chosenEnd - chosenStart : HOUR;
-    const safeEnd = isOneDay && endAt <= startAt ? Math.min(startAt + length, lastTime) : endAt;
-    setTimes({ start: startAt, end: safeEnd });
+    const isWrong = isOneDay && endAt <= startAt;
+    const isEndLocked = isLocked('end');
+    const safeStart = isWrong && isEndLocked ? Math.max(0, endAt - length) : startAt;
+    const safeEnd = isWrong && !isEndLocked ? Math.min(startAt + length, lastTime) : endAt;
+    setTimes({ start: safeStart, end: safeEnd });
     if (!days.start && !days.end) return;
-    setChosen({
-      start: days.start && withTime(days.start, startAt),
-      end: days.end && withTime(days.end, safeEnd),
-    });
+    setChosen(
+      keepLocked({
+        start: days.start && withTime(days.start, safeStart),
+        end: days.end && withTime(days.end, safeEnd),
+      })
+    );
   };
 
   const typedStart = useTypedText({
@@ -266,7 +290,6 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     resetValue();
   });
   const error = isOneField ? typedBoth.error : typedStart.error || typedEnd.error;
-  const lastTime = getLastTime(timeStep);
 
   if (preloading) {
     return <Skeleton width="100%" height={skeletonHeights[size]} />;
@@ -282,8 +305,6 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     typedEnd.reset();
     typedBoth.reset();
   };
-
-  const isLocked = (name: 'start' | 'end' | 'both') => name === lockedDate && locked !== null;
 
   const renderInput = (name: 'start' | 'end' | 'both') => {
     const typed = { start: typedStart, end: typedEnd, both: typedBoth }[name];
@@ -329,7 +350,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
           readOnly={isLocked(name)}
           value={formatTime(isStart ? chosenStart : chosenEnd, timeFormat)}
           /* On one day, there has to be a later time left for the end. */
-          maxTime={isStart && isOneDay ? formatTime(lastTime - 1, '24') : undefined}
+          maxTime={isStart && isOneDay ? formatTime(Math.max(0, (isLocked('end') ? chosenEnd : lastTime) - 1), '24') : undefined}
           startTime={!isStart && isOneDay ? formatTime(chosenStart, '24') : undefined}
           onChange={(time) => {
             const minutes = parseTime(time ?? '');
@@ -396,6 +417,8 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
           {renderInput(isOneField ? 'both' : 'end')}
         </TypedField>
       </div>
+      <FormValue name={startName} value={toPlainDate(start, showTime)} disabled={disabled} />
+      <FormValue name={endName} value={toPlainDate(end, showTime)} disabled={disabled} />
       {error && (
         <ErrorHint id={errorId}>{error}</ErrorHint>
       )}
@@ -404,7 +427,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
           <div {...popup.popupProps} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
             <CalendarView
               key={popup.popupKey}
-              {...limits}
+              {...calendarLimits}
               range={chosen}
               isRange
               lockedDate={lockedDate}
@@ -417,8 +440,6 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
               showMonthLists={showMonthLists}
               quickChoices={quickChoices}
               labels={text}
-      <FormValue name={startName} value={toPlainDate(start, showTime)} disabled={disabled} />
-      <FormValue name={endName} value={toPlainDate(end, showTime)} disabled={disabled} />
               takesFocus
               onTabOut={showTime || needsApply ? undefined : popup.handleTabOut}
               onPick={(next) => {
@@ -428,7 +449,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
                   return;
                 }
                 if (needsApply) {
-                  setChosen(next);
+                  setChosen(keepLocked(next));
                   return;
                 }
                 change(next);

@@ -35,8 +35,6 @@ export type DatepickerSize = 'compact' | 'default' | 'large';
 
 /** What Datepicker and DateRangePicker have in common. */
 export interface DateFieldOptions extends CalendarOptions {
-  /** 'wheel' shows columns to spin in place of a calendar, which is quick on a phone. Defaults to 'calendar'. */
-  appearance?: 'calendar' | 'wheel';
   /** Shows Cancel and Apply below the calendar. Nothing changes until people press Apply. */
   needsApply?: boolean;
   /** Disables the datepicker input and prevents opening the calendar. Also inherited from FormControl. */
@@ -64,6 +62,8 @@ export interface DateFieldOptions extends CalendarOptions {
 }
 
 export interface DatepickerProps extends DateFieldOptions {
+  /** 'wheel' shows columns to spin in place of a calendar, which is quick on a phone. Defaults to 'calendar'. */
+  appearance?: 'calendar' | 'wheel';
   /** The id of the input, so that a label can point at it. Also inherited from FormControl. */
   id?: string;
   /** The currently selected date. */
@@ -203,8 +203,9 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
 
   /* ── Text ── */
 
-  const format = (date: Date) =>
-    formatDay(date, formatString) + (showTime ? `, ${formatTime(getMinutes(date), timeFormat)}` : '');
+  const addTime = (day: string, date: Date) => (showTime ? `${day}, ${formatTime(getMinutes(date), timeFormat)}` : day);
+  const format = (date: Date) => addTime(formatDay(date, formatString), date);
+  const getExample = (date: Date) => addTime(getDateExample(date, formatString, locale), date);
 
   const read = (typed: string): Reading<Date> => {
     const [dayText, timeText] = showTime ? splitTime(typed) : [typed, null];
@@ -212,7 +213,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     if ('error' in reading || !showTime) return reading;
     const minutes = timeText ? parseTime(timeText) : getMinutes(value);
     return minutes === null
-      ? { error: text.notADate(format(withTime(minDate ?? new Date(), NINE))) }
+      ? { error: text.notADate(getExample(withTime(minDate ?? new Date(), NINE))) }
       : { value: withTime(reading.value, minutes) };
   };
 
@@ -364,8 +365,8 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
           {status}
         </>
       )}
-      {typed.error && (
       <FormValue name={name} value={toPlainDate(value, showTime)} disabled={disabled} />
+      {typed.error && (
         <ErrorHint id={errorId}>{typed.error}</ErrorHint>
       )}
       {popup.isOpen && (

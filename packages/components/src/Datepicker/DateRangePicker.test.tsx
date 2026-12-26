@@ -44,9 +44,9 @@ describe('Datepicker that people type in', () => {
   });
 
   it.each([
-    ['soon', 'Write a date like 03/04/2026'],
-    ['3/1/2026', 'Choose 03/04/2026 or later'],
-    ['3/30/2026', 'Choose 03/20/2026 or earlier'],
+    ['soon', 'Write a date like March 4, 2026'],
+    ['3/1/2026', 'Choose March 4, 2026 or later'],
+    ['3/30/2026', 'Choose March 20, 2026 or earlier'],
     ['3/15/2026', "This date isn't available"],
   ])('explains what is wrong with %s', async (text, message) => {
     const { onChange, field } = setup({ minDate: march(4), maxDate: march(20), isDateBlocked: (date) => date.getDay() === 0 });
