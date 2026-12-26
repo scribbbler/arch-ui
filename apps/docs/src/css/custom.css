@@ -353,16 +353,16 @@ main {
 }
 
 /* A table with a live example of each type: Type, Component variant, When to use. The columns have
-   the same widths in every such table. */
+   the same widths in every such table. Cells with a class belong to an example. */
 .docs-variants table {
   inline-size: 100%;
 }
 
-.docs-variants td {
+.docs-variants td:not([class]) {
   vertical-align: middle;
 }
 
-.docs-variants td:nth-child(2) > * {
+.docs-variants td:not([class]):nth-child(2) > * {
   vertical-align: middle;
 }
 
@@ -384,28 +384,28 @@ main {
 }
 
 @media (width >= 600px) {
-  .docs-variants th {
+  .docs-variants th:not([class]) {
     inline-size: 25%;
   }
 
-  .docs-variants th:last-child {
+  .docs-variants th:not([class]):last-child {
     inline-size: 50%;
   }
 
   /* For examples that need more room, like a banner */
-  .docs-variants--wide th:first-child {
+  .docs-variants--wide th:not([class]):first-child {
     inline-size: 18%;
   }
 
-  .docs-variants--wide th:nth-child(2) {
+  .docs-variants--wide th:not([class]):nth-child(2) {
     inline-size: 38%;
   }
 
-  .docs-variants--wide th:last-child {
+  .docs-variants--wide th:not([class]):last-child {
     inline-size: 44%;
   }
 
-  .docs-variants td:first-child {
+  .docs-variants td:not([class]):first-child {
     white-space: nowrap;
   }
 }
@@ -413,21 +413,21 @@ main {
 /* On a phone the first two columns are as narrow as what is in them. The last one stays easy to
    read, and the table scrolls in its own box if it has to. */
 @media (width < 600px) {
-  .docs-variants :is(th, td):not(:last-child) {
+  .docs-variants :is(th, td):not([class]):not(:last-child) {
     inline-size: 1%;
     padding-inline-end: var(--spacing-component-sm);
   }
 
-  .docs-variants :is(th, td) {
+  .docs-variants :is(th, td):not([class]) {
     overflow-wrap: normal;
     word-break: normal;
   }
 
-  .docs-variants td:last-child {
+  .docs-variants td:not([class]):last-child {
     min-inline-size: 14rem;
   }
 
-  .docs-variants--wide td:nth-child(2) > * {
+  .docs-variants--wide td:not([class]):nth-child(2) > * {
     min-inline-size: 13.5rem;
   }
 }
