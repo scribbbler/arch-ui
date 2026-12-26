@@ -29,6 +29,7 @@
   "props": {
     "value": {
       "type": "string",
+      "required": true,
       "description": "The value this radio represents. Compared against RadioGroup's value to determine selected state."
     },
     "checked": {

@@ -86,6 +86,21 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the root element."
+    },
+    "endIcon": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "An icon or a small picture after the label. Hidden from screen readers, like icon."
+    },
+    "isOnPhoto": {
+      "type": "boolean",
+      "default": false,
+      "description": "For a tag on a photo or a map: a solid fill and a shadow, so it stands out on any picture."
+    },
+    "maxWidth": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The longest the tag gets, such as '12rem'. Longer words end in dots."
     }
   },
   "variants": {

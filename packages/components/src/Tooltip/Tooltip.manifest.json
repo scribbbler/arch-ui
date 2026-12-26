@@ -26,6 +26,7 @@
   "props": {
     "content": {
       "type": "ReactNode",
+      "required": true,
       "description": "The tooltip content. Must be non-interactive text or static elements."
     },
     "position": {

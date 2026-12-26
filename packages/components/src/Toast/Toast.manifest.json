@@ -29,6 +29,7 @@
     },
     "title": {
       "type": "string",
+      "required": true,
       "description": "Bold heading of the toast notification."
     },
     "description": {
@@ -72,6 +73,7 @@
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the toast is dismissed (auto or manual)."
     },
     "labels": {

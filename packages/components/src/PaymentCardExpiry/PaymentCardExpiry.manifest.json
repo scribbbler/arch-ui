@@ -92,10 +92,6 @@
       "type": "string",
       "description": "The id of the input, so that a label can point at it. Inherited from FormControl."
     },
-    "name": {
-      "type": "string",
-      "description": "The name in a form that is sent."
-    },
     "aria-label": {
       "type": "string",
       "description": "Names the field without a FormLabel."

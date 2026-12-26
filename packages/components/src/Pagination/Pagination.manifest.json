@@ -26,6 +26,7 @@
   "props": {
     "totalPages": {
       "type": "number",
+      "required": true,
       "description": "Total number of pages."
     },
     "currentPage": {

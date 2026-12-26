@@ -38,11 +38,13 @@
   "props": {
     "columns": {
       "type": "DataTableColumn[]",
-      "description": "REQUIRED. key, title, sortable, width, minWidth, render, type ('text', 'number', 'date', 'boolean' or 'category'), getValue, format, options, compare, isSearchable, isFilterable, isPinned, isRowHeader and align. For filters also dateFilters (a list of 'weekday', 'month', 'quarter', 'half', 'year' and 'time'), canFilterExcept, and filterBars (true, or your own bars)."
+      "required": true,
+      "description": "key, title, sortable, width, minWidth, render, type ('text', 'number', 'date', 'boolean' or 'category'), getValue, format, options, compare, isSearchable, isFilterable, isPinned, isRowHeader and align. For filters also dateFilters (a list of 'weekday', 'month', 'quarter', 'half', 'year' and 'time'), canFilterExcept, and filterBars (true, or your own bars)."
     },
     "data": {
       "type": "any[]",
-      "description": "REQUIRED. The rows. With isServerDriven, only those to show now."
+      "required": true,
+      "description": "The rows. With isServerDriven, only those to show now."
     },
     "caption": {
       "type": "string",
@@ -203,6 +205,11 @@
     "className": {
       "type": "string",
       "description": "Additional CSS class names on the root element."
+    },
+    "locale": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The language for numbers, dates and sorting, such as 'fr'. Also for the fields in the filters. Defaults to the language of the page."
     }
   },
   "usage": {

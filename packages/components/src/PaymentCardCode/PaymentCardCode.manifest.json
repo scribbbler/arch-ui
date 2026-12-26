@@ -19,7 +19,7 @@
       "description": "The digits."
     },
     "cardType": {
-      "type": "'visa' | 'mastercard' | 'amex' | 'discover' | 'unknown'",
+      "type": "'visa' | 'mastercard' | 'amex' | 'discover' | 'diners' | 'jcb' | 'unionpay' | 'maestro' | 'elo' | 'uatp' | 'unknown'",
       "default": "'unknown'",
       "description": "Amex takes 4 digits, the others 3. Without it, both fit. See getCardType."
     },
@@ -96,10 +96,6 @@
     "id": {
       "type": "string",
       "description": "The id of the input, so that a label can point at it. Inherited from FormControl."
-    },
-    "name": {
-      "type": "string",
-      "description": "The name in a form that is sent. Leave it out if the security code should stay off your server."
     },
     "aria-label": {
       "type": "string",

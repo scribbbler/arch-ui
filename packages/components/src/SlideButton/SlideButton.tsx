@@ -24,7 +24,7 @@ export interface SlideButtonProps
   status?: SlideButtonStatus;
   /** Called when the button moves to another status by itself. */
   onStatusChange?: (status: SlideButtonStatus) => void;
-  /** 'danger' for an action that can't be undone. Defaults to 'primary'. */
+  /** 'danger' is red, for something urgent that people can start again. Never for deleting. Defaults to 'primary'. */
   kind?: 'primary' | 'danger';
   /** How far to slide: 'easy' is half way, 'firm' almost all the way. Defaults to 'firm'. */
   effort?: 'easy' | 'firm';

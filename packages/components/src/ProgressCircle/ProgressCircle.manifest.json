@@ -178,6 +178,15 @@
           "type": "Ref<HTMLDivElement>",
           "default": "undefined",
           "description": "Points to the root element."
+        },
+        "tone": {
+          "type": "'default' | 'warning'",
+          "default": "default",
+          "description": "'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors."
+        },
+        "accent": {
+          "type": "'black' | 'blue' | 'green' | 'magenta' | 'purple' | 'teal'",
+          "description": "An accent color for this one alone. Without it, it has the accent of the theme."
         }
       }
     },
@@ -258,6 +267,15 @@
           "type": "Ref<HTMLDivElement>",
           "default": "undefined",
           "description": "Points to the root element."
+        },
+        "tone": {
+          "type": "'default' | 'warning'",
+          "default": "default",
+          "description": "'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors."
+        },
+        "accent": {
+          "type": "'black' | 'blue' | 'green' | 'magenta' | 'purple' | 'teal'",
+          "description": "An accent color for this one alone. Without it, it has the accent of the theme."
         }
       }
     }

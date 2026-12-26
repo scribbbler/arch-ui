@@ -60,7 +60,7 @@
     }
   ],
   "relatedComponents": [
-    "SuperUIProvider",
+    "AppProvider",
     "Announcer"
   ],
   "tokens": [

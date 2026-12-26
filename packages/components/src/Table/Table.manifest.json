@@ -31,7 +31,8 @@
   "props": {
     "caption": {
       "type": "string",
-      "description": "REQUIRED. Accessible caption for the table. Rendered as a <caption> element."
+      "required": true,
+      "description": "Accessible caption for the table. Rendered as a <caption> element."
     },
     "striped": {
       "type": "boolean",

@@ -24,6 +24,7 @@
   "props": {
     "message": {
       "type": "string",
+      "required": true,
       "description": "The notification message text."
     },
     "actionLabel": {
@@ -62,6 +63,7 @@
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when it is gone."
     },
     "isClosing": {

@@ -55,6 +55,11 @@
       "default": "'small'",
       "description": "'large' shows the title under the buttons. It goes into the bar when people scroll, and the bar stays at the top."
     },
+    "level": {
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "default": "1",
+      "description": "The level of the title for screen readers. Its look stays the same. Use 2 when the page has its own h1."
+    },
     "isFloating": {
       "type": "boolean",
       "default": "false",

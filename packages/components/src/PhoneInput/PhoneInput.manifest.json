@@ -163,6 +163,16 @@
       "type": "string[]",
       "default": "undefined",
       "description": "Only these countries, as ISO 2-letter codes, in the order of their names. With one, there is nothing to open."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the number in a form. Sends the digits, without the country."
+    },
+    "countryName": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the country in a form. Sends its ISO 2-letter code, such as US."
     }
   },
   "usage": {

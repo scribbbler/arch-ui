@@ -101,6 +101,11 @@
       "type": "number",
       "default": "min",
       "description": "The value at the start, for a stepper that keeps its own."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the number, also with formatValue."
     }
   },
   "usage": {

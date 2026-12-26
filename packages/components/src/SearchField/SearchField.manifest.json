@@ -115,6 +115,21 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names on the element around the field."
+    },
+    "positive": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a green outline."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a green tick at the end, for a field that is filled in well."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a red cross at the end, for a field that still needs something."
     }
   },
   "usage": {

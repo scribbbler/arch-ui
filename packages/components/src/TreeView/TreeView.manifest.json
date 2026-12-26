@@ -39,6 +39,7 @@
   "props": {
     "items": {
       "type": "TreeNode[]",
+      "required": true,
       "description": "The branches. Each has an id and a label, and may have children, isExpanded and endEnhancer (something at the end of the row, such as a count or a button)."
     },
     "onToggle": {

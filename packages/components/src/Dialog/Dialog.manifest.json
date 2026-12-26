@@ -33,18 +33,22 @@
   "props": {
     "isOpen": {
       "type": "boolean",
+      "required": true,
       "description": "Controls dialog visibility."
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the dialog should close (escape, overlay click, or cancel)."
     },
     "onConfirm": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the confirm button is clicked."
     },
     "title": {
       "type": "string",
+      "required": true,
       "description": "Heading text for the dialog."
     },
     "children": {

@@ -41,6 +41,7 @@
   "props": {
     "options": {
       "type": "ComboboxOption[]",
+      "required": true,
       "default": "[]",
       "description": "{ id, label, description?, media?, group?, disabled? }. media is hidden from screen readers. Options with the same group go together."
     },
@@ -167,7 +168,7 @@
     "name": {
       "type": "string",
       "default": "undefined",
-      "description": "Name of the field in a form. Sends the id of each choice."
+      "description": "Name of the field in a form. Sends the id of the choice, or of each one with multi."
     },
     "id": {
       "type": "string",

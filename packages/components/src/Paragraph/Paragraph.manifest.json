@@ -52,27 +52,25 @@
       "Do not use Paragraph for headings — use Heading or Display"
     ]
   },
-  "tokens": {
-    "used": [
-      "typography-scale-paragraph-large-font-size",
-      "typography-scale-paragraph-large-line-height",
-      "typography-scale-paragraph-large-letter-spacing",
-      "typography-scale-paragraph-large-font-weight",
-      "typography-scale-paragraph-medium-font-size",
-      "typography-scale-paragraph-medium-line-height",
-      "typography-scale-paragraph-medium-letter-spacing",
-      "typography-scale-paragraph-medium-font-weight",
-      "typography-scale-paragraph-small-font-size",
-      "typography-scale-paragraph-small-line-height",
-      "typography-scale-paragraph-small-letter-spacing",
-      "typography-scale-paragraph-small-font-weight",
-      "typography-scale-paragraph-xsmall-font-size",
-      "typography-scale-paragraph-xsmall-line-height",
-      "typography-scale-paragraph-xsmall-letter-spacing",
-      "typography-scale-paragraph-xsmall-font-weight",
-      "color-text-default",
-      "typography-family-body",
-      "typography-family-code"
-    ]
-  }
+  "tokens": [
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-large-letter-spacing",
+    "typography-scale-paragraph-large-font-weight",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-medium-letter-spacing",
+    "typography-scale-paragraph-medium-font-weight",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-small-letter-spacing",
+    "typography-scale-paragraph-small-font-weight",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "typography-scale-paragraph-xsmall-letter-spacing",
+    "typography-scale-paragraph-xsmall-font-weight",
+    "color-text-default",
+    "typography-family-body",
+    "typography-family-code"
+  ]
 }

@@ -26,7 +26,8 @@
   "props": {
     "columns": {
       "type": "string",
-      "description": "REQUIRED. CSS grid-template-columns value, e.g. '1fr 2fr 1fr' or 'repeat(3, 1fr)'."
+      "required": true,
+      "description": "CSS grid-template-columns value, e.g. '1fr 2fr 1fr' or 'repeat(3, 1fr)'."
     },
     "children": {
       "type": "ReactNode",

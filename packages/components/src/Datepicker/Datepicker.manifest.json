@@ -226,6 +226,21 @@
       "type": "'calendar' | 'wheel'",
       "default": "\"calendar\"",
       "description": "A wheel has columns that people spin. With showTime, one column has the days. Without it, the day, month and year have their own."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends 2026-03-14, or 2026-03-14T09:30 with showTime, in every language. Only for Datepicker."
+    },
+    "startName": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the start in a form. Sends the same as name does. Only for DateRangePicker."
+    },
+    "endName": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the end in a form. Only for DateRangePicker."
     }
   },
   "usage": {

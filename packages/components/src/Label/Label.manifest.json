@@ -45,29 +45,27 @@
       "Do not use Label for page headings — use Heading or Display"
     ]
   },
-  "tokens": {
-    "used": [
-      "typography-scale-label-large-font-size",
-      "typography-scale-label-large-line-height",
-      "typography-scale-label-large-letter-spacing",
-      "typography-scale-label-large-font-weight",
-      "typography-scale-label-medium-font-size",
-      "typography-scale-label-medium-line-height",
-      "typography-scale-label-medium-letter-spacing",
-      "typography-scale-label-medium-font-weight",
-      "typography-scale-label-small-font-size",
-      "typography-scale-label-small-line-height",
-      "typography-scale-label-small-letter-spacing",
-      "typography-scale-label-small-font-weight",
-      "typography-scale-label-xsmall-font-size",
-      "typography-scale-label-xsmall-line-height",
-      "typography-scale-label-xsmall-letter-spacing",
-      "typography-scale-label-xsmall-font-weight",
-      "color-text-default",
-      "typography-family-body",
-      "typography-letter-spacing-caps",
-      "typography-family-code",
-      "typography-scale-paragraph-medium-letter-spacing"
-    ]
-  }
+  "tokens": [
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-large-letter-spacing",
+    "typography-scale-label-large-font-weight",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-medium-letter-spacing",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-label-small-letter-spacing",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-line-height",
+    "typography-scale-label-xsmall-letter-spacing",
+    "typography-scale-label-xsmall-font-weight",
+    "color-text-default",
+    "typography-family-body",
+    "typography-letter-spacing-caps",
+    "typography-family-code",
+    "typography-scale-paragraph-medium-letter-spacing"
+  ]
 }

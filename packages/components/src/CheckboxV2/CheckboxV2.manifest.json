@@ -36,6 +36,7 @@
     },
     "label": {
       "type": "string",
+      "required": true,
       "description": "Primary label text rendered next to the checkbox."
     },
     "description": {

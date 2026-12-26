@@ -27,10 +27,12 @@
   "props": {
     "legend": {
       "type": "string",
+      "required": true,
       "description": "The accessible label for the group. Rendered as a <legend>. Required."
     },
     "name": {
       "type": "string",
+      "required": true,
       "description": "The name attribute shared by all radios in the group. Must be unique on the page."
     },
     "value": {

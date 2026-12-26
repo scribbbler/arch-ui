@@ -38,12 +38,12 @@
       "description": "Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
+      "type": "'micro' | 'mini' | 'compact' | 'default' | 'large' | 'xlarge'",
       "default": "default",
       "description": "Size applied to all child buttons."
     },
     "shape": {
-      "type": "'default' | 'pill' | 'circle' | 'square'",
+      "type": "'default' | 'pill' | 'round' | 'circle' | 'square'",
       "default": "default",
       "description": "Shape applied to all child buttons. First and last children get appropriate border-radius."
     },

@@ -84,6 +84,26 @@
     "labels": {
       "type": "Partial<{ loading: string }>",
       "description": "Words for screen readers."
+    },
+    "defaultSelected": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether it is selected at the start, if a tile on its own keeps that itself."
+    },
+    "mediaPlacement": {
+      "type": "'start' | 'top' | 'cover'",
+      "default": "start",
+      "description": "'start' puts the media beside the text and 'top' above it. 'cover' is for a picture that fills the top of the tile, from edge to edge."
+    },
+    "align": {
+      "type": "'start' | 'center' | 'end'",
+      "default": "start",
+      "description": "Lines up the text, and media at the top."
+    },
+    "endContent": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "A badge, an arrow or a tick at the end. Only to look at: the whole tile is one control."
     }
   },
   "usage": {

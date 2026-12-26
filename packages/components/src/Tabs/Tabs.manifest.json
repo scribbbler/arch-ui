@@ -33,6 +33,7 @@
   "props": {
     "tabs": {
       "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode; description?: ReactNode; badge?: ReactNode }>",
+      "required": true,
       "description": "Array of tab definitions. Each item has a label, a unique value and the panel content. Optional are a disabled flag, an icon before the label, a second line under it, and a badge after it."
     },
     "activeValue": {

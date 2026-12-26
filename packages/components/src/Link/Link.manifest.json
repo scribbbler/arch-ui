@@ -62,24 +62,22 @@
   "accessibility": {
     "notes": "With external and target='_blank', '(opens in new tab)' is part of the name, or the description if the content is more than text. labels.opensInNewTab changes the words. :focus-visible outline uses var(--color-border-focus) to meet WCAG 2.4.11 focus appearance criteria. Visited state is preserved via color-text-link-visited token."
   },
-  "tokens": {
-    "used": [
-      "border-width-focus",
-      "color-accent-text-active",
-      "color-border-focus",
-      "color-text-inverse",
-      "color-text-link",
-      "color-text-link-hover",
-      "color-text-link-visited",
-      "color-text-subtle",
-      "link-underline-width",
-      "motion-semantic-duration-fast",
-      "motion-semantic-duration-slower",
-      "motion-semantic-easing-default",
-      "radius-component-sm",
-      "size-text-height",
-      "spacing-component-xs",
-      "spacing-focus-offset"
-    ]
-  }
+  "tokens": [
+    "border-width-focus",
+    "color-accent-text-active",
+    "color-border-focus",
+    "color-text-inverse",
+    "color-text-link",
+    "color-text-link-hover",
+    "color-text-link-visited",
+    "color-text-subtle",
+    "link-underline-width",
+    "motion-semantic-duration-fast",
+    "motion-semantic-duration-slower",
+    "motion-semantic-easing-default",
+    "radius-component-sm",
+    "size-text-height",
+    "spacing-component-xs",
+    "spacing-focus-offset"
+  ]
 }

@@ -29,10 +29,12 @@
   "props": {
     "isOpen": {
       "type": "boolean",
+      "required": true,
       "description": "Controls drawer visibility."
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the drawer should close."
     },
     "position": {

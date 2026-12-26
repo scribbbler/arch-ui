@@ -62,7 +62,7 @@
       "description": "The heading level in the page outline."
     },
     "buttonKind": {
-      "type": "'primary' | 'secondary' | 'tertiary' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
+      "type": "'primary' | 'secondary' | 'tertiary' | 'minimal' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
       "description": "The look of the button: any kind of Button."
     },
     "href": {

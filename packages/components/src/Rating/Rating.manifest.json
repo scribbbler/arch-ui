@@ -95,6 +95,11 @@
       "type": "number",
       "default": "undefined",
       "description": "The rating at the start, for one that keeps its own."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the number, or an empty text without a rating. Not with isCompact."
     }
   },
   "usage": {

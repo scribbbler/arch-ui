@@ -28,10 +28,12 @@
   "props": {
     "isOpen": {
       "type": "boolean",
+      "required": true,
       "description": "Controls modal visibility."
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the modal should close."
     },
     "size": {

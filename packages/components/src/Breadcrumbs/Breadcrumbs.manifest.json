@@ -23,6 +23,7 @@
   "props": {
     "items": {
       "type": "Array<{ label: string; href?: string }>",
+      "required": true,
       "description": "The steps, in order. The last one is the current page. An earlier one without an href is plain text."
     },
     "separator": {

@@ -152,6 +152,11 @@
       "type": "'list' | 'wheel'",
       "default": "\"list\"",
       "description": "A wheel has columns for the hour and the minute that people spin, which is quick on a phone."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends 24 hours, such as 21:30, however people see it."
     }
   },
   "usage": {

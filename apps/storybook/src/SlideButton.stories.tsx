@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { args: { onConfirm: save(true) } };
 export const FailsFirst: Story = { args: { onConfirm: save(false) } };
-export const Danger: Story = { args: { kind: 'danger', children: 'Slide to cancel the class' } };
+export const Danger: Story = { args: { kind: 'danger', children: 'Slide to stop the kiln' } };
 export const Large: Story = { args: { size: 'large' } };
 export const Easy: Story = { args: { effort: 'easy' } };
 export const Loading: Story = { args: { status: 'loading' } };

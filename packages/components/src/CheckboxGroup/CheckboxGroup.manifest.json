@@ -18,6 +18,7 @@
   "props": {
     "legend": {
       "type": "string",
+      "required": true,
       "description": "The accessible label for the group. Rendered as a <legend> inside the <fieldset>. Required."
     },
     "direction": {

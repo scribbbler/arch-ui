@@ -48,20 +48,18 @@
   "accessibility": {
     "notes": "Code elements convey programmatic text semantics to assistive technologies. The <pre> wrapper in block mode preserves whitespace as authored. No additional ARIA is required for basic usage."
   },
-  "tokens": {
-    "used": [
-      "typography-scale-code-md-font-size",
-      "typography-scale-code-md-line-height",
-      "typography-scale-code-md-letter-spacing",
-      "typography-scale-code-sm-font-size",
-      "typography-scale-code-sm-line-height",
-      "typography-scale-code-sm-letter-spacing",
-      "code-family",
-      "color-text-default",
-      "code-bg",
-      "code-radius",
-      "spacing-inline-xs",
-      "spacing-inline-sm"
-    ]
-  }
+  "tokens": [
+    "typography-scale-code-md-font-size",
+    "typography-scale-code-md-line-height",
+    "typography-scale-code-md-letter-spacing",
+    "typography-scale-code-sm-font-size",
+    "typography-scale-code-sm-line-height",
+    "typography-scale-code-sm-letter-spacing",
+    "code-family",
+    "color-text-default",
+    "code-bg",
+    "code-radius",
+    "spacing-inline-xs",
+    "spacing-inline-sm"
+  ]
 }

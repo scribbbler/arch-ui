@@ -28,6 +28,7 @@
   "props": {
     "content": {
       "type": "ReactNode",
+      "required": true,
       "description": "The interactive content rendered inside the popover panel."
     },
     "position": {
@@ -65,10 +66,12 @@
     },
     "isOpen": {
       "type": "boolean",
+      "required": true,
       "description": "Controls whether the popover is visible."
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the popover should close (Escape, outside click)."
     },
     "onOpen": {

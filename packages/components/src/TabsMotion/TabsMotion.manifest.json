@@ -18,14 +18,17 @@
   "props": {
     "tabs": {
       "type": "TabMotionItem[]",
+      "required": true,
       "description": "Array of tab definitions. Each item has a unique 'key' and a 'label' (ReactNode)."
     },
     "activeKey": {
       "type": "string",
+      "required": true,
       "description": "The key of the currently active tab (controlled)."
     },
     "onChange": {
       "type": "(key: string) => void",
+      "required": true,
       "description": "Called when the user activates a different tab."
     },
     "fill": {

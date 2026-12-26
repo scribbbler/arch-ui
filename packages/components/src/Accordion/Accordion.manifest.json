@@ -31,6 +31,7 @@
   "props": {
     "items": {
       "type": "Array<{ title: ReactNode; content: ReactNode; disabled?: boolean }>",
+      "required": true,
       "description": "Array of accordion sections. Each item must have a title (string or ReactNode), content ReactNode, and an optional disabled flag."
     },
     "allowMultiple": {

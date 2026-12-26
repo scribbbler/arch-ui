@@ -21,11 +21,13 @@
   "props": {
     "steps": {
       "type": "ProgressStep[]",
+      "required": true,
       "default": "[]",
       "description": "The steps, in order. Each has a label, and may have a description, icon, hasError, isOptional and content (what people do in the step)."
     },
     "currentStep": {
       "type": "number",
+      "required": true,
       "default": 0,
       "description": "Zero-based index of the active step. Steps before this index are 'completed'; this index is 'current'; steps after are 'upcoming'."
     },

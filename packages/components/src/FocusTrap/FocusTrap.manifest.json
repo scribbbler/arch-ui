@@ -20,6 +20,7 @@
   "props": {
     "active": {
       "type": "boolean",
+      "required": true,
       "description": "Whether focus trapping is currently active."
     },
     "restoreFocus": {

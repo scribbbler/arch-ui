@@ -12,7 +12,7 @@
       "LayoutHeader renders as a <header> element.",
       "LayoutFooter renders as a <footer> element.",
       "LayoutSidebar renders as a <aside> element.",
-      "LayoutContent renders as a <main> element.",
+      "LayoutContent renders as a <main> element. A page has one, so give a layout inside it as=\"div\".",
       "Ensure skip navigation is provided for keyboard users (use SkipNav)."
     ]
   },
@@ -39,7 +39,7 @@
   "subcomponents": {
     "LayoutHeader": "Renders a <header> element for the top area of the page layout.",
     "LayoutSidebar": "Renders an <aside> element for the side navigation area.",
-    "LayoutContent": "Renders a <main> element for the primary content area.",
+    "LayoutContent": "Renders a <main> element for the primary content area. Prop: as ('main' | 'div' | 'section' | 'article').",
     "LayoutFooter": "Renders a <footer> element for the bottom area of the page layout."
   },
   "usage": {

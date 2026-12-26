@@ -1,7 +1,7 @@
 {
   "name": "SlideButton",
   "version": "1.0.0",
-  "description": "A button that people slide to confirm, so they don't do something big by accident. People who can't or don't want to slide press it twice.",
+  "description": "A button that people slide to confirm, so they don't do something important by accident. People who can't or don't want to slide press it twice.",
   "category": "action",
   "status": "stable",
   "anatomy": {
@@ -64,7 +64,7 @@
     "kind": {
       "type": "'primary' | 'danger'",
       "default": "primary",
-      "description": "'danger' for an action that can't be undone."
+      "description": "'danger' is red, for something urgent that people can start again, such as stopping a kiln. Never for deleting."
     },
     "effort": {
       "type": "'easy' | 'firm'",
@@ -112,11 +112,12 @@
   },
   "usage": {
     "do": [
-      "Use it for something big that people do on the go, such as starting a job or paying.",
+      "Use it for something important that people do on the go, such as starting a job or paying.",
       "Say what happens in the label: 'Slide to book'.",
       "Return a promise from onConfirm when the action takes time."
     ],
     "doNot": [
+      "Do not use it to delete something for good. Ask in a Dialog that names what will be lost.",
       "Do not use it for everyday actions. Use a Button.",
       "Do not put it in something that swipes sideways, such as a carousel.",
       "Do not use more than one on a page."
@@ -128,8 +129,8 @@
       "code": "<SlideButton onConfirm={() => bookClass()}>Slide to book</SlideButton>"
     },
     {
-      "title": "Something that can't be undone",
-      "code": "<SlideButton kind=\"danger\" onConfirm={() => cancelClass()}>Slide to cancel</SlideButton>"
+      "title": "Something urgent",
+      "code": "<SlideButton kind=\"danger\" onConfirm={() => stopKiln()}>Slide to stop the kiln</SlideButton>"
     }
   ],
   "relatedComponents": [

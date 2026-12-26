@@ -129,6 +129,16 @@
     "labels": {
       "type": "Partial<ComboboxLabels>",
       "description": "clear, noOptions, loading, create(text), results(count), chosen(labels) and list."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a green tick at the end, for a field that is filled in well."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a red cross at the end, for a field that still needs something."
     }
   },
   "usage": {
