@@ -114,6 +114,17 @@ describe('PhoneInput — interactivity', () => {
   });
 });
 
+describe('PhoneInput — in a form', () => {
+  it.each(['defaultValue', 'value'])('sends only the digits of a %s with spaces', (prop) => {
+    const { container } = render(
+      <form>
+        <PhoneInput name="phone" {...{ [prop]: '0171 234-56' }} />
+      </form>
+    );
+    expect(new FormData(container.querySelector('form') as HTMLFormElement).get('phone')).toBe('017123456');
+  });
+});
+
 /* ─── Accessibility ──────────────────────────────────────────────────────────── */
 
 describe('PhoneInput — accessibility', () => {

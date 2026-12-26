@@ -105,6 +105,9 @@ const skeletonHeights = {
   large: 'var(--size-control-large)',
 } as const;
 
+/** Without spaces, dashes and other signs. */
+const getDigits = (text: string) => text.replace(/\D/g, '');
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -207,8 +210,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
 
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      /* Strip non-digit characters so value is always digits only */
-      const digits = e.target.value.replace(/\D/g, '');
+      const digits = getDigits(e.target.value);
       setOwnValue(digits);
       onChange?.(digits);
     },
@@ -315,7 +317,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
         type="tel"
         name={name}
         inputMode="tel"
-        value={value ?? ownValue}
+        value={getDigits(value ?? ownValue)}
         onChange={handleInputChange}
         disabled={disabled}
         readOnly={readOnly}
