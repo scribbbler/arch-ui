@@ -44,22 +44,22 @@ export const Looks = () => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Labels /></Demo>
 
 A label says a few words about one spot, like how long a walk takes. It moves to another side by itself when it would fall off the map.
 
-## Pick a label
+## Types
 
-| Name | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Attached** | The words are about one exact spot. Not sure which to pick? Start here. |
-| **Free** | The words are about an area, like a park. |
+| **Center** | The words are about an area, like a park. |
 
 If the words are the name of a place, use a [map marker](./map-markers). If there is more to say than two short lines, open a card next to the map.
 
-### Point at the exact spot
+### Spot, size and color
 
 <Demo><Looks /></Demo>
 
@@ -68,19 +68,77 @@ If the words are the name of a place, use a [map marker](./map-markers). If ther
 - **Something after the words,** like an arrow that says there is more.
 - **Your own colors** for a rare message, like a closed road. Not for every label.
 
-## Watch out for
+## Best practices
 
-- **Long words are cut off.** Keep each line to three words or so.
-- **Labels can cover each other.** Put them on different parts of the map, and show only what helps people choose.
+- **Keep each line to three words or so.** Long words are cut off.
+- **Spread labels out.** They can cover each other, so show only what helps people choose.
 
-## Make it work for everyone
+## Accessibility
 
 - **Say the same next to the map.** Time and distance belong in the list too.
 - **Don't use a label as the only sign.** If a road is closed, say so outside the map as well.
 
-## Choose the words
+## Related components
+
+- [Map markers](/components/map-markers): pins on a map
+- [Map routes](/components/map-routes): the way from one place to another
+- [Tooltip](/components/tooltip): a few words about an icon
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A small bubble with a word, an optional icon and a second line, and a point that shows the place.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Small (sm)': '.superui-map-label.superui-map-label--sm',
+    'Medium (md)': '.superui-map-label',
+    'Large (lg)': '.superui-map-label.superui-map-label--lg',
+  }}
+  columns={{
+    Text: '.superui-map-label__text => font-size',
+    Detail: '.superui-map-label__detail => font-size',
+    Padding: '.superui-map-label__bubble => padding',
+    Icon: '.superui-map-label__icon svg => inline-size',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-map-label',
+  }}
+  columns={{
+    Widest: 'max-inline-size',
+    Corners: '.superui-map-label__bubble => border-radius',
+    Spot: '.superui-map-label__spot => inline-size',
+  }}
+/>
+
+## States
+
+- **At the edge:** the label tries the opposite side first, then every other side. If none has room, it stays.
+- **Center at the edge:** it moves just enough to stay on the map.
+- **Before JavaScript loads:** it sits on the side you asked for.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Start with what differs.
+
+- Use one or two short lines. A longer line is cut off.
+- Use the same units on every label.
 
 | Instead of | Write |
 |------------|-------|
@@ -89,9 +147,9 @@ Start with what differs.
 | Alternative | Past the shops |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -110,23 +168,23 @@ export function WalkByTheRiver() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `position` in pixels, or leave it out if your map places the element.
 - If your map places it, set `keepInView={false}` and get the point that touches the map from `getMapLabelAnchor`.
 - Draw labels after routes and markers, so they lie on top.
 - Pass `onClick` to make it a button. Never wrap it in one.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
 | Attached | `<MapLabel text="12 min" />` |
-| Free | `<MapLabel placement="center" text="Park" />` |
-| With its spot | `<MapLabel spot="circle" text="Glaze room" />` |
-| Chosen | `<MapLabel isSelected text="12 min" />` |
-
-<h2 id="props">Props</h2>
+| Center | `<MapLabel placement="center" text="Park" />` |
+| With a spot | `<MapLabel spot="circle" text="Glaze room" />` |
+| Selected | `<MapLabel isSelected text="12 min" />` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -145,37 +203,28 @@ export function WalkByTheRiver() {
 | `className` | `string` |  | Additional CSS class names on the root element. |
 | `ref` | `Ref` | | Points to the root element |
 
-<h2 id="states">States</h2>
-
-- **At the edge:** the label tries the opposite side first, then every other side. If none has room, it stays.
-- **Free at the edge:** it moves just enough to stay on the map.
-- **Before JavaScript loads:** it sits on the side you asked for.
-
-<h2 id="limits">Known limits</h2>
-
-- `left` is left in every language, because a map isn't mirrored.
-- Labels don't move out of each other's way.
-- A line is cut off at 200px. Screen readers still read all of it.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The words are plain text. With `onClick` they name the button.
 - `aria-pressed` follows `isSelected`.
 - The area to press is at least 44px tall.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `map-label-bg`, `map-label-border` | Fill and edge |
-| `map-label-bg-selected`, `map-label-border-selected` | The same when selected |
-| `map-label-max-width` | Longest line |
-| `map-label-pointer-size` | Pointer |
-| `map-label-spot-size` | Circle or square on the spot |
+- `left` is left in every language, because a map isn't mirrored.
+- Labels don't move out of each other's way.
+- A line is cut off at 200px. Screen readers still read all of it.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-New.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

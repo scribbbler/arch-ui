@@ -31,23 +31,23 @@ export const Dots = () => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Dots /></Demo>
 
 The dot answers "where am I?". Around it, you can show how sure that is and which way someone faces.
 
-## Pick a look
+## Types
 
-| Name | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Dot** | People look around on the map. Not sure which to pick? Start here. |
-| **Dot with a circle** | The place is a guess. They are somewhere in the circle. |
-| **Dot with a point** | You know which way they face. |
+| **Accuracy circle** | The place is a guess. They are somewhere in the circle. |
+| **Heading** | You know which way they face. |
 | **Arrow** | People follow a route, and the direction matters most. |
-| **Hollow** | The signal is gone. This is the last place you know. |
+| **Lost** | The signal is gone. This is the last place you know. |
 
-### Pick a size
+### Sizes
 
 <Demo>
   <PictureMap>
@@ -63,18 +63,75 @@ The dot answers "where am I?". Around it, you can show how sure that is and whic
 
 For other people or things on the map, use a [map marker](./map-markers).
 
-## Watch out for
+## Best practices
 
-- **A dot without a circle looks exact.** If you aren't sure, show the circle.
-- **An old place can mislead.** Switch to the hollow dot when the signal is gone, and say so.
+- **Show the circle if you aren't sure.** A dot without one looks exact.
+- **Switch to the lost dot when the signal is gone,** and say so. An old place can mislead.
 - **Ask first.** Look for someone only after they press [find me](./map-controls).
 
-## Make it work for everyone
+## Accessibility
 
 - **Say it in words too.** Under the map, write the nearest street.
 - **Announce what matters.** The dot moves without a sound, so tell people when they arrive or go the wrong way.
 
-## Choose the words
+## Related components
+
+- [Map markers](/components/map-markers): pins on a map
+- [Map controls](/components/map-controls): zoom and location buttons
+- [Map labels](/components/map-labels): a word on a map
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A dot with a light edge. A cone shows the direction, and a pale circle shows how sure the phone is.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Small (sm)': '.superui-location-dot.superui-location-dot--sm',
+    'Medium (md)': '.superui-location-dot',
+    'Large (lg)': '.superui-location-dot.superui-location-dot--lg',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    Known: '.superui-location-dot',
+    Lost: '.superui-location-dot.superui-location-dot--lost',
+  }}
+  columns={{
+    Dot: '.superui-location-dot__fill => fill',
+    Edge: '.superui-location-dot__edge => stroke',
+  }}
+/>
+
+## States
+
+- **Lost:** the circle and the direction go away, because they are old too.
+- **Pressed:** nothing. A press goes through to the map.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say "near" when the place is a guess.
+- Speak to the person: "You are here", not "User location".
 
 | Instead of | Write |
 |------------|-------|
@@ -83,9 +140,9 @@ For other people or things on the map, use a [map marker](./map-markers).
 | Signal error | Your last known place |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -97,24 +154,24 @@ export function YouAreHere() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `position` in pixels, or leave it out if your map places the element by its middle.
 - The browser gives accuracy in meters. Turn it into pixels, again after each zoom.
 - `heading` is 0 at the top of the map and goes clockwise. If people can turn the map, subtract its turn.
 - Set `isLost` yourself when the last place is old.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
 | Dot | `<LocationDot />` |
-| Dot with a circle | `<LocationDot accuracyRadius={40} />` |
-| Dot with a point | `<LocationDot heading={60} />` |
+| Accuracy circle | `<LocationDot accuracyRadius={40} />` |
+| Heading | `<LocationDot heading={60} />` |
 | Arrow | `<LocationDot kind="arrow" heading={60} />` |
-| Hollow | `<LocationDot isLost />` |
-
-<h2 id="props">Props</h2>
+| Lost | `<LocationDot isLost />` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -128,33 +185,26 @@ export function YouAreHere() {
 | `className` | `string` |  | Additional CSS class names on the root element. |
 | `ref` | `Ref` | | Points to the root element |
 
-<h2 id="states">States</h2>
-
-- **Lost:** the circle and the direction go away, because they are old too.
-- **Pressed:** nothing. A press goes through to the map.
-
-<h2 id="limits">Known limits</h2>
-
-- The dot doesn't glide between places. It goes where you put it.
-- `labels.facing` gets degrees from 0 to 359, so you can write the direction in any language.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - An image with a name that says how sure the place is and which way someone faces, such as "You are near here, facing east".
 - The name changes silently.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `location-dot-fill`, `location-dot-casing` | Dot and its edge |
-| `location-dot-fill-lost` | Edge without a signal |
-| `location-dot-accuracy`, `location-dot-accuracy-border` | Circle |
-| `location-dot-size`, `-small`, `-large` | Room for the drawing: 48, 32 and 64px |
+- The dot doesn't glide between places. It goes where you put it.
+- `labels.facing` gets degrees from 0 to 359, so you can write the direction in any language.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-New.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

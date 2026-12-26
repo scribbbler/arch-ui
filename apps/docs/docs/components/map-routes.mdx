@@ -47,31 +47,69 @@ export const Routes = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Routes /></Demo>
 
 The chosen way is thick. Press the other line, or its label, to switch.
 
-## Pick a line
+## Types
 
-| Name | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Chosen** | This is the way people will go. Show one. |
 | **Other** | People could also go this way. Show one or two. |
 | **Done** | This part is behind them. |
 
-## Watch out for
+## Best practices
 
-- **Lines on top of each other look like one.** Draw the chosen one last, and put labels where the lines part.
-- **A straight line isn't a route.** Follow the streets, or people will expect to walk through a wall.
+- **Draw the chosen line last,** and put labels where the lines part. Lines on top of each other look like one.
+- **Follow the streets.** With a straight line, people will expect to walk through a wall.
 
-## Make it work for everyone
+## Accessibility
 
 - **Write the steps next to the map.** A line means nothing to someone who can't see it.
 - **Give every line a [label](./map-labels).** It is easier to press than the line, and works with a keyboard.
 
-## Choose the words
+## Related components
+
+- [Map markers](/components/map-markers): pins on a map
+- [Map labels](/components/map-labels): a word on a map
+- [Location dot](/components/location-dot): shows where someone is
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A line with a lighter edge around it, so it shows on any map. A wider see-through line makes it easy to press.
+
+## Colors
+
+<SpecTable
+  label="Type"
+  rows={{
+    'Chosen route': '.superui-map-route',
+    'Other route': '.superui-map-route.superui-map-route--other',
+    'Part that is done': '.superui-map-route.superui-map-route--done',
+  }}
+  columns={{
+    Line: '.superui-map-route__line => stroke',
+    Edge: '.superui-map-route__casing => stroke',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name each way after what makes it different.
+- Write the time first. It is what most people choose by.
 
 | Instead of | Write |
 |------------|-------|
@@ -80,9 +118,9 @@ The chosen way is thick. Press the other line, or its label, to switch.
 | Polyline | Walk to the studio |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -101,22 +139,22 @@ export function WalkByTheRiver() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Pass `points` in pixels, all from the same corner as the other parts. Update them when the map moves.
 - Draw in this order: done, other, chosen, markers, labels.
 - With `onClick`, always offer the same choice with a `MapLabel` or a list. The line itself can't take focus.
 - Set `label` only if nothing else on the page says the same.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
 | Chosen | `<MapRoute points={points} />` |
 | Other | `<MapRoute variant="other" points={points} />` |
 | Done | `<MapRoute variant="done" points={points} />` |
-
-<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -129,27 +167,26 @@ export function WalkByTheRiver() {
 
 `getMapRoutePoint(points, share)` gives the point at a share of the line, from 0 at the start to 1 at the end. The default is 0.5.
 
-<h2 id="limits">Known limits</h2>
-
-- Lines with thousands of points get slow. Leave out points that are less than a pixel apart, or let the map draw the line.
-- If the map draws it, use the colors and widths of the tokens below, with the casing as a wider line underneath.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - With `label` the line is an image with that name. Without it, screen readers skip it.
 - The chosen line is thicker and the done line is dotted, so color is never the only sign.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `map-route-stroke`, `map-route-width` | Chosen line |
-| `map-route-stroke-other`, `map-route-width-other` | Other lines |
-| `map-route-casing`, `map-route-casing-width` | Edge |
+- Lines with thousands of points get slow. Leave out points that are less than a pixel apart, or let the map draw the line.
+- If the map draws it, use the colors and widths of the tokens below, with the casing as a wider line underneath.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-New.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

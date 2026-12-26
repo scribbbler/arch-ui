@@ -45,38 +45,84 @@ export const Controls = ({ answer = 'found' }) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Controls /></Demo>
 
 Buttons for what people do most on a map. Show only the ones your map needs.
 
-## Pick the buttons
+## Types
 
-| Name | Show it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Zoom** | Always, if the map can zoom. |
-| **Find me** | It helps to know where people are. |
+| **Locate** | It helps to know where people are. |
 | **Layers** | The map can show different things, like bus lines. |
 
 You can add your own button, like one that shows the whole town again.
 
-## Watch out for
+## Best practices
 
 - **Don't ask for someone's location as the page opens.** Wait until they press the button, so they know why you ask.
-- **People say no.** Press the button below to see what happens then.
-- **The map may bring its own buttons.** Turn those off, so people see each one once.
+- **Plan for a no.** Press the button below to see what happens when people don't share their location.
+- **Turn off the map's own buttons,** so people see each one once.
 
 <Demo><Controls answer="denied" /></Demo>
 
-## Make it work for everyone
+## Accessibility
 
 - **Always show the zoom buttons.** Not everyone can pinch or scroll.
 - **Don't depend on a location.** Let people type an address too.
 
-## Choose the words
+## Related components
+
+- [Map markers](/components/map-markers): pins on a map
+- [Location dot](/components/location-dot): shows where someone is
+- [Button](/components/button): does something when people press it
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Two or three sets of buttons: zoom, find me, and your own. A message can open beside the location button.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Set of buttons': '.superui-map-controls__set',
+    Message: '.superui-map-controls__message',
+  }}
+  columns={{
+    Corners: 'border-radius',
+    Border: 'border-width',
+    Shadow: 'box-shadow',
+    Background: 'background-color',
+  }}
+/>
+
+## States
+
+- **`busy`:** the button spins and can't be pressed again.
+- **`found`:** the icon is filled.
+- **`denied`:** the icon is crossed out. A message shows after someone presses the button.
+- **Last zoom level:** the button is unavailable, and keeps focus.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 People hear these words when the screen is read aloud.
+
+- Name each button after what it does, not after its icon.
+- When the location is off, say how to turn it on.
 
 | Instead of | Write |
 |------------|-------|
@@ -85,9 +131,9 @@ People hear these words when the screen is read aloud.
 | Permission denied | We can’t see where you are. Allow location for this site in your browser settings. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -121,7 +167,7 @@ export function StudioMapControls() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Pass a handler for each button you want. Without it, the button isn't there.
 - Set `canZoomIn` and `canZoomOut` at the limits of your map. Don't remove the handler.
@@ -129,15 +175,15 @@ export function StudioMapControls() {
 - Open your own menu or panel for layers, and set `isLayersOpen`.
 - Keep the name of the map company visible.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Buttons
 
 | Name | Code |
 |------|------|
 | Zoom | `onZoomIn` and `onZoomOut` |
-| Find me | `onLocate` |
+| Locate | `onLocate` |
 | Layers | `onLayersClick` |
-
-<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -157,35 +203,27 @@ export function StudioMapControls() {
 
 Other HTML attributes go to the root element.
 
-<h2 id="states">States</h2>
-
-- **`busy`:** the button spins and can't be pressed again.
-- **`found`:** the icon is filled.
-- **`denied`:** the icon is crossed out. A message shows after someone presses the button.
-- **Last zoom level:** the button is unavailable, and keeps focus.
-
-<h2 id="limits">Known limits</h2>
-
-- The message needs about 260px next to the buttons.
-- When a location can't be found for another reason, there is no message. Show your own.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A group named "Map controls". Each button has a name.
 - What happens after "Find me" is announced.
 - Escape closes the message, and focus goes back to the button.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `map-controls-bg`, `map-controls-border` | Fill and edge |
-| `map-controls-radius`, `map-controls-shadow` | Corners and shadow |
-| `map-controls-message-width` | Width of the message |
+- The message needs about 260px next to the buttons.
+- When a location can't be found for another reason, there is no message. Show your own.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-New.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
