@@ -191,6 +191,7 @@ button.clean-btn:focus-visible,
 .menu__caret:focus-visible,
 .docs-tabs__tab:focus-visible,
 .docs-search-button:focus-visible,
+.docs-scroll-example:focus-visible,
 .docs-table:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);

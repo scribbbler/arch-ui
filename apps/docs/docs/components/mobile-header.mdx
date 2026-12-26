@@ -20,8 +20,8 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Phone = ({ children, label, map }) => (
-  <div style={{position: 'relative', width: 320, height: 220, overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)', background: map ? 'repeating-linear-gradient(45deg, var(--color-background-muted) 0 24px, var(--color-background-default) 24px 48px)' : undefined}}><ExamplePicture label={label}>{children}</ExamplePicture></div>
+export const Phone = ({ children, label, map, scrolls }) => (
+  <div {...(scrolls ? { className: 'docs-scroll-example', tabIndex: 0, role: 'group', 'aria-label': 'Example you can scroll' } : {})} style={{position: 'relative', width: 320, height: 220, overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)', background: map ? 'repeating-linear-gradient(45deg, var(--color-background-muted) 0 24px, var(--color-background-default) 24px 48px)' : undefined}}><ExamplePicture label={label}>{children}</ExamplePicture></div>
 );
 
 export const Lines = () => ['Raku', 'Glazing', 'Bowls', 'Plates', 'Vases', 'Cups', 'Tiles', 'Handles'].map((name) => <p key={name} style={{margin: 'var(--spacing-component-lg)'}}>{name}</p>);
@@ -44,7 +44,7 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 | **Floating** | The page is a map or a photo |
 
 <Demo>
-  <Phone label="A large title under the buttons, with a list below it."><MobileHeader title="Your classes" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
+  <Phone scrolls label="A large title under the buttons, with a list below it."><MobileHeader title="Your classes" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
   <Phone map label="A title and buttons that float over a map."><MobileHeader title="Kilns near you" isFloating onBack={() => {}} actions={actions} /></Phone>
 </Demo>
 

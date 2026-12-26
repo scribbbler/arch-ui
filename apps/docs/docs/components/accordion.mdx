@@ -20,13 +20,17 @@ export const Demo = ({children}) => (
 
 export const care = [{title: 'Can I use it in the oven?', content: 'Yes, up to 200 degrees. Let it warm up with the oven.'}, {title: 'How do I wash it?', content: 'By hand, with warm water.'}, {title: 'What if it breaks?', content: 'Bring it in. We repair it with gold.'}];
 
+export const visit = [{title: 'Where do I park?', content: 'Behind the studio, for free.'}, {title: 'What do I wear?', content: 'Something that can get dirty.'}, {title: 'Can I bring a friend?', content: 'Yes. Book two places.'}];
+
+export const firing = [{title: 'When is the kiln on?', content: 'On Tuesday and Friday.'}, {title: 'How long does it take?', content: 'Two days, with the time to cool down.'}, {title: 'Who loads the kiln?', content: 'We do. Leave your pots on the shelf.'}];
+
 export const OpenAll = () => {
   const [open, setOpen] = useState([]);
-  const isAll = open.length === care.length;
+  const isAll = open.length === firing.length;
   return (
     <>
       <Button kind="tertiary" size="compact" onClick={() => setOpen(isAll ? [] : [0, 1, 2])}>{isAll ? 'Close all' : 'Open all'}</Button>
-      <Accordion allowMultiple arrowPlacement="start" items={care} expanded={open} onChange={setOpen} />
+      <Accordion allowMultiple arrowPlacement="start" items={firing} expanded={open} onChange={setOpen} />
     </>
   );
 };
@@ -48,7 +52,7 @@ Titles people open to read more. It keeps a long page short.
 | **Inset** | It stands on its own, next to cards or forms. |
 | **Compact** | Space is short, like in a side panel. |
 
-<Demo><Accordion variant="inset" size="compact" items={care} /></Demo>
+<Demo><Accordion variant="inset" size="compact" items={visit} /></Demo>
 
 ### When something else fits better
 

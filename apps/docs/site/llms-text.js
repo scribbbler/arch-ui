@@ -93,7 +93,8 @@ function createComponentText({ manifest, status }, pageUrl) {
   const { name, description, usage = {} } = manifest;
   const dont = usage.dont ?? usage.doNot;
   const sections = PARTS.flatMap(([key, title]) => {
-    const value = manifest[key];
+    /* A few manifests keep their token names one step deeper. */
+    const value = key === 'tokens' ? (manifest.tokens?.used ?? manifest.tokens) : manifest[key];
     if (!value || !Object.keys(value).length) return [];
     const isNames = Array.isArray(value) && value.every(isPlain);
     return [`## ${title}\n${isNames ? value.join(', ') : toList(value)}`];
