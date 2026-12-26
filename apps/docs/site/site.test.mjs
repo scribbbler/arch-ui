@@ -7,9 +7,10 @@ import { test } from 'node:test';
 import matter from 'gray-matter';
 
 import { findLocalPaths } from './check-build.js';
-import { COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents } from './component-groups.js';
+import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents } from './component-groups.js';
 import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
+import { readExports } from './changes.js';
 import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
 import { toSiteAddress } from './page-links.js';
@@ -24,7 +25,7 @@ const pages = readdirSync(path.join(DOCS, 'components'))
   .filter((page) => !GUIDE_PAGES.includes(page));
 
 test('a page is in one group, and every page in a group is written', () => {
-  const listed = COMPONENT_GROUPS.flatMap((group) => group.pages);
+  const listed = ALL_GROUPS.flatMap((group) => group.pages);
   assert.equal(new Set(listed).size, listed.length);
   assert.deepEqual(
     listed.filter((page) => !hasPage(`components/${page}`)),
@@ -34,7 +35,8 @@ test('a page is in one group, and every page in a group is written', () => {
 
 test('a new page can name its own group', () => {
   assert.equal(getGroupLabel('button'), 'Buttons');
-  assert.equal(getGroupLabel('something-new', 'PAGE LAYOUT'), 'Page layout');
+  assert.equal(getGroupLabel('checkbox'), 'Form fields');
+  assert.equal(getGroupLabel('something-new', 'DATA AND TABLES'), 'Data and tables');
   assert.equal(getGroupLabel('something-new'), 'More');
 });
 
@@ -107,14 +109,14 @@ export const Example = () => {
 An intro.
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
-## Pick a \`kind\`
+## Types of \`kind\`
 
 Text with a [link](/somewhere).
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
 ## Shapes
 
@@ -134,17 +136,17 @@ Text with a [link](/somewhere).
 
 test('reads the headings of each tab, and skips code', () => {
   const { tabs, headings } = getPageHeadings(PAGE);
-  assert.deepEqual(tabs, ['use', 'build']);
+  assert.deepEqual(tabs, ['usage', 'code']);
   assert.deepEqual(
     headings.map(({ id, tab }) => `${tab} ${id}`),
-    ['use pick-a-kind', 'build shapes', 'build shapes-1', 'build own', 'build rules'],
+    ['usage types-of-kind', 'code shapes', 'code shapes-1', 'code own', 'code rules'],
   );
   const [intro, first] = readSections(PAGE);
   assert.equal(intro.text, 'An intro.');
   assert.equal(first.text, 'Text with a link.');
 });
 
-test('a heading in "Build it" gets an address that opens that tab', () => {
+test('a heading gets an address that opens its tab, and the name of the tab', () => {
   const entries = createSearchEntries([
     { title: 'Button', description: 'Press it.', url: '/components/button/', section: 'Components', frontMatter: { keywords: ['CTA'] }, content: PAGE },
   ]);
@@ -152,13 +154,14 @@ test('a heading in "Build it" gets an address that opens that tab', () => {
   assert.deepEqual(
     entries.slice(1).map(({ url }) => url),
     [
-      '/components/button/#pick-a-kind',
-      '/components/button/?tab=build#shapes',
-      '/components/button/?tab=build#shapes-1',
-      '/components/button/?tab=build#own',
-      '/components/button/?tab=build#rules',
+      '/components/button/#types-of-kind',
+      '/components/button/?tab=code#shapes',
+      '/components/button/?tab=code#shapes-1',
+      '/components/button/?tab=code#own',
+      '/components/button/?tab=code#rules',
     ],
   );
+  assert.deepEqual([...new Set(entries.slice(1).map(({ tab }) => tab))], ['Usage', 'Code']);
 });
 
 test('a link to a neighbor becomes a full address', () => {
@@ -182,9 +185,10 @@ const componentPages = allPages.filter(({ file }) => pages.some((page) => file =
 /* Names that look like code, but are words people know. */
 const NAMES = /\b(iPhone|iPhones|iPad|TalkBack|VoiceOver|GitHub|TypeScript|JavaScript)\b/g;
 
-/** What on a "Use it" tab looks like code: `quoted`, a block, isLoading, FormLabel, or --a-token. */
+/** What on the Usage and Content tabs looks like code: `quoted`, a block, isLoading, FormLabel, or --a-token. */
 function findCode(content) {
-  const tab = content.match(/<TabItem[^>]*\bvalue="use"[^>]*>([\s\S]*?)<\/TabItem>/)?.[1] ?? '';
+  const found = [...content.matchAll(/<TabItem[^>]*\bvalue="(?:usage|content)"[^>]*>([\s\S]*?)<\/TabItem>/g)];
+  const tab = found.map(([, text]) => text).join('\n');
   const words = readSections(tab)
     .map(({ title = '', text }) => `${title} ${text}`)
     .join(' ')
@@ -195,15 +199,16 @@ function findCode(content) {
   ];
 }
 
-test('finds code in "Use it", and leaves "Build it" alone', () => {
-  const page = (text) => `<TabItem value="use">\n\n${text}\n\n</TabItem>\n<TabItem value="build">\n\nSet \`kind\`.\n\n</TabItem>`;
-  assert.deepEqual(findCode(page('Pick **Main** on an iPhone.')), []);
-  assert.deepEqual(findCode(page('| **Main**<br/><small>`primary`</small> |')), ['`primary`']);
+test('finds code in Usage and Content, and leaves Code alone', () => {
+  const page = (text) => `<TabItem value="usage">\n\n${text}\n\n</TabItem>\n<TabItem value="code">\n\nSet \`kind\`.\n\n</TabItem>`;
+  assert.deepEqual(findCode(page('Pick **Primary** on an iPhone.')), []);
+  assert.deepEqual(findCode(page('| **Primary**<br/><small>`primary`</small> |')), ['`primary`']);
   assert.deepEqual(findCode(page('Set isLoading on a FormLabel.')), ['isLoading', 'FormLabel']);
   assert.equal(findCode(page('```tsx\n<Button />\n```')).length, 2);
+  assert.deepEqual(findCode('<TabItem value="content">\n\nSet `label`.\n\n</TabItem>'), ['`label`']);
 });
 
-test('"Use it" has no code: it is for everyone', () => {
+test('Usage and Content have no code: they are for everyone', () => {
   const found = allPages.map(({ file, content }) => [file, findCode(content)]).filter(([, code]) => code.length);
   assert.deepEqual(found, []);
 });
@@ -230,7 +235,7 @@ test('a component page says when to use something else, and agrees with its own 
     }
     const links = [...(data.instead ?? '').matchAll(/\]\((\/[^)#?]+)/g)].map(([, url]) => url);
     assert.ok(links.length, `${page} has no \`instead\` with a link`);
-    const table = content.match(/^###? When something else fits better\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
+    const table = content.match(/^###? When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
     for (const link of links) {
       assert.ok(hasPage(link.slice(1)), `${page} points to ${link}, which isn't there`);
       if (table) assert.ok(table.includes(`(${link})`), `${page}: ${link} is not in its table`);
@@ -242,20 +247,6 @@ test('a component page says when to use something else, and agrees with its own 
 
 const ROOT = path.join(SOURCE, '../../..');
 const tokenExports = JSON.parse(readFileSync(path.join(ROOT, 'packages/tokens/package.json'), 'utf8')).exports;
-
-/** The names a file exports. It follows `export *`. */
-function readExports(file) {
-  const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
-  const lists = [...text.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g)].flatMap(([, list]) => list.split(','));
-  const names = lists.map((name) => name.trim().replace(/^type\s+/, '').split(/\s+as\s+/).at(-1));
-  const declared = [...text.matchAll(/export\s+(?:declare\s+)?(?:const|function|class|type|interface|enum)\s+(\w+)/g)].map(([, name]) => name);
-  const others = [...text.matchAll(/export\s+\*\s+from\s+["'](.+?)["']/g)].flatMap(([, from]) => {
-    const target = path.join(path.dirname(file), from);
-    const found = [target, `${target}.ts`, `${target}.tsx`, path.join(target, 'index.ts')].find((name) => /\.tsx?$/.test(name) && existsSync(name));
-    return found ? readExports(found) : [];
-  });
-  return [...names, ...declared, ...others].filter(Boolean);
-}
 
 const componentExports = new Set(readExports(path.join(SOURCE, 'index.ts')));
 
@@ -304,7 +295,7 @@ test('the files for AI agents have the facts of the code', () => {
     for (const prop of Object.keys(props)) assert.ok(text.includes(`- ${prop}`), `${name} doesn't say what ${prop} is`);
   }
   assert.match(files['llms/Button.txt'], /- size: 'micro' \| 'mini' .*Default: default\./);
-  assert.match(files['llms/Button.txt'], /https:\/\/example\.com\/components\/button\/\?tab=build/);
+  assert.match(files['llms/Button.txt'], /https:\/\/example\.com\/components\/button\/\?tab=code/);
   assert.match(guide, /\bcolor-text-subtle\b/);
   assert.match(files['llms/tokens.txt'], /^- spacing-component-lg: \d+px$/m);
   assert.ok(guide.length < 50_000, `llms.txt is ${guide.length} characters: too long to read at once`);

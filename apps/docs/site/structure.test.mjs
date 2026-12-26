@@ -1,0 +1,102 @@
+/* Checks that every page has the same tabs, headings and names. Run: pnpm test */
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import matter from 'gray-matter';
+
+import sidebars from '../sidebars.js';
+import { getChanges, pickLines, readChangelog } from './changes.js';
+import { findStructureProblems } from './check-structure.js';
+import { ALL_GROUPS, GUIDE_PAGES, getPageComponents, getParentLabel } from './component-groups.js';
+import { listTokens, lookUp } from './css-values.js';
+import oldHeadings from './old-headings.js';
+import { PAGE_TABS, getHeadingId, getTab } from './page-tabs.js';
+import { getPageHeadings } from './page-text.js';
+
+const DOCS = path.join(import.meta.dirname, '../docs');
+const pages = readdirSync(DOCS, { recursive: true })
+  .map(String)
+  .filter((file) => /(^|\/)[^./][^/]*\.mdx?$/.test(file))
+  .map((file) => {
+    const [folder, page] = file.replace(/\.mdx?$/, '').split('/');
+    return { file, page, isComponent: folder === 'components' && !GUIDE_PAGES.includes(page), ...matter(readFileSync(path.join(DOCS, file), 'utf8')) };
+  });
+const findAll = (isComponent) =>
+  pages
+    .filter((page) => page.isComponent === isComponent)
+    .flatMap(({ file, content }) => findStructureProblems(content, { isComponent }).map((problem) => `${file}: ${problem}`));
+
+const createPage = (change = (tabs) => tabs) =>
+  change(PAGE_TABS.map(({ value, label }, i) => `<TabItem value="${value}" label="${label}"${i ? '' : ' default'}>\n\n## Sizes\n\nText.\n\n</TabItem>`)).join('\n');
+const check = (content) => findStructureProblems(content, { isComponent: true });
+
+test('finds a tab that is missing, empty, in another place or has another name', () => {
+  assert.deepEqual(check(createPage()), []);
+  assert.match(check(createPage((tabs) => tabs.slice(0, 4))).join(), /usage, specs, content, code"/);
+  assert.match(check(createPage(([a, b, ...rest]) => [a, ...rest, b])).join(), /the tabs are/);
+  assert.match(check(createPage().replace('label="Code"', 'label="Build it"')).join(), /"Build it", not "Code"/);
+  assert.match(check(createPage().replace('## Sizes\n\nText.', '')).join(), /usage is empty/);
+  assert.match(check(createPage().replace(' default', '')).join(), /not the default/);
+});
+
+test('finds a heading or a name from before', () => {
+  for (const title of ['Pick a kind', 'Pick it when', 'Make it helpful', 'Watch out for', 'Make it work for everyone', 'Choose the words', 'Copy this', 'Names in code', 'When something else fits better']) {
+    assert.match(check(createPage().replace('Sizes', title)).join(), /is retired/, title);
+  }
+  assert.match(check(createPage().replace('## Sizes', '<h2 id="copy-this">Copy this</h2>')).join(), /is retired/);
+  assert.match(check(createPage().replace('Text.', '| **Quiet** | Text |')).join(), /\*\*Quiet\*\* is retired/);
+  assert.deepEqual(check(createPage().replace('Text.', '```md\n## Copy this\n```')), []);
+});
+
+test('get started, foundations, patterns and the guides use the standard names', () => {
+  assert.deepEqual(findAll(false), []);
+});
+
+test('every component page has the five tabs in order, and the standard names', () => {
+  assert.deepEqual(findAll(true), []);
+});
+
+test('links from before open the right tab and heading', () => {
+  assert.deepEqual(['use', 'build', 'specs'].map(getTab), ['usage', 'code', 'specs']);
+  const has = (...ids) => (id) => ids.includes(id);
+  assert.equal(getHeadingId('copy-this', 'build', has('quick-start')), 'quick-start');
+  assert.equal(getHeadingId('pick-a-button', undefined, has('types')), 'types');
+  assert.equal(getHeadingId('accessibility', 'build', has('accessibility', 'contrast')), 'contrast');
+  assert.equal(getHeadingId('accessibility', undefined, has('accessibility', 'contrast')), 'accessibility');
+  assert.equal(getHeadingId('names', 'build', has('variants')), 'variants');
+  assert.equal(getHeadingId('nothing', undefined, has('types')), 'nothing');
+});
+
+test('every old heading leads to one that some page has', () => {
+  const ids = new Set(pages.flatMap(({ content }) => getPageHeadings(content).headings.map(({ id }) => id)));
+  const forComponents = ['quick-start', 'behavior', 'best-practices', 'content-guidelines', 'props', 'changelog', 'known-limits', 'when-to-use', 'when-to-use-something-else', 'accessibility'];
+  const lost = Object.values(oldHeadings).flat().filter((id) => !ids.has(id) && !forComponents.includes(id));
+  assert.deepEqual(lost, []);
+});
+
+test('the menu has every group once, with Form fields inside Input and selection', () => {
+  assert.equal(new Set(ALL_GROUPS.map(({ label }) => label)).size, ALL_GROUPS.length);
+  assert.equal(getParentLabel('Form fields'), 'Input and selection');
+  assert.equal(getParentLabel('Buttons'), undefined);
+  const inputs = sidebars.components.find(({ label }) => label === 'Input and selection');
+  assert.equal(inputs.items.at(-1).label, 'Form fields');
+  assert.ok(inputs.items.at(-1).items.includes('components/checkbox'));
+});
+
+test('reads sizes and tokens from the CSS of a component', () => {
+  assert.deepEqual(lookUp(['Button'], '.superui-button.superui-button--mini', 'min-block-size').tokens, ['button-height-xsmall']);
+  assert.match(lookUp(['Button'], '.superui-button.superui-button--mini', 'min-block-size').text, /^\d+px$/);
+  assert.equal(lookUp(['Button'], '.superui-button', 'columns'), undefined);
+  assert.throws(() => lookUp(['Button'], '.superui-nothing', 'height'), /no class \.superui-nothing/);
+  assert.ok(listTokens(['Button']).some(({ name }) => name === 'button-radius'));
+});
+
+test('a change belongs to the components it names', () => {
+  assert.deepEqual(pickLines('`Button` can be square.', ['Button']).map(({ text }) => text), ['`Button` can be square.']);
+  assert.deepEqual(pickLines('- `Button` is new.\n- `Card` is new.', ['Card']).map(({ text }) => text), ['`Card` is new.']);
+  assert.deepEqual(pickLines('`ButtonGroup` is new.', ['Button']), []);
+  assert.deepEqual(readChangelog('# X\n\n## 1.0.0\n\n### Minor Changes\n\n- abc1234: `Card` is new.\n- Updated dependencies\n'), [{ version: '1.0.0', changes: ['`Card` is new.'] }]);
+  const releases = [{ changes: ['`Card` is new.'] }, { version: '1.0.0', changes: ['`Button` is new.'] }];
+  assert.deepEqual(getChanges(getPageComponents('button'), releases), [{ version: '1.0.0', lines: ['`Button` is new.'] }]);
+});
