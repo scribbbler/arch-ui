@@ -168,7 +168,7 @@ const PAGES = {
   snackbar: `
     offer-a-way-back>undo show-how-far-it-is>progress`,
   spinner: `
-    put-words-next-to-it>label use-one>one-for-each-part`,
+    put-words-next-to-it>label use-one>one-for-each-section`,
   stack: `
     change-with-the-screen>responsive-direction show-what-belongs-together>grouping`,
   'star-rating': `

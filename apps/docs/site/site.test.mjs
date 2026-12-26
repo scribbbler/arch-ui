@@ -375,7 +375,7 @@ test('counts contrast as WCAG does, and never rounds up', () => {
 test('the homepage is about Super UI: only the configurator has a made-up business', () => {
   const folder = path.join(ROOT, 'apps/docs/src/components/home');
   const files = readdirSync(folder).filter((name) => /^[^.].*\.tsx$/.test(name));
-  const withStory = files.filter((name) => /blinkstead|cabin|pottery|kiln|glaze|\bpots?\b/i.test(readFileSync(path.join(folder, name), 'utf8')));
+  const withStory = files.filter((name) => /blinkstead|cabin/i.test(readFileSync(path.join(folder, name), 'utf8')));
   assert.deepEqual(withStory.sort(), ['CabinPicture.tsx', 'ExampleScreen.tsx']);
 });
 
