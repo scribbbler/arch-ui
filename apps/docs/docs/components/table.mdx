@@ -14,10 +14,18 @@ import { Button } from '../../../../packages/components/src/Button';
 import { EmptyState } from '../../../../packages/components/src/EmptyState';
 import { Table, TableColumnFilter, TableEmptyRow, TableLoadingRows, Thead, Tbody, Tfoot, Tr, Th, Td } from '../../../../packages/components/src/Table';
 import { useTableData } from '../../../../packages/components/src/table-data';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-component-lg) 0'}}>{children}</div>
+);
+
+export const Tiny = ({lines}) => (
+  <Table caption="Prices" size="sm" lines={lines}>
+    <Thead><Tr><Th scope="col">Plan</Th><Th scope="col">Price</Th></Tr></Thead>
+    <Tbody><Tr><Td>Basic</Td><Td>$18</Td></Tr><Tr><Td>Team</Td><Td>$24</Td></Tr></Tbody>
+  </Table>
 );
 
 export const Plans = (props) => (
@@ -85,12 +93,16 @@ A table lines facts up, so people can look down a column and across a row.
 
 ## Lines
 
-| Lines | When to use |
-|-------|-------------|
-| **Horizontal** | People read across. Not sure which to pick? Start here. |
-| **Vertical** | People read down, like a list of prices. |
-| **Grid** | Some cells cover two rows or columns, like a schedule. |
-| **None** | The table is tiny, or every other row has a tint. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Horizontal** | <ExamplePicture label="A small table with lines between the rows"><Tiny lines="horizontal" /></ExamplePicture> | People read across. Not sure which to pick? Start here. |
+| **Vertical** | <ExamplePicture label="A small table with a line between the columns"><Tiny lines="vertical" /></ExamplePicture> | People read down, like a list of prices. |
+| **Grid** | <ExamplePicture label="A small table with lines around every cell"><Tiny lines="grid" /></ExamplePicture> | Some cells cover two rows or columns, like a schedule. |
+| **None** | <ExamplePicture label="A small table with no lines between the rows"><Tiny lines="none" /></ExamplePicture> | The table is tiny, or every other row has a tint. |
+
+</div>
 
 ### Grid
 

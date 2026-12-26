@@ -16,7 +16,6 @@ import { ThemeProvider } from '../../../../packages/components/src/Theme';
 import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
-import ExamplePicture from '@site/src/components/ExamplePicture';
 
 <PageHeader />
 
@@ -33,17 +32,11 @@ A line under the words shows that people can press them. It is there from the st
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Default** | <ExamplePicture label="A default link"><Link href="#types">All projects</Link></ExamplePicture> | Almost everything. Not sure which to pick? Start here. |
-| **Subtle** | <ExamplePicture label="A subtle link"><Link href="#types" variant="subtle">Terms</Link></ExamplePicture> | Small print, or a long list of links at the bottom |
-| **Inverse** | <ExamplePicture label="An inverse link on a dark area"><Box padding="spacing-component-sm" background="color-background-inverse" radius="radius-component-md"><Link href="#types" variant="inverse">Contact us</Link></Box></ExamplePicture> | A dark area in a light page |
+| **Default** | <Link href="#projects">All projects</Link> | Almost everything. Not sure which to pick? Start here. |
+| **Subtle** | <Link href="#terms" variant="subtle">Terms</Link> | Small print, or a long list of links at the bottom |
+| **Inverse** | <Box padding="spacing-component-sm" background="color-background-inverse" radius="radius-component-md"><Link href="#contact" variant="inverse">Contact us</Link></Box> | A dark area in a light page |
 
 </div>
-
-<Sample isRow>
-  <Link href="#projects">All projects</Link>
-  <Link href="#terms" variant="subtle">Terms</Link>
-  <Box padding="spacing-component-md" background="color-background-inverse" radius="radius-component-md"><Link href="#contact" variant="inverse">Contact us</Link></Box>
-</Sample>
 
 ## When to use something else
 

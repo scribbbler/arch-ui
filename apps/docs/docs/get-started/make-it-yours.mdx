@@ -135,10 +135,10 @@ The `colors` and `accent` of a [Button](/components/button) don't need this.
 
 ### Server rendering
 
-A server doesn't know the theme of the page until the app starts. Write it on the `html` element too, or people see a white flash. [Dark mode](/get-started/dark-mode) has more.
+When pages are made on a server or in a build, as with Next.js or Docusaurus, `AppProvider` sets the theme only after the app starts. Write the theme, and the `accent` and `density` if you set them, on the `html` element too, or the page starts white and black and then changes color. [Dark mode](/get-started/dark-mode) has more.
 
 ```html
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-accent="blue" data-density="compact">
 ```
 
 ### Plain CSS
