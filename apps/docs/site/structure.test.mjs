@@ -100,3 +100,33 @@ test('a change belongs to the components it names', () => {
   const releases = [{ changes: ['`Card` is new.'] }, { version: '1.0.0', changes: ['`Button` is new.'] }];
   assert.deepEqual(getChanges(getPageComponents('button'), releases), [{ version: '1.0.0', lines: ['`Button` is new.'] }]);
 });
+
+test('news about many components is split over their pages', () => {
+  const change = [
+    '**Breaking:** Avatar, Breadcrumbs, Card, Link, Table and Tile have the new look.',
+    '',
+    '- Card has 12px corners.',
+    '- Tables have a stronger line. Table shows a shadow at an edge.',
+    '- Rows, tiles and clickable cards show a layer when you press.',
+    "- DataTable's cells use 14px text, like Table.",
+    '- Breadcrumb links are grey.',
+    '- High contrast mode shows every edge.',
+  ].join('\n');
+  const pick = (...names) => pickLines(change, names).map(({ text }) => text.slice(0, 11)).slice(1);
+  assert.deepEqual(pick('Avatar'), ['High contra']);
+  assert.deepEqual(pick('Card'), ['Card has 12', 'Rows, tiles', 'High contra']);
+  assert.deepEqual(pick('Table'), ['Tables have', 'High contra']);
+  assert.deepEqual(pick('Tile'), ['Rows, tiles', 'High contra']);
+  assert.deepEqual(pick('Breadcrumbs'), ['Breadcrumb ', 'High contra']);
+  assert.deepEqual(pick('Link'), ['High contra']);
+});
+
+test('an everyday word is not the name of a component', () => {
+  const pick = (change, name) => pickLines(change, [name]).length;
+  assert.equal(pick('`Menu` is new.\n\nList rows can do more.', 'Menu'), 2);
+  assert.equal(pick('`Menu` is new.\n\nIcons sit closer to a link in a card.', 'Menu'), 2);
+  assert.equal(pick('`Menu` is new.\n\nCard has 12px corners.', 'Menu'), 1);
+  assert.equal(pick('List rows can do more.', 'List'), 0);
+  assert.equal(pick('A deleting Dialog has a red button.', 'Dialog'), 1);
+  assert.equal(pick('- `useWindowing` is new.', 'useWindowing'), 1);
+});

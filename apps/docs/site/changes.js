@@ -72,28 +72,77 @@ function readChangelog(text) {
   });
 }
 
+/** Every name that one of our folders exports. */
+const getAllNames = () => getNames(fs.readdirSync(SOURCE).filter((name) => !/[._]/.test(name)));
+
+/* After one of these, a word such as "Card" at the start of a sentence is the component. "List rows" is not. */
+const AFTER_NAME = "(?='s |,| and [A-Z]|:| (?:is|was|has|had|can|no|now|also|only|shows|keeps|takes|uses|gets|opens|closes|turns|works|follows|draws|moves|stays)\\b)";
+
+/**
+ * A test for a text that names one of these, as `Card` or as Card. A name such as DataTable is
+ * always a name. "Card" is an everyday word too: it needs a capital inside a sentence, or a verb
+ * after it. "Like Table" is about something else.
+ */
+function createNameTest(names) {
+  const options = names.map(escape).join('|');
+  const everyday = names.filter((name) => /^[A-Z][a-z]+$/.test(name)).join('|');
+  const special = names.filter((name) => !/^[A-Z][a-z]+$/.test(name)).map(escape).join('|');
+  const inCode = new RegExp(`\`<?(${options})\\b`);
+  const tests = [
+    special && `(?<!\\b(?:like|as) )(?<![\\w<.\`-])(${special})s?(?!\\w)`,
+    everyday && `(?<=[\\w,;)\`] )(?<!\\b(?:like|as) )(${everyday})(?!\\w)`,
+    everyday && `(?<=^|[.!?*:] )(${everyday})${AFTER_NAME}`,
+  ];
+  const inWords = new RegExp(tests.filter(Boolean).join('|'));
+  /* Longer code between backticks can hold any word. */
+  return (text) => inCode.test(text) || inWords.test(text.replace(/`[^`]*`/g, '`code`'));
+}
+
+/** The same, for a list of news about many components. There "Tables" and "clickable cards" count too. */
+function createLooseTest(names) {
+  const isNamed = createNameTest(names);
+  const words = names.filter((name) => /^[A-Z][a-z]+$/.test(name)).map((name) => name.replace(/s$/, '')).join('|');
+  const loose = new RegExp(`(?<![\\w\`-])(${words})s?(?![\\w\`-])`, 'i');
+  return (text) => isNamed(text) || (Boolean(words) && loose.test(text.replace(/`[^`]*`/g, '`code`')));
+}
+
+/** A test for a text that starts with one of these alone: "Breadcrumb links are grey" is not about Link. */
+function createSubjectTest(names) {
+  const words = names.map((name) => escape(name.replace(/s$/, ''))).join('|');
+  const start = new RegExp(`^(${words})s?(?![\\w,]| and )`);
+  return (text) => Boolean(words) && start.test(text);
+}
+
+/** Whether a text names many components at once, such as "Avatar, Card, Table and Tile have the new look". */
+const isList = (text) => /([A-Z]\w+, ){3}/.test(text.replace(/[`<>]/g, ''));
+
 /**
  * The lines of a change that are about these names. When it starts with one of them, the whole
  * change counts, without the lines that name only other components.
  */
-function pickLines(change, names) {
-  const own = new RegExp(`\`<?(${names.map(escape).join('|')})\\b`);
-  const plain = new RegExp(`(?<![\\w\`<])(${names.map(escape).join('|')})(?![\\w\`])`);
-  const isList = (text) => /([A-Z]\w+, ){3}/.test(text.replace(/`[^`]*`/g, ''));
-  const isPlainName = (text) => plain.test(text) && (isList(text) || new RegExp(`^(\\*\\*.*?\\*\\* )?(${names.map(escape).join('|')}): `).test(text));
-  const isAbout = ({ text }) => own.test(text) || isPlainName(text);
-  const isAboutOthers = ({ text }) => /`<?[A-Z][a-z]+\w*/.test(text) && !isAbout({ text });
+function pickLines(change, names, allNames = getAllNames()) {
   const blocks = toBlocks(change);
   if (!blocks.length) return [];
-  return blocks[0].isItem || !isAbout(blocks[0]) ? blocks.filter(isAbout) : blocks.filter((block) => !isAboutOthers(block));
+  const others = allNames.filter((name) => !names.includes(name));
+  const isOwn = createNameTest(names);
+  if (blocks[0].isItem || !isOwn(blocks[0].text)) return blocks.filter(({ text }) => isOwn(text));
+
+  const isNews = isList(blocks[0].text);
+  const createTest = isNews ? createLooseTest : createNameTest;
+  const [isAbout, isAboutOthers, isOthersSubject] = [createTest(names), createTest(others), createSubjectTest(others)];
+  return blocks.filter(({ text }, index) => {
+    if (index === 0 || isOwn(text)) return true;
+    return (isAbout(text) && !(isNews && isOthersSubject(text))) || !isAboutOthers(text);
+  });
 }
 
 /** What changed for the components in `folders`: `[{ version, lines }]`, without empty releases. */
 function getChanges(folders, releases = readReleases()) {
   const names = getNames(folders);
   if (!names.length) return [];
+  const allNames = getAllNames();
   return releases
-    .map(({ version, changes }) => ({ version, lines: changes.flatMap((change) => pickLines(change, names).map(({ text }) => text)) }))
+    .map(({ version, changes }) => ({ version, lines: changes.flatMap((change) => pickLines(change, names, allNames).map(({ text }) => text)) }))
     .filter(({ lines }) => lines.length);
 }
 
