@@ -157,7 +157,7 @@
     "labels": {
       "type": "Partial<DurationPickerLabels>",
       "default": "DEFAULT_DURATION_PICKER_LABELS",
-      "description": "Words to translate or change: clear, tooShort, tooLong, loading, and units for your own words such as { hours: { name: 'Hours', short: 'h' } }."
+      "description": "Words to translate or change: clear, tooShort, tooLong, notANumber, loading, and units for your own words such as { hours: { name: 'Hours', short: 'h' } }."
     },
     "className": {
       "type": "string",

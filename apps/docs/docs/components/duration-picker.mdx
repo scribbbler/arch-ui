@@ -106,6 +106,7 @@ export function ClassLength() {
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - The value is a whole number of minutes, or `null` when it is empty. 0 is a length too.
+- With a `name`, a form receives the minutes, such as `90`.
 - Set `min={1}` if 0 makes no sense.
 - The units follow the `lang` of the page. Translate the other words with `durationPicker` in the `locale` of `AppProvider`, or with `labels` for one field. Give `formatDuration` a `locale` too.
 
@@ -125,7 +126,7 @@ export function ClassLength() {
 | `name` | `string` | | Sends the minutes with the form |
 | `disabled`, `readOnly`, `required`, `positive` | `boolean` | From `FormControl` | |
 | `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |
-| `labels` | `Partial<DurationPickerLabels>` | | `clear`, `tooShort`, `tooLong`, `loading`, `units` |
+| `labels` | `Partial<DurationPickerLabels>` | | `clear`, `tooShort`, `tooLong`, `notANumber`, `loading`, `units` |
 | `id` | `string` | From `FormControl` | On the first number |
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the root `div` |
