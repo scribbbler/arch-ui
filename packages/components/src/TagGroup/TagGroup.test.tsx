@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createStyleResolver } from '../test-utils/cascade';
 import { TagGroup } from './TagGroup';
 
 const sampleTags = [
@@ -114,5 +115,17 @@ describe('TagGroup — forwardRef', () => {
     render(<TagGroup ref={ref} tags={sampleTags} />);
     expect(ref.current).not.toBeNull();
     expect(ref.current?.tagName).toBe('DIV');
+  });
+});
+
+/* ─── Styles ─────────────────────────────────────────────────────────────────── */
+
+describe('TagGroup — styles', () => {
+  it('makes the add button as tall as the tags, without a fill', () => {
+    const resolveStyle = createStyleResolver(['Button/Button.css', 'TagGroup/TagGroup.css']);
+    render(<TagGroup tags={sampleTags} onAdd={() => undefined} disabled />);
+    const add = screen.getByRole('button', { name: 'Add' });
+    expect(resolveStyle(add, 'min-block-size')).toBe('var(--tag-height-small)');
+    expect(resolveStyle(add, 'background')).toBe('none');
   });
 });

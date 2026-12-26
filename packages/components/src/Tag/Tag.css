@@ -31,7 +31,7 @@
 .superui-tag--sm {
   height: var(--tag-height-small);
   padding-inline: var(--tag-padding-x-small);
-  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-size: var(--typography-scale-label-small-font-size);
 }
 
 .superui-tag--md {
@@ -48,6 +48,7 @@
 
 .superui-tag--md,
 .superui-tag--lg {
+  gap: var(--tag-gap-large);
   border-radius: var(--tag-radius-large);
 }
 
@@ -287,6 +288,23 @@
 .superui-tag__icon {
   display: inline-flex;
   flex-shrink: 0;
+}
+
+.superui-tag .superui-tag__icon > svg,
+.superui-tag .superui-tag__remove.superui-tag__remove svg {
+  inline-size: var(--size-icon-xsmall);
+  block-size: var(--size-icon-xsmall);
+}
+
+.superui-tag:is(.superui-tag--md, .superui-tag--lg) .superui-tag__icon > svg,
+.superui-tag:is(.superui-tag--md, .superui-tag--lg) .superui-tag__remove.superui-tag__remove svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-tag.superui-tag--lg .superui-tag__icon > svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-tag__label {
