@@ -275,13 +275,7 @@ button.clean-btn:focus-visible,
   text-decoration: none;
 }
 
-.navbar a/* The menu on a phone is there at once, so that focus can go into it while it slides in. */
-.navbar-sidebar--show .navbar-sidebar,
-.navbar-sidebar--show .navbar-sidebar__backdrop {
-  transition-property: opacity, transform;
-}
-
-.navbar__link--active {
+.navbar a.navbar__link--active {
   text-decoration: underline;
   text-decoration-thickness: var(--border-width-strong);
   text-underline-offset: var(--spacing-component-sm);
