@@ -44,3 +44,12 @@ describe('Alert focus ring', () => {
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
   });
 });
+
+describe('Alert text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Alert variant="success" title="Title" description="Message" />);
+    const root = screen.getByText('Message').closest('.superui-alert') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Message'), 'margin-block-start')).toBe('var(--spacing-component-xs)');
+  });
+});

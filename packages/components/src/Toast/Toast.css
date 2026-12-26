@@ -62,7 +62,7 @@
 .superui-toast {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-container-gap-medium);
+  gap: var(--spacing-component-lg);
   box-sizing: border-box;
   inline-size: var(--toast-width);
   max-inline-size: 100%;
@@ -131,8 +131,8 @@
 
 /* Only the built-in icons. An icon you pass in keeps its own size. */
 .superui-toast__status-icon {
-  inline-size: var(--size-icon-medium);
-  block-size: var(--size-icon-medium);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
 /* ─── Body ────────────────────────────────────────────────────────────────────── */
@@ -145,7 +145,7 @@
 
 .superui-toast__title {
   display: block;
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 .superui-toast__description {
@@ -216,7 +216,7 @@
 
 .superui-toast--success {
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 .superui-toast--success .superui-toast__icon {
@@ -227,7 +227,7 @@
 
 .superui-toast--warning {
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 .superui-toast--warning .superui-toast__icon {
@@ -238,7 +238,7 @@
 
 .superui-toast--danger {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 .superui-toast--danger .superui-toast__icon {

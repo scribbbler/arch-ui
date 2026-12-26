@@ -39,6 +39,11 @@
   font-weight: var(--alert-title-weight);
 }
 
+/* Close to its title, but a line of its own. */
+.superui-alert__title + .superui-alert__description {
+  margin-block-start: var(--spacing-component-xs);
+}
+
 .superui-alert__description {
   display: block;
 }
@@ -143,7 +148,7 @@
 .superui-alert--info {
   border-color: var(--color-feedback-info-border);
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--info .superui-alert__icon {
@@ -155,7 +160,7 @@
 .superui-alert--success {
   border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--success .superui-alert__icon {
@@ -167,7 +172,7 @@
 .superui-alert--warning {
   border-color: var(--color-feedback-warning-border);
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--warning .superui-alert__icon {
@@ -179,7 +184,7 @@
 .superui-alert--danger {
   border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--danger .superui-alert__icon {

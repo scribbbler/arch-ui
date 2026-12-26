@@ -113,3 +113,15 @@ describe('Banner focus ring', () => {
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
   });
 });
+
+describe('Banner text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Banner variant="success" title="Title">Message</Banner>);
+    const root = screen.getByText('Message').closest('.superui-banner') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Title'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolveStyle(screen.getByText('Title').parentElement as Element, 'gap')).toBe('var(--spacing-component-xs)');
+    // The page decides on the space around it.
+    expect(resolveStyle(root, 'margin')).toBe('');
+  });
+});

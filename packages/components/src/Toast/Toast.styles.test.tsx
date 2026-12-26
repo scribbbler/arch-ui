@@ -141,3 +141,12 @@ describe.each(['light', 'dark'] as const)('Default Toast button in the %s theme'
     });
   });
 });
+
+describe('Toast text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Toast variant="success" title="Title" description="Message" onClose={() => undefined} />);
+    const root = screen.getByText('Message').closest('.superui-toast') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Title'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+  });
+});
