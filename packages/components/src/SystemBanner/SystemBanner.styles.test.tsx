@@ -50,6 +50,8 @@ describe('SystemBanner on a phone', () => {
     const actions = screen.getByRole('button', { name: 'Learn more' }).parentElement as HTMLElement;
     const close = screen.getByRole('button', { name: 'Dismiss system banner' });
     expect(phone(actions, 'inline-size')).toBe('100%');
+    /* Or its padding makes the page wider than the phone. */
+    expect(phone(actions, 'box-sizing')).toBe('border-box');
     expect(phone(actions, 'order')).toBe('1');
     expect(phone(close, 'align-self')).toBe('flex-start');
     expect(desktop(actions, 'inline-size')).toBe('');

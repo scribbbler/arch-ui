@@ -149,6 +149,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
   .superui-system-banner__actions {
     order: 1;
     flex-wrap: wrap;
+    box-sizing: border-box;
     inline-size: 100%;
     padding-block-end: var(--spacing-component-xs);
     padding-inline: calc(var(--system-banner-padding-x) - var(--spacing-component-sm));
