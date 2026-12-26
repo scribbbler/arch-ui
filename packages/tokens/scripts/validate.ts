@@ -21,7 +21,7 @@ const errors: string[] = [];
 //    primitive  raw values only
 //    semantic   one reference to a primitive or to another semantic token
 //    component  one reference to a semantic token
-//    A mode file (dark, accent, density) may only override tokens that exist.
+//    A mode file (dark, accent, density, on a photo) may only override tokens that exist.
 // ---------------------------------------------------------------------------
 
 type Layer = "primitive" | "semantic" | "component";
@@ -49,7 +49,7 @@ function readLayer(layer: Layer): Entry[] {
 }
 
 const isMode = (file: string) =>
-  /^semantic\/(accent\/|color-dark|density-)/.test(file);
+  /^semantic\/(accent\/|surface\/|color-dark|density-)/.test(file);
 const entries = (["primitive", "semantic", "component"] as const).flatMap(readLayer);
 const base = new Map<string, Entry>();
 for (const entry of entries) {

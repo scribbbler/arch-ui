@@ -1,0 +1,94 @@
+{
+  "color": {
+    "text": {
+      "default": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "placeholder": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "link": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "link-visited": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "link-hover": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.300}",
+        "$type": "color"
+      },
+      "success": {
+        "$value": "{color.green.300}",
+        "$type": "color"
+      },
+      "warning": {
+        "$value": "{color.yellow.300}",
+        "$type": "color"
+      },
+      "info": {
+        "$value": "{color.blue.300}",
+        "$type": "color"
+      }
+    },
+    "action": {
+      "secondary-text": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "ghost-text": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "primary": {
+        "$value": "{color.accent.photo-fill}",
+        "$type": "color"
+      },
+      "primary-text": {
+        "$value": "{color.accent.photo-fill-text}",
+        "$type": "color"
+      },
+      "destructive-quiet-text": {
+        "$value": "{color.red.300}",
+        "$type": "color"
+      }
+    },
+    "icon": {
+      "default": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "subtle": {
+        "$value": "{color.white}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.300}",
+        "$type": "color"
+      },
+      "success": {
+        "$value": "{color.green.300}",
+        "$type": "color"
+      },
+      "warning": {
+        "$value": "{color.yellow.300}",
+        "$type": "color"
+      },
+      "info": {
+        "$value": "{color.blue.300}",
+        "$type": "color"
+      }
+    }
+  }
+}

@@ -23,10 +23,12 @@ const list = (name) => readdirSync(join(dir, name)).filter((f) => f.endsWith('.j
 const base = Object.assign({}, file('primitive/color.json'), file('semantic/color.json'),
   ...list('component').map((f) => file(`component/${f}`)));
 const dark = file('semantic/color-dark.json');
+const onPhoto = file('semantic/surface/on-photo.json');
 const accents = Object.fromEntries(list('semantic/accent').map((f) => [f.replace('.json', ''), file(`semantic/accent/${f}`)]));
 
 const lookup = (theme, accent) => {
-  const all = { ...base, ...(theme === 'dark' && dark), ...accents[accent] };
+  /* Words on a picture are always in the dark theme, with some values of their own. */
+  const all = { ...base, ...(theme !== 'light' && dark), ...accents[accent], ...(theme === 'photo' && onPhoto) };
   return (name) => {
     let value = all[name];
     for (let i = 0; value !== undefined && i < 9; i++) {
@@ -75,6 +77,33 @@ const pairs = [
   ...chartColors.flatMap((n) => on(page, `${P}chart.${n}`, 3, 'chart')),
   ...on(page, P + 'icon.default', 3, 'icon'), ...on(page, P + 'icon.subtle', 3, 'quiet icon'),
 ];
+/* Whatever is behind it, a see-through surface is never darker than over black, or lighter than over white. So these
+   two hold for every picture, also without the blur. */
+const translucent = (use, front, target, ...levels) => levels.flatMap((level) => ['white', 'black'].flatMap((behind) =>
+  on([[P + behind, `${P}surface.translucent-${level}`]], front, target, `${use} on a ${level} see-through surface`)));
+pairs.push(
+  ...translucent('main text', P + 'text.default', 7, 'thin', 'medium', 'thick'),
+  ...translucent('icon', P + 'icon.default', 3, 'thin', 'medium', 'thick'),
+  ...translucent('quiet text', P + 'text.subtle', 4.5, 'thick'),
+  ...['hover', 'active'].flatMap((state) => ['white', 'black'].flatMap((behind) =>
+    on([[P + behind, P + 'surface.translucent-thin', `${P}background.${state}`]], P + 'text.default', 4.5, `main text, see-through surface, ${state}`))),
+);
+/* Words on the dark layer of a picture. The brightest picture is the hardest. */
+const layerOnPhoto = [[P + 'white', P + 'background.overlay'], [P + 'black', P + 'background.overlay']];
+const photoPairs = [
+  ...on(layerOnPhoto, P + 'text.default', 7, 'text on a picture'), ...on(layerOnPhoto, P + 'text.subtle', 7, 'quiet text on a picture'),
+  ...on(layerOnPhoto, P + 'text.link', 7, 'link on a picture'), ...on(layerOnPhoto, P + 'action.ghost-text', 7, 'quiet button on a picture'),
+  ...on([P + 'action.secondary'], P + 'action.secondary-text', 7, 'second button on a picture'),
+  ...on(layerOnPhoto, P + 'action.destructive-quiet-text', 4.5, 'quiet delete button on a picture'),
+  ...['danger', 'success', 'warning', 'info'].flatMap((n) => on(layerOnPhoto, `${P}text.${n}`, 4.5, `${n} text on a picture`)),
+  ...on(layerOnPhoto, P + 'border.focus', 3, 'focus ring on a picture'),
+  ...on([P + 'action.primary'], P + 'action.primary-text', 4.5, 'main button on a picture'),
+  ...on([P + 'action.primary'], 'button.spinner-primary', 3, 'spinner on a picture'),
+];
+const blackPhotoPairs = [
+  ...on(layerOnPhoto, P + 'action.primary', 7, 'main button against a picture'),
+  ...on([[P + 'action.primary', P + 'accent.layer-hover'], [P + 'action.primary', P + 'accent.layer-active']], P + 'action.primary-text', 7, 'main button on a picture, pressed'),
+];
 const blackPairs = on([P + 'accent.fill', [P + 'accent.fill', P + 'accent.layer-hover'], [P + 'accent.fill', P + 'accent.layer-active']], P + 'accent.fill-text', 7, 'main button, black accent');
 const accentPairs = [
   ...on([P + 'accent.fill'], P + 'accent.fill-text', 4.5, 'main button'),
@@ -82,6 +111,7 @@ const accentPairs = [
   ...on([P + 'accent.control-active'], P + 'accent.fill-text', 4.5, 'timed button, main'),
   ...on(surfaces, P + 'accent.text', 4.5, 'link, active tab'), ...on(surfaces, P + 'accent.text-hover', 4.5, 'link, pointer over'),
   ...on([...page, P + 'background.muted', P + 'accent.subtle', [P + 'accent.subtle', hover]], P + 'accent.subtle-text', 4.5, 'chosen row, link on grey'),
+  ...on([[P + 'accent.subtle', active], ...surfaces.flatMap((s) => [[s, hover], [s, active]])], P + 'accent.subtle-text', 4.5, 'secondary or quiet button with an accent'),
   ...on([P + 'accent.subtle'], P + 'text.default', 7, 'main text on a chosen row'),
   ...on([...page, P + 'field.bg'], P + 'accent.border', 3, 'tab line, selected outline'),
   ...on([...page, P + 'surface.overlay', P + 'field.bg', P + 'field.bg-readonly'], P + 'border.focus', 3, 'focus ring around a field'),
@@ -166,6 +196,12 @@ for (const theme of ['light', 'dark']) {
   run([...pairs, ...blackPairs, ...likeBase, ...accepted], 'black');
   for (const accent of Object.keys(accents)) run([...accentPairs, ...likeBaseAccent], accent);
 }
+for (const accent of Object.keys(accents)) {
+  const value = lookup('photo', accent);
+  for (const pair of [...photoPairs, ...(accent === 'black' ? blackPhotoPairs : [])]) {
+    results.push({ theme: 'photo', accent, ...pair, ratio: contrast(value(pair.front), value('color.background.default'), ...pair.back.map(value)) });
+  }
+}
 const missed = results.filter((r) => r.ratio < r.target || !r.target);
 const isKept = (r) => (r.base || !r.target) && r.ratio >= r.floor;
 const failed = missed.filter((r) => !isKept(r)), kept = missed.filter((r) => isKept(r) && r.target);
@@ -176,7 +212,7 @@ else {
   if (args.includes('--all')) results.forEach((r) => console.log(show(r)));
   const lowest = (test) => results.filter((r) => r.target && !r.base && test(r)).sort((a, b) => a.ratio - b.ratio)[0];
   for (const [name, target] of [['main text, black button (7)', 7], ['accents, status, quiet text (4.5)', 4.5], ['icons, outlines, focus (3)', 3]]) {
-    console.log(`Lowest, ${name}:\n${['light', 'dark'].map((t) => show(lowest((r) => r.target === target && r.theme === t))).join('\n')}`);
+    console.log(`Lowest, ${name}:\n${['light', 'dark', 'photo'].map((t) => show(lowest((r) => r.target === target && r.theme === t))).join('\n')}`);
   }
   console.log('\nAccents            fill+text  hover  pressed   text on page  on soft fill   ring   distance from delete button');
   for (const theme of ['light', 'dark']) for (const accent of Object.keys(accents)) {

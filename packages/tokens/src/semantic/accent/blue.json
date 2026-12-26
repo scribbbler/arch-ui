@@ -65,6 +65,14 @@
         "focus": {
           "$value": "{color.blue.600}",
           "$type": "color"
+        },
+        "photo-fill": {
+          "$value": "{color.blue.600}",
+          "$type": "color"
+        },
+        "photo-fill-text": {
+          "$value": "{color.white}",
+          "$type": "color"
         }
       },
       "dark": {
@@ -130,6 +138,14 @@
         },
         "focus": {
           "$value": "{color.blue.400}",
+          "$type": "color"
+        },
+        "photo-fill": {
+          "$value": "{color.blue.600}",
+          "$type": "color"
+        },
+        "photo-fill-text": {
+          "$value": "{color.white}",
           "$type": "color"
         }
       }

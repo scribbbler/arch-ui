@@ -108,12 +108,27 @@ test('light and dark change the same tokens, so they can be nested', () => {
   assert.deepEqual(names(rule('[data-density="comfortable"]')), names(rule('[data-density="compact"]')));
 });
 
-test('all six accents set the same 16 light and 16 dark values', () => {
-  const names = [...rule('[data-accent="black"]').keys()].sort();
-  assert.equal(names.length, 32);
+test('all six accents set the same 18 light and 18 dark values', () => {
+  const names = [...rule('[data-accent="black"], [data-own-accent="black"]').keys()].sort();
+  assert.equal(names.length, 36);
   for (const accent of ['blue', 'purple', 'magenta', 'teal', 'green']) {
-    assert.deepEqual([...rule(`[data-accent="${accent}"]`).keys()].sort(), names, accent);
+    assert.deepEqual([...rule(`[data-accent="${accent}"], [data-own-accent="${accent}"]`).keys()].sort(), names, accent);
   }
+});
+
+test('an accent for one element changes the colors of an accent, and nothing else', () => {
+  const own = rule('[data-own-accent]');
+  for (const name of ['color-action-primary', 'color-accent-subtle', 'color-border-focus', 'button-spinner-primary', 'progress-bar-fill']) {
+    assert.ok(own.has(name), name);
+  }
+  /* A theme's corners, sizes and fonts stay. */
+  assert.deepEqual([...own.keys()].filter((name) => tokens[name].$type !== 'color'), []);
+  for (const name of ['color-text-default', 'color-action-secondary']) assert.ok(!own.has(name), name);
+});
+
+test('a section inside a picture can start its own theme or accent', () => {
+  const reset = new Set([...rule(EVERY_MODE).keys(), ...rule('[data-theme="light"]').keys()]);
+  for (const name of rule('[data-on-photo]').keys()) assert.ok(reset.has(name), name);
 });
 
 test('reduced motion stops transitions, but keeps the wait before something opens', () => {
@@ -150,7 +165,7 @@ test('a brand color becomes a full accent that can be read', () => {
     }
   }
   const names = [...accentToCSS(accentFromColor('#7A1FA2')).matchAll(/--([\w-]+):/g)].map((match) => match[1]).sort();
-  assert.deepEqual(names, [...rule('[data-accent="black"]').keys()].sort());
+  assert.deepEqual(names, [...rule('[data-accent="black"], [data-own-accent="black"]').keys()].sort());
 });
 
 test('chart colors stay apart with common kinds of color blindness, in light and dark', () => {

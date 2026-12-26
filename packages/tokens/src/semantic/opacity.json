@@ -19,6 +19,10 @@
       "$value": "{opacity.80}",
       "$type": "number",
       "$description": "Almost solid, so what lies behind still shows"
+    },
+    "dense": {
+      "$value": "{opacity.90}",
+      "$type": "number"
     }
   }
 }

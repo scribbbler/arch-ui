@@ -93,6 +93,7 @@
   /* --color-surface-base: #ffffff; */
   /* --color-surface-raised: #ffffff; */
   /* --color-surface-overlay: #ffffff; */
+  /* --color-surface-translucent-medium: rgba(255, 255, 255, 0.75); */
   /* --color-icon-default: #000000; */
   /* --color-icon-subtle: #727272; */
   /* --color-icon-disabled: #a6a6a6; */
@@ -116,6 +117,8 @@
   /* --color-accent-light-text-active: #5e5e5e; */
   /* --color-accent-light-border: #000000; */
   /* --color-accent-light-focus: #276ef1; */
+  /* --color-accent-light-photo-fill: #ffffff; */
+  /* --color-accent-light-photo-fill-text: #000000; */
   /* --color-accent-dark-fill: #c4c4c4; */
   /* --color-accent-dark-fill-text: #000000; */
   /* --color-accent-dark-layer-hover: rgba(0, 0, 0, 0.04); */
@@ -130,6 +133,8 @@
   /* --color-accent-dark-text-active: #8c8c8c; */
   /* --color-accent-dark-border: #dedede; */
   /* --color-accent-dark-focus: #6daafb; */
+  /* --color-accent-dark-photo-fill: #ffffff; */
+  /* --color-accent-dark-photo-fill-text: #000000; */
   /* --color-field-bg: #ffffff; */
   /* --color-field-bg-readonly: #f3f3f3; */
   /* --color-field-bg-disabled: #f3f3f3; */
@@ -183,6 +188,7 @@
   /* --opacity-wash: var(--opacity-10); */
   /* --opacity-muted: var(--opacity-60); */
   /* --opacity-strong: var(--opacity-80); */
+  /* --opacity-dense: var(--opacity-90); */
   /* --radius-component-sm: var(--radius-sm); */
   /* --radius-component-md: var(--radius-md); */
   /* --radius-component-lg: var(--radius-lg); */
@@ -195,10 +201,12 @@
   /* --shadow-sheet: var(--shadow-deep-above); */
   /* --size-scale-selected: var(--size-scale-135); */
   /* --size-scale-selected-subtle: var(--size-scale-110); */
+  /* --size-control-xxsmall: var(--size-24); */
   /* --size-control-xsmall: var(--size-28); */
   /* --size-control-small: var(--size-36); */
   /* --size-control-medium: var(--size-48); */
   /* --size-control-large: var(--size-56); */
+  /* --size-control-xlarge: var(--size-64); */
   /* --size-target-minimum: var(--size-44); */
   /* --size-icon-xsmall: var(--size-12); */
   /* --size-icon-small: var(--size-16); */
@@ -260,6 +268,7 @@
   /* --size-overlay-height-small: var(--size-screen-30); */
   /* --size-overlay-height-medium: var(--size-screen-55); */
   /* --size-overlay-max-height: var(--size-screen-85); */
+  /* --size-blur-surface: var(--size-16); */
   /* --spacing-layout-page-gutter: var(--spacing-16); */
   /* --spacing-layout-content-gap: var(--spacing-24); */
   /* --spacing-layout-edge: var(--spacing-40); */
@@ -277,6 +286,7 @@
   /* --spacing-control-padding-x-small: var(--spacing-12); */
   /* --spacing-control-padding-x-medium: var(--spacing-16); */
   /* --spacing-control-padding-x-large: var(--spacing-20); */
+  /* --spacing-control-padding-x-xlarge: var(--spacing-24); */
   /* --spacing-field-padding-x: var(--spacing-12); */
   /* --spacing-field-padding-y: var(--spacing-12); */
   /* --spacing-field-label-gap: var(--spacing-8); */
@@ -445,6 +455,7 @@
   /* --color-surface-base: #161616; */
   /* --color-surface-raised: #292929; */
   /* --color-surface-overlay: #292929; */
+  /* --color-surface-translucent-medium: rgba(0, 0, 0, 0.85); */
   /* --color-icon-default: #dedede; */
   /* --color-icon-subtle: #ababab; */
   /* --color-icon-disabled: #5d5d5d; */
@@ -484,6 +495,7 @@
   /* --size-control-small: var(--size-32); */
   /* --size-control-medium: var(--size-40); */
   /* --size-control-large: var(--size-48); */
+  /* --size-control-xlarge: var(--size-56); */
   /* --spacing-component-sm: var(--spacing-6); */
   /* --spacing-component-md: var(--spacing-8); */
   /* --spacing-component-lg: var(--spacing-12); */
@@ -492,6 +504,7 @@
   /* --spacing-control-padding-x-small: var(--spacing-8); */
   /* --spacing-control-padding-x-medium: var(--spacing-12); */
   /* --spacing-control-padding-x-large: var(--spacing-16); */
+  /* --spacing-control-padding-x-xlarge: var(--spacing-20); */
   /* --spacing-field-padding-x: var(--spacing-10); */
   /* --spacing-field-padding-y: var(--spacing-8); */
   /* --spacing-field-label-gap: var(--spacing-6); */

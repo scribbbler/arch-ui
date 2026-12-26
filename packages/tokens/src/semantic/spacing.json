@@ -88,6 +88,10 @@
       "padding-x-large": {
         "$value": "{spacing.20}",
         "$type": "dimension"
+      },
+      "padding-x-xlarge": {
+        "$value": "{spacing.24}",
+        "$type": "dimension"
       }
     },
     "field": {

@@ -271,12 +271,24 @@ block(`[data-theme="dark"],\n.dark`, [
   ...plainDark,
 ]);
 for (const accent of accents) {
-  block(`[data-accent="${accent}"]`, await buildMode(`accent/${accent}`, `accent-${accent}`));
+  block(`[data-accent="${accent}"],\n[data-own-accent="${accent}"]`, await buildMode(`accent/${accent}`, `accent-${accent}`));
 }
 block(`[data-density="comfortable"]`, same(compactLines));
 block(`[data-density="compact"]`, compactLines);
 const everyMode = [":root", "[data-theme]", ".dark", "[data-accent]", "[data-density]"];
 block(everyMode.join(",\n"), linked);
+
+// Narrow modes. They change one part of the page and leave the rest of its theme alone.
+// Both come after the linked values, so they win on an element that starts another mode too.
+// See decisions/0051.
+block(`[data-on-photo]`, await buildMode("surface/on-photo", "on-photo"));
+
+/** Does this token end at an accent? */
+const leadsToAccent = (name) => {
+  const next = light.get(name)?.match(/^var\(--([\w-]+)\)$/)?.[1];
+  return isAccent(name) || (next !== undefined && leadsToAccent(next));
+};
+block(`[data-own-accent]`, linked.filter((line) => leadsToAccent(nameIn(line))));
 
 if (motionLines.length > 0) {
   const reducedMotionLines = motionLines.map((line) =>

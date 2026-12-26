@@ -6,6 +6,7 @@ const solidParts = [
   'fill',
   'fill-hover',
   'fill-active',
+  'photo-fill',
   'control',
   'control-hover',
   'control-active',
@@ -21,7 +22,7 @@ const solidParts = [
 function getAccent(color: string): Record<'light' | 'dark', Partial<AccentValues>> {
   try {
     const { light, dark } = accentFromColor(color);
-    const given = { fill: color, control: color };
+    const given = { fill: color, 'photo-fill': color, control: color };
     return { light: { ...light, ...given }, dark: { ...dark, ...given } };
   } catch {
     /* A color that can't be read here, such as a name or var(). It has no steps of its own. */
@@ -72,7 +73,7 @@ function primitivesToOverrides(primitives: ThemePrimitives): ThemeOverrides {
     overrides['color-accent-layer-active'] = primaryColorActive;
   }
   if (primaryColorText) {
-    setBoth(primaryColorText, 'fill-text');
+    setBoth(primaryColorText, 'fill-text', 'photo-fill-text');
     overrides['color-action-primary-text'] = primaryColorText;
     overrides['color-accent-fill-text'] = primaryColorText;
   }

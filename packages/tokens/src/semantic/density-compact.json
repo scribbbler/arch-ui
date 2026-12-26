@@ -16,6 +16,10 @@
       "large": {
         "$value": "{size.48}",
         "$type": "dimension"
+      },
+      "xlarge": {
+        "$value": "{size.56}",
+        "$type": "dimension"
       }
     }
   },
@@ -53,6 +57,10 @@
       },
       "padding-x-large": {
         "$value": "{spacing.16}",
+        "$type": "dimension"
+      },
+      "padding-x-xlarge": {
+        "$value": "{spacing.20}",
         "$type": "dimension"
       }
     },

@@ -1,6 +1,10 @@
 {
   "size": {
     "control": {
+      "xxsmall": {
+        "$value": "{size.24}",
+        "$type": "dimension"
+      },
       "xsmall": {
         "$value": "{size.28}",
         "$type": "dimension"
@@ -15,6 +19,10 @@
       },
       "large": {
         "$value": "{size.56}",
+        "$type": "dimension"
+      },
+      "xlarge": {
+        "$value": "{size.64}",
         "$type": "dimension"
       }
     },
@@ -314,6 +322,12 @@
         "$value": "{size.scale.110}",
         "$type": "number",
         "$description": "How much a chosen face grows"
+      }
+    },
+    "blur": {
+      "surface": {
+        "$value": "{size.16}",
+        "$type": "dimension"
       }
     }
   }

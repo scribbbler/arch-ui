@@ -362,6 +362,24 @@
         "$extensions": {
           "superui.unused-by-components": true
         }
+      },
+      "translucent-thin": {
+        "$value": "{color.white-alpha.600}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
+      },
+      "translucent-medium": {
+        "$value": "{color.white-alpha.750}",
+        "$type": "color"
+      },
+      "translucent-thick": {
+        "$value": "{color.white-alpha.900}",
+        "$type": "color",
+        "$extensions": {
+          "superui.unused-by-components": true
+        }
       }
     },
     "icon": {
@@ -474,6 +492,14 @@
         "focus": {
           "$value": "{color.blue.600}",
           "$type": "color"
+        },
+        "photo-fill": {
+          "$value": "{color.white}",
+          "$type": "color"
+        },
+        "photo-fill-text": {
+          "$value": "{color.black}",
+          "$type": "color"
         }
       },
       "dark": {
@@ -545,6 +571,14 @@
         },
         "focus": {
           "$value": "{color.blue.400}",
+          "$type": "color"
+        },
+        "photo-fill": {
+          "$value": "{color.white}",
+          "$type": "color"
+        },
+        "photo-fill-text": {
+          "$value": "{color.black}",
           "$type": "color"
         }
       },
@@ -633,6 +667,14 @@
         "$value": "{color.accent.light.focus}",
         "$type": "color",
         "$description": "Focus ring on every control, fields included"
+      },
+      "photo-fill": {
+        "$value": "{color.accent.light.photo-fill}",
+        "$type": "color"
+      },
+      "photo-fill-text": {
+        "$value": "{color.accent.light.photo-fill-text}",
+        "$type": "color"
       }
     },
     "field": {

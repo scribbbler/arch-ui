@@ -79,6 +79,18 @@
     "padding-x-large": {
       "$value": "{spacing.control.padding-x-large}",
       "$type": "dimension"
+    },
+    "height-xxsmall": {
+      "$value": "{size.control.xxsmall}",
+      "$type": "dimension"
+    },
+    "height-xlarge": {
+      "$value": "{size.control.xlarge}",
+      "$type": "dimension"
+    },
+    "padding-x-xlarge": {
+      "$value": "{spacing.control.padding-x-xlarge}",
+      "$type": "dimension"
     }
   }
 }

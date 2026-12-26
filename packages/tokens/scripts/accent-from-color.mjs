@@ -30,6 +30,7 @@ export function accentFromColor(color, page = { light: '#FFFFFF', lightMuted: '#
     fill, 'fill-text': fillText,
     'layer-hover': lighten ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.04)', 'layer-active': lighten ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.08)',
     'fill-hover': shift(0.07), 'fill-active': shift(0.13),
+    'photo-fill': fill, 'photo-fill-text': fillText,
     control: fill, 'control-hover': shift(0.07), 'control-active': shift(0.13),
   };
   /* The rest moves in lightness only as far as contrast needs. */
@@ -49,7 +50,7 @@ export function accentFromColor(color, page = { light: '#FFFFFF', lightMuted: '#
 }
 
 export const accentToCSS = (accent, name = 'brand') =>
-  `[data-accent="${name}"] {\n${Object.entries(accent).flatMap(([theme, set]) => Object.entries(set).map(([part, value]) => `  --color-accent-${theme}-${part}: ${value};`)).join('\n')}\n}\n`;
+  `[data-accent="${name}"],\n[data-own-accent="${name}"] {\n${Object.entries(accent).flatMap(([theme, set]) => Object.entries(set).map(([part, value]) => `  --color-accent-${theme}-${part}: ${value};`)).join('\n')}\n}\n`;
 
 if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('accent-from-color.mjs')) {
   const [, , color, name] = process.argv;

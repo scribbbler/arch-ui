@@ -92,7 +92,7 @@ describe('createTheme', () => {
 
 describe('createTheme with a primaryColor', () => {
   const accentRule = readSource('../../tokens/build/css/tokens.css').match(
-    /\[data-accent="black"\] \{([^}]+)\}/,
+    /\[data-accent="black"\],\s*\[data-own-accent="black"\] \{([^}]+)\}/,
   )?.[1];
   const accentNames = Array.from((accentRule ?? '').matchAll(/--([\w-]+):/g), ([, name]) => name);
   const get = (primitives: Theme['primitives']) =>
@@ -102,7 +102,7 @@ describe('createTheme with a primaryColor', () => {
     'sets every value an accent has, for light and dark, from %s',
     (primaryColor) => {
       const values = get({ primaryColor });
-      expect(accentNames).toHaveLength(32);
+      expect(accentNames).toHaveLength(36);
       for (const name of accentNames) expect(values, name).toHaveProperty(name);
       for (const theme of ['light', 'dark'] as const) {
         const part = (name: string) => values[`color-accent-${theme}-${name}`];

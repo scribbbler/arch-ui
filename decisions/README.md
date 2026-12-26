@@ -89,6 +89,9 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0042 | `0042-let-people-bring-their-own-colors.md` | Let people bring their own colors and photos | Proposed |
 | 0043 | `0043-use-one-set-of-screen-sizes.md` | Use one set of screen sizes for props | Proposed |
 | 0044 | `0044-put-the-providers-in-one-wrapper.md` | Put the providers in one wrapper, and warn about pale themes | Proposed |
+| 0049 | `0049-float-one-button-over-the-page.md` | Float one button over the page | Proposed |
+| 0050 | `0050-use-three-see-through-surfaces.md` | Use three see-through surfaces that stay readable on anything | Proposed |
+| 0051 | `0051-change-colors-on-one-part-with-an-attribute.md` | Change the colors of one part with an attribute | Proposed |
 
 0013 is reserved for the Vercel record.
 

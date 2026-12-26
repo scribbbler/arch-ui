@@ -536,6 +536,18 @@
       "120": {
         "$value": "rgba(0, 0, 0, 0.12)",
         "$type": "color"
+      },
+      "750": {
+        "$value": "rgba(0, 0, 0, 0.75)",
+        "$type": "color"
+      },
+      "850": {
+        "$value": "rgba(0, 0, 0, 0.85)",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "rgba(0, 0, 0, 0.9)",
+        "$type": "color"
       }
     },
     "white-alpha": {
@@ -549,6 +561,18 @@
       },
       "200": {
         "$value": "rgba(255, 255, 255, 0.2)",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "rgba(255, 255, 255, 0.6)",
+        "$type": "color"
+      },
+      "750": {
+        "$value": "rgba(255, 255, 255, 0.75)",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "rgba(255, 255, 255, 0.9)",
         "$type": "color"
       }
     }

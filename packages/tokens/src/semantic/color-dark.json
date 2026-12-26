@@ -242,6 +242,18 @@
       "sunken": {
         "$value": "{color.black}",
         "$type": "color"
+      },
+      "translucent-thin": {
+        "$value": "{color.black-alpha.750}",
+        "$type": "color"
+      },
+      "translucent-medium": {
+        "$value": "{color.black-alpha.850}",
+        "$type": "color"
+      },
+      "translucent-thick": {
+        "$value": "{color.black-alpha.900}",
+        "$type": "color"
       }
     },
     "icon": {
@@ -345,6 +357,14 @@
       },
       "focus": {
         "$value": "{color.accent.dark.focus}",
+        "$type": "color"
+      },
+      "photo-fill": {
+        "$value": "{color.accent.dark.photo-fill}",
+        "$type": "color"
+      },
+      "photo-fill-text": {
+        "$value": "{color.accent.dark.photo-fill-text}",
         "$type": "color"
       }
     },

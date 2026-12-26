@@ -141,9 +141,15 @@
   --color-black-alpha-120: rgba(0, 0, 0, 0.12);
   --color-black-alpha-500: rgba(0, 0, 0, 0.5);
   --color-black-alpha-700: rgba(0, 0, 0, 0.7);
+  --color-black-alpha-750: rgba(0, 0, 0, 0.75);
+  --color-black-alpha-850: rgba(0, 0, 0, 0.85);
+  --color-black-alpha-900: rgba(0, 0, 0, 0.9);
   --color-white-alpha-100: rgba(255, 255, 255, 0.1);
   --color-white-alpha-150: rgba(255, 255, 255, 0.15);
   --color-white-alpha-200: rgba(255, 255, 255, 0.2);
+  --color-white-alpha-600: rgba(255, 255, 255, 0.6);
+  --color-white-alpha-750: rgba(255, 255, 255, 0.75);
+  --color-white-alpha-900: rgba(255, 255, 255, 0.9);
   --color-background-default: #161616;
   --color-background-subtle: #292929;
   --color-background-muted: #383838;
@@ -221,6 +227,9 @@
   --color-surface-raised: #292929;
   --color-surface-overlay: #292929;
   --color-surface-sunken: #000000;
+  --color-surface-translucent-thin: rgba(0, 0, 0, 0.75);
+  --color-surface-translucent-medium: rgba(0, 0, 0, 0.85);
+  --color-surface-translucent-thick: rgba(0, 0, 0, 0.9);
   --color-icon-default: #dedede;
   --color-icon-subtle: #ababab;
   --color-icon-disabled: #5d5d5d;
@@ -246,6 +255,8 @@
   --color-accent-text-active: var(--color-accent-dark-text-active);
   --color-accent-border: var(--color-accent-dark-border);
   --color-accent-focus: var(--color-accent-dark-focus);
+  --color-accent-photo-fill: var(--color-accent-dark-photo-fill);
+  --color-accent-photo-fill-text: var(--color-accent-dark-photo-fill-text);
   --color-accent-light-fill: #000000;
   --color-accent-light-fill-text: #ffffff;
   --color-accent-light-fill-hover: #282828;
@@ -262,6 +273,8 @@
   --color-accent-light-text-active: #5e5e5e;
   --color-accent-light-border: #000000;
   --color-accent-light-focus: #276ef1;
+  --color-accent-light-photo-fill: #ffffff;
+  --color-accent-light-photo-fill-text: #000000;
   --color-accent-dark-fill: #c4c4c4;
   --color-accent-dark-fill-text: #000000;
   --color-accent-dark-fill-hover: #ababab;
@@ -278,6 +291,8 @@
   --color-accent-dark-text-active: #8c8c8c;
   --color-accent-dark-border: #dedede;
   --color-accent-dark-focus: #6daafb;
+  --color-accent-dark-photo-fill: #ffffff;
+  --color-accent-dark-photo-fill-text: #000000;
   --color-field-bg: #161616;
   --color-field-bg-readonly: #292929;
   --color-field-bg-disabled: #292929;
@@ -352,10 +367,12 @@
   --opacity-25: 0.25;
   --opacity-60: 0.6;
   --opacity-80: 0.8;
+  --opacity-90: 0.9;
   --opacity-faint: var(--opacity-25);
   --opacity-wash: var(--opacity-10);
   --opacity-muted: var(--opacity-60);
   --opacity-strong: var(--opacity-80);
+  --opacity-dense: var(--opacity-90);
   --radius-none: 0px;
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -433,6 +450,8 @@
   --size-control-small: var(--size-36);
   --size-control-medium: var(--size-48);
   --size-control-large: var(--size-56);
+  --size-control-xlarge: var(--size-64);
+  --size-control-xxsmall: var(--size-24);
   --size-target-minimum: var(--size-44);
   --size-icon-xsmall: var(--size-12);
   --size-icon-small: var(--size-16);
@@ -495,6 +514,7 @@
   --size-overlay-height-small: var(--size-screen-30);
   --size-overlay-height-medium: var(--size-screen-55);
   --size-overlay-max-height: var(--size-screen-85);
+  --size-blur-surface: var(--size-16);
   --spacing-0: 0px;
   --spacing-1: 1px;
   --spacing-2: 2px;
@@ -529,6 +549,7 @@
   --spacing-control-padding-x-small: var(--spacing-12);
   --spacing-control-padding-x-medium: var(--spacing-16);
   --spacing-control-padding-x-large: var(--spacing-20);
+  --spacing-control-padding-x-xlarge: var(--spacing-24);
   --spacing-control-gap: var(--spacing-8);
   --spacing-control-gap-small: var(--spacing-4);
   --spacing-field-padding-x: var(--spacing-12);

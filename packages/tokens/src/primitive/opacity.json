@@ -15,6 +15,10 @@
     "80": {
       "$value": "0.8",
       "$type": "number"
+    },
+    "90": {
+      "$value": "0.9",
+      "$type": "number"
     }
   }
 }
