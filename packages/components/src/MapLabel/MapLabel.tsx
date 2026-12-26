@@ -22,7 +22,7 @@ export interface MapLabelProps {
   size?: MapLabelSize;
   /** Draws a small circle or square on the exact spot. A free label has none. */
   spot?: MapLabelSpot;
-  /** Your own background and text color. The edge takes the text color. Set both. */
+  /** Your own background and text color. A chosen label swaps the two. Set both. */
   colors?: OwnColors;
   /** Where the label sits, seen from its point. `center` is free, without a pointer. Defaults to 'top'. */
   placement?: MapLabelPlacement;

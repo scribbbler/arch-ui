@@ -26,23 +26,23 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    'aria-label': 'Reorderable list',
+    'aria-label': 'Your pages',
     items: [
-      { id: '1', label: 'First item' },
-      { id: '2', label: 'Second item' },
-      { id: '3', label: 'Third item' },
+      { id: '1', label: 'Overview' },
+      { id: '2', label: 'Orders' },
+      { id: '3', label: 'Reports' },
     ],
   },
 };
 
 export const Removable: Story = {
   args: {
-    'aria-label': 'Reorderable list',
+    'aria-label': 'Tasks',
     removable: true,
     items: [
-      { id: '1', label: 'Task A' },
-      { id: '2', label: 'Task B' },
-      { id: '3', label: 'Task C' },
+      { id: '1', label: 'Write a draft' },
+      { id: '2', label: 'Add photos' },
+      { id: '3', label: 'Ask for a review' },
     ],
   },
 };

@@ -46,4 +46,22 @@ describe('AppNavBar styles', () => {
     const background = resolveStyle(screen.getByRole('navigation'), 'background-color');
     expect(contrast(color, [background], theme)).toBeGreaterThanOrEqual(3);
   });
+
+  it('lays the marker on the line of the bar', () => {
+    renderBar();
+    const list = screen.getByRole('list');
+    expect(resolveStyle(list, 'align-self')).toBe('stretch');
+    expect(resolveStyle(list, 'margin-block')).toBe('0 calc(-1 * var(--border-width-default))');
+    expect(resolveStyle(screen.getByRole('link', { name: 'Home' }), 'padding-block')).toMatch(/^0(px)?$/);
+    expect(resolveStyle(screen.getByRole('navigation'), 'padding-block')).toBe('');
+  });
+
+  it('gives links and groups the same type', () => {
+    render(<AppNavBar items={[{ label: 'Home', href: '#' }, { label: 'Finance', items: [{ label: 'Reports', href: '#' }] }]} />);
+    for (const item of [screen.getByRole('link'), screen.getByRole('button')]) {
+      for (const part of ['font-size', 'font-weight', 'line-height']) {
+        expect(resolveStyle(item, part)).toBe(`var(--typography-scale-label-medium-${part})`);
+      }
+    }
+  });
 });

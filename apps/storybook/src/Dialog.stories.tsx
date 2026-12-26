@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Dialog } from '@superuikit/components';
+import { Button, Dialog } from '@superuikit/components';
 
 function DialogDemo(props: React.ComponentProps<typeof Dialog>) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <button onClick={() => setIsOpen(true)}>Open Dialog</button>
+      <Button size="compact" onClick={() => setIsOpen(true)}>Open the dialog</Button>
       <Dialog
         {...props}
         isOpen={isOpen}
@@ -35,8 +35,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     isOpen: false,
-    title: 'Confirm action',
-    children: 'Are you sure you want to proceed?',
+    title: 'Send the report?',
+    children: 'Everyone in the design team gets it by email.',
     onClose: () => {},
     onConfirm: () => {},
   },
@@ -45,8 +45,8 @@ export const Default: Story = {
 export const DangerVariant: Story = {
   args: {
     isOpen: false,
-    title: 'Delete item?',
-    children: 'This action cannot be undone.',
+    title: 'Delete this report?',
+    children: 'You can’t get it back.',
     variant: 'danger',
     confirmLabel: 'Delete',
     onClose: () => {},

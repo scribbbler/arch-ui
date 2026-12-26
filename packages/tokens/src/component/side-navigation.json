@@ -1,11 +1,11 @@
 {
   "side-navigation": {
     "indent": {
-      "$value": "{spacing.container.padding-xlarge}",
+      "$value": "{size.icon.xlarge}",
       "$type": "dimension"
     },
     "text": {
-      "$value": "{color.text.default}",
+      "$value": "{color.text.subtle}",
       "$type": "color"
     },
     "text-current": {

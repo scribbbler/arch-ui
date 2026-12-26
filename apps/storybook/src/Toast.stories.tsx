@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Toast, ToastProvider, useToast } from '@superuikit/components';
+import { Button, Toast, ToastProvider, useToast } from '@superuikit/components';
 
 /* --- Standalone Toast stories --- */
 
@@ -47,21 +47,21 @@ function ToastTriggerDemo() {
   const { toast } = useToast();
   return (
     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-      <button type="button" onClick={() => toast({ title: 'Default toast', variant: 'default' })}>
+      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Default toast', variant: 'default' })}>
         Default
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Success', description: 'Operation completed.', variant: 'success' })}>
+      </Button>
+      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Success', description: 'Operation completed.', variant: 'success' })}>
         Success
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Warning', description: 'Check your input.', variant: 'warning' })}>
+      </Button>
+      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Warning', description: 'Check your input.', variant: 'warning' })}>
         Warning
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Error', description: 'Something went wrong.', variant: 'danger' })}>
+      </Button>
+      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Error', description: 'Something went wrong.', variant: 'danger' })}>
         Danger
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Persistent', description: 'This will not auto-dismiss.', duration: 0 })}>
+      </Button>
+      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Persistent', description: 'This will not auto-dismiss.', duration: 0 })}>
         Persistent
-      </button>
+      </Button>
     </div>
   );
 }
@@ -97,7 +97,7 @@ function SavingDemo() {
     const saving = toast({ title: 'Saving', isLoading: true });
     setTimeout(() => saving.update({ title: 'Saved', variant: 'success', isLoading: false }), 1500);
   };
-  return <button type="button" onClick={save}>Save</button>;
+  return <Button kind="secondary" size="compact" onClick={save}>Save</Button>;
 }
 
 export const SavingToSaved: Story = {

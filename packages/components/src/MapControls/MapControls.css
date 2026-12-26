@@ -40,7 +40,8 @@
 }
 
 /* ─── Buttons ────────────────────────────────────────────────────────────────── */
-/* The edge shows on a light map, and the fill on a dark one. */
+/* On a light map the shadow sets them apart. The line only shows in a dark theme and in high
+   contrast mode. See decision 0027. */
 
 .superui-map-controls__set {
   display: flex;
@@ -56,12 +57,34 @@
   border-radius: var(--map-controls-radius);
 }
 
+/* Joined buttons have a line between them and square corners where they touch. */
+.superui-map-controls .superui-map-controls__set .superui-map-controls__button + .superui-map-controls__button {
+  border-block-start: var(--border-width-divider) solid var(--color-border-divider);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.superui-map-controls .superui-map-controls__set .superui-map-controls__button:not(:last-child) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* The filled icon shows it too, so it's never by color alone. */
+.superui-map-controls .superui-map-controls__set .superui-map-controls__button--on {
+  color: var(--color-accent-text);
+}
+
 .superui-map-controls .superui-map-controls__set .superui-map-controls__button[aria-disabled='true'] {
   background-color: transparent;
 }
 
 .superui-map-controls svg {
   display: block;
+}
+
+.superui-map-controls__button svg {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
 /* ─── Message ────────────────────────────────────────────────────────────────── */
@@ -105,4 +128,12 @@
 .superui-map-controls__message svg {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-map-controls :is(.superui-map-controls__set, .superui-map-controls__message) {
+    border-color: ButtonBorder;
+  }
 }

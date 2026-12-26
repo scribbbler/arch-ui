@@ -22,7 +22,8 @@
       "At the last zoom level the button gets aria-disabled, so it keeps focus.",
       "While it looks for someone, the button is busy and a screen reader says so.",
       "If location is refused, a message says how to allow it. It shows after someone presses the button, and closes with its button or Escape.",
-      "The buttons come in one order: layers, find me, zoom in, zoom out, then your own."
+      "The buttons come in one order: layers, find me, zoom in, zoom out, then your own.",
+      "On a light map the shadow sets the buttons apart. A dark theme and high contrast mode add an edge."
     ]
   },
   "props": {
@@ -100,12 +101,16 @@
   },
   "tokens": [
     "border-width-default",
+    "border-width-divider",
+    "color-accent-text",
+    "color-border-divider",
     "color-text-default",
     "map-controls-bg",
     "map-controls-border",
     "map-controls-message-width",
     "map-controls-radius",
     "map-controls-shadow",
+    "size-icon-large",
     "size-icon-medium",
     "spacing-component-md",
     "spacing-component-sm",

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
-import { List, ListHeading, ListItem } from './List';
+import { List, ListHeading, ListItem, ListItemLabel } from './List';
 
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
 
@@ -31,27 +31,93 @@ describe('List styles', () => {
     expect(resolve(action, 'box-shadow', ['focus-visible'])).toBe('');
   });
 
-  it('has the same space before a picture, after it, and after what is at the end', () => {
+  it('starts the text of every row at the same place, after an icon, a checkbox or a placeholder', () => {
     const { container } = render(
       <List>
-        {(['small', 'medium', 'large'] as const).map((size) => (
-          <ListItem key={size} artwork={<svg />} artworkSize={size} endEnhancer="2 days">Order</ListItem>
-        ))}
-        <ListItem endEnhancer="2 days" control={<input type="checkbox" />}>Choice</ListItem>
-        <ListHeading heading="Orders" endEnhancer="See all" />
+        <ListItem artwork={<svg />}>Icon</ListItem>
+        <ListItem control={<input type="checkbox" />} controlPlacement="start">Choice</ListItem>
+        <ListItem artwork={<svg />} isLoading>{null}</ListItem>
+        <ListItem>Plain</ListItem>
       </List>
     );
-    const all = (part: string) => [...container.querySelectorAll<HTMLElement>(`.superui-list-${part}`)];
-    const artworks = all('item__artwork');
-    expect(artworks).toHaveLength(3);
-    for (const artwork of artworks) {
-      expect(resolveStyle(artwork, 'margin-inline-start')).toBe('var(--list-padding-x)');
-      for (const property of ['width', 'padding-inline-start', 'padding-inline-end']) expect(resolveStyle(artwork, property)).toBe('');
+    const starts = [...container.querySelectorAll<HTMLElement>('.superui-list-item__body')].map((body) => resolveStyle(body, 'margin-inline-start'));
+    expect(starts.map((start) => start.replace('0px', '0'))).toEqual(['0', '0', '0', 'var(--list-padding-x)']);
+    const width = 'var(--list-picture-width)';
+    const find = (part: string) => container.querySelector(`.superui-list-item__${part}`) as HTMLElement;
+    expect(resolveStyle(find('artwork'), 'min-inline-size')).toBe(width);
+    expect(resolveStyle(find('control'), 'inline-size')).toBe(width);
+    expect(resolveStyle(find('artwork-placeholder'), 'margin-inline')).toBe(`calc((${width} - var(--size-media-small)) / 2)`);
+  });
+
+  it('draws the line of a row up to its edge, also under what is at the end', () => {
+    const { container } = render(
+      <List>
+        {['first', 'last'].map((key) => (
+          <ListItem key={key} endEnhancer="2 days" control={<input type="checkbox" />}>Order</ListItem>
+        ))}
+      </List>
+    );
+    const [first, last] = [...container.querySelectorAll('.superui-list-item')].map((row) => [...row.children] as HTMLElement[]);
+    expect(first).toHaveLength(2);
+    const line = 'var(--border-width-default) solid var(--list-divider)';
+    for (const part of first) {
+      expect(resolveStyle(part, 'border-block-end')).toBe(line);
+      expect(resolveStyle(part, 'align-self')).toBe('stretch');
+      /* Space outside would leave a gap in the line. */
+      expect(resolveStyle(part, 'margin-inline-end')).toBe('');
     }
-    const ends = all('item__end-enhancer').map((end) => resolveStyle(end, 'margin-inline-end'));
-    /* In the last one, the checkbox is at the end and has the space. */
-    expect(ends).toEqual([...Array(3).fill('var(--list-padding-x)'), '']);
-    expect(resolveStyle(all('heading__end')[0], 'margin-inline-end')).toBe('var(--list-padding-x)');
+    for (const part of last) expect(resolveStyle(part, 'border-block-end')).toBe('none');
+  });
+
+  it('moves what is at the end below the text before it squeezes it', () => {
+    const { container } = render(<List><ListItem endEnhancer={<button type="button">Reserve</button>}>Meeting room</ListItem></List>);
+    const find = (part: string) => container.querySelector(`.superui-list-item__${part}`) as HTMLElement;
+    expect(find('body')).toContainElement(find('end-enhancer'));
+    expect(resolveStyle(find('body'), 'flex-wrap')).toBe('wrap');
+    expect(resolveStyle(find('content'), 'flex')).toBe('1 1 var(--list-text-width-min)');
+    /* The space off the content is back around both, so a row on one line keeps its height. */
+    expect(resolveStyle(find('content'), 'margin-block')).toBe(`calc(-1 * ${resolveStyle(find('body'), 'padding-block')})`);
+  });
+
+  it('keeps an icon at the top of a tall row, at the place it has in a row with two lines', () => {
+    const { container } = render(
+      <List>
+        <ListItem artwork={<svg />}>Icon</ListItem>
+        <ListItem control={<input type="checkbox" />} controlPlacement="start" sublist>Choice</ListItem>
+      </List>
+    );
+    const [artwork, control] = ['artwork', 'control'].map((part) => container.querySelector(`.superui-list-item__${part}`) as HTMLElement);
+    for (const part of [artwork, control]) {
+      expect(resolveStyle(part, 'align-self')).toBe('stretch');
+      expect(resolveStyle(part, 'align-items')).toBe('center');
+    }
+    expect(resolveStyle(artwork, 'max-block-size')).toBe('calc(var(--list-row-height) + var(--spacing-component-md))');
+    expect(resolveStyle(control, 'max-block-size')).toBe('calc(var(--list-row-height-compact) + var(--spacing-component-sm))');
+  });
+
+  it('has lower rows for a sublist, whatever its label says', () => {
+    const { container } = render(
+      <List>
+        <ListItem><ListItemLabel description="Paper">Gift wrap</ListItemLabel></ListItem>
+        <ListItem sublist><ListItemLabel description="Paper">Gift wrap</ListItemLabel></ListItem>
+      </List>
+    );
+    const [row, lowRow] = screen.getAllByRole('listitem');
+    expect([row, lowRow].map((r) => resolveStyle(r, 'min-height'))).toEqual(['var(--list-row-height)', 'var(--list-row-height-compact)']);
+    const labels = [...container.querySelectorAll<HTMLElement>('.superui-list-item-label')];
+    expect(labels.map((label) => resolveStyle(label, 'padding-block'))).toEqual(['var(--list-padding-y)', 'var(--spacing-component-sm)']);
+  });
+
+  it('sizes an icon by artworkSize, and leaves it alone without', () => {
+    const { container } = render(
+      <List>
+        {([undefined, 'small', 'medium', 'large'] as const).map((size) => (
+          <ListItem key={String(size)} artwork={<svg width="20" />} artworkSize={size}>Order</ListItem>
+        ))}
+      </List>
+    );
+    const sizes = [...container.querySelectorAll('svg')].map((svg) => resolveStyle(svg as unknown as HTMLElement, 'inline-size'));
+    expect(sizes).toEqual(['', 'var(--size-icon-small)', 'var(--size-icon-large)', 'var(--size-media-small)']);
   });
 
   it('gives the heading only the room that is left, so the end is not cut', () => {

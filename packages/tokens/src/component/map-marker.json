@@ -13,15 +13,15 @@
       "$type": "dimension"
     },
     "size-xsmall": {
-      "$value": "{size.media.xsmall}",
-      "$type": "dimension"
-    },
-    "size-small": {
       "$value": "{size.media.small}",
       "$type": "dimension"
     },
+    "size-small": {
+      "$value": "{size.media.medium}",
+      "$type": "dimension"
+    },
     "size-xxsmall": {
-      "$value": "{size.icon.small}",
+      "$value": "{size.media.xsmall}",
       "$type": "dimension"
     },
     "stem-short": {

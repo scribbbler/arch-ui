@@ -13,23 +13,45 @@
 
 .superui-side-navigation--collapsed {
   align-items: center;
-  padding-inline: var(--spacing-component-xs);
+}
+
+/* Rows go from edge to edge, so the line of the current item stays where it was. */
+.superui-side-navigation--collapsed .superui-side-navigation__list {
+  align-self: stretch;
 }
 
 /* ─── Header & Footer ──────────────────────────────────────────────────────── */
 
 .superui-side-navigation__header {
-  padding-block-end: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-lg);
+  /* Lines up with the icons. */
+  padding-inline: calc(var(--spacing-component-xl) + var(--side-navigation-indicator-width));
+  padding-block: var(--spacing-component-sm) var(--spacing-component-lg);
   border-block-end: var(--border-width-divider) solid var(--color-border-divider);
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-lg);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
 }
 
 .superui-side-navigation__footer {
   margin-block-start: auto;
-  padding-block-start: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-lg);
+  padding-block: var(--spacing-component-md) var(--spacing-component-xs);
+  padding-inline: calc(var(--spacing-component-xl) + var(--side-navigation-indicator-width));
   border-block-start: var(--border-width-divider) solid var(--color-border-divider);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+/* The name of the account, over a quiet second line. */
+:where(.superui-side-navigation__footer) :where(strong, b) {
+  color: var(--color-text-default);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-side-navigation--collapsed :is(.superui-side-navigation__header, .superui-side-navigation__footer) {
+  padding-inline: 0;
 }
 
 /* ─── List ──────────────────────────────────────────────────────────────────── */
@@ -47,6 +69,7 @@
 .superui-side-navigation__list {
   flex: 0 1 auto;
   min-block-size: 0;
+  margin-block-end: var(--spacing-component-lg);
   overflow-y: auto;
 }
 
@@ -70,7 +93,7 @@
 /* The browser skips the work for items out of view, which keeps very long menus fast. */
 .superui-side-navigation--long .superui-side-navigation__list > .superui-side-navigation__item-wrapper {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto var(--size-control-large);
+  contain-intrinsic-block-size: auto var(--size-control-medium);
 }
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */
@@ -80,15 +103,18 @@
 
   display: flex;
   align-items: center;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-md);
   width: 100%;
+  min-block-size: var(--size-control-medium);
   box-sizing: border-box;
   padding-block: var(--spacing-component-md);
-  padding-inline-start: calc(var(--side-navigation-indent) * var(--superui-side-nav-level) + var(--spacing-component-xs));
-  padding-inline-end: var(--spacing-component-md);
+  padding-inline-start: calc(var(--side-navigation-indent) * var(--superui-side-nav-level) + var(--spacing-component-xl));
+  padding-inline-end: var(--spacing-component-lg);
 
   font-family: inherit;
   font-size: var(--typography-scale-paragraph-medium-font-size);
+  /* The same for every item, so nothing moves when the current one changes. */
+  font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--side-navigation-text);
   text-align: start;
@@ -106,7 +132,7 @@
 
 /* Stronger than `a:hover { … }` on the page. */
 a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigation__item--disabled)) {
-  color: var(--side-navigation-text);
+  color: var(--color-text-default);
   text-decoration: none;
 }
 
@@ -118,6 +144,7 @@ a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigat
 
 .superui-side-navigation__item:hover {
   background-color: var(--color-background-hover);
+  color: var(--color-text-default);
 }
 
 /* ─── Active state — line at the start, tinted background ───────────────────── */
@@ -131,7 +158,8 @@ a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigat
 
 /* ─── Disabled state — light gray text, no interaction ─────────────────────── */
 
-.superui-side-navigation__item--disabled {
+.superui-side-navigation__item--disabled,
+.superui-side-navigation__item--disabled:hover {
   color: var(--color-text-disabled);
   cursor: default;
 }
@@ -144,19 +172,16 @@ a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigat
 
 .superui-side-navigation__item--nested {
   font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
 /* ─── Collapsed ────────────────────────────────────────────────────────────── */
 
 .superui-side-navigation__item--collapsed {
   justify-content: center;
-  padding-inline: var(--spacing-component-sm);
-  border-inline-start: none;
-}
-
-.superui-side-navigation__item--collapsed.superui-side-navigation__item--active {
-  border-inline-start: none;
-  border-block-end: var(--side-navigation-indicator-width) solid var(--side-navigation-indicator);
+  min-inline-size: var(--size-control-medium);
+  /* As wide as the line at the start, so the icon is in the middle. */
+  padding-inline: 0 var(--side-navigation-indicator-width);
 }
 
 /* ─── Focus ────────────────────────────────────────────────────────────────── */
@@ -195,11 +220,17 @@ a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigat
 /* ─── Badge ────────────────────────────────────────────────────────────────── */
 
 .superui-side-navigation__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  padding-block: var(--spacing-inline-xs);
-  padding-inline: var(--spacing-component-sm);
+  box-sizing: border-box;
+  min-inline-size: var(--size-tag-xsmall);
+  min-block-size: var(--size-tag-xsmall);
+  padding-inline: var(--spacing-component-xs);
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-xsmall-line-height);
   background-color: var(--color-background-muted);
   border-radius: var(--radius-component-full);
   color: var(--color-text-subtle);
@@ -221,10 +252,6 @@ a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigat
   .superui-side-navigation__item--active,
   .superui-side-navigation__item--active:hover {
     border-inline-start-color: Highlight;
-  }
-
-  .superui-side-navigation__item--collapsed.superui-side-navigation__item--active {
-    border-block-end-color: Highlight;
   }
 
   .superui-side-navigation__item--disabled {

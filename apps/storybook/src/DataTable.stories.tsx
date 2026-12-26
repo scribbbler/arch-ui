@@ -10,10 +10,10 @@ const sampleColumns = [
 ];
 
 const sampleData = [
-  { name: 'Alice Johnson', email: 'alice@example.com', role: 'Engineer' },
-  { name: 'Bob Smith', email: 'bob@example.com', role: 'Designer' },
-  { name: 'Carol Williams', email: 'carol@example.com', role: 'Manager' },
-  { name: 'David Brown', email: 'david@example.com', role: 'Engineer' },
+  { name: 'Ada Reed', email: 'ada@example.com', role: 'Engineer' },
+  { name: 'Omar Haddad', email: 'omar@example.com', role: 'Designer' },
+  { name: 'Mei Tanaka', email: 'mei@example.com', role: 'Manager' },
+  { name: 'Lucia Ferri', email: 'lucia@example.com', role: 'Engineer' },
 ];
 
 const meta = {

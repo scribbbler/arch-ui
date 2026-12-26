@@ -277,15 +277,15 @@ describe('ListItem — artwork', () => {
   };
 
   it.each([
-    ['small', 'var(--size-media-xsmall)'],
-    ['medium', 'var(--size-media-small)'],
-    ['large', 'var(--size-media-medium)'],
+    ['small', 'var(--size-icon-small)'],
+    ['medium', 'var(--size-icon-large)'],
+    ['large', 'var(--size-media-small)'],
   ] as const)('sizes a %s SVG that has no width', (size, expected) => {
     expect(getArtworkWidth(size, <svg viewBox="0 0 24 24" />)).toBe(expected);
   });
 
-  it('keeps the size of an SVG that has its own', () => {
-    expect(getArtworkWidth('small', <svg viewBox="0 0 24 24" width="16" height="16" />)).toBe('');
+  it('also sizes an icon that has its own size', () => {
+    expect(getArtworkWidth('small', <svg viewBox="0 0 24 24" width="24" height="24" />)).toBe('var(--size-icon-small)');
   });
 });
 

@@ -137,13 +137,16 @@ const accentPairs = [
   ...on(['location-dot.casing'], 'location-dot.fill', 3, 'location dot and its edge'),
   ...on(['location-dot.casing'], 'location-dot.fill-lost', 3, 'lost location dot and its edge'),
   ...on(['location-dot.casing'], 'location-dot.accuracy-border', 3, 'accuracy circle and its edge'),
-  ...on(['map-label.bg'], 'map-label.border', 3, 'map label and its edge'),
   ...on(['map-label.bg-selected'], 'map-label.border-selected', 3, 'chosen map label and its edge'),
   ...on(['map-label.bg'], 'map-label.text-detail', 4.5, 'quiet text on a map label'),
   ...on(['map-label.bg-selected'], 'map-label.text-selected', 4.5, 'text on a chosen map label'),
   ...on(['place-marker.bg'], 'place-marker.border', 3, 'place marker and its edge'),
   ...on(['place-marker.bg-selected'], 'place-marker.border-selected', 3, 'chosen place marker and its edge'),
   ...on(['map-marker.badge-bg'], 'map-marker.badge-border', 3, 'badge on a map marker and its edge'),
+];
+/* In light, a shadow alone sets these apart from the map (decision 0027). In dark a shadow doesn't show, so the edge must. */
+const darkPairs = [
+  ...on(['map-label.bg'], 'map-label.border', 3, 'map label and its edge'),
   ...on(['map-controls.bg'], 'map-controls.border', 3, 'map controls and their edge'),
 ];
 /* Reported even when they pass: the owner chose these, or WCAG exempts them. Those without a target only have a floor. */
@@ -237,7 +240,7 @@ for (const theme of ['light', 'dark']) {
     for (const pair of set) results.push({ theme, accent, ...pair, floor: { ...floors, ...undecided }[keyOf({ theme, accent, ...pair })], base: likeBase.includes(pair) || likeBaseAccent.includes(pair), ratio: contrast(value(pair.front), value('color.background.default'), ...pair.back.map(value)) });
   };
   run([...pairs, ...blackPairs, ...likeBase, ...accepted], 'black');
-  for (const accent of Object.keys(accents)) run([...accentPairs, ...likeBaseAccent], accent);
+  for (const accent of Object.keys(accents)) run([...accentPairs, ...likeBaseAccent, ...(theme === 'dark' ? darkPairs : [])], accent);
 }
 for (const accent of Object.keys(accents)) {
   const value = lookup('photo', accent);
