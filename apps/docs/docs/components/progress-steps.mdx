@@ -130,8 +130,8 @@ export function BookingSteps({ step }: { step: number }) {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `steps` | `ProgressStep[]` | `[]` | The steps, in order. Each has a label, and may have a description, icon, hasError, isOptional and content (what people do in the step). |
-| `currentStep` | `number` | `0` | Zero-based index of the active step. Steps before this index are 'completed'; this index is 'current'; steps after are 'upcoming'. |
+| `steps` | `ProgressStep[]` | Required | The steps, in order. Each has a label, and may have a description, icon, hasError, isOptional and content (what people do in the step). |
+| `currentStep` | `number` | Required | Zero-based index of the active step. Steps before this index are 'completed'; this index is 'current'; steps after are 'upcoming'. |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction. horizontal: steps arranged in a row. vertical: steps stacked with connecting line on the inline-start side. |
 | `marker` | `'number' \| 'dot'` | `'number'` | What marks a step: its number or icon, or a small dot. |
 | `labels` | `Partial<ProgressStepsLabels>` |  | Replaces the built-in words: position, done, error, optional. |

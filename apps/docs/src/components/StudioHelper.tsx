@@ -23,7 +23,14 @@ interface Message {
 }
 
 /** A working example for the docs. It asks no one: the answers are in this file. */
-export default function StudioHelper({ hasIntro = false }: { hasIntro?: boolean }) {
+export default function StudioHelper({
+  hasIntro = false,
+  level = 3,
+}: {
+  hasIntro?: boolean;
+  /** The heading level of its title. Use 2 before the first heading of a page. */
+  level?: 2 | 3;
+}) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [showsIntro, setShowsIntro] = useState(hasIntro);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -63,6 +70,7 @@ export default function StudioHelper({ hasIntro = false }: { hasIntro?: boolean 
         start={
           showsIntro ? (
             <AiIntro
+              level={level}
               title="Meet the studio helper"
               can={['Find a class that suits you', 'Explain glazes, clay and firing']}
               cannot={['Book or cancel for you', 'See your photos or messages']}
@@ -72,7 +80,7 @@ export default function StudioHelper({ hasIntro = false }: { hasIntro?: boolean 
             </AiIntro>
           ) : (
             <AiStart
-              level={3}
+              level={level}
               title="Ask the studio helper"
               description="It knows our classes, wheels, glazes and kiln times."
               suggestions={QUESTIONS}

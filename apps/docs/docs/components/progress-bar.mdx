@@ -7,6 +7,7 @@ keywords: [loading, upload, percentage]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { ProgressBar } from '../../../../packages/components/src/ProgressBar';
@@ -17,7 +18,7 @@ export const Demo = ({children}) => (
 );
 
 export const Column = ({children}) => <div style={{display: 'grid', gap: 'var(--spacing-24)'}}>{children}</div>;
-export const Photo = ({children}) => <div style={{padding: '96px 16px 16px', background: 'url("/img/components/studio-shelf.svg") center / cover'}}>{children}</div>;
+export const Photo = ({children}) => <div style={{padding: '96px 16px 16px', background: `url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`}}>{children}</div>;
 
 <PageHeader />
 

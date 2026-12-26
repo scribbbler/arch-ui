@@ -10,6 +10,7 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSidebar } from '../../../../packages/components/src/Layout';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
@@ -21,7 +22,7 @@ export const Demo = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><Layout style={{minHeight: 280}} stackBelow="large"><LayoutHeader>Kiln Street</LayoutHeader><LayoutSidebar aria-label="Pages">Classes<br/>Shop<br/>About us</LayoutSidebar><LayoutContent>The classes of this week</LayoutContent><LayoutFooter>Open until 8</LayoutFooter></Layout></Demo>
+<Demo><ExamplePicture label="A page with a header, a list of pages at the side, the content and a footer."><Layout style={{minHeight: 280}} stackBelow="large"><LayoutHeader>Kiln Street</LayoutHeader><LayoutSidebar aria-label="Pages">Classes<br/>Shop<br/>About us</LayoutSidebar><LayoutContent>The classes of this week</LayoutContent><LayoutFooter>Open until 8</LayoutFooter></Layout></ExamplePicture></Demo>
 
 Only the content is a must. Add the other parts when you need them.
 

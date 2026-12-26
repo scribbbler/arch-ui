@@ -161,8 +161,8 @@ const [days, setDays] = useState<number[]>([]);
 | `selected` | `number \| number[]` |  | The selected index (radio mode) or indices (checkbox mode). Use [] while nothing is chosen. Leave it out when the buttons are plain actions: they then have no on or off state. |
 | `defaultSelected` | `number \| number[]` |  | What is chosen at the start, if the group keeps the choice itself. Use [] for nothing. |
 | `onChange` | `(event: React.MouseEvent, index: number) => void` |  | Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size applied to all child buttons. |
-| `shape` | `'default' \| 'pill' \| 'circle' \| 'square'` | `'default'` | Shape applied to all child buttons. First and last children get appropriate border-radius. |
+| `size` | `'micro' \| 'mini' \| 'compact' \| 'default' \| 'large' \| 'xlarge'` | `'default'` | Size applied to all child buttons. |
+| `shape` | `'default' \| 'pill' \| 'round' \| 'circle' \| 'square'` | `'default'` | Shape applied to all child buttons. First and last children get appropriate border-radius. |
 | `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'secondary'` | Visual kind applied to all child buttons. 'minimal' has no padding, so the words line up with the text around them. |
 | `isOutlined` | `boolean` | `false` | Draws a line round each button, in place of the gray fill. |
 | `disabled` | `boolean` | `false` | Disables all buttons in the group. To disable one button, set disabled on that button. |

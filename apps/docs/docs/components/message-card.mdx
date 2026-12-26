@@ -7,6 +7,7 @@ keywords: [promo, announcement, news]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -19,8 +20,9 @@ export const Demo = ({children}) => (
 
 export const Closable = () => {
   const [isOpen, setIsOpen] = useState(true);
+  const picture = useBaseUrl('/img/components/studio-shelf.svg');
   return isOpen
-    ? <MessageCard image="/img/components/studio-shelf.svg" imagePlacement="end" heading="Bring a friend" paragraph="Your friend's first class is free in March." buttonLabel="Send an invite" onClose={() => setIsOpen(false)} />
+    ? <MessageCard image={picture} imagePlacement="end" heading="Bring a friend" paragraph="Your friend's first class is free in March." buttonLabel="Send an invite" onClose={() => setIsOpen(false)} />
     : <button type="button" onClick={() => setIsOpen(true)}>Show it again</button>;
 };
 
@@ -29,7 +31,7 @@ export const Closable = () => {
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><MessageCard image="/img/components/studio-shelf.svg" imagePlacement="end" heading="Your bowl is ready" paragraph="It came out of the kiln this morning. Pick it up before Friday." buttonLabel="Plan a pickup" /></Demo>
+<Demo><MessageCard image={useBaseUrl('/img/components/studio-shelf.svg')} level={2} imagePlacement="end" heading="Your bowl is ready" paragraph="It came out of the kiln this morning. Pick it up before Friday." buttonLabel="Plan a pickup" /></Demo>
 
 It sits in the page, between other things.
 
@@ -56,7 +58,7 @@ The heading is the news. One sentence below it says what it means for people.
 
 ### Press anywhere
 
-<Demo><MessageCard clickable href="#kiln" image="/img/components/studio-shelf.svg" imagePlacement="start" heading="Kiln opening" paragraph="See what came out this week." /></Demo>
+<Demo><MessageCard clickable href="#kiln" image={useBaseUrl('/img/components/studio-shelf.svg')} imagePlacement="start" heading="Kiln opening" paragraph="See what came out this week." /></Demo>
 
 ### Let people put it away
 
@@ -142,7 +144,7 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 | `imagePlacement` | `'top' \| 'start' \| 'end'` |  | 'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width, and the picture goes on top in a narrow place. |
 | `focalPoint` | `string` | `'center'` | The part of the picture to keep in view, such as 'top' or '30% 20%'. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level in the page outline. |
-| `buttonKind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` |  | The look of the button: any kind of Button. |
+| `buttonKind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` |  | The look of the button: any kind of Button. |
 | `href` | `string` |  | Makes the button, or the heading when there is no button, a link. |
 | `clickable` | `boolean` | `false` | Lets people press anywhere on the card. It is still one button or link for a keyboard and a screen reader. |
 | `onClose` | `() => void` |  | Adds a close button in the corner, and runs when people press it. Take the card away then, and move the focus to what comes next. |

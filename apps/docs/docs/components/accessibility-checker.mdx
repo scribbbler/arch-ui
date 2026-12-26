@@ -6,6 +6,7 @@ keywords: [a11y, axe, audit, testing, contrast, WCAG]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import PageHeader from '@site/src/components/PageHeader';
@@ -15,7 +16,7 @@ import PageHeader from '@site/src/components/PageHeader';
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<img src="/img/components/accessibility-checker.png" alt="A list in the corner of a page, titled 3 accessibility problems. The first is open. It says that a button has no words, who has trouble with it and how to fix it. The button has a blue frame." width="480" />
+<img src={useBaseUrl('/img/components/accessibility-checker.png')} alt="A list in the corner of a page, titled 3 accessibility problems. The first is open. It says that a button has no words, who has trouble with it and how to fix it. The button has a blue frame." width="480" />
 
 A small button in the corner counts the problems on the page. Press it to see the list. It works only while you build, so the people who use your app never see it.
 
@@ -65,14 +66,14 @@ It checks what is on the page right now. Open the menus and dialogs, and make so
 
 ```tsx
 import '@superuikit/tokens/css';
-import { AccessibilityChecker, SuperUIProvider } from '@superuikit/components';
+import { AccessibilityChecker, AppProvider } from '@superuikit/components';
 
 export function Root() {
   return (
-    <SuperUIProvider>
+    <AppProvider>
       <App />
       <AccessibilityChecker />
-    </SuperUIProvider>
+    </AppProvider>
   );
 }
 ```

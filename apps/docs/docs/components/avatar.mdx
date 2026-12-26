@@ -7,6 +7,7 @@ keywords: [profile picture, user, initials]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Avatar } from '../../../../packages/components/src/Avatar';
@@ -27,7 +28,7 @@ export const people = ['Ada Park', 'Bo Lindqvist', 'Chen Wei', 'Dina Osei', 'Eli
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><Row><Avatar name="Ada Park" src="/img/components/studio-shelf.svg" /><Avatar name="Bo Lindqvist" /><Avatar /></Row></Demo>
+<Demo><Row><Avatar name="Ada Park" src={useBaseUrl('/img/components/studio-shelf.svg')} /><Avatar name="Bo Lindqvist" /><Avatar /></Row></Demo>
 
 If there is no picture, their initials show. If there is no name either, an icon does.
 

@@ -7,6 +7,7 @@ keywords: [FAB, floating action button, add, compose, map button]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { FloatingButton } from '../../../../packages/components/src/FloatingButton';
@@ -21,9 +22,10 @@ export const Demo = ({children}) => (
   </div>
 );
 
-export const Screen = ({children, photo}) => (
-  <div style={{position: 'relative', minHeight: 280, overflow: 'hidden', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)', background: photo ? 'url(/img/components/studio-shelf.svg) center / cover' : undefined}}>{children}</div>
-);
+export const Screen = ({children, photo}) => {
+  const picture = useBaseUrl('/img/components/studio-shelf.svg');
+  return <div style={{position: 'relative', minHeight: 280, overflow: 'hidden', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)', background: photo ? `url(${picture}) center / cover` : undefined}}>{children}</div>;
+};
 
 <PageHeader />
 

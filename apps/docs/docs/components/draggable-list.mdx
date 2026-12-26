@@ -18,7 +18,7 @@ export const Demo = ({children}) => (
 );
 
 export const Steps = (props) => {
-  const [items, setItems] = useState([{id: 'wedge', label: 'Wedge the clay'}, {id: 'center', label: 'Center it'}, {id: 'open', label: 'Open it up'}, {id: 'pull', label: 'Pull the walls'}]);
+  const [items, setItems] = useState([{id: 'wedge', label: 'Wedge'}, {id: 'center', label: 'Center'}, {id: 'open', label: 'Open'}, {id: 'pull', label: 'Pull'}]);
   return <DndList aria-label="Steps" {...props} items={items} onChange={setItems} />;
 };
 
@@ -65,7 +65,7 @@ When a row can be removed, show a [Snackbar](/components/snackbar) with "Undo".
 
 ## Make it work for everyone
 
-Screen readers hear every move, like "Center it moved to 2 of 4". Give the list a name, so people know what they're sorting.
+Screen readers hear every move, like "Center moved to 2 of 4". Give the list a name, so people know what they're sorting.
 
 </TabItem>
 <TabItem value="build" label="Build it">
@@ -79,8 +79,8 @@ import { DndList, type DndItem } from '@superuikit/components';
 
 export function Steps() {
   const [steps, setSteps] = useState<DndItem[]>([
-    { id: 'wedge', label: 'Wedge the clay' },
-    { id: 'center', label: 'Center it' },
+    { id: 'wedge', label: 'Wedge' },
+    { id: 'center', label: 'Center' },
   ]);
   return <DndList aria-label="Steps" items={steps} onChange={setSteps} hasMoveButtons />;
 }

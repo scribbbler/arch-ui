@@ -39,7 +39,8 @@ A normal button is easy to press by mistake, like with a phone in one hand. This
 
 ## Pick it when
 
-- The action is big, like paying or starting to fire a kiln.
+- The action is physical or important, like opening a kiln or paying.
+- Nothing is lost for good.
 - People do it on the go, often on a phone.
 - A question like "Are you sure?" would slow them down every time.
 
@@ -48,6 +49,7 @@ A normal button is easy to press by mistake, like with a phone in one hand. This
 | What is happening | Use |
 |-------------------|-----|
 | Everyday things, like saving | [Button](/components/button) |
+| Something goes away for good | [Dialog](/components/dialog) that names what will be lost |
 | People need to read something before they decide | [Dialog](/components/dialog) |
 | It's easy to undo | A button, and a message with "Undo" |
 
@@ -56,9 +58,9 @@ A normal button is easy to press by mistake, like with a phone in one hand. This
 | Look | Choose it for |
 |------|---------------|
 | **Main** | Most things |
-| **Danger** | Something that can't be undone |
+| **Danger** | Something that can hurt people, like a hot kiln |
 
-<Demo><SlideButton kind="danger" status="ready">Slide to cancel the class</SlideButton></Demo>
+<Demo><SlideButton kind="danger" status="ready">Slide to open the kiln</SlideButton></Demo>
 
 ## Make it helpful
 

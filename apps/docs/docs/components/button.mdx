@@ -8,6 +8,7 @@ keywords: [action, call to action, CTA]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -26,7 +27,7 @@ export const Row = ({children}) => (
 );
 
 export const Photo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: 'url(/img/components/studio-shelf.svg) center / cover'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: `url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`}}>{children}</div>
 );
 
 export const EmailToggle = () => {

@@ -36,7 +36,7 @@ export const OpenAll = () => {
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><Accordion defaultExpanded={[0]} items={care} /></Demo>
+<Demo><Accordion defaultExpanded={[0]} headingLevel={2} items={care} /></Demo>
 
 Titles people open to read more. It keeps a long page short.
 
@@ -133,7 +133,7 @@ const [open, setOpen] = useState<string[]>([]);
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `items` | `Array<{ title: ReactNode; content: ReactNode; disabled?: boolean }>` |  | Array of accordion sections. Each item must have a title (string or ReactNode), content ReactNode, and an optional disabled flag. |
+| `items` | `Array<{ title: ReactNode; content: ReactNode; disabled?: boolean }>` | Required | Array of accordion sections. Each item must have a title (string or ReactNode), content ReactNode, and an optional disabled flag. |
 | `allowMultiple` | `boolean` | `false` | When true, multiple sections can be open simultaneously. |
 | `defaultExpanded` | `number[]` | `[]` | Indices of sections that are expanded by default on first render. |
 | `expanded` | `ReadonlyArray<number \| string>` |  | The open sections, when your app keeps them. Change it in onChange, whose texts can go straight in here. |

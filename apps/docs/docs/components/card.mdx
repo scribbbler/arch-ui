@@ -7,6 +7,7 @@ keywords: [panel, picture card, image card]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Card, CardMedia, CardHeader, CardBody } from '../../../../packages/components/src/Card';
@@ -25,7 +26,7 @@ export const Grid2 = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><Grid2><Card clickable href="#wheel"><CardMedia src="/img/components/studio-shelf.svg" alt="" /><CardHeader>Wheel throwing</CardHeader><CardBody>Friday, 18:00. Clay and an apron are included.</CardBody></Card><Card clickable href="#open" backgroundImage="/img/components/studio-shelf.svg"><CardHeader>Open studio</CardHeader><CardBody>Every Sunday. Bring a friend.</CardBody></Card></Grid2></Demo>
+<Demo><Grid2><Card clickable href="#wheel"><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" /><CardHeader>Wheel throwing</CardHeader><CardBody>Friday, 18:00. Clay and an apron are included.</CardBody></Card><Card clickable href="#open" backgroundImage={useBaseUrl('/img/components/studio-shelf.svg')}><CardHeader>Open studio</CardHeader><CardBody>Every Sunday. Bring a friend.</CardBody></Card></Grid2></Demo>
 
 The subject can be a class, a recipe or a piece in your shop.
 
@@ -44,7 +45,7 @@ The subject can be a class, a recipe or a piece in your shop.
 | **Beside** | The words matter more, or there is little height. |
 | **Behind** | One card should stand out, with few words. |
 
-<Demo><Grid2><Card><CardMedia src="/img/components/studio-shelf.svg" alt="" placement="start" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card><Card><CardMedia src="/img/components/studio-shelf.svg" alt="" placement="end" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card></Grid2></Demo>
+<Demo><Grid2><Card><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" placement="start" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card><Card><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" placement="end" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card></Grid2></Demo>
 
 ### When something else fits better
 

@@ -8,6 +8,7 @@ status: Beta
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import PageHeader from '@site/src/components/PageHeader';
@@ -33,7 +34,7 @@ export const Three = ({background}) => (
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Three background="url(/img/components/studio-shelf.svg) center / cover" />
+<Three background={`url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`} />
 
 ## Pick a strength
 

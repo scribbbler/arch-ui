@@ -7,6 +7,7 @@ keywords: [placeholder, loading, shimmer, content loader]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -23,7 +24,7 @@ export const Cards = () => {
   return (
     <div style={{display: 'grid', gap: 'var(--spacing-16)', maxInlineSize: 320}}>
       <SkeletonGroup isLoading={isLoading} placeholder={<div style={{display: 'grid', gap: 'var(--spacing-16)'}}><Skeleton variant="rectangular" height="120px" /><Skeleton rows={3} /></div>}>
-        <img src="/img/components/studio-shelf.svg" alt="Bowls on a shelf" style={{display: 'block', inlineSize: '100%', blockSize: 120, objectFit: 'cover'}} />
+        <img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="Bowls on a shelf" style={{display: 'block', inlineSize: '100%', blockSize: 120, objectFit: 'cover'}} />
         <div style={{marginBlockStart: 'var(--spacing-16)'}}>Wheel throwing, Tuesday at 6. Two places left.</div>
       </SkeletonGroup>
       <Button size="compact" kind="secondary" onClick={() => setIsLoading(!isLoading)}>{isLoading ? 'Finish loading' : 'Load again'}</Button>

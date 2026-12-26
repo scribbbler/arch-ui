@@ -7,6 +7,7 @@ keywords: [selection card, option card, radio card, choice card]
 hide_title: true
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Tile } from '../../../../packages/components/src/Tile';
@@ -77,8 +78,8 @@ Squares in place of circles show that more than one is fine.
 
 <Demo>
   <TileGroup legend="Class" defaultValue="wheel">
-    <Tile value="wheel" label="Wheel throwing" description="Mondays" media={<img src="/img/components/studio-shelf.svg" alt="" />} mediaPlacement="cover" />
-    <Tile value="hand" label="Hand building" description="Fridays" media={<img src="/img/components/studio-shelf.svg" alt="" />} mediaPlacement="cover" />
+    <Tile value="wheel" label="Wheel throwing" description="Mondays" media={<img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" />} mediaPlacement="cover" />
+    <Tile value="hand" label="Hand building" description="Fridays" media={<img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" />} mediaPlacement="cover" />
   </TileGroup>
 </Demo>
 
