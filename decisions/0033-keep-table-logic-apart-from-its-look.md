@@ -30,6 +30,8 @@ The rules are:
 - **Column types:** text, number, date, yes or no, and category. The type decides how values are sorted, filtered and written. Without a type, a value is sorted by what it is.
 - **Empty values go last**, up and down. They never pass a filter.
 - **Days are days.** A date filter is written `2026-03-02` and includes the whole last day where the reader is.
+- **Any filter can be turned around** with `isExcept`, except a yes or no. It then keeps every other row, also those with nothing in the column.
+- **Parts of a date** are filtered in the date filter itself: `part` with numbers in `in`, or `timeFrom` and `timeTo`. They follow the time zone of the reader. New fields were added to the filter, not new types, so code that handles the five types still works.
 - **Search** ignores case and accents, looks at the text people read, and needs every word.
 - **Selected rows stay selected** when a filter hides them. The counts say how many are out of sight. A row that is deleted is no longer selected.
 - **"Select all" means the rows on this page.** Selecting every match is a separate step, so nobody acts on rows they never saw.

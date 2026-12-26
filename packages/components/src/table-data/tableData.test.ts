@@ -139,6 +139,27 @@ describe('filtering', () => {
     expect(filter('date', { type: 'date', to: '2026-03-04' })).toEqual([0]);
   });
 
+  it('knows the parts of a date, and the time where the reader is', () => {
+    /* 2 March 2026 is a Monday, and 5 March a Thursday. */
+    expect(filter('date', { type: 'date', part: 'weekday', in: [1] })).toEqual([0]);
+    expect(filter('date', { type: 'date', part: 'month', in: [3] })).toEqual([0, 1]);
+    expect(filter('date', { type: 'date', part: 'quarter', in: [2, 3, 4] })).toEqual([]);
+    expect(filter('date', { type: 'date', part: 'half', in: [1] })).toEqual([0, 1]);
+    expect(filter('date', { type: 'date', part: 'year', in: [2025] })).toEqual([]);
+    expect(filter('date', { type: 'date', timeFrom: '09:00' })).toEqual([1]);
+    expect(filter('date', { type: 'date', timeFrom: '22:00', timeTo: '02:00' })).toEqual([0, 1]);
+    expect(filter('date', { type: 'date', timeTo: '23:29' })).toEqual([0]);
+    expect(filter('date', { type: 'date', from: '2026-03-03', part: 'month', in: [3] })).toEqual([1]);
+  });
+
+  it('turns a filter around, and then keeps the empty values too', () => {
+    expect(filter('clay', { type: 'category', in: ['porcelain'], isExcept: true })).toEqual([0, 2]);
+    expect(filter('piece', { type: 'text', contains: 'cafe', isExcept: true })).toEqual([1, 2]);
+    expect(filter('cone', { type: 'number', min: 7, isExcept: true })).toEqual([0, 2]);
+    expect(filter('date', { type: 'date', part: 'weekday', in: [1], isExcept: true })).toEqual([1, 2]);
+    expect(filter('clay', { type: 'category', in: [], isExcept: true })).toEqual([0, 1, 2]);
+  });
+
   it('tells no from empty', () => {
     expect(filter('isGlazed', { type: 'boolean', is: false })).toEqual([1]);
   });

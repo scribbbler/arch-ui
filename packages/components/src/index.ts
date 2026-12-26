@@ -332,6 +332,7 @@ export {
   type DataTableColumn,
   type DataTableLabels,
   type DataTableLines,
+  type DataTableNumberBar,
   type DataTableSelection,
   type DataTableSize,
 } from "./DataTable";
@@ -649,6 +650,8 @@ export {
   type TableData,
   type TableDataColumn,
   type TableEntry,
+  type TableDateFilter,
+  type TableDatePart,
   type TableFilter,
   type TableFilters,
   type TableSort,

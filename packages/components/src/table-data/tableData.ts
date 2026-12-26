@@ -22,16 +22,35 @@ export interface TableCategory {
   label?: string;
 }
 
+/** A part of a date that comes back, such as every Monday. */
+export type TableDatePart = 'weekday' | 'month' | 'quarter' | 'half' | 'year';
+
+export interface TableDateFilter {
+  type: 'date';
+  /** The first and last day. */
+  from?: string;
+  to?: string;
+  /** Which part `in` is about. */
+  part?: TableDatePart;
+  /** Weekdays from 0 for Sunday, months from 1, quarters, halves, or years such as 2026. */
+  in?: number[];
+  /** The first and last minute of the day, such as '09:00'. It can go past midnight. */
+  timeFrom?: string;
+  timeTo?: string;
+  /** Turns the filter around. */
+  isExcept?: boolean;
+}
+
 /**
  * One filter for one column. Everything in it can be saved in a link. Days are written
- * 'YYYY-MM-DD', and both ends of a range count.
+ * 'YYYY-MM-DD', and both ends of a range count. With `isExcept`, it keeps all other rows.
  */
 export type TableFilter =
-  | { type: 'text'; contains: string }
-  | { type: 'number'; min?: number; max?: number }
-  | { type: 'date'; from?: string; to?: string }
+  | { type: 'text'; contains: string; isExcept?: boolean }
+  | { type: 'number'; min?: number; max?: number; isExcept?: boolean }
+  | TableDateFilter
   | { type: 'boolean'; is: boolean }
-  | { type: 'category'; in: string[] };
+  | { type: 'category'; in: string[]; isExcept?: boolean };
 
 /** The filters in use, by column key. */
 export type TableFilters = Record<string, TableFilter>;
@@ -83,8 +102,30 @@ export function toDay(value: unknown): string {
   return [pad(date.getFullYear(), 4), pad(date.getMonth() + 1, 2), pad(date.getDate(), 2)].join('-');
 }
 
-const toNumber = (value: unknown) =>
+export const toNumber = (value: unknown) =>
   typeof value === 'string' && !value.trim() ? NaN : Number(value ?? NaN);
+
+/** A weekday, month, quarter, half or year, as a number, where the reader is. */
+export function getDatePart(value: unknown, part: TableDatePart): number | null {
+  const date = toDate(value);
+  if (!date) return null;
+  const month = date.getMonth();
+  switch (part) {
+    case 'weekday':
+      return date.getDay();
+    case 'month':
+      return month + 1;
+    case 'quarter':
+      return Math.floor(month / 3) + 1;
+    case 'half':
+      return month < 6 ? 1 : 2;
+    case 'year':
+      return date.getFullYear();
+  }
+}
+
+const toTime = (date: Date) =>
+  [date.getHours(), date.getMinutes()].map((part) => String(part).padStart(2, '0')).join(':');
 
 export function isEmptyValue(value: unknown, type?: TableColumnType): boolean {
   if (value === null || value === undefined || value === '') return true;
@@ -218,7 +259,7 @@ export function isFilterSet(filter: TableFilter | null | undefined): filter is T
     case 'number':
       return filter.min !== undefined || filter.max !== undefined;
     case 'date':
-      return Boolean(filter.from || filter.to);
+      return Boolean(filter.from || filter.to || (filter.part && filter.in?.length) || filter.timeFrom || filter.timeTo);
     case 'boolean':
       return true;
     case 'category':
@@ -228,7 +269,23 @@ export function isFilterSet(filter: TableFilter | null | undefined): filter is T
   }
 }
 
+function passesDate(value: unknown, filter: TableDateFilter): boolean {
+  const day = toDay(value);
+  if ((filter.from && day < filter.from) || (filter.to && day > filter.to)) return false;
+  if (filter.part && filter.in?.length && !filter.in.includes(getDatePart(value, filter.part) as number)) return false;
+  if (!filter.timeFrom && !filter.timeTo) return true;
+  const time = toTime(toDate(value) as Date);
+  const [from, to] = [filter.timeFrom || '00:00', filter.timeTo || '23:59'];
+  /* From 22:00 to 02:00 goes past midnight. */
+  return from <= to ? time >= from && time <= to : time >= from || time <= to;
+}
+
+/** An empty value passes no filter. So "all except Large" keeps the rows without a kiln. */
 function passesFilter(value: unknown, text: () => string, filter: TableFilter): boolean {
+  return matchesFilter(value, text, filter) !== (filter.type !== 'boolean' && Boolean(filter.isExcept));
+}
+
+function matchesFilter(value: unknown, text: () => string, filter: TableFilter): boolean {
   if (isEmptyValue(value, filter.type)) return false;
   switch (filter.type) {
     case 'text':
@@ -237,10 +294,8 @@ function passesFilter(value: unknown, text: () => string, filter: TableFilter): 
       const number = toNumber(value);
       return number >= (filter.min ?? -Infinity) && number <= (filter.max ?? Infinity);
     }
-    case 'date': {
-      const day = toDay(value);
-      return (!filter.from || day >= filter.from) && (!filter.to || day <= filter.to);
-    }
+    case 'date':
+      return passesDate(value, filter);
     case 'boolean':
       return Boolean(value) === filter.is;
     case 'category':

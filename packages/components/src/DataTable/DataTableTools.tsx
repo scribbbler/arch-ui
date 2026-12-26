@@ -108,6 +108,7 @@ export function DataTableTools<Row>({
           columns={filterColumns}
           table={table}
           rows={rows}
+          isServerDriven={isServerDriven}
           labels={labels}
           onClose={() => {
             setIsOpen(false);

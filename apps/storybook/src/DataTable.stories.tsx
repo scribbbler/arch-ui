@@ -128,6 +128,37 @@ export const SelectAndAct: Story = {
   },
 };
 
+export const MoreFilters: Story = {
+  args: {
+    caption: 'Firings',
+    columns: [
+      { key: 'name', title: 'Firing', type: 'text', isRowHeader: true },
+      { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true, canFilterExcept: true },
+      { key: 'cone', title: 'Cone', type: 'number', isFilterable: true, filterBars: true },
+      { key: 'day', title: 'Day', type: 'date', isFilterable: true, dateFilters: ['weekday', 'month', 'quarter', 'half', 'year', 'time'] },
+    ],
+    data: firings,
+    defaultPageSize: 8,
+    defaultFilters: {
+      kiln: { type: 'category', in: ['Yard'], isExcept: true },
+      day: { type: 'date', part: 'weekday', in: [0, 6] },
+    },
+  },
+};
+
+export const RowActionsOnHover: Story = {
+  args: {
+    ...firingArgs,
+    defaultPageSize: 8,
+    showRowActions: 'hover',
+    renderRowActions: (row) => (
+      <Button kind="secondary" size="mini" aria-label={`Open ${row.name}`}>
+        Open
+      </Button>
+    ),
+  },
+};
+
 export const NoMatch: Story = {
   args: { ...firingArgs, isSearchable: true, defaultSearch: 'teapot' },
 };

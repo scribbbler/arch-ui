@@ -28,6 +28,24 @@ export interface DataTableLabels {
   between: (from: string, to: string) => string;
   atLeast: (from: string) => string;
   atMost: (to: string) => string;
+  /** The box that turns a filter around, and its tag. */
+  exceptThese: string;
+  except: (value: string) => string;
+  /** Names the choice between days, weekdays, months and so on. */
+  filterBy: (column: string) => string;
+  /** The ways to filter a date, in that choice. */
+  days: string;
+  weekday: string;
+  month: string;
+  quarters: string;
+  halves: string;
+  year: string;
+  time: string;
+  /** One quarter, from 1 to 4, and one half, 1 or 2. */
+  quarter: (quarter: number) => string;
+  half: (half: number) => string;
+  /** What screen readers say for the small bars above a range. */
+  bars: (low: string, high: string, most: string) => string;
   /** On the tag of a filter, such as "Kiln: Large". */
   filter: (column: string, value: string) => string;
 
@@ -82,6 +100,19 @@ export const DEFAULT_LABELS: DataTableLabels = {
   between: (from, to) => `${from} to ${to}`,
   atLeast: (from) => `from ${from}`,
   atMost: (to) => `up to ${to}`,
+  exceptThese: 'All except these',
+  except: (value) => `all except ${value}`,
+  filterBy: (column) => `Filter ${column} by`,
+  days: 'Days',
+  weekday: 'Weekday',
+  month: 'Month',
+  quarters: 'Quarter',
+  halves: 'Half year',
+  year: 'Year',
+  time: 'Time of day',
+  quarter: (quarter) => `Quarter ${quarter}`,
+  half: (half) => (half === 1 ? 'First half' : 'Second half'),
+  bars: (low, high, most) => `From ${low} to ${high}. Most are ${most}.`,
   filter: (column, value) => `${column}: ${value}`,
 
   rows: (matching, total) => (matching < total ? `${write(matching)} of ${countRows(total)}` : countRows(total)),

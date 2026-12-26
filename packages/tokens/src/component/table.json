@@ -75,6 +75,22 @@
     "match": {
       "$value": "{color.background.selected}",
       "$type": "color"
+    },
+    "filter-bars-height": {
+      "$value": "{size.control.small}",
+      "$type": "dimension"
+    },
+    "filter-bar": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "filter-bar-out": {
+      "$value": "{color.border.strong}",
+      "$type": "color"
+    },
+    "filter-bar-gap": {
+      "$value": "{border.width.strong}",
+      "$type": "dimension"
     }
   }
 }

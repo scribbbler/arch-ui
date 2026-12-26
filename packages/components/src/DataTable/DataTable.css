@@ -300,6 +300,13 @@
   gap: var(--spacing-component-xs);
 }
 
+/* Out of sight, but still there for the Tab key. On a touch screen they always show. */
+@media (hover: hover) and (pointer: fine) {
+  .superui-data-table--quiet-actions .superui-data-table__tr:not(:hover, :focus-within, .superui-data-table__tr--marked) .superui-data-table__actions-content:not(:has([aria-expanded='true'])) {
+    opacity: 0;
+  }
+}
+
 /* ─── Lines between cells ───────────────────────────────────────────────────── */
 
 :is(.superui-data-table--lines-vertical, .superui-data-table--lines-grid) .superui-data-table__tr > :not(:last-child) {
@@ -519,6 +526,40 @@
   overflow-y: auto;
 }
 
+/* Under the choices, with a little more room, because it is about all of them. */
+.superui-data-table__except {
+  margin-block-start: var(--spacing-component-xs);
+}
+
+/* The bars stand on one line, with the lowest and highest number under them. */
+.superui-data-table__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--table-filter-bar-gap);
+  block-size: var(--table-filter-bars-height);
+  border-block-end: var(--border-width-default) solid var(--color-border-strong);
+}
+
+.superui-data-table__number-bar {
+  flex: 1;
+  box-sizing: border-box;
+  block-size: calc(100% * var(--superui-data-table-share));
+  background-color: var(--table-filter-bar);
+}
+
+.superui-data-table__number-bar--out {
+  background-color: var(--table-filter-bar-out);
+}
+
+.superui-data-table__ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ─── Bar above the table ───────────────────────────────────────────────────── */
 
 .superui-data-table__bar {
@@ -573,6 +614,16 @@
 /* The browser takes the fills away. */
 
 @media (forced-colors: active) {
+  .superui-data-table__number-bar {
+    border: var(--border-width-default) solid CanvasText;
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .superui-data-table__number-bar--out {
+    background-color: Canvas;
+  }
+
   .superui-data-table__tr--selected {
     outline: var(--border-width-strong) solid Highlight;
     outline-offset: calc(-1 * var(--border-width-strong));

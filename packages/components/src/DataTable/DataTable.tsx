@@ -14,6 +14,7 @@ import {
   useTableData,
   type RowId,
   type SortDirection,
+  type TableDatePart,
   type TableDataColumn,
   type UseTableDataOptions,
 } from '../table-data';
@@ -46,12 +47,28 @@ export interface DataTableColumn<Row = any> extends TableDataColumn<Row> {
   render?: (value: any, row: Row) => React.ReactNode;
   /** Adds a filter for this column. Its type decides which kind. */
   isFilterable?: boolean;
+  /** For a date: other ways to filter than from day to day, in the order you give. */
+  dateFilters?: readonly (TableDatePart | 'time')[];
+  /** Lets people turn the filter around: all rows except these. Not for yes or no. */
+  canFilterExcept?: boolean;
+  /**
+   * For a number: draws small bars above the range, so people see where most rows are. With
+   * isServerDriven, give the bars yourself.
+   */
+  filterBars?: boolean | DataTableNumberBar[];
   /** Keeps the column in view while the others scroll sideways. Pinned columns come first. */
   isPinned?: boolean;
   /** Names the row, for screen readers and for its checkbox. Set it on one column. */
   isRowHeader?: boolean;
   /** Defaults to 'end' for the type 'number', and to 'start' for others. */
   align?: 'start' | 'center' | 'end';
+}
+
+/** One bar of the small picture above a range: how many rows have a number from min to max. */
+export interface DataTableNumberBar {
+  min: number;
+  max: number;
+  count: number;
 }
 
 export type DataTableSize = RowSize;
@@ -89,6 +106,11 @@ export interface DataTableProps<Row = any> extends Omit<UseTableDataOptions<Row>
   renderBulkActions?: (selection: DataTableSelection<Row>) => React.ReactNode;
   /** Adds a last column. Use it for one or two buttons, or for a menu. */
   renderRowActions?: (row: Row) => React.ReactNode;
+  /**
+   * When the row actions show. With 'hover' they appear when people point at a row or reach it with
+   * the keyboard. On a touch screen they always show. Defaults to 'always'.
+   */
+  showRowActions?: 'always' | 'hover';
   /** Points out one row, such as the one that is open. */
   markedRowId?: RowId;
 
@@ -195,6 +217,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
     getRowName: givenRowName,
     renderBulkActions,
     renderRowActions,
+    showRowActions = 'always',
     markedRowId,
     lines = 'horizontal',
     size = 'sm',
@@ -336,6 +359,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
     `superui-data-table--${size}`,
     lines !== 'horizontal' && `superui-data-table--lines-${lines}`,
     isStriped && 'superui-data-table--striped',
+    showRowActions === 'hover' && 'superui-data-table--quiet-actions',
     isHeaderPinned && 'superui-data-table--pinned-header',
     Object.keys(widths.offsets).length > 0 && 'superui-data-table--pinned-columns',
     widths.fixed && 'superui-data-table--fixed',

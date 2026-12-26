@@ -49,7 +49,7 @@ This is the thinking behind a table, without the look. A [data table](/component
 |----------------|--------------|
 | **Sort** | Puts text, numbers, and dates in the order people expect. "Cone 10" comes after "Cone 9". Empty values go last. |
 | **Search** | Finds every word, in any column. Capitals and accents don't matter. |
-| **Filter** | Keeps rows with a word, a range, a date, a yes or no, or a category. |
+| **Filter** | Keeps rows with a word, a range, a date, a yes or no, or a category. Or all rows except those. |
 | **Select** | Remembers rows, also when a filter hides them. |
 | **Turn pages** | Goes back to page 1 when the order or a filter changes. |
 
@@ -130,8 +130,14 @@ export function Glazes({ rows }: { rows: Glaze[] }) {
 | Text | `{ type: 'text', contains: 'ash' }` |
 | Number | `{ type: 'number', min: 6, max: 10 }` |
 | Date | `{ type: 'date', from: '2026-03-01', to: '2026-03-31' }` |
+| Weekday, month, quarter, half or year | `{ type: 'date', part: 'weekday', in: [6, 0] }` |
+| Time | `{ type: 'date', timeFrom: '09:00', timeTo: '12:00' }` |
 | Yes or no | `{ type: 'boolean', is: true }` |
 | Category | `{ type: 'category', in: ['Green', 'Blue'] }` |
+
+- **All except:** add `isExcept: true` to any filter but a yes or no. Rows with nothing in that column then stay.
+- **Weekdays** go from 0 for Sunday to 6 for Saturday. Months, quarters, and halves start at 1.
+- **Times** can go past midnight, such as from `22:00` to `02:00`.
 
 ### What it returns
 

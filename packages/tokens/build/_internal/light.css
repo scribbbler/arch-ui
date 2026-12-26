@@ -1246,6 +1246,10 @@
   --table-marker-width: var(--size-mark-xsmall);
   --table-padding-y-large: var(--spacing-cell-padding-y-large);
   --table-match: var(--color-background-selected);
+  --table-filter-bars-height: var(--size-control-small);
+  --table-filter-bar: var(--color-background-inverse);
+  --table-filter-bar-out: var(--color-border-strong);
+  --table-filter-bar-gap: var(--border-width-strong);
   --tabs-height: var(--size-control-medium);
   --tabs-padding-x: var(--spacing-component-md);
   --tabs-gap: var(--spacing-component-sm);

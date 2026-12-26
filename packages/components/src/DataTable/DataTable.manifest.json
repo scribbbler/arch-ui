@@ -30,13 +30,15 @@
       "The edge of a column is a separator that people can move with the arrow keys.",
       "With pages, or when only some rows are drawn, aria-rowcount and aria-rowindex give the real place of each row.",
       "A table bigger than its frame can be scrolled with the keyboard.",
-      "When a control goes away, focus moves to one that is still there."
+      "When a control goes away, focus moves to one that is still there.",
+      "The small bars above a range are one image with a sentence, such as \"From 1 to 10. Most are 4 to 6.\"",
+      "Row actions that show on hover can always be reached with Tab, and always show on a touch screen."
     ]
   },
   "props": {
     "columns": {
       "type": "DataTableColumn[]",
-      "description": "REQUIRED. key, title, sortable, width, minWidth, render, type ('text', 'number', 'date', 'boolean' or 'category'), getValue, format, options, compare, isSearchable, isFilterable, isPinned, isRowHeader and align."
+      "description": "REQUIRED. key, title, sortable, width, minWidth, render, type ('text', 'number', 'date', 'boolean' or 'category'), getValue, format, options, compare, isSearchable, isFilterable, isPinned, isRowHeader and align. For filters also dateFilters (a list of 'weekday', 'month', 'quarter', 'half', 'year' and 'time'), canFilterExcept, and filterBars (true, or your own bars)."
     },
     "data": {
       "type": "any[]",
@@ -127,6 +129,11 @@
       "type": "(row) => ReactNode",
       "description": "A last column with one or two buttons, or a menu."
     },
+    "showRowActions": {
+      "type": "'always' | 'hover'",
+      "default": "always",
+      "description": "With 'hover' the row actions appear when people point at a row or reach it with the keyboard. On a touch screen they always show."
+    },
     "markedRowId": {
       "type": "string | number",
       "description": "Points out one row, such as the one that is open."
@@ -199,7 +206,8 @@
       "Set the type of each column, so it sorts and filters as people expect.",
       "Keep columns and data the same between renders. Write columns outside the component.",
       "Offer isSearchable from about 50 rows.",
-      "Give each row an id when people can select."
+      "Give each row an id when people can select.",
+      "Set showRowActions to 'hover' only when every action is also on the page of the row."
     ],
     "dont": [
       "Do not use DataTable for a few facts to compare. Use Table.",
@@ -257,6 +265,10 @@
     "spacing-focus-offset",
     "table-border",
     "table-divider",
+    "table-filter-bar",
+    "table-filter-bar-gap",
+    "table-filter-bar-out",
+    "table-filter-bars-height",
     "table-header-weight",
     "table-marker",
     "table-marker-width",
@@ -273,6 +285,8 @@
     "typography-emphasis-strong",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
     "z-semantic-raised",
     "z-semantic-sticky"
   ]

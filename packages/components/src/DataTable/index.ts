@@ -3,6 +3,7 @@ export {
   type DataTableProps,
   type DataTableColumn,
   type DataTableLines,
+  type DataTableNumberBar,
   type DataTableSize,
   type SortDirection,
 } from './DataTable';

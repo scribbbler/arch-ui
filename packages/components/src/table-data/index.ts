@@ -7,6 +7,8 @@ export type {
   TableCategory,
   TableColumnType,
   TableDataColumn,
+  TableDateFilter,
+  TableDatePart,
   TableEntry,
   TableFilter,
   TableFilters,

@@ -43,6 +43,14 @@ export const columns = [
   { key: 'isShared', title: 'Shared', type: 'boolean', isFilterable: true },
 ];
 
+export const lit = many.slice(0, 200).map((row) => ({ ...row, lit: `${row.day}T${String(7 + (row.id % 14)).padStart(2, '0')}:30` }));
+export const filterColumns = [
+  { key: 'name', title: 'Firing', type: 'text', isRowHeader: true },
+  { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true, canFilterExcept: true },
+  { key: 'cone', title: 'Cone', type: 'number', isFilterable: true, filterBars: true },
+  { key: 'lit', title: 'Lit on', type: 'date', isFilterable: true, dateFilters: ['weekday', 'month', 'quarter', 'time'] },
+];
+
 export const Selectable = () => {
   const [rows, setRows] = useState(firings);
   return (
@@ -108,6 +116,24 @@ Start with the rows. Add one thing at a time.
 | Do something with one row | **Row actions**<br/><small>`renderRowActions`</small> |
 | Compare columns that are far apart | **A pinned column**<br/><small>`isPinned` on a column</small> |
 
+### Filter in more ways
+
+Open the filters below.
+
+<Demo>
+  <DataTable
+    caption="This year's firings"
+    columns={filterColumns}
+    data={lit}
+    defaultPageSize={5}
+    defaultFilters={{ kiln: { type: 'category', in: ['Yard'], isExcept: true }, lit: { type: 'date', part: 'weekday', in: [6, 0] } }}
+  />
+</Demo>
+
+- **Dates that come back,** like every Saturday, or all mornings.
+- **All except these,** when it's quicker to say what to leave out.
+- **Small bars above a range** show where most rows are, so people don't end up with nothing.
+
 ### Select and act
 
 <Demo>
@@ -166,7 +192,7 @@ This table has 10,000 rows. Give it a height, and it only draws the ones near wh
 ## Watch out for
 
 - **Selected rows can be out of sight.** The table says how many. Repeat it before you delete anything.
-- **Don't hide row actions** until people point at a row. They can't do that on a phone.
+- **Row actions can wait until people point at a row,** if they make a long table noisy. They always show on a touch screen and can be reached with the Tab key. If people don't know the table yet, keep them in view.
 - **Don't turn on everything.** Ten rows don't need a search field.
 - **Too many columns hide the useful ones.** Put details on the page of the row.
 
@@ -312,6 +338,7 @@ Hold the choices yourself, and pass only the rows of this page.
 | `canSelectRow` | `(row) => boolean` | All rows | Which rows can be selected |
 | `renderBulkActions` | `({ selectedIds, selectedRows, clearSelection }) => ReactNode` | | Actions for the selected rows |
 | `renderRowActions` | `(row) => ReactNode` | | Actions for one row |
+| `showRowActions` | `'always' \| 'hover'` | `'always'` | With `'hover'` they show when people point at the row or tab to it |
 | `markedRowId` | `string \| number` | | Points out one row, such as the open one |
 
 ### Pages and loading
@@ -339,6 +366,9 @@ Hold the choices yourself, and pass only the rows of this page.
 | `sortable`, `isFilterable` | `boolean` | Lets people sort or filter by it |
 | `isSearchable` | `boolean` | Set `false` to leave it out of the search |
 | `isRowHeader` | `boolean` | Names the row |
+| `dateFilters` | `('weekday' \| 'month' \| 'quarter' \| 'half' \| 'year' \| 'time')[]` | More ways to filter a date than from day to day |
+| `canFilterExcept` | `boolean` | Adds "All except these" to its filter |
+| `filterBars` | `boolean \| { min, max, count }[]` | Small bars above a range of numbers. With `isServerDriven`, give them yourself. |
 | `isPinned` | `boolean` | Keeps it in view, and puts it first |
 | `align` | `'start' \| 'center' \| 'end'` | Numbers go to the end, others to the start |
 | `width`, `minWidth` | `string` | Such as `'200px'` |
@@ -361,6 +391,8 @@ A header has 12px in `sm` and `md`. All sizes follow the density setting.
 <h2 id="limits">Known limits</h2>
 
 - It sorts by one column at a time.
+- A date filter works in one way at a time, such as by weekday or by time.
+- Parts of a date and times follow the time zone of the reader.
 - With `isServerDriven`, there is no "Select all" for the other pages.
 - Pinned columns scroll along when they would fill more than 60% of the frame.
 - The last column has no edge to drag, because it takes the room that is left.
@@ -380,11 +412,13 @@ A header has 12px in `sm` and `md`. All sizes follow the density setting.
 
 <h2 id="tokens">Tokens</h2>
 
-It uses the tokens of [Table](/components/table?tab=build), and one of its own.
+It uses the tokens of [Table](/components/table?tab=build), and a few of its own.
 
 | Token | Sets |
 |-------|------|
 | `table-match` | Tint of a word that matches the search |
+| `table-filter-bar`, `table-filter-bar-out` | Small bars in and out of the range |
+| `table-filter-bars-height`, `table-filter-bar-gap` | Their height, and the space between them |
 
 <h2 id="release-notes">Release notes</h2>
 
