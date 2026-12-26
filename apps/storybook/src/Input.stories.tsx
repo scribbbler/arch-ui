@@ -93,7 +93,7 @@ export const Accessibility: Story = {
   },
 };
 
-export const Clearable: Story = { args: { clearable: true, defaultValue: 'Celadon' } };
+export const Clearable: Story = { args: { clearable: true, defaultValue: 'Invoices' } };
 export const ShowPassword: Story = {
-  args: { type: 'password', revealable: true, defaultValue: 'celadon-9' },
+  args: { type: 'password', revealable: true, defaultValue: 'sunny-day-9' },
 };

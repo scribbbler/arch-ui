@@ -7,7 +7,7 @@ const save = (works: boolean) => () =>
 const meta = {
   title: 'Buttons/SlideButton',
   component: SlideButton,
-  args: { children: 'Slide to book' },
+  args: { children: 'Slide to order' },
 } satisfies Meta<typeof SlideButton>;
 
 export default meta;
@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { args: { onConfirm: save(true) } };
 export const FailsFirst: Story = { args: { onConfirm: save(false) } };
-export const Danger: Story = { args: { kind: 'danger', children: 'Slide to stop the kiln' } };
+export const Danger: Story = { args: { kind: 'danger', children: 'Slide to stop the export' } };
 export const Large: Story = { args: { size: 'large' } };
 export const Easy: Story = { args: { effort: 'easy' } };
 export const Loading: Story = { args: { status: 'loading' } };
@@ -23,5 +23,5 @@ export const Done: Story = { args: { status: 'done' } };
 export const Failed: Story = { args: { status: 'failed' } };
 export const Disabled: Story = { args: { disabled: true } };
 export const LongLabel: Story = {
-  args: { children: 'Slide to book the evening class for beginners on Thursday the twelfth' },
+  args: { children: 'Slide to confirm the delivery of your order on Thursday the twelfth' },
 };

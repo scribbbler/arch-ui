@@ -22,7 +22,7 @@ const meta = {
   title: 'Input and Selection/Input Mask',
   component: Masked,
   args: {
-    label: 'Date of your first class',
+    label: 'Delivery date',
     mask: '00/00/0000',
     help: 'Day, month and year, like 04/09/2027.',
   },
@@ -33,5 +33,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Date: Story = {};
 export const LettersAndDigits: Story = {
-  args: { label: 'Class code', mask: 'aa-0000', help: 'Two letters and four digits, like KS-2041.' },
+  args: { label: 'Order code', mask: 'aa-0000', help: 'Two letters and four digits, like AB-2041.' },
 };

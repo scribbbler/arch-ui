@@ -71,5 +71,5 @@ export const Accessibility: Story = {
 };
 
 export const Strong: Story = {
-  args: { variant: 'warning', emphasis: 'strong', title: 'The studio is closed on Monday', children: 'We are fixing the big kiln.', actionText: 'See dates', onAction: () => {}, secondaryActionText: 'Hide', onSecondaryAction: () => {}, actionPlacement: 'below' },
+  args: { variant: 'warning', emphasis: 'strong', title: 'The office is closed on Monday', children: 'We are putting in new desks.', actionText: 'See dates', onAction: () => {}, secondaryActionText: 'Hide', onSecondaryAction: () => {}, actionPlacement: 'below' },
 };

@@ -89,7 +89,7 @@ export const WithNote: Story = {
   args: {
     position: 'sticky',
     note: 'You can cancel for free until Friday.',
-    primaryAction: <Button fullWidth>Book this class</Button>,
+    primaryAction: <Button fullWidth>Place order</Button>,
     secondaryAction: <Button kind="secondary" fullWidth>Save for later</Button>,
   },
 };
@@ -97,7 +97,7 @@ export const WithNote: Story = {
 export const FourActions: Story = {
   args: {
     position: 'sticky',
-    primaryAction: <Button>Fire this piece</Button>,
+    primaryAction: <Button>Send invoice</Button>,
     secondaryAction: <Button kind="secondary">Save</Button>,
     moreActions: [<Button key="print" kind="secondary">Print the label</Button>, <Button key="share" kind="secondary">Share</Button>],
   },

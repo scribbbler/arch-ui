@@ -5,30 +5,30 @@ import { AiFeedback, AiLabel, AiMessage, AiSource, AiSourceList, Link, Stack } f
 const meta = {
   title: 'AI/AiMessage',
   component: AiMessage,
-  args: { name: 'Studio helper', isAnnounced: false },
+  args: { name: 'Help assistant', isAnnounced: false },
 } satisfies Meta<typeof AiMessage>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Question: Story = { args: { from: 'person', name: undefined, children: 'Which clay is best for mugs?' } };
+export const Question: Story = { args: { from: 'person', name: undefined, children: 'Which plan is best for a small team?' } };
 export const Sending: Story = { args: { ...Question.args, status: 'sending' } };
 export const NotSent: Story = { args: { ...Question.args, status: 'failed', onRetry: () => undefined } };
 export const Thinking: Story = { args: { status: 'thinking' } };
-export const Streaming: Story = { args: { status: 'streaming', children: 'Stoneware is a good choice for mugs. It is strong, and it' } };
+export const Streaming: Story = { args: { status: 'streaming', children: 'The Team plan is a good choice. It has shared folders, and it' } };
 
 export const Done: Story = {
   args: {
     children: (
       <>
         <p>
-          Stoneware is a good choice for mugs. It is strong, and it holds heat well.{' '}
-          <AiSource number={1} title="Clay guide" href="#clay" />
+          The Team plan is a good choice. It has shared folders, and it works for up to 10 people.{' '}
+          <AiSource number={1} title="Guide to plans" href="#plans" />
         </p>
-        <p>We keep two kinds on the shelf by the door:</p>
+        <p>You can pay in two ways:</p>
         <ul>
-          <li>Buff stoneware, which turns warm and sandy</li>
-          <li>White stoneware, which shows bright glazes best</li>
+          <li>Every month, which you can stop at any time</li>
+          <li>Every year, which costs less</li>
         </ul>
       </>
     ),
@@ -36,10 +36,10 @@ export const Done: Story = {
       <AiSourceList
         items={[
           {
-            title: 'Clay guide',
-            href: '#clay',
-            detail: 'Studio handbook, page 8',
-            excerpt: 'Use stoneware for anything that holds a hot drink.',
+            title: 'Guide to plans',
+            href: '#plans',
+            detail: 'Help center, page 8',
+            excerpt: 'The Team plan is made for 2 to 10 people.',
           },
         ]}
       />
@@ -48,13 +48,13 @@ export const Done: Story = {
   },
 };
 
-export const Stopped: Story = { args: { status: 'stopped', children: 'Stoneware is a good choice for mugs. It', onRetry: () => undefined } };
+export const Stopped: Story = { args: { status: 'stopped', children: 'The Team plan is a good choice. It', onRetry: () => undefined } };
 export const Failed: Story = { args: { status: 'failed', onRetry: () => undefined } };
 export const Unsure: Story = {
   args: {
     status: 'unsure',
-    children: 'The blue glaze is probably safe for food, but I found no test for it.',
-    note: 'I am not sure about this. Ask at the desk before you eat from it.',
+    children: 'The invoice was probably paid on Friday, but I found no receipt for it.',
+    note: 'I am not sure about this. Check your bank before you pay again.',
   },
 };
 export const CannotHelp: Story = {
@@ -62,7 +62,7 @@ export const CannotHelp: Story = {
     status: 'cannotHelp',
     children: (
       <p>
-        I can’t change a booking. You can do that in <Link href="#bookings">your bookings</Link>, or call the desk.
+        I can’t cancel an order. You can do that in <Link href="#orders">your orders</Link>, or contact support.
       </p>
     ),
   },
@@ -72,27 +72,27 @@ export const RichContent: Story = {
   args: {
     children: (
       <>
-        <h3>A slow bisque firing</h3>
+        <h3>How to move your files</h3>
         <p>
-          Set the kiln to <code>program 4</code>. It has three steps:
+          Start the move with <code>files move</code>. It has three steps:
         </p>
         <table>
           <thead>
-            <tr><th>Step</th><th>Heat</th><th>Time</th></tr>
+            <tr><th>Step</th><th>Files</th><th>Time</th></tr>
           </thead>
           <tbody>
-            <tr><td>Dry</td><td>120 °C</td><td>2 hours</td></tr>
-            <tr><td>Climb</td><td>600 °C</td><td>5 hours</td></tr>
-            <tr><td>Finish</td><td>1000 °C</td><td>3 hours</td></tr>
+            <tr><td>Check</td><td>120</td><td>2 minutes</td></tr>
+            <tr><td>Copy</td><td>600</td><td>5 minutes</td></tr>
+            <tr><td>Finish</td><td>1000</td><td>3 minutes</td></tr>
           </tbody>
         </table>
         <pre tabIndex={0}>
-          <code>{'ramp 60/h to 120, hold 120 min\nramp 100/h to 600\nramp 150/h to 1000, hold 10 min, then switch off and leave the lid closed until it is cool'}</code>
+          <code>{'files check --from old --to new\nfiles copy --from old --to new\nfiles finish --from old --to new --keep-dates --keep-owners --send-report ada@example.com'}</code>
         </pre>
-        <blockquote>Never open the lid above 100 °C.</blockquote>
+        <blockquote>Never close the page while it copies.</blockquote>
         <ol>
-          <li>Load the shelves.</li>
-          <li>Close the lid.</li>
+          <li>Pick the folders.</li>
+          <li>Choose a new place.</li>
           <li>Press start.</li>
         </ol>
       </>
@@ -103,27 +103,27 @@ export const RichContent: Story = {
 export const RightToLeft: Story = {
   render: (args) => (
     <Stack gap="spacing-component-lg">
-      <AiMessage {...args} from="person" name={undefined}>أي طين أفضل للأكواب؟</AiMessage>
+      <AiMessage {...args} from="person" name={undefined}>أي خطة أفضل لفريق صغير؟</AiMessage>
       <AiMessage {...args}>
-        <p>الطين الحجري خيار جيد. نحتفظ بنوعين منه:</p>
+        <p>خطة الفريق خيار جيد. تشمل شيئين:</p>
         <ul>
-          <li>طين دافئ اللون</li>
-          <li>White stoneware</li>
+          <li>مجلدات مشتركة</li>
+          <li>Shared calendar</li>
         </ul>
-        <p>In English it is called stoneware.</p>
+        <p>In English it is called the Team plan.</p>
       </AiMessage>
     </Stack>
   ),
 };
 
 export const LongWord: Story = {
-  args: { children: `The kiln log is at https://studio.example/${'firings-and-more-'.repeat(12)}today.` },
+  args: { children: `The report is at https://example.com/${'orders-and-more-'.repeat(12)}today.` },
 };
 
 export const Label: Story = {
   render: () => (
     <p>
-      <AiLabel /> Suggested title: Wheel throwing for beginners
+      <AiLabel /> Suggested title: Sales in March
     </p>
   ),
 };

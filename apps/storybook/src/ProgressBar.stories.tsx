@@ -67,7 +67,7 @@ export const Steps: Story = {
   render: () => (
     <div style={column}>
       <ProgressBar label="Your profile" steps={4} max={4} value={2} showLabel />
-      <ProgressBar label="Bowls glazed" steps={5} max={20} value={14} size="lg" showLabel />
+      <ProgressBar label="Photos uploaded" steps={5} max={20} value={14} size="lg" showLabel />
     </div>
   ),
 };
@@ -75,12 +75,12 @@ export const Steps: Story = {
 export const OwnStartAndEnd: Story = {
   render: () => (
     <ProgressBar
-      label="Kiln temperature"
+      label="Oven temperature"
       min={20}
-      max={1240}
-      value={870}
+      max={220}
+      value={160}
       showLabel
-      labels={{ value: (_percent, value) => `${value} of 1240 degrees` }}
+      labels={{ value: (_percent, value) => `${value} of 220 degrees` }}
     />
   ),
 };
@@ -108,7 +108,7 @@ export const OnAPhoto: Story = {
 export const WarningAndOwnColor: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-component-lg)' }}>
-      <ProgressBar label="Shelf space" value={92} tone="warning" showLabel />
+      <ProgressBar label="Storage used" value={92} tone="warning" showLabel />
       <ProgressBar label="Purple progress" value={40} accent="purple" />
       <ProgressBar label="Teal progress" value={40} accent="teal" />
     </div>

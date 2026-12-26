@@ -108,8 +108,8 @@ export const Success: Story = {
     positive: true,
     children: (
       <>
-        <FormLabel>Studio name</FormLabel>
-        <Input defaultValue="Kiln Street" />
+        <FormLabel>Team name</FormLabel>
+        <Input defaultValue="Design" />
         <FormSuccessMessage>That name is free.</FormSuccessMessage>
       </>
     ),
@@ -117,7 +117,7 @@ export const Success: Story = {
 };
 
 function AboutYou() {
-  const [text, setText] = React.useState('I make small bowls.');
+  const [text, setText] = React.useState('I design websites.');
   return (
     <FormControl invalid={text.length > 60}>
       <FormLabel endContent={<FormCounter count={text.length} max={60} />}>About you</FormLabel>
@@ -133,7 +133,7 @@ export const JoinedFields: Story = {
   args: {
     children: (
       <>
-        <FormLabel>Clay</FormLabel>
+        <FormLabel>Weight</FormLabel>
         <FieldGroup>
           <Input inputMode="decimal" defaultValue="12.5" />
           <Select aria-label="Unit">

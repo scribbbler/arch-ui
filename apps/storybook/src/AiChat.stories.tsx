@@ -12,15 +12,15 @@ import {
   type AiMessageStatus,
 } from '@superuikit/components';
 
-const questions = ['Which class is best for a beginner?', 'How long does a firing take?', 'Is the blue glaze safe for food?'];
+const questions = ['Where is my order?', 'How long does delivery take?', 'Can I still change my address?'];
 
-const answer = `A bisque firing takes about 10 hours. Then the kiln cools for another 12 hours, so you can collect your pots the next day.
+const answer = `Standard delivery takes about 3 days. We pack your order on the first day, so it arrives two days after that.
 
-A glaze firing is hotter and takes about 8 hours. It also needs a night to cool down.
+Express delivery costs more and takes 1 day. You can choose it when you pay.
 
-We fire on Tuesday and Friday. Put your pots on the shelf by the kiln before noon, and write your name under each one. Pots that are still damp wait for the next firing, because water in the clay can turn to steam and break them.
+We send orders from Monday to Friday. Place your order before noon, and check that your address is right. Orders that come in later wait for the next day, because the van leaves at one and we need time to pack them.
 
-You get a message when your pots are ready. We keep them for four weeks.`;
+You get a message when your order is on its way. You can return it for four weeks.`;
 
 interface Message {
   id: number;
@@ -30,7 +30,7 @@ interface Message {
 }
 
 /** Stands in for your own server. It brings the answer in small pieces. */
-function useStudioHelper(first: Message[] = []) {
+function useAssistant(first: Message[] = []) {
   const [messages, setMessages] = useState(first);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -58,27 +58,27 @@ function useStudioHelper(first: Message[] = []) {
   return { messages, ask, stop, isWorking };
 }
 
-function StudioHelper({ first, hasIntro = false }: { first?: Message[]; hasIntro?: boolean }) {
-  const { messages, ask, stop, isWorking } = useStudioHelper(first);
+function Assistant({ first, hasIntro = false }: { first?: Message[]; hasIntro?: boolean }) {
+  const { messages, ask, stop, isWorking } = useAssistant(first);
   const [showsIntro, setShowsIntro] = useState(hasIntro);
   return (
     <div style={{ blockSize: 'calc(100dvh - 2rem)' }}>
       <AiChat
-        label="Studio helper"
+        label="Help assistant"
         start={
           showsIntro ? (
             <AiIntro
-              title="Meet the studio helper"
-              can={['Find a class that suits you', 'Explain glazes, clay and firing', 'Tell you what is on the kiln calendar']}
-              cannot={['Book or cancel for you', 'See your photos or messages']}
+              title="Meet the help assistant"
+              can={['Find an order or an invoice', 'Explain delivery, returns and payment', 'Tell you when your order arrives']}
+              cannot={['Order or cancel for you', 'See your photos or messages']}
               onDone={() => setShowsIntro(false)}
             >
               It can make mistakes. We read some conversations to make it better, without names.
             </AiIntro>
           ) : (
             <AiStart
-              title="Ask the studio helper"
-              description="It knows our classes, wheels, glazes and kiln times."
+              title="Ask the help assistant"
+              description="It knows our products, prices, delivery and returns."
               suggestions={questions}
               onSelect={ask}
             />
@@ -86,7 +86,7 @@ function StudioHelper({ first, hasIntro = false }: { first?: Message[]; hasIntro
         }
         prompt={
           <AiPrompt
-            label="Ask about classes, wheels or glazes"
+            label="Ask about orders, invoices or your account"
             note="AI can make mistakes. Check what matters."
             onSend={ask}
             isWorking={isWorking}
@@ -98,7 +98,7 @@ function StudioHelper({ first, hasIntro = false }: { first?: Message[]; hasIntro
           <AiMessage
             key={id}
             from={from}
-            name={from === 'ai' ? 'Studio helper' : undefined}
+            name={from === 'ai' ? 'Help assistant' : undefined}
             status={status}
             actions={from === 'ai' && status === 'done' && <AiFeedback onComment={() => undefined} />}
           >
@@ -113,31 +113,31 @@ function StudioHelper({ first, hasIntro = false }: { first?: Message[]; hasIntro
 const meta = {
   title: 'AI/AiChat',
   component: AiChat,
-  args: { label: 'Studio helper' },
+  args: { label: 'Help assistant' },
 } satisfies Meta<typeof AiChat>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Start: Story = { render: () => <StudioHelper /> };
-export const FirstTime: Story = { render: () => <StudioHelper hasIntro /> };
+export const Start: Story = { render: () => <Assistant /> };
+export const FirstTime: Story = { render: () => <Assistant hasIntro /> };
 
 const conversation: Message[] = [
-  { id: 0, from: 'person', text: 'How long does a firing take?', status: 'done' },
+  { id: 0, from: 'person', text: 'How long does delivery take?', status: 'done' },
   { id: 1, from: 'ai', text: answer, status: 'done' },
 ];
-export const Conversation: Story = { render: () => <StudioHelper first={conversation} /> };
+export const Conversation: Story = { render: () => <Assistant first={conversation} /> };
 
 const many = Array.from({ length: 200 }, (_, id): Message => ({ ...conversation[id % 2], id }));
-export const ManyMessages: Story = { render: () => <StudioHelper first={many} /> };
+export const ManyMessages: Story = { render: () => <Assistant first={many} /> };
 
 export const WaysIn: Story = {
   render: () => (
     <Stack gap="spacing-component-lg">
       <div>
-        <AiLauncher>Ask about this class</AiLauncher>
+        <AiLauncher>Ask about this order</AiLauncher>
       </div>
-      <AiLauncher kind="field">Ask about classes, wheels or glazes</AiLauncher>
+      <AiLauncher kind="field">Ask about orders, invoices or your account</AiLauncher>
     </Stack>
   ),
 };

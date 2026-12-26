@@ -84,5 +84,5 @@ const Moving = () => {
 export const StaysOnTheMap: Story = { render: () => <Moving /> };
 
 export const LongText: Story = {
-  args: { text: 'Kiln Street Community Pottery', detail: 'Next to the old mill, behind the bakery' },
+  args: { text: 'Mill Street Community Library', detail: 'Next to the station, behind the bakery' },
 };

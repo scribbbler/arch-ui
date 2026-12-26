@@ -57,15 +57,15 @@ export const DangerVariant: Story = {
 const base = { isOpen: false, onClose: () => {}, onConfirm: () => {} };
 
 export const OneButton: Story = {
-  args: { ...base, title: 'Your pots are done', children: 'Collect them from shelf 4 this week.', showCancel: false, confirmLabel: 'Got it', size: 'small' },
+  args: { ...base, title: 'Your order is ready', children: 'Collect it from the front desk this week.', showCancel: false, confirmLabel: 'Got it', size: 'small' },
 };
 
 export const ThreeButtons: Story = {
-  args: { ...base, title: 'Save your recipe?', children: 'You changed the glaze.', alternativeLabel: 'Don’t save', onAlternative: () => {}, confirmLabel: 'Save' },
+  args: { ...base, title: 'Save your report?', children: 'You changed the title.', alternativeLabel: 'Don’t save', onAlternative: () => {}, confirmLabel: 'Save' },
 };
 
 export const InACorner: Story = {
-  args: { ...base, title: 'How was your class?', placement: 'bottom-end', isBlocking: false, size: 'small', cancelLabel: 'Not now', confirmLabel: 'Rate it' },
+  args: { ...base, title: 'How was your delivery?', placement: 'bottom-end', isBlocking: false, size: 'small', cancelLabel: 'Not now', confirmLabel: 'Rate it' },
 };
 
 export const AtTheBottom: Story = {

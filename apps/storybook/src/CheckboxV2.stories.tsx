@@ -60,5 +60,5 @@ export const Error: Story = {
 };
 
 export const KeepsItsOwnValue: Story = {
-  args: { checked: undefined, defaultChecked: true, label: 'Bring my own apron' },
+  args: { checked: undefined, defaultChecked: true, label: 'Send me a copy' },
 };

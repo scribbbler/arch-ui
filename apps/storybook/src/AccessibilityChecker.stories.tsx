@@ -15,7 +15,7 @@ export const WithProblems: Story = {
   render: (args) => (
     <>
       <main>
-        <h1>Classes</h1>
+        <h1>Orders</h1>
         <p style={{ color: '#bbbbbb' }}>Words that are hard to read</p>
         <button type="button" />
         <input />
@@ -28,7 +28,7 @@ export const WithProblems: Story = {
 export const NothingFound: Story = {
   render: (args) => (
     <>
-      <main><h1>Classes</h1></main>
+      <main><h1>Orders</h1></main>
       <AccessibilityChecker {...args} />
     </>
   ),

@@ -54,19 +54,19 @@ export const WithActiveItem: Story = {
 export const WithMenus: Story = {
   args: {
     logo: <DeployedCodeIcon />,
-    title: 'Kiln Street',
+    title: 'Workspace',
     hasPhoneMenu: true,
     items: [
       { label: 'Home', href: '#', active: true },
       {
-        label: 'Classes',
+        label: 'Finance',
         items: [
-          { label: 'Raku', href: '#raku', description: 'Hot, fast and smoky' },
-          { label: 'Glazing', href: '#glazing', description: 'Color for your bowls' },
+          { label: 'Invoices', href: '#invoices', description: 'Sent, paid and overdue' },
+          { label: 'Reports', href: '#reports', description: 'Sales for every month' },
         ],
       },
-      { label: 'Teachers', href: '#teachers' },
+      { label: 'Team', href: '#team' },
     ],
-    person: { name: 'Ada Clay', description: 'Kiln Street, North', items: [{ label: 'Your bookings' }, { label: 'Sign out' }] },
+    person: { name: 'Ada Reed', description: 'Design team', items: [{ label: 'Your orders' }, { label: 'Sign out' }] },
   },
 };

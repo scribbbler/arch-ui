@@ -144,9 +144,9 @@ export const FileList: Story = {
     onRemove: () => {},
     onRetry: () => {},
     items: [
-      { id: '1', name: 'celadon-cup.jpg', size: 1400000 },
-      { id: '2', name: 'tall-vase.jpg', size: 3200000, status: 'uploading', progress: 62 },
-      { id: '3', name: 'glaze-recipe.pdf', size: 210000, status: 'failed', error: 'You went offline.' },
+      { id: '1', name: 'team-photo.jpg', size: 1400000 },
+      { id: '2', name: 'front-door.jpg', size: 3200000, status: 'uploading', progress: 62 },
+      { id: '3', name: 'invoice-march.pdf', size: 210000, status: 'failed', error: 'You went offline.' },
       { id: '4', name: 'notes.txt', size: 900, status: 'waiting' },
     ],
   },
@@ -179,9 +179,9 @@ function PretendUpload() {
 export const WithProgress: Story = { render: () => <PretendUpload /> };
 
 const photos = [
-  { id: '1', name: 'celadon-cup.jpg', size: 1400000 },
-  { id: '2', name: 'tall-vase.jpg', size: 3200000, status: 'uploading' as const, progress: 62 },
-  { id: '3', name: 'moon-jar-with-a-long-name.jpg', size: 210000, status: 'failed' as const },
+  { id: '1', name: 'team-photo.jpg', size: 1400000 },
+  { id: '2', name: 'front-door.jpg', size: 3200000, status: 'uploading' as const, progress: 62 },
+  { id: '3', name: 'summer-picnic-with-a-long-name.jpg', size: 210000, status: 'failed' as const },
 ];
 const nothing = () => undefined;
 

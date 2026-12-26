@@ -51,11 +51,11 @@ export const CustomSize: Story = {
 export const LevelByNesting: Story = {
   render: () => (
     <>
-      <Heading id="studio">Kiln Street (h1)</Heading>
+      <Heading id="help">Help center (h1)</Heading>
       <HeadingSection>
-        <Heading>Classes (h2)</Heading>
+        <Heading>Orders (h2)</Heading>
         <HeadingSection>
-          <Heading>Wheel throwing (h3)</Heading>
+          <Heading>Cancel an order (h3)</Heading>
         </HeadingSection>
       </HeadingSection>
     </>

@@ -84,5 +84,5 @@ export const Accessibility: Story = {
 };
 
 export const KeepsItsOwnValue: Story = {
-  args: { checked: undefined, defaultChecked: true, children: 'Bring my own apron' },
+  args: { checked: undefined, defaultChecked: true, children: 'Send me a copy' },
 };

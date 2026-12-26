@@ -48,13 +48,13 @@ export const CustomSize: Story = {
 };
 
 export const HeaderAndFooter: Story = {
-  args: { isOpen: false, onClose: () => {}, title: 'Filter classes', footer: <button>Show 12 classes</button> },
+  args: { isOpen: false, onClose: () => {}, title: 'Filter orders', footer: <button>Show 12 orders</button> },
 };
 
 export const NextToThePage: Story = {
-  args: { isOpen: false, onClose: () => {}, title: 'Filter classes', isBlocking: false },
+  args: { isOpen: false, onClose: () => {}, title: 'Filter orders', isBlocking: false },
 };
 
 export const UnsavedChanges: Story = {
-  args: { isOpen: false, onClose: () => {}, title: 'Edit recipe', hasUnsavedChanges: true },
+  args: { isOpen: false, onClose: () => {}, title: 'Edit report', hasUnsavedChanges: true },
 };

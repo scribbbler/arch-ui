@@ -2,6 +2,7 @@ import { useState } from 'react';
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { BottomNavigation } from '@superuikit/components';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { HomeIcon } from '@superuikit/icons/HomeIcon';
 import { NotificationsIcon } from '@superuikit/icons/NotificationsIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
@@ -49,7 +50,7 @@ export const MorePlaces: Story = {
       { key: 'search', label: 'Search', icon: <SearchIcon /> },
       { key: 'notifications', label: 'Alerts', icon: <NotificationsIcon />, badge: 3 },
       { key: 'profile', label: 'Profile', icon: <PersonIcon />, badge: true },
-      { key: 'classes', label: 'Classes', icon: <HomeIcon /> },
+      { key: 'files', label: 'Files', icon: <FolderIcon /> },
     ],
   },
   render: function Render(args) {

@@ -55,10 +55,10 @@ export const NoSidebar: Story = {
 
 const page = (sidebar?: string) => (
   <>
-    <LayoutHeader>Kiln Street</LayoutHeader>
+    <LayoutHeader>Workspace</LayoutHeader>
     {sidebar && <LayoutSidebar>{sidebar}</LayoutSidebar>}
     <LayoutContent>
-      <div style={sectionStyle('var(--color-background-muted)')}>The classes of this week</div>
+      <div style={sectionStyle('var(--color-background-muted)')}>The orders of this week</div>
     </LayoutContent>
     <LayoutFooter>Open until 8</LayoutFooter>
   </>
@@ -68,4 +68,4 @@ export const FluidMargins: Story = { args: { margins: 'fluid', children: page() 
 
 export const FixedMargins: Story = { args: { margins: 'fixed', children: page() } };
 
-export const StackedOnAPhone: Story = { args: { margins: 'fluid', stackBelow: 'large', children: page('Classes, Shop, About us') } };
+export const StackedOnAPhone: Story = { args: { margins: 'fluid', stackBelow: 'large', children: page('Orders, Shop, About us') } };

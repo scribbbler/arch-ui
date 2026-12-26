@@ -24,13 +24,13 @@ const Buttons = () => {
       <Button kind="secondary" onClick={() => announce('2 photos added')}>Say an update</Button>
       <Button
         kind="secondary"
-        onClick={() => announce('Connection lost. Your recipe is not saved.', { isUrgent: true })}
+        onClick={() => announce('Connection lost. Your report is not saved.', { isUrgent: true })}
       >
         Say something urgent
       </Button>
       <Button
         kind="secondary"
-        onClick={() => ['Mug moved to place 1', 'Bowl moved to place 2'].forEach((text) => announce(text))}
+        onClick={() => ['Invoice moved to place 1', 'Report moved to place 2'].forEach((text) => announce(text))}
       >
         Say two updates at once
       </Button>
@@ -47,7 +47,7 @@ const DialogExample = () => {
       <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
       <Dialog
         isOpen={isOpen}
-        title="Photos of your bowl"
+        title="Project photos"
         confirmLabel="Done"
         onClose={() => setIsOpen(false)}
         onConfirm={() => setIsOpen(false)}

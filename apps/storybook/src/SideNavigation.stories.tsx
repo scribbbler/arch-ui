@@ -88,12 +88,12 @@ export const WithHeaderFooter: Story = {
 
 export const LongMenu: Story = {
   args: {
-    activeItemId: 'class-60',
-    header: <strong>Kiln Street</strong>,
+    activeItemId: 'project-60',
+    header: <strong>Workspace</strong>,
     items: Array.from({ length: 300 }, (_, index) => ({
-      itemId: `class-${index}`,
-      title: `Class ${index + 1}`,
-      ...(index === 58 && { content: <><strong>Raku</strong> for beginners</> }),
+      itemId: `project-${index}`,
+      title: `Project ${index + 1}`,
+      ...(index === 58 && { content: <><strong>Website</strong> for customers</> }),
     })),
   },
   render: (args) => (

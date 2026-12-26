@@ -96,7 +96,7 @@ export const GroupError: Story = {
   render: () => {
     const [size, setSize] = useState('');
     return (
-      <RadioGroup legend="Size of the bowl" name="bowl" value={size} onChange={setSize} required errorMessage={size ? undefined : 'Pick a size.'}>
+      <RadioGroup legend="Size of the box" name="box" value={size} onChange={setSize} required errorMessage={size ? undefined : 'Pick a size.'}>
         <RadioOptions />
       </RadioGroup>
     );

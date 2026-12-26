@@ -93,6 +93,6 @@ export const RowOnWideScreens: Story = {
     direction: { base: 'column', medium: 'row' },
     gap: { base: 'spacing-component-sm', medium: 'spacing-layout-content-gap' },
     align: { medium: 'center' },
-    children: ['Clay', 'Glaze', 'Firing'].map((label) => <Placeholder key={label} label={label} />),
+    children: ['Draft', 'Review', 'Publish'].map((label) => <Placeholder key={label} label={label} />),
   },
 };

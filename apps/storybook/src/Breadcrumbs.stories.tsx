@@ -67,6 +67,6 @@ export const ArrowSeparator: Story = {
 export const PlainStepAndLastSeparator: Story = {
   args: {
     hasLastSeparator: true,
-    items: [{ label: 'Kiln Street', href: '/' }, { label: 'Winter term' }, { label: 'Raku for beginners' }],
+    items: [{ label: 'Home', href: '/' }, { label: 'Reports' }, { label: 'Sales in March' }],
   },
 };

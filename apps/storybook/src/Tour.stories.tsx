@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Button, Inline, Tour, type TourProps } from '@superuikit/components';
 
 const steps: TourProps['steps'] = [
-  { title: 'Welcome to Kiln Street', content: 'A quick look around. You can leave at any time.' },
-  { title: 'Find a class', content: 'Search by day, teacher or technique.', target: '#tour-find' },
-  { title: 'Your bookings', content: 'Change or cancel a class here.', target: '#tour-bookings' },
+  { title: 'Welcome', content: 'A quick look around. You can leave at any time.' },
+  { title: 'Find an order', content: 'Search by name, date or status.', target: '#tour-find' },
+  { title: 'Your invoices', content: 'Pay or download an invoice here.', target: '#tour-invoices' },
 ];
 
 const Example = (args: TourProps) => {
@@ -13,8 +13,8 @@ const Example = (args: TourProps) => {
   return (
     <Inline gap="spacing-component-lg">
       <Button onClick={() => setIsOpen(true)}>Show me around</Button>
-      <Button id="tour-find" kind="secondary">Find a class</Button>
-      <Button id="tour-bookings" kind="secondary">Bookings</Button>
+      <Button id="tour-find" kind="secondary">Find an order</Button>
+      <Button id="tour-invoices" kind="secondary">Invoices</Button>
       <Tour {...args} isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </Inline>
   );
@@ -34,7 +34,7 @@ export const FirstStep: Story = {};
 export const MiddleStep: Story = { args: { defaultStep: 1 } };
 export const LastStep: Story = { args: { defaultStep: 2 } };
 export const Tip: Story = {
-  args: { steps: [{ title: 'New: bookings', content: 'See all your classes in one place.', target: '#tour-bookings' }] },
+  args: { steps: [{ title: 'New: invoices', content: 'See all your invoices in one place.', target: '#tour-invoices' }] },
 };
 export const DontShowAgain: Story = { args: { defaultStep: 1, showDontShowAgain: true } };
 export const MissingTarget: Story = {

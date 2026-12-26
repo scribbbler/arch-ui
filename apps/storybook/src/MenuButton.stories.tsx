@@ -31,7 +31,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const IconOnly: Story = {
-  args: { children: <MoreHorizIcon />, 'aria-label': 'More for Raku firing', showArrow: false, shape: 'circle' },
+  args: { children: <MoreHorizIcon />, 'aria-label': 'More for Sales report', showArrow: false, shape: 'circle' },
 };
 
 export const OnOffAndChooseOne: Story = {
@@ -47,7 +47,7 @@ export const OnOffAndChooseOne: Story = {
           {
             type: 'group',
             label: 'Sort by',
-            items: ['Day', 'Teacher', 'Price'].map((label) => ({
+            items: ['Day', 'Name', 'Price'].map((label) => ({
               type: 'radio' as const,
               label,
               checked: label === sort,
@@ -63,7 +63,7 @@ export const OnOffAndChooseOne: Story = {
 };
 
 export const Long: Story = {
-  args: { children: 'Teacher', items: Array.from({ length: 30 }, (_, index) => ({ label: `Teacher ${index + 1}` })) },
+  args: { children: 'Person', items: Array.from({ length: 30 }, (_, index) => ({ label: `Person ${index + 1}` })) },
 };
 
 export const Empty: Story = { args: { children: 'Saved searches', items: [], labels: { empty: 'No saved searches' } } };
