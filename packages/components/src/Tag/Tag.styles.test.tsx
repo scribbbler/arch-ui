@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
 import { contrast, type Theme } from '../test-utils/contrast';
+import { Combobox } from '../Combobox';
 import { Tag, type TagVariant } from './Tag';
 
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
@@ -25,6 +26,20 @@ describe('Tag styles', () => {
     expect(resolveStyle(tag, 'height')).toBe('var(--tag-height-small)');
     expect(resolveStyle(tag, 'padding-inline')).toBe('var(--tag-padding-x-small)');
     expect(resolveStyle(tag, 'border-radius')).toBe('var(--tag-radius)');
+  });
+
+  it('has no space around it, so it lines up with what is above and below', () => {
+    render(<Tag data-testid="tag">Design</Tag>);
+    const tag = screen.getByTestId('tag');
+    expect(resolveStyle(tag, 'margin')).toBe('');
+    expect(resolveStyle(tag, 'max-inline-size')).toBe('min(var(--superui-tag-max-width, 100%), 100%)');
+  });
+
+  it('gets its room from the field in a Combobox', () => {
+    render(<Combobox multi aria-label="Topics" options={[{ id: 'art', label: 'Art' }]} value={['art']} onChange={() => undefined} />);
+    const box = screen.getByText('Art').closest('.superui-combobox__control') as HTMLElement;
+    const resolve = createStyleResolver(['Combobox/Combobox.css']);
+    expect(resolve(box, 'gap')).toBe('var(--spacing-control-gap)');
   });
 
   it('keeps the remove button inside the tag', () => {
