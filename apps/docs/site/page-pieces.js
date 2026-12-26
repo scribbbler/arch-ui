@@ -6,6 +6,7 @@
  *   <TokenTable />
  *   <ComponentStatus />
  *   <ComponentChanges />
+ *   <TokenFigure name="EasingCurves" tokens="motion-semantic-easing-*" />, a picture with the values of these tokens
  *
  * They are about the component of the page. `components="Modal, Button"` names other folders
  * in packages/components/src.
@@ -14,7 +15,7 @@ import path from 'node:path';
 import { getChanges } from './changes.js';
 import { getPageComponents } from './component-groups.js';
 import { describePage } from './components.js';
-import { isColorToken, listTokens, lookUp } from './css-values.js';
+import { findTokens, isColorToken, listTokens, lookUp } from './css-values.js';
 import { DOCS } from './front-matter.js';
 
 const STATUS_TEXTS = {
@@ -163,7 +164,13 @@ function createChanges(_, folders) {
   ]);
 }
 
-const PIECES = { SpecTable: createSpecTable, TokenTable: createTokenTable, ComponentStatus: createStatus, ComponentChanges: createChanges };
+/** The picture itself comes from src/components/Figures, and the page imports it. */
+function createTokenFigure({ name, tokens }) {
+  const values = Object.fromEntries(tokens.split(/\s+/).flatMap(findTokens));
+  return [{ type: 'mdxJsxFlowElement', name, attributes: [{ type: 'mdxJsxAttribute', name: 'values', value: JSON.stringify(values) }], children: [] }];
+}
+
+const PIECES = { TokenFigure: createTokenFigure, SpecTable: createSpecTable, TokenTable: createTokenTable, ComponentStatus: createStatus, ComponentChanges: createChanges };
 
 /** The settings of a tag. They are plain values from our own pages, never something to run. */
 function readSettings({ attributes }) {

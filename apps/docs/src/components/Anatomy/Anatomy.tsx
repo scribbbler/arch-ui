@@ -47,11 +47,24 @@ export default function Anatomy({ title, drawings }: { title: string; drawings: 
           ))}
         </div>
       </div>
-      <ol className="docs-anatomy__parts">
+      <ol
+        className={`docs-anatomy__parts${parts.some(({ need, detail }) => need || detail) ? '' : ' docs-anatomy__parts--plain'}`}
+      >
         {parts.map((part) => (
           <li key={part.name}>
             <strong>{part.name}</strong>{' '}
-            <span className={`docs-anatomy__word docs-anatomy__word--${part.need}`}>{NEED_WORDS[part.need]}</span>{' '}
+            {part.detail && (
+              <>
+                <span className="docs-anatomy__word">{part.detail}</span>{' '}
+              </>
+            )}
+            {part.need && (
+              <>
+                <span className={`docs-anatomy__word docs-anatomy__word--${part.need}`}>
+                  {NEED_WORDS[part.need]}
+                </span>{' '}
+              </>
+            )}
             <span className="docs-anatomy__use">
               {part.use}
               {getExceptions(drawings, part)}

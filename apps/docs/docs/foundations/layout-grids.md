@@ -12,6 +12,8 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Box } from '../../../../packages/components/src/Box';
 import { Grid } from '../../../../packages/components/src/Grid';
+import Anatomy from '@site/src/components/Anatomy';
+import { gridParts, GridSizes, GridSpans, GridWidths } from '@site/src/components/Figures/GridFigures';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
@@ -29,11 +31,11 @@ Columns help things line up. People find their way faster on a page where edges 
 
 ## Anatomy
 
-- **Columns** hold the content. They get wider with the screen.
-- **Gaps** are the space between columns. They stay the same.
-- **Margins** are the space on both sides of the page.
+<Anatomy title="A page" drawings={gridParts} />
 
 ## Recommended grid
+
+<GridSizes />
 
 | Screen | Columns | Gap | Margins |
 |--------|---------|-----|---------|
@@ -63,6 +65,18 @@ You don't need all six. Most pages change once or twice.
 ### Mobile first
 
 Put everything in one column first, in the order people need it. Then see what can go side by side.
+
+### Spans
+
+Content can take one column or several. Leave some empty to keep a text short, or to let one thing stand out.
+
+<GridSpans />
+
+### Fluid and fixed
+
+A fluid page fills the screen. It suits tables, maps and tools. A fixed page stops at 1280px and sits in the middle. It suits reading.
+
+<GridWidths />
 
 ### Container width
 

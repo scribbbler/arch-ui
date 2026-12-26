@@ -30,6 +30,7 @@ export default [
         use: 'Points at a place.',
         find: '.superui-map-label__pointer',
         side: 'bottom',
+        isJoined: true,
       },
     ],
   },

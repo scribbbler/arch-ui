@@ -71,6 +71,10 @@
   contain: layout;
 }
 
+.docs-anatomy__stage--xsmall {
+  inline-size: var(--size-container-xsmall);
+}
+
 .docs-anatomy__stage--small {
   inline-size: var(--size-container-small);
 }
@@ -87,6 +91,11 @@
   inline-size: 100%;
 }
 
+/* A table takes the color of the page. On the gray here it needs its own. */
+.docs-anatomy__stage .superui-table-wrapper {
+  background-color: var(--color-background-default);
+}
+
 /* A ratio, so there is no token for it. */
 .docs-anatomy__stage--scale-medium {
   zoom: 1.5;
@@ -96,18 +105,14 @@
   zoom: 2;
 }
 
+.docs-anatomy__stage--scale-xlarge {
+  zoom: 3;
+}
+
 /* On the smallest phones the component is drawn smaller, so its parts keep their places. */
 @container (width < 320px) {
   .docs-anatomy__stage {
     zoom: 0.75;
-  }
-
-  .docs-anatomy__stage--scale-medium {
-    zoom: 1.125;
-  }
-
-  .docs-anatomy__stage--scale-large {
-    zoom: 1.5;
   }
 }
 
@@ -191,6 +196,15 @@
   stroke-linejoin: round;
 }
 
+/* The space that a size is about. It is a tint, so the edge and the corners of the component show
+   through, on white and on black. */
+.docs-anatomy__area {
+  fill: var(--color-blue-400);
+  fill-opacity: var(--opacity-60);
+  stroke: currentColor;
+  stroke-width: var(--border-width-default);
+}
+
 .docs-anatomy__edge {
   stroke: var(--color-background-subtle);
   stroke-width: var(--border-width-thick);
@@ -199,6 +213,12 @@
 .docs-anatomy__line {
   stroke: currentColor;
   stroke-width: var(--border-width-strong);
+}
+
+/* The end of a line inside a part. */
+.docs-anatomy__point {
+  fill: currentColor;
+  stroke: var(--color-background-subtle);
 }
 
 .docs-anatomy__label,
@@ -248,6 +268,10 @@
     grid-template-columns: var(--size-column-medium) var(--size-container-xxsmall) 1fr;
     gap: var(--spacing-component-md);
   }
+
+  .docs-anatomy ol.docs-anatomy__parts--plain li {
+    grid-template-columns: var(--size-column-medium) 1fr;
+  }
 }
 
 /* ─── Too narrow for names beside it: numbers, which the list explains ────────── */
@@ -284,6 +308,10 @@
 
   .docs-anatomy__stage--scale-large {
     zoom: 1.5;
+  }
+
+  .docs-anatomy__stage--scale-xlarge {
+    zoom: 2;
   }
 
   /* Still there to be measured, but not shown. */

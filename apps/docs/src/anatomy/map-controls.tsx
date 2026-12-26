@@ -27,6 +27,7 @@ export default [
         use: 'Shows a smaller area.',
         find: '.superui-map-controls__set:nth-child(3) .superui-button',
         side: 'end',
+        isJoined: true,
       },
       {
         name: 'Zoom out button',
@@ -34,6 +35,7 @@ export default [
         use: 'Shows a larger area.',
         find: '.superui-map-controls__set:nth-child(3) .superui-button:last-of-type',
         side: 'end',
+        isJoined: true,
       },
     ],
   },

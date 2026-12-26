@@ -22,6 +22,8 @@ export interface Placed {
   y: number;
   /** The line from the part to the label. */
   line: string;
+  /** Where that line begins, at the part. */
+  start: { x: number; y: number };
 }
 
 /** Space between the component and a label, between two labels in a row, and between two in a column. */
@@ -101,7 +103,9 @@ export function placeLabels(items: Item[], component: Rect, { reach, rowGap, col
         ? `M${point(tick, first)}L${point(stub, first)}L${point(stub, last)}L${point(tick, last)}M${point(stub, middle)}${toLabel}`
         : `M${point(from, start)}${toLabel}`;
       const near = end + out * AIR;
-      placed[index] = isAcross ? { x: middles[at], y: near, line } : { x: near, y: middles[at], line };
+      placed[index] = isAcross
+        ? { x: middles[at], y: near, line, start: { x: start, y: from } }
+        : { x: near, y: middles[at], line, start: { x: from, y: start } };
     });
   }
   return placed;

@@ -1,24 +1,37 @@
 import React from 'react';
-import { CheckIcon } from '@superuikit/icons/CheckIcon';
+import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
 import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { GroupIcon } from '@superuikit/icons/GroupIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { MailIcon } from '@superuikit/icons/MailIcon';
+import { SettingsIcon } from '@superuikit/icons/SettingsIcon';
+import { Avatar } from '../../../../packages/components/src/Avatar';
+import { Inline } from '../../../../packages/components/src/Inline';
 import { SideNavigation } from '../../../../packages/components/src/SideNavigation';
 import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'small',
+    width: 'xsmall',
     show: () => (
       <SideNavigation
         aria-label="Pages"
-        activeItemId="files"
+        activeItemId="projects"
         onChange={nothing}
-        header="Website"
-        footer="Ada Reed"
+        header="Website team"
+        footer={
+          <Inline gap="spacing-component-sm">
+            <Avatar name="Ada Reed" size="small" />
+            Ada Reed
+          </Inline>
+        }
         items={[
-          { itemId: 'tasks', title: 'Tasks', icon: <CheckIcon />, badge: 4 },
-          { itemId: 'files', title: 'Files', icon: <FolderIcon /> },
+          { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
+          { itemId: 'projects', title: 'Projects', icon: <FolderIcon filled /> },
+          { itemId: 'messages', title: 'Messages', icon: <MailIcon />, badge: 4 },
+          { itemId: 'reports', title: 'Reports', icon: <DescriptionIcon /> },
           { itemId: 'team', title: 'Team', icon: <GroupIcon /> },
+          { itemId: 'settings', title: 'Settings', icon: <SettingsIcon /> },
         ]}
       />
     ),
@@ -38,17 +51,17 @@ export default [
         side: 'start',
       },
       {
-        name: 'Badge',
-        need: 'optional',
-        use: 'Says how many things wait there.',
-        find: '.superui-side-navigation__badge',
-        side: 'end',
-      },
-      {
         name: 'Current item',
         need: 'required',
         use: 'The page people are on.',
         find: '.superui-side-navigation__item--active',
+        side: 'start',
+      },
+      {
+        name: 'Badge',
+        need: 'optional',
+        use: 'Says how many things wait there.',
+        find: '.superui-side-navigation__badge',
         side: 'end',
       },
       {

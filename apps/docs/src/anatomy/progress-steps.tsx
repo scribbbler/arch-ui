@@ -5,6 +5,7 @@ import type { AnatomyData } from '../components/Anatomy/types';
 export default [
   {
     width: 'large',
+    scale: 'medium',
     show: () => (
       <ProgressSteps
         aria-label="Order"

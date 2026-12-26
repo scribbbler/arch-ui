@@ -39,6 +39,7 @@ export default [
         use: 'Adds the spaces while people type.',
         find: '.superui-payment-card__input',
         side: 'top',
+        isJoined: true,
       },
       {
         name: 'Expiry date',
@@ -46,6 +47,7 @@ export default [
         use: 'The month and year.',
         find: '[autocomplete="cc-exp"]',
         side: 'bottom',
+        isJoined: true,
       },
       {
         name: 'Security code',
@@ -53,6 +55,7 @@ export default [
         use: 'The short code on the card.',
         find: '[autocomplete="cc-csc"]',
         side: 'bottom',
+        isJoined: true,
       },
     ],
   },

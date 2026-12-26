@@ -13,7 +13,7 @@ export default [
         activeValue="anatomy-files"
         onChange={nothing}
         tabs={[
-          { value: 'anatomy-files', label: 'Files', artwork: <FolderIcon />, content: 'Three files, all up to date.' },
+          { value: 'anatomy-files', label: 'Files', artwork: <FolderIcon filled />, content: 'Three files, all up to date.' },
           { value: 'anatomy-tasks', label: 'Tasks', badge: <Badge>4</Badge>, content: '' },
           { value: 'anatomy-team', label: 'Team', content: '' },
         ]}

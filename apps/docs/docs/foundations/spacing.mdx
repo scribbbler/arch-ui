@@ -20,6 +20,8 @@ import { Input } from '../../../../packages/components/src/Input';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
 import { ThemeProvider, LightTheme } from '../../../../packages/components/src/Theme';
+import Anatomy from '@site/src/components/Anatomy';
+import { SpacingScale, spacingParts } from '@site/src/components/Figures/FoundationFigures';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample, Spaces } from '@site/src/components/Samples';
 
@@ -49,7 +51,11 @@ Placing things in columns? Go to [Layout grids](/foundations/layout-grids).
 
 Things that belong together sit close. Things that don't are further apart. People see it before they read a word.
 
+<Anatomy title="Two cards" drawings={spacingParts} />
+
 ## Sizes
+
+<TokenFigure name="SpacingScale" tokens="spacing-component-* spacing-layout-section-gap" />
 
 | Size | Choose it for |
 |------|---------------|

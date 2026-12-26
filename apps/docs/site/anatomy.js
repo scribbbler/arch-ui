@@ -22,11 +22,13 @@ const WITHOUT_DRAWING = {
   'table-data': 'It is code that sorts and filters. The table is that of Table.',
 };
 
-const listDrawings = () =>
+const listFiles = (folder) =>
   fs
-    .readdirSync(ANATOMY)
+    .readdirSync(folder)
     .filter((name) => /^[^.].*\.tsx$/.test(name))
     .map((name) => name.replace(/\.tsx$/, ''));
+
+const listDrawings = () => listFiles(ANATOMY);
 
 const importNode = (names) => ({
   type: 'mdxjsEsm',
@@ -56,24 +58,26 @@ const expression = (name) => ({
   },
 });
 
-const drawing = (title) => ({
+/** `<Name title="Button" data={code} />` */
+const element = (name, attributes) => ({
   type: 'mdxJsxFlowElement',
-  name: 'PageAnatomy',
-  attributes: [
-    { type: 'mdxJsxAttribute', name: 'title', value: title },
-    { type: 'mdxJsxAttribute', name: 'drawings', value: expression('anatomyOfThisPage') },
-  ],
+  name,
+  attributes: Object.entries(attributes).map(([key, value]) => ({ type: 'mdxJsxAttribute', name: key, value })),
   children: [],
 });
 
 const isHeading = (node, depth = 6) => node.type === 'heading' && node.depth <= depth;
 const getText = (node) => node.value ?? node.children?.map(getText).join('') ?? '';
 
-/** Adds it after the section "Anatomy", wherever that is. */
-function addToSection(parent, node) {
+/** Adds it to the section whose heading is like `title`, wherever that is: at the end, or right under the heading. */
+function addToSection(parent, title, node, isFirst = false) {
   const children = parent.children ?? [];
-  const start = children.findIndex((child) => isHeading(child) && /^Anatomy\b/.test(getText(child)));
-  if (start < 0) return children.some((child) => addToSection(child, node));
+  const start = children.findIndex((child) => isHeading(child) && title.test(getText(child)));
+  if (start < 0) return children.some((child) => addToSection(child, title, node, isFirst));
+  if (isFirst) {
+    children.splice(start + 1, 0, node);
+    return true;
+  }
   const length = children.slice(start + 1).findIndex((child) => isHeading(child, children[start].depth));
   children.splice(length < 0 ? children.length : start + 1 + length, 0, node);
   return true;
@@ -97,8 +101,11 @@ function anatomy() {
   return (tree, file) => {
     const page = path.relative(path.join(DOCS, 'components'), file.path).replace(/\.mdx?$/, '');
     if (!drawn.has(page)) return;
-    const node = drawing(file.data.frontMatter?.title ?? page);
-    if (!addToSection(tree, node) && !addSection(tree, node))
+    const node = element('PageAnatomy', {
+      title: file.data.frontMatter?.title ?? page,
+      drawings: expression('anatomyOfThisPage'),
+    });
+    if (!addToSection(tree, /^Anatomy\b/, node) && !addSection(tree, node))
       throw new Error(`${page}.mdx has no place for its anatomy: no such section, and no specs.`);
     tree.children.unshift(
       importNode({ PageAnatomy: '@site/src/components/Anatomy', anatomyOfThisPage: `@site/src/anatomy/${page}` }),
@@ -106,4 +113,4 @@ function anatomy() {
   };
 }
 
-export { ANATOMY, WITHOUT_DRAWING, anatomy, listDrawings };
+export { ANATOMY, WITHOUT_DRAWING, addToSection, anatomy, element, expression, importNode, listDrawings, listFiles };

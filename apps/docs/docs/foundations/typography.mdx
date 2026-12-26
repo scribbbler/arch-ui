@@ -18,6 +18,8 @@ import { Heading } from '../../../../packages/components/src/Heading';
 import { Label } from '../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
+import Anatomy from '@site/src/components/Anatomy';
+import { TextAnatomy, hierarchyParts } from '@site/src/components/Figures/FoundationFigures';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
@@ -37,6 +39,10 @@ Looking for what to write, not how it looks? Go to [Writing](/foundations/writin
 </Sample>
 
 Big and bold says what it is about. Plain text explains. Small text adds a detail.
+
+## Anatomy
+
+<TextAnatomy />
 
 ## Types
 
@@ -78,6 +84,10 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 Here every letter and number is equally wide, so prices and times line up.
 
 ## Guidelines
+
+### Hierarchy
+
+<Anatomy title="A page" drawings={hierarchyParts} />
 
 ### Number of sizes
 

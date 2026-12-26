@@ -7,7 +7,12 @@ export type Need = 'required' | 'optional' | 'recommended';
 export interface AnatomyPart {
   /** The same part has the same name on every page, such as "Label" or "Leading icon". */
   name: string;
-  need: Need;
+  /** Not for the parts of a layout, such as its columns. */
+  need?: Need;
+  /** Words in the place of `need`, such as the size of a space. */
+  detail?: string;
+  /** Marks a space or a size of the part, instead of its outline. */
+  area?: Area;
   /** What it is for, in one short sentence. */
   use: string;
   /** A selector for the part in the drawn component. The first match counts. */
@@ -20,6 +25,35 @@ export interface AnatomyPart {
   isEvery?: boolean;
   /** Draws a bracket along the side instead of an outline. For a part that holds other parts. */
   isGroup?: boolean;
+  /**
+   * The part touches the next one, like two buttons in one set. An outline of its own would make
+   * them look apart, so only the line points into it.
+   */
+  isJoined?: boolean;
+}
+
+/**
+ * What a size is of: how high or wide the part is, the space inside it on one side, the space
+ * between its first two children, how round its first corner is, or all of it, such as an icon.
+ */
+export type Area = 'height' | 'width' | Side | 'gap' | 'corner' | 'whole';
+
+/** One size of a component. The number comes from its CSS, and is never written here. */
+export interface Measure {
+  /** Such as "Height" or "Side padding", like in the table of sizes. */
+  name: string;
+  /** The part, with all the classes that decide its size. Both the page and the build look it up. */
+  find: string;
+  /** The CSS property that sets the size, such as `min-block-size`. */
+  property: string;
+  area: Area;
+  side: Side;
+  narrowSide?: Side;
+}
+
+/** The component of one page with its sizes. */
+export interface MeasureDrawing extends Pick<AnatomyDrawing, 'show' | 'width' | 'scale'> {
+  measures: Measure[];
 }
 
 export interface AnatomyDrawing {
@@ -33,9 +67,9 @@ export interface AnatomyDrawing {
    */
   real?: () => ReactElement;
   /** How much room the component gets. Without it, it is as wide as it wants to be. */
-  width?: 'small' | 'medium' | 'large' | 'full';
+  width?: 'xsmall' | 'small' | 'medium' | 'large' | 'full';
   /** How much larger it is drawn, so small parts can be told apart. */
-  scale?: 'medium' | 'large';
+  scale?: 'medium' | 'large' | 'xlarge';
   parts: AnatomyPart[];
 }
 

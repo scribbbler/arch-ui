@@ -1,5 +1,5 @@
 import React from 'react';
-import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { AppNavBar } from '../../../../packages/components/src/AppNavBar';
 import type { AnatomyData } from '../components/Anatomy/types';
 
@@ -9,11 +9,12 @@ export default [
     show: () => (
       <AppNavBar
         aria-label="Pages"
-        title="Projects"
-        logo={<HomeIcon />}
+        title="Website"
+        logo={<FolderIcon filled />}
         items={[
-          { label: 'Tasks', href: '#', active: true },
-          { label: 'Team', href: '#' },
+          { label: 'Home', href: '#', active: true },
+          { label: 'Projects', href: '#' },
+          { label: 'Reports', href: '#' },
         ]}
         person={{ name: 'Mei Tanaka', items: [{ label: 'Sign out' }] }}
       />
