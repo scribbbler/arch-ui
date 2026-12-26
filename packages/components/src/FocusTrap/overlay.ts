@@ -13,10 +13,21 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]',
 ].join(', ');
 
-/** Finds the elements that Tab can reach, so tabindex="-1" is left out. */
+/** False for an element that people can't see or use: hidden itself, or inside something hidden. */
+function isShown(element: HTMLElement, container: HTMLElement) {
+  if (element.closest('[inert]') || getComputedStyle(element).visibility === 'hidden') return false;
+  /* It also knows about closed <details>. */
+  if (element.checkVisibility) return element.checkVisibility();
+  for (let item: Element | null = element; item && item !== container; item = item.parentElement) {
+    if (getComputedStyle(item).display === 'none') return false;
+  }
+  return true;
+}
+
+/** Finds the elements that Tab can reach, so tabindex="-1" and hidden ones are left out. */
 export const getFocusableElements = (container: HTMLElement) =>
   Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (element) => element.tabIndex >= 0
+    (element) => element.tabIndex >= 0 && isShown(element, container)
   );
 
 /**

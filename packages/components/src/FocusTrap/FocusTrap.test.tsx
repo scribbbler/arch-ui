@@ -238,3 +238,28 @@ describe('FocusTrap — unmounting', () => {
     expect(button('Elsewhere')).toHaveFocus();
   });
 });
+
+/* ─── Hidden controls ────────────────────────────────────────────────────────── */
+
+describe('FocusTrap — hidden controls', () => {
+  it.each([
+    ['display: none', { style: { display: 'none' } }],
+    ['visibility: hidden', { style: { visibility: 'hidden' as const } }],
+    ['inert', { inert: true }],
+  ])('skips a control in something with %s, at both ends', async (_, props) => {
+    const user = userEvent.setup();
+    render(
+      <FocusTrap active>
+        <div {...props}><button>Before</button></div>
+        <button>First</button>
+        <button>Last</button>
+        <div {...props}><button>After</button></div>
+      </FocusTrap>
+    );
+    await waitFor(() => expect(screen.getByText('First')).toHaveFocus());
+    await user.tab({ shift: true });
+    expect(screen.getByText('Last')).toHaveFocus();
+    await user.tab();
+    expect(screen.getByText('First')).toHaveFocus();
+  });
+});
