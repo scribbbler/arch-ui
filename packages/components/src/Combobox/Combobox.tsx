@@ -489,7 +489,7 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
     if (document.activeElement === inputRef.current) return;
     if (creatable && !onCreate && trimmed && !isFixed) add();
     /* Text that was only a search looks like an answer. */
-    else if (ownText) setOwnText('');
+    else if (ownText) changeText('');
   };
 
   /* Click outside to close */

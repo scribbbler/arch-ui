@@ -58,3 +58,12 @@ describe('CountryPicker', () => {
     expect(renderToString(<CountryPicker aria-label="Country" defaultValue="SE" />)).toContain('Sweden');
   });
 });
+
+it('has every country again after half a search', async () => {
+  render(<><CountryPicker aria-label="Country" locale="en" /><button type="button">Next</button></>);
+  await userEvent.type(screen.getByRole('combobox'), 'Franc');
+  await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+  expect(screen.getByRole('combobox')).toHaveValue('');
+  await userEvent.click(screen.getByRole('combobox'));
+  expect(screen.getByRole('option', { name: 'Germany' })).toBeInTheDocument();
+});

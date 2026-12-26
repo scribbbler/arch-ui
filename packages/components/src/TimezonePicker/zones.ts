@@ -110,10 +110,15 @@ function getAllZones(): TimezoneOption[] {
 export function getZones(list: TimezoneList): TimezoneOption[] {
   if (list === 'common') return COMMON_ZONES;
   if (list === 'all') return getAllZones();
-  return list
-    .map((zone) => (typeof zone === 'string' ? { id: zone } : zone))
-    .map(({ id, label }) => ({ id, label: label ?? COMMON_ZONES.find((zone) => zone.id === getNewId(id))?.label }))
-    .filter(({ id }) => isTimezone(id));
+  const zones = new Map<string, TimezoneOption>();
+  for (const zone of list) {
+    const { id: givenId, label }: TimezoneOption = typeof zone === 'string' ? { id: zone } : zone;
+    const id = getNewId(givenId);
+    /* The older and the newer spelling are one place, so the first counts. */
+    if (!isTimezone(id) || zones.has(id)) continue;
+    zones.set(id, { id, label: label ?? COMMON_ZONES.find((common) => common.id === id)?.label });
+  }
+  return [...zones.values()];
 }
 
 /* ─── Names and offsets ──────────────────────────────────────────────────────── */

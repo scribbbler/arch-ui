@@ -395,3 +395,23 @@ describe('TimezonePicker — zones', () => {
     top.mockRestore();
   });
 });
+
+describe('TimezonePicker — an older spelling in your own list', () => {
+  const zones = [{ id: 'Asia/Calcutta', label: 'Pune studio' }, { id: 'Asia/Kolkata', label: 'Again' }, 'Europe/Kiev'];
+
+  it('keeps your label, and has each place once', async () => {
+    render(<TimezonePicker aria-label="Timezone" zones={zones} value="Asia/Calcutta" />);
+    expect(screen.getByRole('combobox')).toHaveValue('Pune studio (UTC+05:30)');
+    await userEvent.click(screen.getByRole('combobox'));
+    expect(screen.getAllByRole('option')).toHaveLength(2);
+    expect(screen.getByRole('option', { selected: true })).toHaveTextContent('Pune studio');
+  });
+
+  it('gives the newer spelling', async () => {
+    const onChange = vi.fn();
+    render(<TimezonePicker aria-label="Timezone" zones={zones} onChange={onChange} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(screen.getByRole('option', { name: /Pune studio/ }));
+    expect(onChange).toHaveBeenCalledWith('Asia/Kolkata');
+  });
+});
