@@ -123,7 +123,7 @@
 }
 
 /* A panel sits where it is drawn, not on top of the page. */
-.docs-anatomy .docs-anatomy__in-place {
+:is(.docs-anatomy, .docs-figure) .docs-anatomy__in-place {
   position: relative;
   inset: auto;
   z-index: auto;

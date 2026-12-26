@@ -10,18 +10,17 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Box } from '../../../../packages/components/src/Box';
-import { Code } from '../../../../packages/components/src/Code';
-import { Display } from '../../../../packages/components/src/Display';
-import { Grid } from '../../../../packages/components/src/Grid';
-import { Heading } from '../../../../packages/components/src/Heading';
-import { Label } from '../../../../packages/components/src/Label';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
-import { Stack } from '../../../../packages/components/src/Stack';
 import Anatomy from '@site/src/components/Anatomy';
-import { TextAnatomy, hierarchyParts } from '@site/src/components/Figures/FoundationFigures';
+import {
+  DisplayStyles,
+  HeadingStyles,
+  NumberWidths,
+  ParagraphStyles,
+  TextAnatomy,
+  hierarchyParts,
+  introParts,
+} from '@site/src/components/Figures/TypeFigures';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
@@ -30,15 +29,7 @@ Looking for what to write, not how it looks? Go to [Writing](/foundations/writin
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample>
-  <Stack gap="spacing-component-sm">
-    <Heading level={2} size="medium">Plan your first project</Heading>
-    <Paragraph>Add the tasks, invite your team and choose a date. You can change everything later.</Paragraph>
-    <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
-  </Stack>
-</Sample>
-
-Big and bold says what it is about. Plain text explains. Small text adds a detail.
+<Anatomy title="A short text" drawings={introParts} />
 
 ## Anatomy
 
@@ -55,31 +46,19 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 
 ### Heading
 
-<Sample>
-  <Heading level={3} size="large">Large, for a page</Heading>
-  <Heading level={3} size="small">Small, for a smaller section</Heading>
-  <Heading level={3} size="xsmall">Extra small, for a card</Heading>
-</Sample>
+<TokenFigure name="HeadingStyles" tokens="typography-scale-heading-*" />
 
 ### Paragraph
 
-<Sample>
-  <Paragraph size="large">Large, for the first lines of a page.</Paragraph>
-  <Paragraph>Medium, for almost everything.</Paragraph>
-  <Paragraph size="small">Small, for notes and help.</Paragraph>
-  <Paragraph size="xsmall">Extra small, for the fine print.</Paragraph>
-</Sample>
+<TokenFigure name="ParagraphStyles" tokens="typography-scale-paragraph-*" />
 
 ### Display
 
-<Sample><Display size="xsmall">Made for everyone</Display></Sample>
+<TokenFigure name="DisplayStyles" tokens="typography-scale-display-*" />
 
 ### Monospaced numbers
 
-<Sample>
-  <Label isMono>18:45</Label>
-  <Label isMono>09:11</Label>
-</Sample>
+<NumberWidths />
 
 Here every letter and number is equally wide, so prices and times line up.
 

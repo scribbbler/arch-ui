@@ -15,7 +15,9 @@ import { Button } from '../../../../packages/components/src/Button';
 import { Card } from '../../../../packages/components/src/Card';
 import { Inline } from '../../../../packages/components/src/Inline';
 import { Tag } from '../../../../packages/components/src/Tag';
-import { ThemeProvider, createTheme } from '../../../../packages/components/src/Theme';
+import { Stack } from '../../../../packages/components/src/Stack';
+import { ThemeProvider, LightTheme, createTheme } from '../../../../packages/components/src/Theme';
+import { Example } from '@site/src/components/Figures/Figure';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample, Boxes } from '@site/src/components/Samples';
 
@@ -60,7 +62,12 @@ Something inside a card gets a smaller corner than the card. The two lines then 
 
 Corners say something about your product. Round feels friendly, and straight feels strict. Change them in one place.
 
-<Sample><Examples /><ThemeProvider theme={square}><Examples /></ThemeProvider></Sample>
+<ThemeProvider theme={LightTheme}><Example>
+  <Stack gap="spacing-component-lg">
+    <Examples />
+    <ThemeProvider theme={square}><Examples /></ThemeProvider>
+  </Stack>
+</Example></ThemeProvider>
 
 People's pictures stay round in this example, because only the first three corners changed.
 
