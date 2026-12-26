@@ -105,3 +105,16 @@ describe('Stepper — the rest', () => {
     expect(renderToString(<Bowls />)).toContain('role="spinbutton"');
   });
 });
+
+it('leaves out a number that is too long for a computer', async () => {
+  const onChange = vi.fn();
+  render(<Stepper isEditable defaultValue={2} onChange={onChange} />);
+  const field = screen.getByRole('spinbutton');
+  await userEvent.click(field);
+  await userEvent.clear(field);
+  await userEvent.type(field, '1e999');
+  expect(field).toBeInvalid();
+  await userEvent.tab();
+  expect(field).toHaveValue('2');
+  expect(onChange).not.toHaveBeenCalled();
+});

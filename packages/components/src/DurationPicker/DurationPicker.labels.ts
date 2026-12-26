@@ -7,6 +7,8 @@ export interface DurationPickerLabels {
   tooShort: (shortest: string) => string;
   /** Shown when the length is longer than `max`. */
   tooLong: (longest: string) => string;
+  /** Shown when the text isn't a number, such as "1.2.3". */
+  notANumber: string;
   /** Said to people who use a screen reader, while the field is loading. */
   loading: string;
   /** Your own words for the units. Without them, they are in the language of `locale`. */
@@ -18,6 +20,7 @@ export const DEFAULT_DURATION_PICKER_LABELS: DurationPickerLabels = {
   clear: 'Clear the length',
   tooShort: (shortest) => `Choose ${shortest} or more`,
   tooLong: (longest) => `Choose ${longest} or less`,
+  notANumber: 'Write a number, such as 30',
   loading: 'Loading',
   units: {},
 };

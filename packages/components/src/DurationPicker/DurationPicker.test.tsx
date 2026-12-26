@@ -196,3 +196,51 @@ describe('DurationPicker', () => {
     expect(resolveStyle(box, 'outline')).toBe('var(--border-width-strong) solid var(--color-field-border-typing)');
   });
 });
+
+describe('text that is no number', () => {
+  const App = ({ onChange }: { onChange: (value: number | null) => void }) => {
+    const [value, setValue] = useState<number | null>(90);
+    return (
+      <form>
+        <DurationPicker
+          aria-label="Class length"
+          name="length"
+          value={value}
+          onChange={(next) => {
+            onChange(next);
+            setValue(next);
+          }}
+        />
+      </form>
+    );
+  };
+  const typeHours = async (text: string) => {
+    await userEvent.clear(part('hours'));
+    await userEvent.type(part('hours'), text);
+  };
+
+  it.each(['.', '1.5.', '1,2,3', '9'.repeat(400)])('says what is wrong with "%s", and keeps it', async (text) => {
+    const onChange = vi.fn();
+    render(<App onChange={onChange} />);
+    await typeHours(text);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(part('hours')).toHaveValue(text);
+    expect(part('hours')).toHaveAccessibleDescription('Write a number, such as 30');
+    await waitFor(() => expect(heard()).toContain('Write a number, such as 30'));
+    expect(new FormData(document.querySelector('form') as HTMLFormElement).get('length')).toBe('90');
+  });
+
+  it('gives an arrow the last good length', async () => {
+    const { onChange } = setup({ defaultValue: 90 });
+    await typeHours('.');
+    await userEvent.keyboard('{ArrowUp}');
+    expect(onChange).toHaveBeenLastCalledWith(150);
+  });
+
+  it('is empty when a sum of the app went wrong', () => {
+    setup({ value: NaN });
+    expect(texts()).toEqual(['', '']);
+  });
+});

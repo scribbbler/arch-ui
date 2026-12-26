@@ -359,3 +359,7 @@ describe('ButtonTimed — pausing, more time and what is said', () => {
     expect(screen.getByRole('button', { name: 'Mehr Zeit' })).toBeInTheDocument();
   });
 });
+
+it('does not hang when a sum of the app went wrong', () => {
+  expect(() => render(<ButtonTimed initialTime={NaN} onTimeout={() => undefined}>Book</ButtonTimed>)).not.toThrow();
+});

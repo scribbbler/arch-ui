@@ -126,7 +126,7 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
   const text = useWords('buttonTimed', DEFAULT_LABELS, labels);
   const isStopped = disabled || isPaused;
 
-  if (initialTime !== previousTime) {
+  if (!Object.is(initialTime, previousTime)) {
     setPreviousTime(initialTime);
     setRemaining(toSeconds(initialTime * 1000));
     setTotal(initialTime);

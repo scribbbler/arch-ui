@@ -159,7 +159,9 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
 
   const units = sortUnits(unitsProp);
   const [ownValue, setOwnValue] = useState(defaultValue);
-  const value = valueProp === undefined ? ownValue : valueProp;
+  /* A sum of the app that went wrong is no length. */
+  const given = Number.isNaN(valueProp) ? null : valueProp;
+  const value = given === undefined ? ownValue : given;
   /* What people are typing. The app only hears about it when they are done. */
   const [draft, setDraft] = useState<Texts | null>(null);
   const [error, setError] = useState('');
@@ -169,10 +171,10 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
     setError('');
   };
   /* An app that takes its value away wants the field empty. */
-  const [lastProp, setLastProp] = useState(valueProp);
-  if (valueProp !== lastProp) {
-    setLastProp(valueProp);
-    if (valueProp === undefined) setOwnValue(null);
+  const [lastProp, setLastProp] = useState(given);
+  if (given !== lastProp) {
+    setLastProp(given);
+    if (given === undefined) setOwnValue(null);
     reset();
   }
   useFormReset(rootRef, () => {
@@ -201,8 +203,10 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
     if (!draft) return true;
     const format = (minutes: number) => formatDuration(minutes, { locale, units });
     let problem = '';
-    if (typed !== null && typed < min) problem = labels.tooShort(format(min));
-    if (typed !== null && typed > max) problem = labels.tooLong(format(max));
+    /* Such as "1.2.3". The text stays, so that people can put it right. */
+    if (typed !== null && !Number.isFinite(typed)) problem = labels.notANumber;
+    else if (typed !== null && typed < min) problem = labels.tooShort(format(min));
+    else if (typed !== null && typed > max) problem = labels.tooLong(format(max));
     if (!problem) {
       change(typed);
       return true;
@@ -232,7 +236,8 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
     } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       event.preventDefault();
       const by = unit === 'minutes' ? step : UNIT_MINUTES[unit];
-      const next = (typed ?? 0) + (event.key === 'ArrowUp' ? by : -by);
+      const from = typed !== null && Number.isFinite(typed) ? typed : (value ?? 0);
+      const next = (typed === null ? 0 : from) + (event.key === 'ArrowUp' ? by : -by);
       change(Math.min(max, Math.max(min, next)));
     } else if (event.key === ':' || event.key === ' ') {
       /* As in 1:30. */

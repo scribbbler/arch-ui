@@ -137,13 +137,15 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   const shown = draft ?? (isEditing ? String(value) : formatValue(value));
   /* People also type a comma, and spaces around the number. */
   const typed = draft === null || !draft.trim() ? NaN : Number(draft.trim().replace(',', '.'));
-  const isInvalid = field.invalid || (draft !== null && draft.trim() !== '' && !(typed >= min && typed <= max));
+  const isInvalid = field.invalid || (draft !== null && draft.trim() !== '' && !(Number.isFinite(typed) && typed >= min && typed <= max));
 
   const commit = () => {
     if (draft === null) return;
     setDraft(null);
     if (Number.isNaN(typed)) return;
     const next = Math.min(max, Math.max(min, typed));
+    /* A number with hundreds of digits is no number for a computer. */
+    if (!Number.isFinite(next)) return;
     if (typed < min) announce(text.tooLow(formatValue(min)));
     if (typed > max) announce(text.tooHigh(formatValue(max)));
     if (next !== value) onChange(next);
@@ -261,9 +263,9 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         startEnhancer={<AddIcon />}
         className="superui-stepper__button superui-stepper__button--plus"
       />
+      <FormValue name={name} value={value} disabled={disabled} />
     </div>
   );
-      <FormValue name={name} value={value} disabled={disabled} />
 });
 
 export { Stepper };
