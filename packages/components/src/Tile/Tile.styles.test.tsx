@@ -31,6 +31,16 @@ describe('Tile styles', () => {
     expect(resolveStyle(full, 'background-image', ['hover', 'active'])).toBe('');
   });
 
+  it.each([['of its own', <Tile key="a">Kiln</Tile>], ['as a label', <Tile key="b" label="Kiln" />]])('breaks a very long word %s', (_, tile) => {
+    render(tile);
+    const text = screen.getByText('Kiln');
+    expect(resolveStyle(screen.getByRole('button'), 'overflow-wrap')).toBe('anywhere');
+    /* Nothing in between puts it back. */
+    for (let item = text; !item.matches('.superui-tile'); item = item.parentElement as HTMLElement) {
+      expect(resolveStyle(item, 'overflow-wrap')).toBe('');
+    }
+  });
+
   it.each(themes)('has a clear selected border in the %s theme', (theme) => {
     render(<Tile selected>Wheel throwing</Tile>);
     const border = resolveStyle(screen.getByRole('button'), 'box-shadow').match(/var\(--(?!border)[\w-]+\)/)?.[0] ?? '';
