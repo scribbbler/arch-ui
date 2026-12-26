@@ -1,133 +1,146 @@
 ---
 sidebar_label: Spinner
 title: "Spinner"
-description: "A circular loading indicator for indeterminate async operations, rendered as a rotating partial ring."
-eyebrow: "INDICATORS AND STATUS"
+description: "A small turning circle that says something is on its way."
+keywords: [loader, loading, waiting, busy, circle, please wait]
+eyebrow: "Progress and waiting"
 status: "Draft"
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { Button } from '../../../../packages/components/src/Button';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Spinner } from '../../../../packages/components/src/Spinner';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
-<Tabs>
-<TabItem value="usage" label="Usage" default>
+Know what the page will look like? Show a [skeleton](/components/skeleton) instead.
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center', gap: '24px', alignItems: 'center'}}>
-  <Spinner size="sm" aria-label="Loading small" />
-  <Spinner size="md" aria-label="Loading medium" />
-  <Spinner size="lg" aria-label="Loading large" />
-</div>
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
 
-**Common alternative names**
+<Sample isRow><Spinner aria-label="Loading classes" /><Paragraph>Loading classes</Paragraph></Sample>
 
-Loader, Loading indicator, Activity indicator
+It tells people that you are working on it. It can't say how long it takes.
 
-Usage guidelines coming soon.
+## Pick a size
+
+<Sample isRow><Spinner size="xs" aria-label="Extra small" /><Spinner size="sm" aria-label="Small" /><Spinner size="md" aria-label="Medium" /><Spinner size="lg" aria-label="Large" /></Sample>
+
+| Size | Choose it for |
+|------|---------------|
+| **Extra small**<br/><small>`xs`</small> | Next to small text |
+| **Small**<br/><small>`sm`</small> | Next to normal text |
+| **Medium**<br/><small>`md`</small> | A small part of a page. Not sure which to pick? Start here. |
+| **Large**<br/><small>`lg`</small> | A bigger part, on its own |
+
+### When something else fits better
+
+| What is happening | Use |
+|-------------------|-----|
+| It takes less than a second | Nothing |
+| A list or a card is loading | [Skeleton](/components/skeleton) |
+| You know how far it is | [Progress bar](/components/progress-bar) |
+| Someone pressed a button | The [button](/components/button) shows it by itself |
+
+## Make it helpful
+
+### Put words next to it
+
+After a few seconds people start to wonder. "Loading classes" tells them they are in the right place.
+
+### Use one
+
+Three circles on a page look like three problems. Use one for the whole part.
+
+## Watch out for
+
+- **It never says that something failed.** Take it away when things go wrong, and say so.
+- **It stands still** for people who turned movement off. Then only the words help.
+
+## Make it work for everyone
+
+People who listen to the page hear "Loading". Say what is loading, if that isn't clear.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Please wait | Loading classes |
+| Processing | Saving your recipe |
 
 </TabItem>
-<TabItem value="specs" label="Specs">
+<TabItem value="build" label="Build it">
 
-Specs coming soon.
+<h2 id="copy-this">Copy this</h2>
 
-</TabItem>
-<TabItem value="content" label="Content">
+```tsx
+import '@superuikit/tokens/css';
+import { Inline, Spinner } from '@superuikit/components';
 
-Content guidelines coming soon.
-
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
-
-Status & changelog coming soon.
-
-</TabItem>
-<TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Spinner } from '@superuikit/components';
-
-function Example() {
-  return <Spinner />;
+export function LoadingClasses() {
+  return (
+    <Inline gap="spacing-component-md" align="center">
+      <Spinner size="sm" aria-label="Loading classes" />
+      <span aria-hidden="true">Loading classes</span>
+    </Inline>
+  );
 }
 ```
 
----
+<h2 id="rules">Rules</h2>
 
-## Props
+- Set `aria-label` to what is loading. "Loading" is the default.
+- Always add words for people to see. A circle that stands still says nothing.
+- Never put it in a `Button`. Use `isLoading` and `loadingText` there.
+
+<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Diameter of the spinner. `xs` = 16px, `sm` = 24px, `md` = 28px, `lg` = 32px. |
-| `aria-label` | `string` | `'Loading'` | Accessible label announced by screen readers. |
-| `labels` | `Partial<SpinnerLabels>` | `undefined` | Override default labels for internationalisation. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the root element. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | How large it is |
+| `aria-label` | `string` | `'Loading'` | What screen readers say. Wins over `labels`. |
+| `labels` | `Partial<SpinnerLabels>` | | Replaces the built-in word: `loading` |
+| `className` | `string` | | |
 
-All standard `span` HTML attributes are also supported via rest props.
+Other `<span>` attributes and `ref` go to the root element.
 
----
+<h2 id="sizes">Sizes</h2>
 
-## Sizes
+| Size | Width and height |
+|------|------------------|
+| `xs` | 16px |
+| `sm` | 24px |
+| `md` | 28px |
+| `lg` | 32px |
 
-Choose a size that fits the context. Use `xs` or `sm` inline with text or inside buttons, and `md` or `lg` for standalone loading states.
+<h2 id="limits">Known limits</h2>
 
-```jsx
-<Spinner size="xs" />
-<Spinner size="sm" />
-<Spinner size="md" />
-<Spinner size="lg" />
-```
+- It shows at once. For something that is often quick, wait a moment before you show it.
+- With reduced motion it stands still.
 
----
+<h2 id="accessibility">Accessibility</h2>
 
-## Custom label
+- It has the role `status`, so its name is spoken when it appears.
+- Hide words next to it from screen readers when they say the same, or people hear them twice.
 
-Override the default "Loading" label to describe the specific operation. This is announced by screen readers.
+<h2 id="tokens">Tokens</h2>
 
-```jsx
-<Spinner aria-label="Saving changes" />
-<Spinner aria-label="Fetching results" size="lg" />
-```
+| Token | Value | For |
+|-------|-------|-----|
+| `spinner-color` | #000000 | The part that moves |
+| `spinner-track` | #dddddd | The ring behind it |
+| `spinner-width` | 2px | How thick the ring is |
+| `spinner-speed` | 800ms | One turn |
 
----
+<h2 id="release-notes">Release notes</h2>
 
-## Internationalisation
-
-Use the `labels` prop to override the default loading text for non-English locales. The `labels` object accepts a `loading` key.
-
-```jsx
-<Spinner labels={{ loading: 'Cargando' }} />
-```
-
-When both `aria-label` and `labels.loading` are provided, `aria-label` takes precedence.
-
----
-
-## Inline usage
-
-Spinner works well inside buttons or alongside text to indicate an in-progress action.
-
-```jsx
-<Button disabled>
-  <Spinner size="xs" aria-label="Submitting" />
-  Submitting...
-</Button>
-```
-
----
-
-## Accessibility
-
-- Spinner uses `role="status"` which creates a live region. Screen readers will announce the `aria-label` when the Spinner appears in the DOM.
-- Always provide a meaningful `aria-label` that describes the operation in progress.
-- When `prefers-reduced-motion: reduce` is active, the rotation animation stops. The partial ring remains visible as a static indicator.
+Not released yet.
 
 </TabItem>
 </Tabs>

@@ -1,9 +1,9 @@
 ---
 sidebar_label: Breadcrumbs
 title: "Breadcrumbs"
-description: "A row of links that shows where people are, and takes them back up."
-keywords: [breadcrumb trail, navigation path, crumbs]
-eyebrow: "NAVIGATION"
+description: "A line of links that shows where people are, and the way back up."
+keywords: [breadcrumb trail, crumbs, path, trail, where am I, back, hierarchy, levels]
+eyebrow: "Finding your way"
 status: "Draft"
 hide_title: true
 ---
@@ -12,63 +12,66 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Breadcrumbs } from '../../../../packages/components/src/Breadcrumbs';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
+
+Only one level deep? A [link](/components/link) back is enough.
 
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><Breadcrumbs items={[{ label: 'Kiln Street', href: '#studio' }, { label: 'Classes', href: '#classes' }, { label: 'Raku for beginners' }]} /></Demo>
+<Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Glaze recipes', href: '#recipes' }, { label: 'Celadon' }]} /></Sample>
 
-A row of links that shows where people are. They can go back up with one press.
+Useful for people who came from a search and landed in the middle. The last word is the page they are on.
 
-## When to use it
+## Pick it when
 
-Use it when pages sit inside other pages, three levels deep or more. It helps most when people arrive from a search and don't know the site.
+Your pages have three levels or more, like a shop, a library or a help center.
 
 ### When something else fits better
 
-| What you need | Use |
-|---------------|-----|
-| The main places of a site | [Top navigation](/components/top-navigation) |
-| Parts of one page | [Tabs](/components/tabs) |
-| Steps to finish | [Progress steps](/components/progress-steps) |
+| What is happening | Use |
+|-------------------|-----|
+| People go through steps, one by one | [Progress steps](/components/progress-steps) |
+| People switch between parts of one page | [Tabs](/components/tabs) |
+| The main menu | [Top navigation](/components/top-navigation) |
 
 ## Make it helpful
+
+### Put it above the title
+
+People expect it at the top, on every page in the same place.
+
+### Show the place, not the history
+
+Two people on the same page see the same line, whatever they opened before. For the last page they saw, there is the Back button.
+
+### Use the names of the pages
+
+If the page is called "Glaze recipes", say so here too.
 
 ### Leave a link out when there is no page
 
 A group of pages may have no page of its own. Show its name as plain text.
 
-<Demo><Breadcrumbs items={[{ label: 'Kiln Street', href: '#studio' }, { label: 'Winter term' }, { label: 'Raku for beginners' }]} /></Demo>
+<Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Winter term' }, { label: 'Raku for beginners' }]} /></Sample>
 
 ### Let a list go on below
 
 A line after the last name shows that what follows is inside it.
 
-<Demo><Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Glaze photos' }]} /></Demo>
+<Sample><Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Glaze photos' }]} /></Sample>
 
 ## Watch out for
 
-- **The way people came.** Show where the page belongs, not what they pressed before.
-- **Long names.** The row wraps, and then it's harder to read.
+- **Long lines wrap.** On a phone, five levels can take three rows. Use short names.
+- **It doesn't replace a menu.** People can go up with it, but not to the side.
 
 ## Make it work for everyone
 
-A screen reader says that these are breadcrumbs, and which one is the current page. The lines between them are silent.
-
-## Choose the words
-
-Use the title of each page, so people know where they will land.
-
-| Instead of | Write |
-|------------|-------|
-| Our wonderful classes | Classes |
-| You are here: Raku | Raku |
+- The links are small. Never make them the only way back.
+- A screen reader says that these are breadcrumbs, and which one is the current page.
 
 </TabItem>
 <TabItem value="build" label="Build it">
@@ -79,13 +82,13 @@ Use the title of each page, so people know where they will land.
 import '@superuikit/tokens/css';
 import { Breadcrumbs } from '@superuikit/components';
 
-export function ClassTrail({ name }: { name: string }) {
+export function RecipePath() {
   return (
     <Breadcrumbs
       items={[
-        { label: 'Kiln Street', href: '/' },
-        { label: 'Classes', href: '/classes' },
-        { label: name },
+        { label: 'Studio', href: '/' },
+        { label: 'Glaze recipes', href: '/recipes' },
+        { label: 'Celadon' },
       ]}
     />
   );
@@ -94,36 +97,49 @@ export function ClassTrail({ name }: { name: string }) {
 
 <h2 id="rules">Rules</h2>
 
-- Always put the current page last. It never is a link, also when it has an `href`.
+- Always put the current page last. It is never a link, also when it has an `href`.
 - Leave `href` out when there is no page. Don't use `#`.
+- Never use two on one page.
+
+<h2 id="examples">Examples</h2>
+
+<h3>Another sign between the words</h3>
+
+```tsx
+<Breadcrumbs items={items} separator="·" />
+```
 
 <h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `items` | `BreadcrumbItem[]` | Required | `{ label, href }`. Without an `href`, a step is plain text. |
-| `separator` | `ReactNode` | `'/'` | What is between them. An icon works too. |
+|------|------|---------|-------------|
+| `items` | `BreadcrumbItem[]` | Required | `label` and `href` of each page, from the top down. Without an `href`, a step is plain text. |
+| `separator` | `ReactNode` | `'/'` | What stands between the words |
 | `hasLastSeparator` | `boolean` | `false` | One after the last item too |
-| `className`, `ref` | | | Go to the `<nav>` |
+| `className` | `string` | | |
+
+`ref` goes to the `<nav>`. Other HTML attributes aren't passed on.
 
 <h2 id="limits">Known limits</h2>
 
-- It shows every step. Leave some out yourself when there are more than five.
-- The links are plain `<a>` elements, so a router has to pick up the press.
+- The links are regular ones, so each click loads the page. You can't use the link of a router.
+- It wraps, and doesn't hide levels in the middle.
 - Links and plain steps have the same gray. A link gets a line when the mouse is on it.
+- The links are lower than 44px.
 
 <h2 id="accessibility">Accessibility</h2>
 
-- A `<nav>` with an ordered list. Its name comes from the locale: "Breadcrumbs navigation" in English.
+- It is a `<nav>` named "Breadcrumbs navigation", with an ordered list. Change the name with `breadcrumbs.ariaLabel` in the `locale` of `AppProvider`.
 - The last item has `aria-current="page"`.
-- The separators have `aria-hidden`.
+- The signs between the words are hidden from screen readers.
 
 <h2 id="tokens">Tokens</h2>
 
 | Token | Sets |
-|---|---|
-| `breadcrumbs-text`, `breadcrumbs-text-current` | Text |
-| `breadcrumbs-gap` | Space on both sides of a separator |
+|-------|------|
+| `breadcrumbs-text` | Color of the links |
+| `breadcrumbs-text-current` | Color of the current page |
+| `breadcrumbs-gap` | Space around each sign, 8px |
 
 <h2 id="release-notes">Release notes</h2>
 
