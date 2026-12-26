@@ -82,5 +82,6 @@ export const CARD_MASKS: Record<CardType, string> = {
   maestro: NINETEEN,
   elo: SIXTEEN,
   uatp: '0000 00000 000000',
-  unknown: SIXTEEN,
+  /* Until we know the card, so that no number is cut. */
+  unknown: NINETEEN,
 };

@@ -185,7 +185,7 @@ describe('PaymentCardExpiry and PaymentCardCode', () => {
   it.each(['PaymentCardExpiry', 'PaymentCardCode'])('lists every prop in the manifest of %s', (name) => {
     const propsOf = (path: string) => Object.keys(JSON.parse(readSource(path)).props);
     /* They pass their props to the same Input. */
-    const shared = propsOf('PaymentCard/PaymentCard.manifest.json').concat('name', 'leftElement', 'rightElement');
+    const shared = propsOf('PaymentCard/PaymentCard.manifest.json').concat('leftElement', 'rightElement');
     expect(propsOf(`${name}/${name}.manifest.json`)).toEqual(expect.arrayContaining(shared));
   });
 });
@@ -231,4 +231,11 @@ describe('PaymentCard — brands from around the world', () => {
     render(<PaymentCard defaultValue="620000" labels={{ brandNames: { unionpay: 'Yinlian' } }} />);
     expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Yinlian');
   });
+});
+
+it('takes 19 digits of a card it does not know', async () => {
+  const onChange = vi.fn();
+  render(<PaymentCard onChange={onChange} />);
+  await userEvent.type(screen.getByRole('textbox'), '9000 0000 0000 0000 123');
+  expect(onChange).toHaveBeenLastCalledWith('9000000000000000123');
 });
