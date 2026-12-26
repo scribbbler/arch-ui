@@ -161,7 +161,7 @@
   margin-block-end: var(--spacing-component-sm);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 .superui-ai-intro__items {

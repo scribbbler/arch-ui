@@ -49,7 +49,7 @@
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--typography-scale-label-large-font-size);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-label-large-line-height);
 }
 
