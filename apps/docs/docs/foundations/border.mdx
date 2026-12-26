@@ -1,0 +1,142 @@
+---
+sidebar_label: Border
+title: "Border"
+description: "A line shows where something ends, what people can use and where the keyboard is."
+keywords: [line, outline, stroke, divider, focus ring, separator]
+eyebrow: "Look"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import { FormControl, FormLabel, FormErrorMessage } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import { Label } from '../../../../packages/components/src/Label';
+import { Stack } from '../../../../packages/components/src/Stack';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const Line = ({ kind }) => <div className={kind ? `docs-line docs-line--${kind}` : 'docs-line'} />;
+
+<PageHeader />
+
+Splitting a list or a page in two? Use a [divider](/components/divider).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample>
+  <Stack gap="spacing-component-sm"><Label size="small">Thin</Label><Line /></Stack>
+  <Stack gap="spacing-component-sm"><Label size="small">Strong</Label><Line kind="strong" /></Stack>
+  <Stack gap="spacing-component-sm"><Label size="small">Focus</Label><Line kind="focus" /></Stack>
+</Sample>
+
+Lines are quiet helpers. Try more space first, and add a line only if things still run together.
+
+## Pick a line
+
+| Line | Choose it when |
+|------|----------------|
+| **Thin** | Something needs an edge, like a card. Not sure which to pick? Start here. |
+| **Strong** | Something is chosen, or people are typing in it |
+| **Focus** | You don't choose this one. It appears when people use the keyboard. |
+
+## Make it helpful
+
+### Let the line say what is going on
+
+<Sample isNarrow>
+  <FormControl id="border-glaze"><FormLabel>Name of the glaze</FormLabel><Input /></FormControl>
+  <FormControl id="border-cone" invalid><FormLabel>Firing temperature</FormLabel><Input defaultValue="12,000" /><FormErrorMessage>Our kiln goes up to 1,280 degrees.</FormErrorMessage></FormControl>
+</Sample>
+
+Click in a field, and its line turns thick and black. Reach it with the Tab key, and a blue ring appears around it. An error turns the line red and adds words.
+
+### Use a line or a shadow, not both
+
+A line suits things that lie on the page. A [shadow](/foundations/elevation) suits things that float above it.
+
+## Watch out for
+
+- **A box in a box in a box.** Many lines make a page look busy. Take one away.
+- **Lines are faint on purpose.** Some people don't see them, so space has to do its work too.
+
+## Make it work for everyone
+
+- Never remove the blue ring. People without a mouse have no other way to see where they are.
+- A red line is not enough. Always say what is wrong.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```css
+.recipe-row {
+  border-block-end: var(--border-width-default) solid var(--color-border-default);
+}
+
+.recipe-row a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always combine a width and a color token.
+- Use `outline` for the focus ring, never `border`. The page then doesn't move.
+- Use `:focus-visible`, so a mouse click doesn't show the ring.
+- Never write `outline: none` without another sign.
+- Use `border-block-end` and `border-inline-start`, not bottom and left. They follow the reading direction.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Width | Color |
+|------|-------|-------|
+| Thin | `border-width-default` | `color-border-default` |
+| Strong | `border-width-strong` | `color-border-selected` |
+| Focus | `border-width-focus` | `color-border-focus` |
+
+<h2 id="tokens">Tokens</h2>
+
+<h3>Widths</h3>
+
+| Token | Value | For |
+|-------|-------|-----|
+| `border-width-default` | 1px | Edges of things |
+| `border-width-divider` | 1px | Dividers |
+| `border-width-control` | 1px | Fields and controls |
+| `border-width-strong` | 2px | Chosen things, and a field people type in |
+| `border-width-focus` | 2px | The ring for the keyboard |
+
+<h3>Colors</h3>
+
+| Token | Light | Dark | For |
+|-------|-------|------|-----|
+| `color-border-default` | `#DDDDDD` | `#484848` | Edges of things |
+| `color-border-subtle` | `#E8E8E8` | `#383838` | A softer edge |
+| `color-border-strong` | `#868686` | `#8C8C8C` | An edge people need to see |
+| `color-border-control` | `#5E5E5E` | `#ABABAB` | The edge of a checkbox or radio |
+| `color-border-selected` | `#000000` | `#DEDEDE` | A chosen thing |
+| `color-border-focus` | `#276EF1` | `#6DAAFB` | The ring for the keyboard |
+| `color-border-danger` | `#DE1135` | `#FC7F79` | An error |
+| `color-border-warning` | `#9F6402` | `#D79900` | A warning |
+| `color-border-success` | `#0E8345` | `#06C167` | Something that worked |
+| `color-field-border` | `#C6C6C6` | `#5D5D5D` | A field at rest |
+| `color-field-border-typing` | `#000000` | `#DEDEDE` | A field people type in |
+
+<h2 id="limits">Known limits</h2>
+
+- `Box` draws a thin line on all four sides. For one side, or a thicker line, write CSS.
+- `color-border-default` has 1.4:1 contrast in light and 2:1 in dark. `color-field-border` has 1.7:1 and 2.8:1. Both are below 3:1. Use `color-border-control`, with 6.4:1 and 7.8:1, for a line people need to see.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- The focus ring is 2px wide with a gap of 2px. It has 4.5:1 contrast with the page in light and 7.5:1 in dark.
+- In high contrast mode, the browser uses its own line colors.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,125 @@
+---
+sidebar_label: Alternative text
+title: "Alternative text"
+description: "A few words that take the place of a picture for people who can't see it."
+keywords: [alt text, alt, image description, picture, photo, blind, decorative]
+eyebrow: "Accessibility"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Avatar } from '../../../../packages/components/src/Avatar';
+import { Card, CardBody, CardMedia } from '../../../../packages/components/src/Card';
+import { Heading } from '../../../../packages/components/src/Heading';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Label } from '../../../../packages/components/src/Label';
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const Bowl = ({ label }) => (
+  <svg viewBox="0 0 160 90" className="docs-picture" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <path d="M30 32h100c0 26-20 42-50 42S30 58 30 32Z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
+    <path d="M56 74h48" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    <path d="M80 34l-7 11 10 8-6 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+<PageHeader />
+
+Naming a button or a field? Go to [Writing](/foundations/writing).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample>
+  <Bowl label="A round bowl with a crack from the rim to the middle" />
+  <Paragraph>What people hear: "A round bowl with a crack from the rim to the middle."</Paragraph>
+</Sample>
+
+Think of a phone call. How would you tell the other person what the picture shows?
+
+## Pick what fits the picture
+
+| The picture | What to write |
+|-------------|---------------|
+| **Tells something** | What people need to know from it |
+| **Is a link or a button** | Where it goes or what it does |
+| **Shows a person** | Their name |
+| **Holds words** | The same words |
+| **Is a chart** | The main point. Put the numbers in a table. |
+| **Is only there to look nice** | Nothing. Leave it empty on purpose. |
+
+## Make it helpful
+
+### Think of why it is there
+
+The same photo needs other words in another place. In a shop, a bowl is "Blue bowl, 14 cm wide". In a lesson about cracks, it is the text above.
+
+### Keep it short
+
+One sentence is enough most of the time. If you need more, put it on the page, where it helps everyone.
+
+### Stay quiet when the text says it already
+
+<Sample isRow><Avatar name="Noor Clay" /><Label>Noor Clay, teaches on Saturday</Label></Sample>
+
+If a photo stands next to a name, you don't have to say the name twice.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Image of a bowl | A bowl with a blue glaze |
+| IMG_2041.jpg | Six people at their wheels |
+| Magnifying glass | Search |
+| Chart | Bookings doubled between March and June |
+
+## Watch out for
+
+- **No text at all.** Some screen readers then read the name of the file, letter by letter.
+- **Words inside a picture.** They can't be made larger or translated. Use real text.
+- **Guessing about people.** Say what they do. Don't guess their age or where they are from.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Card, CardBody, CardMedia, Paragraph } from '@superuikit/components';
+
+export function CrackedBowl() {
+  return (
+    <Card>
+      <CardMedia src="/cracked-bowl.jpg" alt="A bowl with a crack from the rim to the middle" />
+      <CardBody>
+        <Paragraph>Dry your pots slowly, and this won't happen.</Paragraph>
+      </CardBody>
+    </Card>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always set `alt` on an `<img>`. For a picture that is only nice, write `alt=""`. Never leave `alt` out.
+- Never put `alt` text and the same text next to it.
+- Never write "image of". Screen readers say that already.
+- Give an `<svg>` that means something `role="img"` and `aria-label`. Give any other `aria-hidden="true"`.
+
+<h2 id="components">In our components</h2>
+
+| Component | How it gets its text |
+|-----------|----------------------|
+| `Avatar` | From `name` |
+| `CardMedia` | From `alt` |
+| Icons | Silent, until you set `aria-label` |
+| Charts | From `title` and `summary` |
+| `Banner`, `EmptyState` | Give your own `<img>` an `alt` |
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,150 @@
+---
+sidebar_label: Design tokens
+title: "Design tokens"
+description: "A token is a name for a choice, like a color or a space, so it's the same everywhere."
+keywords: [variables, css variables, custom properties, theme, brand, Figma, values]
+eyebrow: "Look"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import { Button } from '../../../../packages/components/src/Button';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Tag } from '../../../../packages/components/src/Tag';
+import { createTheme, ThemeProvider } from '../../../../packages/components/src/Theme';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample, Swatches } from '@site/src/components/Samples';
+
+export const names = [
+  { name: 'color-text-default', token: 'color-text-default' },
+  { name: 'color-text-subtle', token: 'color-text-subtle' },
+  { name: 'color-background-subtle', token: 'color-background-subtle' },
+  { name: 'color-border-focus', token: 'color-border-focus' },
+];
+
+export const clay = createTheme({ name: 'Clay', colorScheme: 'light', overrides: { 'color-action-primary': '#8a3b12' } });
+
+export const Parts = () => <Inline gap="spacing-component-md"><Button>Book a class</Button><Button>Save recipe</Button><Tag>Beginner</Tag></Inline>;
+
+<PageHeader />
+
+Only want to use your own color or font? [Make it yours](/get-started/make-it-yours) is the short way.
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample><Swatches colors={names} /></Sample>
+
+A token works like a label on a jar. You ask for "main text", not for a certain black. When the color changes, the name stays.
+
+## Why it helps
+
+<Sample><Parts /><ThemeProvider theme={clay}><Parts /></ThemeProvider></Sample>
+
+One name got another color, and both buttons followed. Nobody had to look for every button.
+
+## Three kinds of names
+
+| Kind | What it says |
+|------|--------------|
+| **Raw** | What it is, like gray, step 100 |
+| **By job** | What it is for, like the background of a quiet area |
+| **By component** | Where it is used, like the corner of a button |
+
+Choose a name **by job**. It fits in light and in dark, and with every brand.
+
+## Read a name
+
+Names go from big to small: `color-text-subtle` is a color, for text, a quiet one. If you know one, you can guess the next.
+
+## Make it helpful
+
+### Talk in names
+
+Designers, writers and AI agents can all say "subtle text" and mean the same thing. Nobody has to copy a color code.
+
+### Keep the job
+
+Don't use the color for danger because you like red. When it changes one day, your heading changes with it.
+
+## Watch out for
+
+- **A name that is almost right.** If nothing fits, ask for a new one. Don't take the closest color.
+- **Raw names.** They look handy, but they don't change in dark mode.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```css
+@import '@superuikit/tokens/css';
+
+.studio-note {
+  padding: var(--spacing-component-lg);
+  color: var(--color-text-default);
+  background: var(--color-background-subtle);
+  border-radius: var(--radius-component-lg);
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Write `var(--name)`. Never write a hex value or a number of pixels for something that has a token.
+- Use names by job first, and names by component only to change that component.
+- Never use raw names such as `--color-gray-100` in your own styles.
+- Never guess a name. Look it up in `@superuikit/tokens/json`.
+
+<h2 id="names">Names in code</h2>
+
+| Kind | Number | Example |
+|------|--------|---------|
+| Raw | 306 | `color-gray-100`, `spacing-16` |
+| By job | 410 | `color-background-subtle`, `spacing-component-lg` |
+| By component | 533 | `button-radius`, `card-border` |
+
+A name by component points to one by job, and that points to a raw one:
+
+`card-border` → `color-border-default` → `color-gray-200`
+
+<h2 id="groups">All groups</h2>
+
+| Starts with | Page |
+|-------------|------|
+| `color-` | [Color](/foundations/color) |
+| `typography-` | [Typography](/foundations/typography) |
+| `spacing-` | [Spacing](/foundations/spacing) |
+| `radius-` | [Corner radius](/foundations/corner-radius) |
+| `border-width-` | [Border](/foundations/border) |
+| `shadow-`, `z-semantic-` | [Elevation](/foundations/elevation) |
+| `motion-` | [Motion](/foundations/motion) |
+| `size-` | Heights of controls, sizes of icons and widths of containers |
+| The name of a component | The Tokens part of each component page |
+
+<h2 id="files">Files</h2>
+
+| Import | What it is |
+|--------|------------|
+| `@superuikit/tokens/css` | All tokens as CSS, in light and dark |
+| `@superuikit/tokens/json` | All tokens with their values, for scripts and agents |
+| `@superuikit/tokens/ts` | The same for TypeScript |
+| `@superuikit/tokens/brand-template` | A stylesheet to fill in with your brand |
+
+In a copy of the project, `packages/tokens/build/tokens-studio.json` holds the tokens for Tokens Studio, a Figma plugin. We haven't tried it in Figma yet.
+
+<h2 id="change">How to change them</h2>
+
+- **For your app:** use `createTheme`. See [Make it yours](/get-started/make-it-yours).
+- **In CSS:** set the value again in your own stylesheet, after ours.
+- **In Super UI itself:** edit `packages/tokens/src`, then run `pnpm tokens:build`.
+
+<h2 id="limits">Known limits</h2>
+
+- Sizes, spaces and text are in pixels.
+- There is no component library for Figma yet.
+
+</TabItem>
+</Tabs>

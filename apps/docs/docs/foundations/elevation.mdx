@@ -1,0 +1,152 @@
+---
+sidebar_label: Elevation
+title: "Elevation"
+description: "A shadow shows that something floats above the page, like a menu or a dialog."
+keywords: [shadow, depth, layers, z-index, floating, drop shadow]
+eyebrow: "Look"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import { Card, CardBody } from '../../../../packages/components/src/Card';
+import { ThemeProvider, DarkTheme } from '../../../../packages/components/src/Theme';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample, Boxes } from '@site/src/components/Samples';
+
+export const heights = [
+  { name: 'Low', shadow: 'shadow-component-sm' },
+  { name: 'Middle', shadow: 'shadow-component-md' },
+  { name: 'High', shadow: 'shadow-component-lg' },
+  { name: 'Highest', shadow: 'shadow-overlay' },
+];
+
+<PageHeader />
+
+Only want to set something apart from the page? A [border](/foundations/border) or some [space](/foundations/spacing) is calmer.
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample><Boxes items={heights} /></Sample>
+
+The page itself is flat. A shadow means that something came on top, and will go away again.
+
+## Pick a height
+
+| Height | Choose it for |
+|--------|---------------|
+| **None** | Everything that is part of the page, also cards |
+| **Low** | Small marks, like a place on a map |
+| **Middle** | Controls that float over a map or photo |
+| **High** | Things people open for a moment, like a menu or a message |
+| **Highest** | Things that take over, like a dialog |
+
+## Make it helpful
+
+### Keep cards flat
+
+A page with ten floating cards has no quiet place. Our cards have a thin line and no shadow.
+
+<Sample><Card><CardBody>Wheel throwing for beginners, Saturday at ten</CardBody></Card></Sample>
+
+### Trust the order
+
+When two things open at once, the right one is on top. A message covers a dialog, and a dialog covers a menu that belongs to the page.
+
+## Watch out for
+
+- **Shadows hardly show in the dark.** There, a lighter background does the work.
+- **One floating thing on top of another** is hard to follow. Close the first one.
+
+<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-xl" background="color-background-default" radius="radius-component-md"><Boxes items={heights.slice(2)} /></Box></ThemeProvider></Sample>
+
+## Make it work for everyone
+
+- People who zoom in may not see that something opened. Our menus and dialogs also move the keyboard there.
+- Some people turn on high contrast, and all shadows go away. A thin edge should stay.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```css
+.map-note {
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-component-md);
+  box-shadow: var(--shadow-component-md);
+}
+
+/* High contrast mode removes shadows. */
+@media (forced-colors: active) {
+  .map-note {
+    border: var(--border-width-default) solid CanvasText;
+  }
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use a component that floats, such as `Popover` or `Menu`, before you make your own.
+- Always pair a shadow with `color-surface-raised` or `color-surface-overlay`, so it also works in dark mode.
+- Never write a `z-index` number yourself. Use the names below.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| None | `shadow-component-none` |
+| Low | `shadow-component-sm` |
+| Middle | `shadow-component-md` |
+| High | `shadow-component-lg` |
+| Highest | `shadow-overlay` |
+
+<h2 id="tokens">Tokens</h2>
+
+<h3>Shadows</h3>
+
+| Token | Value | For |
+|-------|-------|-----|
+| `shadow-component-sm` | 0 1px 4px hsla(0, 0%, 0%, 0.16) | Place markers on a map |
+| `shadow-component-md` | 0 2px 8px hsla(0, 0%, 0%, 0.16) | Map controls and labels |
+| `shadow-component-lg` | 0 4px 16px hsla(0, 0%, 0%, 0.16) | Menu, popover, toast, snackbar, and rows people drag |
+| `shadow-overlay` | 0 8px 24px hsla(0, 0%, 0%, 0.16) | Dialog, modal and drawer |
+| `shadow-sheet` | 0px -16px 48px rgba(0, 0, 0, 0.22) | A sheet that comes up from the bottom |
+
+<h3>Backgrounds</h3>
+
+| Token | Light | Dark | For |
+|-------|-------|------|-----|
+| `color-surface-base` | `#FFFFFF` | `#161616` | The page |
+| `color-surface-raised` | `#FFFFFF` | `#292929` | Cards and small floating things |
+| `color-surface-overlay` | `#FFFFFF` | `#292929` | Dialogs, drawers and sheets |
+| `color-surface-sunken` | `#F3F3F3` | `#000000` | An area behind the page |
+
+<h3>Order</h3>
+
+A higher number is on top.
+
+| Token | Value | For |
+|-------|-------|-----|
+| `z-semantic-dropdown` | 100 | Menus and lists of fields |
+| `z-semantic-sticky` | 200 | Headers and bars that stay in view |
+| `z-semantic-overlay` | 300 | The dark layer behind a dialog |
+| `z-semantic-modal` | 400 | Dialog, modal, drawer and sheet |
+| `z-semantic-popover` | 500 | Popover and tour |
+| `z-semantic-toast` | 600 | Toast and snackbar |
+| `z-semantic-tooltip` | 700 | Tooltip |
+
+<h2 id="limits">Known limits</h2>
+
+- Shadows have the same value in light and dark. On a dark page they are close to invisible.
+- An element with `transform` or its own `z-index` starts a new order. What is inside it can't come out on top.
+
+<h2 id="accessibility">Accessibility</h2>
+
+A shadow has no meaning for screen readers. A floating part needs a role and a name, and its components have both.
+
+</TabItem>
+</Tabs>

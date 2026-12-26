@@ -1,0 +1,190 @@
+---
+sidebar_label: Spacing
+title: "Spacing"
+description: "Space shows what belongs together. The same few steps are used everywhere."
+keywords: [gap, padding, margin, whitespace, density, compact, distance]
+eyebrow: "Look"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import { Button } from '../../../../packages/components/src/Button';
+import { FormControl, FormLabel } from '../../../../packages/components/src/FormControl';
+import { Grid } from '../../../../packages/components/src/Grid';
+import { Heading } from '../../../../packages/components/src/Heading';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Input } from '../../../../packages/components/src/Input';
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import { Stack } from '../../../../packages/components/src/Stack';
+import { ThemeProvider, LightTheme } from '../../../../packages/components/src/Theme';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample, Spaces } from '@site/src/components/Samples';
+
+export const near = [
+  { name: 'Extra small', token: 'spacing-component-xs' },
+  { name: 'Small', token: 'spacing-component-sm' },
+  { name: 'Medium', token: 'spacing-component-md' },
+  { name: 'Large', token: 'spacing-component-lg' },
+  { name: 'Extra large', token: 'spacing-component-xl' },
+];
+
+export const Row = ({ name, id }) => (
+  <Stack gap="spacing-component-lg">
+    <FormControl id={id}><FormLabel>{name}</FormLabel><Input defaultValue="Celadon" /></FormControl>
+    <Inline gap="spacing-component-sm"><Button>Save recipe</Button><Button kind="secondary">Cancel</Button></Inline>
+  </Stack>
+);
+
+<PageHeader />
+
+Placing things in columns? Go to [Layout grids](/foundations/layout-grids).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample><Spaces steps={near} /></Sample>
+
+Things that belong together sit close. Things that don't are further apart. People see it before they read a word.
+
+## Pick a step
+
+| Step | Choose it for |
+|------|---------------|
+| **Extra small** | An icon and its word |
+| **Small** | A title and its text, or two buttons |
+| **Medium** | Items in a list |
+| **Large** | Fields in a form. Not sure which to pick? Start here. |
+| **Extra large** | The inside of a card or panel |
+| **Section** | Two parts of a page |
+
+## Make it helpful
+
+### Put a title close to its text
+
+<Sample>
+  <Stack gap="spacing-layout-content-gap">
+    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Bisque firing</Heading><Paragraph>Tuesday, on the lower shelf</Paragraph></Stack>
+    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Glaze firing</Heading><Paragraph>Friday, on the upper shelf</Paragraph></Stack>
+  </Stack>
+</Sample>
+
+You see two groups, without a line or a box.
+
+### Fit more on the screen
+
+People who work with a tool all day may like a tighter look. Compact makes fields, buttons and gaps smaller.
+
+<Sample>
+  <Box isContainer><Grid columns={{base: 1, medium: 2}} gap="spacing-layout-section-gap">
+    <ThemeProvider theme={LightTheme} density="comfortable"><Row id="glaze-comfortable" name="Comfortable" /></ThemeProvider>
+    <ThemeProvider theme={LightTheme} density="compact"><Row id="glaze-compact" name="Compact" /></ThemeProvider>
+  </Grid></Box>
+</Sample>
+
+## Watch out for
+
+- **The same space everywhere.** Then nothing belongs together.
+- **Two steps that are almost equal.** It looks like a mistake. Skip a step to make a difference people can see.
+- **Compact on a phone.** Fingers need room. Use the comfortable look there.
+
+## Make it work for everyone
+
+- Leave room between things people press, so nobody hits the wrong one.
+- People who zoom in see only a small part of the page. Keep a name close to its field, not at the other side.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Heading, Paragraph, Stack } from '@superuikit/components';
+
+export function Firings() {
+  return (
+    <Stack gap="spacing-layout-content-gap">
+      <Stack gap="spacing-component-xs">
+        <Heading level={3} size="xsmall">Bisque firing</Heading>
+        <Paragraph>Tuesday, on the lower shelf</Paragraph>
+      </Stack>
+      <Stack gap="spacing-component-xs">
+        <Heading level={3} size="xsmall">Glaze firing</Heading>
+        <Paragraph>Friday, on the upper shelf</Paragraph>
+      </Stack>
+    </Stack>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use `Stack` for things under each other and `Inline` for things in a row.
+- Set the space on the parent with `gap`. Never put a margin on each child.
+- Always pass the name of a token, without `var()`.
+- Never use a raw step such as `spacing-16`. It doesn't follow the density.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Extra small to extra large | `spacing-component-xs`, `-sm`, `-md`, `-lg`, `-xl` |
+| Section | `spacing-layout-section-gap` |
+| Compact | `<AppProvider density="compact">` |
+
+<h2 id="tokens">Tokens</h2>
+
+| Token | Comfortable | Compact |
+|-------|-------------|---------|
+| `spacing-component-xs` | 4px | 4px |
+| `spacing-component-sm` | 8px | 6px |
+| `spacing-component-md` | 12px | 8px |
+| `spacing-component-lg` | 16px | 12px |
+| `spacing-component-xl` | 24px | 16px |
+
+<h3>Around parts of a page</h3>
+
+These stay the same in both.
+
+| Token | Value | For |
+|-------|-------|-----|
+| `spacing-layout-page-gutter` | 16px | Edges of a page on a phone |
+| `spacing-layout-content-gap` | 24px | Columns, and groups in a section |
+| `spacing-layout-edge` | 40px | Edges of a page on a wide screen |
+| `spacing-layout-section-gap` | 48px | Between two parts of a page |
+
+<h3>Inside parts</h3>
+
+| Token | Comfortable | Compact |
+|-------|-------------|---------|
+| `spacing-container-padding-small` | 12px | 8px |
+| `spacing-container-padding-medium` | 16px | 12px |
+| `spacing-container-padding-large` | 24px | 16px |
+| `spacing-field-padding-x` | 12px | 10px |
+| `spacing-field-label-gap` | 8px | 6px |
+| `spacing-cell-padding-x` | 16px | 12px |
+
+<h2 id="sizes">Sizes in compact</h2>
+
+| Control | Comfortable | Compact |
+|---------|-------------|---------|
+| Extra small | 28px | 24px |
+| Small | 36px | 32px |
+| Medium | 48px | 40px |
+| Large | 56px | 48px |
+
+<h2 id="limits">Known limits</h2>
+
+- Compact changes sizes and gaps, not text.
+- A step is one value. For less space on a phone, pass a value for each screen size: `gap={{ base: 'spacing-component-md', medium: 'spacing-component-xl' }}`.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- A small `Button` keeps an area of at least 44px high to press, also in compact. Two rows closer than that share it.
+- `Stack` and `Inline` have no meaning for screen readers. Set `as="ul"` for a list.
+
+</TabItem>
+</Tabs>

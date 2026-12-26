@@ -1,0 +1,144 @@
+---
+sidebar_label: Accessibility
+title: "Accessibility"
+description: "Make things that everyone can use, whatever they can see, hear or press."
+keywords: [a11y, disability, keyboard, contrast, WCAG, inclusive, blind, focus]
+eyebrow: "Accessibility"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Button } from '../../../../packages/components/src/Button';
+import { Checkbox } from '../../../../packages/components/src/Checkbox';
+import { FormControl, FormLabel, FormErrorMessage } from '../../../../packages/components/src/FormControl';
+import { Input } from '../../../../packages/components/src/Input';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+Looking for one topic? See [Alternative text](/foundations/alternative-text), [Screen readers](/foundations/screen-readers) or [Text resizing](/foundations/text-resizing).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample isNarrow>
+  <FormControl id="a11y-email" invalid required><FormLabel>Email</FormLabel><Input type="email" defaultValue="noor@kiln" /><FormErrorMessage>Add the part after the dot, like noor@kiln.example</FormErrorMessage></FormControl>
+  <Checkbox>Tell me when my pots are ready</Checkbox>
+  <Button>Save</Button>
+</Sample>
+
+Try this without your mouse. Press Tab to move, Space to tick the box and Enter to press the button. A blue ring shows where you are.
+
+## Who this is for
+
+- Someone who is blind and listens to the page.
+- Someone who can't hold a mouse still.
+- Someone with clay on their hands, a baby on one arm or the sun on the screen.
+
+What helps the first two nearly always helps the third.
+
+## What you get from us
+
+- Everything can be used with a keyboard.
+- Text is easy to read on its background, with a few [exceptions](/foundations/color).
+- Fields, buttons and messages say what they are.
+- Movement stops for people who asked for less of it.
+
+## What only you can do
+
+| Check | Ask yourself |
+|-------|--------------|
+| **Words** | Does each button and field say what it is for? |
+| **Order** | Does it still make sense from top to bottom? |
+| **Headings** | Can you tell the story of the page from its titles? |
+| **Pictures** | Do they have a [description](/foundations/alternative-text)? |
+| **Color** | Is there also a word or a sign? |
+| **Time** | Can people take as long as they need? |
+
+## Test it in five minutes
+
+1. Put your mouse away. Can you do everything?
+2. Can you always see where you are?
+3. Make the page twice as large. Does anything fall off?
+4. Take the color away. Can you still see what is wrong?
+5. Turn on a [screen reader](/foundations/screen-readers) and listen to one page.
+
+## Watch out for
+
+- **Good parts can make a bad page.** A perfect button with the word "OK" still doesn't help.
+- **Text inside a field instead of above it.** It is gone when people start to type.
+- **Leaving it until the end.** It takes longer, and people can't wait.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+A page that people can move through:
+
+```tsx
+import '@superuikit/tokens/css';
+import { Heading, HeaderNavigation, SkipNav } from '@superuikit/components';
+
+export function Page({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <SkipNav targetId="classes" />
+      <HeaderNavigation aria-label="Studio">…</HeaderNavigation>
+      <main id="classes">
+        <Heading level={1}>Classes</Heading>
+        {children}
+      </main>
+    </>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use a real `<button>` for actions and a real link for going somewhere. Our `Button` and `Link` are.
+- Never remove the focus ring.
+- Never use a `tabIndex` above `0`. Put things in the right order instead.
+- Put every field in a `FormControl` with a `FormLabel`.
+- When something goes away, move focus to a place that makes sense. Our dialogs do.
+- Add ARIA only when HTML can't say it. Wrong ARIA is worse than none.
+
+<h2 id="keyboard">Keys that work</h2>
+
+| Key | What it does |
+|-----|--------------|
+| Tab, and Shift with Tab | Next or previous thing |
+| Enter | Presses a button or opens a link |
+| Space | Presses a button, ticks a box or flips a switch |
+| Arrow keys | Move inside tabs, menus, lists and sliders |
+| Escape | Closes what is on top |
+
+<h2 id="goal">What we aim for</h2>
+
+WCAG 2.1, level AA.
+
+| Topic | Goal |
+|-------|------|
+| Text | 4.5:1 contrast |
+| Large text, icons and lines people need | 3:1 contrast |
+| Things to press | 44 by 44 pixels for the main controls |
+
+<h2 id="tested">What we tested</h2>
+
+- **Automatic checks:** most components have a test with axe, a tool that finds common mistakes.
+- **Keyboard:** tested in Chromium.
+- **Colors:** a script checks the contrast of the pairs we use.
+- **High contrast mode:** checked in Chromium, not on a Windows computer.
+
+<h2 id="limits">Known limits</h2>
+
+- We haven't tested with a real screen reader yet, nor in Safari, Firefox or on phones.
+- Automatic checks find only part of the problems. We don't claim that every page you make passes.
+- The line around an empty field is fainter than 3:1. See [Color](/foundations/color).
+- Tags, breadcrumbs and links in text are smaller than 44 pixels.
+
+</TabItem>
+</Tabs>

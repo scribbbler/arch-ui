@@ -1,0 +1,190 @@
+---
+sidebar_label: Typography
+title: "Typography"
+description: "Four kinds of text, each with a clear job, so people can find what they need."
+keywords: [font, text, type, heading, headline, paragraph, body text, Inter, font size]
+eyebrow: "Look"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import { Code } from '../../../../packages/components/src/Code';
+import { Display } from '../../../../packages/components/src/Display';
+import { Grid } from '../../../../packages/components/src/Grid';
+import { Heading } from '../../../../packages/components/src/Heading';
+import { Label } from '../../../../packages/components/src/Label';
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import { Stack } from '../../../../packages/components/src/Stack';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+Looking for what to write, not how it looks? Go to [Writing](/foundations/writing).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample>
+  <Stack gap="spacing-component-sm">
+    <Heading level={2} size="medium">Throw your first bowl</Heading>
+    <Paragraph>Two hours at the wheel, with a teacher next to you. We bring the clay.</Paragraph>
+    <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
+  </Stack>
+</Sample>
+
+Big and bold says what it is about. Plain text explains. Small text adds a detail.
+
+## Pick a kind of text
+
+| Kind | Choose it for |
+|------|---------------|
+| **Heading** | The name of a page or a part of it |
+| **Paragraph** | Sentences. Not sure which to pick? Start here. |
+| **Label** | A few words on their own, like a name or a date |
+| **Display** | One very large line, on a page that welcomes people |
+
+### Heading
+
+<Sample>
+  <Heading level={3} size="large">Large, for a page</Heading>
+  <Heading level={3} size="small">Small, for a part of it</Heading>
+  <Heading level={3} size="xsmall">Extra small, for a card</Heading>
+</Sample>
+
+### Paragraph
+
+<Sample>
+  <Paragraph size="large">Large, for the first lines of a page.</Paragraph>
+  <Paragraph>Medium, for almost everything.</Paragraph>
+  <Paragraph size="small">Small, for notes and help.</Paragraph>
+  <Paragraph size="xsmall">Extra small, for the fine print.</Paragraph>
+</Sample>
+
+### Display
+
+<Sample><Display size="xsmall">Make it by hand</Display></Sample>
+
+## Make it helpful
+
+### Use fewer sizes
+
+Three sizes on a page are usually enough. If everything is large, nothing leads.
+
+### Keep lines short
+
+About 60 to 80 letters on a line are easy to follow. On a wide screen, stop the text before the edge.
+
+### Give a heading to its text
+
+Put less space below a heading than above it. People then see what belongs together.
+
+## Watch out for
+
+- **Text doesn't shrink on a phone.** A very large line can fill the whole screen. Pick a smaller size for phones.
+- **Extra small text is hard to read.** Never use it for something people need.
+- **Our font may be missing.** People then see the font of their own device. The person building the page has to load it.
+
+## Make it work for everyone
+
+- People who listen to a page jump from heading to heading. Make every title a real heading.
+- Don't skip a level to get a smaller title. Size and level are two separate choices.
+- Avoid all capitals. The shapes of words get lost.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import '@superuikit/tokens/css';
+import { Heading, Label, Paragraph, Stack } from '@superuikit/components';
+
+export function ClassIntro() {
+  return (
+    <Stack gap="spacing-component-sm">
+      <Heading level={2} size="medium">Throw your first bowl</Heading>
+      <Paragraph>Two hours at the wheel, with a teacher next to you.</Paragraph>
+      <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
+    </Stack>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Use the components. Never set a font size yourself.
+- Set `level` on `Heading` from the outline of the page, and `size` from how it should look.
+- Use `HeadingSection` when a part can move. Headings inside it go one level down.
+- Always load Inter yourself. See [Set it up](/get-started/set-it-up).
+- In your own CSS, use all four values of a size together.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Heading | `<Heading level={2} size="medium">` |
+| Paragraph | `<Paragraph size="small">` |
+| Label | `<Label size="small">` |
+| Display | `<Display size="xsmall">` |
+| Code | `<Code>` in a line, `<Code block>` on its own |
+
+<h2 id="examples">Examples</h2>
+
+<h3>In your own CSS</h3>
+
+```css
+.class-note {
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  font-weight: var(--typography-scale-paragraph-small-font-weight);
+  letter-spacing: var(--typography-scale-paragraph-small-letter-spacing);
+}
+```
+
+<h2 id="sizes">Sizes</h2>
+
+Letters / line, in pixels:
+
+| | `xxlarge` | `xlarge` | `large` | `medium` | `small` | `xsmall` |
+|---|---|---|---|---|---|---|
+| Display | | | 96 / 112 | 52 / 64 | 44 / 52 | 36 / 44 |
+| Heading | 40 / 52 | 36 / 44 | 32 / 40 | 28 / 36 | 24 / 32 | 20 / 28 |
+| Paragraph | | | 18 / 28 | 16 / 24 | 14 / 20 | 12 / 20 |
+| Label | | | 18 / 24 | 16 / 20 | 14 / 16 | 12 / 16 |
+
+- **Weight:** 700 for display and headings, 500 for labels, 400 for paragraphs.
+- **Code:** 14 / 20 for `code-md`, 12 / 20 for `code-sm`.
+- **Heading without a `size`:** level 1 is `xxlarge`, level 2 `xlarge`, and so on to level 6 with `xsmall`.
+- **Without a `size`:** `Paragraph` and `Label` are `medium`, `Display` is `large`.
+
+<h2 id="tokens">Tokens</h2>
+
+Each size has four, named `typography-scale-[kind]-[size]-` with `font-size`, `line-height`, `font-weight` or `letter-spacing` at the end.
+
+| Token | Value |
+|-------|-------|
+| `typography-family-body`, `typography-family-heading` | Inter, then the font of the device |
+| `typography-family-code` | The code font of the device |
+| `typography-emphasis-regular`, `typography-emphasis-medium`, `typography-emphasis-strong` | 400, 500, 600 |
+
+To use another font, see [Make it yours](/get-started/make-it-yours).
+
+<h2 id="limits">Known limits</h2>
+
+- `size` takes one value, not one for each screen size. For a smaller line on phones, write your own CSS with the tokens.
+- Sizes are in pixels. They grow when people zoom, but not with a larger font size in the browser settings. See [Text resizing](/foundations/text-resizing).
+- `Paragraph` with `truncate` cuts to one line. The rest can't be reached, so repeat it somewhere.
+
+<h2 id="accessibility">Accessibility</h2>
+
+- `Heading` is a real `<h1>` to `<h6>`. `Paragraph` and `Display` are a `<p>`, and `Label` is a `<span>`.
+- `Label` doesn't name a field. Use `FormLabel` in a [Form field](/components/form-field).
+- Main text has 21:1 contrast on the page and quiet text 6.4:1, in the light theme.
+
+</TabItem>
+</Tabs>
