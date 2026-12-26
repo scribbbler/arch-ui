@@ -14,13 +14,13 @@ import PageHeader from '@site/src/components/PageHeader';
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <img src={useBaseUrl('/img/components/accessibility-checker.png')} alt="A list in the corner of a page, titled 3 accessibility problems. The first is open. It says that a button has no words, who has trouble with it and how to fix it. The button has a blue frame." width="480" />
 
 A small button in the corner counts the problems on the page. Press it to see the list. It works only while you build, so the people who use your app never see it.
 
-## What it tells you
+## Anatomy of a result
 
 | It says | For example |
 |---------|-------------|
@@ -29,7 +29,7 @@ A small button in the corner counts the problems on the page. Press it to see th
 | **How to fix it** | Write text in it. If it only has an icon, add an aria-label that says what it does. |
 | **Where it is** | Press Show, and the page scrolls there and puts a frame around it. |
 
-## What it can't tell you
+## Limits of automatic checks
 
 **An empty list doesn't mean that your page is accessible.** A machine finds only some problems. It sees that a picture has a text, but not that the text is wrong. It can't tell if a page makes sense.
 
@@ -40,29 +40,82 @@ So also try these yourself:
 3. Zoom in to 200%.
 4. Ask people with disabilities to use it, and pay them for it.
 
-## Make it helpful
+## Behavior
 
-### Move it out of the way
+### Position
 
 Is it on top of something? The button with four arrows moves it to another corner, and it stays there until you close the tab. The cross folds it into a small button.
 
-### Start at the top
+### Order of results
 
 The problems that keep the most people out come first. "Look at these yourself" holds the ones the check isn't sure about, such as words on a photo.
 
-### Open things up
+### Hidden content
 
 It checks what is on the page right now. Open the menus and dialogs, and make some mistakes in the forms.
 
-## Watch out for
+## Best practices
 
-- **Hiding a rule to get to zero.** Leave one out only if it doesn't fit your app, and write down why.
-- **Checking once.** Keep it on while you work. A problem is easiest to fix right after you made it.
+- **Keep every rule on.** Leave one out only if it doesn't fit your app, and write down why.
+- **Keep it on while you work.** A problem is easiest to fix right after you made it.
+
+## Related components
+
+- [Announcer](/components/announcer): tells screen readers about a change
+- [Form field](/components/form-field): the label, hint and error around a field
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="specs" label="Specs">
 
-<h2 id="copy-this">Copy this</h2>
+The panel opens in a corner of the page, over your app, and only while you build.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Panel: '.superui-checker .superui-checker__panel',
+    'List of problems': '.superui-checker .superui-checker__body',
+  }}
+  columns={{
+    Width: 'inline-size ?? Fits the words',
+    Corners: 'border-radius ?? None',
+    'Side padding': 'padding-inline ?? None',
+  }}
+/>
+
+## Text
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Code example': '.superui-checker__panel .superui-checker__example',
+    Label: '.superui-checker__panel .superui-checker__label',
+  }}
+  columns={{
+    'Font size': 'font-size ?? From the panel',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+The checker writes its own words, in English. Each result says what is wrong, who it affects and how to fix it, so you can pass it on as it is.
+
+- **When you report a problem,** keep that order: what, who, how. "This button has no name" is clearer than "aria-label missing".
+- **When you leave out a rule,** write down why in one sentence, for the person who comes after you.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -80,13 +133,13 @@ export function Root() {
 
 There is nothing else to install.
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use it once, at the end of the app.
 - Never wrap it in your own check for development. It does that itself.
 - Use a bundler that replaces `process.env.NODE_ENV`. Vite, webpack, Next.js and esbuild do.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -94,7 +147,7 @@ There is nothing else to install.
 | `defaultIsOpen` | `boolean` | `false` | Shows the list right away, not only the button. |
 | `ignore` | `readonly string[]` |  | The ids of rules to leave out, such as ['region']. The list shows the name of each rule. |
 
-<h2 id="how-it-works">How it works</h2>
+## How it works
 
 - **Only in development.** It shows when `NODE_ENV` is `development`, not in tests or in production. A production build has no trace of it or of axe-core. A test builds one and looks.
 - **On demand.** Other Super UI components don't load it.
@@ -103,15 +156,7 @@ There is nothing else to install.
 - **Out of the way.** It waits until the page has been quiet for a second, stops when you start typing, and goes on later. A page that never rests is checked every ten seconds.
 - **The rules** are those of [axe-core](https://github.com/dequelabs/axe-core) for WCAG 2.2, levels A and AA, and for good practice. The words are ours.
 
-<h2 id="limits">Known limits</h2>
-
-- On a very big page, the check holds up the page for about a quarter of a second at a time, only while you do nothing. A page with 6,000 elements took 17 such steps on our test computer.
-- It doesn't look inside frames.
-- It can't run at the same moment as another tool that uses axe-core. It then tries again.
-- An open dialog keeps the Tab key inside, so use the mouse to reach the list.
-- Its words are in English.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is a region named "Accessibility checker", at the end of the page. It leaves itself out of the check.
 - It speaks only after you press "Check again".
@@ -122,15 +167,28 @@ There is nothing else to install.
 | `Enter`, `Space` | Opens the list or a problem, moves the list, or shows an element |
 | `Escape` | Closes the list |
 
-<h2 id="license">License</h2>
+## Known limits
+
+- On a very big page, the check holds up the page for about a quarter of a second at a time, only while you do nothing. A page with 6,000 elements took 17 such steps on our test computer.
+- It doesn't look inside frames.
+- It can't run at the same moment as another tool that uses axe-core. It then tries again.
+- An open dialog keeps the Tab key inside, so use the mouse to reach the list.
+- Its words are in English.
+
+## License
 
 axe-core comes with `@superuikit/components`, under the Mozilla Public License 2.0. You can use it in any project, also a closed one. It isn't part of what you ship.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `AccessibilityChecker`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
