@@ -36,9 +36,22 @@
 
 .superui-datepicker__month-lists {
   display: flex;
+  /* The year goes below the month when there is no room next to it. */
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--spacing-control-gap);
   min-inline-size: 0;
+}
+
+/* Wide enough for the longest month in every language, so no word is cut off. */
+.superui-datepicker__month-lists > .superui-select-wrapper {
+  flex: 1 0 auto;
+  inline-size: auto;
+}
+
+.superui-datepicker__month-lists .superui-select {
+  inline-size: 100%;
+  min-inline-size: max-content;
 }
 
 .superui-datepicker__nav-space {

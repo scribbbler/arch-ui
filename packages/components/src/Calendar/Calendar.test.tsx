@@ -177,6 +177,16 @@ describe('RangeCalendar', () => {
 describe('Calendar styles', () => {
   const resolve = createStyleResolver(['Calendar/Calendar.css']);
 
+  it('never cuts off a month or a year, and puts them on two lines without room', () => {
+    /* The styles of Select come first, as in an app. A test has no layout, so this checks the rules. */
+    const withSelect = createStyleResolver(['Select/Select.css', 'Calendar/Calendar.css']);
+    render(<Calendar aria-label="A" locale="de" cellSize="compact" defaultValue={march(12)} />);
+    const month = screen.getByRole('combobox', { name: 'Month' });
+    expect(withSelect(month, 'min-inline-size')).toBe('max-content');
+    expect(withSelect(month.parentElement as Element, 'flex')).toBe('1 0 auto');
+    expect(withSelect(month.parentElement?.parentElement as Element, 'flex-wrap')).toBe('wrap');
+  });
+
   it('shows a range and a blocked day without color', () => {
     render(<RangeCalendar aria-label="A" defaultValue={{ start: march(12), end: march(16) }} isDateBlocked={(date) => date.getDate() === 3} />);
     const middle = dayButton('Saturday, March 14, 2026');
