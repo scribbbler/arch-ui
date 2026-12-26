@@ -18,6 +18,8 @@ export interface SideNavItem {
   content?: React.ReactNode;
   /** Optional icon rendered before the title. */
   icon?: React.ReactNode;
+  /** Another icon for the current item, such as the filled one. */
+  activeIcon?: React.ReactNode;
   /** Optional URL. When provided, renders as an anchor instead of a button. */
   href?: string;
   /** Optional badge rendered on the right side of the item. */
@@ -104,11 +106,12 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, linkComp
     .filter(Boolean)
     .join(' ');
 
+  const icon = (isActive && item.activeIcon) || item.icon;
   const content = (
     <>
-      {item.icon && (
+      {icon && (
         <span className="superui-side-navigation__icon" aria-hidden="true">
-          {item.icon}
+          {icon}
         </span>
       )}
       {!collapsed && <span className="superui-side-navigation__title">{item.content ?? item.title}</span>}

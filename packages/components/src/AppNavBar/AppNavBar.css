@@ -7,8 +7,8 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-lg);
-  padding-block: var(--spacing-component-sm);
+  gap: var(--spacing-container-gap-xlarge);
+  min-block-size: var(--size-control-large);
   padding-inline: var(--spacing-component-lg);
   background-color: var(--app-nav-bar-bg);
   border-block-end: var(--border-width-default) solid var(--app-nav-bar-divider);
@@ -21,6 +21,7 @@
   align-items: center;
   gap: var(--spacing-control-gap);
   flex-shrink: 0;
+  padding-block: var(--spacing-component-sm);
 }
 
 .superui-app-nav-bar__logo {
@@ -29,8 +30,9 @@
 }
 
 .superui-app-nav-bar__title {
-  font-size: var(--typography-scale-label-medium-font-size);
-  font-weight: var(--typography-emphasis-strong);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
   color: var(--color-text-default);
   text-decoration: none;
   white-space: nowrap;
@@ -71,16 +73,19 @@
 
 /* ─── Items ─────────────────────────────────────────────────────────────────── */
 
-/* Scrolls sideways when the items don't fit. */
+/* Scrolls sideways when the items don't fit. As tall as the bar and over its line, so the mark of
+   the current item covers that line, as in Tabs. */
 .superui-app-nav-bar__items {
   display: flex;
-  align-items: center;
+  align-self: stretch;
+  align-items: stretch;
+  margin-block: 0 calc(-1 * var(--border-width-default));
   gap: var(--spacing-container-gap-xlarge);
   flex: 1;
   min-inline-size: 0;
   overflow-x: auto;
   list-style: none;
-  margin: 0;
+  margin-inline: 0;
   padding: 0;
 }
 
@@ -91,6 +96,11 @@
 /* ─── Small screens ────────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
+  /* The items are gone, so the name goes next to the button. */
+  .superui-app-nav-bar--phone-menu {
+    gap: var(--spacing-component-sm);
+  }
+
   .superui-app-nav-bar--phone-menu .superui-app-nav-bar__side-menu-btn {
     display: flex;
   }
@@ -113,6 +123,11 @@
   .superui-app-nav-bar .superui-app-nav-bar__person-name {
     display: none;
   }
+
+  /* The hidden name leaves two gaps between the picture and the arrow. */
+  .superui-app-nav-bar .superui-app-nav-bar__person {
+    gap: var(--spacing-control-gap-small);
+  }
 }
 
 /* ─── Main menu item ───────────────────────────────────────────────────────── */
@@ -121,9 +136,12 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--spacing-control-gap-small);
-  padding-block: var(--spacing-component-xs);
+  gap: var(--spacing-control-gap);
+  padding-block: 0;
   color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
   text-decoration: none;
   border-block-end: var(--border-width-strong) solid transparent;
   cursor: pointer;
@@ -162,7 +180,7 @@ button.superui-app-nav-bar__item {
   border-inline: none;
   border-radius: 0;
   background: none;
-  font: inherit;
+  font-family: inherit;
 }
 
 .superui-app-nav-bar__item.superui-app-nav-bar__item--group {
@@ -305,6 +323,7 @@ button.superui-app-nav-bar__item {
   align-items: center;
   gap: var(--spacing-component-sm);
   margin-inline-start: auto;
+  padding-block: var(--spacing-component-sm);
   flex-shrink: 0;
 }
 
@@ -314,6 +333,11 @@ button.superui-app-nav-bar__item {
 @media (forced-colors: active) {
   .superui-app-nav-bar__item {
     border-block-end-color: Canvas;
+  }
+
+  /* Above the line of the bar, or the other items would cut it. */
+  .superui-app-nav-bar__items {
+    margin-block-end: 0;
   }
 
   .superui-app-nav-bar__item--active,

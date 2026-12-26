@@ -22,6 +22,8 @@ export interface NavItem {
   active?: boolean;
   /** Optional icon rendered before the label. */
   icon?: React.ReactNode;
+  /** Another icon for the current item, such as the filled one. */
+  activeIcon?: React.ReactNode;
   /** Your own content, shown instead of the label. It can't have links or buttons of its own. */
   content?: React.ReactNode;
   /** A second line. Only shown for links inside a group. */
@@ -89,6 +91,7 @@ function NavLink({ item, linkComponent, isRow = false, onFollow }: NavLinkProps)
   const block = isRow ? 'superui-app-nav-bar__row' : 'superui-app-nav-bar__item';
   const isButton = item.href === undefined && item.onClick !== undefined;
   const Tag = item.href === undefined ? (isButton ? 'button' : 'a') : linkComponent;
+  const icon = (item.active && item.activeIcon) || item.icon;
   return (
     <Tag
       className={cx(block, item.active && `${block}--active`)}
@@ -99,7 +102,7 @@ function NavLink({ item, linkComponent, isRow = false, onFollow }: NavLinkProps)
         onFollow?.();
       }}
     >
-      {item.icon && <span className="superui-app-nav-bar__item-icon">{item.icon}</span>}
+      {icon && <span className="superui-app-nav-bar__item-icon">{icon}</span>}
       {isRow ? (
         <span className="superui-app-nav-bar__row-text">
           {item.content ?? item.label}
@@ -138,6 +141,7 @@ function NavGroup({ item, items, linkComponent }: { item: NavItem; items: NavIte
   const rootRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const isActive = item.active || hasActive(items);
+  const icon = (isActive && item.activeIcon) || item.icon;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -178,7 +182,7 @@ function NavGroup({ item, items, linkComponent }: { item: NavItem; items: NavIte
           setIsOpen(!isOpen);
         }}
       >
-        {item.icon && <span className="superui-app-nav-bar__item-icon">{item.icon}</span>}
+        {icon && <span className="superui-app-nav-bar__item-icon">{icon}</span>}
         {item.content ?? item.label}
         <KeyboardArrowDownIcon className="superui-app-nav-bar__arrow" />
       </button>

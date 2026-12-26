@@ -61,3 +61,17 @@ it('lets the browser skip items out of view in a long menu only', () => {
   rerender(<SideNavigation items={Array.from({ length: 50 }, (_, index) => ({ itemId: `${index}`, title: `${index}` }))} />);
   expect(container.firstChild).toHaveClass('superui-side-navigation--long');
 });
+
+it('swaps the icon of the current item, if you give another', () => {
+  const items = [
+    { itemId: 'home', title: 'Home', icon: <svg data-testid="outlined" />, activeIcon: <svg data-testid="filled" /> },
+    { itemId: 'files', title: 'Files', icon: <svg data-testid="files" /> },
+  ];
+  const { rerender } = render(<SideNavigation items={items} activeItemId="home" />);
+  expect(screen.getByTestId('filled')).toBeInTheDocument();
+  expect(screen.queryByTestId('outlined')).toBeNull();
+  rerender(<SideNavigation items={items} activeItemId="files" />);
+  expect(screen.getByTestId('outlined')).toBeInTheDocument();
+  expect(screen.queryByTestId('filled')).toBeNull();
+  expect(screen.getByTestId('files')).toBeInTheDocument();
+});

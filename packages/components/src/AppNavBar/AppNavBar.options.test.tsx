@@ -130,4 +130,19 @@ describe('AppNavBar — person and words', () => {
     fireEvent.click(menuButton());
     expect(within(screen.getByRole('dialog', { name: 'Menü' })).getByRole('button', { name: 'Zu' })).toBeInTheDocument();
   });
+
+  it('swaps the icon of the current item, also on a group with the current page in it', () => {
+    const icons = (name: string) => ({ icon: <svg data-testid={name} />, activeIcon: <svg data-testid={`${name}-filled`} /> });
+    render(
+      <AppNavBar
+        items={[
+          { label: 'Home', href: '#', ...icons('home') },
+          { label: 'Files', href: '#files', active: true, ...icons('files') },
+          { label: 'Finance', ...icons('finance'), items: [{ label: 'Reports', href: '#reports', active: true }] },
+        ]}
+      />
+    );
+    for (const name of ['home', 'files-filled', 'finance-filled']) expect(screen.getByTestId(name)).toBeInTheDocument();
+    for (const name of ['home-filled', 'files', 'finance']) expect(screen.queryByTestId(name)).toBeNull();
+  });
 });

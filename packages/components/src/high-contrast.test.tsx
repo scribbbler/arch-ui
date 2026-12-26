@@ -104,7 +104,7 @@ const cases: Case[] = [
   ['another link', 'AppNavBar', <AppNavBar items={[{ label: 'A' }]} />, '.superui-app-nav-bar__item', { 'border-block-end-color': 'canvas' }],
   ['the current side link', 'SideNavigation', <SideNavigation items={links} activeItemId="a" />, '[href="#a"]', { 'border-inline-start-color': 'highlight' }],
   ['another side link', 'SideNavigation', <SideNavigation items={links} activeItemId="a" />, '[href="#b"]', { 'border-inline-start-color': 'canvas' }],
-  ['the current collapsed side link', 'SideNavigation', <SideNavigation collapsed items={links} activeItemId="a" />, '[href="#a"]', { 'border-block-end-color': 'highlight' }],
+  ['the current collapsed side link', 'SideNavigation', <SideNavigation collapsed items={links} activeItemId="a" />, '[href="#a"]', { 'border-inline-start-color': 'highlight' }],
   ['the current bottom item', 'BottomNavigation', <BottomNavigation items={[{ key: 'a', label: 'A', icon: null }]} activeKey="a" />, '.superui-bottom-navigation__item', chosen],
 
   /* Disabled */

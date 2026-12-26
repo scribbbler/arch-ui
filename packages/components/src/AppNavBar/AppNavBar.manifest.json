@@ -39,7 +39,7 @@
     "items": {
       "type": "NavItem[]",
       "default": "[]",
-      "description": "The items: { label, href?, active?, icon?, content?, onClick?, items?, description? }. An item with items is a button that shows a second level."
+      "description": "The items: { label, href?, active?, icon?, activeIcon?, content?, onClick?, items?, description? }. An item with items is a button that shows a second level. activeIcon replaces icon for the current item, such as the filled one."
     },
     "userInfo": {
       "type": "ReactNode",
@@ -76,7 +76,8 @@
       "Use AppNavBar as the primary top-level navigation for your application.",
       "Provide a meaningful aria-label to distinguish this navigation landmark.",
       "Use person for the menu of a signed-in person, and userInfo for a sign-in button.",
-      "Set hasPhoneMenu when people use the app on a phone."
+      "Set hasPhoneMenu when people use the app on a phone.",
+      "If items have icons, use outlined ones, and pass the filled one as activeIcon."
     ],
     "dont": [
       "Do not nest AppNavBar inside another navigation component.",
@@ -106,6 +107,7 @@
     "size-container-small",
     "size-container-xsmall",
     "size-container-xxsmall",
+    "size-control-large",
     "size-control-medium",
     "size-control-small",
     "size-icon-small",
@@ -119,7 +121,12 @@
     "typography-emphasis-medium",
     "typography-emphasis-regular",
     "typography-emphasis-strong",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-heading-xsmall-line-height",
     "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-line-height",
     "typography-scale-label-xsmall-font-size",

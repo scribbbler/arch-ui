@@ -44,8 +44,8 @@ describe('HeaderNavigation styles', () => {
     renderLink();
     const nav = screen.getByRole('navigation');
     const styles = getRules(nav).map(({ style }) => style);
-    expect(styles.map(({ color }) => color)).toEqual(['var(--color-text-default)']);
-    expect(styles[0].getPropertyValue('padding-inline')).toBe('var(--header-navigation-padding-x)');
+    expect(styles.map(({ color }) => color).filter(Boolean)).toEqual(['var(--color-text-default)']);
+    expect(styles.find(({ color }) => color)?.getPropertyValue('padding-inline')).toBe('var(--header-navigation-padding-x)');
   });
 
   it('has styles only for the classes it uses', () => {
@@ -58,5 +58,12 @@ describe('HeaderNavigation styles', () => {
     getRules(renderLink()).forEach(({ selectorText }) => {
       expect(selectorText.replace(/:where\([^)]*\)/g, '')).not.toMatch(/[.:#[]/);
     });
+  });
+
+  it('keeps clear space between links', () => {
+    renderLink();
+    const [style] = getRules(document.querySelector('.superui-header-navigation__left') as Element).map(({ style }) => style);
+    expect(style.getPropertyValue('gap')).toBe('var(--spacing-component-sm) var(--spacing-component-xl)');
+    expect(style.getPropertyValue('flex-wrap')).toBe('wrap');
   });
 });
