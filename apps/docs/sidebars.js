@@ -123,6 +123,7 @@ const sidebars = {
             'components/pin-code',
             'components/payment-card',
             'components/phone-input',
+            'components/country-picker',
           ],
         },
       ],

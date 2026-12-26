@@ -1,0 +1,146 @@
+---
+sidebar_label: Country picker
+title: "Country picker"
+description: "A field for a country, with a list that people can search."
+keywords: [country select, nationality, country list]
+eyebrow: "INPUT AND SELECTION"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel } from '../../../../packages/components/src/FormControl';
+import { CountryPicker } from '../../../../packages/components/src/CountryPicker';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <FormControl id="cp-demo"><FormLabel>Country</FormLabel><CountryPicker /></FormControl>
+</Demo>
+
+People type a few letters and pick their country. Short names like UK work too.
+
+## Pick it when
+
+You need a country, such as for an address or a delivery.
+
+### When something else fits better
+
+| You need | Use |
+|----------|-----|
+| A phone number | [Phone input](/components/phone-input), which has the country in it |
+| A time zone | [Time picker](/components/time-picker) |
+| One of two or three countries | [Radio](/components/radio) |
+
+## Make it helpful
+
+### Start with the likely one
+
+If most people are in one country, choose it for them. They can still change it.
+
+### Show only where you go
+
+<Demo>
+  <FormControl id="cp-nordic"><FormLabel>Where should we send your bowls?</FormLabel><CountryPicker countries={['DK', 'FI', 'IS', 'NO', 'SE']} defaultValue="SE" /></FormControl>
+</Demo>
+
+### Speak their language
+
+Names follow the language of your page. The English name still finds the country.
+
+<Demo>
+  <FormControl id="cp-french"><FormLabel>Pays</FormLabel><CountryPicker locale="fr" defaultValue="DE" placeholder="Choisir un pays" /></FormControl>
+</Demo>
+
+## Watch out for
+
+- **Don't ask twice.** If the address says it, you know the country.
+- **A country isn't a language.** Ask for the language on its own.
+
+## Make it work for everyone
+
+- **Give it a label people can see.**
+- **Everything works with a keyboard,** as in a [combobox](/components/combobox).
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Select country/region | Country |
+| Nation of residence | Where do you live? |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { CountryPicker, FormControl, FormLabel } from '@superuikit/components';
+
+export function CountryField() {
+  const [country, setCountry] = useState('');
+
+  return (
+    <FormControl id="country">
+      <FormLabel>Country</FormLabel>
+      <CountryPicker value={country} onChange={setCountry} />
+    </FormControl>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Use the two-letter code to save a country. Names change with the language and the browser.
+- Set `locale` to the language of the page, and translate `placeholder` and `labels` too.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | | Two-letter code, or `''` for none |
+| `defaultValue` | `string` | | The country at the start |
+| `onChange` | `(country: string) => void` | | `''` when people clear it |
+| `locale` | `string` | `'en'` | The language of the names |
+| `countries` | `string[]` | All 243 | Only these, in the order of their names |
+| `placeholder` | `string` | `'Choose a country'` | |
+| `ref` | `Ref` | | Points to the root `div` |
+
+It also takes the other props of [Combobox](/components/combobox) that suit one choice, such as `size`, `name`, `labels` and `phoneLayout`.
+
+<h2 id="states">States</h2>
+
+The same as [Input](/components/input).
+
+<h2 id="limits">Known limits</h2>
+
+- Names come from the browser, so they can differ a little between browsers. If it doesn't know a language, they are in English.
+- Five places without people who live there are missing, such as Antarctica. Kosovo is in the list as `XK`, which isn't an official code.
+- The browser can't fill it in for people.
+
+<h2 id="accessibility">Accessibility</h2>
+
+It is a [Combobox](/components/combobox). See there for the keys.
+
+<h2 id="tokens">Tokens</h2>
+
+The same as [Combobox](/components/combobox). It has none of its own.
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet: `CountryPicker`.
+
+</TabItem>
+</Tabs>

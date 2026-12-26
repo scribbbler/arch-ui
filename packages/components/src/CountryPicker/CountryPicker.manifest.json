@@ -1,0 +1,157 @@
+{
+  "name": "CountryPicker",
+  "version": "1.0.0",
+  "description": "A field for a country, with a list to search. Names are in the language you choose, and the value is a two-letter code.",
+  "category": "input",
+  "status": "stable",
+  "accessibility": {
+    "role": "combobox",
+    "keyboardInteraction": [
+      "ArrowDown",
+      "ArrowUp",
+      "PageDown",
+      "PageUp",
+      "Enter",
+      "Escape",
+      "Tab",
+      "Backspace"
+    ],
+    "ariaAttributes": [
+      "aria-expanded",
+      "aria-controls",
+      "aria-activedescendant",
+      "aria-label",
+      "aria-labelledby",
+      "aria-describedby",
+      "aria-invalid"
+    ],
+    "notes": [
+      "It is a Combobox. See there for the keys and what is announced.",
+      "People find a country by a part of its name, its English name, its two-letter code or a short name such as UK. Accents don't matter."
+    ]
+  },
+  "props": {
+    "value": {
+      "type": "string",
+      "default": "undefined",
+      "description": "ISO 2-letter code of the country, or '' for none. Leave it out to let the field keep it."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The country to start with, when you don't pass value."
+    },
+    "onChange": {
+      "type": "(country: string) => void",
+      "default": "undefined",
+      "description": "Called with the ISO 2-letter code, or with '' when people clear it."
+    },
+    "locale": {
+      "type": "string",
+      "default": "\"en\"",
+      "description": "The language of the names, such as 'fr'. The names come from the browser. A search also finds the English name."
+    },
+    "countries": {
+      "type": "string[]",
+      "default": "undefined",
+      "description": "Only these countries, as ISO 2-letter codes, in the order of their names. Defaults to all 243."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "\"Choose a country\"",
+      "description": "Shown in the empty field."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows a clear button to reset the selection."
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allows typing to filter options."
+    },
+    "phoneLayout": {
+      "type": "'list' | 'sheet' | 'dialog'",
+      "default": "\"list\"",
+      "description": "How it opens in a window narrower than 600px. In a sheet or dialog, the choice counts when people press Done, and closing it changes nothing."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables the combobox. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read and copy the choice, but not change it. Also inherited from FormControl."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the field as required. Also inherited from FormControl."
+    },
+    "size": {
+      "type": "'mini' | 'compact' | 'default' | 'large'",
+      "default": "'default'",
+      "description": "Controls the combobox height, padding, and font size."
+    },
+    "positive": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a positive (success/valid) border style."
+    },
+    "error": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows an error border style."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, and \"Loading\" in the list while it is empty."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the id of each choice."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names applied to the root element."
+    },
+    "labels": {
+      "type": "Partial<ComboboxLabels>",
+      "description": "clear, noOptions, loading, create(text), results(count), chosen(labels) and list."
+    }
+  },
+  "usage": {
+    "do": [
+      "Put it in a FormControl with a FormLabel, or set aria-label.",
+      "Start with the country most people are in.",
+      "Set countries if you only work in some."
+    ],
+    "dont": [
+      "Do not use it for a language. A country has more than one, and a language more than one country.",
+      "Do not use it for a phone number. Use PhoneInput."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Where a parcel goes",
+      "code": "<CountryPicker aria-label=\"Country\" defaultValue=\"SE\" countries={['DK', 'FI', 'IS', 'NO', 'SE']} />"
+    }
+  ],
+  "relatedComponents": [
+    "Combobox",
+    "PhoneInput",
+    "TimezonePicker"
+  ],
+  "tokens": []
+}

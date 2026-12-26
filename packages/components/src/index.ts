@@ -248,6 +248,7 @@ export {
   type SearchFieldLabels,
   type SearchFieldProps,
 } from "./SearchField";
+export { CountryPicker, type CountryPickerProps } from "./CountryPicker";
 export { Stepper, type StepperProps, type StepperSize, type StepperLabels } from "./Stepper";
 export { PinCode, type PinCodeProps, type PinCodeSize, type PinCodeLabels } from "./PinCode";
 export {
