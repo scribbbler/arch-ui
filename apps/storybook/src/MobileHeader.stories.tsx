@@ -31,6 +31,14 @@ export const WithAction: Story = {
   },
 };
 
+/** A main page has no way back, so the title starts at the edge of the page. */
+export const WithoutBackButton: Story = {
+  args: {
+    title: 'Orders',
+    actions: [{ label: 'More', icon: <MoreVertIcon />, onClick: () => {} }],
+  },
+};
+
 export const TwoActions: Story = {
   args: {
     title: 'Edit photo',
