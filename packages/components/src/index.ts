@@ -412,6 +412,7 @@ export {
   type SnackbarPosition,
   type SnackbarVariant,
   type SnackbarProviderProps,
+  type SnackbarProviderLabels,
 } from "./Snackbar";
 export { Notification, type NotificationProps, type NotificationVariant } from "./Notification";
 export { SystemBanner, type SystemBannerLabels, type SystemBannerProps, type SystemBannerVariant } from "./SystemBanner";

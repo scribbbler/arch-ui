@@ -79,6 +79,18 @@
     "SnackbarProvider": "Wraps the application. Required to use useSnackbar.",
     "useSnackbar": "Hook that returns { snackbar(options) } for imperative creation."
   },
+  "snackbarProviderProps": {
+    "position": {
+      "type": "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      "default": "bottom-center",
+      "description": "Where the snackbars show."
+    },
+    "labels": {
+      "type": "Partial<SnackbarProviderLabels>",
+      "default": "{ notifications: 'Notifications' }",
+      "description": "Words to translate. notifications names the place where the snackbars show, for screen readers."
+    }
+  },
   "usage": {
     "do": [
       "Use SnackbarProvider once at the root of your app.",

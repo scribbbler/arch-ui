@@ -12,6 +12,7 @@ import { LoadingMark } from '../autoClose/LoadingMark';
 import { useAutoClose } from '../autoClose/useAutoClose';
 import { useMessageStack, type MessageHandle } from '../autoClose/useMessageStack';
 import { Portal } from '../Portal';
+import { DEFAULT_SNACKBAR_PROVIDER_LABELS, type SnackbarProviderLabels } from './Snackbar.labels';
 import './Snackbar.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -71,6 +72,8 @@ export interface SnackbarProviderProps {
   children: React.ReactNode;
   /** Where the snackbars show. Defaults to 'bottom-center'. */
   position?: SnackbarPosition;
+  /** Words to translate or change. */
+  labels?: Partial<SnackbarProviderLabels>;
 }
 
 /* ─── Context ────────────────────────────────────────────────────────────────── */
@@ -182,9 +185,10 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
  *   <App />
  * </SnackbarProvider>
  */
-function SnackbarProvider({ children, position = 'bottom-center' }: SnackbarProviderProps) {
+function SnackbarProvider({ children, position = 'bottom-center', labels }: SnackbarProviderProps) {
   const { items: snackbars, add: addSnackbar, remove: removeSnackbar } =
     useMessageStack<SnackbarOptions>('snackbar');
+  const { notifications } = { ...DEFAULT_SNACKBAR_PROVIDER_LABELS, ...labels };
   /* The two in the middle have the short names in the stylesheet. */
   const place = position.replace('-center', '');
 
@@ -192,7 +196,7 @@ function SnackbarProvider({ children, position = 'bottom-center' }: SnackbarProv
     <SnackbarContext.Provider value={{ snackbar: addSnackbar }}>
       {children}
       <Portal>
-        <div role="group" className={`superui-snackbar-container superui-snackbar-container--${place}`} aria-label="Notifications">
+        <div role="group" className={`superui-snackbar-container superui-snackbar-container--${place}`} aria-label={notifications}>
           {snackbars.map((item) => (
             <Snackbar
               key={item.id}

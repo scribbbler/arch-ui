@@ -349,3 +349,10 @@ describe('SnackbarProvider — in a section with its own look', () => {
     expect(section).toHaveAttribute('data-density', 'compact');
   });
 });
+
+describe('SnackbarProvider — labels', () => {
+  it('can name its place in another language', () => {
+    render(<SnackbarProvider labels={{ notifications: 'Avis' }}><p>Page</p></SnackbarProvider>);
+    expect(screen.getByRole('group', { name: 'Avis' })).toBeInTheDocument();
+  });
+});

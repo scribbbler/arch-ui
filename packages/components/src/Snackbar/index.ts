@@ -10,3 +10,4 @@ export {
   type SnackbarPosition,
   type SnackbarProviderProps,
 } from './Snackbar';
+export { DEFAULT_SNACKBAR_PROVIDER_LABELS, type SnackbarProviderLabels } from './Snackbar.labels';
