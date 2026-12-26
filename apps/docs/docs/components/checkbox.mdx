@@ -27,7 +27,7 @@ export const Agree = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <CheckboxGroup legend="Which days suit you?" defaultValue={['mon']}>
@@ -37,22 +37,22 @@ export const Agree = () => {
   </CheckboxGroup>
 </Demo>
 
-## Pick it when
+## When to use
 
 - People can pick any number of options, also none.
 - People agree to one thing before they go on.
 
-### When something else fits better
+### When to use something else
 
-| You have | Use |
-|----------|-----|
+| Situation | Use |
+|-----------|-----|
 | Only one can be picked | [Radio](/components/radio) |
 | It works right away, without a "Save" button | [Toggle](/components/toggle) |
 | Options that need a picture or more text | [Tile](/components/tile) |
 
-## Make it helpful
+## Behavior
 
-### Tick everything at once
+### Select all
 
 Add one box on top for a longer list. A dash shows that only some are ticked.
 
@@ -64,7 +64,7 @@ Add one box on top for a longer list. A dash shows that only some are ticked.
   </CheckboxGroup>
 </Demo>
 
-### Say what is wrong
+### Error
 
 <Demo>
   <CheckboxGroup legend="Which days suit you?" required errorMessage="Pick at least one day.">
@@ -73,24 +73,93 @@ Add one box on top for a longer list. A dash shows that only some are ticked.
   </CheckboxGroup>
 </Demo>
 
-### Ask for one thing
+### Single checkbox
 
 <Demo>
   <Agree />
 </Demo>
 
-## Watch out for
+## Best practices
 
 - **Don't tick a box for people** when they agree to something.
 - **Don't write "don't" in a label.** "Remind me" is easier than "Don't remind me".
-- **The box on top skips disabled ones.** Say why they can't be ticked.
+- **Say why a disabled box can't be ticked.** The box on top skips it.
 
-## Make it work for everyone
+## Accessibility
 
 - **The label is part of the box,** so people can press either one.
 - **Give a group a heading.** Screen readers say it before the options.
 
-## Choose the words
+## Related components
+
+- [Radio](/components/radio): one choice from a few
+- [Toggle](/components/toggle): turns one setting on or off
+- [Form field](/components/form-field): the label, hint and error around a field
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A box with a check mark or a dash, and a label beside it. The whole row can be pressed.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Box: '.superui-checkbox__box',
+    'Check mark': '.superui-checkbox__box svg',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Checkbox: '.superui-checkbox',
+  }}
+  columns={{
+    'Space to the label': 'gap ?? None',
+    Label: '.superui-checkbox__label => font-size',
+    'Line height': '.superui-checkbox__label => line-height',
+    'Smallest touch height': '::before => min-block-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Box, not chosen': '.superui-checkbox__box',
+    'Check mark': '.superui-checkbox__box svg',
+    Label: '.superui-checkbox__label',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Border: 'border-color ?? None',
+    Color: 'color ?? None',
+  }}
+/>
+
+When it's chosen, the box takes the control color of the accent. With an error it's red, chosen or not.
+
+## Tokens
+
+<TokenTable components="Checkbox, CheckboxV2, CheckboxGroup" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Write each option so that ticking it means yes.
+- Keep options to a few words, and write them all the same way.
 
 | Instead of | Write |
 |------------|-------|
@@ -99,9 +168,9 @@ Add one box on top for a longer list. A dash shows that only some are ticked.
 | This field is required | Pick at least one day. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -120,14 +189,14 @@ export function DayPicker() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - In a group with `value`, `defaultValue`, `onChange` or `selectAllLabel`, give each checkbox a `value`. The group then decides what is ticked.
 - On its own, a checkbox needs `checked` and `onChange`, or `defaultChecked` to keep track itself.
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>Checkbox</h3>
+### Checkbox
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -142,11 +211,11 @@ export function DayPicker() {
 | `id`, `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<input>` |
 
-<h3>CheckboxV2</h3>
+### CheckboxV2
 
 It takes a `label` and a `description` as text, and `onChange` gets `true` or `false`. `error` turns it red. `checked`, `defaultChecked`, `indeterminate`, `value`, `name`, `disabled` and `className` are the same.
 
-<h3>CheckboxGroup</h3>
+### CheckboxGroup
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -162,34 +231,27 @@ It takes a `label` and a `description` as text, and `onChange` gets `true` or `f
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<fieldset>` |
 
-<h2 id="limits">Known limits</h2>
-
-- `required` on a group only adds a star. Your app checks that something is ticked.
-- There is no read-only state. Show the answer as text instead.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is a native checkbox. Space ticks it.
 - The box on top is a checkbox too, with the state "mixed" when some are ticked.
 - An error message belongs to the group, and is announced.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `checkbox-size`, `checkbox-radius`, `checkbox-border-width`, `checkbox-gap` | Shape |
-| `checkbox-bg`, `checkbox-border` | Empty box |
-| `checkbox-bg-checked`, `checkbox-mark` | Ticked box |
+- `required` on a group only adds a star. Your app checks that something is ticked.
+- There is no read-only state. Show the answer as text instead.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- `CheckboxGroup`: added `value`, `defaultValue`, `onChange`, `name`, `selectAllLabel`, `errorMessage` and `required`
-- `CheckboxV2`: added `value` and `name`
-- `Checkbox` and `CheckboxV2`: added `defaultChecked`. They go back to it when the form is reset.
-- They read `disabled` and `invalid` from `FormControl`
-- Fixed: the mark stays visible in high contrast mode
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Checkbox, CheckboxV2, CheckboxGroup" />
 
 </TabItem>
 </Tabs>

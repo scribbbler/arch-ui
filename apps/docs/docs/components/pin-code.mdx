@@ -49,7 +49,7 @@ export const Code = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Code />
@@ -57,22 +57,22 @@ export const Code = () => {
 
 The right code here is 246810.
 
-## Pick it when
+## When to use
 
 - People copy a short code from a message or an app.
 - The code always has the same number of digits.
 
-### When something else fits better
+### When to use something else
 
-| You have | Use |
-|----------|-----|
+| Situation | Use |
+|-----------|-----|
 | Letters in the code, or a changing length | [Input](/components/input) |
 | A password | [Input](/components/input), which can show the password |
 | A card number | [Payment card](/components/payment-card) |
 
-## Make it helpful
+## Behavior
 
-### Check it when the last digit is in
+### Automatic check
 
 People don't have to look for a button. Show that you're checking, then say how it went.
 
@@ -82,22 +82,79 @@ People don't have to look for a button. Show that you're checking, then say how 
   <PinCode defaultValue="1234" error />
 </Demo>
 
-### Help when no code arrives
+### New code
 
 Say where you sent it, and offer to send another one.
 
-## Watch out for
+## Best practices
 
 - **Don't hide a code from a message.** Dots are for a secret that people know by heart.
 - **Don't empty the boxes without saying why.** Show a message too.
 
-## Make it work for everyone
+## Accessibility
 
 - **Phones can fill in the code** from a message, and pasting works from any box.
 - **People can go back with the arrow keys** and fix one digit.
 - **Give people enough time,** and an easy way to get a new code.
 
-## Choose the words
+## Related components
+
+- [Input](/components/input): one line of text
+- [Form field](/components/form-field): the label, hint and error around a field
+- [Input mask](/components/input-mask): adds spaces and dashes while people type
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+One box for each digit.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Mini: '.superui-pincode.superui-pincode--mini',
+    Compact: '.superui-pincode.superui-pincode--compact',
+    Default: '.superui-pincode.superui-pincode--default',
+    Large: '.superui-pincode.superui-pincode--large',
+  }}
+  columns={{
+    Width: '.superui-pincode__input => inline-size',
+    Height: '.superui-pincode__input => block-size',
+    'Font size': '.superui-pincode__input => font-size',
+    Corners: '.superui-pincode__input => border-radius',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    'Empty or filled': '.superui-pincode',
+    Success: '.superui-pincode.superui-pincode--positive',
+    Error: '.superui-pincode.superui-pincode--error',
+  }}
+  columns={{
+    Border: '.superui-pincode__input => border-color',
+    Text: '.superui-pincode__input => color',
+    Background: '.superui-pincode__input => background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say where the code is, and where you sent it.
+- When a code is wrong, say so and offer a new one.
 
 | Instead of | Write |
 |------------|-------|
@@ -106,9 +163,9 @@ Say where you sent it, and offer to send another one.
 | Resend | Send a new code |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -147,14 +204,14 @@ export function CodeField({ check }: { check: (code: string) => Promise<boolean>
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `readOnly` with `loading` while you check. `disabled` would take the focus away.
 - Empty the value after a wrong code. The cursor goes back to the first box.
 - Use `autoFocus` only on a page that is about the code.
 - Never write the code to a log or into an address.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -177,31 +234,27 @@ export function CodeField({ check }: { check: (code: string) => Promise<boolean>
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the wrapper |
 
-<h2 id="limits">Known limits</h2>
+## Keyboard and screen readers
+
+- The boxes are a group with the name of the `FormLabel`. Each one is called "Digit 1 of 6", and so on.
+- Checking is announced. Wrong and right are announced too, unless a `FormControl` around it has a message for that.
+
+## Known limits
 
 - Digits only.
 - When people empty a box in the middle, `value` is the other digits joined together.
 - Many boxes get narrower on a narrow screen.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- The boxes are a group with the name of the `FormLabel`. Each one is called "Digit 1 of 6", and so on.
-- Checking is announced. Wrong and right are announced too, unless a `FormControl` around it has a message for that.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-| Token | Sets |
-|-------|------|
-| `pin-code-gap` | Space between the boxes |
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-<h3>Unreleased</h3>
-
-- Added `onComplete`, `autoAdvance`, `autoFocus`, `name`, `positive`, `readOnly`, `required`, `labels` and `defaultValue`
-- It reads `FormControl`
-- Fixed: phones can fill in the whole code
-- Fixed: a long code no longer runs off a narrow screen
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

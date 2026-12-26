@@ -33,51 +33,98 @@ export const ClassSearch = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><ClassSearch /></Demo>
 
 The magnifying glass says what it is for, and one press empties it.
 
-## Pick it when
+## When to use
 
 People look through many things, such as classes, glazes or help pages.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | People pick one answer in a form | [Combobox](/components/combobox) |
 | People search in a menu | [Menu](/components/menu), which has its own search |
 | There are fewer than about ten things | No search. Show them all. |
 
-## Make it helpful
+## Behavior
 
-### Show results while people type
+### Results while typing
 
 It feels quick when the list is already on the page. Say how many there are.
 
-### Wait for Enter when a search takes time
+### Slow searches
 
 Show that it is working, and keep the old results until the new ones are there.
 
 <Demo><SearchField aria-label="Search glazes" defaultValue="Celadon" loading /></Demo>
 
-### Keep the words
+### Saved search
 
 When people open a result and come back, their search should still be there.
 
-## Watch out for
+## Best practices
 
-- **An empty page.** If nothing fits, say so, and offer a way on: "No class called Rakku. See all classes."
-- **Two searches on one page.** Say in each what it searches.
+- **Never show an empty page.** If nothing fits, say so, and offer a way on: "No class called Rakku. See all classes."
+- **Say what each one searches** when there are two on a page.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give it a name of its own,** like "Search classes". People who use a screen reader can jump straight to it.
 - **Say how many results there are** in words that a screen reader picks up, not only in the list.
 
-## Choose the words
+## Related components
+
+- [Input](/components/input): one line of text
+- [Combobox](/components/combobox): a list people can search by typing
+- [Select](/components/select): one choice from a list
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+An [Input](/components/input) with a magnifying glass at the start and a Clear button at the end.
+
+## Sizes
+
+It has the sizes of [Input](/components/input).
+
+<SpecTable
+  components="Input"
+  label="Size"
+  rows={{
+    'Extra small (xs)': '.superui-input.superui-input--xs',
+    'Small (sm)': '.superui-input.superui-input--sm',
+    'Medium (md)': '.superui-input.superui-input--md',
+    'Large (lg)': '.superui-input.superui-input--lg',
+  }}
+  columns={{
+    Height: 'block-size',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+## States
+
+The same as [Input](/components/input).
+
+## Tokens
+
+It uses the tokens of [Input](/components/input?tab=specs#tokens).
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name what people can search, such as classes or glazes.
+- When nothing fits, repeat what they typed. They may spot a mistake.
 
 | Instead of | Write |
 |------------|-------|
@@ -86,9 +133,9 @@ When people open a result and come back, their search should still be there.
 | 0 results found | No class called Rakku |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -108,14 +155,14 @@ export function ClassSearch({ classes }: { classes: string[] }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always say what it searches, with `aria-label` or a `FormLabel`.
 - Use `onChange` for results while people type, and `onSearch` for results after Enter.
 - Set `isLandmark={false}` for a search inside something else, like a list in a panel.
 - Use a `role="status"` for the number of results. The field doesn't know it.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -136,17 +183,7 @@ export function ClassSearch({ classes }: { classes: string[] }) {
 
 It also takes the other props of [Input](/components/input) and of an HTML input.
 
-<h2 id="states">States</h2>
-
-The same as [Input](/components/input).
-
-<h2 id="limits">Known limits</h2>
-
-- It doesn't wait between letters. If each one asks a server, add a short pause.
-- It shows no list of its own. For suggestions below the field, use [Combobox](/components/combobox).
-- In a form, Enter also sends the form, as in every field.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 | Key | What it does |
 |-----|--------------|
@@ -156,13 +193,22 @@ The same as [Input](/components/input).
 - The field is a `searchbox` in an element with `role="search"`. Both have the same name.
 - On a phone, the Enter key says that it searches.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-The same as [Input](/components/input). It has none of its own.
+- It doesn't wait between letters. If each one asks a server, add a short pause.
+- It shows no list of its own. For suggestions below the field, use [Combobox](/components/combobox).
+- In a form, Enter also sends the form, as in every field.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

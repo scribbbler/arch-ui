@@ -77,7 +77,7 @@ export const SortedMenu = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <MenuButton items={classItems}>Actions</MenuButton>
@@ -86,62 +86,62 @@ export const SortedMenu = () => {
 
 A menu is a short list of things people can do. It opens from a button and closes after a choice.
 
-## Pick it when
+## When to use
 
 - There are more actions than the page has room for.
 - The actions are about one thing, such as one class in a list.
 
 Keep the action people use most outside the menu, as a button.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | There is only one action | [Button](/components/button) |
 | People choose a value in a form | [Select](/components/select) |
 | People search in a long list | [Combobox](/components/combobox) |
 | People move around your app | [Side navigation](/components/side-navigation) |
 | The panel holds text or fields | [Popover](/components/popover) |
 
-## Make it helpful
+## Behavior
 
-### Turn things on, or choose one
+### Checkbox and radio items
 
 A tick shows what is on. For a setting, a small switch can do that too. The menu stays open for things people turn on or off, and closes when they choose one of several.
 
 <Demo><ViewMenu /></Demo>
 
-### Put related actions together
+### Groups
 
 Use a line between groups. Add a heading if the group needs a name.
 
-### Put danger last
+### Danger items
 
 Give an action that removes something the danger look, at the end, after a line. If it can't be undone, ask first with a [dialog](/components/dialog).
 
-### Let people go somewhere
+### Links
 
 An item can be a link. It opens in a new tab the usual way, and people can copy its address. In an account menu, start with the person.
 
 <Demo><MenuButton items={accountItems}>Account</MenuButton></Demo>
 
-### Add a search to a long menu
+### Search
 
 People can start typing as soon as it opens. Groups keep their headings.
 
 <Demo><MenuButton searchable items={classList}>Go to a class</MenuButton></Demo>
 
-### Let people choose the order
+### Reordering
 
 Useful for favorites or pages. People drag the handles, or press a handle and then the new place.
 
 <Demo><SortedMenu /></Demo>
 
-### Use submenus with care
+### Submenus
 
 One level is fine. Deeper menus are hard to follow. On a phone, a submenu takes the place of the menu, with a way back.
 
-### Add a little extra
+### Icons, badges and shortcuts
 
 An item can have an icon, a second line, a shortcut or a badge. Pick one or two. If you use icons, give every item one.
 
@@ -149,21 +149,103 @@ An item can have an icon, a second line, a shortcut or a badge. Pick one or two.
   <MenuButton items={[{ label: 'Waiting list', badge: <Badge size="sm">3</Badge> }, { label: 'Print', detail: 'Ctrl P' }, { label: 'Move to spring', disabled: true, description: 'Spring opens in January' }]}>Raku firing</MenuButton>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Icon buttons need a name.** "More" isn't enough in a list. "More for Raku firing" is.
-- **Disabled items need a reason.** Say why on the second line, or leave the item out.
-- **Long menus scroll.** With more than about ten items, add a search or pick something else.
+- **Name icon buttons.** "More" isn't enough in a list. "More for Raku firing" is.
+- **Give disabled items a reason.** Say why on the second line, or leave the item out.
+- **Keep menus short.** Long ones scroll. With more than about ten items, add a search or pick something else.
 
-## Make it work for everyone
+## Accessibility
 
 - **The arrow keys** move through the menu. **Typing** a letter jumps to an item.
 - **Escape** closes the menu and goes back to the button. In a search it first clears the words. **Tab** closes it and moves on.
 - **Ticks, not color,** show what is on.
 
-## Choose the words
+## Related components
+
+- [Select](/components/select): one choice from a list
+- [Combobox](/components/combobox): a list people can search by typing
+- [Popover](/components/popover): a small panel beside a button
+- [Button group](/components/button-group): a few buttons side by side
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A list on a floating panel. An item can have an icon, a description, a shortcut and a tick. Lines and headings split long lists.
+
+## Sizes
+
+<SpecTable
+  label="Density"
+  rows={{
+    Default: '.superui-menu',
+    Compact: '.superui-menu.superui-menu--compact',
+  }}
+  columns={{
+    'Item, above and below': '.superui-menu__item => padding-block',
+    'Item, sides': '.superui-menu__item => padding-inline',
+    Corners: 'border-radius',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Heading of a group': '.superui-menu .superui-menu__group-header',
+    Description: '.superui-menu__item .superui-menu__item-description',
+    'Detail at the end': '.superui-menu__item .superui-menu__item-detail',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Item"
+  rows={{
+    'At rest': '.superui-menu__item',
+    'Hover or keys': '.superui-menu__item:hover',
+    Danger: '.superui-menu__item.superui-menu__item--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| Open | The arrow points up |
+| Hover, or submenu open | Gray background |
+| Focus with keys | Blue ring inside the item |
+| On or chosen | Tick. Other items keep room for one. |
+| Danger | Red text and icon |
+| Disabled | Gray text. Keys skip it. |
+| Long | Scrolls |
+| Empty | "Nothing here" |
+| Nothing fits the search | "Nothing found" |
+
+## Tokens
+
+<TokenTable components="Menu, MenuButton" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Start with a verb. Keep it to one, two or three words.
+
+- Name the button after what is in the menu, unless a well-known icon says it.
+- Use the same word as the page the action leads to.
 
 | Instead of | Write |
 |------------|-------|
@@ -172,9 +254,9 @@ Start with a verb. Keep it to one, two or three words.
 | Are you sure you want to copy? | Copy class |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -196,7 +278,7 @@ export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give a button with only an icon an `aria-label` and `showArrow={false}`.
 - Keep `checked` in your app, and change it in `onSelect`. The menu doesn't remember it.
@@ -205,14 +287,14 @@ export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 - Always make a link with `href`. Never open a page in `onSelect`, because people then can't open it in a new tab.
 - Set `searchable` for a search. Never put a field in an item. Screen readers expect only menu items there.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 - `MenuButton` is the button with its menu. Use this one.
 - `Menu` is only the list, for when your app opens it in another way. Give it an `aria-label`.
 
-<h2 id="props">Props</h2>
-
-<h3>MenuButton</h3>
+### MenuButton
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -234,7 +316,7 @@ export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 
 It also takes the props of [Button](/components/button). `kind` is `'secondary'` unless you change it.
 
-<h3>Menu</h3>
+### Menu
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -247,7 +329,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the list. With `searchable`, `ref`, `className` and `id` go to the box around the search and the list. |
 
-<h3>MenuItem</h3>
+### MenuItem
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -270,29 +352,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | `onSelect` | `() => void` | Called when people choose it |
 | `keepOpen` | `boolean` | `true` for a `checkbox` unless you set it |
 
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| Open | The arrow points up |
-| Hover, or submenu open | Gray background |
-| Focus with keys | Blue ring inside the item |
-| On or chosen | Tick. Other items keep room for one. |
-| Danger | Red text and icon |
-| Disabled | Gray text. Keys skip it. |
-| Long | Scrolls |
-| Empty | "Nothing here" |
-| Nothing fits the search | "Nothing found" |
-
-<h2 id="limits">Known limits</h2>
-
-- A menu is 240 to 320px wide and at most 480px tall.
-- Submenus have no triangle for the mouse. A short wait lets people cut the corner.
-- There is no right-click menu.
-- `onReorder` works for the items at the top level. Dividers and groups stay where they are. During a search there are no handles.
-- A search looks in `label`, and in `description` and `detail` if they are plain text.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The button has `aria-haspopup="menu"` and `aria-expanded`. It names the menu.
 - Enter, Space and Down open the menu on the first item. Up opens it on the last.
@@ -304,17 +364,24 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 - The number of results is said after a short pause.
 - A menu in a dialog closes first. The dialog stays open.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `menu-bg`, `menu-bg-hover`, `menu-shadow`, `menu-radius` | Look |
-| `menu-width-min`, `menu-width-max`, `menu-height-max` | Size of a menu that opens |
-| `menu-padding-x` | Space at the ends of an item |
+- A menu is 240 to 320px wide and at most 480px tall.
+- Submenus have no triangle for the mouse. A short wait lets people cut the corner.
+- There is no right-click menu.
+- `onReorder` works for the items at the top level. Dividers and groups stay where they are. During a search there are no handles.
+- A search looks in `label`, and in `description` and `detail` if they are plain text.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Menu, MenuButton" />
 
 </TabItem>
 </Tabs>

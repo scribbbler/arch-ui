@@ -17,11 +17,10 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
 );
 
-
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl><FormLabel>Class</FormLabel><Select placeholder="Choose a class"><option value="wheel">Wheel throwing</option><option value="hand">Hand building</option><option value="glaze">Glazing</option></Select></FormControl>
@@ -29,50 +28,96 @@ export const Demo = ({children}) => (
 
 On a phone, it opens the phone's own list. People already know how it works.
 
-## Pick it when
+## When to use
 
 - There are about 5 to 15 answers, and people pick one.
 - The answers are a few words each.
 
-### When something else fits better
+### When to use something else
 
-| You have | Use |
-|----------|-----|
+| Situation | Use |
+|-----------|-----|
 | 2 to 4 answers | [Radio](/components/radio), so people see them all |
 | A long list, or pictures | [Combobox](/components/combobox) |
 | Several answers to pick | [Checkboxes](/components/checkbox) or [Combobox](/components/combobox) |
 
-## Make it helpful
+## Behavior
 
-### Put a long list in groups
+### Groups
 
 <Demo>
   <FormControl><FormLabel>Clay</FormLabel><Select defaultValue="stoneware"><optgroup label="High fire"><option value="stoneware">Stoneware</option><option value="porcelain">Porcelain</option></optgroup><optgroup label="Low fire"><option value="terracotta">Terracotta</option><option value="raku">Raku</option></optgroup></Select></FormControl>
 </Demo>
 
-### Start with the likely answer
+### Default answer
 
 If most people pick the same thing, choose it for them. If not, start with a hint like "Choose a class".
 
-### Show what's already decided
+### Read-only
 
 <Demo>
   <FormControl readOnly><FormLabel>Studio</FormLabel><Select><option>Kiln Street</option></Select></FormControl>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **People can't see the choices** until they open it.
-- **The open list looks different** on each device. That's on purpose.
-- **Each choice is plain text.** It can't hold a picture or a second line.
+- **Use it only when the choices can stay hidden.** People don't see them until they open it.
+- **Expect the open list to look different** on each device. That's on purpose.
+- **Use a combobox for pictures or second lines.** Each choice here is plain text.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give it a name people can see.**
 - **Put the choices in an order people expect**, like most used, or A to Z.
 - **Don't act right away.** Someone using a keyboard passes every choice on the way.
 
-## Choose the words
+## Related components
+
+- [Combobox](/components/combobox): a list people can search by typing
+- [Menu](/components/menu): a short list of actions
+- [Radio](/components/radio): one choice from a few
+- [Segmented control](/components/segmented-control): switches between a few views
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A field with an arrow. The list is the one people know from their own device.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Extra small (xs)': '.superui-select.superui-select--xs',
+    'Small (sm)': '.superui-select.superui-select--sm',
+    'Medium (md)': '.superui-select.superui-select--md',
+    'Large (lg)': '.superui-select.superui-select--lg',
+  }}
+  columns={{
+    Height: 'block-size',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Arrow: '.superui-select__chevron => inline-size ?? 20px',
+  }}
+/>
+
+## States
+
+The same as [Input](/components/input).
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Start the hint with a verb, like "Choose a class".
+- Put the word that differs first in each choice.
 
 | Instead of | Write |
 |------------|-------|
@@ -80,9 +125,9 @@ If most people pick the same thing, choose it for them. If not, start with a hin
 | Other (please specify) | Something else |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -101,14 +146,14 @@ export function ClassField() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `<option>` and `<optgroup>` as children. It is a native `<select>`.
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Use `Combobox` for search, pictures, several choices, or more than about 15 options. Use `searchable={false}` on it for pictures without search.
 - Never send the form or change the page in `onChange`.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -125,29 +170,26 @@ export function ClassField() {
 
 Other `<select>` attributes work too.
 
-<h2 id="states">States</h2>
-
-The same as [Input](/components/input).
-
-<h2 id="limits">Known limits</h2>
-
-- The browser draws the open list. It can't be styled.
-- A read-only select keeps its arrow, and still sends its value with the form.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Keys and screen reader support come from the browser.
 - HTML has no read-only select. The keys and the pointer are stopped, and `aria-readonly` says why.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-The same `color-field-*` tokens as [Input](/components/input).
+- The browser draws the open list. It can't be styled.
+- A read-only select keeps its arrow, and still sends its value with the form.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `readOnly` and `loadingLabel`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

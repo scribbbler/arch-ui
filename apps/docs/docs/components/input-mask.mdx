@@ -1,9 +1,9 @@
 ---
-sidebar_label: Typing format
-title: "Typing format"
-description: "A typing format helps people write things with a fixed shape, like a date or a class code."
+sidebar_label: Input mask
+title: "Input mask"
+description: "An input mask helps people write things with a fixed shape, like a date or a class code."
 instead: "Do people need to look the date up? Use a [date picker](/components/date-picker)."
-keywords: [input mask, useInputMask, format, date]
+keywords: [typing format, useInputMask, format, date]
 hide_title: true
 ---
 
@@ -32,39 +32,62 @@ export const Masked = ({label, mask, help, start}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Masked label="Date of your first class" mask="00/00/0000" help="Day, month and year, like 24/09/2027." /></Demo>
 
 Type eight digits and the slashes appear by themselves. People can also type the slashes, paste a date, or fix a digit in the middle.
 
-## Pick it when
+## When to use
 
 - Every answer has the same number of letters or digits.
 - People copy it from somewhere, like a card, a letter or a ticket.
 
 <Demo><Masked label="Class code" mask="aa-0000" help="Two letters and four digits, like KS-2041. It's on your ticket." start="ks20" /></Demo>
 
-### When something else fits better
+### When to use something else
 
-| People type | Use |
-|-------------|-----|
+| Situation | Use |
+|-----------|-----|
 | A date they need to look up | [Date picker](/components/date-picker) |
 | A phone number | [Phone input](/components/phone-input) |
 | A card number | [Payment card](/components/payment-card) |
 | Names, addresses, prices | A plain [input](/components/input). These come in every shape. |
 
-## Watch out for
+## Best practices
 
-- **It doesn't check the answer.** 39/19/2027 has the right shape, but it isn't a date. Check it, and say what's wrong.
-- **Undo may not work.** Browsers lose track of earlier edits when a field formats itself.
-- **Shapes differ by country.** Some people write the month first. Always show an example.
+- **Check the answer yourself,** and say what's wrong. 39/19/2027 has the right shape, but it isn't a date.
+- **Don't rely on undo.** Browsers lose track of earlier edits when a field formats itself.
+- **Always show an example.** Shapes differ by country, and some people write the month first.
 
-## Make it work for everyone
+## Accessibility
 
 A screen reader doesn't read the shape aloud. Write it below the field, with an example.
 
-## Choose the words
+## Related components
+
+- [Input](/components/input): one line of text
+- [Phone input](/components/phone-input): a field for a phone number
+- [Payment card](/components/payment-card): fields for a card
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A mask changes what people type, not how the field looks. For sizes and colors, see [Input](/components/input).
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Show one real example of the answer, not a row of letters.
+- In an error, say how many digits are needed.
 
 | Instead of | Write |
 |------------|-------|
@@ -72,9 +95,9 @@ A screen reader doesn't read the shape aloud. Write it below the field, with an 
 | Invalid format | Enter all 8 digits of the date |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -95,7 +118,7 @@ export function FirstClass() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `useInputMask` on a text field. Spread `field` last.
 - Always write the format in `FormHelperText`.
@@ -103,25 +126,15 @@ export function FirstClass() {
 - Save the plain value, and format it with `applyMask` when you show it.
 - Never use it with `type="email"` or `type="number"`. Browsers don't say where the cursor is there.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| In the mask | People type |
-|-------------|-------------|
-| `0` | A digit |
-| `a` | A letter |
-| `*` | A letter or a digit |
-| `\\0`, `\\a`, `\\*` | Nothing. The character is added as it is. |
-| Anything else | Nothing. It is added for them. |
-
-<h2 id="examples">Examples</h2>
-
-<h3>A format that depends on what was typed</h3>
+### Dynamic format
 
 ```tsx
 useInputMask({ mask: (plain) => (plain.startsWith('3') ? '0000 000000' : '0000 0000 0000') });
 ```
 
-<h3>Without a field</h3>
+### Without a field
 
 ```tsx
 import { applyMask, isMaskComplete, removeMask } from '@superuikit/components';
@@ -131,7 +144,17 @@ removeMask('24/09/2027', '00/00/0000'); // '24092027'
 isMaskComplete('2409', '00/00/0000'); // false
 ```
 
-<h2 id="props">Props</h2>
+## Props
+
+### Mask characters
+
+| In the mask | People type |
+|-------------|-------------|
+| `0` | A digit |
+| `a` | A letter |
+| `*` | A letter or a digit |
+| `\\0`, `\\a`, `\\*` | Nothing. The character is added as it is. |
+| Anything else | Nothing. It is added for them. |
 
 What `useInputMask` takes:
 
@@ -150,20 +173,27 @@ What it gives back:
 | `value` | `string` | Plain text |
 | `isComplete` | `boolean` | Every place is filled |
 
-<h2 id="limits">Known limits</h2>
+## Keyboard and screen readers
+
+- It stays a normal text field. Its value is the formatted text.
+- Arabic, Persian, Hindi and full-width digits become 0 to 9.
+
+## Known limits
 
 - **Undo:** browsers forget earlier edits when a script changes the text.
 - **Full field:** a typed character is ignored. A longer pasted text is cut.
 - **Cursor:** Backspace first steps over a character that the mask added, then deletes.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- It stays a normal text field. Its value is the formatted text.
-- Arabic, Persian, Hindi and full-width digits become 0 to 9.
+## Status
 
-<h2 id="release-notes">Release notes</h2>
+<ComponentStatus />
 
-Not released yet.
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

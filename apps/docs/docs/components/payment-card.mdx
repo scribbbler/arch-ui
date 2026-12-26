@@ -34,7 +34,7 @@ export const Card = (props) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 **Use your payment provider's own fields for real cards.** They keep card data off your site and your servers. These fields are for prototypes, and for teams that have been approved to handle card data themselves.
 
@@ -44,42 +44,96 @@ export const Card = (props) => {
 
 Please don't type a real card here. 4242 4242 4242 4242 is a number for testing.
 
-## Pick it when
+## When to use
 
 - You try out a checkout before the real one exists.
 - Your team is approved to handle card data.
 
-## Make it helpful
+## Behavior
 
-### Join the three fields
+### Joined fields
 
 People read them from one card, so one label and one message are enough.
 
-### Say what to do when a card is refused
+### Declined card
 
 <Demo>
   <FormControl id="card-refused" invalid><FormLabel>Card</FormLabel><Card value="4111111111111111" onChange={() => {}} /><FormErrorMessage>Your bank said no. Try another card.</FormErrorMessage></FormControl>
 </Demo>
 
-### Hold still while the payment is on its way
+### Loading
 
 <Demo>
   <PaymentCard value="5555555555554444" readOnly loading />
 </Demo>
 
-## Watch out for
+## Best practices
 
 - **Don't check while people type.** Wait until they leave the field.
 - **Don't ask again** for a card you can already charge through your provider.
 - **Don't show a whole number** after it is saved. The last four digits are enough.
 
-## Make it work for everyone
+## Accessibility
 
 - **Browsers and phones can fill in all three fields.**
 - **Each field has a name of its own** for screen readers, also when they share a label.
 - **The kind of card is only a hint.** Screen readers say its full name, such as American Express.
 
-## Choose the words
+## Related components
+
+- [Input](/components/input): one line of text
+- [Input mask](/components/input-mask): adds spaces and dashes while people type
+- [Form field](/components/form-field): the label, hint and error around a field
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A field with a card icon that changes with the number, and next to it the date and the security code.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Mini: '.superui-payment-card.superui-payment-card--mini',
+    Compact: '.superui-payment-card.superui-payment-card--compact',
+    Default: '.superui-payment-card.superui-payment-card--default',
+    Large: '.superui-payment-card.superui-payment-card--large',
+  }}
+  columns={{
+    Height: '.superui-payment-card__input => block-size',
+    'Font size': '.superui-payment-card__input => font-size',
+    'Line height': '.superui-payment-card__input => line-height',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    'Empty or filled': '.superui-payment-card',
+    Success: '.superui-payment-card.superui-payment-card--positive',
+    Error: '.superui-payment-card.superui-payment-card--error',
+  }}
+  columns={{
+    Border: '.superui-payment-card__input => border-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say who refused the card, and what people can try next.
+- Use the words that are on the card, like "Expiry date".
 
 | Instead of | Write |
 |------------|-------|
@@ -88,9 +142,9 @@ People read them from one card, so one label and one message are enough.
 | CVV2 | Security code |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 Only for prototypes, or if your team is approved to handle card data. Otherwise use your payment provider's fields.
 
@@ -125,7 +179,7 @@ export function CardFields() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - **Always prefer your payment provider's own fields for real cards.** Whoever handles card data has to follow strict security rules.
 - Never save, log or put card data in an address, in analytics or in an error report. Never keep the security code, not even encrypted.
@@ -135,9 +189,9 @@ export function CardFields() {
 - Put `PaymentCard` first in a `FieldGroup`. It gets a row of its own.
 - While you send, use `readOnly` with `loading`. `disabled` would take the focus away.
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>PaymentCard</h3>
+### PaymentCard
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -156,11 +210,11 @@ export function CardFields() {
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<input>` |
 
-<h3>PaymentCardExpiry</h3>
+### PaymentCardExpiry
 
 `value` and `onChange` use four digits, such as `0528`. It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `MM/YY`.
 
-<h3>PaymentCardCode</h3>
+### PaymentCardCode
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -168,7 +222,7 @@ export function CardFields() {
 
 It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `CVC`.
 
-<h3>getCardType</h3>
+### getCardType
 
 `getCardType(digits)` looks at the first digits.
 
@@ -184,7 +238,13 @@ It takes the same `size` and `error`, and everything else that [Input](/componen
 | `'uatp'` | UATP | 15 | 4 5 6 | 3 |
 | `'unknown'` | A card icon | Up to 19 | 4 4 4 4 3 | 3 or 4 |
 
-<h2 id="limits">Known limits</h2>
+## Keyboard and screen readers
+
+- The full name of the card describes the field, and is announced when it changes.
+- The fields have `autocomplete` set to `cc-number`, `cc-exp` and `cc-csc`.
+- In a `FieldGroup`, the `FormLabel` names the card number. The other two are "Expiry date" and "Security code". Use `aria-label` for another language.
+
+## Known limits
 
 - Nothing checks if a number, date or code is real. Your provider does.
 - Other kinds of cards work with up to 19 digits, without a name.
@@ -193,26 +253,16 @@ It takes the same `size` and `error`, and everything else that [Input](/componen
 - After a name of more than four letters, the number starts a little further on.
 - "12/2028" and a missing zero, like "5/28", are understood.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- The full name of the card describes the field, and is announced when it changes.
-- The fields have `autocomplete` set to `cc-number`, `cc-exp` and `cc-csc`.
-- In a `FieldGroup`, the `FormLabel` names the card number. The other two are "Expiry date" and "Security code". Use `aria-label` for another language.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-The fields use the same `color-field` tokens as [Input](/components/input).
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-<h3>Unreleased</h3>
-
-- Added `PaymentCardExpiry`, `PaymentCardCode` and `getCardType`
-- Knows Diners Club, JCB, UnionPay, Maestro, Elo and UATP
-- Added `clearable`, `readOnly`, `required`, `placeholder`, `labels`, `defaultValue` and `onBlur`
-- It reads `FormControl`
-- The cursor stays in place when people edit in the middle
-- Newer Mastercard numbers that start with 2 are recognized
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

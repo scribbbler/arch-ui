@@ -27,53 +27,117 @@ export const Count = ({label, start, ...rest}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><div style={{maxInlineSize: 240}}><Count label="Bowls" start={2} min={1} max={12} /></div></Demo>
 
 It is good for small changes, like two bowls instead of one.
 
-## When to use it
+## When to use
 
 Use it when most people need a small number, close to where it starts.
 
-### When something else fits better
+### When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Pick roughly, like loudness | [Slider](/components/slider) |
 | Enter a long number, like a zip code | [Input](/components/input) |
 | Move through steps of a task | [Progress steps](/components/progress-steps) |
 
-## Make it helpful
+## Behavior
 
-### Let people type
+### Typing
 
 Pressing plus 30 times is no fun. When a number can be large, let people type it.
 
 <Demo><div style={{maxInlineSize: 240}}><Count label="Tiles" start={24} min={1} max={500} isEditable /></div></Demo>
 
-### Write the value the way people say it
+### Value format
 
 <Demo><div style={{maxInlineSize: 240}}><Count label="Firing time" start={90} step={15} max={600} isEditable formatValue={inHours} /></div></Demo>
 
-### Start with the most common number
+### Default number
 
 Most people then don't have to do anything.
 
-## Watch out for
+## Best practices
 
-- **Limits nobody knows about.** Write them next to it, like "Up to 12".
-- **A missing name.** Put a label above it. The number alone says nothing.
+- **Show the limits.** Write them next to it, like "Up to 12".
+- **Put a label above it.** The number alone says nothing.
 
-## Make it work for everyone
+## Accessibility
 
 When someone types too much, the number becomes the highest one allowed, and a screen reader says so.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Input](/components/input): one line of text
+- [Slider](/components/slider): a value people pick by dragging
+- [Duration picker](/components/duration-picker): a field for how long something takes
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A minus button, the number, and a plus button in one box. The number can be a field to type in.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Mini: '.superui-stepper.superui-stepper--mini',
+    Compact: '.superui-stepper.superui-stepper--compact',
+    Default: '.superui-stepper.superui-stepper--default',
+    Large: '.superui-stepper.superui-stepper--large',
+  }}
+  columns={{
+    Height: 'block-size',
+    'Font size': '.superui-stepper__value => font-size',
+    'Line height': '.superui-stepper__value => line-height',
+    'Narrowest number': '.superui-stepper__value => min-inline-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    Default: '.superui-stepper',
+    Error: '.superui-stepper.superui-stepper--invalid',
+  }}
+  columns={{
+    Border: 'border-color',
+    Corners: 'border-radius',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Label it with what people count,** like "Bowls".
+- **Write the limits next to it,** like "Up to 12".
+- **Write the value the way people say it,** with its unit.
+
+| Instead of | Write |
+|------------|-------|
+| Quantity | Bowls |
+| Max. 12 | Up to 12 |
+| 90 | 1 h 30 min |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -86,16 +150,16 @@ export function Bowls() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Keep the `value` in your app, or let the stepper keep it. Give it an `aria-label` or `aria-labelledby`.
 - Set `min` and `max` when there are limits. `min` is 0 unless you change it.
 - With `isEditable`, people can type numbers between the steps. Round them in `onChange` if you can't use them.
 - With a `name`, a form receives the number, also with `formatValue`.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>Minutes</h3>
+### Minutes
 
 ```tsx
 <Stepper
@@ -110,7 +174,7 @@ export function Bowls() {
 
 People see "1 h 30 min", and type 90.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -132,22 +196,7 @@ People see "1 h 30 min", and type 90.
 
 Other HTML attributes go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Height |
-|------|--------|
-| `mini` | 28px |
-| `compact` | 36px |
-| `default` | 48px |
-| `large` | 56px |
-
-<h2 id="limits">Known limits</h2>
-
-- It fills the width it gets. Put it in something narrow.
-- The value can't be empty.
-- `onChange` runs when people press Enter or leave the field, not for every digit.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is a group with two buttons. Name it with `aria-label`, or put it in a `FormControl`. Without a name it says "Stepper". With `isEditable`, the value is a spin button.
 
@@ -159,19 +208,22 @@ Other HTML attributes go to the root element.
 | `Enter` | Takes what was typed |
 | `Escape` | Goes back to the last value |
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `stepper-border` | Outline and lines |
-| `stepper-radius` | Corners |
+- It fills the width it gets. Put it in something narrow.
+- The value can't be empty.
+- `onChange` runs when people press Enter or leave the field, not for every digit.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Reads `FormControl`, and added `readOnly`
-- Added `defaultValue`, `name`, `isEditable`, `formatValue`, `labels`, and HTML attributes such as `aria-label`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

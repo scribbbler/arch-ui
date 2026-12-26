@@ -33,7 +33,7 @@ export const Kept = ({as: As, start = null, ...props}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Field label="Class starts" id="tp-one"><Kept as={Timepicker} id="tp-one" start="09:30 AM" allowTyping clearable /></Field>
@@ -41,26 +41,26 @@ export const Kept = ({as: As, start = null, ...props}) => {
 
 A time picker takes a time of day. The list shows the usual times, and people can type any other.
 
-## Pick it when
+## When to use
 
 - People choose when something starts or ends.
 - They also need to say in which time zone.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | People need a day and a time | [Date picker](/components/date-picker) with a time |
 | Only a few times are free | [Radio](/components/radio) |
 | People give a length, such as 1 hour and 20 minutes | [Duration picker](/components/duration-picker) |
 
-## Make it helpful
+## Behavior
 
-### Let people type
+### Typing
 
 "9", "930", "9.30" and "9:30 pm" all work. The field tidies it up.
 
-### Offer only times that work
+### First and last time
 
 Set the first and last time. Typed times outside get an explanation.
 
@@ -68,7 +68,7 @@ Set the first and last time. Typed times outside get an explanation.
   <Field label="Kiln slot, 9 to 5" id="tp-limits"><Kept as={Timepicker} id="tp-limits" allowTyping minTime="09:00" maxTime="17:00" /></Field>
 </Demo>
 
-### Show how long it takes
+### Length of time
 
 For an end time, tell the field when it starts. The list then shows the length of each choice.
 
@@ -76,7 +76,7 @@ For an end time, tell the field when it starts. The list then shows the length o
   <Field label="Class ends (starts at 10)" id="tp-end"><Kept as={Timepicker} id="tp-end" startTime="10:00 AM" /></Field>
 </Demo>
 
-### Use the wheel of the phone
+### Device control
 
 On a phone, its own time control is easy to use, and people know it. Turn it on for pages that are mostly used there.
 
@@ -84,7 +84,7 @@ On a phone, its own time control is easy to use, and people know it. Turn it on 
   <Field label="Pickup time" id="tp-device"><Kept as={Timepicker} id="tp-device" deviceControl /></Field>
 </Demo>
 
-### Spin a wheel
+### Wheel
 
 Our own wheel looks the same on every device. It is quick with a thumb.
 
@@ -94,7 +94,7 @@ Our own wheel looks the same on every device. It is quick with a thumb.
 
 For a day and a time in one wheel, see [Date picker](/components/date-picker).
 
-### Ask for a time zone
+### Time zone
 
 If people are in different places, add a time zone. Its name and its offset stand together. Set the date, so that summer time is right.
 
@@ -108,18 +108,69 @@ The list has the zones that people use most. It can also have every zone in the 
   <Field label="Your time zone, from the whole world" id="tp-all"><TimezonePicker id="tp-all" defaultValue="Asia/Tokyo" zones="all" showShortNames date={new Date(Date.UTC(2026, 6, 15))} /></Field>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **A long list is slow.** Keep steps at 15 minutes or more. People can type the rest.
-- **12 or 24 hours.** Use what your readers use.
+- **Keep steps at 15 minutes or more.** A long list is slow, and people can type the rest.
+- **Use the clock your readers use,** 12 or 24 hours.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give the field a label.**
 - **Down arrow** opens the list. **Escape** closes it.
 - **Errors use words.** Screen readers hear them too.
 
-## Choose the words
+## Related components
+
+- [Date picker](/components/date-picker): a field for a date
+- [Duration picker](/components/duration-picker): a field for how long something takes
+- [Select](/components/select): one choice from a list
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A field people can type in, with a list or a wheel that opens under it.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Compact: '.superui-timepicker.superui-timepicker--compact',
+    Default: '.superui-timepicker.superui-timepicker--default',
+    Large: '.superui-timepicker.superui-timepicker--large',
+  }}
+  columns={{
+    Height: '.superui-timepicker__input => block-size',
+    'Font size': '.superui-timepicker__input => font-size',
+    'Line height': '.superui-timepicker__input => line-height',
+    'Side padding': '.superui-timepicker__input => padding-inline',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| Typing or open | Thick outline |
+| Focus with keys | Blue ring |
+| Error | Red outline, with a warning icon and words below |
+| Complete | Green outline and tick |
+| Read-only | Gray background |
+| Disabled | Gray background and text |
+
+## Tokens
+
+<TokenTable components="Timepicker, TimezonePicker" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what happens at that time, like "Class starts".
+- In an error, show a time that works.
 
 | Instead of | Write |
 |------------|-------|
@@ -128,9 +179,9 @@ The list has the zones that people use most. It can also have every zone in the 
 | Timezone offset | Time zone |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -148,7 +199,7 @@ export function ClassStart() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give the field a label. In a [form field](/components/form-field), `FormLabel` is enough. Without one, use `htmlFor` or `aria-label`.
 - Keep the value in your app, or set `defaultValue`. Without either, the field doesn't remember it.
@@ -157,14 +208,14 @@ export function ClassStart() {
 - Check the time on your server too.
 - With a `name`, a form receives the time with 24 hours, such as `21:30`, and a time zone as its id, such as `Europe/Paris`.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 - `Timepicker` is the field for a time. Its value is text: `'09:30 AM'`, or `'09:30'` with `format="24"`.
 - `TimezonePicker` is the field for a time zone. Its value is a name such as `'America/New_York'`.
 
-<h2 id="props">Props</h2>
-
-<h3>Timepicker</h3>
+### Timepicker
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -189,7 +240,7 @@ export function ClassStart() {
 | `labels` | `Partial<TimepickerLabels>` | | Words to translate, errors too |
 | `ref` | `Ref` | | Points to the input |
 
-<h3>TimezonePicker</h3>
+### TimezonePicker
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -207,18 +258,15 @@ export function ClassStart() {
 
 It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading` and `preloading`.
 
-<h2 id="states">States</h2>
+## Keyboard and screen readers
 
-| State | Look |
-|-------|------|
-| Typing or open | Thick outline |
-| Focus with keys | Blue ring |
-| Error | Red outline, with a warning icon and words below |
-| Complete | Green outline and tick |
-| Read-only | Gray background |
-| Disabled | Gray background and text |
+- The field is a `combobox` that says whether the list is open. With `allowTyping` it is a text field, and its button says that.
+- The list is a `listbox`. Focus goes to the chosen time and back when it closes.
+- In a wheel, each column is a `listbox`. The arrow keys move, Tab goes to the next one, and typed numbers go straight to a time.
+- `TimezonePicker` is a `combobox`. Typing searches.
+- The time is read when people leave the field or press Enter. Enter doesn't send a form with a wrong time.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - An end time is on the same day as its start.
 - With `deviceControl`, the device decides between 12 and 24 hours, and there are no error words or lengths.
@@ -228,24 +276,16 @@ It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading
 - `onChange` gives the newer name of a place, such as `'Europe/Kyiv'`, in every browser.
 - Zones have our own short English names on an English page without a `locale`. Other languages get the names of the browser.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- The field is a `combobox` that says whether the list is open. With `allowTyping` it is a text field, and its button says that.
-- The list is a `listbox`. Focus goes to the chosen time and back when it closes.
-- In a wheel, each column is a `listbox`. The arrow keys move, Tab goes to the next one, and typed numbers go straight to a time.
-- `TimezonePicker` is a `combobox`. Typing searches.
-- The time is read when people leave the field or press Enter. Enter doesn't send a form with a wrong time.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-| Token | Sets |
-|-------|------|
-| `timepicker-max-height` | Height of the list |
-| `timepicker-wheel-width` | Width of the wheel |
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-Not released yet.
+<ComponentChanges components="Timepicker, TimezonePicker" />
 
 </TabItem>
 </Tabs>

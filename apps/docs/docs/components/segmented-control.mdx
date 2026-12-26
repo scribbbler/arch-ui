@@ -35,42 +35,97 @@ export const VIEWS = [
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Pick aria-label="Period" options={PERIODS} /></Demo>
 
-## Pick a look
+## Types
 
-| Look | Pick it when |
-|------|--------------|
-| **Words** | Most of the time |
-| **Words with icons** | The icons are well known |
+| Type | When to use |
+|------|-------------|
+| **Text** | Most of the time |
+| **Text and icons** | The icons are well known |
 | **Icons only** | There's little room, and everyone knows the icons |
-| **Two lines** | A number helps people choose |
+| **Description** | A number helps people choose |
 
 <Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 classes' }, { id: 'week', label: 'Week', description: '12 classes' }]} /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | Parts of a page with different things in them | [Tabs](/components/tabs) |
 | A choice in a form | [Radio](/components/radio) |
 | More than five options | [Select](/components/select) |
 
-## Watch out for
+## Best practices
 
-- **Long words.** Keep each option to one or two words.
-- **A crowded row.** It scrolls when it doesn't fit, but then people miss options.
-- **Slow changes.** The new view should show at once.
+- **Keep each option to one or two words.**
+- **Leave room for every option.** The row scrolls when it doesn't fit, but then people miss some.
+- **Show the new view at once.**
 
-## Make it work for everyone
+## Accessibility
 
 - With the keyboard, the arrow keys go from one option to the next.
 - Give the whole control a name, such as "Period".
 - Icons without words still need a name. People hear it, and see it when they point at the icon.
 
-## Choose the words
+## Related components
+
+- [Tabs](/components/tabs): switches between parts of one page
+- [Button group](/components/button-group): a few buttons side by side
+- [Radio](/components/radio): one choice from a few
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A track with two or more segments. A lighter box marks the one that's chosen.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Mini: '.superui-segmented-control.superui-segmented-control--mini',
+    Compact: '.superui-segmented-control.superui-segmented-control--compact',
+    Default: '.superui-segmented-control.superui-segmented-control--default',
+    Large: '.superui-segmented-control.superui-segmented-control--large',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size',
+    'Font size': '.superui-segmented-control__segment => font-size',
+    'Sides of a segment': '.superui-segmented-control__segment => padding-inline',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Segment"
+  rows={{
+    'Not chosen': '.superui-segmented-control__segment',
+    Chosen: '.superui-segmented-control__segment.superui-segmented-control__segment--active',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color ?? None',
+    Weight: 'font-weight',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use the same kind of word for every option.
+- Leave out what they share: "Week", not "Weekly view".
 
 | Instead of | Write |
 |------------|-------|
@@ -78,9 +133,9 @@ export const VIEWS = [
 | Display on map | Map |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -103,14 +158,14 @@ export function PeriodControl() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give it an `aria-label` or an `aria-labelledby`.
 - Always keep one option chosen.
 - A form receives nothing from it, because it only switches what people see. For an answer in a form, use a [Radio](/components/radio).
 - Use `isLabelHidden` instead of an empty `label`. The label is the name.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -135,23 +190,22 @@ export function PeriodControl() {
 | `badge` | `ReactNode` | After the label |
 | `disabled` | `boolean` | Turns off this option |
 
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It has the roles `radiogroup` and `radio`.
 - The arrow keys choose at once, skip what is disabled, and go around. In a right-to-left page, left and right swap.
 - A crowded control scrolls to the chosen option by itself.
 
-<h2 id="tokens">Tokens</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-| Token | Sets |
-|---|---|
-| `segmented-control-bg`, `segmented-control-bg-selected` | Fill |
-| `segmented-control-text`, `segmented-control-text-selected` | Text |
-| `segmented-control-radius`, `segmented-control-segment-radius`, `segmented-control-gap` | Shape and space |
+## Status
 
-<h2 id="release-notes">Release notes</h2>
+<ComponentStatus />
 
-Not released yet.
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

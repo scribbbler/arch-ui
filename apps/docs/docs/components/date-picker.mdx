@@ -28,7 +28,7 @@ export const march = (day, hour = 0) => new Date(2026, 2, day, hour);
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Field label="Class date" id="dp-one"><Datepicker id="dp-one" allowTyping clearable defaultValue={march(12)} /></Field>
@@ -36,28 +36,28 @@ export const march = (day, hour = 0) => new Date(2026, 2, day, hour);
 
 A date picker takes one line in a form. A calendar opens when people want one.
 
-## Pick it when
+## When to use
 
 - People give a date in a form.
 - They need a start and an end, such as a rental.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | Choosing a date is the main thing on the page | [Calendar](/components/calendar) |
 | People only need a time | [Time picker](/components/time-picker) |
 | There are only a few dates | [Radio](/components/radio) or [Select](/components/select) |
 
-## Make it helpful
+## Behavior
 
-### Let people type
+### Typing
 
 Turn on typing for most forms. It is the fastest way to give a birthday. "3/4/26", "March 4" and "03-04-2026" all work.
 
 If the text isn't a date, the field says how to write one.
 
-### Ask for a start and an end
+### Range
 
 Two fields share one calendar. If people type the dates the wrong way around, the fields swap them.
 
@@ -65,7 +65,7 @@ Two fields share one calendar. If people type the dates the wrong way around, th
   <Field label="Studio rental" id="dp-range"><DateRangePicker id="dp-range" aria-labelledby="dp-range-label" clearable defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} /></Field>
 </Demo>
 
-### Add a time
+### Date and time
 
 For one moment, such as a kiln firing, ask for the day and the time in one field.
 
@@ -79,7 +79,7 @@ For a booking, ask for a time at both ends. The end is always later than the sta
   <Field label="Studio booking" id="dp-times"><DateRangePicker id="dp-times" aria-labelledby="dp-times-label" showTime defaultValue={{ start: march(24, 10), end: march(24, 13) }} /></Field>
 </Demo>
 
-### Spin a wheel
+### Wheel
 
 On a phone, a wheel is quick for a day soon and a time. Use the calendar when free days or weekdays matter.
 
@@ -87,7 +87,7 @@ On a phone, a wheel is quick for a day soon and a time. Use the calendar when fr
   <Field label="Pick up on" id="dp-wheel"><Datepicker id="dp-wheel" appearance="wheel" showTime timeStep={15} defaultValue={new Date(2026, 2, 14, 14)} /></Field>
 </Demo>
 
-### Wait for Apply
+### Apply button
 
 If a new date makes the page load for a while, let people press a button when they are done.
 
@@ -95,7 +95,7 @@ If a new date makes the page load for a while, let people press a button when th
   <Field label="Bookings between" id="dp-apply"><DateRangePicker id="dp-apply" aria-label="Bookings between" isOneField needsApply cellSize="compact" defaultValue={{ start: march(2), end: march(8) }} /></Field>
 </Demo>
 
-### Change only one date
+### Locked date
 
 When a rental has begun, only its end can change.
 
@@ -103,7 +103,7 @@ When a rental has begun, only its end can change.
   <Field label="Shelf rental" id="dp-locked"><DateRangePicker id="dp-locked" aria-label="Shelf rental" lockedDate="start" defaultValue={{ start: march(2), end: march(20) }} /></Field>
 </Demo>
 
-### Speak their language
+### Language
 
 The names, the order of the date and the first day of the week follow the language of your page. You can also choose one.
 
@@ -111,18 +111,86 @@ The names, the order of the date and the first day of the week follow the langua
   <Field label="Date du cours" id="dp-fr"><Datepicker id="dp-fr" allowTyping locale="fr" defaultValue={march(12)} /></Field>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Don't open on last year.** Set a first day if the past makes no sense.
-- **Say which time zone.** If people are far apart, add a [time zone](/components/time-picker).
+- **Set a first day** if the past makes no sense.
+- **Say which time zone you mean.** If people are far apart, add a [time zone](/components/time-picker).
 
-## Make it work for everyone
+## Accessibility
 
 - **Give the field a label.** The gray format in the field isn't one.
 - **Down arrow** opens the calendar. **Escape** closes it and goes back to the field.
 - **Errors use words.** Screen readers hear them too.
 
-## Choose the words
+## Related components
+
+- [Calendar](/components/calendar): a month that is always open
+- [Time picker](/components/time-picker): a field for a time
+- [Duration picker](/components/duration-picker): a field for how long something takes
+- [Form field](/components/form-field): the label, hint and error around a field
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A field people can type in, a button with a calendar icon, and a [calendar](/components/calendar) that opens under it.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Compact: '.superui-datepicker.superui-datepicker--compact',
+    Default: '.superui-datepicker.superui-datepicker--default',
+    Large: '.superui-datepicker.superui-datepicker--large',
+  }}
+  columns={{
+    Height: '.superui-datepicker__input => block-size',
+    'Font size': '.superui-datepicker__input => font-size',
+    'Line height': '.superui-datepicker__input => line-height',
+    'Side padding': '.superui-datepicker__input => padding-inline',
+  }}
+/>
+
+## Panel
+
+<SpecTable
+  label="Part"
+  rows={{
+    Panel: '.superui-datepicker .superui-datepicker__popover',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Corners: 'border-radius ?? None',
+    Shadow: 'box-shadow ?? None',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| Typing or open | Thick outline |
+| Focus with keys | Blue ring |
+| Error | Red outline, with a warning icon and words below |
+| Complete | Green outline and tick |
+| Read-only | Gray background |
+| Disabled | Gray background and text |
+
+The days look as in [Calendar](/components/calendar?tab=specs), under States.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name the date, not the field.
+- In an error, show a date that works.
 
 | Instead of | Write |
 |------------|-------|
@@ -131,9 +199,9 @@ The names, the order of the date and the first day of the week follow the langua
 | Date out of range | Choose 3 April 2026 or later |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -159,7 +227,7 @@ export function Rental() {
 
 For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setDate} />`.
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give the field a label. In a [form field](/components/form-field), `FormLabel` is enough. Without one, use `htmlFor` or `aria-label`. A range then also needs `aria-labelledby` or `aria-label`.
 - Set `value`, or set `defaultValue`. With neither, a `Datepicker` stays empty.
@@ -167,15 +235,15 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 - With a `name`, a form receives the date as `2026-03-14`, or `2026-03-14T09:30` with `showTime`, in every language. A range sends two, with `startName` and `endName`.
 - Never read the date with `toISOString()`. It can give the day before.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 - `Datepicker` is for one date, with or without a time.
 - `DateRangePicker` is for a start and an end.
 - `Calendar` and `RangeCalendar` have no field. See [Calendar](/components/calendar).
 
-<h2 id="props">Props</h2>
-
-<h3>Both</h3>
+### Shared props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -206,7 +274,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 | `labels` | `Partial<DatepickerLabels>` | | Words to translate, errors too |
 | `className` | `string` | | |
 
-<h3>Only Datepicker</h3>
+### Datepicker
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -216,7 +284,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 | `ref` | `Ref` | | Points to the input |
 | `name` | `string` | | Sends the date with a form |
 
-<h3>Only DateRangePicker</h3>
+### DateRangePicker
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -226,28 +294,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 
 The `ref` of `DateRangePicker` points to the outer element.
 
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| Typing or open | Thick outline |
-| Focus with keys | Blue ring |
-| Error | Red outline, with a warning icon and words below |
-| Complete | Green outline and tick |
-| Read-only | Gray background |
-| Disabled | Gray background and text |
-
-The days look as in [Calendar](/components/calendar?tab=build), under States.
-
-<h2 id="limits">Known limits</h2>
-
-- Only the Gregorian calendar.
-- Dates and times are in the time zone of the device.
-- A typed year of two numbers is at most 20 years ahead. `85` is 1985.
-- `minDate` and `maxDate` are whole days. For opening hours, check the time yourself.
-- Without a time of their own, a day starts at 9:00 and a range ends at 17:00.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The field is a `combobox` that says whether the calendar is open. With `allowTyping` it is a text field, and its button says that.
 - The calendar is a `dialog`. Focus goes to the chosen day, or today, and back when it closes.
@@ -255,21 +302,24 @@ The days look as in [Calendar](/components/calendar?tab=build), under States.
 - In a wheel, each column is a `listbox`. The arrow keys move, Tab goes to the next one, and typed text goes straight to a choice.
 - An error is announced, and describes the field. It writes the month as a word, because people can read 03/04/2026 in two ways.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `datepicker-cell-size`, `datepicker-cell-radius` | Size and corners of a day |
-| `datepicker-cell-bg-selected`, `datepicker-cell-text-selected` | The chosen day |
-| `datepicker-cell-bg-range` | The band of a range |
-| `datepicker-cell-border-today` | The outline of today |
-| `datepicker-field-width` | How narrow a field of a range gets before the two go below each other |
-| `datepicker-shadow` | Shadow of the calendar |
-| `datepicker-wheel-width` | Width of the wheel |
+- Only the Gregorian calendar.
+- Dates and times are in the time zone of the device.
+- A typed year of two numbers is at most 20 years ahead. `85` is 1985.
+- `minDate` and `maxDate` are whole days. For opening hours, check the time yourself.
+- Without a time of their own, a day starts at 9:00 and a range ends at 17:00.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

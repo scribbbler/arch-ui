@@ -20,7 +20,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl id="cp-demo"><FormLabel>Country</FormLabel><CountryPicker /></FormControl>
@@ -28,31 +28,31 @@ export const Demo = ({children}) => (
 
 People type a few letters and pick their country. Short names like UK work too.
 
-## Pick it when
+## When to use
 
 You need a country, such as for an address or a delivery.
 
-### When something else fits better
+### When to use something else
 
-| You need | Use |
-|----------|-----|
+| Need | Use |
+|------|-----|
 | A phone number | [Phone input](/components/phone-input), which has the country in it |
 | A time zone | [Time picker](/components/time-picker) |
 | One of two or three countries | [Radio](/components/radio) |
 
-## Make it helpful
+## Behavior
 
-### Start with the likely one
+### Default country
 
 If most people are in one country, choose it for them. They can still change it.
 
-### Show only where you go
+### Limited list
 
 <Demo>
   <FormControl id="cp-nordic"><FormLabel>Where should we send your bowls?</FormLabel><CountryPicker countries={['DK', 'FI', 'IS', 'NO', 'SE']} defaultValue="SE" /></FormControl>
 </Demo>
 
-### Speak their language
+### Language
 
 Names follow the language of your page. The English name still finds the country.
 
@@ -60,17 +60,60 @@ Names follow the language of your page. The English name still finds the country
   <FormControl id="cp-french"><FormLabel>Pays</FormLabel><CountryPicker locale="fr" defaultValue="DE" placeholder="Choisir un pays" /></FormControl>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Don't ask twice.** If the address says it, you know the country.
-- **A country isn't a language.** Ask for the language on its own.
+- **Ask once.** If the address says it, you know the country.
+- **Ask for the language on its own.** A country isn't a language.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give it a label people can see.**
 - **Everything works with a keyboard,** as in a [combobox](/components/combobox).
 
-## Choose the words
+## Related components
+
+- [Combobox](/components/combobox): a list people can search by typing
+- [Phone input](/components/phone-input): a field for a phone number
+- [Select](/components/select): one choice from a list
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+It is a [Combobox](/components/combobox) with a list of countries, so it looks the same and has the same sizes.
+
+## Sizes
+
+<SpecTable
+  components="Combobox"
+  label="Size"
+  rows={{
+    Mini: '.superui-combobox.superui-combobox--mini',
+    Compact: '.superui-combobox.superui-combobox--compact',
+    Default: '.superui-combobox.superui-combobox--default',
+    Large: '.superui-combobox.superui-combobox--large',
+  }}
+  columns={{
+    'Lowest height': '.superui-combobox__control => min-block-size',
+    'Font size': '.superui-combobox__input => font-size',
+    'Line height': '.superui-combobox__input => line-height',
+  }}
+/>
+
+## States
+
+The same as [Input](/components/input).
+
+## Tokens
+
+It uses the tokens of [Combobox](/components/combobox?tab=specs#tokens).
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what the country is for if people may wonder, like "Country of delivery".
+- The names of the countries are written for you, in the language of your page.
 
 | Instead of | Write |
 |------------|-------|
@@ -78,9 +121,9 @@ Names follow the language of your page. The English name still finds the country
 | Nation of residence | Where do you live? |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -99,14 +142,14 @@ export function CountryField() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Use the two-letter code to save a country. Names change with the language and the browser.
 - With a `name`, a form receives that code too, such as `SE`.
 - The names follow the `lang` of the page. Translate the other words with `countryPicker` and `combobox` in the `locale` of `AppProvider`, or with `placeholder` and `labels` for one field.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -120,27 +163,26 @@ export function CountryField() {
 
 It also takes the other props of [Combobox](/components/combobox) that suit one choice, such as `size`, `name`, `labels` and `phoneLayout`.
 
-<h2 id="states">States</h2>
+## Keyboard and screen readers
 
-The same as [Input](/components/input).
+It is a [Combobox](/components/combobox). See there for the keys.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - Names come from the browser, so they can differ a little between browsers. If it doesn't know a language, they are in English.
 - Five places without people who live there are missing, such as Antarctica. Kosovo is in the list as `XK`, which isn't an official code.
 - The browser can't fill it in for people.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-It is a [Combobox](/components/combobox). See there for the keys.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-The same as [Combobox](/components/combobox). It has none of its own.
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-Not released yet.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

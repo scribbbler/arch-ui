@@ -26,28 +26,28 @@ export const euros = (value) => `€${value}`;
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl><FormLabel>Volume</FormLabel><Slider defaultValue={40} /></FormControl>
 </Demo>
 
-## Pick it when
+## When to use
 
 - People care about "a bit more" or "a bit less", not an exact number.
 - They see or hear the result right away.
 
-### When something else fits better
+### When to use something else
 
-| You have | Use |
-|----------|-----|
+| Situation | Use |
+|-----------|-----|
 | An exact number, like an amount to pay | [Input](/components/input) |
 | A small number, like 1 to 10 | [Stepper](/components/stepper) |
 | A few named steps | [Segmented control](/components/segmented-control) |
 
-## Make it helpful
+## Behavior
 
-### Show the number
+### Value
 
 Show it all the time, or only while people move the handle.
 
@@ -56,7 +56,7 @@ Show it all the time, or only while people move the handle.
   <FormControl><FormLabel>Most you'd pay</FormLabel><Slider defaultValue={40} showValue="drag" formatValue={euros} /></FormControl>
 </Demo>
 
-### Say what each end means
+### End labels
 
 Use words or [icons](/foundations/icons).
 
@@ -65,13 +65,13 @@ Use words or [icons](/foundations/icons).
   <Slider aria-label="Volume" defaultValue={40} startContent={<VolumeDownIcon />} endContent={<VolumeUpIcon />} />
 </Demo>
 
-### Mark the places that matter
+### Marks
 
 <Demo>
   <FormControl><FormLabel>Kiln temperature</FormLabel><Slider min={600} max={1300} step={10} defaultValue={1000} formatValue={degrees} marks={[{ value: 600, label: '600°' }, { value: 1000, label: 'Terracotta' }, { value: 1300, label: '1300°' }]} /></FormControl>
 </Demo>
 
-### Ask for a lowest and a highest
+### Range
 
 With two handles, press anywhere and the nearest one comes to you.
 
@@ -79,19 +79,79 @@ With two handles, press anywhere and the nearest one comes to you.
   <FormControl><FormLabel>Price of a class</FormLabel><RangeSlider defaultValue={[20, 60]} step={5} showValue="always" formatValue={euros} /></FormControl>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Exact numbers are hard to hit with a thumb.** Use big steps, or add a field to type in.
-- **Long lines help.** On a phone, give it the full width.
-- **Long words under marks can overlap.** Keep them short, and use three at most.
+- **Use big steps, or add a field to type in.** Exact numbers are hard to hit with a thumb.
+- **Give it the full width on a phone.**
+- **Use three marks at most, with short words.** Long ones can overlap.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give it a name people can see.**
 - **Show the number.** The handle alone doesn't say how much.
 - **Arrow keys move it one step.** Pick steps that don't take forever.
 
-## Choose the words
+## Related components
+
+- [Stepper](/components/stepper): a number people raise or lower
+- [Input](/components/input): one line of text
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A track, a fill, and a handle people drag. Marks, words at the ends and the value above the handle are optional.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Track: '.superui-slider::-webkit-slider-runnable-track',
+    Handle: '.superui-slider::-webkit-slider-thumb',
+  }}
+  columns={{
+    Height: 'block-size',
+    Width: 'inline-size ?? Fills the row',
+    Color: 'background-color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Words at the ends': '.superui-slider-wrapper .superui-slider__end',
+    'Label of a mark': '.superui-slider-wrapper .superui-slider__mark-label',
+    'Value above the handle': '.superui-slider-wrapper .superui-slider__value',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| Error | Red |
+| Read-only | Hollow handle |
+| Disabled | Gray |
+
+## Tokens
+
+<TokenTable components="Slider, RangeSlider" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name what changes, like "Volume".
+- Use a pair of words at the ends that people would say aloud.
 
 | Instead of | Write |
 |------------|-------|
@@ -99,9 +159,9 @@ With two handles, press anywhere and the nearest one comes to you.
 | Price range filter | Price of a class |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -129,7 +189,7 @@ export function KilnFilters() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Set `formatValue` when the number has a unit. Screen readers say it too.
@@ -137,16 +197,16 @@ export function KilnFilters() {
 - With a `name`, a form receives the number. A `RangeSlider` sends two, with `startName` and `endName`.
 - Never rely on `marks` or `showValue` alone for meaning. They are hidden from screen readers.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
 | Slider with one handle | `<Slider>` |
 | Slider with two handles | `<RangeSlider>` |
 
-<h2 id="props">Props</h2>
-
-<h3>Both</h3>
+### Shared props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -158,7 +218,7 @@ export function KilnFilters() {
 | `isError`, `readOnly`, `disabled` | `boolean` | From `FormControl` | |
 | `className` | `string` | | On the wrapper |
 
-<h3>Slider</h3>
+### Slider
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -168,7 +228,7 @@ export function KilnFilters() {
 
 Other `<input>` attributes work too.
 
-<h3>RangeSlider</h3>
+### RangeSlider
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -179,22 +239,7 @@ Other `<input>` attributes work too.
 | `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
 | `ref` | `Ref` | | Points to the group |
 
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| Error | Red |
-| Read-only | Hollow handle |
-| Disabled | Gray |
-
-<h2 id="limits">Known limits</h2>
-
-- It is always horizontal.
-- The value above a handle stays inside the line, so it can be a little off its middle.
-- `marks` don't hold the handle. Use `step` for that.
-- The two handles can meet, but not cross.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 | Key | What it does |
 |-----|--------------|
@@ -205,20 +250,23 @@ Other `<input>` attributes work too.
 - Every handle is a native range input. `RangeSlider` is a group with the name from `FormLabel`.
 - The area to press is at least 44px high.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `slider-track-bg`, `slider-track-size` | Line |
-| `slider-fill-bg` | Filled part |
-| `slider-thumb-bg`, `slider-thumb-size`, `slider-thumb-radius` | Handle |
+- It is always horizontal.
+- The value above a handle stays inside the line, so it can be a little off its middle.
+- `marks` don't hold the handle. Use `step` for that.
+- The two handles can meet, but not cross.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `RangeSlider`
-- Added `marks`, `showValue`, `formatValue`, `startContent`, `endContent`, `onChangeEnd`, `isError` and `readOnly`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Slider, RangeSlider" />
 
 </TabItem>
 </Tabs>

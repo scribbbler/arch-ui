@@ -35,7 +35,7 @@ export const About = ({start}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl>
@@ -47,9 +47,9 @@ export const About = ({start}) => {
 
 A form field puts a name above a field and messages below it. Use it around every field in a form.
 
-## Make it helpful
+## Behavior
 
-### Say which fields people can skip
+### Required and optional
 
 Mark the smaller group. If most fields are needed, mark the optional ones.
 
@@ -58,52 +58,114 @@ Mark the smaller group. If most fields are needed, mark the optional ones.
   <FormControl required><FormLabel>Full name</FormLabel><Input /></FormControl>
 </Demo>
 
-### Say what went wrong, or right
+### Error and success
 
 <Demo>
   <FormControl invalid><FormLabel>Email</FormLabel><Input defaultValue="mia.kiln.example" /><FormErrorMessage>Add the @ sign, like mia@kiln.example.</FormErrorMessage></FormControl>
   <FormControl positive><FormLabel>Studio name</FormLabel><Input defaultValue="Kiln Street" /><FormSuccessMessage>That name is free.</FormSuccessMessage></FormControl>
 </Demo>
 
-### Show how much room is left
+### Character counter
 
 People can keep typing past the end, then shorten it. Nothing is cut off.
 
 <Demo><About start="I make small bowls, large plates, and mugs with odd handles." /></Demo>
 
-### Join fields that make one answer
+### Joined fields
 
 <Demo>
   <FormControl><FormLabel>Clay</FormLabel><FieldGroup><Input inputMode="decimal" defaultValue="12.5" /><Select aria-label="Unit"><option>kg</option><option>pounds</option></Select></FieldGroup></FormControl>
   <FormControl readOnly><FormLabel>Invite link</FormLabel><FieldGroup><Input defaultValue="kiln.example/join/2041" /><Button kind="secondary">Copy</Button></FieldGroup></FormControl>
 </Demo>
 
-### Show what can't be changed
+### Read-only and disabled
 
-| Look | Choose it when |
-|------|----------------|
-| **White** | People can type. |
-| **Gray, dark text, "(read only)"** | People can read it and copy it. |
-| **Gray, faint text** | It doesn't matter right now. People can't reach it with a keyboard, so say why nearby. |
+| State | Look | When to use |
+|-------|------|-------------|
+| **Default** | White | People can type. |
+| **Read-only** | Gray, dark text, "(read only)" | People can read it and copy it. |
+| **Disabled** | Gray, faint text | It doesn't matter right now. People can't reach it with a keyboard, so say why nearby. |
 
 <Demo>
   <FormControl readOnly><FormLabel>Member number</FormLabel><Input defaultValue="KS-2041" /></FormControl>
   <FormControl disabled><FormLabel>Locker number</FormLabel><Input defaultValue="12" /></FormControl>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Errors that come too early.** Wait until people leave the field or send the form.
-- **Joined fields get narrow on a phone.** Two are fine. With three, keep the words short.
-- **Hints inside the field disappear.** Put help below it, where it stays.
+- **Show errors late.** Wait until people leave the field or send the form.
+- **Join two fields, or three with short words.** They get narrow on a phone.
+- **Put help below the field,** where it stays. Hints inside the field disappear.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give every field a visible name.** It's read aloud, and pressing it moves people into the field.
 - **Use words as well as red.** The error message does this for you.
 - **Name each joined field.** Only one takes the name above. Give the others one of their own, like "Unit".
 
-## Choose the words
+## Related components
+
+- [Input](/components/input): one line of text
+- [Select](/components/select): one choice from a list
+- [Checkbox](/components/checkbox): any number of choices
+- [Textarea](/components/textarea): several lines of text
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A label above, the field, and below it a hint or an error. A counter or a note can sit at the end of the label row.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-form-label',
+    'Note in the label': '.superui-form-label .superui-form-label__note',
+    Hint: '.superui-form-helper-text',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Message"
+  rows={{
+    Hint: '.superui-form-helper-text',
+    Error: '.superui-form-error-message',
+    Success: '.superui-form-success-message',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
+
+## States
+
+These fields take their id, name, description and every state from `FormControl`: `Input`, `Textarea`, `Select`, `Combobox`, `Slider`, `RangeSlider`, `PhoneInput`, `PaymentCard`, `PinCode`, `FileUpload`, `Datepicker`, `DateRangePicker`, `Timepicker`, `TimezonePicker`, `Stepper` and `Rating`. `Toggle` takes `id`, `required` and `disabled`.
+
+`Checkbox`, `Radio`, their second versions and their groups have a name of their own. They take only `disabled` and `invalid`.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name the field in one to three words, without "Please" or "Enter your".
+- Say in an error what to do, not only what is wrong.
+- Use the hint for what people need before they answer.
 
 | Instead of | Write |
 |------------|-------|
@@ -112,9 +174,9 @@ People can keep typing past the end, then shorten it. Nothing is cut off.
 | Please enter your phone number | Phone |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -134,7 +196,7 @@ export function AboutYou() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use one `FormControl` for each answer. Never put one inside another.
 - Set states on `FormControl`. A field's own prop wins over it.
@@ -142,21 +204,9 @@ export function AboutYou() {
 - Never set `maxLength` on a field with a `FormCounter`. It cuts pasted text without a word.
 - Always give an `aria-label` to every field in a `FieldGroup` except the main one.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Form field | `<FormControl>` |
-| Name | `<FormLabel>` |
-| Help, error, success | `<FormHelperText>`, `<FormErrorMessage>`, `<FormSuccessMessage>` |
-| Room left | `<FormCounter>` |
-| Joined fields | `<FieldGroup>` |
-| Gray, dark text, "(read only)" | `readOnly` on `<FormControl>` |
-| Gray, faint text | `disabled` on `<FormControl>` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>Joined fields</h3>
+### Joined fields
 
 ```tsx
 <FormControl>
@@ -168,9 +218,21 @@ export function AboutYou() {
 </FormControl>
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>FormControl</h3>
+### Parts
+
+| Name | Code |
+|------|------|
+| Form field | `<FormControl>` |
+| Label | `<FormLabel>` |
+| Help, error, success | `<FormHelperText>`, `<FormErrorMessage>`, `<FormSuccessMessage>` |
+| Counter | `<FormCounter>` |
+| Joined fields | `<FieldGroup>` |
+| Read-only | `readOnly` on `<FormControl>` |
+| Disabled | `disabled` on `<FormControl>` |
+
+### FormControl
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -183,7 +245,7 @@ export function AboutYou() {
 | `disabled` | `boolean` | `false` | |
 | `labels` | `Partial<FormControlLabels>` | | `optional`, `readOnly` |
 
-<h3>FormLabel and FormCounter</h3>
+### FormLabel and FormCounter
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -194,40 +256,28 @@ export function AboutYou() {
 
 `FieldGroup` takes the attributes of a `div`. Every part also takes `className` and `ref`.
 
-<h2 id="states">States</h2>
-
-These fields take their id, name, description and every state from `FormControl`: `Input`, `Textarea`, `Select`, `Combobox`, `Slider`, `RangeSlider`, `PhoneInput`, `PaymentCard`, `PinCode`, `FileUpload`, `Datepicker`, `DateRangePicker`, `Timepicker`, `TimezonePicker`, `Stepper` and `Rating`. `Toggle` takes `id`, `required` and `disabled`.
-
-`Checkbox`, `Radio`, their second versions and their groups have a name of their own. They take only `disabled` and `invalid`.
-
-<h2 id="limits">Known limits</h2>
-
-- Checkboxes, radios and switches have no read-only state.
-- `Rating` with `isCompact` only shows a score, so it doesn't read `FormControl`.
-- `FieldGroup` never wraps to a second line.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - An error is announced when it appears. So is a success, unless it was there from the start.
 - `FormCounter` describes the field. It is announced near the limit, one second after the last letter.
 - A `FieldGroup` in a `FormControl` is a group with the same name as its main field.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `color-field-*` | Field colors, shared by every field |
-| `form-control-gap` | Space below a field |
-| `form-control-label-weight` | Name |
-| `spacing-field-label-gap`, `spacing-field-message-gap` | Space around the field |
+- Checkboxes, radios and switches have no read-only state.
+- `Rating` with `isCompact` only shows a score, so it doesn't read `FormControl`.
+- `FieldGroup` never wraps to a second line.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `optional`, `readOnly`, `positive` and `labels`
-- Added `FormSuccessMessage`, `FormCounter`, `FieldGroup`, and `endContent` on `FormLabel`
-- `Combobox`, `Slider`, `PhoneInput`, `PaymentCard`, `PinCode` and `FileUpload` now read `FormControl`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

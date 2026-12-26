@@ -28,7 +28,7 @@ export const march = (day) => new Date(2026, 2, day);
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Calendar aria-label="Class date" defaultValue={march(12)} minDate={march(4)} isDateBlocked={(date) => date.getDay() === 0} />
@@ -36,26 +36,26 @@ export const march = (day) => new Date(2026, 2, day);
 
 A calendar stays open on the page. People see the days next to each other, and which ones are taken.
 
-## Pick it when
+## When to use
 
 - Choosing a date is the main thing on the page, such as booking a class.
 - It helps to see weekdays, or which days are free.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | The date is one of several fields | [Date picker](/components/date-picker) |
 | People know the date by heart, such as a birthday | [Date picker](/components/date-picker) with typing |
 | There are only a few dates to choose from | [Radio](/components/radio) or [Select](/components/select) |
 
-## Make it helpful
+## Behavior
 
-### Block days that are full
+### Blocked days
 
 Blocked days are crossed out. Say on the page why they are blocked. "The studio is closed on Sundays" is enough.
 
-### Mark days
+### Marked days
 
 A dot says that something is on that day. Tell people nearby what it means.
 
@@ -63,7 +63,7 @@ A dot says that something is on that day. Tell people nearby what it means.
   <Calendar aria-label="Your classes" cellSize="compact" defaultValue={march(12)} getDayMark={(date) => ([10, 17, 24].includes(date.getDate()) ? 'Raku class' : null)} />
 </Demo>
 
-### Choose from one day to another
+### Range
 
 People choose the first day, then the last. The days between fill in as they go. If they start with the last day, that works too.
 
@@ -73,7 +73,7 @@ People choose the first day, then the last. The days between fill in as they go.
 
 A range can't go over a blocked day. A new choice behind one starts again from there.
 
-### Offer quick choices
+### Quick choices
 
 Put the choices people make most above the calendar. Two or three are enough.
 
@@ -81,18 +81,97 @@ Put the choices people make most above the calendar. Two or three are enough.
   <Calendar aria-label="Pickup day" quickChoices={[{ label: 'Today', value: () => new Date() }, { label: 'Tomorrow', value: () => new Date(Date.now() + 86400000) }]} />
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Two months need room.** On a phone, one month shows. Stacked months always show.
-- **Far away dates are slow to reach.** The lists of months and years help. Typing is faster still.
+- **Give two months room.** On a phone, only one shows. Stacked months always show.
+- **Offer lists of months and years** for dates that are far away. Typing is faster still.
 
-## Make it work for everyone
+## Accessibility
 
 - **The arrow keys** move by a day or a week. **Page Up** and **Page Down** change the month.
 - **Every day has its full name** for screen readers, such as "Wednesday, March 4, 2026".
 - **Lines, not only color,** show a range.
 
-## Choose the words
+## Related components
+
+- [Date picker](/components/date-picker): a field for a date
+- [Time picker](/components/time-picker): a field for a time
+- [Duration picker](/components/duration-picker): a field for how long something takes
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A header with the month and two arrows, a row of weekdays, and the days. A small dot under a day can mark it.
+
+## Sizes
+
+<SpecTable
+  label="Density"
+  rows={{
+    Default: '.superui-datepicker__day',
+    Compact: '.superui-datepicker__day.superui-datepicker__day--compact',
+  }}
+  columns={{
+    'Height of a day': 'block-size',
+    'Font size': 'font-size',
+    'Circle, at most': '::after => inline-size',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Month and year': '.superui-calendar .superui-datepicker__header',
+    Weekday: '.superui-calendar .superui-datepicker__weekday',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Day"
+  rows={{
+    'Any day': '.superui-datepicker__day',
+    Today: '.superui-datepicker__day.superui-datepicker__day--today',
+    Chosen: '.superui-datepicker__day.superui-datepicker__day--selected',
+    'In a range': '.superui-datepicker__day.superui-datepicker__day--in-range',
+  }}
+  columns={{
+    Number: 'color',
+    Circle: '::after => background-color ?? None',
+    Ring: '::after => border-color',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| Today | Outline and bold number |
+| Chosen | Filled circle |
+| Range | A band with a line above and below |
+| Choosing the end | The lines are dashed |
+| Blocked | Crossed out |
+| Outside the limits | Gray |
+| Focus with keys | Blue ring |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name the calendar after what the date is for.
+- When days are blocked, give the reason in one short sentence next to it.
 
 | Instead of | Write |
 |------------|-------|
@@ -100,9 +179,9 @@ Put the choices people make most above the calendar. Two or three are enough.
 | Unavailable | The studio is closed on Sundays |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -123,19 +202,19 @@ export function ClassDate() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set an `aria-label`.
 - Keep `isDateBlocked` fast. It runs for every day in view.
 - Check the date on your server too.
 - Never read the date with `toISOString()`. It can give the day before. Use `getFullYear()`, `getMonth()` and `getDate()`.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 - `Calendar` is for one day.
 - `RangeCalendar` is for a start and an end. Its value is a `DateRange`: `{ start, end }`, and each can be `null`.
-
-<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -157,38 +236,29 @@ export function ClassDate() {
 | `labels` | `Partial<CalendarLabels>` | | Words to translate |
 | `ref` | `Ref` | | Points to the outer element |
 
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| Today | Outline and bold number |
-| Chosen | Filled circle |
-| Range | A band with a line above and below |
-| Choosing the end | The lines are dashed |
-| Blocked | Crossed out |
-| Outside the limits | Gray |
-| Focus with keys | Blue ring |
-
-<h2 id="limits">Known limits</h2>
-
-- Only the Gregorian calendar.
-- Dates are in the time zone of the device.
-- A window up to 768px wide shows one month, unless they are stacked.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Each month is a `grid` with its name. One day is a tab stop.
 - Home and End go to the ends of the week. With Shift, Page Up and Page Down change the year.
 - The arrow keys reach blocked days, so people hear that they aren't available.
 - After the first day of a range, screen readers hear that the end comes next.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-It uses the tokens of the [date picker](/components/date-picker?tab=build).
+- Only the Gregorian calendar.
+- Dates are in the time zone of the device.
+- A window up to 768px wide shows one month, unless they are stacked.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

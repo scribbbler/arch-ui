@@ -31,28 +31,28 @@ export const clays = ['Ball clay', 'Bone china', 'Earthenware', 'Paper clay', 'P
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl><FormLabel>Clay</FormLabel><Combobox options={clays} placeholder="Search for a clay" /></FormControl>
 </Demo>
 
-## Pick it when
+## When to use
 
 - The list is longer than about 15, and people know what they want.
 - People pick several things from a list.
 - A picture or a second line helps people choose.
 
-### When something else fits better
+### When to use something else
 
-| You have | Use |
-|----------|-----|
+| Situation | Use |
+|-----------|-----|
 | 2 to 4 answers | [Radio](/components/radio) or [checkboxes](/components/checkbox) |
 | 5 to 15 short answers | [Select](/components/select) |
 
-## Make it helpful
+## Behavior
 
-### Help people tell things apart
+### Groups, pictures and second lines
 
 Add a group, a picture or a second line.
 
@@ -60,13 +60,13 @@ Add a group, a picture or a second line.
   <FormControl><FormLabel>Glaze</FormLabel><Combobox options={glazes} defaultValue="tenmoku" /></FormControl>
 </Demo>
 
-### Let people pick several
+### Multiple selection
 
 <Demo>
   <FormControl><FormLabel>Glazes to try</FormLabel><Combobox options={glazes} multi defaultValue={['celadon', 'ash']} /></FormControl>
 </Demo>
 
-### Let people add their own
+### Custom options
 
 Type a tool that isn't in the list, then press Enter.
 
@@ -74,13 +74,13 @@ Type a tool that isn't in the list, then press Enter.
   <FormControl><FormLabel>Tools you bring</FormLabel><Combobox multi creatable defaultValue={['Sponge']} options={['Sponge', 'Wire', 'Loop tool'].map((label) => ({ id: label, label }))} /></FormControl>
 </Demo>
 
-### Say when the list is still coming
+### Loading
 
 <Demo>
   <FormControl><FormLabel>Teacher</FormLabel><Combobox options={[]} loading /></FormControl>
 </Demo>
 
-### Give it more room on a phone
+### Small screens
 
 A long list is easier to use when it fills the screen. It opens in a sheet or a dialog, and the choice counts when people press Done. If they close it, nothing changes. Try this one in a narrow window.
 
@@ -88,19 +88,98 @@ A long list is easier to use when it fills the screen. It opens in a sheet or a 
   <FormControl><FormLabel>Clay for your class</FormLabel><Combobox options={clays} phoneLayout="sheet" placeholder="Search for a clay" /></FormControl>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **People need to know the word.** If they don't, groups help them look around.
-- **Many choices make the field tall.** Past about 10, show them in a list below it.
-- **"No options" is a dead end.** Say what people can do, like "No glaze with that name. Try a color."
+- **Use groups when people may not know the word.** They can then look around.
+- **Show more than about 10 choices in a list below the field.** Otherwise the field gets tall.
+- **Give a way on when nothing fits.** Say what people can do, like "No glaze with that name. Try a color."
 
-## Make it work for everyone
+## Accessibility
 
 - **Give it a name people can see.**
 - **Don't rely on the picture.** Say the same thing in words.
 - **Everything works with a keyboard.** Arrow keys move, Enter picks, Escape closes, Backspace removes.
 
-## Choose the words
+## Related components
+
+- [Select](/components/select): one choice from a list
+- [Search field](/components/search-field): a field for searching
+- [Menu](/components/menu): a short list of actions
+- [Country picker](/components/country-picker): a list of countries
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A field with an arrow, and a list that opens under it. Each option can have an icon and a second line.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Mini: '.superui-combobox.superui-combobox--mini',
+    Compact: '.superui-combobox.superui-combobox--compact',
+    Default: '.superui-combobox.superui-combobox--default',
+    Large: '.superui-combobox.superui-combobox--large',
+  }}
+  columns={{
+    'Lowest height': '.superui-combobox__control => min-block-size',
+    'Font size': '.superui-combobox__input => font-size',
+    'Line height': '.superui-combobox__input => line-height',
+    'Side padding': '.superui-combobox__control => padding-inline',
+  }}
+/>
+
+<SpecTable
+  label="Options, by size"
+  rows={{
+    Mini: '.superui-combobox__listbox.superui-combobox__listbox--mini',
+    Compact: '.superui-combobox__listbox.superui-combobox__listbox--compact',
+    Default: '.superui-combobox__listbox.superui-combobox__listbox--default',
+    Large: '.superui-combobox__listbox.superui-combobox__listbox--large',
+  }}
+  columns={{
+    'Above and below': '.superui-combobox__option => padding-block',
+    'Font size': '.superui-combobox__option => font-size',
+  }}
+/>
+
+## List
+
+<SpecTable
+  label="Part"
+  rows={{
+    List: '.superui-combobox__listbox',
+    Option: '.superui-combobox__option',
+    'Chosen option': '.superui-combobox__option.superui-combobox__option--selected',
+    Description: '.superui-combobox__option .superui-combobox__description',
+    'Group name': '.superui-combobox__group-name',
+  }}
+  columns={{
+    Corners: 'border-radius ?? None',
+    Background: 'background-color ?? None',
+    Text: 'color ?? None',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## States
+
+The same as [Input](/components/input).
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say in the empty field what people can search for.
+- When nothing fits, say so and offer a way on.
 
 | Instead of | Write |
 |------------|-------|
@@ -109,9 +188,9 @@ A long list is easier to use when it fills the screen. It opens in a sheet or a 
 | An error occurred | We couldn't load the glazes. Type again to retry. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -136,7 +215,7 @@ export function ClayField() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - The value is an `id`, or a list of them with `multi`. An empty value is `''` or `[]`.
@@ -145,9 +224,9 @@ export function ClayField() {
 - Never leave out the option of a value you start with. Its label comes from `options`.
 - Keep `media` decorative. It is hidden from screen readers.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>The server searches</h3>
+### Server search
 
 ```tsx
 <Combobox
@@ -159,7 +238,7 @@ export function ClayField() {
 />
 ```
 
-<h3>Several choices, and new ones</h3>
+### Multiple and custom options
 
 ```tsx
 <Combobox multi creatable options={tools} value={chosen} onChange={setChosen} />
@@ -181,7 +260,7 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -210,7 +289,7 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the root `div` |
 
-<h3>ComboboxOption</h3>
+### ComboboxOption
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -221,19 +300,7 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 | `group` | `string` | Options with the same name go together |
 | `disabled` | `boolean` | |
 
-<h2 id="states">States</h2>
-
-The same as [Input](/components/input).
-
-<h2 id="limits">Known limits</h2>
-
-- **Long lists:** 100 options are added to the page at a time, as people scroll. A list of 5,000 works. Past that, search on the server.
-- **Load more:** there is no event for the end of the list. Ask people to type more letters.
-- **Leaving the field:** a search without a choice is forgotten, except with your own `inputValue`.
-- **Sheet or dialog:** `onChange` comes once, with Done. `onInputChange` and `onCreate` come right away.
-- **Older browsers:** without CSS anchor positioning, the list always goes below the field.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 | Key | What it does |
 |-----|--------------|
@@ -249,26 +316,24 @@ The same as [Input](/components/input).
 - On a touch screen, focus starts on the sheet and not in the search, so the keyboard doesn't cover the list.
 - The number of options is announced shortly after typing. Accents don't matter in a search.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-The same `color-field-*` tokens as [Input](/components/input), and:
+- **Long lists:** 100 options are added to the page at a time, as people scroll. A list of 5,000 works. Past that, search on the server.
+- **Load more:** there is no event for the end of the list. Ask people to type more letters.
+- **Leaving the field:** a search without a choice is forgotten, except with your own `inputValue`.
+- **Sheet or dialog:** `onChange` comes once, with Done. `onInputChange` and `onCreate` come right away.
+- **Older browsers:** without CSS anchor positioning, the list always goes below the field.
 
-| Token | Sets |
-|-------|------|
-| `combobox-max-height` | Height of the list before it scrolls |
-| `color-surface-overlay` | List |
-| `color-background-selected`, `color-background-active` | Chosen and highlighted option |
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h2 id="release-notes">Release notes</h2>
+## Status
 
-<h3>Unreleased</h3>
+<ComponentStatus />
 
-- Added groups, `description`, `media`, `filterOptions`, `defaultValue`, `loadError`, `readOnly`, `required`, `name` and `labels`
-- Added `phoneLayout`, which opens a sheet or dialog on a phone
-- `value` and `inputValue` are optional
-- It goes back to `defaultValue` when its form is reset
-- `creatable` works without `onCreate`
-- Fixed the field looking empty after a choice, until people left it
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

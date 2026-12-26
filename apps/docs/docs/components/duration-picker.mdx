@@ -20,7 +20,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl id="du-demo"><FormLabel>How long is your class?</FormLabel><DurationPicker defaultValue={90} min={30} max={480} step={15} /><FormHelperText>30 minutes to 8 hours</FormHelperText></FormControl>
@@ -28,22 +28,22 @@ export const Demo = ({children}) => (
 
 People fill in hours and minutes in one field. If they type 90 minutes, it becomes 1 hour and 30 minutes.
 
-## Pick it when
+## When to use
 
 You ask how long something takes: a class, a firing, a break.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | People choose a time of day | [Time picker](/components/time-picker) |
 | People choose when something ends | [Time picker](/components/time-picker), which can show the length too |
 | There are only a few lengths | [Radio](/components/radio) or [segmented control](/components/segmented-control) |
 | Most lengths are close to where you start | [Stepper](/components/stepper) |
 
-## Make it helpful
+## Behavior
 
-### Ask for the right parts
+### Units
 
 A firing takes days and hours. A break takes only minutes. Leave out what nobody needs.
 
@@ -51,28 +51,72 @@ A firing takes days and hours. A break takes only minutes. Leave out what nobody
   <FormControl id="du-firing"><FormLabel>Wood firing</FormLabel><DurationPicker units={['days', 'hours']} defaultValue={3000} /></FormControl>
 </Demo>
 
-### Start with the usual length
+### Default length
 
 Most people then don't have to do anything.
 
-### Speak their language
+### Language
 
 <Demo>
   <FormControl id="du-french"><FormLabel>Durée du cours</FormLabel><DurationPicker locale="fr" defaultValue={90} /></FormControl>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Limits nobody knows about.** Write them below the field.
-- **Lengths that are too exact.** If you plan in half days, offer half days.
+- **Show the limits.** Write them below the field.
+- **Offer useful steps.** If you plan in half days, offer half days.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give it a label people can see.** Hours and minutes already have names of their own.
 - **The up and down arrows** change the length, so nobody has to type.
 - **Errors use words.** Screen readers hear them too.
 
-## Choose the words
+## Related components
+
+- [Time picker](/components/time-picker): a field for a time
+- [Date picker](/components/date-picker): a field for a date
+- [Stepper](/components/stepper): a number people raise or lower
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+One box with a number field for each unit, and the name of the unit after each number.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Compact: '.superui-duration-picker.superui-duration-picker--compact',
+    Default: '.superui-duration-picker.superui-duration-picker--default',
+    Large: '.superui-duration-picker.superui-duration-picker--large',
+  }}
+  columns={{
+    'Lowest height': '.superui-duration-picker__box => min-block-size',
+    'Font size': '.superui-duration-picker__box => font-size',
+    'Line height': '.superui-duration-picker__box => line-height',
+    'Side padding': '.superui-duration-picker__box => padding-inline',
+  }}
+/>
+
+## States
+
+The same as [Input](/components/input). The number with focus also has a light gray background.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Ask the question people can answer, like "How long is your class?"
+- In an error, say the shortest or the longest length.
 
 | Instead of | Write |
 |------------|-------|
@@ -80,9 +124,9 @@ Most people then don't have to do anything.
 | Value out of range | Choose 30 min or more |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -102,7 +146,7 @@ export function ClassLength() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - The value is a whole number of minutes, or `null` when it is empty. 0 is a length too.
@@ -110,7 +154,7 @@ export function ClassLength() {
 - Set `min={1}` if 0 makes no sense.
 - The units follow the `lang` of the page. Translate the other words with `durationPicker` in the `locale` of `AppProvider`, or with `labels` for one field. Give `formatDuration` a `locale` too.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -133,21 +177,11 @@ export function ClassLength() {
 
 Other HTML attributes go to the root element.
 
-<h3>formatDuration</h3>
+### formatDuration
 
 `formatDuration(90)` gives `'1 hr 30 min'`. It takes `{ locale, units }` as a second argument, and leaves out parts that are zero.
 
-<h2 id="states">States</h2>
-
-The same as [Input](/components/input). The number with focus also has a light gray background.
-
-<h2 id="limits">Known limits</h2>
-
-- It has no seconds, weeks or months.
-- The smallest part takes what is left. With `units={['hours']}`, 90 minutes show as 1.5.
-- The short words come from the browser. In some languages they are one letter. Set `labels.units` for others.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 | Key | What it does |
 |-----|--------------|
@@ -160,13 +194,22 @@ The same as [Input](/components/input). The number with focus also has a light g
 - The field is a `group`, and each number is a `spinbutton`, such as "hours".
 - An error is announced, and describes both numbers.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-The same `color-field` tokens as [Input](/components/input). It has none of its own.
+- It has no seconds, weeks or months.
+- The smallest part takes what is left. With `units={['hours']}`, 90 minutes show as 1.5.
+- The short words come from the browser. In some languages they are one letter. Set `labels.units` for others.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

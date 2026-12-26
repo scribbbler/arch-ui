@@ -17,23 +17,22 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
 );
 
-
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl><FormLabel>Anything we should know?</FormLabel><Textarea /><FormHelperText>Allergies, or if you'd like to sit near the door.</FormHelperText></FormControl>
 </Demo>
 
-## Pick it when
+## When to use
 
 People may write more than one line. For a name or an email, use an [input](/components/input).
 
-## Make it helpful
+## Behavior
 
-### Make room for the answer
+### Height
 
 The height hints at how much to write. Three lines suit a short note. This one grows as people type:
 
@@ -41,29 +40,75 @@ The height hints at how much to write. Three lines suit a short note. This one g
   <FormControl><FormLabel>Your glaze recipe</FormLabel><Textarea autoResize defaultValue={'Feldspar, 40 parts\nSilica, 30 parts\nWhiting, 20 parts\nKaolin, 10 parts'} /></FormControl>
 </Demo>
 
-### Let people start over
+### Clear button
 
 <Demo>
   <FormControl><FormLabel>Note for the kiln</FormLabel><Textarea clearable defaultValue="Top shelf, please." /></FormControl>
 </Demo>
 
-### Say when there's a limit
+### Character limit
 
 Show how much room is left with a [counter](/components/form-field).
 
-## Watch out for
+## Best practices
 
-- **A field that grows pushes the page down.** Keep the send button easy to find.
-- **Formatting is lost.** People can type lines, but not bold text or lists.
+- **Keep the send button easy to find.** A field that grows pushes the page down.
+- **Don't ask for formatting.** People can type lines, but not bold text or lists.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give it a name people can see.**
 - **Let people stretch it.** They can drag the corner, unless it grows by itself.
 
-## Choose the words
+## Related components
+
+- [Input](/components/input): one line of text
+- [Form field](/components/form-field): the label, hint and error around a field
+- [AI prompt](/components/ai-prompt): the box people type a question in
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A box with room for several lines. It has no icons inside, except the mark that shows it's complete.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Extra small (xs)': '.superui-textarea.superui-textarea--xs',
+    'Small (sm)': '.superui-textarea.superui-textarea--sm',
+    'Medium (md)': '.superui-textarea.superui-textarea--md',
+    'Large (lg)': '.superui-textarea.superui-textarea--lg',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    'Side padding': 'padding-inline',
+    Corners: 'border-radius',
+  }}
+/>
+
+The height comes from the number of lines you set with `rows`.
+
+## States
+
+The same as [Input](/components/input).
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Ask one clear question.
+
+- Say how much you expect, like "Two or three sentences are enough".
 
 | Instead of | Write |
 |------------|-------|
@@ -71,9 +116,9 @@ Ask one clear question.
 | Description | What are you making? |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -89,13 +134,13 @@ export function BookingNote() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Set `rows` to the length you expect.
 - Use `autoResize` or `resize`, not both. `autoResize` wins.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -114,30 +159,25 @@ export function BookingNote() {
 
 Other `<textarea>` attributes work too.
 
-<h2 id="states">States</h2>
-
-The same as [Input](/components/input).
-
-<h2 id="limits">Known limits</h2>
-
-- The clear button is 28px, below the 44px target for touch.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The clear button comes after the field in the tab order. Clearing keeps the focus in the field.
 - While loading, the description ends with "Loading".
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-The same `color-field-*` tokens as [Input](/components/input).
+- The clear button is 28px, below the 44px target for touch.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `labels`
-- `autoResize` also fits text that is there from the start
-- The clear button empties a field without `value`, and can be reached with Tab
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

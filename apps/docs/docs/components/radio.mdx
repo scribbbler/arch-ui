@@ -33,28 +33,28 @@ export const Size = (props) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Size name="size" />
 </Demo>
 
-## Pick it when
+## When to use
 
 - People pick exactly one of 2 to 4 options.
 - It helps to see all options at once.
 
-### When something else fits better
+### When to use something else
 
-| You have | Use |
-|----------|-----|
+| Situation | Use |
+|-----------|-----|
 | More than one can be picked | [Checkbox](/components/checkbox) |
 | Many options | [Select](/components/select) |
 | Options that need a picture or more text | [Tile](/components/tile) |
 
-## Make it helpful
+## Behavior
 
-### Say what is wrong
+### Error
 
 <Demo>
   <Size name="size-error" start="" required errorMessage="Pick a size." />
@@ -62,24 +62,101 @@ export const Size = (props) => {
 
 The message goes away when people pick one.
 
-### Explain an option
+### Description
 
 <Demo>
   <RadioV2 name="fire" value="low" label="Low fire" description="Bright colors. For decoration." defaultChecked />
   <RadioV2 name="fire" value="high" label="High fire" description="Strong and safe for food." />
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **People can't undo a choice.** Add an option like "No preference" if they may skip it.
+- **Add an option like "No preference"** if people may skip it. They can't undo a choice.
 - **Don't pick for people** if the choice costs money.
 
-## Make it work for everyone
+## Accessibility
 
 - **The arrow keys move between options,** and Tab goes past the whole set.
 - **Give the set a heading.** Screen readers say it before the options.
 
-## Choose the words
+## Related components
+
+- [Checkbox](/components/checkbox): any number of choices
+- [Segmented control](/components/segmented-control): switches between a few views
+- [Select](/components/select): one choice from a list
+- [Tile](/components/tile): a big choice with a picture
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A circle with a dot, and a label beside it. In the version with a border there can be a description too. The whole row can be pressed.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Circle: '.superui-radio__circle',
+    Dot: '.superui-radio__circle::after',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-radio .superui-radio__label',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Radio: '.superui-radio',
+  }}
+  columns={{
+    'Space to the label': 'gap',
+    'Smallest touch height': '::before => min-block-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Circle, not chosen': '.superui-radio__circle',
+    Dot: '.superui-radio__circle::after',
+  }}
+  columns={{
+    Background: 'background-color',
+    Border: 'border-color ?? None',
+  }}
+/>
+
+When it's chosen, the circle takes the control color of the accent. With an error it's red.
+
+## Tokens
+
+<TokenTable components="Radio, RadioV2, RadioGroup" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Write the heading as a question or a short name, like "Size".
+- Keep options alike, so the difference is easy to see.
 
 | Instead of | Write |
 |------------|-------|
@@ -87,9 +164,9 @@ The message goes away when people pick one.
 | Selection required | Pick a size. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -109,14 +186,14 @@ export function SizePicker() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use a `name` that no other set on the page has.
 - In a `RadioGroup`, the group decides what is picked. Don't pass `checked`.
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>RadioGroup</h3>
+### RadioGroup
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -131,7 +208,7 @@ export function SizePicker() {
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<fieldset>` |
 
-<h3>Radio</h3>
+### Radio
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -146,36 +223,29 @@ export function SizePicker() {
 | `id`, `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<input>` |
 
-<h3>RadioV2</h3>
+### RadioV2
 
 It takes a `label` and a `description` as text, and `onChange` gets `true`. The rest is the same.
 
-<h2 id="limits">Known limits</h2>
-
-- There is no read-only state. Show the answer as text instead.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Each option is a native radio, in a `<fieldset>` with a `<legend>`.
 - An error message belongs to the group, and is announced.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `radio-size`, `radio-radius`, `radio-border-width`, `radio-gap` | Shape |
-| `radio-bg`, `radio-border` | Empty circle |
-| `radio-bg-checked`, `radio-dot`, `radio-dot-size` | Picked circle |
+- There is no read-only state. Show the answer as text instead.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- `RadioGroup`: added `errorMessage` and `required`
-- `RadioGroup`: added `defaultValue`. It goes back to it when the form is reset.
-- `Radio`: added `error`
-- `Radio` and `RadioV2`: added `labelPlacement`
-- They read `disabled` and `invalid` from `FormControl`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Radio, RadioV2, RadioGroup" />
 
 </TabItem>
 </Tabs>
