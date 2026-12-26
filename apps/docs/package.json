@@ -8,7 +8,7 @@
     "dev": "docusaurus start",
     "start": "docusaurus start",
     "clear": "docusaurus clear",
-    "test": "echo 'No tests yet'"
+    "test": "node --test site/site.test.mjs"
   },
   "license": "MIT",
   "dependencies": {
@@ -19,6 +19,7 @@
     "@superuikit/icons": "workspace:*",
     "clsx": "^2.0.0",
     "gray-matter": "^4.0.3",
+    "minisearch": "7.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   }

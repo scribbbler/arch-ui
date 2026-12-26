@@ -97,6 +97,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0050 | `0050-use-three-see-through-surfaces.md` | Use three see-through surfaces that stay readable on anything | Proposed |
 | 0051 | `0051-change-colors-on-one-part-with-an-attribute.md` | Change the colors of one part with an attribute | Proposed |
 | 0052 | `0052-check-accessibility-while-building.md` | Check accessibility while people build | Proposed |
+| 0053 | `0053-use-minisearch-for-the-website-search.md` | Use MiniSearch for the website's search | Proposed |
 
 0013 is reserved for the Vercel record.
 
