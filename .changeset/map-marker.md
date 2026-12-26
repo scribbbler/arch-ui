@@ -3,7 +3,7 @@
 "@superuikit/components": minor
 ---
 
-`MapMarker` can do more. All new props are optional, and markers you already have look the same.
+`MapMarker` can do more. All new props are optional.
 
 - `icon`, `badge`, `caption` and `stem` change what it shows.
 - `hasOutline` adds an edge in the opposite color, so it shows on light and dark maps.

@@ -60,8 +60,8 @@ export const SizesAndColors: Story = {
     <PictureMap>
       {(['sm', 'md', 'lg'] as const).map((size, i) => (
         <React.Fragment key={size}>
-          <MapLabel text="12 min" detail="By the river" size={size} icon={<DirectionsWalkIcon />} endEnhancer={<ChevronRightIcon />} position={{ x: 90, y: 70 + i * 90 }} />
-          <MapLabel text="Closed" size={size} isSelected={i === 1} colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 250, y: 70 + i * 90 }} />
+          <MapLabel text="12 min" detail="By the river" size={size} icon={<DirectionsWalkIcon />} endEnhancer={<ChevronRightIcon />} position={{ x: 110, y: [64, 156, 266][i] }} />
+          <MapLabel text="Closed" size={size} isSelected={i === 1} colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 290, y: [64, 156, 266][i] }} />
         </React.Fragment>
       ))}
     </PictureMap>

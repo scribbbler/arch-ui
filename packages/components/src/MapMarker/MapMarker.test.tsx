@@ -157,7 +157,7 @@ describe('MapMarker — parts', () => {
     const head = container.querySelector('.superui-map-marker__head') as Element;
     const resolve = createStyleResolver(['MapMarker/MapMarker.css']);
     /* The badge covers the last 8px of the marker, and the words stop 12px before the end. */
-    expect(resolve(head, 'padding-inline')).toBe('var(--spacing-component-md)');
+    expect(resolve(head, 'padding')).toBe('var(--spacing-component-xs) var(--spacing-component-md)');
     expect(resolve(container.querySelector('.superui-map-marker__badge') as Element, 'inset-inline-start')).toContain('--spacing-component-sm');
   });
 

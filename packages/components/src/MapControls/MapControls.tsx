@@ -61,6 +61,9 @@ const LOCATE_ICONS = {
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
+const getButtonClass = (isOn?: boolean) =>
+  `superui-map-controls__button${isOn ? ' superui-map-controls__button--on' : ''}`;
+
 /**
  * MapControls
  *
@@ -120,7 +123,7 @@ const MapControls = forwardRef<HTMLDivElement, MapControlsProps>(function MapCon
             as={FocusableButton}
             kind="tertiary"
             shape="square"
-            className="superui-map-controls__button"
+            className={getButtonClass(isLayersOpen)}
             aria-label={labels.layers}
             aria-expanded={isLayersOpen}
             onClick={onLayersClick}
@@ -135,7 +138,7 @@ const MapControls = forwardRef<HTMLDivElement, MapControlsProps>(function MapCon
             as={FocusableButton}
             kind="tertiary"
             shape="square"
-            className="superui-map-controls__button"
+            className={getButtonClass(locateStatus === 'found')}
             ref={locateRef}
             aria-label={labels.locate}
             isLoading={locateStatus === 'busy'}

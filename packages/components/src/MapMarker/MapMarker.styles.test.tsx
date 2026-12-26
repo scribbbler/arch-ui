@@ -32,4 +32,21 @@ describe('MapMarker styles', () => {
   it('has rounded corners', () => {
     expect(resolveStyle(renderMarker('default').head, 'border-radius')).toBe('var(--radius-component-md)');
   });
+
+  it.each([
+    ['sm', 'var(--spacing-component-xs) var(--spacing-component-sm)'],
+    ['md', 'var(--spacing-component-xs) var(--spacing-component-md)'],
+    ['lg', 'var(--spacing-component-sm) var(--spacing-component-lg)'],
+  ] as const)('leaves room beside the words in size %s', (size, padding) => {
+    render(<MapMarker label="Office" size={size} />);
+    const head = screen.getByText('Office').parentElement as HTMLElement;
+    expect(resolveStyle(head, 'padding')).toBe(padding);
+  });
+
+  it('is a circle around an icon alone', () => {
+    const { container } = render(<MapMarker icon={<svg />} aria-label="Café" />);
+    const head = container.querySelector<HTMLElement>('.superui-map-marker__head') as HTMLElement;
+    expect(resolveStyle(head, 'padding')).toMatch(/^0(px)?$/);
+    expect(resolveStyle(head, 'min-inline-size')).toBe(resolveStyle(head, 'min-block-size'));
+  });
 });
