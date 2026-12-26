@@ -15,6 +15,9 @@ import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
 import { ShareIcon } from '@superuikit/icons/ShareIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
+{/* Keeps an open tooltip off the text around the sample, above or below the button. */}
+export const Room = ({children}) => <div style={{paddingBlock: 'var(--spacing-component-xl)'}}>{children}</div>;
+
 export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
@@ -69,7 +72,7 @@ When buttons are close together, a small arrow shows which one the words belong 
 Your app can open a tooltip before anybody asks. Give it a close button, and show it once.
 
 <Demo>
-  <Tooltip defaultIsOpen hasCloseButton showArrow position="bottom" align="start" content="New: share your calendar here"><Button kind="secondary">Calendar</Button></Tooltip>
+  <Room><Tooltip defaultIsOpen hasCloseButton showArrow position="bottom" align="start" content="New: share your calendar here"><Button kind="secondary">Calendar</Button></Tooltip></Room>
 </Demo>
 
 For more than one step, use a [tour](/components/tour).
