@@ -30,7 +30,7 @@ export const Kinds = () => {
   const { toast } = useToast();
   return (
     <>
-      <Button kind="secondary" onClick={() => toast({ title: 'New booking', description: 'Friday at ten' })}>Plain</Button>
+      <Button kind="secondary" onClick={() => toast({ title: 'New booking', description: 'Friday at ten' })}>Default</Button>
       <Button kind="secondary" onClick={() => toast({ title: 'Booking saved', variant: 'success' })}>Success</Button>
       <Button kind="secondary" onClick={() => toast({ title: 'Your plan ends on Friday', variant: 'warning' })}>Warning</Button>
       <Button kind="secondary" onClick={() => toast({ title: "Couldn't save", description: 'Check your connection.', variant: 'danger', duration: 0 })}>Danger</Button>
@@ -41,56 +41,129 @@ export const Kinds = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><ToastProvider><Save /></ToastProvider></Demo>
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
-| **Plain** | Something happened. This is the usual one. |
+| Type | When to use |
+|------|-------------|
+| **Default** | Something happened. This is the usual one. |
 | **Success** | Something that people started has worked |
 | **Warning** | Something needs care soon |
 | **Danger** | Something went wrong |
 
 <Demo><ToastProvider><Kinds /></ToastProvider></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A short message with one action, such as Undo | [Snackbar](/components/snackbar) |
 | A message next to the thing it is about | [Alert](/components/alert) |
 | A question people must answer first | [Dialog](/components/dialog) |
 
-## Make it helpful
+## Behavior
 
-### Follow one task with one toast
+### Updates
 
 Turn "Saving" into "Saved" in the same toast, as in the first example. Skip the first part when saving takes less than a second.
 
-### Let problems stay
+### Errors
 
 A toast that says something failed should stay until people close it.
 
-### Pick one corner
+### Placement
 
 Six places are possible. Use the same one everywhere in your product.
 
-## Watch out for
+## Best practices
 
-- **Something people need later.** The toast will be gone. Show it on the page too.
-- **A pile of toasts.** For ten saved photos, show one toast that says so.
-- **People who already closed it.** If a task fails after that, show a new toast.
+- **Show it on the page too** if people need it later. The toast will be gone.
+- **Join toasts.** For ten saved photos, show one toast that says so.
+- **Show a new toast** if a task fails after people closed the first one.
 
-## Make it work for everyone
+## Accessibility
 
 - The time stops while the mouse or the keyboard is on the toast.
 - A screen reader reads the toast, and reads it again when the words change.
 - Give longer messages more time.
 
-## Choose the words
+## Related components
+
+- [Snackbar](/components/snackbar): a short message with one action
+- [Alert](/components/alert): a message inside the page
+- [Banner](/components/banner): a message across the top of a page or section
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A status icon, a title, a description, and at the end an action or a Close button.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Toast: '.superui-toast',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Padding: 'padding',
+    Corners: 'border-radius',
+    Shadow: 'box-shadow',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-toast .superui-toast__title',
+    Description: '.superui-toast .superui-toast__description',
+  }}
+  columns={{
+    'Font size': 'font-size ?? From the toast',
+    Weight: 'font-weight ?? Regular',
+    'Line height': 'line-height ?? From the toast',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Default: '.superui-toast',
+    Success: '.superui-toast.superui-toast--success',
+    Warning: '.superui-toast.superui-toast--warning',
+    Danger: '.superui-toast.superui-toast--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Icon: '.superui-toast__icon => color',
+  }}
+/>
+
+## States
+
+- New words or a new `variant` start the time again. New `progress` doesn't.
+- The time stops under the mouse, and while the keyboard is inside.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what happened in the title, in two or three words.
+- Leave out "successfully". The icon says that.
 
 | Instead of | Write |
 |------------|-------|
@@ -98,9 +171,9 @@ Six places are possible. Use the same one everywhere in your product.
 | An error occurred | Couldn't save |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -129,13 +202,13 @@ export const App = ({ save }: { save: () => Promise<void> }) => (
 );
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use one `ToastProvider`, around the whole app.
 - Always set `isLoading` to `false` in the last update. A loading toast never closes by itself.
 - Always add braces in an effect: `useEffect(() => { toast(…); }, [])`. `toast()` gives back a handle.
 
-<h2 id="props">Props</h2>
+## Props
 
 `toast(options)` and `Toast` take these:
 
@@ -166,31 +239,26 @@ export const App = ({ save }: { save: () => Promise<void> }) => (
 
 `Toast` on its own also takes `onClose`, `isClosing`, `pauseOnHover`, `labels`, `className` and `ref`.
 
-<h2 id="states">States</h2>
-
-- New words or a new `variant` start the time again. New `progress` doesn't.
-- The time stops under the mouse, and while the keyboard is inside.
-
-<h2 id="limits">Known limits</h2>
-
-- In a right-to-left page, `left` and `right` swap sides.
-- Closing a toast with the keyboard doesn't move focus back to where it was.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - `danger` has the role `alert`. The others have `status`.
 - The ring is hidden from screen readers, so say in words what is going on.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `toast-bg`, `toast-text`, `toast-radius`, `toast-shadow`, `toast-padding`, `toast-width` | The toast |
-| `color-feedback-*-bg`, `color-feedback-*-text` | The variants |
+- In a right-to-left page, `left` and `right` swap sides.
+- Closing a toast with the keyboard doesn't move focus back to where it was.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

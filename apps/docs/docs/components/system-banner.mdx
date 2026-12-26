@@ -21,56 +21,131 @@ export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
-<Demo><Wide><SystemBanner variant="warning" icon href="#pick-a-kind" onClose={() => {}}>Online booking is slow right now. See the status.</SystemBanner></Wide></Demo>
+<Demo><Wide><SystemBanner variant="warning" icon href="#types" onClose={() => {}}>Online booking is slow right now. See the status.</SystemBanner></Wide></Demo>
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
+| Type | When to use |
+|------|-------------|
 | **Info** | Something is good to know |
 | **Success** | Something worked |
 | **Warning** | Something needs care soon |
 | **Error** | Something went wrong |
 
-### Soft or strong
+### Emphasis
 
 Use strong when people can't do their work.
 
 <Demo><Wide><SystemBanner variant="error" emphasis="strong" icon actionLabel="See status" onAction={() => {}}>Online booking doesn't work right now.</SystemBanner></Wide></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | News at the top of a page | [Banner](/components/banner) |
 | A message next to the thing it is about | [Alert](/components/alert) |
 
-## Make it helpful
+## Behavior
 
-### One place to go
+### Link and actions
 
 When there is one page with more news, make the whole banner a link. When people can do two things, use two actions.
 
-### Say when it's over
+### After the problem
 
 People who saw the problem want to know that it works again. Show a success banner for a while.
 
 <Demo><Wide><SystemBanner variant="success" icon onClose={() => {}}>Online booking works again.</SystemBanner></Wide></Demo>
 
-## Watch out for
+## Best practices
 
-- **Selling something.** Use a [Banner](/components/banner) on one page for that.
-- **Long text.** One short sentence is enough. The rest goes on the status page.
+- **Don't sell in it.** Use a [Banner](/components/banner) on one page for that.
+- **Use one short sentence.** The rest goes on the status page.
 
-## Make it work for everyone
+## Accessibility
 
-- Each kind has its own icon shape, so color is never the only sign.
+- Each type has its own icon shape, so color is never the only sign.
 - A screen reader reads warnings and errors at once. It reads the others when it has a moment.
 - Words such as "See the status" tell people that the banner is a link.
 
-## Choose the words
+## Related components
+
+- [Banner](/components/banner): a message across the top of a page or section
+- [Alert](/components/alert): a message inside the page
+- [Announcer](/components/announcer): tells screen readers about a change
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+An icon, one or two short lines, and at the end an action and a Close button.
+
+## Sizes
+
+Under 600px wide, two actions go under the text. One action stays beside it.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-system-banner',
+  }}
+  columns={{
+    'Font size': 'font-size ?? None',
+    Corners: 'border-radius ?? None',
+    'Space around the words': '.superui-system-banner__content => padding ?? None',
+    Icon: '.superui-system-banner__status-icon => inline-size ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Info: '.superui-system-banner.superui-system-banner--info',
+    Success: '.superui-system-banner.superui-system-banner--success',
+    Warning: '.superui-system-banner.superui-system-banner--warning',
+    Error: '.superui-system-banner.superui-system-banner--error',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Icon: '.superui-system-banner__icon => color',
+  }}
+/>
+
+### Strong
+
+The icon takes the color of the text.
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Info: '.superui-system-banner.superui-system-banner--strong.superui-system-banner--info',
+    Success: '.superui-system-banner.superui-system-banner--strong.superui-system-banner--success',
+    Warning: '.superui-system-banner.superui-system-banner--strong.superui-system-banner--warning',
+    Error: '.superui-system-banner.superui-system-banner--strong.superui-system-banner--error',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what works and what doesn't, in one short sentence.
+- Leave out codes and names that only your team knows.
 
 | Instead of | Write |
 |------------|-------|
@@ -78,9 +153,9 @@ People who saw the problem want to know that it works again. Show a success bann
 | Incident resolved | Online booking works again |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -93,13 +168,13 @@ export const SlowBanner = ({ onClose }: { onClose: () => void }) => (
 );
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put it above the navigation, once.
 - Use `href` for a page and `onClick` for something that opens here.
 - Never put a link or a button in the text together with `href` or `onClick`. The text is one already.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -114,26 +189,21 @@ export const SlowBanner = ({ onClose }: { onClose: () => void }) => (
 | `labels` | `Partial<SystemBannerLabels>` | `{ dismiss: 'Dismiss system banner' }` | |
 | `className`, `ref` | | | Go to the banner |
 
-<h2 id="sizes">Sizes</h2>
-
-Under 600px wide, two actions go under the text. One action stays beside it.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - `warning` and `error` have the role `alert`. The others have `status`.
 - A pressable banner holds one real link or button, named by the text. The other buttons are separate and come after it.
 
-<h2 id="tokens">Tokens</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-| Token | Sets |
-|---|---|
-| `system-banner-padding-x`, `system-banner-padding-y` | Space |
-| `color-feedback-*-bg`, `color-feedback-*-text` | Soft look |
-| `color-feedback-*-strong`, `color-feedback-*-strong-text` | Strong look |
+## Status
 
-<h2 id="release-notes">Release notes</h2>
+<ComponentStatus />
 
-Not released yet.
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

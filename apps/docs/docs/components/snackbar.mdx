@@ -54,54 +54,119 @@ export const Upload = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><SnackbarProvider><Delete /></SnackbarProvider></Demo>
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
-| **Plain** | Something happened. This is the usual one. |
+| Type | When to use |
+|------|-------------|
+| **Default** | Something happened. This is the usual one. |
 | **Success** | Something that took a while has worked |
 | **Warning** | Something needs care soon |
 | **Error** | Something went wrong, and people can try again |
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A short message that goes away by itself | [Toast](/components/toast) |
 | A message next to the thing it is about | [Alert](/components/alert) |
 | A question people must answer first | [Dialog](/components/dialog) |
 
-## Make it helpful
+## Behavior
 
-### Offer a way back
+### Undo
 
 Undo beats asking "Are you sure?" People go on faster, and a mistake is easy to fix.
 
-### Show how far it is
+### Progress
 
 For something slow, show a ring that fills up. Then say that it's done, in the same bar.
 
 <Demo><SnackbarProvider position="bottom-left"><Upload /></SnackbarProvider></Demo>
 
-### Pick a place
+### Placement
 
 It sits at the bottom, in the middle. Move it when it covers something people need, such as a button.
 
-## Watch out for
+## Best practices
 
-- **Important news.** The bar goes away by itself. Use an [Alert](/components/alert) for what people must see.
-- **Two at once.** One bar at a time is easy to read.
+- **Use an [Alert](/components/alert) for what people must see.** The bar goes away by itself.
+- **Show one bar at a time.**
 
-## Make it work for everyone
+## Accessibility
 
 - The time stops while the mouse or the keyboard is on the bar.
 - Never make the bar the only way to do something. Some people won't reach it in time.
 
-## Choose the words
+## Related components
+
+- [Toast](/components/toast): a short message that goes away by itself
+- [Alert](/components/alert): a message inside the page
+- [Banner](/components/banner): a message across the top of a page or section
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A short message with an optional icon and one action.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Snackbar: '.superui-snackbar',
+  }}
+  columns={{
+    Corners: 'border-radius',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Shadow: 'box-shadow',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Status icon': '.superui-snackbar__status-icon',
+  }}
+  columns={{
+    Width: 'inline-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Default: '.superui-snackbar',
+    Success: '.superui-snackbar.superui-snackbar--success',
+    Warning: '.superui-snackbar.superui-snackbar--warning',
+    Error: '.superui-snackbar.superui-snackbar--error',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Icon: '.superui-snackbar__icon => color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what happened and to what, in a few words.
+- Use one verb for the action.
 
 | Instead of | Write |
 |------------|-------|
@@ -109,9 +174,9 @@ It sits at the bottom, in the middle. Move it when it covers something people ne
 | OK | Undo |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -140,13 +205,13 @@ export const App = ({ onDelete, onUndo }: { onDelete: () => void; onUndo: () => 
 );
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use one `SnackbarProvider`, around the whole app.
 - Always close or update the bar in `onAction`. The action doesn't close it.
 - Always set `isLoading` to `false` in the last update. A loading bar never closes by itself.
 
-<h2 id="props">Props</h2>
+## Props
 
 `snackbar(options)` and `Snackbar` take these:
 
@@ -176,28 +241,27 @@ export const App = ({ onDelete, onUndo }: { onDelete: () => void; onUndo: () => 
 
 `Snackbar` on its own also takes `onClose`, `isClosing`, `className` and `ref`.
 
-<h2 id="limits">Known limits</h2>
+## Keyboard and screen readers
+
+- `error` has the role `alert`. The others have `status`.
+- The ring is hidden from screen readers, so say in words what is going on.
+
+## Known limits
 
 - It shows three lines of text at most.
 - It has no close button. With `autoHideDuration: 0`, close it from your code.
 - In a right-to-left page, `left` and `right` swap sides.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- `error` has the role `alert`. The others have `status`.
-- The ring is hidden from screen readers, so say in words what is going on.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-| Token | Sets |
-|---|---|
-| `snackbar-bg`, `snackbar-text`, `snackbar-radius`, `snackbar-shadow`, `snackbar-padding` | The bar |
-| `snackbar-min-width`, `snackbar-max-width` | Width |
-| `color-feedback-*-bg`, `color-feedback-*-text` | The variants |
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-Not released yet.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

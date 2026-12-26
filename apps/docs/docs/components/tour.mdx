@@ -72,69 +72,143 @@ export const BlockingTour = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><StudioTour /></Demo>
 
 Each step points at a part of the page. People can try that part right away, because the tour doesn't lock the page.
 
-## Pick it when
+## When to use
 
 - Something new isn't obvious, and a few words help.
 - People ask the same question in their first days.
 
 If many people need a tour, the page may be too hard. Try to fix that first.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | A small explanation that people look for themselves | [Tooltip](/components/tooltip) |
 | News that isn't about one part of the page | [Message card](/components/message-card) |
 | Nothing is there yet | [Empty state](/components/empty-state) |
 | People must read it | [Dialog](/components/dialog), or words on the page |
 
-## Make it helpful
+## Behavior
 
-### Give one tip
+### Single tip
 
 For one new thing, use one step. There is no count then, and one button.
 
 <Demo><GlazeTip /></Demo>
 
-### Block the page only when you must
+### Blocking
 
 Some first steps can't wait, such as choosing a studio before anything else works. Then the tour can darken the page around the part it's about, and nothing else can be pressed. People can't try things out, so they learn less. Leave it off if you can.
 
 <Demo><BlockingTour /></Demo>
 
-### Keep it short
+### Length
 
 Three steps are good. After five, most people stop reading.
 
-### Pick a good moment
+### Timing
 
 Start when people arrive on a page, or let them start it. Never interrupt someone who is typing or paying.
 
-### Remember the answer
+### Finished and skipped tours
 
 Don't show a tour again after people finish or skip it. Keep a way to start it, such as on a help page.
 
-## Watch out for
+## Best practices
 
-- **A part can be missing,** like a button that only teachers see. The step then shows in the middle of the window. Leave out steps that make no sense without it.
-- **Small screens have little room.** Check that the panel doesn't cover what it explains.
-- **Open dialogs don't mix with a tour.** Close them first.
+- **Leave out steps for parts that are missing,** like a button that only teachers see. The step would show in the middle of the window.
+- **Check small screens.** The panel shouldn't cover what it explains.
+- **Close open dialogs first.** They don't mix with a tour.
 
-## Make it work for everyone
+## Accessibility
 
 - **Leaving is always possible:** the cross and the Escape key both end it.
 - **Tab** goes from the panel to the part it's about. **Shift and Tab** goes back.
 - **Say it in words.** "The button on the left" doesn't help someone who can't see it. "Your bookings" does.
 
-## Choose the words
+## Related components
+
+- [Tooltip](/components/tooltip): a few words about an icon
+- [Popover](/components/popover): a small panel beside a button
+- [Message card](/components/message-card): news with a picture and a button
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A panel with a title, a few words, a count and the buttons, and a ring around the part it talks about.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Panel: '.superui-tour',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Padding: 'padding',
+    'Space between': 'gap',
+    Corners: 'border-radius',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Words: '.superui-tour .superui-tour__content',
+    Count: '.superui-tour .superui-tour__count',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Ring around the part': '.superui-tour__highlight',
+  }}
+  columns={{
+    Color: 'outline-color',
+    Corners: 'border-radius',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| One step | No count. One button, "Got it". |
+| First step | No Back button |
+| Last step | "Got it" in place of "Next" |
+| Target off screen | The page scrolls until the target is in the middle |
+| `isBlocking` | The page is darker, except for the target |
+| Target missing or hidden | Panel in the middle of the window, no ring |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 The title names the part. The text says what people can do there, in one or two sentences.
+
+- Start with what people can do, not with how good it is.
 
 | Instead of | Write |
 |------------|-------|
@@ -142,9 +216,9 @@ The title names the part. The text says what people can do there, in one or two 
 | This is where your bookings are displayed | Change or cancel a class here |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -171,7 +245,7 @@ export function StudioTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: 
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always save in your app who has seen it. The component stores nothing.
 - Use a ref, a CSS selector or a function as `target`. It is looked up when the step shows, and when the page scrolls or changes size.
@@ -179,7 +253,7 @@ export function StudioTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: 
 - Render one `Tour` at a time.
 - Use `isBlocking` only when people can't go on without the tour. They also can't press the part it is about.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -198,7 +272,7 @@ export function StudioTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: 
 
 Other HTML attributes go to the panel.
 
-<h3>TourStep</h3>
+### TourStep
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
@@ -207,25 +281,7 @@ Other HTML attributes go to the panel.
 | `target` | `RefObject \| string \| () => Element \| null` | | The part it is about |
 | `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | The side to use if there is room. `start` is always left. |
 
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| One step | No count. One button, "Got it". |
-| First step | No Back button |
-| Last step | "Got it" in place of "Next" |
-| Target off screen | The page scrolls until the target is in the middle |
-| `isBlocking` | The page is darker, except for the target |
-| Target missing or hidden | Panel in the middle of the window, no ring |
-
-<h2 id="limits">Known limits</h2>
-
-- The panel is 320px wide, or less on a narrower screen.
-- The ring has 8px corners, whatever the shape of the target.
-- If a target scrolls out of sight inside a box, the ring still shows where it is.
-- Next doesn't wait for a target that appears later. Keep the step in your app, and change it when the target is there.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Each step is a `dialog` without `aria-modal`. The title is its name. The count and the text describe it.
 - Focus goes to the panel at each step, and back at the end. If people have moved on, focus stays there.
@@ -233,19 +289,23 @@ Other HTML attributes go to the panel.
 - The ring is hidden from screen readers, and presses go through it.
 - With `isBlocking`, it has `aria-modal`, and Tab stays in the panel. In high contrast mode the page doesn't get darker, but the ring is there.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `tour-bg`, `tour-border`, `tour-shadow`, `tour-radius` | Panel |
-| `tour-width`, `tour-padding` | Its size |
-| `tour-highlight`, `tour-highlight-radius` | Ring around the target. It follows the accent. |
+- The panel is 320px wide, or less on a narrower screen.
+- The ring has 8px corners, whatever the shape of the target.
+- If a target scrolls out of sight inside a box, the ring still shows where it is.
+- Next doesn't wait for a target that appears later. Keep the step in your app, and change it when the target is there.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `isBlocking`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

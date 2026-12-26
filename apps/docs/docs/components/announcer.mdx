@@ -36,7 +36,7 @@ export const Photos = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Photos /></Demo>
 
@@ -44,28 +44,51 @@ Many people hear a screen read aloud by a screen reader. It reads the place they
 
 It shows nothing on screen. To hear the example, turn on your screen reader and press the button.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Calm** | Something finished or moved, like "Mug moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
+| Type | When to use |
+|------|-------------|
+| **Default** | Something finished or moved, like "Mug moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
 | **Urgent** | People must know right now, like "Connection lost". It cuts off whatever is being read. |
 
-### When something else fits better
+## When to use something else
 
-| People need to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | See the message too | [Toast](/components/toast) or [Alert](/components/alert). Both are read aloud already. |
 | Know that something is loading | [Spinner](/components/spinner) |
 | Fix a mistake in a form | An error beside the field |
 
-## Watch out for
+## Best practices
 
-- **It's not a replacement for a visible message.** If a recipe didn't save, everyone needs to know.
-- **Too many announcements are tiring.** Say the result, not every step on the way.
+- **Show a message too.** If a recipe didn't save, everyone needs to know.
+- **Announce little.** Say the result, not every step on the way.
 - **Don't repeat what people already heard.** The name of the button they pressed was read when they reached it.
 
-## Choose the words
+## Accessibility
+
+- An announcement never takes people away from what they are doing.
+- It is also heard while a dialog is open.
+
+## Related components
+
+- [Toast](/components/toast): a short message that goes away by itself
+- [Alert](/components/alert): a message inside the page
+- [Long list](/components/long-list): keeps thousands of rows fast
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+An announcer has no look. It is one hidden line that screen readers can reach, so there are no sizes or colors to choose.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Write one short sentence. Say what changed and how much.
 
@@ -76,9 +99,9 @@ Write one short sentence. Say what changed and how much.
 | Error | Connection lost. Your recipe isn't saved. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -94,7 +117,7 @@ export function AddPhoto({ onAdd }: { onAdd: () => number }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `useAnnouncer()` in a component. It adds the hidden regions before the first message.
 - Use `announce()` in code outside React, such as a store or a timer.
@@ -102,14 +125,14 @@ export function AddPhoto({ onAdd }: { onAdd: () => number }) {
 - Never announce text that is already in an element with `role="status"` or `role="alert"`. It would be read twice.
 - Always pass text in the language of the page.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Calm | `announce('2 photos added')` |
+| Default | `announce('2 photos added')` |
 | Urgent | `announce('Connection lost', { isUrgent: true })` |
-
-<h2 id="props">Props</h2>
 
 `announce(message, options)` returns nothing. `useAnnouncer()` returns `announce`.
 
@@ -118,22 +141,29 @@ export function AddPhoto({ onAdd }: { onAdd: () => number }) {
 | `message` | `string` | | What to say. Empty text does nothing. |
 | `options.isUrgent` | `boolean` | `false` | Interrupts what is being read |
 
-<h2 id="limits">Known limits</h2>
-
-- A message is added 100ms after the call and removed 5 seconds later.
-- An urgent message can cut off a calm one, which is then not read again.
-- On a server, `announce` does nothing.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - There is one region with `aria-live="polite"` and one with `aria-live="assertive"`, at the end of `<body>`.
 - While a modal dialog is open, the regions are inside it, because screen readers can ignore the rest of the page.
 - Each message is an element of its own. The same one twice is read twice.
 - Focus never moves.
 
-<h2 id="release-notes">Release notes</h2>
+## Known limits
 
-Not released yet.
+- A message is added 100ms after the call and removed 5 seconds later.
+- An urgent message can cut off a calm one, which is then not read again.
+- On a server, `announce` does nothing.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

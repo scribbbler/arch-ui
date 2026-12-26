@@ -29,33 +29,33 @@ export const IconTips = () => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><IconTips /></Demo>
 
 Use a tooltip to explain a button that has only an icon, or to add a small detail.
 
-## Pick it when
+## When to use
 
 - An icon alone might not be clear.
 - A short extra helps some people, and nobody needs it.
 
-### When something else fits better
+### When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | Something people must know | Words on the page |
 | A link or a button inside | [Popover](/components/popover) |
 | Help with a field | The hint of the [field](/components/input) |
 | To show something new | [Tour](/components/tour) |
 
-## Make it helpful
+## Behavior
 
-### Say what isn't there yet
+### Useful text
 
 If the button says "Share", the tooltip can say with whom. Repeating the same word helps nobody.
 
-### Point at one of many
+### Arrow
 
 When buttons are close together, a small arrow shows which one the words belong to.
 
@@ -64,7 +64,7 @@ When buttons are close together, a small arrow shows which one the words belong 
   <Tooltip showArrow position="bottom" content="Costs $5 within a day"><Button kind="secondary">Cancel class</Button></Tooltip>
 </Demo>
 
-### Show something new
+### New features
 
 Your app can open a tooltip before anybody asks. Give it a close button, and show it once.
 
@@ -74,23 +74,98 @@ Your app can open a tooltip before anybody asks. Give it a close button, and sho
 
 For more than one step, use a [tour](/components/tour).
 
-## Watch out for
+## Best practices
 
-- **Many people never see it.** Don't put a price, a rule or a warning only in a tooltip.
-- **On a phone** people hold the button to read it. A tap presses the button right away, and shows the words too.
-- **Tips that vanish.** A tip that closes by itself is gone for slow readers. Only do it when missing it does no harm.
-- **A disabled button** can't be reached with the keyboard, so its tooltip can't either. Explain it on the page.
+- **Don't put a price, a rule or a warning only in a tooltip.** Many people never see it.
+- **Check it on a phone.** People hold the button to read it. A tap presses the button right away, and shows the words too.
+- **Let a tip close by itself only when missing it does no harm.** It is gone for slow readers.
+- **Explain a disabled button on the page.** It can't be reached with the keyboard, so its tooltip can't either.
 
-## Make it work for everyone
+## Accessibility
 
 - It opens with the keyboard as well as the pointer.
 - It stays while people move the pointer onto it, so they can read it at their own pace or with the screen enlarged.
 - Escape closes it. A dialog around it stays open.
 - A button with only an icon still needs its own name.
 
-## Choose the words
+## Related components
+
+- [Popover](/components/popover): a small panel beside a button
+- [Tour](/components/tour): shows people around, step by step
+- [Badge](/components/badge): a small number or word on something else
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A small dark box with a pointer. A Close button is optional.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Tooltip: '.superui-tooltip',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    'Above and below': 'padding-block',
+    Sides: 'padding-inline',
+    Corners: 'border-radius',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Pointer: '.superui-tooltip__arrow',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Tooltip: '.superui-tooltip',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Shadow: 'box-shadow',
+  }}
+/>
+
+## States
+
+| State | What happens |
+|---|---|
+| Pointer over the trigger or the tooltip | Open. Closes at once when the pointer leaves both, unless the trigger has keyboard focus. |
+| Focus on the trigger | Open until focus leaves |
+| Finger held for half a second | Open, and the trigger isn't pressed. Stays after the finger lifts. |
+| Tap | Presses the trigger, then opens |
+| Opened by your app | Stays when the pointer passes by. Closes with Escape, a press anywhere else, or after `hideAfter`. |
+| With a close button | Stays until people press the button or Escape |
+| Press anywhere else, or Escape | Closed |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 One short sentence, without a full stop if it's only a few words.
+
+- Add something new, or leave the tooltip out.
 
 | Instead of | Write |
 |------------|-------|
@@ -98,9 +173,9 @@ One short sentence, without a full stop if it's only a few words.
 | Information | Glazes that are safe for food |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -116,7 +191,7 @@ export function ShareRecipe() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give one trigger that can take focus, and that passes on `ref`, events and ARIA attributes.
 - Always name a button with only an icon with `aria-label`. The tooltip is a description, not a name.
@@ -125,7 +200,7 @@ export function ShareRecipe() {
 - Use `isOpen` together with `onOpenChange`.
 - Set `hideAfter` to 5000 or more.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
 ```tsx
 {/* Shown once, until people close it */}
@@ -145,7 +220,7 @@ export function ShareRecipe() {
 <Tooltip content="Drag to change the order" defaultIsOpen hideAfter={8000}>…</Tooltip>
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -162,47 +237,30 @@ export function ShareRecipe() {
 | `labels` | `Partial<TooltipLabels>` |  | Replaces the built-in words: close. |
 | `children` | `ReactElement` | Required | The trigger |
 
-<h2 id="states">States</h2>
-
-| State | What happens |
-|---|---|
-| Pointer over the trigger or the tooltip | Open. Closes at once when the pointer leaves both, unless the trigger has keyboard focus. |
-| Focus on the trigger | Open until focus leaves |
-| Finger held for half a second | Open, and the trigger isn't pressed. Stays after the finger lifts. |
-| Tap | Presses the trigger, then opens |
-| Opened by your app | Stays when the pointer passes by. Closes with Escape, a press anywhere else, or after `hideAfter`. |
-| With a close button | Stays until people press the button or Escape |
-| Press anywhere else, or Escape | Closed |
-
-<h2 id="limits">Known limits</h2>
-
-- It is 320px wide at most, and wraps.
-- While it is open, it covers what is under it, also for the pointer.
-- When your app opens it, screen readers don't read it out. They read it when people reach the trigger.
-- Holding a link on a phone can also open the phone's own menu.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The tooltip has `role="tooltip"`. The trigger gets its id in `aria-describedby`, next to any it already has.
 - The close button sits right after the trigger for the Tab key, and gives the focus back to the trigger.
 - Escape is kept from everything else while a tooltip is open. So in a dialog, the first Escape closes the tooltip and the second the dialog.
 - People can dismiss it, point at it, and it stays, as WCAG 1.4.13 asks.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `tooltip-bg`, `tooltip-text`, `tooltip-radius` | Look |
-| `tooltip-padding-x`, `tooltip-padding-y`, `tooltip-max-width` | Size |
-| `tooltip-arrow-size` | Arrow |
-| `motion-semantic-delay-long`, `motion-semantic-delay-hold` | Waits |
+- It is 320px wide at most, and wraps.
+- While it is open, it covers what is under it, also for the pointer.
+- When your app opens it, screen readers don't read it out. They read it when people reach the trigger.
+- Holding a link on a phone can also open the phone's own menu.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `isOpen`, `defaultIsOpen`, `onOpenChange` and `hideAfter`, so your app can show a tooltip
-- Added `hasCloseButton` and `align`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

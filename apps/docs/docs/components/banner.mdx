@@ -32,60 +32,145 @@ export const Hideable = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Wide><Hideable /></Wide></Demo>
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
+| Type | When to use |
+|------|-------------|
 | **Info** | Something is good to know |
 | **Success** | Something worked |
 | **Warning** | Something needs care soon |
 | **Danger** | Something went wrong |
 
-### Soft or strong
+### Emphasis
 
 Soft is the usual look. Strong fills the banner with color. Keep it for news that people must not miss.
 
 <Demo><Wide><Banner variant="warning" emphasis="strong">Your plan ends tomorrow.</Banner></Wide></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A message next to the thing it is about | [Alert](/components/alert) |
 | News about the whole product, on every page | [System banner](/components/system-banner) |
 | A short message that goes away by itself | [Toast](/components/toast) |
 
-## Make it helpful
+## Behavior
 
-### Add something to do
+### Actions
 
 One or two actions, beside the text or under it. Under works better for long text. On a phone, they always go under it.
 
 <Demo><Wide><Banner variant="warning" title="Your plan ends on Friday" actionText="Renew" onAction={() => {}} secondaryActionText="Compare plans" onSecondaryAction={() => {}} actionPlacement="below">You keep your bookings when you renew.</Banner></Wide></Demo>
 
-### Show a picture
+### Picture
 
 For good news, a small picture says more than an icon.
 
 <Demo><Wide><Banner picture={<Bowl />} title="New: raku evenings" actionText="Book a place" onAction={() => {}} actionPlacement="below">Every Friday, for up to eight people.</Banner></Wide></Demo>
 
-## Watch out for
+## Best practices
 
-- **One banner at a time.** Two banners push the page down, and nobody reads both.
+- **Show one banner at a time.** Two banners push the page down, and nobody reads both.
 - **Let people close it.** Leave out the cross only when the news blocks their work.
-- **Closed means closed.** Remember it, so the banner isn't back on the next page.
+- **Keep a closed banner closed.** Remember it, so the banner isn't back on the next page.
 
-## Make it work for everyone
+## Accessibility
 
-- Each kind has its own icon shape, so color is never the only sign.
+- Each type has its own icon shape, so color is never the only sign.
 - A screen reader reads warnings and errors at once. It reads the others when it has a moment.
 - Describe the picture in words, or leave the description empty when it's only decoration.
 
-## Choose the words
+## Related components
+
+- [Alert](/components/alert): a message inside the page
+- [System banner](/components/system-banner): a message about the whole app
+- [Message card](/components/message-card): news with a picture and a button
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+An icon or a small picture, a title and message, and at the end an action and a Close button.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-banner',
+    Picture: '.superui-banner .superui-banner__picture',
+  }}
+  columns={{
+    'Font size': 'font-size ?? None',
+    'Line height': 'line-height ?? None',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Status icon': '.superui-banner__status-icon',
+    Picture: '.superui-banner__picture',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Info: '.superui-banner.superui-banner--info',
+    Success: '.superui-banner.superui-banner--success',
+    Warning: '.superui-banner.superui-banner--warning',
+    Danger: '.superui-banner.superui-banner--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Icon: '.superui-banner__icon => color',
+  }}
+/>
+
+### Strong
+
+The icon takes the color of the text.
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Info: '.superui-banner.superui-banner--strong.superui-banner--info',
+    Success: '.superui-banner.superui-banner--strong.superui-banner--success',
+    Warning: '.superui-banner.superui-banner--strong.superui-banner--warning',
+    Danger: '.superui-banner.superui-banner--strong.superui-banner--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Put the news in the title. People may read nothing else.
+- Say when it ends, if it does.
 
 | Instead of | Write |
 |------------|-------|
@@ -93,9 +178,9 @@ For good news, a small picture says more than an icon.
 | Click here | See dates |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -108,12 +193,12 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 );
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give an action both its words and its function. Without one of them, it doesn't show.
 - Never put more than one banner on a page.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -130,28 +215,26 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 | `labels` | `Partial<BannerLabels>` | `{ dismiss: 'Dismiss banner' }` | |
 | `className`, `ref` | | | Go to the banner |
 
-<h2 id="limits">Known limits</h2>
-
-- It has a margin of its own on every side.
-- It doesn't hide itself. Your app does, in `onClose`.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - `warning` and `danger` have the role `alert`. The others have `status`.
 - The icon is hidden from screen readers. The picture isn't, so an `<img>` needs an `alt`.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `banner-radius`, `banner-padding`, `banner-gap` | Shape and space |
-| `banner-picture-size` | Picture |
-| `color-feedback-*-bg`, `color-feedback-*-text` | Soft look |
-| `color-feedback-*-strong`, `color-feedback-*-strong-text` | Strong look |
+- It has a margin of its own on every side.
+- It doesn't hide itself. Your app does, in `onClose`.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

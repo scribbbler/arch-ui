@@ -16,59 +16,133 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Alert variant="danger" title="Your card was declined" description="Use another card to keep your place on Friday." actionText="Use another card" onAction={() => {}} secondaryActionText="Get help" onSecondaryAction={() => {}} /></Demo>
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
+| Type | When to use |
+|------|-------------|
 | **Info** | Something is good to know |
 | **Success** | Something worked |
 | **Warning** | Something needs care soon |
 | **Danger** | Something went wrong |
 
-### Soft or strong
+### Emphasis
 
 Soft is the usual look. Use strong for one alert on a page at most.
 
 <Demo><Alert variant="success" title="You are booked" description="See you on Friday at ten." /><Alert variant="success" emphasis="strong" title="You are booked" description="See you on Friday at ten." /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | News at the top of a page | [Banner](/components/banner) |
 | A short message that goes away by itself | [Toast](/components/toast) |
 | A question people must answer first | [Dialog](/components/dialog) |
 
-## Make it helpful
+## Behavior
 
-### Say what to do next
+### Actions
 
 A problem without a way out is only bad news. Add one action, or two when there's a real choice.
 
-### Keep it close
+### Placement
 
 Put the alert above the form or list it is about. For one wrong field, show the message at the field.
 
-## Watch out for
+## Best practices
 
-- **Too many alerts.** If one page shows three, join them in one.
-- **An alert that is always there.** People stop seeing it. Plain text is better.
+- **Join alerts.** If one page shows three, make them one.
+- **Take it away when it's solved.** People stop seeing an alert that is always there. Plain text is better.
 
-## Make it work for everyone
+## Accessibility
 
-- Each kind has its own icon shape, so color is never the only sign.
+- Each type has its own icon shape, so color is never the only sign.
 - A screen reader reads warnings and errors at once. It reads the others when it has a moment.
 - Only an alert that appears later is read out by itself. One that was there from the start is read like the rest of the page.
 
-## Choose the words
+## Related components
+
+- [Banner](/components/banner): a message across the top of a page or section
+- [System banner](/components/system-banner): a message about the whole app
+- [Toast](/components/toast): a short message that goes away by itself
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A status icon, an optional title, the message, and at the end an action or a Close button.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Alert: '.superui-alert',
+  }}
+  columns={{
+    Padding: 'padding ?? None',
+    Gap: 'gap ?? None',
+    Corners: 'border-radius ?? None',
+    'Font size': 'font-size ?? None',
+    Icon: '.superui-alert__status-icon => inline-size ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Info: '.superui-alert.superui-alert--info',
+    Success: '.superui-alert.superui-alert--success',
+    Warning: '.superui-alert.superui-alert--warning',
+    Danger: '.superui-alert.superui-alert--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Border: 'border-color',
+    Icon: '.superui-alert__icon => color',
+  }}
+/>
+
+### Strong
+
+The icon takes the color of the text, and there is no border.
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Info: '.superui-alert.superui-alert--strong.superui-alert--info',
+    Success: '.superui-alert.superui-alert--strong.superui-alert--success',
+    Warning: '.superui-alert.superui-alert--strong.superui-alert--warning',
+    Danger: '.superui-alert.superui-alert--strong.superui-alert--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Put what happened in the title, and what to do in the message.
+- Start the action with a verb, like "Use another card".
 
 | Instead of | Write |
 |------------|-------|
@@ -76,9 +150,9 @@ Put the alert above the form or list it is about. For one wrong field, show the 
 | Please try again later | Try again in a minute, or use another card |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -95,13 +169,13 @@ export const DeclinedAlert = ({ onChangeCard }: { onChangeCard: () => void }) =>
 );
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set a `title` or a `description`.
 - Always give an action both its words and its function. Without one of them, it doesn't show.
 - Translate the close button with `alert.dismiss` in the `locale` of `AppProvider`, or with `labels` for one alert.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -118,23 +192,21 @@ export const DeclinedAlert = ({ onChangeCard }: { onChangeCard: () => void }) =>
 | `labels` | `Partial<AlertLabels>` | `{ dismiss: 'Close' }` | |
 | `className`, `ref` | | | Go to the alert |
 
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - `warning` and `danger` have the role `alert`. The others have `status`.
 - The icon is hidden from screen readers, so say in words what is wrong.
 
-<h2 id="tokens">Tokens</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-| Token | Sets |
-|---|---|
-| `alert-radius`, `alert-padding`, `alert-gap`, `alert-border-width` | Shape and space |
-| `alert-icon-size`, `alert-title-weight` | Icon and title |
-| `color-feedback-*-bg`, `color-feedback-*-text`, `color-feedback-*-border` | Soft look |
-| `color-feedback-*-strong`, `color-feedback-*-strong-text` | Strong look |
+## Status
 
-<h2 id="release-notes">Release notes</h2>
+<ComponentStatus />
 
-Not released yet.
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
