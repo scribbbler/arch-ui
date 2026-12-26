@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
 import { contrast } from '../test-utils/contrast';
-import { Modal, ModalHeader } from './Modal';
+import { Modal, ModalBody, ModalHeader } from './Modal';
 
 /** The focus rings an element shows, as an outline or as shadows. */
 const getRings = (element: Element, resolve: ReturnType<typeof createStyleResolver>) =>
@@ -48,6 +48,18 @@ describe('Modal styles', () => {
     const trap = panel.parentElement as HTMLElement;
     expect(resolveStyle(trap, 'outline', ['focus-visible'])).toBe('none');
     expect(resolveStyle(panel, 'outline', ['focus-visible'], '', trap)).toContain('--color-border-focus');
+  });
+
+  it('has a close button of 36px, black text, and the title close to its text', () => {
+    render(
+      <Modal isOpen onClose={() => undefined}>
+        <ModalHeader onClose={() => undefined}>Title</ModalHeader>
+        <ModalBody>Text</ModalBody>
+      </Modal>
+    );
+    expect(resolveStyle(screen.getByRole('button', { name: /close/i }), 'inline-size')).toBe('var(--size-control-small)');
+    expect(resolveStyle(screen.getByText('Text'), 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Text'), 'padding-block-start')).toBe('var(--spacing-component-sm)');
   });
 });
 

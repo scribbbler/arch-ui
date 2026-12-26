@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { MailIcon } from '@superuikit/icons/MailIcon';
 import { Button, Dialog } from '@superuikit/components';
 
 function DialogDemo(props: React.ComponentProps<typeof Dialog>) {
@@ -70,4 +71,8 @@ export const InACorner: Story = {
 
 export const AtTheBottom: Story = {
   args: { ...base, title: 'Keep this layout?', placement: 'bottom', isBlocking: false, size: 'xsmall', cancelLabel: 'Undo', confirmLabel: 'Keep it' },
+};
+
+export const WithIcon: Story = {
+  args: { ...base, title: 'Check your email', children: 'We sent you a link to sign in.', icon: <MailIcon />, showCancel: false, confirmLabel: 'Got it', size: 'small' },
 };

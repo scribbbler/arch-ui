@@ -67,6 +67,11 @@ describe('Dialog styles', () => {
     const { body } = renderDialog();
     expect(resolverFor(false)(body, 'outline', ['focus-visible'])).toContain('--color-border-focus');
   });
+
+  it('puts the title closer to its text than to the icon above it', () => {
+    const { title } = renderDialog();
+    expect(resolverFor(false)(title, 'margin-block-end')).toBe('calc(-1 * var(--spacing-component-xs))');
+  });
 });
 
 describe.each(['light', 'dark'] as const)('Dialog colors in the %s theme', (theme) => {
