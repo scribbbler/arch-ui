@@ -87,7 +87,7 @@ const GUIDE_PAGES = ['index', 'which-one-do-i-need'];
  * Pages where nothing else is a better choice, so they have no `instead`. Every other component
  * page needs one, and the build warns when it is missing.
  */
-const NOTHING_ELSE = ['accessibility-checker', 'file-upload'];
+const NOTHING_ELSE = ['accessibility-checker', 'file-upload', 'form-field'];
 
 /**
  * The code behind a page, when its folder isn't the name of the page in capitals.
