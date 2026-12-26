@@ -192,20 +192,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  /* Starts where the text of other rows starts. The content brings the space after it. */
+  margin-inline-start: var(--list-padding-x);
   color: var(--color-text-default);
-}
-
-/* Small artwork (<=36px) centered in scale1600 (48px) container */
-.superui-list-item__artwork--small {
-  width: var(--size-media-medium);
-  justify-content: center;
-}
-
-/* Larger artwork gets padding on sides */
-.superui-list-item__artwork--medium,
-.superui-list-item__artwork--large {
-  padding-inline-start: var(--list-padding-x);
-  padding-inline-end: var(--list-padding-x);
 }
 
 .superui-list-item__artwork--round {
@@ -264,6 +253,10 @@
   flex-shrink: 0;
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
+}
+
+.superui-list-item__end-enhancer:last-child {
+  margin-inline-end: var(--list-padding-x);
 }
 
 /* ─── ListItemLabel ──────────────────────────────────────────────────────────── */
@@ -354,6 +347,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  margin-inline-end: var(--list-padding-x);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   white-space: nowrap;
