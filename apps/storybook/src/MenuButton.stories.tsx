@@ -8,11 +8,11 @@ import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
 import { ShareIcon } from '@superuikit/icons/ShareIcon';
 
 const items = [
-  { label: 'Edit class', icon: <EditIcon />, detail: 'E' },
-  { label: 'Copy class', icon: <ContentCopyIcon />, description: 'Same day, next week' },
+  { label: 'Edit project', icon: <EditIcon />, detail: 'E' },
+  { label: 'Copy project', icon: <ContentCopyIcon />, description: 'With all its tasks' },
   { label: 'Share', icon: <ShareIcon />, badge: <Badge size="sm">2</Badge>, items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
   { label: '', divider: true },
-  { label: 'Cancel class', icon: <DeleteIcon />, danger: true },
+  { label: 'Delete project', icon: <DeleteIcon />, danger: true },
 ];
 
 const meta = {
