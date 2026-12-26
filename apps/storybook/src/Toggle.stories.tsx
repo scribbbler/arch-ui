@@ -15,6 +15,8 @@ const meta = {
   args: {
     children: 'Enable notifications',
     size: 'md',
+    /* Without it, React warns about the stories that set `checked`. */
+    onChange: () => {},
   },
 } satisfies Meta<typeof Toggle>;
 
