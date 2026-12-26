@@ -76,10 +76,10 @@ Screen readers hear every move, like "Center it moved to 2 of 4". Give the list 
 ```tsx
 import { useState } from 'react';
 import '@superuikit/tokens/css';
-import { DndList } from '@superuikit/components';
+import { DndList, type DndItem } from '@superuikit/components';
 
 export function Steps() {
-  const [steps, setSteps] = useState([
+  const [steps, setSteps] = useState<DndItem[]>([
     { id: 'wedge', label: 'Wedge the clay' },
     { id: 'center', label: 'Center it' },
   ]);
