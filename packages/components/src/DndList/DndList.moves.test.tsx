@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
@@ -44,6 +44,75 @@ describe('DndList — dragging', () => {
     pointer('pointerup', window, 130, { pointerType });
     expect(order()).toBe('Center,Open,Wedge,Pull');
     await said('Wedge moved to 3 of 4');
+  });
+
+  describe.each([
+    ['equal', [50, 50, 50, 50]],
+    ['a tall first row', [120, 40, 40, 40]],
+    ['a tall last row', [40, 40, 40, 120]],
+    ['mixed', [40, 90, 60, 110]],
+    ['only two', [50, 50]],
+    ['only two, one tall', [120, 40]],
+  ])('with rows of these heights: %s', (_, heights) => {
+    const names = steps.slice(0, heights.length).map(({ id }) => id);
+    const last = names.length - 1;
+    const topOf = (index: number) => heights.slice(0, index).reduce((sum, height) => sum + height, 0);
+    /** What the list looks like when one row goes to another place. */
+    const moved = (from: number, to: number) => {
+      const rest = names.filter((name) => name !== names[from]);
+      return [...rest.slice(0, to), names[from], ...rest.slice(to)].join();
+    };
+    /** Drags by this many pixels, and gives the places that the row was over on the way. */
+    const drag = (from: number, distance: number, after: number[] = []) => {
+      vi.mocked(Element.prototype.getBoundingClientRect).mockImplementation(function (this: Element) {
+        const index = Array.from(this.parentElement?.children ?? []).indexOf(this);
+        return this.tagName === 'LI' ? new DOMRect(0, topOf(index), 300, heights[index]) : new DOMRect(0, 0, 300, topOf(heights.length));
+      });
+      render(<Steps start={steps.slice(0, heights.length)} />);
+      const rows = screen.getAllByRole('listitem');
+      const start = topOf(from) + 20;
+      const places: number[] = [];
+      pointer('pointerdown', button(`Reorder ${names[from]}`), start);
+      const step = Math.sign(distance);
+      const path = Array.from({ length: Math.floor(Math.abs(distance)) - 4 }, (__, i) => (i + 5) * step);
+      for (const y of path.concat(after)) {
+        pointer('pointermove', window, start + y);
+        const away = rows.filter((row, i) => i !== from && parseFloat(row.style.getPropertyValue('--superui-dnd-list-shift') || '0') !== 0);
+        places.push(from + step * away.length);
+      }
+      pointer('pointerup', window, start + (after.at(-1) ?? distance));
+      return places;
+    };
+    const inOrder = (places: number[], step: number) => places.every((place, i) => !i || (place - places[i - 1]) * step >= 0);
+
+    it('goes down to the last place, and up to the first, without going back on the way', () => {
+      const down = drag(0, 500);
+      expect(order()).toBe(moved(0, last));
+      expect(inOrder(down, 1)).toBe(true);
+      cleanup();
+      const up = drag(last, -500);
+      expect(order()).toBe(moved(last, 0));
+      expect(inOrder(up, -1)).toBe(true);
+    });
+
+    it('goes one place each way, when it covers half of the next row', () => {
+      drag(0, heights[1] / 2 + 1);
+      expect(order()).toBe(moved(0, 1));
+      cleanup();
+      drag(last, -heights[last - 1] / 2 - 1);
+      expect(order()).toBe(moved(last, last - 1));
+      cleanup();
+      drag(0, heights[1] / 2 - 1);
+      expect(order()).toBe(names.join());
+    });
+
+    it('does not flicker at the halfway point', () => {
+      const half = heights[1] / 2;
+      /* Held still there, coming from above and then from below. The rows that moved don't count. */
+      const places = drag(0, half - 1, [half, half, half, half + 1, half + 1, half, half, half]);
+      expect(places.slice(-8)).toEqual([0, 0, 0, 1, 1, 0, 0, 0]);
+      expect(order()).toBe(names.join());
+    });
   });
 
   describe('when the app changes the rows in the middle of a drag', () => {

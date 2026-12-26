@@ -223,8 +223,10 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
       const lowest = -row.top;
       const highest = rows[rows.length - 1].top + rows[rows.length - 1].height - row.top - row.height;
       const shift = Math.min(highest, Math.max(lowest, lastY - startY + scrolled + startTop - row.top));
-      const center = middle(row) + shift;
-      const to = rows.filter((other, i) => i !== from && middle(other) < center).length;
+      /* A row gives way when the edge that moves toward it passes its middle. With the middle of the
+         dragged row, a tall one could never get to the first or last place. */
+      const top = row.top + shift;
+      const to = rows.filter((other, i) => i !== from && middle(other) < (i < from ? top : top + row.height)).length;
       current = { from, to, shift, height: row.height };
       setDrag(current);
     };
