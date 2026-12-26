@@ -43,6 +43,10 @@
       "default": "[]",
       "description": "Indices of sections that are expanded by default on first render."
     },
+    "expanded": {
+      "type": "ReadonlyArray<number | string>",
+      "description": "The open sections, when your app keeps them. Change it in onChange, whose texts can go straight in here."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,
@@ -62,6 +66,11 @@
       "default": "default",
       "description": "'inset' draws one box with round corners around the sections."
     },
+    "arrowPlacement": {
+      "type": "'start' | 'end'",
+      "default": "end",
+      "description": "start puts the arrow before the title."
+    },
     "headingLevel": {
       "type": "2 | 3 | 4 | 5 | 6",
       "default": "3",
@@ -77,7 +86,8 @@
     "do": [
       "Use for FAQs, settings panels, or any grouped content that benefits from progressive disclosure.",
       "Provide concise, descriptive titles for each section.",
-      "Use allowMultiple when sections are independent and users may need to compare content."
+      "Use allowMultiple when sections are independent and users may need to compare content.",
+      "Use expanded with onChange for \"open all\", for a link that opens a section, or to show a section with a mistake in it."
     ],
     "dont": [
       "Do not nest Accordions inside Accordion panels — use a flat structure.",

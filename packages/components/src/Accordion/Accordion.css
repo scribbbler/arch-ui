@@ -102,6 +102,25 @@
   border-end-end-radius: var(--accordion-radius);
 }
 
+/* ─── Arrow before the title ─────────────────────────────────────────────────── */
+
+.superui-accordion--arrow-start .superui-accordion__trigger {
+  justify-content: flex-start;
+}
+
+.superui-accordion--arrow-start .superui-accordion__icon {
+  order: -1;
+}
+
+/* The text still lines up with the title. */
+.superui-accordion--arrow-start .superui-accordion__content {
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+}
+
+.superui-accordion--arrow-start.superui-accordion--compact .superui-accordion__content {
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-small) + var(--spacing-control-gap));
+}
+
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
 .superui-accordion__trigger[aria-disabled="true"] {

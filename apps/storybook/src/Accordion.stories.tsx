@@ -32,6 +32,24 @@ export const MultipleDefaultExpanded: Story = {
   args: { items: sampleItems, allowMultiple: true, defaultExpanded: [0, 2] },
 };
 
+export const ArrowAtTheStart: Story = {
+  args: { items: sampleItems, arrowPlacement: 'start', defaultExpanded: [0] },
+};
+
+/** The app keeps what is open, so a button outside can open everything. */
+export const OpenAll: Story = {
+  args: { items: sampleItems, allowMultiple: true },
+  render: function OpenAll(args) {
+    const [open, setOpen] = React.useState<string[]>([]);
+    return (
+      <>
+        <button onClick={() => setOpen(['0', '1', '2'])}>Open all</button>
+        <Accordion {...args} expanded={open} onChange={setOpen} />
+      </>
+    );
+  },
+};
+
 export const Compact: Story = {
   args: { items: sampleItems, size: 'compact', defaultExpanded: [0] },
 };

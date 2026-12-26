@@ -29,6 +29,13 @@ export interface AccordionProps {
   allowMultiple?: boolean;
   /** Indices of sections expanded on first render. */
   defaultExpanded?: number[];
+  /**
+   * Indices of the open sections, when your app keeps them. Change it in `onChange`, whose texts
+   * can go straight in here.
+   */
+  expanded?: ReadonlyArray<number | string>;
+  /** 'start' puts the arrow before the title. Defaults to 'end'. */
+  arrowPlacement?: 'start' | 'end';
   /** When true, all accordion panels are disabled and cannot be toggled. Defaults to false. */
   disabled?: boolean;
   /** Called when expanded items change. Receives indices of currently expanded items as strings. */
@@ -59,6 +66,8 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     items,
     allowMultiple = false,
     defaultExpanded = [],
+    expanded,
+    arrowPlacement = 'end',
     disabled = false,
     onChange,
     size = 'default',
@@ -69,31 +78,16 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   ref
 ) {
   const uid = useId();
-  const [openIndices, setOpenIndices] = useState<Set<number>>(
-    () => new Set(defaultExpanded)
-  );
+  const [ownExpanded, setOwnExpanded] = useState<ReadonlyArray<number | string>>(defaultExpanded);
+  const openIndices = new Set((expanded ?? ownExpanded).map(Number));
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const toggle = useCallback(
-    (index: number) => {
-      setOpenIndices((prev) => {
-        const next = new Set(prev);
-        if (next.has(index)) {
-          next.delete(index);
-        } else {
-          if (!allowMultiple) {
-            next.clear();
-          }
-          next.add(index);
-        }
-        if (onChange) {
-          onChange(Array.from(next).map(String));
-        }
-        return next;
-      });
-    },
-    [allowMultiple, onChange]
-  );
+  const toggle = (index: number) => {
+    const next = new Set(allowMultiple || openIndices.has(index) ? openIndices : []);
+    if (!next.delete(index)) next.add(index);
+    if (expanded === undefined) setOwnExpanded([...next]);
+    onChange?.([...next].map(String));
+  };
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -124,6 +118,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     'superui-accordion',
     size === 'compact' && 'superui-accordion--compact',
     variant === 'inset' && 'superui-accordion--inset',
+    arrowPlacement === 'start' && 'superui-accordion--arrow-start',
     disabled ? 'superui-accordion--disabled' : '',
     className,
   ].filter(Boolean).join(' ');
