@@ -1,6 +1,7 @@
-import { forwardRef, useCallback, useId, useMemo, useState } from 'react';
+import { forwardRef, useCallback, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { GroupError, useGroupState } from '../field/GroupError';
+import { useFormReset } from '../field/useFormReset';
 import { TileGroupContext, type TileGroupContextValue } from './tileGroupContext';
 import './TileGroup.css';
 
@@ -83,9 +84,19 @@ const TileGroup = forwardRef<HTMLFieldSetElement, TileGroupProps>(function TileG
     errorMessage,
   });
 
+  const groupRef = useRef<HTMLFieldSetElement>(null);
+  useImperativeHandle(ref, () => groupRef.current as HTMLFieldSetElement, []);
   const [ownValue, setOwnValue] = useState(defaultValue);
   const current = value ?? ownValue;
   const values = useMemo(() => toList(current), [current]);
+
+  useFormReset(groupRef, () => {
+    /* The browser goes back to what it had at first, and React doesn't notice. */
+    for (const tile of groupRef.current?.querySelectorAll<HTMLInputElement>('.superui-tile__input') ?? []) {
+      tile.checked = values.includes(tile.value);
+    }
+    setOwnValue(defaultValue);
+  });
 
   const onToggle = useCallback(
     (option: string, checked: boolean) => {
@@ -105,7 +116,7 @@ const TileGroup = forwardRef<HTMLFieldSetElement, TileGroupProps>(function TileG
   return (
     <TileGroupContext.Provider value={context}>
       <fieldset
-        ref={ref}
+        ref={groupRef}
         className={['superui-tile-group', className].filter(Boolean).join(' ')}
         disabled={disabled}
         aria-describedby={describedBy}

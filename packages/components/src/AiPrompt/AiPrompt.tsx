@@ -14,6 +14,7 @@ import { useAnnouncer } from '../announcer';
 import { AiChatFocusContext } from '../ai-chat-focus/chatFocus';
 import { Button } from '../Button';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useFormReset } from '../field/useFormReset';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AiPromptLabels } from './AiPrompt.labels';
@@ -102,6 +103,7 @@ const AiPrompt = forwardRef<HTMLTextAreaElement, AiPromptProps>(function AiPromp
   /** A tap on the button while the box had no focus, so the on-screen keyboard is closed. */
   const isQuietTapRef = useRef(false);
   useFieldFocus(boxRef);
+  useFormReset(boxRef, () => setInnerValue(defaultValue));
   useImperativeHandle(ref, () => boxRef.current as HTMLTextAreaElement);
 
   /* Tells the conversation where the message box is. */

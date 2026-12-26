@@ -1,6 +1,7 @@
-import React, { forwardRef, useCallback, useId, useMemo, useState } from 'react';
+import React, { forwardRef, useCallback, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Checkbox } from '../Checkbox';
 import { GroupError, useGroupState } from '../field/GroupError';
+import { useFormReset } from '../field/useFormReset';
 import {
   CheckboxGroupContext,
   type CheckboxGroupContextValue,
@@ -90,6 +91,9 @@ const CheckboxGroup = forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
       value !== undefined || defaultValue !== undefined || Boolean(onChange) || hasSelectAll;
     const [ownValues, setOwnValues] = useState(defaultValue ?? []);
     const values = value ?? ownValues;
+    const groupRef = useRef<HTMLFieldSetElement>(null);
+    useImperativeHandle(ref, () => groupRef.current as HTMLFieldSetElement, []);
+    useFormReset(groupRef, () => setOwnValues(defaultValue ?? []));
 
     const change = useCallback(
       (next: string[]) => {
@@ -149,7 +153,7 @@ const CheckboxGroup = forwardRef<HTMLFieldSetElement, CheckboxGroupProps>(
 
     return (
       <fieldset
-        ref={ref}
+        ref={groupRef}
         className={fieldsetClasses}
         disabled={disabled}
         aria-describedby={describedBy}

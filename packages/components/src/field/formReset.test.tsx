@@ -2,11 +2,14 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { AiPrompt } from '../AiPrompt';
 import { Checkbox } from '../Checkbox';
+import { CheckboxGroup } from '../CheckboxGroup';
 import { CheckboxV2 } from '../CheckboxV2';
 import { Combobox } from '../Combobox';
 import { CountryPicker } from '../CountryPicker';
 import { DateRangePicker, Datepicker } from '../Datepicker';
+import { DurationPicker } from '../DurationPicker';
 import { FileUpload } from '../FileUpload';
 import { Input } from '../Input';
 import { PaymentCard } from '../PaymentCard';
@@ -16,11 +19,19 @@ import { PhoneInput } from '../PhoneInput';
 import { PinCode } from '../PinCode';
 import { Radio } from '../Radio';
 import { RadioGroup } from '../RadioGroup';
+import { RadioV2 } from '../RadioV2';
+import { RangeSlider } from '../RangeSlider';
+import { Rating } from '../Rating';
 import { SearchField } from '../SearchField';
 import { Select } from '../Select';
 import { Slider } from '../Slider';
+import { Stepper } from '../Stepper';
+import { listSources, readSource } from '../test-utils/cascade';
 import { Textarea } from '../Textarea';
+import { Tile } from '../Tile';
+import { TileGroup } from '../TileGroup';
 import { Timepicker } from '../Timepicker';
+import { TimezonePicker } from '../TimezonePicker';
 import { Toggle } from '../Toggle';
 
 const day = new Date(2026, 3, 3);
@@ -85,7 +96,40 @@ const cases: Record<string, Case> = {
   Checkbox: { show: (p) => <Checkbox {...p}>A</Checkbox>, start: true, other: false, change: click, prop: 'checked' },
   CheckboxV2: { show: (p) => <CheckboxV2 label="A" {...p} />, start: true, other: false, change: click, prop: 'checked' },
   RadioGroup: { show: (p) => <RadioGroup legend="A" name="a" {...p}><Radio value="a">A</Radio><Radio value="b">B</Radio></RadioGroup>, start: 'b', other: 'a', change: click },
+  RadioV2: { show: (p) => <RadioGroup legend="A" name="a" {...p}><RadioV2 value="a" label="A" /><RadioV2 value="b" label="B" /></RadioGroup>, start: 'b', other: 'a', change: click },
+  CheckboxGroup: { show: (p) => <CheckboxGroup legend="A" selectAllLabel="All" {...p}><Checkbox value="a">A</Checkbox><Checkbox value="b">B</Checkbox></CheckboxGroup>, start: ['b'], other: ['a'], change: click },
+  TileGroup: { show: (p) => <TileGroup legend="A" {...p}><Tile value="a">A</Tile><Tile value="b">B</Tile></TileGroup>, start: 'b', other: 'a', change: click },
+  'TileGroup, many': { show: (p) => <TileGroup legend="A" multiple {...p}><Tile value="a">A</Tile><Tile value="b">B</Tile></TileGroup>, start: ['b'], other: ['a'], change: click },
+  Timepicker: { show: (p) => <Timepicker {...all} allowTyping name="a" {...p} />, start: '09:00 AM', other: '10:00 AM', change: type('8 pm{Tab}') },
+  TimezonePicker: { show: (p) => <TimezonePicker {...named} name="a" date={day} {...p} />, start: 'UTC', other: 'Asia/Tokyo', change: async () => { await userEvent.click(field()); await userEvent.click(screen.getByRole('option', { name: /Paris/ })); } },
+  DurationPicker: { show: (p) => <DurationPicker {...all} name="a" {...p} />, start: 90, other: 30, change: type('4{Tab}{Tab}') },
+  Stepper: { show: (p) => <Stepper {...named} name="a" {...p} />, start: 2, other: 5, change: () => userEvent.click(screen.getByRole('button', { name: 'Increase value' })) },
+  Rating: { show: (p) => <Rating {...named} name="a" {...p} />, start: 2, other: 5, change: () => userEvent.click(screen.getAllByRole('radio')[3]) },
+  RangeSlider: { show: (p) => <RangeSlider {...named} {...p} />, start: [20, 40], other: [30, 50], change: async () => fireEvent.change(field(), { target: { value: '10' } }) },
+  AiPrompt: { show: (p) => <AiPrompt label="A" onSend={() => undefined} {...p} />, start: 'a', other: 'b', change: type('c') },
 };
+
+/** These look like fields in the code, and don't need a case here. */
+const NO_FIELDS: Record<string, string> = {
+  Radio: 'the browser resets one on its own, and RadioGroup the others',
+  Tile: 'TileGroup resets it. One on its own sends nothing',
+  Calendar: 'sends nothing. Datepicker is the field',
+  AiFeedback: 'has a form of its own',
+  FileUploaderBasic: 'hands each file to the app, and is empty again',
+  Table: 'the filter of a column sends nothing',
+  SegmentedControl: 'switches what people see, and sends nothing',
+  Menu: 'its search sends nothing',
+  DataTable: 'its search and filters send nothing',
+};
+
+it('has a case for every field, so that a new one is not forgotten', () => {
+  const looksLikeField = /\b(defaultValue|defaultChecked)\??:|\b(useField|useGroupState|useFormReset|useKeptValue)\(|<(input|select|textarea)\s/;
+  const folders = listSources()
+    .filter((path) => /^[A-Z].*\.tsx$/.test(path) && looksLikeField.test(readSource(path).replace(/\/\*[^]*?\*\//g, '')))
+    .map((path) => (path.endsWith('DateRangePicker.tsx') ? 'DateRangePicker' : path.split('/')[0]));
+  const tested = ['FileUpload', ...Object.keys(cases).map((name) => name.split(',')[0])];
+  expect([...new Set(folders)].filter((name) => !tested.includes(name) && !(name in NO_FIELDS))).toEqual([]);
+});
 
 /** All that people see, and that a form sends. */
 const read = () => {
@@ -93,6 +137,7 @@ const read = () => {
   return [
     ...fields.map((item) => [item.value, item.checked, item.getAttribute('aria-invalid'), item.getAttribute('aria-checked')].join()),
     document.querySelector('form')?.textContent,
+    Array.from(document.querySelectorAll('[aria-checked]'), (item) => item.getAttribute('aria-checked')).join(),
     Array.from(document.querySelectorAll('button'), (button) => button.getAttribute('aria-label')).join(),
   ];
 };
