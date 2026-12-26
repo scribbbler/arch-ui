@@ -18,7 +18,7 @@ import { Sample } from '@site/src/components/Samples';
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample>
   <HeaderNavigation aria-label="Example">
@@ -29,42 +29,102 @@ import { Sample } from '@site/src/components/Samples';
 
 Your name on one side, what people can do on the other. That's all it does, and for a small site that is enough.
 
-## Pick it when
+## When to use
 
 You have up to three short links, and they fit next to each other on a phone.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | More links, or a menu | [Top navigation](/components/top-navigation) |
 | An app on a phone, with a title and Back | [Mobile header](/components/mobile-header) |
 | Many places in a tool for work | [Side navigation](/components/side-navigation) |
 
-## Make it helpful
+## Behavior
 
-### Let the name go home
+### Home link
 
 People press the name or logo to go to the first page. Make it a link.
 
-### Keep it the same
+### Consistency
 
 Same links, same order, on every page. Then people stop looking and start knowing.
 
-## Watch out for
+## Best practices
 
-- **It doesn't fit itself to a phone.** Links don't move into a menu. Long ones fall off the screen.
-- **It scrolls away with the page.** That leaves more room to read.
+- **Keep links few and short.** They don't move into a menu on a phone, and long ones fall off the screen.
+- **Expect it to scroll away with the page.** That leaves more room to read.
 
-## Make it work for everyone
+## Accessibility
 
 - Mark the page people are on, and not with color alone.
 - Give people a way to skip the links and go right to the text.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Mobile header](/components/mobile-header): the bar at the top of a phone screen
+- [Tabs](/components/tabs): switches between parts of one page
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A row with a place at the start, the middle and the end. You decide what goes in each.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-header-navigation',
+    Start: '.superui-header-navigation__left',
+    End: '.superui-header-navigation__right',
+  }}
+  columns={{
+    'Above and below': 'padding-block ?? None',
+    Sides: 'padding-inline ?? None',
+    'Space between': 'gap ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-header-navigation',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Use one word for each link,** or two. They share one row, also on a phone.
+- **Use the names of the pages.** People should recognize the title when they arrive.
+- **Start buttons with a verb,** like "Sign in".
+
+| Instead of | Write |
+|------------|-------|
+| Our offering | Classes |
+| My account area | Sign in |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -85,13 +145,15 @@ export function StudioHeader({ onSignIn }: { onSignIn: () => void }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `aria-label` when a page has more than one navigation.
 - Set `aria-current="page"` on the link of the current page, and give it a look of its own.
 - Use `<SkipNav>` before it. See [Accessibility](/foundations/accessibility).
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Parts
 
 | Part | Code |
 |------|------|
@@ -99,32 +161,28 @@ export function StudioHeader({ onSignIn }: { onSignIn: () => void }) {
 | Start, left in English | `<HeaderNavigationLeft>` |
 | End, right in English | `<HeaderNavigationRight>` |
 
-<h2 id="props">Props</h2>
-
 All three take `children`, `className`, `ref` and any HTML attribute.
 
-<h2 id="limits">Known limits</h2>
-
-- It doesn't wrap, stick to the top or have a menu.
-- There is no look for the current page.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is a `<nav>`, named "Header navigation" until you set `aria-label`. It isn't a `<header>`, so put it in one if your page needs it.
 - Plain links in it have no line until people point at them. With the keyboard they get the blue ring.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `header-navigation-padding-y` | Space above and below, 12px |
-| `header-navigation-padding-x` | Space at the sides, 24px |
-| `header-navigation-divider` | The line below |
-| `spacing-control-gap` | Space between things, 8px |
+- It doesn't wrap, stick to the top or have a menu.
+- There is no look for the current page.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

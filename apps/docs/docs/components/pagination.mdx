@@ -26,44 +26,88 @@ export const Pages = (props) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Pages /></Demo>
 
-## Pick a way to go to a page
+## Types
 
-| Way | Pick it when |
-|-----|--------------|
+| Type | When to use |
+|------|-------------|
 | **Numbers** | Most of the time |
-| **A list** | On a phone, or when people often jump far |
+| **Page picker** | On a phone, or when people often jump far |
 
 <Demo><Pages hasPagePicker /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
-| Photos one by one | [Page dots](/components/page-controls) |
+| Need | Use |
+|------|-----|
+| Photos one by one | [Page controls](/components/page-controls) |
 | A few items more | A [button](/components/button) that says Show more |
 
-## Make it helpful
+## Behavior
+
+### Rows per page
 
 Let people choose how much they see at once.
 
 <Demo><Pages hasPagePicker pageSizes={[10, 25, 50]} /></Demo>
 
-## Watch out for
+## Best practices
 
-- **One page.** Then leave it out.
-- **Lost places.** With other rows on a page, go back to the first page.
-- **A page that jumps.** Take people to the top of the new list.
+- **Leave it out** when there is only one page.
+- **Go back to the first page** when people change the rows on a page.
+- **Take people to the top of the new list.**
 
-## Make it work for everyone
+## Accessibility
 
 - Every number says where it goes, such as "Go to page 4".
 - Keep what people filtered or sorted when they change the page.
 
-## Choose the words
+## Related components
+
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [Table](/components/table): rows and columns people read
+- [Long list](/components/long-list): keeps thousands of rows fast
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Previous and Next with the page numbers between them. Three dots stand for the pages left out.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Mini: '.superui-pagination.superui-pagination--mini',
+    Compact: '.superui-pagination.superui-pagination--compact',
+    Default: '.superui-pagination.superui-pagination--default',
+    Large: '.superui-pagination.superui-pagination--large',
+  }}
+  columns={{
+    'Narrowest button': '.superui-pagination__item .superui-button => min-inline-size',
+    'Dots, font size': '.superui-pagination__ellipsis => font-size',
+    'Dots, height': '.superui-pagination__ellipsis => block-size',
+  }}
+/>
+
+## Tokens
+
+The buttons use the tokens of [Button](/components/button?tab=specs#tokens).
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use words people say, like "Rows per page".
+- Say how many pages there are in all.
 
 | Instead of | Write |
 |------------|-------|
@@ -71,9 +115,9 @@ Let people choose how much they see at once.
 | 3/20 | 3 of 20 |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -99,13 +143,13 @@ export function ClassPages({ classCount }: { classCount: number }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always count from 1.
 - Always go to a page that exists in `onPageSizeChange`.
 - Use `hasPagePicker` below 600 pixels.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -124,24 +168,25 @@ export function ClassPages({ classCount }: { classCount: number }) {
 | `labels` | `Partial<PaginationLabels>` |  | All words |
 | `className`, `ref` |  |  | Go to the `<nav>` |
 
-<h2 id="limits">Known limits</h2>
-
-- The page list has one entry for each page. With thousands of pages, use a text field instead.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A `<nav>` with an ordered list. The current page has `aria-current="page"`.
 - The lists are native, so they open in the way people know from their phone.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-See the manifest. The buttons use the tokens of [Button](/components/button).
+- The page list has one entry for each page. With thousands of pages, use a text field instead.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `defaultPage` and `defaultPageSize`. `currentPage` and `onChange` are no longer required.
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

@@ -51,55 +51,110 @@ export const Rich = () => (
 <PageHeader />
 
 <PageTabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Studio isAnimated /></Demo>
 
-## Pick a look
+## Types
 
-| Look | Pick it when |
-|------|--------------|
+| Type | When to use |
+|------|-------------|
 | **Line** | Most of the time |
 | **Enclosed** | The tabs sit on a busy page and need to stand out |
 | **Vertical** | There are many tabs, or their names are long |
 
 <Demo><Studio variant="enclosed" /><Studio orientation="vertical" /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | Switch how the same thing shows, such as list or map | [Segmented control](/components/segmented-control) |
 | Steps in an order | [Progress steps](/components/progress-steps) |
 | Go to another page | [Side navigation](/components/side-navigation) |
 
-## Make it helpful
+## Behavior
 
-### Say a little more
+### Descriptions and badges
 
 A second line or a badge can tell people what is inside, so they don't have to look.
 
 <Demo><Rich /></Demo>
 
-### Keep a button at hand
+### Action
 
 A button at the end of the row stays in place, also when the tabs scroll.
 
 <Demo><Studio endContent={<Button size="compact" kind="secondary">Add</Button>} /></Demo>
 
-## Watch out for
+## Best practices
 
-- **Too many tabs.** The row scrolls, but people miss what they can't see. Seven is a lot.
-- **Things to compare.** People can't see two tabs at once. Put both on the page.
-- **Hidden mistakes.** If a form in another tab has an error, say so at the tab.
+- **Use seven tabs at most.** The row scrolls, but people miss what they can't see.
+- **Put things to compare on one page.** People can't see two tabs at once.
+- **Show errors at the tab** if a form in another tab has one.
 
-## Make it work for everyone
+## Accessibility
 
 - With the keyboard, the arrow keys go through the tabs.
 - Does a tab take a while to load? Then let people open it with Enter, so they can pass by quickly.
 - Give the row a name, so a screen reader can say what the tabs belong to.
 
-## Choose the words
+## Related components
+
+- [Segmented control](/components/segmented-control): switches between a few views
+- [Accordion](/components/accordion): sections that open and close
+- [Progress steps](/components/progress-steps): the steps of a longer task
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A row of tabs with a line under the open one, and the panel that belongs to it. A tab can have an icon and a second line.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Tab: '.superui-tabs .superui-tabs__tab',
+    Description: '.superui-tabs__tab .superui-tabs__description',
+    Panel: '.superui-tabs .superui-tabs__panel',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size ?? Fits the words',
+    Sides: 'padding-inline ?? None',
+    'Font size': 'font-size ?? From the page',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Tab"
+  rows={{
+    'At rest': '.superui-tabs__tab',
+    Open: '.superui-tabs__tab[aria-selected="true"]',
+    'Open, in Enclosed tabs': '.superui-tabs.superui-tabs--enclosed .superui-tabs__tab[aria-selected="true"]',
+    Disabled: '.superui-tabs__tab[aria-disabled="true"]',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use one or two words for each tab.
+- Name tabs after what is inside, never "Other".
 
 | Instead of | Write |
 |------------|-------|
@@ -107,9 +162,9 @@ A button at the end of the row stays in place, also when the tabs scroll.
 | Misc | Opening hours |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -132,14 +187,14 @@ export function StudioTabs() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give the row an `aria-label` or an `aria-labelledby`.
 - Always use values that are different from those of other `Tabs` on the page. The ids come from them.
 - Use `activation="manual"` when a panel loads its content.
 - Never put a tab in `endContent`. It is outside the list of tabs.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -167,7 +222,7 @@ export function StudioTabs() {
 | `badge` | `ReactNode` | After the label |
 | `disabled` | `boolean` | |
 
-<h2 id="states">States</h2>
+## Keyboard and screen readers
 
 | Key | What it does |
 |---|---|
@@ -175,31 +230,25 @@ export function StudioTabs() {
 | Home, End | The first and the last tab |
 | Tab | Goes to the open panel |
 
-<h2 id="limits">Known limits</h2>
-
-- The line doesn't slide while a tab shows its focus ring, so mostly not with the keyboard.
-- `TabsMotion` is an older row of tabs with a sliding line and no panels. Use `Tabs` with `isAnimated` for new work.
-
-<h2 id="accessibility">Accessibility</h2>
-
 - It has the roles `tablist`, `tab` and `tabpanel`.
 - The second line and the badge are part of the name of a tab.
 - A crowded row scrolls to the open tab by itself.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `tabs-height`, `tabs-padding-x`, `tabs-gap`, `tabs-radius` | Shape and space |
-| `tabs-text`, `tabs-text-selected`, `tabs-weight` | Text |
-| `tabs-indicator`, `tabs-indicator-width`, `tabs-divider` | Lines |
-| `tabs-panel-padding` | Panel |
+- The line doesn't slide while a tab shows its focus ring, so mostly not with the keyboard.
+- `TabsMotion` is an older row of tabs with a sliding line and no panels. Use `Tabs` with `isAnimated` for new work.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `defaultActiveValue`. `activeValue` and `onChange` are no longer required.
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </PageTabs>

@@ -16,64 +16,112 @@ import { Sample } from '@site/src/components/Samples';
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Glaze recipes', href: '#recipes' }, { label: 'Celadon' }]} /></Sample>
 
 Useful for people who came from a search and landed in the middle. The last word is the page they are on.
 
-## Pick it when
+## When to use
 
 Your pages have three levels or more, like a shop, a library or a help center.
 
-### When something else fits better
+### When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | People go through steps, one by one | [Progress steps](/components/progress-steps) |
 | People switch between parts of one page | [Tabs](/components/tabs) |
 | The main menu | [Top navigation](/components/top-navigation) |
 
-## Make it helpful
+## Behavior
 
-### Put it above the title
+### Placement
 
 People expect it at the top, on every page in the same place.
 
-### Show the place, not the history
+### Place, not history
 
 Two people on the same page see the same line, whatever they opened before. For the last page they saw, there is the Back button.
 
-### Use the names of the pages
+### Names
 
 If the page is called "Glaze recipes", say so here too.
 
-### Leave a link out when there is no page
+### Levels without a page
 
 A group of pages may have no page of its own. Show its name as plain text.
 
 <Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Winter term' }, { label: 'Raku for beginners' }]} /></Sample>
 
-### Let a list go on below
+### Trailing separator
 
 A line after the last name shows that what follows is inside it.
 
 <Sample><Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Glaze photos' }]} /></Sample>
 
-## Watch out for
+## Best practices
 
-- **Long lines wrap.** On a phone, five levels can take three rows. Use short names.
-- **It doesn't replace a menu.** People can go up with it, but not to the side.
+- **Use short names.** On a phone, five levels can take three rows.
+- **Offer a menu too.** People can go up with it, but not to the side.
 
-## Make it work for everyone
+## Accessibility
 
 - The links are small. Never make them the only way back.
 - A screen reader says that these are breadcrumbs, and which one is the current page.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Link](/components/link): goes to another page
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Links in a row with a sign between them. The last one is the page people are on, and it isn't a link.
+
+## Text
+
+The text size comes from the small paragraph style or from around it.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Link: '.superui-breadcrumbs .superui-breadcrumbs__link',
+    'Current page': '.superui-breadcrumbs .superui-breadcrumbs__current',
+    Separator: '.superui-breadcrumbs .superui-breadcrumbs__separator',
+  }}
+  columns={{
+    Color: 'color',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Use the title of each page,** or a shorter form that starts with the same word.
+- **Use one to three words.** Long names wrap to a new line.
+- **Start with the name of your site or section,** not with "Home" if nobody calls it that.
+
+| Instead of | Write |
+|------------|-------|
+| Click here for glazes | Glazes |
+| You are here: Celadon | Celadon |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -92,21 +140,21 @@ export function RecipePath() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put the current page last. It is never a link, also when it has an `href`.
 - Leave `href` out when there is no page. Don't use `#`.
 - Never use two on one page.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>Another sign between the words</h3>
+### Custom separator
 
 ```tsx
 <Breadcrumbs items={items} separator="·" />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -117,34 +165,29 @@ export function RecipePath() {
 
 `ref` goes to the `<nav>`. Other HTML attributes aren't passed on.
 
-<h2 id="limits">Known limits</h2>
+## Keyboard and screen readers
+
+- It is a `<nav>` named "Breadcrumbs navigation", with an ordered list. Change the name with `breadcrumbs.ariaLabel` in the `locale` of `AppProvider`.
+- The last item has `aria-current="page"`.
+- The signs between the words are hidden from screen readers.
+
+## Known limits
 
 - The links are regular ones, so each click loads the page. You can't use the link of a router.
 - It wraps, and doesn't hide levels in the middle.
 - Links and plain steps have the same gray. A link gets a line when the mouse is on it.
 - The links are lower than 44px.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- It is a `<nav>` named "Breadcrumbs navigation", with an ordered list. Change the name with `breadcrumbs.ariaLabel` in the `locale` of `AppProvider`.
-- The last item has `aria-current="page"`.
-- The signs between the words are hidden from screen readers.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-| Token | Sets |
-|-------|------|
-| `breadcrumbs-text` | Color of the links |
-| `breadcrumbs-text-current` | Color of the current page |
-| `breadcrumbs-gap` | Space around each sign, 8px |
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-<h3>Unreleased</h3>
-
-- Added `hasLastSeparator`
-- A step without an `href` is now plain text
-- Fixed the first word, which sat a little higher than the others
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

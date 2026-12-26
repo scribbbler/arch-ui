@@ -34,45 +34,113 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Bar person={person} /></Demo>
 
-## Pick what goes in the bar
+## Parts
 
-| Part | Pick it when |
-|------|--------------|
-| **A group** | Some places belong together. People press it to see them |
-| **A person menu** | Somebody is signed in |
-| **A button at the end** | Nobody is signed in yet |
+| Part | When to use |
+|------|-------------|
+| **Group** | Some places belong together. People press it to see them |
+| **User menu** | Somebody is signed in |
+| **Button** | Nobody is signed in yet |
 
 <Demo><Bar userInfo={<Button size="compact">Sign in</Button>} /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | Many places in an app | [Side navigation](/components/side-navigation) |
 | The main places of a phone app | [Bottom navigation](/components/bottom-navigation) |
 | Parts of one page | [Tabs](/components/tabs) |
 
-## Make it helpful
+## Behavior
 
 - On a phone, the places move into a menu. The button for it is at the start of the bar.
 - In a group, a short second line helps people choose.
 
-## Watch out for
+## Best practices
 
-- **Too many places.** Five or six fit. Put the others in a group.
-- **Groups with one link.** Show the link itself.
-- **A long site name.** On a phone it is cut off.
+- **Show five or six places at most.** Put the others in a group.
+- **Show the link itself** if a group would have only one.
+- **Use a short site name.** On a phone, a long one is cut off.
 
-## Make it work for everyone
+## Accessibility
 
 - Groups open when people press them, not when the mouse passes by. So nothing opens by surprise.
 - Escape closes a group, and people are back where they were.
 
-## Choose the words
+## Related components
+
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
+- [Bottom navigation](/components/bottom-navigation): the main places of a phone app
+- [Navigation header](/components/navigation-header): a header you lay out yourself
+- [Mobile header](/components/mobile-header): the bar at the top of a phone screen
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+The name or logo, the places in the middle, and the person's menu at the end. On a narrow window the places move into a side menu.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-app-nav-bar',
+    Item: '.superui-app-nav-bar__item',
+    'Row in the side menu': '.superui-app-nav-bar__row',
+  }}
+  columns={{
+    'Above and below': 'padding-block ?? None',
+    Sides: 'padding-inline ?? None',
+    'Space between': 'gap ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-app-nav-bar .superui-app-nav-bar__title',
+    'Description of a row': '.superui-app-nav-bar__row .superui-app-nav-bar__row-description',
+    'Person\'s description': '.superui-app-nav-bar .superui-app-nav-bar__person-description',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Weight: 'font-weight',
+    Color: 'color',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-app-nav-bar',
+    Item: '.superui-app-nav-bar__item',
+  }}
+  columns={{
+    Text: 'color ?? None',
+    Background: 'background-color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use one or two words that match the title of the page.
+- In a group, add a short second line only where names look alike.
 
 | Instead of | Write |
 |------------|-------|
@@ -80,9 +148,9 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 | Log out of your account | Sign out |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -109,14 +177,14 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `active` on the current page yourself. Its group is then marked as well.
 - Use `hasPhoneMenu` for new code. Without it, the row scrolls sideways on a phone.
 - Set `linkComponent` to the link of your router.
 - Never put a link or a button in `content`. The whole item is already one.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -141,26 +209,27 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 | `items` | `NavItem[]` | The second level |
 | `description` | `ReactNode` | Second line, in a group only |
 
-<h2 id="limits">Known limits</h2>
-
-- There are two levels.
-- The bar doesn't stay at the top by itself.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A `<nav>` with links. The current one has `aria-current="page"`.
 - A group is a button with `aria-expanded`, and its links come right after it. It is not an ARIA menu.
 - The phone menu is a modal dialog. The person menu is an ARIA menu.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-`--app-nav-bar-bg`, `--app-nav-bar-divider`, `--app-nav-bar-indicator`, `--app-nav-bar-text-current`, `--app-nav-bar-panel-bg`, `--app-nav-bar-panel-shadow`
+- There are two levels.
+- The bar doesn't stay at the top by itself.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added a second line under the name of a person
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

@@ -40,46 +40,102 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Side /></Demo>
 
-## Pick a size
+## Sizes
 
-| Size | Pick it when |
-|------|--------------|
-| **Full** | Most of the time |
-| **Icons only** | The page needs the room, and people know the icons |
+| Size | When to use |
+|------|-------------|
+| **Default** | Most of the time |
+| **Collapsed** | The page needs the room, and people know the icons |
 
 <Demo><Side collapsed /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A menu on a phone | [Bottom navigation](/components/bottom-navigation) |
 | A handful of places | [Top navigation](/components/top-navigation) |
 | Folders and files | [Tree view](/components/tree-view) |
 
-## Make it helpful
+## Behavior
 
 - Group places that belong together. The group with the current page opens by itself.
 - A long menu scrolls to the current page. What you put above and below it stays in view.
 
 <Demo><Side items={many} header="Kiln Street" footer="Settings" /></Demo>
 
-## Watch out for
+## Best practices
 
-- **Groups in groups.** Two levels are enough.
-- **Long names.** They are cut off. Put the word that matters first.
-- **Icons on some places only.** Give one to all, or to none.
+- **Use two levels at most.**
+- **Put the word that matters first.** Long names are cut off.
+- **Give an icon to all places, or to none.**
 
-## Make it work for everyone
+## Accessibility
 
 - Tab goes through the places. Enter opens a page or a group.
 - A screen reader says which page is the current one, and if a group is open.
 
-## Choose the words
+## Related components
+
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Tree view](/components/tree-view): folders inside folders
+- [Bottom navigation](/components/bottom-navigation): the main places of a phone app
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A list of places with icons. Groups open and close, a badge can show a count, and the whole bar can shrink to its icons.
+
+## Sizes
+
+<SpecTable
+  label="Item"
+  rows={{
+    Default: '.superui-side-navigation__item',
+    Nested: '.superui-side-navigation__item.superui-side-navigation__item--nested',
+    'Collapsed bar': '.superui-side-navigation__item.superui-side-navigation__item--collapsed',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Above and below': 'padding-block',
+    Icon: '.superui-side-navigation__icon => inline-size',
+  }}
+/>
+
+Each level inside a group starts a little further in.
+
+## Colors
+
+<SpecTable
+  label="Item"
+  rows={{
+    'At rest': '.superui-side-navigation__item',
+    'Current page': '.superui-side-navigation__item.superui-side-navigation__item--active',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color ?? None',
+    Badge: '.superui-side-navigation__badge => background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use the title of the page, in one or two words.
+- Name a group after what its pages share.
 
 | Instead of | Write |
 |------------|-------|
@@ -87,9 +143,9 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 | Our team members | Teachers |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -113,13 +169,13 @@ export function StudioMenu({ page }: { page: string }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give it a height, such as `100vh` on its parent, so a long menu can scroll.
 - Use `href` for pages. Set `linkComponent` to the link of your router.
 - Never put a link or a button in `content`. The whole item is already one.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -142,20 +198,27 @@ export function StudioMenu({ page }: { page: string }) {
 | `disabled` | `boolean` | |
 | `subNav` | `SideNavItem[]` | A group |
 
-<h2 id="limits">Known limits</h2>
-
-- A collapsed menu doesn't show the items of a group.
-- With thousands of places, add a search field.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A `<nav>` with lists. The current page has `aria-current="page"`, and a group has `aria-expanded`.
 - A group opens when its page becomes the current one. It stays as people left it otherwise.
 - From 50 items, the browser skips the work for those out of view. The Find command still finds them.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-`--side-navigation-bg-current`, `--side-navigation-indicator`, `--side-navigation-indicator-width`, `--side-navigation-indent`, `--side-navigation-text`, `--side-navigation-text-current`
+- A collapsed menu doesn't show the items of a group.
+- With thousands of places, add a search field.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

@@ -37,42 +37,107 @@ export const Bar = ({ items, ...props }) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Bar items={3} /></Demo>
 
-## Pick a number of places
+## Number of places
 
 Three to five places fit well. With more, the last one is More. It opens a list with the rest.
 
 <Demo><Bar items={5} maxItems={4} /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A menu on a wide screen | [Side navigation](/components/side-navigation) or [Top navigation](/components/top-navigation) |
 | Parts of one page | [Tabs](/components/tabs) |
 | Something to do, such as Book | [Button](/components/button) |
 
-## Make it helpful
+## Behavior
 
 - Put the place people visit most first.
 - Use a number when it helps, such as unread messages. Use a dot when "something is new" is enough.
 - Fill the icon of the current place, so it's clear at a glance.
 
-## Watch out for
+## Best practices
 
-- **Icons alone.** People guess wrong. Every place has a word.
-- **Badges everywhere.** If all places ask for attention, none gets it.
-- **Main places under More.** Many people never open it.
+- **Give every place a word.** With icons alone, people guess wrong.
+- **Use few badges.** If all places ask for attention, none gets it.
+- **Keep the main places out of More.** Many people never open it.
 
-## Make it work for everyone
+## Accessibility
 
 - A screen reader says the badge together with the name, and says which place is the current one.
 - Leave room at the end of the page, so the bar never covers the last line.
 
-## Choose the words
+## Related components
+
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
+- [Mobile header](/components/mobile-header): the bar at the top of a phone screen
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A row of places, each with an icon and a word under it. A badge can sit on the icon.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Word under an icon': '.superui-bottom-navigation__item .superui-bottom-navigation__label',
+    'Word in the More list': '.superui-bottom-navigation__row .superui-bottom-navigation__label',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-bottom-navigation__list',
+    Item: '.superui-bottom-navigation__item',
+  }}
+  columns={{
+    'Space between': 'gap ?? None',
+    'Side padding': 'padding-inline ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-bottom-navigation__list',
+    Item: '.superui-bottom-navigation__item',
+    Badge: '.superui-bottom-navigation__badge',
+  }}
+  columns={{
+    Text: 'color ?? From the item',
+    Background: 'background-color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use one word for each place. It sits under a small icon, on a small screen.
+- Name places after what is there, not after what people do.
 
 | Instead of | Write |
 |------------|-------|
@@ -80,9 +145,9 @@ Three to five places fit well. With more, the last one is More. It opens a list 
 | Notifications center | Messages |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -108,13 +173,13 @@ export function AppBar() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put the bar at the bottom of the screen yourself. It has no position of its own.
 - Use `href` when each place has an address. Set `linkComponent` to the link of your router.
 - Set `maxItems={5}` when there can be more than five items.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -135,20 +200,27 @@ export function AppBar() {
 | `badge` | `string \| number \| boolean` | `true` is a dot |
 | `href` | `string` | Makes the item a link |
 
-<h2 id="limits">Known limits</h2>
-
-- The sheet behind "More" always shows a list.
-- The bar doesn't hide when people scroll.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A `<nav>` with links or buttons. The current one has `aria-current="page"`.
 - "More" opens a modal dialog. Focus goes back to it when the dialog closes.
 - The bar keeps clear of the line at the bottom of some phones. This needs `viewport-fit=cover` on your page.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-`--bottom-navigation-bg`, `--bottom-navigation-divider`, `--bottom-navigation-text`, `--bottom-navigation-text-current`, `--bottom-navigation-badge`, `--bottom-navigation-badge-text`
+- The sheet behind "More" always shows a list.
+- The bar doesn't hide when people scroll.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

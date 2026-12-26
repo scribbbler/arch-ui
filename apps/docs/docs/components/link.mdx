@@ -20,19 +20,19 @@ import { Sample } from '@site/src/components/Samples';
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample><Paragraph>New to clay? Read <Link href="#first">how to center your first bowl</Link> before you come.</Paragraph></Sample>
 
 A line under the words shows that people can press them. It is there from the start, not only under the mouse.
 
-## Pick a link
+## Types
 
-| Link | Choose it for |
-|------|---------------|
-| **Standard** | Almost everything. Not sure which to pick? Start here. |
-| **Quiet** | Small print, or a long list of links at the bottom |
-| **On dark** | A dark area in a light page |
+| Type | When to use |
+|------|-------------|
+| **Default** | Almost everything. Not sure which to pick? Start here. |
+| **Subtle** | Small print, or a long list of links at the bottom |
+| **Inverse** | A dark area in a light page |
 
 <Sample isRow>
   <Link href="#classes">All classes</Link>
@@ -40,40 +40,82 @@ A line under the words shows that people can press them. It is there from the st
   <Box padding="spacing-component-md" background="color-background-inverse" radius="radius-component-md"><Link href="#visit" variant="inverse">Plan your visit</Link></Box>
 </Sample>
 
-### When something else fits better
+## When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | It is the main thing to do on the page | A [button](/components/button) that opens a page |
 | People move around your product | [Top navigation](/components/top-navigation) |
 | The whole card goes somewhere | A [card](/components/card) people can press |
 
-## Make it helpful
+## Behavior
 
-### Say where it goes
+### Link text
 
 <Guidance.Grid>
   <Guidance.Do description="It makes sense, even if you only read the link."><Link href="#kiln">See when the kiln is free</Link></Guidance.Do>
   <Guidance.Dont description="Many people jump from link to link. This says nothing."><Link href="#here">Click here</Link></Guidance.Dont>
 </Guidance.Grid>
 
-### Warn people about a new tab
+### New tab
 
 <Sample><Paragraph>Watch the <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">video about glazing</Link>.</Paragraph></Sample>
 
 Open a new tab only if people would lose their work otherwise. The Back button doesn't work there.
 
-## Watch out for
+## Best practices
 
-- **Links people opened before turn gray.** That helps in a list of articles.
-- **A sentence full of links.** One or two is enough.
+- **Use visited links in lists.** Links people opened before turn gray, which helps in a list of articles.
+- **Use one or two links in a sentence.**
 
-## Make it work for everyone
+## Accessibility
 
 - Never take the line away. Color alone doesn't show it to everyone.
 - Links in a sentence are small to tap. Give important ones a line of their own.
 
-## Choose the words
+## Related components
+
+- [Button](/components/button): does something when people press it
+- [Breadcrumbs](/components/breadcrumbs): shows where a page sits
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A link takes the text size and line height of the words around it. The icon after an external link is as tall as those words.
+
+## Colors
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Default: '.superui-link.superui-link--default',
+    Subtle: '.superui-link.superui-link--subtle',
+    Inverse: '.superui-link.superui-link--inverse',
+  }}
+  columns={{
+    New: 'color',
+    Visited: ':visited => color',
+    Hover: ':hover => color',
+    Pressed: ':active => color',
+  }}
+/>
+
+## Tokens
+
+The thickness of the line under the words is `link-underline-width`.
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say where the link goes. People often jump from link to link and hear only those words.
+- Leave the full stop outside the link.
 
 | Instead of | Write |
 |------------|-------|
@@ -82,9 +124,9 @@ Open a new tab only if people would lose their work otherwise. The Back button d
 | example.com/glaze/12 | Celadon recipe |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -99,24 +141,16 @@ export function FirstVisit() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `href`. Use a `Button` for an action.
 - For a new tab, set both `external` and `target="_blank"`. `external` alone only adds the icon.
 - Don't use `animateUnderline` in a sentence. There is no line until people point at it.
 - Use `<Button as="a" href="…">` for a link that looks like a button.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Standard | `variant="default"` |
-| Quiet | `variant="subtle"` |
-| On dark | `variant="inverse"` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>A new tab</h3>
+### New tab
 
 ```tsx
 <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">
@@ -124,7 +158,7 @@ export function FirstVisit() {
 </Link>
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -137,33 +171,28 @@ export function FirstVisit() {
 
 Other `<a>` attributes and `ref` go to the `<a>`.
 
-<h2 id="limits">Known limits</h2>
-
-- It is always an `<a>`. You can't use the link of a router.
-- It is as high as its text, so it can be lower than 44px.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - With `external` and `target="_blank"`, "(opens in new tab)" is part of the name. If the content is more than text, it becomes the description.
 - The icon is hidden from screen readers.
 - With reduced motion, the line of `animateUnderline` appears at once.
 - Its contrast with the page is 21:1 in light and 13.4:1 in dark. A visited link has 4.8:1 and 7.8:1.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Light | Dark | For |
-|-------|-------|------|-----|
-| `color-text-link` | `#000000` | `#DEDEDE` | Standard link |
-| `color-text-link-hover` | `#4B4B4B` | `#ABABAB` | Under the mouse |
-| `color-text-link-visited` | `#727272` | `#ABABAB` | Opened before |
-| `color-text-subtle` | `#5E5E5E` | `#C4C4C4` | Quiet link |
-| `color-text-inverse` | `#FFFFFF` | `#000000` | On dark |
+- It is always an `<a>`. You can't use the link of a router.
+- It is as high as its text, so it can be lower than 44px.
 
-`link-underline-width` sets how thick the line is. The text size comes from the words around it.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h2 id="release-notes">Release notes</h2>
+## Status
 
-Not released yet.
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

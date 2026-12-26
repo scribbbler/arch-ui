@@ -25,16 +25,16 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Dots /></Demo>
 
-## Pick a look
+## Types
 
-| Look | Pick it when |
-|------|--------------|
+| Type | When to use |
+|------|-------------|
 | **All dots** | There are up to seven pages |
-| **A shorter row** | There are more. Small dots at the ends say that the row goes on |
+| **Shorter row** | There are more. Small dots at the ends say that the row goes on |
 | **With a background** | The dots are on top of a photo |
 | **Fixed colors** | What is behind them has one color, in the light and the dark theme |
 
@@ -44,27 +44,82 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
   <div data-theme="dark" style={{padding: 'var(--spacing-component-lg)', background: 'var(--color-background-default)'}}><Dots theme="dark" size="lg" /></div>
 </Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | Photos or cards that slide | [Carousel](/components/carousel), which has its own dots |
 | Pages of results | [Pagination](/components/pagination) |
 | Steps to finish | [Progress steps](/components/progress-steps) |
 
-## Watch out for
+## Best practices
 
-- **Dots as the only way.** They are small. Let people swipe, or add buttons.
-- **Many pages.** Nobody counts twenty dots. Show a number as well.
+- **Offer another way too.** Dots are small. Let people swipe, or add buttons.
+- **Show a number as well** when there are many pages. Nobody counts twenty dots.
 
-## Make it work for everyone
+## Accessibility
 
 - Give the row a name, such as "Photos of the bowl".
 - The arrow keys go from dot to dot.
 
-## Choose the words
+## Related components
+
+- [Carousel](/components/carousel): a row of items people move through
+- [Pagination](/components/pagination): splits a long list into pages
+- [Progress steps](/components/progress-steps): the steps of a longer task
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A dot for each page. The one people are on has a stronger color and is a little larger.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Small (sm)': '.superui-page-control.superui-page-control--sm',
+    'Medium (md)': '.superui-page-control',
+    'Large (lg)': '.superui-page-control.superui-page-control--lg',
+  }}
+  columns={{
+    Dot: '.superui-page-control__dot => inline-size',
+    'Dot at the end': '.superui-page-control__dot.superui-page-control__dot--end[class] => inline-size',
+    'Space between': 'gap',
+  }}
+/>
+
+The active dot is also drawn a little larger. In Small, the dots at the ends are as large as the others.
+
+## Colors
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-page-control',
+    Inverse: '.superui-page-control.superui-page-control--inverse',
+  }}
+  columns={{
+    'Active dot': '.superui-page-control__dot.superui-page-control__dot--active => background-color',
+    'Other dots': '.superui-page-control__dot => background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 People only hear these words.
+
+- Name the row after what people look at.
+- Say what each page is, together with its number.
 
 | Instead of | Write |
 |------------|-------|
@@ -72,9 +127,9 @@ People only hear these words.
 | 3 | Photo 3 of 5 |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -95,22 +150,22 @@ export function PhotoDots() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always count from 0 in `currentPage` and `onChange`. The label counts from 1.
 - Always set `labels.pages`.
 - Use `theme` on one flat color. On a photo, use `hasBackground`.
 - Set `maxDots` to an odd number, so the current dot can be in the middle.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Options
 
 | Name | Code |
 |------|------|
-| A shorter row | `maxDots` |
+| Shorter row | `maxDots` |
 | With a background | `hasBackground` |
 | Fixed colors | `theme="light"` or `theme="dark"` |
-
-<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -126,26 +181,27 @@ export function PhotoDots() {
 | `labels` | `Partial<PageControlLabels>` |  | `pages`, and `page(number, count)` |
 | `className`, `ref` |  |  | Go to the root |
 
-<h2 id="limits">Known limits</h2>
-
-- The dots don't slide when the row moves along.
-- It does not show or move the pages. That is up to you.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A `tablist` with one `tab` for each dot. Arrow keys, Home and End change the page.
 - In a right-to-left page, the arrow keys swap.
 - In a shorter row, every dot still says its place among all pages.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-`--page-control-dot`, `--page-control-dot-active`, `--page-control-dot-size`, `--page-control-dot-size-large`, `--page-control-gap`
+- The dots don't slide when the row moves along.
+- It does not show or move the pages. That is up to you.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added the size `lg`, `theme` and `defaultPage`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

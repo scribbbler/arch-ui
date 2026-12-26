@@ -31,14 +31,14 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Phone label="A small title between a back button and two actions."><MobileHeader title="Blue bowl" onBack={() => {}} actions={actions} /></Phone></Demo>
 
-## Pick a look
+## Types
 
-| Look | Pick it when |
-|------|--------------|
+| Type | When to use |
+|------|-------------|
 | **Small title** | Most pages |
 | **Large title** | The first page of a part of your app. The title shrinks when people scroll |
 | **Floating** | The page is a map or a photo |
@@ -48,31 +48,87 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
   <Phone map label="A title and buttons that float over a map."><MobileHeader title="Kilns near you" isFloating onBack={() => {}} actions={actions} /></Phone>
 </Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A bar on a wide screen | [Top navigation](/components/top-navigation) |
 | The main places of an app | [Bottom navigation](/components/bottom-navigation) |
 
-## Make it helpful
+## Behavior
+
+### Actions
 
 An action can be an icon or a word. Use a word when an icon is not clear, such as Save.
 
 <Demo><Phone label="A title with the word Save at the end."><MobileHeader title="Edit the bowl" onBack={() => {}} backLabel="Cancel" actions={[{ label: 'Save', onClick: () => {} }]} /></Phone></Demo>
 
-## Watch out for
+## Best practices
 
-- **Long titles.** They are cut off. Two or three words are enough.
-- **Three actions.** Show two at most. Put the rest in a menu.
-- **A back arrow that surprises.** It goes to the page people came from.
+- **Use two or three words for the title.** Longer ones are cut off.
+- **Show two actions at most.** Put the rest in a menu.
+- **Let the back arrow go to the page people came from.** Anything else surprises them.
 
-## Make it work for everyone
+## Accessibility
 
 - Every icon needs a name, so a screen reader can say what it does.
 - Over a photo, each part has its own background, so people can always read it.
 
-## Choose the words
+## Related components
+
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Bottom navigation](/components/bottom-navigation): the main places of a phone app
+- [Navigation header](/components/navigation-header): a header you lay out yourself
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Back at the start, the title in the middle, and one or two actions at the end. The title can also be large, on its own line.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-mobile-header__bar',
+    Title: '.superui-mobile-header .superui-mobile-header__title',
+    'Large title': '.superui-mobile-header .superui-mobile-header__title--expanded',
+    'Action with a word': '.superui-mobile-header .superui-mobile-header__action--word',
+  }}
+  columns={{
+    Height: 'block-size ?? Follows its parts',
+    'Font size': 'font-size ?? From its parts',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-mobile-header',
+    Floating: '.superui-mobile-header.superui-mobile-header--floating',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Title: '.superui-mobile-header__title => color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use the name of the page as the title, in two or three words.
+- Use one verb for an action in words.
 
 | Instead of | Write |
 |------------|-------|
@@ -80,9 +136,9 @@ An action can be an icon or a word. Use a word when an icon is not clear, such a
 | Submit | Save |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -103,14 +159,14 @@ export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; on
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `actions` for new code. If you use `actionIcon`, always set `actionLabel`.
 - Set `level={2}` when the page has an `<h1>` of its own.
 - Always put a floating header in a parent with `position: relative`, such as the one around the map.
 - Never set `overflow` on a box around a large header, unless that box is the one that scrolls.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -124,19 +180,26 @@ export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; on
 | `isFloating` | `boolean` | `false` | Lies over a map or a photo |
 | `className`, `ref` |  |  | Go to the `<header>` |
 
-<h2 id="limits">Known limits</h2>
-
-- A floating header always has a small title.
-- A small header doesn't stay at the top by itself.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - With a large title there is one heading. The copy in the bar is hidden from screen readers.
 - Presses between the parts of a floating header go to the map.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-`--mobile-header-bg`, `--mobile-header-height`, `--mobile-header-title-height`, `--mobile-header-floating-bg`, `--mobile-header-floating-shadow`
+- A floating header always has a small title.
+- A small header doesn't stay at the top by itself.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
