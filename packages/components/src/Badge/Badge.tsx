@@ -102,6 +102,10 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   const isNumber = typeof given === 'number' || (typeof given === 'string' && /^\d+$/.test(given));
   const resolvedContent = max !== undefined && isNumber && Number(given) > max ? `${max}+` : given;
 
+  const isSingle =
+    (typeof resolvedContent === 'number' || typeof resolvedContent === 'string') &&
+    String(resolvedContent).length === 1;
+
   /* The offset is measured by whoever uses the badge, so it can't be in the stylesheet. */
   const rootStyle = offset
     ? ({
@@ -118,6 +122,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     `superui-badge--${variant}`,
     `superui-badge--${size}`,
     dot && 'superui-badge--dot',
+    !dot && isSingle && 'superui-badge--single',
     placement && 'superui-badge--placed',
     placement && `superui-badge--${placement}`,
     placement && isInside && 'superui-badge--inside',
