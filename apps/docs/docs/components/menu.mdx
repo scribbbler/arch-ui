@@ -184,6 +184,7 @@ A list on a floating panel. An item can have an icon, a description, a shortcut 
     Compact: '.superui-menu.superui-menu--compact',
   }}
   columns={{
+    'Item, lowest height': '.superui-menu__item => min-block-size',
     'Item, above and below': '.superui-menu__item => padding-block',
     'Item, sides': '.superui-menu__item => padding-inline',
     Corners: 'border-radius',
@@ -308,7 +309,7 @@ export function EventActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 | `align` | `'start' \| 'end'` | `'start'` | The end of the button to line up with |
 | `showArrow` | `boolean` | `true` | The small arrow on the button |
 | `searchable` | `boolean` | `false` | A search above the items |
-| `density` | `'default' \| 'compact'` | `'default'` | Compact rows are 32px high, and the others 40px |
+| `density` | `'default' \| 'compact'` | `'default'` | Rows are at least 48px high, or 36px when compact |
 | `onReorder` | `(items) => void` | | Lets people change the order. Called with all items. |
 | `linkComponent` | `ElementType` | `'a'` | The link of your router, for items with an `href` |
 | `labels` | `Partial<MenuLabels>` | | `back`, `empty`, `search`, `clearSearch`, `noResults`, `results`, `newTab`, `reorder`, `pickedUp`, `moved` |
@@ -344,7 +345,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | `danger` | `boolean` | For something that can't be undone |
 | `href` | `string` | Makes it a link. Not for a submenu, `checkbox` or `radio` |
 | `target` | `string` | `'_blank'` opens a new tab, shows an icon and says so |
-| `picture` | `ReactNode` | In place of the icon, such as an `Avatar`. The label is then bold. |
+| `picture` | `ReactNode` | In place of the icon, such as an `Avatar` |
 | `description` | `ReactNode` | A second line |
 | `detail` | `ReactNode` | Short text at the end |
 | `badge` | `ReactNode` | A small mark at the end |

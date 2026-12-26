@@ -8,11 +8,11 @@ export default {
   show: () => (
     <Tabs
       aria-label="Project"
-      activeValue="size-files"
+      activeValue="files"
       onChange={nothing}
       tabs={[
-        { value: 'size-files', label: 'Files', artwork: <FolderIcon />, content: 'Three files, all up to date.' },
-        { value: 'size-tasks', label: 'Tasks', content: '' },
+        { value: 'files', label: 'Files', artwork: <FolderIcon />, content: 'Three files, all up to date.' },
+        { value: 'tasks', label: 'Tasks', content: '' },
       ]}
     />
   ),

@@ -21,7 +21,7 @@ import LinkButton from './LinkButton';
 
 const { semantic, start, primitives, followers } = homeData.corner;
 /* The parts beside the names use these. */
-const SHOWN = ['button-radius', 'tag-radius', 'alert-radius'].filter((name) => followers.includes(name));
+const SHOWN = ['button-radius', 'tag-radius-large', 'alert-radius'].filter((name) => followers.includes(name));
 
 /** One of the three layers: what it is, its real names, and what they say. */
 function Layer({ title, text, names, value }: { title: string; text: string; names: string[]; value: string }) {

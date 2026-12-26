@@ -35,7 +35,7 @@ export const files = makeFiles(48);
 export const many = makeFiles(10000);
 
 export const columns = [
-  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true, minWidth: '112px' },
+  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true },
   { key: 'folder', title: 'Folder', type: 'category', sortable: true, isFilterable: true },
   { key: 'size', title: 'Size (MB)', type: 'number', sortable: true, isFilterable: true },
   { key: 'day', title: 'Changed', type: 'date', sortable: true, isFilterable: true },
@@ -157,6 +157,8 @@ The last column has a [menu button](/components/menu) for each row.
 
 ### Column width
 
+Names stay on one line, up to 240px. Longer ones wrap. When there is no more room, the table scrolls inside its frame.
+
 Drag the edge of a column, or move it with the arrow keys. The first column stays in view.
 
 <Demo>
@@ -247,6 +249,7 @@ From top to bottom: search and filters, the header, the rows, and a footer with 
     'Large (lg)': '.superui-data-table.superui-data-table--lg',
   }}
   columns={{
+    Corners: '.superui-data-table__wrapper => border-radius',
     'Cell, above and below': '.superui-data-table__td => padding-block',
     'Header, above and below': '.superui-data-table__th => padding-block',
     Sides: '.superui-data-table__td => padding-inline',
@@ -254,7 +257,7 @@ From top to bottom: search and filters, the header, the rows, and a footer with 
   }}
 />
 
-A header has 12px in `sm` and `md`. All sizes follow the density setting.
+A header has 12px in `sm` and `md`. All sizes follow the density setting. The text in a row shares one line, and all lines are equally light.
 
 ## Colors
 
@@ -456,7 +459,7 @@ Hold the choices yourself, and pass only the rows of this page.
 | `filterBars` | `boolean \| { min, max, count }[]` | Small bars above a range of numbers. With `isServerDriven`, give them yourself. |
 | `isPinned` | `boolean` | Keeps it in view, and puts it first |
 | `align` | `'start' \| 'center' \| 'end'` | Numbers go to the end, others to the start |
-| `width`, `minWidth` | `string` | Such as `'200px'` |
+| `width`, `minWidth` | `string` | Such as `'200px'`. On the column with names, either one turns off the room for names of up to 240px. |
 | `render` | `(value, row) => ReactNode` | Draws the cell |
 | `format` | `(value, row) => string` | Writes the value. Search looks at this text. |
 | `getValue` | `(row) => unknown` | Reads the value, when it isn't `row[key]` |

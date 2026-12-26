@@ -364,7 +364,7 @@ test('the homepage counts and shows what is really there', () => {
   assert.ok(home.icons > 1000);
   const { corner } = home;
   assert.ok(corner.primitives.some(({ name }) => name === corner.start), 'the start is one of the choices');
-  for (const name of ['button-radius', 'tag-radius', 'alert-radius']) assert.ok(corner.followers.includes(name), `${name} follows ${corner.semantic}`);
+  for (const name of ['button-radius', 'tag-radius-large', 'alert-radius']) assert.ok(corner.followers.includes(name), `${name} follows ${corner.semantic}`);
   for (const { label, ratio } of home.contrast) assert.ok(ratio >= 4.5, `${label} has a contrast of ${ratio}`);
   assert.throws(() => createHomeData(pages, [], { tokens: {}, icons: [] }), /no such token/);
 });

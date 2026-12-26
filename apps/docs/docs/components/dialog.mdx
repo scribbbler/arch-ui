@@ -13,6 +13,7 @@ import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import { Dialog } from '../../../../packages/components/src/Dialog';
 import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
+import { MailIcon } from '@superuikit/icons/MailIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
@@ -92,7 +93,13 @@ At the top or the bottom, a dialog leaves the middle of the page free. That help
 
 ### Icons and pictures
 
-An icon says what kind of question it is. A picture suits good news. Leave both out when they add nothing.
+An icon says what kind of question it is. It sits on a round surface, which is red for something dangerous. A picture suits good news. Leave both out when they add nothing.
+
+<Demo>
+  <Show label="Dialog with an icon">{(isOpen, close) => (
+    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} icon={<MailIcon />} title="Send the invite?" confirmLabel="Send" cancelLabel="Not yet">Four people get an email.</Dialog>
+  )}</Show>
+</Demo>
 
 ## Best practices
 
@@ -138,7 +145,7 @@ A title, a short message, and one to three buttons. A picture or an icon above t
   }}
 />
 
-Extra small is for a few words and one button.
+Extra small is for a few words and one button. The title sits 4px closer to its text than the other parts do.
 
 On a window under 600px wide it leaves 16px at each side. The picture is 240px high, and gives up height in a low window. Long text scrolls, and the title and buttons stay.
 

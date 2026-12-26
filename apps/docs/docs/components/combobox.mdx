@@ -52,6 +52,8 @@ export const cities = ['Athens', 'Berlin', 'Buenos Aires', 'Lisbon', 'Nairobi', 
 
 ## Behavior
 
+A check marks what people chose. A gray background shows where the pointer or the keyboard is.
+
 ### Groups, pictures and second lines
 
 Add a group, a picture or a second line.
@@ -112,7 +114,7 @@ A long list is easier to use when it fills the screen. It opens in a sheet or a 
 
 ## Anatomy
 
-A field with an arrow, and a list that opens under it. Each option can have an icon and a second line.
+A field with an arrow, and a list that opens under it. Each option can have an icon and a second line. A check marks the chosen one.
 
 ## Sizes
 
@@ -153,7 +155,7 @@ A field with an arrow, and a list that opens under it. Each option can have an i
   rows={{
     List: '.superui-combobox__listbox',
     Option: '.superui-combobox__option',
-    'Chosen option': '.superui-combobox__option.superui-combobox__option--selected',
+    'Hover or keys': '.superui-combobox__option.superui-combobox__option--focused',
     Description: '.superui-combobox__option .superui-combobox__description',
     'Group name': '.superui-combobox__group-name',
   }}

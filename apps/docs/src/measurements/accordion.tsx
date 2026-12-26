@@ -14,10 +14,10 @@ export default {
   ),
   measures: [
     {
-      name: 'Above and below',
+      name: 'Lowest height',
       find: '.superui-accordion .superui-accordion__trigger',
-      property: 'padding-block-start',
-      area: 'top',
+      property: 'min-block-size',
+      area: 'height',
       side: 'start',
     },
     {

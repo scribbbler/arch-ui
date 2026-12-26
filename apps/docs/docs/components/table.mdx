@@ -219,6 +219,24 @@ A header row, the rows, and an optional footer row. A caption above says what th
 
 `Table` and `TableGrid` have 16px at the sides of a cell. All sizes but `spacious` follow the density setting.
 
+The text in a row shares one line, also beside a tag or a button. Long text wraps, and the row gets taller.
+
+### Frame and lines
+
+<SpecTable
+  label="Table"
+  rows={{
+    Table: '.superui-table-wrapper',
+  }}
+  columns={{
+    Corners: 'border-radius',
+    Frame: 'border-color',
+    'Frame width': 'border-width',
+  }}
+/>
+
+The line under the header is as light as the lines between rows. `TableGrid` has the same frame, and `TableSemantic` has none.
+
 ## Text
 
 <SpecTable
@@ -249,7 +267,7 @@ A header row, the rows, and an optional footer row. A caption above says what th
   }}
 />
 
-Every second row of a striped table, the header line and the selection line have tokens of their own, under Tokens.
+Every second row of a striped table, the lines and the selection line have tokens of their own, under Tokens.
 
 ## Tokens
 

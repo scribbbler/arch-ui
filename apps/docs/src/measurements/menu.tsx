@@ -25,10 +25,10 @@ export default {
       side: 'start',
     },
     {
-      name: 'Above and below',
+      name: 'Lowest height',
       find: '.superui-menu .superui-menu__item',
-      property: 'padding-block-start',
-      area: 'top',
+      property: 'min-block-size',
+      area: 'height',
       side: 'end',
     },
   ],

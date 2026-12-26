@@ -116,6 +116,7 @@ Each item has a header people press, an arrow, and the content below it. An icon
     Compact: '.superui-accordion.superui-accordion--compact',
   }}
   columns={{
+    'Lowest height': '.superui-accordion__trigger => min-block-size',
     'Header, above and below': '.superui-accordion__trigger => padding-block',
     'Header, sides': '.superui-accordion__trigger => padding-inline',
     Title: '.superui-accordion__trigger => font-size',
@@ -143,6 +144,7 @@ Each item has a header people press, an arrow, and the content below it. An icon
 <SpecTable
   label="Part"
   rows={{
+    Title: '.superui-accordion__trigger',
     Content: '.superui-accordion__content',
     Icon: '.superui-accordion__icon',
   }}

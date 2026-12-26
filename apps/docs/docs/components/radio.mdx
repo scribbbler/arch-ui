@@ -65,8 +65,10 @@ The message goes away when people pick one.
 ### Description
 
 <Demo>
-  <RadioV2 name="delivery" value="standard" label="Standard" description="In 3 to 5 days. Free." defaultChecked />
-  <RadioV2 name="delivery" value="express" label="Express" description="Tomorrow, for €9." />
+  <RadioGroup legend="Delivery" name="delivery" defaultValue="standard">
+    <RadioV2 value="standard" label="Standard" description="In 3 to 5 days. Free." />
+    <RadioV2 value="express" label="Express" description="Tomorrow, for €9." />
+  </RadioGroup>
 </Demo>
 
 ## Best practices
@@ -91,7 +93,7 @@ The message goes away when people pick one.
 
 ## Anatomy
 
-A circle with a dot, and a label beside it. In the version with a border there can be a description too. The whole row can be pressed.
+A circle with a dot, and a label beside it. A second version can have a description too. The whole row can be pressed.
 
 ## Sizes
 
@@ -189,6 +191,7 @@ export function SizePicker() {
 ## Rules
 
 - Use a `name` that no other set on the page has.
+- Put radios in a `RadioGroup`. A `Radio` has no space around it, so without a group you add the space yourself.
 - In a `RadioGroup`, the group decides what is picked. Don't pass `checked`.
 
 ## Props

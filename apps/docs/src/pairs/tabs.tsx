@@ -9,12 +9,12 @@ export default [
       show: () => (
         <Tabs
           aria-label="Project"
-          activeValue="do-files"
+          activeValue="files"
           onChange={nothing}
           tabs={[
-            { value: 'do-files', label: 'Files', content: '' },
-            { value: 'do-tasks', label: 'Tasks', content: '' },
-            { value: 'do-team', label: 'Team', content: '' },
+            { value: 'files', label: 'Files', content: '' },
+            { value: 'tasks', label: 'Tasks', content: '' },
+            { value: 'team', label: 'Team', content: '' },
           ]}
         />
       ),
@@ -24,10 +24,10 @@ export default [
       show: () => (
         <Tabs
           aria-label="Project"
-          activeValue="dont-files"
+          activeValue="files"
           onChange={nothing}
           tabs={['Files', 'Tasks', 'Team', 'Invoices', 'Messages', 'Meetings', 'Reports', 'Settings'].map((label) => ({
-            value: `dont-${label.toLowerCase()}`,
+            value: label.toLowerCase(),
             label,
             content: '',
           }))}

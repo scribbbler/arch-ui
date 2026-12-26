@@ -7,12 +7,15 @@ keywords: [tab bar, sections]
 hide_title: true
 ---
 
-import {useId, useState} from 'react';
+import {useState} from 'react';
 import PageTabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Badge } from '../../../../packages/components/src/Badge';
 import { Button } from '../../../../packages/components/src/Button';
 import { Tabs } from '../../../../packages/components/src/Tabs';
+import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
+import { PersonIcon } from '@superuikit/icons/PersonIcon';
 import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
@@ -21,20 +24,18 @@ export const Demo = ({children}) => (
 );
 
 export const Project = ({tabs, ...props}) => {
-  /* Tabs makes its ids from the values, so each example on the page needs values of its own. */
-  const id = useId();
-  const [value, setValue] = useState(`${id}tasks`);
+  const [value, setValue] = useState('tasks');
   return (
     <div style={{width: '100%'}}>
       <Tabs
         aria-label="Project"
         activeValue={value}
         onChange={setValue}
-        tabs={(tabs ?? [
+        tabs={tabs ?? [
           { value: 'tasks', label: 'Tasks', content: 'Twelve tasks this week.' },
           { value: 'people', label: 'People', content: 'Four people work on this project.' },
           { value: 'files', label: 'Files', content: 'Two files are new.' },
-        ]).map((tab) => ({ ...tab, value: `${id}${tab.value}` }))}
+        ]}
         {...props}
       />
     </div>
@@ -47,6 +48,16 @@ export const Rich = () => (
       { value: 'tasks', label: 'Tasks', description: '12 this week', content: 'Twelve tasks this week.' },
       { value: 'people', label: 'People', description: '4 people', badge: <Badge content="New" />, content: 'Four people work on this project.' },
       { value: 'files', label: 'Files', description: '2 are new', content: 'Two files are new.' },
+    ]}
+  />
+);
+
+export const Icons = () => (
+  <Project
+    tabs={[
+      { value: 'tasks', label: 'Tasks', artwork: <CalendarMonthIcon />, activeArtwork: <CalendarMonthIcon filled />, content: 'Twelve tasks this week.' },
+      { value: 'people', label: 'People', artwork: <PersonIcon />, activeArtwork: <PersonIcon filled />, content: 'Four people work on this project.' },
+      { value: 'files', label: 'Files', artwork: <FolderIcon />, activeArtwork: <FolderIcon filled />, content: 'Two files are new.' },
     ]}
   />
 );
@@ -81,6 +92,12 @@ export const Rich = () => (
 | Go to another page | [Side navigation](/components/side-navigation) |
 
 ## Behavior
+
+### Icons
+
+Use a filled icon for the open tab, and outlined icons for the others.
+
+<Demo><Icons /></Demo>
 
 ### Descriptions and badges
 
@@ -197,7 +214,8 @@ export function ProjectTabs() {
 ## Rules
 
 - Always give the row an `aria-label` or an `aria-labelledby`.
-- Always use values that are different from those of other `Tabs` on the page. The ids come from them.
+- With icons, pass the outlined one as `artwork` and the filled one as `activeArtwork`.
+- Set an `id` if you link to a tab. The tab is then `id-tab-value` and its panel `id-panel-value`. Without it, the ids can change.
 - Use `activation="manual"` when a panel loads its content.
 - Never put a tab in `endContent`. It is outside the list of tabs.
 
@@ -215,6 +233,7 @@ export function ProjectTabs() {
 | `activation` | `'automatic' \| 'manual'` | `'automatic'` | `'manual'` opens with Enter or Space |
 | `isAnimated` | `boolean` | `false` | The active line slides |
 | `endContent` | `ReactNode` | | Horizontal tabs only |
+| `id` | `string` | Made for you | The start of the ids of the tabs and panels |
 | `renderAll` | `boolean` | `false` | Keeps the hidden panels in the page |
 | `aria-label`, `aria-labelledby` | `string` | | Names the row |
 | `className`, `ref` | | | Go to the root |
@@ -225,6 +244,7 @@ export function ProjectTabs() {
 |---|---|---|
 | `value`, `label`, `content` | | Required |
 | `artwork` | `ReactNode` | Icon before the label |
+| `activeArtwork` | `ReactNode` | Icon while the tab is open, such as the filled one |
 | `description` | `ReactNode` | Second line |
 | `badge` | `ReactNode` | After the label |
 | `disabled` | `boolean` | |
