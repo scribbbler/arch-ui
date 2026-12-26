@@ -27,8 +27,8 @@
       "description": "Compact makes controls and gaps smaller. Without it, comfortable."
     },
     "locale": {
-      "type": "DeepPartial<Locale>",
-      "description": "Your words for the built-in ones. Those you leave out stay in English."
+      "type": "PartialLocale",
+      "description": "Your words for the built-in ones, in every component, also those only screen readers say. Those you leave out stay in English. The type Locale lists them all, and en_US has them in English."
     },
     "applyToRoot": {
       "type": "boolean",

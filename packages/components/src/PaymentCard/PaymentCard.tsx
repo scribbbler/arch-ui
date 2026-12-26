@@ -12,8 +12,9 @@ import { clearField } from '../field/clearField';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useInputMask } from '../input-mask';
+import { useWords } from '../Locale/useWords';
 import { CARD_MASKS, getCardType } from './cardTypes';
-import { DEFAULT_PAYMENT_CARD_LABELS, type PaymentCardLabels } from './PaymentCard.labels';
+import { PAYMENT_CARD_WORDS, type PaymentCardLabels } from './PaymentCard.labels';
 import './PaymentCard.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -108,7 +109,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     readOnly: readOnlyProp,
     required: requiredProp,
     clearable = false,
-    placeholder = 'Card number',
+    placeholder,
     id: idProp,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
@@ -125,7 +126,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   },
   ref
 ) {
-  const labels = { ...DEFAULT_PAYMENT_CARD_LABELS, ...labelsProp };
+  const labels = useWords('paymentCard', PAYMENT_CARD_WORDS, labelsProp);
   const {
     id,
     disabled,
@@ -148,8 +149,8 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
   });
   const { field, value: digits } = useInputMask({ mask: cardMask, value, defaultValue, onChange });
   const cardType = getCardType(digits);
-  const cardLabel = { ...DEFAULT_PAYMENT_CARD_LABELS.brands, ...labelsProp?.brands }[cardType];
-  const cardName = { ...DEFAULT_PAYMENT_CARD_LABELS.brandNames, ...labelsProp?.brandNames }[cardType];
+  const cardLabel = labels.brands[cardType];
+  const cardName = labels.brandNames[cardType];
   const loadingId = useId();
   const brandId = useId();
   /* An id of its own means that a label points to it. */
@@ -223,7 +224,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
         disabled={disabled}
         readOnly={readOnly}
         required={required}
-        placeholder={placeholder}
+        placeholder={placeholder ?? labels.placeholder}
         aria-required={required ? true : undefined}
         aria-invalid={error ? true : undefined}
         aria-disabled={disabled ? true : undefined}

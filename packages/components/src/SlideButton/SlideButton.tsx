@@ -3,6 +3,7 @@ import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { useAnnouncer } from '../announcer';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_SLIDE_BUTTON_LABELS, type SlideButtonLabels } from './SlideButton.labels';
 import './SlideButton.css';
 
@@ -77,7 +78,7 @@ const SlideButton = forwardRef<HTMLButtonElement, SlideButtonProps>(function Sli
   },
   ref
 ) {
-  const text = { ...DEFAULT_SLIDE_BUTTON_LABELS, ...labels };
+  const text = useWords('slideButton', DEFAULT_SLIDE_BUTTON_LABELS, labels);
   const hintId = useId();
   const railRef = useRef<HTMLSpanElement>(null);
   const [ownStatus, setOwnStatus] = useState<SlideButtonStatus>('ready');

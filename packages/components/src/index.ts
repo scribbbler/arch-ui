@@ -637,7 +637,7 @@ export {
 export { announce, useAnnouncer, type Announce, type AnnounceOptions } from "./announcer";
 
 // --- Locale ---
-export { LocaleProvider, LocaleContext, useLocale, en_US, type Locale, type LocaleProviderProps } from "./Locale";
+export { LocaleProvider, LocaleContext, useLocale, en_US, type Locale, type LocaleProviderProps, type PartialLocale } from "./Locale";
 
 // --- App wrapper ---
 export { AppProvider, type AppProviderProps } from "./AppProvider";

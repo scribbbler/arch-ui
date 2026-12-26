@@ -1,6 +1,7 @@
 import React, { forwardRef, useContext } from 'react';
 import { Button, type ButtonProps } from '../Button';
-import { useLocale } from '../Locale';
+import { DIALOG_WORDS } from '../Dialog';
+import { useWords } from '../Locale/useWords';
 import { RequestCloseContext } from './useAskBeforeClose';
 
 export type OverlayCloseButtonProps = Omit<ButtonProps<'button'>, 'as' | 'ref'>;
@@ -24,7 +25,7 @@ export type OverlayCloseButtonProps = Omit<ButtonProps<'button'>, 'as' | 'ref'>;
 const OverlayCloseButton = forwardRef<HTMLButtonElement, OverlayCloseButtonProps>(
   function OverlayCloseButton({ kind = 'tertiary', onClick, children, ...rest }, ref) {
     const requestClose = useContext(RequestCloseContext);
-    const locale = useLocale();
+    const { cancel } = useWords('dialog', DIALOG_WORDS);
     return (
       <Button
         ref={ref}
@@ -35,7 +36,7 @@ const OverlayCloseButton = forwardRef<HTMLButtonElement, OverlayCloseButtonProps
         }}
         {...rest}
       >
-        {children ?? (rest['aria-label'] ? undefined : locale.dialog.cancel)}
+        {children ?? (rest['aria-label'] ? undefined : cancel)}
       </Button>
     );
   }

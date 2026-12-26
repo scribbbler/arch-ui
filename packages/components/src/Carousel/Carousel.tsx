@@ -12,6 +12,7 @@ import { ChevronBackwardIcon } from '@superuikit/icons/ChevronBackwardIcon';
 import { ChevronForwardIcon } from '@superuikit/icons/ChevronForwardIcon';
 import { Button } from '../Button';
 import { readTime } from '../motion/readTime';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type CarouselLabels } from './Carousel.labels';
 import './Carousel.css';
 
@@ -174,7 +175,7 @@ const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel(
   },
   ref
 ) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useWords('carousel', DEFAULT_LABELS, labelsProp);
   const items = React.Children.toArray(children);
   const count = items.length;
   const trackId = useId();

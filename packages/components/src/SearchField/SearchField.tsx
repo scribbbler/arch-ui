@@ -3,6 +3,7 @@ import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import { clearField } from '../field/clearField';
 import { useField } from '../field/useField';
 import { Input, type InputProps } from '../Input';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_SEARCH_FIELD_LABELS, type SearchFieldLabels } from './SearchField.labels';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -38,7 +39,7 @@ const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(function Sear
   { onSearch, isLandmark = true, labels: labelsProp, placeholder, className, onChange, onKeyDown, ...rest },
   ref
 ) {
-  const labels = { ...DEFAULT_SEARCH_FIELD_LABELS, ...labelsProp };
+  const labels = useWords('searchField', DEFAULT_SEARCH_FIELD_LABELS, labelsProp);
   const { 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy } = rest;
   const { labelledBy } = useField({ id: rest.id, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy });
   const name = ariaLabel ?? (labelledBy ? undefined : labels.search);

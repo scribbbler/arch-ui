@@ -11,7 +11,7 @@ import {
   numbersWidth,
   tickCount,
 } from './Axis';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { readCell, readText, toHeading, toLegend, toNumber, toSeries, type ChartRow } from './data';
 import { useNumbers, type ChartNumberFormat } from './format';
 import type { Drawing } from './Plot';
@@ -81,7 +81,7 @@ export const ScatterChart = forwardRef<HTMLElement, ScatterChartProps>(function 
   },
   ref
 ) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const xNumbers = useNumbers(xFormat, locale);
   const yNumbers = useNumbers(yFormat, locale);
   const bubbleNumbers = useNumbers(bubbleFormat, locale);

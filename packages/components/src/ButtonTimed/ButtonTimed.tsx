@@ -1,6 +1,7 @@
 import React, { forwardRef, useState, useEffect, useRef } from 'react';
 import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type ButtonTimedLabels } from './ButtonTimed.labels';
 import './ButtonTimed.css';
 
@@ -122,7 +123,7 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
   const progressRef = useRef<HTMLSpanElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const onTimeoutRef = useRef(onTimeout);
-  const text = { ...DEFAULT_LABELS, ...labels };
+  const text = useWords('buttonTimed', DEFAULT_LABELS, labels);
   const isStopped = disabled || isPaused;
 
   if (initialTime !== previousTime) {

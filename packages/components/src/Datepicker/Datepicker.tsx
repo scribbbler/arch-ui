@@ -18,7 +18,8 @@ import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { getHourFormat, useLanguage } from '../language/useLanguage';
 import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
-import { DEFAULT_DATEPICKER_LABELS, type DatepickerLabels } from './Datepicker.labels';
+import type { DatepickerLabels } from './Datepicker.labels';
+import { useDatepickerWords } from './useDatepickerWords';
 import { ApplyBar, getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
 import { getDateColumn, getDateColumns, getNearestDay, getTimeColumns } from '../wheel/columns';
 import { Wheel } from '../wheel/Wheel';
@@ -72,7 +73,7 @@ export interface DatepickerProps extends DateFieldOptions {
   defaultValue?: Date | null;
   /** Callback fired when a date is selected or cleared. */
   onChange?: (date: Date | null) => void;
-  /** Placeholder text shown when no date is selected. Defaults to 'Select date', or to the format if people can type. */
+  /** Placeholder text shown when no date is selected. Defaults to text.placeholder, or to the format if people can type. */
   placeholder?: string;
   /** Lets people type a date too. The calendar then opens from a button in the field. */
   allowTyping?: boolean;
@@ -141,12 +142,12 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   },
   ref
 ) {
-  const text = { ...DEFAULT_DATEPICKER_LABELS, ...labels };
+  const text = useDatepickerWords(labels);
   /* Typed dates are read in the same language as they are shown in. */
   const locale = useLanguage(givenLocale);
   const formatString = givenPattern ?? getPattern(locale);
   const timeFormat = givenTimeFormat ?? getHourFormat(locale);
-  const placeholder = givenPlaceholder ?? (allowTyping ? formatString : 'Select date');
+  const placeholder = givenPlaceholder ?? (allowTyping ? formatString : text.placeholder);
   const limits = { minDate, maxDate, isDateBlocked };
   const given = rest as PassedFieldProps;
   const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });

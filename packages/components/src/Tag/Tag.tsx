@@ -2,6 +2,7 @@ import React, { forwardRef, useRef } from 'react';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import { getOwnColorStyle, OWN_COLORS_CLASS, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type TagLabels } from './Tag.labels';
 import './Tag.css';
 
@@ -121,7 +122,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
 ) {
   const isSpaceDown = useRef(false);
   const rootRef = useOwnColorCheck('Tag', colors, ref);
-  const { remove } = { ...DEFAULT_LABELS, ...labels };
+  const { remove } = useWords('tag', DEFAULT_LABELS, labels);
   const showRemove = onRemove != null && closeable !== false;
 
   const classes = [

@@ -1,4 +1,6 @@
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
+import { useWords } from '../Locale/useWords';
+import { SIDE_NAVIGATION_WORDS } from './SideNavigation.labels';
 import './SideNavigation.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -184,6 +186,7 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
     { items = [], activeItemId, onChange, collapsed = false, linkComponent = 'a', header, footer, className, ...rest },
     ref
   ) {
+    const words = useWords('sideNavigation', SIDE_NAVIGATION_WORDS);
     const classes = [
       'superui-side-navigation',
       collapsed && 'superui-side-navigation--collapsed',
@@ -207,7 +210,7 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
     }, [activeItemId]);
 
     return (
-      <nav ref={ref} className={classes} aria-label="Side navigation" {...rest}>
+      <nav ref={ref} className={classes} aria-label={words.navigation} {...rest}>
         {header && <div className="superui-side-navigation__header">{header}</div>}
         <ul ref={listRef} className="superui-side-navigation__list">
           {items.map((item) => (

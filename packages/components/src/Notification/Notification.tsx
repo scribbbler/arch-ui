@@ -5,7 +5,8 @@ import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
+import { useWords } from '../Locale/useWords';
+import { NOTIFICATION_WORDS } from './Notification.labels';
 import './Notification.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -54,7 +55,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
   { variant = 'info', title, children, closeable = false, onClose, className },
   ref
 ) {
-  const locale = useLocale();
+  const words = useWords('notification', NOTIFICATION_WORDS);
   const showClose = closeable && onClose != null;
   const role =
     variant === 'error' || variant === 'warning' ? 'alert' : 'status';
@@ -86,7 +87,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
           size="compact"
           shape="square"
           className="superui-notification__close"
-          aria-label={locale.notification.close}
+          aria-label={words.close}
           onClick={onClose}
           startEnhancer={<CloseIcon />}
         />

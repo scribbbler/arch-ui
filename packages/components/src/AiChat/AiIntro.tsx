@@ -5,6 +5,7 @@ import { AiLabel } from '../AiMessage';
 import { AiChatFocusContext, moveChatFocus } from '../ai-chat-focus/chatFocus';
 import { Button } from '../Button';
 import { Heading } from '../Heading';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_INTRO_LABELS, type AiIntroLabels } from './AiChat.labels';
 import './AiChat.css';
 
@@ -44,7 +45,7 @@ const AiIntro = forwardRef<HTMLElement, AiIntroProps>(function AiIntro(
   { title, can, cannot, children, onDone, level = 3, labels, className, ...rest },
   ref
 ) {
-  const words = { ...DEFAULT_INTRO_LABELS, ...labels };
+  const words = useWords('aiIntro', DEFAULT_INTRO_LABELS, labels);
   const id = useId();
   const chat = useContext(AiChatFocusContext);
   const listLevel = Math.min(level + 1, 6) as HeadingLevel;

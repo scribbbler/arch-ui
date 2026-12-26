@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { warnOnce } from '../own-colors/warn';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_PROGRESS_STEPS_LABELS, type ProgressStepsLabels } from './ProgressSteps.labels';
 import './ProgressSteps.css';
 
@@ -79,7 +80,7 @@ const ProgressSteps = forwardRef<HTMLOListElement, ProgressStepsProps>(
     },
     ref
   ) {
-    const text = { ...DEFAULT_PROGRESS_STEPS_LABELS, ...labels };
+    const text = useWords('progressSteps', DEFAULT_PROGRESS_STEPS_LABELS, labels);
     if (orientation === 'horizontal' && steps.some((step) => step.content)) {
       warnOnce('ProgressSteps shows `content` only with orientation="vertical".');
     }

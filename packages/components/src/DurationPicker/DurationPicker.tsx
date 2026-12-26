@@ -12,6 +12,7 @@ import { useLanguage } from '../language/useLanguage';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_DURATION_PICKER_LABELS, type DurationPickerLabels } from './DurationPicker.labels';
 import {
   UNIT_MINUTES,
@@ -129,7 +130,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
   },
   ref
 ) {
-  const labels = { ...DEFAULT_DURATION_PICKER_LABELS, ...labelsProp };
+  const labels = useWords('durationPicker', DEFAULT_DURATION_PICKER_LABELS, labelsProp);
   const locale = useLanguage(givenLocale);
   const field = useField({
     id: idProp,

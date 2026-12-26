@@ -15,6 +15,7 @@ import {
 import { Button } from '../Button';
 import { RequestCloseContext, useAskBeforeClose, type UnsavedChangesProps } from '../OverlayCloseButton';
 import { ProgressBar } from '../ProgressBar';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type SheetLabels } from './Sheet.labels';
 import { useSheetDrag } from './useSheetDrag';
 import './Sheet.css';
@@ -136,7 +137,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
   ref
 ) {
   const titleId = useId();
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('sheet', DEFAULT_LABELS, labels);
   const announce = useAnnouncer();
 
   useScrollLock(isOpen && isBlocking);

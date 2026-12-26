@@ -11,6 +11,8 @@ import { useFormReset } from '../field/useFormReset';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { useLanguage } from '../language/useLanguage';
 import { TypedField } from '../typed-field/TypedField';
+import { useWords } from '../Locale/useWords';
+import { DEFAULT_TIMEZONE_PICKER_LABELS, type TimezonePickerLabels } from './TimezonePicker.labels';
 import { getChosen, getEntries, getNewId, type TimezoneEntry, type TimezoneList } from './zones';
 import './TimezonePicker.css';
 
@@ -62,24 +64,6 @@ export interface TimezonePickerProps {
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
 }
-
-export interface TimezonePickerLabels {
-  /** Shown in the empty field. */
-  search: string;
-  /** Name of the list. */
-  options: string;
-  /** Shown when nothing fits the search. */
-  empty: string;
-  /** Name of the button that empties the field. */
-  clear: string;
-}
-
-export const DEFAULT_TIMEZONE_PICKER_LABELS: TimezonePickerLabels = {
-  search: 'Search timezone...',
-  options: 'Timezone options',
-  empty: 'No timezones found',
-  clear: 'Clear the timezone',
-};
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
 
@@ -337,7 +321,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     setOpen(true);
   };
 
-  const text = { ...DEFAULT_TIMEZONE_PICKER_LABELS, ...labels };
+  const text = useWords('timezonePicker', DEFAULT_TIMEZONE_PICKER_LABELS, labels);
 
   /* Preloading: render a skeleton instead. Must stay below every hook. */
   if (preloading) {

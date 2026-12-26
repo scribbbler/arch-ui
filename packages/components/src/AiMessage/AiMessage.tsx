@@ -6,6 +6,7 @@ import { useAnnouncer } from '../announcer';
 import { AiChatFocusContext, moveChatFocus } from '../ai-chat-focus/chatFocus';
 import { Button } from '../Button';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { AiLabel } from './AiLabel';
 import { DEFAULT_LABELS, type AiMessageLabels } from './AiMessage.labels';
 import { readContent } from './readContent';
@@ -91,7 +92,7 @@ const AiMessage = forwardRef<HTMLElement, AiMessageProps>(function AiMessage(
   },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('aiMessage', DEFAULT_LABELS, labels);
   const isPerson = from === 'person';
   const isBusy = isOnItsWay(status) || status === 'sending';
   const hasContent = React.Children.toArray(children).some((child) => child !== '');

@@ -3,6 +3,8 @@ import { useClearWithParent } from '../field/useClearWithParent';
 import { useInputMask } from '../input-mask';
 import { Input } from '../Input';
 import { INPUT_SIZES, useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
+import { useWords } from '../Locale/useWords';
+import { PAYMENT_CARD_EXPIRY_WORDS } from './PaymentCardExpiry.labels';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -49,11 +51,12 @@ const PaymentCardExpiry = forwardRef<HTMLInputElement, PaymentCardExpiryProps>(
       onChange,
       size = 'default',
       error = false,
-      placeholder = 'MM/YY',
+      placeholder,
       onKeyDown,
       ...rest
     } = props;
-    const name = useDefaultName('Expiry date', props);
+    const words = useWords('paymentCardExpiry', PAYMENT_CARD_EXPIRY_WORDS, { placeholder });
+    const name = useDefaultName(words.expiryDate, props);
     const [ownValue, setOwnValue] = useState(defaultValue);
     useClearWithParent(value, () => setOwnValue(''));
 
@@ -90,7 +93,7 @@ const PaymentCardExpiry = forwardRef<HTMLInputElement, PaymentCardExpiryProps>(
         ref={ref}
         size={INPUT_SIZES[size]}
         aria-label={name}
-        placeholder={placeholder}
+        placeholder={words.placeholder}
         autoComplete="cc-exp"
         inputMode="numeric"
         value={field.value}

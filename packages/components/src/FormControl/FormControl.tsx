@@ -12,6 +12,7 @@ import React, {
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { useAnnouncer } from '../announcer';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_FORM_CONTROL_LABELS, type FormControlLabels } from './FormControl.labels';
 import './FormControl.css';
 
@@ -55,7 +56,7 @@ const FormControlContext = createContext<FormControlContextValue | null>(null);
 /** Kept apart, so that a message can register without a loop. */
 const RegisterContext = createContext<(part: string) => () => void>(() => () => undefined);
 
-const LabelsContext = createContext(DEFAULT_FORM_CONTROL_LABELS);
+const LabelsContext = createContext<Partial<FormControlLabels> | undefined>(undefined);
 
 /**
  * useFormControl
@@ -173,7 +174,7 @@ const FormControl = forwardRef<HTMLDivElement, FormControlProps>(
     return (
       <FormControlContext.Provider value={contextValue}>
         <RegisterContext.Provider value={register}>
-          <LabelsContext.Provider value={{ ...DEFAULT_FORM_CONTROL_LABELS, ...labels }}>
+          <LabelsContext.Provider value={labels}>
             <div ref={ref} className={classes}>
               {children}
             </div>
@@ -202,7 +203,7 @@ export interface FormLabelProps {
 const FormLabel = forwardRef<HTMLLabelElement, FormLabelProps>(
   function FormLabel({ children, endContent, className }, ref) {
     const { id, required, disabled, optional, readOnly } = useFormControl();
-    const labels = useContext(LabelsContext);
+    const labels = useWords('formControl', DEFAULT_FORM_CONTROL_LABELS, useContext(LabelsContext));
     const labelId = useFormMessage('label');
     const note = [optional && labels.optional, readOnly && labels.readOnly].filter(Boolean).join(' ');
 

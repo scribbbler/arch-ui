@@ -1,5 +1,7 @@
 import React, { forwardRef, useRef, useCallback } from 'react';
 import { UploadIcon } from '@superuikit/icons/UploadIcon';
+import { useWords } from '../Locale/useWords';
+import { FILE_UPLOADER_BASIC_WORDS } from './FileUploaderBasic.labels';
 import './FileUploaderBasic.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -39,12 +41,13 @@ const FileUploaderBasic = forwardRef<HTMLDivElement, FileUploaderBasicProps>(fun
     accept,
     onChange,
     disabled = false,
-    children = 'Upload file',
+    children,
     className,
     ...rest
   },
   ref
 ) {
+  const { upload } = useWords('fileUploaderBasic', FILE_UPLOADER_BASIC_WORDS);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const wrapperClasses = ['superui-file-uploader-basic', className]
@@ -91,7 +94,7 @@ const FileUploaderBasic = forwardRef<HTMLDivElement, FileUploaderBasicProps>(fun
         <span className="superui-file-uploader-basic__icon">
           <UploadIcon />
         </span>
-        {children}
+        {children === undefined ? upload : children}
       </button>
     </div>
   );

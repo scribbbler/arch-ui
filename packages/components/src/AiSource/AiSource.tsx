@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import { LinkOffIcon } from '@superuikit/icons/LinkOffIcon';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AiSourceLabels } from './AiSource.labels';
 import { isSafeAiLink } from './isSafeAiLink';
 import './AiSource.css';
@@ -32,7 +33,7 @@ const AiSource = forwardRef<HTMLElement, AiSourceProps>(function AiSource(
   { title, href, number, isUnavailable = false, opensNewTab = false, labels, className, ...rest },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('aiSource', DEFAULT_LABELS, labels);
   const isLink = !isUnavailable && isSafeAiLink(href);
   const classes = ['superui-ai-source', isUnavailable && 'superui-ai-source--unavailable', className]
     .filter(Boolean)

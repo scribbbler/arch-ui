@@ -11,7 +11,8 @@ import {
   type OverlayPlacement,
 } from '../FocusTrap';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
+import { useWords } from '../Locale/useWords';
+import { DIALOG_WORDS } from './Dialog.labels';
 import './Dialog.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -111,9 +112,9 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   },
   ref
 ) {
-  const locale = useLocale();
-  const confirmLabel = confirmLabelProp ?? locale.dialog.confirm;
-  const cancelLabel = cancelLabelProp ?? locale.dialog.cancel;
+  const words = useWords('dialog', DIALOG_WORDS);
+  const confirmLabel = confirmLabelProp ?? words.confirm;
+  const cancelLabel = cancelLabelProp ?? words.cancel;
   const titleId = useId();
   const bodyId = useId();
 

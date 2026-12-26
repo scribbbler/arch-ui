@@ -6,6 +6,7 @@ import { Drawer } from '../Drawer';
 import type { MenuItem } from '../Menu';
 import { MenuButton } from '../MenuButton';
 import { useMenuPlace } from '../placement/useMenuPlace';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AppNavBarLabels } from './AppNavBar.labels';
 import './AppNavBar.css';
 
@@ -253,7 +254,7 @@ const AppNavBar = forwardRef<HTMLElement, AppNavBarProps>(function AppNavBar(
   },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('appNavBar', DEFAULT_LABELS, labels);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const hasMenu = hasPhoneMenu && items.length > 0;

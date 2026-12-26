@@ -13,7 +13,7 @@ import { Timepicker } from '../Timepicker';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import type { DateFieldOptions } from './Datepicker';
-import { DEFAULT_DATEPICKER_LABELS } from './Datepicker.labels';
+import { useDatepickerWords } from './useDatepickerWords';
 import { ApplyBar, FIVE, getLastTime, getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
 import { useDraft } from './useDraft';
 import { useCalendarPopup } from './useCalendarPopup';
@@ -116,7 +116,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
   },
   ref
 ) {
-  const text = { ...DEFAULT_DATEPICKER_LABELS, ...labels };
+  const text = useDatepickerWords(labels);
   /* Typed dates are read in the same language as they are shown in. */
   const locale = useLanguage(givenLocale);
   const formatString = givenPattern ?? getPattern(locale);

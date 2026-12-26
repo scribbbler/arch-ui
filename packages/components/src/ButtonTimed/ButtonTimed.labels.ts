@@ -1,4 +1,4 @@
-import { DEFAULT_COUNTDOWN_LABELS } from '../ProgressCircle';
+import { DEFAULT_COUNTDOWN_LABELS } from '../ProgressCircle/ProgressCircle.labels';
 
 export interface ButtonTimedLabels {
   /** The seconds left, after the words on the button. */

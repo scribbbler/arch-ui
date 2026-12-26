@@ -2,6 +2,7 @@ import React, { forwardRef, useState } from 'react';
 import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
 import { Sheet } from '../Sheet';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type BottomNavigationLabels } from './BottomNavigation.labels';
 import './BottomNavigation.css';
 
@@ -74,7 +75,7 @@ const BottomNavigation = forwardRef<HTMLElement, BottomNavigationProps>(
     },
     ref
   ) {
-    const words = { ...DEFAULT_LABELS, ...labels };
+    const words = useWords('bottomNavigation', DEFAULT_LABELS, labels);
     const [isMoreOpen, setIsMoreOpen] = useState(false);
     const classes = ['superui-bottom-navigation', className].filter(Boolean).join(' ');
 

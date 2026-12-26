@@ -19,6 +19,12 @@ export interface ComboboxLabels {
   cancel: string;
 }
 
+/** With the words that a prop of its own changes. */
+export interface ComboboxWords extends ComboboxLabels {
+  /** Shown while the field is empty. */
+  placeholder: string;
+}
+
 /** Default English words. See decisions/0009-use-labels-prop-for-internationalisation.md. */
 export const defaultComboboxLabels: ComboboxLabels = {
   clear: 'Clear selection',
@@ -30,4 +36,9 @@ export const defaultComboboxLabels: ComboboxLabels = {
   list: 'Options',
   done: 'Done',
   cancel: 'Cancel',
+};
+
+export const COMBOBOX_WORDS: ComboboxWords = {
+  ...defaultComboboxLabels,
+  placeholder: 'Select...',
 };

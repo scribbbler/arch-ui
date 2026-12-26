@@ -1,6 +1,7 @@
 import React, { forwardRef, useContext, useId } from 'react';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 import { AiChatFocusContext, moveChatFocus } from '../ai-chat-focus/chatFocus';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_SUGGESTIONS_LABELS, type AiSuggestionsLabels } from './AiPrompt.labels';
 import './AiPrompt.css';
 
@@ -29,7 +30,7 @@ const AiSuggestions = forwardRef<HTMLDivElement, AiSuggestionsProps>(function Ai
   { items, onSelect, label, layout = 'list', labels, className, ...rest },
   ref
 ) {
-  const { suggestions } = { ...DEFAULT_SUGGESTIONS_LABELS, ...labels };
+  const { suggestions } = useWords('aiSuggestions', DEFAULT_SUGGESTIONS_LABELS, labels);
   const id = useId();
   const chat = useContext(AiChatFocusContext);
   if (items.length === 0) return null;

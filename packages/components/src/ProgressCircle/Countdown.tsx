@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { useAnnouncer } from '../announcer';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_COUNTDOWN_LABELS, type CountdownLabels } from './ProgressCircle.labels';
 import type { Accent } from '../Theme';
 import { CircleView, PillView, type ProgressSize } from './ProgressViews';
@@ -83,7 +84,7 @@ const Countdown = forwardRef<HTMLDivElement, CountdownProps>(function Countdown(
   },
   ref
 ) {
-  const text = { ...DEFAULT_COUNTDOWN_LABELS, ...labels };
+  const text = useWords('countdown', DEFAULT_COUNTDOWN_LABELS, labels);
   const [ownTimeLeft, setOwnTimeLeft] = useState(defaultTimeLeft);
   const seconds = toSeconds(timeLeft ?? ownTimeLeft);
 

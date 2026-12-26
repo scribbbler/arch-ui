@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 import { AiLabel } from '../AiMessage';
 import { Button } from '../Button';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LAUNCHER_LABELS, type AiLauncherLabels } from './AiChat.labels';
 import './AiChat.css';
 
@@ -26,7 +27,7 @@ const AiLauncher = forwardRef<HTMLButtonElement, AiLauncherProps>(function AiLau
   { children, kind = 'button', labels, className, type = 'button', ...rest },
   ref
 ) {
-  const words = { ...DEFAULT_LAUNCHER_LABELS, ...labels };
+  const words = useWords('aiLauncher', DEFAULT_LAUNCHER_LABELS, labels);
 
   if (kind === 'button') {
     return (

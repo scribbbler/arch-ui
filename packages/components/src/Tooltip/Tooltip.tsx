@@ -10,6 +10,7 @@ import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
 import { isSamePlace, placeByTrigger, useFollowTrigger, type Place } from '../placement/placeByTrigger';
 import { Portal } from '../Portal';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type TooltipLabels } from './Tooltip.labels';
 import './Tooltip.css';
 
@@ -89,6 +90,7 @@ function Tooltip({
   labels,
   children,
 }: TooltipProps) {
+  const words = useWords('tooltip', DEFAULT_LABELS, labels);
   const tooltipId = useId();
   const [ownIsOpen, setOwnIsOpen] = useState(defaultIsOpen);
   const visible = isOpen ?? ownIsOpen;
@@ -347,7 +349,7 @@ function Tooltip({
                   size="micro"
                   shape="circle"
                   className="superui-tooltip__close"
-                  aria-label={labels?.close ?? DEFAULT_LABELS.close}
+                  aria-label={words.close}
                   startEnhancer={<CloseIcon />}
                   onKeyDown={handleCloseKeyDown}
                   onFocus={() => setIsHeld(true)}

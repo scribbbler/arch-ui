@@ -11,7 +11,7 @@ import {
   numbersWidth,
   tickCount,
 } from './Axis';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { foldSeries, toHeading, toLegend, toRuns, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow, type Series } from './data';
 import { describeSeries } from './describe';
 import { useNumbers, useTimeZone } from './format';
@@ -61,7 +61,7 @@ export function LineBase({
   frameRef, kind, layout, startAtZero, data, x, xName = toHeading(x), y, colors = 'category', timeZone,
   format, unit, locale, labels: ownLabels, ...frame
 }: Props) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const numbers = useNumbers(format, locale);
   const zone = useTimeZone(timeZone);
   const patternId = usePatternId();

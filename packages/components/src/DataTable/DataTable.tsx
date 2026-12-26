@@ -6,7 +6,6 @@ import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { Checkbox } from '../Checkbox';
 import { EmptyState } from '../EmptyState';
-import { useLocale } from '../Locale';
 import { Pagination, type PaginationProps } from '../Pagination';
 import { Select } from '../Select';
 import { Skeleton } from '../Skeleton';
@@ -21,6 +20,7 @@ import {
 import { useScrollRegion } from '../table-scroll/useScrollRegion';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useColumnWindowing } from '../windowing';
+import { useWords } from '../Locale/useWords';
 import { ColumnEdge } from './ColumnEdge';
 import { DEFAULT_LABELS, type DataTableLabels } from './DataTable.labels';
 import { ACTIONS_KEY, DataTableRows, getAlignClass, getPinProps, SELECTION_KEY, type RowSize } from './DataTableRows';
@@ -244,11 +244,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   },
   ref
 ) {
-  const { datatable } = useLocale();
-  const labels = useMemo<DataTableLabels>(
-    () => ({ ...DEFAULT_LABELS, loading: datatable.loadingState, ...labelsProp }),
-    [datatable, labelsProp]
-  );
+  const labels = useWords('datatable', DEFAULT_LABELS, labelsProp);
 
   const table = useTableData({
     ...dataOptions,
@@ -363,7 +359,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
       }
     />
   ) : (
-    (emptyState ?? emptyMessage ?? datatable.emptyState)
+    (emptyState ?? emptyMessage ?? labels.emptyState)
   );
 
   const hasSkeletons = loading && loadingRows !== undefined;

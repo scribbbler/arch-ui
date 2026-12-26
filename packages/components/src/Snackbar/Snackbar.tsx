@@ -12,6 +12,7 @@ import { LoadingMark } from '../autoClose/LoadingMark';
 import { useAutoClose } from '../autoClose/useAutoClose';
 import { useMessageStack, type MessageHandle } from '../autoClose/useMessageStack';
 import { Portal } from '../Portal';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_SNACKBAR_PROVIDER_LABELS, type SnackbarProviderLabels } from './Snackbar.labels';
 import './Snackbar.css';
 
@@ -188,7 +189,7 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
 function SnackbarProvider({ children, position = 'bottom-center', labels }: SnackbarProviderProps) {
   const { items: snackbars, add: addSnackbar, remove: removeSnackbar } =
     useMessageStack<SnackbarOptions>('snackbar');
-  const { notifications } = { ...DEFAULT_SNACKBAR_PROVIDER_LABELS, ...labels };
+  const { notifications } = useWords('snackbar', DEFAULT_SNACKBAR_PROVIDER_LABELS, labels);
   /* The two in the middle have the short names in the stylesheet. */
   const place = position.replace('-center', '');
 

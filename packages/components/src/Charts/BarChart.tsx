@@ -17,7 +17,7 @@ import {
   numbersWidth,
   tickCount,
 } from './Axis';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { foldSeries, toHeading, toLegend, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow } from './data';
 import { describeSeries } from './describe';
 import { useNumbers, useTimeZone } from './format';
@@ -86,7 +86,7 @@ export const BarChart = forwardRef<HTMLElement, BarChartProps>(function BarChart
   },
   ref
 ) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const numbers = useNumbers(format, locale);
   const zone = useTimeZone(timeZone);
   const patternId = usePatternId();

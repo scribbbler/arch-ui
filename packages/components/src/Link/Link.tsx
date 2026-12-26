@@ -1,5 +1,6 @@
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { OpenInNewIcon } from "@superuikit/icons/OpenInNewIcon";
+import { useWords } from "../Locale/useWords";
 import { DEFAULT_LABELS, type LinkLabels } from "./Link.labels";
 import "./Link.css";
 
@@ -47,7 +48,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       .filter(Boolean)
       .join(" ");
 
-    const { opensInNewTab } = { ...DEFAULT_LABELS, ...labels };
+    const { opensInNewTab } = useWords('link', DEFAULT_LABELS, labels);
     const saysNewTab = external && target?.toLowerCase() === "_blank";
     const name = ariaLabel ?? (typeof children === "string" ? children : undefined);
 

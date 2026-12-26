@@ -1,5 +1,7 @@
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { ArrowBackIcon } from '@superuikit/icons/ArrowBackIcon';
+import { useWords } from '../Locale/useWords';
+import { MOBILE_HEADER_WORDS } from './MobileHeader.labels';
 import './MobileHeader.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -61,7 +63,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
     {
       title,
       onBack,
-      backLabel = 'Back',
+      backLabel,
       actionIcon,
       onAction,
       actionLabel,
@@ -73,6 +75,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
     },
     ref
   ) {
+    const { back } = useWords('mobileHeader', MOBILE_HEADER_WORDS, { back: backLabel });
     const isLarge = titleSize === 'large' && !isFloating;
     const classes = [
       'superui-mobile-header',
@@ -106,7 +109,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
             type="button"
             className="superui-mobile-header__back"
             onClick={onBack}
-            aria-label={backLabel}
+            aria-label={back}
           >
             <ArrowBackIcon className="superui-mobile-header__back-arrow" />
           </button>

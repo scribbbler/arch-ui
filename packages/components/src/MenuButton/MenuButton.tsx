@@ -4,6 +4,7 @@ import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { Button, type ButtonProps } from '../Button';
 import { closesMenu, DEFAULT_MENU_LABELS, Menu, type MenuDensity, type MenuItem, type MenuLabels } from '../Menu';
 import { useMenuPlace } from '../placement/useMenuPlace';
+import { useWords } from '../Locale/useWords';
 import './MenuButton.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -60,6 +61,7 @@ interface MenuPanelProps {
 function MenuPanel({ buttonRef, panelRef, labelledBy, position, align, focusOn, labels, onClose, ...rest }: MenuPanelProps) {
   const place = useMenuPlace(buttonRef, panelRef, { side: position === 'top' ? 'above' : 'below', align });
   const isPlaced = place !== null;
+  const { empty } = useWords('menu', DEFAULT_MENU_LABELS);
 
   useLayoutEffect(() => {
     if (!isPlaced) return;
@@ -95,7 +97,7 @@ function MenuPanel({ buttonRef, panelRef, labelledBy, position, align, focusOn, 
       /* A search field and a menu together are more than a menu. */
       {...(rest.searchable && { role: 'dialog' })}
       aria-labelledby={labelledBy}
-      labels={{ empty: DEFAULT_MENU_LABELS.empty, ...labels }}
+      labels={{ empty, ...labels }}
       onKeyDownCapture={(event) => {
         /* In a search, Escape empties it first. */
         if (event.key === 'Escape' && event.target instanceof HTMLInputElement && event.target.value) return;

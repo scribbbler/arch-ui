@@ -8,6 +8,7 @@ import { MyLocationIcon } from '@superuikit/icons/MyLocationIcon';
 import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
 import { Button } from '../Button';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type MapControlsLabels } from './MapControls.labels';
 import './MapControls.css';
 
@@ -86,7 +87,7 @@ const MapControls = forwardRef<HTMLDivElement, MapControlsProps>(function MapCon
   },
   ref
 ) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useWords('mapControls', DEFAULT_LABELS, labelsProp);
   /* Only after someone asked. A map that is refused at the start shouldn't open with a message. */
   const [hasAsked, setHasAsked] = useState(false);
   const isDenied = locateStatus === 'denied' && hasAsked;

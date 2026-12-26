@@ -1,5 +1,6 @@
 import React, { forwardRef, useState } from 'react';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AvatarLabels } from './Avatar.labels';
 import './Avatar.css';
 
@@ -73,7 +74,8 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
 
   const showImage = Boolean(src) && !imgError;
   const initials = getInitials(name);
-  const label = name.trim() ? name : { ...DEFAULT_LABELS, ...labels }.noName;
+  const { noName } = useWords('avatar', DEFAULT_LABELS, labels);
+  const label = name.trim() ? name : noName;
 
   const classes = [
     'superui-avatar',

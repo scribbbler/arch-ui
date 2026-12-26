@@ -32,6 +32,7 @@ import {
 } from '../date-utils/dates';
 import { useLanguage } from '../language/useLanguage';
 import { Select } from '../Select';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_CALENDAR_LABELS, type CalendarLabels } from './Calendar.labels';
 import './Calendar.css';
 
@@ -167,7 +168,7 @@ export function CalendarView({
   takesFocus = false,
   onTabOut,
 }: CalendarViewProps) {
-  const text = { ...DEFAULT_CALENDAR_LABELS, ...labels };
+  const text = useWords('calendar', DEFAULT_CALENDAR_LABELS, labels);
   const locale = useLanguage(givenLocale);
   const firstDayOfWeek = givenFirstDay ?? getFirstDayOfWeek(locale);
   const { start, end } = range;

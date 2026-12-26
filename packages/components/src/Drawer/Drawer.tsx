@@ -11,8 +11,8 @@ import {
   useScrollLock,
   type InitialFocus,
 } from '../FocusTrap';
-import { useLocale } from '../Locale';
 import { RequestCloseContext, useAskBeforeClose, type UnsavedChangesProps } from '../OverlayCloseButton';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type DrawerLabels } from './Drawer.labels';
 import './Drawer.css';
 
@@ -103,8 +103,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
 ) {
   useScrollLock(isOpen && isBlocking);
 
-  const locale = useLocale();
-  const words = { ...DEFAULT_LABELS, close: locale.drawer.close, ...labels };
+  const words = useWords('drawer', DEFAULT_LABELS, labels);
   const titleId = useId();
   const { requestClose, question } = useAskBeforeClose({
     isOpen,

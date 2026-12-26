@@ -1,8 +1,12 @@
 import type { SortDirection } from '../table-data';
+import { TABLE_ANSWERS } from '../table-data/tableData.labels';
+import { TABLE_LOADING } from '../Table/Table.labels';
 
 export interface DataTableLabels {
   /** Shown while rows load. */
   loading: string;
+  /** Shown when there are no rows. The `emptyState` prop takes more than words. */
+  emptyState: string;
 
   /* ─── Search and filters ───── */
   /** Names the search field. Also shown in it. */
@@ -84,7 +88,8 @@ const write = (count: number) => count.toLocaleString('en-US');
 const countRows = (count: number) => `${write(count)} ${count === 1 ? 'row' : 'rows'}`;
 
 export const DEFAULT_LABELS: DataTableLabels = {
-  loading: 'Loading rows.',
+  ...TABLE_LOADING,
+  emptyState: 'No rows match the filter criteria defined.',
 
   search: 'Search',
   filters: (count) => (count ? `Filters (${count})` : 'Filters'),
@@ -95,8 +100,7 @@ export const DEFAULT_LABELS: DataTableLabels = {
   least: 'From',
   most: 'To',
   any: 'Any',
-  yes: 'Yes',
-  no: 'No',
+  ...TABLE_ANSWERS,
   between: (from, to) => `${from} to ${to}`,
   atLeast: (from) => `from ${from}`,
   atMost: (to) => `up to ${to}`,

@@ -6,6 +6,7 @@ import { SentimentNeutralIcon } from '@superuikit/icons/SentimentNeutralIcon';
 import { SentimentSatisfiedIcon } from '@superuikit/icons/SentimentSatisfiedIcon';
 import { SentimentVerySatisfiedIcon } from '@superuikit/icons/SentimentVerySatisfiedIcon';
 import { StarIcon } from '@superuikit/icons/StarIcon';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type RatingLabels } from './Rating.labels';
 import { useFormReset } from '../field/useFormReset';
 import { useKeptValue } from '../kept-value/useKeptValue';
@@ -127,7 +128,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   const value = givenValue ?? 0;
   const isFace = icon === 'face';
   const count = isFace ? FACES.length : givenCount;
-  const text = { ...DEFAULT_LABELS, ...labels };
+  const text = useWords('rating', DEFAULT_LABELS, labels);
   const starRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const wrapperClasses = [

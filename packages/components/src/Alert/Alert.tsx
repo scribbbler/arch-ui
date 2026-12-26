@@ -5,7 +5,7 @@ import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AlertLabels } from './Alert.labels';
 import './Alert.css';
 
@@ -91,9 +91,8 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   },
   ref
 ) {
-  const locale = useLocale();
   const showClose = onClose != null && closeable !== false;
-  const mergedLabels = { ...DEFAULT_LABELS, dismiss: locale.alert.close, ...labels };
+  const mergedLabels = useWords('alert', DEFAULT_LABELS, labels);
   const role =
     variant === 'danger' || variant === 'warning' ? 'alert' : 'status';
 

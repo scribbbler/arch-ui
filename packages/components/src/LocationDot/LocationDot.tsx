@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import { CENTER, joinWords, placeOnMap, type MapPosition } from '../map-position/mapPosition';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type LocationDotLabels } from './LocationDot.labels';
 import './LocationDot.css';
 
@@ -45,7 +46,7 @@ const LocationDot = forwardRef<HTMLDivElement, LocationDotProps>(function Locati
   { position, kind = 'dot', size = 'md', heading, accuracyRadius = 0, isLost = false, labels: labelsProp, className },
   ref
 ) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useWords('locationDot', DEFAULT_LABELS, labelsProp);
   const hasCircle = accuracyRadius > 0 && !isLost;
   /* Without a signal the direction is old too. */
   const degrees = heading === undefined || isLost ? undefined : ((heading % 360) + 360) % 360;

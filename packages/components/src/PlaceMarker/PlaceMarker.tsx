@@ -3,6 +3,7 @@ import { DoorOpenIcon } from '@superuikit/icons/DoorOpenIcon';
 import { LocationOnIcon } from '@superuikit/icons/LocationOnIcon';
 import { CENTER, placeOnMap, type MapPosition, type MapTextPlacement } from '../map-position/mapPosition';
 import { MapText } from '../map-position/MapText';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type PlaceMarkerLabels } from './PlaceMarker.labels';
 import './PlaceMarker.css';
 
@@ -64,7 +65,7 @@ const PlaceMarker = forwardRef<HTMLDivElement, PlaceMarkerProps>(function PlaceM
   },
   ref
 ) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useWords('placeMarker', DEFAULT_LABELS, labelsProp);
   const accessibleName = kind === 'entrance' ? labels.entrance(name) : name;
   const placed = placeOnMap(position, CENTER);
 

@@ -1,4 +1,5 @@
 import { forwardRef, type ReactNode } from "react";
+import { useWords } from "../Locale/useWords";
 import { DEFAULT_LABELS, type SkipNavLabels } from "./SkipNav.labels";
 import "./SkipNav.css";
 
@@ -24,7 +25,7 @@ const SkipNav = forwardRef<HTMLAnchorElement, SkipNavProps>(
     },
     ref,
   ) => {
-    const mergedLabels = { ...DEFAULT_LABELS, ...labels };
+    const mergedLabels = useWords('skipNav', DEFAULT_LABELS, labels);
     const content = children ?? mergedLabels.skipToContent;
 
     return (

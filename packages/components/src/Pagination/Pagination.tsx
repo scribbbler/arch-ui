@@ -4,8 +4,8 @@ import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { KeyboardDoubleArrowLeftIcon } from '@superuikit/icons/KeyboardDoubleArrowLeftIcon';
 import { KeyboardDoubleArrowRightIcon } from '@superuikit/icons/KeyboardDoubleArrowRightIcon';
 import { Button, type ButtonSize, type ButtonShape } from '../Button';
-import { useLocale } from '../Locale';
 import { Select, type SelectSize } from '../Select';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type PaginationLabels } from './Pagination.labels';
 import './Pagination.css';
 
@@ -150,14 +150,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   };
 
   const id = useId();
-  const locale = useLocale();
-  const mergedLabels = {
-    ...DEFAULT_LABELS,
-    previousPage: locale.pagination.prev,
-    nextPage: locale.pagination.next,
-    ofPages: (count: number) => `${locale.pagination.preposition ?? 'of'} ${count}`,
-    ...labels,
-  };
+  const mergedLabels = useWords('pagination', DEFAULT_LABELS, labels);
   const pages = useMemo(
     () => buildPageRange(currentPage, totalPages, siblingCount),
     [currentPage, totalPages, siblingCount]

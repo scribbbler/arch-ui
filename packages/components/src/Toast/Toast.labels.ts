@@ -4,7 +4,7 @@ export interface ToastLabels {
 }
 
 export const DEFAULT_TOAST_LABELS: ToastLabels = {
-  dismiss: 'Dismiss notification',
+  dismiss: 'Close',
 };
 
 export interface ToastProviderLabels {

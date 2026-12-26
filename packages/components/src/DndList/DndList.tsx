@@ -4,6 +4,7 @@ import { DragIndicatorIcon } from '@superuikit/icons/DragIndicatorIcon';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { KeyboardArrowUpIcon } from '@superuikit/icons/KeyboardArrowUpIcon';
 import { useAnnouncer } from '../announcer';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type DndListLabels } from './DndList.labels';
 import { scrollNearEdge } from './scrollNearEdge';
 import './DndList.css';
@@ -87,7 +88,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
   },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('dndList', DEFAULT_LABELS, labels);
   const announce = useAnnouncer();
   const helpId = useId();
   const rootRef = useRef<HTMLUListElement>(null);
@@ -350,7 +351,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
               type="button"
               className="superui-dnd-list__handle"
               aria-label={words.reorder(name)}
-              aria-roledescription="sortable"
+              aria-roledescription={words.sortable}
               aria-describedby={helpId}
               onKeyDown={(e) => handleKeyDown(e, index)}
               onClick={(e) => handleHandleClick(e, index)}

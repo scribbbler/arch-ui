@@ -26,7 +26,8 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { Tag } from '../Tag';
 import { useTopLayer } from '../top-layer/useTopLayer';
-import { defaultComboboxLabels, type ComboboxLabels } from './Combobox.labels';
+import { useWords } from '../Locale/useWords';
+import { COMBOBOX_WORDS, type ComboboxLabels } from './Combobox.labels';
 import {
   filterByLabel,
   groupOptions,
@@ -262,7 +263,7 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
     disabled: disabledProp,
     readOnly: readOnlyProp,
     required: requiredProp,
-    placeholder = 'Select...',
+    placeholder: givenPlaceholder,
     size = 'default',
     positive: positiveProp = false,
     error: errorProp = false,
@@ -286,7 +287,8 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
   },
   ref
 ) {
-  const labels = { ...defaultComboboxLabels, ...labelsProp };
+  const labels = useWords('combobox', COMBOBOX_WORDS, labelsProp);
+  const placeholder = givenPlaceholder ?? labels.placeholder;
   const field = useField({
     id: idProp,
     disabled: disabledProp,

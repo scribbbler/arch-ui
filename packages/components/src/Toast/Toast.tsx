@@ -9,11 +9,11 @@ import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
 import { LoadingMark } from '../autoClose/LoadingMark';
 import { useAutoClose } from '../autoClose/useAutoClose';
 import { useMessageStack, type MessageHandle } from '../autoClose/useMessageStack';
 import { Portal } from '../Portal';
+import { useWords } from '../Locale/useWords';
 import {
   DEFAULT_TOAST_LABELS,
   DEFAULT_PROVIDER_LABELS,
@@ -136,8 +136,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   },
   ref
 ) {
-  const locale = useLocale();
-  const mergedLabels = { ...DEFAULT_TOAST_LABELS, dismiss: locale.toast.close, ...labels };
+  const mergedLabels = useWords('toast', DEFAULT_TOAST_LABELS, labels);
   const { elementRef, isExiting, dismiss, pauseHandlers } = useAutoClose<HTMLDivElement>({
     duration,
     content: [title, description, variant, isLoading].join('|'),
@@ -210,7 +209,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
  * </ToastProvider>
  */
 function ToastProvider({ position = 'top-right', labels, children }: ToastProviderProps) {
-  const mergedProviderLabels = { ...DEFAULT_PROVIDER_LABELS, ...labels };
+  const mergedProviderLabels = useWords('toast', DEFAULT_PROVIDER_LABELS, labels);
   const { items: toasts, add: addToast, remove: removeToast } = useMessageStack<ToastOptions>('toast');
 
   const containerClasses = [

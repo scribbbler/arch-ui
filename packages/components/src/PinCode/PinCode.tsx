@@ -6,6 +6,7 @@ import { useClearWithParent } from '../field/useClearWithParent';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormControl } from '../FormControl';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_PIN_CODE_LABELS, type PinCodeLabels } from './PinCode.labels';
 import './PinCode.css';
 
@@ -111,7 +112,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   },
   ref
 ) {
-  const labels = { ...DEFAULT_PIN_CODE_LABELS, ...labelsProp };
+  const labels = useWords('pinCode', DEFAULT_PIN_CODE_LABELS, labelsProp);
   const {
     id,
     disabled,

@@ -7,6 +7,8 @@ import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useWords } from '../Locale/useWords';
+import { SELECT_WORDS } from './Select.labels';
 import './Select.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -98,7 +100,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     incomplete = false,
     loading = false,
     preloading = false,
-    loadingLabel = 'Loading',
+    loadingLabel,
     id: idProp,
     'aria-describedby': ariaDescribedByProp,
     'aria-invalid': ariaInvalidProp,
@@ -131,6 +133,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     'aria-labelledby': rest['aria-labelledby'],
     'aria-describedby': ariaDescribedByProp,
   });
+  const words = useWords('select', SELECT_WORDS, { loading: loadingLabel });
   const loadingId = useId();
   const ariaDescribedBy =
     [describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined;
@@ -216,7 +219,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
       )}
       {loading && (
         <span id={loadingId}>
-          <VisuallyHidden>{loadingLabel}</VisuallyHidden>
+          <VisuallyHidden>{words.loading}</VisuallyHidden>
         </span>
       )}
     </div>

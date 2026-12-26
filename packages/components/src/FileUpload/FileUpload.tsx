@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { useField } from '../field/useField';
+import { useWords } from '../Locale/useWords';
 import { checkFiles, type FileRejection } from './checkFiles';
 import { FileList, type FileUploadItem, type FileUploadLayout } from './FileList';
 import { DEFAULT_LABELS, type FileUploadLabels } from './FileUpload.labels';
@@ -122,7 +123,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
   },
   ref
 ) {
-  const mergedLabels = { ...DEFAULT_LABELS, ...labels };
+  const mergedLabels = useWords('fileupload', DEFAULT_LABELS, labels);
   const { id, disabled, readOnly, required, invalid, describedBy } = useField({
     id: idProp,
     disabled: disabledProp,

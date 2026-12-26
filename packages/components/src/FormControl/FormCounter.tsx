@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useRef } from 'react';
 import { useAnnouncer } from '../announcer';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { useFormMessage } from './FormControl';
 import { DEFAULT_FORM_COUNTER_LABELS, type FormCounterLabels } from './FormControl.labels';
 
@@ -37,7 +38,7 @@ const FormCounter = forwardRef<HTMLDivElement, FormCounterProps>(function FormCo
   { count, max, announceFrom = Math.ceil(max / 10), labels: labelsProp, className },
   ref
 ) {
-  const labels = { ...DEFAULT_FORM_COUNTER_LABELS, ...labelsProp };
+  const labels = useWords('formCounter', DEFAULT_FORM_COUNTER_LABELS, labelsProp);
   const left = max - count;
   const isOver = left < 0;
   const message = isOver ? labels.over(-left) : labels.left(left);

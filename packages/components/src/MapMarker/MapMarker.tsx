@@ -11,6 +11,7 @@ import { MapText } from '../map-position/MapText';
 import { useMapDrag } from '../map-position/useMapDrag';
 import { getOwnColorStyle, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type MapMarkerLabels } from './MapMarker.labels';
 import './MapMarker.css';
 
@@ -174,7 +175,7 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
   },
   ref
 ) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useWords('mapMarker', DEFAULT_LABELS, labelsProp);
   const hintId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const checkedRef = useOwnColorCheck('MapMarker', colors, rootRef);

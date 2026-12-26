@@ -12,7 +12,7 @@ import {
   numbersWidth,
   tickCount,
 } from './Axis';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { readCell, toHeading, toNumber, type ChartRow, type ChartSeries } from './data';
 import { withUnit } from './describe';
 import { useNumbers, useTimeZone } from './format';
@@ -87,7 +87,7 @@ export const WaterfallChart = forwardRef<HTMLElement, WaterfallChartProps>(funct
   { data, x, xName = toHeading(x), y, total = 'total', showValues, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const numbers = useNumbers(format, locale);
   const zone = useTimeZone();
   const patternId = usePatternId();

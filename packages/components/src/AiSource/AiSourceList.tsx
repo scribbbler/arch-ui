@@ -2,6 +2,7 @@ import React, { forwardRef, useId, useState } from 'react';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { LinkOffIcon } from '@superuikit/icons/LinkOffIcon';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AiSourceLabels } from './AiSource.labels';
 import { isSafeAiLink } from './isSafeAiLink';
 import './AiSource.css';
@@ -111,7 +112,7 @@ const AiSourceList = forwardRef<HTMLElement, AiSourceListProps>(function AiSourc
   { items, label, labels, className, ...rest },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('aiSource', DEFAULT_LABELS, labels);
   const id = useId();
   if (items.length === 0) return null;
 

@@ -5,6 +5,7 @@ import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type SystemBannerLabels } from './SystemBanner.labels';
 import './SystemBanner.css';
 
@@ -87,7 +88,7 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
   const role =
     variant === 'error' || variant === 'warning' ? 'alert' : 'status';
 
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('systemBanner', DEFAULT_LABELS, labels);
   const resolvedIcon = icon === true ? defaultIcons[variant] : icon;
   const actions = [
     { text: actionLabel, onAction },

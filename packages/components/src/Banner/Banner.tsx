@@ -5,6 +5,7 @@ import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type BannerLabels } from './Banner.labels';
 import './Banner.css';
 
@@ -92,7 +93,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     variant === 'danger' || variant === 'warning' ? 'alert' : 'status';
 
   const resolvedIcon = icon === undefined ? defaultIcons[variant] : icon;
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('banner', DEFAULT_LABELS, labels);
   const actions = [
     { text: actionText, onClick: onAction },
     { text: secondaryActionText, onClick: onSecondaryAction },

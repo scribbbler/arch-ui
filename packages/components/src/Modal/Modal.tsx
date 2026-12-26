@@ -13,7 +13,7 @@ import {
 } from '../FocusTrap';
 import { RequestCloseContext, useAskBeforeClose, type UnsavedChangesProps } from '../OverlayCloseButton';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type ModalLabels } from './Modal.labels';
 import './Modal.css';
 
@@ -97,10 +97,9 @@ const ModalHeader = forwardRef<HTMLElement, ModalHeaderProps>(function ModalHead
   { children, onClose, labels },
   ref
 ) {
-  const locale = useLocale();
   const ctx = React.useContext(ModalContext);
   const requestClose = React.useContext(RequestCloseContext);
-  const mergedLabels = { ...DEFAULT_LABELS, close: locale.modal.close, ...labels };
+  const mergedLabels = useWords('modal', DEFAULT_LABELS, labels);
 
   return (
     <header ref={ref} className="superui-modal__header">

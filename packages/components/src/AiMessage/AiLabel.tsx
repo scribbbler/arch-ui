@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS } from './AiMessage.labels';
 import './AiMessage.css';
 
@@ -16,12 +17,13 @@ export interface AiLabelProps extends React.HTMLAttributes<HTMLSpanElement> {
  * <p><AiLabel /> Suggested title: Wheel throwing for beginners</p>
  */
 const AiLabel = forwardRef<HTMLSpanElement, AiLabelProps>(function AiLabel(
-  { children = DEFAULT_LABELS.ai, className, ...rest },
+  { children, className, ...rest },
   ref
 ) {
+  const { ai } = useWords('aiMessage', DEFAULT_LABELS);
   return (
     <span {...rest} ref={ref} className={['superui-ai-label', className].filter(Boolean).join(' ')}>
-      {children}
+      {children === undefined ? ai : children}
     </span>
   );
 });

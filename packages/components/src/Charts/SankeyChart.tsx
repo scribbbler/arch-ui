@@ -1,6 +1,6 @@
 import { forwardRef, useCallback } from 'react';
 import { createFlip, lineHeightOf } from './Axis';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { readCell, readText, toHeading, toNumber, type ChartRow, type ChartSeries } from './data';
 import { withUnit } from './describe';
 import { amountOf, placeStops, planFlow, type Flow } from './flow';
@@ -74,7 +74,7 @@ export const SankeyChart = forwardRef<HTMLElement, SankeyChartProps>(function Sa
   { data, from, fromName = toHeading(from), to, toName = toHeading(to), y, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const numbers = useNumbers(format, locale);
   const patternId = usePatternId();
 

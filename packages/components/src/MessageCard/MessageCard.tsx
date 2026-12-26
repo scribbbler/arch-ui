@@ -2,6 +2,7 @@ import React, { forwardRef, useId } from 'react';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button, type ButtonKind } from '../Button';
 import { getOwnColorStyle, OWN_COLORS_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type MessageCardLabels } from './MessageCard.labels';
 import './MessageCard.css';
 
@@ -91,6 +92,7 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
   ref
 ) {
   const rootRef = useOwnColorCheck('MessageCard', colors, ref);
+  const words = useWords('messageCard', DEFAULT_LABELS, labels);
   const headingId = useId();
   const Heading = `h${level}` as const;
   const classes = [
@@ -168,7 +170,7 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
             'superui-message-card__close',
             image && imagePlacement !== 'start' && 'superui-message-card__close--on-image',
           ].filter(Boolean).join(' ')}
-          aria-label={labels?.close ?? DEFAULT_LABELS.close}
+          aria-label={words.close}
           aria-describedby={heading ? headingId : undefined}
           startEnhancer={<CloseIcon />}
           onClick={onClose}

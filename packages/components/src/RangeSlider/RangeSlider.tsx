@@ -1,6 +1,7 @@
 import React, { forwardRef, useRef, useState } from 'react';
 import { useField } from '../field/useField';
 import { useFormReset } from '../field/useFormReset';
+import { useWords } from '../Locale/useWords';
 import { defaultRangeSliderLabels, type RangeSliderLabels } from './RangeSlider.labels';
 import {
   SliderEnd,
@@ -93,7 +94,7 @@ const RangeSlider = forwardRef<HTMLDivElement, RangeSliderProps>(function RangeS
   },
   ref
 ) {
-  const labels = { ...defaultRangeSliderLabels, ...labelsProp };
+  const labels = useWords('rangeSlider', defaultRangeSliderLabels, labelsProp);
   const { id, disabled, readOnly, invalid, describedBy, labelledBy } = useField({
     id: idProp,
     disabled: disabledProp,

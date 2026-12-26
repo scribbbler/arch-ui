@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useRef } from 'react';
 import { useAnnouncer } from '../announcer';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_PROGRESS_LABELS, type ProgressLabels } from './ProgressCircle.labels';
 import type { Accent } from '../Theme';
 import { CircleView, PillView, type ProgressSize, type ProgressStatus } from './ProgressViews';
@@ -60,7 +61,7 @@ function useProgress({
   labels,
   isUnknown = false,
 }: Pick<ProgressBaseProps, 'label' | 'value' | 'status' | 'isAnnounced' | 'labels'> & { isUnknown?: boolean }) {
-  const text = { ...DEFAULT_PROGRESS_LABELS, ...labels };
+  const text = useWords('progressCircle', DEFAULT_PROGRESS_LABELS, labels);
   const percent = Math.min(100, Math.max(0, value || 0));
   const status = statusProp ?? (percent === 100 && !isUnknown ? 'done' : 'active');
   /* Rounds down, so 99.6 doesn't look finished. */

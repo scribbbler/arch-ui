@@ -8,6 +8,7 @@ import { Heading } from '../Heading';
 import { Paragraph } from '../Paragraph';
 import { Skeleton } from '../Skeleton';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type EmptyStateLabels } from './EmptyState.labels';
 import './EmptyState.css';
 
@@ -81,7 +82,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptySta
   ref
 ) {
   const icon = iconProp === undefined ? ICONS[kind] : iconProp;
-  const { loading } = { ...DEFAULT_LABELS, ...labels };
+  const { loading } = useWords('emptyState', DEFAULT_LABELS, labels);
   const announce = useAnnouncer();
   const textRef = useRef<HTMLDivElement>(null);
   const announcedRef = useRef('');

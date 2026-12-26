@@ -6,6 +6,7 @@ import { getFocusableElements, isTopmost, registerTrap, useOverlayEscape, useScr
 import { Heading } from '../Heading';
 import { isSamePlace, placeByTrigger, useFollowTrigger, type Place, type Side } from '../placement/placeByTrigger';
 import { Portal } from '../Portal';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_TOUR_LABELS, type TourLabels } from './Tour.labels';
 import './Tour.css';
 
@@ -119,7 +120,7 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
   { steps, onClose, step: stepProp, defaultStep = 0, onStepChange, showDontShowAgain = false, isBlocking = false, labels, className, onKeyDown, ...rest },
   ref
 ) {
-  const text = { ...DEFAULT_TOUR_LABELS, ...labels };
+  const text = useWords('tour', DEFAULT_TOUR_LABELS, labels);
   const id = useId();
   const [ownStep, setOwnStep] = useState(defaultStep);
   const [dontShowAgain, setDontShowAgain] = useState(false);

@@ -3,6 +3,8 @@ import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useTileGroup } from '../TileGroup/tileGroupContext';
+import { useWords } from '../Locale/useWords';
+import { DEFAULT_LABELS, type TileLabels } from './Tile.labels';
 import './Tile.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -43,10 +45,7 @@ export interface TileProps {
   /** A badge, an arrow or a tick at the end. Only to look at: the whole tile is one control. */
   endContent?: React.ReactNode;
   /** Override default labels for internationalisation. */
-  labels?: Partial<{
-    /** Said to people who use a screen reader. */
-    loading: string;
-  }>;
+  labels?: Partial<TileLabels>;
   /** Tile content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -96,6 +95,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
 ) {
   const group = useTileGroup();
   const [ownSelected, setOwnSelected] = useState(defaultSelected ?? false);
+  const words = useWords('tile', DEFAULT_LABELS, labels);
   const isChoice = group !== null && value !== undefined;
   const isAction = !isChoice && (href !== undefined || onClick !== undefined);
   const selected = isChoice ? group.values.includes(value) : (selectedProp ?? ownSelected) && !isAction;
@@ -148,7 +148,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
           <span aria-hidden="true">
             <Spinner size="xs" />
           </span>
-          <VisuallyHidden>{labels?.loading ?? 'Loading'}</VisuallyHidden>
+          <VisuallyHidden>{words.loading}</VisuallyHidden>
         </span>
       ) : (
         isChoice && (

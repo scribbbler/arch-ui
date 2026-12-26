@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type SpinnerLabels } from './Spinner.labels';
 import './Spinner.css';
 
@@ -40,7 +41,7 @@ const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   },
   ref
 ) {
-  const mergedLabels = { ...DEFAULT_LABELS, ...labels };
+  const mergedLabels = useWords('spinner', DEFAULT_LABELS, labels);
   const resolvedAriaLabel = ariaLabel ?? mergedLabels.loading;
   const classes = [
     'superui-spinner',

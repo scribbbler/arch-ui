@@ -2,11 +2,12 @@ import React, { forwardRef, useRef } from 'react';
 import { ArrowDownwardIcon } from '@superuikit/icons/ArrowDownwardIcon';
 import { ArrowUpwardIcon } from '@superuikit/icons/ArrowUpwardIcon';
 import { SwapVertIcon } from '@superuikit/icons/SwapVertIcon';
-import { useLocale } from '../Locale';
 import { Skeleton } from '../Skeleton';
 import type { SortDirection } from '../table-data';
 import { useScrollRegion } from '../table-scroll/useScrollRegion';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
+import { TABLE_LOADING, type TableLoadingRowsLabels } from './Table.labels';
 import './Table.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -85,11 +86,6 @@ export interface TableLoadingRowsProps {
   rows?: number;
   /** Replaces the built-in words. */
   labels?: Partial<TableLoadingRowsLabels>;
-}
-
-export interface TableLoadingRowsLabels {
-  /** Read by screen readers. */
-  loading: string;
 }
 
 export interface TableEmptyRowProps {
@@ -228,8 +224,7 @@ const Td = forwardRef<HTMLTableCellElement, TdProps>(function Td(
 
 /** TableLoadingRows — placeholder rows while the real ones load. Goes in Tbody. */
 function TableLoadingRows({ columns, rows = 3, labels }: TableLoadingRowsProps) {
-  const locale = useLocale();
-  const { loading } = { loading: locale.datatable.loadingState, ...labels };
+  const { loading } = useWords('datatable', TABLE_LOADING, labels);
   return Array.from({ length: rows }, (_, row) => (
     /* Only the first row says something. The others would be read as empty cells. */
     <tr key={row} className="superui-tr superui-tr--placeholder" aria-hidden={row > 0 || undefined}>

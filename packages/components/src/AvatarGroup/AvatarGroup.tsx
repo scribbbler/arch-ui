@@ -1,4 +1,6 @@
 import React, { forwardRef, Children } from 'react';
+import { useWords } from '../Locale/useWords';
+import { AVATAR_GROUP_WORDS } from './AvatarGroup.labels';
 import './AvatarGroup.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -46,6 +48,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
     },
     ref
   ) {
+    const { more } = useWords('avatarGroup', AVATAR_GROUP_WORDS);
     const allChildren = Children.toArray(children);
     const hasMax = typeof max === 'number' && max > 0;
     const visibleChildren = hasMax ? allChildren.slice(0, max) : allChildren;
@@ -74,7 +77,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
         {overflowCount > 0 && (
           <span
             className="superui-avatar-group__overflow"
-            aria-label={`${overflowCount} more`}
+            aria-label={more(overflowCount)}
             role="img"
           >
             +{overflowCount}

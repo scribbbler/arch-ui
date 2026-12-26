@@ -7,6 +7,7 @@ import { useFormReset } from '../field/useFormReset';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { useField } from '../field/useField';
 import { Button } from '../Button';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type StepperLabels } from './Stepper.labels';
 import './Stepper.css';
 
@@ -118,7 +119,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     }
   };
 
-  const text = { ...DEFAULT_LABELS, ...labels };
+  const text = useWords('stepper', DEFAULT_LABELS, labels);
   const announce = useAnnouncer();
   /* What people are typing. The app only hears about it when they are done. */
   const [draft, setDraft] = useState<string | null>(null);

@@ -1,5 +1,6 @@
-import React, { createContext, useCallback, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useState } from 'react';
 import { Dialog } from '../Dialog';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_UNSAVED_CHANGES_LABELS, type UnsavedChangesLabels } from './OverlayCloseButton.labels';
 
 /* Asks before people lose what they changed in a Modal, Drawer or Sheet.
@@ -43,7 +44,7 @@ export function useAskBeforeClose({ isOpen, onClose, hasUnsavedChanges, labels }
     [hasUnsavedChanges, onClose]
   );
 
-  const words = useMemo(() => ({ ...DEFAULT_UNSAVED_CHANGES_LABELS, ...labels }), [labels]);
+  const words = useWords('unsavedChanges', DEFAULT_UNSAVED_CHANGES_LABELS, labels);
 
   const question = pending && (
     <Dialog

@@ -18,8 +18,8 @@ export {
   type TdProps,
   type TableSortButtonProps,
   type TableLoadingRowsProps,
-  type TableLoadingRowsLabels,
   type TableEmptyRowProps,
 } from './Table';
+export type { TableLoadingRowsLabels } from './Table.labels';
 export { TableColumnFilter, type TableColumnFilterProps } from './TableColumnFilter';
 export type { TableColumnFilterLabels } from './TableColumnFilter.labels';

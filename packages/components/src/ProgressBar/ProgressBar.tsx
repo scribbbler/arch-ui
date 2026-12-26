@@ -2,6 +2,7 @@ import React, { forwardRef, useEffect, useId, useRef } from 'react';
 import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { useAnnouncer } from '../announcer';
 import type { Accent } from '../Theme';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_PROGRESS_BAR_LABELS, type ProgressBarLabels } from './ProgressBar.labels';
 import './ProgressBar.css';
 
@@ -88,7 +89,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
   },
   ref
 ) {
-  const text = { ...DEFAULT_PROGRESS_BAR_LABELS, ...labels };
+  const text = useWords('progressBar', DEFAULT_PROGRESS_BAR_LABELS, labels);
   const clamped = Math.min(max, Math.max(min, value));
   const share = max > min ? (clamped - min) / (max - min) : 0;
   const percent = share * 100;

@@ -3,6 +3,7 @@ import { Heading, type HeadingProps } from '../Heading';
 import { Paragraph } from '../Paragraph';
 import { Skeleton } from '../Skeleton';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type SectionHeadingLabels } from './SectionHeading.labels';
 import './SectionHeading.css';
 
@@ -63,7 +64,7 @@ const SectionHeading = forwardRef<HTMLDivElement, SectionHeadingProps>(function 
   },
   ref
 ) {
-  const { loading } = { ...DEFAULT_LABELS, ...labels };
+  const { loading } = useWords('sectionHeading', DEFAULT_LABELS, labels);
   const classes = ['superui-section-heading', `superui-section-heading--${size}`, className]
     .filter(Boolean)
     .join(' ');

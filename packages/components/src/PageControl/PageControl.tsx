@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { isRtl } from '../motion/isRtl';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type PageControlLabels } from './PageControl.labels';
 import './PageControl.css';
 
@@ -82,7 +83,7 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
     if (btn) btn.focus();
   }, []);
 
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('pageControl', DEFAULT_LABELS, labels);
 
   /* The dots in view, with the current page in the middle where possible. */
   const count = Math.min(numPages, Math.max(1, maxDots ?? numPages));

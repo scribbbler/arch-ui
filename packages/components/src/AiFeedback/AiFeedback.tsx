@@ -5,6 +5,7 @@ import { ThumbUpIcon } from '@superuikit/icons/ThumbUpIcon';
 import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { Textarea } from '../Textarea';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AiFeedbackLabels } from './AiFeedback.labels';
 import './AiFeedback.css';
 
@@ -47,7 +48,7 @@ const AiFeedback = forwardRef<HTMLDivElement, AiFeedbackProps>(function AiFeedba
   { value, defaultValue = null, onChange, onComment, disabled = false, labels, className, ...rest },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('aiFeedback', DEFAULT_LABELS, labels);
   const id = useId();
   const announce = useAnnouncer();
   const [innerValue, setInnerValue] = useState<AiFeedbackValue | null>(defaultValue);

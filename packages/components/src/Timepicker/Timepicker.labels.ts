@@ -19,6 +19,12 @@ export interface TimepickerLabels extends TimeColumnLabels {
   length: (hours: number, minutes: number) => string;
 }
 
+/** With the words that a prop of its own changes. */
+export interface TimepickerWords extends TimepickerLabels {
+  /** Shown while the field is empty. */
+  placeholder: string;
+}
+
 export const DEFAULT_TIMEPICKER_LABELS: TimepickerLabels = {
   open: 'Open the list of times',
   options: 'Time options',
@@ -31,4 +37,9 @@ export const DEFAULT_TIMEPICKER_LABELS: TimepickerLabels = {
   tooEarly: (first) => `Choose ${first} or later`,
   tooLate: (last) => `Choose ${last} or earlier`,
   length: (hours, minutes) => [hours && `${hours} h`, minutes && `${minutes} min`].filter(Boolean).join(' '),
+};
+
+export const TIMEPICKER_WORDS: TimepickerWords = {
+  ...DEFAULT_TIMEPICKER_LABELS,
+  placeholder: 'Select time',
 };

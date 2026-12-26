@@ -15,6 +15,7 @@ import { AiChatFocusContext } from '../ai-chat-focus/chatFocus';
 import { Button } from '../Button';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AiPromptLabels } from './AiPrompt.labels';
 import './AiPrompt.css';
 
@@ -83,7 +84,7 @@ const AiPrompt = forwardRef<HTMLTextAreaElement, AiPromptProps>(function AiPromp
   },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('aiPrompt', DEFAULT_LABELS, labels);
   const autoId = useId();
   const id = idProp ?? autoId;
   const [innerValue, setInnerValue] = useState(defaultValue);

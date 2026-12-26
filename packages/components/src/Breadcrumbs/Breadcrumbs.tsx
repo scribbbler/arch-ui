@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
-import { useLocale } from '../Locale';
+import { useWords } from '../Locale/useWords';
+import { BREADCRUMBS_WORDS } from './Breadcrumbs.labels';
 import './Breadcrumbs.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -27,7 +28,7 @@ export interface BreadcrumbsProps {
 /**
  * Breadcrumbs
  *
- * Renders an accessible breadcrumb trail inside a `<nav>`. Its name comes from the locale:
+ * Renders an accessible breadcrumb trail inside a `<nav>`. Its name is one of our words:
  * "Breadcrumbs navigation" in English. An earlier item without an address is plain text.
  * The last item is always the current page: it renders as a `<span>` with
  * `aria-current="page"` rather than a link. Separator elements are `aria-hidden`
@@ -46,11 +47,11 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrum
   { items, separator = '/', hasLastSeparator = false, className },
   ref
 ) {
-  const locale = useLocale();
+  const { ariaLabel } = useWords('breadcrumbs', BREADCRUMBS_WORDS);
   const classes = ['superui-breadcrumbs', className].filter(Boolean).join(' ');
 
   return (
-    <nav ref={ref} aria-label={locale.breadcrumbs.ariaLabel} className={classes}>
+    <nav ref={ref} aria-label={ariaLabel} className={classes}>
       <ol className="superui-breadcrumbs__list">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

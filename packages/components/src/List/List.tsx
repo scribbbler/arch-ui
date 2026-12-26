@@ -1,6 +1,7 @@
 import React, { cloneElement, forwardRef, useId } from 'react';
 import { Skeleton } from '../Skeleton';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type ListLabels } from './List.labels';
 import './List.css';
 
@@ -126,6 +127,7 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
     { variant = 'none', as, isLoading = false, loadingRows = 3, labels, children, className },
     ref
   ) {
+    const words = useWords('list', DEFAULT_LABELS, labels);
     const Tag = as ?? (variant === 'number' ? 'ol' : 'ul');
     const classes = ['superui-list', `superui-list--${variant}`, className]
       .filter(Boolean)
@@ -135,7 +137,7 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
       <Tag ref={ref as any} className={classes} aria-busy={isLoading || undefined}>
         {isLoading
           ? Array.from({ length: loadingRows }, (_, i) => (
-              <LoadingRow key={i} label={i === 0 ? { ...DEFAULT_LABELS, ...labels }.loading : undefined} />
+              <LoadingRow key={i} label={i === 0 ? words.loading : undefined} />
             ))
           : children}
       </Tag>
@@ -207,7 +209,7 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
   const contentId = `${ownId}content`;
 
   if (isLoading) {
-    const { loading } = { ...DEFAULT_LABELS, ...labels };
+    const { loading } = useWords('list', DEFAULT_LABELS, labels);
     return <LoadingRow ref={ref} label={loading} hasArtwork={Boolean(artwork)} className={className} />;
   }
 

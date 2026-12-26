@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { AiLabel } from '../AiMessage';
 import { AiSuggestions } from '../AiPrompt';
 import { EmptyState } from '../EmptyState';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_START_LABELS, type AiStartLabels } from './AiChat.labels';
 import './AiChat.css';
 
@@ -34,7 +35,7 @@ const AiStart = forwardRef<HTMLDivElement, AiStartProps>(function AiStart(
   { title, description, suggestions = [], onSelect, level = 2, children, labels, className, ...rest },
   ref
 ) {
-  const words = { ...DEFAULT_START_LABELS, ...labels };
+  const words = useWords('aiStart', DEFAULT_START_LABELS, labels);
   return (
     <div {...rest} ref={ref} className={['superui-ai-start', className].filter(Boolean).join(' ')}>
       <AiLabel className="superui-ai-start__label">{words.ai}</AiLabel>

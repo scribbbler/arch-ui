@@ -4,7 +4,8 @@ import { useAnnouncer } from '../announcer';
 import { Tag, type TagSize, type TagVariant } from '../Tag';
 import { Button } from '../Button';
 import type { OwnColors } from '../own-colors/ownColors';
-import { DEFAULT_LABELS, type TagGroupLabels } from './TagGroup.labels';
+import { useWords } from '../Locale/useWords';
+import { TAG_GROUP_WORDS, type TagGroupLabels } from './TagGroup.labels';
 import '../scroll-row/scroll-row.css';
 import './TagGroup.css';
 
@@ -90,7 +91,7 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
     tags,
     onRemove,
     onAdd,
-    addLabel = 'Add',
+    addLabel,
     disabled = false,
     selectionMode,
     selected,
@@ -104,7 +105,7 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
   },
   ref
 ) {
-  const text = { ...DEFAULT_LABELS, ...labels };
+  const text = useWords('tagGroup', TAG_GROUP_WORDS, labels);
   const [ownSelected, setOwnSelected] = useState(defaultSelected);
   const chosen = selected ?? ownSelected;
 
@@ -191,7 +192,7 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
           disabled={disabled}
           startEnhancer={<AddIcon />}
         >
-          {addLabel}
+          {addLabel ?? text.add}
         </Button>
       )}
     </div>

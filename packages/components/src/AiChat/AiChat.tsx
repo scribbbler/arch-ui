@@ -2,6 +2,7 @@ import React, { forwardRef, useMemo, useRef } from 'react';
 import { ArrowDownwardIcon } from '@superuikit/icons/ArrowDownwardIcon';
 import { AiChatFocusContext, type AiChatFocus } from '../ai-chat-focus/chatFocus';
 import { Button } from '../Button';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AiChatLabels } from './AiChat.labels';
 import { useFollowLatest } from './useFollowLatest';
 import './AiChat.css';
@@ -41,7 +42,7 @@ const AiChat = forwardRef<HTMLDivElement, AiChatProps>(function AiChat(
   { label, children, start, prompt, labels, className, ...rest },
   ref
 ) {
-  const words = { ...DEFAULT_LABELS, ...labels };
+  const words = useWords('aiChat', DEFAULT_LABELS, labels);
   const logRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const promptRef = useRef<HTMLTextAreaElement | null>(null);

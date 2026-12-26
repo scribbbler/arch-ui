@@ -8,6 +8,7 @@ import { Spinner } from '../Spinner';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useLanguage } from '../language/useLanguage';
+import { useWords } from '../Locale/useWords';
 import { CountryMenu } from './CountryMenu';
 import { COUNTRY_DIAL_CODES, getCountries } from './countries';
 import { DEFAULT_LABELS, type PhoneInputLabels } from './PhoneInput.labels';
@@ -144,7 +145,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   },
   ref
 ) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useWords('phoneInput', DEFAULT_LABELS, labelsProp);
   const placeholder = placeholderProp ?? labels.phoneNumber;
   const {
     id,

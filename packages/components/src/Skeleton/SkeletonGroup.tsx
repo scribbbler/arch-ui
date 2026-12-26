@@ -1,16 +1,11 @@
 import React, { createContext, forwardRef, useContext, useEffect, useRef } from 'react';
 import { useAnnouncer } from '../announcer';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
+import { DEFAULT_LABELS, type SkeletonGroupLabels } from './SkeletonGroup.labels';
 import './Skeleton.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
-
-export interface SkeletonGroupLabels {
-  /** Said when loading starts. */
-  loading: string;
-  /** Said when the content is there. */
-  loaded: string;
-}
 
 export interface SkeletonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Shows the placeholder. When it turns false, the children show. Defaults to true. */
@@ -24,8 +19,6 @@ export interface SkeletonGroupProps extends React.HTMLAttributes<HTMLDivElement>
   /** Replaces the built-in words. */
   labels?: Partial<SkeletonGroupLabels>;
 }
-
-const DEFAULT_LABELS: SkeletonGroupLabels = { loading: 'Loading', loaded: 'Loaded' };
 
 /* The outer group speaks for the groups inside it. */
 const IsInGroupContext = createContext(false);
@@ -47,7 +40,7 @@ const SkeletonGroup = forwardRef<HTMLDivElement, SkeletonGroupProps>(function Sk
   { isLoading = true, placeholder, children, isAnnounced = true, labels, className, ...rest },
   ref
 ) {
-  const text = { ...DEFAULT_LABELS, ...labels };
+  const text = useWords('skeletonGroup', DEFAULT_LABELS, labels);
   const isInGroup = useContext(IsInGroupContext);
   const isHeard = isAnnounced && !isInGroup;
 

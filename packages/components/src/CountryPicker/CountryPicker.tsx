@@ -2,6 +2,8 @@ import { forwardRef, useMemo, useState } from 'react';
 import { Combobox, type ComboboxProps } from '../Combobox';
 import { useLanguage } from '../language/useLanguage';
 import { getCountries, searchCountries } from '../PhoneInput/countries';
+import { useWords } from '../Locale/useWords';
+import { COUNTRY_PICKER_WORDS } from './CountryPicker.labels';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -47,6 +49,7 @@ const CountryPicker = forwardRef<HTMLDivElement, CountryPickerProps>(function Co
   { value, onChange, locale: givenLocale, countries, ...rest },
   ref
 ) {
+  const { placeholder } = useWords('countryPicker', COUNTRY_PICKER_WORDS);
   const [search, setSearch] = useState('');
   const locale = useLanguage(givenLocale);
   const codes = countries?.join();
@@ -59,7 +62,7 @@ const CountryPicker = forwardRef<HTMLDivElement, CountryPickerProps>(function Co
 
   return (
     <Combobox
-      placeholder="Choose a country"
+      placeholder={placeholder}
       {...rest}
       ref={ref}
       options={options}

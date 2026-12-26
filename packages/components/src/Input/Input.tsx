@@ -11,6 +11,7 @@ import { VisuallyHidden } from '../VisuallyHidden';
 import { clearField } from '../field/clearField';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_INPUT_LABELS, type InputLabels } from './Input.labels';
 import './Input.css';
 
@@ -135,7 +136,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     },
     [ref]
   );
-  const labels = { ...DEFAULT_INPUT_LABELS, ...labelsProp };
+  const labels = useWords('input', DEFAULT_INPUT_LABELS, labelsProp);
   const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
     id: idProp,
     disabled: disabledProp,

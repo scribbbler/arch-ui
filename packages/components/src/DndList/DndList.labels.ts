@@ -1,6 +1,8 @@
 export interface DndListLabels {
   /** The name of a handle. */
   reorder: (item: string) => string;
+  /** What a screen reader calls a handle, instead of a button. */
+  sortable: string;
   /** How to use a handle with a keyboard. Read after its name. */
   help: string;
   /** Said when a row is picked up with a keyboard. */
@@ -22,6 +24,7 @@ export interface DndListLabels {
 
 export const DEFAULT_LABELS: DndListLabels = {
   reorder: (item) => `Reorder ${item}`,
+  sortable: 'sortable',
   help: 'Use the up and down arrow keys to move. Or press Space to pick up, move, and press Space to drop. Escape puts it back.',
   pickedUp: (item, place, total) => `${item} picked up. It is ${place} of ${total}.`,
   moved: (item, place, total) => `${item} moved to ${place} of ${total}`,

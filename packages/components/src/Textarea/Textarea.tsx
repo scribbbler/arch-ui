@@ -9,6 +9,7 @@ import { VisuallyHidden } from '../VisuallyHidden';
 import { clearField } from '../field/clearField';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_TEXTAREA_LABELS, type TextareaLabels } from './Textarea.labels';
 import './Textarea.css';
 
@@ -115,7 +116,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref
   ) {
-    const labels = { ...DEFAULT_TEXTAREA_LABELS, ...labelsProp };
+    const labels = useWords('textarea', DEFAULT_TEXTAREA_LABELS, labelsProp);
     const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
       id: idProp,
       disabled: disabledProp,

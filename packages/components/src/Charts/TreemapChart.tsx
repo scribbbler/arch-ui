@@ -1,7 +1,7 @@
 import { forwardRef, useCallback } from 'react';
 import { createFlip, type Box } from './Axis';
 import { fillBox, inset } from './boxes';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { MAX_GROUPS, readCell, readText, toHeading, toNumber, toSeries, type ChartRow, type ChartSeries } from './data';
 import { withUnit } from './describe';
 import { useNumbers, useTimeZone } from './format';
@@ -95,7 +95,7 @@ export const TreemapChart = forwardRef<HTMLElement, TreemapChartProps>(function 
   { data, x, xName = toHeading(x), y, group, groupName = group && toHeading(group), format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const numbers = useNumbers(format, locale);
   const zone = useTimeZone();
   const patternId = usePatternId();

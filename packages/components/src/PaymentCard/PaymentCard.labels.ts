@@ -13,6 +13,12 @@ export interface PaymentCardLabels {
   brandNames: Partial<Record<CardType, string>>;
 }
 
+/** With the words that a prop of its own changes. */
+export interface PaymentCardWords extends PaymentCardLabels {
+  /** Shown while the field is empty. */
+  placeholder: string;
+}
+
 export const DEFAULT_PAYMENT_CARD_LABELS: PaymentCardLabels = {
   cardNumber: 'Credit card number',
   clear: 'Clear card number',
@@ -41,4 +47,9 @@ export const DEFAULT_PAYMENT_CARD_LABELS: PaymentCardLabels = {
     elo: 'Elo',
     uatp: 'UATP',
   },
+};
+
+export const PAYMENT_CARD_WORDS: PaymentCardWords = {
+  ...DEFAULT_PAYMENT_CARD_LABELS,
+  placeholder: 'Card number',
 };

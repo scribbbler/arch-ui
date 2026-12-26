@@ -18,7 +18,8 @@ import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import { getNearestTime, getTimeColumns } from '../wheel/columns';
 import { Wheel } from '../wheel/Wheel';
-import { DEFAULT_TIMEPICKER_LABELS, type TimepickerLabels } from './Timepicker.labels';
+import { useWords } from '../Locale/useWords';
+import { TIMEPICKER_WORDS, type TimepickerLabels } from './Timepicker.labels';
 import './Timepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -61,7 +62,7 @@ export interface TimepickerProps {
   clearable?: boolean;
   /** Words to translate or change. */
   labels?: Partial<TimepickerLabels>;
-  /** Placeholder text shown when no time is selected. Defaults to 'Select time', or to an example if people can type. */
+  /** Placeholder text shown when no time is selected. Defaults to text.placeholder, or to an example if people can type. */
   placeholder?: string;
   /** Disables the timepicker input. Also inherited from FormControl. */
   disabled?: boolean;
@@ -166,12 +167,12 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     setOpen(false);
   }
 
-  const text = { ...DEFAULT_TIMEPICKER_LABELS, ...labels };
+  const text = useWords('timepicker', TIMEPICKER_WORDS, labels);
   /* What people see follows the page. What the app gets doesn't, or it would change with the reader. */
   const language = useLanguage();
   const shownFormat = format ?? getHourFormat(language);
   const givenFormat = format ?? '12';
-  const placeholder = givenPlaceholder ?? (allowTyping ? formatTime(9 * 60, shownFormat) : 'Select time');
+  const placeholder = givenPlaceholder ?? (allowTyping ? formatTime(9 * 60, shownFormat) : text.placeholder);
   const errorId = useId();
   const popupId = useId();
   const start = toMinutes(startTime);

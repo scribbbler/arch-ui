@@ -3,6 +3,7 @@ import { Button } from '../Button';
 import { EmptyState } from '../EmptyState';
 import { Skeleton } from '../Skeleton';
 import { Table, Tbody, Td, Th, Thead, Tr } from '../Table';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_CHART_LABELS, type ChartLabels } from './Charts.labels';
 import type { ChartUnit } from './describe';
 import type { ChartNumberFormat } from './format';
@@ -72,7 +73,7 @@ type FrameProps = Omit<ChartBaseProps, 'labels' | 'format' | 'unit' | 'locale'> 
   aside?: React.ReactNode;
 };
 
-export const mergeLabels = (labels?: Partial<ChartLabels>): ChartLabels => ({ ...DEFAULT_CHART_LABELS, ...labels });
+export const useChartWords = (labels?: Partial<ChartLabels>): ChartLabels => useWords('charts', DEFAULT_CHART_LABELS, labels);
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 

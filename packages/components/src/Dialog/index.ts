@@ -6,3 +6,4 @@ export {
   type DialogSize,
   type DialogVariant,
 } from './Dialog';
+export { DIALOG_WORDS } from './Dialog.labels';

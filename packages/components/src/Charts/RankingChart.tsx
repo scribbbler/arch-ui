@@ -1,7 +1,7 @@
 import { forwardRef, useCallback } from 'react';
 import { placeAlong } from './along';
 import { bottomHeight, BottomLabels, createFlip, Label, labelSpace, lineHeightOf } from './Axis';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { toHeading, toLegend, toRuns, toSeries, type ChartColumns, type ChartRow } from './data';
 import { withUnit } from './describe';
 import { useNumbers, useTimeZone } from './format';
@@ -78,7 +78,7 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
   { data, x, xName = toHeading(x), y, order = 'most-first', timeZone, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const numbers = useNumbers(format, locale);
   /* Places are plain numbers, also when the amounts are money. */
   const plain = useNumbers(undefined, locale);

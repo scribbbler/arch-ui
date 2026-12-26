@@ -10,7 +10,7 @@ import {
   numbersWidth,
   tickCount,
 } from './Axis';
-import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
+import { ChartFrame, useChartWords, type ChartBaseProps } from './ChartFrame';
 import { readCell, toHeading, toNumber, type ChartRow } from './data';
 import { withUnit } from './describe';
 import { useNumbers } from './format';
@@ -51,7 +51,7 @@ export const Histogram = forwardRef<HTMLElement, HistogramProps>(function Histog
   { data, x, xName = toHeading(x), bins: wanted, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
-  const labels = mergeLabels(ownLabels);
+  const labels = useChartWords(ownLabels);
   const numbers = useNumbers(format, locale);
   const counts = useNumbers(undefined, locale);
   const patternId = usePatternId();

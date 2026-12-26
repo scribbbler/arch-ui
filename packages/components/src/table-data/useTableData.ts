@@ -1,5 +1,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { usePageLanguage } from '../language/useLanguage';
+import { useWords } from '../Locale/useWords';
+import { TABLE_ANSWERS } from './tableData.labels';
 import {
   createCellWriter,
   filterEntries,
@@ -178,10 +180,9 @@ export function useTableData<Row>(options: UseTableDataOptions<Row>): TableData<
     canSelectRow,
     isServerDriven = false,
     totalRows,
-    yes = 'Yes',
-    no = 'No',
   } = options;
 
+  const { yes, no } = useWords('datatable', TABLE_ANSWERS, options);
   const pageLanguage = usePageLanguage();
   const locale = options.locale ?? pageLanguage;
 

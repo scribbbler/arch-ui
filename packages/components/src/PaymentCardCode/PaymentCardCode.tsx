@@ -3,6 +3,8 @@ import { useInputMask } from '../input-mask';
 import { Input } from '../Input';
 import type { CardType } from '../PaymentCard';
 import { INPUT_SIZES, useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
+import { useWords } from '../Locale/useWords';
+import { PAYMENT_CARD_CODE_WORDS } from './PaymentCardCode.labels';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -30,10 +32,11 @@ const PaymentCardCode = forwardRef<HTMLInputElement, PaymentCardCodeProps>(
       cardType = 'unknown',
       size = 'default',
       error = false,
-      placeholder = 'CVC',
+      placeholder,
       ...rest
     } = props;
-    const name = useDefaultName('Security code', props);
+    const words = useWords('paymentCardCode', PAYMENT_CARD_CODE_WORDS, { placeholder });
+    const name = useDefaultName(words.securityCode, props);
     const hasFour = cardType === 'amex' || cardType === 'unknown';
     const { field } = useInputMask({
       mask: hasFour ? '0000' : '000',
@@ -49,7 +52,7 @@ const PaymentCardCode = forwardRef<HTMLInputElement, PaymentCardCodeProps>(
         ref={ref}
         size={INPUT_SIZES[size]}
         aria-label={name}
-        placeholder={placeholder}
+        placeholder={words.placeholder}
         autoComplete="cc-csc"
         {...field}
       />

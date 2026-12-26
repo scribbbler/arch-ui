@@ -9,7 +9,7 @@ import { AppProvider } from '.';
 
 function Reader() {
   const { dialog, modal } = useLocale();
-  return <p>{[useTheme()?.name, dialog.close, modal.close].join(', ')}</p>;
+  return <p>{[useTheme()?.name, dialog.confirm, modal.close].join(', ')}</p>;
 }
 const root = document.documentElement;
 
@@ -24,8 +24,8 @@ describe('AppProvider', () => {
   });
 
   it('gives words, and English for the rest', () => {
-    render(<AppProvider locale={{ dialog: { close: 'Schließen' } }}><Reader /></AppProvider>);
-    expect(screen.getByText('Super UI Light, Schließen, Close')).toBeInTheDocument();
+    render(<AppProvider locale={{ dialog: { confirm: 'Weiter' } }}><Reader /></AppProvider>);
+    expect(screen.getByText('Super UI Light, Weiter, Close')).toBeInTheDocument();
   });
 
   it('can style one part of a page', () => {
@@ -42,6 +42,6 @@ describe('AppProvider', () => {
   });
 
   it('renders on a server', () => {
-    expect(renderToString(<AppProvider theme={DarkTheme}><Reader /></AppProvider>)).toContain('Super UI Dark, Close, Close');
+    expect(renderToString(<AppProvider theme={DarkTheme}><Reader /></AppProvider>)).toContain('Super UI Dark, Confirm, Close');
   });
 });

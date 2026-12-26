@@ -11,6 +11,7 @@ import { Input } from '../Input';
 import { readTime } from '../motion/readTime';
 import { useMenuPlace } from '../placement/useMenuPlace';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_MENU_LABELS, type MenuLabels } from './Menu.labels';
 import {
   closesMenu,
@@ -182,10 +183,11 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
     const active = document.activeElement;
     if (active === document.body || listRef.current?.contains(active)) setBackTo(key);
   }, []);
+  const text = useWords('menu', DEFAULT_MENU_LABELS, labels);
   const reorder = useReorder({
     items,
     entries,
-    labels: { ...DEFAULT_MENU_LABELS, ...labels },
+    labels: text,
     onReorder,
     find: (key) => findItems(listRef.current).find((item) => item.dataset.key === key),
     focus: focusAfterMove,
@@ -340,7 +342,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
         {opensTab && (
           <span className="superui-menu__item-badge" id={`${id}-tab`}>
             <OpenInNewIcon className="superui-menu__item-tab" />
-            <VisuallyHidden>{labels.newTab ?? DEFAULT_MENU_LABELS.newTab}</VisuallyHidden>
+            <VisuallyHidden>{text.newTab}</VisuallyHidden>
           </span>
         )}
         {isSwitch(item) && (
@@ -425,7 +427,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
         {isOpen && (
           <Submenu
             items={item.items ?? []}
-            labels={{ empty: DEFAULT_MENU_LABELS.empty, ...labels }}
+            labels={{ empty: text.empty, ...labels }}
             density={density}
             linkComponent={LinkTag}
             title={item.label}
@@ -482,7 +484,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
             onKeyDown={(event) => handleKeyDown(event, () => onLeave?.(), false)}
           >
             <span className="superui-menu__item-icon"><ChevronLeftIcon className="superui-menu__item-chevron" /></span>
-            <span className="superui-menu__item-label">{labels.back ?? DEFAULT_MENU_LABELS.back}</span>
+            <span className="superui-menu__item-label">{text.back}</span>
           </li>
           <li className="superui-menu__group-header" role="presentation">{title}</li>
         </>
@@ -579,7 +581,7 @@ const SearchableMenu = forwardRef<HTMLUListElement, MenuListProps>(function Sear
   },
   ref
 ) {
-  const text = { ...DEFAULT_MENU_LABELS, ...labels };
+  const text = useWords('menu', DEFAULT_MENU_LABELS, labels);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const id = useId();

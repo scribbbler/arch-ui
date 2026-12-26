@@ -1,4 +1,4 @@
-import { DEFAULT_CALENDAR_LABELS, type CalendarLabels } from '../Calendar';
+import { DEFAULT_CALENDAR_LABELS, type CalendarLabels } from '../Calendar/Calendar.labels';
 
 export interface DatepickerLabels extends CalendarLabels {
   /** Name of the calendar that opens. */
@@ -37,8 +37,13 @@ export interface DatepickerLabels extends CalendarLabels {
   notAvailable: string;
 }
 
-export const DEFAULT_DATEPICKER_LABELS: DatepickerLabels = {
-  ...DEFAULT_CALENDAR_LABELS,
+/** Without the words of the calendar, which are its own. With one that a prop changes. */
+export interface DatepickerWords extends Omit<DatepickerLabels, keyof CalendarLabels> {
+  /** Shown while the field is empty. */
+  placeholder: string;
+}
+
+const ownLabels: Omit<DatepickerWords, 'placeholder'> = {
   calendar: 'Calendar',
   open: 'Open the calendar',
   clear: 'Clear the date',
@@ -61,3 +66,7 @@ export const DEFAULT_DATEPICKER_LABELS: DatepickerLabels = {
   tooLate: (last) => `Choose ${last} or earlier`,
   notAvailable: "This date isn't available",
 };
+
+export const DATEPICKER_WORDS: DatepickerWords = { ...ownLabels, placeholder: 'Select date' };
+
+export const DEFAULT_DATEPICKER_LABELS: DatepickerLabels = { ...DEFAULT_CALENDAR_LABELS, ...ownLabels };

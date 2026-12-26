@@ -7,6 +7,7 @@ import { Input } from '../Input';
 import { Popover } from '../Popover';
 import type { TableCategory } from '../table-data';
 import { simplify } from '../table-data/tableData';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_TABLE_COLUMN_FILTER_LABELS, type TableColumnFilterLabels } from './TableColumnFilter.labels';
 import './TableColumnFilter.css';
 
@@ -48,7 +49,7 @@ export const TableColumnFilter = forwardRef<HTMLButtonElement, TableColumnFilter
   { column, options, value, defaultValue = [], onChange, isSearchable = options.length > LONG_LIST, labels: ownLabels, className, onClick, ...rest },
   ref
 ) {
-  const labels = { ...DEFAULT_TABLE_COLUMN_FILTER_LABELS, ...ownLabels };
+  const labels = useWords('tableColumnFilter', DEFAULT_TABLE_COLUMN_FILTER_LABELS, ownLabels);
   const titleId = useId();
   const doneRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
