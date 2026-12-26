@@ -2,6 +2,6 @@
 "@superuikit/components": minor
 ---
 
-`Radio` works without a `RadioGroup`. Use `checked` with `onChange`, or `defaultChecked` to let the browser keep track. Give radios that belong together the same `name`. Inside a `RadioGroup`, the group still decides.
+**Breaking:** give every radio group on a page its own `name`. Groups that share one now have one choice between them, because the browser counts them as one set. Before, each showed its own.
 
-Check the `name` of your groups: groups that share one on the same page now show only one selection between them, because the browser counts them as one set. Before, each showed its own. Give every group its own `name`.
+`Radio` works without a `RadioGroup`. Use `checked` with `onChange`, or `defaultChecked` to let the browser keep track. Give radios that belong together the same `name`. Inside a `RadioGroup`, the group still decides.
