@@ -34,8 +34,8 @@ Nothing to show yet on a page? An [empty state](/components/empty-state) brings 
 <TabItem value="usage" label="Usage" default>
 
 <Sample isRow>
-  <Button startEnhancer={<AddIcon size={20} />}>Add a recipe</Button>
-  <Button kind="secondary" startEnhancer={<CalendarMonthIcon size={20} />}>See all classes</Button>
+  <Button startEnhancer={<AddIcon size={20} />}>Add a file</Button>
+  <Button kind="secondary" startEnhancer={<CalendarMonthIcon size={20} />}>See all events</Button>
 </Sample>
 
 The word says what the button does. The icon helps people find it again next time.
@@ -73,13 +73,13 @@ Some icons, like a cross, have nothing to fill. Both looks are the same.
 People agree on very few icons: a cross to close, a magnifying glass to search. For the rest, use a word too.
 
 <Guidance.Grid>
-  <Guidance.Do description="Everyone knows what this does."><Button kind="secondary" startEnhancer={<LocalFireDepartmentIcon size={20} />}>Plan a firing</Button></Guidance.Do>
-  <Guidance.Dont description="Is it hot, popular or dangerous? People have to guess."><Button kind="secondary" shape="square" aria-label="Plan a firing"><LocalFireDepartmentIcon size={20} /></Button></Guidance.Dont>
+  <Guidance.Do description="Everyone knows what this does."><Button kind="secondary" startEnhancer={<LocalFireDepartmentIcon size={20} />}>Popular items</Button></Guidance.Do>
+  <Guidance.Dont description="Is it hot, popular or dangerous? People have to guess."><Button kind="secondary" shape="square" aria-label="Popular items"><LocalFireDepartmentIcon size={20} /></Button></Guidance.Dont>
 </Guidance.Grid>
 
 ### Consistency
 
-If a bin removes a recipe, don't use it to empty a form as well.
+If a bin deletes a file, don't use it to empty a form as well.
 
 ## Best practices
 
@@ -103,11 +103,11 @@ import { Button } from '@superuikit/components';
 import { AddIcon } from '@superuikit/icons/AddIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 
-export function RecipeActions({ onAdd, onClose }: { onAdd: () => void; onClose: () => void }) {
+export function FileActions({ onAdd, onClose }: { onAdd: () => void; onClose: () => void }) {
   return (
     <>
       <Button startEnhancer={<AddIcon size={20} />} onClick={onAdd}>
-        Add a recipe
+        Add a file
       </Button>
       <Button kind="tertiary" shape="square" aria-label="Close" onClick={onClose}>
         <CloseIcon size={20} />

@@ -19,11 +19,11 @@ import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
-export const Bowl = ({ label }) => (
+export const CrackedPhone = ({ label }) => (
   <svg viewBox="0 0 160 90" className="docs-drawing" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-    <path d="M30 32h100c0 26-20 42-50 42S30 58 30 32Z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
-    <path d="M56 74h48" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-    <path d="M80 34l-7 11 10 8-6 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="57" y="5" width="46" height="80" rx="8" fill="none" stroke="currentColor" strokeWidth="4" />
+    <path d="M74 76h12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    <path d="M99 11l-9 9 2 9-11 5-1 11M92 29l7 5M81 34l-8-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -35,8 +35,8 @@ Naming a button or a field? Go to [Writing](/foundations/writing).
 <TabItem value="usage" label="Usage" default>
 
 <Sample>
-  <Bowl label="A round bowl with a crack from the rim to the middle" />
-  <Paragraph>What people hear: "A round bowl with a crack from the rim to the middle."</Paragraph>
+  <CrackedPhone label="A phone with a crack from the top corner to the middle of the screen" />
+  <Paragraph>What people hear: "A phone with a crack from the top corner to the middle of the screen."</Paragraph>
 </Sample>
 
 Think of a phone call. How would you tell the other person what the picture shows?
@@ -56,7 +56,7 @@ Think of a phone call. How would you tell the other person what the picture show
 
 ### Context
 
-The same photo needs other words in another place. In a shop, a bowl is "Blue bowl, 14 cm wide". In a lesson about cracks, it is the text above.
+The same photo needs other words in another place. In a shop, a phone is "Blue phone, 15 cm tall". In a repair request, it is the text above.
 
 ### Length
 
@@ -64,7 +64,7 @@ One sentence is enough most of the time. If you need more, put it on the page, w
 
 ### Repeated text
 
-<Sample isRow><Avatar name="Noor Clay" /><Label>Noor Clay, teaches on Saturday</Label></Sample>
+<Sample isRow><Avatar name="Ada Reed" /><Label>Ada Reed, project lead</Label></Sample>
 
 If a photo stands next to a name, you don't have to say the name twice.
 
@@ -72,10 +72,10 @@ If a photo stands next to a name, you don't have to say the name twice.
 
 | Instead of | Write |
 |------------|-------|
-| Image of a bowl | A bowl with a blue glaze |
-| IMG_2041.jpg | Six people at their wheels |
+| Image of a phone | A blue phone, seen from the back |
+| IMG_2041.jpg | Six people around a meeting table |
 | Magnifying glass | Search |
-| Chart | Bookings doubled between March and June |
+| Chart | Orders doubled between March and June |
 
 ## Best practices
 
@@ -92,12 +92,12 @@ If a photo stands next to a name, you don't have to say the name twice.
 import '@superuikit/tokens/css';
 import { Card, CardBody, CardMedia, Paragraph } from '@superuikit/components';
 
-export function CrackedBowl() {
+export function RepairGuide() {
   return (
     <Card>
-      <CardMedia src="/cracked-bowl.jpg" alt="A bowl with a crack from the rim to the middle" />
+      <CardMedia src="/cracked-phone.jpg" alt="A phone with a crack from the top corner to the middle of the screen" />
       <CardBody>
-        <Paragraph>Dry your pots slowly, and this won't happen.</Paragraph>
+        <Paragraph>Does your screen look like this? We can replace it.</Paragraph>
       </CardBody>
     </Card>
   );

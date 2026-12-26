@@ -30,8 +30,8 @@ Looking for what to write, not how it looks? Go to [Writing](/foundations/writin
 
 <Sample>
   <Stack gap="spacing-component-sm">
-    <Heading level={2} size="medium">Throw your first bowl</Heading>
-    <Paragraph>Two hours at the wheel, with a teacher next to you. We bring the clay.</Paragraph>
+    <Heading level={2} size="medium">Plan your first project</Heading>
+    <Paragraph>Add the tasks, invite your team and choose a date. You can change everything later.</Paragraph>
     <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
   </Stack>
 </Sample>
@@ -42,7 +42,7 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 
 | Type | Choose it for |
 |------|---------------|
-| **Heading** | The name of a page or a part of it |
+| **Heading** | The name of a page or a section |
 | **Paragraph** | Sentences. Not sure which to pick? Start here. |
 | **Label** | A few words on their own, like a name or a date |
 | **Display** | One very large line, on a page that welcomes people |
@@ -51,7 +51,7 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 
 <Sample>
   <Heading level={3} size="large">Large, for a page</Heading>
-  <Heading level={3} size="small">Small, for a part of it</Heading>
+  <Heading level={3} size="small">Small, for a smaller section</Heading>
   <Heading level={3} size="xsmall">Extra small, for a card</Heading>
 </Sample>
 
@@ -66,7 +66,7 @@ Big and bold says what it is about. Plain text explains. Small text adds a detai
 
 ### Display
 
-<Sample><Display size="xsmall">Make it by hand</Display></Sample>
+<Sample><Display size="xsmall">Made for everyone</Display></Sample>
 
 ### Monospaced numbers
 
@@ -112,11 +112,11 @@ Put less space below a heading than above it. People then see what belongs toget
 import '@superuikit/tokens/css';
 import { Heading, Label, Paragraph, Stack } from '@superuikit/components';
 
-export function ClassIntro() {
+export function ProjectIntro() {
   return (
     <Stack gap="spacing-component-sm">
-      <Heading level={2} size="medium">Throw your first bowl</Heading>
-      <Paragraph>Two hours at the wheel, with a teacher next to you.</Paragraph>
+      <Heading level={2} size="medium">Plan your first project</Heading>
+      <Paragraph>Add the tasks, invite your team and choose a date.</Paragraph>
       <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
     </Stack>
   );
@@ -127,7 +127,7 @@ export function ClassIntro() {
 
 - Use the components. Never set a font size yourself.
 - Set `level` on `Heading` from the outline of the page, and `size` from how it should look.
-- Use `HeadingSection` when a part can move. Headings inside it go one level down.
+- Use `HeadingSection` when a section can move. Headings inside it go one level down.
 - Always load Inter yourself. See [Installation](/get-started/set-it-up).
 - In your own CSS, use all four values of a size together.
 
@@ -147,7 +147,7 @@ export function ClassIntro() {
 ### Custom CSS
 
 ```css
-.class-note {
+.project-note {
   font-family: var(--typography-family-body);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -163,7 +163,7 @@ export function ClassIntro() {
 <Label isMono>18:45</Label>
 ```
 
-If only the numbers should line up, write `font-variant-numeric: tabular-nums` in your CSS. The words then keep their usual look.
+If only the numbers should line up, write `font-variant-numeric: tabular-nums` in your CSS. The letters then keep their usual width.
 
 ## Sizes
 

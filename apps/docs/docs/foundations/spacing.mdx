@@ -33,8 +33,8 @@ export const near = [
 
 export const Row = ({ name, id }) => (
   <Stack gap="spacing-component-lg">
-    <FormControl id={id}><FormLabel>{name}</FormLabel><Input defaultValue="Celadon" /></FormControl>
-    <Inline gap="spacing-component-sm"><Button>Save recipe</Button><Button kind="secondary">Cancel</Button></Inline>
+    <FormControl id={id}><FormLabel>{name}</FormLabel><Input defaultValue="Website" /></FormControl>
+    <Inline gap="spacing-component-sm"><Button>Save changes</Button><Button kind="secondary">Cancel</Button></Inline>
   </Stack>
 );
 
@@ -58,7 +58,7 @@ Things that belong together sit close. Things that don't are further apart. Peop
 | **Medium** | Items in a list |
 | **Large** | Fields in a form. Not sure which to pick? Start here. |
 | **Extra large** | The inside of a card or panel |
-| **Section** | Two parts of a page |
+| **Section** | Two sections of a page |
 
 ## Guidelines
 
@@ -66,8 +66,8 @@ Things that belong together sit close. Things that don't are further apart. Peop
 
 <Sample>
   <Stack gap="spacing-layout-content-gap">
-    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Bisque firing</Heading><Paragraph>Tuesday, on the lower shelf</Paragraph></Stack>
-    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Glaze firing</Heading><Paragraph>Friday, on the upper shelf</Paragraph></Stack>
+    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Project review</Heading><Paragraph>Tuesday, in the small room</Paragraph></Stack>
+    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Team meeting</Heading><Paragraph>Friday, on a video call</Paragraph></Stack>
   </Stack>
 </Sample>
 
@@ -75,12 +75,12 @@ You see two groups, without a line or a box.
 
 ### Density
 
-People who work with a tool all day may like a tighter look. Compact makes fields, buttons and gaps smaller.
+People who work with a tool all day may like tighter spacing. Compact makes fields, buttons and gaps smaller.
 
 <Sample>
   <Box isContainer><Grid columns={{base: 1, medium: 2}} gap="spacing-layout-section-gap">
-    <ThemeProvider theme={LightTheme} density="comfortable"><Row id="glaze-comfortable" name="Comfortable" /></ThemeProvider>
-    <ThemeProvider theme={LightTheme} density="compact"><Row id="glaze-compact" name="Compact" /></ThemeProvider>
+    <ThemeProvider theme={LightTheme} density="comfortable"><Row id="name-comfortable" name="Comfortable" /></ThemeProvider>
+    <ThemeProvider theme={LightTheme} density="compact"><Row id="name-compact" name="Compact" /></ThemeProvider>
   </Grid></Box>
 </Sample>
 
@@ -104,16 +104,16 @@ People who work with a tool all day may like a tighter look. Compact makes field
 import '@superuikit/tokens/css';
 import { Heading, Paragraph, Stack } from '@superuikit/components';
 
-export function Firings() {
+export function Meetings() {
   return (
     <Stack gap="spacing-layout-content-gap">
       <Stack gap="spacing-component-xs">
-        <Heading level={3} size="xsmall">Bisque firing</Heading>
-        <Paragraph>Tuesday, on the lower shelf</Paragraph>
+        <Heading level={3} size="xsmall">Project review</Heading>
+        <Paragraph>Tuesday, in the small room</Paragraph>
       </Stack>
       <Stack gap="spacing-component-xs">
-        <Heading level={3} size="xsmall">Glaze firing</Heading>
-        <Paragraph>Friday, on the upper shelf</Paragraph>
+        <Heading level={3} size="xsmall">Team meeting</Heading>
+        <Paragraph>Friday, on a video call</Paragraph>
       </Stack>
     </Stack>
   );
@@ -148,7 +148,7 @@ These stay the same in both.
 | `spacing-layout-page-gutter` | 16px | Edges of a page on a phone |
 | `spacing-layout-content-gap` | 24px | Columns, and groups in a section |
 | `spacing-layout-edge` | 40px | Edges of a page on a wide screen |
-| `spacing-layout-section-gap` | 48px | Between two parts of a page |
+| `spacing-layout-section-gap` | 48px | Between two sections of a page |
 
 ### Components
 

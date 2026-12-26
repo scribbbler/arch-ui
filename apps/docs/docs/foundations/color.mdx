@@ -35,10 +35,10 @@ export const signals = [
   { name: 'Info', token: 'color-text-info' },
 ];
 
-export const Studio = () => (
+export const Notice = () => (
   <Stack gap="spacing-component-lg">
-    <Alert variant="warning" title="The kiln is full on Friday" description="Your pots go in on Tuesday." />
-    <Inline gap="spacing-component-md"><Button>Book a class</Button><Button kind="secondary">Ask a question</Button><Tag>Beginner</Tag></Inline>
+    <Alert variant="warning" title="Your storage is almost full" description="You have used 9.2 GB of 10 GB." />
+    <Inline gap="spacing-component-md"><Button>Get more storage</Button><Button kind="secondary">See files</Button><Tag>Free plan</Tag></Inline>
   </Stack>
 );
 
@@ -60,7 +60,7 @@ Black, white and gray do most of the work. That leaves color free to mean someth
 | **Default text** | Everything people need to read |
 | **Subtle text** | Extra details, like a date under a title |
 | **Default background** | The background of the page |
-| **Subtle background** | A part that sits apart from the page |
+| **Subtle background** | A section that sits apart from the page |
 | **Primary action** | The one thing people came to do. It is black until you choose a brand color. |
 
 ### Feedback colors
@@ -80,22 +80,22 @@ Use them only for that. A red price looks like a mistake.
 
 ### Emphasis
 
-<Sample><Studio /></Sample>
+<Sample><Notice /></Sample>
 
 One warning and one black button. People see where to look first.
 
 ### Color with words
 
 <Guidance.Grid>
-  <Guidance.Do description="The words carry the meaning, so everyone gets it."><Tag variant="success">Fired</Tag> <Tag variant="danger">Cracked</Tag></Guidance.Do>
-  <Guidance.Dont description="Two spots of color look the same to many people."><Tag variant="success">Bowl 1</Tag> <Tag variant="danger">Bowl 2</Tag></Guidance.Dont>
+  <Guidance.Do description="The words carry the meaning, so everyone gets it."><Tag variant="success">Paid</Tag> <Tag variant="danger">Overdue</Tag></Guidance.Do>
+  <Guidance.Dont description="Two spots of color look the same to many people."><Tag variant="success">Invoice 1</Tag> <Tag variant="danger">Invoice 2</Tag></Guidance.Dont>
 </Guidance.Grid>
 
 ### Dark mode
 
 Every color has a partner for [dark mode](/get-started/dark-mode). You choose the job, and we switch the color.
 
-<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-lg" background="color-background-default" radius="radius-component-md"><Studio /></Box></ThemeProvider></Sample>
+<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-lg" background="color-background-default" radius="radius-component-md"><Notice /></Box></ThemeProvider></Sample>
 
 ## Best practices
 
@@ -116,12 +116,12 @@ Every color has a partner for [dark mode](/get-started/dark-mode). You choose th
 ## Quick start
 
 ```css
-.class-note {
+.event-note {
   color: var(--color-text-default);
   background: var(--color-background-subtle);
 }
 
-.class-note time {
+.event-note time {
   color: var(--color-text-subtle);
 }
 ```

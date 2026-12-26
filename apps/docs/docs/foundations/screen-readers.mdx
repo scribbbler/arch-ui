@@ -21,9 +21,9 @@ Writing words for a picture? Go to [Alternative text](/foundations/alternative-t
 
 | On the screen | What people hear, more or less |
 |---------------|--------------------------------|
-| A heading | "Glaze recipes, heading, level 2" |
-| A button | "Add a recipe, button" |
-| A ticked box | "Tell me when my pots are ready, checked, checkbox" |
+| A heading | "Team members, heading, level 2" |
+| A button | "Invite someone, button" |
+| A ticked box | "Email me about replies, checked, checkbox" |
 
 Each screen reader says it a little differently. They all need the same: a name, and what kind of thing it is.
 
@@ -41,7 +41,7 @@ So each part has to make sense by itself.
 
 ### Accessible names
 
-Five links called "Read more" sound the same. "Read about bisque firing" doesn't.
+Five links called "Read more" sound the same. "Read about refunds" doesn't.
 
 ### Announcements
 
@@ -69,7 +69,7 @@ Check that nothing needs a drag, a long press or a shake as the only way. Our [d
 
 1. Turn on the screen reader. On a Mac, press Command and F5.
 2. Look away from the screen, or turn it off.
-3. Find one class and book it.
+3. Do one real task, like ordering something.
 4. Write down where you got lost. That is what to fix.
 
 ## Best practices
@@ -87,16 +87,16 @@ Say something that changed on the page:
 import '@superuikit/tokens/css';
 import { Button, useAnnouncer } from '@superuikit/components';
 
-export function AddClay({ onAdd }: { onAdd: () => void }) {
+export function AddToBasket({ onAdd }: { onAdd: () => void }) {
   const announce = useAnnouncer();
   return (
     <Button
       onClick={() => {
         onAdd();
-        announce('Clay added. 3 things in your basket.');
+        announce('Notebook added. 3 items in your basket.');
       }}
     >
-      Add clay
+      Add notebook
     </Button>
   );
 }
@@ -117,15 +117,15 @@ export function AddClay({ onAdd }: { onAdd: () => void }) {
 ### Hidden text
 
 ```tsx
-<Link href="/classes/12">
-  Details <VisuallyHidden>about wheel throwing for beginners</VisuallyHidden>
+<Link href="/events/12">
+  Details <VisuallyHidden>about the team meeting</VisuallyHidden>
 </Link>
 ```
 
 ### Urgent announcements
 
 ```tsx
-announce('The kiln is too hot. Turn it off now.', { isUrgent: true });
+announce('You are offline. Your last changes are not saved.', { isUrgent: true });
 ```
 
 ## Built-in announcements

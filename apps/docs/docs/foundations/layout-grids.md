@@ -87,12 +87,12 @@ A panel on a wide screen is as narrow as a phone. Things in it should look like 
 import '@superuikit/tokens/css';
 import { Grid, GridItem, Layout, LayoutContent } from '@superuikit/components';
 
-export function ClassPage() {
+export function ProductPage() {
   return (
     <Layout margins="fixed">
       <LayoutContent>
         <Grid columns={{ base: 4, medium: 6, xlarge: 12 }} gap={{ base: 'spacing-component-lg', xlarge: 'spacing-layout-content-gap' }}>
-          <GridItem span={{ base: 'full', xlarge: 8 }}>About this class</GridItem>
+          <GridItem span={{ base: 'full', xlarge: 8 }}>About this product</GridItem>
           <GridItem span={{ base: 'full', xlarge: 4 }}>Price</GridItem>
         </Grid>
       </LayoutContent>

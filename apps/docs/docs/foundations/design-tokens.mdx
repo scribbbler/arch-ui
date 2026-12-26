@@ -25,9 +25,9 @@ export const names = [
   { name: 'color-border-focus', token: 'color-border-focus' },
 ];
 
-export const clay = createTheme({ name: 'Clay', colorScheme: 'light', overrides: { 'color-action-primary': '#8a3b12' } });
+export const brown = createTheme({ name: 'Brown', colorScheme: 'light', overrides: { 'color-action-primary': '#8a3b12' } });
 
-export const Parts = () => <Inline gap="spacing-component-md"><Button>Book a class</Button><Button>Save recipe</Button><Tag>Beginner</Tag></Inline>;
+export const Actions = () => <Inline gap="spacing-component-md"><Button>Publish</Button><Button>Invite people</Button><Tag>In review</Tag></Inline>;
 
 <PageHeader />
 
@@ -38,11 +38,11 @@ Only want to use your own color or font? [Theming](/get-started/make-it-yours) i
 
 <Sample><Swatches colors={names} /></Sample>
 
-A token works like a label on a jar. You ask for "main text", not for a certain black. When the color changes, the name stays.
+A token is a name for a value. You ask for "main text", not for a certain black. When the color changes, the name stays.
 
 ## Benefits
 
-<Sample><Parts /><ThemeProvider theme={clay}><Parts /></ThemeProvider></Sample>
+<Sample><Actions /><ThemeProvider theme={brown}><Actions /></ThemeProvider></Sample>
 
 One name got another color, and both buttons followed. Nobody had to look for every button.
 
@@ -83,7 +83,7 @@ Don't use the color for danger because you like red. When it changes one day, yo
 ```css
 @import '@superuikit/tokens/css';
 
-.studio-note {
+.project-note {
   padding: var(--spacing-component-lg);
   color: var(--color-text-default);
   background: var(--color-background-subtle);

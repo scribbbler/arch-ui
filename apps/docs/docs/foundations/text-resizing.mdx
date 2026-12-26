@@ -26,8 +26,8 @@ Choosing the size of a title or text? Go to [Typography](/foundations/typography
 <TabItem value="usage" label="Usage" default>
 
 <Sample>
-  <Inline gap="spacing-component-md"><Tag>Beginner</Tag><Tag>Saturday morning</Tag><Tag>Clay included</Tag></Inline>
-  <Inline gap="spacing-component-md"><Button>Book a class</Button><Button kind="secondary">Ask a question</Button></Inline>
+  <Inline gap="spacing-component-md"><Tag>In review</Tag><Tag>Due on Saturday</Tag><Tag>High priority</Tag></Inline>
+  <Inline gap="spacing-component-md"><Button>Approve changes</Button><Button kind="secondary">Ask a question</Button></Inline>
 </Sample>
 
 Zoom in on this page. The buttons move to a new line instead of falling off the screen.
@@ -60,7 +60,7 @@ If you cut a long name with three dots, show all of it somewhere else.
 
 1. Make your window as wide as half a screen.
 2. Zoom in to 400%.
-3. Read the page and book a class.
+3. Read the page and do one task, like filling in a form.
 
 You should only have to scroll down, never sideways. A large table or map is allowed to scroll.
 
@@ -78,10 +78,10 @@ You should only have to scroll down, never sideways. A large table or map is all
 import '@superuikit/tokens/css';
 import { Button, Inline } from '@superuikit/components';
 
-export function ClassActions() {
+export function ReviewActions() {
   return (
     <Inline gap="spacing-component-md">
-      <Button>Book a class</Button>
+      <Button>Approve changes</Button>
       <Button kind="secondary">Ask a question</Button>
     </Inline>
   );
