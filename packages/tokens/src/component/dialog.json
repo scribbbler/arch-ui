@@ -47,6 +47,10 @@
     "icon-size": {
       "$value": "{size.icon.xlarge}",
       "$type": "dimension"
+    },
+    "icon-surface-size": {
+      "$value": "{size.media.large}",
+      "$type": "dimension"
     }
   }
 }

@@ -11,6 +11,7 @@ import React, {
   type RefObject,
 } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
@@ -836,8 +837,9 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
             </span>
           </>
         ) : (
-          option.label
+          <span className="superui-combobox__text">{option.label}</span>
         )}
+        {isSelected && <CheckIcon className="superui-combobox__check" aria-hidden="true" />}
       </li>
     );
   };

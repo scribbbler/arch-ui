@@ -52,11 +52,11 @@ export const ErrorState: Story = {
     (Story) => (
       <FormControl id="checkbox-error" invalid>
         <Story />
-        <FormErrorMessage>You must accept the terms.</FormErrorMessage>
+        <FormErrorMessage>Accept the terms to go on.</FormErrorMessage>
       </FormControl>
     ),
   ],
-  args: { isError: true, children: 'You must accept the terms' },
+  args: { isError: true, children: 'I accept the terms' },
 };
 
 /* ─── Label Placement ────────────────────────────────────────────────────────── */

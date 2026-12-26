@@ -32,9 +32,13 @@
   },
   "props": {
     "tabs": {
-      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode; description?: ReactNode; badge?: ReactNode }>",
+      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode; activeArtwork?: ReactNode; description?: ReactNode; badge?: ReactNode }>",
       "required": true,
-      "description": "Array of tab definitions. Each item has a label, a unique value and the panel content. Optional are a disabled flag, an icon before the label, a second line under it, and a badge after it."
+      "description": "Array of tab definitions. Each item has a label, a unique value and the panel content. Optional are a disabled flag, an icon before the label (`artwork`), another icon while the tab is open (`activeArtwork`, such as the filled one), a second line under the label, and a badge after it."
+    },
+    "id": {
+      "type": "string",
+      "description": "The start of the ids of the tabs and panels, if you need to link to one: `id-tab-value` and `id-panel-value`. Without it, each Tabs makes its own, so two on one page never share an id."
     },
     "activeValue": {
       "type": "string",
@@ -122,6 +126,7 @@
     "color-border-focus",
     "color-text-default",
     "color-text-disabled",
+    "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
@@ -131,7 +136,6 @@
     "spacing-control-gap",
     "spacing-focus-offset",
     "tabs-divider",
-    "tabs-gap",
     "tabs-height",
     "tabs-indicator",
     "tabs-indicator-width",

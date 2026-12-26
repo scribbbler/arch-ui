@@ -404,7 +404,8 @@
       },
       "text": {
         "$value": "{typography.line-height.normal}",
-        "$type": "number"
+        "$type": "number",
+        "$extensions": { "superui.unused-by-components": true }
       }
     },
     "letter-spacing": {

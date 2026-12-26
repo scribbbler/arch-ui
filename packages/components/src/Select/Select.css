@@ -19,7 +19,7 @@
   padding-block: 0;
   /* Room for the arrow */
   padding-inline: var(--spacing-field-padding-x)
-    calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+    calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
   text-overflow: ellipsis;
   cursor: pointer;
   margin: 0;
@@ -205,7 +205,7 @@
 
 .superui-select__trailing-icon {
   position: absolute;
-  inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
   display: inline-flex;
   pointer-events: none;
 }
@@ -224,12 +224,12 @@
 
 .superui-select-wrapper--has-icon .superui-select:not([multiple]) {
   padding-inline-end: calc(
-    var(--spacing-field-padding-x) + 2 * (var(--size-icon-medium) + var(--spacing-control-gap))
+    var(--spacing-field-padding-x) + 2 * (var(--size-icon-medium) + var(--spacing-field-icon-gap))
   );
 }
 
 .superui-select-wrapper--has-icon .superui-select[multiple] {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 .superui-select-wrapper--complete .superui-select__trailing-icon {

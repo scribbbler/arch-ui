@@ -425,7 +425,7 @@
 
 /* Room for the icon, so text never runs under it. */
 .superui-phone-input--has-icon .superui-phone-input__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 /* ─── Right-to-left pages ────────────────────────────────────────────────────── */
@@ -442,7 +442,7 @@
 }
 
 .superui-phone-input--has-icon:dir(rtl) .superui-phone-input__input {
-  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
   padding-inline-end: var(--spacing-field-padding-x);
 }
 

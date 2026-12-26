@@ -95,8 +95,9 @@
   "tokens": [
     "color-text-danger",
     "color-text-default",
+    "spacing-cell-padding-x",
+    "spacing-component-lg",
     "spacing-component-md",
-    "spacing-component-sm",
     "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size"
   ]

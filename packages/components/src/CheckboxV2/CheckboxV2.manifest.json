@@ -123,13 +123,14 @@
     "motion-semantic-easing-default",
     "size-icon-small",
     "size-target-minimum",
-    "spacing-component-xs",
-    "spacing-control-gap-small",
     "spacing-focus-offset",
+    "spacing-inline-xs",
+    "typography-emphasis-medium",
     "typography-emphasis-regular",
-    "typography-line-height-text",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
-    "typography-scale-paragraph-small-font-size"
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-behind"
   ]
 }

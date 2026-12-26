@@ -37,8 +37,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-lg);
   inline-size: 100%;
+  min-block-size: var(--accordion-row-height);
   padding-block: var(--accordion-padding-y);
   padding-inline: var(--accordion-padding-x);
   background: transparent;
@@ -46,8 +47,9 @@
   cursor: pointer;
   text-align: start;
   font-family: inherit;
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  font-weight: var(--typography-emphasis-strong);
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-medium-line-height);
   color: var(--color-text-default);
   margin: 0;
   outline: none;
@@ -55,6 +57,16 @@
 
 .superui-accordion__trigger:hover {
   color: var(--color-text-default);
+}
+
+@media (hover: hover) {
+  .superui-accordion__trigger:hover:not([aria-disabled="true"]) {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-accordion__trigger:active:active:not([aria-disabled="true"]) {
+  background-color: var(--color-background-active);
 }
 
 .superui-accordion__trigger:focus-visible {
@@ -65,19 +77,19 @@
 /* ─── Compact and inset ──────────────────────────────────────────────────────── */
 
 .superui-accordion--compact .superui-accordion__trigger {
+  min-block-size: var(--accordion-row-height-compact);
   padding-block: var(--accordion-padding-y-compact);
-  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
 }
 
 .superui-accordion--compact .superui-accordion__content {
-  padding-block: var(--spacing-component-xs) var(--spacing-container-padding-medium);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
+  padding-block-end: var(--spacing-component-lg);
 }
 
 .superui-accordion--compact .superui-accordion__arrow {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-accordion--inset {
@@ -114,11 +126,11 @@
 
 /* The text still lines up with the title. */
 .superui-accordion--arrow-start .superui-accordion__content {
-  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-large) + var(--spacing-component-lg));
 }
 
 .superui-accordion--arrow-start.superui-accordion--compact .superui-accordion__content {
-  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-small) + var(--spacing-control-gap));
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-medium) + var(--spacing-component-lg));
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
@@ -139,14 +151,14 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  color: var(--color-text-subtle);
+  color: var(--color-icon-subtle);
   transition: transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
   transform-origin: center;
 }
 
 .superui-accordion__arrow {
-  inline-size: var(--size-icon-medium);
-  block-size: var(--size-icon-medium);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
 .superui-accordion__trigger[aria-expanded="true"] .superui-accordion__icon {
@@ -189,12 +201,12 @@
 }
 
 .superui-accordion__content {
-  padding-block-start: var(--spacing-component-xl);
-  padding-block-end: var(--spacing-container-padding-xlarge);
+  /* No space above, so the text belongs to its title. */
+  padding-block-end: var(--spacing-component-xl);
   padding-inline: var(--accordion-padding-x); /* Lines up with the title. */
-  color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   box-sizing: border-box;
 }
 

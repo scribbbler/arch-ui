@@ -214,11 +214,13 @@
   max-block-size: var(--combobox-max-height);
   overflow-y: auto;
   background-color: var(--color-surface-overlay);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  /* Shows in dark only, where a shadow doesn't. */
+  border: var(--border-width-default) solid var(--combobox-border);
+  border-radius: var(--combobox-radius);
   box-shadow: var(--shadow-component-lg);
   margin-block-start: var(--spacing-component-xs);
-  padding: 0;
+  padding-block: var(--spacing-component-sm);
+  padding-inline: 0;
   list-style: none;
   margin-inline: 0;
   outline: none;
@@ -228,20 +230,23 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  gap: var(--spacing-component-md);
   cursor: pointer;
   color: var(--color-text-default);
   font-family: inherit;
   list-style: none;
 }
 
-.superui-combobox__option--selected {
-  background-color: var(--color-background-selected);
-  font-weight: var(--typography-emphasis-strong);
+.superui-combobox__option--focused {
+  background-color: var(--color-background-active);
 }
 
-/* A layer, so it also shows on the selected option. */
-.superui-combobox__option--focused {
-  background-image: linear-gradient(var(--color-background-active) 0 0);
+/* The check alone says what is chosen, so a fill always means the pointer or the keys. */
+.superui-combobox__check {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-combobox__option--create {
@@ -263,10 +268,6 @@
   color: var(--color-field-icon);
 }
 
-.superui-combobox__option .superui-combobox__media {
-  margin-inline-end: var(--spacing-component-sm);
-}
-
 .superui-combobox__media > svg,
 .superui-combobox__media > img {
   inline-size: var(--size-icon-medium);
@@ -282,6 +283,7 @@
 
 .superui-combobox__description {
   display: block;
+  margin-block-start: var(--spacing-inline-xs);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-regular);
@@ -300,12 +302,13 @@
 }
 
 .superui-combobox__group:not(:first-child) {
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+  margin-block-start: var(--spacing-component-sm);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
 .superui-combobox__group-name {
   display: block;
-  padding-block: var(--spacing-component-sm) var(--spacing-component-xs);
+  padding-block: var(--spacing-component-md) var(--spacing-component-xs);
   padding-inline: var(--spacing-field-padding-x);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-label-small-font-size);
@@ -408,6 +411,7 @@
   z-index: auto;
   max-block-size: var(--combobox-max-height);
   margin: 0;
+  padding: 0;
   border: none;
   border-radius: 0;
   background-color: transparent;
@@ -440,6 +444,10 @@
    option that the arrow keys are on gets an outline. */
 
 @media (forced-colors: active) {
+  .superui-combobox__listbox:not(.superui-combobox__listbox--inside) {
+    border-color: CanvasText;
+  }
+
   .superui-combobox__option--focused {
     outline: var(--border-width-focus) solid currentColor;
     outline-offset: calc(-1 * var(--border-width-focus));

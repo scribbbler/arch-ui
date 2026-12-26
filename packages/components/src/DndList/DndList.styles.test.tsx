@@ -24,4 +24,18 @@ describe('DndList styles', () => {
     expect(resolveStyle(middle, 'border-start-start-radius')).toBe('');
     expect(resolveStyle(last, 'border-end-end-radius')).toBe(corner);
   });
+
+  it('looks like a list: tall rows, a medium label and an icon that fills its box', () => {
+    const { container } = render(<DndList items={[{ id: 'a', label: 'First' }]} onChange={() => undefined} />);
+    expect(resolveStyle(screen.getByRole('listitem'), 'min-block-size')).toBe('var(--dnd-list-row-height)');
+    expect(resolveStyle(screen.getByText('First'), 'font-weight')).toBe('var(--typography-scale-label-medium-font-weight)');
+    expect(resolveStyle(container.querySelector('.superui-dnd-list__handle svg') as Element, 'inline-size')).toBe('100%');
+  });
+
+  it('has a light fill on hover and no frame', () => {
+    render(<DndList items={[{ id: 'a', label: 'First' }]} onChange={() => undefined} />);
+    const row = screen.getByRole('listitem');
+    expect(resolveStyle(row, 'background-image', ['hover'])).toContain('var(--color-background-hover)');
+    expect(resolveStyle(row, 'border', ['hover'])).toContain('transparent');
+  });
 });

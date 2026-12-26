@@ -222,7 +222,7 @@
 
 /* Room for the icon, so text never runs under it. */
 .superui-timezone-picker--has-icon .superui-timezone-picker__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

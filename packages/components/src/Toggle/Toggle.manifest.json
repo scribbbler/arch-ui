@@ -5,7 +5,11 @@
   "status": "stable",
   "accessibility": {
     "role": "switch",
-    "keyboardInteraction": ["Space", "Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Space",
+      "Tab",
+      "Shift+Tab"
+    ],
     "ariaAttributes": [
       "aria-checked",
       "aria-disabled",
@@ -125,7 +129,7 @@
     "size-selection-track-y-small",
     "size-selection-track-y-xsmall",
     "size-target-minimum",
-    "spacing-component-sm",
+    "spacing-component-md",
     "spacing-component-xs",
     "spacing-focus-offset",
     "spacing-inline-xs",
@@ -137,7 +141,7 @@
     "toggle-thumb-off",
     "toggle-thumb-on",
     "toggle-thumb-radius",
-    "typography-emphasis-regular",
+    "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",

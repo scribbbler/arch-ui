@@ -14,7 +14,7 @@
 
 .superui-radio-group__legend {
   padding: 0;
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-md);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
@@ -28,17 +28,22 @@
   color: var(--color-text-danger);
 }
 
+/* Over a List, in line with the text of its rows. */
+.superui-radio-group:has(.superui-list) > .superui-radio-group__legend {
+  padding-inline-start: var(--spacing-cell-padding-x);
+}
+
 /* ─── Items container ────────────────────────────────────────────────────────── */
 
 .superui-radio-group__items {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-md);
 }
 
 .superui-radio-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-md) var(--spacing-component-lg);
   align-items: center;
 }

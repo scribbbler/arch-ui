@@ -160,10 +160,9 @@
   align-items: center;
   justify-content: space-between;
   padding-block-start: var(--modal-padding);
-  padding-block-end: var(--spacing-component-lg);
   padding-inline-start: var(--modal-padding);
   /* Room for the close button, so a long title does not run under it. */
-  padding-inline-end: calc(var(--size-icon-large) + 2 * var(--spacing-component-md));
+  padding-inline-end: calc(var(--size-control-small) + var(--spacing-component-lg) + var(--spacing-component-sm));
   flex-shrink: 0;
   color: var(--color-text-default);
 }
@@ -180,19 +179,20 @@
 
 /* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
 .superui-modal .superui-modal__close.superui-modal__close {
-  inline-size: var(--size-icon-large);
-  block-size: var(--size-icon-large);
+  inline-size: var(--size-control-small);
+  block-size: var(--size-control-small);
 }
 
 .superui-modal .superui-modal__close {
   position: absolute;
-  inset-block-start: var(--spacing-component-md);
-  inset-inline-end: var(--spacing-component-md);
+  /* Level with the first line of the title, with its cross on the edge of the text. */
+  inset-block-start: calc(var(--spacing-component-xl) - var(--spacing-inline-xs));
+  inset-inline-end: var(--spacing-component-lg);
   min-block-size: 0;
   padding: 0;
   overflow: visible;
-  border-radius: var(--radius-component-sm);
-  color: var(--color-text-subtle);
+  border-radius: var(--radius-component-md);
+  color: var(--color-text-default);
 }
 
 /* A larger area to press than the button you see. */
@@ -206,10 +206,6 @@
   transform: translate(-50%, -50%);
 }
 
-.superui-modal .superui-modal__close:hover {
-  color: var(--color-text-default);
-}
-
 .superui-modal .superui-modal__close:focus-visible {
   box-shadow: none; /* Only one ring: Button can draw its own. */
   outline: var(--border-width-focus) solid var(--color-border-focus);
@@ -217,19 +213,19 @@
 }
 
 .superui-modal__close-icon {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* ─── Modal — body ───────────────────────────────────────────────────────────── */
 
 .superui-modal__body {
   padding-block-start: var(--spacing-component-lg);
-  padding-block-end: var(--spacing-control-padding-x-large);
+  padding-block-end: var(--modal-padding);
   padding-inline: var(--modal-padding);
   overflow-y: auto;
   flex: 1;
-  color: var(--color-text-subtle);
+  color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
@@ -239,14 +235,18 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
+.superui-modal__header + .superui-modal__body {
+  padding-block-start: var(--spacing-component-sm);
+}
+
 /* ─── Modal — footer ─────────────────────────────────────────────────────────── */
 
 .superui-modal__footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--spacing-container-gap-medium);
-  padding-block: var(--spacing-component-md);
+  gap: var(--spacing-control-gap);
+  padding-block: var(--spacing-component-lg) var(--modal-padding);
   padding-inline: var(--modal-padding);
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -259,16 +259,21 @@
   position: sticky;
   inset-block-end: 0;
   z-index: var(--z-semantic-raised);
-  padding-block-end: max(var(--spacing-component-md), env(safe-area-inset-bottom));
+  padding-block-end: max(var(--modal-padding), env(safe-area-inset-bottom));
   background-color: var(--modal-bg);
+}
+
+.superui-modal__body:has(+ .superui-modal__footer) {
+  padding-block-end: var(--spacing-component-sm);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes the shadow, so the edge of the panel needs a line. */
 
 @media (forced-colors: active) {
-  .superui-modal,
-  .superui-modal:focus:not(:focus-visible) {
+  /* A full screen has no edge to show. */
+  .superui-modal:not(.superui-modal--full),
+  .superui-modal:not(.superui-modal--full):focus:not(:focus-visible) {
     outline: var(--border-width-default) solid CanvasText;
     outline-offset: calc(-1 * var(--border-width-default));
   }

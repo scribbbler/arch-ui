@@ -38,10 +38,11 @@
 .superui-table-grid__header {
   padding-block: var(--table-padding-y-small);
   padding-inline: var(--table-padding-x);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--table-header-text);
-  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 .superui-table-grid--pinned-header .superui-table-grid__header {
@@ -69,8 +70,21 @@
   padding-block: var(--table-padding-y-small);
   padding-inline: var(--table-padding-x);
   font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-default);
   border-block-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+/* The words in a small field line up with the words beside it. The field reaches into the space of the cell. */
+.superui-table-grid__cell > .superui-input-wrapper:has(> .superui-input--xs) {
+  margin-block: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-control-xsmall)) / 2);
+}
+
+.superui-table-grid__cell > .superui-input-wrapper:has(> .superui-input--sm) {
+  margin-block: max(
+    -1 * var(--table-padding-y-small),
+    (var(--typography-scale-paragraph-small-line-height) - var(--size-control-small)) / 2
+  );
 }
 
 .superui-table-grid__cell--span {

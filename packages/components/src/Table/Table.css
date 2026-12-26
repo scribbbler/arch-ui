@@ -40,7 +40,7 @@
 
 .superui-table__caption {
   caption-side: top;
-  padding-block: var(--table-padding-y-small);
+  padding-block: var(--table-padding-y-medium);
   padding-inline: var(--table-padding-x);
   color: var(--color-text-subtle);
   text-align: start;
@@ -54,7 +54,8 @@
   padding-inline: var(--table-padding-x);
   border-block-end: var(--border-width-divider) solid var(--table-divider);
   text-align: start;
-  vertical-align: top;
+  /* Words line up with a tag, a button or a picture beside them, and long text still starts at the top. */
+  vertical-align: baseline;
 }
 
 /* Rules for the whole table reach its own cells, not those of a table inside a cell. */
@@ -70,10 +71,6 @@
   color: var(--table-header-text);
   font-weight: var(--table-header-weight);
   white-space: nowrap;
-}
-
-.superui-thead .superui-th {
-  border-block-end-color: var(--color-border-strong);
 }
 
 /* The wrapper draws the last line, so it follows the rounded corners. A cell that spans down

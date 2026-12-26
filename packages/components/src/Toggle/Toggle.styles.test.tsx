@@ -103,4 +103,11 @@ describe('Toggle styles', () => {
     expect(resolve(thumb, 'background-color')).toBe('currentcolor');
     expect(resolve(thumb, 'color')).toBe('inherit');
   });
+
+  it('has a medium label in the middle of the switch', () => {
+    const { getByText } = render(<Toggle checked onChange={() => undefined}>Reminders</Toggle>);
+    const label = getByText('Reminders');
+    expect(resolveStyle(label, 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolveStyle(label, 'padding-block-start')).toBe('var(--spacing-inline-xs)');
+  });
 });

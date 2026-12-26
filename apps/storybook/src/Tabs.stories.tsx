@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button, Tabs } from '@superuikit/components';
+import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
+import { GroupIcon } from '@superuikit/icons/GroupIcon';
 
 const sampleTabs = [
   { label: 'Overview', value: 'overview', content: <p>Overview panel content.</p> },
@@ -73,4 +76,14 @@ export const RichTabs: Story = {
 export const KeepsItself: Story = {
   args: { tabs: sampleTabs },
   render: () => <Tabs aria-label="Account" tabs={sampleTabs} defaultActiveValue="settings" />,
+};
+
+export const WithIcons: Story = {
+  args: {
+    tabs: [
+      { label: 'Folders', value: 'folders', content: <p>24 folders</p>, artwork: <FolderIcon />, activeArtwork: <FolderIcon filled /> },
+      { label: 'Reports', value: 'reports', content: <p>8 reports</p>, artwork: <DescriptionIcon />, activeArtwork: <DescriptionIcon filled /> },
+      { label: 'People', value: 'people', content: <p>4 people</p>, artwork: <GroupIcon />, activeArtwork: <GroupIcon filled /> },
+    ],
+  },
 };

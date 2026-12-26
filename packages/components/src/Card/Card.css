@@ -180,12 +180,12 @@ a:hover:not(html):where(.superui-card--clickable) {
 
 .superui-card__title {
   margin: 0;
-  margin-block-end: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-xs);
   padding: 0;
   font-family: var(--typography-family-heading);
-  font-size: var(--typography-scale-heading-small-font-size);
-  font-weight: var(--typography-scale-heading-small-font-weight);
-  line-height: var(--typography-scale-heading-small-line-height);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
@@ -219,6 +219,14 @@ a:hover:not(html):where(.superui-card--clickable) {
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
+/* The text belongs to its title. */
+.superui-card__header + .superui-card__body {
+  padding-block-start: max(
+    var(--spacing-component-xs),
+    calc(var(--border-width-focus) + var(--spacing-focus-offset))
+  );
+}
+
 /* ─── Actions ────────────────────────────────────────────────────────────────── */
 
 .superui-card__actions {
@@ -230,7 +238,17 @@ a:hover:not(html):where(.superui-card--clickable) {
 
 .superui-card__footer {
   padding: var(--superui-card-padding, var(--card-padding));
-  border-block-start: var(--border-width-divider) solid var(--card-divider);
+}
+
+/* The text above brings the space. */
+.superui-card__body + .superui-card__footer {
+  padding-block-start: 0;
+}
+
+.superui-card__footer:has(> .superui-button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-sm);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

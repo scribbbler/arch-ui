@@ -174,8 +174,8 @@
 }
 
 .superui-textarea__clear svg {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-textarea__trailing-icon {
@@ -256,7 +256,7 @@
 }
 
 .superui-textarea-wrapper--has-icon .superui-textarea {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 .superui-textarea-wrapper--has-icon.superui-textarea-wrapper--clearable .superui-textarea__clear {

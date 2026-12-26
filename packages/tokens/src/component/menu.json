@@ -5,7 +5,7 @@
       "$type": "color"
     },
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.lg}",
       "$type": "dimension"
     },
     "shadow": {
@@ -31,6 +31,18 @@
     "bg-hover": {
       "$value": "{color.background.hover}",
       "$type": "color"
+    },
+    "border": {
+      "$value": "{color.border.floating}",
+      "$type": "color"
+    },
+    "item-height": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "item-height-compact": {
+      "$value": "{size.control.small}",
+      "$type": "dimension"
     }
   }
 }

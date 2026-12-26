@@ -8,7 +8,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--tag-gap);
+  gap: var(--spacing-component-sm);
+}
+
+/* The group makes the space between its tags. */
+.superui-tag-group .superui-tag {
+  margin: 0;
 }
 
 .superui-tag-group--scroll {
@@ -43,7 +48,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-control-gap-small);
-  padding-block: var(--spacing-component-xs);
+  /* As tall as the tags beside it. */
+  min-block-size: var(--tag-height-small);
+  padding-block: 0;
   padding-inline: var(--tag-padding-x-small);
   border: var(--border-width-default) dashed var(--color-border-default);
   border-radius: var(--tag-radius);
@@ -64,7 +71,8 @@
   outline-offset: var(--spacing-focus-offset);
 }
 
-.superui-button.superui-tag-group__add:disabled {
+.superui-button.superui-tag-group__add.superui-tag-group__add:disabled {
+  background: none;
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }

@@ -21,12 +21,20 @@ describe('Menu styles', () => {
     render(<Menu items={[{ label: 'Edit', icon: <span>*</span> }]} />);
     const item = screen.getByRole('menuitem');
     expect(resolveStyle(item, 'display')).toBe('flex');
-    expect(resolveStyle(item, 'gap')).toBe('var(--spacing-control-gap)');
+    expect(resolveStyle(item, 'gap')).toBe('var(--spacing-component-md)');
   });
 
   it('draws the focus ring inside the item, where the menu does not clip it', () => {
     render(<Menu items={[{ label: 'Edit' }]} />);
     expect(resolveStyle(screen.getByRole('menuitem'), 'outline-offset', ['focus-visible'])).toContain('-1 *');
+  });
+
+  it('has rows of one height, with or without an icon', () => {
+    const { container, rerender } = render(<Menu items={[{ label: 'Edit' }]} />);
+    expect(resolveStyle(screen.getByRole('menuitem'), 'min-block-size')).toBe('var(--menu-item-height)');
+    rerender(<Menu density="compact" items={[{ label: 'Edit' }]} />);
+    expect(resolveStyle(screen.getByRole('menuitem'), 'min-block-size')).toBe('var(--menu-item-height-compact)');
+    expect(resolveStyle(container.querySelector('.superui-menu') as Element, 'border')).toContain('var(--menu-border)');
   });
 });
 

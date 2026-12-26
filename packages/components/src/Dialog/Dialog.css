@@ -189,6 +189,22 @@
 .superui-dialog__icon {
   display: flex;
   flex-shrink: 0;
+  margin-block-end: var(--dialog-gap);
+}
+
+/* On a round surface, so a thin icon isn't lost at the top. */
+.superui-dialog__icon:has(> svg) {
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--dialog-icon-surface-size);
+  block-size: var(--dialog-icon-surface-size);
+  border-radius: var(--radius-component-full);
+  /* Not the subtle background: in dark that is the color of the panel. */
+  background-color: var(--color-action-secondary);
+}
+
+.superui-dialog--danger .superui-dialog__icon:has(> svg) {
+  background-color: var(--color-feedback-danger-bg);
 }
 
 .superui-dialog__icon > svg {
@@ -205,6 +221,8 @@
 .superui-dialog__title {
   flex-shrink: 0;
   margin: 0;
+  /* Closer to its text than the other parts are to each other. */
+  margin-block-end: calc(-1 * var(--spacing-component-xs));
   font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-small-font-size);
   font-weight: var(--typography-scale-heading-small-font-weight);

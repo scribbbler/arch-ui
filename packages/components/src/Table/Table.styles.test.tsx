@@ -44,6 +44,14 @@ describe('Table styles', () => {
     const row = screen.getByText('May').parentElement as Element;
     expect(resolveStyle(row, 'background-image', ['hover'])).toContain('var(--table-row-layer-hover)');
   });
+
+  it('has medium headings over a line as light as the others, and cells that share a line of text', () => {
+    renderTable();
+    const heading = screen.getByText('Month');
+    expect(resolveStyle(heading, 'font-weight')).toBe('var(--table-header-weight)');
+    expect(resolveStyle(heading, 'border-block-end-color')).not.toContain('strong');
+    expect(resolveStyle(screen.getByText('May'), 'vertical-align')).toBe('baseline');
+  });
 });
 
 describe('Table styles for lines and rows', () => {

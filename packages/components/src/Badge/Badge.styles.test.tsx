@@ -51,4 +51,12 @@ describe('Badge styles', () => {
     expect(resolveStyle(badge, 'min-inline-size')).toBe(resolveStyle(badge, 'height'));
     expect(resolveStyle(badge, 'border-radius')).toBe('var(--badge-radius)');
   });
+
+  it('is a circle with one figure, and a pill with more', () => {
+    render(<><Badge>3</Badge><Badge>12</Badge><Badge size="sm">7</Badge></>);
+    expect(resolveStyle(screen.getByText('3'), 'min-inline-size')).toBe('var(--superui-badge-height)');
+    expect(resolveStyle(screen.getByText('3'), 'padding-inline')).toBe('var(--spacing-component-xs)');
+    expect(resolveStyle(screen.getByText('12'), 'min-inline-size')).toBe('');
+    expect(resolveStyle(screen.getByText('7'), '--superui-badge-height')).toBe('var(--badge-height-small)');
+  });
 });

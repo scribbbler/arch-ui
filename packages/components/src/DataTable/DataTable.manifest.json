@@ -297,12 +297,15 @@
     "table-row-layer-hover",
     "table-row-selected",
     "table-row-striped",
-    "typography-emphasis-strong",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
     "typography-scale-paragraph-xsmall-font-size",
     "typography-scale-paragraph-xsmall-line-height",
     "z-semantic-raised",
-    "z-semantic-sticky"
+    "z-semantic-sticky",
+    "color-background-subtle",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-line-height",
+    "table-name-width"
   ]
 }

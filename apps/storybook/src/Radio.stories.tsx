@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Radio, RadioGroup } from '@superuikit/components';
+import { Radio, RadioGroup, Stack } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Radio',
@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>;
 
 const inGroup: Story['decorators'] = [
   (Story) => (
-    <RadioGroup legend="Demo group" name="demo" value="a" onChange={() => {}}>
+    <RadioGroup legend="Delivery" name="demo" value="a" onChange={() => {}}>
       <Story />
     </RadioGroup>
   ),
@@ -20,17 +20,17 @@ const inGroup: Story['decorators'] = [
 
 export const Default: Story = {
   decorators: inGroup,
-  args: { value: 'a', children: 'Option A' },
+  args: { value: 'a', children: 'Standard, 3 to 5 days' },
 };
 
 export const Selected: Story = {
   decorators: inGroup,
-  args: { value: 'a', children: 'Selected option' },
+  args: { value: 'a', children: 'Standard, 3 to 5 days' },
 };
 
 export const Disabled: Story = {
   decorators: inGroup,
-  args: { value: 'b', disabled: true, children: 'Disabled option' },
+  args: { value: 'b', disabled: true, children: 'Pick up, not in this city' },
 };
 
 /* ─── Without a RadioGroup ───────────────────────────────────────────────────── */
@@ -40,15 +40,14 @@ export const ControlledOnItsOwn: Story = {
   render: () => {
     const [delivery, setDelivery] = useState('standard');
     return (
-      <fieldset>
-        <legend>Delivery</legend>
+      <Stack role="radiogroup" aria-label="Delivery" gap="spacing-component-md">
         <Radio name="delivery" value="standard" checked={delivery === 'standard'} onChange={() => setDelivery('standard')}>
           Standard
         </Radio>
         <Radio name="delivery" value="express" checked={delivery === 'express'} onChange={() => setDelivery('express')}>
           Express
         </Radio>
-      </fieldset>
+      </Stack>
     );
   },
 };
@@ -56,11 +55,10 @@ export const ControlledOnItsOwn: Story = {
 export const DefaultChecked: Story = {
   args: { value: 'daily' },
   render: () => (
-    <fieldset>
-      <legend>Email</legend>
+    <Stack role="radiogroup" aria-label="Email" gap="spacing-component-md">
       <Radio name="email" value="daily" defaultChecked>Every day</Radio>
       <Radio name="email" value="weekly">Every week</Radio>
-    </fieldset>
+    </Stack>
   ),
 };
 

@@ -166,6 +166,10 @@
       "xsmall": {
         "$value": "{size.20}",
         "$type": "dimension"
+      },
+      "xxsmall": {
+        "$value": "{size.16}",
+        "$type": "dimension"
       }
     },
     "media": {
