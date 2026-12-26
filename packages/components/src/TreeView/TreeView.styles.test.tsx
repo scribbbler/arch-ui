@@ -37,5 +37,7 @@ it('gives what is at the end of a selected row its own colors in high contrast m
   const { container } = render(<TreeView items={[{ id: 'a', label: 'Files', endEnhancer: <button type="button">Rename</button> }]} selectedId="a" />);
   const resolve = createStyleResolver(['TreeView/TreeView.css'], { queries: { '(forced-colors: active)': true } });
   expect(resolve(container.querySelector('.superui-tree-view__node-content') as Element, 'forced-color-adjust')).toBe('none');
-  expect(resolve(container.querySelector('.superui-tree-view__end') as Element, 'forced-color-adjust')).toBe('auto');
+  const end = container.querySelector('.superui-tree-view__end') as Element;
+  expect(resolve(end, 'forced-color-adjust')).toBe('auto');
+  expect(resolve(end, 'background-color')).toBe('canvas');
 });
