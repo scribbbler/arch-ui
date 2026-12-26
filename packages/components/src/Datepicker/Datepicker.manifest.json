@@ -145,6 +145,10 @@
       "default": "\"Select date\"",
       "description": "Shown in the empty field. With allowTyping it is the format, unless you set it."
     },
+    "id": {
+      "type": "string",
+      "description": "The id of the input, so that a label can point at it. Also inherited from FormControl."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,

@@ -15,6 +15,8 @@ import './TimezonePicker.css';
 export type TimezonePickerSize = 'compact' | 'default' | 'large';
 
 export interface TimezonePickerProps {
+  /** The id of the input, so that a label can point at it. Also inherited from FormControl. */
+  id?: string;
   /** The currently selected IANA timezone identifier (e.g. 'America/New_York'). */
   value?: string | null;
   /** Callback fired when a timezone is selected. */

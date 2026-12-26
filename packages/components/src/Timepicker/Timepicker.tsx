@@ -21,6 +21,8 @@ export type TimepickerSize = 'compact' | 'default' | 'large';
 export type TimepickerFormat = '12' | '24';
 
 export interface TimepickerProps {
+  /** The id of the input, so that a label can point at it. Also inherited from FormControl. */
+  id?: string;
   /** The currently selected time string (e.g. '09:30' or '09:30 AM'). */
   value?: string | null;
   /** Callback fired when a time is selected. */

@@ -50,6 +50,10 @@
       "default": "now",
       "description": "The moment the offsets are for, such as the date of a meeting. Many places change their offset for daylight saving, so the same place can show another offset in summer. The list goes from west to east on that date. Without it, a page from the server shows the offset only once the browser has taken over."
     },
+    "id": {
+      "type": "string",
+      "description": "The id of the input, so that a label can point at it. Also inherited from FormControl."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,

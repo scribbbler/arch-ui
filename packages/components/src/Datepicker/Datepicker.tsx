@@ -53,6 +53,8 @@ export interface DateFieldOptions extends CalendarOptions {
 }
 
 export interface DatepickerProps extends DateFieldOptions {
+  /** The id of the input, so that a label can point at it. Also inherited from FormControl. */
+  id?: string;
   /** The currently selected date. */
   value?: Date | null;
   /**
