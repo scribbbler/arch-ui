@@ -76,6 +76,14 @@
       "$value": "{color.text.default}",
       "$type": "color"
     },
+    "edge-on-photo": {
+      "$value": "{color.border.on-surface}",
+      "$type": "color"
+    },
+    "edge-on-photo-strong": {
+      "$value": "{color.border.on-inverse}",
+      "$type": "color"
+    },
     "bg-neutral-strong": {
       "$value": "{color.background.inverse}",
       "$type": "color"

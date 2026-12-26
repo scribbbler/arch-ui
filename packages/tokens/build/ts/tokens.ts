@@ -1303,6 +1303,8 @@ export const tokens = {
   "tagTextPrimary": "var(--tag-text-primary)",
   "tagBgOnPhoto": "var(--tag-bg-on-photo)",
   "tagTextOnPhoto": "var(--tag-text-on-photo)",
+  "tagEdgeOnPhoto": "var(--tag-edge-on-photo)",
+  "tagEdgeOnPhotoStrong": "var(--tag-edge-on-photo-strong)",
   "tagBgNeutralStrong": "var(--tag-bg-neutral-strong)",
   "tagTextNeutralStrong": "var(--tag-text-neutral-strong)",
   "tagBgInfoStrong": "var(--tag-bg-info-strong)",

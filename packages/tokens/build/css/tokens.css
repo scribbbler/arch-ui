@@ -1303,6 +1303,8 @@
   --tag-text-primary: var(--color-accent-fill-text);
   --tag-bg-on-photo: var(--color-surface-overlay);
   --tag-text-on-photo: var(--color-text-default);
+  --tag-edge-on-photo: var(--color-border-on-surface);
+  --tag-edge-on-photo-strong: var(--color-border-on-inverse);
   --tag-bg-neutral-strong: var(--color-background-inverse);
   --tag-text-neutral-strong: var(--color-text-inverse);
   --tag-bg-info-strong: var(--color-feedback-info-text);
@@ -2682,6 +2684,8 @@
   --tag-text-primary: var(--color-accent-fill-text);
   --tag-bg-on-photo: var(--color-surface-overlay);
   --tag-text-on-photo: var(--color-text-default);
+  --tag-edge-on-photo: var(--color-border-on-surface);
+  --tag-edge-on-photo-strong: var(--color-border-on-inverse);
   --tag-bg-neutral-strong: var(--color-background-inverse);
   --tag-text-neutral-strong: var(--color-text-inverse);
   --tag-bg-info-strong: var(--color-feedback-info-text);

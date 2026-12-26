@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
+import { contrast } from '../test-utils/contrast';
 import { Tag } from './Tag';
 
 const resolveStyle = createStyleResolver(['Tag/Tag.css']);
@@ -34,5 +35,23 @@ describe('Tag on a photo, after the label and with a width', () => {
     expect((root() as HTMLElement).style.getPropertyValue('--superui-tag-max-width')).toBe('6rem');
     expect((root() as HTMLElement).style.order).toBe('2');
     expect(screen.getByText(/Raku/)).toHaveAttribute('title', 'Raku with a crackle glaze');
+  });
+
+  /* The edge lies on the fill, and the tag on a black picture. */
+  it.each([
+    ['light', 'strong'], ['dark', 'soft'],
+  ] as const)('stands out on black in %s mode', (theme, emphasis) => {
+    const { rerender } = render(<Tag isOnPhoto emphasis={emphasis}>Raku</Tag>);
+    const read = () => contrast('#000000', [resolveStyle(root(), 'background-color'), resolveStyle(root(), 'border-color')], theme);
+    expect(read()).toBeGreaterThanOrEqual(3);
+    rerender(<Tag isOnPhoto variant="primary">Raku</Tag>);
+    expect(read()).toBeGreaterThanOrEqual(3);
+  });
+
+  it('has that edge only on a photo, and not when it is disabled', () => {
+    const { rerender } = render(<Tag emphasis="strong">Raku</Tag>);
+    expect(resolveStyle(root(), 'border-color')).toBe('transparent');
+    rerender(<Tag isOnPhoto emphasis="strong" disabled>Raku</Tag>);
+    expect(resolveStyle(root(), 'border-color')).toBe('transparent');
   });
 });

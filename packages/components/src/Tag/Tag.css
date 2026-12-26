@@ -144,6 +144,15 @@
   box-shadow: var(--shadow-component-md);
 }
 
+/* No shadow shows on black, so a dark tag has a thin edge there, as FloatingButton has. */
+.superui-tag--on-photo:not(.superui-tag--checked, .superui-tag--own-colors, .superui-tag--disabled) {
+  border-color: var(--tag-edge-on-photo);
+}
+
+.superui-tag--on-photo:is(.superui-tag--strong, .superui-tag--primary:not(.superui-tag--soft, .superui-tag--secondary)):not(.superui-tag--checked, .superui-tag--own-colors, .superui-tag--disabled) {
+  border-color: var(--tag-edge-on-photo-strong);
+}
+
 .superui-tag--on-photo.superui-tag--neutral:not(.superui-tag--strong, .superui-tag--own-colors) {
   background-color: var(--tag-bg-on-photo);
   color: var(--tag-text-on-photo);
