@@ -1,5 +1,5 @@
 import React from 'react';
-import { FormatListBulletedIcon } from '@superuikit/icons/FormatListBulletedIcon';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { Badge } from '../../../../packages/components/src/Badge';
 import { SegmentedControl } from '../../../../packages/components/src/SegmentedControl';
 import { nothing, type AnatomyData } from '../components/Anatomy/types';
@@ -14,8 +14,8 @@ export default [
         onChange={nothing}
         fullWidth
         options={[
-          { id: 'list', label: 'List', artwork: <FormatListBulletedIcon /> },
-          { id: 'board', label: 'Board', description: 'By status', badge: <Badge>4</Badge> },
+          { id: 'list', label: 'Files', artwork: <FolderIcon filled /> },
+          { id: 'board', label: 'Photos', description: 'By date', badge: <Badge>4</Badge> },
           { id: 'map', label: 'Map' },
         ]}
       />
@@ -34,6 +34,7 @@ export default [
         use: 'The view people see now.',
         find: '.superui-segmented-control__segment--active',
         side: 'start',
+        isJoined: true,
       },
       {
         name: 'Icon',
@@ -56,6 +57,7 @@ export default [
         use: 'Another view to choose.',
         find: '.superui-segmented-control__segment:last-of-type',
         side: 'end',
+        isJoined: true,
       },
     ],
   },

@@ -13,7 +13,7 @@ export default [
         activeValue="files"
         onChange={nothing}
         tabs={[
-          { value: 'files', label: 'Files', artwork: <FolderIcon />, content: 'Three files, all up to date.' },
+          { value: 'files', label: 'Files', artwork: <FolderIcon filled />, content: 'Three files, all up to date.' },
           { value: 'tasks', label: 'Tasks', badge: <Badge>4</Badge>, content: '' },
           { value: 'team', label: 'Team', content: '' },
         ]}

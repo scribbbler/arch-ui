@@ -94,6 +94,7 @@ const { createRoot } = await import('react-dom/client');
 /* tsx turns the code of this app into CommonJS. */
 const load = (file) => require(path.join(import.meta.dirname, '../src', file));
 const { findPart } = load('components/Anatomy/findPart.ts');
+const { keepApart } = load('components/Anatomy/keepApart.ts');
 
 const drawn = listDrawings();
 const pages = readdirSync(path.join(import.meta.dirname, '../docs/components'))
@@ -112,6 +113,28 @@ async function findMissing(show, parts) {
   document.body.replaceChildren();
   return missing;
 }
+
+test('the outlines of two parts that are close never touch', () => {
+  const title = { left: 0, top: 4, right: 60, bottom: 20 };
+  const text = { left: 0, top: 24, right: 110, bottom: 40 };
+  const grow = ({ left, top, right, bottom }) => ({
+    left: left - 3,
+    top: top - 7,
+    right: right + 3,
+    bottom: bottom + 3,
+  });
+  const above = keepApart(grow(title), title, [text]);
+  const below = keepApart(grow(text), text, [title]);
+  assert.ok(above.bottom < below.top, 'one above the other');
+  assert.ok(above.bottom > title.bottom && below.top < text.top, 'the letters stay inside');
+
+  const name = { left: 0, top: 0, right: 60, bottom: 16 };
+  const time = { left: 64, top: 0, right: 90, bottom: 16 };
+  assert.ok(keepApart(grow(name), name, [time]).right < keepApart(grow(time), time, [name]).left, 'side by side');
+
+  const badge = { left: 50, top: -5, right: 70, bottom: 10 };
+  assert.deepEqual(keepApart(grow(name), name, [badge]), grow(name), 'one on top of the other stays');
+});
 
 test('every component page has a drawing of its parts, or a reason why not', () => {
   const missing = pages.filter((page) => !drawn.includes(page) && !WITHOUT_DRAWING[page]);

@@ -29,6 +29,7 @@ export default [
         use: 'Points at what the words are about.',
         find: '.superui-tooltip__arrow',
         side: 'start',
+        isJoined: true,
       },
       {
         name: 'Anchor',

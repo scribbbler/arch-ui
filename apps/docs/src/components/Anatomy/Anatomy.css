@@ -71,6 +71,10 @@
   contain: layout;
 }
 
+.docs-anatomy__stage--xsmall {
+  inline-size: var(--size-container-xsmall);
+}
+
 .docs-anatomy__stage--small {
   inline-size: var(--size-container-small);
 }
@@ -85,6 +89,11 @@
 
 .docs-anatomy__stage--full {
   inline-size: 100%;
+}
+
+/* A table takes the color of the page. On the gray here it needs its own. */
+.docs-anatomy__stage .superui-table-wrapper {
+  background-color: var(--color-background-default);
 }
 
 /* A ratio, so there is no token for it. */
@@ -199,6 +208,12 @@
 .docs-anatomy__line {
   stroke: currentColor;
   stroke-width: var(--border-width-strong);
+}
+
+/* The end of a line inside a part. */
+.docs-anatomy__point {
+  fill: currentColor;
+  stroke: var(--color-background-subtle);
 }
 
 .docs-anatomy__label,

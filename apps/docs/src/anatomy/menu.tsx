@@ -7,7 +7,7 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'small',
+    width: 'xsmall',
     show: () => (
       <Menu
         aria-label="File"

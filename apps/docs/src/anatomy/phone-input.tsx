@@ -20,6 +20,7 @@ export default [
         use: 'Shows the country, and opens the list.',
         find: '.superui-phone-input__country-btn',
         side: 'start',
+        isJoined: true,
       },
       {
         name: 'Number',
@@ -27,6 +28,7 @@ export default [
         use: 'Adds the spaces while people type.',
         find: '.superui-phone-input__input',
         side: 'bottom',
+        isJoined: true,
       },
       {
         name: 'Trailing icon',

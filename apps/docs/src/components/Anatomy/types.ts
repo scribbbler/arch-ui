@@ -20,6 +20,11 @@ export interface AnatomyPart {
   isEvery?: boolean;
   /** Draws a bracket along the side instead of an outline. For a part that holds other parts. */
   isGroup?: boolean;
+  /**
+   * The part touches the next one, like two buttons in one set. An outline of its own would make
+   * them look apart, so only the line points into it.
+   */
+  isJoined?: boolean;
 }
 
 export interface AnatomyDrawing {
@@ -33,7 +38,7 @@ export interface AnatomyDrawing {
    */
   real?: () => ReactElement;
   /** How much room the component gets. Without it, it is as wide as it wants to be. */
-  width?: 'small' | 'medium' | 'large' | 'full';
+  width?: 'xsmall' | 'small' | 'medium' | 'large' | 'full';
   /** How much larger it is drawn, so small parts can be told apart. */
   scale?: 'medium' | 'large';
   parts: AnatomyPart[];

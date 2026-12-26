@@ -13,6 +13,7 @@ export default [
         use: 'Lowers the number.',
         find: '.superui-stepper__button--minus',
         side: 'start',
+        isJoined: true,
       },
       { name: 'Value', need: 'required', use: 'The number now.', find: '.superui-stepper__value', side: 'top' },
       {
@@ -21,6 +22,7 @@ export default [
         use: 'Raises the number.',
         find: '.superui-stepper__button--plus',
         side: 'end',
+        isJoined: true,
       },
     ],
   },
