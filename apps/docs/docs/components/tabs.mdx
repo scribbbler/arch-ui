@@ -20,8 +20,8 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-/* Tabs makes its ids from the values, so each example on the page needs values of its own. */
 export const Project = ({tabs, ...props}) => {
+  /* Tabs makes its ids from the values, so each example on the page needs values of its own. */
   const id = useId();
   const [value, setValue] = useState(`${id}tasks`);
   return (
