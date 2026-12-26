@@ -46,7 +46,7 @@ A theme can also make text too pale to read. Our own colors are checked when we 
 ### Negative Consequences
 - Two ways to set a theme, so the docs have to say when to use which
 - The check doesn't see every pair, and can't read names of colors such as `silver`
-- With `applyToRoot`, the look comes after the first picture, unless the server writes `data-theme` too
+- With `applyToRoot`, a page made on a server shows the look only after the first picture, unless the server also writes `data-theme`, `data-accent` and `data-density` on the html element
 
 ---
 

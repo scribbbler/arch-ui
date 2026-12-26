@@ -44,7 +44,8 @@
     "do": [
       "Put one AppProvider around the whole app.",
       "Use a ThemeProvider inside it for one section with another look.",
-      "On a server, also write data-theme on the html element, so the first picture has the right colors."
+      "If a server makes the page, also write data-theme, data-accent and data-density on the html element, with the same values, and the class superui-theme. Otherwise people first see a light page with black buttons.",
+      "Values you write on the html element stay there when the app goes away. If only one part of a site has this look, use applyToRoot={false} there."
     ],
     "dont": [
       "Do not put an AppProvider in another one.",

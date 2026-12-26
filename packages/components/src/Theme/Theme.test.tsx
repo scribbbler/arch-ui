@@ -1,6 +1,8 @@
-import React from 'react';
-import { afterEach, describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import React, { StrictMode, useLayoutEffect } from 'react';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { act, render, screen } from '@testing-library/react';
 import { renderHook } from '@testing-library/react';
 import { ThemeProvider, useTheme } from './ThemeProvider';
 import { createTheme, themeToCSS, themeToStyleVars } from './createTheme';
@@ -326,5 +328,72 @@ describe('ThemeProvider with applyToRoot', () => {
     expect(root).toHaveClass('dark');
     expect(root).not.toHaveClass('superui-theme');
     expect(root.style.getPropertyValue('--radius-component-md')).toBe('');
+  });
+
+  const light = createTheme({ colorScheme: 'light', primitives: { baseRadius: '2px' } });
+  const dark = createTheme({ colorScheme: 'dark' });
+  const getLook = () => ['data-theme', 'data-accent', 'data-density'].map((name) => root.getAttribute(name));
+
+  /** Notes the look of the page at the moment a component inside would measure itself. */
+  function Measures({ onMeasure }: { onMeasure: (look: (string | null)[]) => void }) {
+    useLayoutEffect(() => { onMeasure([...getLook(), root.style.getPropertyValue('--radius-component-md')]); });
+    return null;
+  }
+
+  it('is there before anything inside measures itself, so no color fades in', () => {
+    const seen: (string | null)[][] = [];
+    const view = (theme: Theme, accent: string, density: 'compact' | 'comfortable') => (
+      <ThemeProvider theme={theme} accent={accent} density={density} applyToRoot>
+        <Measures onMeasure={(look) => { seen.push(look); }} />
+      </ThemeProvider>
+    );
+    const { rerender } = render(view(light, 'blue', 'compact'));
+    rerender(view(dark, 'teal', 'comfortable'));
+    expect(seen).toEqual([['light', 'blue', 'compact', '2px'], ['dark', 'teal', 'comfortable', '']]);
+    expect(root).toHaveClass('dark');
+  });
+
+  it('works the same in strict mode', () => {
+    const view = (accent?: string) => (
+      <StrictMode><ThemeProvider theme={light} accent={accent} applyToRoot>Content</ThemeProvider></StrictMode>
+    );
+    const { rerender, unmount } = render(view('blue'));
+    expect(getLook()).toEqual(['light', 'blue', null]);
+    rerender(view());
+    expect(getLook()).toEqual(['light', null, null]);
+    unmount();
+    expect(getLook()).toEqual([null, null, null]);
+    expect(root.style.getPropertyValue('--radius-component-md')).toBe('');
+  });
+
+  it('leaves the page alone when a section inside has its own look', () => {
+    const view = (accent: string) => (
+      <ThemeProvider theme={light} accent="blue" applyToRoot>
+        <ThemeProvider theme={dark} accent={accent} density="compact"><p>Section</p></ThemeProvider>
+      </ThemeProvider>
+    );
+    const { rerender, unmount } = render(view('teal'));
+    rerender(view('green'));
+    expect(getLook()).toEqual(['light', 'blue', null]);
+    expect(screen.getByText('Section').parentElement).toHaveAttribute('data-accent', 'green');
+    expect(screen.getByText('Section').parentElement).toHaveAttribute('data-density', 'compact');
+    unmount();
+    expect(getLook()).toEqual([null, null, null]);
+  });
+
+  it('keeps what a server wrote, before and after the app', async () => {
+    const problems = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const app = <ThemeProvider theme={light} accent="blue" density="compact" applyToRoot><p>Content</p></ThemeProvider>;
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(app);
+    expect(getLook()).toEqual([null, null, null]);
+    root.setAttribute('data-accent', 'blue');
+
+    const client = await act(async () => hydrateRoot(container, app));
+    expect(getLook()).toEqual(['light', 'blue', 'compact']);
+    await act(async () => client.unmount());
+    expect(getLook()).toEqual([null, 'blue', null]);
+    expect(problems).not.toHaveBeenCalled();
+    problems.mockRestore();
   });
 });
