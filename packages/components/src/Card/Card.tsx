@@ -13,6 +13,8 @@ export interface CardProps {
    * When absent, a clickable card renders as a div with role="button".
    */
   href?: string;
+  /** The link of your router, for a card with an `href`. Defaults to a plain link. */
+  linkComponent?: React.ElementType;
   /** Click handler for cards that trigger actions (no navigation). */
   onClick?: React.MouseEventHandler<HTMLElement>;
   /**
@@ -154,7 +156,7 @@ const CardMedia = forwardRef<HTMLImageElement, CardMediaProps>(function CardMedi
  * </Card>
  */
 const Card = forwardRef<HTMLElement, CardProps>(function Card(
-  { clickable = false, href, onClick, padding = 'card-padding', colors, backgroundImage, focalPoint, children, className },
+  { clickable = false, href, linkComponent: LinkTag = 'a', onClick, padding = 'card-padding', colors, backgroundImage, focalPoint, children, className },
   ref
 ) {
   const classes = [
@@ -191,7 +193,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 
   if (clickable && href) {
     return (
-      <a
+      <LinkTag
         ref={rootRef as any}
         href={href}
         className={classes}
@@ -199,7 +201,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
         onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
       >
         {content}
-      </a>
+      </LinkTag>
     );
   }
 

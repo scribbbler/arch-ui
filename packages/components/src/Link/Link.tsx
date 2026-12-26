@@ -1,4 +1,4 @@
-import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ElementType, type ReactNode } from "react";
 import { OpenInNewIcon } from "@superuikit/icons/OpenInNewIcon";
 import { useWords } from "../Locale/useWords";
 import { DEFAULT_LABELS, type LinkLabels } from "./Link.labels";
@@ -10,6 +10,8 @@ type LinkVariant = "default" | "subtle" | "inverse";
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** The URL the link points to. */
   href: string;
+  /** The link of your router. Defaults to a plain link. */
+  linkComponent?: ElementType;
   /** Adds the icon for a link to another place. With target="_blank" it also tells screen readers about the new tab. Does NOT set target. */
   external?: boolean;
   /** Color variant. Default: 'default'. */
@@ -28,6 +30,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
   (
     {
       href,
+      linkComponent: LinkTag = "a",
       external = false,
       variant = "default",
       animateUnderline = false,
@@ -54,7 +57,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
     const name = ariaLabel ?? (typeof children === "string" ? children : undefined);
 
     return (
-      <a
+      <LinkTag
         ref={ref}
         href={href}
         target={target}
@@ -67,7 +70,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
         {external && (
           <OpenInNewIcon className="superui-link__external-icon" />
         )}
-      </a>
+      </LinkTag>
     );
   },
 );

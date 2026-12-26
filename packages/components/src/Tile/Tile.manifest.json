@@ -59,6 +59,11 @@
       "default": "undefined",
       "description": "Makes it a link."
     },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for a tile with href. It gets the href."
+    },
     "onClick": {
       "type": "(event: MouseEvent<HTMLElement>) => void",
       "default": "undefined",

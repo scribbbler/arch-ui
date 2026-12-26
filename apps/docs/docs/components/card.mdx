@@ -191,9 +191,22 @@ export function ClassCard({ photo }: { photo: string }) {
 - Put `CardMedia` first.
 - Always give `CardMedia` an `alt`. Use `alt=""` when the words say it already.
 - Never put a button or link in a `clickable` card.
+- Set `linkComponent` to the link of your router, so the page doesn't load again.
 - Put text in `CardHeader`, `CardBody` or `CardFooter`. The card itself has no padding.
 
 ## Examples
+
+### Link of your router
+
+```tsx
+import NextLink from 'next/link';
+
+<Card clickable href="/classes/wheel" linkComponent={NextLink}>
+  <CardBody>Wheel throwing</CardBody>
+</Card>
+```
+
+It gets the `href`. If your router uses another name, such as `to`, pass a small component that turns one into the other.
 
 ### Background picture
 
@@ -226,6 +239,7 @@ export function ClassCard({ photo }: { photo: string }) {
 |------|------|---------|-------------|
 | `clickable` | `boolean` | `false` | When true, the card is interactive. Use href for navigation, onClick for actions. |
 | `href` | `string` |  | When provided with clickable=true, renders the card as an `<a>` element. |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for a card with `clickable` and `href` |
 | `onClick` | `() => void` |  | Click handler. When clickable=true and no href, renders with role='button'. |
 | `padding` | `string` | `'card-padding'` | CSS custom property name (without --) for the card's internal padding. CardBody uses it on all sides; CardHeader and CardFooter use it at the start and end. Content placed directly in Card has no padding. Must be a valid spacing token. |
 | `children` | `ReactNode` |  | Card content. Use CardHeader, CardBody, CardFooter sub-components for structure. |
