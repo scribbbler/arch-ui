@@ -24,16 +24,16 @@ export const Row = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><List><ListHeading heading="This week" subHeading="Kiln Street studio" /><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 18:00">Wheel throwing</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Saturday, 10:00">Glazing for beginners</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Sunday, all day">Open studio</ListItemLabel></ListItem></List></Demo>
 
 Rows of the same kind of thing, one under the other. Easy to run your eyes down.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Rows** | Each thing has a name and maybe a picture, a detail or a button. See [List item](/components/list-item). |
 | **Bullets** | Short points in a text, in any order. |
 | **Numbers** | The order matters, like the steps of a recipe. |
@@ -47,39 +47,101 @@ Rows of the same kind of thing, one under the other. Easy to run your eyes down.
   </Row>
 </Demo>
 
-### When something else fits better
+## When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Compare things in columns | [Table](/components/table) |
 | Look at pictures first | [Cards](/components/card) |
 | Change the order | [Draggable list](/components/draggable-list) |
 
-## Make it helpful
+## Behavior
 
-### While it loads
+### Loading
 
 Show as many gray rows as you expect. The page then doesn't jump when the real ones arrive.
 
 <Demo><List isLoading>{null}</List></Demo>
 
-### When it's empty
+### Empty state
 
 Say why, and what to do next. Use an [Empty state](/components/empty-state) instead of a blank space.
 
-## Watch out for
+## Best practices
 
-- **Rows that all look different.** Keep the picture, the name and the detail in the same place.
-- **Long lists.** After about 20 rows, add a search or a filter.
+- **Make rows look alike.** Keep the picture, the name and the detail in the same place.
+- **Add a search or a filter** after about 20 rows.
 
-## Make it work for everyone
+## Accessibility
 
 Screen readers say how many rows there are, so use a real list and not a stack of boxes. A loading list says "Loading" once.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [List item](/components/list-item): one row with a picture and a detail
+- [Table](/components/table): rows and columns people read
+- [Draggable list](/components/draggable-list): a list people put in their own order
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Rows, one under the other. A heading above them is optional.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Plain list': '.superui-list',
+    Bullets: '.superui-list.superui-list--bullet',
+    Numbers: '.superui-list.superui-list--number',
+    'Names and details': '.superui-description-list',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height ?? From the list',
+    'Start padding': 'padding-inline-start ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Heading: '.superui-list-heading .superui-list-heading__heading',
+    'Line under it': '.superui-list-heading .superui-list-heading__subheading',
+    'Words at the end': '.superui-list-heading .superui-list-heading__end',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Give the list a heading** that says what is in it, like "Your bookings".
+- **Write all rows the same way:** the name first, then the detail.
+- **Say why a list is empty,** and what to do next.
+
+| Instead of | Write |
+|------------|-------|
+| Items | Your bookings |
+| Nothing to display | No bookings yet |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -99,15 +161,15 @@ export function Classes({ classes, isLoading }: { classes: { id: string; name: s
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Put `ListItem` and `ListHeading` in a `List`. For bullets and numbers, use plain `<li>`: a `ListItem` has no marker.
 - Use `variant="number"` only when the order matters.
 - Use `DescriptionList` for names and values.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>Names and values</h3>
+### Names and values
 
 ```tsx
 <DescriptionList>
@@ -116,9 +178,9 @@ export function Classes({ classes, isLoading }: { classes: { id: string; name: s
 </DescriptionList>
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>List</h3>
+### List
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -130,7 +192,7 @@ export function Classes({ classes, isLoading }: { classes: { id: string; name: s
 | `labels` | `Partial<ListLabels>` |  | Replaces the built-in word: loading. |
 | `className` | `string` |  | Additional CSS class names. |
 
-<h3>ListHeading</h3>
+### ListHeading
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -143,29 +205,26 @@ export function Classes({ classes, isLoading }: { classes: { id: string; name: s
 
 `DescriptionList`, `DescriptionTerm` and `DescriptionDetail` take `children` and `className`. The props of a row are on [List item](/components/list-item).
 
-<h2 id="limits">Known limits</h2>
-
-- `ListHeading` is a row with large text, not a heading element. Add a real heading above the list if people should find it by headings.
-- Every row is in the page. For hundreds of rows, load them in parts.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A `ul` by default, an `ol` with `variant="number"`, a `dl` for `DescriptionList`.
 - While loading, the list has `aria-busy`. Only the first row is read.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `list-row-height` | Smallest height of a row |
-| `list-padding-x`, `list-padding-y` | Space inside a row |
-| `list-divider` | Line between rows |
+- `ListHeading` is a row with large text, not a heading element. Add a real heading above the list if people should find it by headings.
+- Every row is in the page. For hundreds of rows, load them in parts.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `isLoading`, `loadingRows` and `labels`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

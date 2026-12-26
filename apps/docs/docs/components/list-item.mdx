@@ -36,59 +36,137 @@ export const Mixed = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Mixed /></Demo>
 
 One row in a [List](/components/list). It can show something, open a page, or hold a choice.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Just to read** | There is nothing to press. |
+| Type | When to use |
+|------|-------------|
+| **Default** | There is nothing to press. |
 | **Link** | The row opens a page. |
 | **Button** | The row does something here, like opening a dialog. |
-| **Choice** | People turn something on, or pick one. |
+| **Control** | People turn something on, or pick one. |
 
-### When something else fits better
+## When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Pick from a few options with pictures | [Tile](/components/tile) |
 | Choose an action from a short list | [Menu](/components/menu) |
 
-## Make it helpful
+## Behavior
 
-### Let people press the whole row
+### Controls
 
-A checkbox is small. In a choice row, people can press the name, the picture or the box.
+A checkbox is small. In a row with a control, people can press the name, the picture or the box.
 
 <Demo><Choices /></Demo>
 
-### Add up to two buttons
+### Actions
 
 They work on their own, so pressing "Reserve" doesn't open the row.
 
 <Demo><List><ListItem href="#kiln" artwork={<ScheduleIcon />} endEnhancer={<><Button size="compact" kind="secondary">Reserve</Button><Button size="compact" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large kiln</ListItemLabel></ListItem></List></Demo>
 
-### Say why a row is off
+### Disabled
 
 <Demo><List><ListItem href="#raku" disabled artwork={<ScheduleIcon />}><ListItemLabel description="Sold out, next one in May">Raku evening</ListItemLabel></ListItem></List></Demo>
 
-## Watch out for
+## Best practices
 
-- **More than three things to press.** On a phone they get too close. Put the rest in a [Menu](/components/menu).
-- **Pictures with a meaning.** Screen readers skip them, so say it in words too.
+- **Offer three things to press at most.** On a phone they get too close. Put the rest in a [Menu](/components/menu).
+- **Say it in words too** when a picture has a meaning. Screen readers skip pictures.
 
-## Make it work for everyone
+## Accessibility
 
 The name of the row is the name of the link, button or choice. Make sure it makes sense by itself: "Large kiln", not "More".
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [List](/components/list): a simple list of things
+- [Card](/components/card): things that belong together, in one box
+- [Tile](/components/tile): a big choice with a picture
+- [Avatar](/components/avatar): a small picture of a person
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A picture or icon at the start, a label with a description under it, and something at the end, such as a price or an arrow.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Row: '.superui-list-item',
+    Content: '.superui-list-item .superui-list-item__content',
+    Label: '.superui-list-item .superui-list-item-label',
+    'Words of the label': '.superui-list-item-label .superui-list-item-label__content',
+    Description: '.superui-list-item-label .superui-list-item-label__description',
+    End: '.superui-list-item .superui-list-item__end-enhancer',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size ?? Fits the words',
+    'Font size': 'font-size ?? From its parts',
+    'Above and below': 'padding-block ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Artwork"
+  rows={{
+    Small: '.superui-list-item__artwork.superui-list-item__artwork--small',
+    Medium: '.superui-list-item__artwork.superui-list-item__artwork--medium',
+    Large: '.superui-list-item__artwork.superui-list-item__artwork--large',
+  }}
+  columns={{
+    Icon: 'svg:not([width]) => inline-size ?? Set by the picture',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Row: '.superui-list .superui-list-item',
+    Description: '.superui-list-item-label .superui-list-item-label__description',
+    End: '.superui-list-item .superui-list-item__end-enhancer',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Name the row after the thing or the page,** so it makes sense by itself.
+- **Use the second line for the detail people compare,** like a time or a size.
+- **Start buttons in a row with a verb,** and say what they act on for screen readers.
+
+| Instead of | Write |
+|------------|-------|
+| More | Large kiln |
+| Unavailable | Full until May |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -110,25 +188,16 @@ export function Extras() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use one of `href`, `onClick` and `control` in a row.
 - Use a `Checkbox`, `Radio` or `Toggle` without words in `control`. The content of the row is its label.
 - Put `Radio` rows in a `RadioGroup`, around the `List`.
 - With `onClick`, a click on a button at the end also runs the row's `onClick`. Call `stopPropagation` in the button. With `href` and `control` this isn't needed.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Just to read | Nothing extra |
-| Link | `href` |
-| Button | `onClick` |
-| Choice | `control` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>With a router</h3>
+### Router links
 
 ```tsx
 <ListItem href="/kiln" linkAs={RouterLink}>Large kiln</ListItem>
@@ -136,7 +205,7 @@ export function Extras() {
 
 `linkAs` gets `href`, `target`, `className` and `aria-labelledby`, and must pass them to the link.
 
-<h3>Pick one</h3>
+### Single selection
 
 ```tsx
 <RadioGroup legend="Day" name="day" value={day} onChange={setDay}>
@@ -147,9 +216,18 @@ export function Extras() {
 </RadioGroup>
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>ListItem</h3>
+### Types
+
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Link | `href` |
+| Button | `onClick` |
+| Control | `control` |
+
+### ListItem
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -170,7 +248,7 @@ export function Extras() {
 | `sublist` | `boolean` | `false` | A smaller row under another one. |
 | `className` | `string` |  | Extra class names. |
 
-<h3>ListItemLabel</h3>
+### ListItemLabel
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -179,12 +257,7 @@ export function Extras() {
 | `sublist` | `boolean` | `false` | Smaller text, for a row with `sublist`. |
 | `className` | `string` |  | Extra class names. |
 
-<h2 id="limits">Known limits</h2>
-
-- `control` gets `id` and `disabled` from the row. A component of your own must accept both.
-- Text in a row with something to press can't be selected with a mouse.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The row stays a list item. The link or button lies over it and is named by the content.
 - With `control`, the content is the `label` of a real checkbox, radio or switch.
@@ -197,19 +270,21 @@ export function Extras() {
 | `Space` | Presses a button row, or turns a choice on and off |
 | Arrow keys | Pick another radio row |
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `list-row-height` | Smallest height |
-| `list-padding-x`, `list-padding-y` | Space inside |
-| `color-background-hover` | Background under the mouse |
+- `control` gets `id` and `disabled` from the row. A component of your own must accept both.
+- Text in a row with something to press can't be selected with a mouse.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `href`, `target`, `linkAs`, `control`, `controlPlacement`, `disabled`, `isLoading` and `labels`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

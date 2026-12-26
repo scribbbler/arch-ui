@@ -25,52 +25,117 @@ export const Steps = (props) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Steps /></Demo>
 
 People drag a row with a mouse or a finger, or move it with the keyboard.
 
-## When to use it
+## When to use
 
 Use it when the order is a choice, like the steps of a recipe or what to do first.
 
-### When something else fits better
+### When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Sort by name or date | [Table](/components/table) with sorting |
 | Look at a list | [List](/components/list) |
 
-## Make it helpful
+## Behavior
 
-### Add buttons to move rows
+### Move buttons
 
 Dragging is hard for some people, and for everyone in a long list.
 
 <Demo><Steps hasMoveButtons removable /></Demo>
 
-### Save right away
+### Saving
 
 Keep the new order as soon as people let go. A "Save" button is easy to forget.
 
-### Let people undo
+### Undo
 
 When a row can be removed, show a [Snackbar](/components/snackbar) with "Undo".
 
-## Watch out for
+## Best practices
 
-- **Long lists.** The page scrolls while people drag, but 50 rows is a lot of dragging.
-- **Long names.** They are cut after one line.
+- **Keep the list short.** The page scrolls while people drag, but 50 rows is a lot of dragging.
+- **Use short names.** They are cut after one line.
 
-## Make it work for everyone
+## Accessibility
 
 Screen readers hear every move, like "Center moved to 2 of 4". Give the list a name, so people know what they're sorting.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [List](/components/list): a simple list of things
+- [List item](/components/list-item): one row with a picture and a detail
+- [Data table](/components/data-table): a table people can search, sort and filter
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Each row has a handle, a label, and an optional Remove button.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Row: '.superui-dnd-list__item',
+    Label: '.superui-dnd-list__item .superui-dnd-list__label',
+    Handle: '.superui-dnd-list__item .superui-dnd-list__handle',
+    'Remove button': '.superui-dnd-list__item .superui-dnd-list__remove',
+  }}
+  columns={{
+    'Above and below': 'padding-block ?? None',
+    Sides: 'padding-inline ?? None',
+    'Font size': 'font-size ?? From the label',
+    Width: 'inline-size ?? Fills the row',
+  }}
+/>
+
+## States
+
+<SpecTable
+  label="State"
+  rows={{
+    'At rest': '.superui-dnd-list__item',
+    'Picked up': '.superui-dnd-list__item.superui-dnd-list__item--dragging',
+  }}
+  columns={{
+    Border: 'border-color',
+    Background: 'background-color',
+    Corners: 'border-radius ?? None',
+    Shadow: 'box-shadow ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Put the word that differs first.** A name is cut after one line.
+- **Use the same kind of name in every row,** such as all verbs: "Center", "Open", "Shape".
+- **Name the list after what people sort,** like "Steps of the recipe".
+
+| Instead of | Write |
+|------------|-------|
+| Step where you center the clay | Center |
+| List | Steps of the recipe |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -86,16 +151,16 @@ export function Steps() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always save the new `items` in `onChange`. If you don't, the row goes back.
 - Always give it an `aria-label`.
 - Give each item an `id` that stays the same. Never use its place in the list.
 - Set `name` on an item whose `label` isn't plain text.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>In another language</h3>
+### Language
 
 ```tsx
 <DndList
@@ -108,9 +173,9 @@ export function Steps() {
 />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>DndList</h3>
+### DndList
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -125,7 +190,7 @@ export function Steps() {
 
 Other HTML attributes go to the root element.
 
-<h3>An item</h3>
+### Item
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -133,13 +198,7 @@ Other HTML attributes go to the root element.
 | `label` | `ReactNode` | Required | What the row shows. |
 | `name` | `string` |  | What screen readers call it, when `label` isn't plain text. |
 
-<h2 id="limits">Known limits</h2>
-
-- Rows can't move from one list to another.
-- Rows move up and down only.
-- With a finger or a pen, people drag by the handle. The rest of the row scrolls the page.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Focus stays on the handle while a row moves. After a removal it goes to the next row.
 - Dragging is never the only way: the arrow keys always work, and `hasMoveButtons` adds buttons.
@@ -151,22 +210,22 @@ Other HTML attributes go to the root element.
 | `Escape` | Puts everything back, if the row was picked up. Also stops a drag. |
 | `Delete` | Removes the row, with `removable` |
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `dnd-list-bg` | Background |
-| `dnd-list-handle-size` | Width of the handle |
-| `dnd-list-shadow-drag` | Shadow while dragging |
+- Rows can't move from one list to another.
+- Rows move up and down only.
+- With a finger or a pen, people drag by the handle. The rest of the row scrolls the page.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Rows can be dragged with a finger or a pen
-- Every move is announced
-- Added `hasMoveButtons`, `handleIcon`, `labels`, and `name` on an item
-- Rows don't have the `draggable` attribute anymore
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

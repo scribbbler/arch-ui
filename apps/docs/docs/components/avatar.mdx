@@ -26,49 +26,133 @@ export const people = ['Ada Park', 'Bo Lindqvist', 'Chen Wei', 'Dina Osei', 'Eli
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Row><Avatar name="Ada Park" src={useBaseUrl('/img/components/studio-shelf.svg')} /><Avatar name="Bo Lindqvist" /><Avatar /></Row></Demo>
 
 If there is no picture, their initials show. If there is no name either, an icon does.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Round** | It's a person. |
+| Type | When to use |
+|------|-------------|
+| **Circle** | It's a person. |
 | **Square** | It's a team, a shop or a place. |
 
-### Tell people apart
+### Colors
 
 In a list with many initials, give each person a color. The same person always gets the same one.
 
 <Demo><Row>{people.map((name) => <Avatar key={name} name={name} isColored />)}</Row></Demo>
 
-### When something else fits better
+## When to use something else
 
-| You want to | Use |
-|-------------|-----|
+| Need | Use |
+|------|-----|
 | Show that someone is online | A [Badge](/components/badge) on the avatar |
 | Show a product | [Card](/components/card) |
 
-## Make it helpful
+## Behavior
+
+### Name beside the picture
 
 Write the name next to the picture when there is room. Two people can have the same initials.
 
-## Watch out for
+## Best practices
 
-- **Colors with a meaning.** They are picked from the name, so don't use them for teams or roles.
-- **Tiny pictures.** Below 36px, nobody recognizes a face.
+- **Give colors no meaning.** They are picked from the name, so don't use them for teams or roles.
+- **Use 36px or more for faces.** Below that, nobody recognizes one.
 
-## Make it work for everyone
+## Accessibility
 
 A screen reader reads the name. If the name is also written next to it, people hear it twice, so hide the picture from them.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [List item](/components/list-item): one row with a picture and a detail
+- [Tag](/components/tag): a short word that says what something is
+- [Badge](/components/badge): a small number or word on something else
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A circle or a square with a picture, two initials, or a person icon.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Extra small (xsmall)': '.superui-avatar.superui-avatar--xsmall',
+    Small: '.superui-avatar.superui-avatar--small',
+    Medium: '.superui-avatar.superui-avatar--medium',
+    Large: '.superui-avatar.superui-avatar--large',
+    'Extra large (xlarge)': '.superui-avatar.superui-avatar--xlarge',
+    'Extra extra large (xxlarge)': '.superui-avatar.superui-avatar--xxlarge',
+  }}
+  columns={{
+    'Width and height': 'inline-size',
+    Initials: 'font-size',
+    Weight: 'font-weight',
+  }}
+/>
+
+## Shapes
+
+<SpecTable
+  label="Shape"
+  rows={{
+    Circle: '.superui-avatar.superui-avatar--circle',
+    Square: '.superui-avatar.superui-avatar--square',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Fallback"
+  rows={{
+    'No color set': '.superui-avatar.superui-avatar--fallback',
+    'Color 1': '.superui-avatar.superui-avatar--color-1',
+    'Color 2': '.superui-avatar.superui-avatar--color-2',
+    'Color 3': '.superui-avatar.superui-avatar--color-3',
+    'Color 4': '.superui-avatar.superui-avatar--color-4',
+    'Color 5': '.superui-avatar.superui-avatar--color-5',
+    'Color 6': '.superui-avatar.superui-avatar--color-6',
+  }}
+  columns={{
+    Background: 'background-color',
+    Initials: '.superui-avatar__initials => color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Use the full name.** The initials come from it, and screen readers say it.
+- **Describe a team or a shop by its name too,** not as "logo".
+- **Don't write anything else in an avatar.** For a count or a word, put a [badge](/components/badge) on it.
+
+| Instead of | Write |
+|------------|-------|
+| Profile picture | Mia Berg |
+| Logo | Kiln Street |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -84,13 +168,13 @@ export function Teacher({ name, photo }: { name: string; photo?: string }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give the `name` when you know it.
 - Add `aria-hidden="true"` when the name is written next to it.
 - Never set the size with a style. Use `size`.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -104,42 +188,26 @@ export function Teacher({ name, photo }: { name: string; photo?: string }) {
 
 Other HTML attributes go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Pixels |
-|------|--------|
-| `xsmall` | 24 |
-| `small` | 36 |
-| `medium` | 48 |
-| `large` | 64 |
-| `xlarge` | 80 |
-| `xxlarge` | 112 |
-
-<h2 id="limits">Known limits</h2>
-
-- Initials come from the first two words of the name. For names in some languages that isn't right.
-- There are six colors, so two people can share one.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - With a picture, the name is its `alt`. Without one, the root is an image named after the person.
 - White initials have at least 4.5:1 contrast on every color.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `avatar-size-medium` and others | Size |
-| `avatar-radius` | Corners of the round shape |
-| `avatar-bg-1` to `avatar-bg-6` | The six colors |
-| `avatar-text-colored` | Initials on them |
+- Initials come from the first two words of the name. For names in some languages that isn't right.
+- There are six colors, so two people can share one.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- `name` is optional, and an icon shows without it
-- Added `isColored` and `labels`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

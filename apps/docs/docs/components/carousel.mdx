@@ -33,7 +33,7 @@ export const glazes = ['Celadon', 'Tenmoku', 'Shino', 'Copper red', 'Ash', 'Orib
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Carousel label="Classes this week" header={<strong>Classes this week</strong>}>{cards}</Carousel>
@@ -41,46 +41,102 @@ export const glazes = ['Celadon', 'Tenmoku', 'Shino', 'Copper red', 'Ash', 'Orib
 
 People swipe, scroll, or press the arrows. The next card peeks in, so they know there is more.
 
-## Pick a size
+## Sizes
 
-| Name | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Medium** | Cards hold a title and a line or two. Not sure which to pick? Start here. |
 | **Small** | Items are mostly a picture or a short word. |
 | **Large** | Cards hold more to read, or a big picture. |
-| **One at a time** | Each item deserves full attention, like photos of one bowl. |
-| **Own width** | Items differ in width, like glaze names. |
+| **Full** | Each item deserves full attention, like photos of one bowl. |
+| **Auto** | Items differ in width, like glaze names. |
 
 If people need to compare everything, show a grid or a list. If the order matters, like the steps of a booking, use [progress steps](./progress-steps).
 
-### One at a time
+### Full
 
 <Demo>
   <Carousel label="Classes, one at a time" itemSize="full">{cards.slice(0, 4)}</Carousel>
 </Demo>
 
-### Own width
+### Auto
 
 <Demo>
   <Carousel label="Glazes" itemSize="auto">{glazes}</Carousel>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Many people never reach the end.** Put the best items first, and link to a page with all of them.
-- **Nothing important should hide there.** Keep prices, warnings and deadlines where people see them right away.
-- **The arrows go away when everything fits.** On a wide screen, a short row looks like a plain row of cards.
-- **Searching the page skips hidden items.** The browser only finds words in items that are in view.
+- **Put the best items first,** and link to a page with all of them. Many people never reach the end.
+- **Keep important things out of it.** Show prices, warnings and deadlines where people see them right away.
+- **Expect a plain row on wide screens.** The arrows go away when everything fits. A short row then looks like cards side by side.
+- **Offer another way to find items.** Searching the page in the browser only finds words in items that are in view.
 
-## Make it work for everyone
+## Accessibility
 
 - **Give the row a name.** People who hear the screen read aloud use it to decide if they want to go in.
 - **Let people set the pace.** The row never moves by itself, so nobody has to chase a card.
 - **Describe each picture** that says something the words don't.
 
-## Choose the words
+## Related components
+
+- [Page controls](/components/page-controls): dots that show which page people are on
+- [Card](/components/card): things that belong together, in one box
+- [Grid](/components/grid): puts things in columns
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A header with a title, a count and two arrow buttons, and under it the items in one row.
+
+## Sizes
+
+How many items fit side by side. The width is that of the carousel, not the window.
+
+| Width | `small` | `medium` | `large` | `full` |
+|-------|------|------|------|------|
+| Under 480px | 2 | 1 | 1 | 1 |
+| 480px | 3 | 2 | 1 | 1 |
+| 768px | 4 | 3 | 2 | 1 |
+| 1024px | 6 | 4 | 3 | 1 |
+
+At 320px a small item is about 130px wide. Long words don't fit there.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Items: '.superui-carousel__track',
+    Buttons: '.superui-carousel__controls',
+    Count: '.superui-carousel__count',
+  }}
+  columns={{
+    'Space between': 'gap ?? None',
+    'Font size': 'font-size ?? From the page',
+  }}
+/>
+
+## States
+
+- **Start and end:** the button that can't go further is unavailable, and keeps focus.
+- **Everything fits:** no buttons and no count. The header stays.
+- **One item:** as above. Under 480px it fills the width.
+- **Resized:** the first item in view stays first.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Name the row after what is in it.
+
+- Say what the items have in common, in two to four words.
+- Don't write "swipe" or "scroll". The card that peeks in shows it.
 
 | Instead of | Write |
 |------------|-------|
@@ -89,9 +145,9 @@ Name the row after what is in it.
 | You may also like | Glazes that suit stoneware |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -125,7 +181,7 @@ export function ClassesThisWeek() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Import `Carousel` from `@superuikit/components`.
 - Always set `label`. It is not shown, so also set `header` if people should see a title.
@@ -134,17 +190,17 @@ export function ClassesThisWeek() {
 - Never move `index` on a timer.
 - Never put a carousel in a carousel.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
 | Medium | `<Carousel>` |
 | Small | `<Carousel itemSize="small">` |
 | Large | `<Carousel itemSize="large">` |
-| One at a time | `<Carousel itemSize="full">` |
-| Own width | `<Carousel itemSize="auto">` |
-
-<h2 id="props">Props</h2>
+| Full | `<Carousel itemSize="full">` |
+| Auto | `<Carousel itemSize="auto">` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -161,33 +217,7 @@ export function ClassesThisWeek() {
 
 Other HTML attributes go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-How many items fit side by side. The width is that of the carousel, not the window.
-
-| Width | `small` | `medium` | `large` | `full` |
-|-------|------|------|------|------|
-| Under 480px | 2 | 1 | 1 | 1 |
-| 480px | 3 | 2 | 1 | 1 |
-| 768px | 4 | 3 | 2 | 1 |
-| 1024px | 6 | 4 | 3 | 1 |
-
-At 320px a small item is about 130px wide. Long words don't fit there.
-
-<h2 id="states">States</h2>
-
-- **Start and end:** the button that can't go further is unavailable, and keeps focus.
-- **Everything fits:** no buttons and no count. The header stays.
-- **One item:** as above. Under 480px it fills the width.
-- **Resized:** the first item in view stays first.
-
-<h2 id="limits">Known limits</h2>
-
-- The last items share one stop. With 8 items and room for 4, `onIndexChange` never goes above 4.
-- Items out of view are `inert`, so the browser's search on the page doesn't find them.
-- Before JavaScript loads, the buttons show even if everything fits.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The root is a named region that a screen reader announces as a carousel. Each item is named by its place, such as "3 of 8".
 - Buttons come before the items. Enter and Space press them.
@@ -196,18 +226,22 @@ At 320px a small item is about 130px wide. Long words don't fit there.
 - The count is announced after each move.
 - With reduced motion, the row jumps.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `carousel-gap` | Space between items, 12px |
-| `carousel-peek` | How much of the next item shows, 32px |
-| `color-text-subtle` | Count |
-| `color-border-focus` | Ring around a focused row |
+- The last items share one stop. With 8 items and room for 4, `onIndexChange` never goes above 4.
+- Items out of view are `inert`, so the browser's search on the page doesn't find them.
+- Before JavaScript loads, the buttons show even if everything fits.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-New.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

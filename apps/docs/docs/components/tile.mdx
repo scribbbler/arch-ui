@@ -28,7 +28,7 @@ export const nothing = () => {};
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <TileGroup legend="Class" defaultValue="wheel">
@@ -38,22 +38,22 @@ export const nothing = () => {};
   </TileGroup>
 </Demo>
 
-## Pick it when
+## When to use
 
 - There are two to six options, and a line of text or a picture helps people choose.
 - The choice matters, like a plan or a class.
 
-### When something else fits better
+### When to use something else
 
-| You have | Use |
-|----------|-----|
+| Situation | Use |
+|-----------|-----|
 | Short options in a form | [Radio](/components/radio) or [Checkbox](/components/checkbox) |
 | Many options | [Select](/components/select) |
 | Something to read, not to pick | [Card](/components/card) |
 
-## Make it helpful
+## Behavior
 
-### Let people pick several
+### Multiple selection
 
 Squares in place of circles show that more than one is fine.
 
@@ -65,7 +65,7 @@ Squares in place of circles show that more than one is fine.
   </TileGroup>
 </Demo>
 
-### Say what is wrong
+### Error
 
 <Demo>
   <TileGroup legend="Class" required errorMessage="Pick a class to go on.">
@@ -74,7 +74,7 @@ Squares in place of circles show that more than one is fine.
   </TileGroup>
 </Demo>
 
-### Lead with a picture
+### Pictures
 
 <Demo>
   <TileGroup legend="Class" defaultValue="wheel">
@@ -83,7 +83,7 @@ Squares in place of circles show that more than one is fine.
   </TileGroup>
 </Demo>
 
-### Add a hint at the end
+### End icon or tag
 
 An arrow says that a page opens. A tag says what is new.
 
@@ -92,7 +92,7 @@ An arrow says that a page opens. A tag says what is new.
   <Tile label="Raku" onClick={nothing} media={<BrushIcon />} mediaPlacement="top" align="center" endContent={<Tag size="xsmall">New</Tag>} />
 </Demo>
 
-### Use it as a shortcut
+### Shortcut
 
 A gray tile does something right away, or opens a page.
 
@@ -102,19 +102,99 @@ A gray tile does something right away, or opens a page.
   <Tile label="Saving" loading onClick={nothing} />
 </Demo>
 
-## Watch out for
+## Best practices
 
 - **Don't put buttons or links in a tile.** The whole tile is one.
 - **Don't pick for people** if the choice costs money.
 - **Keep the text short,** and the same length in each tile.
 
-## Make it work for everyone
+## Accessibility
 
 - **Tiles in a group are real radios and checkboxes.** The arrow keys, Space and forms work as people know them.
 - **The mark shows what is picked,** not only the color.
 - **Say why a tile can't be picked,** like "Full until May".
 
-## Choose the words
+## Related components
+
+- [Card](/components/card): things that belong together, in one box
+- [Radio](/components/radio): one choice from a few
+- [Checkbox](/components/checkbox): any number of choices
+- [List item](/components/list-item): one row with a picture and a detail
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+An icon or a picture, a label, and a description. A tile people choose has a box or a circle in the corner.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Tile: '.superui-tile',
+  }}
+  columns={{
+    Padding: 'padding ?? None',
+    Corners: 'border-radius ?? None',
+    Narrowest: 'min-inline-size ?? No limit',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-tile .superui-tile__label',
+    Description: '.superui-tile .superui-tile__description',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Icon: '.superui-tile__media svg',
+    'Box or circle': '.superui-tile__mark',
+    'Check mark': '.superui-tile__mark svg',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Type"
+  rows={{
+    Action: '.superui-tile.superui-tile--action',
+    Selection: '.superui-tile.superui-tile--selection',
+    Selected: '.superui-tile.superui-tile--selection.superui-tile--selected',
+  }}
+  columns={{
+    Background: 'background-color',
+    Text: 'color',
+    Edge: 'box-shadow ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable components="Tile, TileGroup" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Put what differs in the label, and one useful detail in the description.
+- When people can't pick a tile, write the reason on it.
 
 | Instead of | Write |
 |------------|-------|
@@ -123,9 +203,9 @@ A gray tile does something right away, or opens a page.
 | Selection required | Pick a class to go on. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -144,7 +224,7 @@ export function ClassPicker() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - In a `TileGroup`, give each tile a `value`.
 - With `multiple`, `value` and `onChange` use an array.
@@ -152,9 +232,9 @@ export function ClassPicker() {
 - Never put another control inside a tile, also not a switch in `endContent`. For a row with a switch, use a [list](/components/list).
 - Use `alt=""` for a picture that repeats the label.
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>Tile</h3>
+### Tile
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -176,7 +256,7 @@ export function ClassPicker() {
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the outer element |
 
-<h3>TileGroup</h3>
+### TileGroup
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -191,31 +271,26 @@ export function ClassPicker() {
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<fieldset>` |
 
-<h2 id="limits">Known limits</h2>
-
-- With `multiple`, `required` only adds a star. Your app checks that something is picked.
-- A tile with `selected` and without a group is a button that stays pressed, not a radio.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A group is a `<fieldset>` with a `<legend>`. The error message belongs to it, and is announced.
 - Radios move with the arrow keys. Checkboxes are one Tab stop each.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `tile-padding`, `tile-radius`, `tile-min-width` | Shape |
-| `tile-border`, `tile-border-selected` | Outline |
-| `tile-bg-selected` | Fill when picked |
+- With `multiple`, `required` only adds a star. Your app checks that something is picked.
+- A tile with `selected` and without a group is a button that stays pressed, not a radio.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `align`, `endContent`, `mediaPlacement` and `defaultSelected`
-- Added `TileGroup`
-- Added `label`, `description`, `media`, `href`, `onClick` and `loading`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Tile, TileGroup" />
 
 </TabItem>
 </Tabs>

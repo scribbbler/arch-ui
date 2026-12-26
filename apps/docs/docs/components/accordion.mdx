@@ -38,60 +38,136 @@ export const OpenAll = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Accordion defaultExpanded={[0]} headingLevel={2} items={care} /></Demo>
 
 Titles people open to read more. It keeps a long page short.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Plain** | It is part of a page, like common questions. |
+| Type | When to use |
+|------|-------------|
+| **Default** | It is part of a page, like common questions. |
 | **Inset** | It stands on its own, next to cards or forms. |
 | **Compact** | Space is short, like in a side panel. |
 
 <Demo><Accordion variant="inset" size="compact" items={visit} /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Switch between parts of the same size | [Tabs](/components/tabs) |
 | Open folders inside folders | [Tree view](/components/tree-view) |
 | Read everything | Headings and text |
 
-## Make it helpful
+## Behavior
 
-### Let people compare
+### Several open sections
 
 By default, opening one section closes the other. If people need two at once, let several stay open.
 
-### Offer "Open all"
+### Open all
 
 With many sections, a button that opens them all helps people who want to search, print or read on.
 
 <Demo><OpenAll /></Demo>
 
-### Open the most useful one
+### Open by default
 
 If most people come for one answer, show it right away.
 
-## Watch out for
+## Best practices
 
-- **Hidden things people need.** Prices and deadlines don't belong in a closed section.
-- **An accordion in an accordion.** People get lost.
-- **Titles like "More".** Say what's inside.
+- **Keep what people need in view.** Prices and deadlines don't belong in a closed section.
+- **Use one level.** In an accordion inside an accordion, people get lost.
 
-## Make it work for everyone
+## Accessibility
 
 Each title is a heading, so people can jump between them. Set the level to fit the page.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Tabs](/components/tabs): switches between parts of one page
+- [Card](/components/card): things that belong together, in one box
+- [Tree view](/components/tree-view): folders inside folders
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Each item has a header people press, an arrow, and the content below it. An icon before the title is optional.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Default: '.superui-accordion',
+    Compact: '.superui-accordion.superui-accordion--compact',
+  }}
+  columns={{
+    'Header, above and below': '.superui-accordion__trigger => padding-block',
+    'Header, sides': '.superui-accordion__trigger => padding-inline',
+    Title: '.superui-accordion__trigger => font-size',
+    Arrow: '.superui-accordion__arrow => inline-size',
+    Content: '.superui-accordion__content => font-size',
+  }}
+/>
+
+## Shapes
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-accordion',
+    Inset: '.superui-accordion.superui-accordion--inset',
+  }}
+  columns={{
+    Border: 'border-width ?? None',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Content: '.superui-accordion__content',
+    Icon: '.superui-accordion__icon',
+  }}
+  columns={{
+    Text: 'color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+Write each title so that people know what's inside before they open it.
+
+- **Use a question or a short name.** Both work, but don't mix them in one accordion.
+- **Keep titles alike in length.** A long one takes more lines and is harder to scan.
+
+| Instead of | Write |
+|------------|-------|
+| More | What to bring |
+| Information about payments | How do I pay? |
+| Other | If you need to cancel |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -110,21 +186,13 @@ export function CareTips() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `headingLevel` to one more than the heading above.
 - Never put another `Accordion` in `content`.
 - `onChange` gives the open sections as texts, such as `['0', '2']`.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| Plain | `variant="default"` |
-| Inset | `variant="inset"` |
-| Compact | `size="compact"` |
-
-<h2 id="examples">Examples</h2>
+## Examples
 
 ```tsx
 const [open, setOpen] = useState<string[]>([]);
@@ -133,7 +201,7 @@ const [open, setOpen] = useState<string[]>([]);
 <Accordion allowMultiple items={tips} expanded={open} onChange={setOpen} />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -151,11 +219,7 @@ const [open, setOpen] = useState<string[]>([]);
 
 Each item has a `title`, `content`, and an optional `disabled`.
 
-<h2 id="limits">Known limits</h2>
-
-- Items are counted by place. If you change their order, the open one stays in its place.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Each title is a button in a heading, with `aria-expanded`. Each panel is a region with the title as its name.
 - What is in a closed section can't get focus.
@@ -167,24 +231,20 @@ Each item has a `title`, `content`, and an optional `disabled`.
 | Up and down arrows | Move between titles |
 | `Home`, `End` | Move to the first or last title |
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `accordion-padding-y`, `accordion-padding-x` | Space around a title |
-| `accordion-padding-y-compact` | Space above and below a compact title |
-| `accordion-divider` | Lines between sections |
-| `accordion-border`, `accordion-radius` | Box of the inset look |
+- Items are counted by place. If you change their order, the open one stays in its place.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `expanded`, so your app can open and close sections
-- Added `arrowPlacement`
-- Fixed `onChange`, which could be called twice in strict mode
-- Added `size`, `variant` and `headingLevel`
-- Fixed links in closed sections, which could get focus
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
