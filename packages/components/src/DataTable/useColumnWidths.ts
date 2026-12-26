@@ -37,8 +37,10 @@ interface MeasuredWidths {
 const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 /** Whole pixels, because the browser cuts off the rest of each column, and then words wrap. */
-function roundUp(widths: ColumnWidths, total: number): ColumnWidths {
+function roundUp(widths: ColumnWidths, total: number, room: number): ColumnWidths {
   const rounded = Object.fromEntries(Object.entries(widths).map(([key, width]) => [key, Math.ceil(width)]));
+  /* A table that scrolls sideways can get a little wider. */
+  if (total > room + 1) return rounded;
   /* The widest column gives up what the others gained, so the table stays as wide as it was. */
   const [widest] = Object.keys(rounded).sort((a, b) => rounded[b] - rounded[a]);
   rounded[widest] -= Object.values(rounded).reduce((sum, width) => sum + width, 0) - Math.floor(total);
@@ -75,7 +77,7 @@ export function useColumnWidths({
       Array.from(cells, (cell) => [cell.dataset.column ?? '', cell.getBoundingClientRect().width])
     );
     if (!table || !Object.values(exact).some(Boolean)) return;
-    const widths = roundUp(exact, table.getBoundingClientRect().width);
+    const widths = roundUp(exact, table.getBoundingClientRect().width, frameRef.current?.clientWidth ?? 0);
     setNatural((old) => (isSame(old, widths) ? old : widths));
   }, [frameRef]);
 

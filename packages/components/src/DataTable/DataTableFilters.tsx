@@ -139,7 +139,7 @@ const getDateMode = (filter?: TableDateFilter): DateMode | undefined => {
 
 type DateFieldsProps<Row> = Omit<FilterProps<Row>, 'filter'> & { filter?: TableDateFilter };
 
-function DayFields<Row>({ column, filter, onChange, labels }: DateFieldsProps<Row>) {
+function DayFields<Row>({ column, filter, onChange, labels, locale }: DateFieldsProps<Row>) {
   const from = toDate(filter?.from);
   const to = toDate(filter?.to);
   const change = (end: 'from' | 'to', date: Date | null) =>
@@ -148,6 +148,7 @@ function DayFields<Row>({ column, filter, onChange, labels }: DateFieldsProps<Ro
     <div className="superui-data-table__range">
       <Datepicker
         size="compact"
+        locale={locale}
         aria-label={labels.from(column.title)}
         placeholder={labels.least}
         value={from}
@@ -156,6 +157,7 @@ function DayFields<Row>({ column, filter, onChange, labels }: DateFieldsProps<Ro
       />
       <Datepicker
         size="compact"
+        locale={locale}
         aria-label={labels.to(column.title)}
         placeholder={labels.most}
         value={to}

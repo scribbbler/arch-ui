@@ -164,3 +164,8 @@ it('has no accessibility problems with every new filter', async () => {
   const { container } = await show({ defaultFilters: { lit: { type: 'date', part: 'month', in: [3], isExcept: true } } });
   expect(await axe(container)).toHaveNoViolations();
 });
+
+it('writes the days in the language of the table', async () => {
+  await show({ locale: 'de', columns: [{ ...columns[3], dateFilters: undefined }], defaultFilters: { lit: { type: 'date', from: '2026-03-14' } } });
+  expect(screen.getByDisplayValue('14.03.2026')).toBeInTheDocument();
+});

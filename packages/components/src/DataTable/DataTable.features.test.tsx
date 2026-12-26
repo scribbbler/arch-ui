@@ -391,6 +391,32 @@ describe('DataTable — column widths', () => {
   });
 });
 
+describe('DataTable — column widths that are not whole', () => {
+  const getWidths = (frameWidth: number) => {
+    const wide = Array.from({ length: 60 }, (_, index) => ({ key: `c${index}`, title: `C${index}` }));
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(frameWidth);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      const width = (cell: Element) => (cell.getAttribute('data-column') === 'c3' ? 87.9 : 80.5);
+      const cells = [...document.querySelectorAll('th[data-column]')];
+      return { width: this.tagName === 'TABLE' ? cells.reduce((sum, cell) => sum + width(cell), 0) : width(this) } as DOMRect;
+    });
+    const onColumnWidthsChange = vi.fn();
+    render(<DataTable caption="Pots" columns={wide} data={[]} resizable onColumnWidthsChange={onColumnWidthsChange} />);
+    fireEvent.keyDown(screen.getByRole('separator', { name: 'Width of C0' }), { key: 'ArrowRight' });
+    return onColumnWidthsChange.mock.calls[0][0] as Record<string, number>;
+  };
+
+  it('keeps the widest column as wide as its words when the table scrolls sideways', () => {
+    expect(getWidths(800)).toMatchObject({ c3: 88, c4: 81 });
+  });
+
+  it('keeps the table as wide as it was when all of it fits', () => {
+    const widths = getWidths(5000);
+    /* The column that people moved is 16 wider. */
+    expect(Object.values(widths).reduce((sum, width) => sum + width, 0) - 16).toBe(Math.floor(59 * 80.5 + 87.9));
+  });
+});
+
 describe('DataTable — pinned columns', () => {
   const pinned = columns.map((column) => (column.key === 'cone' ? { ...column, isPinned: true } : column));
 
