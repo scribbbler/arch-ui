@@ -116,6 +116,23 @@ Every component takes its words from here. Change the ones you need, and the oth
 <ThemeProvider theme={DarkTheme}>…</ThemeProvider>
 ```
 
+<h3>A class of your own</h3>
+
+Your class wins over our styles, except for the text color of a link while the mouse is on it. Set that color for `:hover` too. This keeps the link styles of a page out of our components.
+
+```tsx
+<Button as="a" href="/classes" className="mine">See classes</Button>
+```
+
+```css
+.mine,
+.mine:hover {
+  color: white;
+}
+```
+
+The `colors` and `accent` of a [Button](/components/button) don't need this.
+
 <h3>Dark from the first moment</h3>
 
 A server doesn't know the look of the page until the app starts. Write it on the `html` element too, or people see a white flash. [Dark mode](/get-started/dark-mode) has more.

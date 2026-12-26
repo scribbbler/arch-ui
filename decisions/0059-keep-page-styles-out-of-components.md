@@ -37,6 +37,8 @@ A page's `a:hover` is as strong as one of our classes. Links in our components s
 ### Negative Consequences
 - Apps that changed our headings with `h3 { … }` have to use `className`
 
+- On hover, our color for a link also wins over a single class of the app. So `<Button as="a" className="mine">` loses the text color of `.mine` while the mouse is on it. The app writes `.mine:hover { color: … }` too. The props `colors` and `accent` don't need that. We keep the rule, because `a:hover` is on most pages and a class on one of our links is rare
+
 ### What it doesn't do
 - A page rule with a class, such as `.article h3`, still wins. To stop that, our own styles would become hard to change
 - Other elements, such as `button` or `span`, and unusual rules, such as a background on `a:hover`, are not covered
