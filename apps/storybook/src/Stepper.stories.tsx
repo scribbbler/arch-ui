@@ -65,3 +65,7 @@ export const Minutes: Story = {
 export const KeepsItsOwnValue: Story = {
   args: { value: undefined, defaultValue: 2, 'aria-label': 'Seats' },
 };
+
+export const FullWidth: Story = {
+  args: { fullWidth: true },
+};

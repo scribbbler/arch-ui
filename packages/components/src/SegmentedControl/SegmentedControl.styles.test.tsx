@@ -58,6 +58,12 @@ describe('SegmentedControl styles', () => {
     });
   });
 
+  it.each(themes)('keeps the selected part apart from the control in the %s theme', (theme) => {
+    renderControl();
+    const track = resolveStyle(screen.getByRole('radiogroup'), 'background-color');
+    expect(contrast('var(--segmented-control-bg-selected)', [track], theme)).toBeGreaterThan(1.1);
+  });
+
   it.each(themes)('keeps a gray badge apart from the control in the %s theme', (theme) => {
     const resolve = createStyleResolver(['Badge/Badge.css', 'SegmentedControl/SegmentedControl.css']);
     render(
@@ -102,5 +108,20 @@ describe('SegmentedControl styles', () => {
     expect(resolveStyle(segment, 'outline-offset', ['focus-visible'])).toBe(
       'calc(-1 * var(--border-width-focus))'
     );
+  });
+});
+
+describe('SegmentedControl label', () => {
+  it('has the same weight when chosen, so the others stay where they are', () => {
+    render(<SegmentedControl aria-label="View" activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }]} />);
+    const resolve = createStyleResolver(['SegmentedControl/SegmentedControl.css']);
+    expect(resolve(screen.getByText('Day'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+  });
+
+  it('shows the other icon only while the segment is chosen', () => {
+    const icons = { artwork: <i data-testid="line" />, activeArtwork: <i data-testid="filled" /> };
+    render(<SegmentedControl aria-label="View" activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day', ...icons }, { id: 'week', label: 'Week', ...icons }]} />);
+    expect(screen.getByRole('radio', { name: 'Day' })).toContainElement(screen.getByTestId('filled'));
+    expect(screen.getByRole('radio', { name: 'Week' })).toContainElement(screen.getByTestId('line'));
   });
 });

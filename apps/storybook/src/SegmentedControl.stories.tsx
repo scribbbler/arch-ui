@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { SegmentedControl } from '@superuikit/components';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
+import { GroupIcon } from '@superuikit/icons/GroupIcon';
 
 const sampleOptions = [
   { label: 'Day', id: 'day' },
@@ -93,11 +95,23 @@ export const RichSegments: Story = {
         activeId={id}
         onChange={setId}
         options={[
-          { id: 'day', label: 'Day', description: '4 classes' },
-          { id: 'week', label: 'Week', description: '12 classes' },
+          { id: 'day', label: 'Day', description: '4 orders' },
+          { id: 'week', label: 'Week', description: '12 orders' },
           { id: 'month', label: 'Month', description: 'Not yet', disabled: true },
         ]}
       />
     );
+  },
+};
+
+/* ─── Filled icon for the chosen segment ─────────────────────────────────────── */
+
+export const FilledWhenChosen: Story = {
+  args: {
+    activeId: 'folders',
+    options: [
+      { label: 'Folders', id: 'folders', artwork: <FolderIcon size={16} />, activeArtwork: <FolderIcon size={16} filled /> },
+      { label: 'People', id: 'people', artwork: <GroupIcon size={16} />, activeArtwork: <GroupIcon size={16} filled /> },
+    ],
   },
 };
