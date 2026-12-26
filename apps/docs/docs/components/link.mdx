@@ -105,7 +105,8 @@ export function FirstVisit() {
 <h2 id="rules">Rules</h2>
 
 - Always set `href`. Use a `Button` for an action.
-- Set `target="_blank"` together with `external`. One doesn't do the other.
+- For a new tab, set both `external` and `target="_blank"`. `external` alone only adds the icon.
+- Don't use `animateUnderline` in a sentence. There is no line until people point at it.
 - Use `<Button as="a" href="…">` for a link that looks like a button.
 
 <h2 id="names">Names in code</h2>
@@ -132,24 +133,23 @@ export function FirstVisit() {
 |------|------|---------|-------------|
 | `href` | `string` | Required | |
 | `variant` | `'default' \| 'subtle' \| 'inverse'` | `'default'` | |
-| `external` | `boolean` | `false` | Adds the icon and "(opens in new tab)" |
-| `animateUnderline` | `boolean` | `false` | Doesn't work yet. See Known limits. |
+| `external` | `boolean` | `false` | Adds the icon. With `target="_blank"` it also adds "(opens in new tab)" for screen readers. |
+| `animateUnderline` | `boolean` | `false` | The line grows in under the mouse. Touch screens always show it. |
+| `labels` | `{ opensInNewTab?: string }` | `'(opens in new tab)'` | Your own words, for example in another language |
 | `className` | `string` | | |
 
 Other `<a>` attributes and `ref` go to the `<a>`.
 
 <h2 id="limits">Known limits</h2>
 
-- `animateUnderline` takes the line away and never shows it. Don't use it.
-- "(opens in new tab)" is in English only.
-- A link people have visited doesn't change color under the mouse.
 - It is always an `<a>`. You can't use the link of a router.
 - It is as high as its text, so it can be lower than 44px.
 
 <h2 id="accessibility">Accessibility</h2>
 
-- With `external`, "(opens in new tab)" is part of the name. If the content is more than text, it becomes the description.
+- With `external` and `target="_blank"`, "(opens in new tab)" is part of the name. If the content is more than text, it becomes the description.
 - The icon is hidden from screen readers.
+- With reduced motion, the line of `animateUnderline` appears at once.
 - Its contrast with the page is 21:1 in light and 13.4:1 in dark. A visited link has 4.8:1 and 7.8:1.
 
 <h2 id="tokens">Tokens</h2>

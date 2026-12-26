@@ -65,5 +65,5 @@ An agent can be wrong and sound sure. Look at these yourself:
 
 ## Known limits
 
-- The search finds a component best by its name. For a question in your own words it may give the wrong one.
-- The check for code (`validate_usage`) rejects some correct code, such as `FormControl` with `required`.
+- The search knows names and everyday words, such as "dropdown". For a long question it may still give the wrong component first.
+- The check for code (`validate_usage`) looks at one component at a time. For some parts, such as `CardHeader`, it can only say that it didn't check.
