@@ -17,23 +17,34 @@
   padding-inline-start: 0;
 }
 
-/* ─── Item — padding=scale600 (16px), border=2px ─────────────────────────────── */
+/* ─── Item ───────────────────────────────────────────────────────────────────── */
 
 .superui-dnd-list__item {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  box-sizing: border-box;
+  min-block-size: var(--dnd-list-row-height);
   list-style: none;
   background-color: var(--dnd-list-bg);
   padding-block: var(--spacing-component-lg);
   padding-inline: var(--spacing-component-lg);
   color: var(--color-text-default);
   cursor: grab;
-  border-width: var(--border-width-strong);
-  border-style: solid;
-  border-color: transparent;
+  /* Only shows around a row that is picked up. */
+  border: var(--border-width-strong) solid transparent;
   position: relative;
   user-select: none;
+}
+
+/* A line from the label to the end, like in a list. */
+.superui-dnd-list__item:not(:last-child, .superui-dnd-list__item--dragging)::after {
+  content: '';
+  position: absolute;
+  inset-block-end: calc(-1 * var(--border-width-strong));
+  inset-inline: calc(var(--dnd-list-handle-size) + 2 * var(--spacing-component-lg))
+    calc(-1 * var(--border-width-strong));
+  border-block-end: var(--border-width-default) solid var(--dnd-list-divider);
 }
 
 /* The items touch, so together they make one block with rounded corners. */
@@ -47,9 +58,11 @@
   border-end-end-radius: var(--radius-component-lg);
 }
 
-/* Hover — borderSelected on all sides */
-.superui-dnd-list__item:hover:not(.superui-dnd-list__item--dragging):not(.superui-dnd-list__item--selected) {
-  border-color: var(--color-border-strong);
+@media (hover: hover) {
+  .superui-dnd-list__item:hover:not(.superui-dnd-list__item--dragging) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+    background-origin: border-box;
+  }
 }
 
 /* Focus, inside the item */
@@ -78,9 +91,13 @@
 /* Dragging, or picked up with a keyboard */
 .superui-dnd-list__item--dragging {
   cursor: grabbing;
-  border-color: var(--color-border-strong);
   border-radius: var(--radius-component-lg);
   box-shadow: var(--dnd-list-shadow-drag);
+}
+
+/* With a keyboard there is no pointer that shows which row moves. */
+.superui-dnd-list__item--picked {
+  border-color: var(--color-border-strong);
 }
 
 /* Selected — borderSelected */
@@ -88,7 +105,7 @@
   border-color: var(--color-border-strong);
 }
 
-/* ─── Grab handle — marginRight=scale600 (16px), width=scale800 (24px) */
+/* ─── Handle ─────────────────────────────────────────────────────────────────── */
 
 .superui-dnd-list__handle {
   display: flex;
@@ -125,11 +142,11 @@
 }
 
 .superui-dnd-list__handle svg {
-  width: var(--size-text-height);
-  height: var(--size-text-height);
+  inline-size: 100%;
+  block-size: 100%;
 }
 
-/* ─── Label — font300, flexGrow 1 ────────────────────────────────────────────── */
+/* ─── Label ──────────────────────────────────────────────────────────────────── */
 
 .superui-dnd-list__label {
   flex: 1;
@@ -137,20 +154,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
 }
 
-/* ─── Close/remove button — marginLeft=scale600, width=scale800 ────────────── */
+/* ─── Remove ─────────────────────────────────────────────────────────────────── */
 
 .superui-dnd-list__remove {
   display: flex;
   align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
   padding: 0;
-  margin-inline-start: var(--spacing-component-lg);
+  margin-inline-start: var(--spacing-component-sm);
   inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
   cursor: pointer;
   color: var(--color-text-subtle);
   flex-shrink: 0;
@@ -167,8 +187,8 @@
 }
 
 .superui-dnd-list__remove svg {
-  width: var(--size-text-height);
-  height: var(--size-text-height);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* ─── Move up and down ───────────────────────────────────────────────────────── */
@@ -176,11 +196,6 @@
 .superui-dnd-list__moves {
   display: flex;
   flex-shrink: 0;
-}
-
-.superui-dnd-list__moves svg {
-  inline-size: var(--size-icon-medium);
-  block-size: var(--size-icon-medium);
 }
 
 .superui-dnd-list__remove[aria-disabled="true"] {
