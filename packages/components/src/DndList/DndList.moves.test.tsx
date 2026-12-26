@@ -46,6 +46,58 @@ describe('DndList — dragging', () => {
     await said('Wedge moved to 3 of 4');
   });
 
+  describe('when the app changes the rows in the middle of a drag', () => {
+    const extra = { id: 'New', label: 'New' };
+    const [wedge, center, open, pull] = steps;
+    const setup = () => {
+      vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (this: HTMLElement) {
+        return Array.from(this.parentElement?.children ?? []).indexOf(this) * 50;
+      });
+      vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(50);
+      const onChange = vi.fn();
+      const view = render(<DndList items={steps} onChange={onChange} />);
+      pointer('pointerdown', button('Reorder Center'), 75);
+      pointer('pointermove', window, 90);
+      return { onChange, change: (items: DndItem[]) => view.rerender(<DndList items={items} onChange={onChange} />) };
+    };
+    const ids = (onChange: ReturnType<typeof vi.fn>) => onChange.mock.calls.map(([items]) => items.map((item: DndItem) => item.id).join());
+
+    it.each([
+      ['a row is added above', [extra, ...steps], 'New,Wedge,Open,Center,Pull', 180],
+      ['a row above goes away', [center, open, pull], 'Open,Center,Pull', 80],
+    ])('keeps the same row when %s', (_, items, result, y) => {
+      const { onChange, change } = setup();
+      change(items);
+      const row = button('Reorder Center').closest('li') as HTMLElement;
+      expect(row).toHaveClass('superui-dnd-list__item--dragging');
+      expect(document.querySelectorAll('.superui-dnd-list__item--dragging')).toHaveLength(1);
+      /* It stays under the pointer: its middle is 15 pixels lower than where the pointer took it. */
+      expect(items.indexOf(center) * 50 + parseFloat(row.style.getPropertyValue('--superui-dnd-list-shift'))).toBe(65);
+      pointer('pointermove', window, y);
+      pointer('pointerup', window, y);
+      expect(ids(onChange)).toEqual([result]);
+    });
+
+    it.each([['the row', [wedge, open, pull]], ['every row', []]])('lets go when %s goes away', (_, items) => {
+      const { onChange, change } = setup();
+      change(items);
+      expect(document.querySelector('.superui-dnd-list--sorting, .superui-dnd-list__item--dragging')).toBeNull();
+      expect(() => { pointer('pointermove', window, 180); pointer('pointerup', window, 180); }).not.toThrow();
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('does not bring back a removed row when Escape cancels a move by key', async () => {
+      /* The click after an earlier drop is ignored for a moment. */
+      await new Promise((resolve) => setTimeout(resolve));
+      const onChange = vi.fn();
+      const { rerender } = render(<DndList items={steps} onChange={onChange} />);
+      fireEvent.click(button('Reorder Center'), { detail: 0 });
+      rerender(<DndList items={[wedge, open, center]} onChange={onChange} />);
+      fireEvent.keyDown(button('Reorder Center'), { key: 'Escape' });
+      expect(ids(onChange)).toEqual(['Wedge,Center,Open']);
+    });
+  });
+
   it('starts anywhere on the row with a mouse, but not with a finger, which scrolls', () => {
     render(<Steps />);
     pointer('pointerdown', screen.getByText('Pull'), 175, { pointerType: 'touch' });

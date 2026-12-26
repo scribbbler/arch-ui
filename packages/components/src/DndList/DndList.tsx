@@ -94,8 +94,8 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
   useImperativeHandle(ref, () => rootRef.current as HTMLUListElement, []);
 
   const [drag, setDrag] = useState<Drag | null>(null);
-  /* The row picked up with a keyboard, and the order to go back to. */
-  const [picked, setPicked] = useState<{ id: string; order: DndItem[] } | null>(null);
+  /* The row picked up with a keyboard, and the place to go back to. */
+  const [picked, setPicked] = useState<{ id: string; place: number } | null>(null);
 
   const nameOf = (item: DndItem) => item.name ?? (typeof item.label === 'string' ? item.label : words.item);
 
@@ -157,7 +157,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
     if (picked?.id === items[index].id) {
       drop(index);
     } else {
-      setPicked({ id: items[index].id, order: items });
+      setPicked({ id: items[index].id, place: index });
       announce(words.pickedUp(nameOf(items[index]), index + 1, items.length));
     }
   };
@@ -170,10 +170,11 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
       /* Only this, not the dialog around it. */
       event.preventDefault();
       event.stopPropagation();
-      const place = picked.order.findIndex((item) => item.id === picked.id);
+      /* The app may have added or removed rows in the meantime. */
+      const place = Math.min(picked.place, items.length - 1);
       focusNextRef.current = { selector: '.superui-dnd-list__handle', id: picked.id };
       setPicked(null);
-      if (picked.order.some((item, i) => item.id !== items[i]?.id)) onChange?.(picked.order);
+      if (place !== index) onChange?.(move(items, index, place));
       announce(words.canceled(nameOf(items[index]), place + 1, items.length));
     } else if (event.key === 'Delete' && removable) {
       event.preventDefault();
@@ -184,9 +185,12 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
   /* ── Dragging ─────────────────────────────────────────────────────────────── */
 
   const stopRef = useRef<(() => void) | null>(null);
+  /* The app can add, remove or move rows in the middle of a drag. */
+  const followRef = useRef<(() => void) | null>(null);
+  useIsomorphicLayoutEffect(() => followRef.current?.(), [items]);
   useEffect(() => () => stopRef.current?.(), []);
 
-  const handlePointerDown = useCallback((event: React.PointerEvent<HTMLLIElement>, from: number) => {
+  const handlePointerDown = useCallback((event: React.PointerEvent<HTMLLIElement>, id: string) => {
     const root = rootRef.current;
     if (!root || event.button !== 0 || !event.isPrimary || stopRef.current) return;
     const target = event.target as Element;
@@ -204,10 +208,13 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
 
     /* Places are counted from the top of the list, so scrolling doesn't change them. */
     const listTop = root.getBoundingClientRect().top;
-    const rows = Array.from(root.children, (row) => {
+    const find = () => latest.current.items.findIndex((item) => item.id === id);
+    let from = find();
+    let rows = Array.from(root.children, (row) => {
       const box = row.getBoundingClientRect();
       return { top: box.top - listTop, height: box.height };
     });
+    const startTop = rows[from].top;
     const middle = ({ top, height }: { top: number; height: number }) => top + height / 2;
 
     const update = () => {
@@ -215,7 +222,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
       const row = rows[from];
       const lowest = -row.top;
       const highest = rows[rows.length - 1].top + rows[rows.length - 1].height - row.top - row.height;
-      const shift = Math.min(highest, Math.max(lowest, lastY - startY + scrolled));
+      const shift = Math.min(highest, Math.max(lowest, lastY - startY + scrolled + startTop - row.top));
       const center = middle(row) + shift;
       const to = rows.filter((other, i) => i !== from && middle(other) < center).length;
       current = { from, to, shift, height: row.height };
@@ -227,15 +234,31 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
       frame = requestAnimationFrame(tick);
     };
 
-    const stop = (isDrop: boolean) => {
+    /** Finds the row again after the list changed, or lets go when it is gone. */
+    const follow = () => {
+      from = find();
+      if (from < 0) {
+        stop();
+        return;
+      }
+      /* Without the shifts, which are still moving. */
+      const items = Array.from(root.children) as HTMLElement[];
+      const { top } = rows[0];
+      rows = items.map((item) => ({ top: top + item.offsetTop - items[0].offsetTop, height: item.offsetHeight }));
+      if (current) update();
+    };
+
+    const stop = (isDrop?: boolean) => {
       cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onCancel);
       window.removeEventListener('keydown', onKey, true);
       stopRef.current = null;
+      followRef.current = null;
       if (!current) return;
       setDrag(null);
+      if (isDrop === undefined) return;
       const { items: list, onChange: change, announce: say, words: text, nameOf: name } = latest.current;
       if (isDrop) {
         /* The end of a drag is not a press on what is under it. */
@@ -249,7 +272,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
       if (isDrop && current.to !== from) {
         change?.(move(list, from, current.to));
         say(text.moved(name(list[from]), current.to + 1, list.length));
-      } else if (!isDrop) {
+      } else if (isDrop === false) {
         say(text.canceled(name(list[from]), from + 1, list.length));
       }
     };
@@ -277,6 +300,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
     window.addEventListener('pointercancel', onCancel);
     window.addEventListener('keydown', onKey, true);
     stopRef.current = () => stop(false);
+    followRef.current = follow;
   }, []);
 
   /** The dragged row follows the pointer. The rows it passes make room. */
@@ -313,7 +337,7 @@ const DndList = forwardRef<HTMLUListElement, DndListProps>(function DndList(
             role="listitem"
             /* Measured while dragging, so it can't be in the stylesheet. */
             style={shift ? ({ '--superui-dnd-list-shift': `${shift}px` } as React.CSSProperties) : undefined}
-            onPointerDown={(e) => handlePointerDown(e, index)}
+            onPointerDown={(e) => handlePointerDown(e, item.id)}
           >
             {index === 0 && (
               <span id={helpId} hidden>
