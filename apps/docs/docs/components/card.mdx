@@ -132,7 +132,7 @@ export function ClassCard({ photo }: { photo: string }) {
 | `padding` | `string` | `'card-padding'` | CSS custom property name (without --) for the card's internal padding. CardBody uses it on all sides; CardHeader and CardFooter use it at the start and end. Content placed directly in Card has no padding. Must be a valid spacing token. |
 | `children` | `ReactNode` |  | Card content. Use CardHeader, CardBody, CardFooter sub-components for structure. |
 | `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. In development, a warning tells you when they are hard to read together. |
-| `backgroundImage` | `string` |  | The address of a picture behind the content. The words go on a dark layer at the bottom, so they can be read on any picture, and use the colors of the dark theme. |
+| `backgroundImage` | `string` |  | The address of a picture behind the content. The words go on a dark layer at the bottom, so they can be read on any picture. They are white, and the main button is as bright as it gets. |
 | `focalPoint` | `string` | `'center'` | The part of the background picture to keep in view, such as 'top' or '30% 20%'. |
 | `className` | `string` |  | Additional CSS class names. |
 
@@ -178,11 +178,13 @@ export function ClassCard({ photo }: { photo: string }) {
 | `card-media-size` | Width of a picture beside the text |
 | `card-photo-height` | Smallest height with a picture behind |
 | `color-background-overlay` | The dark layer |
+| `color-accent-photo-fill`, `color-accent-photo-fill-text` | The main button on a picture |
 
 <h2 id="release-notes">Release notes</h2>
 
 <h3>Unreleased</h3>
 
+- Text on a `backgroundImage` is now pure white, and the main button is white with black words. With an accent color, the button keeps that color
 - Added `CardMedia`, `backgroundImage`, `focalPoint` and `colors`
 
 </TabItem>

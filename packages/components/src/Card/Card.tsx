@@ -23,7 +23,7 @@ export interface CardProps {
   colors?: OwnColors;
   /**
    * The address of a picture behind the content. The words go on a dark layer at the bottom, so
-   * they can be read on any picture, and use the colors of the dark theme.
+   * they can be read on any picture. They are white, and the main button is as bright as it gets.
    */
   backgroundImage?: string;
   /** The part of the picture to keep in view, such as 'top' or '30% 20%'. Defaults to the center. */
@@ -180,7 +180,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
         className="superui-card__background"
         style={focalStyle(focalPoint)}
       />
-      <div className="superui-card__on-photo" data-theme="dark">
+      <div className="superui-card__on-photo" data-theme="dark" data-on-photo="">
         {children}
       </div>
     </>

@@ -51,7 +51,7 @@
     },
     "backgroundImage": {
       "type": "string",
-      "description": "The address of a picture behind the content. The words go on a dark layer at the bottom, so they can be read on any picture, and use the colors of the dark theme."
+      "description": "The address of a picture behind the content. The words go on a dark layer at the bottom, so they can be read on any picture. They are white, and the main button is as bright as it gets."
     },
     "focalPoint": {
       "type": "string",

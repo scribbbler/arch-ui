@@ -19,6 +19,7 @@ describe('Card pictures and colors', () => {
   it('puts the words on a dark layer over a background picture', () => {
     const { container } = render(<Card backgroundImage="/a.jpg" focalPoint="top"><CardHeader>Open studio</CardHeader></Card>);
     expect(screen.getByText('Open studio').closest('[data-theme="dark"]')).toHaveClass('superui-card__on-photo');
+    expect(screen.getByText('Open studio').closest('[data-on-photo]')).toHaveClass('superui-card__on-photo');
     expect(container.querySelector('img')).toHaveAttribute('alt', '');
   });
 
