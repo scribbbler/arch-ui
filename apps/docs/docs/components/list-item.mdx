@@ -205,10 +205,10 @@ export function Extras() {
 ### Router links
 
 ```tsx
-<ListItem href="/rooms/large" linkAs={RouterLink}>Large room</ListItem>
+<ListItem href="/rooms/large" linkComponent={RouterLink}>Large room</ListItem>
 ```
 
-`linkAs` gets `href`, `target`, `className` and `aria-labelledby`, and must pass them to the link.
+`linkComponent` gets `href`, `target`, `className` and `aria-labelledby`, and must pass them to the link.
 
 ### Single selection
 
@@ -243,7 +243,8 @@ export function Extras() {
 | `endEnhancer` | `ReactNode` |  | Something at the end, such as an icon, a time or buttons. |
 | `href` | `string` |  | Makes the row a link. |
 | `target` | `string` |  | Where the link opens, such as `'_blank'`. |
-| `linkAs` | `ElementType` | `'a'` | The component that draws the link. |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for a row with an `href`. |
+| `linkAs` | `ElementType` |  | Deprecated. Use `linkComponent`. |
 | `onClick` | `(event: SyntheticEvent) => void` |  | Makes the row a button. |
 | `control` | `ReactElement` |  | A `Checkbox`, `Radio` or `Toggle` that the whole row turns on and off. |
 | `controlPlacement` | `'start' \| 'end'` | `'end'` | Side of the control. |

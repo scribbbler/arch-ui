@@ -183,7 +183,7 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 
 ## Rules
 
-- Always give it a `label`.
+- Always give it a name, with `label` or `aria-label`. If you set both, `label` wins.
 - With `steps`, set `max` too. For four steps, use `steps={4} max={4}`.
 - You can pass `errorMessage` all the time. It shows only when `status` is `failed`.
 
@@ -217,7 +217,8 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 | `value` | `number` | `min` | How far it is, between min and max. Ignored when indeterminate is true. |
 | `indeterminate` | `boolean` | `false` | When true, the bar animates continuously to indicate an operation of unknown duration. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | How thick the bar is: 2, 4 or 8 pixels. |
-| `label` | `string` |  | What is in progress. The name for screen readers. Always give one. |
+| `label` | `string` |  | What is in progress. The name for screen readers. |
+| `aria-label` | `string` |  | The name, if you don't set `label`. |
 | `successValue` | `number` | `max` | The value at which the bar turns green. |
 | `showLabel` | `boolean` | `false` | Shows the value under the bar: a percentage, or steps such as "2 of 4". |
 | `min` | `number` | `0` | The value at the start. |

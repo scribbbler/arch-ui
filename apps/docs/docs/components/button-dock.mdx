@@ -143,6 +143,7 @@ export function BookingBar({ onOrder, onSave }: { onOrder: () => void; onSave: (
       note="Free to cancel until Friday"
       primaryAction={<Button fullWidth onClick={onOrder}>Place order</Button>}
       secondaryAction={<Button kind="secondary" fullWidth onClick={onSave}>Save for later</Button>}
+      position="sticky"
     />
   );
 }
@@ -151,7 +152,8 @@ export function BookingBar({ onOrder, onSave }: { onOrder: () => void; onSave: (
 ## Rules
 
 - Use one `primary` button, and four buttons at most.
-- Always leave room at the end of the page for a `fixed` dock.
+- Use `position="sticky"`, and put the dock last on the page. It then takes up its own room, and nothing ends up behind it.
+- A `fixed` dock lies over the page. Leave as much room at the end of the page as the dock is high.
 - Set `viewport-fit=cover` in the page's viewport tag if it draws behind the phone's home bar. The dock then makes room for it.
 
 ## Props
@@ -162,7 +164,7 @@ export function BookingBar({ onOrder, onSave }: { onOrder: () => void; onSave: (
 | `secondaryAction` | `ReactNode` |  | A secondary action button rendered below the primary action, or at the start of the row when the dock has 600px or more inside its padding. |
 | `moreActions` | `ReactNode` |  | More secondary buttons, after secondaryAction. Together with the others, four at most. |
 | `dismissAction` | `ReactNode` |  | A dismiss/cancel link rendered below the secondary action, or after it when the dock has 600px or more inside its padding. |
-| `position` | `'fixed' \| 'sticky'` | `'fixed'` | Controls whether the dock is fixed to the viewport or sticky within its scroll container. |
+| `position` | `'fixed' \| 'sticky'` | `'fixed'` | `'sticky'` stays in sight and keeps its own room, if the dock is last on the page. `'fixed'` lies over the page, so the page must leave room. |
 | `note` | `ReactNode` |  | A short note or other content above the buttons, such as a price or a checkbox. |
 | `className` | `string` |  | Additional CSS class names applied to the root element. |
 
@@ -174,7 +176,7 @@ export function BookingBar({ onOrder, onSave }: { onOrder: () => void; onSave: (
 
 ## Known limits
 
-- The dock doesn't measure itself, so it can't add the space below your content.
+- A `fixed` dock doesn't measure itself, so it can't add the space below your content. A `sticky` one doesn't need it.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
