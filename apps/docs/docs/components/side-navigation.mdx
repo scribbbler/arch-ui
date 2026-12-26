@@ -11,7 +11,7 @@ import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { SideNavigation } from '../../../../packages/components/src/SideNavigation';
-import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { HomeIcon } from '@superuikit/icons/HomeIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
 import PageHeader from '@site/src/components/PageHeader';
@@ -28,7 +28,7 @@ export const Side = ({ items, ...props }) => {
     onChange={setId}
     items={items ?? [
       { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
-      { itemId: 'projects', title: 'Projects', icon: <CalendarMonthIcon />, badge: 12, subNav: [{ itemId: 'website', title: 'Website' }, { itemId: 'report', title: 'Yearly report' }] },
+      { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, badge: 12, subNav: [{ itemId: 'website', title: 'Website' }, { itemId: 'report', title: 'Yearly report' }] },
       { itemId: 'people', title: 'People', icon: <PersonIcon /> },
     ]}
     {...props}
