@@ -13,6 +13,7 @@ import TabItem from '@theme/TabItem';
 import { LocationDot } from '../../../../packages/components/src/LocationDot';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
@@ -39,13 +40,17 @@ The dot answers "where am I?". Around it, you can show how sure that is and whic
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Dot** | People look around on the map. Not sure which to pick? Start here. |
-| **Accuracy circle** | The place is a guess. They are somewhere in the circle. |
-| **Heading** | You know which way they face. |
-| **Arrow** | People follow a route, and the direction matters most. |
-| **Lost** | The signal is gone. This is the last place you know. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Dot** | <ExamplePicture label="A dot"><LocationDot /></ExamplePicture> | People look around on the map. Not sure which to pick? Start here. |
+| **Accuracy circle** | <ExamplePicture label="A dot in a circle"><LocationDot accuracyRadius={28} /></ExamplePicture> | The place is a guess. They are somewhere in the circle. |
+| **Heading** | <ExamplePicture label="A dot that points one way"><LocationDot heading={60} /></ExamplePicture> | You know which way they face. |
+| **Arrow** | <ExamplePicture label="An arrow"><LocationDot kind="arrow" heading={60} /></ExamplePicture> | People follow a route, and the direction matters most. |
+| **Lost** | <ExamplePicture label="A gray dot"><LocationDot isLost /></ExamplePicture> | The signal is gone. This is the last place you know. |
+
+</div>
 
 ### Sizes
 

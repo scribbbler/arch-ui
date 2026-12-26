@@ -15,6 +15,7 @@ import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Spinner } from '../../../../packages/components/src/Spinner';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 <PageHeader />
 
@@ -29,12 +30,16 @@ It tells people that you are working on it. It can't say how long it takes.
 
 <Sample isRow><Spinner size="xs" aria-label="Extra small" /><Spinner size="sm" aria-label="Small" /><Spinner size="md" aria-label="Medium" /><Spinner size="lg" aria-label="Large" /></Sample>
 
-| Size | When to use |
-|------|-------------|
-| **Extra small** | Next to small text |
-| **Small** | Next to normal text |
-| **Medium** | A small area of a page. Not sure which to pick? Start here. |
-| **Large** | A bigger area, on its own |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Extra small** | <ExamplePicture label="An extra small spinner"><Spinner size="xs" aria-label="Loading" /></ExamplePicture> | Next to small text |
+| **Small** | <ExamplePicture label="A small spinner"><Spinner size="sm" aria-label="Loading" /></ExamplePicture> | Next to normal text |
+| **Medium** | <ExamplePicture label="A medium spinner"><Spinner size="md" aria-label="Loading" /></ExamplePicture> | A small area of a page. Not sure which to pick? Start here. |
+| **Large** | <ExamplePicture label="A large spinner"><Spinner size="lg" aria-label="Loading" /></ExamplePicture> | A bigger area, on its own |
+
+</div>
 
 ## When to use something else
 

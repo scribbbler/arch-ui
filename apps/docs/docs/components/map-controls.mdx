@@ -14,6 +14,7 @@ import { LocationDot } from '../../../../packages/components/src/LocationDot';
 import { MapControls } from '../../../../packages/components/src/MapControls';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
@@ -53,11 +54,15 @@ Buttons for what people do most on a map. Show only the ones your map needs.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Zoom** | Always, if the map can zoom. |
-| **Locate** | It helps to know where people are. |
-| **Layers** | The map can show different things, like bus lines. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Zoom** | <ExamplePicture label="Two zoom buttons"><MapControls onZoomIn={() => {}} onZoomOut={() => {}} /></ExamplePicture> | Always, if the map can zoom. |
+| **Locate** | <ExamplePicture label="A locate button"><MapControls onLocate={() => {}} /></ExamplePicture> | It helps to know where people are. |
+| **Layers** | <ExamplePicture label="A layers button"><MapControls onLayersClick={() => {}} /></ExamplePicture> | The map can show different things, like bus lines. |
+
+</div>
 
 You can add your own button, like one that shows the whole town again.
 

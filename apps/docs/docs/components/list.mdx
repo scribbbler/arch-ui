@@ -12,6 +12,7 @@ import TabItem from '@theme/TabItem';
 import { List, ListItem, ListItemLabel, ListHeading, DescriptionList, DescriptionTerm, DescriptionDetail } from '../../../../packages/components/src/List';
 import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -32,12 +33,16 @@ Rows of the same kind of thing, one under the other. Easy to run your eyes down.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Rows** | Each thing has a name and maybe a picture, a detail or a button. See [List item](/components/list-item). |
-| **Bullets** | Short points in a text, in any order. |
-| **Numbers** | The order matters, like steps to follow. |
-| **Names and values** | Facts about one thing, like size and price. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Rows** | <ExamplePicture label="A list with two rows"><List><ListItem>Project review</ListItem><ListItem>Customer call</ListItem></List></ExamplePicture> | Each thing has a name and maybe a picture, a detail or a button. See [List item](/components/list-item). |
+| **Bullets** | <ExamplePicture label="A list with bullets"><List variant="bullet"><li>Passport</li><li>Tickets</li></List></ExamplePicture> | Short points in a text, in any order. |
+| **Numbers** | <ExamplePicture label="A list with numbers"><List variant="number"><li>Choose a file</li><li>Press Upload</li></List></ExamplePicture> | The order matters, like steps to follow. |
+| **Names and values** | <ExamplePicture label="A list with names and values"><DescriptionList><DescriptionTerm>Height</DescriptionTerm><DescriptionDetail>12 cm</DescriptionDetail></DescriptionList></ExamplePicture> | Facts about one thing, like size and price. |
+
+</div>
 
 <Demo>
   <Row>

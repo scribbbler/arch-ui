@@ -31,11 +31,15 @@ It shows what is happening, and how far it is.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Determinate** | You know how far it is, like an upload. |
-| **Steps** | You can count the parts, like four questions. |
-| **Indeterminate** | You don't know how long it takes. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Determinate** | <ProgressBar label="Uploading a file" value={65} /> | You know how far it is, like an upload. |
+| **Steps** | <ProgressBar label="Your answers" steps={4} max={4} value={2} /> | You can count the parts, like four questions. |
+| **Indeterminate** | <ProgressBar label="Loading files" indeterminate /> | You don't know how long it takes. |
+
+</div>
 
 <Demo><Column><ProgressBar label="Your profile" steps={4} max={4} value={2} showLabel /><ProgressBar label="Loading messages" indeterminate /></Column></Demo>
 
@@ -179,7 +183,7 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 
 ## Rules
 
-- Always give it a `label`.
+- Always give it a name, with `label` or `aria-label`. If you set both, `label` wins.
 - With `steps`, set `max` too. For four steps, use `steps={4} max={4}`.
 - You can pass `errorMessage` all the time. It shows only when `status` is `failed`.
 
@@ -213,7 +217,8 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 | `value` | `number` | `min` | How far it is, between min and max. Ignored when indeterminate is true. |
 | `indeterminate` | `boolean` | `false` | When true, the bar animates continuously to indicate an operation of unknown duration. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | How thick the bar is: 2, 4 or 8 pixels. |
-| `label` | `string` |  | What is in progress. The name for screen readers. Always give one. |
+| `label` | `string` |  | What is in progress. The name for screen readers. |
+| `aria-label` | `string` |  | The name, if you don't set `label`. |
 | `successValue` | `number` | `max` | The value at which the bar turns green. |
 | `showLabel` | `boolean` | `false` | Shows the value under the bar: a percentage, or steps such as "2 of 4". |
 | `min` | `number` | `0` | The value at the start. |

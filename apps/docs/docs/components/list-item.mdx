@@ -17,6 +17,7 @@ import { List, ListItem, ListItemLabel } from '../../../../packages/components/s
 import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -44,12 +45,16 @@ One row in a [List](/components/list). It can show something, open a page, or ho
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Default** | There is nothing to press. |
-| **Link** | The row opens a page. |
-| **Button** | The row does something here, like opening a dialog. |
-| **Control** | People turn something on, or pick one. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <ExamplePicture label="A row with nothing to press"><List><ListItem>Team meeting</ListItem></List></ExamplePicture> | There is nothing to press. |
+| **Link** | <ExamplePicture label="A row that is a link"><List><ListItem href="#types" endEnhancer={<ChevronRightIcon size={20} />}>Agenda</ListItem></List></ExamplePicture> | The row opens a page. |
+| **Button** | <ExamplePicture label="A row that is a button"><List><ListItem onClick={() => {}}>Add a note</ListItem></List></ExamplePicture> | The row does something here, like opening a dialog. |
+| **Control** | <ExamplePicture label="A row with a switch"><List><ListItem control={<Toggle checked onChange={() => {}} />}>Reminders</ListItem></List></ExamplePicture> | People turn something on, or pick one. |
+
+</div>
 
 ## When to use something else
 
@@ -200,10 +205,10 @@ export function Extras() {
 ### Router links
 
 ```tsx
-<ListItem href="/rooms/large" linkAs={RouterLink}>Large room</ListItem>
+<ListItem href="/rooms/large" linkComponent={RouterLink}>Large room</ListItem>
 ```
 
-`linkAs` gets `href`, `target`, `className` and `aria-labelledby`, and must pass them to the link.
+`linkComponent` gets `href`, `target`, `className` and `aria-labelledby`, and must pass them to the link.
 
 ### Single selection
 
@@ -238,7 +243,8 @@ export function Extras() {
 | `endEnhancer` | `ReactNode` |  | Something at the end, such as an icon, a time or buttons. |
 | `href` | `string` |  | Makes the row a link. |
 | `target` | `string` |  | Where the link opens, such as `'_blank'`. |
-| `linkAs` | `ElementType` | `'a'` | The component that draws the link. |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for a row with an `href`. |
+| `linkAs` | `ElementType` |  | Deprecated. Use `linkComponent`. |
 | `onClick` | `(event: SyntheticEvent) => void` |  | Makes the row a button. |
 | `control` | `ReactElement` |  | A `Checkbox`, `Radio` or `Toggle` that the whole row turns on and off. |
 | `controlPlacement` | `'start' \| 'end'` | `'end'` | Side of the control. |

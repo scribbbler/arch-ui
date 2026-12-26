@@ -16,6 +16,9 @@ import { MapMarker } from '../../../../packages/components/src/MapMarker';
 import { getMapRoutePoint, MapRoute } from '../../../../packages/components/src/MapRoute';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+
+export const Way = (props) => <div className="docs-variants__drawing"><MapRoute points={[{ x: 12, y: 60 }, { x: 60, y: 60 }, { x: 60, y: 20 }, { x: 130, y: 20 }]} {...props} /></div>;
 
 export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
@@ -55,11 +58,15 @@ The chosen way is thick. Press the other line, or its label, to switch.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Chosen** | This is the way people will go. Show one. |
-| **Other** | People could also go this way. Show one or two. |
-| **Done** | This part is behind them. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Chosen** | <ExamplePicture label="The chosen way"><Way variant="chosen" /></ExamplePicture> | This is the way people will go. Show one. |
+| **Other** | <ExamplePicture label="Another way"><Way variant="other" /></ExamplePicture> | People could also go this way. Show one or two. |
+| **Done** | <ExamplePicture label="A way that is done"><Way variant="done" /></ExamplePicture> | This part is behind them. |
+
+</div>
 
 ## Best practices
 

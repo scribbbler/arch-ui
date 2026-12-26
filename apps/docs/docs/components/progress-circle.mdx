@@ -43,11 +43,15 @@ export const HoldTickets = () => {
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Circle** | Space is tight, like on a photo or beside a name. |
-| **Pill** | You want words inside, like "Uploading 40%". |
-| **Countdown** | Time is running out, like when you hold tickets for someone. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Circle** | <ProgressCircle label="Uploading a photo" value={40} /> | Space is tight, like on a photo or beside a name. |
+| **Pill** | <ProgressPill label="Uploading" value={40} showValue /> | You want words inside, like "Uploading 40%". |
+| **Countdown** | <Countdown label="Time left for your tickets" size="large" duration={120} defaultTimeLeft={75} isPaused /> | Time is running out, like when you hold tickets for someone. |
+
+</div>
 
 ## When to use something else
 

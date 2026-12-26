@@ -15,6 +15,7 @@ import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { DirectionsWalkIcon } from '@superuikit/icons/DirectionsWalkIcon';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
@@ -52,10 +53,14 @@ A label says a few words about one spot, like how long a walk takes. It moves to
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Attached** | The words are about one exact spot. Not sure which to pick? Start here. |
-| **Center** | The words are about an area, like a park. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Attached** | <ExamplePicture label="A label with a stem to its spot"><MapLabel text="12 min" /></ExamplePicture> | The words are about one exact spot. Not sure which to pick? Start here. |
+| **Center** | <ExamplePicture label="A label without a stem"><MapLabel text="Park" placement="center" /></ExamplePicture> | The words are about an area, like a park. |
+
+</div>
 
 If the words are the name of a place, use a [map marker](./map-markers). If there is more to say than two short lines, open a card next to the map.
 

@@ -41,11 +41,15 @@ export const Screen = ({children, photo}) => {
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| <FloatingButton corner="none" icon={<AddIcon />} label="New message" /><br/>**Primary** | It's the one thing people come here to do. Not sure which to pick? Start here. |
-| <FloatingButton corner="none" kind="neutral" icon={<LayersIcon />} label="Layers" /><br/>**Neutral** | It's a tool, like the layers of a map. |
-| <FloatingButton corner="none" kind="accent" accent="blue" icon={<EditIcon />} label="Write a note" /><br/>**Accent** | Your brand has a color, and this button should wear it. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Primary** | <FloatingButton corner="none" icon={<AddIcon />} label="New message" /> | It's the one thing people come here to do. Not sure which to pick? Start here. |
+| **Neutral** | <FloatingButton corner="none" kind="neutral" icon={<LayersIcon />} label="Layers" /> | It's a tool, like the layers of a map. |
+| **Accent** | <FloatingButton corner="none" kind="accent" accent="blue" icon={<EditIcon />} label="Write a note" /> | Your brand has a color, and this button should wear it. |
+
+</div>
 
 ## When to use something else
 

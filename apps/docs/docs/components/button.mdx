@@ -55,22 +55,30 @@ export const EmailToggle = () => {
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| <Button size="compact">Send invoice</Button><br/>**Primary** | It's the one thing most people came to do. Use only one on a page. |
-| <Button size="compact" kind="secondary">Save draft</Button><br/>**Secondary** | It's useful, but not the main thing. Not sure which to pick? Start here. |
-| <Button size="compact" kind="tertiary">Skip</Button><br/>**Tertiary** | People need an easy way out, like "Skip" or "Cancel". |
-| <Button size="compact" kind="minimal">Show details</Button><br/>**Minimal** | It sits in a line of text. It has no box around it, so it lines up with the words. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Primary** | <Button size="compact">Send invoice</Button> | It's the one thing most people came to do. Use only one on a page. |
+| **Secondary** | <Button size="compact" kind="secondary">Save draft</Button> | It's useful, but not the main thing. Not sure which to pick? Start here. |
+| **Tertiary** | <Button size="compact" kind="tertiary">Skip</Button> | People need an easy way out, like "Skip" or "Cancel". |
+| **Minimal** | <Button size="compact" kind="minimal">Show details</Button> | It sits in a line of text. It has no box around it, so it lines up with the words. |
+
+</div>
 
 ### Danger types
 
 Always ask people to confirm first. That takes two buttons, one after the other.
 
-| Type | When to use |
-|------|-------------|
-| <Button size="compact" kind="dangerSecondary">Delete file</Button><br/>**Danger secondary** | It's the first step. Pressing it opens a [dialog](/components/dialog), a small window that asks people to confirm. |
-| <Button size="compact" kind="dangerTertiary">Delete</Button><br/>**Danger tertiary** | It's also a first step, but space is tight or it repeats on every row. |
-| <Button size="compact" kind="dangerPrimary">Delete file</Button><br/>**Danger primary** | It's the last step, inside that dialog. |
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Danger secondary** | <Button size="compact" kind="dangerSecondary">Delete file</Button> | It's the first step. Pressing it opens a [dialog](/components/dialog), a small window that asks people to confirm. |
+| **Danger tertiary** | <Button size="compact" kind="dangerTertiary">Delete</Button> | It's also a first step, but space is tight or it repeats on every row. |
+| **Danger primary** | <Button size="compact" kind="dangerPrimary">Delete file</Button> | It's the last step, inside that dialog. |
+
+</div>
 
 If people can easily undo it, use Secondary or Tertiary instead. Red works best when it's rare.
 

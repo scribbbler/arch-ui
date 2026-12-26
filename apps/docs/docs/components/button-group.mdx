@@ -13,6 +13,7 @@ import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import { ButtonGroup } from '../../../../packages/components/src/ButtonGroup';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
@@ -44,11 +45,15 @@ Put buttons in a group when they answer the same question, or act on the same th
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Radio** | Only one answer makes sense, like a time of day. |
-| **Checkbox** | People can mix, like the days they are free. |
-| **Actions** | Each button does something right away, like "Print" and "Share". |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Radio** | <ExamplePicture label="A group where one button is chosen"><ButtonGroup size="compact" selected={0} aria-label="Time"><Button>Morning</Button><Button>Evening</Button></ButtonGroup></ExamplePicture> | Only one answer makes sense, like a time of day. |
+| **Checkbox** | <ExamplePicture label="A group where two buttons are chosen"><ButtonGroup size="compact" mode="checkbox" selected={[0, 2]} aria-label="Days"><Button>Mon</Button><Button>Tue</Button><Button>Wed</Button></ButtonGroup></ExamplePicture> | People can mix, like the days they are free. |
+| **Actions** | <ExamplePicture label="A group of actions"><ButtonGroup size="compact" aria-label="This page"><Button>Print</Button><Button>Share</Button></ButtonGroup></ExamplePicture> | Each button does something right away, like "Print" and "Share". |
+
+</div>
 
 ## When to use something else
 
@@ -67,7 +72,7 @@ Put buttons in a group when they answer the same question, or act on the same th
 ### Disabled option
 
 <Demo>
-  <ButtonGroup selected={0} aria-label="Time of day"><Button>Morning</Button><Button disabled>Afternoon</Button><Button>Evening</Button></ButtonGroup>
+  <ButtonGroup overflow="wrap" selected={0} aria-label="Time of day"><Button>Morning</Button><Button disabled>Afternoon</Button><Button>Evening</Button></ButtonGroup>
 </Demo>
 
 ### Outlined and minimal
@@ -75,7 +80,7 @@ Put buttons in a group when they answer the same question, or act on the same th
 Lines work well on a gray or busy page. Without padding, the words line up with your text.
 
 <Demo>
-  <ButtonGroup isOutlined defaultSelected={0} aria-label="Time of day"><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>
+  <ButtonGroup isOutlined overflow="wrap" defaultSelected={0} aria-label="Time of day"><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>
   <br />
   <ButtonGroup kind="minimal" aria-label="This page"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
 </Demo>

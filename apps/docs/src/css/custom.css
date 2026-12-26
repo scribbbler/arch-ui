@@ -346,6 +346,92 @@ button.clean-btn:focus-visible,
   margin: 0;
 }
 
+/* Live examples stay below the top menu, the sidebar and open menus. Dialogs, menus and tooltips
+   that open from an example are drawn on top of the page, so they still show in full. */
+main {
+  isolation: isolate;
+}
+
+/* A table with a live example of each type: Type, Component variant, When to use. The columns have
+   the same widths in every such table. */
+.docs-variants table {
+  inline-size: 100%;
+}
+
+.docs-variants td {
+  vertical-align: middle;
+}
+
+.docs-variants td:nth-child(2) > * {
+  vertical-align: middle;
+}
+
+.docs-variants__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-sm);
+}
+
+/* Room for the parts of a map that place themselves */
+.docs-variants__drawing {
+  position: relative;
+  inline-size: var(--size-container-xxsmall);
+  block-size: var(--size-slot-xlarge);
+}
+
+.docs-variants__rail {
+  inline-size: var(--size-slot-large);
+}
+
+@media (width >= 600px) {
+  .docs-variants th {
+    inline-size: 25%;
+  }
+
+  .docs-variants th:last-child {
+    inline-size: 50%;
+  }
+
+  /* For examples that need more room, like a banner */
+  .docs-variants--wide th:first-child {
+    inline-size: 18%;
+  }
+
+  .docs-variants--wide th:nth-child(2) {
+    inline-size: 38%;
+  }
+
+  .docs-variants--wide th:last-child {
+    inline-size: 44%;
+  }
+
+  .docs-variants td:first-child {
+    white-space: nowrap;
+  }
+}
+
+/* On a phone the first two columns are as narrow as what is in them. The last one stays easy to
+   read, and the table scrolls in its own box if it has to. */
+@media (width < 600px) {
+  .docs-variants :is(th, td):not(:last-child) {
+    inline-size: 1%;
+    padding-inline-end: var(--spacing-component-sm);
+  }
+
+  .docs-variants :is(th, td) {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .docs-variants td:last-child {
+    min-inline-size: 14rem;
+  }
+
+  .docs-variants--wide td:nth-child(2) > * {
+    min-inline-size: 13.5rem;
+  }
+}
+
 table:not([class*='superui-']) th {
   text-align: start;
 }

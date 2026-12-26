@@ -32,10 +32,14 @@ Puts the same space between things. A stack goes down, an inline goes across.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Stack** | Things go under each other, like the fields of a form. |
-| **Inline** | Small things share a row, like tags. They move to the next row when it's full. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Stack** | <Stack gap="spacing-component-sm" align="start"><Tag>Design</Tag><Tag>Urgent</Tag></Stack> | Things go under each other, like the fields of a form. |
+| **Inline** | <Inline gap="spacing-component-sm"><Tag>Design</Tag><Tag>Urgent</Tag></Inline> | Small things share a row, like tags. They move to the next row when it's full. |
+
+</div>
 
 <Demo><Inline gap="spacing-component-sm"><Tag>Design</Tag><Tag>Urgent</Tag><Tag>This week</Tag><Tag>Shared with me</Tag></Inline></Demo>
 

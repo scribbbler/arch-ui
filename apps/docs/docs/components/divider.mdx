@@ -12,6 +12,8 @@ import TabItem from '@theme/TabItem';
 import { Divider } from '../../../../packages/components/src/Divider';
 import PageHeader from '@site/src/components/PageHeader';
 
+export const Line = ({children}) => <div className="docs-variants__row">{children}</div>;
+
 export const Demo = ({children}) => (
   <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
@@ -27,12 +29,16 @@ Try more space or a heading first. Add a line only if things still run together.
 
 ## Types
 
-| Type | When to use |
-|------|-------------|
-| **Default** | One item ends and another begins. Not sure which to pick? Start here. |
-| **Thick** | A big section of the page ends, like today's events before next week's. |
-| **Labeled** | A word helps explain the break, like "or" between two ways to sign in. |
-| **Vertical** | Short items share a row, like a file type and its size. |
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <Divider /> | One item ends and another begins. Not sure which to pick? Start here. |
+| **Thick** | <Divider weight="thick" /> | A big section of the page ends, like today's events before next week's. |
+| **Labeled** | <Divider label="or" /> | A word helps explain the break, like "or" between two ways to sign in. |
+| **Vertical** | <Line><span>PDF</span><Divider orientation="vertical" /><span>2.4 MB</span></Line> | Short items share a row, like a file type and its size. |
+
+</div>
 
 ### Thick
 
