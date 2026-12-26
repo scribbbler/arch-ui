@@ -138,15 +138,6 @@ export function getCellValue<Row>(row: Row, column: TableDataColumn<Row>): unkno
   return column.getValue ? column.getValue(row) : (row as Record<string, unknown>)[column.key];
 }
 
-/** Says whether a language tag, such as the page's `lang`, can be used to write numbers. */
-export function isLanguage(tag: string): boolean {
-  try {
-    return Intl.getCanonicalLocales(tag).length > 0;
-  } catch {
-    return false;
-  }
-}
-
 export interface TableTextOptions {
   /** A language tag, such as 'de'. */
   locale?: string;

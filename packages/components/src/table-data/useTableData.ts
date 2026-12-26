@@ -1,11 +1,11 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { usePageLanguage } from '../language/useLanguage';
 import {
   createCellWriter,
   filterEntries,
   getNextSort,
   getPageCount,
   isFilterSet,
-  isLanguage,
   searchEntries,
   sortEntries,
   type CellWriter,
@@ -152,18 +152,6 @@ function useLatest<Value>(value: Value) {
 
 const EMPTY_FILTERS: TableFilters = {};
 const EMPTY_IDS: RowId[] = [];
-
-const watchLanguage = (onChange: () => void) => {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributeFilter: ['lang'] });
-  return () => observer.disconnect();
-};
-
-/** The language of the page. The server can't know it, so there it is US English. */
-function usePageLanguage(): string | undefined {
-  const lang = useSyncExternalStore(watchLanguage, () => document.documentElement.lang, () => 'en-US');
-  return lang && isLanguage(lang) ? lang : undefined;
-}
 
 function getDefaultId<Row>(row: Row, index: number): RowId {
   const id = (row as { id?: unknown } | null)?.id;

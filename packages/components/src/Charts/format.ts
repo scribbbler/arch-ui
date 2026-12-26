@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from 'react';
+import { usePageLanguage } from '../language/useLanguage';
 import { toWall, type DateDetail, type DateUnit } from './dates';
 import type { Ticks } from './scales';
 
@@ -7,18 +8,7 @@ export type ChartNumberFormat = Intl.NumberFormatOptions | ((value: number) => s
 
 const subscribe = () => () => undefined;
 
-/** The language of the page, or of the reader if the page does not say. */
-function readLocale(): string {
-  const page = document.documentElement.lang;
-  try {
-    if (page && Intl.NumberFormat.supportedLocalesOf(page).length) return page;
-  } catch {
-    /* Not a language. */
-  }
-  return navigator.language || 'en-US';
-}
-
-/** A server knows neither the reader's language nor their time zone, so the first draw uses these. */
+/** A server doesn't know the reader's time zone, so the first draw uses another. */
 const useReader = (read: () => string, onServer: string) => useSyncExternalStore(subscribe, read, () => onServer);
 
 export const useTimeZone = (wanted?: string): string => {
@@ -38,8 +28,9 @@ export interface NumberWriter {
 }
 
 export function useNumbers(format: ChartNumberFormat | undefined, locale: string | undefined): NumberWriter {
-  const own = useReader(readLocale, 'en-US');
-  const language = locale ?? own;
+  const page = usePageLanguage();
+  /* If the page doesn't say, charts are in the language of the reader. */
+  const language = locale ?? page ?? (navigator.language || 'en-US');
   /* Options are often written in place, so compare what they say. */
   const key = typeof format === 'function' ? format : JSON.stringify(format ?? {});
   return useMemo(() => createNumbers(typeof key === 'string' ? JSON.parse(key) : key, language), [key, language]);

@@ -28,16 +28,19 @@ function isKnown(language: string) {
 
 const readPage = () => {
   const { lang } = document.documentElement;
-  return lang && isKnown(lang) ? lang : FALLBACK;
+  return lang && isKnown(lang) ? lang : undefined;
 };
 
 /**
- * The language that the app gives, or else the `lang` of the page. A server can't read that, so
- * it writes US English, and the browser corrects it without an error.
+ * The `lang` of the page, or undefined if it has none that the browser knows. A server can't read
+ * it, so it writes US English, and the browser corrects that without an error.
  */
+export const usePageLanguage = (): string | undefined => useSyncExternalStore(watchPage, readPage, () => FALLBACK);
+
+/** The language that the app gives, or else the `lang` of the page, or else US English. */
 export function useLanguage(given?: string): string {
-  const page = useSyncExternalStore(watchPage, readPage, () => FALLBACK);
-  return given ?? page;
+  const page = usePageLanguage();
+  return given ?? page ?? FALLBACK;
 }
 
 /** Whether people who read this language write 9:30 PM or 21:30. */
