@@ -20,7 +20,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <p>A bisque firing takes about 10 hours. <AiSource number={1} title="Firing guide" href="#firing-guide" /></p>
@@ -29,19 +29,19 @@ export const Demo = ({children}) => (
 
 AI can sound sure and still be wrong. A source lets people see for themselves.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Source in the text** | One sentence rests on one source. |
-| **List of sources** | People may want to read more, or check several facts. |
-| **[Normal link](/components/link)** | The answer sends people somewhere, such as to a booking page. |
+| Type | When to use |
+|------|-------------|
+| **Source** | One sentence rests on one source. |
+| **Source list** | People may want to read more, or check several facts. |
+| **[Link](/components/link)** | The answer sends people somewhere, such as to a booking page. |
 
 Use the first two together. The numbers match.
 
-## Make it helpful
+## Behavior
 
-### Show the words that count
+### Passages
 
 Add the passage that the answer used. People can check it without leaving.
 
@@ -49,7 +49,7 @@ Add the passage that the answer used. People can check it without leaving.
   <AiSourceList items={[{title: 'Glaze safety list', href: '#glaze-list', detail: 'Tested in March', excerpt: 'Blue 4 passed the food test. Blue 7 has not been tested.'}]} />
 </Demo>
 
-### A source that is gone
+### Missing source
 
 Keep it in the list, and say so.
 
@@ -57,7 +57,7 @@ Keep it in the list, and say so.
   <AiSourceList items={[{title: 'Winter firing times', detail: 'Notice board', isUnavailable: true}]} />
 </Demo>
 
-### A link in an answer
+### Links in an answer
 
 <Demo>
   <p>You can change the day in <Link href="#your-bookings">your bookings</Link>.</p>
@@ -65,17 +65,72 @@ Keep it in the list, and say so.
 
 Use words that say where the link goes.
 
-## Watch out for
+## Best practices
 
-- **Made-up sources.** Show only pages your app really looked at.
-- **Long titles.** In the text they are cut off. The list shows all of it.
-- **A source after every sentence.** One for each fact that matters is enough.
+- **Show only pages your app really looked at.** AI can make up a source.
+- **Keep titles short.** In the text, long ones are cut off. The list shows all of it.
+- **Use one source for each fact that matters.** One after every sentence is too much.
 
-## Make it work for everyone
+## Accessibility
 
 Each source has a name, not only a number. "Firing guide" makes sense when read aloud. "1" doesn't.
 
-## Choose the words
+## Related components
+
+- [AI message](/components/ai-message): one question or answer
+- [AI chat](/components/ai-chat): the whole conversation
+- [Link](/components/link): goes to another page
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+In the text, a source is a small tag with a number and a title. In the list under the answer it's a row, and an excerpt can open below it.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    'In the text': '.superui-ai-source',
+    'Toggle of the list': '.superui-ai-source-list .superui-ai-source-list__toggle',
+    'Row of the list': '.superui-ai-source-list .superui-ai-source-list__item',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size ?? Fits the words',
+    'Font size': 'font-size',
+  }}
+/>
+
+A source in the text is 24px high and at most 200px wide.
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    Available: '.superui-ai-source',
+    Unavailable: '.superui-ai-source.superui-ai-source--unavailable',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Border: 'border-color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Use the title of the page, and add the place in it when it is long, like "page 12".
+- Leave out file names and addresses.
 
 | Instead of | Write |
 |------------|-------|
@@ -84,9 +139,9 @@ Each source has a name, not only a number. "Firing guide" makes sense when read 
 | Click here | your bookings |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -112,22 +167,22 @@ export function FiringAnswer() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `number` to the place of the source in the list, starting at 1.
 - Set `opensNewTab` if leaving the page would end the conversation.
 - Use `isSafeAiLink(href)` for links that you build yourself from a model's words.
 - Never show an address from a model as a source without checking that your app used it.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Source in the text | `<AiSource>` |
-| List of sources | `<AiSourceList>` |
-| Normal link | `<Link>` |
-
-<h2 id="props">Props</h2>
+| Source | `<AiSource>` |
+| Source list | `<AiSourceList>` |
+| Link | `<Link>` |
 
 ### AiSource
 
@@ -154,31 +209,27 @@ Both take `className`, `ref` and other HTML attributes. They go to the root elem
 
 `isSafeAiLink(href)` is `true` for `http`, `https`, `mailto`, `tel` and addresses on the same site. Both components use it. For anything else, such as `javascript:`, they show the title without a link.
 
-<h2 id="sizes">Sizes</h2>
-
-A source in the text is 24px high and at most 200px wide.
-
-<h2 id="limits">Known limits</h2>
-
-- `isSafeAiLink` checks the kind of address, not whether the site can be trusted.
-- There is no preview when people point at a source.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A source in the text is read as "Source 1 Firing guide".
 - "Show the passage" is a button with `aria-expanded`, and its name includes the title.
 - Links that open a new tab say so.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `ai-source-chip-bg` | Background in the text |
-| `ai-source-chip-width` | Widest it gets in the text |
+- `isSafeAiLink` checks the kind of address, not whether the site can be trusted.
+- There is no preview when people point at a source.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

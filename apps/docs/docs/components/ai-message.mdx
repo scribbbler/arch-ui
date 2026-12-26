@@ -22,7 +22,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
@@ -40,23 +40,23 @@ export const Demo = ({children}) => (
 
 A question sits in a bubble. An answer has the full width and the word "AI", so nobody has to guess who wrote it.
 
-## Pick a state
+## States
 
-| What is happening | What people see |
-|-------------------|-----------------|
-| **Before the first word** | "Working on it" |
-| **Words come in** | The words so far, and "Writing" |
-| **Finished** | The answer, its sources, and what to do next |
-| **Someone pressed Stop** | The words so far, and "Stopped" |
-| **Something broke** | What happened, and Try again |
-| **It may be wrong** | The answer, with a warning |
-| **It is not something AI can do here** | Who can help instead |
+| State | What people see |
+|-------|-----------------|
+| **Thinking** | "Working on it" |
+| **Streaming** | The words so far, and "Writing" |
+| **Done** | The answer, its sources, and what to do next |
+| **Stopped** | The words so far, and "Stopped" |
+| **Failed** | What happened, and Try again |
+| **Unsure** | The answer, with a warning |
+| **Can't help** | Who can help instead |
 
-A person's message can also be on its way or not sent.
+A person's message can also be Sending or Failed.
 
-## Make it helpful
+## Behavior
 
-### Waiting
+### Thinking and streaming
 
 <Demo>
   <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
@@ -65,7 +65,7 @@ A person's message can also be on its way or not sent.
   </div>
 </Demo>
 
-### Something went wrong
+### Failed
 
 Say what happened, and let people try again without typing.
 
@@ -76,41 +76,110 @@ Say what happened, and let people try again without typing.
   </div>
 </Demo>
 
-### It isn't sure
+### Unsure
 
 <Demo>
   <AiMessage name="Studio helper" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask at the desk before you eat from it.">The blue glaze is probably safe for food, but I found no test for it.</AiMessage>
 </Demo>
 
-Read [When an answer may be wrong](/patterns/ai-unsure-answers).
+Read [Uncertain answers](/patterns/ai-unsure-answers).
 
-### It can't help
+### Can't help
 
 <Demo>
   <AiMessage name="Studio helper" status="cannotHelp" isAnnounced={false}><p>I can’t change a booking. You can do that in <Link href="#your-bookings">your bookings</Link>.</p></AiMessage>
 </Demo>
 
-Read [When AI can't help](/patterns/ai-cannot-help).
+Read [Refusals](/patterns/ai-cannot-help).
 
-### Label other things that AI made
+### AI label
 
 <Demo>
   <AiLabel /> Suggested title: Wheel throwing for beginners
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Links and pictures that AI wrote.** They can lead anywhere. Show only the ones you trust.
-- **Very wide tables and code.** They scroll sideways on their own, which is hard on a phone.
-- **A warning on every answer.** People stop reading it.
+- **Show only links and pictures you trust.** Those that AI wrote can lead anywhere.
+- **Keep tables and code narrow.** Wide ones scroll sideways on their own, which is hard on a phone.
+- **Warn only when it matters.** If every answer has a warning, people stop reading it.
 
-## Make it work for everyone
+## Accessibility
 
 - Every answer says "AI" in words. An icon alone is easy to miss.
 - Screen readers say the whole answer once, not each word as it comes in.
 - Arabic and Hebrew read from the right, also in an English page.
 
-## Choose the words
+## Related components
+
+- [AI chat](/components/ai-chat): the whole conversation
+- [AI source](/components/ai-source): shows where an answer comes from
+- [AI feedback](/components/ai-feedback): asks if an answer helped
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A name with a picture and an "AI" label, the message, and below it any warning and the row of actions.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Message: '.superui-ai-message',
+    Name: '.superui-ai-message .superui-ai-message__name',
+    Note: '.superui-ai-message .superui-ai-message__note',
+  }}
+  columns={{
+    'Space between parts': 'gap ?? None',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+## Bubble
+
+Only a person's message has a bubble.
+
+<SpecTable
+  label="Type"
+  rows={{
+    Person: '.superui-ai-message.superui-ai-message--person',
+    AI: '.superui-ai-message.superui-ai-message--ai',
+  }}
+  columns={{
+    Padding: '.superui-ai-message__content => padding ?? None',
+    Corners: '.superui-ai-message__content => border-radius ?? None',
+    Background: '.superui-ai-message__content => background-color ?? None',
+  }}
+/>
+
+## States
+
+| `status` | From | Shows | Said to screen readers |
+|----------|------|-------|------------------------|
+| `sending` | Person | "Sending" | Nothing |
+| `thinking` | AI | "Working on it" | "Working on it" |
+| `streaming` | AI | Words so far, "Writing" | Nothing new |
+| `done` | Both | The message | The whole answer, once |
+| `stopped` | AI | Words so far, "Stopped" | "Stopped" |
+| `failed` | Both | The error, Try again | The error |
+| `unsure` | AI | The answer, a warning | The answer and the warning |
+| `cannotHelp` | AI | Your words, or a short sentence | The same words |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what happened first, then what people can do now.
+- Let the helper say "I" and stay plain. It doesn't need jokes or big promises.
 
 | Instead of | Write |
 |------------|-------|
@@ -119,9 +188,9 @@ Read [When AI can't help](/patterns/ai-cannot-help).
 | Request denied | I can't change a booking. You can do that in your bookings. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -146,7 +215,7 @@ export function QuestionAndAnswer({ question, answer, status, onRetry }: Props) 
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use one `AiMessage` from `thinking` to `done`, with the same `key`. Change its `status` and `children`.
 - Always pass text, or React content that your app made. Never turn HTML from a model into content.
@@ -154,20 +223,7 @@ export function QuestionAndAnswer({ question, answer, status, onRetry }: Props) 
 - Never load a picture from an address that a model wrote, unless you trust the site. The address can carry private words with it.
 - Set `isAnnounced={false}` only on examples and on messages that people don't wait for.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| On its way | `status="sending"` |
-| Before the first word | `status="thinking"` |
-| Words come in | `status="streaming"` |
-| Finished | `status="done"` |
-| Someone pressed Stop | `status="stopped"` |
-| Something broke, or not sent | `status="failed"` |
-| It may be wrong | `status="unsure"` |
-| It is not something AI can do here | `status="cannotHelp"` |
-
-<h2 id="examples">Examples</h2>
+## Examples
 
 ### Formatted answers
 
@@ -198,7 +254,20 @@ export function Answer({ parts }: { parts: Part[] }) {
 }
 ```
 
-<h2 id="props">Props</h2>
+## Props
+
+### Types
+
+| Name | Code |
+|------|------|
+| Sending | `status="sending"` |
+| Thinking | `status="thinking"` |
+| Streaming | `status="streaming"` |
+| Done | `status="done"` |
+| Stopped | `status="stopped"` |
+| Failed | `status="failed"` |
+| Unsure | `status="unsure"` |
+| Can't help | `status="cannotHelp"` |
 
 ### AiMessage
 
@@ -223,43 +292,29 @@ export function Answer({ parts }: { parts: Part[] }) {
 
 Both take `className`, `ref` and other HTML attributes. They go to the root element.
 
-<h2 id="states">States</h2>
-
-| `status` | From | Shows | Said to screen readers |
-|----------|------|-------|------------------------|
-| `sending` | Person | "Sending" | Nothing |
-| `thinking` | AI | "Working on it" | "Working on it" |
-| `streaming` | AI | Words so far, "Writing" | Nothing new |
-| `done` | Both | The message | The whole answer, once |
-| `stopped` | AI | Words so far, "Stopped" | "Stopped" |
-| `failed` | Both | The error, Try again | The error |
-| `unsure` | AI | The answer, a warning | The answer and the warning |
-| `cannotHelp` | AI | Your words, or a short sentence | The same words |
-
-<h2 id="limits">Known limits</h2>
-
-- An answer that arrives as a new, finished message isn't announced. Start it as `thinking`.
-- A wide table or code block needs `tabIndex={0}` from you, so people can scroll it with the keyboard in Safari.
-- There is no Copy button yet. Put your own in `actions`.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Each message is an `article` named by "AI" and the assistant, or by the person.
 - Names of sources in the text are left out of the announcement. They are still in the page.
 - Code reads from left to right in every language.
 - The dots stand still with reduced motion.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `ai-message-bubble-bg`, `ai-message-bubble-radius` | A person's message |
-| `ai-message-label-bg`, `ai-message-label-text` | The word AI |
-| `ai-message-code-bg` | Background of code |
+- An answer that arrives as a new, finished message isn't announced. Start it as `thinking`.
+- A wide table or code block needs `tabIndex={0}` from you, so people can scroll it with the keyboard in Safari.
+- There is no Copy button yet. Put your own in `actions`.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

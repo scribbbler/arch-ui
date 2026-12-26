@@ -19,7 +19,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <AiFeedback onComment={() => {}} />
@@ -27,24 +27,24 @@ export const Demo = ({children}) => (
 
 Try it. One press is enough. The comment is up to people.
 
-## Pick a version
+## Types
 
-| Version | Choose it when |
-|---------|----------------|
-| **Thumbs only** | You want to see which answers work. |
+| Type | When to use |
+|------|-------------|
+| **Thumbs** | You want to see which answers work. |
 | **Thumbs with a comment** | Someone on your team reads the comments. |
 
 For stars on a class or a product, use a [star rating](/components/star-rating).
 
-## Make it helpful
+## Behavior
 
-### Only the thumbs
+### Thumbs
 
 <Demo>
   <AiFeedback />
 </Demo>
 
-### A chosen thumb
+### Selected state
 
 It is filled and has a background. Pressing it again takes the rating back.
 
@@ -52,18 +52,74 @@ It is filled and has a background. Pressing it again takes the rating back.
   <AiFeedback defaultValue="down" />
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Asking too early.** Show it when the answer is finished.
-- **Asking for nothing.** If nobody looks at the ratings, leave it out.
-- **Private words in comments.** Say who reads them, close by.
+- **Ask at the end.** Show it when the answer is finished.
+- **Ask only if someone looks at the ratings.** If nobody does, leave it out.
+- **Say who reads the comments,** close by. People may write private things.
 
-## Make it work for everyone
+## Accessibility
 
 - Each thumb has a name in words, such as "Yes, it helped".
 - The comment box opens right after the thumbs and doesn't take over. People can ignore it.
 
-## Choose the words
+## Related components
+
+- [AI message](/components/ai-message): one question or answer
+- [AI chat](/components/ai-chat): the whole conversation
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Two thumbs in a row, and a short form that opens under them.
+
+## Sizes
+
+Each thumb is easier to press than it looks. The comment box stops growing at its widest.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Thumb: '.superui-ai-feedback__thumb',
+    'Icon in a thumb': '.superui-ai-feedback__thumb svg',
+    'Comment form': '.superui-ai-feedback__form',
+  }}
+  columns={{
+    Height: 'block-size ?? Fits the words',
+    Width: 'inline-size ?? Fits the words',
+    Widest: 'max-inline-size ?? No limit',
+  }}
+/>
+
+Each thumb is 36px, and 44px to press. The comment box is at most 480px wide.
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    'Not chosen': '.superui-ai-feedback__thumb',
+    Chosen: '.superui-ai-feedback__thumb[aria-pressed="true"]',
+  }}
+  columns={{
+    Icon: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Ask a question that yes or no can answer.
+- Thank people in two or three words. They have done you a favor.
 
 | Instead of | Write |
 |------------|-------|
@@ -72,9 +128,9 @@ It is filled and has a background. Pressing it again takes the rating back.
 | Submit | Send comment |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -95,21 +151,21 @@ export function RatedAnswer({ answer, onRate, onComment }: Props) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use it in the `actions` of [AiMessage](/components/ai-message), so it waits for the end of the answer.
 - Set `value` from your own data when people can come back to an old conversation.
 - Always save the rating in `onChange`. `onComment` comes later, or never.
 - Never pass `onComment` if nobody reads the comments.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Thumbs only | `<AiFeedback>` |
+| Thumbs | `<AiFeedback>` |
 | Thumbs with a comment | `<AiFeedback>` with `onComment` |
-
-<h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -124,31 +180,27 @@ export function RatedAnswer({ answer, onRate, onComment }: Props) {
 
 Other HTML attributes go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-Each thumb is 36px, and 44px to press. The comment box is at most 480px wide.
-
-<h2 id="limits">Known limits</h2>
-
-- After "Thank you", the comment box opens again only if people take back the rating first.
-- There are no ready-made reasons to pick from, such as "Out of date".
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The thumbs are two buttons with `aria-pressed`, in a group named by the question.
 - After a rating, focus stays on the thumb. Screen readers hear "You can add a comment after the thumbs."
 - Escape closes the comment box and leaves a dialog around it open. Focus goes back to the thumb.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `ai-feedback-form-width` | Widest the comment box gets |
-| `color-accent-subtle` | Background of a chosen thumb |
+- After "Thank you", the comment box opens again only if people take back the rating first.
+- There are no ready-made reasons to pick from, such as "Out of date".
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

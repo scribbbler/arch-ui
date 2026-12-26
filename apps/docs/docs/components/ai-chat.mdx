@@ -20,7 +20,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <StudioHelper level={2} />
 
@@ -28,26 +28,26 @@ Press a question and watch the answer come in. Nothing here goes to a real AI.
 
 Not sure that you need AI? Read [When to use AI](/patterns/ai-when-to-use) first.
 
-## Pick a part
+## Parts
 
-| Part | Choose it when |
-|------|----------------|
-| **Conversation** | People can ask more than one question. It holds everything else. |
-| **Start screen** | Nobody has asked anything yet. Show what is possible, with a few questions. |
-| **Introduction** | Someone is here for the first time. Say what AI can and can't do. |
-| **Way in** | The conversation is not on the page yet. |
+| Part | When to use |
+|------|-------------|
+| **Chat** | People can ask more than one question. It holds everything else. |
+| **Start** | Nobody has asked anything yet. Show what is possible, with a few questions. |
+| **Intro** | Someone is here for the first time. Say what AI can and can't do. |
+| **Launcher** | The conversation is not on the page yet. |
 
-### When something else fits better
+## When to use something else
 
-| What people need | Use |
-|------------------|-----|
+| Need | Use |
+|------|-----|
 | One known answer | A page or a [search field](/components/search-field) |
 | To write to a person | Your normal messages |
 | To book, pay or cancel | A form |
 
-## Make it helpful
+## Behavior
 
-### Give people a way in
+### Launcher
 
 Use the button next to other actions. Use the field where people would start typing.
 
@@ -60,27 +60,88 @@ Use the button next to other actions. Use the field where people would start typ
 
 Both say "AI" in words. Say what people can ask, not only "Ask AI".
 
-### Introduce it once
+### Intro
 
 <StudioHelper hasIntro />
 
 The list of what it can't do saves people from trying. Show this the first time only.
 
-## Watch out for
+## Best practices
 
-- **It fills the space it gets.** In a space without a height it grows, and the whole page scrolls.
-- **On a phone, the keyboard takes half the screen.** Keep the area around the conversation empty.
-- **Hundreds of long messages.** Load older ones when people ask for them.
+- **Give it a height.** It fills the space it gets. Without a height it grows, and the whole page scrolls.
+- **Keep phones in mind.** The keyboard takes half the screen, so keep the area around the conversation empty.
+- **Load older messages on request,** when a conversation has hundreds of long ones.
 
-## Make it work for everyone
+## Accessibility
 
 - People can do everything with the keyboard, and the arrow keys scroll the conversation.
 - Screen readers say "Working on it", then the whole answer once.
-- The page never moves while someone reads further up. Read [Scrolling in a conversation](/patterns/ai-scrolling).
+- The page never moves while someone reads further up. Read [Chat scrolling](/patterns/ai-scrolling).
 
-## Choose the words
+## Related components
+
+- [AI message](/components/ai-message): one question or answer
+- [AI prompt](/components/ai-prompt): the box people type a question in
+- [AI source](/components/ai-source): shows where an answer comes from
+- [AI feedback](/components/ai-feedback): asks if an answer helped
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+From top to bottom: the welcome or the messages, a button that jumps to the newest message, and the message box with a note below it.
+
+## Sizes
+
+- Messages and message box: at most 640px wide, in the middle. Works from 320px.
+- The question stops 16px from the top while a long answer comes in.
+- In a window under 400px high, the note under the message box is hidden on screen, and the box grows to 96px instead of 200px.
+
+## Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Messages: '.superui-ai-chat__content',
+    'Message box': '.superui-ai-chat__prompt',
+    'First screen': '.superui-ai-start',
+  }}
+  columns={{
+    'Space between': 'gap ?? None',
+    'Above and below': 'padding-block ?? None',
+  }}
+/>
+
+## Welcome card
+
+<SpecTable
+  label="Part"
+  rows={{
+    Card: '.superui-ai-intro',
+    'Heading of a list': '.superui-ai-intro .superui-ai-intro__heading',
+  }}
+  columns={{
+    Padding: 'padding ?? None',
+    Corners: 'border-radius ?? None',
+    Background: 'background-color ?? None',
+    'Font size': 'font-size',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Name the helper after what it knows, not after a technology.
+
+- Write the starter questions as people would ask them, with a question mark.
+- Say in one line what it can't do, such as booking or paying.
 
 | Instead of | Write |
 |------------|-------|
@@ -89,9 +150,9 @@ Name the helper after what it knows, not after a technology.
 | Get started | How long does a firing take? |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -151,7 +212,7 @@ export function StudioHelper({ askServer }: { askServer: AskServer }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set a height on the element around `AiChat`, such as `100dvh` or a panel.
 - Set `interactive-widget=resizes-content` in the viewport meta tag, so an on-screen keyboard makes the page shorter in browsers that support it.
@@ -160,16 +221,16 @@ export function StudioHelper({ askServer }: { askServer: AskServer }) {
 - Use `AiIntro` once for each person, and remember it in your app.
 - Set `aria-haspopup="dialog"` on `AiLauncher` when it opens a [drawer](/components/drawer) or [modal](/components/modal).
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Conversation | `<AiChat>` |
-| Start screen | `<AiStart>` |
-| Introduction | `<AiIntro>` |
-| Way in | `<AiLauncher>` |
-
-<h2 id="props">Props</h2>
+| Chat | `<AiChat>` |
+| Start | `<AiStart>` |
+| Intro | `<AiIntro>` |
+| Launcher | `<AiLauncher>` |
 
 ### AiChat
 
@@ -215,34 +276,28 @@ export function StudioHelper({ askServer }: { askServer: AskServer }) {
 
 All four take `className`, `ref` and other HTML attributes. They go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-- Messages and message box: at most 640px wide, in the middle. Works from 320px.
-- The question stops 16px from the top while a long answer comes in.
-- In a window under 400px high, the note under the message box is hidden on screen, and the box grows to 96px instead of 200px.
-
-<h2 id="limits">Known limits</h2>
-
-- All messages stay in the page. In our test, typing and scrolling stayed smooth with 200 messages.
-- iPhones don't make the page shorter for the keyboard. The browser scrolls the message box into view instead.
-- `AiLauncher` doesn't open anything by itself.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The conversation is a `log` with `aria-live="off"`. [AiMessage](/components/ai-message) does the talking.
 - It is a Tab stop while part of it is cut off.
 - When a pressed button disappears, focus goes to the message box. After a tap it goes to the conversation, so the on-screen keyboard stays closed.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `ai-chat-width` | Widest the messages get |
-| `ai-chat-intro-bg` | Background of the introduction |
+- All messages stay in the page. In our test, typing and scrolling stayed smooth with 200 messages.
+- iPhones don't make the page shorter for the keyboard. The browser scrolls the message box into view instead.
+- `AiLauncher` doesn't open anything by itself.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

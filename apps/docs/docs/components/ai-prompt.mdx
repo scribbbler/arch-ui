@@ -1,9 +1,9 @@
 ---
-sidebar_label: AI message box
-title: "AI message box"
-description: "An AI message box is where people write a question to AI, and stop an answer they don't need."
+sidebar_label: AI prompt
+title: "AI prompt"
+description: "An AI prompt is where people write a question to AI, and stop an answer they don't need."
 instead: "Do people look for something by its name? Use a [search field](/components/search-field)."
-keywords: [prompt, composer, input, suggestions, send, stop]
+keywords: [message box, composer, input, suggestions, send, stop]
 hide_title: true
 ---
 
@@ -19,7 +19,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <AiPrompt label="Ask about classes, wheels or glazes" note="AI can make mistakes. Check what matters." onSend={() => {}} />
@@ -27,19 +27,19 @@ export const Demo = ({children}) => (
 
 Enter sends. Shift and Enter together start a new line. The box grows with the text.
 
-## Pick a part
+## Parts
 
-| Part | Choose it when |
-|------|----------------|
-| **Message box** | People write their own question. |
-| **Suggested questions, as a list** | People have not asked anything yet. |
-| **Suggested questions, in a row** | An answer leads to a next question. |
+| Part | When to use |
+|------|-------------|
+| **Prompt** | People write their own question. |
+| **Suggestions as a list** | People have not asked anything yet. |
+| **Suggestions in a row** | An answer leads to a next question. |
 
-For a normal comment or a message to a person, use a [text area](/components/textarea).
+For a normal comment or a message to a person, use a [textarea](/components/textarea).
 
-## Make it helpful
+## Behavior
 
-### Let people stop
+### Stop
 
 While an answer comes in, Stop takes the place of Send. People can already write the next question.
 
@@ -47,7 +47,7 @@ While an answer comes in, Stop takes the place of Send. People can already write
   <AiPrompt label="Ask about classes, wheels or glazes" defaultValue="And a glaze firing?" onSend={() => {}} onStop={() => {}} isWorking />
 </Demo>
 
-### Suggest a first question
+### Suggestions as a list
 
 <Demo>
   <AiSuggestions label="Try asking" items={['Which class is best for a beginner?', 'How long does a firing take?', 'Is the blue glaze safe for food?']} onSelect={() => {}} />
@@ -55,25 +55,86 @@ While an answer comes in, Stop takes the place of Send. People can already write
 
 Show three or four, and test that each gets a good answer.
 
-### Suggest what to ask next
+### Suggestions in a row
 
 <Demo>
   <AiSuggestions layout="inline" items={['When is the next firing?', 'How do I book a wheel?']} onSelect={() => {}} />
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **An empty box is hard to start with.** Say what people can ask, right above it.
-- **Lost words.** If a message can't be sent, put it back in the box.
-- **Long questions.** After about seven lines, the text scrolls inside the box.
+- **Help people start.** Say what they can ask, right above the empty box.
+- **Keep what people wrote.** If a message can't be sent, put it back in the box.
+- **Expect long questions.** After about seven lines, the text scrolls inside the box.
 
-## Make it work for everyone
+## Accessibility
 
 - The label stays in view while people type.
 - Finishing a word in Japanese, Chinese or Korean doesn't send the message.
 - After sending, people can go on typing right away.
 
-## Choose the words
+## Related components
+
+- [AI chat](/components/ai-chat): the whole conversation
+- [AI message](/components/ai-message): one question or answer
+- [Textarea](/components/textarea): several lines of text
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A label, the box with the text and the Send button inside, and a small note below it.
+
+## Sizes
+
+- The box starts at 58px high and grows to about 208px. In a window under 400px high it stops at about 104px.
+- Send and Stop are 48px high. In compact density they are 40px.
+
+## Box and text
+
+<SpecTable
+  label="Part"
+  rows={{
+    Box: '.superui-ai-prompt__box',
+    'Send button': '.superui-ai-prompt .superui-ai-prompt__send',
+    Label: '.superui-ai-prompt__label',
+    Note: '.superui-ai-prompt__note',
+  }}
+  columns={{
+    Corners: 'border-radius ?? None',
+    Padding: 'padding ?? None',
+    'Font size': 'font-size ?? From the box',
+  }}
+/>
+
+## Suggestions
+
+<SpecTable
+  label="Type"
+  rows={{
+    List: '.superui-ai-suggestions.superui-ai-suggestions--list',
+    Inline: '.superui-ai-suggestions.superui-ai-suggestions--inline',
+  }}
+  columns={{
+    Padding: '.superui-ai-suggestions__button => padding',
+    Border: '.superui-ai-suggestions__button => border-width ?? None',
+    Corners: '.superui-ai-suggestions__button => border-radius ?? None',
+    'Font size': '.superui-ai-suggestions__button => font-size',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name things people can ask about, so the empty box isn't a riddle.
+- Write suggestions as whole questions. People see them as their own words after a press.
 
 | Instead of | Write |
 |------------|-------|
@@ -82,9 +143,9 @@ Show three or four, and test that each gets a good answer.
 | AI-generated content may be inaccurate | AI can make mistakes. Check what matters. |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -112,7 +173,7 @@ export function AskTheStudio({ onAsk, onStop, isWorking }: Props) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `isWorking` until the answer is done, stopped or failed.
 - Always pass `onStop` if you can stop the answer.
@@ -120,15 +181,15 @@ export function AskTheStudio({ onAsk, onStop, isWorking }: Props) {
 - Set `isLabelHidden` only when a heading close by says the same.
 - Never put it inside a `<form>`.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Message box | `<AiPrompt>` |
-| Suggested questions, as a list | `<AiSuggestions layout="list">` |
-| Suggested questions, in a row | `<AiSuggestions layout="inline">` |
-
-<h2 id="props">Props</h2>
+| Prompt | `<AiPrompt>` |
+| Suggestions as a list | `<AiSuggestions layout="list">` |
+| Suggestions in a row | `<AiSuggestions layout="inline">` |
 
 ### AiPrompt
 
@@ -159,17 +220,7 @@ export function AskTheStudio({ onAsk, onStop, isWorking }: Props) {
 | `layout` | `'list' \| 'inline'` | `'list'` | Rows, or small buttons that wrap |
 | `labels` | `Partial<AiSuggestionsLabels>` | | `suggestions`: the name without a `label` |
 
-<h2 id="sizes">Sizes</h2>
-
-- The box starts at 58px high and grows to about 208px. In a window under 400px high it stops at about 104px.
-- Send and Stop are 48px high. In compact density they are 40px.
-
-<h2 id="limits">Known limits</h2>
-
-- No files, pictures or voice yet.
-- On a phone, the Enter key sends too. To start a new line there, people can paste text that has one.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 | Key | What it does |
 |-----|--------------|
@@ -181,16 +232,21 @@ export function AskTheStudio({ onAsk, onStop, isWorking }: Props) {
 - A double-click on Send doesn't press Stop.
 - If the answer ends while Stop has focus, focus goes to the box.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `ai-prompt-radius` | Corners of the box |
-| `ai-prompt-max-height`, `ai-prompt-max-height-short` | How far it grows, in a normal and in a low window |
+- No files, pictures or voice yet.
+- On a phone, the Enter key sends too. To start a new line there, people can paste text that has one.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
