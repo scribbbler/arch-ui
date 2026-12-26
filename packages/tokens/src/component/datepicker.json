@@ -24,6 +24,11 @@
       "$value": "{color.accent.border}",
       "$type": "color"
     },
+    "cell-text-outside": {
+      "$value": "{color.text.placeholder}",
+      "$type": "color",
+      "$description": "The days of the month before and after. Quieter than the other days, and still easy to read."
+    },
     "padding": {
       "$value": "{spacing.container.padding-medium}",
       "$type": "dimension"

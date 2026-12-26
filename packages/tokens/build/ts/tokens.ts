@@ -942,6 +942,7 @@ export const tokens = {
   "datepickerCellTextSelected": "var(--datepicker-cell-text-selected)",
   "datepickerCellBgRange": "var(--datepicker-cell-bg-range)",
   "datepickerCellBorderToday": "var(--datepicker-cell-border-today)",
+  "datepickerCellTextOutside": "var(--datepicker-cell-text-outside)",
   "datepickerPadding": "var(--datepicker-padding)",
   "datepickerShadow": "var(--datepicker-shadow)",
   "datepickerCellSizeSmall": "var(--datepicker-cell-size-small)",

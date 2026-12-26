@@ -334,8 +334,9 @@
   outline-offset: var(--spacing-focus-offset);
 }
 
-.superui-datepicker__day--outside {
-  color: var(--color-text-disabled);
+/* A pressed day is a little gray, so its number then gets the main text color. */
+.superui-datepicker__day--outside:where(:not(:active)) {
+  color: var(--datepicker-cell-text-outside);
 }
 
 .superui-datepicker__day:disabled {

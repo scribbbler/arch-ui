@@ -52,6 +52,7 @@ const chartColors = ['category', 'scale'].flatMap((n) => Object.keys(base).filte
 const pairs = [
   ...on([...page, P + 'background.muted'], P + 'text.default', 7, 'main text'),
   ...on([...page, P + 'background.muted'], P + 'text.subtle', 4.5, 'quiet text'),
+  ...on([...surfaces, [surfaces[1], hover]], 'datepicker.cell-text-outside', 4.5, 'days of another month'),
   ...['danger', 'success', 'warning', 'info'].flatMap((n) => [
     ...on(surfaces, `${P}text.${n}`, 4.5, `${n} text`),
     ...on([P + 'background.subtle'], `${P}feedback.${n}-text`, 4.5, `${n} text on grey`),

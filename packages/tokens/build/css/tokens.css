@@ -942,6 +942,7 @@
   --datepicker-cell-text-selected: var(--color-accent-fill-text);
   --datepicker-cell-bg-range: var(--color-accent-subtle);
   --datepicker-cell-border-today: var(--color-accent-border);
+  --datepicker-cell-text-outside: var(--color-text-placeholder);
   --datepicker-padding: var(--spacing-container-padding-medium);
   --datepicker-shadow: var(--shadow-floating-lg);
   --datepicker-cell-size-small: var(--size-slot-xsmall);
@@ -2323,6 +2324,7 @@
   --datepicker-cell-text-selected: var(--color-accent-fill-text);
   --datepicker-cell-bg-range: var(--color-accent-subtle);
   --datepicker-cell-border-today: var(--color-accent-border);
+  --datepicker-cell-text-outside: var(--color-text-placeholder);
   --datepicker-padding: var(--spacing-container-padding-medium);
   --datepicker-shadow: var(--shadow-floating-lg);
   --datepicker-cell-size-small: var(--size-slot-xsmall);
