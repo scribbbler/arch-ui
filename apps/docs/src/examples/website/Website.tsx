@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AppNavBar } from '../../../../../packages/components/src/AppNavBar';
 import { AppProvider } from '../../../../../packages/components/src/AppProvider';
 import { Box } from '../../../../../packages/components/src/Box';
+import { Grid, GridItem } from '../../../../../packages/components/src/Grid';
 import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 import business from '../travel/business.json';
 import { SkipNav } from '../../../../../packages/components/src/SkipNav';
@@ -106,6 +107,14 @@ export function Website() {
             {business.name} is a made-up business. The places, people, prices and reviews are made up too.
           </Paragraph>
         </Box>
+        {page === 'stays' && stay && (
+          <Grid>
+            {/* Room for the bar with "Choose dates", which stands over the end of the page. */}
+            <GridItem hide={{ base: false, xlarge: true }}>
+              <Box padding="spacing-0" paddingY="spacing-layout-section-gap" />
+            </GridItem>
+          </Grid>
+        )}
       </footer>
     </AppProvider>
   );
