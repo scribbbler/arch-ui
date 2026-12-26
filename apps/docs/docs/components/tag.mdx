@@ -33,70 +33,155 @@ export const Mine = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Row><Tag>Stoneware</Tag><Tag variant="success">In stock</Tag><Tag variant="warning">Last two</Tag><Tag variant="danger">Sold out</Tag><Tag emphasis="strong">New</Tag></Row></Demo>
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Label** | It only says something, like "Sold out". |
-| **With a close button** | People added it and can take it away. |
+| Type | When to use |
+|------|-------------|
+| **Default** | It only says something, like "Sold out". |
+| **Removable** | People added it and can take it away. |
 | **Filter** | People turn it on and off to see less. |
 
-### Pick a color
+### Colors and emphasis
 
 Gray is right most of the time. Use green, yellow and red only for good, careful and bad. A strong tag draws the eye, so use one at a time.
 
 <Demo><Row><Tag>Soft</Tag><Tag emphasis="strong">Strong</Tag><Tag variant="info">Info</Tag><Tag variant="info" emphasis="strong">Info</Tag><Tag colors={{background: '#7a2e1d', text: '#fff4ec'}}>Terracotta</Tag></Row></Demo>
 
-### On a photo or a map
+### On a photo
 
 A tag on a picture needs a solid look, so people see it on snow and at night. A thin edge keeps a dark tag in sight on a black part of the picture.
 
 <div style={{display: 'flex', alignItems: 'flex-end', minBlockSize: 160, padding: 'var(--spacing-component-md)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: `url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`}}><Tag isOnPhoto>Stoneware</Tag><Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag></div>
 
-### When something else fits better
+## When to use something else
 
-| You want to | Use |
-|-------------|-----|
+| Need | Use |
+|------|-----|
 | Show a number or a dot on an icon | [Badge](/components/badge) |
 | Switch between a few views | [Segmented control](/components/segmented-control) |
 | Let people search a long list | [Combobox](/components/combobox) |
 
-## Make it helpful
+## Behavior
 
-### Filter a list
+### Filter
 
 Show the result right away. There's no need for an "Apply" button.
 
 <Demo><TagGroup aria-label="Clay" selectionMode="multiple" defaultSelected={['Raku']} size="medium" tags={clays} /></Demo>
 
-### Keep filters on one line
+### Overflow
 
 On a phone, a line that scrolls leaves more room for what people look for.
 
 <Demo><TagGroup aria-label="Clay" selectionMode="multiple" overflow="scroll" size="medium" tags={clays} /></Demo>
 
-### Let people take tags away
+### Removable
 
 <Demo><Mine /></Demo>
 
-## Watch out for
+## Best practices
 
-- **Tiny tags to press.** Use medium or large on a phone.
-- **Color alone.** Some people don't see it, so the words must be enough.
-- **Long words.** One to three is best.
+- **Use medium or large for tags people press** on a phone.
+- **Don't rely on color alone.** Some people don't see it, so the words must be enough.
+- **Use one to three words.**
 
-## Make it work for everyone
+## Accessibility
 
 Name each group, like "Clay". When someone removes a tag, the next one gets focus, and a screen reader says which one is gone.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Badge](/components/badge): a small number or word on something else
+- [Button](/components/button): does something when people press it
+- [Checkbox](/components/checkbox): any number of choices
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A short word, with an optional icon or picture before it and a Remove button after it.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Extra small (xsmall)': '.superui-tag.superui-tag--xs',
+    Small: '.superui-tag.superui-tag--sm',
+    Medium: '.superui-tag.superui-tag--md',
+    Large: '.superui-tag.superui-tag--lg',
+  }}
+  columns={{
+    Height: 'block-size',
+    Sides: 'padding-inline',
+    'Font size': 'font-size',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-tag.superui-tag--neutral',
+    Primary: '.superui-tag.superui-tag--primary',
+    Info: '.superui-tag.superui-tag--info',
+    Success: '.superui-tag.superui-tag--success',
+    Warning: '.superui-tag.superui-tag--warning',
+    Danger: '.superui-tag.superui-tag--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Border: 'border-color ?? None',
+  }}
+/>
+
+### Strong
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-tag.superui-tag--neutral.superui-tag--strong',
+    Info: '.superui-tag.superui-tag--info.superui-tag--strong',
+    Success: '.superui-tag.superui-tag--success.superui-tag--strong',
+    Warning: '.superui-tag.superui-tag--warning.superui-tag--strong',
+    Danger: '.superui-tag.superui-tag--danger.superui-tag--strong',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable components="Tag, TagGroup" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Use one to three words.** Capitalize only the first, and leave off the period.
+- **Use the word people would search for,** like the name of a clay.
+- **Name a group of tags** after what they have in common, like "Clay".
+
+| Instead of | Write |
+|------------|-------|
+| This item is sold out | Sold out |
+| Filter 1 | Raku |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -123,44 +208,44 @@ export function ClayFilter() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use `Tag` for one label, `TagGroup` for tags people press or remove.
 - Always give a group an `aria-label` or `aria-labelledby`.
 - Remove the tag from `tags` in `onRemove`. The group doesn't do it for you.
 - Use `selected` or `defaultSelected`, not both.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Label | `<Tag>` |
-| With a close button | `onRemove` |
-| Filter | `selectionMode` on `<TagGroup>` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>Tags people can remove</h3>
+### Removable tags
 
 ```tsx
 <TagGroup aria-label="My glazes" tags={tags} onRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />
 ```
 
-<h3>On a photo</h3>
+### On a photo
 
 ```tsx
 <Tag isOnPhoto endIcon={<ArrowForwardIcon />} maxWidth="12rem">Fired in the big kiln</Tag>
 ```
 
-<h3>In another language</h3>
+### Language
 
 ```tsx
 <TagGroup labels={{ remove: (tag) => `${tag} entfernen`, removed: (tag) => `${tag} entfernt` }} tags={tags} onRemove={remove} />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>Tag</h3>
+### Types
+
+| Name | Code |
+|------|------|
+| Default | `<Tag>` |
+| Removable | `onRemove` |
+| Filter | `selectionMode` on `<TagGroup>` |
+
+### Tag
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -181,7 +266,7 @@ export function ClayFilter() {
 | `labels` | `Partial<TagLabels>` |  | Replaces the built-in word: remove, a function that gets the text of the tag. |
 | `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
-<h3>TagGroup</h3>
+### TagGroup
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -202,22 +287,7 @@ export function ClayFilter() {
 
 Other HTML attributes go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Height |
-|------|--------|
-| `xsmall` | 20px |
-| `small` | 24px |
-| `medium` | 32px |
-| `large` | 40px |
-
-<h2 id="limits">Known limits</h2>
-
-- With `selected`, tags in a group use the soft and strong looks. You can't set `emphasis` for one of them.
-- Words cut by `maxWidth` show in full only to people who point at the tag, and to screen readers. Don't cut words that matter.
-- Without plain text in a `Tag`, its close button is only called "Remove". Set `labels`.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A group has `role="group"`. A filter is a button with `aria-pressed`.
 - After a tag is removed, focus goes to the next close button, then the one before it, the add button, or the group.
@@ -227,26 +297,22 @@ Other HTML attributes go to the root element.
 | `Tab` | Moves to the next tag or close button |
 | `Enter`, `Space` | Turns a filter on or off, or removes a tag |
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `tag-height-small` and others | Height of each size |
-| `tag-bg-neutral`, `tag-text-neutral` and others | Colors of the soft look |
-| `tag-bg-neutral-strong`, `tag-text-neutral-strong` and others | Colors of the strong look |
-| `tag-bg-on-photo`, `tag-text-on-photo` | Colors on a photo |
-| `tag-edge-on-photo`, `tag-edge-on-photo-strong` | Thin edge on a photo, for the soft and the strong look |
-| `tag-radius` | Corners |
+- With `selected`, tags in a group use the soft and strong looks. You can't set `emphasis` for one of them.
+- Words cut by `maxWidth` show in full only to people who point at the tag, and to screen readers. Don't cut words that matter.
+- Without plain text in a `Tag`, its close button is only called "Remove". Set `labels`.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `isOnPhoto`, `endIcon` and `maxWidth` to `Tag`
-- Added `size`, `emphasis`, `colors` and `labels` to `Tag`
-- Added `selectionMode`, `overflow`, `size` and `labels` to `TagGroup`
-- Fixed tags in a disabled group, which looked like they still worked
-- Focus moves to the next tag after one is removed
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Tag, TagGroup" />
 
 </TabItem>
 </Tabs>

@@ -20,7 +20,7 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <EmptyState title="No recipes yet" description="Save a glaze recipe to find it here." action={<Button>Add a recipe</Button>} />
@@ -28,24 +28,24 @@ export const Demo = ({children}) => (
 
 An empty page looks broken. A few words and one button turn it into a next step.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **First use** | People haven't added anything yet. Say what will show up here. |
 | **All done** | People have dealt with everything. Say so, and let them enjoy it. |
-| **Nothing found** | A search or filter has no results. Offer a way back. |
-| **Something went wrong** | The content couldn't load. Say what to try. |
+| **Not found** | A search or filter has no results. Offer a way back. |
+| **Error** | The content couldn't load. Say what to try. |
 
-### When something else fits better
+## When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | It's still loading | The loading look below, or a [skeleton](/components/skeleton) |
 | One field has a mistake | An error beside that field |
 | Something needs attention, but there is content | [Alert](/components/alert) |
 
-## Make it helpful
+## Behavior
 
 ### All done
 
@@ -53,7 +53,7 @@ An empty page looks broken. A few words and one button turn it into a next step.
   <EmptyState kind="allDone" title="Every pot is fired" description="The next kiln opens on Friday." />
 </Demo>
 
-### Nothing found
+### Not found
 
 Repeat what people searched for. They may spot a typing mistake.
 
@@ -61,13 +61,13 @@ Repeat what people searched for. They may spot a typing mistake.
   <EmptyState kind="notFound" isAnnounced={false} title="No glazes match “blux”" description="Check the spelling, or try a color." action={<Button kind="secondary">Clear search</Button>} />
 </Demo>
 
-### Something went wrong
+### Error
 
 <Demo>
   <EmptyState kind="error" isAnnounced={false} title="We can’t load your bookings" description="Check your connection, then try again." action={<Button>Try again</Button>} />
 </Demo>
 
-### Fit a small space
+### Small size
 
 Use the small size inside a card or panel.
 
@@ -75,7 +75,7 @@ Use the small size inside a card or panel.
   <EmptyState size="small" title="No photos" description="Add one to remember this glaze." action={<Button kind="secondary" size="compact">Add a photo</Button>} />
 </Demo>
 
-### Wait before you say it's empty
+### Loading
 
 Show the loading look until you know. Otherwise people see "No recipes" for a moment and worry.
 
@@ -83,19 +83,79 @@ Show the loading look until you know. Otherwise people see "No recipes" for a mo
   <EmptyState isLoading title="Recipes" />
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Too many buttons.** One is best. Two is the most.
-- **Blame.** "You haven't added anything" sounds like a telling-off.
-- **A picture that says more than the words.** Some people can't see it.
+- **Use one button.** Two is the most.
+- **Don't blame people.** "You haven't added anything" sounds like a telling-off.
+- **Say everything in words.** Some people can't see the picture.
 
-## Make it work for everyone
+## Accessibility
 
-"Nothing found" and "Something went wrong" are read aloud when they appear, so people who can't see the screen know that a search ended. First use and All done stay quiet.
+Not found and Error are read aloud when they appear, so people who can't see the screen know that a search ended. First use and All done are not.
 
-## Choose the words
+## Related components
+
+- [Message card](/components/message-card): news with a picture and a button
+- [Skeleton](/components/skeleton): gray shapes while a page loads
+- [Alert](/components/alert): a message inside the page
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+An icon in a circle, a title, a sentence, and one or two buttons under them.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    Small: '.superui-empty-state.superui-empty-state--small',
+    Large: '.superui-empty-state',
+  }}
+  columns={{
+    Icon: '.superui-empty-state__icon > svg => inline-size',
+    Circle: '.superui-empty-state__icon => inline-size',
+    Padding: 'padding',
+    'Space between': 'gap',
+  }}
+/>
+
+| Size | Icon and circle | Title | Text |
+|------|-----------------|-------|------|
+| `small` | 24px in 48px | 20px / 28px | 14px / 20px |
+| `large` | 32px in 64px | 24px / 32px | 16px / 24px |
+
+Text is at most 384px wide.
+
+## Colors
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-empty-state',
+    'All done': '.superui-empty-state.superui-empty-state--all-done',
+    Error: '.superui-empty-state.superui-empty-state--error',
+  }}
+  columns={{
+    Icon: '.superui-empty-state__icon => color',
+    Circle: '.superui-empty-state__icon => background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 The title says what is missing. The text says why or what to do. The button starts with a verb.
+
+- Keep the title to a few words and the text to one or two sentences.
 
 | Instead of | Write |
 |------------|-------|
@@ -104,9 +164,9 @@ The title says what is missing. The text says why or what to do. The button star
 | OK | Try again |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -124,7 +184,7 @@ export function NoGlazes({ search, onClear }: { search: string; onClear: () => v
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `kind` to the reason it is empty.
 - Set `level` from the outline of the page.
@@ -132,16 +192,7 @@ export function NoGlazes({ search, onClear }: { search: string; onClear: () => v
 - Never offer more than two buttons in `action`.
 - Always move focus yourself when the button people pressed disappears.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| First use | `kind="firstUse"` |
-| All done | `kind="allDone"` |
-| Nothing found | `kind="notFound"` |
-| Something went wrong | `kind="error"` |
-
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -160,37 +211,27 @@ export function NoGlazes({ search, onClear }: { search: string; onClear: () => v
 
 Other HTML attributes go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Icon and circle | Title | Text |
-|------|-----------------|-------|------|
-| `small` | 24px in 48px | 20px / 28px | 14px / 20px |
-| `large` | 32px in 64px | 24px / 32px | 16px / 24px |
-
-Text is at most 384px wide.
-
-<h2 id="limits">Known limits</h2>
-
-- It is as tall as its content. To center it in a taller area, lay out the area around it.
-- There are no illustrations yet, only icons.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The title is a real heading. The icon is hidden from screen readers.
 - Announcements are polite and go through the [announcer](/components/announcer). The same words are spoken once.
 - While loading, the root has `aria-busy="true"` and there is no heading.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `empty-state-icon-bg` | Circle behind the icon |
-| `empty-state-text-width` | Widest the text gets |
-| `color-icon-success`, `color-icon-danger` | Icons of `allDone` and `error` |
+- It is as tall as its content. To center it in a taller area, lay out the area around it.
+- There are no illustrations yet, only icons.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

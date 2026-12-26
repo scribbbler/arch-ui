@@ -33,7 +33,7 @@ export const HoldWheel = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <ProgressCircle label="Uploading photos" size="large" value={40} showValue />
@@ -41,25 +41,25 @@ export const HoldWheel = () => {
   <Countdown label="We hold your wheel" size="large" duration={120} defaultTimeLeft={75} isPaused />
 </Demo>
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Circle** | Space is tight, like on a photo or beside a name. |
 | **Pill** | You want words inside, like "Uploading 40%". |
 | **Countdown** | Time is running out, like when you hold a wheel for someone. |
 
-### When something else fits better
+## When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | It takes a moment, and nobody knows how long | [Spinner](/components/spinner) |
 | There is room for a wide bar, or there are many in a list | [Progress bar](/components/progress-bar) |
 | People go through a few steps | [Progress steps](/components/progress-steps) |
 
-## Make it helpful
+## Behavior
 
-### Say how it ended
+### Done and failed
 
 Each ending has a color and a sign, so nobody has to rely on color.
 
@@ -73,7 +73,7 @@ Each ending has a color and a sign, so nobody has to rely on color.
 
 A red circle alone doesn't help. Say what went wrong beside it, and offer to try again.
 
-### Name it
+### Label
 
 Put the words under the circle when the place doesn't explain it.
 
@@ -81,13 +81,13 @@ Put the words under the circle when the place doesn't explain it.
   <ProgressCircle label="Glaze firing" size="large" value={65} showValue showLabel />
 </Demo>
 
-### Give people more time
+### More time
 
 Some people read slowly or need a break. Let them add time with one press.
 
 <Demo><HoldWheel /></Demo>
 
-### Put it on a photo
+### On a photo
 
 Give it a background, or the ring gets lost in the picture.
 
@@ -97,7 +97,7 @@ Give it a background, or the ring gets lost in the picture.
   </div>
 </Demo>
 
-### Warn in time
+### Warning
 
 Turn it yellow when people should act soon. The color doesn't say why, so the words must.
 
@@ -107,13 +107,13 @@ Turn it yellow when people should act soon. The color doesn't say why, so the wo
   <ProgressPill label="Wheel class" accent="purple" value={40} showValue />
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **The smallest circle has no number.** It's too small to read one.
-- **A countdown makes people nervous.** Use it only when the time limit is real.
-- **Several circles at once are hard to compare.** Progress bars line up better.
+- **Use medium or large to show a number.** The small circle has none.
+- **Use a countdown only when the time limit is real.** It makes people nervous.
+- **Use progress bars to compare several things.** They line up better than circles.
 
-## Make it work for everyone
+## Accessibility
 
 - **Say what is in progress.** Someone who hears the screen read aloud needs "Uploading photos", not only "40%".
 - **It speaks at a few moments:** halfway, done and failed. A countdown speaks at 60, 30 and 10 seconds, and at the end.
@@ -121,7 +121,78 @@ Turn it yellow when people should act soon. The color doesn't say why, so the wo
 
 If someone has asked their device to reduce motion, nothing spins or slides.
 
-## Choose the words
+## Related components
+
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+- [Spinner](/components/spinner): says that something is loading
+- [Progress steps](/components/progress-steps): the steps of a longer task
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A ring that fills up, with a number or an icon inside. The pill is the same idea with words.
+
+## Sizes
+
+| Size | Circle | Line | Number | Pill height | Pill text |
+|------|--------|------|--------|-------------|-----------|
+| `small` | 24px | 2px | None | 28px | 12px |
+| `medium` | 48px | 4px | 12px | 36px | 14px |
+| `large` | 80px | 6px | 18px | 48px | 16px |
+
+<SpecTable
+  label="Pill"
+  rows={{
+    Small: '.superui-progress-pill.superui-progress-pill--small',
+    Medium: '.superui-progress-pill',
+    Large: '.superui-progress-pill.superui-progress-pill--large',
+  }}
+  columns={{
+    'Lowest height': '.superui-progress-pill__words => min-block-size',
+    Sides: '.superui-progress-pill__words => padding-inline',
+    'Font size': '.superui-progress-pill__words => font-size',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    Active: '.superui-progress-circle',
+    Warning: '.superui-progress-circle.superui-progress-circle--warning',
+    Paused: '.superui-progress-circle.superui-progress-circle--paused',
+    Done: '.superui-progress-circle.superui-progress-circle--done',
+    Failed: '.superui-progress-circle.superui-progress-circle--failed',
+  }}
+  columns={{
+    Ring: '.superui-progress-circle__fill => stroke',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| `active` | Accent color on gray |
+| Unknown length | A quarter of the ring turns, once in 800ms |
+| `paused` | Gray ring and a pause icon. Only the large circle also keeps its number. |
+| `done` | Full green ring and a check mark |
+| `failed` | Full red ring and an exclamation mark |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what is moving along, not that people have to wait.
+- For a countdown, say what happens at the end.
 
 | Instead of | Write |
 |------------|-------|
@@ -129,9 +200,9 @@ If someone has asked their device to reduce motion, nothing spins or slides.
 | Session timer | We hold your wheel |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 A countdown that people can extend.
 
@@ -160,7 +231,7 @@ export function HoldWheel({ onRelease }: { onRelease: () => void }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `label`. It is the name for screen readers, also when it isn't shown.
 - Use `value` from 0 to 100. At 100 it turns to `done` by itself, unless you set `status`.
@@ -168,7 +239,9 @@ export function HoldWheel({ onRelease }: { onRelease: () => void }) {
 - Always give people a way to stop or extend a `Countdown` (WCAG 2.2.1), unless the limit can't change.
 - Always store the value from `onTimeLeftChange` when you set `timeLeft`. If you don't, the clock stops.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
@@ -176,9 +249,7 @@ export function HoldWheel({ onRelease }: { onRelease: () => void }) {
 | Pill | `<ProgressPill />` |
 | Countdown | `<Countdown />`, with `shape="pill"` for a pill |
 
-<h2 id="props">Props</h2>
-
-<h3>ProgressCircle and ProgressPill</h3>
+### ProgressCircle and ProgressPill
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -201,7 +272,7 @@ Only `ProgressCircle` has these:
 | `hasBackground` | `boolean` | `false` | A solid background, for photos and maps |
 | `children` | `ReactNode` | | Replaces what is in the middle |
 
-<h3>Countdown</h3>
+### Countdown
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -223,55 +294,30 @@ Only `ProgressCircle` has these:
 
 All three also take `className`, `ref` and other HTML attributes, for the root `<div>`.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Circle | Line | Number | Pill height | Pill text |
-|------|--------|------|--------|-------------|-----------|
-| `small` | 24px | 2px | None | 28px | 12px |
-| `medium` | 48px | 4px | 12px | 36px | 14px |
-| `large` | 80px | 6px | 18px | 48px | 16px |
-
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| `active` | Accent color on gray |
-| Unknown length | A quarter of the ring turns, once in 800ms |
-| `paused` | Gray ring and a pause icon. Only the large circle also keeps its number. |
-| `done` | Full green ring and a check mark |
-| `failed` | Full red ring and an exclamation mark |
-
-<h2 id="limits">Known limits</h2>
-
-- A pill can't show an unknown length. Use the circle.
-- A pill is at least 80px wide. Long labels are cut off with three dots when there is no room.
-- A paused `medium` countdown shows a pause icon in place of the time. Use `large` to keep both.
-- After the time is extended past `duration`, a full circle stands for the new time.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - Each one is a `progressbar` with `aria-valuenow` and the value in words in `aria-valuetext`.
 - With `indeterminate` there is no value.
 - What you see in the middle or in the pill is hidden from screen readers, because the name and value say the same.
 - In high contrast mode, the filled part is a thick line and the rest a thin one.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `progress-circle-track`, `progress-circle-fill` | The whole, and the filled part. The fill follows the accent. |
-| `progress-circle-fill-warning` | The ring with `tone="warning"` |
-| `progress-circle-fill-paused`, `-done`, `-failed` | The ring in each state |
-| `progress-circle-pill-fill`, `-pill-fill-text` | Fill of a pill, and the words on it |
-| `progress-circle-pill-fill-warning`, `-pill-fill-warning-text` | The same with `tone="warning"` |
-| `progress-circle-size-*`, `progress-circle-line-*` | Size and thickness of the circle |
-| `progress-circle-bg` | Background on a photo |
+- A pill can't show an unknown length. Use the circle.
+- A pill is at least 80px wide. Long labels are cut off with three dots when there is no room.
+- A paused `medium` countdown shows a pause icon in place of the time. Use `large` to keep both.
+- After the time is extended past `duration`, a full circle stands for the new time.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `tone` and `accent`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

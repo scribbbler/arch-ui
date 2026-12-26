@@ -23,66 +23,142 @@ export const Photo = ({children}) => <div style={{padding: '96px 16px 16px', bac
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><ProgressBar label="Uploading photos" value={65} showLabel /></Demo>
 
 It shows what is happening, and how far it is.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Filling** | You know how far it is, like an upload. |
-| **In steps** | You can count the parts, like four questions. |
-| **Moving** | You don't know how long it takes. |
+| Type | When to use |
+|------|-------------|
+| **Determinate** | You know how far it is, like an upload. |
+| **Steps** | You can count the parts, like four questions. |
+| **Indeterminate** | You don't know how long it takes. |
 
 <Demo><Column><ProgressBar label="Your profile" steps={4} max={4} value={2} showLabel /><ProgressBar label="Loading classes" indeterminate /></Column></Demo>
 
-### When something else fits better
+## When to use something else
 
-| You want to | Use |
-|-------------|-----|
+| Need | Use |
+|------|-----|
 | Show it in a small space | [Progress circle](/components/progress-circle) |
 | Name each step | [Progress steps](/components/progress-steps) |
 | Show that a page is coming | [Skeleton](/components/skeleton) |
 
-## Make it helpful
+## Behavior
 
-### Say what is happening
+### Label
 
 Put a few words next to it, like "Uploading 3 of 12 photos".
 
-### Help when it fails
+### Failed
 
 The bar turns red. Say what went wrong and what people can do now.
 
 <Demo><ProgressBar label="Uploading photos" value={65} status="failed" errorMessage="The connection was lost. Try again." /></Demo>
 
-### Warn in time
+### Warning
 
 Turn it yellow when people should act soon, such as when a shelf is almost full. Say it in words too.
 
 <Demo><ProgressBar label="Shelf space" value={92} tone="warning" showLabel labels={{ value: () => 'Almost full: 2 places left' }} /></Demo>
 
-### Keep it readable on a picture
+### On a photo
 
 <Demo><Photo><ProgressBar label="Uploading the photo" value={40} hasBackground /></Photo></Demo>
 
-## Watch out for
+## Best practices
 
-- **A bar that jumps back.** People stop trusting it.
-- **A bar that stays at 99%.** Leave enough room for the last part.
-- **A bar for one second.** It only flashes. Show nothing.
+- **Only move forward.** When a bar jumps back, people stop trusting it.
+- **Leave enough room for the last part,** so the bar doesn't stay at 99%.
+- **Show nothing for one second.** A bar would only flash.
 
-## Make it work for everyone
+## Accessibility
 
 A screen reader reads the name and how far it is. If it fails, people hear that right away.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Progress circle](/components/progress-circle): how far along something is, as a ring
+- [Progress steps](/components/progress-steps): the steps of a longer task
+- [Spinner](/components/spinner): says that something is loading
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A track, and a fill that grows along it. A label and a message below are optional.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Small (sm)': '.superui-progressbar.superui-progressbar--sm',
+    'Medium (md)': '.superui-progressbar.superui-progressbar--md',
+    'Large (lg)': '.superui-progressbar.superui-progressbar--lg',
+  }}
+  columns={{
+    Height: 'block-size',
+    Corners: 'border-radius',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-progressbar__wrapper .superui-progressbar__label',
+    'Error message': '.superui-progressbar__wrapper .superui-progressbar__error',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    Active: '.superui-progressbar',
+    Success: '.superui-progressbar.superui-progressbar--success',
+    Warning: '.superui-progressbar.superui-progressbar--warning',
+    Paused: '.superui-progressbar.superui-progressbar--paused',
+    Failed: '.superui-progressbar.superui-progressbar--failed',
+  }}
+  columns={{
+    Fill: '.superui-progressbar__fill => background-color',
+    Track: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Say what is moving along,** like "Uploading photos", not only "Loading".
+- **Count things people know:** "3 of 12 photos" says more than "25%".
+- **When it fails,** say what happened and what people can do now.
+
+| Instead of | Write |
+|------------|-------|
+| Processing | Uploading 3 of 12 photos |
+| Upload error | The connection was lost. Try again. |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -101,23 +177,15 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give it a `label`.
 - With `steps`, set `max` too. For four steps, use `steps={4} max={4}`.
 - You can pass `errorMessage` all the time. It shows only when `status` is `failed`.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Filling | `value` |
-| In steps | `steps` |
-| Moving | `indeterminate` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>Your own start and end</h3>
+### Custom range
 
 ```tsx
 <ProgressBar
@@ -130,7 +198,15 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 />
 ```
 
-<h2 id="props">Props</h2>
+## Props
+
+### Types
+
+| Name | Code |
+|------|------|
+| Determinate | `value` |
+| Steps | `steps` |
+| Indeterminate | `indeterminate` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -153,36 +229,28 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 
 Other HTML attributes go to the root element.
 
-<h2 id="limits">Known limits</h2>
-
-- `label` is not shown. Write visible text yourself.
-- `className` and `ref` go to the bar, not to the box around it.
-- When the bar is done, screen readers aren't told. [Progress circle](/components/progress-circle) does tell them.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It has `role="progressbar"` with the value, start and end.
 - With `steps`, the value is read as "2 of 4". A failed bar is read as "Failed", with the error text as its description.
 - With reduced motion, the moving bar stands still, half filled.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `progress-bar-height` | Medium height |
-| `progress-bar-track` | Empty part |
-| `progress-bar-fill` | Filled part |
-| `progress-bar-fill-warning` | Filled part with `tone="warning"` |
-| `progress-bar-fill-paused`, `progress-bar-fill-done`, `progress-bar-fill-failed` | Filled part in other states |
-| `progress-bar-bg` | Background on a photo |
+- `label` is not shown. Write visible text yourself.
+- `className` and `ref` go to the bar, not to the box around it.
+- When the bar is done, screen readers aren't told. [Progress circle](/components/progress-circle) does tell them.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `tone` and `accent`
-- Added `min`, `max`, `steps`, `status`, `errorMessage`, `hasBackground`, `labels` and the `lg` size
-- Fixed `style`, which was ignored
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

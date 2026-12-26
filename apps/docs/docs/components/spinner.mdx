@@ -19,52 +19,92 @@ import { Sample } from '@site/src/components/Samples';
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Sample isRow><Spinner aria-label="Loading classes" /><Paragraph>Loading classes</Paragraph></Sample>
 
 It tells people that you are working on it. It can't say how long it takes.
 
-## Pick a size
+## Sizes
 
 <Sample isRow><Spinner size="xs" aria-label="Extra small" /><Spinner size="sm" aria-label="Small" /><Spinner size="md" aria-label="Medium" /><Spinner size="lg" aria-label="Large" /></Sample>
 
-| Size | Choose it for |
-|------|---------------|
+| Size | When to use |
+|------|-------------|
 | **Extra small** | Next to small text |
 | **Small** | Next to normal text |
 | **Medium** | A small part of a page. Not sure which to pick? Start here. |
 | **Large** | A bigger part, on its own |
 
-### When something else fits better
+## When to use something else
 
-| What is happening | Use |
-|-------------------|-----|
+| Situation | Use |
+|-----------|-----|
 | It takes less than a second | Nothing |
 | A list or a card is loading | [Skeleton](/components/skeleton) |
 | You know how far it is | [Progress bar](/components/progress-bar) |
 | Someone pressed a button | The [button](/components/button) shows it by itself |
 
-## Make it helpful
+## Behavior
 
-### Put words next to it
+### Label
 
 After a few seconds people start to wonder. "Loading classes" tells them they are in the right place.
 
-### Use one
+### One for each part
 
 Three circles on a page look like three problems. Use one for the whole part.
 
-## Watch out for
+## Best practices
 
-- **It never says that something failed.** Take it away when things go wrong, and say so.
-- **It stands still** for people who turned movement off. Then only the words help.
+- **Take it away when things go wrong,** and say so. A spinner never says that something failed.
+- **Add words.** For people who turned movement off it stands still, and then only the words help.
 
-## Make it work for everyone
+## Accessibility
 
 People who listen to the page hear "Loading". Say what is loading, if that isn't clear.
 
-## Choose the words
+## Related components
+
+- [Skeleton](/components/skeleton): gray shapes while a page loads
+- [Progress circle](/components/progress-circle): how far along something is, as a ring
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A ring with one stronger part that turns.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Extra small (xs)': '.superui-spinner.superui-spinner--xs',
+    'Small (sm)': '.superui-spinner.superui-spinner--sm',
+    'Medium (md)': '.superui-spinner.superui-spinner--md',
+    'Large (lg)': '.superui-spinner.superui-spinner--lg',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+    Line: 'border-width',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Say what is loading, in two or three words.
+- Name the thing, not the work of the computer.
 
 | Instead of | Write |
 |------------|-------|
@@ -72,9 +112,9 @@ People who listen to the page hear "Loading". Say what is loading, if that isn't
 | Processing | Saving your recipe |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -90,22 +130,13 @@ export function LoadingClasses() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Set `aria-label` to what is loading. "Loading" is the default.
 - Always add words for people to see. A circle that stands still says nothing.
 - Never put it in a `Button`. Use `isLoading` and `loadingText` there.
 
-<h2 id="names">Names in code</h2>
-
-| Name | Code |
-|------|------|
-| Extra small | `size="xs"` |
-| Small | `size="sm"` |
-| Medium | `size="md"` |
-| Large | `size="lg"` |
-
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -116,37 +147,26 @@ export function LoadingClasses() {
 
 Other `<span>` attributes and `ref` go to the root element.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Width and height |
-|------|------------------|
-| `xs` | 16px |
-| `sm` | 24px |
-| `md` | 28px |
-| `lg` | 32px |
-
-<h2 id="limits">Known limits</h2>
-
-- It shows at once. For something that is often quick, wait a moment before you show it.
-- With reduced motion it stands still.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It has the role `status`, so its name is spoken when it appears.
 - Hide words next to it from screen readers when they say the same, or people hear them twice.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Value | For |
-|-------|-------|-----|
-| `spinner-color` | #000000 | The part that moves |
-| `spinner-track` | #dddddd | The ring behind it |
-| `spinner-width` | 2px | How thick the ring is |
-| `spinner-speed` | 800ms | One turn |
+- It shows at once. For something that is often quick, wait a moment before you show it.
+- With reduced motion it stands still.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

@@ -26,64 +26,164 @@ export const Spot = ({children}) => <span style={{position: 'relative', display:
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Row><Spot><Avatar name="Ada Park" /><Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" label="3 unread messages">3</Badge></Spot><Badge variant="success">Open</Badge><Badge label="12 classes">12</Badge></Row></Demo>
 
 It says how many, or how things are.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Number** | People want to know how many. |
 | **Word** | One word says it, like "Open". |
 | **Dot** | It's enough to know that something is new. |
 
-### Pick a color
+### Colors and emphasis
 
 <Demo><Row><Badge>Draft</Badge><Badge variant="info">New</Badge><Badge variant="success">Fired</Badge><Badge variant="warning">Drying</Badge><Badge variant="danger">Cracked</Badge></Row><br/><Row><Badge emphasis="strong">Draft</Badge><Badge emphasis="strong" variant="info">New</Badge><Badge emphasis="strong" variant="success">Fired</Badge><Badge emphasis="strong" variant="warning">Drying</Badge><Badge emphasis="strong" variant="danger">Cracked</Badge></Row></Demo>
 
 Soft is right in text and tables. Use strong on a picture or an icon, where it must stand out.
 
-### When something else fits better
+## When to use something else
 
-| You want to | Use |
-|-------------|-----|
+| Need | Use |
+|------|-----|
 | Let people press or remove it | [Tag](/components/tag) |
 | Say that something happened | [Snackbar](/components/snackbar) |
 
-## Make it helpful
+## Behavior
 
-### Cut large numbers
+### Large numbers
 
 Nobody needs to know that it's 1,204. "99+" says enough.
 
 <Demo><Row><Badge max={99} label="1,204 unread messages">1204</Badge></Row></Demo>
 
-### Put it where it fits
+### Placement
 
 A badge can hang over any corner or the middle of any edge. On a photo, keep it inside, so nothing cuts it off.
 
 <Demo><Row>{['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'].map((place, index) => <Spot key={place}><span style={{inlineSize: 'var(--size-media-large)', blockSize: 'var(--size-media-large)', borderRadius: 'var(--radius-component-md)', background: 'var(--color-background-muted)'}} /><Badge placement={place} variant="info" emphasis="strong">{index + 1}</Badge></Spot>)}</Row><br/><Spot><span style={{inlineSize: 'var(--size-container-xsmall)', blockSize: 'var(--size-media-xxlarge)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}} /><Badge placement="topLeft" isInside>New glaze</Badge></Spot></Demo>
 
-### Take it away
+### Removal
 
 Remove the badge when the number is zero, or once people have looked.
 
-## Watch out for
+## Best practices
 
-- **Badges everywhere.** If everything is new, nothing is.
-- **Color alone.** Add a word or an icon.
+- **Use few badges.** If everything is new, nothing is.
+- **Don't rely on color alone.** Add a word or an icon.
 
-## Make it work for everyone
+## Accessibility
 
 A number alone means little when it's read aloud. Give it words, like "3 unread messages".
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Tag](/components/tag): a short word that says what something is
+- [Tooltip](/components/tooltip): a few words about an icon
+- [Avatar](/components/avatar): a small picture of a person
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A small box with a number or a word. A dot has no words at all.
+
+## Sizes
+
+<SpecTable
+  label="Type"
+  rows={{
+    'Small (sm)': '.superui-badge.superui-badge--sm.superui-badge--pill',
+    'Medium (md)': '.superui-badge.superui-badge--md.superui-badge--pill',
+    'Notification circle': '.superui-badge.superui-badge--notification-circle',
+    'Hint dot': '.superui-badge.superui-badge--hint-dot',
+  }}
+  columns={{
+    Height: 'block-size',
+    'Font size': 'font-size ?? No text',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+## Shapes
+
+<SpecTable
+  label="Shape"
+  rows={{
+    Rectangle: '.superui-badge.superui-badge--rectangle',
+    Pill: '.superui-badge.superui-badge--pill',
+  }}
+  columns={{
+    Corners: 'border-radius',
+    'Side padding': 'padding-inline',
+  }}
+/>
+
+## Colors
+
+### Strong
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-badge.superui-badge--strong.superui-badge--neutral',
+    Info: '.superui-badge.superui-badge--strong.superui-badge--info',
+    Success: '.superui-badge.superui-badge--strong.superui-badge--success',
+    Warning: '.superui-badge.superui-badge--strong.superui-badge--warning',
+    Danger: '.superui-badge.superui-badge--strong.superui-badge--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+### Secondary
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-badge.superui-badge--secondary.superui-badge--neutral',
+    Info: '.superui-badge.superui-badge--secondary.superui-badge--info',
+    Success: '.superui-badge.superui-badge--secondary.superui-badge--success',
+    Warning: '.superui-badge.superui-badge--secondary.superui-badge--warning',
+    Danger: '.superui-badge.superui-badge--secondary.superui-badge--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Use one word or one number.** It stays on one line.
+- **Capitalize the first letter only,** and leave off the period.
+- **Cut large numbers** at "99+".
+- **Give a number words for screen readers,** like "3 unread messages".
+
+| Instead of | Write |
+|------------|-------|
+| Currently open | Open |
+| 1,204 | 99+ |
+| New!!! | New |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -103,14 +203,14 @@ export function Inbox({ unread }: { unread: number }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `label` for a number, with the whole number in it.
 - Set `aria-label` on a dot without text.
 - With `placement`, give the element around it `position: relative`.
 - Use `anchorShape="circle"` on something round. Use `offset` only when an icon has empty space around it.
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -131,32 +231,26 @@ export function Inbox({ unread }: { unread: number }) {
 
 Other HTML attributes go to the root element.
 
-<h2 id="limits">Known limits</h2>
-
-- `max` works on numbers and texts with only digits.
-- A badge doesn't announce a change. If people must know at once, use the [announcer](/components/announcer).
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - With `label`, the number is hidden from screen readers and the words are read.
 - In high contrast mode, a strong badge has an outline.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `badge-height`, `badge-padding-x`, `badge-radius` | Shape |
-| `badge-bg-neutral-strong`, `badge-text-neutral-strong` and others | Colors of the strong look |
+- `max` works on numbers and texts with only digits.
+- A badge doesn't announce a change. If people must know at once, use the [announcer](/components/announcer).
 
-The soft look uses `color-feedback-info-bg`, `color-feedback-info-text` and so on.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h2 id="release-notes">Release notes</h2>
+## Status
 
-<h3>Unreleased</h3>
+<ComponentStatus />
 
-- Added `emphasis`, `max`, `label`, `anchorShape` and `offset`
-- Added four places in the middle of an edge, and `isInside`
-- Fixed the place of a badge in a corner from right to left
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

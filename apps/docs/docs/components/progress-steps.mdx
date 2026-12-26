@@ -27,58 +27,121 @@ export const Booking = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><ProgressSteps aria-label="Booking" currentStep={1} steps={[{label: 'Class'}, {label: 'Date'}, {label: 'Payment'}]} /></Demo>
 
 Shows the parts of a longer task, what is done, and what comes next.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Across** | There are three to five steps with short names. |
-| **Down** | The names are long, or people are on a phone. |
-| **Dots** | It should stay quiet, like the state of an order. |
+| Type | When to use |
+|------|-------------|
+| **Horizontal** | There are three to five steps with short names. |
+| **Vertical** | The names are long, or people are on a phone. |
+| **Dot** | It should stay quiet, like the state of an order. |
 
 <Demo><ProgressSteps aria-label="Order" marker="dot" currentStep={2} steps={[{label: 'Ordered'}, {label: 'Glazed'}, {label: 'Fired'}, {label: 'Shipped'}]} /></Demo>
 
-### When something else fits better
+## When to use something else
 
-| You want to | Use |
-|-------------|-----|
+| Need | Use |
+|------|-----|
 | Show how far one thing is | [Progress bar](/components/progress-bar) |
 | Let people switch between parts | [Tabs](/components/tabs) |
 | Let people pick a number | [Stepper](/components/stepper) |
 
-## Make it helpful
+## Behavior
 
-### Put the work in the step
+### Content in a step
 
 In a list from top to bottom, a form can sit right under the step it belongs to.
 
 <Demo><Booking /></Demo>
 
-### Show problems
+### Failed step
 
 Mark the step, and say what to do.
 
 <Demo><ProgressSteps aria-label="Order" currentStep={2} steps={[{label: 'Account'}, {label: 'Address', hasError: true, description: 'Add a zip code'}, {label: 'Payment'}]} /></Demo>
 
-## Watch out for
+## Best practices
 
-- **Fewer than three steps.** Just show the form.
-- **Steps that appear later.** Count them all from the start.
-- **Long names.** One or two words are enough.
+- **Use it for three steps or more.** For fewer, just show the form.
+- **Count all steps from the start,** also ones that appear later.
+- **Use one or two words for a name.**
 
-## Make it work for everyone
+## Accessibility
 
 A screen reader reads "Step 2 of 3: Date". When people move on, put focus on the heading of the new step, so they know something changed.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+- [Tabs](/components/tabs): switches between parts of one page
+- [Page controls](/components/page-controls): dots that show which page people are on
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A circle for each step with a number, an icon or a check mark, a line between them, and a label with a description.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Circle: '.superui-progress-steps__circle',
+    'Check mark': '.superui-progress-steps__circle .superui-progress-steps__check',
+    Label: '.superui-progress-steps .superui-progress-steps__label',
+    Description: '.superui-progress-steps .superui-progress-steps__description',
+  }}
+  columns={{
+    Width: 'inline-size ?? Fits the words',
+    'Font size': 'font-size ?? From the label',
+    'Line height': 'line-height ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Step"
+  rows={{
+    Upcoming: '.superui-progress-steps__step',
+    Current: '.superui-progress-steps__step.superui-progress-steps__step--current',
+    Completed: '.superui-progress-steps__step.superui-progress-steps__step--completed',
+  }}
+  columns={{
+    Circle: '.superui-progress-steps__circle => background-color',
+    Number: '.superui-progress-steps__circle => color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Name a step after what people do there,** in one or two words.
+- **Use the same kind of word for each step:** "Class", "Date", "Payment".
+- **When a step has a problem,** say what to do under its name.
+
+| Instead of | Write |
+|------------|-------|
+| Step 1 | Class |
+| Enter your payment details | Payment |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -95,23 +158,15 @@ export function BookingSteps({ step }: { step: number }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - `currentStep` starts at 0. When everything is done, set it to the number of steps.
 - Use `content` only with `orientation="vertical"`.
 - With `hasError`, say what is wrong in `description`.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Across | `orientation="horizontal"` |
-| Down | `orientation="vertical"` |
-| Dots | `marker="dot"` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>A form in a step</h3>
+### Form in a step
 
 ```tsx
 <ProgressSteps
@@ -124,9 +179,9 @@ export function BookingSteps({ step }: { step: number }) {
 />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>ProgressSteps</h3>
+### ProgressSteps
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -139,7 +194,7 @@ export function BookingSteps({ step }: { step: number }) {
 
 Other HTML attributes go to the root element.
 
-<h3>A step</h3>
+### Step
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -150,34 +205,27 @@ Other HTML attributes go to the root element.
 | `isOptional` | `boolean` | `false` | Writes "Optional" under its name. |
 | `content` | `ReactNode` |  | What people do in the step. Shows only while it is the current one. |
 
-<h2 id="limits">Known limits</h2>
+## Keyboard and screen readers
+
+- It is an ordered list. The current step has `aria-current="step"`.
+- Steps that are done or have a problem say so in words, not only with color.
+
+## Known limits
 
 - People can't press a step. Add a "Back" button to `content`.
 - `content` leaves the page when the step is no longer current. Keep what people typed yourself.
 - On a phone, five steps across break long words. Use `orientation="vertical"`.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- It is an ordered list. The current step has `aria-current="step"`.
-- Steps that are done or have a problem say so in words, not only with color.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-| Token | Sets |
-|-------|------|
-| `progress-steps-marker-size` | Size of the circles |
-| `progress-steps-dot-size` | Size of the dots |
-| `progress-steps-marker-bg-active`, `progress-steps-marker-text-active` | Colors of the current step and those that are done |
-| `progress-steps-marker-bg-error`, `progress-steps-marker-text-error` | Colors of a step with a problem |
-| `progress-steps-line`, `progress-steps-line-complete` | Lines |
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-<h3>Unreleased</h3>
-
-- Added `marker` and `labels`
-- Added `icon`, `hasError`, `isOptional` and `content` to a step
-- Fixed the lines in high contrast mode
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

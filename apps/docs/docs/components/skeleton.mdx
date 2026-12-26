@@ -35,47 +35,115 @@ export const Cards = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Cards /></Demo>
 
 Gray shapes in the place of things that are still loading. The page feels faster, and nothing jumps when the content comes.
 
-## When to use it
+## When to use
 
 Use it when a page or a card takes longer than a second, and you know what it will look like.
 
-### When something else fits better
+### When to use something else
 
-| You want to | Use |
-|-------------|-----|
+| Need | Use |
+|------|-----|
 | Show that a button is working | A loading [Button](/components/button) |
 | Show how long it takes | [Progress bar](/components/progress-bar) |
 | Say that there is nothing | [Empty state](/components/empty-state) |
 
-## Make it helpful
+## Behavior
 
-### Copy the real thing
+### Shapes and sizes
 
 Use the same sizes and places as the content. Then nothing moves when it arrives.
 
-### Keep it simple
+### Level of detail
 
 A picture and a few lines are enough. Don't draw every button.
 
-## Watch out for
+## Best practices
 
-- **A flash.** If things load in less than a second, show nothing.
-- **Shapes that never go away.** If loading fails, say so and offer to try again.
+- **Show nothing if things load in less than a second.** A skeleton would only flash.
+- **Take the shapes away if loading fails.** Say so, and offer to try again.
 
-## Make it work for everyone
+## Accessibility
 
 Screen readers skip the shapes. A group around them says "Loading" once, and "Loaded" when it's done.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Spinner](/components/spinner): says that something is loading
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+- [Empty state](/components/empty-state): says what to do when there's nothing yet
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+Gray shapes in the place of what is coming.
+
+## Sizes
+
+<SpecTable
+  label="Type"
+  rows={{
+    Text: '.superui-skeleton.superui-skeleton--text',
+    Circular: '.superui-skeleton.superui-skeleton--circular',
+    Rectangular: '.superui-skeleton.superui-skeleton--rectangular',
+  }}
+  columns={{
+    Height: 'block-size ?? You set it',
+    Width: 'inline-size ?? You set it',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Several rows': '.superui-skeleton.superui-skeleton--rows',
+    'One row': '.superui-skeleton--rows .superui-skeleton__row',
+  }}
+  columns={{
+    'Space between': 'gap ?? None',
+    Height: 'block-size ?? Fits the rows',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Shape: '.superui-skeleton',
+  }}
+  columns={{
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+A skeleton shows no words. A group around it says "Loading" once to screen readers, and "Loaded" when it's done.
+
+- **Say what is loading** if there is more than one part, like "Loading classes".
+- **When loading fails,** put words in its place: "We couldn't load the classes. Try again."
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -90,15 +158,15 @@ export function ClassList({ classes }: { classes?: string[] }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put the shapes in one `SkeletonGroup`. Don't make a group for each shape.
 - `rows` works with the `text` shape only.
 - For `fillSpace`, the element around it needs a height.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>A picture</h3>
+### Picture
 
 ```tsx
 <AspectRatioBox aspectRatio={16 / 9}>
@@ -106,16 +174,16 @@ export function ClassList({ classes }: { classes?: string[] }) {
 </AspectRatioBox>
 ```
 
-<h3>A person</h3>
+### Person
 
 ```tsx
 <Skeleton variant="circular" width="48px" />
 <Skeleton rows={2} />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>Skeleton</h3>
+### Skeleton
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -129,7 +197,7 @@ export function ClassList({ classes }: { classes?: string[] }) {
 
 Other HTML attributes go to the root element.
 
-<h3>SkeletonGroup</h3>
+### SkeletonGroup
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -139,29 +207,26 @@ Other HTML attributes go to the root element.
 | `isAnnounced` | `boolean` | `true` | Tells screen readers when loading starts and ends. |
 | `labels` | `Partial<SkeletonGroupLabels>` |  | Replaces the built-in words: `loading` and `loaded`. |
 
-<h2 id="limits">Known limits</h2>
-
-- Two groups next to each other both say "Loading". Set `isAnnounced={false}` on one.
-- Lines in `rows` have the same height, whatever the text size is.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The shapes have `aria-hidden="true"`. The group has `aria-busy` while loading.
 - With reduced motion, the shapes stand still.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `skeleton-bg` | Color of the shapes |
-| `skeleton-bg-highlight` | Color of the light that moves over them |
-| `skeleton-radius` | Corners |
+- Two groups next to each other both say "Loading". Set `isAnnounced={false}` on one.
+- Lines in `rows` have the same height, whatever the text size is.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `rows`, `fillSpace` and `SkeletonGroup`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
