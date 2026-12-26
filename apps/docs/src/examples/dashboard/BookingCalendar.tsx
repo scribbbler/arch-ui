@@ -12,7 +12,6 @@ import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../../packages/components/src/Stack';
 import { Table, Tbody, Td, Th, Thead, Tr } from '../../../../../packages/components/src/Table';
 import { addDays, countNights, formatCount, formatDay, isSameDay, TODAY } from '../travel/format';
-import { RowEnd } from '../travel/RowEnd';
 import { type Booking, hostStays } from './data';
 
 const DAYS = 14;
@@ -51,15 +50,7 @@ function NextDays({ title, bookings, field, onOpen }: NextDaysProps) {
       </CardBody>
       <List>
         {list.map((booking) => (
-          <ListItem
-            key={booking.id}
-            onClick={() => onOpen(booking)}
-            endEnhancer={
-              <RowEnd>
-                <Label size="small">{formatDay(booking[field])}</Label>
-              </RowEnd>
-            }
-          >
+          <ListItem key={booking.id} onClick={() => onOpen(booking)} endEnhancer={<Label size="small">{formatDay(booking[field])}</Label>}>
             <ListItemLabel description={booking.stayName}>{booking.guest}</ListItemLabel>
           </ListItem>
         ))}

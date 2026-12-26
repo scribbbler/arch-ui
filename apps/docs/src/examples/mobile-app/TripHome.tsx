@@ -18,7 +18,6 @@ import { ProgressSteps } from '../../../../../packages/components/src/ProgressSt
 import { SectionHeading } from '../../../../../packages/components/src/SectionHeading';
 import { Stack } from '../../../../../packages/components/src/Stack';
 import { formatDay } from '../travel/format';
-import { RowEnd } from '../travel/RowEnd';
 import { StayPicture } from '../travel/StayPicture';
 import { getStop } from '../travel/stays';
 import { pastTrips, trip } from './trip';
@@ -86,15 +85,13 @@ export function TripHome({ isCheckedIn, unread, lastMessage }: TripHomeProps) {
               href="#/messages"
               artwork={<Avatar name={stay.host} size="small" />}
               endEnhancer={
-                <RowEnd>
-                  {unread ? (
-                    <Badge variant="info" emphasis="strong" label={`${unread} new message`}>
-                      {unread}
-                    </Badge>
-                  ) : (
-                    <ChevronRightIcon />
-                  )}
-                </RowEnd>
+                unread ? (
+                  <Badge variant="info" emphasis="strong" label={`${unread} new message`}>
+                    {unread}
+                  </Badge>
+                ) : (
+                  <ChevronRightIcon />
+                )
               }
             >
               <ListItemLabel description={lastMessage}>{stay.host}</ListItemLabel>
@@ -111,11 +108,9 @@ export function TripHome({ isCheckedIn, unread, lastMessage }: TripHomeProps) {
               <ListItem
                 key={past.id}
                 endEnhancer={
-                  <RowEnd>
-                    <Label size="small" color="color-text-subtle">
-                      {getStop(past.stop).name}
-                    </Label>
-                  </RowEnd>
+                  <Label size="small" color="color-text-subtle">
+                    {getStop(past.stop).name}
+                  </Label>
                 }
               >
                 <ListItemLabel description={dates}>{past.name}</ListItemLabel>

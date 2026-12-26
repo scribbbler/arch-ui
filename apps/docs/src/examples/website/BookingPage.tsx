@@ -72,7 +72,7 @@ export function BookingPage({ stay, search, onDone }: BookingPageProps) {
 
   return (
     <div className="travel-centered">
-      <Box padding="spacing-0" paddingY="spacing-layout-content-gap">
+      <Box paddingY="spacing-layout-content-gap">
         <Stack gap="spacing-layout-content-gap">
           <Breadcrumbs items={[{ label: 'Stays', href: '#/stays' }, { label: stay.name, href: `#/stays/${stay.id}` }, { label: 'Booking' }]} />
           <Heading size="large">Book {stay.name}</Heading>
@@ -92,7 +92,7 @@ export function BookingPage({ stay, search, onDone }: BookingPageProps) {
                       actionText="Fill in for me"
                       onAction={() => setDetails({ ...details, name: 'Noor Vey', email: 'noor@example.com' })}
                     />
-                    <Box padding="spacing-0" paddingY="spacing-component-lg">
+                    <Box paddingY="spacing-component-lg">
                       <FormControl required invalid={isAsked && !hasName}>
                         <FormLabel>Name</FormLabel>
                         <Input ref={nameRef} value={details.name} onChange={change('name')} autoComplete="off" />

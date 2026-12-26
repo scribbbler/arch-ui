@@ -30,7 +30,7 @@ export function Home({ searchBar, saved, onSave, onStop }: HomeProps) {
     <>
       <div className="travel-hero">
         <div className="travel-centered">
-          <Box maxWidth="size-container-large" padding="spacing-0" paddingY={{ base: 'spacing-component-xl', large: 'spacing-layout-section-gap' }}>
+          <Box maxWidth="size-container-large" paddingY={{ base: 'spacing-component-xl', large: 'spacing-layout-section-gap' }}>
             <Stack gap="spacing-component-md">
               <Display as="h1" size="medium">
                 Stays you can walk to from the train

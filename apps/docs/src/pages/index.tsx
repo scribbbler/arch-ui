@@ -21,8 +21,7 @@ export default function Home(): React.ReactElement {
         <Accessibility />
         <AgentFacts />
         <Start />
-        {/* The build joins the two paddings of a Box, so one without the other gets lost. */}
-        <Box paddingX={{ base: 'spacing-layout-page-gutter', large: 'spacing-layout-edge' }} paddingY="spacing-0">
+        <Box paddingX={{ base: 'spacing-layout-page-gutter', large: 'spacing-layout-edge' }}>
           <Stack align="center">
             <Box width="full" maxWidth="size-container-page">
               <SiteFooter />

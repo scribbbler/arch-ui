@@ -2,7 +2,8 @@
 /* eslint-disable no-console -- a command line script */
 /**
  * Keeps examples plain. Stories, tests and manifests show short, everyday product moments, such
- * as an order, a file or a team, and never the world of a pottery studio they once used.
+ * as an order, a file or a team, and never the world of a pottery studio they once used. The
+ * pages, pictures and examples of the docs site count too.
  * The words are in FORBIDDEN. `node scripts/check-examples.mjs` looks through every tracked file
  * of the folders below. Pass other folders to look there instead.
  *
@@ -19,12 +20,12 @@ import { fileURLToPath } from 'node:url';
 import { createLlmsFiles } from '../apps/docs/site/llms-text.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FOLDERS = ['packages', 'apps/storybook', '.changeset', 'README.md', 'llms.txt'];
-const SKIPPED = /(^|\/)(CHANGELOG\.md|decisions\/)|\.(png|jpe?g|gif|ico|woff2?)$/;
+const FOLDERS = ['packages', 'apps/docs', 'apps/storybook', '.changeset', 'README.md', 'llms.txt'];
+const SKIPPED = /(^|\/)(CHANGELOG\.md|decisions\/)|\.(png|jpe?g|gif|webp|ico|woff2?)$/;
 
 /* A word also counts inside a name in code, such as `clayOptions` or `StudioHelper`. */
 const FORBIDDEN = [
-  'kilns?', 'glaz(?:e|es|ed|ing)', 'clays?', 'firings?', 'raku', 'bisque', 'vases?', 'mugs?', 'pots?', 'teapots?',
+  'kilns?', 'glaz(?:e|es|ed|ing)', 'clays?', 'firings?', 'raku', 'bisque', 'vases?', 'mugs?', 'bowls?', 'pots?', 'teapots?',
   'potter(?:y|s)?', 'studios?', 'stoneware', 'earthenware', 'porcelain', 'terracotta', 'celadon', 'tenmoku', 'shino', 'kaolin',
   'bone china', 'hand building', 'wheel throwing',
 ].join('|');

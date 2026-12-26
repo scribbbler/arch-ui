@@ -57,7 +57,7 @@ export default function Start(): React.ReactElement {
         <GridItem span={{ base: 1, xlarge: 8 }}>
           <List variant="none">
             {PAGES.map(({ title, to, text, Icon }) => (
-              <ListItem key={to} href={to} linkAs={Link} artwork={<Icon />} endEnhancer={<ArrowForwardIcon rtl />}>
+              <ListItem key={to} href={to} linkComponent={Link} artwork={<Icon />} endEnhancer={<ArrowForwardIcon rtl />}>
                 <ListItemLabel description={text}>{title}</ListItemLabel>
               </ListItem>
             ))}

@@ -16,7 +16,6 @@ import { SectionHeading } from '../../../../../packages/components/src/SectionHe
 import { Sheet } from '../../../../../packages/components/src/Sheet';
 import { Stack } from '../../../../../packages/components/src/Stack';
 import { formatCount, formatDay, formatPrice } from '../travel/format';
-import { RowEnd } from '../travel/RowEnd';
 import { StayPicture } from '../travel/StayPicture';
 import { CHECK_IN_TIME, CHECK_OUT_TIME, paid, refund, trip } from './trip';
 
@@ -83,16 +82,14 @@ export function TripDetails({ isCheckedIn, onCancel }: TripDetailsProps) {
             <ListItem
               key={name}
               endEnhancer={
-                <RowEnd>
-                  <Button
-                    kind="tertiary"
-                    size="compact"
-                    shape="square"
-                    aria-label={`Copy: ${name}`}
-                    startEnhancer={<ContentCopyIcon />}
-                    onClick={() => copy(name.split(' for ')[0], value)}
-                  />
-                </RowEnd>
+                <Button
+                  kind="tertiary"
+                  size="compact"
+                  shape="square"
+                  aria-label={`Copy: ${name}`}
+                  startEnhancer={<ContentCopyIcon />}
+                  onClick={() => copy(name.split(' for ')[0], value)}
+                />
               }
             >
               <ListItemLabel description={value}>{name}</ListItemLabel>

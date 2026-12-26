@@ -10,7 +10,6 @@ import { Grid, GridItem } from '../../../../../packages/components/src/Grid';
 import { Inline } from '../../../../../packages/components/src/Inline';
 import { Label } from '../../../../../packages/components/src/Label';
 import { List, ListItem, ListItemLabel } from '../../../../../packages/components/src/List';
-import { RowEnd } from '../travel/RowEnd';
 import { Thread } from '../travel/Thread';
 import type { Conversation } from './useInbox';
 
@@ -40,11 +39,9 @@ export function Messages({ inbox, openId, getUnread }: MessagesProps) {
                   artwork={<Avatar name={name} size="small" />}
                   endEnhancer={
                     unread ? (
-                      <RowEnd>
-                        <Badge variant="info" emphasis="strong" label={`${unread} new messages`}>
-                          {unread}
-                        </Badge>
-                      </RowEnd>
+                      <Badge variant="info" emphasis="strong" label={`${unread} new messages`}>
+                        {unread}
+                      </Badge>
                     ) : undefined
                   }
                 >

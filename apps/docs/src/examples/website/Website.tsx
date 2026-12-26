@@ -108,7 +108,7 @@ export function Website({ notice }: WebsiteProps) {
         {showScreen()}
       </main>
       <footer className="travel-centered">
-        <Box padding="spacing-0" paddingY="spacing-layout-section-gap">
+        <Box paddingY="spacing-layout-section-gap">
           <Paragraph size="small" color="color-text-subtle">
             {business.name} is a made-up business. The places, people, prices and reviews are made up too.
           </Paragraph>
@@ -117,7 +117,7 @@ export function Website({ notice }: WebsiteProps) {
           <Grid>
             {/* Room for the bar with "Choose dates", which stands over the end of the page. */}
             <GridItem hide={{ base: false, xlarge: true }}>
-              <Box padding="spacing-0" paddingY="spacing-layout-section-gap" />
+              <Box paddingY="spacing-layout-section-gap" />
             </GridItem>
           </Grid>
         )}

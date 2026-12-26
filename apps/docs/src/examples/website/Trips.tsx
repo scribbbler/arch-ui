@@ -28,7 +28,7 @@ export interface Trip {
 export function Trips({ trips, isNew }: { trips: Trip[]; isNew: boolean }) {
   return (
     <div className="travel-centered">
-      <Box padding="spacing-0" paddingY="spacing-layout-edge">
+      <Box paddingY="spacing-layout-edge">
         <Stack gap="spacing-layout-content-gap">
           <Stack gap="spacing-component-xs">
             <Heading size="large">{isNew ? 'You’re booked' : 'Trips'}</Heading>
@@ -102,7 +102,7 @@ export function Saved({ saved, onSave }: { saved: string[]; onSave: (id: string)
   const list = saved.flatMap((id) => getStay(id) ?? []);
   return (
     <div className="travel-centered">
-      <Box padding="spacing-0" paddingY="spacing-layout-edge">
+      <Box paddingY="spacing-layout-edge">
         <Stack gap="spacing-layout-content-gap">
           <Heading size="large">Saved</Heading>
           {list.length ? (

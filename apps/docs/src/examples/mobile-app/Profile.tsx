@@ -14,7 +14,6 @@ import { SectionHeading } from '../../../../../packages/components/src/SectionHe
 import { Sheet } from '../../../../../packages/components/src/Sheet';
 import { Stack } from '../../../../../packages/components/src/Stack';
 import { Toggle } from '../../../../../packages/components/src/Toggle';
-import { RowEnd } from '../travel/RowEnd';
 
 export interface ProfileProps {
   name: string;
@@ -57,11 +56,7 @@ export function Profile({ name, onRename, isOffline, onOffline, onSignOut }: Pro
               setDraft(name);
               setOpen('name');
             }}
-            endEnhancer={
-              <RowEnd>
-                <ChevronRightIcon />
-              </RowEnd>
-            }
+            endEnhancer={<ChevronRightIcon />}
           >
             <ListItemLabel description={name}>Name</ListItemLabel>
           </ListItem>

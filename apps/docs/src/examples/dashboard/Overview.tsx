@@ -15,7 +15,6 @@ import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../../packages/components/src/Stack';
 import { Tag } from '../../../../../packages/components/src/Tag';
 import { formatCount, formatDay, formatPrice, isSameDay, TODAY } from '../travel/format';
-import { RowEnd } from '../travel/RowEnd';
 import { type Booking, getIncome, getOccupancy } from './data';
 
 function Figure({ name, value, note }: { name: string; value: string; note: string }) {
@@ -98,31 +97,29 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                         key={booking.id}
                         artwork={<Avatar name={booking.guest} size="small" />}
                         endEnhancer={
-                          <RowEnd>
-                            <Inline gap="spacing-component-sm" wrap={false}>
-                              {isIn && (
-                                <Tag
-                                  variant="success"
-                                  icon={
-                                    <Icon size="sm">
-                                      <CheckCircleIcon filled />
-                                    </Icon>
-                                  }
-                                >
-                                  Checked in
-                                </Tag>
-                              )}
-                              <Button
-                                key="mark"
-                                kind={isIn ? 'tertiary' : 'secondary'}
-                                size="compact"
-                                aria-label={isIn ? `Undo for ${booking.guest}` : `Mark arrived: ${booking.guest}`}
-                                onClick={() => onArrive(booking)}
+                          <Inline gap="spacing-component-sm" wrap={false}>
+                            {isIn && (
+                              <Tag
+                                variant="success"
+                                icon={
+                                  <Icon size="sm">
+                                    <CheckCircleIcon filled />
+                                  </Icon>
+                                }
                               >
-                                {isIn ? 'Undo' : 'Mark arrived'}
-                              </Button>
-                            </Inline>
-                          </RowEnd>
+                                Checked in
+                              </Tag>
+                            )}
+                            <Button
+                              key="mark"
+                              kind={isIn ? 'tertiary' : 'secondary'}
+                              size="compact"
+                              aria-label={isIn ? `Undo for ${booking.guest}` : `Mark arrived: ${booking.guest}`}
+                              onClick={() => onArrive(booking)}
+                            >
+                              {isIn ? 'Undo' : 'Mark arrived'}
+                            </Button>
+                          </Inline>
                         }
                       >
                         <ListItemLabel description={`${booking.stayName}, train at ${booking.train}`}>{booking.guest}</ListItemLabel>
@@ -158,16 +155,14 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                         key={booking.id}
                         artwork={<Avatar name={booking.guest} size="small" />}
                         endEnhancer={
-                          <RowEnd>
-                            <Inline gap="spacing-component-sm" wrap={false}>
-                              <Button kind="tertiary" size="compact" aria-label={`Decline ${booking.guest}`} onClick={() => answer('Canceled')}>
-                                Decline
-                              </Button>
-                              <Button size="compact" aria-label={`Accept ${booking.guest}`} onClick={() => answer('Confirmed')}>
-                                Accept
-                              </Button>
-                            </Inline>
-                          </RowEnd>
+                          <Inline gap="spacing-component-sm" wrap={false}>
+                            <Button kind="tertiary" size="compact" aria-label={`Decline ${booking.guest}`} onClick={() => answer('Canceled')}>
+                              Decline
+                            </Button>
+                            <Button size="compact" aria-label={`Accept ${booking.guest}`} onClick={() => answer('Confirmed')}>
+                              Accept
+                            </Button>
+                          </Inline>
                         }
                       >
                         <ListItemLabel

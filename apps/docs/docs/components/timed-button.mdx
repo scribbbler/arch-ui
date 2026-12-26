@@ -138,7 +138,7 @@ import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { ButtonTimed } from '@superuikit/components';
 
-export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onRelease: () => void }) {
+export function HoldSeat({ onConfirm, onRelease }: { onConfirm: () => void; onRelease: () => void }) {
   const [isOpen, setIsOpen] = useState(true);
   if (!isOpen) return null;
   return (

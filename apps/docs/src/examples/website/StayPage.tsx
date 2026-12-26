@@ -64,7 +64,7 @@ export function StayPage({ stay, isSaved, onSave, ...booking }: StayPageProps) {
 
   return (
     <div className="travel-centered">
-      <Box padding="spacing-0" paddingY="spacing-layout-content-gap">
+      <Box paddingY="spacing-layout-content-gap">
         <Stack gap="spacing-layout-content-gap">
           <Breadcrumbs items={[{ label: 'Stays', href: '#/stays' }, { label: stay.name }]} />
           <Inline justify="space-between" align="end" gap="spacing-component-lg">

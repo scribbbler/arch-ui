@@ -77,7 +77,7 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
 
   return (
     <div className="travel-centered">
-      <Box padding="spacing-0" paddingY="spacing-layout-content-gap">
+      <Box paddingY="spacing-layout-content-gap">
         <Stack gap="spacing-layout-content-gap">
           <Grid>
             <GridItem hide={{ base: true, large: false }}>
