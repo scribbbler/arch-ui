@@ -9,6 +9,10 @@ export interface TabMotionItem {
   key: string;
   /** Visible label rendered inside the tab button. */
   label: React.ReactNode;
+  /** Optional icon before the label. */
+  artwork?: React.ReactNode;
+  /** Another icon while the tab is open, such as the filled one. Without it, `artwork` stays. */
+  activeArtwork?: React.ReactNode;
 }
 
 export type TabsMotionFill = 'fixed' | 'intrinsic';
@@ -131,6 +135,7 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
       >
         {tabs.map((tab, index) => {
           const isActive = tab.key === activeKey;
+          const artwork = (isActive && tab.activeArtwork) || tab.artwork;
           return (
             <button
               key={tab.key}
@@ -145,6 +150,11 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
               onClick={() => onChange(tab.key)}
               onKeyDown={(e) => handleKeyDown(e, index)}
             >
+              {artwork && (
+                <span className="superui-tabs-motion__artwork" aria-hidden="true">
+                  {artwork}
+                </span>
+              )}
               {tab.label}
             </button>
           );

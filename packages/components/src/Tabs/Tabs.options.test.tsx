@@ -79,7 +79,7 @@ describe('Tabs — the row', () => {
 
   it('scrolls to the active tab, and only the row', () => {
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      const at = this.id === 'superui-tab-files' ? [500, 600] : [0, 300];
+      const at = this.id.endsWith('-tab-files') ? [500, 600] : [0, 300];
       return { left: at[0], right: at[1], width: at[1] - at[0], height: 40, top: 0 } as DOMRect;
     });
     render(<Example start="files" />);
@@ -101,7 +101,7 @@ describe('Tabs — the sliding line', () => {
     Object.defineProperty(HTMLElement.prototype, 'animate', { value: animate, configurable: true });
     vi.stubGlobal('matchMedia', () => ({ matches: isStill }));
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      const left = this.id === 'superui-tab-members' ? 100 : 0;
+      const left = this.id.endsWith('-tab-members') ? 100 : 0;
       return { left, right: left + 100, width: left ? 50 : 100, height: 40, top: 0 } as DOMRect;
     });
     const style = document.createElement('style');

@@ -27,7 +27,6 @@
 .superui-tabs__tablist {
   display: flex;
   flex-shrink: 0;
-  gap: var(--tabs-gap);
 }
 
 .superui-tabs--horizontal > .superui-tabs__tablist {
@@ -166,6 +165,7 @@
 }
 
 .superui-tabs__description {
+  color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   font-weight: var(--typography-emphasis-regular);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
