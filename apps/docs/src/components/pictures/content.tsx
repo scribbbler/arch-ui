@@ -249,7 +249,7 @@ export const content: Pictures = {
         onChange={nothing}
         items={[
           { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
-          { itemId: 'projects', title: 'Projects', icon: <CalendarMonthIcon /> },
+          { itemId: 'projects', title: 'Projects', icon: <CalendarMonthIcon />, activeIcon: <CalendarMonthIcon filled /> },
           { itemId: 'people', title: 'People', icon: <PersonIcon /> },
         ]}
       />

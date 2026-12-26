@@ -31,7 +31,7 @@ export const Choices = () => {
 
 export const Mixed = () => {
   const [on, setOn] = useState(true);
-  return <List><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel></ListItem><ListItem href="#details" artwork={<ScheduleIcon />} endEnhancer={<ChevronRightIcon size={20} />}><ListItemLabel description="Agenda, slides, notes">What to read first</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />} control={<Toggle checked={on} onChange={(e) => setOn(e.target.checked)} />}><ListItemLabel description="An hour before">Remind me</ListItemLabel></ListItem></List>;
+  return <List><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel></ListItem><ListItem href="#details" artwork={<ScheduleIcon />} endEnhancer={<ChevronRightIcon />}><ListItemLabel description="Agenda, slides, notes">What to read first</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />} control={<Toggle checked={on} onChange={(e) => setOn(e.target.checked)} />}><ListItemLabel description="An hour before">Remind me</ListItemLabel></ListItem></List>;
 };
 
 <PageHeader />
@@ -50,7 +50,7 @@ One row in a [List](/components/list). It can show something, open a page, or ho
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
 | **Default** | <ExamplePicture label="A row with nothing to press"><List><ListItem>Team meeting</ListItem></List></ExamplePicture> | There is nothing to press. |
-| **Link** | <ExamplePicture label="A row that is a link"><List><ListItem href="#types" endEnhancer={<ChevronRightIcon size={20} />}>Agenda</ListItem></List></ExamplePicture> | The row opens a page. |
+| **Link** | <ExamplePicture label="A row that is a link"><List><ListItem href="#types" endEnhancer={<ChevronRightIcon />}>Agenda</ListItem></List></ExamplePicture> | The row opens a page. |
 | **Button** | <ExamplePicture label="A row that is a button"><List><ListItem onClick={() => {}}>Add a note</ListItem></List></ExamplePicture> | The row does something here, like opening a dialog. |
 | **Control** | <ExamplePicture label="A row with a switch"><List><ListItem control={<Toggle checked onChange={() => {}} />}>Reminders</ListItem></List></ExamplePicture> | People turn something on, or pick one. |
 
@@ -73,7 +73,7 @@ A checkbox is small. In a row with a control, people can press the name, the pic
 
 ### Actions
 
-They work on their own, so pressing "Reserve" doesn't open the row.
+They work on their own, so pressing "Reserve" doesn't open the row. With little room, like on a phone, buttons move below the text.
 
 <Demo><List><ListItem href="#large-room" artwork={<ScheduleIcon />} endEnhancer={<><Button size="compact" kind="secondary">Reserve</Button><Button size="compact" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large room</ListItemLabel></ListItem></List></Demo>
 
@@ -110,7 +110,7 @@ A picture or icon at the start, a label with a description under it, and somethi
   label="Part"
   rows={{
     Row: '.superui-list-item',
-    Content: '.superui-list-item .superui-list-item__content',
+    'Lower row': '.superui-list-item.superui-list-item--sublist',
     Label: '.superui-list-item .superui-list-item-label',
     'Words of the label': '.superui-list-item-label .superui-list-item-label__content',
     Description: '.superui-list-item-label .superui-list-item-label__description',
@@ -123,6 +123,8 @@ A picture or icon at the start, a label with a description under it, and somethi
   }}
 />
 
+A row is 64px tall with one line and 76px with a description. Icons, small pictures and a checkbox at the start take the same room, so the text of all rows lines up. In a taller row, they stay beside the first lines.
+
 <SpecTable
   label="Artwork"
   rows={{
@@ -131,7 +133,7 @@ A picture or icon at the start, a label with a description under it, and somethi
     Large: '.superui-list-item__artwork.superui-list-item__artwork--large',
   }}
   columns={{
-    Icon: 'svg:not([width]) => inline-size ?? Set by the picture',
+    Icon: 'svg => inline-size',
   }}
 />
 
@@ -238,9 +240,9 @@ export function Extras() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` |  | The content. Use `ListItemLabel` for a name with a detail. |
 | `artwork` | `ReactNode` |  | Icon or picture at the start. |
-| `artworkSize` | `'small' \| 'medium' \| 'large'` | `'medium'` | Its size: 24, 36 or 48px. |
+| `artworkSize` | `'small' \| 'medium' \| 'large'` |  | The size of an icon: 16, 24 or 36px. Without it, an icon keeps its own size, which is 24px for ours. |
 | `shape` | `'default' \| 'round'` | `'default'` | Makes the picture round. |
-| `endEnhancer` | `ReactNode` |  | Something at the end, such as an icon, a time or buttons. |
+| `endEnhancer` | `ReactNode` |  | Something at the end, such as an icon, a time or buttons. Use a `ListItemLabel` for two lines, such as a price and how it was paid. |
 | `href` | `string` |  | Makes the row a link. |
 | `target` | `string` |  | Where the link opens, such as `'_blank'`. |
 | `linkComponent` | `ElementType` | `'a'` | The link of your router, for a row with an `href`. |
@@ -251,7 +253,7 @@ export function Extras() {
 | `disabled` | `boolean` | `false` | Shows that the row can't be used now. |
 | `isLoading` | `boolean` | `false` | Shows a placeholder for a row that is on its way. |
 | `labels` | `Partial<ListLabels>` |  | Replaces the built-in word: `loading`. |
-| `sublist` | `boolean` | `false` | A smaller row under another one. |
+| `sublist` | `boolean` | `false` | A lower row of 48px, for a row under another one or a long list. |
 | `className` | `string` |  | Extra class names. |
 
 ### ListItemLabel
@@ -260,7 +262,7 @@ export function Extras() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | Required | The name. |
 | `description` | `ReactNode` |  | A detail under it. |
-| `sublist` | `boolean` | `false` | Smaller text, for a row with `sublist`. |
+| `sublist` | `boolean` | `false` | The label of a lower row. In a row with `sublist` it follows by itself. |
 | `className` | `string` |  | Extra class names. |
 
 ## Keyboard and screen readers

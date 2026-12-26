@@ -29,7 +29,7 @@ export const items = [
 
 export const person = { name: 'Ada Reed', items: [{ label: 'Your account' }, { label: 'Sign out' }] };
 
-export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label="Main" title="My app" hasPhoneMenu items={items} {...props} /></div>;
+export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label="Example" title="My app" hasPhoneMenu items={items} {...props} /></div>;
 
 <PageHeader />
 
@@ -46,7 +46,7 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 | **User menu** | Somebody is signed in |
 | **Button** | Nobody is signed in yet |
 
-<Demo><Bar userInfo={<Button size="compact">Sign in</Button>} /></Demo>
+<Demo><Bar aria-label="Example with a button" userInfo={<Button size="compact">Sign in</Button>} /></Demo>
 
 ## When to use something else
 
@@ -65,6 +65,7 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 
 - **Show five or six places at most.** Put the others in a group.
 - **Show the link itself** if a group would have only one.
+- **With icons, use a filled one for the current item,** and outlined icons for the others.
 - **Use a short site name.** On a phone, a long one is cut off.
 
 ## Accessibility
@@ -180,6 +181,7 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 ## Rules
 
 - Always set `active` on the current page yourself. Its group is then marked as well.
+- With icons, pass the outlined one as `icon` and the filled one as `activeIcon`.
 - Use `hasPhoneMenu` for new code. Without it, the row scrolls sideways on a phone.
 - Set `linkComponent` to the link of your router.
 - Never put a link or a button in `content`. The whole item is already one.
@@ -206,6 +208,7 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 | `href`, `active` | | A link, and if it is the current page |
 | `onClick` | `(event) => void` | Without an `href`, the item is a button |
 | `icon`, `content` | `ReactNode` | `content` shows instead of the label |
+| `activeIcon` | `ReactNode` | Icon for the current item, such as the filled one |
 | `items` | `NavItem[]` | The second level |
 | `description` | `ReactNode` | Second line, in a group only |
 

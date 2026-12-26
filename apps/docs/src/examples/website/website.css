@@ -2,13 +2,6 @@
 
 /* ─── On every page ──────────────────────────────────────────────────────────── */
 
-/* The name is as far from the first link as the links are from each other. */
-@media (width > 768px) {
-  .travel-nav.superui-app-nav-bar {
-    gap: var(--spacing-container-gap-xlarge);
-  }
-}
-
 /* A form field leaves space below itself for the next one. In the search bar there is no next one. */
 .travel-search {
   margin-block-end: calc(-1 * var(--form-control-gap));

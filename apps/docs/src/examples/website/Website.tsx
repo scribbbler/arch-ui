@@ -93,7 +93,6 @@ export function Website({ notice }: WebsiteProps) {
       <SkipNav targetId="main">Skip to content</SkipNav>
       {notice}
       <AppNavBar
-        className="travel-nav"
         logo={<BusinessMark />}
         title={business.name}
         hasPhoneMenu

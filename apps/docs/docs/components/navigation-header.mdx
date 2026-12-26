@@ -53,7 +53,7 @@ Same links, same order, on every page. Then people stop looking and start knowin
 
 ## Best practices
 
-- **Keep links few and short.** They don't move into a menu on a phone, and long ones fall off the screen.
+- **Keep links few and short.** They don't move into a menu on a phone. What doesn't fit goes to the next line, and the bar gets taller.
 - **Expect it to scroll away with the page.** That leaves more room to read.
 
 ## Accessibility
@@ -84,6 +84,7 @@ A row with a place at the start, the middle and the end. You decide what goes in
     End: '.superui-header-navigation__right',
   }}
   columns={{
+    'Lowest height': 'min-block-size ?? Fits its content',
     'Above and below': 'padding-block ?? None',
     Sides: 'padding-inline ?? None',
     'Space between': 'gap ?? None',
@@ -112,7 +113,7 @@ A row with a place at the start, the middle and the end. You decide what goes in
 
 ## Content guidelines
 
-- **Use one word for each link,** or two. They share one row, also on a phone.
+- **Use one word for each link,** or two. Then they fit in one row, also on a phone.
 - **Use the names of the pages.** People should recognize the title when they arrive.
 - **Start buttons with a verb,** like "Sign in".
 
@@ -170,7 +171,7 @@ All three take `children`, `className`, `ref` and any HTML attribute.
 
 ## Known limits
 
-- It doesn't wrap, stick to the top or have a menu.
+- It doesn't stick to the top or have a menu.
 - There is no look for the current page.
 
 </TabItem>

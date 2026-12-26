@@ -97,7 +97,7 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                         key={booking.id}
                         artwork={<Avatar name={booking.guest} size="small" />}
                         endEnhancer={
-                          <Inline gap="spacing-component-sm" wrap={false}>
+                          <>
                             {isIn && (
                               <Tag
                                 variant="success"
@@ -119,7 +119,7 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                             >
                               {isIn ? 'Undo' : 'Mark arrived'}
                             </Button>
-                          </Inline>
+                          </>
                         }
                       >
                         <ListItemLabel description={`${booking.stayName}, train at ${booking.train}`}>{booking.guest}</ListItemLabel>
@@ -155,14 +155,14 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                         key={booking.id}
                         artwork={<Avatar name={booking.guest} size="small" />}
                         endEnhancer={
-                          <Inline gap="spacing-component-sm" wrap={false}>
+                          <>
                             <Button kind="tertiary" size="compact" aria-label={`Decline ${booking.guest}`} onClick={() => answer('Canceled')}>
                               Decline
                             </Button>
                             <Button size="compact" aria-label={`Accept ${booking.guest}`} onClick={() => answer('Confirmed')}>
                               Accept
                             </Button>
-                          </Inline>
+                          </>
                         }
                       >
                         <ListItemLabel

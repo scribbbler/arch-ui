@@ -215,7 +215,7 @@ export const messages: Pictures = {
           </div>
           <div className="superui-sheet__body">
             <List>
-              <ListItem endEnhancer={<ArrowForwardIcon size={20} />}>
+              <ListItem endEnhancer={<ArrowForwardIcon />}>
                 <ListItemLabel>Park Street 4</ListItemLabel>
               </ListItem>
             </List>

@@ -22,12 +22,12 @@ export default [
         footer={
           <Inline gap="spacing-component-sm">
             <Avatar name="Ada Reed" size="small" />
-            Ada Reed
+            <strong>Ada Reed</strong>
           </Inline>
         }
         items={[
           { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
-          { itemId: 'projects', title: 'Projects', icon: <FolderIcon filled /> },
+          { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, activeIcon: <FolderIcon filled /> },
           { itemId: 'messages', title: 'Messages', icon: <MailIcon />, badge: 4 },
           { itemId: 'reports', title: 'Reports', icon: <DescriptionIcon /> },
           { itemId: 'team', title: 'Team', icon: <GroupIcon /> },

@@ -11,10 +11,10 @@ export default [
       show: () => (
         <SideNavigation
           aria-label="Project"
-          activeItemId="tasks"
+          activeItemId="files"
           items={[
             { itemId: 'tasks', title: 'Tasks', icon: <CheckIcon /> },
-            { itemId: 'files', title: 'Files', icon: <FolderIcon /> },
+            { itemId: 'files', title: 'Files', icon: <FolderIcon />, activeIcon: <FolderIcon filled /> },
             { itemId: 'team', title: 'Team', icon: <GroupIcon /> },
           ]}
         />
@@ -25,10 +25,10 @@ export default [
       show: () => (
         <SideNavigation
           aria-label="Project"
-          activeItemId="tasks"
+          activeItemId="files"
           items={[
             { itemId: 'tasks', title: 'Tasks' },
-            { itemId: 'files', title: 'Files', icon: <FolderIcon /> },
+            { itemId: 'files', title: 'Files', icon: <FolderIcon />, activeIcon: <FolderIcon filled /> },
             { itemId: 'team', title: 'Team' },
           ]}
         />

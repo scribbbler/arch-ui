@@ -45,7 +45,7 @@ export function VillageScreen({ isCheckedIn }: { isCheckedIn: boolean }) {
                 onClick={() => setPlaceId(id)}
               />
             ))}
-            <MapMarker hasOutline label={stay.name} position={place(stay.at)} isSelected={placeId === 'stay'} onClick={() => setPlaceId('stay')} />
+            <MapMarker hasOutline size="sm" label={stay.name} position={place(stay.at)} isSelected={placeId === 'stay'} onClick={() => setPlaceId('stay')} />
             {isCheckedIn && <LocationDot aria-label="You are here" position={place({ x: stay.at.x, y: stay.at.y + 14 })} accuracyRadius={24} />}
           </>
         )}

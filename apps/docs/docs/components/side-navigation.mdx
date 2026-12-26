@@ -24,13 +24,13 @@ export const Demo = ({children}) => (
 export const Side = ({ items, ...props }) => {
   const [id, setId] = useState('website');
   return <div style={{width: props.collapsed ? 64 : 240, height: 300}}><SideNavigation
-    aria-label="Main"
+    aria-label="Example"
     activeItemId={id}
     onChange={setId}
     items={items ?? [
-      { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
+      { itemId: 'home', title: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
       { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, badge: 12, subNav: [{ itemId: 'website', title: 'Website' }, { itemId: 'report', title: 'Yearly report' }] },
-      { itemId: 'people', title: 'People', icon: <PersonIcon /> },
+      { itemId: 'people', title: 'People', icon: <PersonIcon />, activeIcon: <PersonIcon filled /> },
     ]}
     {...props}
   /></div>;
@@ -51,12 +51,12 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Default** | <ExamplePicture label="Two places with icons and names"><SideNavigation aria-label="Main" activeItemId="home" onChange={() => {}} items={[{ itemId: 'home', title: 'Home', icon: <HomeIcon /> }, { itemId: 'people', title: 'People', icon: <PersonIcon /> }]} /></ExamplePicture> | Most of the time |
-| **Collapsed** | <ExamplePicture label="Two places with only icons"><div className="docs-variants__rail"><SideNavigation collapsed aria-label="Main" activeItemId="home" onChange={() => {}} items={[{ itemId: 'home', title: 'Home', icon: <HomeIcon /> }, { itemId: 'people', title: 'People', icon: <PersonIcon /> }]} /></div></ExamplePicture> | The page needs the room, and people know the icons |
+| **Default** | <ExamplePicture label="Two places with icons and names"><SideNavigation aria-label="Main" activeItemId="home" onChange={() => {}} items={[{ itemId: 'home', title: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> }, { itemId: 'people', title: 'People', icon: <PersonIcon />, activeIcon: <PersonIcon filled /> }]} /></ExamplePicture> | Most of the time |
+| **Collapsed** | <ExamplePicture label="Two places with only icons"><div className="docs-variants__rail"><SideNavigation collapsed aria-label="Main" activeItemId="home" onChange={() => {}} items={[{ itemId: 'home', title: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> }, { itemId: 'people', title: 'People', icon: <PersonIcon />, activeIcon: <PersonIcon filled /> }]} /></div></ExamplePicture> | The page needs the room, and people know the icons |
 
 </div>
 
-<Demo><Side collapsed /></Demo>
+<Demo><Side collapsed aria-label="Collapsed example" /></Demo>
 
 ## When to use something else
 
@@ -71,13 +71,14 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 - Group places that belong together. The group with the current page opens by itself.
 - A long menu scrolls to the current page. What you put above and below it stays in view.
 
-<Demo><Side items={many} header="My app" footer="Settings" /></Demo>
+<Demo><Side aria-label="Long example" items={many} header="My app" footer="Settings" /></Demo>
 
 ## Best practices
 
 - **Use two levels at most.**
 - **Put the word that matters first.** Long names are cut off.
 - **Give an icon to all places, or to none.**
+- **Use a filled icon for the current item,** and outlined icons for the others.
 
 ## Accessibility
 
@@ -155,6 +156,7 @@ Each level inside a group starts a little further in.
 ```tsx
 import '@superuikit/tokens/css';
 import { SideNavigation } from '@superuikit/components';
+import { FolderIcon, HomeIcon } from '@superuikit/icons';
 
 export function MainMenu({ page }: { page: string }) {
   return (
@@ -162,10 +164,12 @@ export function MainMenu({ page }: { page: string }) {
       aria-label="Main"
       activeItemId={page}
       items={[
-        { itemId: 'home', title: 'Home', href: '/' },
+        { itemId: 'home', title: 'Home', href: '/', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
         {
           itemId: 'projects',
           title: 'Projects',
+          icon: <FolderIcon />,
+          activeIcon: <FolderIcon filled />,
           subNav: [{ itemId: 'website', title: 'Website', href: '/website', content: <><strong>Website</strong> in review</> }],
         },
       ]}
@@ -176,7 +180,9 @@ export function MainMenu({ page }: { page: string }) {
 
 ## Rules
 
+- Put a name in the footer in `<strong>`. It stands out from the text around it.
 - Always give it a height, such as `100vh` on its parent, so a long menu can scroll.
+- With icons, pass the outlined one as `icon` and the filled one as `activeIcon`.
 - Use `href` for pages. Set `linkComponent` to the link of your router.
 - Never put a link or a button in `content`. The whole item is already one.
 
@@ -189,7 +195,7 @@ export function MainMenu({ page }: { page: string }) {
 | `onChange` | `(itemId: string) => void` |  |  |
 | `collapsed` | `boolean` | `false` | Icons only |
 | `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
-| `header`, `footer` | `ReactNode` |  | Stay in view |
+| `header`, `footer` | `ReactNode` |  | Stay in view. The header looks like a title and the footer like small text, so they need no styles of your own. Put a name in the footer in `<strong>` |
 | `className`, `ref` |  |  | Go to the `<nav>` |
 
 `SideNavItem`:
@@ -199,6 +205,7 @@ export function MainMenu({ page }: { page: string }) {
 | `itemId`, `title` | `string` | Required |
 | `content` | `ReactNode` | Shown instead of the title |
 | `icon`, `badge` | `ReactNode` | |
+| `activeIcon` | `ReactNode` | Icon for the current item, such as the filled one |
 | `href` | `string` | Makes the item a link |
 | `disabled` | `boolean` | |
 | `subNav` | `SideNavItem[]` | A group |

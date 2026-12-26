@@ -11,7 +11,6 @@ import { Avatar } from '../../../../../packages/components/src/Avatar';
 import { Box } from '../../../../../packages/components/src/Box';
 import { Heading } from '../../../../../packages/components/src/Heading';
 import { Inline } from '../../../../../packages/components/src/Inline';
-import { Label } from '../../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 import { SideNavigation } from '../../../../../packages/components/src/SideNavigation';
 import { SkipNav } from '../../../../../packages/components/src/SkipNav';
@@ -32,11 +31,11 @@ import { type Conversation, useInbox } from './useInbox';
 import './dashboard.css';
 
 const pages = [
-  { id: '', title: 'Overview', icon: <DashboardIcon /> },
-  { id: 'bookings', title: 'Bookings', icon: <EventAvailableIcon /> },
-  { id: 'calendar', title: 'Calendar', icon: <CalendarMonthIcon /> },
-  { id: 'messages', title: 'Messages', icon: <ChatIcon /> },
-  { id: 'stays', title: 'Stays', icon: <CottageIcon /> },
+  { id: '', title: 'Overview', icon: <DashboardIcon />, activeIcon: <DashboardIcon filled /> },
+  { id: 'bookings', title: 'Bookings', icon: <EventAvailableIcon />, activeIcon: <EventAvailableIcon filled /> },
+  { id: 'calendar', title: 'Calendar', icon: <CalendarMonthIcon />, activeIcon: <CalendarMonthIcon filled /> },
+  { id: 'messages', title: 'Messages', icon: <ChatIcon />, activeIcon: <ChatIcon filled /> },
+  { id: 'stays', title: 'Stays', icon: <CottageIcon />, activeIcon: <CottageIcon filled /> },
 ];
 
 function Pages() {
@@ -67,7 +66,7 @@ function Pages() {
     snackbar({ message: `${who} ${verb}`, variant: status === 'Confirmed' ? 'success' : 'default', actionLabel: 'Undo', onAction: () => setBookings(before) });
   };
 
-  const items = pages.map(({ id, title, icon }) => ({ id: id || 'overview', title, icon, href: `#/${id}`, isActive: page.id === id }));
+  const items = pages.map(({ id, title, icon, activeIcon }) => ({ id: id || 'overview', title, icon, activeIcon, href: `#/${id}`, isActive: page.id === id }));
   const showBooking = ({ id }: Booking) => setOpenId(id);
 
   return (
@@ -78,24 +77,24 @@ function Pages() {
           logo={<BusinessMark />}
           title={business.name}
           hasPhoneMenu
-          items={items.map(({ title, icon, href, isActive }) => ({ label: title, icon, href, active: isActive }))}
+          items={items.map(({ title, icon, activeIcon, href, isActive }) => ({ label: title, icon, activeIcon, href, active: isActive }))}
         />
       </div>
       <AppShell
         sidebar={
           <SideNavigation
             activeItemId={page.id || 'overview'}
-            items={items.map(({ id, title, icon, href }) => ({ itemId: id, title, icon, href }))}
+            items={items.map(({ id, title, icon, activeIcon, href }) => ({ itemId: id, title, icon, activeIcon, href }))}
             header={
               <Inline gap="spacing-component-sm">
                 <BusinessMark />
-                <Label>{business.name}</Label>
+                {business.name}
               </Inline>
             }
             footer={
               <Inline gap="spacing-component-sm">
                 <Avatar name={HOST} size="small" />
-                <Label size="small">{HOST}</Label>
+                <strong>{HOST}</strong>
               </Inline>
             }
           />
