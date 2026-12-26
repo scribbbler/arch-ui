@@ -1038,6 +1038,7 @@ export const tokens = {
   "listPaddingY": "var(--list-padding-y)",
   "listDivider": "var(--list-divider)",
   "listTextWidthMin": "var(--list-text-width-min)",
+  "listTextWidthMinActions": "var(--list-text-width-min-actions)",
   "locationDotSize": "var(--location-dot-size)",
   "locationDotFill": "var(--location-dot-fill)",
   "locationDotCasing": "var(--location-dot-casing)",

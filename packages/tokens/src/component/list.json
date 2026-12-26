@@ -28,6 +28,11 @@
       "$value": "{size.container.xxsmall}",
       "$type": "dimension",
       "$description": "With less room than this, what is at the end of a row goes below the text"
+    },
+    "text-width-min-actions": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension",
+      "$description": "The same, for a row with two or more buttons with words at the end"
     }
   }
 }

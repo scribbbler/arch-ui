@@ -299,6 +299,16 @@
   padding-inline-end: var(--list-padding-x);
 }
 
+/* Two buttons with words take half of a narrow row, so they go below the text sooner. Buttons with
+   only an icon stay beside it. */
+.superui-list-item__body:has(
+  .superui-list-item__end-enhancer
+    .superui-button:not(.superui-button--shape-square, .superui-button--shape-circle)
+    ~ .superui-button:not(.superui-button--shape-square, .superui-button--shape-circle)
+) .superui-list-item__content {
+  flex-basis: var(--list-text-width-min-actions);
+}
+
 /* ─── Compact rows ───────────────────────────────────────────────────────────── */
 
 .superui-list-item--sublist,

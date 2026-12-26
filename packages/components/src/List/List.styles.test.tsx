@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
+import { Button } from '../Button';
 import { List, ListHeading, ListItem, ListItemLabel } from './List';
 
 /** Style regression tests. See src/test-utils/cascade.ts for how styles are resolved. */
@@ -77,6 +78,22 @@ describe('List styles', () => {
     expect(resolveStyle(find('content'), 'flex')).toBe('1 1 var(--list-text-width-min)');
     /* The space off the content is back around both, so a row on one line keeps its height. */
     expect(resolveStyle(find('content'), 'margin-block')).toBe(`calc(-1 * ${resolveStyle(find('body'), 'padding-block')})`);
+  });
+
+  it.each([
+    { buttons: 'two with words', shapes: ['default', 'default'], basis: 'var(--list-text-width-min-actions)' },
+    { buttons: 'two with an icon', shapes: ['circle', 'circle'], basis: '' },
+    { buttons: 'one with words', shapes: ['default'], basis: '' },
+  ] as const)('moves the buttons down sooner only when words need the room ($buttons)', ({ shapes, basis }) => {
+    const { container } = render(
+      <List>
+        <ListItem endEnhancer={<>{shapes.map((shape, index) => <Button key={index} shape={shape}>{`Answer ${index}`}</Button>)}</>}>
+          Ada Reed
+        </ListItem>
+      </List>
+    );
+    const content = container.querySelector('.superui-list-item__content') as HTMLElement;
+    expect(resolveStyle(content, 'flex-basis')).toBe(basis);
   });
 
   it('keeps an icon at the top of a tall row, at the place it has in a row with two lines', () => {

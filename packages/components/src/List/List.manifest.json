@@ -82,7 +82,8 @@
       "Use DescriptionList for metadata, key-value pairs, or glossary content.",
       "Use href for a row that opens a page, and onClick for a row that does something.",
       "Use control for a row people turn on or off.",
-      "Use a ListItemLabel as endEnhancer for two lines at the end, such as a price and how it was paid."
+      "Use a ListItemLabel as endEnhancer for two lines at the end, such as a price and how it was paid.",
+      "Use at most two buttons at the end. Two with words go below the text when the row is narrow. Two with only an icon stay beside it."
     ],
     "dont": [
       "Do not place block-level elements (headings, dividers) directly inside ListItem.",
@@ -110,6 +111,7 @@
     "list-row-height",
     "list-row-height-compact",
     "list-text-width-min",
+    "list-text-width-min-actions",
     "radius-component-full",
     "radius-component-lg",
     "size-icon-large",

@@ -1038,6 +1038,7 @@
   --list-padding-y: var(--spacing-cell-padding-y-large);
   --list-divider: var(--color-border-divider);
   --list-text-width-min: var(--size-container-xxsmall);
+  --list-text-width-min-actions: var(--size-container-xsmall);
   --location-dot-size: var(--size-slot-small);
   --location-dot-fill: var(--color-accent-border);
   --location-dot-casing: var(--color-background-default);
@@ -2442,6 +2443,7 @@
   --list-padding-y: var(--spacing-cell-padding-y-large);
   --list-divider: var(--color-border-divider);
   --list-text-width-min: var(--size-container-xxsmall);
+  --list-text-width-min-actions: var(--size-container-xsmall);
   --location-dot-size: var(--size-slot-small);
   --location-dot-fill: var(--color-accent-border);
   --location-dot-casing: var(--color-background-default);

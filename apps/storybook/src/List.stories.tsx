@@ -16,11 +16,13 @@ import {
   RadioGroup,
   Toggle,
 } from '@superuikit/components';
+import { CallIcon } from '@superuikit/icons/CallIcon';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { CreditCardIcon } from '@superuikit/icons/CreditCardIcon';
 import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
 import { GroupIcon } from '@superuikit/icons/GroupIcon';
 import { LocalShippingIcon } from '@superuikit/icons/LocalShippingIcon';
+import { MailIcon } from '@superuikit/icons/MailIcon';
 import { NotificationsIcon } from '@superuikit/icons/NotificationsIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
 import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
@@ -103,6 +105,39 @@ export const Interactive: Story = {
       </ListItem>
       <ListItem artwork={<CreditCardIcon />} endEnhancer={<ChevronRightIcon />} onClick={() => {}}>
         <ListItemLabel description="Card ending in 4242. We use it for every order your team places, until you add another one.">Payment</ListItemLabel>
+      </ListItem>
+    </List>
+  ),
+};
+
+/** On a phone, two buttons with words go below the text. Buttons with an icon stay beside it. */
+export const TwoActions: Story = {
+  render: () => (
+    <List>
+      {['Ada Reed', 'Omar Haddad'].map((name) => (
+        <ListItem
+          key={name}
+          artwork={<Avatar name={name} size="small" />}
+          endEnhancer={
+            <>
+              <Button kind="tertiary" size="compact" aria-label={`Decline ${name}`}>Decline</Button>
+              <Button size="compact" aria-label={`Accept ${name}`}>Accept</Button>
+            </>
+          }
+        >
+          <ListItemLabel description="Meeting room 4, Friday 21 May to Monday 24 May">{name}</ListItemLabel>
+        </ListItem>
+      ))}
+      <ListItem
+        artwork={<Avatar name="Mia Berg" size="small" />}
+        endEnhancer={
+          <>
+            <Button kind="secondary" size="compact" shape="circle" aria-label="Call Mia Berg" startEnhancer={<CallIcon />} />
+            <Button kind="secondary" size="compact" shape="circle" aria-label="Write to Mia Berg" startEnhancer={<MailIcon />} />
+          </>
+        }
+      >
+        <ListItemLabel description="Front desk">Mia Berg</ListItemLabel>
       </ListItem>
     </List>
   ),
