@@ -10,12 +10,12 @@ export default [
     show: () => (
       <Tabs
         aria-label="Project"
-        activeValue="files"
+        activeValue="anatomy-files"
         onChange={nothing}
         tabs={[
-          { value: 'files', label: 'Files', artwork: <FolderIcon />, content: 'Three files, all up to date.' },
-          { value: 'tasks', label: 'Tasks', badge: <Badge>4</Badge>, content: '' },
-          { value: 'team', label: 'Team', content: '' },
+          { value: 'anatomy-files', label: 'Files', artwork: <FolderIcon />, content: 'Three files, all up to date.' },
+          { value: 'anatomy-tasks', label: 'Tasks', badge: <Badge>4</Badge>, content: '' },
+          { value: 'anatomy-team', label: 'Team', content: '' },
         ]}
       />
     ),

@@ -7,7 +7,7 @@ keywords: [tab bar, sections]
 hide_title: true
 ---
 
-import { useState } from 'react';
+import {useId, useState} from 'react';
 import PageTabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Badge } from '../../../../packages/components/src/Badge';
@@ -20,19 +20,21 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Project = (props) => {
-  const [value, setValue] = useState('tasks');
+/* Tabs makes its ids from the values, so each example on the page needs values of its own. */
+export const Project = ({tabs, ...props}) => {
+  const id = useId();
+  const [value, setValue] = useState(`${id}tasks`);
   return (
     <div style={{width: '100%'}}>
       <Tabs
         aria-label="Project"
         activeValue={value}
         onChange={setValue}
-        tabs={[
+        tabs={(tabs ?? [
           { value: 'tasks', label: 'Tasks', content: 'Twelve tasks this week.' },
           { value: 'people', label: 'People', content: 'Four people work on this project.' },
           { value: 'files', label: 'Files', content: 'Two files are new.' },
-        ]}
+        ]).map((tab) => ({ ...tab, value: `${id}${tab.value}` }))}
         {...props}
       />
     </div>
