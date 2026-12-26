@@ -109,6 +109,8 @@
   "tokens": [
     "border-width-default",
     "border-width-focus",
+    "color-action-secondary",
+    "color-action-secondary-text",
     "color-background-active",
     "color-background-hover",
     "color-border-focus",

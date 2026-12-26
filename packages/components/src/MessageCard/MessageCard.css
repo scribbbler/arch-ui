@@ -203,6 +203,7 @@
 
 /* ─── Button ────────────────────────────────────────────────────────────────── */
 
+/* Looks like the secondary Button. */
 .superui-message-card__button {
   align-self: flex-start;
   margin-block-start: var(--spacing-component-md);
@@ -210,6 +211,8 @@
   padding-inline: var(--message-card-padding);
   border: none;
   border-radius: var(--radius-component-md);
+  background-color: var(--color-action-secondary);
+  color: var(--color-action-secondary-text);
   font: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -219,6 +222,17 @@
 .superui-message-card__button:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
+}
+
+/* A see-through layer over the fill, as on a Button. */
+@media (hover: hover) {
+  .superui-message-card__button:hover {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-message-card__button:active {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
 /* ─── Close button ───────────────────────────────────────────────────────────── */
