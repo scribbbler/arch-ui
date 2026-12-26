@@ -80,7 +80,6 @@ export default function AgentFacts(): React.ReactElement {
   return (
     <HomeSection
       id="agents"
-      isGray
       title="AI agents"
       text="Your agent doesn’t have to guess. Every component comes with a file of facts it can read. We make those files from the code."
     >
@@ -92,7 +91,7 @@ export default function AgentFacts(): React.ReactElement {
             </Heading>
             <Box background="color-background-subtle" radius="radius-component-md" height="size-160">
               <div className="docs-home__middle">
-                <Button {...(chosen as ButtonProps)}>Book a class</Button>
+                <Button {...(chosen as ButtonProps)}>Save</Button>
               </div>
             </Box>
             <Paragraph>These choices come from the file. Pick one, and the button has it.</Paragraph>

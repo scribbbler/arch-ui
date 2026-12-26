@@ -41,9 +41,3 @@
 .docs-home__baseline {
   align-items: end;
 }
-
-/* The example chat is taller on its own page. */
-.docs-home__card .superui-docs-studio-helper {
-  block-size: var(--size-container-medium);
-  margin-block: 0;
-}

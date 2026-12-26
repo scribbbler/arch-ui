@@ -1,0 +1,38 @@
+/* A drawing, so there is no component for it. Another accent gives another picture. */
+
+.docs-cabin {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* White in dark mode too, so the sun becomes a moon. */
+.docs-cabin-1 {
+  fill: var(--color-accent-light-fill-text);
+}
+.docs-cabin-2 {
+  fill: var(--color-accent-subtle);
+}
+.docs-cabin-3 {
+  fill: var(--color-accent-dark-text-active);
+}
+.docs-cabin-4 {
+  fill: var(--color-accent-dark-text-hover);
+}
+.docs-cabin-6 {
+  fill: var(--color-accent-fill-hover);
+}
+.docs-cabin-7 {
+  fill: var(--color-accent-fill-active);
+}
+.docs-cabin-8 {
+  fill: var(--color-accent-dark-subtle);
+}
+
+.docs-cabin-line {
+  fill: none;
+  stroke: var(--color-accent-dark-subtle);
+  stroke-width: var(--border-width-strong);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

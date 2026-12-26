@@ -10,12 +10,15 @@ export default function HomeSection({
   title,
   text,
   isGray = false,
+  isFirst = false,
   children,
 }: {
   id: string;
   title?: string;
   text?: React.ReactNode;
   isGray?: boolean;
+  /** Starts closer to the top menu. */
+  isFirst?: boolean;
   children: React.ReactNode;
 }): React.ReactElement {
   return (
@@ -24,7 +27,7 @@ export default function HomeSection({
       aria-labelledby={id}
       background={isGray ? 'color-background-subtle' : 'color-background-default'}
       paddingX={{ base: 'spacing-layout-page-gutter', large: 'spacing-layout-edge' }}
-      paddingY={{ base: 'spacing-56', large: 'spacing-96' }}
+      paddingY={isFirst ? { base: 'spacing-40', large: 'spacing-56' } : { base: 'spacing-56', large: 'spacing-96' }}
     >
       <Stack align="center">
         <Box width="full" maxWidth="size-container-page">
