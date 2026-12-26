@@ -11,7 +11,7 @@
     "start": "npx tsx src/index.ts",
     "build": "echo 'TODO: build'",
     "dev": "npx tsx --watch src/index.ts",
-    "test": "echo 'No tests yet'",
+    "test": "vitest run",
     "lint": "echo 'No lint yet'"
   },
   "license": "MIT",

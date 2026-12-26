@@ -74,22 +74,22 @@ function getPatterns(): Pattern[] {
     });
   }
 
-  if (has('Card') && has('Badge')) {
+  if (has('Card') && has('Badge') && has('Grid')) {
     patterns.push({
       name: 'card-list',
       description: 'A grid of cards displaying a list of items.',
-      components: ['Card', 'Badge', 'Heading', 'Paragraph', 'Button'],
-      example: `<div style={{ display: 'grid', gap: 'var(--spacing-layout-content-gap)', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+      components: ['Grid', 'Card', 'Heading', 'Badge', 'Paragraph'],
+      example: `<Grid columns="auto" gap="spacing-layout-content-gap">
   {items.map((item) => (
     <Card key={item.id}>
       <Heading level={3}>{item.title}</Heading>
-      <Badge variant={item.status}>{item.status}</Badge>
+      <Badge>{item.status}</Badge>
       <Paragraph>{item.description}</Paragraph>
     </Card>
   ))}
-</div>`,
+</Grid>`,
       guidance: [
-        'Use CSS Grid with auto-fill for responsive layouts.',
+        'Use Grid with columns="auto" to fit as many cards in a row as there is room for.',
         'Use semantic heading levels inside cards.',
         'Keep card content scannable — title, status, one description line.',
       ],
