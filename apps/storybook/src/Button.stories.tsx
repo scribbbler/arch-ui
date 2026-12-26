@@ -81,7 +81,7 @@ export const Pill: Story = {
 };
 
 export const CircleIcon: Story = {
-  args: { shape: 'circle', startEnhancer: <AddIcon size={16} />, children: undefined },
+  args: { shape: 'circle', startEnhancer: <AddIcon size={16} />, children: undefined, 'aria-label': 'Add' },
 };
 
 export const CircleLabel: Story = {
@@ -89,7 +89,7 @@ export const CircleLabel: Story = {
 };
 
 export const SquareIcon: Story = {
-  args: { shape: 'square', startEnhancer: <AddIcon size={16} />, children: undefined },
+  args: { shape: 'square', startEnhancer: <AddIcon size={16} />, children: undefined, 'aria-label': 'Add' },
 };
 
 export const SquareLabel: Story = {

@@ -18,19 +18,27 @@ export const Default: Story = {
     columns: '1fr 2fr 1fr',
   },
   render: (args) => (
-    <TableGrid columns={args.columns}>
-      <TableGridHeader>Name</TableGridHeader>
-      <TableGridHeader>Description</TableGridHeader>
-      <TableGridHeader>Status</TableGridHeader>
-      <TableGridCell>Item A</TableGridCell>
-      <TableGridCell>A component for displaying tabular data in a grid layout</TableGridCell>
-      <TableGridCell>Active</TableGridCell>
-      <TableGridCell>Item B</TableGridCell>
-      <TableGridCell>Another row of data with a longer description text</TableGridCell>
-      <TableGridCell>Inactive</TableGridCell>
-      <TableGridCell>Item C</TableGridCell>
-      <TableGridCell>A third row for demonstration purposes</TableGridCell>
-      <TableGridCell>Pending</TableGridCell>
+    <TableGrid columns={args.columns} aria-label="Classes this week">
+      <TableGridRow>
+        <TableGridHeader>Class</TableGridHeader>
+        <TableGridHeader>What you do</TableGridHeader>
+        <TableGridHeader>Places</TableGridHeader>
+      </TableGridRow>
+      <TableGridRow>
+        <TableGridCell>Wheel throwing</TableGridCell>
+        <TableGridCell>Make your first bowls on the wheel, with help from a teacher</TableGridCell>
+        <TableGridCell>3 left</TableGridCell>
+      </TableGridRow>
+      <TableGridRow>
+        <TableGridCell>Glazing</TableGridCell>
+        <TableGridCell>Choose colors for the pots you made last time</TableGridCell>
+        <TableGridCell>Full</TableGridCell>
+      </TableGridRow>
+      <TableGridRow>
+        <TableGridCell>Hand building</TableGridCell>
+        <TableGridCell>Build a vase from slabs and coils</TableGridCell>
+        <TableGridCell>5 left</TableGridCell>
+      </TableGridRow>
     </TableGrid>
   ),
 };
