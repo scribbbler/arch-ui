@@ -167,8 +167,8 @@ describe('ButtonDock — more actions', () => {
       <ButtonDock primaryAction={<button>Fire</button>} secondaryAction={<button>Save</button>} moreActions={<><button>Print</button><button>Share</button></>} dismissAction={<button>Discard</button>} />
     );
     expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual(['Fire', 'Save', 'Print', 'Share', 'Discard']);
-    const group = document.querySelector('.superui-button-dock__action-group')!;
+    const group = document.querySelector('.superui-button-dock__action-group') as HTMLElement;
     expect(group).toContainElement(screen.getByText('Share'));
-    expect(createStyleResolver(['ButtonDock/ButtonDock.css'])(screen.getByText('Share').parentElement!, 'display')).toBe('contents');
+    expect(createStyleResolver(['ButtonDock/ButtonDock.css'])(screen.getByText('Share').parentElement as HTMLElement, 'display')).toBe('contents');
   });
 });

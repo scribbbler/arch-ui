@@ -113,7 +113,7 @@ describe('FloatingButton words on any picture', () => {
     const css = readSource('../../tokens/build/css/tokens.css');
     const rule = css.slice(css.indexOf(`[data-accent="${accent}"]`)).split('}')[0];
     for (const theme of ['light', 'dark']) {
-      const part = (name: string) => rule.match(new RegExp(`--color-accent-${theme}-${name}: ([^;]+);`))![1];
+      const part = (name: string) => rule.match(new RegExp(`--color-accent-${theme}-${name}: ([^;]+);`))?.[1] ?? '';
       const fill = fade(part('control-active'), opacity('accent'));
       for (const layer of ['rgba(0, 0, 0, 0)', at('color-background-hover', theme), at('color-background-active', theme)]) {
         expect(lowest(part('fill-text'), fill, layer), `${theme} ${layer}`).toBeGreaterThanOrEqual(4.5);

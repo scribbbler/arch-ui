@@ -15,9 +15,9 @@ describe('Grid — align', () => {
       </Grid>
     );
     const grid = screen.getByTestId('grid');
-    expect(resolveStyle(grid, 'align-items')).toBe('var(--grid-align)');
+    expect(resolveStyle(grid, 'align-items')).toBe('var(--grid-align, stretch)');
     expect(grid.style.getPropertyValue('--grid-align')).toContain('var(--superui-at-large, center)');
-    expect(resolveStyle(screen.getByText('Last'), 'align-self')).toBe('var(--grid-item-align)');
+    expect(resolveStyle(screen.getByText('Last'), 'align-self')).toBe('var(--grid-item-align, auto)');
     expect(screen.getByText('Last').style.getPropertyValue('--grid-item-align')).toBe('end');
     expect(screen.getByText('Plain')).not.toHaveClass('superui-grid-item--aligned');
   });

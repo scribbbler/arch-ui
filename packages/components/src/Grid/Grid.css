@@ -19,7 +19,7 @@
 
 /* Only with the prop, so a class of your own can still set it. */
 .superui-grid--aligned {
-  align-items: var(--grid-align);
+  align-items: var(--grid-align, stretch);
 }
 
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
@@ -48,5 +48,5 @@
 }
 
 .superui-grid-item--aligned {
-  align-self: var(--grid-item-align);
+  align-self: var(--grid-item-align, auto);
 }

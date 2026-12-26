@@ -332,7 +332,7 @@ describe('Tooltip — default delay', () => {
 
 describe('Tooltip — opened by the app', () => {
   const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
-  const isShown = () => screen.getByRole('tooltip', { hidden: true }).closest('.superui-tooltip')!.classList.contains('superui-tooltip--visible');
+  const isShown = () => screen.getByRole('tooltip', { hidden: true }).closest('.superui-tooltip')?.classList.contains('superui-tooltip--visible');
 
   it('follows isOpen, and tells the app about Escape', () => {
     const onOpenChange = vi.fn();

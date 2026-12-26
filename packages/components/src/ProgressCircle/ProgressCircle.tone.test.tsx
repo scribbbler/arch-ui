@@ -5,7 +5,7 @@ import { Countdown } from './Countdown';
 import { ProgressCircle, ProgressPill } from './ProgressCircle';
 
 const resolveStyle = createStyleResolver(['ProgressCircle/ProgressCircle.css']);
-const find = (name: string) => document.querySelector(`.superui-progress-${name}`)!;
+const find = (name: string) => document.querySelector(`.superui-progress-${name}`) as HTMLElement;
 
 describe('ProgressCircle — tone and accent', () => {
   it('has a yellow ring while it is going', () => {

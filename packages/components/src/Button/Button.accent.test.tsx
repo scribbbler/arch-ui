@@ -43,8 +43,8 @@ describe('Button accent and sizes', () => {
 
   it('keeps danger red, and looks disabled when it is', () => {
     render(<><Button accent="teal" kind="dangerSecondary">Delete</Button><Button accent="teal" kind="secondary" disabled>Book</Button></>);
-    expect(resolveStyle(screen.getByText('Delete').parentElement!, 'color')).toBe('var(--color-action-destructive-quiet-text)');
-    expect(resolveStyle(screen.getByText('Book').parentElement!, 'background-color')).toBe('var(--color-background-disabled)');
+    expect(resolveStyle(screen.getByText('Delete').parentElement as HTMLElement, 'color')).toBe('var(--color-action-destructive-quiet-text)');
+    expect(resolveStyle(screen.getByText('Book').parentElement as HTMLElement, 'background-color')).toBe('var(--color-background-disabled)');
   });
 
   it('fills with the main color when a secondary one is selected', () => {

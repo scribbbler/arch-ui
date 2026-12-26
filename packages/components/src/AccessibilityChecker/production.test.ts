@@ -1,12 +1,13 @@
 // @vitest-environment node
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 /* Builds a small app the way people do, and looks for the checker in it. */
 
 const require = createRequire(import.meta.url);
-const root = resolve(import.meta.dirname, '..');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 interface Output { output: Array<{ fileName: string; code?: string; source?: string | Uint8Array }> }
 

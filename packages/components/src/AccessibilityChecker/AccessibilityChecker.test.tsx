@@ -43,7 +43,7 @@ describe('AccessibilityChecker', () => {
 
   it('says what is wrong, for whom, how to fix it and where', async () => {
     render(<>{page(<button id="empty" />)}<AccessibilityChecker defaultIsOpen /></>);
-    const item = (await heading('A button has no name.')).closest('li')!;
+    const item = (await heading('A button has no name.')).closest('li') as HTMLElement;
     expect(item).toHaveTextContent('Who: People who use a screen reader or use their voice.');
     expect(item).toHaveTextContent('Fix: Write text in it');
     expect(item).toHaveTextContent('#empty');
@@ -66,11 +66,11 @@ describe('AccessibilityChecker', () => {
   it('shows an element without changing it', async () => {
     render(<>{page(<button id="empty" />)}<AccessibilityChecker defaultIsOpen /></>);
     const button = await screen.findByRole('button', { name: 'Show on the page: #empty' }, LONG);
-    const before = document.querySelector('main')!.outerHTML;
+    const before = document.querySelector('main')?.outerHTML;
     await userEvent.click(button);
     expect(button).toHaveAttribute('aria-pressed', 'true');
     expect(document.querySelector('.superui-checker__highlight')).not.toBeNull();
-    expect(document.querySelector('main')!.outerHTML).toBe(before);
+    expect(document.querySelector('main')?.outerHTML).toBe(before);
     await userEvent.click(button);
     expect(document.querySelector('.superui-checker__highlight')).toBeNull();
   });

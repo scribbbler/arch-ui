@@ -279,7 +279,7 @@ describe('Tour — blocks the page', () => {
     expect(panel()).toHaveAttribute('aria-modal', 'true');
     expect(cover()).not.toHaveClass('superui-tour__cover--dark');
     const resolveStyle = createStyleResolver(['Tour/Tour.css']);
-    expect(resolveStyle(ring()!, 'box-shadow')).toContain('var(--color-background-overlay)');
+    expect(resolveStyle(ring() as HTMLElement, 'box-shadow')).toContain('var(--color-background-overlay)');
     expect((await axe(document.body, { rules: { region: { enabled: false } } })).violations).toEqual([]);
   });
 
@@ -300,9 +300,9 @@ describe('Tour — blocks the page', () => {
   it('takes focus back from the page, and a press on the page does nothing', async () => {
     const onClose = vi.fn();
     await start({ isBlocking: true, onClose });
-    act(() => document.getElementById('search')!.focus());
+    act(() => document.getElementById('search')?.focus());
     expect(panel()).toHaveFocus();
-    await userEvent.click(cover()!);
+    await userEvent.click(cover() as HTMLElement);
     expect(panel()).toHaveFocus();
     expect(onClose).not.toHaveBeenCalled();
   });

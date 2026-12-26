@@ -22,7 +22,7 @@ describe('Box — color, size and place', () => {
     expect(read('top')).toBe('0');
     expect(read('end')).toBe('var(--spacing-component-sm)');
     expect(read('z-index')).toBe('var(--z-semantic-raised)');
-    expect(resolveStyle(screen.getByText('Note'), 'position')).toBe('var(--box-position)');
+    expect(resolveStyle(screen.getByText('Note'), 'position')).toBe('var(--box-position, static)');
   });
 
   it('can change with the screen', () => {

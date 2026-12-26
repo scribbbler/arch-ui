@@ -433,7 +433,7 @@ export {
   type LayoutSectionProps,
 } from "./Layout";
 export { Icon, type IconProps, type IconSize } from "./Icon";
-export { Tile, type TileProps } from "./Tile";
+export { Tile, type TileProps, type TileAlign, type TileMediaPlacement } from "./Tile";
 export { TileGroup, type TileGroupProps } from "./TileGroup";
 export { AppShell, type AppShellProps } from "./AppShell";
 

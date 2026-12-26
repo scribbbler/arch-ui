@@ -42,7 +42,7 @@
 }
 
 .superui-box--colored {
-  color: var(--box-color);
+  color: var(--box-color, inherit);
 }
 
 .superui-box--sized {
@@ -55,7 +55,7 @@
 }
 
 .superui-box--placed {
-  position: var(--box-position);
+  position: var(--box-position, static);
   inset-block: var(--box-top, auto) var(--box-bottom, auto);
   inset-inline: var(--box-start, auto) var(--box-end, auto);
   z-index: var(--box-z-index, auto);

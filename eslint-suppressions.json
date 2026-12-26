@@ -12,11 +12,6 @@
       "count": 1
     }
   },
-  "apps/storybook/src/Accordion.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "apps/storybook/src/ButtonTimed.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -73,11 +68,6 @@
   "packages/components/src/Box/Box.css": {
     "superui/no-unknown-token": {
       "count": 10
-    }
-  },
-  "packages/components/src/ButtonGroup/ButtonGroup.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
     }
   },
   "packages/components/src/Card/Card.tsx": {

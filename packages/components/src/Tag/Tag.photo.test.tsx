@@ -4,7 +4,7 @@ import { createStyleResolver } from '../test-utils/cascade';
 import { Tag } from './Tag';
 
 const resolveStyle = createStyleResolver(['Tag/Tag.css']);
-const root = () => screen.getByText(/Raku|Sold/).closest('.superui-tag')!;
+const root = () => screen.getByText(/Raku|Sold/).closest('.superui-tag') as HTMLElement;
 
 describe('Tag on a photo, after the label and with a width', () => {
   it('has a shadow and the strongest text on a photo', () => {
@@ -29,6 +29,7 @@ describe('Tag on a photo, after the label and with a width', () => {
   });
 
   it('takes a longest width, and keeps the whole text in reach', () => {
+    // eslint-disable-next-line superui/no-inline-style -- checks that a style of your own is kept
     render(<Tag maxWidth="6rem" style={{ order: 2 }}>Raku with a crackle glaze</Tag>);
     expect((root() as HTMLElement).style.getPropertyValue('--superui-tag-max-width')).toBe('6rem');
     expect((root() as HTMLElement).style.order).toBe('2');

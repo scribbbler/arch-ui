@@ -4,7 +4,7 @@ import { createStyleResolver } from '../test-utils/cascade';
 import { ProgressBar } from './ProgressBar';
 
 const resolveStyle = createStyleResolver(['ProgressBar/ProgressBar.css']);
-const fill = () => document.querySelector('.superui-progressbar__fill')!;
+const fill = () => document.querySelector('.superui-progressbar__fill') as HTMLElement;
 
 describe('ProgressBar — tone and accent', () => {
   it('is yellow while it is going', () => {
