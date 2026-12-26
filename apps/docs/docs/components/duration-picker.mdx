@@ -108,7 +108,7 @@ export function ClassLength() {
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - The value is a whole number of minutes, or `null` when it is empty. 0 is a length too.
 - Set `min={1}` if 0 makes no sense.
-- Set `locale` to the language of the page, and translate `labels` too.
+- The units follow the `lang` of the page. Translate `labels` yourself, and give `formatDuration` a `locale`.
 
 <h2 id="props">Props</h2>
 
@@ -120,7 +120,7 @@ export function ClassLength() {
 | `units` | `('days' \| 'hours' \| 'minutes')[]` | `['hours', 'minutes']` | |
 | `min`, `max` | `number` | `0`, `Infinity` | In minutes |
 | `step` | `number` | `5` | What the arrows add to the minutes. People can type the rest. |
-| `locale` | `string` | `'en'` | The language of the units |
+| `locale` | `string` | `lang` of the page | The language of the units |
 | `clearable` | `boolean` | `false` | A button that empties the field |
 | `size` | `'compact' \| 'default' \| 'large'` | `'default'` | 36, 48 or 56px high |
 | `name` | `string` | | Sends the minutes with the form |

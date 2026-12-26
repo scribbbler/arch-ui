@@ -7,6 +7,7 @@ import { formatDay, formatTime, getPattern, isRangeAllowed, isSameDay, orderRang
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
+import { getHourFormat, useLanguage } from '../language/useLanguage';
 import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
 import { TypedField } from '../typed-field/TypedField';
@@ -30,7 +31,7 @@ export interface DateRangePickerProps
   onChange?: (range: DateRange) => void;
   /** Asks for a start and an end time as well. The end is always later than the start. */
   showTime?: boolean;
-  /** 12 or 24 hours, with `showTime`. Defaults to '12'. */
+  /** 12 or 24 hours, with `showTime`. Defaults to what is usual in the language. */
   timeFormat?: '12' | '24';
   /** Minutes between the times in the lists, with `showTime`. Defaults to 30. */
   timeStep?: number;
@@ -68,19 +69,19 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     minDate,
     maxDate,
     isDateBlocked,
-    locale,
+    locale: givenLocale,
     firstDayOfWeek,
     months = 2,
     showMonthLists,
     quickChoices,
     showTime = false,
-    timeFormat = '12',
+    timeFormat: givenTimeFormat,
     timeStep = 30,
     disabled: disabledProp,
     readOnly: readOnlyProp,
     clearable = false,
     size = 'default',
-    formatString = locale ? getPattern(locale) : 'MM/DD/YYYY',
+    formatString: givenPattern,
     labels,
     className,
     complete = false,
@@ -100,6 +101,10 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
   ref
 ) {
   const text = { ...DEFAULT_DATEPICKER_LABELS, ...labels };
+  /* Typed dates are read in the same language as they are shown in. */
+  const locale = useLanguage(givenLocale);
+  const formatString = givenPattern ?? getPattern(locale);
+  const timeFormat = givenTimeFormat ?? getHourFormat(locale);
   const limits = { minDate, maxDate, isDateBlocked };
   const field = useField({
     id: idProp,
@@ -135,7 +140,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
 
   const read = (typed: string, name: 'start' | 'end'): Reading<Date> => {
     const [dayText, timeText] = showTime ? splitTime(typed) : [typed, null];
-    const reading = readDate(dayText as string, { pattern: formatString, locale: locale ?? 'en-US', limits, labels: text });
+    const reading = readDate(dayText as string, { pattern: formatString, locale, limits, labels: text });
     if ('error' in reading) return reading;
     const other = name === 'start' ? end : start;
     if (other && !isRangeAllowed(reading.value, other, limits)) return { error: text.notAvailable };

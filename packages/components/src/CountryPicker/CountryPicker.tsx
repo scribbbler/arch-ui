@@ -1,5 +1,6 @@
 import { forwardRef, useMemo, useState } from 'react';
 import { Combobox, type ComboboxProps } from '../Combobox';
+import { useLanguage } from '../language/useLanguage';
 import { getCountries, searchCountries } from '../PhoneInput/countries';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -25,7 +26,7 @@ export interface CountryPickerProps
   defaultValue?: string;
   /** Called with the ISO 2-letter code, or with '' when people clear it. */
   onChange?: (country: string) => void;
-  /** The language of the names, such as 'fr'. Defaults to English. */
+  /** The language of the names, such as 'fr'. Defaults to the `lang` of the page. */
   locale?: string;
   /** Only these countries, as ISO 2-letter codes. Defaults to all. */
   countries?: string[];
@@ -43,10 +44,11 @@ export interface CountryPickerProps
  * <CountryPicker aria-label="Country" value={country} onChange={setCountry} />
  */
 const CountryPicker = forwardRef<HTMLDivElement, CountryPickerProps>(function CountryPicker(
-  { value, onChange, locale, countries, ...rest },
+  { value, onChange, locale: givenLocale, countries, ...rest },
   ref
 ) {
   const [search, setSearch] = useState('');
+  const locale = useLanguage(givenLocale);
   const codes = countries?.join();
   const options = useMemo(() => {
     const all = getCountries(locale, codes?.split(','));

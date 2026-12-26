@@ -92,6 +92,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0045 | `0045-add-treemap-flow-and-ranking-charts.md` | Add treemap, flow and ranking charts | Proposed |
 | 0046 | `0046-draw-only-the-columns-near-the-screen.md` | Draw only the columns near the screen | Proposed |
 | 0047 | `0047-put-links-and-search-in-menus.md` | Put links and search in menus | Proposed |
+| 0048 | `0048-follow-the-language-of-the-page.md` | Follow the language of the page | Proposed |
 | 0049 | `0049-float-one-button-over-the-page.md` | Float one button over the page | Proposed |
 | 0050 | `0050-use-three-see-through-surfaces.md` | Use three see-through surfaces that stay readable on anything | Proposed |
 | 0051 | `0051-change-colors-on-one-part-with-an-attribute.md` | Change the colors of one part with an attribute | Proposed |

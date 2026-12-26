@@ -83,7 +83,7 @@
     },
     "locale": {
       "type": "string",
-      "default": "\"en-US\"",
+      "default": "The lang of the page, or 'en-US'",
       "description": "The language for names of days and months, such as \"fr\". It also sets the first day of the week, and in a field the order of day, month and year."
     },
     "firstDayOfWeek": {
@@ -118,7 +118,7 @@
     },
     "timeFormat": {
       "type": "'12' | '24'",
-      "default": "\"12\"",
+      "default": "From the language",
       "description": "12 or 24 hours, with showTime."
     },
     "timeStep": {
@@ -162,8 +162,8 @@
     },
     "formatString": {
       "type": "string",
-      "default": "\"MM/DD/YYYY\"",
-      "description": "How the date looks and is read, made of DD, MM and YYYY. With a locale, the order of that language."
+      "default": "From the language",
+      "description": "How the date looks and is read, made of DD, MM and YYYY. Without it, the order of the language, such as MM/DD/YYYY."
     },
     "className": {
       "type": "string",

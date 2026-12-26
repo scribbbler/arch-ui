@@ -104,7 +104,7 @@ export function CountryField() {
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Use the two-letter code to save a country. Names change with the language and the browser.
-- Set `locale` to the language of the page, and translate `placeholder` and `labels` too.
+- The names follow the `lang` of the page. Translate `placeholder` and `labels` yourself.
 
 <h2 id="props">Props</h2>
 
@@ -113,7 +113,7 @@ export function CountryField() {
 | `value` | `string` | | Two-letter code, or `''` for none |
 | `defaultValue` | `string` | | The country at the start |
 | `onChange` | `(country: string) => void` | | `''` when people clear it |
-| `locale` | `string` | `'en'` | The language of the names |
+| `locale` | `string` | `lang` of the page | The language of the names |
 | `countries` | `string[]` | All 243 | Only these, in the order of their names |
 | `placeholder` | `string` | `'Choose a country'` | |
 | `ref` | `Ref` | | Points to the root `div` |

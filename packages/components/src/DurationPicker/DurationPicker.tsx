@@ -8,6 +8,7 @@ import { useField } from '../field/useField';
 import { useFormReset } from '../field/useFormReset';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint } from '../FormControl';
+import { useLanguage } from '../language/useLanguage';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
@@ -43,7 +44,7 @@ export interface DurationPickerProps
   max?: number;
   /** How many minutes the arrow keys add or take away. People can type the rest. Defaults to 5. */
   step?: number;
-  /** The language of the units, such as 'fr'. Defaults to 'en'. */
+  /** The language of the units, such as 'fr'. Defaults to the `lang` of the page. */
   locale?: string;
   /** Shows a button that empties the field. Defaults to false. */
   clearable?: boolean;
@@ -103,7 +104,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
     min = 0,
     max = Infinity,
     step = 5,
-    locale = 'en',
+    locale: givenLocale,
     clearable = false,
     size = 'default',
     disabled: disabledProp,
@@ -129,6 +130,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
   ref
 ) {
   const labels = { ...DEFAULT_DURATION_PICKER_LABELS, ...labelsProp };
+  const locale = useLanguage(givenLocale);
   const field = useField({
     id: idProp,
     disabled: disabledProp,

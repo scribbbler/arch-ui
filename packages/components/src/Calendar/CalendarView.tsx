@@ -29,6 +29,7 @@ import {
   type DateRange,
   type DayLimits,
 } from '../date-utils/dates';
+import { useLanguage } from '../language/useLanguage';
 import { Select } from '../Select';
 import { DEFAULT_CALENDAR_LABELS, type CalendarLabels } from './Calendar.labels';
 import './Calendar.css';
@@ -42,7 +43,7 @@ import './Calendar.css';
 export interface CalendarOptions extends DayLimits {
   /**
    * The language for the names of months and days, and for the first day of the week, such as
-   * `fr` or `en-GB`. Defaults to `en-US`.
+   * `fr` or `en-GB`. Defaults to the `lang` of the page, or `en-US`.
    */
   locale?: string;
   /** The first day of the week, from 0 for Sunday to 6 for Saturday. Defaults to the one of `locale`. */
@@ -144,8 +145,8 @@ export function CalendarView({
   minDate,
   maxDate,
   isDateBlocked,
-  locale = 'en-US',
-  firstDayOfWeek = getFirstDayOfWeek(locale) as 0,
+  locale: givenLocale,
+  firstDayOfWeek: givenFirstDay,
   months: monthsWanted = 1,
   showMonthLists = false,
   defaultMonth,
@@ -153,6 +154,8 @@ export function CalendarView({
   onTabOut,
 }: CalendarViewProps) {
   const text = { ...DEFAULT_CALENDAR_LABELS, ...labels };
+  const locale = useLanguage(givenLocale);
+  const firstDayOfWeek = givenFirstDay ?? getFirstDayOfWeek(locale);
   const limits: DayLimits = { minDate, maxDate, isDateBlocked };
   const { start, end } = range;
   const isChoosingEnd = isRange && !!start && !end;

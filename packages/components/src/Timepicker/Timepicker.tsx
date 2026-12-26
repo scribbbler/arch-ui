@@ -12,6 +12,7 @@ import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormReset } from '../field/useFormReset';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { ErrorHint } from '../FormControl';
+import { getHourFormat, useLanguage } from '../language/useLanguage';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import { DEFAULT_TIMEPICKER_LABELS, type TimepickerLabels } from './Timepicker.labels';
@@ -33,7 +34,11 @@ export interface TimepickerProps {
   onChange?: (time: string | null) => void;
   /** Step interval in minutes between each time slot. Defaults to 30. */
   step?: number;
-  /** Whether to show time in 12-hour or 24-hour format. Defaults to '12'. */
+  /**
+   * Whether to show time in 12-hour or 24-hour format, and to give it to `onChange` that way.
+   * Without it, people see what is usual in the language of the page, and `onChange` always gets
+   * '09:30 AM'.
+   */
   format?: TimepickerFormat;
   /** The earliest time, such as '09:00'. */
   minTime?: string;
@@ -112,7 +117,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     defaultValue,
     onChange,
     step = 30,
-    format = '12',
+    format,
     minTime,
     maxTime,
     startTime,
@@ -121,7 +126,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     readOnly: readOnlyProp,
     clearable = false,
     labels,
-    placeholder = allowTyping ? formatTime(9 * 60, format) : 'Select time',
+    placeholder: givenPlaceholder,
     disabled: disabledProp,
     size = 'default',
     className,
@@ -156,6 +161,11 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   }
 
   const text = { ...DEFAULT_TIMEPICKER_LABELS, ...labels };
+  /* What people see follows the page. What the app gets doesn't, or it would change with the reader. */
+  const language = useLanguage();
+  const shownFormat = format ?? getHourFormat(language);
+  const givenFormat = format ?? '12';
+  const placeholder = givenPlaceholder ?? (allowTyping ? formatTime(9 * 60, shownFormat) : 'Select time');
   const errorId = useId();
   const popupId = useId();
   const start = toMinutes(startTime);
@@ -171,14 +181,19 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
 
   const read = (typedText: string): Reading<string> => {
     const minutes = parseTime(typedText);
-    if (minutes === null) return { error: text.notATime(formatTime(9 * 60, format)) };
-    if (minutes < first) return { error: text.tooEarly(formatTime(first, format)) };
-    if (minutes > last) return { error: text.tooLate(formatTime(last, format)) };
-    return { value: formatTime(minutes, format) };
+    if (minutes === null) return { error: text.notATime(formatTime(9 * 60, shownFormat)) };
+    if (minutes < first) return { error: text.tooEarly(formatTime(first, shownFormat)) };
+    if (minutes > last) return { error: text.tooLate(formatTime(last, shownFormat)) };
+    return { value: formatTime(minutes, givenFormat) };
+  };
+  /* A time that the app writes in its own way stays like that. */
+  const show = (time: string) => {
+    const minutes = parseTime(time);
+    return shownFormat === givenFormat || minutes === null ? time : formatTime(minutes, shownFormat);
   };
   const typed = useTypedText<string>({
     value,
-    format: (time) => time,
+    format: show,
     read,
     onCommit: setValue,
   });
@@ -304,9 +319,9 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     }
   };
 
-  const handleSelect = (slot: string, isClick: boolean) => {
+  const handleSelect = (minutes: number, isClick: boolean) => {
     typed.reset();
-    setValue(slot);
+    setValue(formatTime(minutes, givenFormat));
     closeList();
     /* Chosen with the mouse, so the field needs no ring. */
     if (isClick) inputRef.current?.setAttribute('data-typing', '');
@@ -336,7 +351,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
       step={step * 60}
       onChange={(e) => {
         const minutes = parseTime(e.target.value);
-        setValue(minutes === null ? null : formatTime(minutes, format));
+        setValue(minutes === null ? null : formatTime(minutes, givenFormat));
       }}
       {...rest}
       {...fieldProps}
@@ -347,7 +362,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
       {...shared}
       readOnly={!allowTyping || readOnly}
       placeholder={placeholder}
-      {...(allowTyping ? typed.inputProps : { value: value ?? '' })}
+      {...(allowTyping ? typed.inputProps : { value: value === null ? '' : show(value) })}
       onClick={allowTyping ? undefined : handleToggle}
       onKeyDown={handleInputKeyDown}
       /* The input opens the list itself, so it is a combobox. A plain text field can't say that it
@@ -410,7 +425,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
           onKeyDown={handleListKeyDown}
         >
           {slots.map((minutes, index) => {
-            const slot = formatTime(minutes, format);
+            const slot = formatTime(minutes, shownFormat);
             const selected = minutes === chosen;
             const taken = start === null ? 0 : minutes - start;
             return (
@@ -426,7 +441,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
                   .join(' ')}
                 aria-selected={selected}
                 tabIndex={index === initialIndex ? 0 : -1}
-                onClick={(e) => handleSelect(slot, e.detail > 0)}
+                onClick={(e) => handleSelect(minutes, e.detail > 0)}
               >
                 <bdi>{slot}</bdi>
                 {taken > 0 && (

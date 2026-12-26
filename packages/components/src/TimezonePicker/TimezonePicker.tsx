@@ -9,6 +9,7 @@ import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormReset } from '../field/useFormReset';
 import { useKeptValue } from '../kept-value/useKeptValue';
+import { useLanguage } from '../language/useLanguage';
 import { TypedField } from '../typed-field/TypedField';
 import { getChosen, getEntries, getNewId, type TimezoneEntry, type TimezoneList } from './zones';
 import './TimezonePicker.css';
@@ -38,7 +39,7 @@ export interface TimezonePickerProps {
   zones?: TimezoneList;
   /** Shows the short name too, such as EST, for places that have one. Defaults to false. */
   showShortNames?: boolean;
-  /** The language for the names of time zones, such as `fr`. Without it they are in English. */
+  /** The language for the names of time zones, such as `fr`. Defaults to the `lang` of the page. */
   locale?: string;
   /** Shows a button that empties the field. */
   clearable?: boolean;
@@ -120,7 +121,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     date,
     zones = 'common',
     showShortNames = false,
-    locale,
+    locale: givenLocale,
     clearable = false,
     labels,
     disabled: disabledProp,
@@ -147,6 +148,9 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   const value = keptValue === null ? null : getNewId(keptValue);
   const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
   const { disabled, readOnly } = field;
+  const language = useLanguage(givenLocale);
+  /* An English page gets our own short names, such as Eastern Time (US). */
+  const locale = givenLocale ?? (/^en\b/i.test(language) ? undefined : language);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   /* The option the arrow keys are on, or -1. Focus stays in the input. */

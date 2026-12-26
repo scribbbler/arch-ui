@@ -73,7 +73,7 @@
     },
     "locale": {
       "type": "string",
-      "default": "\"en-US\"",
+      "default": "The lang of the page, or 'en-US'",
       "description": "The language for names of days and months, such as \"fr\". It also sets the first day of the week, and in a field the order of day, month and year."
     },
     "firstDayOfWeek": {

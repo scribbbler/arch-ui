@@ -55,8 +55,8 @@
     },
     "format": {
       "type": "'12' | '24'",
-      "default": "\"12\"",
-      "description": "Whether to show time in 12-hour (AM/PM) or 24-hour format."
+      "default": "From the lang of the page",
+      "description": "Shows 12 or 24 hours, and gives the time to onChange that way. Without it, people see what is usual in the language of the page, and onChange always gets '09:30 AM'."
     },
     "placeholder": {
       "type": "string",

@@ -114,7 +114,7 @@ export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Save the dial code and the number together, like `+447700900123`. In most countries, a first zero goes away. In Italy it stays.
 - Check the number on your server. This field only makes sure that there are digits.
-- Set `locale` to the language of the page, and translate `labels` too.
+- The names follow the `lang` of the page. Translate `labels` yourself.
 
 <h2 id="props">Props</h2>
 
@@ -127,7 +127,7 @@ export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
 | `defaultCountry` | `string` | `'US'` | The country at the start. If `countries` has no `'US'`, it is the first of them. |
 | `onCountryChange` | `(country: string) => void` | | The number stays |
 | `countries` | `string[]` | All 243 | Only these. They show in the order of their names. |
-| `locale` | `string` | `'en'` | The language of the names, such as `'de'` |
+| `locale` | `string` | `lang` of the page | The language of the names, such as `'de'` |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | |
 | `placeholder` | `string` | `labels.phoneNumber` | |
 | `error`, `positive`, `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |

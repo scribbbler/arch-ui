@@ -48,7 +48,7 @@
     },
     "locale": {
       "type": "string",
-      "default": "\"en\"",
+      "default": "The lang of the page, or 'en-US'",
       "description": "The language of the names, such as 'fr'. The names come from the browser. A search also finds the English name."
     },
     "countries": {

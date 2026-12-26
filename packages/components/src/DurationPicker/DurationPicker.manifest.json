@@ -91,7 +91,7 @@
     },
     "locale": {
       "type": "string",
-      "default": "\"en\"",
+      "default": "The lang of the page, or 'en-US'",
       "description": "The language of the units, such as 'fr'. The words come from the browser."
     },
     "clearable": {

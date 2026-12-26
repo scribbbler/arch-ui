@@ -7,6 +7,7 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useLanguage } from '../language/useLanguage';
 import { CountryMenu } from './CountryMenu';
 import { COUNTRY_DIAL_CODES, getCountries } from './countries';
 import { DEFAULT_LABELS, type PhoneInputLabels } from './PhoneInput.labels';
@@ -32,7 +33,7 @@ export interface PhoneInputProps {
   defaultCountry?: string;
   /** Called with the ISO 2-letter code when someone chooses another country. The number stays. */
   onCountryChange?: (country: string) => void;
-  /** The language of the country names, such as 'fr'. Defaults to English. */
+  /** The language of the country names, such as 'fr'. Defaults to the `lang` of the page. */
   locale?: string;
   /** Only these countries, as ISO 2-letter codes. With one, there is nothing to open. */
   countries?: string[];
@@ -119,7 +120,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     defaultValue = '',
     onChange,
     country: countryProp,
-    locale,
+    locale: givenLocale,
     countries,
     defaultCountry = !countries?.length || countries.includes('US') ? 'US' : countries[0],
     onCountryChange,
@@ -189,6 +190,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
   if (isOpen && (disabled || readOnly || preloading || hasOneCountry)) setIsOpen(false);
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
+  const locale = useLanguage(givenLocale);
   const codes = countries?.join();
   const shown = useMemo(() => getCountries(locale, codes?.split(',')), [locale, codes]);
 

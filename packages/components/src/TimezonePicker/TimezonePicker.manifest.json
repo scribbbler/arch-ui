@@ -96,7 +96,7 @@
     },
     "locale": {
       "type": "string",
-      "default": "undefined",
+      "default": "The lang of the page, or 'en-US'",
       "description": "The language for the names of time zones, such as \"fr\". Each also has its place, such as New York."
     },
     "clearable": {

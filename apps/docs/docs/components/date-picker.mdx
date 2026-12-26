@@ -82,7 +82,7 @@ For a booking, ask for a time at both ends. The end is always later than the sta
 
 ### Speak their language
 
-Set the language. The names, the order of the date and the first day of the week follow.
+The names, the order of the date and the first day of the week follow the language of your page. You can also choose one.
 
 <Demo>
   <Field label="Date du cours" id="dp-fr"><Datepicker id="dp-fr" allowTyping locale="fr" defaultValue={march(12)} /></Field>
@@ -161,7 +161,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 | `onChange` | `(value) => void` | | Called when people choose, type or clear |
 | `minDate`, `maxDate` | `Date` | | First and last day people can choose |
 | `isDateBlocked` | `(date) => boolean` | | Days in between that they can't |
-| `locale` | `string` | `'en-US'` | Language, such as `'fr'` |
+| `locale` | `string` | `lang` of the page | Language, such as `'fr'`. `'en-US'` if the page has none. Typed dates are read in it too. |
 | `firstDayOfWeek` | `number` | From the locale | 0 for Sunday to 6 for Saturday |
 | `formatString` | `string` | From the locale | Made of `DD`, `MM` and `YYYY` |
 | `months` | `number` | `1`, or `2` for a range | Months next to each other |

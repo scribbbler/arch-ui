@@ -15,6 +15,7 @@ import { formatDay, formatTime, getPattern, isDayAllowed, parseTime } from '../d
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
+import { getHourFormat, useLanguage } from '../language/useLanguage';
 import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
 import { DEFAULT_DATEPICKER_LABELS, type DatepickerLabels } from './Datepicker.labels';
@@ -36,7 +37,7 @@ export interface DateFieldOptions extends CalendarOptions {
   clearable?: boolean;
   /** Controls the input height, padding, and font size. Defaults to 'default'. */
   size?: DatepickerSize;
-  /** Date format string used to display the selected date. Defaults to the one of `locale`, or 'MM/DD/YYYY'. */
+  /** Date format string used to display the selected date. Defaults to the one of the language. */
   formatString?: string;
   /** Words to translate or change. */
   labels?: Partial<DatepickerLabels>;
@@ -70,7 +71,7 @@ export interface DatepickerProps extends DateFieldOptions {
   allowTyping?: boolean;
   /** Asks for a time as well. */
   showTime?: boolean;
-  /** 12 or 24 hours, with `showTime`. Defaults to '12'. */
+  /** 12 or 24 hours, with `showTime`. Defaults to what is usual in the language. */
   timeFormat?: '12' | '24';
   /** Minutes between the times in the list, with `showTime`. Defaults to 30. */
   timeStep?: number;
@@ -103,21 +104,21 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     minDate,
     maxDate,
     isDateBlocked,
-    locale,
+    locale: givenLocale,
     firstDayOfWeek,
     months,
     showMonthLists,
     quickChoices,
     allowTyping = false,
     showTime = false,
-    timeFormat = '12',
+    timeFormat: givenTimeFormat,
     timeStep = 30,
     disabled: disabledProp,
     readOnly: readOnlyProp,
     clearable = false,
     size = 'default',
-    formatString = locale ? getPattern(locale) : 'MM/DD/YYYY',
-    placeholder = allowTyping ? formatString : 'Select date',
+    formatString: givenPattern,
+    placeholder: givenPlaceholder,
     labels,
     className,
     complete = false,
@@ -129,6 +130,11 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   ref
 ) {
   const text = { ...DEFAULT_DATEPICKER_LABELS, ...labels };
+  /* Typed dates are read in the same language as they are shown in. */
+  const locale = useLanguage(givenLocale);
+  const formatString = givenPattern ?? getPattern(locale);
+  const timeFormat = givenTimeFormat ?? getHourFormat(locale);
+  const placeholder = givenPlaceholder ?? (allowTyping ? formatString : 'Select date');
   const limits = { minDate, maxDate, isDateBlocked };
   const given = rest as PassedFieldProps;
   const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
@@ -171,7 +177,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
 
   const read = (typed: string): Reading<Date> => {
     const [dayText, timeText] = showTime ? splitTime(typed) : [typed, null];
-    const reading = readDate(dayText as string, { pattern: formatString, locale: locale ?? 'en-US', limits, labels: text });
+    const reading = readDate(dayText as string, { pattern: formatString, locale, limits, labels: text });
     if ('error' in reading || !showTime) return reading;
     const minutes = timeText ? parseTime(timeText) : getMinutes(value);
     return minutes === null
