@@ -46,4 +46,22 @@ describe('Card styles', () => {
     render(<Card><CardBody>Body</CardBody></Card>);
     expect(resolveStyle(screen.getByText('Body'), 'overflow-x')).toBe('auto');
   });
+
+  it('keeps a title, its text and the buttons together, without a line', () => {
+    render(
+      <Card>
+        <CardHeader>Header</CardHeader>
+        <CardBody>Body</CardBody>
+        <CardFooter>Footer</CardFooter>
+      </Card>
+    );
+    expect(resolveStyle(screen.getByText('Body'), 'padding-block-start')).toContain('var(--spacing-component-xs)');
+    expect(resolveStyle(screen.getByText('Footer'), 'padding-block-start')).toMatch(/^0(px)?$/);
+    expect(resolveStyle(screen.getByText('Footer'), 'border-block-start')).toBe('');
+  });
+
+  it('keeps the space above a footer that has no text above it', () => {
+    render(<Card><CardFooter>Footer</CardFooter></Card>);
+    expect(resolveStyle(screen.getByText('Footer'), 'padding-block-start')).toBe('');
+  });
 });
