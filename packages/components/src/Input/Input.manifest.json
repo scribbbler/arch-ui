@@ -5,7 +5,10 @@
   "status": "stable",
   "accessibility": {
     "role": "textbox",
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab"
+    ],
     "ariaAttributes": [
       "aria-required",
       "aria-disabled",
@@ -149,9 +152,8 @@
     "size-control-small",
     "size-control-xsmall",
     "size-icon-medium",
-    "size-icon-small",
-    "spacing-control-gap",
     "spacing-control-gap-small",
+    "spacing-field-icon-gap",
     "spacing-field-padding-x",
     "spacing-focus-offset",
     "typography-scale-paragraph-large-font-size",

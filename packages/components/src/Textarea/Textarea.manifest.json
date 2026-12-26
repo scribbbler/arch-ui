@@ -5,7 +5,11 @@
   "status": "stable",
   "accessibility": {
     "role": "textbox",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter (newline)"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter (newline)"
+    ],
     "ariaAttributes": [
       "aria-required",
       "aria-disabled",
@@ -139,12 +143,11 @@
     "radius-component-md",
     "size-control-xsmall",
     "size-icon-medium",
-    "size-icon-small",
     "spacing-component-lg",
     "spacing-component-sm",
     "spacing-component-xs",
-    "spacing-control-gap",
     "spacing-control-gap-small",
+    "spacing-field-icon-gap",
     "spacing-field-padding-x",
     "spacing-field-padding-y",
     "spacing-focus-offset",

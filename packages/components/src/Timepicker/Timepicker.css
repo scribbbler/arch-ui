@@ -227,7 +227,7 @@
 
 /* Room for the icon, so text never runs under it. */
 .superui-timepicker--has-icon .superui-timepicker__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

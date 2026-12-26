@@ -208,7 +208,7 @@
 
 /* Room for the icon, so text never runs under it. */
 .superui-payment-card--has-icon .superui-payment-card__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 /* ─── Clear button ───────────────────────────────────────────────────────────── */
@@ -227,12 +227,12 @@
 }
 
 .superui-payment-card__clear svg {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-payment-card--has-clear .superui-payment-card__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 .superui-payment-card--has-clear.superui-payment-card--has-icon .superui-payment-card__input {
@@ -253,7 +253,7 @@
 }
 
 .superui-payment-card:is(.superui-payment-card--has-icon, .superui-payment-card--has-clear) .superui-payment-card__input:dir(rtl) {
-  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
   padding-inline-end: calc(var(--spacing-field-padding-x) + var(--superui-payment-card-brand-room));
 }
 
