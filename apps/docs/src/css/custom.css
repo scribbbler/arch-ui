@@ -202,6 +202,11 @@ button.clean-btn:focus-visible,
   margin: 0;
 }
 
+/* The space between lines in a list is only for text. A line in a menu keeps its own. */
+.markdown li + li:where([class*='superui-']:not(.superui-menu__divider)) {
+  margin-block-start: 0;
+}
+
 /* ─── Top menu ───────────────────────────────────────────────────────────────── */
 
 .navbar {
@@ -308,15 +313,16 @@ button.clean-btn:focus-visible,
 
 /* ─── The text of a page ─────────────────────────────────────────────────────── */
 
-/* Docusaurus makes a heading smaller inside a tab. Here it is the same everywhere. */
-.markdown h2,
+/* Docusaurus makes a heading smaller inside a tab. Here it is the same everywhere. The headings
+   in our examples keep their own size. */
+.markdown h2:not([class*='superui-'], .superui-ai-message *),
 .markdown > h2 {
   margin-block: var(--spacing-layout-section-gap) var(--spacing-component-lg);
   font-size: var(--typography-scale-heading-small-font-size);
   line-height: var(--typography-scale-heading-small-line-height);
 }
 
-.markdown h3,
+.markdown h3:not([class*='superui-'], .superui-ai-message *),
 .markdown > h3 {
   margin-block: var(--spacing-component-xl) var(--spacing-component-md);
   font-size: var(--typography-scale-heading-xsmall-font-size);
@@ -333,7 +339,7 @@ button.clean-btn:focus-visible,
   margin: 0;
 }
 
-.markdown table:not(.superui-table) th {
+table:not([class*='superui-']) th {
   text-align: start;
 }
 

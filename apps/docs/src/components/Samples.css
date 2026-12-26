@@ -82,7 +82,7 @@
 }
 
 /* A drawing in place of a photo */
-.docs-picture {
+.docs-drawing {
   display: block;
   inline-size: 100%;
   max-inline-size: var(--size-container-small);
