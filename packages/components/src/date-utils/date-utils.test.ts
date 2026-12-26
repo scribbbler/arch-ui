@@ -126,6 +126,26 @@ describe('typed dates', () => {
     expect(read('4 août 2026', 'DD/MM/YYYY', 'fr')).toBe('2026-08-04');
     expect(read('٤/٣/٢٠٢٦', 'DD/MM/YYYY', 'ar')).toBe('2026-03-04');
   });
+
+  it.each([
+    ['es', 'mar 3 abril 2026', '2026-04-03'],
+    ['es', 'martes 3 mar 2026', '2026-03-03'],
+    ['es', '3 mar 2026', '2026-03-03'],
+    ['es', '3 marz', '2026-03-03'],
+    /* Tuesday the 10th, or March? */
+    ['es', 'mar 10', null],
+    ['es', 'mar 10 12', null],
+    ['es', '3 marzo abril 2026', null],
+    ['fr', 'mar. 7 avril 2026', '2026-04-07'],
+    ['fr', 'mar 3 mars 2026', '2026-03-03'],
+    ['fr', 'jui 4 2026', null],
+    ['fr', '4 juil 2026', '2026-07-04'],
+    ['fr', '4 juin 2026', '2026-06-04'],
+    ['fr', 'jui 4 avril 2026', null],
+    ['vi', 'tháng 10 26', null],
+  ])('never guesses a month in %s: "%s"', (locale, text, expected) => {
+    expect(read(text, 'DD/MM/YYYY', locale)).toBe(expected);
+  });
 });
 
 describe('typed times', () => {

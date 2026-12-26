@@ -96,8 +96,30 @@ function toFullYear(year: number, thisYear: number) {
 }
 
 /**
+ * Finds the one month that the words can mean, or -1. In Spanish "mar" is March and Tuesday, and in
+ * French "jui" is June and July, so it never takes the first that fits.
+ */
+function findMonth(words: string[], locale: string, hasFullYear: boolean): number {
+  const lower = (name: string) => name.toLocaleLowerCase(locale);
+  const months = getMonthNames(locale).map(lower);
+  const weekdays = getWeekdayNames(locale, 0).map(({ name }) => lower(name));
+  const found = words
+    .map((word) => ({
+      fits: months.includes(word) ? [months.indexOf(word)] : months.flatMap((name, month) => (name.startsWith(word) ? month : [])),
+      isWeekday: weekdays.some((name) => name.startsWith(word)),
+    }))
+    .filter(({ fits }) => fits.length);
+  const sure = found.filter(({ isWeekday }) => !isWeekday);
+  /* A day and a full year need a month too, so then the word can't be the weekday. */
+  const used = sure.length || !hasFullYear ? sure : found;
+  const shared = used.length ? used[0].fits.filter((month) => used.every(({ fits }) => fits.includes(month))) : [];
+  return shared.length === 1 ? shared[0] : -1;
+}
+
+/**
  * Reads a date that someone typed. It takes any sign between the numbers, no sign at all, a short
- * year, no year, or the name of a month. Gives null for anything else, also for 30 February.
+ * year, no year, or the name of a month. Gives null for anything else, also for 30 February and
+ * for a word that can mean two months.
  */
 export function parseDay(text: string, pattern: string, locale: string, now = new Date()): Date | null {
   const plain = toPlainDigits(text).toLocaleLowerCase(locale).trim();
@@ -107,8 +129,7 @@ export function parseDay(text: string, pattern: string, locale: string, now = ne
   let parts: { YYYY?: string; MM?: string; DD?: string } = {};
 
   const words = plain.match(/\p{L}{3,}/gu) ?? [];
-  const names = getMonthNames(locale).map((name) => name.toLocaleLowerCase(locale));
-  const month = names.findIndex((name) => words.some((word) => name.startsWith(word) || word === name));
+  const month = findMonth(words, locale, numbers.some((number) => number.length === 4));
 
   if (month >= 0 && numbers.length <= 2) {
     const [first, second] = numbers;
