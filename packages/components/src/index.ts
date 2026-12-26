@@ -672,3 +672,4 @@ export {
   type FloatingButtonSize,
   type FloatingButtonCorner,
 } from "./FloatingButton";
+export { AccessibilityChecker, type AccessibilityCheckerProps, type AccessibilityCheckerCorner } from "./AccessibilityChecker";

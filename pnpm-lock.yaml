@@ -141,6 +141,9 @@ importers:
       '@superuikit/tokens':
         specifier: workspace:*
         version: link:../tokens
+      axe-core:
+        specifier: ^4.11.2
+        version: 4.11.2
       react:
         specifier: ^19.0.0
         version: 19.2.4

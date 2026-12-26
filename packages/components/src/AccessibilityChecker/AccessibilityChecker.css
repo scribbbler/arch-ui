@@ -1,0 +1,182 @@
+/* AccessibilityChecker — Super UI component styles
+   A tool for development. Everything in it is fixed, so the page keeps its layout. */
+
+.superui-checker {
+  position: fixed;
+  z-index: var(--z-semantic-tooltip);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-component-sm);
+  max-inline-size: calc(100% - 2 * var(--spacing-component-md));
+  color: var(--color-text-default);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  text-align: start;
+  /* The page stays usable between the parts. */
+  pointer-events: none;
+}
+
+.superui-checker > * {
+  pointer-events: auto;
+}
+
+.superui-checker--bottom-start,
+.superui-checker--bottom-end {
+  inset-block-end: max(var(--spacing-component-md), env(safe-area-inset-bottom));
+}
+
+.superui-checker--top-start,
+.superui-checker--top-end {
+  flex-direction: column-reverse;
+  inset-block-start: max(var(--spacing-component-md), env(safe-area-inset-top));
+}
+
+.superui-checker--bottom-start,
+.superui-checker--top-start {
+  inset-inline-start: var(--spacing-component-md);
+}
+
+.superui-checker--bottom-end,
+.superui-checker--top-end {
+  inset-inline-end: var(--spacing-component-md);
+  align-items: flex-end;
+}
+
+.superui-checker .superui-checker__toggle {
+  box-shadow: var(--shadow-component-md);
+}
+
+/* ─── List ───────────────────────────────────────────────────────────────────── */
+
+.superui-checker__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--size-container-small);
+  max-inline-size: 100%;
+  max-block-size: 60vh;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-lg);
+  background-color: var(--color-surface-overlay);
+  box-shadow: var(--shadow-component-lg);
+}
+
+.superui-checker__header,
+.superui-checker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-md);
+}
+
+.superui-checker__footer {
+  border-block-start: var(--border-width-default) solid var(--color-border-default);
+}
+
+.superui-checker__footer > .superui-button {
+  flex-shrink: 0;
+}
+
+.superui-checker__body {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--spacing-component-md);
+}
+
+.superui-checker__body:not(:focus-visible) {
+  outline: none;
+}
+
+.superui-checker__body:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-checker__heading,
+.superui-checker__title {
+  margin: 0;
+  color: inherit;
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+.superui-checker__title {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.superui-checker__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-checker__problem {
+  padding-block: var(--spacing-component-md);
+  border-block-start: var(--border-width-default) solid var(--color-border-default);
+}
+
+.superui-checker__text,
+.superui-checker__id {
+  margin-block: var(--spacing-component-xs) 0;
+}
+
+.superui-checker__footer > .superui-checker__text {
+  margin: 0;
+}
+
+.superui-checker__id {
+  color: var(--color-text-subtle);
+}
+
+.superui-checker__element {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-xs);
+}
+
+.superui-checker__path {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+
+.superui-checker__element > .superui-button {
+  flex-shrink: 0;
+}
+
+.superui-checker__status {
+  position: absolute;
+  inline-size: var(--border-width-default);
+  block-size: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ─── Highlight ──────────────────────────────────────────────────────────────── */
+
+/* Two rings, one dark and one light, so it shows on any page. */
+.superui-checker > .superui-checker__highlight {
+  position: fixed;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 var(--spacing-focus-offset) var(--color-background-default);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .superui-checker > .superui-checker__highlight {
+    outline-color: Highlight;
+  }
+}

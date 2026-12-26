@@ -92,6 +92,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0049 | `0049-float-one-button-over-the-page.md` | Float one button over the page | Proposed |
 | 0050 | `0050-use-three-see-through-surfaces.md` | Use three see-through surfaces that stay readable on anything | Proposed |
 | 0051 | `0051-change-colors-on-one-part-with-an-attribute.md` | Change the colors of one part with an attribute | Proposed |
+| 0052 | `0052-check-accessibility-while-building.md` | Check accessibility while people build | Proposed |
 
 0013 is reserved for the Vercel record.
 

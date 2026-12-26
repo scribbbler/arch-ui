@@ -61,6 +61,7 @@ const sidebars = {
         'foundations/accessibility',
         'foundations/alt-text',
         'foundations/a11y-first',
+        'components/accessibility-checker',
         'foundations/screen-readers',
         'foundations/text-resizing',
       ],

@@ -17,7 +17,8 @@
   },
   "dependencies": {
     "@superuikit/icons": "workspace:*",
-    "@superuikit/tokens": "workspace:*"
+    "@superuikit/tokens": "workspace:*",
+    "axe-core": "^4.11.2"
   },
   "sideEffects": [
     "**/*.css"
