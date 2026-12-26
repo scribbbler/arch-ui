@@ -113,6 +113,17 @@ test('a visited link can be read on the page and on a card, in light and dark', 
   }
 });
 
+/* It once had the gray of a card in dark mode, and looked like plain text there. */
+test('a second button shows its shape on every surface', () => {
+  const at = (name, theme) => (theme === 'dark' && tokens[name].dark?.hex) || tokens[name].hex;
+  for (const theme of ['light', 'dark']) {
+    for (const back of ['color-background-default', 'color-surface-raised', 'color-surface-overlay']) {
+      assert.ok(contrast(at('color-action-secondary', theme), at(back, theme)) >= 1.1, `${theme} on ${back}`);
+    }
+  }
+  assert.equal(at('color-action-secondary', 'light').toLowerCase(), '#f3f3f3');
+});
+
 test('light and dark change the same tokens, so they can be nested', () => {
   const names = (map) => [...map.keys()].filter((name) => !name.startsWith('on-')).sort();
   assert.deepEqual(names(rule('[data-theme="light"]')), names(rule('[data-theme="dark"], .dark')));

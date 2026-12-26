@@ -177,10 +177,10 @@
   --color-text-info: #6daafb;
   --color-text-link: var(--color-accent-text);
   --color-text-link-hover: var(--color-accent-text-hover);
-  --color-action-secondary: #292929;
+  --color-action-secondary: #383838;
   --color-action-secondary-hover: #484848;
   --color-action-secondary-active: #5d5d5d;
-  --color-action-secondary-text: #dedede;
+  --color-action-secondary-text: #ffffff;
   --color-action-ghost-hover: #292929;
   --color-action-ghost-active: #383838;
   --color-action-ghost-text: #dedede;
@@ -188,7 +188,7 @@
   --color-action-destructive-hover: #bb032a;
   --color-action-destructive-active: #950f22;
   --color-action-destructive-text: #ffffff;
-  --color-action-destructive-quiet-text: #fc7f79;
+  --color-action-destructive-quiet-text: #ffb2ab;
   --color-action-primary: var(--color-accent-fill);
   --color-action-primary-hover: var(--color-accent-fill-hover);
   --color-action-primary-active: var(--color-accent-fill-active);

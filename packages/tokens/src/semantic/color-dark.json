@@ -90,7 +90,7 @@
     },
     "action": {
       "secondary": {
-        "$value": "{color.gray-dark.100}",
+        "$value": "{color.gray-dark.200}",
         "$type": "color"
       },
       "secondary-hover": {
@@ -102,7 +102,7 @@
         "$type": "color"
       },
       "secondary-text": {
-        "$value": "{color.gray-dark.900}",
+        "$value": "{color.white}",
         "$type": "color"
       },
       "ghost-hover": {
@@ -134,7 +134,7 @@
         "$type": "color"
       },
       "destructive-quiet-text": {
-        "$value": "{color.red.400}",
+        "$value": "{color.red.300}",
         "$type": "color"
       }
     },

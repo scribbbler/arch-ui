@@ -65,7 +65,7 @@ const pairs = [
   ...on([P + 'field.bg', P + 'field.bg-readonly'], P + 'field.placeholder', 4.5, 'hint in a field'),
   ...on(surfaces, P + 'field.label', 7, 'field label'),
   ...on(surfaces, P + 'text.link-visited', 4.5, 'visited link'),
-  ...on([P + 'action.secondary', [P + 'action.secondary', hover]], P + 'action.secondary-text', 7, 'secondary button'),
+  ...on([P + 'action.secondary', [P + 'action.secondary', hover], [P + 'action.secondary', active]], P + 'action.secondary-text', 7, 'secondary button'),
   ...on([...surfaces, [surfaces[0], hover], [surfaces[0], active]], P + 'action.ghost-text', 7, 'tertiary button'),
   ...on([P + 'action.destructive'], P + 'action.destructive-text', 4.5, 'delete button'),
   ...on([surfaces[0], P + 'action.secondary'], P + 'action.destructive-quiet-text', 4.5, 'quiet delete button'),
@@ -153,7 +153,6 @@ const accepted = [
 ];
 /* States that may miss their target, but never by more than the floor recorded for them below. */
 const likeBase = [
-  ...on([[P + 'action.secondary', active]], P + 'action.secondary-text', 7, 'secondary button, pressed'),
   ...on([[P + 'action.destructive', hover], [P + 'action.destructive', active]], P + 'action.destructive-text', 4.5, 'delete button, hover and pressed'),
   ...on([[surfaces[0], hover], [surfaces[0], active], [P + 'action.secondary', hover], [P + 'action.secondary', active]], P + 'action.destructive-quiet-text', 4.5, 'quiet delete button, hover and pressed'),
 ];
@@ -169,10 +168,8 @@ const floors = {
   'light black: color.field.border on color.field.bg': 1.70,
   'light black: color.text.disabled on color.field.bg-disabled': 2.19,
   'light black: color.text.disabled on color.background.disabled': 2.19,
-  'dark black: color.action.secondary-text on color.action.secondary + color.background.active': 6.68,
   'dark black: color.action.destructive-text on color.action.destructive + color.background.active': 4.29,
-  'dark black: color.action.destructive-quiet-text on color.action.secondary + color.background.hover': 4.27,
-  'dark black: color.action.destructive-quiet-text on color.action.secondary + color.background.active': 3.61,
+  'dark black: color.action.destructive-quiet-text on color.action.secondary + color.background.active': 4.27,
   'dark black: color.field.border on color.field.bg': 2.74,
   'dark black: color.text.disabled on color.field.bg-disabled': 2.20,
   'dark black: color.text.disabled on color.background.disabled': 2.20,
