@@ -37,9 +37,14 @@
       "description": "Text label displayed on or near the marker."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
+      "type": "'xxs' | 'xs' | 'sm' | 'md' | 'lg'",
       "default": "md",
-      "description": "Controls the marker size."
+      "description": "Controls the marker size. 'xs' and 'xxs' are plain dots for a crowded map. They lie on the spot itself, and the label, icon and badge only name them."
+    },
+    "shape": {
+      "type": "'circle' | 'square'",
+      "default": "circle",
+      "description": "The shape of a dot, so two kinds of places differ by more than color."
     },
     "variant": {
       "type": "'default' | 'active' | 'muted'",
@@ -51,10 +56,20 @@
       "default": "undefined",
       "description": "Drawn in the marker, before the label."
     },
+    "endEnhancer": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Drawn in the marker, after the label, such as an icon or a few digits. Screen readers don't say it."
+    },
+    "colors": {
+      "type": "OwnColors",
+      "default": "undefined",
+      "description": "Your own background and text color. An outline takes the text color. Set both."
+    },
     "stem": {
-      "type": "'pointer' | 'short' | 'long' | 'none'",
+      "type": "'pointer' | 'short' | 'medium' | 'long' | 'none'",
       "default": "pointer",
-      "description": "What joins the marker to the map. Without a stem, the middle of the marker touches the map."
+      "description": "What joins the marker to the map. Without a stem, the middle of the marker touches the map. A dot never has one."
     },
     "caption": {
       "type": "string",
@@ -150,7 +165,9 @@
       "Use the muted variant for background or secondary markers.",
       "Use consistent sizing across markers in the same view.",
       "Use getMapMarkerAnchor to tell a map which point touches the ground.",
-      "Show the same places in a list too. A map is hard to use without sight."
+      "Show the same places in a list too. A map is hard to use without sight.",
+      "Use size 'xs' or 'xxs' when many places show at once, and a larger one for the chosen place.",
+      "Say what endEnhancer means in aria-label, such as \"Studio, 4.8 stars\"."
     ],
     "dont": [
       "Do not use MapMarker for general icons — use Icon components instead.",
@@ -182,10 +199,13 @@
     "map-marker-max-width",
     "map-marker-ring-selected",
     "map-marker-shadow",
+    "map-marker-size-dot",
+    "map-marker-size-dot-small",
     "map-marker-size-small",
     "map-marker-size-xsmall",
     "map-marker-size-xxsmall",
     "map-marker-stem-long",
+    "map-marker-stem-medium",
     "map-marker-stem-short",
     "map-marker-stem-width",
     "motion-semantic-duration-fast",

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MapLabel, Slider, type MapLabelPlacement } from '@superuikit/components';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { DirectionsWalkIcon } from '@superuikit/icons/DirectionsWalkIcon';
 import { PictureMap } from '../../../packages/components/src/test-utils/PictureMap';
 
@@ -15,7 +16,10 @@ const meta = {
   argTypes: {
     placement: { control: 'select', options: placements },
     position: { control: false },
+    size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    spot: { control: 'select', options: [undefined, 'circle', 'square'] },
     icon: { control: false },
+    endEnhancer: { control: 'text' },
   },
 } satisfies Meta<typeof MapLabel>;
 
@@ -39,6 +43,30 @@ const Sides = () => (
 
 export const OnALightMap: Story = { render: () => <PictureMap tone="light"><Sides /></PictureMap> };
 export const OnADarkMap: Story = { render: () => <PictureMap tone="dark"><Sides /></PictureMap> };
+
+const Spots = () => (
+  <>
+    {spots.map(({ placement, position }, i) => (
+      <MapLabel key={placement} text={placement} size="sm" spot={i % 2 ? 'square' : 'circle'} placement={placement} position={position} />
+    ))}
+  </>
+);
+
+export const WithItsSpot: Story = { render: () => <PictureMap tone="light"><Spots /></PictureMap> };
+export const WithItsSpotOnADarkMap: Story = { render: () => <PictureMap tone="dark"><Spots /></PictureMap> };
+
+export const SizesAndColors: Story = {
+  render: () => (
+    <PictureMap>
+      {(['sm', 'md', 'lg'] as const).map((size, i) => (
+        <React.Fragment key={size}>
+          <MapLabel text="12 min" detail="By the river" size={size} icon={<DirectionsWalkIcon />} endEnhancer={<ChevronRightIcon />} position={{ x: 90, y: 70 + i * 90 }} />
+          <MapLabel text="Closed" size={size} isSelected={i === 1} colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 250, y: 70 + i * 90 }} />
+        </React.Fragment>
+      ))}
+    </PictureMap>
+  ),
+};
 
 const Moving = () => {
   const [x, setX] = useState(0);

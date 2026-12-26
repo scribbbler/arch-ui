@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
 import { MapLabel } from './MapLabel';
 import { findPlacement, getMapLabelAnchor, keepOnMap } from './placement';
 
@@ -117,5 +118,33 @@ describe('keepOnMap', () => {
 
   it('leaves a label that is larger than the map', () => {
     expect(keepOnMap({ x: 5, y: 5 }, { width: 400, height: 300 }, map)).toEqual({ x: 5, y: 5 });
+  });
+});
+
+describe('MapLabel looks', () => {
+  it('draws the exact spot, but not for a free label', () => {
+    const { container, rerender } = render(<MapLabel text="Kiln" spot="square" />);
+    expect(container.querySelector('.superui-map-label__spot--square')).toHaveAttribute('aria-hidden', 'true');
+    rerender(<MapLabel text="Kiln" spot="square" placement="center" />);
+    expect(container.querySelector('.superui-map-label__spot')).toBeNull();
+  });
+
+  it('has three sizes, and says what comes after the text', () => {
+    const { container, rerender } = render(<MapLabel text="12 min" size="sm" endEnhancer="+2" onClick={() => {}} />);
+    expect(container.firstChild).toHaveClass('superui-map-label--sm');
+    expect(screen.getByRole('button', { name: /12 min\s*\+2/ })).toBeInTheDocument();
+    rerender(<MapLabel text="12 min" size="lg" />);
+    expect(container.firstChild).toHaveClass('superui-map-label--lg');
+  });
+
+  it('takes your own colors, and swaps them when chosen', () => {
+    const resolve = createStyleResolver(['MapLabel/MapLabel.css']);
+    const colors = { background: '#7A1F1F', text: '#FFFFFF' };
+    const { container, rerender } = render(<MapLabel text="Closed" colors={colors} />);
+    const bubble = () => container.querySelector('.superui-map-label__bubble') as Element;
+    expect((container.firstChild as HTMLElement).style.getPropertyValue('--superui-own-text')).toBe('#FFFFFF');
+    expect(resolve(bubble(), 'color')).toBe('var(--superui-own-text)');
+    rerender(<MapLabel text="Closed" colors={colors} isSelected />);
+    expect(resolve(bubble(), 'color')).toBe('var(--superui-own-background)');
   });
 });

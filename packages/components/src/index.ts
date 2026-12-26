@@ -461,6 +461,7 @@ export {
   DEFAULT_MAP_MARKER_LABELS,
   type MapMarkerProps,
   type MapMarkerSize,
+  type MapMarkerShape,
   type MapMarkerVariant,
   type MapMarkerStem,
   type MapMarkerLabels,
@@ -476,7 +477,7 @@ export {
   type PlaceMarkerSize,
   type PlaceMarkerLabels,
 } from "./PlaceMarker";
-export { MapLabel, getMapLabelAnchor, type MapLabelProps, type MapLabelPlacement } from "./MapLabel";
+export { MapLabel, getMapLabelAnchor, type MapLabelProps, type MapLabelPlacement, type MapLabelSize, type MapLabelSpot } from "./MapLabel";
 export {
   LocationDot,
   DEFAULT_LOCATION_DOT_LABELS,

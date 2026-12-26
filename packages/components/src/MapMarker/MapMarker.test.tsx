@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createRef } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -334,5 +334,46 @@ describe('MapMarker — moved', () => {
   it('says where it is, in words', () => {
     setup({ positionText: 'Kiln Street 4' });
     expect(screen.getByRole('status')).toHaveTextContent('Kiln Street 4');
+  });
+});
+
+describe('MapMarker as a dot', () => {
+  it.each(['xs', 'xxs'] as const)('%s lies on the spot, and keeps its words for screen readers', (size) => {
+    const { container } = render(
+      <MapMarker size={size} shape="square" stem="long" label="Studio" badge={3} badgeLabel="3 places left" endEnhancer="4.8" position={{ x: 1, y: 2 }} />
+    );
+    const root = screen.getByRole('img', { name: 'Studio, 3 places left' });
+    expect(root).toHaveClass('superui-map-marker--dot', 'superui-map-marker--square');
+    expect(container).toHaveTextContent('');
+    expect(container.querySelector('.superui-map-marker__stem, .superui-map-marker__badge')).toBeNull();
+    expect(root.style.getPropertyValue('--superui-map-anchor-y')).toBe('50%');
+    expect(getMapMarkerAnchor({ size })).toEqual({ x: 0.5, y: 0.5 });
+  });
+
+  it('can be pressed, and can show a name beside it', () => {
+    render(<MapMarker size="xxs" caption="Kiln" onClick={() => {}} />);
+    expect(screen.getByRole('button', { name: 'Kiln' })).toHaveTextContent('Kiln');
+  });
+});
+
+describe('MapMarker looks', () => {
+  it('draws something after the label, but does not say it', () => {
+    render(<MapMarker label="Studio" endEnhancer={<span data-testid="end">4.8</span>} />);
+    const label = screen.getByText('Studio');
+    expect(label.nextElementSibling).toContainElement(screen.getByTestId('end'));
+    expect(screen.getByRole('img', { name: 'Studio' })).toBeInTheDocument();
+  });
+
+  it('has a medium stem', () => {
+    const { container } = render(<MapMarker stem="medium" />);
+    expect(container.querySelector('.superui-map-marker__stem')).toHaveClass('superui-map-marker__needle--medium');
+  });
+
+  it('takes your own colors, and still points at its place', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<MapMarker ref={ref} label="Open" colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 5, y: 6 }} />);
+    expect(ref.current).toHaveClass('superui-map-marker--own-colors');
+    expect(ref.current?.style.getPropertyValue('--superui-own-background')).toBe('#7A1F1F');
+    expect(ref.current?.style.getPropertyValue('--superui-map-x')).toBe('5px');
   });
 });

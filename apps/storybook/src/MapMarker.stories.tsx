@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MapMarker, type MapMarkerProps } from '@superuikit/components';
 import { LocalFireDepartmentIcon } from '@superuikit/icons/LocalFireDepartmentIcon';
+import { StarIcon } from '@superuikit/icons/StarIcon';
 import { PictureMap } from '../../../packages/components/src/test-utils/PictureMap';
 
 const meta = {
@@ -11,15 +12,17 @@ const meta = {
     label: { control: 'text' },
     size: {
       control: 'select',
-      options: ['sm', 'md', 'lg'],
+      options: ['xxs', 'xs', 'sm', 'md', 'lg'],
     },
     variant: {
       control: 'select',
       options: ['default', 'active', 'muted'],
     },
-    stem: { control: 'select', options: ['pointer', 'short', 'long', 'none'] },
+    stem: { control: 'select', options: ['pointer', 'short', 'medium', 'long', 'none'] },
     captionPlacement: { control: 'select', options: ['top', 'bottom', 'start', 'end'] },
+    shape: { control: 'select', options: ['circle', 'square'] },
     icon: { control: false },
+    endEnhancer: { control: 'text' },
   },
 } satisfies Meta<typeof MapMarker>;
 
@@ -151,3 +154,31 @@ const Moving = () => {
 };
 
 export const Moved: Story = { name: 'People move it', render: () => <Moving /> };
+
+const Dots = () => (
+  <>
+    {(['xxs', 'xs'] as const).map((size, i) =>
+      (['circle', 'square'] as const).map((shape, j) => (
+        <React.Fragment key={shape}>
+          <MapMarker hasOutline size={size} shape={shape} position={{ x: 30 + i * 80 + j * 40, y: 40 }} />
+          <MapMarker hasOutline variant="muted" size={size} shape={shape} position={{ x: 30 + i * 80 + j * 40, y: 80 }} />
+          <MapMarker isSelected size={size} shape={shape} position={{ x: 30 + i * 80 + j * 40, y: 120 }} />
+        </React.Fragment>
+      ))
+    )}
+    <MapMarker hasOutline size="xs" caption="Clay yard" captionPlacement="end" position={{ x: 200, y: 40 }} />
+  </>
+);
+
+export const DotsOnALightMap: Story = { render: () => <PictureMap tone="light"><Dots /></PictureMap> };
+export const DotsOnADarkMap: Story = { render: () => <PictureMap tone="dark"><Dots /></PictureMap> };
+
+export const OwnLook: Story = {
+  render: () => (
+    <PictureMap>
+      <MapMarker hasOutline label="4.8" aria-label="Studio, 4.8 stars" endEnhancer={<StarIcon />} position={{ x: 60, y: 90 }} />
+      <MapMarker hasOutline label="Open day" colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 170, y: 90 }} />
+      <MapMarker hasOutline icon={fire} aria-label="Kiln" stem="medium" colors={{ background: '#FFE9B0', text: '#3D2C00' }} position={{ x: 270, y: 90 }} />
+    </PictureMap>
+  ),
+};

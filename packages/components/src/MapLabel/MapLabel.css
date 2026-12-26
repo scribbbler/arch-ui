@@ -15,11 +15,55 @@
   max-inline-size: var(--map-label-max-width);
 }
 
+/* The spot is placed from here. */
+.superui-map-label:not(.superui-map-placed) {
+  position: relative;
+}
+
 /* The pointer is part of the box, so the edge of the box touches the map. */
 .superui-map-label--top { padding: 0 0 var(--superui-map-label-reach); }
 .superui-map-label--bottom { padding: var(--superui-map-label-reach) 0 0; }
 .superui-map-label--left { padding: 0 var(--superui-map-label-reach) 0 0; }
 .superui-map-label--right { padding: 0 0 0 var(--superui-map-label-reach); }
+
+/* Leaves room for half of the spot, so that the label doesn't cover it. */
+.superui-map-label--spotted {
+  --superui-map-label-off: calc(var(--map-label-spot-size) / 2 + var(--border-width-strong));
+}
+.superui-map-label--spotted.superui-map-label--top { padding-bottom: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--bottom { padding-top: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--left { padding-right: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--right { padding-left: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--top-left { padding: 0 var(--superui-map-label-off) var(--superui-map-label-off) 0; }
+.superui-map-label--spotted.superui-map-label--top-right { padding: 0 0 var(--superui-map-label-off) var(--superui-map-label-off); }
+.superui-map-label--spotted.superui-map-label--bottom-left { padding: var(--superui-map-label-off) var(--superui-map-label-off) 0 0; }
+.superui-map-label--spotted.superui-map-label--bottom-right { padding: var(--superui-map-label-off) 0 0 var(--superui-map-label-off); }
+
+/* ─── Spot ───────────────────────────────────────────────────────────────────── */
+/* Lies on the point of the label, and always has the colors of a chosen label: dark with a light
+   edge in a light theme. */
+
+.superui-map-label__spot {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--map-label-spot-size);
+  block-size: var(--map-label-spot-size);
+  border: var(--border-width-strong) solid var(--map-label-border-selected);
+  border-radius: var(--radius-component-full);
+  background-color: var(--map-label-bg-selected);
+  transform: translate(-50%, -50%);
+}
+
+.superui-map-label__spot--square { border-radius: 0; }
+
+.superui-map-label--top .superui-map-label__spot { inset: 100% auto auto 50%; }
+.superui-map-label--bottom .superui-map-label__spot { inset: 0 auto auto 50%; }
+.superui-map-label--left .superui-map-label__spot { inset: 50% auto auto 100%; }
+.superui-map-label--right .superui-map-label__spot { inset: 50% auto auto 0; }
+.superui-map-label--top-left .superui-map-label__spot { inset: 100% auto auto 100%; }
+.superui-map-label--top-right .superui-map-label__spot { inset: 100% auto auto 0; }
+.superui-map-label--bottom-left .superui-map-label__spot { inset: 0 auto auto 100%; }
+.superui-map-label--bottom-right .superui-map-label__spot { inset: 0 auto auto 0; }
 
 /* ─── Bubble ─────────────────────────────────────────────────────────────────── */
 
@@ -75,6 +119,42 @@
   color: var(--map-label-text-detail);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+/* ─── Sizes ──────────────────────────────────────────────────────────────────── */
+
+.superui-map-label--sm .superui-map-label__bubble {
+  padding: 0 var(--spacing-component-xs);
+}
+
+.superui-map-label--sm .superui-map-label__text {
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+.superui-map-label--sm .superui-map-label__icon svg {
+  inline-size: var(--size-icon-xsmall);
+  block-size: var(--size-icon-xsmall);
+}
+
+.superui-map-label--lg .superui-map-label__bubble {
+  gap: var(--spacing-component-sm);
+  padding: var(--spacing-component-sm) var(--spacing-component-md);
+}
+
+.superui-map-label--lg .superui-map-label__text {
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
+}
+
+.superui-map-label--lg .superui-map-label__detail {
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-map-label--lg .superui-map-label__icon svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* ─── Pointer ────────────────────────────────────────────────────────────────── */
@@ -149,6 +229,27 @@
   color: inherit;
 }
 
+/* ─── Own colors ─────────────────────────────────────────────────────────────── */
+/* A chosen label swaps the two, so it still differs, and is as easy to read. */
+
+.superui-map-label--own-colors {
+  --superui-map-label-fill: var(--superui-own-background);
+  --superui-map-label-edge: var(--superui-own-text);
+}
+
+.superui-map-label--own-colors.superui-map-label--selected {
+  --superui-map-label-fill: var(--superui-own-text);
+  --superui-map-label-edge: var(--superui-own-background);
+}
+
+.superui-map-label--own-colors :is(.superui-map-label__bubble, .superui-map-label__detail) {
+  color: var(--superui-own-text);
+}
+
+.superui-map-label--own-colors.superui-map-label--selected :is(.superui-map-label__bubble, .superui-map-label__detail) {
+  color: var(--superui-own-background);
+}
+
 /* ─── Button ─────────────────────────────────────────────────────────────────── */
 
 .superui-map-label__bubble--button {
@@ -183,15 +284,31 @@
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 
 @media (forced-colors: active) {
+  .superui-map-label .superui-map-label__spot {
+    forced-color-adjust: none;
+    border-color: Canvas;
+    background-color: CanvasText;
+  }
+
   .superui-map-label .superui-map-label__bubble {
     --superui-map-label-fill: Canvas;
     --superui-map-label-edge: CanvasText;
+
+    color: CanvasText;
+  }
+
+  .superui-map-label .superui-map-label__detail {
+    color: inherit;
   }
 
   .superui-map-label--selected .superui-map-label__bubble {
     --superui-map-label-fill: Highlight;
 
     forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .superui-map-label--own-colors.superui-map-label--selected :is(.superui-map-label__bubble, .superui-map-label__detail) {
     color: HighlightText;
   }
 }

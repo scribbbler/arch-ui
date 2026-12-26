@@ -83,6 +83,18 @@
     "fill-muted-hover": {
       "$value": "{color.background.hover}",
       "$type": "color"
+    },
+    "stem-medium": {
+      "$value": "{size.icon.medium}",
+      "$type": "dimension"
+    },
+    "size-dot": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    },
+    "size-dot-small": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
     }
   }
 }

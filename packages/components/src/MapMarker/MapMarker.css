@@ -72,6 +72,10 @@
   block-size: var(--map-marker-stem-short);
 }
 
+.superui-map-marker__needle--medium {
+  block-size: var(--map-marker-stem-medium);
+}
+
 .superui-map-marker__needle--long {
   block-size: var(--map-marker-stem-long);
 }
@@ -173,6 +177,32 @@
   margin-inline-start: var(--map-marker-badge-size);
 }
 
+/* ─── Dots ──────────────────────────────────────────────────────────────────── */
+/* Too small to hold anything. The middle lies on the spot. */
+
+.superui-map-marker--dot .superui-map-marker__body {
+  transform-origin: 50% 50%;
+}
+
+.superui-map-marker--dot .superui-map-marker__head {
+  inline-size: var(--map-marker-size-dot);
+  block-size: var(--map-marker-size-dot);
+  padding: 0;
+}
+
+.superui-map-marker--xxs .superui-map-marker__head {
+  inline-size: var(--map-marker-size-dot-small);
+  block-size: var(--map-marker-size-dot-small);
+}
+
+.superui-map-marker--circle :is(.superui-map-marker__head, .superui-map-marker__edge-head) {
+  border-radius: var(--radius-component-full);
+}
+
+.superui-map-marker--square :is(.superui-map-marker__head, .superui-map-marker__edge-head) {
+  border-radius: 0;
+}
+
 /* ─── Size: sm ──────────────────────────────────────────────────────────────── */
 
 .superui-map-marker--sm .superui-map-marker__head {
@@ -237,6 +267,18 @@
   color: var(--color-text-default);
 }
 
+/* Colors of your own. The edge takes the color of the text, which always stands out from the fill. */
+.superui-map-marker--own-colors {
+  --superui-map-marker-fill: var(--superui-own-background);
+  --superui-map-marker-fill-hover: color-mix(in srgb, var(--superui-own-text) 8%, transparent);
+  --superui-map-marker-casing: var(--superui-own-text);
+}
+
+.superui-map-marker--own-colors .superui-map-marker__head {
+  background-color: var(--superui-own-background);
+  color: var(--superui-own-text);
+}
+
 /* ─── Edge ───────────────────────────────────────────────────────────────────── */
 /* An edge in the opposite color. The marker or its edge shows on any map. It is the whole shape
    again, a little larger and behind the marker, so it has no seams. */
@@ -299,7 +341,7 @@
   z-index: var(--z-semantic-raised);
 }
 
-.superui-map-marker--selected {
+.superui-map-marker--selected:not(.superui-map-marker--own-colors) {
   --superui-map-marker-casing: var(--map-marker-casing);
 }
 

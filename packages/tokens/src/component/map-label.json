@@ -43,6 +43,10 @@
     "shadow": {
       "$value": "{shadow.component.md}",
       "$type": "shadow"
+    },
+    "spot-size": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
     }
   }
 }

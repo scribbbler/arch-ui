@@ -15,6 +15,7 @@ import { MapMarker } from '../../../../packages/components/src/MapMarker';
 import { PlaceMarker } from '../../../../packages/components/src/PlaceMarker';
 import { LocalCafeIcon } from '@superuikit/icons/LocalCafeIcon';
 import { LocalFireDepartmentIcon } from '@superuikit/icons/LocalFireDepartmentIcon';
+import { StarIcon } from '@superuikit/icons/StarIcon';
 import { StorefrontIcon } from '@superuikit/icons/StorefrontIcon';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
@@ -48,6 +49,28 @@ export const Kinds = () => (
     <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 40, y: 236 }} />
     <PlaceMarker kind="entrance" name="Door" position={{ x: 140, y: 236 }} />
     <PlaceMarker size="small" name="Bridge" position={{ x: 235, y: 236 }} />
+  </PictureMap>
+);
+
+const pots = [[30, 40], [64, 120], [120, 52], [150, 118], [196, 30], [214, 150], [262, 66], [58, 210], [128, 226], [190, 262], [268, 226], [300, 130]];
+
+export const Crowded = () => {
+  const [chosen, setChosen] = useState(4);
+  return (
+    <PictureMap>
+      {pots.map(([x, y], i) => i !== chosen && (
+        <MapMarker key={i} hasOutline size={i % 3 ? 'xs' : 'xxs'} shape={i % 3 ? 'circle' : 'square'} aria-label={`${i % 3 ? 'Studio' : 'Clay shop'} ${i + 1}`} position={{ x, y }} onClick={() => setChosen(i)} />
+      ))}
+      <MapMarker hasOutline isSelected label={`${chosen % 3 ? 'Studio' : 'Clay shop'} ${chosen + 1}`} position={{ x: pots[chosen][0], y: pots[chosen][1] }} onClick={() => {}} />
+    </PictureMap>
+  );
+};
+
+export const Looks = () => (
+  <PictureMap>
+    <MapMarker hasOutline label="4.8" aria-label="Studio, 4.8 stars" endEnhancer={<StarIcon />} position={{ x: 60, y: 100 }} />
+    <MapMarker hasOutline label="Open day" colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 170, y: 100 }} />
+    <MapMarker hasOutline aria-label="Kiln" icon={<LocalFireDepartmentIcon />} stem="medium" position={{ x: 275, y: 110 }} />
   </PictureMap>
 );
 
@@ -93,17 +116,30 @@ A big marker is for the places people came for. A quiet one shows what is around
 | **Place marker**<br /><small>`PlaceMarker`</small> | The place helps people find their way, like a café or a bridge. |
 | **Entrance marker**<br /><small>`kind="entrance"`</small> | People need to know which door to use. |
 
+### When there are many places
+
+<Demo><Crowded /></Demo>
+
+Small dots leave the map in view. Use a circle for one kind of place and a square for the other. The chosen one becomes a full marker.
+
 ### Put something in it
 
 - **A short word** if people know the place by name.
 - **A picture** if the kind of place matters more, like a kiln.
 - **A count** on the corner for what is there, like places left.
-- **A long stem** if the marker would cover what it points at.
+- **A star or a few digits** after the word, like 4.8 ★.
+- **A medium or long stem** if the marker would cover what it points at.
 - **The faded look** for places people can't use now.
+
+### Give it your own look
+
+<Demo><Looks /></Demo>
+
+Your own colors are for a few special places, like an open day. Keep the rest black and white, so the special ones stand out.
 
 ## Watch out for
 
-- **Too many markers hide the map.** Show the best ten or so, and more when people zoom in. Zoomed out, use the small dots.
+- **Too many markers hide the map.** Show the best ten or so in full, and the rest as small dots.
 - **Names run into each other.** Leave out the names of quiet places first.
 - **A marker in the middle of a block helps nobody.** Point at the door.
 
@@ -163,6 +199,8 @@ export function StudioMarkers() {
 - If your map places it, get the point that touches the map from `getMapMarkerAnchor`. It is the middle for `PlaceMarker`.
 - With an icon and no label, set `aria-label`.
 - With `badge`, set `badgeLabel`, such as "3 places left".
+- `endEnhancer` isn't read aloud. Put its meaning in `aria-label`.
+- `size="xs"` and `"xxs"` show no label, icon or badge. A label still names the dot.
 - Pass `onClick` to make it a button. Never wrap it in one.
 - Save in `onMoveEnd`, not in `onPositionChange`.
 
@@ -172,6 +210,7 @@ export function StudioMarkers() {
 |------|------|
 | Map marker | `<MapMarker label="Studio" hasOutline />` |
 | Chosen | `<MapMarker isSelected />` |
+| Small dot | `<MapMarker size="xs" shape="square" />` |
 | Faded | `<MapMarker variant="muted" />` |
 | Place marker | `<PlaceMarker name="Café" />` |
 | Entrance marker | `<PlaceMarker kind="entrance" name="North door" />` |
@@ -209,10 +248,13 @@ These are shares of the width and height, from the top left corner.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `label` | `string` |  | Text label displayed on or near the marker. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Controls the marker size. |
+| `size` | `'xxs' \| 'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Controls the marker size. 'xs' and 'xxs' are plain dots of 12 and 8px. |
+| `shape` | `'circle' \| 'square'` | `'circle'` | The shape of a dot. |
 | `variant` | `'default' \| 'active' \| 'muted'` | `'default'` | Visual variant of the marker. 'active' looks like 'default'. To show the chosen marker, use isSelected. |
 | `icon` | `React.ReactNode` |  | Drawn in the marker, before the label. |
-| `stem` | `'pointer' \| 'short' \| 'long' \| 'none'` | `'pointer'` | What joins the marker to the map. Without a stem, the middle of the marker touches the map. |
+| `endEnhancer` | `React.ReactNode` |  | Drawn in the marker, after the label. |
+| `colors` | `{ background: string; text: string }` |  | Your own colors. An outline takes the text color. |
+| `stem` | `'pointer' \| 'short' \| 'medium' \| 'long' \| 'none'` | `'pointer'` | What joins the marker to the map. Without a stem, the middle of the marker touches the map. |
 | `caption` | `string` |  | Text beside the marker, such as the name of a place. |
 | `captionPlacement` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | Where the caption goes. |
 | `badge` | `string \| number` |  | A number or short word on the corner. |
@@ -269,7 +311,7 @@ These are shares of the width and height, from the top left corner.
 - `aria-pressed` follows `isSelected`.
 - Arrow keys move 8px, and 1px with Shift. Escape puts the marker back.
 - `positionText` is announced each time it changes.
-- The area to press is at least 44 by 44px.
+- The area to press is at least 44 by 44px. Dots closer than that overlap, so also show a list.
 
 <h2 id="tokens">Tokens</h2>
 
@@ -277,7 +319,8 @@ These are shares of the width and height, from the top left corner.
 |-------|------|
 | `map-marker-casing` | Edge from `hasOutline` |
 | `map-marker-ring-selected` | Second edge of a selected marker |
-| `map-marker-stem-short`, `map-marker-stem-long` | Length of the stem |
+| `map-marker-size-dot`, `map-marker-size-dot-small` | Small dots |
+| `map-marker-stem-short`, `-medium`, `-long` | Length of the stem |
 | `place-marker-bg`, `place-marker-border` | Fill and edge |
 | `place-marker-size-small`, `-medium`, `-large` | Sizes |
 

@@ -12,6 +12,7 @@ import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { MapLabel } from '../../../../packages/components/src/MapLabel';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { DirectionsWalkIcon } from '@superuikit/icons/DirectionsWalkIcon';
 import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
@@ -32,6 +33,15 @@ export const Labels = () => {
   );
 };
 
+export const Looks = () => (
+  <PictureMap>
+    <MapLabel text="Side door" size="sm" spot="square" position={{ x: 70, y: 70 }} />
+    <MapLabel text="Glaze room" spot="circle" placement="right" position={{ x: 160, y: 60 }} />
+    <MapLabel text="25 min" detail="By bike" size="lg" endEnhancer={<ChevronRightIcon />} position={{ x: 100, y: 190 }} />
+    <MapLabel text="Closed" detail="Till May" spot="circle" colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 250, y: 190 }} />
+  </PictureMap>
+);
+
 <PageHeader />
 
 <Tabs queryString="tab">
@@ -49,6 +59,15 @@ A label says a few words about one spot, like how long a walk takes. It moves to
 | **Free**<br /><small>`center`</small> | The words are about an area, like a park. |
 
 If the words are the name of a place, use a [map marker](./map-markers). If there is more to say than two short lines, open a card next to the map.
+
+### Point at the exact spot
+
+<Demo><Looks /></Demo>
+
+- **A small circle or square** marks the spot, if nothing else on the map does.
+- **Three sizes.** Small for a busy map, large for the one thing people came for.
+- **Something after the words,** like an arrow that says there is more.
+- **Your own colors** for a rare message, like a closed road. Not for every label.
 
 ## Watch out for
 
@@ -105,6 +124,7 @@ export function WalkByTheRiver() {
 |------|------|
 | Attached | `<MapLabel text="12 min" />` |
 | Free | `<MapLabel placement="center" text="Park" />` |
+| With its spot | `<MapLabel spot="circle" text="Glaze room" />` |
 | Chosen | `<MapLabel isSelected text="12 min" />` |
 
 <h2 id="props">Props</h2>
@@ -114,6 +134,10 @@ export function WalkByTheRiver() {
 | `text` | `string` | required | The main line, such as "12 min". |
 | `detail` | `string` |  | A quieter second line, such as "By the river". |
 | `icon` | `React.ReactNode` |  | Drawn before the text. |
+| `endEnhancer` | `React.ReactNode` |  | Drawn after the text. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | How large the label is. |
+| `spot` | `'circle' \| 'square'` |  | Draws a small circle or square on the exact spot. A free label has none. |
+| `colors` | `{ background: string; text: string }` |  | Your own colors. The edge takes the text color. A chosen label swaps the two. |
 | `placement` | `'top' \| 'top-left' \| 'top-right' \| 'bottom' \| 'bottom-left' \| 'bottom-right' \| 'left' \| 'right' \| 'center'` | `'top'` | Where the label sits, seen from its point. 'center' is free, without a pointer. Left is left in every language, as on the map. |
 | `position` | `MapPosition` |  | The point the label belongs to, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
 | `keepInView` | `boolean` | `true` | Moves the label to another side of its point when it would leave the map. Needs a position. |
@@ -148,6 +172,7 @@ export function WalkByTheRiver() {
 | `map-label-bg-selected`, `map-label-border-selected` | The same when selected |
 | `map-label-max-width` | Longest line |
 | `map-label-pointer-size` | Pointer |
+| `map-label-spot-size` | Circle or square on the spot |
 
 <h2 id="release-notes">Release notes</h2>
 

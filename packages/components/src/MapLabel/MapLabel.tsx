@@ -1,9 +1,13 @@
 import React, { forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { placeOnMap, type MapPosition } from '../map-position/mapPosition';
+import { getOwnColorStyle, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
 import { findPlacement, getMapLabelAnchor, keepOnMap, type MapLabelPlacement } from './placement';
 import './MapLabel.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
+
+export type MapLabelSize = 'sm' | 'md' | 'lg';
+export type MapLabelSpot = 'circle' | 'square';
 
 export interface MapLabelProps {
   /** The main line, such as "12 min". */
@@ -12,6 +16,14 @@ export interface MapLabelProps {
   detail?: string;
   /** Drawn before the text. Use an icon from @superuikit/icons. */
   icon?: React.ReactNode;
+  /** Drawn after the text, such as an icon or a few digits. */
+  endEnhancer?: React.ReactNode;
+  /** How large the label is. Defaults to 'md'. */
+  size?: MapLabelSize;
+  /** Draws a small circle or square on the exact spot. A free label has none. */
+  spot?: MapLabelSpot;
+  /** Your own background and text color. The edge takes the text color. Set both. */
+  colors?: OwnColors;
   /** Where the label sits, seen from its point. `center` is free, without a pointer. Defaults to 'top'. */
   placement?: MapLabelPlacement;
   /** The point the label belongs to, in pixels. Leave it out if the map places the label. */
@@ -45,6 +57,10 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
     text,
     detail,
     icon,
+    endEnhancer,
+    size = 'md',
+    spot,
+    colors,
     placement = 'top',
     position,
     keepInView = true,
@@ -56,6 +72,8 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
 ) {
   const rootRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+
+  const checkedRef = useOwnColorCheck('MapLabel', colors, rootRef);
 
   const [sizes, setSizes] = useState<{ label: DOMSize; map: DOMSize } | null>(null);
   const isFollowing = keepInView && position !== undefined;
@@ -88,10 +106,14 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
     if (side === 'center') place = keepOnMap(position, sizes.label, sizes.map);
   }
 
+  const hasSpot = spot !== undefined && side !== 'center';
   const placed = placeOnMap(place, getMapLabelAnchor(side));
   const classes = [
     'superui-map-label',
     `superui-map-label--${side}`,
+    size !== 'md' && `superui-map-label--${size}`,
+    hasSpot && 'superui-map-label--spotted',
+    colors && 'superui-map-label--own-colors',
     isSelected && 'superui-map-label--selected',
     placed.className,
     className,
@@ -111,6 +133,7 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
           </>
         )}
       </span>
+      {endEnhancer && <span className="superui-map-label__icon">{endEnhancer}</span>}
       {POINTED.includes(side) && (
         <svg className="superui-map-label__pointer" viewBox="0 0 16 8" aria-hidden="true">
           <path className="superui-map-label__pointer-fill" d="M0.5 -1.5 V-0.5 L8 7 L15.5 -0.5 V-1.5 Z" />
@@ -121,7 +144,8 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
   );
 
   return (
-    <div ref={rootRef} className={classes} style={placed.style}>
+    <div ref={checkedRef} className={classes} style={getOwnColorStyle(colors, placed.style)}>
+      {hasSpot && <span className={`superui-map-label__spot superui-map-label__spot--${spot}`} aria-hidden="true" />}
       {onClick ? (
         <button
           type="button"

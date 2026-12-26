@@ -9,21 +9,28 @@ import {
 } from '../map-position/mapPosition';
 import { MapText } from '../map-position/MapText';
 import { useMapDrag } from '../map-position/useMapDrag';
+import { getOwnColorStyle, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { DEFAULT_LABELS, type MapMarkerLabels } from './MapMarker.labels';
 import './MapMarker.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type MapMarkerSize = 'sm' | 'md' | 'lg';
+export type MapMarkerSize = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
+export type MapMarkerShape = 'circle' | 'square';
 export type MapMarkerVariant = 'default' | 'active' | 'muted';
-export type MapMarkerStem = 'pointer' | 'short' | 'long' | 'none';
+export type MapMarkerStem = 'pointer' | 'short' | 'medium' | 'long' | 'none';
 
 export interface MapMarkerProps {
   /** Text label displayed on or near the marker. */
   label?: string;
-  /** Controls the marker size. Defaults to 'md'. */
+  /**
+   * Controls the marker size. Defaults to 'md'. 'xs' and 'xxs' are plain dots for a crowded map:
+   * they lie on the spot itself, and the label, icon and badge only name them.
+   */
   size?: MapMarkerSize;
+  /** The shape of a dot, so two kinds of places differ by more than color. Defaults to 'circle'. */
+  shape?: MapMarkerShape;
   /** Visual variant of the marker. Defaults to 'default'. */
   variant?: MapMarkerVariant;
   /** Additional CSS class names. */
@@ -31,6 +38,10 @@ export interface MapMarkerProps {
 
   /** Drawn in the marker, before the label. Use an icon from @superuikit/icons. */
   icon?: React.ReactNode;
+  /** Drawn in the marker, after the label, such as an icon or a few digits. Screen readers don't say it. */
+  endEnhancer?: React.ReactNode;
+  /** Your own background and text color. An outline takes the text color. Set both. */
+  colors?: OwnColors;
   /** What joins the marker to the map. Defaults to 'pointer'. */
   stem?: MapMarkerStem;
   /** Text beside the marker, such as the name of a place. */
@@ -69,6 +80,9 @@ export interface MapMarkerProps {
   labels?: Partial<MapMarkerLabels>;
 }
 
+/** Too small to hold anything. */
+const isDotSize = (size?: MapMarkerSize) => size === 'xs' || size === 'xxs';
+
 /* ─── Anchor ─────────────────────────────────────────────────────────────────── */
 
 /**
@@ -78,8 +92,8 @@ export interface MapMarkerProps {
  * @example
  * const { x, y } = getMapMarkerAnchor(); // 0.5 and 1: the middle of the bottom edge
  */
-export function getMapMarkerAnchor({ stem = 'pointer' }: Pick<MapMarkerProps, 'stem'> = {}): MapAnchor {
-  return stem === 'none' ? CENTER : { x: 0.5, y: 1 };
+export function getMapMarkerAnchor({ stem = 'pointer', size }: Pick<MapMarkerProps, 'stem' | 'size'> = {}): MapAnchor {
+  return stem === 'none' || isDotSize(size) ? CENTER : { x: 0.5, y: 1 };
 }
 
 /* ─── Drawing ────────────────────────────────────────────────────────────────── */
@@ -137,7 +151,10 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
     variant = 'default',
     className,
     icon,
-    stem = 'pointer',
+    shape = 'circle',
+    endEnhancer,
+    colors,
+    stem: wantedStem = 'pointer',
     caption,
     captionPlacement = 'bottom',
     badge,
@@ -160,6 +177,7 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const hintId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const checkedRef = useOwnColorCheck('MapMarker', colors, rootRef);
   const buttonRef = useRef<HTMLButtonElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
 
@@ -178,19 +196,23 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
     onMoveEnd: (to) => onMoveEnd?.(to),
   });
 
-  const isCircle = Boolean(icon) && !label;
-  const isCurved = isCircle || (!icon && (label ?? '').length < 2);
+  const isDot = isDotSize(size);
+  const stem = isDot ? 'none' : wantedStem;
+  const isCircle = Boolean(icon) && !label && !endEnhancer;
+  const isCurved = isCircle || (!icon && !endEnhancer && (label ?? '').length < 2);
   const isButton = Boolean(onClick) || canMove;
   const isLifted = isDragging || isMoving;
-  const placed = placeOnMap(position, getMapMarkerAnchor({ stem }));
+  const placed = placeOnMap(position, getMapMarkerAnchor({ stem, size }));
   const name = ariaLabel || joinWords([label, caption, badgeLabel ?? badge]) || labels.marker;
 
   const classes = [
     'superui-map-marker',
     `superui-map-marker--${size}`,
     `superui-map-marker--${variant}`,
-    isCircle && 'superui-map-marker--icon-only',
-    badge !== undefined && 'superui-map-marker--badged',
+    isDot && `superui-map-marker--dot superui-map-marker--${shape}`,
+    isCircle && !isDot && 'superui-map-marker--icon-only',
+    colors && 'superui-map-marker--own-colors',
+    badge !== undefined && !isDot && 'superui-map-marker--badged',
     hasOutline && 'superui-map-marker--outlined',
     isSelected && 'superui-map-marker--selected',
     isLifted && 'superui-map-marker--lifted',
@@ -209,10 +231,11 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
         <Edge kind="inner" stem={stem} isCurved={isCurved} />
         <Stem stem={stem} isCurved={isCurved} className="superui-map-marker__stem" />
         <span className="superui-map-marker__head superui-map-marker__head--rounded">
-          {icon && <span className="superui-map-marker__icon" aria-hidden="true">{icon}</span>}
-          {label && <span className="superui-map-marker__label">{label}</span>}
+          {icon && !isDot && <span className="superui-map-marker__icon" aria-hidden="true">{icon}</span>}
+          {label && !isDot && <span className="superui-map-marker__label">{label}</span>}
+          {endEnhancer && !isDot && <span className="superui-map-marker__icon" aria-hidden="true">{endEnhancer}</span>}
         </span>
-        {badge !== undefined && <span className="superui-map-marker__badge"><bdi>{badge}</bdi></span>}
+        {badge !== undefined && !isDot && <span className="superui-map-marker__badge"><bdi>{badge}</bdi></span>}
       </span>
       {caption && <MapText placement={captionPlacement}>{caption}</MapText>}
     </>
@@ -220,9 +243,9 @@ const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
 
   return (
     <div
-      ref={rootRef}
+      ref={checkedRef}
       className={classes}
-      style={placed.style}
+      style={getOwnColorStyle(colors, placed.style)}
       {...(!isButton && { role: 'img', 'aria-label': name })}
     >
       {isButton ? (

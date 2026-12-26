@@ -1,0 +1,10 @@
+{
+  "allow": {
+    "MapMarker.css | .superui-map-marker--own-colors | --superui-map-marker-fill | unknown token | var(--superui-own-background)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
+    "MapMarker.css | .superui-map-marker--own-colors | --superui-map-marker-fill-hover | unknown token | var(--superui-own-text)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
+    "MapMarker.css | .superui-map-marker--own-colors | --superui-map-marker-fill-hover | raw colour | color-mix(in srgb, var() 8%, transparent)": "A share of the text color people bring. No token can know that color.",
+    "MapMarker.css | .superui-map-marker--own-colors | --superui-map-marker-casing | unknown token | var(--superui-own-text)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
+    "MapMarker.css | .superui-map-marker--own-colors .superui-map-marker__head | background-color | unknown token | var(--superui-own-background)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
+    "MapMarker.css | .superui-map-marker--own-colors .superui-map-marker__head | color | unknown token | var(--superui-own-text)": "Colors people bring, set by getOwnColorStyle. See decision 0042."
+  }
+}

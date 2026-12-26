@@ -1033,6 +1033,7 @@
   --map-label-max-width: var(--size-column-medium);
   --map-label-radius: var(--radius-component-md);
   --map-label-shadow: var(--shadow-component-md);
+  --map-label-spot-size: var(--size-mark-large);
   --map-marker-shadow: var(--shadow-component-lg);
   --map-marker-stem-width: var(--size-track-medium);
   --map-marker-max-width: var(--size-container-xxsmall);
@@ -1054,6 +1055,9 @@
   --map-marker-fill-hover: var(--color-background-inverse-hover);
   --map-marker-fill-muted: var(--color-background-muted);
   --map-marker-fill-muted-hover: var(--color-background-hover);
+  --map-marker-stem-medium: var(--size-icon-medium);
+  --map-marker-size-dot: var(--size-mark-large);
+  --map-marker-size-dot-small: var(--size-mark-medium);
   --map-route-stroke: var(--color-accent-border);
   --map-route-stroke-other: var(--color-border-control);
   --map-route-casing: var(--color-background-default);
@@ -2386,6 +2390,7 @@
   --map-label-max-width: var(--size-column-medium);
   --map-label-radius: var(--radius-component-md);
   --map-label-shadow: var(--shadow-component-md);
+  --map-label-spot-size: var(--size-mark-large);
   --map-marker-shadow: var(--shadow-component-lg);
   --map-marker-stem-width: var(--size-track-medium);
   --map-marker-max-width: var(--size-container-xxsmall);
@@ -2407,6 +2412,9 @@
   --map-marker-fill-hover: var(--color-background-inverse-hover);
   --map-marker-fill-muted: var(--color-background-muted);
   --map-marker-fill-muted-hover: var(--color-background-hover);
+  --map-marker-stem-medium: var(--size-icon-medium);
+  --map-marker-size-dot: var(--size-mark-large);
+  --map-marker-size-dot-small: var(--size-mark-medium);
   --map-route-stroke: var(--color-accent-border);
   --map-route-stroke-other: var(--color-border-control);
   --map-route-casing: var(--color-background-default);
