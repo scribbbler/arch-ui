@@ -22,4 +22,4 @@ Material Symbols by Google, Apache License 2.0 (https://github.com/google/materi
 
 ## Font
 
-Inter, SIL Open Font License 1.1 (https://github.com/rsms/inter). Include the full licence text if the font file ships with a package.
+Inter, SIL Open Font License 1.1 (https://github.com/rsms/inter). The website and Storybook serve the font themselves, with the full licence text. Include that text too if the font file ever ships with a package.
