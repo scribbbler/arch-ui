@@ -27,46 +27,46 @@ export const Search = (props) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <FormControl><FormLabel>Full name</FormLabel><Input autoComplete="name" /></FormControl>
 </Demo>
 
-## Pick it when
+## When to use
 
 The answer fits on one line, and people know it by heart.
 
-### When something else fits better
+### When to use something else
 
-| People need to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Write more than a line | [Textarea](/components/textarea) |
 | Pick from a list | [Select](/components/select) or [Combobox](/components/combobox) |
-| Type a date or a code with a fixed shape | [Typing format](/components/input-mask) |
+| Type a date or a code with a fixed shape | [Input mask](/components/input-mask) |
 | Enter a phone number | [Phone input](/components/phone-input) |
 
-## Make it helpful
+## Behavior
 
-### Let people start over
+### Clear button
 
 A clear button shows up as soon as there is text.
 
 <Demo><Search /></Demo>
 
-### Let people check their password
+### Password
 
 <Demo>
   <FormControl><FormLabel>Password</FormLabel><Input type="password" autoComplete="current-password" revealable defaultValue="celadon-9" /></FormControl>
 </Demo>
 
-### Show that you're looking something up
+### Loading
 
 People can keep typing while it loads.
 
 <Demo><Search loading /></Demo>
 
-### Add a hint of what goes in
+### Leading and trailing content
 
 A sign before or after the text saves a question.
 
@@ -74,20 +74,94 @@ A sign before or after the text saves a question.
   <FormControl><FormLabel>Price of the mug</FormLabel><Input leftElement="€" inputMode="decimal" defaultValue="24" /></FormControl>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Gray example text disappears** when people start typing. Put anything they need below the field.
-- **Small fields are hard to tap.** Use the standard size or larger on phones.
-- **Long text gets cut off** at the end of the field. People have to scroll inside it.
+- **Put anything people need below the field.** Gray example text disappears when they start typing.
+- **Use the medium size or larger on phones.** Small fields are hard to tap.
+- **Use a textarea for long text.** An input cuts it off at the end, and people have to scroll inside it.
 
-## Make it work for everyone
+## Accessibility
 
 - **Always give it a name people can see.** Use a [form field](/components/form-field).
 - **Let the browser help.** Say what kind of answer it is, and phones show the right keys and fill it in.
 
-## Choose the words
+## Related components
+
+- [Textarea](/components/textarea): several lines of text
+- [Select](/components/select): one choice from a list
+- [Search field](/components/search-field): a field for searching
+- [Form field](/components/form-field): the label, hint and error around a field
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A box people type in. An icon can sit at either end, and a Clear or Show button at the far end. The label and the hint come from the [form field](/components/form-field) around it.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Extra small (xs)': '.superui-input.superui-input--xs',
+    'Small (sm)': '.superui-input.superui-input--sm',
+    'Medium (md)': '.superui-input.superui-input--md',
+    'Large (lg)': '.superui-input.superui-input--lg',
+  }}
+  columns={{
+    Height: 'block-size',
+    'Side padding': 'padding-inline',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Corners: 'border-radius',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="State"
+  rows={{
+    'Empty or filled': '.superui-input',
+    Hover: '.superui-input:hover',
+    Success: '.superui-input.superui-input--positive',
+    Error: '.superui-input[aria-invalid="true"]',
+    'Read-only': '.superui-input:read-only',
+    Disabled: '.superui-input:disabled',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Border: 'border-color',
+  }}
+/>
+
+## States
+
+| State | Look |
+|-------|------|
+| Clicked or typing | 2px outline in the accent color |
+| Reached with Tab | Focus ring outside the field |
+| Error, success | Red or green outline |
+| Read-only | Gray, thin outline, normal text |
+| Disabled | Gray, no outline, faint text |
+
+`loading` replaces `complete`, which replaces `incomplete`, which replaces `rightElement`.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Use one to three words for the name. Leave out "Enter your".
+
+- Capitalize only the first word, and leave off the colon.
+- Put an example in the hint, like "mia@kiln.example".
 
 | Instead of | Write |
 |------------|-------|
@@ -95,9 +169,9 @@ Use one to three words for the name. Leave out "Enter your".
 | E-mail address: | Email |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -114,15 +188,15 @@ export function EmailField() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Set `type`, `autoComplete` and `inputMode`, so phones show the right keys.
 - Never put a button in `leftElement` or `rightElement`. They are hidden from screen readers. Join a button with `FieldGroup`.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>Search</h3>
+### Search
 
 ```tsx
 <Input
@@ -135,13 +209,13 @@ export function EmailField() {
 />
 ```
 
-<h3>Password</h3>
+### Password
 
 ```tsx
 <Input type="password" autoComplete="current-password" revealable />
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -161,54 +235,26 @@ export function EmailField() {
 
 Other `<input>` attributes go to the input.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Height | Text |
-|------|--------|------|
-| `xs` | 28px | 12px |
-| `sm` | 36px | 14px |
-| `md` | 48px | 16px |
-| `lg` | 56px | 18px |
-
-<h2 id="states">States</h2>
-
-| State | Look |
-|-------|------|
-| Clicked or typing | 2px outline in the accent color |
-| Reached with Tab | Focus ring outside the field |
-| Error, success | Red or green outline |
-| Read-only | Gray, thin outline, normal text |
-| Disabled | Gray, no outline, faint text |
-
-`loading` replaces `complete`, which replaces `incomplete`, which replaces `rightElement`.
-
-<h2 id="limits">Known limits</h2>
-
-- The clear and show password buttons are 28px, below the 44px target for touch.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The clear and show password buttons come after the field in the tab order. Clearing keeps the focus in the field.
 - The show password button keeps its name, and says whether it is pressed.
 - While loading, the description ends with "Loading".
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `color-field-*` | Fill, outline, text and icons |
-| `size-control-*` | Height |
-| `spacing-field-padding-x` | Space at both ends |
-| `radius-component-md` | Corners |
+- The clear and show password buttons are 28px, below the 44px target for touch.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `revealable` and `labels`
-- `clearable` works without `value`, shows next to a status icon, and can be reached with Tab
-- Fixed `onChange` being called twice when people clear the field
-- Setting `value` back to `undefined` empties the field
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

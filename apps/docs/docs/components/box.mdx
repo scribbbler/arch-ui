@@ -19,49 +19,86 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Box padding="spacing-layout-content-gap" background="color-background-muted" radius="radius-component-md">Bring an apron, and clothes that may get dirty.</Box></Demo>
 
 A box has no look of its own. You choose what it gives.
 
-## When to use it
+## When to use
 
 Use it when nothing else fits. Most of the time something does.
 
-| You want to | Use |
-|-------------|-----|
+| Need | Use |
+|------|-----|
 | Show one thing with a picture and a title | [Card](/components/card) |
 | Tell people something important | [Alert](/components/alert) |
 | Put space between things | [Stack](/components/stack) |
 
-## Make it helpful
+## Behavior
 
-### Use more space on a wide screen
+### Responsive spacing
 
 On a phone, every bit of width counts. Give the box less space there.
 
 <Demo><Box padding={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap'}} background="color-background-muted" radius="radius-component-md">Make the window wider or narrower to see it change.</Box></Demo>
 
-### Keep lines short
+### Maximum width
 
 Long lines are hard to read. Give the box a widest size, and a text color that goes with its background.
 
 <Demo><Box maxWidth="size-container-small" padding="spacing-layout-content-gap" background="color-background-inverse" color="color-text-inverse" radius="radius-component-md">Your pots are dry. We fire them on Thursday, and you can pick them up on Friday.</Box></Demo>
 
-## Watch out for
+## Best practices
 
-- **A box in a box in a box.** Two are enough.
-- **Text on a colored box.** Pick a text color that goes with it.
+- **Nest two boxes at most.**
+- **Match the text color** to the background of the box.
 
-## Make it work for everyone
+## Accessibility
 
 A box means nothing to a screen reader. If it holds a part of the page, the person building it can say so.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Stack and inline](/components/stack): puts even space between things
+- [Grid](/components/grid): puts things in columns
+- [Card](/components/card): things that belong together, in one box
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A box has no look until you give it one. Its padding, border, corners and background come from the tokens you name in its props, and [Design tokens](/foundations/design-tokens) lists them.
+
+## Screen sizes
+
+Every prop with `Responsive` takes one value, or a value from each screen size up.
+
+| Name | From | Usually |
+|------|------|---------|
+| `base` | 0 | A phone |
+| `small` | 480px | A big phone, or a phone on its side |
+| `medium` | 600px | A small tablet |
+| `large` | 768px | A tablet |
+| `xlarge` | 1024px | A laptop |
+| `xxlarge` | 1280px | A wide screen |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+A box has no words of its own. Write what's inside it as you would on the page, and keep lines short enough to read.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -80,7 +117,7 @@ export function Note() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Pass names of tokens, without `var()`. Pixels and colors don't work. Sizes also take `'full'` and `'fit'`, and places take `'0'`.
 - With `position="absolute"`, give the box around it `position="relative"`.
@@ -88,9 +125,9 @@ export function Note() {
 - Set `as` when the box means something: `as="section"`.
 - In a box with a `padding`, set `padding` on a box inside it too. See the limits.
 
-<h2 id="examples">Examples</h2>
+## Examples
 
-<h3>A box that is its own screen</h3>
+### Container box
 
 In a narrow panel, the width of the screen says little. With `isContainer`, things inside follow the width of the box.
 
@@ -100,7 +137,7 @@ In a narrow panel, the width of the screen says little. With `isContainer`, thin
 </Box>
 ```
 
-<h3>A note on a picture</h3>
+### Text on a picture
 
 ```tsx
 <Box position="relative" width="full" maxWidth="size-container-small">
@@ -111,20 +148,7 @@ In a narrow panel, the width of the screen says little. With `isContainer`, thin
 </Box>
 ```
 
-<h2 id="screen-sizes">Screen sizes</h2>
-
-Every prop with `Responsive` takes one value, or a value from each screen size up.
-
-| Name | From | Usually |
-|------|------|---------|
-| `base` | 0 | A phone |
-| `small` | 480px | A big phone, or a phone on its side |
-| `medium` | 600px | A small tablet |
-| `large` | 768px | A tablet |
-| `xlarge` | 1024px | A laptop |
-| `xxlarge` | 1280px | A wide screen |
-
-<h2 id="props">Props</h2>
+## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -156,22 +180,24 @@ Every prop with `Responsive` takes one value, or a value from each screen size u
 
 Other HTML attributes go to the root element.
 
-<h2 id="limits">Known limits</h2>
-
-- A box with `isContainer` doesn't grow with its content. It needs a width from what is around it.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It has no role. Give it one with `as`, such as `section` or `aside`, and a name.
 
-<h2 id="release-notes">Release notes</h2>
+## Known limits
 
-<h3>Unreleased</h3>
+- A box with `isContainer` doesn't grow with its content. It needs a width from what is around it.
 
-- Added `color`, sizes such as `width` and `minHeight`, and `position` with its places
-- Added a value for each screen size, and `isContainer`
-- Fixed a `Box` in a `Box` taking over the outer one's padding, colors, border and shadow
-- HTML attributes are passed on, and `style` no longer removes the look
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

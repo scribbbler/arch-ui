@@ -32,7 +32,7 @@ export const Show = ({label, children}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Show label="Delete recipe">{(isOpen, close) => (
@@ -42,14 +42,14 @@ export const Show = ({label, children}) => {
 
 A dialog stops people for a moment. Use it only when that's worth it.
 
-## Pick the buttons
+## Types
 
-| Buttons | Pick it when |
-|---------|--------------|
-| **One** | There is news people have to see, and nothing to choose |
-| **Two** | People go ahead, or go back. This is the usual one. |
-| **Three** | There are two ways to go ahead, such as "Save" and "Don't save" |
-| **Red** | Going ahead removes something |
+| Type | When to use |
+|------|-------------|
+| **One button** | There is news people have to see, and nothing to choose |
+| **Two buttons** | People go ahead, or go back. This is the usual one. |
+| **Three buttons** | There are two ways to go ahead, such as "Save" and "Don't save" |
+| **Danger** | Going ahead removes something |
 
 <Demo>
   <Show label="One button">{(isOpen, close) => (
@@ -60,17 +60,17 @@ A dialog stops people for a moment. Use it only when that's worth it.
   )}</Show>
 </Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A form, or more than a few lines | [Modal](/components/modal) |
 | News that doesn't need an answer | [Toast](/components/toast) or [Snackbar](/components/snackbar) |
 | Something about one part of the page | [Popover](/components/popover) |
 
-## Make it helpful
+## Behavior
 
-### Ask from the corner
+### Corner placement
 
 If the answer can wait, put the question in a corner. People keep working, and answer when they like.
 
@@ -80,7 +80,7 @@ If the answer can wait, put the question in a corner. People keep working, and a
   )}</Show>
 </Demo>
 
-### Keep the page in view
+### Top and bottom placement
 
 At the top or the bottom, a dialog leaves the middle of the page free. That helps when the question is about what people see there.
 
@@ -90,25 +90,101 @@ At the top or the bottom, a dialog leaves the middle of the page free. That help
   )}</Show>
 </Demo>
 
-### Add an icon or a picture
+### Icons and pictures
 
 An icon says what kind of question it is. A picture suits good news. Leave both out when they add nothing.
 
-## Watch out for
+## Best practices
 
-- **Too many dialogs** teach people to press the button without reading.
-- **A dialog in the corner is easy to miss.** Don't use it for something people must answer.
-- **On a phone** the buttons are below each other, with the main one on top.
+- **Use few dialogs.** Too many teach people to press the button without reading.
+- **Use the corner only for questions that can wait.** A dialog there is easy to miss.
+- **Check it on a phone.** The buttons are below each other there, with the main one on top.
 
-## Make it work for everyone
+## Accessibility
 
 - People can always leave with the Escape key.
 - For a dangerous question, let the keyboard start on the safe button.
 - The icon isn't read out loud, so the title must say it all.
 
-## Choose the words
+## Related components
+
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Sheet](/components/sheet): a panel that comes up from the bottom
+- [Popover](/components/popover): a small panel beside a button
+- [Toast](/components/toast): a short message that goes away by itself
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A title, a short message, and one to three buttons. A picture or an icon above the title is optional.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Extra small (xsmall)': '.superui-dialog.superui-dialog--xsmall',
+    Small: '.superui-dialog.superui-dialog--small',
+    Medium: '.superui-dialog',
+    Large: '.superui-dialog.superui-dialog--large',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Padding: 'padding',
+    'Space between parts': 'gap',
+    Corners: 'border-radius',
+  }}
+/>
+
+Extra small is for a few words and one button.
+
+On a window under 600px wide it leaves 16px at each side. The picture is 240px high, and gives up height in a low window. Long text scrolls, and the title and buttons stay.
+
+## Text
+
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-dialog .superui-dialog__title',
+    Message: '.superui-dialog .superui-dialog__body',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-dialog',
+    Danger: '.superui-dialog.superui-dialog--danger',
+  }}
+  columns={{
+    Background: 'background-color',
+    Text: 'color',
+    Icon: '.superui-dialog__icon => color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 The title is the question. The main button repeats its verb.
+
+- Name the thing in the title, so people know which recipe goes away.
+- In the text, say what people lose, and if they can get it back.
 
 | Instead of | Write |
 |------------|-------|
@@ -116,9 +192,9 @@ The title is the question. The main button repeats its verb.
 | Yes / No | Delete recipe / Keep it |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -151,23 +227,23 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always close it yourself in `onConfirm` and `onAlternative`. Only Cancel, Escape and a click outside call `onClose`.
 - Set `initialFocus="cancel"` when the text has a link and the question is dangerous. Without a link, Cancel has focus first anyway.
 - Always give a `picture` an `alt` text, or an empty one if it is decorative.
 - Never use `isBlocking={false}` for a question people must answer.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
 | One button | `showCancel={false}` |
 | Two buttons | Nothing extra |
 | Three buttons | `alternativeLabel` and `onAlternative` |
-| Red | `variant="danger"` |
-
-<h2 id="props">Props</h2>
+| Danger | `variant="danger"` |
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -188,43 +264,28 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
 | `initialFocus` | `'first' \| 'cancel' \| 'confirm' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
 | `className`, `ref` | | | Go to the panel |
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Width |
-|---|---|
-| `xsmall` | 240px. For a few words and one button. |
-| `small` | 320px |
-| `medium` | 480px |
-| `large` | 640px |
-
-On a window under 600px wide it leaves 16px at each side. The picture is 240px high, and gives up height in a low window. Long text scrolls, and the title and buttons stay.
-
-<h2 id="limits">Known limits</h2>
-
-- With `isBlocking={false}`, the dialog is at the end of the page for the keyboard. Focus goes there when it opens, unless you say `'none'`.
-- A screen reader doesn't say that a dialog with `'none'` has opened. Use [`announce`](/components/announcer) if people should know.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is an `alertdialog` with `aria-modal`. With `isBlocking={false}` it is a `dialog` without it.
 - The title names it, and the text describes it.
 - Focus stays inside, and goes back when it closes.
 - While the main button is busy, focus is on the dialog itself.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `dialog-bg`, `dialog-radius`, `dialog-shadow` | Panel |
-| `dialog-padding`, `dialog-gap`, `dialog-edge` | Space |
-| `dialog-width-xsmall`, `dialog-width-small`, `dialog-width`, `dialog-width-large` | Width |
-| `dialog-icon-size`, `dialog-picture-height` | Icon and picture |
+- With `isBlocking={false}`, the dialog is at the end of the page for the keyboard. Focus goes there when it opens, unless you say `'none'`.
+- A screen reader doesn't say that a dialog with `'none'` has opened. Use [`announce`](/components/announcer) if people should know.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added the places `top` and `bottom`, and the size `xsmall`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

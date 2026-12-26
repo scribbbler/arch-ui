@@ -75,7 +75,7 @@ export const FilteredFirings = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Clays />
@@ -83,16 +83,16 @@ export const FilteredFirings = () => {
 
 A table lines facts up, so people can look down a column and across a row.
 
-## Pick the lines
+## Lines
 
-| Lines | Choose them when |
-|-------|------------------|
-| **Between rows** | People read across. Not sure which to pick? Start here. |
-| **Between columns** | People read down, like a list of prices. |
-| **Everywhere** | Some cells cover two rows or columns, like a class schedule. |
+| Lines | When to use |
+|-------|-------------|
+| **Horizontal** | People read across. Not sure which to pick? Start here. |
+| **Vertical** | People read down, like a list of prices. |
+| **Grid** | Some cells cover two rows or columns, like a class schedule. |
 | **None** | The table is tiny, or every other row has a tint. |
 
-### Everywhere
+### Grid
 
 <Demo>
   <Table caption="Classes this week" lines="grid">
@@ -105,17 +105,17 @@ A table lines facts up, so people can look down a column and across a row.
   </Table>
 </Demo>
 
-### When something else fits better
+## When to use something else
 
-| What people do | Use |
-|----------------|-----|
+| Situation | Use |
+|-----------|-----|
 | Search, filter by numbers or dates, or pick many rows | [Data table](/components/data-table) |
 | Read one fact about each thing | [List](/components/list) |
 | See how a number changes | A [chart](/components/charts) |
 
-## Make it helpful
+## Behavior
 
-### Let people sort
+### Sorting
 
 Press a column name. The arrow shows which way the rows go. A third press puts them back.
 
@@ -125,7 +125,7 @@ Press a column name. The arrow shows which way the rows go. A third press puts t
 
 The names stay in view while the rows scroll.
 
-### Let people filter a column
+### Column filter
 
 The button beside a column name opens a list. The number on it says how many are chosen. Use it for columns where the same few words come back.
 
@@ -133,7 +133,7 @@ The button beside a column name opens a list. The number on it says how many are
   <FilteredFirings />
 </Demo>
 
-### Say when rows are on their way
+### Loading
 
 <Demo>
   <Table caption="Bookings" isLoading>
@@ -142,7 +142,7 @@ The button beside a column name opens a list. The number on it says how many are
   </Table>
 </Demo>
 
-### Say why there are none
+### Empty state
 
 <Demo>
   <Table caption="Bookings">
@@ -155,20 +155,98 @@ The button beside a column name opens a list. The number on it says how many are
   </Table>
 </Demo>
 
-## Watch out for
+## Best practices
 
-- **Wide tables scroll sideways on a phone.** Put the most useful column first. It can stay in view while the rest moves.
-- **A long table loses people.** After about 50 rows, let them search with a data table.
-- **A tint alone says nothing.** If a row is selected, show a checked box too.
+- **Put the most useful column first.** Wide tables scroll sideways on a phone, and it can stay in view while the rest moves.
+- **Use a data table after about 50 rows,** so people can search.
+- **Show a checked box on a selected row.** A tint alone says nothing.
 
-## Make it work for everyone
+## Accessibility
 
 - **Name every table.** The line above it is read aloud first, so people know if they want the rest.
 - **Name every column,** even one that only holds buttons.
 - People can scroll a table with the arrow keys, and sort it with Enter.
 - **If a filter leaves nothing,** say so, and keep the column names. People need the button to take the filter out.
 
-## Choose the words
+## Related components
+
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [List](/components/list): a simple list of things
+- [Table data](/components/table-data): sorts, filters and splits rows
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A header row, the rows, and an optional footer row. A caption above says what the table shows.
+
+## Sizes
+
+`Table` and `TableGrid`:
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Small (sm)': '.superui-table.superui-table--sm',
+    'Medium (md)': '.superui-table',
+    'Large (lg)': '.superui-table.superui-table--lg',
+  }}
+  columns={{
+    'Cell, above and below': '.superui-tr .superui-td => padding-block',
+    'Cell, sides': '.superui-tr .superui-td => padding-inline',
+    'Font size': '.superui-tr .superui-td => font-size',
+  }}
+/>
+
+| Size | `Table` and `TableGrid`, above and below | `TableSemantic`, all around |
+|------|------|------|
+| Small | `sm`, 8px | `compact`, 12px |
+| Medium | `md`, 12px | `default`, 16px |
+| Large | `lg`, 16px | `spacious`, 24px |
+
+`Table` and `TableGrid` have 16px at the sides of a cell. All sizes but `spacious` follow the density setting.
+
+## Text
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-table .superui-thead .superui-tr .superui-th',
+    Cell: '.superui-table .superui-tbody .superui-tr .superui-td',
+    Caption: '.superui-table .superui-table__caption',
+  }}
+  columns={{
+    Color: 'color',
+    Weight: 'font-weight ?? Regular',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Row"
+  rows={{
+    Selected: '.superui-table .superui-tbody .superui-tr.superui-tr--selected',
+    'Any other row': '.superui-table .superui-tbody .superui-tr',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+  }}
+/>
+
+Every second row of a striped table, the header line and the selection line have tokens of their own, under Tokens.
+
+## Tokens
+
+<TokenTable components="Table, TableSemantic, TableGrid" />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Keep column names to one or two words. Put the unit there, not in every cell.
 
@@ -179,9 +257,9 @@ Keep column names to one or two words. Put the unit there, not in every cell.
 | N/A | Leave it empty, or say why |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -240,7 +318,7 @@ const kilns = filters.kiln?.type === 'category' ? filters.kiln.in : [];
 </Th>
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always set `caption`, and `scope` on every `Th`.
 - Set `maxHeight` together with `isHeaderPinned`. A header can only stay in view when the rows scroll under it.
@@ -249,7 +327,9 @@ const kilns = filters.kiln?.type === 'category' ? filters.kiln.in : [];
 - Never use `isFirstColumnPinned` when a cell in the first column covers several rows.
 - Use `Table` for a table inside a table. The styles of `TableSemantic` reach the inner one.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 There are three simple tables. Start with `Table`.
 
@@ -262,8 +342,6 @@ There are three simple tables. Start with `Table`.
 | Lines between columns | `lines="vertical"` |
 | Lines everywhere | `lines="grid"` |
 | No lines | `lines="none"` |
-
-<h2 id="props">Props</h2>
 
 ### Table
 
@@ -280,7 +358,7 @@ There are three simple tables. Start with `Table`.
 | `isLoading` | `boolean` | `false` | Sets `aria-busy` |
 | `className`, `ref` | | | Go to the `<table>`, like other HTML attributes |
 
-### Its parts
+### Parts
 
 | Part | Props |
 |------|-------|
@@ -317,23 +395,7 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 
 `TableGridHeader` takes `sort` and `onSort`. It and `TableGridCell` take `colSpan` and `rowSpan`.
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | `Table` and `TableGrid`, above and below | `TableSemantic`, all around |
-|------|------|------|
-| Small | `sm`, 8px | `compact`, 12px |
-| Medium | `md`, 12px | `default`, 16px |
-| Large | `lg`, 16px | `spacious`, 24px |
-
-`Table` and `TableGrid` have 16px at the sides of a cell. All sizes but `spacious` follow the density setting.
-
-<h2 id="limits">Known limits</h2>
-
-- `Table` draws no double line under a cell that covers the last two, three, or four rows. For more, it does.
-- A scrolling table has no fade at the edge in `TableSemantic` and `TableGrid`.
-- `TableGrid` keeps `role="grid"` by default, so set `role="table"` for facts people read.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - `Table` and `TableSemantic` are real HTML tables. `Table` always has a `<caption>`.
 - A header people can sort by holds a real button. `aria-sort` is on the header cell.
@@ -343,20 +405,22 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 - Selected and marked rows have an outline or bar in high contrast mode.
 - In `TableGrid` with `hasCellNavigation`, Tab stops once. Arrow keys move, Home and End go to the ends of a row, and Ctrl with them to the first or last cell. Enter goes into a cell, and Escape comes back.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `table-border`, `table-divider`, `table-radius` | Frame, lines, and corners |
-| `table-header-text`, `table-header-weight` | Header words |
-| `table-padding-x`, `table-padding-y-small`, `-medium`, `-large` | Space in the cells |
-| `table-row-striped`, `table-row-selected` | Tint of every other row, and of a selected one |
-| `table-row-layer-hover`, `table-row-layer-active` | Layer over a row under the pointer, and while pressed |
-| `table-marker`, `table-marker-width` | Bar on a marked row |
+- `Table` draws no double line under a cell that covers the last two, three, or four rows. For more, it does.
+- A scrolling table has no fade at the edge in `TableSemantic` and `TableGrid`.
+- `TableGrid` keeps `role="grid"` by default, so set `role="table"` for facts people read.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Table, TableSemantic, TableGrid" />
 
 </TabItem>
 </Tabs>
