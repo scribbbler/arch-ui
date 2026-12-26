@@ -42,7 +42,12 @@ describe('Tag on a photo, after the label and with a width', () => {
     ['light', 'strong'], ['dark', 'soft'],
   ] as const)('stands out on black in %s mode', (theme, emphasis) => {
     const { rerender } = render(<Tag isOnPhoto emphasis={emphasis}>Raku</Tag>);
-    const read = () => contrast('#000000', [resolveStyle(root(), 'background-color'), resolveStyle(root(), 'border-color')], theme);
+    const read = () => {
+      const edge = resolveStyle(root(), 'border-color').replace(/currentcolor/i, resolveStyle(root(), 'color'));
+      return contrast('#000000', [resolveStyle(root(), 'background-color'), edge], theme);
+    };
+    expect(read()).toBeGreaterThanOrEqual(3);
+    rerender(<Tag isOnPhoto emphasis={emphasis} clickable isChecked>Raku</Tag>);
     expect(read()).toBeGreaterThanOrEqual(3);
     rerender(<Tag isOnPhoto variant="primary">Raku</Tag>);
     expect(read()).toBeGreaterThanOrEqual(3);

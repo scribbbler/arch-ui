@@ -149,7 +149,7 @@
   border-color: var(--tag-edge-on-photo);
 }
 
-.superui-tag--on-photo:is(.superui-tag--strong, .superui-tag--primary:not(.superui-tag--soft, .superui-tag--secondary)):not(.superui-tag--checked, .superui-tag--own-colors, .superui-tag--disabled) {
+.superui-tag--on-photo:is(.superui-tag--strong, .superui-tag--primary:not(.superui-tag--soft, .superui-tag--secondary, .superui-tag--checked)):not(.superui-tag--own-colors, .superui-tag--disabled) {
   border-color: var(--tag-edge-on-photo-strong);
 }
 
