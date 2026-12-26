@@ -380,7 +380,9 @@
   inset-block: 0;
   inset-inline-start: 0;
   margin-block: auto;
-  block-size: var(--datepicker-cell-size);
+  /* As high as the circle, which gets smaller with its column. */
+  aspect-ratio: 1;
+  max-block-size: var(--datepicker-cell-size);
   inline-size: 100%;
   background-color: var(--datepicker-cell-bg-range);
   /* The band alone is too light for some people. */
@@ -391,16 +393,18 @@
 .superui-datepicker__day--range-start::before {
   inset-inline-start: 50%;
   inline-size: 50%;
+  aspect-ratio: 1 / 2;
 }
 
 .superui-datepicker__day--range-end::before {
   inset-inline-start: 0;
   inset-inline-end: 50%;
   inline-size: 50%;
+  aspect-ratio: 1 / 2;
 }
 
 .superui-datepicker__day--compact.superui-datepicker__day--in-range::before {
-  block-size: var(--datepicker-cell-size-small);
+  max-block-size: var(--datepicker-cell-size-small);
 }
 
 /* Not chosen yet: the end moves with the mouse or the arrow keys. */
@@ -443,6 +447,11 @@
   /* The band is gone too, so lines above and below join up the range. */
   .superui-datepicker__day--in-range::before {
     border-color: Highlight;
+  }
+
+  /* The chosen days keep their own colors, so the browser leaves their half of the band. */
+  .superui-datepicker__day--selected.superui-datepicker__day--in-range::before {
+    background-color: transparent;
   }
 
   /* The empty outline would cut through those lines. */
