@@ -1,0 +1,110 @@
+.docs-picture {
+  block-size: var(--size-column-small);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--color-background-default);
+  /* Keeps a bar or panel that sticks to the screen inside its picture. */
+  contain: strict;
+  user-select: none;
+}
+
+/* How much smaller it is drawn. A ratio, so there is no token for it. */
+.docs-picture__stage {
+  inline-size: var(--size-container-small);
+  max-inline-size: calc(100% - 2 * var(--spacing-component-xl));
+  zoom: 0.7;
+  display: flex;
+  justify-content: center;
+}
+
+.docs-picture--wide .docs-picture__stage {
+  inline-size: var(--size-container-medium);
+  zoom: 0.55;
+}
+
+.docs-picture--full .docs-picture__stage {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.docs-picture__stage > :where(:not(.superui-button, .superui-icon, svg)) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.docs-picture--full .docs-picture__stage > * {
+  flex: 1 1 100%;
+}
+
+/* An icon in place of something that can't be drawn. */
+.docs-picture__stage > .superui-icon {
+  inline-size: var(--size-media-medium);
+  block-size: var(--size-media-medium);
+}
+
+.docs-picture__stack {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-component-sm);
+}
+
+.docs-picture__stack .superui-tooltip {
+  inline-size: max-content;
+}
+
+.docs-picture__stack--wide {
+  justify-items: stretch;
+  inline-size: 100%;
+}
+
+.docs-picture__row {
+  display: flex;
+  gap: var(--spacing-component-lg);
+  padding-inline-start: var(--spacing-component-xl);
+}
+
+.docs-picture__row > * {
+  flex: 0 0 var(--size-column-small);
+}
+
+.docs-picture__block {
+  inline-size: var(--size-slot-xxlarge);
+  block-size: var(--size-icon-xlarge);
+}
+
+/* Panels sit where they are drawn, not on top of the page. */
+.docs-picture .docs-picture__in-place {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  transform: none;
+  animation: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+.docs-picture__page {
+  position: relative;
+  block-size: var(--size-container-xsmall);
+  background: var(--color-background-muted);
+}
+
+.docs-picture .docs-picture__panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  inline-size: var(--size-column-medium);
+  block-size: 100%;
+  z-index: auto;
+  animation: none;
+  transform: none;
+}
+
+.docs-picture .docs-picture__panel--bottom {
+  inset: auto 0 0;
+  inline-size: 100%;
+  block-size: 75%;
+}
