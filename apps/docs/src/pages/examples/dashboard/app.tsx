@@ -6,8 +6,8 @@ import { ExampleHead } from '../../../components/ExampleSite';
 export default function DashboardApp(): React.ReactElement {
   return (
     <>
-      <ExampleHead id="dashboard" />
       <Dashboard />
+      <ExampleHead id="dashboard" isApp />
     </>
   );
 }

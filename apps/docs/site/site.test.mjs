@@ -425,6 +425,16 @@ test('an example has all its code, and nothing is left over', () => {
   }
 });
 
+test('the accent and density of an example are known before it runs', () => {
+  assert.deepEqual(Object.fromEntries(examples.map(({ id, look }) => [id, look])), {
+    website: { accent: 'teal', density: undefined },
+    'mobile-app': { accent: 'teal', density: undefined },
+    dashboard: { accent: 'teal', density: 'compact' },
+  });
+  for (const { id } of examples)
+    assert.match(readFileSync(path.join(DOCS, `../src/pages/examples/${id}/app.tsx`), 'utf8'), /<\w+ \/>\s+<ExampleHead id="[\w-]+" isApp \/>/);
+});
+
 test('every component in an example leads to a page or a file', () => {
   const ids = allPages.map(({ file }) => file.replace(/\.mdx?$/, '')).map((id) => ({ id, url: `/${id}/` }));
   const found = new Set(examples.flatMap(({ folders }) => folders));

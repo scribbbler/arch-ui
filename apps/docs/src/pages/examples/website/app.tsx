@@ -6,8 +6,8 @@ import { ExampleHead } from '../../../components/ExampleSite';
 export default function WebsiteApp(): React.ReactElement {
   return (
     <>
-      <ExampleHead id="website" />
       <Website />
+      <ExampleHead id="website" isApp />
     </>
   );
 }

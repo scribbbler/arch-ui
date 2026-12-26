@@ -6,8 +6,8 @@ import { ExampleHead } from '../../../components/ExampleSite';
 export default function MobileAppOnly(): React.ReactElement {
   return (
     <>
-      <ExampleHead id="mobile-app" />
       <MobileApp />
+      <ExampleHead id="mobile-app" isApp />
     </>
   );
 }

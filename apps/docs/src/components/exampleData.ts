@@ -8,6 +8,8 @@ export interface Example {
   title: string;
   description: string;
   url: string;
+  /** What its AppProvider sets on the page. */
+  look: { accent: string; density?: string };
   /** Every component it uses, with its page. One without a page has a `file` for AI agents. */
   components: { name: string; url?: string; file?: string }[];
   fileCount: number;

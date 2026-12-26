@@ -6,8 +6,8 @@ import { DemoBar, ExampleHead } from '../../../components/ExampleSite';
 export default function WebsiteFullScreen(): React.ReactElement {
   return (
     <>
-      <ExampleHead id="website" />
       <Website notice={<DemoBar id="website" />} />
+      <ExampleHead id="website" isApp />
     </>
   );
 }

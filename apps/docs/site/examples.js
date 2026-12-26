@@ -5,6 +5,7 @@ import { getPageComponents } from './component-groups.js';
 
 const FOLDER = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/examples');
 const COMPONENT_IMPORT = /^import \{([^}]*)\} from '(?:\.\.\/)+packages\/components\/src\/([\w-]+)';\n/gm;
+const LOOK = /<AppProvider accent="([\w-]+)"(?: density="(\w+)")?>/;
 const IMPORT = /^import (?:[^'"]*? from )?'(\.[^']+)';$/gm;
 
 /** Components that another page explains. The rest have a page of their own, or none yet. */
@@ -60,13 +61,16 @@ function toOwnApp(text) {
 /**
  * The examples, read from the files that run on the site, so that the code and the list of
  * components can't fall behind. `folders` are the components an example uses.
+ * `look` is what its AppProvider sets on the page, so that the built page can have it from the start.
  */
 function readExamples() {
   return examples.map(({ file, ...example }) => {
     const files = [...listFiles(file)];
     const folders = new Set(files.flatMap((name) => [...read(name).matchAll(COMPONENT_IMPORT)].map(([, , folder]) => folder)));
+    const [, accent, density] = read(file).match(LOOK) ?? [];
     return {
       ...example,
+      look: { accent, density },
       url: `/examples/${example.id}/`,
       folders: [...folders].sort((a, b) => a.localeCompare(b)),
       files: files.map((name) => ({ name, code: toOwnApp(read(name)) })),
