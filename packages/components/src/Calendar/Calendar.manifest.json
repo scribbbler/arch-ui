@@ -110,13 +110,34 @@
       "type": "string",
       "default": "undefined",
       "description": "Added to the outer element."
+    },
+    "monthLayout": {
+      "type": "'side' | 'stacked'",
+      "default": "\"side\"",
+      "description": "Where more months go. Stacked, they are below each other, also on a phone."
+    },
+    "cellSize": {
+      "type": "'default' | 'compact'",
+      "default": "\"default\"",
+      "description": "Compact days are 36px high, for a tight space."
+    },
+    "getDayMark": {
+      "type": "(date: Date) => string | null | undefined",
+      "default": "undefined",
+      "description": "Puts a dot under a day. Give the words for it, such as '2 classes', which screen readers say with the day."
+    },
+    "lockedDate": {
+      "type": "'start' | 'end'",
+      "default": "undefined",
+      "description": "For a range. Lets people change only the other date, such as the end of a rental that has begun."
     }
   },
   "usage": {
     "do": [
       "Give it an aria-label.",
       "Use it when choosing a date is the main thing on the page.",
-      "Block days that are full, and say on the page why."
+      "Block days that are full, and say on the page why.",
+      "Say in getDayMark what a dot means."
     ],
     "dont": [
       "Do not use it for a birthday. Let people type that in a Datepicker with allowTyping.",
@@ -145,13 +166,16 @@
     "datepicker-cell-size-small",
     "datepicker-cell-text-selected",
     "datepicker-padding",
+    "radius-component-full",
     "radius-component-md",
     "size-control-large",
     "size-control-medium",
+    "size-control-small",
     "size-control-xsmall",
     "spacing-component-lg",
     "spacing-component-md",
     "spacing-component-sm",
+    "spacing-component-xs",
     "spacing-control-gap",
     "spacing-focus-offset",
     "spacing-inline-xs",

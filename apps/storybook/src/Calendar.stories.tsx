@@ -34,3 +34,9 @@ export const French: Story = { args: { 'aria-label': 'Date du cours', locale: 'f
 export const Range: Story = {
   render: () => <RangeCalendar aria-label="Studio rental" months={2} defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} />,
 };
+
+export const CompactWithMarks: Story = {
+  args: { cellSize: 'compact', getDayMark: (date) => (date.getDay() === 2 ? 'Raku class' : null) },
+};
+
+export const StackedMonths: Story = { args: { months: 3, monthLayout: 'stacked' } };

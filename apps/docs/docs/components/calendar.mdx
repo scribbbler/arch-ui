@@ -56,6 +56,14 @@ A calendar stays open on the page. People see the days next to each other, and w
 
 Blocked days are crossed out. Say on the page why they are blocked. "The studio is closed on Sundays" is enough.
 
+### Mark days
+
+A dot says that something is on that day. Tell people nearby what it means.
+
+<Demo>
+  <Calendar aria-label="Your classes" cellSize="compact" defaultValue={march(12)} getDayMark={(date) => ([10, 17, 24].includes(date.getDate()) ? 'Raku class' : null)} />
+</Demo>
+
 ### Choose from one day to another
 
 People choose the first day, then the last. The days between fill in as they go. If they start with the last day, that works too.
@@ -76,7 +84,7 @@ Put the choices people make most above the calendar. Two or three are enough.
 
 ## Watch out for
 
-- **Two months need room.** On a phone, one month shows.
+- **Two months need room.** On a phone, one month shows. Stacked months always show.
 - **Far away dates are slow to reach.** The lists of months and years help. Typing is faster still.
 
 ## Make it work for everyone
@@ -139,7 +147,11 @@ export function ClassDate() {
 | `isDateBlocked` | `(date) => boolean` | | Days in between that they can't |
 | `locale` | `string` | `lang` of the page | Language, such as `'fr'`. `'en-US'` if the page has none. |
 | `firstDayOfWeek` | `number` | From the locale | 0 for Sunday to 6 for Saturday |
-| `months` | `number` | `1` | Months next to each other |
+| `months` | `number` | `1` | How many months |
+| `monthLayout` | `'side' \| 'stacked'` | `'side'` | Stacked months are below each other, also on a phone |
+| `cellSize` | `'default' \| 'compact'` | `'default'` | Compact days are 36px high |
+| `getDayMark` | `(date) => string \| null` | | Puts a dot under a day. Give words for it, which screen readers say. |
+| `lockedDate` | `'start' \| 'end'` | | For `RangeCalendar`. People change only the other date. |
 | `showMonthLists` | `boolean` | `true` | Lists of months and years |
 | `quickChoices` | `QuickChoice[]` | | `label`, and `value` or a function that gives it |
 | `defaultMonth` | `Date` | This month | Shown first when nothing is chosen |
@@ -162,7 +174,7 @@ export function ClassDate() {
 
 - Only the Gregorian calendar.
 - Dates are in the time zone of the device.
-- A window up to 768px wide shows one month.
+- A window up to 768px wide shows one month, unless they are stacked.
 
 <h2 id="accessibility">Accessibility</h2>
 

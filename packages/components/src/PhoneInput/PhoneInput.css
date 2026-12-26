@@ -357,6 +357,14 @@
   border-color: var(--color-field-border);
 }
 
+.superui-phone-input--one-country.superui-phone-input--positive .superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border-success);
+}
+
+.superui-phone-input--one-country.superui-phone-input--error .superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border-danger);
+}
+
 .superui-phone-input--one-country .superui-phone-input__country-btn .superui-button__enhancer--end {
   display: none;
 }

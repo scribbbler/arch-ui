@@ -47,7 +47,8 @@
       "See Calendar for blocked days and ranges.",
       "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it.",
       "In a FormControl, the field takes its id, label, messages and states. DateRangePicker gives the label to the pair, and the id to the first field.",
-      "With showTime, the calendar stays open until people press Done. In a range on one day, the list for the end starts after the start time, and an end that would come first moves along."
+      "With showTime, the calendar stays open until people press Done. In a range on one day, the list for the end starts after the start time, and an end that would come first moves along.",
+      "With needsApply, Escape and a press beside the calendar change nothing, as Cancel does."
     ]
   },
   "props": {
@@ -189,6 +190,36 @@
       "type": "boolean",
       "default": false,
       "description": "Shows a Skeleton in place of the component."
+    },
+    "monthLayout": {
+      "type": "'side' | 'stacked'",
+      "default": "\"side\"",
+      "description": "Where more months go. Stacked, they are below each other, also on a phone."
+    },
+    "cellSize": {
+      "type": "'default' | 'compact'",
+      "default": "\"default\"",
+      "description": "Compact days are 36px high, for a tight space."
+    },
+    "getDayMark": {
+      "type": "(date: Date) => string | null | undefined",
+      "default": "undefined",
+      "description": "Puts a dot under a day. Give the words for it, such as '2 classes', which screen readers say with the day."
+    },
+    "lockedDate": {
+      "type": "'start' | 'end'",
+      "default": "undefined",
+      "description": "For a range. Lets people change only the other date, such as the end of a rental that has begun."
+    },
+    "needsApply": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows Cancel and Apply below the calendar. Nothing changes until people press Apply."
+    },
+    "isOneField": {
+      "type": "boolean",
+      "default": false,
+      "description": "For a range. One field for both dates, such as 03/14/2026 – 03/20/2026."
     }
   },
   "usage": {
@@ -197,7 +228,8 @@
       "Set minDate and maxDate to constrain selection to valid date ranges.",
       "Use the formatString prop to match the locale expectations of your users.",
       "Turn on allowTyping for dates that people know by heart, such as a birthday.",
-      "Use DateRangePicker for a start and an end."
+      "Use DateRangePicker for a start and an end.",
+      "Use needsApply when a change is slow, such as loading a report."
     ],
     "dont": [
       "Do not put a Datepicker and a Timepicker side by side for one moment. Use showTime.",

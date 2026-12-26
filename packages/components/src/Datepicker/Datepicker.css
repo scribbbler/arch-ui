@@ -197,6 +197,21 @@
   border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
+.superui-datepicker__apply {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-control-gap);
+  margin-block-start: var(--spacing-component-md);
+  padding-block-start: var(--spacing-component-md);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
+}
+
+/* The times already have a line above them. */
+.superui-datepicker__time + .superui-datepicker__apply {
+  border: none;
+  padding-block-start: 0;
+}
+
 /* A name above each time. They go below each other when there is no room. */
 .superui-datepicker__time--range {
   flex-wrap: wrap;

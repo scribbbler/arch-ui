@@ -80,6 +80,22 @@ For a booking, ask for a time at both ends. The end is always later than the sta
   <Field label="Studio booking" id="dp-times"><DateRangePicker id="dp-times" aria-labelledby="dp-times-label" showTime defaultValue={{ start: march(24, 10), end: march(24, 13) }} /></Field>
 </Demo>
 
+### Wait for Apply
+
+If a new date makes the page load for a while, let people press a button when they are done.
+
+<Demo>
+  <Field label="Bookings between" id="dp-apply"><DateRangePicker id="dp-apply" aria-label="Bookings between" isOneField needsApply cellSize="compact" defaultValue={{ start: march(2), end: march(8) }} /></Field>
+</Demo>
+
+### Change only one date
+
+When a rental has begun, only its end can change.
+
+<Demo>
+  <Field label="Shelf rental" id="dp-locked"><DateRangePicker id="dp-locked" aria-label="Shelf rental" lockedDate="start" defaultValue={{ start: march(2), end: march(20) }} /></Field>
+</Demo>
+
 ### Speak their language
 
 The names, the order of the date and the first day of the week follow the language of your page. You can also choose one.
@@ -164,12 +180,16 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 | `locale` | `string` | `lang` of the page | Language, such as `'fr'`. `'en-US'` if the page has none. Typed dates are read in it too. |
 | `firstDayOfWeek` | `number` | From the locale | 0 for Sunday to 6 for Saturday |
 | `formatString` | `string` | From the locale | Made of `DD`, `MM` and `YYYY` |
-| `months` | `number` | `1`, or `2` for a range | Months next to each other |
+| `months` | `number` | `1`, or `2` for a range | How many months |
+| `monthLayout` | `'side' \| 'stacked'` | `'side'` | Stacked months are below each other, also on a phone |
+| `cellSize` | `'default' \| 'compact'` | `'default'` | Compact days are 36px high |
+| `getDayMark` | `(date) => string \| null` | | Puts a dot under a day. Give words for it, which screen readers say. |
 | `showMonthLists` | `boolean` | `false` | Lists of months and years |
 | `quickChoices` | `QuickChoice[]` | | Buttons above the calendar |
 | `showTime` | `boolean` | `false` | Asks for a time too, or for two with a range |
-| `timeFormat` | `'12' \| '24'` | `'12'` | |
+| `timeFormat` | `'12' \| '24'` | From the locale | |
 | `timeStep` | `number` | `30` | Minutes between times |
+| `needsApply` | `boolean` | `false` | Cancel and Apply below the calendar. Nothing changes until people press Apply. |
 | `clearable` | `boolean` | `false` | A button that empties the field |
 | `size` | `'compact' \| 'default' \| 'large'` | `'default'` | Height of the field |
 | `disabled`, `readOnly` | `boolean` | `false` | |
@@ -230,6 +250,7 @@ The days look as in [Calendar](/components/calendar?tab=build), under States.
 <h2 id="release-notes">Release notes</h2>
 
 - Not released yet: `DateRangePicker`, and every prop here that isn't in the last release, such as `allowTyping`, `showTime` and `isDateBlocked`.
+- Not released yet: `needsApply`, `isOneField`, `lockedDate`, `monthLayout`, `cellSize` and `getDayMark`.
 - Not released yet: a range with a start and an end time, and the green outline of a form field with good news.
 - Not released yet: screen readers hear the full date of each day, not only its number.
 

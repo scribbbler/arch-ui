@@ -33,6 +33,8 @@ export interface RangeCalendarProps extends CalendarBaseProps {
   defaultValue?: DateRange;
   /** Called after both choices. After the first one, `end` is null. */
   onChange?: (range: DateRange) => void;
+  /** Lets people change only the other end, such as the end of a rental that has begun. */
+  lockedDate?: 'start' | 'end';
   /** Buttons that choose a range, such as "Next 7 days". */
   quickChoices?: QuickChoice<DateRange>[];
 }
@@ -52,9 +54,9 @@ export const toRangeChoices = (choices?: QuickChoice<Date>[]): QuickChoice<DateR
 
 /** Takes the props of the calendar out, and gives the rest for the element around it. */
 function splitProps<Props extends CalendarBaseProps>(props: Props) {
-  const { minDate, maxDate, isDateBlocked, locale, firstDayOfWeek, months, showMonthLists = true, defaultMonth, labels, className, ...rest } = props;
+  const { minDate, maxDate, isDateBlocked, locale, firstDayOfWeek, months, monthLayout, cellSize, getDayMark, showMonthLists = true, defaultMonth, labels, className, ...rest } = props;
   return {
-    view: { minDate, maxDate, isDateBlocked, locale, firstDayOfWeek, months, showMonthLists, defaultMonth, labels },
+    view: { minDate, maxDate, isDateBlocked, locale, firstDayOfWeek, months, monthLayout, cellSize, getDayMark, showMonthLists, defaultMonth, labels },
     className: ['superui-calendar', className].filter(Boolean).join(' '),
     rest,
   };
@@ -96,14 +98,14 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
  * <RangeCalendar aria-label="Studio rental" value={range} onChange={setRange} months={2} />
  */
 const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(function RangeCalendar(
-  { value: valueProp, defaultValue = NO_RANGE, onChange, quickChoices, ...props },
+  { value: valueProp, defaultValue = NO_RANGE, onChange, quickChoices, lockedDate, ...props },
   ref
 ) {
   const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange, NO_RANGE);
   const { view, className, rest } = splitProps(props);
   return (
     <div ref={ref} className={className} role="group" {...rest}>
-      <CalendarView {...view} range={value} isRange quickChoices={quickChoices} onPick={setValue} />
+      <CalendarView {...view} range={value} isRange lockedDate={lockedDate} quickChoices={quickChoices} onPick={setValue} />
     </div>
   );
 });

@@ -14,6 +14,14 @@ export interface DatepickerLabels extends CalendarLabels {
   endTime: string;
   /** Closes the calendar after people choose a day and a time. */
   done: string;
+  /** Takes what people chose, with `needsApply`. */
+  apply: string;
+  /** Closes the calendar and changes nothing, with `needsApply`. */
+  cancel: string;
+  /** Name of the field for both dates, with `isOneField`. */
+  bothDates: string;
+  /** Shown when the typed text isn't two dates. `example` is written the right way. */
+  notARange: (example: string) => string;
   /** Shown when the typed text isn't a date. `example` is written the right way. */
   notADate: (example: string) => string;
   /** Shown for a typed date before `minDate`. */
@@ -35,6 +43,10 @@ export const DEFAULT_DATEPICKER_LABELS: DatepickerLabels = {
   startTime: 'Start time',
   endTime: 'End time',
   done: 'Done',
+  apply: 'Apply',
+  cancel: 'Cancel',
+  bothDates: 'Start and end date',
+  notARange: (example) => `Write two dates like ${example}`,
   notADate: (example) => `Write a date like ${example}`,
   tooEarly: (first) => `Choose ${first} or later`,
   tooLate: (last) => `Choose ${last} or earlier`,

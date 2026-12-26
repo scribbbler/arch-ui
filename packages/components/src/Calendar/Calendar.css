@@ -191,7 +191,8 @@
 }
 
 .superui-datepicker__weekday--compact {
-  block-size: var(--size-control-medium);
+  block-size: var(--size-control-small);
+  padding: 0;
 }
 
 /* ─── Week row ───────────────────────────────────────────────────────────────── */
@@ -238,8 +239,13 @@
   font-family: inherit;
 }
 
+.superui-datepicker__view--compact :is(.superui-datepicker__weekdays, .superui-datepicker__week) {
+  grid-template-columns: repeat(7, minmax(0, var(--size-control-small)));
+}
+
 .superui-datepicker__day--compact {
-  block-size: var(--size-control-medium);
+  block-size: var(--size-control-small);
+  padding: 0;
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
@@ -335,6 +341,23 @@
   background-color: var(--color-background-disabled);
 }
 
+/* ─── A mark under the number ────────────────────────────────────────────────── */
+/* A border, because the browser removes fills in high contrast mode. */
+
+.superui-datepicker__day-mark {
+  position: absolute;
+  inset-block-end: var(--spacing-component-sm);
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 0;
+  border: var(--border-width-strong) solid currentColor;
+  border-radius: var(--radius-component-full);
+}
+
+.superui-datepicker__day--compact .superui-datepicker__day-mark {
+  inset-block-end: var(--spacing-component-xs);
+}
+
 /* ─── Day label (sub-label below date number) ────────────────────────────────── */
 
 .superui-datepicker__day-label {
@@ -374,6 +397,10 @@
   inset-inline-start: 0;
   inset-inline-end: 50%;
   inline-size: 50%;
+}
+
+.superui-datepicker__day--compact.superui-datepicker__day--in-range::before {
+  block-size: var(--datepicker-cell-size-small);
 }
 
 /* Not chosen yet: the end moves with the mouse or the arrow keys. */

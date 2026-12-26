@@ -11,6 +11,7 @@ import {
   getDayName,
   getDaysIntoWeek,
   getFirstDayOfWeek,
+  getLimitsBeside,
   getMonthGrid,
   getMonthNames,
   getMonthsBetween,
@@ -48,8 +49,14 @@ export interface CalendarOptions extends DayLimits {
   locale?: string;
   /** The first day of the week, from 0 for Sunday to 6 for Saturday. Defaults to the one of `locale`. */
   firstDayOfWeek?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
-  /** How many months to show side by side. They go below each other in a narrow space. Defaults to 1. */
+  /** How many months to show. Side by side, a phone shows only one. Defaults to 1. */
   months?: number;
+  /** 'stacked' puts the months below each other, also on a phone. Defaults to 'side'. */
+  monthLayout?: 'side' | 'stacked';
+  /** 'compact' has smaller days, for a tight space. Defaults to 'default'. */
+  cellSize?: 'default' | 'compact';
+  /** Puts a dot under a day. Give the words for it, such as "2 classes", which screen readers say with the day. */
+  getDayMark?: (date: Date) => string | null | undefined;
   /** Shows lists to go straight to a month and a year. */
   showMonthLists?: boolean;
 }
@@ -65,6 +72,8 @@ export interface CalendarViewProps extends CalendarOptions {
   isRange: boolean;
   /** Called with a complete day or range, or with a start date alone. */
   onPick: (range: DateRange, isClick: boolean) => void;
+  /** The end of the range that can't change. */
+  lockedDate?: 'start' | 'end';
   quickChoices?: QuickChoice<DateRange>[];
   labels?: Partial<CalendarLabels>;
   /** The month to show first when nothing is chosen. */
@@ -93,10 +102,11 @@ const onResize = (update: () => void) => {
 };
 
 /** On a phone or tablet one month shows, because more would go below each other. */
-const useMonthsThatFit = (months: number) =>
+const useMonthsThatFit = (months: number, isStacked: boolean) =>
   useSyncExternalStore(
     onResize,
     () => {
+      if (isStacked) return months;
       const root = document.documentElement;
       const narrow = parseFloat(getComputedStyle(root).getPropertyValue('--breakpoint-large'));
       return root.clientWidth <= narrow ? 1 : months;
@@ -142,12 +152,16 @@ export function CalendarView({
   onPick,
   quickChoices = [],
   labels,
-  minDate,
-  maxDate,
-  isDateBlocked,
+  minDate: givenMinDate,
+  maxDate: givenMaxDate,
+  isDateBlocked: givenIsDateBlocked,
+  lockedDate,
   locale: givenLocale,
   firstDayOfWeek: givenFirstDay,
   months: monthsWanted = 1,
+  monthLayout = 'side',
+  cellSize = 'default',
+  getDayMark,
   showMonthLists = false,
   defaultMonth,
   takesFocus = false,
@@ -156,16 +170,22 @@ export function CalendarView({
   const text = { ...DEFAULT_CALENDAR_LABELS, ...labels };
   const locale = useLanguage(givenLocale);
   const firstDayOfWeek = givenFirstDay ?? getFirstDayOfWeek(locale);
-  const limits: DayLimits = { minDate, maxDate, isDateBlocked };
   const { start, end } = range;
+  const given: DayLimits = { minDate: givenMinDate, maxDate: givenMaxDate, isDateBlocked: givenIsDateBlocked };
+  /* With one end locked, people choose the other. */
+  const locked = isRange && lockedDate ? range[lockedDate] : null;
+  const limits = locked && lockedDate ? getLimitsBeside(locked, lockedDate, given) : given;
+  const { minDate, maxDate, isDateBlocked } = limits;
   const isChoosingEnd = isRange && !!start && !end;
+  const isStacked = monthLayout === 'stacked';
+  const isCompact = cellSize === 'compact';
   const baseId = useId();
   const announce = useAnnouncer();
   const today = useToday();
-  const months = useMonthsThatFit(monthsWanted);
+  const months = useMonthsThatFit(monthsWanted, isStacked);
 
   /* The one day that can be tabbed to. */
-  const [activeDate, setActiveDate] = useState(() => clampDay(start ?? defaultMonth ?? new Date(), limits));
+  const [activeDate, setActiveDate] = useState(() => clampDay((lockedDate === 'start' ? end : null) ?? start ?? defaultMonth ?? new Date(), limits));
   const [firstMonth, setFirstMonth] = useState(() => makeDay(activeDate.getFullYear(), activeDate.getMonth(), 1));
   /* The day under the mouse, or the one that has focus, for showing the range before it is chosen. */
   const [pointedDate, setPointedDate] = useState<Date | null>(null);
@@ -219,6 +239,12 @@ export function CalendarView({
       onPick({ start: day, end: day }, isClick);
       return;
     }
+    if (locked) {
+      const next = orderRange(locked, day);
+      announce(text.rangeChosen(getDayName(next.start, locale), getDayName(next.end, locale)));
+      onPick(next, isClick);
+      return;
+    }
     /* The other end, if there is one. People can type an end date first. */
     const other = isChoosingEnd ? start : !start && end && compareDays(day, end) <= 0 ? end : null;
     if (other && isRangeAllowed(other, day, limits)) {
@@ -232,10 +258,12 @@ export function CalendarView({
     }
   };
 
-  const preview =
-    isChoosingEnd && pointedDate && isRangeAllowed(start, pointedDate, limits)
-      ? orderRange(start, pointedDate)
-      : null;
+  const getPreview = () => {
+    if (!pointedDate) return null;
+    if (locked) return isDayAllowed(pointedDate, limits) ? orderRange(locked, pointedDate) : null;
+    return isChoosingEnd && isRangeAllowed(start, pointedDate, limits) ? orderRange(start, pointedDate) : null;
+  };
+  const preview = getPreview();
   const shown: DateRange = preview ?? range;
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -269,7 +297,10 @@ export function CalendarView({
     const blocked = isWithinLimits(day, limits) && !!isDateBlocked?.(day);
     const isToday = !outside && isSameDay(day, today);
 
+    const mark = outside ? null : getDayMark?.(day);
+
     let name = getDayName(day, locale);
+    if (mark) name = text.markedDay(name, mark);
     if (blocked) name = text.blockedDay(name);
     if (isRange && isSameDay(day, start)) name = text.startDay(name);
     if (isRange && isSameDay(day, end)) name = text.endDay(name);
@@ -286,6 +317,7 @@ export function CalendarView({
           type="button"
           className={cx(
             'superui-datepicker__day',
+            isCompact && 'superui-datepicker__day--compact',
             outside && 'superui-datepicker__day--outside',
             isToday && 'superui-datepicker__day--today',
             (isStart || isEnd) && 'superui-datepicker__day--selected',
@@ -306,6 +338,7 @@ export function CalendarView({
           onFocus={isRange ? () => setPointedDate(day) : undefined}
         >
           {day.getDate()}
+          {mark && <span className="superui-datepicker__day-mark" />}
         </button>
       </div>
     );
@@ -361,6 +394,17 @@ export function CalendarView({
     );
   };
 
+  const nextButton = (
+    <button
+      type="button"
+      className="superui-datepicker__nav-btn"
+      onClick={() => showMonth(addMonths(firstMonth, 1))}
+      aria-label={text.nextMonth}
+    >
+      <ChevronRightIcon />
+    </button>
+  );
+
   const renderMonth = (_: unknown, index: number) => {
     const month = addMonths(firstMonth, index);
     const titleId = `${baseId}-${index}`;
@@ -380,18 +424,8 @@ export function CalendarView({
             <span className="superui-datepicker__nav-space" />
           )}
           {renderTitle(month, index, titleId)}
-          {index === months - 1 ? (
-            <button
-              type="button"
-              className="superui-datepicker__nav-btn"
-              onClick={() => showMonth(addMonths(firstMonth, 1))}
-              aria-label={text.nextMonth}
-            >
-              <ChevronRightIcon />
-            </button>
-          ) : (
-            <span className="superui-datepicker__nav-space" />
-          )}
+          {/* Below each other, both buttons stay at the top. */}
+          {index === (isStacked ? 0 : months - 1) ? nextButton : <span className="superui-datepicker__nav-space" />}
         </div>
         <div
           className="superui-datepicker__grid"
@@ -403,7 +437,7 @@ export function CalendarView({
         >
           <div className="superui-datepicker__weekdays" role="row">
             {weekdays.map(({ name, short }) => (
-              <span key={name} className="superui-datepicker__weekday" role="columnheader" aria-label={name}>
+              <span key={name} className={cx('superui-datepicker__weekday', isCompact && 'superui-datepicker__weekday--compact')} role="columnheader" aria-label={name}>
                 {short}
               </span>
             ))}
@@ -420,19 +454,21 @@ export function CalendarView({
 
   const calendar =
     months > 1 ? (
-      <div className="superui-datepicker__month-container">{Array.from({ length: months }, renderMonth)}</div>
+      <div className={cx('superui-datepicker__month-container', isStacked && 'superui-datepicker__month-container--vertical')}>{Array.from({ length: months }, renderMonth)}</div>
     ) : (
       renderMonth(null, 0)
     );
 
   return (
-    <div ref={rootRef} className={cx('superui-datepicker__view', quickChoices.length > 0 && 'superui-datepicker__view--choices')}>
+    <div ref={rootRef} className={cx('superui-datepicker__view', quickChoices.length > 0 && 'superui-datepicker__view--choices', isCompact && 'superui-datepicker__view--compact')}>
       {quickChoices.length > 0 && (
         <div className="superui-datepicker__choices" role="group" aria-label={text.quickChoices}>
           {quickChoices.map((choice) => {
             const value = readChoice(choice);
+            const isKept = !locked || (!!lockedDate && isSameDay(value[lockedDate], locked));
             const isAllowed =
-              !!value.start && isDayAllowed(value.start, limits) && (!value.end || isRangeAllowed(value.start, value.end, limits));
+              isKept &&
+              !!value.start && isDayAllowed(value.start, limits) && (!value.end || isRangeAllowed(value.start, value.end, given));
             return (
               <Button
                 key={choice.label}

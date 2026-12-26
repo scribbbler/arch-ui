@@ -19,7 +19,8 @@ import { getHourFormat, useLanguage } from '../language/useLanguage';
 import { Skeleton } from '../Skeleton';
 import { Timepicker } from '../Timepicker';
 import { DEFAULT_DATEPICKER_LABELS, type DatepickerLabels } from './Datepicker.labels';
-import { getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
+import { ApplyBar, getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
+import { useDraft } from './useDraft';
 import { useCalendarPopup } from './useCalendarPopup';
 import './Datepicker.css';
 
@@ -29,6 +30,8 @@ export type DatepickerSize = 'compact' | 'default' | 'large';
 
 /** What Datepicker and DateRangePicker have in common. */
 export interface DateFieldOptions extends CalendarOptions {
+  /** Shows Cancel and Apply below the calendar. Nothing changes until people press Apply. */
+  needsApply?: boolean;
   /** Disables the datepicker input and prevents opening the calendar. Also inherited from FormControl. */
   disabled?: boolean;
   /** Shows the date, but nobody can change it. Also inherited from FormControl. */
@@ -107,7 +110,11 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     locale: givenLocale,
     firstDayOfWeek,
     months,
+    monthLayout,
+    cellSize,
+    getDayMark,
     showMonthLists,
+    needsApply = false,
     quickChoices,
     allowTyping = false,
     showTime = false,
@@ -153,6 +160,8 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   const errorId = useId();
   const popupId = useId();
   const popup = useCalendarPopup(wrapperRef);
+
+  const [chosen, setChosen] = useDraft(value, setValue, { ...popup, needsApply });
 
   if (preloading && popup.isOpen) popup.hide();
 
@@ -205,9 +214,9 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
 
   const handlePick = (day: Date | null, isClick: boolean) => {
     if (!day) return;
-    typed.reset();
-    setValue(showTime ? withTime(day, getMinutes(value)) : day);
-    if (showTime) return;
+    if (!needsApply) typed.reset();
+    setChosen(showTime ? withTime(day, getMinutes(chosen)) : day);
+    if (showTime || needsApply) return;
     popup.close();
     /* Chosen with the mouse, so the field needs no ring. */
     if (isClick) inputRef.current?.setAttribute('data-typing', '');
@@ -300,16 +309,19 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
             <CalendarView
               key={popup.popupKey}
               {...limits}
-              range={toRange(value)}
+              range={toRange(chosen)}
               isRange={false}
               locale={locale}
               firstDayOfWeek={firstDayOfWeek}
               months={months}
+              monthLayout={monthLayout}
+              cellSize={cellSize}
+              getDayMark={getDayMark}
               showMonthLists={showMonthLists}
               quickChoices={toRangeChoices(quickChoices)}
               labels={text}
               takesFocus
-              onTabOut={showTime ? undefined : popup.handleTabOut}
+              onTabOut={showTime || needsApply ? undefined : popup.handleTabOut}
               onPick={({ start }, isClick) => handlePick(start, isClick)}
             />
             {showTime && (
@@ -319,15 +331,27 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
                   size="compact"
                   format={timeFormat}
                   step={timeStep}
-                  value={value ? formatTime(getMinutes(value), timeFormat) : null}
+                  value={chosen ? formatTime(getMinutes(chosen), timeFormat) : null}
                   onChange={(time) => {
                     const minutes = parseTime(time ?? '');
-                    const day = value ?? new Date();
-                    if (minutes !== null && isDayAllowed(day, limits)) setValue(withTime(day, minutes));
+                    const day = chosen ?? new Date();
+                    if (minutes !== null && isDayAllowed(day, limits)) setChosen(withTime(day, minutes));
                   }}
                 />
-                <Button size="compact" onClick={popup.close}>{text.done}</Button>
+                {!needsApply && <Button size="compact" onClick={popup.close}>{text.done}</Button>}
               </div>
+            )}
+            {needsApply && (
+              <ApplyBar
+                labels={text}
+                isReady={chosen !== null}
+                onCancel={popup.close}
+                onApply={() => {
+                  typed.reset();
+                  setValue(chosen);
+                  popup.close();
+                }}
+              />
             )}
           </div>
         </OutsideFormControl>

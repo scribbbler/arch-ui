@@ -319,7 +319,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
                 readOnly={readOnly}
                 placeholder="0"
                 /* As wide as what is in it. */
-                size={Math.max(2, texts[unit]?.length ?? 0)}
+                size={texts[unit]?.length || 2}
                 value={texts[unit] ?? ''}
                 onChange={(event) => {
                   setDraft({ ...texts, [unit]: event.target.value.replace(/[^\d.,]/g, '') });

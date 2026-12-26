@@ -80,6 +80,27 @@ export function clampDay(date: Date, { minDate, maxDate }: DayLimits): Date {
   return date;
 }
 
+/**
+ * The limits for one end of a range, when the other end can't change. That end can be before the
+ * first day people can choose, such as the start of a rental that has begun.
+ */
+export function getLimitsBeside(day: Date, locked: 'start' | 'end', limits: DayLimits): DayLimits {
+  const { minDate, maxDate, isDateBlocked } = limits;
+  return {
+    minDate: locked === 'start' && !(minDate && compareDays(minDate, day) > 0) ? day : minDate,
+    maxDate: locked === 'end' && !(maxDate && compareDays(maxDate, day) < 0) ? day : maxDate,
+    isDateBlocked:
+      isDateBlocked &&
+      ((date) => {
+        const [first, last] = locked === 'start' ? [addDays(day, 1), date] : [date, addDays(day, -1)];
+        for (let between = first; compareDays(between, last) <= 0; between = addDays(between, 1)) {
+          if (isDateBlocked(between)) return true;
+        }
+        return false;
+      }),
+  };
+}
+
 /* ─── Ranges ─────────────────────────────────────────────────────────────────── */
 
 /** Puts the earlier day first. */

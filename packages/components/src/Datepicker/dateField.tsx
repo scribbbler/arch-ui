@@ -1,6 +1,7 @@
 import React from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { Button } from '../Button';
 import { formatDay, isDayAllowed, isWithinLimits, parseDay, type DayLimits } from '../date-utils/dates';
 import { Spinner } from '../Spinner';
 import type { Reading } from '../typed-field/useTypedText';
@@ -22,6 +23,24 @@ export function getStatus({ loading, complete, incomplete }: { loading?: boolean
     <span className="superui-datepicker__trailing-icon" aria-hidden="true">
       {loading ? <Spinner size="xs" /> : complete ? <CheckCircleIcon filled /> : <CancelIcon filled />}
     </span>
+  );
+}
+
+interface ApplyBarProps {
+  labels: DatepickerLabels;
+  /** False while there is nothing to apply. */
+  isReady: boolean;
+  onCancel: () => void;
+  onApply: () => void;
+}
+
+/** The buttons below a calendar that waits for people to press Apply. */
+export function ApplyBar({ labels, isReady, onCancel, onApply }: ApplyBarProps) {
+  return (
+    <div className="superui-datepicker__apply">
+      <Button kind="tertiary" size="compact" onClick={onCancel}>{labels.cancel}</Button>
+      <Button size="compact" disabled={!isReady} onClick={onApply}>{labels.apply}</Button>
+    </div>
   );
 }
 

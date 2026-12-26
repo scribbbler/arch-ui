@@ -74,3 +74,17 @@ export const ReadOnly: Story = {
 export const Range: Story = {
   render: () => <DateRangePicker aria-label="Studio rental" clearable />,
 };
+
+export const ApplyButton: Story = {
+  args: { needsApply: true, defaultValue: new Date(2026, 2, 12), 'aria-label': 'Class date' },
+};
+
+const rental = { start: new Date(2026, 2, 4), end: new Date(2026, 2, 12) };
+
+export const RangeInOneField: Story = {
+  render: () => <DateRangePicker aria-label="Studio rental" isOneField needsApply cellSize="compact" defaultValue={rental} />,
+};
+
+export const RangeWithLockedStart: Story = {
+  render: () => <DateRangePicker aria-label="Studio rental" lockedDate="start" defaultValue={rental} />,
+};
