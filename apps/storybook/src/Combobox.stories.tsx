@@ -289,3 +289,18 @@ export const SheetOnAPhone: Story = {
 export const DialogOnAPhone: Story = {
   args: { 'aria-label': 'Country', phoneLayout: 'dialog' },
 };
+
+export const ChosenOption: Story = {
+  render: () => {
+    const [value, setValue] = useState('ca');
+    return (
+      <Combobox
+        aria-label="Country"
+        searchable={false}
+        options={sampleOptions}
+        value={value}
+        onChange={(next) => setValue(next as string)}
+      />
+    );
+  },
+};
