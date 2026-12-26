@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COMPONENT_GROUPS, GUIDE_PAGES } from './component-groups.js';
+import { COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE } from './component-groups.js';
 import { SOURCE } from './components.js';
 import { getDocId } from './front-matter.js';
 import { createLlmsText } from './llms-text.js';
@@ -99,7 +99,7 @@ export default function superUiSite({ baseUrl, siteConfig, outDir }) {
       const list = (found) => found.map(({ page }) => page).join(', ');
       const lost = components.filter(({ group }) => group === 'More');
       if (lost.length) warn(`These pages are in no component group yet: ${list(lost)}`);
-      const silent = components.filter(({ hasInstead }) => !hasInstead);
+      const silent = components.filter(({ page, hasInstead }) => !hasInstead && !NOTHING_ELSE.includes(page));
       if (silent.length)
         warn(`${silent.length} component pages don't say when to use something else yet: ${list(silent)}`);
     },

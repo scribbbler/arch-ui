@@ -84,6 +84,12 @@ const COMPONENT_GROUPS = [
 const GUIDE_PAGES = ['index', 'which-one-do-i-need'];
 
 /**
+ * Pages where nothing else is a better choice, so they have no `instead`. Every other component
+ * page needs one, and the build warns when it is missing.
+ */
+const NOTHING_ELSE = ['accessibility-checker', 'file-upload'];
+
+/**
  * The code behind a page, when its folder isn't the name of the page in capitals.
  * The status, the test and the Storybook link come from the first one.
  */
@@ -123,4 +129,4 @@ function getGroupLabel(page, hint = '') {
   return (listed ?? hinted)?.label ?? 'More';
 }
 
-export { COMPONENT_GROUPS, GUIDE_PAGES, getGroupLabel, getPageComponents };
+export { COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents };
