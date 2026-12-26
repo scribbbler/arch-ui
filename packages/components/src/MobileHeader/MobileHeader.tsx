@@ -2,6 +2,7 @@ import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { ArrowBackIcon } from '@superuikit/icons/ArrowBackIcon';
 import { useWords } from '../Locale/useWords';
 import { MOBILE_HEADER_WORDS } from './MobileHeader.labels';
+import '../page-styles/pageStyles.css';
 import './MobileHeader.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -37,6 +38,8 @@ export interface MobileHeaderProps extends React.HTMLAttributes<HTMLElement> {
    * the bar then stays at the top. Defaults to 'small'.
    */
   titleSize?: 'small' | 'large';
+  /** The level of the title for screen readers, from 1 to 6. Its look stays the same. Defaults to 1. */
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
   /** When true, it lies over a map or a photo. The page shows through between the buttons. Defaults to false. */
   isFloating?: boolean;
   /** Additional CSS class names. */
@@ -69,6 +72,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
       actionLabel,
       actions = [],
       titleSize = 'small',
+      level = 1,
       isFloating = false,
       className,
       ...rest
@@ -76,6 +80,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
     ref
   ) {
     const { back } = useWords('mobileHeader', MOBILE_HEADER_WORDS, { back: backLabel });
+    const Title = `h${level}` as const;
     const isLarge = titleSize === 'large' && !isFloating;
     const classes = [
       'superui-mobile-header',
@@ -159,9 +164,9 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
             {end}
           </div>
           {title && (
-            <h1 ref={titleRef} className="superui-mobile-header__title superui-mobile-header__title--expanded">
+            <Title ref={titleRef} className="superui-mobile-header__title superui-mobile-header__title--expanded">
               {title}
-            </h1>
+            </Title>
           )}
         </header>
       );
@@ -170,7 +175,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
     return (
       <header ref={ref} className={classes} {...rest}>
         {start}
-        {title && <h1 className="superui-mobile-header__title">{title}</h1>}
+        {title && <Title className="superui-mobile-header__title">{title}</Title>}
         {end}
       </header>
     );

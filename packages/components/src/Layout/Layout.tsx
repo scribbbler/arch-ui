@@ -29,6 +29,11 @@ export interface LayoutSectionProps extends Omit<React.HTMLAttributes<HTMLElemen
   className?: string;
 }
 
+export interface LayoutContentProps extends LayoutSectionProps {
+  /** The element. A page has one main part, so use another for a layout inside it. Defaults to 'main'. */
+  as?: 'main' | 'div' | 'section' | 'article';
+}
+
 /* ─── Sub-components ─────────────────────────────────────────────────────────── */
 
 /**
@@ -68,17 +73,19 @@ const LayoutSidebar = forwardRef<HTMLElement, LayoutSectionProps>(
 LayoutSidebar.displayName = 'LayoutSidebar';
 
 /**
- * LayoutContent — renders a <main> element for the primary content area.
+ * LayoutContent — renders a <main> element for the primary content area, or the one in `as`.
  */
-const LayoutContent = forwardRef<HTMLElement, LayoutSectionProps>(
-  function LayoutContent({ children, className, ...rest }, ref) {
+const LayoutContent = forwardRef<HTMLElement, LayoutContentProps>(
+  function LayoutContent({ as = 'main', children, className, ...rest }, ref) {
+    /* The four elements take the same props. */
+    const Element = as as 'main';
     const classes = ['superui-layout__content', className]
       .filter(Boolean)
       .join(' ');
     return (
-      <main {...rest} ref={ref} className={classes}>
+      <Element {...rest} ref={ref} className={classes}>
         {children}
-      </main>
+      </Element>
     );
   },
 );

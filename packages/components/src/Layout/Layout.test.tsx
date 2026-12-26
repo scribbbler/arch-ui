@@ -145,3 +145,16 @@ describe('Layout — forwardRef', () => {
     expect(ref.current?.tagName).toBe('DIV');
   });
 });
+
+describe('LayoutContent — its element', () => {
+  it('is the main part of the page, unless you say otherwise', () => {
+    render(
+      <LayoutContent>
+        <LayoutContent as="div" className="mine">Preview</LayoutContent>
+      </LayoutContent>
+    );
+    expect(screen.getAllByRole('main')).toHaveLength(1);
+    expect(screen.getByText('Preview').tagName).toBe('DIV');
+    expect(screen.getByText('Preview')).toHaveClass('superui-layout__content', 'mine');
+  });
+});

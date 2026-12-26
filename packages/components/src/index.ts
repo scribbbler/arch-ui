@@ -462,6 +462,7 @@ export {
   LayoutFooter,
   type LayoutMargins,
   type LayoutProps,
+  type LayoutContentProps,
   type LayoutSectionProps,
 } from "./Layout";
 export { Icon, type IconProps, type IconSize } from "./Icon";
