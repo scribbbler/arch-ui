@@ -75,6 +75,10 @@ const pairs = [
   ...on([[P + 'action.destructive', progress]], P + 'action.destructive-text', 4.5, 'timed button, delete'),
   ...on([[P + 'action.secondary', progress], [surfaces[0], progress], [surfaces[1], progress]], P + 'action.destructive-quiet-text', 4.5, 'timed button, quiet delete'),
   ...chartColors.flatMap((n) => on(page, `${P}chart.${n}`, 3, 'chart')),
+  /* Names stand on the bands of a flow chart, so only the edge of a band is strong. */
+  ...on(['chart.flow', 'chart.flow-active'], 'chart.value-text', 7, 'name on a band of a flow chart'),
+  ...on(['chart.flow', 'chart.flow-active'], 'chart.text', 4.5, 'number on a band of a flow chart'),
+  ...on(['chart.surface', 'chart.flow'], 'chart.flow-edge', 3, 'edge of a band'),
   ...on(page, P + 'icon.default', 3, 'icon'), ...on(page, P + 'icon.subtle', 3, 'quiet icon'),
 ];
 /* Whatever is behind it, a see-through surface is never darker than over black, or lighter than over white. So these

@@ -95,7 +95,7 @@ export const TableColumnFilter = forwardRef<HTMLButtonElement, TableColumnFilter
         />
       )}
       <div>
-        <div role="group" aria-labelledby={titleId} className="superui-table-filter__list">
+        <div role="group" aria-labelledby={titleId} className={`superui-table-filter__list${choices.length > LONG_LIST ? ' superui-table-filter__list--long' : ''}`}>
           {found.map((choice) => (
             <Checkbox key={choice.value} checked={chosen.includes(choice.value)} onChange={() => toggle(choice.value)}>
               {choice.label}

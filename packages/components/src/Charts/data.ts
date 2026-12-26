@@ -76,6 +76,12 @@ export function toSeries(data: readonly ChartRow[], columns: ChartColumns, color
   }));
 }
 
+/** A heading for a column without a name of its own: 'first_visit' becomes 'First visit'. */
+export function toHeading(key: string): string {
+  const words = key.replace(/[_-]+/g, ' ').trim() || key;
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 /** Adds up every group after the seventh, when there are more than eight. Only right for parts of a whole. */
 export function foldSeries(series: Series[], otherName: string): Series[] {
   if (series.length <= MAX_GROUPS) return series;

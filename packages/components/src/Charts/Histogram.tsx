@@ -11,7 +11,7 @@ import {
   tickCount,
 } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { readCell, toNumber, type ChartRow } from './data';
+import { readCell, toHeading, toNumber, type ChartRow } from './data';
 import { withUnit } from './describe';
 import { useNumbers } from './format';
 import type { Drawing } from './Plot';
@@ -24,7 +24,7 @@ export interface HistogramProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the numbers to sort into ranges. */
   x: string;
-  /** What to call that column in the table. Defaults to `x`. */
+  /** What to call that column in the table. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** About how many ranges to make. The chart picks the nearest number that gives round ends. */
   bins?: number;
@@ -48,7 +48,7 @@ const SINGLE: Slot = { color: 'single', index: 0 };
  * />
  */
 export const Histogram = forwardRef<HTMLElement, HistogramProps>(function Histogram(
-  { data, x, xName = x, bins: wanted, format, unit, locale, labels: ownLabels, ...frame },
+  { data, x, xName = toHeading(x), bins: wanted, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
   const labels = mergeLabels(ownLabels);

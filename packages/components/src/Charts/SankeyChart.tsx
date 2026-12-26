@@ -1,7 +1,7 @@
 import { forwardRef, useCallback } from 'react';
 import { createFlip, lineHeightOf } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { readCell, readText, toNumber, type ChartRow, type ChartSeries } from './data';
+import { readCell, readText, toHeading, toNumber, type ChartRow, type ChartSeries } from './data';
 import { withUnit } from './describe';
 import { amountOf, placeStops, planFlow, type Flow } from './flow';
 import { useNumbers } from './format';
@@ -17,11 +17,11 @@ export interface SankeyChartProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the step where a band starts. */
   from: string;
-  /** What to call that column in the table. Defaults to `from`. */
+  /** What to call that column in the table. Defaults to `from`, with a capital letter. */
   fromName?: string;
   /** REQUIRED. The column with the step where a band ends. The same name in both columns is the same step. */
   to: string;
-  /** What to call that column in the table. Defaults to `to`. */
+  /** What to call that column in the table. Defaults to `to`, with a capital letter. */
   toName?: string;
   /** REQUIRED. The column with the numbers that set how thick each band is. */
   y: string | ChartSeries;
@@ -42,6 +42,9 @@ function curveAt(along: number): number {
   }
   return 3 * low * low - 2 * low * low * low;
 }
+
+/** How high the top of a band is, between two points it goes through. */
+const heightAt = (start: Point, end: Point, x: number) => start.y + (end.y - start.y) * curveAt((x - start.x) / (end.x - start.x || 1));
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -68,7 +71,7 @@ function curveAt(along: number): number {
  * />
  */
 export const SankeyChart = forwardRef<HTMLElement, SankeyChartProps>(function SankeyChart(
-  { data, from, fromName = from, to, toName = to, y, format, unit, locale, labels: ownLabels, ...frame },
+  { data, from, fromName = toHeading(from), to, toName = toHeading(to), y, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
   const labels = mergeLabels(ownLabels);
@@ -138,29 +141,63 @@ export const SankeyChart = forwardRef<HTMLElement, SankeyChartProps>(function Sa
       });
       const middleOf = (step: number) => tops[step] + tallOf(step) / 2;
 
-      /* Names stand after their step, and before it at the end. There, two can want the same place. */
-      const plates: { text: PlateText; x: number; y: number }[] = [];
-      const placeName = (step: number, room: number, at: 'middle' | 'top' | 'bottom') => {
+      /** How many edges of bands run through a box. */
+      const countEdges = (left: number, top: number, text: PlateText) => {
+        let count = 0;
+        trails.forEach((trail, band) => {
+          const thick = bands[band].value * scale;
+          const heights = [0, 0.25, 0.5, 0.75, 1].flatMap((share) => {
+            const at = left + text.width * share;
+            const next = trail.findIndex((point) => point.x >= at);
+            return next < 1 ? [] : [heightAt(trail[next - 1], trail[next], at)];
+          });
+          for (const down of [0, thick]) if (heights.some((height) => height + down > top && height + down < top + text.height)) count++;
+        });
+        return count;
+      };
+
+      /* Names stand after their step, and before it at the end. The largest steps choose first.
+         A name that would touch another moves along its step, then gets shorter, and then goes. */
+      const plates: { text: PlateText; x: number; y: number; background: 'halo' | 'none'; align: 'start' | 'end' }[] = [];
+      const apart = size.fontSize * 0.6;
+      const isFree = ({ text, x, y }: { text: PlateText; x: number; y: number }) =>
+        plates.every(
+          (other) =>
+            x + text.width + apart <= other.x ||
+            other.x + other.text.width + apart <= x ||
+            y + text.height + line / 4 <= other.y ||
+            other.y + other.text.height + line / 4 <= y
+        );
+      const placeName = (step: number, room: number) => {
         const tall = tallOf(step);
-        const height = Math.max(tall, line * 1.4) + line * 0.4;
-        const text = fitPlate(steps[step].name, numbers.value(amountOf(steps[step])) ?? '', { width: room - size.gap * 4, height }, size);
+        const text = fitPlate(steps[step].name, numbers.value(amountOf(steps[step])) ?? '', { width: room - size.gap * 4, height: Math.max(tall, line * 1.4) + line * 0.4 }, size);
         if (!text) return false;
         const isLast = steps[step].column === last && last > 0;
         const x = isLast ? startOf(step) - size.gap * 2 - text.width : startOf(step) + size.stepSize + size.gap * 2;
-        const y = at === 'middle' ? middleOf(step) - text.height / 2 : at === 'top' ? tops[step] : tops[step] + tall - text.height;
-        const isFree = plates.every(
-          (other) =>
-            x + text.width + size.gap <= other.x || other.x + other.text.width + size.gap <= x || y + text.height <= other.y || other.y + other.text.height <= y
-        );
-        if (isFree) plates.push({ text, x, y });
-        return isFree;
+        const [first, end] = [tops[step], tops[step] + tall - text.height];
+        const keepIn = (y: number) => Math.max(0, Math.min(y, height - text.height));
+        /* The middle of the step, the middle of each band, and both ends. */
+        const { bandsIn, bandsOut } = steps[step];
+        let top = tops[step];
+        const middles = (isLast ? bandsIn : bandsOut).map((band) => {
+          top += bands[band].value * scale;
+          return top - (bands[band].value * scale) / 2 - text.height / 2;
+        });
+        const wanted = [middleOf(step) - text.height / 2, ...(tall > text.height ? [...middles.map((y) => Math.max(first, Math.min(y, end))), first, end] : [])];
+        const free = wanted
+          .map((y) => ({ text, x, y: keepIn(y) }))
+          .filter(isFree)
+          .map((plate) => ({ plate, edges: countEdges(plate.x, plate.y, text) }));
+        if (!free.length) return false;
+        const { plate, edges } = free.reduce((best, next) => (next.edges < best.edges ? next : best));
+        plates.push({ ...plate, background: edges ? 'halo' : 'none', align: isLast ? 'end' : 'start' });
+        return true;
       };
       const roomForName = (gapBetween - size.stepSize) * 0.95;
-      steps.forEach((_, step) => {
-        /* Moves up or down along the step first. Then it gets shorter. */
-        for (const share of [1, 0.7, 0.5])
-          for (const at of ['middle', 'bottom', 'top'] as const) if (placeName(step, roomForName * share, at)) return;
-      });
+      steps
+        .map((_, step) => step)
+        .sort((a, b) => amountOf(steps[b]) - amountOf(steps[a]) || a - b)
+        .forEach((step) => [1, 0.7, 0.5].some((share) => placeName(step, roomForName * share)));
       const names = (
         <g>
           {plates.map((plate, i) => (
@@ -195,7 +232,7 @@ export const SankeyChart = forwardRef<HTMLElement, SankeyChartProps>(function Sa
               if (next < 1) return;
               const [start, end] = [trails[band][next - 1], trails[band][next]];
               const half = (bands[band].value * scale) / 2;
-              const middle = start.y + (end.y - start.y) * curveAt((along - start.x) / (end.x - start.x || 1)) + half;
+              const middle = heightAt(start, end, along) + half;
               /* Where bands cross, the one whose middle is closest. */
               const far = Math.abs(py - middle) - half;
               const distance = far < 0 ? far / half : far;
@@ -242,7 +279,7 @@ export const SankeyChart = forwardRef<HTMLElement, SankeyChartProps>(function Sa
       slots={[]}
       note={plan.goingBack ? labels.flowBack(plan.goingBack) : undefined}
       table={{
-        columns: [fromName, toName, column.name ?? column.key],
+        columns: [fromName, toName, column.name ?? toHeading(column.key)],
         words: [1],
         rows: rows.map((row) => [row.from, row.to, numbers.value(row.value) ?? labels.noData]),
       }}

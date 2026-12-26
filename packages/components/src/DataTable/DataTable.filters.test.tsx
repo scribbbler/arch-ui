@@ -69,6 +69,12 @@ describe('DataTable dates', () => {
     expect(lit.getAllByRole('checkbox').map((box) => box.closest('label')?.textContent)).toEqual([
       'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'All except these',
     ]);
+    /* A week shows whole. A longer list scrolls. */
+    const list = () => lit.getAllByRole('checkbox')[0].closest('.superui-data-table__options');
+    expect(list()).not.toHaveClass('superui-data-table__options--long');
+    await userEvent.selectOptions(by, 'Month');
+    expect(list()).toHaveClass('superui-data-table__options--long');
+    await userEvent.selectOptions(by, 'Weekday');
     await userEvent.click(lit.getByRole('checkbox', { name: 'Tuesday' }));
     await userEvent.click(lit.getByRole('checkbox', { name: 'Monday' }));
     expect(names()).toEqual(['Bisque', 'Glaze']);

@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { measureText } from './text';
 
 export type ChartSize = 'small' | 'medium' | 'large';
 
@@ -15,6 +16,10 @@ export interface PlotSize {
   dotSize: number;
   stepSize: number;
   isRtl: boolean;
+  /** The font of names in the picture. Missing on a server, which can't measure text. */
+  font?: string;
+  /** How wide some letters are in that font. Changes when the font has loaded. */
+  fontSample?: number;
 }
 
 /* A server can't measure, so the first draw uses these. They match the tokens. */
@@ -39,6 +44,7 @@ function measure(element: HTMLElement, size: ChartSize, prefix: string): PlotSiz
     const value = parseFloat(style.getPropertyValue(token));
     return Number.isFinite(value) ? value : fallback;
   };
+  const font = `${style.getPropertyValue('--typography-emphasis-medium') || 500} ${style.fontSize} ${style.fontFamily}`;
   return {
     width: element.clientWidth || GUESS.width,
     height: read(`--chart-${prefix}-${size}`, GUESSED_HEIGHTS[size]),
@@ -50,6 +56,8 @@ function measure(element: HTMLElement, size: ChartSize, prefix: string): PlotSiz
     dotSize: read('--chart-dot-size', GUESS.dotSize),
     stepSize: read('--chart-step-size', GUESS.stepSize),
     isRtl: style.direction === 'rtl',
+    font,
+    fontSample: measureText('Sample 08', font) ?? undefined,
   };
 }
 

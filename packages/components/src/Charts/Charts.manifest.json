@@ -189,7 +189,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call the names in the table. Defaults to `x`."
+          "description": "What to call the names in the table. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "ChartColumns",
@@ -310,7 +310,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call that column in the table. Defaults to `x`."
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "ChartColumns",
@@ -416,7 +416,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call that column in the table. Defaults to `x`."
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "ChartColumns",
@@ -522,7 +522,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call that column in the table. Defaults to `x`."
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "string | ChartSeries",
@@ -634,7 +634,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call that column in the table. Defaults to `x`."
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
         },
         "bins": {
           "type": "number",
@@ -715,7 +715,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What those numbers are. Shown on the chart. Defaults to `x`."
+          "description": "What those numbers are. Shown on the chart. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "string",
@@ -725,7 +725,7 @@
         "yName": {
           "type": "string",
           "default": "y",
-          "description": "What those numbers are. Shown on the chart. Defaults to `y`."
+          "description": "What those numbers are. Shown on the chart. Defaults to y, with a capital letter."
         },
         "bubble": {
           "type": "string",
@@ -735,7 +735,7 @@
         "bubbleName": {
           "type": "string",
           "default": "bubble",
-          "description": "What those numbers are. Defaults to `bubble`."
+          "description": "What those numbers are. Defaults to bubble, with a capital letter."
         },
         "group": {
           "type": "string",
@@ -846,7 +846,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call that column in the table. Defaults to `x`."
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "string | ChartSeries",
@@ -947,7 +947,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call that column in the table. Defaults to `x`."
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "string | ChartSeries",
@@ -962,7 +962,7 @@
         "groupName": {
           "type": "string",
           "default": "group",
-          "description": "What to call that column in the table. Defaults to `group`."
+          "description": "What to call that column in the table. Defaults to group, with a capital letter."
         }
       }
     },
@@ -1048,7 +1048,7 @@
         "fromName": {
           "type": "string",
           "default": "from",
-          "description": "What to call that column in the table. Defaults to `from`."
+          "description": "What to call that column in the table. Defaults to from, with a capital letter."
         },
         "to": {
           "type": "string",
@@ -1058,7 +1058,7 @@
         "toName": {
           "type": "string",
           "default": "to",
-          "description": "What to call that column in the table. Defaults to `to`."
+          "description": "What to call that column in the table. Defaults to to, with a capital letter."
         },
         "y": {
           "type": "string | ChartSeries",
@@ -1149,7 +1149,7 @@
         "xName": {
           "type": "string",
           "default": "x",
-          "description": "What to call that column in the table. Defaults to `x`."
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
         },
         "y": {
           "type": "ChartColumns",
@@ -1278,6 +1278,8 @@
     "chart-step",
     "chart-step-size",
     "chart-flow",
+    "chart-flow-active",
+    "chart-flow-edge",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-line-height"
   ]

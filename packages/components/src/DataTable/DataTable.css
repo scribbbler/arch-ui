@@ -518,12 +518,20 @@
   gap: var(--spacing-component-sm);
 }
 
-/* A long list scrolls, so it doesn't push the table off the screen. */
 .superui-data-table__options {
   display: grid;
   gap: var(--spacing-component-sm);
+}
+
+/* A long list scrolls, so it doesn't push the table off the screen. The shadow says there is more. */
+.superui-data-table__options--long {
   max-block-size: var(--size-column-medium);
   overflow-y: auto;
+  background:
+    linear-gradient(to bottom, var(--color-background-default) 50%, transparent) top / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to top, var(--color-background-default) 50%, transparent) bottom / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to bottom, var(--table-scroll-shadow), transparent) top / 100% var(--table-scroll-width) no-repeat scroll,
+    linear-gradient(to top, var(--table-scroll-shadow), transparent) bottom / 100% var(--table-scroll-width) no-repeat scroll;
 }
 
 /* Under the choices, with a little more room, because it is about all of them. */
@@ -614,6 +622,12 @@
 /* The browser takes the fills away. */
 
 @media (forced-colors: active) {
+  /* Shadows don't show here, so a line says where the list is cut. */
+  .superui-data-table__options--long {
+    border-block: var(--border-width-default) solid CanvasText;
+    background: none;
+  }
+
   .superui-data-table__number-bar {
     border: var(--border-width-default) solid CanvasText;
     background-color: CanvasText;

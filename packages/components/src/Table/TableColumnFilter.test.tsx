@@ -53,6 +53,16 @@ describe('TableColumnFilter', () => {
     expect(button()).toHaveAccessibleName('Filter by Kiln');
   });
 
+  it('scrolls only when there are more than eight choices', async () => {
+    renderFilter({ options: many.slice(0, 8) });
+    await userEvent.click(button());
+    expect(screen.getByRole('group')).not.toHaveClass('superui-table-filter__list--long');
+    await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+    renderFilter({ options: many, column: 'Clay' });
+    await userEvent.click(screen.getByRole('button', { name: 'Filter by Clay' }));
+    expect(screen.getByRole('group')).toHaveClass('superui-table-filter__list--long');
+  });
+
   it('can be controlled', async () => {
     const onChange = vi.fn();
     renderFilter({ value: ['Large'], onChange });

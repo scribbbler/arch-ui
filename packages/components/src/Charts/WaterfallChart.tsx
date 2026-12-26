@@ -13,7 +13,7 @@ import {
   tickCount,
 } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { readCell, toNumber, type ChartRow, type ChartSeries } from './data';
+import { readCell, toHeading, toNumber, type ChartRow, type ChartSeries } from './data';
 import { withUnit } from './describe';
 import { useNumbers, useTimeZone } from './format';
 import { readNames } from './names';
@@ -30,7 +30,7 @@ export interface WaterfallChartProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the names of the steps. */
   x: string;
-  /** What to call that column in the table. Defaults to `x`. */
+  /** What to call that column in the table. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** REQUIRED. The column with how much each step adds, or takes away if it is below zero. */
   y: string | ChartSeries;
@@ -84,7 +84,7 @@ const slotOf = ({ isTotal, value }: Step) => (isTotal ? SLOTS.total : (value ?? 
  * />
  */
 export const WaterfallChart = forwardRef<HTMLElement, WaterfallChartProps>(function WaterfallChart(
-  { data, x, xName = x, y, total = 'total', showValues, format, unit, locale, labels: ownLabels, ...frame },
+  { data, x, xName = toHeading(x), y, total = 'total', showValues, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
   const labels = mergeLabels(ownLabels);
@@ -196,7 +196,7 @@ export const WaterfallChart = forwardRef<HTMLElement, WaterfallChartProps>(funct
       isEmpty={!steps.some((step) => step.value !== null)}
       slots={[SLOTS.above, SLOTS.below]}
       table={{
-        columns: [xName, column.name ?? column.key, labels.total],
+        columns: [xName, column.name ?? toHeading(column.key), labels.total],
         rows: steps.map((step) => [step.name, inFull(step) ?? labels.noData, numbers.value(step.to) ?? '']),
       }}
       plot={{

@@ -1,6 +1,6 @@
 import { forwardRef, useCallback } from 'react';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { readCell, toNumber, type ChartRow, type ChartSeries } from './data';
+import { readCell, toHeading, toNumber, type ChartRow, type ChartSeries } from './data';
 import { withUnit } from './describe';
 import { useNumbers, useTimeZone } from './format';
 import { readNames } from './names';
@@ -18,7 +18,7 @@ export interface PieChartProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the names of the parts. */
   x: string;
-  /** What to call that column in the table. Defaults to `x`. */
+  /** What to call that column in the table. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** REQUIRED. The column with the numbers. */
   y: string | ChartSeries;
@@ -76,7 +76,7 @@ function slicePath(center: number, outer: number, inner: number, from: number, t
  * />
  */
 export const PieChart = forwardRef<HTMLElement, PieChartProps>(function PieChart(
-  { data, x, xName = x, y, shape = 'donut', format, unit, locale, labels: ownLabels, ...frame },
+  { data, x, xName = toHeading(x), y, shape = 'donut', format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
   const labels = mergeLabels(ownLabels);
@@ -171,7 +171,7 @@ export const PieChart = forwardRef<HTMLElement, PieChartProps>(function PieChart
       isEmpty={!known.length}
       slots={parts.map((part) => part.slot)}
       table={{
-        columns: [xName, column.name ?? column.key, labels.share],
+        columns: [xName, column.name ?? toHeading(column.key), labels.share],
         rows: rows.map(({ name, value }) => [
           name,
           numbers.value(value) ?? labels.noData,

@@ -12,7 +12,7 @@ import {
   tickCount,
 } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { readCell, readText, toLegend, toNumber, toSeries, type ChartRow } from './data';
+import { readCell, readText, toHeading, toLegend, toNumber, toSeries, type ChartRow } from './data';
 import { useNumbers, type ChartNumberFormat } from './format';
 import type { Drawing } from './Plot';
 import { linearScale, niceTicks } from './scales';
@@ -26,15 +26,15 @@ export interface ScatterChartProps extends Omit<ChartBaseProps, 'unit' | 'format
   data: readonly ChartRow[];
   /** REQUIRED. The column with the numbers along the bottom. */
   x: string;
-  /** What those numbers are. Shown on the chart. Defaults to `x`. */
+  /** What those numbers are. Shown on the chart. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** REQUIRED. The column with the numbers up the side. */
   y: string;
-  /** What those numbers are. Shown on the chart. Defaults to `y`. */
+  /** What those numbers are. Shown on the chart. Defaults to `y`, with a capital letter. */
   yName?: string;
   /** Turns the dots into bubbles: the column whose numbers set their size. */
   bubble?: string;
-  /** What those numbers are. Defaults to `bubble`. */
+  /** What those numbers are. Defaults to `bubble`, with a capital letter. */
   bubbleName?: string;
   /** The column that puts dots into groups, such as a type of clay. */
   group?: string;
@@ -76,7 +76,7 @@ interface Item {
  */
 export const ScatterChart = forwardRef<HTMLElement, ScatterChartProps>(function ScatterChart(
   {
-    data, x, xName = x, y, yName = y, bubble, bubbleName = bubble, group, name, xFormat, yFormat, bubbleFormat,
+    data, x, xName = toHeading(x), y, yName = toHeading(y), bubble, bubbleName = bubble && toHeading(bubble), group, name, xFormat, yFormat, bubbleFormat,
     locale, labels: ownLabels, ...frame
   },
   ref
@@ -213,7 +213,7 @@ export const ScatterChart = forwardRef<HTMLElement, ScatterChartProps>(function 
       legend={toLegend(series, labels.other)}
       note={bubbleName ? labels.dotSize(bubbleName) : undefined}
       table={{
-        columns: [name ?? labels.dot, ...(group ? [group] : []), xName, yName, ...(bubbleName ? [bubbleName] : [])],
+        columns: [name ?? labels.dot, ...(group ? [toHeading(group)] : []), xName, yName, ...(bubbleName ? [bubbleName] : [])],
         rows: rows.map((row, i) => [
           row.name || String(i + 1),
           ...(group ? [row.group] : []),

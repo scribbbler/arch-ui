@@ -79,7 +79,17 @@
       "$description": "A step of a flow chart"
     },
     "flow": {
-      "$value": "{color.chart.rest}",
+      "$value": "{color.background.subtle}",
+      "$type": "color",
+      "$description": "A band of a flow chart"
+    },
+    "flow-active": {
+      "$value": "{color.background.muted}",
+      "$type": "color",
+      "$description": "A band of a flow chart"
+    },
+    "flow-edge": {
+      "$value": "{color.border.strong}",
       "$type": "color",
       "$description": "A band of a flow chart"
     },

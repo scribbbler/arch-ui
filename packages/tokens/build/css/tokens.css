@@ -892,7 +892,9 @@
   --chart-dot-size: var(--size-mark-medium);
   --chart-step-size: var(--size-mark-large);
   --chart-step: var(--color-text-default);
-  --chart-flow: var(--color-chart-rest);
+  --chart-flow: var(--color-background-subtle);
+  --chart-flow-active: var(--color-background-muted);
+  --chart-flow-edge: var(--color-border-strong);
   --chart-height-small: var(--size-column-small);
   --chart-height-medium: var(--size-container-xsmall);
   --chart-height-large: var(--size-container-small);
@@ -2255,7 +2257,9 @@
   --chart-dot-size: var(--size-mark-medium);
   --chart-step-size: var(--size-mark-large);
   --chart-step: var(--color-text-default);
-  --chart-flow: var(--color-chart-rest);
+  --chart-flow: var(--color-background-subtle);
+  --chart-flow-active: var(--color-background-muted);
+  --chart-flow-edge: var(--color-border-strong);
   --chart-height-small: var(--size-column-small);
   --chart-height-medium: var(--size-container-xsmall);
   --chart-height-large: var(--size-container-small);

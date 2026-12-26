@@ -18,7 +18,7 @@ import {
   tickCount,
 } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { foldSeries, toLegend, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow } from './data';
+import { foldSeries, toHeading, toLegend, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow } from './data';
 import { describeSeries } from './describe';
 import { useNumbers, useTimeZone } from './format';
 import { readNames } from './names';
@@ -39,7 +39,7 @@ export interface BarChartProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the names under the bars. */
   x: string;
-  /** What to call the names in the table. Defaults to `x`. */
+  /** What to call the names in the table. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** REQUIRED. The column with the numbers, or a list for more than one group. */
   y: ChartColumns;
@@ -81,7 +81,7 @@ interface Bar extends Box {
  */
 export const BarChart = forwardRef<HTMLElement, BarChartProps>(function BarChart(
   {
-    data, x, xName = x, y, layout = 'grouped', direction = 'upright', order = 'data', colors = 'category', showValues,
+    data, x, xName = toHeading(x), y, layout = 'grouped', direction = 'upright', order = 'data', colors = 'category', showValues,
     format, unit, locale, timeZone, labels: ownLabels, ...frame
   },
   ref

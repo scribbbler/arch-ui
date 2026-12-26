@@ -2,7 +2,7 @@ import { forwardRef, useCallback } from 'react';
 import { createFlip, type Box } from './Axis';
 import { fillBox, inset } from './boxes';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { MAX_GROUPS, readCell, readText, toNumber, toSeries, type ChartRow, type ChartSeries } from './data';
+import { MAX_GROUPS, readCell, readText, toHeading, toNumber, toSeries, type ChartRow, type ChartSeries } from './data';
 import { withUnit } from './describe';
 import { useNumbers, useTimeZone } from './format';
 import { readNames } from './names';
@@ -18,13 +18,13 @@ export interface TreemapChartProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the names of the boxes. */
   x: string;
-  /** What to call that column in the table. Defaults to `x`. */
+  /** What to call that column in the table. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** REQUIRED. The column with the numbers that set the size of each box. */
   y: string | ChartSeries;
   /** The column that puts boxes into groups, such as a type of clay. Boxes of a group sit together. */
   group?: string;
-  /** What to call that column in the table. Defaults to `group`. */
+  /** What to call that column in the table. Defaults to `group`, with a capital letter. */
   groupName?: string;
 }
 
@@ -92,7 +92,7 @@ function toGroups(items: Item[], isGrouped: boolean, otherName: string): Group[]
  * />
  */
 export const TreemapChart = forwardRef<HTMLElement, TreemapChartProps>(function TreemapChart(
-  { data, x, xName = x, y, group, groupName = group, format, unit, locale, labels: ownLabels, ...frame },
+  { data, x, xName = toHeading(x), y, group, groupName = group && toHeading(group), format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
   const labels = mergeLabels(ownLabels);
@@ -178,7 +178,7 @@ export const TreemapChart = forwardRef<HTMLElement, TreemapChartProps>(function 
       slots={groups.map((item) => item.slot)}
       legend={group ? groups.map(({ name, slot }) => ({ name, slot })) : []}
       table={{
-        columns: [xName, ...(group ? [groupName ?? group] : []), column.name ?? column.key, labels.share],
+        columns: [xName, ...(group ? [groupName ?? group] : []), column.name ?? toHeading(column.key), labels.share],
         words: group ? [1] : undefined,
         rows: rows.map((row) => [
           row.name,

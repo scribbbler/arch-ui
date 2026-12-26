@@ -12,7 +12,7 @@ import {
   tickCount,
 } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { foldSeries, toLegend, toRuns, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow, type Series } from './data';
+import { foldSeries, toHeading, toLegend, toRuns, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow, type Series } from './data';
 import { describeSeries } from './describe';
 import { useNumbers, useTimeZone } from './format';
 import { readNames } from './names';
@@ -27,7 +27,7 @@ export interface LineBaseProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. */
   x: string;
-  /** What to call that column in the table. Defaults to `x`. */
+  /** What to call that column in the table. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** REQUIRED. The column with the numbers, or a list for more than one line. */
   y: ChartColumns;
@@ -58,7 +58,7 @@ function stack(series: Series[]): { from: number[]; to: (number | null)[] }[] {
 
 /** Draws LineChart and AreaChart. */
 export function LineBase({
-  frameRef, kind, layout, startAtZero, data, x, xName = x, y, colors = 'category', timeZone,
+  frameRef, kind, layout, startAtZero, data, x, xName = toHeading(x), y, colors = 'category', timeZone,
   format, unit, locale, labels: ownLabels, ...frame
 }: Props) {
   const labels = mergeLabels(ownLabels);

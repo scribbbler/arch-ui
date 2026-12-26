@@ -33,10 +33,19 @@
 .superui-table-filter__list {
   display: grid;
   gap: var(--spacing-component-sm);
-  max-block-size: var(--size-column-medium);
   margin: calc(-1 * var(--spacing-component-xs));
   padding: var(--spacing-component-xs);
+}
+
+/* The shadow says there is more. */
+.superui-table-filter__list--long {
+  max-block-size: var(--size-column-medium);
   overflow-y: auto;
+  background:
+    linear-gradient(to bottom, var(--color-surface-overlay) 50%, transparent) top / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to top, var(--color-surface-overlay) 50%, transparent) bottom / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to bottom, var(--table-scroll-shadow), transparent) top / 100% var(--table-scroll-width) no-repeat scroll,
+    linear-gradient(to top, var(--table-scroll-shadow), transparent) bottom / 100% var(--table-scroll-width) no-repeat scroll;
 }
 
 .superui-table-filter__list:empty {
@@ -54,4 +63,11 @@
 
 .superui-table-filter__done {
   margin-inline-start: auto;
+}
+
+@media (forced-colors: active) {  /* Shadows don't show here, so a line says where the list is cut. */
+  .superui-table-filter__list--long {
+    border-block: var(--border-width-default) solid CanvasText;
+    background: none;
+  }
 }

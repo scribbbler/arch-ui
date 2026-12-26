@@ -27,9 +27,9 @@ ADR 0024 left out three charts: many parts of a whole as boxes, amounts that flo
 - **Names:** "Sankey" is the word in `SankeyChart`, because "flow chart" also means a drawing of decisions. People read "Flow chart" in the docs.
 - **Words on a color** stand on a clear background. No single text color is readable on all eight colors and their patterns.
 - **Treemap:** a group sets the color and the place. Its name is in the legend and not above its boxes, because a title inside would take space and make the sizes wrong. After eight groups, the smallest share a gray, last.
-- **Flow chart:** steps are black and bands are gray. Names tell the steps apart, so no color is needed, and the chosen band takes the accent. A band that skips a column goes around the steps in between. A band that goes back to an earlier step isn't drawn: a line of text says how many there are, and the table lists them.
+- **Flow chart:** steps are black and bands are light gray with a dark edge, so that names can stand on them. Names tell the steps apart, so no color is needed, and the chosen band gets an edge in the accent. When there is no room for every name, the largest steps come first. The details and the table have them all. A band that skips a column goes around the steps in between. A band that goes back to an earlier step isn't drawn: a line of text says how many there are, and the table lists them.
 - **Flow chart keys:** up and down go to the next step. Left and right go through the step and the bands that leave it.
-- **Ranking:** takes the amounts and works out the places, so nobody has to do it by hand. `order="given"` is for data that has places. Equal amounts share a place and the next one is skipped. Tied dots stand side by side. A missing number is a gap.
+- **Ranking:** takes the amounts and works out the places, so nobody has to do it by hand. `order="given"` is for data that has places. Equal amounts share a place and the next one is skipped. A tie is one mark with how many share the place, and the details name them. A missing number is a gap.
 - **Height:** flow charts and rankings get taller when names would touch.
 
 ### Positive Consequences

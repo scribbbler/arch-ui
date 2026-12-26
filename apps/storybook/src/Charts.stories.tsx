@@ -205,11 +205,29 @@ const ranking = {
   summary: 'Hand building was first in March, and wheel throwing won it back.',
   data: popular,
   x: 'month',
+  xName: 'Month',
   y: [...groups, { key: 'raku', name: 'Raku' }, { key: 'kids', name: 'Kids’ club' }],
   unit: 'bookings',
 };
 export const Ranking: Story = { render: () => <RankingChart {...ranking} /> };
 export const RankingAsTable: Story = { render: () => <RankingChart {...ranking} defaultView="table" /> };
+
+export const RankingWithTies: Story = {
+  render: () => (
+    <RankingChart
+      title="Votes for twelve glazes"
+      summary="In May, every glaze got two votes."
+      data={['2026-03', '2026-04', '2026-05', '2026-06'].map((month, row) => ({
+        month,
+        ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`glaze${i + 1}`, row === 2 ? 2 : (i * 7 * (row + 2) + 3 * row) % 13])),
+      }))}
+      x="month"
+      xName="Month"
+      y={Array.from({ length: 12 }, (_, i) => ({ key: `glaze${i + 1}`, name: `Glaze ${i + 1}` }))}
+      unit="votes"
+    />
+  ),
+};
 
 /* ─── States ─────────────────────────────────────────────────────────────────── */
 

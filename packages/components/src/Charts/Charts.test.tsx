@@ -18,6 +18,7 @@ import {
   TreemapChart,
   WaterfallChart,
 } from '.';
+import { textWidth } from './text';
 
 /* ─── Data ───────────────────────────────────────────────────────────────────── */
 
@@ -769,7 +770,7 @@ describe('TreemapChart', () => {
     render(<TreemapChart {...words} data={data} x="clay" y="kilos" group="family" groupName="Family" />);
     expect(boxes()).toHaveLength(3);
     fireEvent.click(screen.getByRole('button'));
-    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['clay', 'Family', 'kilos', 'Share']);
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Clay', 'Family', 'Kilos', 'Share']);
     expect(screen.getAllByRole('row').slice(4).map((row) => row.textContent)).toEqual(['Red00%', 'Buff-5No data', 'RakuNo dataNo data']);
   });
 
@@ -848,6 +849,29 @@ describe('SankeyChart', () => {
     expect(details()).not.toBeInTheDocument();
   });
 
+  it('never lets two names touch, and leaves out the smallest', () => {
+    const data = [
+      ['Website', 'Trial class', 170], ['Walked past', 'Trial class', 45], ['Trial class', 'Left', 145], ['Trial class', 'Course', 130],
+      ['Left', 'Newsletter', 60], ['Course', 'Kiln pass', 52], ['Course', 'Own shelf', 40], ['Course', 'Tiny', 1],
+    ].map(([from, to, people]) => ({ from, to, people }));
+    for (const width of [900, 350]) {
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width);
+      const { unmount } = render(<SankeyChart {...words} data={data} from="from" to="to" y="people" />);
+      const names = all('.superui-chart__label--name, .superui-chart__label--number').map((label) => {
+        const text = label.textContent ?? '';
+        const wide = textWidth(text, 12);
+        const x = Number(label.getAttribute('x')) - (label.getAttribute('text-anchor') === 'end' ? wide : 0);
+        return { text, x, end: x + wide, y: Number(label.getAttribute('y')) };
+      });
+      expect(names.length).toBeGreaterThan(4);
+      names.forEach((a, i) =>
+        names.slice(i + 1).forEach((b) => expect([a.text, b.text, a.end + 4 <= b.x || b.end + 4 <= a.x || Math.abs(a.y - b.y) >= 14]).toEqual([a.text, b.text, true]))
+      );
+      unmount();
+    }
+    expect(all('.superui-chart__plate')).toHaveLength(0);
+  });
+
   it('gets taller for many steps, so that names do not touch', () => {
     const data = Array.from({ length: 30 }, (_, i) => ({ from: `Step ${i}`, to: 'All', people: 1 }));
     render(<SankeyChart {...words} data={data} from="from" to="to" y="people" />);
@@ -900,16 +924,57 @@ describe('RankingChart', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
   });
 
-  it('draws tied dots next to each other, not on top', () => {
+  it('draws one mark for a tie, with how many share the place', async () => {
     render(chart);
-    const places = all('.superui-chart__dot').map((dot) => dot.getAttribute('transform'));
-    expect(new Set(places).size).toBe(places.length);
+    expect(all('.superui-chart__tie')).toHaveLength(1);
+    expect(texts('.superui-chart__label--tie')).toEqual(['2']);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(all('.superui-chart__tie--active')).toHaveLength(1);
+  });
+
+  it('names everyone in a tie, and stops a very long list', async () => {
+    const names = Array.from({ length: 20 }, (_, i) => `Glaze ${i + 1}`);
+    const tied = [{ m: 'a', ...Object.fromEntries(names.map((name, i) => [name, i < 11 ? 5 : i - 20])) }];
+    render(<RankingChart {...words} data={tied} x="m" y={names} />);
+    await userEvent.tab();
+    await userEvent.tab();
+    const rows = () => Array.from(details()?.querySelectorAll('.superui-chart__details-name') ?? [], (row) => row.textContent);
+    expect(rows()).toEqual(names.slice(0, 11));
+    expect(texts('.superui-chart__label--tie')).toContain('11');
+  });
+
+  it('counts the rest of a tie that is too long to list', async () => {
+    const names = Array.from({ length: 20 }, (_, i) => `Glaze ${i + 1}`);
+    render(<RankingChart {...words} data={[{ m: 'a', ...Object.fromEntries(names.map((name) => [name, 5])) }]} x="m" y={names} />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(details()?.querySelectorAll('.superui-chart__details-row')).toHaveLength(13);
+    expect(details()).toHaveTextContent(/Other8$/);
+    await userEvent.keyboard('{ArrowUp}{ArrowDown>19/}');
+    expect(details()?.querySelector('.superui-chart__details-row--active')).toHaveTextContent('Glaze 20');
+  });
+
+  it('keeps every mark and line inside the picture', () => {
+    const names = Array.from({ length: 12 }, (_, i) => `Glaze ${i + 1}`);
+    const tied = ['a', 'b'].map((m, row) => ({ m, ...Object.fromEntries(names.map((name, i) => [name, row ? 5 : i])) }));
+    render(<RankingChart {...words} data={tied} x="m" y={names} />);
+    const height = Number(plot().querySelector('svg')?.getAttribute('height'));
+    const numbers = all('.superui-chart__line').flatMap((line) => (line.getAttribute('d') ?? '').match(/-?[\d.]+/g) ?? []).map(Number);
+    const ys = [
+      ...numbers.filter((_, i) => i % 2 === 1),
+      ...all('.superui-chart__tie').flatMap((tie) => [Number(tie.getAttribute('y')), Number(tie.getAttribute('y')) + Number(tie.getAttribute('height'))]),
+    ];
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(height);
   });
 
   it('stops a line at a gap', () => {
     render(chart);
     expect(all('.superui-chart__line').map((line) => (line.getAttribute('d')?.match(/M/g) ?? []).length)).toEqual([1, 1, 0]);
-    expect(all('.superui-chart__dot')).toHaveLength(8);
+    /* Eight places, and two of them share a mark. */
+    expect(all('.superui-chart__dot')).toHaveLength(6);
   });
 
   it('says the place, how many there are, and the number', async () => {

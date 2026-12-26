@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fillBox } from './boxes';
 import { placeStops, planFlow } from './flow';
 import { toPlaces } from './ranks';
-import { foldSeries, toLegend, toNumber, toSeries, toShares } from './data';
+import { foldSeries, toLegend, toNumber, toSeries, toShares, toHeading } from './data';
 import { dateTicks, fromWall, parseDates, toWall } from './dates';
 import { createDates, createNumbers } from './format';
 import { linearScale, niceTicks, toBins } from './scales';
@@ -273,6 +273,10 @@ describe('text', () => {
   it('knows that some letters are wider', () => {
     expect(textWidth('WWW', 12)).toBeGreaterThan(textWidth('iii', 12));
     expect(textWidth('陶芸教室', 12)).toBeGreaterThanOrEqual(48);
+  });
+
+  it('writes a heading from the key of a column', () => {
+    expect(['month', 'first_visit', 'Clay', '_', 'élan'].map(toHeading)).toEqual(['Month', 'First visit', 'Clay', '_', 'Élan']);
   });
 
   it('shortens with three dots, and never cuts an emoji in half', () => {

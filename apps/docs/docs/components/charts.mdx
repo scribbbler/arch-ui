@@ -467,7 +467,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each bar or group of bars. |
 | `x` | `string` | Required | The column with the names under the bars. |
-| `xName` | `string` | `x` | What to call the names in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call the names in the table. |
 | `y` | `ChartColumns` | Required | The column with the numbers, or a list for more than one group. |
 | `layout` | `'grouped' \| 'stacked' \| 'percent'` | `'grouped'` | With more than one group: side by side, on top of each other, or as shares of 100%. |
 | `direction` | `'upright' \| 'sideways'` | `'upright'` | 'sideways' leaves room for long names. |
@@ -482,7 +482,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each point along the chart. |
 | `x` | `string` | Required | The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. |
-| `xName` | `string` | `x` | What to call that column in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `y` | `ChartColumns` | Required | The column with the numbers, or a list for more than one line. |
 | `colors` | `'category' \| 'scale'` | `'category'` | 'scale' colors groups that have an order, up to 5, from light to dark. |
 | `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
@@ -494,7 +494,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each point along the chart. |
 | `x` | `string` | Required | The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. |
-| `xName` | `string` | `x` | What to call that column in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `y` | `ChartColumns` | Required | The column with the numbers, or a list for more than one line. |
 | `colors` | `'category' \| 'scale'` | `'category'` | 'scale' colors groups that have an order, up to 5, from light to dark. |
 | `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
@@ -506,7 +506,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each part. More than 6 parts: the smallest become "Other". |
 | `x` | `string` | Required | The column with the names of the parts. |
-| `xName` | `string` | `x` | What to call that column in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `y` | `string \| ChartSeries` | Required | The column with the numbers. |
 | `shape` | `'donut' \| 'pie'` | `'donut'` | 'donut' has the total in the middle. |
 
@@ -523,7 +523,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each thing you measured. The chart does the counting. |
 | `x` | `string` | Required | The column with the numbers to sort into ranges. |
-| `xName` | `string` | `x` | What to call that column in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `bins` | `number` |  | About how many ranges to make. The chart picks the nearest number that gives round ends. |
 
 <h3 id="scatterchart-props">ScatterChart</h3>
@@ -532,11 +532,11 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each dot. |
 | `x` | `string` | Required | The column with the numbers along the bottom. |
-| `xName` | `string` | `x` | What those numbers are. Shown on the chart. |
+| `xName` | `string` | `x`, with a capital letter | What those numbers are. Shown on the chart. |
 | `y` | `string` | Required | The column with the numbers up the side. |
-| `yName` | `string` | `y` | What those numbers are. Shown on the chart. |
+| `yName` | `string` | `y`, with a capital letter | What those numbers are. Shown on the chart. |
 | `bubble` | `string` |  | Turns the dots into bubbles: the column whose numbers set their size. |
-| `bubbleName` | `string` | `bubble` | What those numbers are. |
+| `bubbleName` | `string` | `bubble`, with a capital letter | What those numbers are. |
 | `group` | `string` |  | The column that puts dots into groups, such as a type of clay. |
 | `name` | `string` |  | The column with the name of each dot. |
 | `xFormat` | `ChartNumberFormat` |  | How to write the numbers along the bottom. |
@@ -549,7 +549,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each step, in order. |
 | `x` | `string` | Required | The column with the names of the steps. |
-| `xName` | `string` | `x` | What to call that column in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `y` | `string \| ChartSeries` | Required | The column with how much each step adds, or takes away if it is below zero. |
 | `total` | `string` | `'total'` | The column that marks a total with `true`. A total starts at zero. Without a number of its own it shows the sum so far. |
 | `showValues` | `boolean` |  | Writes the number at each bar. By default, when every number fits. |
@@ -560,10 +560,10 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each box. |
 | `x` | `string` | Required | The column with the names of the boxes. |
-| `xName` | `string` | `x` | What to call that column in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `y` | `string \| ChartSeries` | Required | The column with the numbers that set the size of each box. |
 | `group` | `string` |  | The column that puts boxes into groups, such as a type of clay. Boxes of a group sit together. |
-| `groupName` | `string` | `group` | What to call that column in the table. |
+| `groupName` | `string` | `group`, with a capital letter | What to call that column in the table. |
 
 <h3 id="sankeychart-props">SankeyChart</h3>
 
@@ -571,9 +571,9 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each band: from where, to where, and how much. |
 | `from` | `string` | Required | The column with the step where a band starts. |
-| `fromName` | `string` | `from` | What to call that column in the table. |
+| `fromName` | `string` | `from`, with a capital letter | What to call that column in the table. |
 | `to` | `string` | Required | The column with the step where a band ends. The same name in both columns is the same step. |
-| `toName` | `string` | `to` | What to call that column in the table. |
+| `toName` | `string` | `to`, with a capital letter | What to call that column in the table. |
 | `y` | `string \| ChartSeries` | Required | The column with the numbers that set how thick each band is. |
 
 <h3 id="rankingchart-props">RankingChart</h3>
@@ -582,7 +582,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 |------|------|---------|-------------|
 | `data` | `object[]` | Required | One object for each moment along the chart. |
 | `x` | `string` | Required | The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. |
-| `xName` | `string` | `x` | What to call that column in the table. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
 | `y` | `ChartColumns` | Required | The columns to rank against each other. |
 | `order` | `'most-first' \| 'least-first' \| 'given'` | `'most-first'` | Who is number 1: 'most-first' for the highest number, 'least-first' for the lowest, such as the fastest time. 'given' if your numbers are places already. |
 | `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
@@ -626,8 +626,8 @@ Charts are as wide as their container. Sideways bars are 40px high each, or more
 - **Tables:** all rows are in the page at once. Add up thousands of rows first.
 - **One picture, one kind:** you can't mix bars and lines, use two scales, or hide a group from the legend.
 - **Treemap:** one or two levels. Zero, missing numbers and numbers below zero have no box. After eight groups, the smallest are gray and called “Other”.
-- **Flow chart:** a band that would close a circle isn't drawn. All bands have one color, and names tell the steps apart.
-- **Ranking:** equal numbers share a place, and the next place is skipped: 1, 2, 2, 4. With `order="given"`, a number below 1 is a gap.
+- **Flow chart:** a band that would close a circle isn't drawn. All bands have one color, and names tell the steps apart. If there is no room for a name, the largest steps keep theirs. The details and the table have the rest.
+- **Ranking:** equal numbers share a place, and the next place is skipped: 1, 2, 2, 4. A round mark says how many share it, and the details name them. With `order="given"`, a number below 1 is a gap.
 
 <h2 id="accessibility">Accessibility</h2>
 
@@ -656,7 +656,8 @@ Charts are as wide as their container. Sideways bars are 40px high each, or more
 | `chart-bar-max-size`, `chart-bar-radius`, `chart-row-size` | Bars |
 | `chart-line-width`, `chart-dot-size`, `chart-area-opacity` | Lines, dots and areas |
 | `chart-pattern-opacity`, `chart-pattern-width` | Patterns. Set the opacity to 0 for plain fills |
-| `chart-step`, `chart-step-size`, `chart-flow` | Steps and bands of a flow chart |
+| `chart-step`, `chart-step-size` | Steps of a flow chart |
+| `chart-flow`, `chart-flow-active`, `chart-flow-edge` | Bands of a flow chart |
 | `chart-text`, `chart-grid`, `chart-baseline` | Text and lines around the chart |
 | `chart-details-bg`, `chart-details-radius`, `chart-details-shadow` | The details box |
 

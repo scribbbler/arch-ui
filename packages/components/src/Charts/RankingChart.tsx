@@ -2,7 +2,7 @@ import { forwardRef, useCallback } from 'react';
 import { placeAlong } from './along';
 import { bottomHeight, BottomLabels, createFlip, Label, labelSpace, lineHeightOf } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { toLegend, toRuns, toSeries, type ChartColumns, type ChartRow } from './data';
+import { toHeading, toLegend, toRuns, toSeries, type ChartColumns, type ChartRow } from './data';
 import { withUnit } from './describe';
 import { useNumbers, useTimeZone } from './format';
 import { readNames } from './names';
@@ -19,7 +19,7 @@ export interface RankingChartProps extends ChartBaseProps {
   data: readonly ChartRow[];
   /** REQUIRED. The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. */
   x: string;
-  /** What to call that column in the table. Defaults to `x`. */
+  /** What to call that column in the table. Defaults to `x`, with a capital letter. */
   xName?: string;
   /** REQUIRED. The columns to rank against each other. */
   y: ChartColumns;
@@ -33,6 +33,8 @@ export interface RankingChartProps extends ChartBaseProps {
 const MOST_FOR_NAMES = 0.27;
 /** After this many places, the rows get closer together and the chart stays as tall. */
 const MOST_ROWS = 20;
+/** After this many rows, the details would cover the chart. */
+const MOST_DETAILS = 12;
 
 /** Moves names down so that none covers another. Null if they run out of the picture. */
 function spreadOut(wanted: { y: number; group: number }[], line: number, bottom: number): { y: number; group: number }[] | null {
@@ -73,7 +75,7 @@ function spreadOut(wanted: { y: number; group: number }[], line: number, bottom:
  * />
  */
 export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function RankingChart(
-  { data, x, xName = x, y, order = 'most-first', timeZone, format, unit, locale, labels: ownLabels, ...frame },
+  { data, x, xName = toHeading(x), y, order = 'most-first', timeZone, format, unit, locale, labels: ownLabels, ...frame },
   ref
 ) {
   const labels = mergeLabels(ownLabels);
@@ -108,6 +110,7 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
       const flip = createFlip(size);
       const line = lineHeightOf(size);
       const radius = size.dotSize / 2;
+      const tieHeight = Math.round(line * 1.1);
 
       /* ─── Names at both ends ─── */
       const texts = Array.from({ length: lowest }, (_, i) => plain.value(i + 1) ?? '');
@@ -121,15 +124,17 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
       /* ─── Places from top to bottom ─── */
       const under = bottomHeight(bottomLabels, size);
       const height = Math.max(size.height, Math.min(lowest, MOST_ROWS) * line * 1.5 + under);
-      const top = line / 2;
-      const bottom = height - under - line / 2;
+      /* Half a mark, with its edge, so that nothing leaves the picture. */
+      const top = tieHeight / 2 + size.gap;
+      const bottom = height - under - tieHeight / 2 - size.gap;
       const rowHeight = lowest > 1 ? (bottom - top) / (lowest - 1) : 0;
+      const sharing = (row: number, place: number) => places.flatMap((list, i) => (list[row] === place ? [i] : []));
       const heightOf = (row: number, group: number): number | null => {
         const place = places[group][row];
         if (place === null) return null;
-        /* Dots that share a place stand together, so that both show. */
-        const same = places.flatMap((list, i) => (list[row] === place ? [i] : []));
-        const nudge = Math.min(size.dotSize, same.length > 1 && rowHeight ? (rowHeight * 0.8) / (same.length - 1) : Infinity);
+        /* Lines that share a place end in one mark, a little apart, so that each still shows when they run on together. */
+        const same = sharing(row, place);
+        const nudge = Math.min(size.gap * 1.5, (tieHeight * 0.7) / Math.max(1, same.length - 1));
         return top + (place - 1) * rowHeight + (same.indexOf(group) - (same.length - 1) / 2) * nudge;
       };
       const heights = series.map((_, group) => positions.map((__, row) => heightOf(row, group)));
@@ -166,7 +171,32 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
       const spacing = rows > 1 ? (positions[rows - 1] - positions[0]) / (rows - 1) : Infinity;
       const step = Math.max(1, Math.ceil((size.dotSize * 2) / Math.max(spacing, 0.01)));
       const dotsOf = (group: number) =>
-        toRuns(heights[group]).flatMap((run) => run.filter((row, i) => i === 0 || i === run.length - 1 || row % step === 0));
+        toRuns(heights[group]).flatMap((run) => run.filter((row, i) => !isTied(row, group) && (i === 0 || i === run.length - 1 || row % step === 0)));
+
+      /* One mark for everyone in a place, with how many they are. Their names are in the details. */
+      const tieMark = (row: number, place: number, isActive = false) => {
+        const text = plain.value(sharing(row, place).length) ?? '';
+        const hasText = Math.min(rowHeight || Infinity, spacing) >= line;
+        const tall = hasText ? tieHeight : size.dotSize;
+        const wide = hasText ? Math.max(tall, textWidth(text, size.fontSize) + size.fontSize * 0.7) : tall;
+        const y = top + (place - 1) * rowHeight;
+        return (
+          <g key={`${row}-${place}`}>
+            <rect
+              x={round(px(row) - wide / 2)}
+              y={round(y - tall / 2)}
+              width={round(wide)}
+              height={tall}
+              rx={tall / 2}
+              className={`superui-chart__tie${isActive ? ' superui-chart__tie--active' : ''}`}
+            />
+            {hasText && <Label x={positions[row]} y={y} text={text} size={size} flip={flip} className="superui-chart__label superui-chart__label--tie" />}
+          </g>
+        );
+      };
+      const ties = names.order.flatMap((_, row) =>
+        Array.from(new Set(places.map((list) => list[row]).filter((place, group): place is number => place !== null && isTied(row, group)))).map((place) => ({ row, place }))
+      );
 
       return {
         height,
@@ -194,7 +224,8 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
               {dotsOf(group).map((row) => (
                 <Dot key={row} slot={slot} x={px(row)} y={heights[group][row] ?? 0} r={radius} />
               ))}
-              {y !== null && <Dot slot={slot} x={px(point)} y={y} r={radius * 1.5} className="superui-chart__dot--active" />}
+              {ties.map(({ row, place }) => places[group][row] === place && tieMark(row, place, row === point))}
+              {y !== null && !isTied(point, group) && <Dot slot={slot} x={px(point)} y={y} r={radius * 1.5} className="superui-chart__dot--active" />}
             </>
           );
         },
@@ -222,6 +253,7 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
             {series.map(({ slot }, group) =>
               dotsOf(group).map((row) => <Dot key={`${group}-${row}`} slot={slot} x={px(row)} y={heights[group][row] ?? 0} r={radius} />)
             )}
+            {ties.map(({ row, place }) => tieMark(row, place))}
             {ends.map(({ list, x: at, anchor }) =>
               list.map(({ y: down, group }) => (
                 <Label
@@ -262,11 +294,15 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
         points: series.map(() => rows),
         describe: ({ point, group }) => {
           const { name } = series[group];
+          /* Everyone in the same place, as the picture only says how many. A long list ends with how many more there are. */
+          const isWith = (i: number) => places[i][point] !== null && places[i][point] === places[group][point];
           const byPlace = series
             .map((item, i) => ({ item, i, place: places[i][point] }))
             /* After eight groups, only the chosen one of the rest. Otherwise the box gets taller than the chart. */
-            .filter(({ item, i }) => !item.isRest || i === group || series.length <= 8)
-            .sort((a, b) => (a.place ?? Infinity) - (b.place ?? Infinity) || a.i - b.i);
+            .filter(({ item, i }) => !item.isRest || i === group || isWith(i) || series.length <= 8)
+            .sort((a, b) => (series.length > MOST_DETAILS ? Number(isWith(b.i)) - Number(isWith(a.i)) : 0) || (a.place ?? Infinity) - (b.place ?? Infinity) || a.i - b.i);
+          const fits = byPlace.slice(0, MOST_DETAILS);
+          const shown = byPlace.length <= MOST_DETAILS || fits.some(({ i }) => i === group) ? fits : [...fits.slice(1), ...byPlace.filter(({ i }) => i === group)];
           const place = places[group][point];
           const amount = series[group].values[point];
           const said = labels.place(plain.value(place) ?? '', plain.value(places.filter((list) => list[point] !== null).length) ?? '');
@@ -281,7 +317,10 @@ export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function 
                   .join(', ');
           return {
             title: names.full[point],
-            rows: byPlace.map(({ item, i }) => ({ name: item.name, value: writeAll(point, i, i === group), slot: item.slot, isActive: i === group })),
+            rows: [
+              ...shown.map(({ item, i }) => ({ name: item.name, value: writeAll(point, i, i === group), slot: item.slot, isActive: i === group })),
+              ...(byPlace.length > shown.length ? [{ name: labels.other, value: plain.value(byPlace.length - shown.length) ?? '' }] : []),
+            ],
             spoken: [names.full[point], name, spoken].filter(Boolean).join(', '),
           };
         },

@@ -893,6 +893,8 @@ export const tokens = {
   "chartStepSize": "var(--chart-step-size)",
   "chartStep": "var(--chart-step)",
   "chartFlow": "var(--chart-flow)",
+  "chartFlowActive": "var(--chart-flow-active)",
+  "chartFlowEdge": "var(--chart-flow-edge)",
   "chartHeightSmall": "var(--chart-height-small)",
   "chartHeightMedium": "var(--chart-height-medium)",
   "chartHeightLarge": "var(--chart-height-large)",

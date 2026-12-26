@@ -24,16 +24,29 @@ export function textWidth(text: string, fontSize: number): number {
   return sum * fontSize;
 }
 
+let pen: OffscreenCanvasRenderingContext2D | null | undefined;
+
+/** How wide text really is. Null where nothing can measure, such as on a server. */
+export function measureText(text: string, font: string | undefined): number | null {
+  if (!font) return null;
+  if (pen === undefined) pen = typeof OffscreenCanvas === 'undefined' ? null : new OffscreenCanvas(1, 1).getContext('2d');
+  if (!pen) return null;
+  pen.font = font;
+  /* Digits are all as wide as a zero in the picture. */
+  return pen.measureText(text.replace(/\d/g, '0')).width;
+}
+
 export const widest = (texts: string[], fontSize: number) =>
   texts.reduce((most, text) => Math.max(most, textWidth(text, fontSize)), 0);
 
 /** Ends text that doesn't fit with three dots. */
-export function shorten(text: string, room: number, fontSize: number): string {
-  if (textWidth(text, fontSize) <= room) return text;
-  let sum = textWidth('…', fontSize);
+export function shorten(text: string, room: number, fontSize: number, font?: string): string {
+  const widthOf = (part: string) => measureText(part, font) ?? textWidth(part, fontSize);
+  if (widthOf(text) <= room) return text;
+  let sum = widthOf('…');
   let kept = '';
   for (const letter of letters(text)) {
-    sum += letterWidth(letter) * fontSize;
+    sum += widthOf(letter);
     if (sum > room) break;
     kept += letter;
   }

@@ -50,9 +50,9 @@ describe('Charts — styles', () => {
   it('keeps steps, bands and the chosen one apart in high contrast', () => {
     render(<SankeyChart {...words} data={[{ a: 'x', b: 'y', n: 1 }]} from="a" to="b" y="n" />);
     expect(resolveHighContrast(get('.superui-chart__step'), 'fill')).toBe('canvastext');
-    expect(resolveHighContrast(get('.superui-chart__flow'), 'fill')).toBe('graytext');
+    expect(resolveHighContrast(get('.superui-chart__flow'), 'stroke')).toBe('canvastext');
     get('.superui-chart__flow').classList.add('superui-chart__flow--active');
-    expect(resolveHighContrast(get('.superui-chart__flow'), 'fill')).toBe('highlight');
+    expect(resolveHighContrast(get('.superui-chart__flow'), 'stroke')).toBe('highlight');
   });
 
   it('writes the empty title smaller than the title of the chart', () => {

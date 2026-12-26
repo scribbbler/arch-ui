@@ -94,6 +94,10 @@ interface FilterProps<Row> {
 
 const toNumber = (text: string) => (text === '' || Number.isNaN(Number(text)) ? undefined : Number(text));
 
+/** Up to eight choices always show. A longer list scrolls, with a shadow where there is more. */
+const MOST_CHOICES = 8;
+const optionsClass = (count: number) => `superui-data-table__options${count > MOST_CHOICES ? ' superui-data-table__options--long' : ''}`;
+
 function CategoryFilter<Row>({ column, filter, onChange, rows, locale }: FilterProps<Row>) {
   const categories = useMemo<TableCategory[]>(() => getCategories(rows, column, locale), [rows, column, locale]);
   const chosen = filter?.type === 'category' ? filter.in : [];
@@ -103,7 +107,7 @@ function CategoryFilter<Row>({ column, filter, onChange, rows, locale }: FilterP
       in: chosen.includes(value) ? chosen.filter((other) => other !== value) : [...chosen, value],
     });
   return (
-    <div className="superui-data-table__options">
+    <div className={optionsClass(categories.length)}>
       {categories.map(({ value, label = value }) => (
         <Checkbox key={value} checked={chosen.includes(value)} onChange={() => toggle(value)}>
           {label}
@@ -203,7 +207,7 @@ function PartFields<Row>({ part, column, filter, onChange, labels, rows, locale 
       in: chosen.includes(value) ? chosen.filter((other) => other !== value) : [...chosen, value],
     });
   return (
-    <div className="superui-data-table__options">
+    <div className={optionsClass(choices.length)}>
       {choices.map(({ value, label }) => (
         <Checkbox key={value} checked={chosen.includes(value)} onChange={() => toggle(value)}>
           {label}
