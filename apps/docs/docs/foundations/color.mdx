@@ -14,6 +14,7 @@ import { Alert } from '../../../../packages/components/src/Alert';
 import { Box } from '../../../../packages/components/src/Box';
 import { Button } from '../../../../packages/components/src/Button';
 import { Inline } from '../../../../packages/components/src/Inline';
+import { Stack } from '../../../../packages/components/src/Stack';
 import { Tag } from '../../../../packages/components/src/Tag';
 import { ThemeProvider, DarkTheme } from '../../../../packages/components/src/Theme';
 import Guidance from '@site/src/components/Guidance';
@@ -35,10 +36,10 @@ export const signals = [
 ];
 
 export const Studio = () => (
-  <>
+  <Stack gap="spacing-component-lg">
     <Alert variant="warning" title="The kiln is full on Friday" description="Your pots go in on Tuesday." />
     <Inline gap="spacing-component-md"><Button>Book a class</Button><Button kind="secondary">Ask a question</Button><Tag>Beginner</Tag></Inline>
-  </>
+  </Stack>
 );
 
 <PageHeader />

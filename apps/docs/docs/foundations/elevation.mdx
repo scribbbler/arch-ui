@@ -56,12 +56,16 @@ A page with ten floating cards has no quiet place. Our cards have a thin line an
 
 When two things open at once, the right one is on top. A message covers a dialog, and a dialog covers a menu that belongs to the page.
 
-## Watch out for
-
-- **Shadows hardly show in the dark.** There, a lighter background does the work.
-- **One floating thing on top of another** is hard to follow. Close the first one.
+### Look at it in the dark
 
 <Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-xl" background="color-background-default" radius="radius-component-md"><Boxes items={heights.slice(2)} /></Box></ThemeProvider></Sample>
+
+The shadow is almost gone. A lighter background shows what is on top.
+
+## Watch out for
+
+- **Shadows hardly show in the dark.** Don't count on them there.
+- **One floating thing on top of another** is hard to follow. Close the first one.
 
 ## Make it work for everyone
 

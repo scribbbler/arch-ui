@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
+import { Label } from '../../../../packages/components/src/Label';
 import { List, ListItem } from '../../../../packages/components/src/List';
 import { ProgressBar } from '../../../../packages/components/src/ProgressBar';
 import { Skeleton, SkeletonGroup } from '../../../../packages/components/src/Skeleton';
@@ -66,7 +67,7 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 | Longer, in a small place, and you know nothing | [Spinner](/components/spinner) |
 | Minutes or more | A [toast](/components/toast). Let people go on with something else. |
 
-<Sample><ProgressBar label="Uploading 8 photos" value={60} showLabel /></Sample>
+<Sample><Label size="small">Uploading 8 photos</Label><ProgressBar label="Uploading 8 photos" value={60} showLabel /></Sample>
 
 ## Make it feel shorter
 
