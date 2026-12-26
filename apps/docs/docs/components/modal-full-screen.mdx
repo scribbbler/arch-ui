@@ -45,38 +45,88 @@ export const EditRecipe = ({size = 'md', label}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><EditRecipe size="full" label="Edit on a full screen" /></Demo>
 
 Use it for work that needs all the space, or on a phone, where a small panel would be cramped.
 
-## Pick it when
+## When to use
 
 - The task takes several minutes, such as writing a recipe.
 - There is something large to look at, such as a photo of a glaze.
 
 For less, use the usual [Modal](/components/modal). To keep the page in sight, use a [Drawer](/components/drawer).
 
-## Make it helpful
+## Behavior
 
 - **Always give it a title and a cross.** Nothing of the page is left to click on, so people need to see the way back.
 - **Keep the main button in reach.** It stays at the bottom while the rest scrolls.
 - **Ask before work is lost.** Change the name in the example, then press the cross.
 
-## Watch out for
+## Best practices
 
-- People can think they are on a new page and press the back button of the browser. That leaves the page behind it.
+- **Expect people to press the back button of the browser.** They can think they are on a new page. That leaves the page behind it.
 
-## Make it work for everyone
+## Accessibility
 
 - Escape works here too, and also asks first.
 - With large text, less fits between the title and the buttons. Keep the title short.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Drawer](/components/drawer): a panel at the edge of the window
+- [Sheet](/components/sheet): a panel that comes up from the bottom
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+It is a [Modal](/components/modal) that fills the window, so its text and colors are the same.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Window: '.superui-modal.superui-modal--full',
+    Title: '.superui-modal.superui-modal--full .superui-modal__title',
+    Body: '.superui-modal.superui-modal--full .superui-modal__body',
+    Footer: '.superui-modal.superui-modal--full .superui-modal__footer',
+  }}
+  columns={{
+    Widest: 'max-inline-size ?? Fills the window',
+    Height: 'block-size ?? Fits the words',
+    Corners: 'border-radius ?? None',
+    'Font size': 'font-size ?? From its parts',
+  }}
+/>
+
+## Tokens
+
+It uses the tokens of [Modal](/components/modal?tab=specs#tokens).
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Title it after the task:** "New recipe", "Photo of the glaze".
+- **Keep the title short.** With large text, less fits between it and the buttons.
+- **Repeat the task in the main button,** and say what is lost when you ask before closing.
+
+| Instead of | Write |
+|------------|-------|
+| Editor | New recipe |
+| Done | Save recipe |
+| Are you sure? | Leave without saving? |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -103,22 +153,29 @@ export function WriteRecipe({ isOpen, isChanged, onClose, onSave }: WriteRecipeP
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always use `ModalHeader` with `onClose`, and `ModalFooter` for the main action.
 - A `<form>` can go around `ModalBody` and `ModalFooter`. The buttons still stay in view.
 
-<h2 id="props">Props</h2>
+## Props
 
 It is [Modal](/components/modal) with `size="full"`. All its props work, except that `placement` changes nothing.
 
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 The same as [Modal](/components/modal).
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

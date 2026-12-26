@@ -20,42 +20,95 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><ExamplePicture label="A page with a header, a list of pages at the side, the content and a footer."><Layout style={{minHeight: 280}} stackBelow="large"><LayoutHeader>Kiln Street</LayoutHeader><LayoutSidebar aria-label="Pages">Classes<br/>Shop<br/>About us</LayoutSidebar><LayoutContent>The classes of this week</LayoutContent><LayoutFooter>Open until 8</LayoutFooter></Layout></ExamplePicture></Demo>
 
 Only the content is a must. Add the other parts when you need them.
 
-## Pick the margins
+## Margins
 
 Margins are the space on both sides of the page.
 
-| Name | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Narrow** | It's an app, and every bit of space counts. |
 | **Fluid** | The content uses the whole screen, like a map or a table. |
 | **Fixed** | People read. Lines never get too long. |
 
-## Make it helpful
+## Behavior
 
-### Make room on a phone
+### Small screens
 
 A sidebar takes half of a phone. Put it above the content there, or use a [Navigation header](/components/navigation-header) instead.
 
-## Watch out for
+## Best practices
 
-- **Two layouts on one page.** One frame is enough.
-- **Fixed margins with a sidebar.** The content then isn't in the middle of the page.
+- **Use one layout on a page.**
+- **Don't use fixed margins with a sidebar.** The content then isn't in the middle of the page.
 
-## Make it work for everyone
+## Accessibility
 
 - Screen readers can jump to each part. Give the sidebar a name, like "Pages".
 - Add a skip link, so people with a keyboard get to the content right away.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Grid](/components/grid): puts things in columns
+- [Box](/components/box): one container with its own padding and color
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A header on top, a sidebar at the start, the content, and a footer. Leave out what you don't need.
+
+## Margins
+
+| Screen | `narrow` | `fluid` | `fixed` |
+|--------|----------|---------|---------|
+| Below 600px | 16px | 16px | 16px |
+| From 600px | 16px | 24px | 24px |
+| From 1024px | 16px | 40px | 40px, and the content is at most 1280px wide |
+
+## Regions
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-layout__header',
+    Sidebar: '.superui-layout__sidebar',
+    Content: '.superui-layout__content',
+    Footer: '.superui-layout__footer',
+  }}
+  columns={{
+    Sides: 'padding-inline',
+    'Above and below': 'padding-block',
+    Background: 'background-color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+A layout shows no words of its own, but screen readers say the names of its parts.
+
+- **Name the sidebar after what's in it,** like "Pages" or "Filters". Screen readers already say what kind of part it is.
+- **Name a skip link after where it goes:** "Skip to content".
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -73,23 +126,15 @@ export function Page({ children }: { children: React.ReactNode }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Use one `Layout` for a page, and put the parts directly in it.
 - Set `stackBelow` when there is a `LayoutSidebar`.
 - A page has one `main`. If it has one already, set `as="div"` on `LayoutContent`.
 
-<h2 id="names">Names in code</h2>
+## Props
 
-| Name | Code |
-|------|------|
-| Narrow | `margins="narrow"` |
-| Fluid | `margins="fluid"` |
-| Fixed | `margins="fixed"` |
-
-<h2 id="props">Props</h2>
-
-<h3>Layout</h3>
+### Layout
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -98,41 +143,30 @@ export function Page({ children }: { children: React.ReactNode }) {
 | `stackBelow` | `'small' \| 'medium' \| 'large' \| 'xlarge' \| 'xxlarge'` |  | On screens narrower than this, the sidebar goes above the content. |
 | `className` | `string` |  | Additional CSS class names. |
 
-<h3>The parts</h3>
+### Parts
 
 `LayoutHeader`, `LayoutSidebar`, `LayoutContent` and `LayoutFooter` take `children`, `className` and HTML attributes. `LayoutContent` also takes `as`: `'main'` (the default), `'div'`, `'section'` or `'article'`.
 
-<h2 id="margins">Margins</h2>
+## Keyboard and screen readers
 
-| Screen | `narrow` | `fluid` | `fixed` |
-|--------|----------|---------|---------|
-| Below 600px | 16px | 16px | 16px |
-| From 600px | 16px | 24px | 24px |
-| From 1024px | 16px | 40px | 40px, and the content is at most 1280px wide |
+- The parts are `header`, `aside`, `main` and `footer` elements.
 
-<h2 id="limits">Known limits</h2>
+## Known limits
 
 - `margins` and `stackBelow` follow the screen, not a container.
 - The sidebar has no width of its own. Set one, or it is as wide as its content.
 - It always fills the height of the screen.
 
-<h2 id="accessibility">Accessibility</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- The parts are `header`, `aside`, `main` and `footer` elements.
+## Status
 
-<h2 id="tokens">Tokens</h2>
+<ComponentStatus />
 
-| Token | Sets |
-|-------|------|
-| `layout-margin-small`, `layout-margin-medium`, `layout-margin-large` | Margins of the fluid and fixed looks |
-| `layout-content-width` | Widest content with fixed margins, 1280px |
+## Changelog
 
-<h2 id="release-notes">Release notes</h2>
-
-<h3>Unreleased</h3>
-
-- Added `margins` and `stackBelow`
-- HTML attributes are passed on
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

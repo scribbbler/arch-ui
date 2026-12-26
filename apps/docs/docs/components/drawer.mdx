@@ -44,7 +44,7 @@ export const Days = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo>
   <Show label="Filter classes">{(isOpen, close) => (
@@ -54,12 +54,12 @@ export const Days = () => {
 
 Use a drawer when people need more room than a popover gives, and should still know where they are.
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
-| **Holds attention** | People finish something first. The page behind it is dark. |
-| **Next to the page** | People read details while they go through a list |
+| Type | When to use |
+|------|-------------|
+| **Blocking** | People finish something first. The page behind it is dark. |
+| **Non-blocking** | People read details while they go through a list |
 
 <Demo>
   <Show label="Open next to the page">{(isOpen, close) => (
@@ -67,34 +67,111 @@ Use a drawer when people need more room than a popover gives, and should still k
   )}</Show>
 </Demo>
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A short question | [Dialog](/components/dialog) |
 | A task in the middle of the screen | [Modal](/components/modal) |
 | A panel people pull up on a phone | [Sheet](/components/sheet) |
 
-## Make it helpful
+## Behavior
 
 - **Give it a title.** You get a cross with it, and both stay in view.
 - **Put the main button at the bottom.** It stays there while the rest scrolls.
 - **Keep what people typed.** A drawer can hold on to a half-filled form while it's closed, or ask before it closes.
 
-## Watch out for
+## Best practices
 
-- **On a phone** a drawer covers most of the page, also the kind next to the page.
-- **Without a title** there is no cross. Add your own way out.
+- **Check it on a phone.** A drawer covers most of the page there, also a non-blocking one.
+- **Add your own way out if there is no title.** Without one, there is no cross.
 
-## Make it work for everyone
+## Accessibility
 
 - Escape closes it, and people are back where they were.
 - On pages that read from right to left, the drawer is on the other side by itself.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Sheet](/components/sheet): a panel that comes up from the bottom
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A panel at one edge of the window, with a page behind it that goes darker. Inside are a header, a body and a footer.
+
+## Sizes
+
+<SpecTable
+  label="Placement"
+  rows={{
+    Start: '.superui-drawer.superui-drawer--start',
+    End: '.superui-drawer.superui-drawer--end',
+    Top: '.superui-drawer.superui-drawer--top',
+    Bottom: '.superui-drawer.superui-drawer--bottom',
+  }}
+  columns={{
+    Width: 'inline-size ?? You set it',
+    Height: 'block-size ?? You set it',
+    Widest: 'max-inline-size ?? The window',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-drawer__header',
+    Title: '.superui-drawer__header .superui-drawer__title',
+    Body: '.superui-drawer__body',
+    Footer: '.superui-drawer__footer',
+  }}
+  columns={{
+    Above: 'padding-block-start ?? None',
+    Sides: 'padding-inline ?? None',
+    'Font size': 'font-size ?? From its parts',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Drawer: '.superui-drawer',
+    Body: '.superui-drawer .superui-drawer__body',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Text: 'color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Title it after the task or the thing:** "Filter classes", or the name of the class.
+- **Start the main button with a verb** that matches the title.
+- **Keep the title to a few words.** It stays in view while the rest scrolls.
+
+| Instead of | Write |
+|------------|-------|
+| Options | Filter classes |
+| Apply | Show 12 classes |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -120,20 +197,20 @@ export function ClassFilters({ count }: { count: number }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give it a `title`, or an `aria-label` and your own close button.
 - Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
 - With a `title` or `footer`, the content gets padding. Without them, add your own.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Holds attention | Nothing extra |
-| Next to the page | `isBlocking={false}` |
-
-<h2 id="props">Props</h2>
+| Blocking | Nothing extra |
+| Non-blocking | `isBlocking={false}` |
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -153,28 +230,28 @@ export function ClassFilters({ count }: { count: number }) {
 | `aria-label` | `string` | | Names it without a `title` |
 | `ref` | `Ref` | | Points to the panel |
 
-<h2 id="limits">Known limits</h2>
-
-- It appears at once, without sliding in.
-- With `isBlocking={false}` it covers part of the page. It doesn't push the page aside.
-- In a window up to 400px high the whole drawer scrolls, with its title and buttons.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is a `dialog`, with `aria-modal` only while it blocks the page.
 - Focus stays inside, and goes back when it closes. With `isBlocking={false}`, Tab can leave.
 - Long text without anything to press can be scrolled with the keyboard.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `drawer-bg`, `drawer-shadow` | Panel |
-| `drawer-width`, `drawer-padding` | Size |
+- It appears at once, without sliding in.
+- With `isBlocking={false}` it covers part of the page. It doesn't push the page aside.
+- In a window up to 400px high the whole drawer scrolls, with its title and buttons.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

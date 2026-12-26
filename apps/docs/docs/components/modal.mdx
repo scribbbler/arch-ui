@@ -45,51 +45,124 @@ export const EditRecipe = ({size = 'md', label}) => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><EditRecipe label="Edit recipe" /></Demo>
 
 Use a modal for one task with a clear end, such as editing a recipe. Change the name in the example, then try to close it.
 
-## Pick a size
+## Sizes
 
-| Size | Pick it when |
-|------|--------------|
+| Size | When to use |
+|------|-------------|
 | **Small** | One or two fields |
 | **Medium** | Most tasks. Not sure? Start here. |
 | **Large**, **extra large** | A table, or a picture next to a form |
 | **Full screen** | Long work. See [Full-screen modal](/components/modal-full-screen). |
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | One short question | [Dialog](/components/dialog) |
 | Details next to the page | [Drawer](/components/drawer) |
 | A panel people pull up on a phone | [Sheet](/components/sheet) |
 
-## Make it helpful
+## Behavior
 
-### Don't let work get lost
+### Unsaved changes
 
 Tell the modal when something changed. It then asks before it closes, and "Keep editing" is the safe answer.
 
-### Let people look at the page
+### Non-blocking
 
 A modal can sit in a corner and leave the page free, for example for a chat. It then stays open until people close it.
 
-## Watch out for
+## Best practices
 
 - **Always show a way out:** a title, and a cross next to it.
-- **Leaving the site** isn't covered. The browser has its own warning for that.
-- **Long content scrolls.** The title and buttons stay in view.
+- **Use the browser's own warning** for people who leave the site. The modal doesn't cover that.
+- **Put the title and buttons in their own parts.** They stay in view while long content scrolls.
 
-## Make it work for everyone
+## Accessibility
 
 - The keyboard starts on the first thing people can use. That's often the cross. For a form, let it start in the first field.
 - Escape closes it, and people are back where they were.
 
-## Choose the words
+## Related components
+
+- [Dialog](/components/dialog): a short question that needs an answer
+- [Drawer](/components/drawer): a panel at the edge of the window
+- [Sheet](/components/sheet): a panel that comes up from the bottom
+- [Full-screen modal](/components/modal-full-screen): a modal that fills the window
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A header with a title and a Close button, a body that scrolls, and a footer with the buttons.
+
+## Sizes
+
+<SpecTable
+  label="Size"
+  rows={{
+    'Small (sm)': '.superui-modal.superui-modal--sm',
+    'Medium (md)': '.superui-modal.superui-modal--md',
+    'Large (lg)': '.superui-modal.superui-modal--lg',
+    'Extra large (xl)': '.superui-modal.superui-modal--xl',
+    Full: '.superui-modal.superui-modal--full',
+  }}
+  columns={{
+    Widest: 'max-inline-size',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+It keeps 16px free on each side, except at `full`.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-modal .superui-modal__header .superui-modal__title',
+    Body: '.superui-modal .superui-modal__body',
+    Footer: '.superui-modal .superui-modal__footer',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight ?? Regular',
+    Sides: 'padding-inline ?? From the header',
+  }}
+/>
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Modal: '.superui-modal',
+    Title: '.superui-modal .superui-modal__title',
+    Body: '.superui-modal .superui-modal__body',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Text: 'color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- Name the task in the title, and repeat its verb on the main button.
+- Use "Cancel" for the way back, so nobody has to think about it.
 
 | Instead of | Write |
 |------------|-------|
@@ -97,9 +170,9 @@ A modal can sit in a corner and leave the page free, for example for a chat. It 
 | OK | Save recipe |
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import { useRef, useState } from 'react';
@@ -137,14 +210,16 @@ export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: st
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always use `ModalHeader`, because its text names the modal.
 - Always use `OverlayCloseButton` for Cancel with `hasUnsavedChanges`. A button that sets `isOpen` itself closes without asking.
 - Use `initialFocus` with a ref to start in a field.
 - Never open a second modal on top of this one.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
@@ -154,9 +229,7 @@ export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: st
 | Extra large | `size="xl"` |
 | Full screen | `size="full"` |
 
-<h2 id="props">Props</h2>
-
-<h3>Modal</h3>
+### Modal
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -172,7 +245,7 @@ export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: st
 | `role` | `'dialog' \| 'alertdialog'` | `'dialog'` | |
 | `animate` | `boolean` | `true` | |
 
-<h3>Parts</h3>
+### Parts
 
 | Part | Props |
 |---|---|
@@ -180,40 +253,28 @@ export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: st
 | `ModalBody`, `ModalFooter` | `children`, `className` |
 | `OverlayCloseButton` | The props of [Button](/components/button). Says "Cancel" without words of its own. Also works in Drawer and Sheet. |
 
-<h2 id="sizes">Sizes</h2>
-
-| Size | Widest |
-|---|---|
-| `sm` | 384px |
-| `md` | 576px |
-| `lg` | 768px |
-| `xl` | 1024px |
-| `full` | The window |
-
-It keeps 16px free on each side, except at `full`.
-
-<h2 id="limits">Known limits</h2>
-
-- `Modal` takes no `className` or `ref`.
-- With `isBlocking={false}` a click outside doesn't close it.
-- The question appears only for the ways to close listed above, not when your app sets `isOpen` or when people leave the site. Use `beforeunload` for that.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It has the `role` you give it, and `aria-modal` only while it blocks the page.
 - Focus stays inside, and goes back when it closes. With `isBlocking={false}`, Tab can leave.
 - In the question, "Keep editing" has focus first, and Escape chooses it.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `modal-bg`, `modal-radius`, `modal-shadow`, `modal-padding` | Panel |
-| `modal-width-small`, `modal-width-medium`, `modal-width-large`, `modal-width-xlarge` | Width |
+- `Modal` takes no `className` or `ref`.
+- With `isBlocking={false}` a click outside doesn't close it.
+- The question appears only for the ways to close listed above, not when your app sets `isOpen` or when people leave the site. Use `beforeunload` for that.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

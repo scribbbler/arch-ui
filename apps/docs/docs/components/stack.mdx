@@ -24,45 +24,88 @@ export const Tile = ({children}) => <Box padding="spacing-component-md" backgrou
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Stack gap="spacing-component-sm"><Tile>Wedge the clay</Tile><Tile>Center it</Tile><Tile>Open it up</Tile></Stack></Demo>
 
 Puts the same space between things. A stack goes down, an inline goes across.
 
-## Pick one
+## Types
 
-| Name | Choose it when |
-|------|----------------|
+| Type | When to use |
+|------|-------------|
 | **Stack** | Things go under each other, like the parts of a form. |
 | **Inline** | Small things share a row, like tags. They move to the next row when it's full. |
 
 <Demo><Inline gap="spacing-component-sm"><Tag>Beginner</Tag><Tag>Weekend</Tag><Tag>Glazing</Tag><Tag>With a friend</Tag></Inline></Demo>
 
-## Make it helpful
+## Behavior
 
-### Change with the screen
+### Responsive direction
 
 Put things under each other on a phone, and next to each other when there is room.
 
 <Demo><Stack direction={{base: 'column', medium: 'row'}} gap={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap'}}><Tile>Clay</Tile><Tile>Glaze</Tile><Tile>Firing</Tile></Stack></Demo>
 
-### Show what belongs together
+### Grouping
 
 Use less space inside a group than between groups.
 
-## Watch out for
+## Best practices
 
-- **Every space a bit different.** Two or three sizes are enough for a page.
+- **Use two or three sizes of space on a page.** Don't make every space a bit different.
 
-## Make it work for everyone
+## Accessibility
 
 Screen readers follow the order in the code, not the one people see. So don't turn things around when the order matters.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Grid](/components/grid): puts things in columns
+- [Box](/components/box): one container with its own padding and color
+- [Divider](/components/divider): a thin line between two parts
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A stack shows nothing by itself. It only sets the space between the things inside it, and Inline does the same in a row.
+
+## Spacing
+
+There is no space between things until you set `gap`. It takes the names of the spacing tokens, which [Spacing](/foundations/spacing) shows.
+
+## Screen sizes
+
+Every prop with `Responsive` takes one value, or a value from each screen size up.
+
+| Name | From | Usually |
+|------|------|---------|
+| `base` | 0 | A phone |
+| `small` | 480px | A big phone, or a phone on its side |
+| `medium` | 600px | A small tablet |
+| `large` | 768px | A tablet |
+| `xlarge` | 1024px | A laptop |
+| `xxlarge` | 1280px | A wide screen |
+
+They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+Stack and inline have no words of their own. In an inline, short words help: things that don't fit move to the next row.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -78,30 +121,15 @@ export function Actions() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - `gap` takes the name of a spacing token.
 - For a list, set `as="ul"` and use `<li>` inside.
 - Don't use a reversed `direction` when the order matters.
 
-<h2 id="screen-sizes">Screen sizes</h2>
+## Props
 
-Every prop with `Responsive` takes one value, or a value from each screen size up.
-
-| Name | From | Usually |
-|------|------|---------|
-| `base` | 0 | A phone |
-| `small` | 480px | A big phone, or a phone on its side |
-| `medium` | 600px | A small tablet |
-| `large` | 768px | A tablet |
-| `xlarge` | 1024px | A laptop |
-| `xxlarge` | 1280px | A wide screen |
-
-They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
-
-<h2 id="props">Props</h2>
-
-<h3>Stack</h3>
+### Stack
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -112,7 +140,7 @@ They measure the screen. Inside a [Box](/components/box) with `isContainer`, the
 | `as` | `React.ElementType` | `div` | HTML element to render. Default: 'div'. |
 | `children` | `React.ReactNode` |  | Content. |
 
-<h3>Inline</h3>
+### Inline
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -125,18 +153,20 @@ They measure the screen. Inside a [Box](/components/box) with `isContainer`, the
 
 Other HTML attributes go to the root element.
 
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - They have no role. Set `as` when they mean something, such as `ul` or `nav`.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added a value for each screen size
-- Fixed a `Stack` or `Inline` in another one taking over the outer `gap`, `align`, `justify` and `direction`
-- `Stack` can go across with `direction="row"`
-- HTML attributes are passed on, and `style` no longer removes the look
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

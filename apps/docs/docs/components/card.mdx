@@ -24,61 +24,152 @@ export const Grid2 = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><Grid2><Card clickable href="#wheel"><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" /><CardHeader>Wheel throwing</CardHeader><CardBody>Friday, 18:00. Clay and an apron are included.</CardBody></Card><Card clickable href="#open" backgroundImage={useBaseUrl('/img/components/studio-shelf.svg')}><CardHeader>Open studio</CardHeader><CardBody>Every Sunday. Bring a friend.</CardBody></Card></Grid2></Demo>
 
 The subject can be a class, a recipe or a piece in your shop.
 
-## Pick a kind
+## Types
 
-| Kind | Choose it when |
-|------|----------------|
-| **Just to read** | It shows something, and maybe has a button inside. |
-| **Press the whole card** | The card leads to one place. |
+| Type | When to use |
+|------|-------------|
+| **Default** | It shows something, and maybe has a button inside. |
+| **Clickable** | The card leads to one place. |
 
-### Where the picture goes
+### Picture placement
 
-| Place | Choose it when |
-|-------|----------------|
-| **Above** | The picture helps people choose. |
-| **Beside** | The words matter more, or there is little height. |
-| **Behind** | One card should stand out, with few words. |
+| Place | When to use |
+|-------|-------------|
+| **Top** | The picture helps people choose. |
+| **Start or end** | The words matter more, or there is little height. |
+| **Background** | One card should stand out, with few words. |
 
 <Demo><Grid2><Card><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" placement="start" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card><Card><CardMedia src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" placement="end" /><CardHeader>Glazing</CardHeader><CardBody>Pick a color, dip, and wait a week.</CardBody></Card></Grid2></Demo>
 
-### When something else fits better
+## When to use something else
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Scan many short things | [List](/components/list) |
 | Pick an option | [Tile](/components/tile) |
 | Read a message and answer it | [Message card](/components/message-card) |
 
-## Make it helpful
+## Behavior
 
-### Put your own color on one card
+### Custom colors
 
 <Demo><Grid2><Card colors={{background: '#7a2e1d', text: '#fff4ec'}}><CardHeader>Terracotta week</CardHeader><CardBody>Red clay at half the price.</CardBody></Card><Card><CardHeader>Celadon</CardHeader><CardBody>A soft green glaze for porcelain.</CardBody></Card></Grid2></Demo>
 
-### Keep the best part of the picture
+### Picture cropping
 
 Pictures are cut to fit. If the subject isn't in the middle, tell us where it is.
 
-## Watch out for
+## Best practices
 
-- **Buttons inside a card you can press.** Nobody knows what they'll hit. Choose one or the other.
-- **Words in a background picture.** They end up under your text.
-- **Cards of very different heights.** Keep titles to one or two lines.
+- **Choose a clickable card or buttons inside, not both.** Otherwise nobody knows what they'll hit.
+- **Use a background picture without words.** They end up under your text.
+- **Keep titles to one or two lines,** so cards have about the same height.
 
-## Make it work for everyone
+## Accessibility
 
 Describe a picture only if it says something the words don't. A picture behind the text is always skipped by screen readers.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Tile](/components/tile): a big choice with a picture
+- [List item](/components/list-item): one row with a picture and a detail
+- [Box](/components/box): one container with its own padding and color
+- [Message card](/components/message-card): news with a picture and a button
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A picture on top, a title, the content, and actions or a footer at the end. Every part is optional.
+
+## Sizes
+
+- A picture on top is 16 by 9. Beside the text it is 112px wide and as tall as the text.
+- A card with a picture behind it is at least 240px tall.
+
+## Box and text
+
+<SpecTable
+  label="Part"
+  rows={{
+    Card: '.superui-card',
+  }}
+  columns={{
+    Corners: 'border-radius',
+    Border: 'border-width',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-card .superui-card__header',
+    Footer: '.superui-card .superui-card__footer',
+  }}
+  columns={{
+    Padding: 'padding',
+    'Font size': 'font-size ?? From the page',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+The body has the same padding as the footer.
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Card: '.superui-card',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Border: 'border-color',
+    Text: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Card with a picture behind it': '.superui-card.superui-card--photo',
+  }}
+  columns={{
+    Background: 'background-color',
+  }}
+/>
+
+Words on that picture use the dark theme, so they are light.
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Put the subject in the title:** the name of the class, recipe or piece.
+- **Keep the title to one or two lines** and the text to two or three.
+- **Say what differs first.** In a row of cards, people compare the same line.
+
+| Instead of | Write |
+|------------|-------|
+| Class details | Wheel throwing for beginners |
+| Price information: €45 per person | €45 per person |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -95,23 +186,16 @@ export function ClassCard({ photo }: { photo: string }) {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Put `CardMedia` first.
 - Always give `CardMedia` an `alt`. Use `alt=""` when the words say it already.
 - Never put a button or link in a `clickable` card.
 - Put text in `CardHeader`, `CardBody` or `CardFooter`. The card itself has no padding.
 
-<h2 id="names">Names in code</h2>
+## Examples
 
-| Name | Code |
-|------|------|
-| Just to read | `<Card>` |
-| Press the whole card | `clickable`, with `href` or `onClick` |
-
-<h2 id="examples">Examples</h2>
-
-<h3>Picture behind the text</h3>
+### Background picture
 
 ```tsx
 <Card backgroundImage={photo} focalPoint="30% 20%">
@@ -119,7 +203,7 @@ export function ClassCard({ photo }: { photo: string }) {
 </Card>
 ```
 
-<h3>Own colors</h3>
+### Custom colors
 
 ```tsx
 <Card colors={{ background: '#7a2e1d', text: '#fff4ec' }}>
@@ -127,9 +211,16 @@ export function ClassCard({ photo }: { photo: string }) {
 </Card>
 ```
 
-<h2 id="props">Props</h2>
+## Props
 
-<h3>Card</h3>
+### Types
+
+| Name | Code |
+|------|------|
+| Default | `<Card>` |
+| Clickable | `clickable`, with `href` or `onClick` |
+
+### Card
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -143,7 +234,7 @@ export function ClassCard({ photo }: { photo: string }) {
 | `focalPoint` | `string` | `'center'` | The part of the background picture to keep in view, such as 'top' or '30% 20%'. |
 | `className` | `string` |  | Additional CSS class names. |
 
-<h3>CardMedia</h3>
+### CardMedia
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -155,17 +246,7 @@ export function ClassCard({ photo }: { photo: string }) {
 
 `CardHeader`, `CardBody` and `CardFooter` take `children` and `className`.
 
-<h2 id="sizes">Sizes</h2>
-
-- A picture on top is 16 by 9. Beside the text it is 112px wide and as tall as the text.
-- A card with a picture behind it is at least 240px tall.
-
-<h2 id="limits">Known limits</h2>
-
-- The dark layer keeps text readable on a white picture. Text you color yourself isn't checked there.
-- A picture beside the text stays beside it on a phone.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - With `clickable` and `href` it is a link. With `clickable` and `onClick` it has `role="button"`.
 - A screen reader reads all the text in a card you can press as its name. Keep it short.
@@ -176,23 +257,21 @@ export function ClassCard({ photo }: { photo: string }) {
 | `Enter` | Opens or presses it |
 | `Space` | Presses a card with `onClick` |
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `card-padding` | Space inside each part |
-| `card-radius`, `card-border` | Corners and edge |
-| `card-media-size` | Width of a picture beside the text |
-| `card-photo-height` | Smallest height with a picture behind |
-| `color-background-overlay` | The dark layer |
-| `color-accent-photo-fill`, `color-accent-photo-fill-text` | The main button on a picture |
+- The dark layer keeps text readable on a white picture. Text you color yourself isn't checked there.
+- A picture beside the text stays beside it on a phone.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Text on a `backgroundImage` is now pure white, and the main button is white with black words. With an accent color, the button keeps that color
-- Added `CardMedia`, `backgroundImage`, `focalPoint` and `colors`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

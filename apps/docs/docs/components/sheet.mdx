@@ -71,71 +71,149 @@ export const Tall = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><NearYou /></Demo>
 
 Pull the sheet up for more, or push it down to close it. A press on the handle does the same.
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
-| **As high as its content** | Short things, such as three choices. This is the usual kind. |
-| **With set heights** | A list that people peek at first, and then open |
-| **With steps** | Two to five short questions, one after the other |
+| Type | When to use |
+|------|-------------|
+| **Default** | As high as its content. For short things, such as three choices. Not sure which to pick? Start here. |
+| **Heights** | A list that people peek at first, and then open |
+| **Steps** | Two to five short questions, one after the other |
 
-### On a wide screen
+### Wide screens
 
 A sheet over the full width of a laptop looks lost. Show it in the center for a task, or at the side for details.
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A short question | [Dialog](/components/dialog) |
 | Something mostly used on a computer | [Drawer](/components/drawer) or [Modal](/components/modal) |
 | A list of actions for a button | [Menu](/components/menu) |
 
-## Make it helpful
+## Behavior
 
-### Go through a few steps
+### Steps
 
 Each step has a title, one question and one button. The bar shows how far along people are.
 
 <Demo><Booking /></Demo>
 
-### Take the whole screen
+### Full height
 
 A long list or a map with details may need all the space. Let it open lower, so people see where it came from.
 
 <Demo><Tall /></Demo>
 
-### Leave the page free
+### Non-blocking
 
 For a list next to a map, let people use both. The first example does that.
 
-### Don't let work get lost
+### Unsaved changes
 
 Tell the sheet when something changed. It then asks before a swipe, the cross or a press outside closes it.
 
-## Watch out for
+## Best practices
 
-- **Only the handle and the top can be dragged.** A drag in the content scrolls it.
-- **The lowest height shows little.** Put what matters most at the top.
-- **Swiping is easy to do by mistake.** Leave it off when people fill in something.
+- **Show people the handle.** Only the handle and the top can be dragged. A drag in the content scrolls it.
+- **Put what matters most at the top.** The lowest height shows little.
+- **Leave swiping to close off when people fill in something.** It is easy to do by mistake.
 
-## Make it work for everyone
+## Accessibility
 
 - Nobody has to drag. The handle is a button, and there's always a cross.
 - With the keyboard, the arrow keys on the handle make the sheet higher or lower.
 - At each step, a screen reader starts at the new title. So make each title different.
 - People who asked their device for less motion see no sliding.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Drawer](/components/drawer): a panel at the edge of the window
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Dialog](/components/dialog): a short question that needs an answer
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A handle, a header with a title and a Close button, a body that scrolls, and a footer.
+
+## Sizes
+
+| Height | Of the screen |
+|---|---|
+| `small` | 30% |
+| `medium` | 55% |
+| `large` | 85%. A sheet without set heights stops here too. |
+| `xlarge` | 95%, over the header of the page |
+| `full` | All of it. The corners are square, and the header keeps clear of a phone's clock. |
+
+`center` is up to 576px wide, and `side` 480px. Both ignore `heights` and `closeOnSwipe`, and have no handle.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-sheet .superui-sheet__title',
+    Body: '.superui-sheet .superui-sheet__body',
+    Footer: '.superui-sheet .superui-sheet__footer',
+  }}
+  columns={{
+    'Font size': 'font-size ?? From its parts',
+    'Line height': 'line-height ?? None',
+    Sides: 'padding-inline ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Handle: '.superui-sheet__handle::after',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+    Color: 'background-color',
+  }}
+/>
+
+## States
+
+| Action | What happens |
+|---|---|
+| Press on the handle, Enter or Space | The next height, and from the highest back to the lowest |
+| Arrow up and down, Home, End | One higher or lower, the lowest, the highest |
+| Drag | Follows, then stops at the closest height. A flick goes further. |
+| Swipe down with `closeOnSwipe` | Closes past half of the lowest height |
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Give each step a different title.** A screen reader starts there.
+- **Ask one question per step,** in the title: "Which day?"
+- **Keep the title to one line,** so more of the content shows at the lowest height.
+
+| Instead of | Write |
+|------------|-------|
+| Step 2 | Which day? |
+| Select | Book Friday |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -163,7 +241,7 @@ export function ClassesNearYou() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always give it a `title`.
 - Always keep `heights` outside the component, or the same between renders, if it is long to work out.
@@ -172,15 +250,15 @@ export function ClassesNearYou() {
 - Set `onBack` to `undefined` at the first step, so there is no back button.
 - Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| As high as its content | Nothing extra |
-| With set heights | `heights` |
-| With steps | `step` and `stepCount` |
-
-<h2 id="props">Props</h2>
+| Default | Nothing extra |
+| Heights | `heights` |
+| Steps | `step` and `stepCount` |
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -201,54 +279,29 @@ export function ClassesNearYou() {
 | `labels` | `Partial<SheetLabels>` | | `close`, `back`, `resize`, `small`, `medium`, `large`, `xlarge`, `full`, `progress`, `step(step, stepCount)` |
 | `className`, `ref` | | | Go to the panel |
 
-<h2 id="sizes">Sizes</h2>
-
-| Height | Of the screen |
-|---|---|
-| `small` | 30% |
-| `medium` | 55% |
-| `large` | 85%. A sheet without set heights stops here too. |
-| `xlarge` | 95%, over the header of the page |
-| `full` | All of it. The corners are square, and the header keeps clear of a phone's clock. |
-
-`center` is up to 576px wide, and `side` 480px. Both ignore `heights` and `closeOnSwipe`, and have no handle.
-
-<h2 id="states">States</h2>
-
-| Action | What happens |
-|---|---|
-| Press on the handle, Enter or Space | The next height, and from the highest back to the lowest |
-| Arrow up and down, Home, End | One higher or lower, the lowest, the highest |
-| Drag | Follows, then stops at the closest height. A flick goes further. |
-| Swipe down with `closeOnSwipe` | Closes past half of the lowest height |
-
-<h2 id="limits">Known limits</h2>
-
-- It closes at once, without sliding out.
-- It doesn't move up by itself for the keyboard of a phone. Use the `large` height for a form, and test it.
-- After closing, it opens at `defaultHeight` again. Keep `height` in your app to remember it.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - It is a `dialog`, with `aria-modal` only while it blocks the page.
 - The handle is a button named "Resize", only when there are two heights or more. A change is announced politely.
 - The bar is a `progressbar` that says "Step 2 of 3".
 - Everything a drag does also works with one press, as WCAG 2.5.7 asks.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `sheet-bg`, `sheet-radius`, `sheet-shadow`, `sheet-padding` | Panel |
-| `sheet-height-small` to `sheet-height-full` | Heights. Use `vh`, `dvh`, `px` or `rem`. |
-| `sheet-width-center`, `sheet-width-side` | Wide screens |
-| `sheet-handle`, `sheet-handle-width`, `sheet-handle-height` | Handle |
+- It closes at once, without sliding out.
+- It doesn't move up by itself for the keyboard of a phone. Use the `large` height for a form, and test it.
+- After closing, it opens at `defaultHeight` again. Keep `height` in your app to remember it.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added the heights `xlarge` and `full`, and your own sizes with `heightSizes`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

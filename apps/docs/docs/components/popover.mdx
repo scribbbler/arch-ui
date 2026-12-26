@@ -62,57 +62,130 @@ export const FilterPopover = () => {
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><GlazePopover /></Demo>
 
 Use a popover for one small thing that belongs to a button. People stay where they are, and the panel goes away when they're done.
 
-## Pick a kind
+## Types
 
-| Kind | Pick it when |
-|------|--------------|
-| **Holds attention** | People finish one small thing first. A click outside closes it. This is the usual kind. |
-| **Beside the page** | People look at the page while they use the panel, such as filters next to a list. |
-| **On hover** | A preview that is nice to have. Never put something there that people need. |
+| Type | When to use |
+|------|-------------|
+| **Blocking** | People finish one small thing first. A click outside closes it. This is the usual type. |
+| **Non-blocking** | People look at the page while they use the panel, such as filters next to a list. |
+| **Hover** | A preview that is nice to have. Never put something there that people need. |
 
-### When something else fits better
+## When to use something else
 
-| What you need | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | A few words about a button | [Tooltip](/components/tooltip) |
 | A list of actions | [Menu](/components/menu) |
 | A question people must answer | [Dialog](/components/dialog) |
 | A longer form | [Drawer](/components/drawer) or [Modal](/components/modal) |
 
-## Make it helpful
+## Behavior
 
-### Let people see what changes
+### Non-blocking
 
 Try a day, and watch the text next to the button. The panel stays open until people close it.
 
 <Demo><FilterPopover /></Demo>
 
-### Give it a way out
+### Done button
 
 Add a "Done" button. Not everyone knows that a click outside or the Escape key closes a panel.
 
-## Watch out for
+## Best practices
 
-- **It moves when there is no room.** You choose a side, and the panel takes another one near the edge of the window.
+- **Check it near the edge of the window.** You choose a side, and the panel takes another one when there is no room.
 - **Don't open a popover from a popover.** People lose track of where they are.
-- **Inside a dialog,** use the kind that holds attention. Screen readers can miss the other one there.
+- **Use a blocking popover inside a dialog.** Screen readers can miss a non-blocking one there.
 
-## Make it work for everyone
+## Accessibility
 
 - The keyboard goes into the panel when it opens, and back to the button when it closes.
 - The panel has the name of its button for people who use a screen reader. If that doesn't say what's inside, give it a name of its own.
 - Keep it small. On a phone, or with large text, a big panel covers everything.
 
-</TabItem>
-<TabItem value="build" label="Build it">
+## Related components
 
-<h2 id="copy-this">Copy this</h2>
+- [Tooltip](/components/tooltip): a few words about an icon
+- [Menu](/components/menu): a short list of actions
+- [Dialog](/components/dialog): a short question that needs an answer
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A small panel beside what opened it. A pointer toward it is optional.
+
+## Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Panel: '.superui-popover',
+  }}
+  columns={{
+    Corners: 'border-radius',
+    Border: 'border-width',
+    Shadow: 'box-shadow',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Pointer: '.superui-popover__arrow',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+The panel has no padding of its own. What you put in it brings the space.
+
+## Colors
+
+<SpecTable
+  label="Part"
+  rows={{
+    Panel: '.superui-popover',
+  }}
+  columns={{
+    Background: 'background-color',
+    Text: 'color',
+    Border: 'border-color ?? None',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
+
+- **Use the button to say what opens:** "Filters", "Choose a day".
+- **Give the panel a name of its own** if the button doesn't say what's inside.
+- **Keep the text to a few lines.** On a phone, a big panel covers everything.
+- **End with "Done"** when people change something inside.
+
+| Instead of | Write |
+|------------|-------|
+| Options | Filters |
+| Close popover | Done |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
 
 ```tsx
 import { useState } from 'react';
@@ -141,7 +214,7 @@ export function GlazeOptions() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Always keep `isOpen` in your app, and set it to `false` in `onClose`.
 - Always give one trigger that can take focus, and that passes on `ref`, `id` and ARIA attributes.
@@ -150,15 +223,15 @@ export function GlazeOptions() {
 - Never use `isBlocking={false}` inside a Dialog, Modal, Drawer or Sheet.
 - The panel has no padding of its own. Add it to your content.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Holds attention | Nothing extra |
-| Beside the page | `isBlocking={false}` |
-| On hover | `triggerType="hover"` |
-
-<h2 id="props">Props</h2>
+| Blocking | Nothing extra |
+| Non-blocking | `isBlocking={false}` |
+| Hover | `triggerType="hover"` |
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -177,29 +250,29 @@ export function GlazeOptions() {
 | `aria-label`, `aria-labelledby` | `string` | Name of the trigger | Names the panel |
 | `children` | `ReactElement` | Required | The trigger |
 
-<h2 id="limits">Known limits</h2>
-
-- The panel is as wide as its content, up to the window less 8px on each side.
-- A panel taller than the window scrolls with the page. If there is no room above or below, it covers part of the trigger.
-- With `isBlocking={false}`, a click outside also presses what is there.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - The panel is a `dialog`. It has `aria-modal` only while it blocks the page.
 - The trigger gets `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls` while open.
 - Escape closes only what is on top. Focus goes back to the trigger, unless people have moved on.
 - With `isBlocking={false}` and on hover, Tab goes from the trigger into the panel, and past its end back to the page. With nothing to use inside, focus stays on the trigger.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|---|---|
-| `popover-bg`, `popover-radius`, `popover-shadow` | Panel |
-| `popover-arrow-size` | Arrow |
+- The panel is as wide as its content, up to the window less 8px on each side.
+- A panel taller than the window scrolls with the page. If there is no room above or below, it covers part of the trigger.
+- With `isBlocking={false}`, a click outside also presses what is there.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Not released yet.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

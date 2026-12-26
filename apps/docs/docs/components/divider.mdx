@@ -19,20 +19,20 @@ export const Demo = ({children}) => (
 <PageHeader />
 
 <Tabs queryString="tab">
-<TabItem value="use" label="Use it" default>
+<TabItem value="usage" label="Usage" default>
 
 <Demo><div>Bisque firing, Tuesday</div><Divider /><div>Glaze firing, Friday</div></Demo>
 
 Try more space or a heading first. Add a line only if things still run together.
 
-## Pick a divider
+## Types
 
-| Name | Choose it when |
-|------|----------------|
-| **Plain** | One item ends and another begins. Not sure which to pick? Start here. |
+| Type | When to use |
+|------|-------------|
+| **Default** | One item ends and another begins. Not sure which to pick? Start here. |
 | **Thick** | A big part of the page ends, like today's classes before next week's. |
 | **Labeled** | A word helps explain the break, like "or" between two ways to sign in. |
-| **Upright** | Short items share a row, like a clay and its firing temperature. |
+| **Vertical** | Short items share a row, like a clay and its firing temperature. |
 
 ### Thick
 
@@ -42,29 +42,86 @@ Try more space or a heading first. Add a line only if things still run together.
 
 <Demo><Divider label="or" /></Demo>
 
-### Upright
+### Vertical
 
 <Demo><span>Stoneware</span><Divider orientation="vertical" /><span>Cone 6</span></Demo>
 
-## Watch out for
+## Best practices
 
-- **The line is faint.** Some people won't see it. Use space or a heading as well.
-- **Upright lines stay short.** They're as tall as one line of text, even beside something bigger.
-- **Upright lines can't have a label.**
+- **Use space or a heading as well.** The line is faint, and some people won't see it.
+- **Use vertical lines beside short things.** They're as tall as one line of text, even beside something bigger.
+- **Put labels on horizontal lines only.** Vertical ones can't have one.
 
-## Make it work for everyone
+## Accessibility
 
 - **Don't put anything important in the label.** Some screen readers skip it.
 - **Say when a line is only decoration.** Screen readers then skip it.
 
-## Choose the words
+## Related components
+
+- [Section heading](/components/section-heading): the title of one part of a page
+- [Box](/components/box): one container with its own padding and color
+- [Stack and inline](/components/stack): puts even space between things
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Anatomy
+
+A line across fills the row. An upright line is as tall as the text beside it.
+
+## Sizes
+
+<SpecTable
+  label="Type"
+  rows={{
+    Horizontal: '.superui-divider--horizontal',
+    'With a label': '.superui-divider--with-label .superui-divider__line',
+  }}
+  columns={{
+    Thickness: 'border-block-start-width',
+    Color: 'border-block-start-color',
+  }}
+/>
+
+<SpecTable
+  label="Type"
+  rows={{
+    Vertical: '.superui-divider--vertical',
+  }}
+  columns={{
+    Thickness: 'border-inline-start-width',
+    Color: 'border-inline-start-color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-divider__label',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Weight: 'font-weight',
+    Color: 'color',
+  }}
+/>
+
+## Tokens
+
+<TokenTable />
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Content guidelines
 
 Keep a label to one to three words. It always stays on one line.
 
 </TabItem>
-<TabItem value="build" label="Build it">
+<TabItem value="code" label="Code">
 
-<h2 id="copy-this">Copy this</h2>
+## Quick start
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -81,22 +138,22 @@ export function FiringSchedule() {
 }
 ```
 
-<h2 id="rules">Rules</h2>
+## Rules
 
 - Never put content between the tags. Write `<Divider />` and pass text with `label`.
 - Never set `label` with `orientation="vertical"`. It is ignored.
 - Set `isDecorative` when headings or space already show the break.
 
-<h2 id="names">Names in code</h2>
+## Props
+
+### Types
 
 | Name | Code |
 |------|------|
-| Plain | `<Divider />` |
+| Default | `<Divider />` |
 | Thick | `<Divider weight="thick" />` |
 | Labeled | `<Divider label="or" />` |
-| Upright | `<Divider orientation="vertical" />` |
-
-<h2 id="props">Props</h2>
+| Vertical | `<Divider orientation="vertical" />` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -108,31 +165,28 @@ export function FiringSchedule() {
 
 Other HTML attributes go to the root element: an `<hr>`, or a `<div>` when there is a label.
 
-<h2 id="limits">Known limits</h2>
-
-- **Contrast:** the line has less than 3:1 contrast with the background, in both themes.
-- **Height:** upright lines are `1em` tall and don't stretch. Set a height with `className`.
-- **Label:** text doesn't wrap.
-
-<h2 id="accessibility">Accessibility</h2>
+## Keyboard and screen readers
 
 - A divider has `role="separator"` and a matching `aria-orientation`. With `isDecorative` it has neither.
 - With `isDecorative`, a label is read as plain text.
 - The two lines beside a label are hidden from screen readers.
 
-<h2 id="tokens">Tokens</h2>
+## Known limits
 
-| Token | Sets |
-|-------|------|
-| `divider-color` | Line color |
-| `divider-width` | Thin line, 1px |
-| `divider-width-strong` | Thick line, 4px |
+- **Contrast:** the line has less than 3:1 contrast with the background, in both themes.
+- **Height:** upright lines are `1em` tall and don't stretch. Set a height with `className`.
+- **Label:** text doesn't wrap.
 
-<h2 id="release-notes">Release notes</h2>
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-<h3>Unreleased</h3>
+## Status
 
-- Added `weight` and `isDecorative`
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>
