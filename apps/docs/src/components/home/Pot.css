@@ -1,0 +1,42 @@
+/* A drawing, so there is no component for it. Every color is a token. */
+.docs-pot {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.docs-pot__clay {
+  fill: var(--color-surface-raised);
+  stroke: var(--color-border-default);
+  stroke-width: var(--border-width-strong);
+}
+
+.docs-pot__glaze {
+  fill: var(--color-accent-fill);
+}
+
+.docs-pot__inside {
+  fill: var(--color-background-default);
+  opacity: 0.3;
+}
+
+.docs-pot__shadow {
+  fill: var(--color-background-progress);
+}
+
+.docs-pot__handle {
+  fill: none;
+  stroke: var(--color-accent-fill);
+  stroke-width: var(--size-24);
+  visibility: hidden;
+}
+
+.docs-pot__handle--mug {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .docs-pot__line {
+    transition: d var(--motion-semantic-duration-slow) var(--motion-semantic-easing-settle);
+  }
+}

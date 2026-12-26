@@ -12,6 +12,7 @@ import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
 import { createFinder } from '../src/components/createFinder.ts';
 import { readExports } from './changes.js';
+import { createAgentExample } from './agent-example.js';
 import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
 import { toSiteAddress } from './page-links.js';
@@ -324,6 +325,36 @@ test('the files for AI agents have the facts of the code', () => {
   assert.match(files['llms/tokens.txt'], /^- spacing-component-lg: \d+px$/m);
   assert.ok(guide.length < 50_000, `llms.txt is ${guide.length} characters: too long to read at once`);
   assert.doesNotMatch(Object.values(files).join('\n'), /\[object Object\]|: undefined/);
+});
+
+/* ─── Homepage ──────────────────────────────────────────────────────────────── */
+
+test('the homepage shows whole lines of the file that agents get', () => {
+  const files = createLlmsFiles([], '');
+  const example = createAgentExample(files);
+  const lines = files[example.file].split('\n');
+  for (const line of [...example.props.map((prop) => prop.line), ...example.do, ...example.doNot]) assert.ok(lines.includes(line), line);
+  assert.ok(example.props.find(({ name }) => name === 'kind').values.includes('primary'));
+  for (const { values } of example.props) assert.ok(values.length > 1);
+});
+
+test('the build stops when the homepage would show a fact that is gone', () => {
+  const files = createLlmsFiles([], '');
+  assert.throws(() => createAgentExample(files, { component: 'Button', props: ['notAProp'], sentences: 2 }), /notAProp/);
+  assert.throws(() => createAgentExample(files, { component: 'NotAComponent', props: [], sentences: 2 }), /NotAComponent/);
+});
+
+test('every component file has what the homepage says: options, when to use it, and what to avoid', () => {
+  const files = Object.entries(createLlmsFiles([], '')).filter(([name]) => /^llms\/(?!tokens)/.test(name));
+  for (const [name, text] of files) for (const heading of ['Props', 'Do', 'Do not']) assert.ok(text.includes(`\n## ${heading}\n- `), `${name} has no "${heading}"`);
+});
+
+test('the homepage promises nothing that is not true', () => {
+  const folder = path.join(ROOT, 'apps/docs/src/components/home');
+  const text = readdirSync(folder).filter((name) => /^[^.].*\.tsx$/.test(name)).map((name) => readFileSync(path.join(folder, name), 'utf8')).join('\n');
+  assert.doesNotMatch(text, /hallucinat|every time|error-free|always right|never wrong|npm install|pnpm add|MCP/i);
+  assert.match(text, /can’t install it yet/);
+  assert.match(text, /can still make mistakes/);
 });
 
 test('finds the folder of the person who made the build', () => {

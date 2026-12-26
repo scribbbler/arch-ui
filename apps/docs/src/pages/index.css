@@ -1,69 +1,49 @@
-.docs-home {
-  max-inline-size: var(--ifm-container-width);
-  margin-inline: auto;
-  padding: var(--spacing-layout-section-gap) var(--spacing-layout-page-gutter) 0;
+/* What our components can't do yet. Every value is a token. */
+
+/* Display has one size for every screen. */
+@media (width < 480px) {
+  .docs-home__title {
+    font-size: var(--typography-scale-display-medium-font-size);
+    line-height: var(--typography-scale-display-medium-line-height);
+  }
 }
 
-.docs-home__title {
-  margin: 0;
-  font-size: var(--typography-scale-display-medium-font-size);
-  line-height: var(--typography-scale-display-medium-line-height);
+@media (width < 768px) {
+  .docs-home__heading {
+    font-size: var(--typography-scale-display-xsmall-font-size);
+    line-height: var(--typography-scale-display-xsmall-line-height);
+  }
 }
 
-.docs-home__text {
-  max-inline-size: var(--size-container-large);
-  margin-block: var(--spacing-component-lg) var(--spacing-component-xl);
-  font-size: var(--typography-scale-heading-xsmall-font-size);
-  line-height: var(--typography-scale-heading-xsmall-line-height);
+/* A Card is as tall as its content, not as its row. */
+.docs-home__card {
+  block-size: 100%;
 }
 
-.docs-home__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-component-md);
-}
-
-.docs-home__note {
-  margin-block: var(--spacing-component-xl) 0;
-  color: var(--color-text-subtle);
-}
-
-.docs-home__cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-container-small)), 1fr));
-  gap: var(--spacing-component-lg);
-  margin: var(--spacing-layout-section-gap) 0;
-  padding: 0;
-  list-style: none;
-}
-
+/* The box around a swatch stays inline without a size of its own. */
 .docs-home__swatch {
-  inline-size: var(--size-media-medium);
-  block-size: var(--size-media-medium);
+  display: block;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
-.docs-home__parts {
+/* Stack and Box can't place one thing in the middle or at the bottom of a box with a height. */
+.docs-home__middle,
+.docs-home__baseline {
   display: grid;
-  justify-items: center;
-  gap: var(--spacing-component-xl);
+  block-size: 100%;
 }
 
-.docs-home__tasks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-container-small)), 1fr));
-  gap: var(--spacing-component-md) var(--spacing-layout-content-gap);
-  margin-block: var(--spacing-component-lg);
-  padding: 0;
-  list-style: none;
+.docs-home__middle {
+  place-items: center;
 }
 
-.docs-home__agents {
-  margin-block: var(--spacing-layout-section-gap);
-  padding: var(--spacing-component-xl);
-  border-radius: var(--radius-component-lg);
-  background: var(--color-background-subtle);
+.docs-home__baseline {
+  align-items: end;
 }
 
-.docs-home__agents p {
-  margin: 0;
+/* The example chat is taller on its own page. */
+.docs-home__card .superui-docs-studio-helper {
+  block-size: var(--size-container-medium);
+  margin-block: 0;
 }

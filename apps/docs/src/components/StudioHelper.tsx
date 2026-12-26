@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AiChat, AiIntro, AiStart } from '../../../../packages/components/src/AiChat';
 import { AiFeedback } from '../../../../packages/components/src/AiFeedback';
 import { AiMessage, type AiMessageStatus } from '../../../../packages/components/src/AiMessage';
-import { AiPrompt } from '../../../../packages/components/src/AiPrompt';
+import { AiPrompt, AiSuggestions } from '../../../../packages/components/src/AiPrompt';
 
 const QUESTIONS = ['Which class is best for a beginner?', 'How long does a firing take?'];
 
@@ -22,16 +22,24 @@ interface Message {
   status: AiMessageStatus;
 }
 
+const ANSWERED: Message[] = [
+  { id: 0, from: 'person', text: QUESTIONS[0], status: 'done' },
+  { id: 1, from: 'ai', text: ANSWERS[QUESTIONS[0]], status: 'done' },
+];
+
 /** A working example for the docs. It asks no one: the answers are in this file. */
 export default function StudioHelper({
   hasIntro = false,
+  hasAnswer = false,
   level = 3,
 }: {
   hasIntro?: boolean;
+  /** Starts with the first question answered. */
+  hasAnswer?: boolean;
   /** The heading level of its title. Use 2 before the first heading of a page. */
   level?: 2 | 3;
 }) {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(hasAnswer ? ANSWERED : []);
   const [showsIntro, setShowsIntro] = useState(hasIntro);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -109,6 +117,7 @@ export default function StudioHelper({
             {text}
           </AiMessage>
         ))}
+        {hasAnswer && messages.length === ANSWERED.length && <AiSuggestions items={QUESTIONS.slice(1)} onSelect={ask} />}
       </AiChat>
     </div>
   );
