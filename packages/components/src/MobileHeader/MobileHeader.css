@@ -43,7 +43,8 @@
 
 /* Without a back button, the title starts where the page and the large title do. */
 .superui-mobile-header .superui-mobile-header__start--empty {
-  min-inline-size: var(--spacing-component-lg);
+  min-inline-size: 0;
+  padding-inline-start: var(--spacing-component-lg);
 }
 
 .superui-mobile-header__back {
@@ -170,6 +171,7 @@
 
 .superui-mobile-header.superui-mobile-header--floating .superui-mobile-header__start {
   min-inline-size: 0;
+  padding-inline-start: 0;
 }
 
 .superui-mobile-header--floating .superui-mobile-header__end {

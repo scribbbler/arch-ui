@@ -82,18 +82,19 @@ describe('MobileHeader — over a map', () => {
 describe('MobileHeader — without a back button', () => {
   const getRoom = (header: React.ReactElement) => {
     const { container, unmount } = render(header);
-    const room = resolve(container.querySelector('.superui-mobile-header__start') as HTMLElement, 'min-inline-size');
+    const start = container.querySelector('.superui-mobile-header__start') as HTMLElement;
+    const room = [resolve(start, 'min-inline-size'), resolve(start, 'padding-inline-start')];
     unmount();
     return room;
   };
 
   it('starts the title at the edge of the page, not after an empty button', () => {
-    expect(getRoom(<MobileHeader title="Orders" />)).toBe('var(--spacing-component-lg)');
-    expect(getRoom(<MobileHeader title="Orders" titleSize="large" />)).toBe('var(--spacing-component-lg)');
-    expect(getRoom(<MobileHeader title="Orders" onBack={() => undefined} />)).toBe('var(--size-control-medium)');
+    expect(getRoom(<MobileHeader title="Orders" />)).toEqual(['0px', 'var(--spacing-component-lg)']);
+    expect(getRoom(<MobileHeader title="Orders" titleSize="large" />)).toEqual(['0px', 'var(--spacing-component-lg)']);
+    expect(getRoom(<MobileHeader title="Orders" onBack={() => undefined} />)).toEqual(['var(--size-control-medium)', '']);
   });
 
   it('adds no room over a map', () => {
-    expect(getRoom(<MobileHeader title="Orders" isFloating />)).toBe('0');
+    expect(getRoom(<MobileHeader title="Orders" isFloating />)).toEqual(['0px', '0px']);
   });
 });
