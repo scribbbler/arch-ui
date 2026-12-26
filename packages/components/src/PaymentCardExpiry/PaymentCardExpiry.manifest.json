@@ -48,10 +48,30 @@
       "default": false,
       "description": "Adds a button that empties the field."
     },
+    "positive": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a green outline."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
     "loading": {
       "type": "boolean",
       "default": false,
       "description": "Shows a Spinner at the end."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the field."
     },
     "disabled": {
       "type": "boolean",
@@ -68,9 +88,41 @@
       "default": false,
       "description": "The form can't be sent without it. Also inherited from FormControl."
     },
+    "id": {
+      "type": "string",
+      "description": "The id of the input, so that a label can point at it. Inherited from FormControl."
+    },
+    "name": {
+      "type": "string",
+      "description": "The name in a form that is sent."
+    },
     "aria-label": {
       "type": "string",
       "description": "Names the field without a FormLabel."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of the element that names it. Inherited from FormControl."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains it. Inherited from FormControl."
+    },
+    "leftElement": {
+      "type": "ReactNode",
+      "description": "An icon at the start."
+    },
+    "rightElement": {
+      "type": "ReactNode",
+      "description": "An icon or a button at the end."
+    },
+    "onBlur": {
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "description": "Called when people leave the field. A good time to check it."
+    },
+    "labels": {
+      "type": "Partial<InputLabels>",
+      "description": "Words to translate: clear, loading."
     },
     "className": {
       "type": "string",

@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
+import { readSource } from '../test-utils/cascade';
 import { FieldGroup, FormControl, FormErrorMessage, FormLabel, PaymentCard, PaymentCardCode, PaymentCardExpiry, getCardType } from '..';
 
 const field = () => screen.getByRole('textbox') as HTMLInputElement;
@@ -156,5 +157,32 @@ describe('Card fields together', () => {
     const [number, expiry] = screen.getAllByRole('textbox');
     expect(number).toHaveAccessibleName(/^Number/);
     expect(expiry).toHaveAccessibleName(/^Expires/);
+  });
+});
+
+describe('PaymentCardExpiry and PaymentCardCode', () => {
+  it.each([
+    ['PaymentCardExpiry', <PaymentCardExpiry key="e" defaultValue="0528" />, 'Expiry date', '05/28'],
+    ['PaymentCardCode', <PaymentCardCode key="c" cardType="amex" defaultValue="1234" />, 'Security code', '1234'],
+  ])('draws %s on a server, and takes over from it', (_, view, name, value) => {
+    const container = document.createElement('div');
+    document.body.append(container);
+    container.innerHTML = renderToString(view);
+    const input = container.querySelector('input') as HTMLInputElement;
+    expect(input).toHaveValue(value);
+    expect(input).toHaveAccessibleName(name);
+    const onRecoverableError = vi.fn();
+    const { unmount } = render(view, { container, hydrate: true, onRecoverableError });
+    expect(container.querySelector('input')).toBe(input);
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    unmount();
+    container.remove();
+  });
+
+  it.each(['PaymentCardExpiry', 'PaymentCardCode'])('lists every prop in the manifest of %s', (name) => {
+    const propsOf = (path: string) => Object.keys(JSON.parse(readSource(path)).props);
+    /* They pass their props to the same Input. */
+    const shared = propsOf('PaymentCard/PaymentCard.manifest.json').concat('name', 'leftElement', 'rightElement');
+    expect(propsOf(`${name}/${name}.manifest.json`)).toEqual(expect.arrayContaining(shared));
   });
 });
