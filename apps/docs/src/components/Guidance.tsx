@@ -1,72 +1,58 @@
 import React from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
-import { PriorityHighIcon } from '@superuikit/icons/PriorityHighIcon';
 
 /**
- * Shared Do / Don't / Caution guidance blocks for Super UI docs.
+ * One good example next to one mistake, each with its reason. Use it only where seeing the
+ * mistake teaches faster than a sentence, and at most twice on a page.
  *
- * Use `<Guidance.Grid>` to lay out guidance cards side by side, and
- * `<Guidance.Do>`, `<Guidance.Dont>`, `<Guidance.Caution>` for the
- * individual tinted preview cards. All three share the same shape
- * (preview surface + badge + optional description) so any combination
- * lines up cleanly in the grid.
+ *   import Guidance from '@site/src/components/Guidance';
  *
- * Import from this single file so every page renders guidance identically.
+ *   <Guidance.Grid>
+ *     <Guidance.Do description="The button says what happens.">
+ *       <Button>Book class</Button>
+ *     </Guidance.Do>
+ *     <Guidance.Dont description="People have to read the whole page to know what OK does.">
+ *       <Button>OK</Button>
+ *     </Guidance.Dont>
+ *   </Guidance.Grid>
  */
-
-type WithChildren = { children: React.ReactNode };
-type BlockProps = WithChildren & { description?: React.ReactNode };
-
-function Grid({ children }: WithChildren): React.ReactElement {
-  return <div className="guidance-grid">{children}</div>;
+interface SideProps {
+  /** The example. */
+  children: React.ReactNode;
+  /** The reason, in one sentence. */
+  description: React.ReactNode;
 }
 
-function Do({ children, description }: BlockProps): React.ReactElement {
+function Grid({ children }: { children: React.ReactNode }): React.ReactElement {
+  return <div className="docs-guidance">{children}</div>;
+}
+
+function Do({ children, description }: SideProps): React.ReactElement {
   return (
-    <div className="guidance">
-      <div className="guidance__preview guidance__preview--do">
-        <div className="guidance__card">{children}</div>
-      </div>
-      <div className="guidance__badge guidance__badge--do">
-        <CheckIcon size={16} />
+    <div className="docs-guidance__side docs-guidance__side--do">
+      <div className="docs-guidance__example">{children}</div>
+      <p className="docs-guidance__label">
+        <CheckIcon size={20} />
         Do
-      </div>
-      {description && <p className="guidance__desc">{description}</p>}
+      </p>
+      <p className="docs-guidance__reason">{description}</p>
     </div>
   );
 }
 
-function Dont({ children, description }: BlockProps): React.ReactElement {
+function Dont({ children, description }: SideProps): React.ReactElement {
   return (
-    <div className="guidance">
-      <div className="guidance__preview guidance__preview--dont">
-        <div className="guidance__card">{children}</div>
-      </div>
-      <div className="guidance__badge guidance__badge--dont">
-        <CloseIcon size={16} />
-        Don't
-      </div>
-      {description && <p className="guidance__desc">{description}</p>}
+    <div className="docs-guidance__side docs-guidance__side--dont">
+      <div className="docs-guidance__example">{children}</div>
+      <p className="docs-guidance__label">
+        <CloseIcon size={20} />
+        Don’t
+      </p>
+      <p className="docs-guidance__reason">{description}</p>
     </div>
   );
 }
 
-function Caution({ children, description }: BlockProps): React.ReactElement {
-  return (
-    <div className="guidance">
-      <div className="guidance__preview guidance__preview--caution">
-        <div className="guidance__card">{children}</div>
-      </div>
-      <div className="guidance__badge guidance__badge--caution">
-        <PriorityHighIcon size={16} />
-        Caution
-      </div>
-      {description && <p className="guidance__desc">{description}</p>}
-    </div>
-  );
-}
-
-const Guidance = { Grid, Do, Dont, Caution };
+const Guidance = { Grid, Do, Dont };
 export default Guidance;
-export { Grid, Do, Dont, Caution };

@@ -1,0 +1,117 @@
+/**
+ * The tabs of a page: "Use it" and "Build it". Swizzled from @docusaurus/theme-classic, which has
+ * no Space key, no link between a tab and its panel, and does not open the tab a heading is in.
+ *
+ * An address can open a tab (`?tab=build`), or a heading in it (`#props`).
+ */
+import React, { useEffect, useId, useRef, type ReactElement } from 'react';
+import { useLocation } from '@docusaurus/router';
+import useIsBrowser from '@docusaurus/useIsBrowser';
+import {
+  sanitizeTabsChildren,
+  useScrollPositionBlocker,
+  useTabs,
+  type TabItemProps,
+} from '@docusaurus/theme-common/internal';
+import type { Props } from '@theme/Tabs';
+
+const isWithHeading = (panel: HTMLElement, hash: string) => {
+  const heading = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+  return Boolean(heading) && panel.contains(heading as HTMLElement);
+};
+
+function TabSet(props: Props) {
+  const { selectedValue, selectValue, tabValues } = useTabs(props);
+  const { blockElementScrollPositionUntilNextRender } = useScrollPositionBlocker();
+  const { hash, pathname } = useLocation();
+  const id = useId();
+  const tabs = useRef(new Map<string, HTMLButtonElement | null>());
+  const panels = useRef<HTMLDivElement>(null);
+  const items = React.Children.toArray(props.children) as ReactElement<TabItemProps>[];
+
+  /* A link to a heading in the other tab opens that tab, then goes to the heading. */
+  const select = useRef(selectValue);
+  select.current = selectValue;
+  useEffect(() => {
+    if (!hash || !panels.current) return undefined;
+    const own = Array.from(panels.current.children) as HTMLElement[];
+    const panel = own.find((candidate) => isWithHeading(candidate, hash));
+    if (!panel?.hidden || !panel.dataset.tab) return undefined;
+    select.current(panel.dataset.tab);
+    const frame = requestAnimationFrame(() =>
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [hash, pathname]);
+
+  const open = (value: string) => {
+    const tab = tabs.current.get(value);
+    if (!tab || value === selectedValue) return;
+    blockElementScrollPositionUntilNextRender(tab);
+    selectValue(value);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const now = tabValues.findIndex(({ value }) => value === selectedValue);
+    const isRtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+    const last = tabValues.length - 1;
+    const next = {
+      [isRtl ? 'ArrowLeft' : 'ArrowRight']: now === last ? 0 : now + 1,
+      [isRtl ? 'ArrowRight' : 'ArrowLeft']: now === 0 ? last : now - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    const tab = next === undefined ? undefined : tabValues[next];
+    if (!tab) return;
+    event.preventDefault();
+    open(tab.value);
+    tabs.current.get(tab.value)?.focus();
+  };
+
+  return (
+    <div className="docs-tabs">
+      <div role="tablist" className="docs-tabs__list" onKeyDown={handleKeyDown}>
+        {tabValues.map(({ value, label }) => (
+          <button
+            key={value}
+            ref={(tab) => void tabs.current.set(value, tab)}
+            type="button"
+            role="tab"
+            id={`${id}-${value}`}
+            aria-controls={`${id}-${value}-panel`}
+            aria-selected={value === selectedValue}
+            tabIndex={value === selectedValue ? 0 : -1}
+            className="docs-tabs__tab"
+            onClick={() => open(value)}
+          >
+            {label ?? value}
+          </button>
+        ))}
+      </div>
+      <div ref={panels}>
+        {items.map((item) => (
+          <div
+            key={item.props.value}
+            role="tabpanel"
+            id={`${id}-${item.props.value}-panel`}
+            aria-labelledby={`${id}-${item.props.value}`}
+            data-tab={item.props.value}
+            hidden={item.props.value !== selectedValue}
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Tabs(props: Props): ReactElement {
+  /* The address can ask for a tab that the ready-made page doesn't show, so start again in the browser. */
+  const isBrowser = useIsBrowser();
+  return (
+    <TabSet key={String(isBrowser)} {...props}>
+      {sanitizeTabsChildren(props.children)}
+    </TabSet>
+  );
+}

@@ -1,48 +1,55 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
+import AccessibilityTest from './AccessibilityTest';
+import InlineText from './InlineText';
 import StatusBadge from './StatusBadge';
-import './PageHeader.css';
 
 /**
- * Shared page header for every foundation / component / pattern doc page.
+ * The top of every page: group name, title, status and one sentence. It reads the front matter
+ * of the page, so nothing is written twice.
  *
- * Reads the current doc's frontmatter via `useDoc()`, so every value shown in
- * the header (eyebrow, title, status badge, description) lives in exactly one
- * place — the page's own frontmatter. Editing the frontmatter also updates
- * anywhere else that consumes the same fields (e.g. `<CategoryCard />` reads
- * the `description` field at build time via `customFields.docFrontmatter`).
+ *   title: "Button"
+ *   description: "Use a button when someone is about to do something."
+ *   instead: "Going to another page? Use a [link](/components/link)."
+ *   eyebrow, status: on foundation, pattern and Get started pages
  *
- * Expected frontmatter:
- *   eyebrow?: string          — section label shown above the title, e.g. "STYLES"
- *   title?: string            — page title (falls back to Docusaurus's contentTitle)
- *   description?: string      — one-line intro paragraph
- *   status?: 'Draft' | 'Beta' — optional status badge rendered next to the title
+ * On a component page the group, the status and the accessibility test come from the code
+ * (see site/front-matter.js). Don't write them on the page.
  *
- * Pages that use `<PageHeader />` should keep `hide_title: true` so Docusaurus
- * does not also render its default H1.
+ * `instead` is the line about when to use something else. It takes links in the Markdown way.
+ * Keep `hide_title: true`, or the page gets two titles.
  */
-
-type PageHeaderFrontMatter = {
+interface PageHeaderFrontMatter {
   eyebrow?: string;
   title?: string;
   description?: string;
+  instead?: string;
   status?: string;
-};
+  accessibility_test?: string;
+}
 
 export default function PageHeader(): React.ReactElement {
   const { frontMatter, contentTitle } = useDoc();
-  const fm = frontMatter as PageHeaderFrontMatter;
-  const title = fm.title ?? contentTitle ?? '';
+  const page = frontMatter as PageHeaderFrontMatter;
 
   return (
-    <header className="superui-page-header">
-      {fm.eyebrow && <span className="superui-page-header__eyebrow">{fm.eyebrow}</span>}
-      <div className="superui-page-header__title-row">
-        <h1 className="superui-page-header__title">{title}</h1>
-        {fm.status && <StatusBadge status={fm.status} />}
+    <header className="docs-page-header">
+      {page.eyebrow && <p className="docs-page-header__eyebrow">{page.eyebrow}</p>}
+      <div className="docs-page-header__title-row">
+        <h1 className="docs-page-header__title">{page.title ?? contentTitle}</h1>
+        {page.status && (
+          <Link className="docs-page-header__status" to="/get-started/how-ready" title="What this means">
+            <StatusBadge status={page.status} />
+          </Link>
+        )}
+        {page.accessibility_test && <AccessibilityTest file={page.accessibility_test} />}
       </div>
-      {fm.description && (
-        <p className="superui-page-header__description">{fm.description}</p>
+      {page.description && <p className="docs-page-header__description">{page.description}</p>}
+      {page.instead && (
+        <p className="docs-page-header__instead">
+          <InlineText>{page.instead}</InlineText>
+        </p>
       )}
     </header>
   );
