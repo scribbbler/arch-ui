@@ -96,6 +96,28 @@ describe('typed text', () => {
   });
 });
 
+describe.each([
+  ['es', '3 de abril de 2026', '3 mar 2026', 'mar 10', 'mar 3 abril 2026'],
+  ['fr', '3 avril 2026', '3 mars 2026', 'jui 4 2026', 'ven. 3 avril 2026'],
+])('a date typed on a page with lang="%s"', (lang, april, march, unclear, withWeekday) => {
+  it.each([
+    ['03/04/2026', new Date(2026, 3, 3)],
+    [april, new Date(2026, 3, 3)],
+    [withWeekday, new Date(2026, 3, 3)],
+    [march, new Date(2026, 2, 3)],
+    [unclear, null],
+  ])('reads %s', async (text, wanted) => {
+    root.setAttribute('lang', lang);
+    const onChange = vi.fn();
+    render(<Datepicker aria-label="Class date" allowTyping defaultValue={null} onChange={onChange} />);
+    const field = screen.getByRole('textbox');
+    await userEvent.type(field, `${text}{Enter}`);
+    expect(onChange.mock.lastCall?.[0] ?? null).toEqual(wanted);
+    if (wanted) expect(field).toHaveValue(wanted.toLocaleDateString(lang, { day: '2-digit', month: '2-digit', year: 'numeric' }));
+    else expect(field).toBeInvalid();
+  });
+});
+
 describe('Timepicker', () => {
   it('shows the hours of the page, and gives the app the same text as ever', async () => {
     root.setAttribute('lang', 'de');
