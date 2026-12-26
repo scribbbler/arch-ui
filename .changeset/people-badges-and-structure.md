@@ -20,5 +20,3 @@ Fixed:
 - Links in a closed `Accordion` section could still get focus.
 - Moving a `DndList` row with the arrow keys could lose focus.
 - A `Badge` in a corner sat too far in, from right to left.
-
-`DndList` rows no longer have the `draggable` attribute, because the browser's own drag feature has no touch. If your tests send `dragstart` or `drop`, use pointer events or the arrow keys.

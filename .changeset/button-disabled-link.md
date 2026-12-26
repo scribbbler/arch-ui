@@ -1,5 +1,5 @@
 ---
-"@superuikit/components": patch
+"@superuikit/components": minor
 ---
 
-A disabled or loading `Button` with `as="a"` can no longer be followed with the keyboard, a screen reader or the browser's link menu. It has no `href` until it is enabled, and is still announced as an unavailable link. With a router link in `as`, the click is stopped instead.
+**Breaking:** a disabled or loading `Button` with `as="a"` has no `href` until it is enabled. So it can no longer be followed with the keyboard, a screen reader or the browser's link menu. It is still announced as an unavailable link. With a router link in `as`, the click is stopped instead. If your code or tests read the `href` of a disabled link, take it from your own data.

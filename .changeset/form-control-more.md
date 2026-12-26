@@ -10,5 +10,5 @@ Form fields can say and do more:
 
 Fixes:
 
-- The clear button of `Input` calls `onChange` once instead of twice, works in a field without `value`, and can be reached with Tab. The one of `Textarea` empties a field without `value` too.
+- The clear button of `Input` calls `onChange` once instead of twice and works in a field without `value`. The one of `Textarea` empties a field without `value` too.
 - `autoResize` fits text that is there from the start.

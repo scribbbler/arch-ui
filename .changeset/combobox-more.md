@@ -14,5 +14,5 @@
 Fixes:
 
 - The field shows the choice right away, not only after people leave it.
-- The clear button can be reached with Tab. Backspace clears one choice too.
+- Backspace clears one choice too.
 - Removing a choice no longer opens the list.

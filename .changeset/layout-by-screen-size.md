@@ -13,4 +13,4 @@ Layout parts can change with the screen size. Everything is optional.
 - `Layout`: `margins` for the sides of the page, and `stackBelow` for a sidebar on a phone.
 - All of them pass on HTML attributes, and keep their look when you set `style`.
 
-Fixed: `Grid` with a value for each screen size stayed at the first one, unless a container was around it. It now follows the screen. `Grid` is no longer a container itself, so a `Grid` in a `Grid` follows the screen too. Put a `Box isContainer` around it if it should follow its space.
+Fixed: `Grid` with a value for each screen size stayed at the first one, unless a container was around it. It now follows the screen.
