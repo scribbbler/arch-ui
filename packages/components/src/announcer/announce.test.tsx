@@ -75,6 +75,13 @@ describe('announce', () => {
     expect(messages(regions('polite')[0])).toEqual(['<b>Glaze</b>']);
   });
 
+  it('stays quiet when the page is gone before the message', () => {
+    announce('Saved');
+    vi.stubGlobal('document', undefined);
+    expect(() => vi.advanceTimersByTime(100)).not.toThrow();
+    vi.unstubAllGlobals();
+  });
+
   it('leaves focus where it is', () => {
     render(<button>Save</button>);
     screen.getByRole('button').focus();

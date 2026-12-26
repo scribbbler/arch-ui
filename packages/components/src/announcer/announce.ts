@@ -75,6 +75,9 @@ export const announce: Announce = (message, { isUrgent = false } = {}) => {
   const region = getRegion(politeness);
 
   setTimeout(() => {
+    /* The page is gone, such as when the test of an app ends right after a message. */
+    if (typeof document === 'undefined') return;
+
     /* A dialog has opened or closed in the meantime. */
     if (getRegion(politeness) !== region) return announce(message, { isUrgent });
 
