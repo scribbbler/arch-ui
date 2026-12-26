@@ -2,9 +2,8 @@
 sidebar_label: Drawer
 title: "Drawer"
 description: "A drawer is a panel at the side of the screen, for filters, details or a longer form."
+instead: "Is it one short question? Use a [dialog](/components/dialog)."
 keywords: [side panel, side sheet, tray]
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
 hide_title: true
 ---
 
@@ -60,7 +59,7 @@ Use a drawer when people need more room than a popover gives, and should still k
 | Kind | Pick it when |
 |------|--------------|
 | **Holds attention** | People finish something first. The page behind it is dark. |
-| **Next to the page**<br/>`isBlocking={false}` | People read details while they go through a list |
+| **Next to the page** | People read details while they go through a list |
 
 <Demo>
   <Show label="Open next to the page">{(isOpen, close) => (
@@ -126,6 +125,13 @@ export function ClassFilters({ count }: { count: number }) {
 - Always give it a `title`, or an `aria-label` and your own close button.
 - Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
 - With a `title` or `footer`, the content gets padding. Without them, add your own.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Holds attention | Nothing extra |
+| Next to the page | `isBlocking={false}` |
 
 <h2 id="props">Props</h2>
 

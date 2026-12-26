@@ -1,10 +1,9 @@
 ---
 sidebar_label: Star rating
 title: "Star rating"
-description: "People say how good something was, with stars, hearts or faces."
+description: "A star rating lets people say how good something was, with stars, hearts or faces."
+instead: "Do people pick an exact number? Use a [stepper](/components/stepper)."
 keywords: [stars, review, score, feedback]
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
 hide_title: true
 ---
 
@@ -43,7 +42,7 @@ People say how good something was. Or you show what others thought.
 | **Stars** | People rate a thing, like a class or a bowl. |
 | **Faces** | You ask how someone feels. |
 | **Hearts** | You ask how much they like it. |
-| **Compact**<br/><small>`isCompact`</small> | You show a score in a list or a card. |
+| **Compact** | You show a score in a list or a card. |
 
 <Demo><Row><Rate label="How was the class?" icon="face" start={4} /><Rate label="How much do you like it?" icon="heart" start={3} /></Row></Demo>
 
@@ -96,6 +95,15 @@ export function RateClass() {
 - Keep the `value` in your app, or set `defaultValue`. Give it an `aria-label` or put it in a `FormControl`.
 - Use whole numbers for people's own choice. Halves show only with `readOnly`.
 - `icon="face"` always has five, whatever `count` says.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Stars | `icon="star"` |
+| Faces | `icon="face"` |
+| Hearts | `icon="heart"` |
+| Compact | `isCompact` |
 
 <h2 id="examples">Examples</h2>
 

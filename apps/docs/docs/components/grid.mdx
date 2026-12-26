@@ -1,10 +1,9 @@
 ---
 sidebar_label: Grid
 title: "Grid"
-description: "Columns that line up, with more of them on a wide screen."
+description: "A grid puts things in columns that line up, with more columns on a wide screen."
+instead: "Things under each other, without columns? Use a [stack](/components/stack)."
 keywords: [columns, flex grid, responsive, span]
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
 hide_title: true
 ---
 
@@ -38,7 +37,7 @@ Columns that line up. There are fewer on a phone and more on a wide screen.
 | Kind | Choose it when |
 |------|----------------|
 | **Grid** | Parts of a page have different widths, or you want full control. |
-| **Flex grid**<br/><small>`FlexGrid`</small> | All things are the same size, like cards. The last row stays tidy. |
+| **Flex grid** | All things are the same size, like cards. The last row stays tidy. |
 
 ### When something else fits better
 
@@ -102,6 +101,13 @@ On a phone there is one column, so each item takes one.
 - Start with `base`, and add more columns from a size up.
 - `gap` takes the name of a spacing token.
 - Things that take one column don't need a `GridItem`.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Grid | `<Grid>` |
+| Flex grid | `<FlexGrid>` |
 
 <h2 id="examples">Examples</h2>
 

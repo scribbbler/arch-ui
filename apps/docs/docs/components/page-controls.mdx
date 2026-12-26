@@ -1,10 +1,9 @@
 ---
 sidebar_label: Page controls
 title: "Page controls"
-description: "Page dots show how many pages there are, and which one people see now."
+description: "Page controls are dots that show how many pages there are, and which one people see now."
+instead: "Going through pages of results? Use [pagination](/components/pagination)."
 keywords: [page dots, carousel dots, page indicator]
-eyebrow: "NAVIGATION"
-status: "Draft"
 hide_title: true
 ---
 
@@ -37,7 +36,7 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 | **All dots** | There are up to seven pages |
 | **A shorter row** | There are more. Small dots at the ends say that the row goes on |
 | **With a background** | The dots are on top of a photo |
-| **Fixed colors**<br/>`theme` | What is behind them has one color, in the light and the dark theme |
+| **Fixed colors** | What is behind them has one color, in the light and the dark theme |
 
 <Demo>
   <Dots pages={20} start={9} maxDots={7} />
@@ -49,7 +48,7 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 
 | What you need | Use |
 |---------------|-----|
-| Photos or cards that slide | A carousel, which has its own dots |
+| Photos or cards that slide | [Carousel](/components/carousel), which has its own dots |
 | Pages of results | [Pagination](/components/pagination) |
 | Steps to finish | [Progress steps](/components/progress-steps) |
 
@@ -102,6 +101,14 @@ export function PhotoDots() {
 - Always set `labels.pages`.
 - Use `theme` on one flat color. On a photo, use `hasBackground`.
 - Set `maxDots` to an odd number, so the current dot can be in the middle.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| A shorter row | `maxDots` |
+| With a background | `hasBackground` |
+| Fixed colors | `theme="light"` or `theme="dark"` |
 
 <h2 id="props">Props</h2>
 

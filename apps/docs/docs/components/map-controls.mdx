@@ -1,10 +1,9 @@
 ---
 sidebar_label: Map controls
 title: "Map controls"
-description: "Use map controls to let people zoom, find themselves and choose what a map shows."
+description: "Map controls are buttons to zoom, find yourself and choose what a map shows."
+instead: "One main action, such as adding a place? Use a [floating button](/components/floating-button)."
 keywords: [zoom buttons, locate me, find me, layers, map buttons]
-eyebrow: "MAPS"
-status: "Draft"
 hide_title: true
 ---
 
@@ -56,9 +55,9 @@ Buttons for what people do most on a map. Show only the ones your map needs.
 
 | Name | Show it when |
 |------|----------------|
-| **Zoom**<br /><small>`onZoomIn`, `onZoomOut`</small> | Always, if the map can zoom. |
-| **Find me**<br /><small>`onLocate`</small> | It helps to know where people are. |
-| **Layers**<br /><small>`onLayersClick`</small> | The map can show different things, like bus lines. |
+| **Zoom** | Always, if the map can zoom. |
+| **Find me** | It helps to know where people are. |
+| **Layers** | The map can show different things, like bus lines. |
 
 You can add your own button, like one that shows the whole town again.
 
@@ -129,6 +128,14 @@ export function StudioMapControls() {
 - Set `locateStatus` to `ready` again when people move the map away from where they are.
 - Open your own menu or panel for layers, and set `isLayersOpen`.
 - Keep the name of the map company visible.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Zoom | `onZoomIn` and `onZoomOut` |
+| Find me | `onLocate` |
+| Layers | `onLayersClick` |
 
 <h2 id="props">Props</h2>
 

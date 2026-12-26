@@ -1,10 +1,9 @@
 ---
 sidebar_label: Progress steps
 title: "Progress steps"
-description: "The parts of a longer task, what is done, and what comes next."
+description: "Progress steps show the parts of a longer task, what is done, and what comes next."
+instead: "Can people switch between parts in any order? Use [tabs](/components/tabs)."
 keywords: [wizard, stepper, checkout, onboarding]
-eyebrow: "INDICATORS AND STATUS"
-status: "Draft"
 hide_title: true
 ---
 
@@ -39,8 +38,8 @@ Shows the parts of a longer task, what is done, and what comes next.
 | Kind | Choose it when |
 |------|----------------|
 | **Across** | There are three to five steps with short names. |
-| **Down**<br/><small>`orientation="vertical"`</small> | The names are long, or people are on a phone. |
-| **Dots**<br/><small>`marker="dot"`</small> | It should stay quiet, like the state of an order. |
+| **Down** | The names are long, or people are on a phone. |
+| **Dots** | It should stay quiet, like the state of an order. |
 
 <Demo><ProgressSteps aria-label="Order" marker="dot" currentStep={2} steps={[{label: 'Ordered'}, {label: 'Glazed'}, {label: 'Fired'}, {label: 'Shipped'}]} /></Demo>
 
@@ -101,6 +100,14 @@ export function BookingSteps({ step }: { step: number }) {
 - `currentStep` starts at 0. When everything is done, set it to the number of steps.
 - Use `content` only with `orientation="vertical"`.
 - With `hasError`, say what is wrong in `description`.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Across | `orientation="horizontal"` |
+| Down | `orientation="vertical"` |
+| Dots | `marker="dot"` |
 
 <h2 id="examples">Examples</h2>
 

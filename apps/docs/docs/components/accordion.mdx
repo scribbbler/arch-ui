@@ -1,10 +1,9 @@
 ---
 sidebar_label: Accordion
 title: "Accordion"
-description: "Titles people open to read more."
+description: "An accordion is a list of titles that people open to read more."
+instead: "Switching between parts of the same size? Use [tabs](/components/tabs)."
 keywords: [faq, collapse, expand, disclosure]
-eyebrow: "CONTENT DISPLAY"
-status: "Draft"
 hide_title: true
 ---
 
@@ -46,8 +45,8 @@ Titles people open to read more. It keeps a long page short.
 | Kind | Choose it when |
 |------|----------------|
 | **Plain** | It is part of a page, like common questions. |
-| **Inset**<br/><small>`variant="inset"`</small> | It stands on its own, next to cards or forms. |
-| **Compact**<br/><small>`size="compact"`</small> | Space is short, like in a side panel. |
+| **Inset** | It stands on its own, next to cards or forms. |
+| **Compact** | Space is short, like in a side panel. |
 
 <Demo><Accordion variant="inset" size="compact" items={care} /></Demo>
 
@@ -112,6 +111,14 @@ export function CareTips() {
 - Set `headingLevel` to one more than the heading above.
 - Never put another `Accordion` in `content`.
 - `onChange` gives the open sections as texts, such as `['0', '2']`.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Plain | `variant="default"` |
+| Inset | `variant="inset"` |
+| Compact | `size="compact"` |
 
 <h2 id="examples">Examples</h2>
 

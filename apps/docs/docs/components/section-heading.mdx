@@ -2,9 +2,8 @@
 sidebar_label: Section heading
 title: "Section heading"
 description: "A section heading names a part of a page, so people can find their way at a glance."
+instead: "Do you only need a title? Use a [heading](/foundations/typography)."
 keywords: [section header, title, subtitle, heading]
-eyebrow: "CONTENT DISPLAY"
-status: "Draft"
 hide_title: true
 ---
 
@@ -33,9 +32,9 @@ Use one above each part of a longer page. If a page has only one part, its page 
 
 | Size | Choose it for |
 |------|---------------|
-| **Large**<br/><small>`large`</small> | The main parts of a page |
-| **Medium**<br/><small>`medium`</small> | Most sections. Not sure which to pick? Start here. |
-| **Small**<br/><small>`small`</small> | A part of a card or panel |
+| **Large** | The main parts of a page |
+| **Medium** | Most sections. Not sure which to pick? Start here. |
+| **Small** | A part of a card or panel |
 
 Use the same size for sections that matter equally.
 
@@ -116,6 +115,14 @@ export function Classes({ onSeeAll }: { onSeeAll: () => void }) {
 - Use `endEnhancer` for one thing. Never put a button or link in `title`.
 - Use `ListHeading` inside a `List`.
 - Use [Heading](/foundations/typography) when you need only a title.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Large | `size="large"` |
+| Medium | `size="medium"` |
+| Small | `size="small"` |
 
 <h2 id="props">Props</h2>
 

@@ -1,10 +1,9 @@
 ---
 sidebar_label: List item
 title: "List item"
-description: "One row in a list: to read, to open, or to turn on."
+description: "A list item is one row in a list, to read, to open, or to turn on."
+instead: "Do people pick from a few options with pictures? Use a [tile](/components/tile)."
 keywords: [row, cell, list row]
-eyebrow: "CONTENT DISPLAY"
-status: "Draft"
 hide_title: true
 ---
 
@@ -47,10 +46,10 @@ One row in a [List](/components/list). It can show something, open a page, or ho
 
 | Kind | Choose it when |
 |------|----------------|
-| **Just to read**<br/><small>nothing extra</small> | There is nothing to press. |
-| **Link**<br/><small>`href`</small> | The row opens a page. |
-| **Button**<br/><small>`onClick`</small> | The row does something here, like opening a dialog. |
-| **Choice**<br/><small>`control`</small> | People turn something on, or pick one. |
+| **Just to read** | There is nothing to press. |
+| **Link** | The row opens a page. |
+| **Button** | The row does something here, like opening a dialog. |
+| **Choice** | People turn something on, or pick one. |
 
 ### When something else fits better
 
@@ -117,6 +116,15 @@ export function Extras() {
 - Use a `Checkbox`, `Radio` or `Toggle` without words in `control`. The content of the row is its label.
 - Put `Radio` rows in a `RadioGroup`, around the `List`.
 - With `onClick`, a click on a button at the end also runs the row's `onClick`. Call `stopPropagation` in the button. With `href` and `control` this isn't needed.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Just to read | Nothing extra |
+| Link | `href` |
+| Button | `onClick` |
+| Choice | `control` |
 
 <h2 id="examples">Examples</h2>
 

@@ -1,10 +1,9 @@
 ---
 sidebar_label: Table
 title: "Table"
-description: "Use a table when people compare facts, like which firing was hottest."
+description: "A table helps people compare facts in rows and columns, like which firing was hottest."
+instead: "Do people search, filter or pick many rows? Use a [data table](/components/data-table)."
 keywords: [simple table, grid, rows and columns, tabular data]
-eyebrow: "DATA AND TABLES"
-status: "Draft"
 hide_title: true
 ---
 
@@ -88,10 +87,10 @@ A table lines facts up, so people can look down a column and across a row.
 
 | Lines | Choose them when |
 |-------|------------------|
-| **Between rows**<br/><small>`horizontal`</small> | People read across. Not sure which to pick? Start here. |
-| **Between columns**<br/><small>`vertical`</small> | People read down, like a list of prices. |
-| **Everywhere**<br/><small>`grid`</small> | Some cells cover two rows or columns, like a class schedule. |
-| **None**<br/><small>`none`</small> | The table is tiny, or every other row has a tint. |
+| **Between rows** | People read across. Not sure which to pick? Start here. |
+| **Between columns** | People read down, like a list of prices. |
+| **Everywhere** | Some cells cover two rows or columns, like a class schedule. |
+| **None** | The table is tiny, or every other row has a tint. |
 
 ### Everywhere
 
@@ -259,6 +258,10 @@ There are three simple tables. Start with `Table`.
 | Table | `Table`, with `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th`, and `Td` |
 | Table around your own HTML | `TableSemantic`, with `<thead>`, `<tr>`, `<th>`, and so on |
 | Table with columns of any width, or cells people edit | `TableGrid`, with `TableGridRow`, `TableGridHeader`, and `TableGridCell` |
+| Lines between rows | `lines="horizontal"` |
+| Lines between columns | `lines="vertical"` |
+| Lines everywhere | `lines="grid"` |
+| No lines | `lines="none"` |
 
 <h2 id="props">Props</h2>
 

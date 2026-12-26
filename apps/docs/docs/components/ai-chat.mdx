@@ -1,10 +1,9 @@
 ---
 sidebar_label: AI chat
 title: "AI chat"
-description: "A calm place to ask AI a question and read the answer."
+description: "An AI chat is a calm place to ask AI a question and read the answer."
+instead: "Is there one known answer? Show it on the page, or offer a [search field](/components/search-field)."
 keywords: [chat, assistant, conversation, start screen, introduction, launcher]
-eyebrow: "AI"
-status: "Draft"
 hide_title: true
 ---
 
@@ -33,16 +32,16 @@ Not sure that you need AI? Read [When to use AI](/patterns/ai-when-to-use) first
 
 | Part | Choose it when |
 |------|----------------|
-| **Conversation**<br/><small>`AiChat`</small> | People can ask more than one question. It holds everything else. |
-| **Start screen**<br/><small>`AiStart`</small> | Nobody has asked anything yet. Show what is possible, with a few questions. |
-| **Introduction**<br/><small>`AiIntro`</small> | Someone is here for the first time. Say what AI can and can't do. |
-| **Way in**<br/><small>`AiLauncher`</small> | The conversation is not on the page yet. |
+| **Conversation** | People can ask more than one question. It holds everything else. |
+| **Start screen** | Nobody has asked anything yet. Show what is possible, with a few questions. |
+| **Introduction** | Someone is here for the first time. Say what AI can and can't do. |
+| **Way in** | The conversation is not on the page yet. |
 
 ### When something else fits better
 
 | What people need | Use |
 |------------------|-----|
-| One known answer | A page or a search box |
+| One known answer | A page or a [search field](/components/search-field) |
 | To write to a person | Your normal messages |
 | To book, pay or cancel | A form |
 
@@ -160,6 +159,15 @@ export function StudioHelper({ askServer }: { askServer: AskServer }) {
 - Never scroll the conversation yourself.
 - Use `AiIntro` once for each person, and remember it in your app.
 - Set `aria-haspopup="dialog"` on `AiLauncher` when it opens a [drawer](/components/drawer) or [modal](/components/modal).
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Conversation | `<AiChat>` |
+| Start screen | `<AiStart>` |
+| Introduction | `<AiIntro>` |
+| Way in | `<AiLauncher>` |
 
 <h2 id="props">Props</h2>
 

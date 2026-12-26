@@ -1,10 +1,9 @@
 ---
 sidebar_label: Sheet
 title: "Sheet"
-description: "A sheet comes up from the bottom of the screen, close to the thumb. It's made for phones."
+description: "A sheet is a panel that comes up from the bottom of a phone, close to the thumb."
+instead: "Do people mostly use a computer? Use a [drawer](/components/drawer)."
 keywords: [bottom sheet, action sheet, tray]
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
 hide_title: true
 ---
 
@@ -83,8 +82,8 @@ Pull the sheet up for more, or push it down to close it. A press on the handle d
 | Kind | Pick it when |
 |------|--------------|
 | **As high as its content** | Short things, such as three choices. This is the usual kind. |
-| **With set heights**<br/>`heights` | A list that people peek at first, and then open |
-| **With steps**<br/>`step` | Two to five short questions, one after the other |
+| **With set heights** | A list that people peek at first, and then open |
+| **With steps** | Two to five short questions, one after the other |
 
 ### On a wide screen
 
@@ -173,6 +172,14 @@ export function ClassesNearYou() {
 - Set `onBack` to `undefined` at the first step, so there is no back button.
 - Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
 
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| As high as its content | Nothing extra |
+| With set heights | `heights` |
+| With steps | `step` and `stepCount` |
+
 <h2 id="props">Props</h2>
 
 | Prop | Type | Default | Description |
@@ -226,7 +233,7 @@ export function ClassesNearYou() {
 - It is a `dialog`, with `aria-modal` only while it blocks the page.
 - The handle is a button named "Resize", only when there are two heights or more. A change is announced politely.
 - The bar is a `progressbar` that says "Step 2 of 3".
-- It meets WCAG 2.5.7: everything a drag does also works with one press.
+- Everything a drag does also works with one press, as WCAG 2.5.7 asks.
 
 <h2 id="tokens">Tokens</h2>
 

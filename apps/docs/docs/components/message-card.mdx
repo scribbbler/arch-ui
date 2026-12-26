@@ -1,10 +1,9 @@
 ---
 sidebar_label: Message card
 title: "Message card"
-description: "A short piece of news with one thing to do."
+description: "A message card is a short piece of news with one thing to do."
+instead: "Did something go wrong? Use an [alert](/components/alert)."
 keywords: [promo, announcement, news]
-eyebrow: "MESSAGING"
-status: "Draft"
 hide_title: true
 ---
 
@@ -32,14 +31,14 @@ export const Closable = () => {
 
 <Demo><MessageCard image="/img/components/studio-shelf.svg" imagePlacement="end" heading="Your bowl is ready" paragraph="It came out of the kiln this morning. Pick it up before Friday." buttonLabel="Plan a pickup" /></Demo>
 
-A short piece of news with one thing to do. It sits in the page, between other things.
+It sits in the page, between other things.
 
 ## Pick a kind
 
 | Kind | Choose it when |
 |------|----------------|
-| **With a button**<br/><small>`buttonLabel`</small> | People should do one clear thing. |
-| **Press the whole card**<br/><small>`clickable`</small> | It only leads somewhere, like an article. |
+| **With a button** | People should do one clear thing. |
+| **Press the whole card** | It only leads somewhere, like an article. |
 
 ### When something else fits better
 
@@ -108,6 +107,13 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 - Set `level` so the heading fits the page. It doesn't change the size.
 - Remove the card in `onClose`, and move the focus to what comes next. The card doesn't do it for you.
 - Set `imageAlt` only if the picture says something the words don't.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| With a button | `buttonLabel` |
+| Press the whole card | `clickable` |
 
 <h2 id="examples">Examples</h2>
 

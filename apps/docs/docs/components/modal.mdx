@@ -2,9 +2,8 @@
 sidebar_label: Modal
 title: "Modal"
 description: "A modal is a panel above the page, for one task that needs full attention."
+instead: "Is it one short question? Use a [dialog](/components/dialog)."
 keywords: [popup, overlay, dialog window]
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
 hide_title: true
 ---
 
@@ -56,10 +55,10 @@ Use a modal for one task with a clear end, such as editing a recipe. Change the 
 
 | Size | Pick it when |
 |------|--------------|
-| **Small**<br/>`sm` | One or two fields |
-| **Medium**<br/>`md` | Most tasks. Not sure? Start here. |
-| **Large**, **extra large**<br/>`lg`, `xl` | A table, or a picture next to a form |
-| **Full screen**<br/>`full` | Long work. See [Full-screen modal](/components/modal-full-screen). |
+| **Small** | One or two fields |
+| **Medium** | Most tasks. Not sure? Start here. |
+| **Large**, **extra large** | A table, or a picture next to a form |
+| **Full screen** | Long work. See [Full-screen modal](/components/modal-full-screen). |
 
 ### When something else fits better
 
@@ -144,6 +143,16 @@ export function EditRecipe({ saved, onSave }: { saved: string; onSave: (name: st
 - Always use `OverlayCloseButton` for Cancel with `hasUnsavedChanges`. A button that sets `isOpen` itself closes without asking.
 - Use `initialFocus` with a ref to start in a field.
 - Never open a second modal on top of this one.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Small | `size="sm"` |
+| Medium | `size="md"` |
+| Large | `size="lg"` |
+| Extra large | `size="xl"` |
+| Full screen | `size="full"` |
 
 <h2 id="props">Props</h2>
 

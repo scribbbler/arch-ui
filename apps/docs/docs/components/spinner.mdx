@@ -1,10 +1,9 @@
 ---
 sidebar_label: Spinner
 title: "Spinner"
-description: "A small turning circle that says something is on its way."
+description: "A spinner is a small turning circle that says something is on its way."
+instead: "Do you know what the page will look like? Show a [skeleton](/components/skeleton)."
 keywords: [loader, loading, waiting, busy, circle, please wait]
-eyebrow: "Progress and waiting"
-status: "Draft"
 hide_title: true
 ---
 
@@ -19,8 +18,6 @@ import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
-Know what the page will look like? Show a [skeleton](/components/skeleton) instead.
-
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
@@ -34,10 +31,10 @@ It tells people that you are working on it. It can't say how long it takes.
 
 | Size | Choose it for |
 |------|---------------|
-| **Extra small**<br/><small>`xs`</small> | Next to small text |
-| **Small**<br/><small>`sm`</small> | Next to normal text |
-| **Medium**<br/><small>`md`</small> | A small part of a page. Not sure which to pick? Start here. |
-| **Large**<br/><small>`lg`</small> | A bigger part, on its own |
+| **Extra small** | Next to small text |
+| **Small** | Next to normal text |
+| **Medium** | A small part of a page. Not sure which to pick? Start here. |
+| **Large** | A bigger part, on its own |
 
 ### When something else fits better
 
@@ -98,6 +95,15 @@ export function LoadingClasses() {
 - Set `aria-label` to what is loading. "Loading" is the default.
 - Always add words for people to see. A circle that stands still says nothing.
 - Never put it in a `Button`. Use `isLoading` and `loadingText` there.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Extra small | `size="xs"` |
+| Small | `size="sm"` |
+| Medium | `size="md"` |
+| Large | `size="lg"` |
 
 <h2 id="props">Props</h2>
 

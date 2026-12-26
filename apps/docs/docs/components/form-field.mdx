@@ -1,10 +1,9 @@
 ---
 sidebar_label: Form field
 title: "Form field"
-description: "Give every field a clear name, some help, and a kind word when something goes wrong."
+description: "A form field gives a question a clear name, some help, and a kind word when something goes wrong."
+instead: "One thing to agree to? Use a [checkbox](/components/checkbox), which has a name of its own."
 keywords: [FormControl, label, helper text, error message, character count, joined fields]
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
 hide_title: true
 ---
 
@@ -85,8 +84,8 @@ People can keep typing past the end, then shorten it. Nothing is cut off.
 | Look | Choose it when |
 |------|----------------|
 | **White** | People can type. |
-| **Gray, dark text, "(read only)"**<br/><small>`readOnly`</small> | People can read it and copy it. |
-| **Gray, faint text**<br/><small>`disabled`</small> | It doesn't matter right now. People can't reach it with a keyboard, so say why nearby. |
+| **Gray, dark text, "(read only)"** | People can read it and copy it. |
+| **Gray, faint text** | It doesn't matter right now. People can't reach it with a keyboard, so say why nearby. |
 
 <Demo>
   <FormControl readOnly><FormLabel>Member number</FormLabel><Input defaultValue="KS-2041" /></FormControl>
@@ -153,6 +152,8 @@ export function AboutYou() {
 | Help, error, success | `<FormHelperText>`, `<FormErrorMessage>`, `<FormSuccessMessage>` |
 | Room left | `<FormCounter>` |
 | Joined fields | `<FieldGroup>` |
+| Gray, dark text, "(read only)" | `readOnly` on `<FormControl>` |
+| Gray, faint text | `disabled` on `<FormControl>` |
 
 <h2 id="examples">Examples</h2>
 

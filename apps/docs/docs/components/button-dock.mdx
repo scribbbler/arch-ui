@@ -1,10 +1,9 @@
 ---
 sidebar_label: Button dock
 title: "Button dock"
-description: "A bar that keeps the main button in sight at the bottom of the screen."
+description: "A button dock keeps the main button in sight at the bottom of the screen."
+instead: "Does the whole form fit on the screen? A [button](/components/button) at the end is enough."
 keywords: [action bar, sticky actions, bottom bar]
-eyebrow: "BUTTONS"
-status: "Draft"
 hide_title: true
 ---
 
@@ -28,14 +27,14 @@ export const Demo = ({children}) => (
   <ButtonDock position="sticky" note="Free to cancel until Friday" primaryAction={<Button>Book this class</Button>} secondaryAction={<Button kind="secondary">Save for later</Button>} />
 </Demo>
 
-A bar at the bottom of the screen that keeps the main button in sight while people scroll.
+People can scroll through a long page, and the button never goes away.
 
 ## Pick a place
 
 | Place | Choose it when |
 |-------|----------------|
-| **Always there**<br/><small>`fixed`</small> | The button belongs to the whole page. It stays at the bottom of the screen. |
-| **Inside a part**<br/><small>`sticky`</small> | The button belongs to one part, like a panel. It stays until that part ends. |
+| **Always there** | The button belongs to the whole page. It stays at the bottom of the screen. |
+| **Inside a part** | The button belongs to one part, like a panel. It stays until that part ends. |
 
 ### When something else fits better
 
@@ -104,6 +103,13 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 - Use one `primary` button, and four buttons at most.
 - Always leave room at the end of the page for a `fixed` dock.
 - Set `viewport-fit=cover` in the page's viewport tag if it draws behind the phone's home bar. The dock then makes room for it.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Always there | `position="fixed"` |
+| Inside a part | `position="sticky"` |
 
 <h2 id="props">Props</h2>
 

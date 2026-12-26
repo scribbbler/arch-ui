@@ -1,10 +1,9 @@
 ---
 sidebar_label: Data table
 title: "Data table"
-description: "Help people find, sort, and act on rows, from ten to ten thousand."
+description: "A data table helps people find, sort and work with rows, even when there are thousands."
+instead: "Do people only compare a few facts? Use a [table](/components/table)."
 keywords: [data grid, spreadsheet, sortable table, filter, bulk actions, pagination]
-eyebrow: "DATA AND TABLES"
-status: "Draft"
 hide_title: true
 ---
 
@@ -121,12 +120,12 @@ Start with the rows. Add one thing at a time.
 
 | People want to | Turn on |
 |----------------|---------|
-| Find one row they know | **Search**<br/><small>`isSearchable`</small> |
-| See the highest, newest, or first | **Sort**<br/><small>`sortable`</small> |
-| Keep only rows of one kind | **Filters**<br/><small>`isFilterable` on a column</small> |
-| Change many rows at once | **Selection**<br/><small>`isSelectable`</small> |
-| Do something with one row | **Row actions**<br/><small>`renderRowActions`</small> |
-| Compare columns that are far apart | **A pinned column**<br/><small>`isPinned` on a column</small> |
+| Find one row they know | **Search** |
+| See the highest, newest, or first | **Sort** |
+| Keep only rows of one kind | **Filters** |
+| Change many rows at once | **Selection** |
+| Do something with one row | **Row actions** |
+| Compare columns that are far apart | **A pinned column** |
 
 ### Filter in more ways
 
@@ -174,7 +173,7 @@ This table has 10,000 rows. Give it a height, and it only draws the ones near wh
 
 ### Dozens of columns
 
-This log has 60 columns. With `isColumnWindowed` it only draws the ones near what you see. Pinned columns always stay.
+This log has 60 columns. It only draws the ones near what you see, so it stays quick. Pinned columns always stay.
 
 <Demo>
   <DataTable caption="Heat every ten minutes" columns={heatColumns} data={heatRows} isColumnWindowed lines="vertical" />
@@ -230,7 +229,7 @@ Most people don't need 60 columns. Ask first which ones they look at.
 |------------|-------|
 | No data | No firings yet |
 | Execute | Delete 3 firings |
-| isShared: true | Shared: Yes |
+| Shared: true | Shared: Yes |
 
 </TabItem>
 <TabItem value="build" label="Build it">
@@ -307,11 +306,14 @@ Hold the choices yourself, and pass only the rows of this page.
 
 | Name | Code |
 |------|------|
-| Search field | `isSearchable` |
+| Search | `isSearchable` |
+| Sort | `sortable` |
 | Filters | `isFilterable` on a column |
-| Checkboxes | `isSelectable` |
+| Selection | `isSelectable` |
 | Bar with actions | `renderBulkActions` |
 | Row actions | `renderRowActions` |
+| A pinned column | `isPinned` on a column |
+| Only draw the columns near what you see | `isColumnWindowed` |
 | Marked row | `markedRowId` |
 | Pages | `defaultPageSize` |
 | Show more | `onLoadMore` |

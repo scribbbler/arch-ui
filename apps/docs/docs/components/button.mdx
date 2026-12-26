@@ -2,10 +2,9 @@
 sidebar_label: Button
 sidebar_position: 1
 title: "Button"
-description: "Use a button when someone is about to do something, like book a class or delete a recipe."
+description: "A button does something when people press it, like booking a class or deleting a recipe."
+instead: "Going to another page? Use a [link](/components/link)."
 keywords: [action, call to action, CTA]
-eyebrow: "BUTTONS"
-status: "Stable"
 hide_title: true
 ---
 
@@ -52,10 +51,10 @@ export const EmailToggle = () => {
 
 | Button | Choose it when |
 |--------|----------------|
-| <Button size="compact">Book class</Button><br/>**Main**<br/><small>`primary`</small> | It's the one thing most people came to do. Use only one on a page. |
-| <Button size="compact" kind="secondary">Join waitlist</Button><br/>**Standard**<br/><small>`secondary`</small> | It's useful, but not the main thing. Not sure which to pick? Start here. |
-| <Button size="compact" kind="tertiary">Skip</Button><br/>**Quiet**<br/><small>`tertiary`</small> | People need an easy way out, like "Skip" or "Cancel". |
-| <Button size="compact" kind="minimal">Show firing times</Button><br/>**Inline**<br/><small>`minimal`</small> | It sits in a line of text. It has no box around it, so it lines up with the words. |
+| <Button size="compact">Book class</Button><br/>**Main** | It's the one thing most people came to do. Use only one on a page. |
+| <Button size="compact" kind="secondary">Join waitlist</Button><br/>**Standard** | It's useful, but not the main thing. Not sure which to pick? Start here. |
+| <Button size="compact" kind="tertiary">Skip</Button><br/>**Quiet** | People need an easy way out, like "Skip" or "Cancel". |
+| <Button size="compact" kind="minimal">Show firing times</Button><br/>**Inline** | It sits in a line of text. It has no box around it, so it lines up with the words. |
 
 ### For things that are hard to undo
 
@@ -63,9 +62,9 @@ Always ask people to confirm first. That takes two buttons, one after the other.
 
 | Button | Choose it when |
 |--------|----------------|
-| <Button size="compact" kind="dangerSecondary">Delete recipe</Button><br/>**Danger**<br/><small>`dangerSecondary`</small> | It's the first step. Pressing it opens a [dialog](/components/dialog), a small window that asks people to confirm. |
-| <Button size="compact" kind="dangerTertiary">Delete</Button><br/>**Quiet danger**<br/><small>`dangerTertiary`</small> | It's also a first step, but space is tight or it repeats on every row. |
-| <Button size="compact" kind="dangerPrimary">Delete recipe</Button><br/>**Final danger**<br/><small>`dangerPrimary`</small> | It's the last step, inside that dialog. |
+| <Button size="compact" kind="dangerSecondary">Delete recipe</Button><br/>**Danger** | It's the first step. Pressing it opens a [dialog](/components/dialog), a small window that asks people to confirm. |
+| <Button size="compact" kind="dangerTertiary">Delete</Button><br/>**Quiet danger** | It's also a first step, but space is tight or it repeats on every row. |
+| <Button size="compact" kind="dangerPrimary">Delete recipe</Button><br/>**Final danger** | It's the last step, inside that dialog. |
 
 If people can easily undo it, use a Standard or Quiet button instead. Red works best when it's rare.
 

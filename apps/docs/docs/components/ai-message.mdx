@@ -1,10 +1,9 @@
 ---
 sidebar_label: AI message
 title: "AI message"
-description: "One question or one answer, from the first word to the last."
+description: "An AI message is one question or one answer in a chat with AI."
+instead: "Is it news from you, not an answer from AI? Use a [message card](/components/message-card)."
 keywords: [answer, response, streaming, thinking, failed, unsure]
-eyebrow: "AI"
-status: "Draft"
 hide_title: true
 ---
 
@@ -45,15 +44,15 @@ A question sits in a bubble. An answer has the full width and the word "AI", so 
 
 | What is happening | What people see |
 |-------------------|-----------------|
-| **Before the first word**<br/><small>`thinking`</small> | "Working on it" |
-| **Words come in**<br/><small>`streaming`</small> | The words so far, and "Writing" |
-| **Finished**<br/><small>`done`</small> | The answer, its sources, and what to do next |
-| **Someone pressed Stop**<br/><small>`stopped`</small> | The words so far, and "Stopped" |
-| **Something broke**<br/><small>`failed`</small> | What happened, and Try again |
-| **It may be wrong**<br/><small>`unsure`</small> | The answer, with a warning |
-| **It is not something AI can do here**<br/><small>`cannotHelp`</small> | Who can help instead |
+| **Before the first word** | "Working on it" |
+| **Words come in** | The words so far, and "Writing" |
+| **Finished** | The answer, its sources, and what to do next |
+| **Someone pressed Stop** | The words so far, and "Stopped" |
+| **Something broke** | What happened, and Try again |
+| **It may be wrong** | The answer, with a warning |
+| **It is not something AI can do here** | Who can help instead |
 
-A person's message can also be on its way or not sent.<br/><small>`sending`, `failed`</small>
+A person's message can also be on its way or not sent.
 
 ## Make it helpful
 
@@ -154,6 +153,19 @@ export function QuestionAndAnswer({ question, answer, status, onRetry }: Props) 
 - Use `isSafeAiLink` before you show a link that a model wrote.
 - Never load a picture from an address that a model wrote, unless you trust the site. The address can carry private words with it.
 - Set `isAnnounced={false}` only on examples and on messages that people don't wait for.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| On its way | `status="sending"` |
+| Before the first word | `status="thinking"` |
+| Words come in | `status="streaming"` |
+| Finished | `status="done"` |
+| Someone pressed Stop | `status="stopped"` |
+| Something broke, or not sent | `status="failed"` |
+| It may be wrong | `status="unsure"` |
+| It is not something AI can do here | `status="cannotHelp"` |
 
 <h2 id="examples">Examples</h2>
 

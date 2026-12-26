@@ -1,10 +1,8 @@
 ---
 sidebar_label: File upload
 title: "File upload"
-description: "An area where people drop files or choose them, with a list that shows how each one is doing."
+description: "A file upload is an area where people drop or choose files, and see how each one is doing."
 keywords: [drag and drop, dropzone, attachment, progress, photos]
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
 hide_title: true
 ---
 
@@ -71,7 +69,7 @@ Try it with a photo. Nothing leaves this page: the progress is only for show.
 - People add several files, or drag them from another window.
 - It helps to see how each file is doing.
 
-For one small file, a single button is enough. In code it is called `FileUploaderBasic`.
+For one small file, a single button is enough.
 
 ## Make it helpful
 
@@ -187,6 +185,13 @@ export function PhotoField() {
 - Always pass `signal` on, so a removed file stops.
 - Give every item its own `id`. Two files can have the same name.
 - Write the limits in `children`. The component doesn't.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Area to drop files | `<FileUpload>` |
+| Single button | `<FileUploaderBasic>` |
 
 <h2 id="examples">Examples</h2>
 

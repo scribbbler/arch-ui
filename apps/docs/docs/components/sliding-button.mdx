@@ -2,9 +2,8 @@
 sidebar_label: Sliding button
 title: "Sliding button"
 description: "A sliding button asks for one careful move, so people don't do something big by accident."
+instead: "Is it an everyday thing, like saving? Use a [button](/components/button)."
 keywords: [slide to confirm, swipe button, SlideButton]
-eyebrow: "BUTTONS"
-status: "Draft"
 hide_title: true
 ---
 
@@ -56,8 +55,8 @@ A normal button is easy to press by mistake, like with a phone in one hand. This
 
 | Look | Choose it for |
 |------|---------------|
-| **Main**<br/><small>`primary`</small> | Most things |
-| **Danger**<br/><small>`danger`</small> | Something that can't be undone |
+| **Main** | Most things |
+| **Danger** | Something that can't be undone |
 
 <Demo><SlideButton kind="danger" status="ready">Slide to cancel the class</SlideButton></Demo>
 
@@ -130,6 +129,7 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 | Name | Code |
 |------|------|
 | Sliding button | `<SlideButton />` |
+| Main | `kind="primary"` |
 | Danger | `kind="danger"` |
 
 <h2 id="props">Props</h2>

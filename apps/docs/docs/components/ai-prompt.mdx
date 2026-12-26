@@ -1,10 +1,9 @@
 ---
 sidebar_label: AI message box
 title: "AI message box"
-description: "Where people write a question to AI, and stop an answer they don't need."
+description: "An AI message box is where people write a question to AI, and stop an answer they don't need."
+instead: "Do people look for something by its name? Use a [search field](/components/search-field)."
 keywords: [prompt, composer, input, suggestions, send, stop]
-eyebrow: "AI"
-status: "Draft"
 hide_title: true
 ---
 
@@ -32,9 +31,9 @@ Enter sends. Shift and Enter together start a new line. The box grows with the t
 
 | Part | Choose it when |
 |------|----------------|
-| **Message box**<br/><small>`AiPrompt`</small> | People write their own question. |
-| **Suggested questions, as a list**<br/><small>`AiSuggestions`, `list`</small> | People have not asked anything yet. |
-| **Suggested questions, in a row**<br/><small>`AiSuggestions`, `inline`</small> | An answer leads to a next question. |
+| **Message box** | People write their own question. |
+| **Suggested questions, as a list** | People have not asked anything yet. |
+| **Suggested questions, in a row** | An answer leads to a next question. |
 
 For a normal comment or a message to a person, use a [text area](/components/textarea).
 
@@ -120,6 +119,14 @@ export function AskTheStudio({ onAsk, onStop, isWorking }: Props) {
 - Never use `disabled` while an answer comes in. People can write the next question.
 - Set `isLabelHidden` only when a heading close by says the same.
 - Never put it inside a `<form>`.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Message box | `<AiPrompt>` |
+| Suggested questions, as a list | `<AiSuggestions layout="list">` |
+| Suggested questions, in a row | `<AiSuggestions layout="inline">` |
 
 <h2 id="props">Props</h2>
 

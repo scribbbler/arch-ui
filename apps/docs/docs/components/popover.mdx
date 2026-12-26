@@ -2,9 +2,8 @@
 sidebar_label: Popover
 title: "Popover"
 description: "A popover is a small panel that opens next to a button, for a quick choice or a short form."
+instead: "Only a few words about a button? Use a [tooltip](/components/tooltip)."
 keywords: [dropdown, flyout, filter panel]
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
 hide_title: true
 ---
 
@@ -74,8 +73,8 @@ Use a popover for one small thing that belongs to a button. People stay where th
 | Kind | Pick it when |
 |------|--------------|
 | **Holds attention** | People finish one small thing first. A click outside closes it. This is the usual kind. |
-| **Beside the page**<br/>`isBlocking={false}` | People look at the page while they use the panel, such as filters next to a list. |
-| **On hover**<br/>`triggerType="hover"` | A preview that is nice to have. Never put something there that people need. |
+| **Beside the page** | People look at the page while they use the panel, such as filters next to a list. |
+| **On hover** | A preview that is nice to have. Never put something there that people need. |
 
 ### When something else fits better
 
@@ -150,6 +149,14 @@ export function GlazeOptions() {
 - Use `onOpen` too with `triggerType="hover"`.
 - Never use `isBlocking={false}` inside a Dialog, Modal, Drawer or Sheet.
 - The panel has no padding of its own. Add it to your content.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Holds attention | Nothing extra |
+| Beside the page | `isBlocking={false}` |
+| On hover | `triggerType="hover"` |
 
 <h2 id="props">Props</h2>
 

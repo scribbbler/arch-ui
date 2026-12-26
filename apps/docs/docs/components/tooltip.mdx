@@ -1,10 +1,9 @@
 ---
 sidebar_label: Tooltip
 title: "Tooltip"
-description: "A tooltip shows a few words about a button when people point at it, reach it with the keyboard, or hold it."
+description: "A tooltip is a few words about a button that appear when people point at it or hold it."
+instead: "Is there a link or a button inside? Use a [popover](/components/popover)."
 keywords: [hint, hover text, info tip]
-eyebrow: "MESSAGING"
-status: "Draft"
 hide_title: true
 ---
 
@@ -187,7 +186,7 @@ export function ShareRecipe() {
 - The tooltip has `role="tooltip"`. The trigger gets its id in `aria-describedby`, next to any it already has.
 - The close button sits right after the trigger for the Tab key, and gives the focus back to the trigger.
 - Escape is kept from everything else while a tooltip is open. So in a dialog, the first Escape closes the tooltip and the second the dialog.
-- It meets WCAG 1.4.13: people can dismiss it, point at it, and it stays.
+- People can dismiss it, point at it, and it stays, as WCAG 1.4.13 asks.
 
 <h2 id="tokens">Tokens</h2>
 

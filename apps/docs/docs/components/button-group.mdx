@@ -1,10 +1,9 @@
 ---
 sidebar_label: Button group
 title: "Button group"
-description: "A few buttons that belong together, to pick one, pick several, or just press."
+description: "A button group holds a few buttons that belong together, to pick one, pick several, or just press."
+instead: "Seeing the same thing another way? Use a [segmented control](/components/segmented-control)."
 keywords: [toggle group, choice buttons]
-eyebrow: "BUTTONS"
-status: "Draft"
 hide_title: true
 ---
 
@@ -41,15 +40,15 @@ export const Clays = ({overflow}) => {
 
 <Demo><Times /></Demo>
 
-A few buttons that belong together. People pick one, pick several, or just press.
+Put buttons in a group when they answer the same question, or act on the same thing.
 
 ## Pick a kind
 
 | Kind | Choose it when |
 |------|----------------|
-| **Pick one**<br/><small>`mode="radio"`</small> | Only one answer makes sense, like a time of day. |
-| **Pick several**<br/><small>`mode="checkbox"`</small> | People can mix, like the days they are free. |
-| **Plain actions**<br/><small>no `selected`</small> | Each button does something right away, like "Print" and "Share". |
+| **Pick one** | Only one answer makes sense, like a time of day. |
+| **Pick several** | People can mix, like the days they are free. |
+| **Plain actions** | Each button does something right away, like "Print" and "Share". |
 
 ### When something else fits better
 
@@ -127,6 +126,14 @@ export function TimeOfDay() {
 - Set `kind`, `size` and `shape` on the group. It replaces those of its buttons.
 - Set `disabled` on one button, or on the group for all of them.
 - Never add anything but `Button`.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Pick one | `mode="radio"` |
+| Pick several | `mode="checkbox"` |
+| Plain actions | Leave out `selected` |
 
 <h2 id="examples">Examples</h2>
 

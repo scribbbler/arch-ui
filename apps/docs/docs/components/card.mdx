@@ -1,10 +1,9 @@
 ---
 sidebar_label: Card
 title: "Card"
-description: "A box that keeps things about one subject together."
+description: "A card is a box that keeps things about one subject together."
+instead: "Do people scan many short things? Use a [list](/components/list)."
 keywords: [panel, picture card, image card]
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
 hide_title: true
 ---
 
@@ -28,14 +27,14 @@ export const Grid2 = ({children}) => (
 
 <Demo><Grid2><Card clickable href="#wheel"><CardMedia src="/img/components/studio-shelf.svg" alt="" /><CardHeader>Wheel throwing</CardHeader><CardBody>Friday, 18:00. Clay and an apron are included.</CardBody></Card><Card clickable href="#open" backgroundImage="/img/components/studio-shelf.svg"><CardHeader>Open studio</CardHeader><CardBody>Every Sunday. Bring a friend.</CardBody></Card></Grid2></Demo>
 
-A box that keeps things about one subject together, like a class, a recipe or a piece in your shop.
+The subject can be a class, a recipe or a piece in your shop.
 
 ## Pick a kind
 
 | Kind | Choose it when |
 |------|----------------|
 | **Just to read** | It shows something, and maybe has a button inside. |
-| **Press the whole card**<br/><small>`clickable`</small> | The card leads to one place. |
+| **Press the whole card** | The card leads to one place. |
 
 ### Where the picture goes
 
@@ -101,6 +100,13 @@ export function ClassCard({ photo }: { photo: string }) {
 - Always give `CardMedia` an `alt`. Use `alt=""` when the words say it already.
 - Never put a button or link in a `clickable` card.
 - Put text in `CardHeader`, `CardBody` or `CardFooter`. The card itself has no padding.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Just to read | `<Card>` |
+| Press the whole card | `clickable`, with `href` or `onClick` |
 
 <h2 id="examples">Examples</h2>
 

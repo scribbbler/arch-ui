@@ -1,10 +1,9 @@
 ---
 sidebar_label: Location dot
 title: "Location dot"
-description: "Use the location dot to show people where they are on a map."
+description: "A location dot shows people where they are on a map."
+instead: "Showing a place, not a person? Use a [map marker](/components/map-markers)."
 keywords: [you are here, blue dot, gps, current location, heading, accuracy, puck]
-eyebrow: "MAPS"
-status: "Draft"
 hide_title: true
 ---
 
@@ -42,11 +41,11 @@ The dot answers "where am I?". Around it, you can show how sure that is and whic
 
 | Name | Choose it when |
 |------|----------------|
-| **Dot**<br /><small>`dot`</small> | People look around on the map. Not sure which to pick? Start here. |
-| **Dot with a circle**<br /><small>`accuracyRadius`</small> | The place is a guess. They are somewhere in the circle. |
-| **Dot with a point**<br /><small>`heading`</small> | You know which way they face. |
-| **Arrow**<br /><small>`arrow`</small> | People follow a route, and the direction matters most. |
-| **Hollow**<br /><small>`isLost`</small> | The signal is gone. This is the last place you know. |
+| **Dot** | People look around on the map. Not sure which to pick? Start here. |
+| **Dot with a circle** | The place is a guess. They are somewhere in the circle. |
+| **Dot with a point** | You know which way they face. |
+| **Arrow** | People follow a route, and the direction matters most. |
+| **Hollow** | The signal is gone. This is the last place you know. |
 
 ### Pick a size
 
@@ -110,6 +109,8 @@ export function YouAreHere() {
 | Name | Code |
 |------|------|
 | Dot | `<LocationDot />` |
+| Dot with a circle | `<LocationDot accuracyRadius={40} />` |
+| Dot with a point | `<LocationDot heading={60} />` |
 | Arrow | `<LocationDot kind="arrow" heading={60} />` |
 | Hollow | `<LocationDot isLost />` |
 

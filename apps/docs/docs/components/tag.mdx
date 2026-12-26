@@ -1,10 +1,9 @@
 ---
 sidebar_label: Tag
 title: "Tag"
-description: "A small label that says what something is, or what people picked."
+description: "A tag is a small label that says what something is, or what people picked."
+instead: "Only a number or a dot on an icon? Use a [badge](/components/badge)."
 keywords: [chip, label, filter, tag group]
-eyebrow: "INDICATORS AND STATUS"
-status: "Draft"
 hide_title: true
 ---
 
@@ -37,15 +36,13 @@ export const Mine = () => {
 
 <Demo><Row><Tag>Stoneware</Tag><Tag variant="success">In stock</Tag><Tag variant="warning">Last two</Tag><Tag variant="danger">Sold out</Tag><Tag emphasis="strong">New</Tag></Row></Demo>
 
-A small label that says what something is, or what people picked.
-
 ## Pick a kind
 
 | Kind | Choose it when |
 |------|----------------|
 | **Label** | It only says something, like "Sold out". |
-| **With a close button**<br/><small>`onRemove`</small> | People added it and can take it away. |
-| **Filter**<br/><small>`selectionMode` on the group</small> | People turn it on and off to see less. |
+| **With a close button** | People added it and can take it away. |
+| **Filter** | People turn it on and off to see less. |
 
 ### Pick a color
 
@@ -131,6 +128,14 @@ export function ClayFilter() {
 - Always give a group an `aria-label` or `aria-labelledby`.
 - Remove the tag from `tags` in `onRemove`. The group doesn't do it for you.
 - Use `selected` or `defaultSelected`, not both.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Label | `<Tag>` |
+| With a close button | `onRemove` |
+| Filter | `selectionMode` on `<TagGroup>` |
 
 <h2 id="examples">Examples</h2>
 

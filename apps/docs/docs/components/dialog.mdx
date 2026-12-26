@@ -2,9 +2,8 @@
 sidebar_label: Dialog
 title: "Dialog"
 description: "A dialog asks one short question, or gives one piece of news, and waits for an answer."
+instead: "Is it a form, or more than a few lines? Use a [modal](/components/modal)."
 keywords: [confirmation, prompt, alert dialog]
-eyebrow: "MESSAGING"
-status: "Draft"
 hide_title: true
 ---
 
@@ -47,10 +46,10 @@ A dialog stops people for a moment. Use it only when that's worth it.
 
 | Buttons | Pick it when |
 |---------|--------------|
-| **One**<br/>`showCancel={false}` | There is news people have to see, and nothing to choose |
+| **One** | There is news people have to see, and nothing to choose |
 | **Two** | People go ahead, or go back. This is the usual one. |
-| **Three**<br/>`alternativeLabel` | There are two ways to go ahead, such as "Save" and "Don't save" |
-| **Red**<br/>`variant="danger"` | Going ahead removes something |
+| **Three** | There are two ways to go ahead, such as "Save" and "Don't save" |
+| **Red** | Going ahead removes something |
 
 <Demo>
   <Show label="One button">{(isOpen, close) => (
@@ -158,6 +157,15 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
 - Set `initialFocus="cancel"` when the text has a link and the question is dangerous. Without a link, Cancel has focus first anyway.
 - Always give a `picture` an `alt` text, or an empty one if it is decorative.
 - Never use `isBlocking={false}` for a question people must answer.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| One button | `showCancel={false}` |
+| Two buttons | Nothing extra |
+| Three buttons | `alternativeLabel` and `onAlternative` |
+| Red | `variant="danger"` |
 
 <h2 id="props">Props</h2>
 
