@@ -75,7 +75,7 @@ export default function Configurator(): React.ReactElement {
     <Box
       background="color-background-subtle"
       radius="radius-component-lg"
-      padding={{ base: 'spacing-component-lg', large: 'spacing-32' }}
+      padding={{ base: 'spacing-component-sm', small: 'spacing-component-lg', large: 'spacing-32' }}
     >
       <Grid columns={{ base: 1, xlarge: 12 }} gap="spacing-32" align="center">
         <GridItem span={{ base: 1, xlarge: 4 }}>

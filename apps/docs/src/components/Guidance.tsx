@@ -10,7 +10,7 @@ import { CloseIcon } from '@superuikit/icons/CloseIcon';
  *
  *   <Guidance.Grid>
  *     <Guidance.Do description="The button says what happens.">
- *       <Button>Book class</Button>
+ *       <Button>Send invoice</Button>
  *     </Guidance.Do>
  *     <Guidance.Dont description="People have to read the whole page to know what OK does.">
  *       <Button>OK</Button>

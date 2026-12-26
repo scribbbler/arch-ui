@@ -1,7 +1,7 @@
 import React from 'react';
 import { AddIcon } from '@superuikit/icons/AddIcon';
-import { BackHandIcon } from '@superuikit/icons/BackHandIcon';
-import { LocalCafeIcon } from '@superuikit/icons/LocalCafeIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { StorefrontIcon } from '@superuikit/icons/StorefrontIcon';
 import { Button } from '../../../../../packages/components/src/Button';
 import { ButtonDock } from '../../../../../packages/components/src/ButtonDock';
 import { ButtonGroup } from '../../../../../packages/components/src/ButtonGroup';
@@ -39,13 +39,13 @@ import { nothing, type Pictures } from './types';
 
 /** Buttons, choices and form fields. */
 export const controls: Pictures = {
-  button: { show: () => <Button startEnhancer={<AddIcon />}>Book class</Button> },
+  button: { show: () => <Button startEnhancer={<AddIcon />}>Create project</Button> },
   'button-dock': {
     show: () => (
       <ButtonDock
         position="sticky"
-        note="Free to cancel until Friday"
-        primaryAction={<Button>Book this class</Button>}
+        note="Total: €48.00"
+        primaryAction={<Button>Place order</Button>}
       />
     ),
   },
@@ -60,16 +60,16 @@ export const controls: Pictures = {
   'floating-button': {
     show: () => (
       <div className="docs-picture__stack">
-        <FloatingButton icon={<AddIcon />} label="New booking" corner="none" />
-        <FloatingButton icon={<AddIcon />} label="New booking" showLabel kind="neutral" corner="none" />
+        <FloatingButton icon={<AddIcon />} label="New message" corner="none" />
+        <FloatingButton icon={<AddIcon />} label="New message" showLabel kind="neutral" corner="none" />
       </div>
     ),
   },
-  'sliding-button': { show: () => <SlideButton onConfirm={nothing}>Slide to book</SlideButton> },
+  'sliding-button': { show: () => <SlideButton onConfirm={nothing}>Slide to pay</SlideButton> },
   'timed-button': {
     show: () => (
       <ButtonTimed initialTime={30} isPaused onTimeout={nothing}>
-        Confirm my wheel
+        Confirm order
       </ButtonTimed>
     ),
   },
@@ -84,7 +84,7 @@ export const controls: Pictures = {
   },
   radio: {
     show: () => (
-      <RadioGroup legend="Size of the bowl" name="picture-size" value="m" onChange={nothing}>
+      <RadioGroup legend="Size of the box" name="picture-size" value="m" onChange={nothing}>
         <Radio value="s">Small</Radio>
         <Radio value="m">Medium</Radio>
       </RadioGroup>
@@ -105,30 +105,30 @@ export const controls: Pictures = {
     ),
   },
   slider: { show: () => <Slider aria-label="Volume" value={60} onChange={nothing} /> },
-  'star-rating': { show: () => <Rating aria-label="Rate this class" value={4} onChange={nothing} /> },
-  stepper: { show: () => <Stepper aria-label="Bowls" value={2} onChange={nothing} /> },
+  'star-rating': { show: () => <Rating aria-label="Rate this product" value={4} onChange={nothing} /> },
+  stepper: { show: () => <Stepper aria-label="Guests" value={2} onChange={nothing} /> },
   tile: {
     show: () => (
-      <TileGroup legend="Class" value="wheel" onChange={nothing}>
-        <Tile value="wheel" label="Wheel" media={<LocalCafeIcon />} />
-        <Tile value="hand" label="By hand" media={<BackHandIcon />} />
+      <TileGroup legend="Delivery" value="home" onChange={nothing}>
+        <Tile value="home" label="At home" media={<HomeIcon />} />
+        <Tile value="shop" label="In a shop" media={<StorefrontIcon />} />
       </TileGroup>
     ),
   },
   toggle: {
     show: () => (
       <Toggle checked onChange={nothing}>
-        Remind me before a class
+        Email me about replies
       </Toggle>
     ),
   },
 
-  calendar: { isWide: true, show: () => <Calendar aria-label="Class date" value={new Date(2026, 2, 12)} onChange={nothing} /> },
+  calendar: { isWide: true, show: () => <Calendar aria-label="Due date" value={new Date(2026, 2, 12)} onChange={nothing} /> },
   combobox: {
     show: () => (
       <FormControl>
-        <FormLabel>Clay</FormLabel>
-        <Input placeholder="Search for a clay" />
+        <FormLabel>City</FormLabel>
+        <Input placeholder="Search for a city" />
       </FormControl>
     ),
   },
@@ -143,7 +143,7 @@ export const controls: Pictures = {
   'date-picker': {
     show: () => (
       <FormControl>
-        <FormLabel>Class date</FormLabel>
+        <FormLabel>Due date</FormLabel>
         <Datepicker value={new Date(2026, 2, 12)} onChange={nothing} />
       </FormControl>
     ),
@@ -151,7 +151,7 @@ export const controls: Pictures = {
   'duration-picker': {
     show: () => (
       <FormControl>
-        <FormLabel>Time in the kiln</FormLabel>
+        <FormLabel>Length of the meeting</FormLabel>
         <DurationPicker value={90} onChange={nothing} />
       </FormControl>
     ),
@@ -170,7 +170,7 @@ export const controls: Pictures = {
       <FormControl>
         <FormLabel>Email</FormLabel>
         <Input />
-        <FormHelperText>We’ll send your booking here.</FormHelperText>
+        <FormHelperText>We’ll send your receipt here.</FormHelperText>
       </FormControl>
     ),
   },
@@ -178,15 +178,15 @@ export const controls: Pictures = {
     show: () => (
       <FormControl>
         <FormLabel>Full name</FormLabel>
-        <Input defaultValue="Ada Clay" />
+        <Input defaultValue="Ada Reed" />
       </FormControl>
     ),
   },
   'input-mask': {
     show: () => (
       <FormControl>
-        <FormLabel>Class code</FormLabel>
-        <Input defaultValue="KS-2041" />
+        <FormLabel>Order number</FormLabel>
+        <Input defaultValue="AB-2041" />
       </FormControl>
     ),
   },
@@ -205,14 +205,14 @@ export const controls: Pictures = {
   'phone-input': { show: () => <PhoneInput aria-label="Phone" /> },
   'pin-code': { show: () => <PinCode aria-label="Code" length={4} value="24" onChange={nothing} /> },
   'search-field': {
-    show: () => <SearchField aria-label="Search classes" placeholder="Search classes" isLandmark={false} />,
+    show: () => <SearchField aria-label="Search files" placeholder="Search files" isLandmark={false} />,
   },
   select: {
     show: () => (
       <FormControl>
-        <FormLabel>Class</FormLabel>
-        <Select placeholder="Choose a class">
-          <option value="wheel">Wheel throwing</option>
+        <FormLabel>Country</FormLabel>
+        <Select placeholder="Choose a country">
+          <option value="es">Spain</option>
         </Select>
       </FormControl>
     ),
@@ -228,7 +228,7 @@ export const controls: Pictures = {
   'time-picker': {
     show: () => (
       <FormControl>
-        <FormLabel>Class starts</FormLabel>
+        <FormLabel>Meeting starts</FormLabel>
         <Timepicker value="09:30 AM" onChange={nothing} />
       </FormControl>
     ),

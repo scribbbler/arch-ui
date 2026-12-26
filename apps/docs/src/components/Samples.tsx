@@ -64,11 +64,14 @@ export function Boxes({
 }): React.ReactElement {
   return (
     <Box isContainer>
-      <Grid columns={{ base: 2, medium: 4 }} gap="spacing-component-xl">
+      <Grid
+        columns={{ base: 2, medium: 4 }}
+        gap={{ base: 'spacing-component-md', medium: 'spacing-component-xl' }}
+      >
         {items.map(({ name, radius = 'radius-component-md', shadow }) => (
           <Box
             key={name}
-            padding="spacing-component-xl"
+            padding={{ base: 'spacing-component-md', medium: 'spacing-component-xl' }}
             background="color-surface-raised"
             border={shadow ? undefined : 'color-border-control'}
             radius={radius}

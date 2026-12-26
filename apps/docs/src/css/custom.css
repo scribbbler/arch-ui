@@ -756,7 +756,7 @@ table:not([class*='superui-']) th {
 }
 
 /* The working conversation on the AI pages. AiChat fills the height it gets. */
-.superui-docs-studio-helper {
+.superui-docs-help-assistant {
   block-size: var(--size-overlay-message);
   max-block-size: var(--size-overlay-max-height);
   margin-block: var(--spacing-component-lg);

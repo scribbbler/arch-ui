@@ -4,13 +4,13 @@ import { AiFeedback } from '../../../../packages/components/src/AiFeedback';
 import { AiMessage, type AiMessageStatus } from '../../../../packages/components/src/AiMessage';
 import { AiPrompt } from '../../../../packages/components/src/AiPrompt';
 
-const QUESTIONS = ['Which class is best for a beginner?', 'How long does a firing take?'];
+const QUESTIONS = ['How do I invite someone?', 'How do I share a file?'];
 
 const ANSWERS: Record<string, string> = {
   [QUESTIONS[0]]:
-    'Try First Bowls on Saturday morning. You sit at your own wheel, and a teacher helps with each step.\n\nWear old clothes, and bring a towel. We give you the clay and an apron.',
+    'Open the project, choose People, and press Invite. Write their email address, and choose what they can do.\n\nThey get an email with a link. The link works for seven days.',
   [QUESTIONS[1]]:
-    'A bisque firing takes about 10 hours. Then the kiln cools for another 12 hours, so you can collect your pots the next day.\n\nA glaze firing is hotter and takes about 8 hours. It also needs a night to cool down.\n\nWe fire on Tuesday and Friday. Put your pots on the shelf by the kiln before noon, and write your name under each one.\n\nPots that are still damp wait for the next firing. Water in the clay can turn to steam and break them.\n\nYou get a message when your pots are ready. We keep them for four weeks.',
+    'Open the file and press Share. Then choose who can see it: only the people you name, or everyone with the link.\n\nPeople you name get an email. They need an account to open the file, and you can choose if they can edit it or only read it.\n\nA link works for anyone who has it, without an account. You can add a password, or a day when it stops working.\n\nTo stop sharing, open the file again and choose People. Remove one person, or turn the link off for everyone. Copies that people already downloaded stay with them.\n\nYou can see who opened the file under Activity.',
 };
 
 const NO_ANSWER = 'This is an example, so I only know two questions. Try one of these: ' + QUESTIONS.join(' Or: ');
@@ -23,7 +23,7 @@ interface Message {
 }
 
 /** A working example for the docs. It asks no one: the answers are in this file. */
-export default function StudioHelper({
+export default function HelpAssistant({
   hasIntro = false,
   level = 3,
 }: {
@@ -64,16 +64,16 @@ export default function StudioHelper({
   const isWorking = messages.some(({ status }) => status === 'thinking' || status === 'streaming');
 
   return (
-    <div className="superui-docs-studio-helper">
+    <div className="superui-docs-help-assistant">
       <AiChat
-        label="Studio helper"
+        label="Help assistant"
         start={
           showsIntro ? (
             <AiIntro
               level={level}
-              title="Meet the studio helper"
-              can={['Find a class that suits you', 'Explain glazes, clay and firing']}
-              cannot={['Book or cancel for you', 'See your photos or messages']}
+              title="Meet the help assistant"
+              can={['Explain how something works', 'Find the right setting']}
+              cannot={['Change settings for you', 'See your files or messages']}
               onDone={() => setShowsIntro(false)}
             >
               It can make mistakes. We don’t keep your questions.
@@ -81,8 +81,8 @@ export default function StudioHelper({
           ) : (
             <AiStart
               level={level}
-              title="Ask the studio helper"
-              description="It knows our classes, wheels, glazes and kiln times."
+              title="Ask the help assistant"
+              description="It knows our help pages about projects, files and accounts."
               suggestions={QUESTIONS}
               onSelect={ask}
             />
@@ -90,7 +90,7 @@ export default function StudioHelper({
         }
         prompt={
           <AiPrompt
-            label="Ask about classes or firing"
+            label="Ask about projects or files"
             note="AI can make mistakes. Check what matters."
             onSend={ask}
             isWorking={isWorking}
@@ -102,7 +102,7 @@ export default function StudioHelper({
           <AiMessage
             key={id}
             from={from}
-            name={from === 'ai' ? 'Studio helper' : undefined}
+            name={from === 'ai' ? 'Help assistant' : undefined}
             status={status}
             actions={from === 'ai' && status === 'done' && <AiFeedback />}
           >

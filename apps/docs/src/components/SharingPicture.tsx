@@ -26,40 +26,40 @@ export default function SharingPicture(): React.ReactElement {
     <div className="docs-sharing">
       <div>
         <p className="docs-sharing__title">Super UI</p>
-        <p className="docs-sharing__text">Buttons, forms, menus and the other parts an app needs</p>
+        <p className="docs-sharing__text">Buttons, forms, menus and the other components an app needs</p>
         <Inline gap="spacing-component-md">
-          <Button size="large">Book a class</Button>
+          <Button size="large">Create project</Button>
           <Button size="large" kind="secondary">
-            Ask a question
+            Invite people
           </Button>
         </Inline>
       </div>
       <Stack gap="spacing-component-xl">
-        <Alert variant="success" title="You are in" description="See you on Friday at six." />
+        <Alert variant="success" title="Changes saved" description="Everyone in the project can see them." />
         <Card>
           <CardBody>
             <Stack gap="spacing-component-xl">
               <SegmentedControl
-                aria-label="Class"
-                activeId="wheel"
+                aria-label="Period"
+                activeId="week"
                 onChange={nothing}
                 options={[
-                  { id: 'wheel', label: 'Wheel' },
-                  { id: 'hand', label: 'By hand' },
-                  { id: 'glaze', label: 'Glazing' },
+                  { id: 'week', label: 'Week' },
+                  { id: 'month', label: 'Month' },
+                  { id: 'year', label: 'Year' },
                 ]}
               />
               <Inline gap="spacing-component-lg" align="center">
-                <Tag icon={<StarIcon />}>Beginner</Tag>
+                <Tag icon={<StarIcon />}>Favorite</Tag>
                 <Rating value={4} onChange={nothing} aria-label="Rating" />
               </Inline>
               <Checkbox checked onChange={nothing}>
-                Bring an apron for me
+                Send me a weekly report
               </Checkbox>
               <Toggle checked onChange={nothing}>
                 Remind me
               </Toggle>
-              <ProgressBar label="Places taken" value={65} />
+              <ProgressBar label="Storage used" value={65} />
             </Stack>
           </CardBody>
         </Card>
