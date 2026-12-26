@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Tabs } from '@superuikit/components';
+import { Button, Tabs } from '@superuikit/components';
 
 const sampleTabs = [
   { label: 'Overview', value: 'overview', content: <p>Overview panel content.</p> },
@@ -59,7 +59,7 @@ export const RichTabs: Story = {
         activation="manual"
         activeValue={value}
         onChange={setValue}
-        endContent={<button type="button">Add</button>}
+        endContent={<Button kind="secondary" size="compact">Add</Button>}
         tabs={[
           { value: 'projects', label: 'Projects', description: '12 this week', content: 'Projects' },
           { value: 'members', label: 'Members', description: '4 people', content: 'Members' },

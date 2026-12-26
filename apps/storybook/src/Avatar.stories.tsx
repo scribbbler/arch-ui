@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { portrait } from './photo';
 import { Avatar } from '@superuikit/components';
 
 const meta = {
@@ -57,7 +58,7 @@ export const Square: Story = {
 
 export const WithImage: Story = {
   args: {
-    src: 'https://i.pravatar.cc/150?u=jane',
+    src: portrait,
     name: 'Jane Doe',
     size: 'large',
   },

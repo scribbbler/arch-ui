@@ -76,7 +76,7 @@ const Moving = () => {
         <MapLabel text="12 min" detail="By the river" icon={<DirectionsWalkIcon />} position={{ x: x * 3, y: 40 }} />
         <MapLabel text="Free label" placement="center" position={{ x: x * 3, y: 200 }} />
       </PictureMap>
-      <Slider label="Move the point" value={x} onChange={setX} />
+      <Slider aria-label="Move the point" value={x} onChange={setX} />
     </>
   );
 };

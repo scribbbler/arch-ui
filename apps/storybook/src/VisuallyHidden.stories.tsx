@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { VisuallyHidden } from '@superuikit/components';
+import { Button, VisuallyHidden } from '@superuikit/components';
 import { AddIcon } from '@superuikit/icons/AddIcon';
 
 const meta = {
@@ -28,9 +28,9 @@ export const Default: Story = {
 
 export const IconWithLabel: Story = {
   render: () => (
-    <button type="button">
-      <AddIcon size={16} />
+    <Button kind="secondary" shape="square">
+      <AddIcon />
       <VisuallyHidden>Add item</VisuallyHidden>
-    </button>
+    </Button>
   ),
 };

@@ -4,10 +4,13 @@ import { Avatar, Menu } from '@superuikit/components';
 import { ContentCopyIcon } from '@superuikit/icons/ContentCopyIcon';
 import { DriveFileMoveIcon } from '@superuikit/icons/DriveFileMoveIcon';
 import { EditIcon } from '@superuikit/icons/EditIcon';
+import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
 
 const meta = {
   title: 'Input and Selection/Menu',
   component: Menu,
+  /* As wide as a menu that a button opens. */
+  decorators: [(Story) => <div style={{ inlineSize: 'min(320px, 100%)' }}><Story /></div>],
   argTypes: {
     items: { control: 'object' },
   },
@@ -33,6 +36,8 @@ export const WithIcons: Story = {
       { label: 'Edit', icon: <EditIcon /> },
       { label: 'Copy', icon: <ContentCopyIcon /> },
       { label: 'Move', icon: <DriveFileMoveIcon /> },
+      { label: '', divider: true },
+      { label: 'Delete', icon: <DeleteIcon />, danger: true },
     ],
   },
 };
@@ -62,7 +67,7 @@ export const Account: Story = {
   args: {
     'aria-label': 'Account',
     items: [
-      { label: 'Mia Okafor', description: 'mia@example.com', picture: <Avatar name="Mia Okafor" />, href: '#mia' },
+      { label: 'Ada Reed', description: 'ada@example.com', picture: <Avatar name="Ada Reed" />, href: '#ada' },
       { label: '', divider: true },
       { label: 'Your orders', href: '#orders' },
       { label: 'Help', href: '#help', target: '_blank' },

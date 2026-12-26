@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Avatar, SideNavigation, type SideNavItem } from '@superuikit/components';
-import { BarChartIcon } from '@superuikit/icons/BarChartIcon';
+import { AnalyticsIcon } from '@superuikit/icons/AnalyticsIcon';
 import { CreditCardIcon } from '@superuikit/icons/CreditCardIcon';
 import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
 import { DraftIcon } from '@superuikit/icons/DraftIcon';
@@ -40,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 const items: SideNavItem[] = [
   { itemId: 'home', title: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
   { itemId: 'people', title: 'People', icon: <GroupIcon />, activeIcon: <GroupIcon filled /> },
-  { itemId: 'reports', title: 'Reports', icon: <BarChartIcon />, activeIcon: <BarChartIcon filled /> },
+  { itemId: 'reports', title: 'Reports', icon: <AnalyticsIcon />, activeIcon: <AnalyticsIcon filled /> },
   { itemId: 'files', title: 'Files', icon: <DescriptionIcon />, activeIcon: <DescriptionIcon filled />, badge: 4 },
   { itemId: 'billing', title: 'Billing', icon: <CreditCardIcon />, activeIcon: <CreditCardIcon filled /> },
 ];
@@ -91,7 +91,7 @@ export const WithHeaderFooter: Story = {
     footer: (
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-md)' }}>
         <Avatar name="Ada Reed" size="small" />
-        <span>Ada Reed<br />Design team</span>
+        <span><strong>Ada Reed</strong><br />Design team</span>
       </div>
     ),
     items,

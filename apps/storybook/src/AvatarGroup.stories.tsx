@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { portrait, secondPortrait } from './photo';
 import { AvatarGroup, Avatar, type AvatarSize } from '@superuikit/components';
 
 const meta = {
@@ -12,9 +13,9 @@ type Story = StoryObj<typeof meta>;
 
 // An array, not a fragment: AvatarGroup counts and overlaps its direct children.
 const avatars = (size: AvatarSize) => [
-  <Avatar key="alice" name="Alice Smith" src="https://i.pravatar.cc/150?u=alice" size={size} />,
+  <Avatar key="alice" name="Alice Smith" src={portrait} size={size} />,
   <Avatar key="bob" name="Bob Jones" size={size} />,
-  <Avatar key="carol" name="Carol White" src="https://i.pravatar.cc/150?u=carol" size={size} />,
+  <Avatar key="carol" name="Carol White" src={secondPortrait} size={size} />,
   <Avatar key="dan" name="Dan Brown" size={size} />,
   <Avatar key="eve" name="Eve Davis" size={size} />,
 ];

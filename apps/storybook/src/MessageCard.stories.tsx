@@ -28,7 +28,7 @@ export const Default: Story = {
 
 export const WithImage: Story = {
   args: {
-    image: 'https://placehold.co/600x200',
+    image: photo,
     heading: 'New feature available',
     paragraph: 'Check out the latest updates we have shipped this week.',
     buttonLabel: 'Learn more',

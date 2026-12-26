@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { MobileHeader } from '@superuikit/components';
+import { List, ListItem, ListItemLabel, MobileHeader } from '@superuikit/components';
 import { MoreVertIcon } from '@superuikit/icons/MoreVertIcon';
 
 const meta = {
@@ -55,9 +55,13 @@ export const LargeTitle: Story = {
   render: (args) => (
     <div>
       <MobileHeader {...args} />
-      {Array.from({ length: 40 }, (_, index) => (
-        <p key={index}>Order {index + 1}</p>
-      ))}
+      <List>
+        {Array.from({ length: 20 }, (_, index) => (
+          <ListItem key={index} endEnhancer={index < 2 ? 'On its way' : 'Delivered'}>
+            <ListItemLabel description={index % 4 ? `${1 + (index % 4)} items` : "1 item"}>Order {1020 - index}</ListItemLabel>
+          </ListItem>
+        ))}
+      </List>
     </div>
   ),
 };

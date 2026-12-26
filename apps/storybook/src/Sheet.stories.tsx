@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Sheet } from '@superuikit/components';
+import { Button, Sheet } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Sheet',
@@ -18,16 +18,16 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     isOpen: true,
-    title: 'Sheet Title',
-    children: 'This is the sheet content. You can place any elements here.',
+    title: 'Your order',
+    children: 'A desk lamp and two notebooks. They arrive on Friday.',
   },
   render: function SheetStory(args) {
     const [isOpen, setIsOpen] = useState(args.isOpen);
     return (
       <>
-        <button type="button" onClick={() => setIsOpen(true)}>
-          Open Sheet
-        </button>
+        <Button size="compact" onClick={() => setIsOpen(true)}>
+          Open the sheet
+        </Button>
         <Sheet {...args} isOpen={isOpen} onClose={() => setIsOpen(false)} />
       </>
     );
@@ -41,7 +41,7 @@ export const SetHeights: Story = {
 
 export const Steps: Story = {
   ...Default,
-  args: { isOpen: true, title: 'Choose a day', step: 2, stepCount: 3, onBack: () => {}, footer: <button>Next</button>, children: 'Tuesday or Friday.' },
+  args: { isOpen: true, title: 'Choose a day', step: 2, stepCount: 3, onBack: () => {}, footer: <Button>Next</Button>, children: 'Tuesday or Friday.' },
 };
 
 export const SidePanelWhenWide: Story = {

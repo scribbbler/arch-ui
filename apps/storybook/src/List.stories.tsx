@@ -102,7 +102,7 @@ export const Interactive: Story = {
         <ListItemLabel description="8 people">Team</ListItemLabel>
       </ListItem>
       <ListItem artwork={<CreditCardIcon />} endEnhancer={<ChevronRightIcon />} onClick={() => {}}>
-        <ListItemLabel description="Card ending in 4242">Payment</ListItemLabel>
+        <ListItemLabel description="Card ending in 4242. We use it for every order your team places, until you add another one.">Payment</ListItemLabel>
       </ListItem>
     </List>
   ),
@@ -238,7 +238,7 @@ function ChoiceRows() {
   const [remind, setRemind] = useState(true);
   const [day, setDay] = useState('friday');
   return (
-    <>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-xl)' }}>
       <List>
         <ListItem control={<Checkbox checked={giftWrap} onChange={(e) => setGiftWrap(e.target.checked)} />} controlPlacement="start">
           <ListItemLabel description="Paper and a ribbon">Gift wrap</ListItemLabel>
@@ -263,7 +263,7 @@ function ChoiceRows() {
           </ListItem>
         </List>
       </RadioGroup>
-    </>
+    </div>
   );
 }
 
