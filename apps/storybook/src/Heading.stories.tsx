@@ -61,3 +61,7 @@ export const LevelByNesting: Story = {
     </>
   ),
 };
+
+export const FixedWidth: Story = {
+  args: { isMono: true, children: '$11,111.00' },
+};

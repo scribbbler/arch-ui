@@ -13,3 +13,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Every letter takes the same room already, so none are pulled together. */
+.superui-paragraph--mono {
+  font-family: var(--typography-family-code);
+  letter-spacing: var(--typography-scale-paragraph-medium-letter-spacing);
+}

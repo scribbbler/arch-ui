@@ -6,6 +6,8 @@ type LabelSize = "large" | "medium" | "small" | "xsmall";
 export interface LabelProps {
   /** Label size. Default: 'medium'. */
   size?: LabelSize;
+  /** Makes every letter and digit equally wide, so amounts line up under each other. */
+  isMono?: boolean;
   /** Semantic text color token name. Default: 'color-text-default'. */
   color?: string;
   /** HTML element to render. Default: 'span'. */
@@ -28,6 +30,7 @@ const Label = forwardRef<HTMLElement, LabelProps>(
     {
       size = "medium",
       color = "color-text-default",
+      isMono = false,
       as: Component = "span",
       className,
       children,
@@ -45,7 +48,7 @@ const Label = forwardRef<HTMLElement, LabelProps>(
       "--label-color": `var(--${color})`,
     };
 
-    const classes = ["superui-label", className].filter(Boolean).join(" ");
+    const classes = ["superui-label", isMono && "superui-label--mono", className].filter(Boolean).join(" ");
 
     return (
       <Component ref={ref} className={classes} style={cssVars} {...rest}>

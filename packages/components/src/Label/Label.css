@@ -12,3 +12,9 @@
   text-transform: uppercase;
   letter-spacing: var(--typography-letter-spacing-caps);
 }
+
+/* Every letter takes the same room already, so none are pulled together. */
+.superui-label--mono {
+  font-family: var(--typography-family-code);
+  letter-spacing: var(--typography-scale-paragraph-medium-letter-spacing);
+}

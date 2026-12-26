@@ -33,3 +33,7 @@ export const XSmall: Story = {
 export const Truncated: Story = {
   args: { truncate: true, children: sampleText },
 };
+
+export const FixedWidth: Story = {
+  args: { isMono: true, children: '$11,111.00' },
+};

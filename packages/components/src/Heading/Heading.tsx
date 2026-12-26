@@ -19,6 +19,8 @@ export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   level?: HeadingLevel;
   /** Visual typography scale size. Independent of level. */
   size?: HeadingSize;
+  /** Makes every letter and digit equally wide, so amounts line up under each other. */
+  isMono?: boolean;
   /** Semantic text color token name. Default: 'color-text-default'. */
   color?: string;
   /** Heading content. */
@@ -72,6 +74,7 @@ const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
       level: ownLevel,
       size,
       color = "color-text-default",
+      isMono = false,
       className,
       children,
       style,
@@ -95,7 +98,7 @@ const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
 
     const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-    const classes = ["superui-heading", className].filter(Boolean).join(" ");
+    const classes = ["superui-heading", isMono && "superui-heading--mono", className].filter(Boolean).join(" ");
 
     return (
       <Tag ref={ref} className={classes} style={cssVars} {...rest}>

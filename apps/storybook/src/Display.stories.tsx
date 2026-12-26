@@ -30,3 +30,7 @@ export const Small: Story = {
 export const XSmall: Story = {
   args: { size: 'xsmall', children: 'Display XSmall — 36px' },
 };
+
+export const FixedWidth: Story = {
+  args: { isMono: true, children: '$11,111.00' },
+};

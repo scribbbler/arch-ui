@@ -7,3 +7,9 @@
   font-family: var(--display-family);
   margin: 0;
 }
+
+/* Every letter takes the same room already, so none are pulled together. */
+.superui-display--mono {
+  font-family: var(--typography-family-code);
+  letter-spacing: var(--typography-scale-paragraph-medium-letter-spacing);
+}

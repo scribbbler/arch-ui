@@ -215,6 +215,15 @@ A monospaced font is designed in a way that each character occupies the same amo
 
 This makes it perfect for displaying numbers such as the price of a product or a payment balance.
 
+`Display`, `Heading`, `Label` and `Paragraph` all have it, in every size. Add `isMono`:
+
+```tsx
+<Heading level={2} isMono>$1,234.00</Heading>
+<Label isMono>18:45</Label>
+```
+
+If you only want digits to line up in normal text, use the CSS line `font-variant-numeric: tabular-nums`. The words then keep their usual look.
+
 <div className="type-mono-comparison">
   <div className="type-mono-comparison__col">
     <div className="type-mono-comparison__label">Inter</div>

@@ -6,6 +6,8 @@ type ParagraphSize = "large" | "medium" | "small" | "xsmall";
 export interface ParagraphProps {
   /** Paragraph size. Default: 'medium'. */
   size?: ParagraphSize;
+  /** Makes every letter and digit equally wide, so amounts line up under each other. */
+  isMono?: boolean;
   /** Semantic text color token name. Default: 'color-text-default'. */
   color?: string;
   /** Truncate with ellipsis. */
@@ -30,6 +32,7 @@ const Paragraph = forwardRef<HTMLElement, ParagraphProps>(
     {
       size = "medium",
       color = "color-text-default",
+      isMono = false,
       truncate = false,
       as: Component = "p",
       className,
@@ -51,6 +54,7 @@ const Paragraph = forwardRef<HTMLElement, ParagraphProps>(
     const classes = [
       "superui-paragraph",
       truncate ? "superui-paragraph--truncate" : null,
+      isMono ? "superui-paragraph--mono" : null,
       className,
     ]
       .filter(Boolean)

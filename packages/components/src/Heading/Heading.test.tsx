@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
+import { createStyleResolver } from "../test-utils/cascade";
 import { Heading } from "./Heading";
 
 describe("Heading", () => {
@@ -189,5 +190,18 @@ describe("Heading", () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe("Heading with fixed-width letters", () => {
+  it("uses the fixed-width font only when asked", () => {
+    const { rerender } = render(<Heading className="mine">$11,111</Heading>);
+    expect(screen.getByText("$11,111")).not.toHaveClass("superui-heading--mono");
+    rerender(<Heading isMono className="mine">$11,111</Heading>);
+    const text = screen.getByText("$11,111");
+    expect(text).toHaveClass("superui-heading", "superui-heading--mono", "mine");
+    expect(text).not.toHaveAttribute("ismono");
+    const resolve = createStyleResolver(["Heading/Heading.css"]);
+    expect(resolve(text, "font-family")).toBe("var(--typography-family-code)");
   });
 });

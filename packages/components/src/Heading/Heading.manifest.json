@@ -15,6 +15,12 @@
       "description": "Visual typography scale size. Independent of level. Defaults follow convention: level 1 → xxlarge, 2 → xlarge, 3 → large, 4 → medium, 5 → small, 6 → xsmall.",
       "required": false
     },
+    "isMono": {
+      "type": "boolean",
+      "description": "Makes every letter and digit equally wide, so amounts line up under each other.",
+      "required": false,
+      "default": false
+    },
     "color": {
       "type": "string",
       "description": "Semantic text color token name (e.g. 'color-text-default'). Must be a valid design system token.",
@@ -42,7 +48,8 @@
       "Always choose a level that reflects document outline order — do not skip heading levels",
       "Use the size prop to achieve the desired visual scale independently of document structure",
       "Pass semantic token names as the color prop value",
-      "Use HeadingSection around parts that move between pages, so their headings always get the right level."
+      "Use HeadingSection around parts that move between pages, so their headings always get the right level.",
+      "Use isMono for amounts, times and codes that people compare in a column."
     ],
     "doNot": [
       "Do not use Heading for body text — use the Text component instead",
@@ -84,7 +91,9 @@
       "typography-scale-heading-xsmall-letter-spacing",
       "typography-scale-heading-xsmall-font-weight",
       "color-text-default",
-      "heading-family"
+      "heading-family",
+      "typography-family-code",
+      "typography-scale-paragraph-medium-letter-spacing"
     ]
   },
   "subcomponents": {

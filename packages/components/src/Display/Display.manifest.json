@@ -11,6 +11,12 @@
       "required": false,
       "default": "large"
     },
+    "isMono": {
+      "type": "boolean",
+      "description": "Makes every letter and digit equally wide, so amounts line up under each other.",
+      "required": false,
+      "default": false
+    },
     "color": {
       "type": "string",
       "description": "Semantic text color token name",
@@ -23,12 +29,16 @@
       "required": false,
       "default": "p"
     },
-    "children": { "type": "React.ReactNode", "required": true }
+    "children": {
+      "type": "React.ReactNode",
+      "required": true
+    }
   },
   "usage": {
     "do": [
       "Use Display for hero text, marketing headlines, and large visual emphasis",
-      "Pair with Heading when you need both visual size and semantic heading level"
+      "Pair with Heading when you need both visual size and semantic heading level",
+      "Use isMono for amounts, times and codes that people compare in a column."
     ],
     "doNot": [
       "Do not use Display for document headings — use Heading for h1-h6 semantics",
@@ -54,7 +64,9 @@
       "typography-scale-display-xsmall-letter-spacing",
       "typography-scale-display-xsmall-font-weight",
       "color-text-default",
-      "display-family"
+      "display-family",
+      "typography-family-code",
+      "typography-scale-paragraph-medium-letter-spacing"
     ]
   }
 }

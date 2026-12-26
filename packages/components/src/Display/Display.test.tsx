@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
+import { createStyleResolver } from "../test-utils/cascade";
 import { Display } from "./Display";
 
 describe("Display", () => {
@@ -57,5 +58,18 @@ describe("Display", () => {
     const { container } = render(<Display>Display text</Display>);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe("Display with fixed-width letters", () => {
+  it("uses the fixed-width font only when asked", () => {
+    const { rerender } = render(<Display className="mine">$11,111</Display>);
+    expect(screen.getByText("$11,111")).not.toHaveClass("superui-display--mono");
+    rerender(<Display isMono className="mine">$11,111</Display>);
+    const text = screen.getByText("$11,111");
+    expect(text).toHaveClass("superui-display", "superui-display--mono", "mine");
+    expect(text).not.toHaveAttribute("ismono");
+    const resolve = createStyleResolver(["Display/Display.css"]);
+    expect(resolve(text, "font-family")).toBe("var(--typography-family-code)");
   });
 });
