@@ -366,3 +366,10 @@ describe('Pagination — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+describe('Pagination — shape', () => {
+  it('gives its buttons the corners of any other button', () => {
+    render(<Pagination totalPages={3} currentPage={1} onChange={() => undefined} />);
+    expect(screen.getAllByRole('button')[0]).toHaveClass('superui-button--shape-square');
+  });
+});

@@ -47,3 +47,17 @@ describe('Popover styles', () => {
     document.documentElement.removeAttribute('dir');
   });
 });
+
+describe('Popover edge', () => {
+  it('draws the panel and its arrow with the same line, and leaves room inside', () => {
+    render(
+      <Popover isOpen showArrow onClose={() => undefined} content={<div className="superui-popover__padding">Details</div>}>
+        <button>Open</button>
+      </Popover>
+    );
+    const line = 'var(--border-width-default) solid var(--popover-border)';
+    expect(resolveStyle(screen.getByRole('dialog'), 'border')).toBe(line);
+    expect(resolveStyle(document.querySelector('.superui-popover__arrow') as Element, 'border')).toBe(line);
+    expect(resolveStyle(screen.getByText('Details'), 'padding')).toBe('var(--spacing-component-lg)');
+  });
+});

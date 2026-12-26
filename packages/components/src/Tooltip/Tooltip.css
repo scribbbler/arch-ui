@@ -5,12 +5,13 @@
   z-index: var(--z-semantic-tooltip);
   background-color: var(--tooltip-bg);
   color: var(--tooltip-text);
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-lg);
   padding-block: var(--tooltip-padding-y);
   padding-inline: var(--tooltip-padding-x);
   border-radius: var(--tooltip-radius);
   overflow-wrap: anywhere;
   font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-paragraph-small-line-height);
   /* As wide as its content, wherever it is, with room at both edges of the window. */
   inline-size: max-content;

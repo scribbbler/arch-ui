@@ -39,6 +39,15 @@
   user-select: none;
 }
 
+.superui-breadcrumbs__arrow {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-breadcrumbs__arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
 /* ─── Link ───────────────────────────────────────────────────────────────────── */
 
 .superui-breadcrumbs__link {

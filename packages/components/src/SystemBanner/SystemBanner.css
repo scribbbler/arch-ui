@@ -6,11 +6,11 @@
 .superui-system-banner {
   display: flex;
   align-items: center;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-md);
   margin: var(--spacing-component-lg);
   border-radius: var(--radius-component-md);
   font-size: var(--typography-scale-paragraph-small-font-size);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* ─── Icon ────────────────────────────────────────────────────────────────────── */
@@ -157,7 +157,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
 
   .superui-system-banner__icon ~ .superui-system-banner__actions {
     padding-inline-start: calc(
-      var(--system-banner-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap) - var(--spacing-component-sm)
+      var(--system-banner-padding-x) + var(--size-icon-medium) + var(--spacing-component-md) - var(--spacing-component-sm)
     );
   }
 }
@@ -209,28 +209,28 @@ a:hover:not(html):where(.superui-system-banner__press) {
 
 .superui-system-banner--info {
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Variant: success ────────────────────────────────────────────────────────── */
 
 .superui-system-banner--success {
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
 .superui-system-banner--warning {
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Variant: error ──────────────────────────────────────────────────────────── */
 
 .superui-system-banner--error {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Icon colors ────────────────────────────────────────────────────────────── */

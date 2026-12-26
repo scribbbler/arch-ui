@@ -71,3 +71,12 @@ describe('SystemBanner focus ring', () => {
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
   });
 });
+
+describe('System banner text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<SystemBanner variant="success">Message</SystemBanner>);
+    const root = screen.getByText('Message').closest('.superui-system-banner') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(root, 'font-weight')).toBe('var(--typography-emphasis-medium)');
+  });
+});

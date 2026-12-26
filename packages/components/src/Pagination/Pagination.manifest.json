@@ -49,7 +49,7 @@
     },
     "shape": {
       "type": "'circle' | 'square'",
-      "default": "circle",
+      "default": "square",
       "description": "Shape of the page buttons."
     },
     "showFirstLast": {

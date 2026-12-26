@@ -103,6 +103,8 @@
     "color-border-divider",
     "color-border-focus",
     "color-text-default",
+    "radius-component-sm",
+    "size-control-small",
     "size-icon-small",
     "spacing-component-md",
     "spacing-component-sm",

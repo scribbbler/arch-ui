@@ -44,3 +44,13 @@ describe('Notification focus ring', () => {
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
   });
 });
+
+describe('Notification text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Notification variant="success" title="Title">Message</Notification>);
+    const root = screen.getByText('Message').closest('.superui-notification') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Title'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolveStyle(screen.getByText('Message'), 'margin-block-start')).toBe('var(--spacing-component-xs)');
+  });
+});

@@ -92,12 +92,12 @@ describe('Breadcrumbs — current page item', () => {
 /* ─── Separator ──────────────────────────────────────────────────────────────── */
 
 describe('Breadcrumbs — separator', () => {
-  it('renders the default "/" separator between items', () => {
+  it('renders a small arrow between items', () => {
     render(<Breadcrumbs items={defaultItems} />);
     const separators = document.querySelectorAll('.superui-breadcrumbs__separator');
     // n-1 separators for n items
     expect(separators).toHaveLength(defaultItems.length - 1);
-    separators.forEach((sep) => expect(sep.textContent).toBe('/'));
+    separators.forEach((sep) => expect(sep.querySelector('svg.superui-breadcrumbs__arrow')).toBeInTheDocument());
   });
 
   it('renders a custom separator', () => {
@@ -172,9 +172,9 @@ describe('Breadcrumbs — plain steps and the last separator', () => {
   });
 
   it('can end with a separator', () => {
-    const { rerender } = render(<Breadcrumbs items={items} />);
-    expect(screen.getAllByText('/')).toHaveLength(2);
+    const { container, rerender } = render(<Breadcrumbs items={items} />);
+    expect(container.querySelectorAll('.superui-breadcrumbs__separator')).toHaveLength(2);
     rerender(<Breadcrumbs items={items} hasLastSeparator />);
-    expect(screen.getAllByText('/')).toHaveLength(3);
+    expect(container.querySelectorAll('.superui-breadcrumbs__separator')).toHaveLength(3);
   });
 });

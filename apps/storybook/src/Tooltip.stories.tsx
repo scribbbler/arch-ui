@@ -83,11 +83,11 @@ export const HidesAfterAWhile: Story = {
 export const LinesUpWithAnEnd: Story = {
   args: { content: '', children: <span /> },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(9rem, 1fr))', gap: '3rem' }}>
       {(['top', 'bottom', 'start', 'end'] as const).flatMap((position) =>
         (['start', 'center', 'end'] as const).map((align) => (
           <Tooltip key={position + align} content="Download as PDF" showArrow position={position} align={align} delay={0}>
-            <Button kind="secondary" size="large" style={{ inlineSize: '12rem' }}>{position}, {align}</Button>
+            <Button kind="secondary" style={{ inlineSize: '9rem' }}>{position}, {align}</Button>
           </Tooltip>
         ))
       )}
