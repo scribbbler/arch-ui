@@ -346,6 +346,31 @@ button.clean-btn:focus-visible,
   margin: 0;
 }
 
+/* A table with a live example of each type: Type, Component variant, When to use. The columns have
+   the same widths in every such table. On a phone it keeps them and scrolls in its own box. */
+.docs-variants table {
+  inline-size: 100%;
+  min-inline-size: 36rem;
+}
+
+.docs-variants th {
+  inline-size: 25%;
+}
+
+.docs-variants th:last-child {
+  inline-size: 50%;
+}
+
+.docs-variants td {
+  vertical-align: middle;
+}
+
+@media (width >= 600px) {
+  .docs-variants td:first-child {
+    white-space: nowrap;
+  }
+}
+
 table:not([class*='superui-']) th {
   text-align: start;
 }
