@@ -84,3 +84,14 @@ describe('Modal focus ring', () => {
     expect(getRings(screen.getByRole('button', { name: /close/i }), resolve)).toHaveLength(1);
   });
 });
+
+describe('Modal in high contrast mode', () => {
+  it.each([
+    { size: 'medium', edge: 'var(--border-width-default) solid CanvasText' },
+    { size: 'full', edge: 'none' },
+  ] as const)('draws an edge around the panel, but not at the edge of the screen ($size)', ({ size, edge }) => {
+    render(<Modal isOpen onClose={() => undefined} size={size} />);
+    const resolve = createStyleResolver(['Modal/Modal.css'], { queries: { '(forced-colors: active)': true } });
+    expect(resolve(screen.getByRole('dialog'), 'outline') || 'none').toBe(edge);
+  });
+});

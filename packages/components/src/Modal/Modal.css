@@ -271,8 +271,9 @@
 /* The browser removes the shadow, so the edge of the panel needs a line. */
 
 @media (forced-colors: active) {
-  .superui-modal,
-  .superui-modal:focus:not(:focus-visible) {
+  /* A full screen has no edge to show. */
+  .superui-modal:not(.superui-modal--full),
+  .superui-modal:not(.superui-modal--full):focus:not(:focus-visible) {
     outline: var(--border-width-default) solid CanvasText;
     outline-offset: calc(-1 * var(--border-width-default));
   }
