@@ -49,12 +49,12 @@ We use the same six sizes everywhere, in design and in code.
 
 | Name | From | Usually |
 |------|------|---------|
-| `base` | 0 | A phone |
-| `small` | 480px | A big phone, or a phone on its side |
-| `medium` | 600px | A small tablet |
-| `large` | 768px | A tablet |
-| `xlarge` | 1024px | A laptop |
-| `xxlarge` | 1280px | A wide screen |
+| **Base** | 0 | A phone |
+| **Small** | 480px | A big phone, or a phone on its side |
+| **Medium** | 600px | A small tablet |
+| **Large** | 768px | A tablet |
+| **Extra large** | 1024px | A laptop |
+| **Extra extra large** | 1280px | A wide screen |
 
 You don't need all six. Most pages change once or twice.
 
@@ -106,6 +106,17 @@ export function ClassPage() {
 - Use the names of the sizes in props. Never measure the window with a script.
 - In your own CSS, write the number: `@media (width >= 600px)`. CSS can't read a token there.
 - Inside a panel or a dialog, put a `Box` with `isContainer` around the grid.
+
+<h2 id="names">Names in code</h2>
+
+| Name | Code |
+|------|------|
+| Base | `base` |
+| Small | `small` |
+| Medium | `medium` |
+| Large | `large` |
+| Extra large | `xlarge` |
+| Extra extra large | `xxlarge` |
 
 <h2 id="the-parts-in-code">The parts in code</h2>
 
