@@ -1,0 +1,141 @@
+---
+sidebar_label: Dark mode
+title: "Dark mode"
+description: "Every part also has a dark look. You choose when people see it."
+keywords: [night mode, dark theme, light mode, black background, color scheme]
+eyebrow: "Get started"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Alert } from '../../../../packages/components/src/Alert';
+import { Box } from '../../../../packages/components/src/Box';
+import { Button } from '../../../../packages/components/src/Button';
+import { Heading } from '../../../../packages/components/src/Heading';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import { Stack } from '../../../../packages/components/src/Stack';
+import { Tag } from '../../../../packages/components/src/Tag';
+import { ThemeProvider, DarkTheme, LightTheme } from '../../../../packages/components/src/Theme';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const Screen = () => (
+  <Box padding="spacing-component-xl" background="color-background-default" border="color-border-default" radius="radius-component-lg">
+    <Stack gap="spacing-component-lg">
+      <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Glaze firing</Heading><Paragraph color="color-text-subtle">Friday, on the upper shelf</Paragraph></Stack>
+      <Alert title="Your pots are in the kiln" description="You can pick them up on Sunday." />
+      <Inline gap="spacing-component-sm"><Button>Add a pot</Button><Button kind="secondary">See the kiln</Button></Inline>
+    </Stack>
+  </Box>
+);
+
+<PageHeader />
+
+Want other colors, not a dark page? Go to [Make it yours](/get-started/make-it-yours).
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Sample>
+  <ThemeProvider theme={LightTheme}><Screen /></ThemeProvider>
+  <ThemeProvider theme={DarkTheme}><Screen /></ThemeProvider>
+</Sample>
+
+The same page twice. We change the colors, and everything else stays.
+
+## Decide who chooses
+
+| Choice | Good for |
+|--------|----------|
+| **The device** | Most products. People set it once, for everything. |
+| **People, with a switch** | Products they use for hours |
+| **Always dark** | A place for photos or video |
+
+A switch works best with three choices: light, dark, and the same as the device.
+
+## Make it helpful
+
+1. Look at every page in the dark, not only the first one.
+2. Check photos and logos. A black logo is gone on a black page.
+3. Check colors you added yourself. Those don't change with ours.
+
+## Watch out for
+
+- **It doesn't happen by itself.** The person building the page has to turn it on.
+- **A white flash** while a dark page opens. "Build it" shows how to stop it.
+- **Shadows** hardly show in the dark. Lighter areas show what is on top.
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+This follows the device, also when people change it:
+
+```tsx
+import { useSyncExternalStore } from 'react';
+import '@superuikit/tokens/css';
+import { AppProvider, DarkTheme, LightTheme } from '@superuikit/components';
+
+const query = '(prefers-color-scheme: dark)';
+
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia(query);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+}
+
+export function Root({ children }: { children: React.ReactNode }) {
+  const isDark = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+  return <AppProvider theme={isDark ? DarkTheme : LightTheme}>{children}</AppProvider>;
+}
+```
+
+It worked if the page turns dark when you switch your device to dark.
+
+<h2 id="rules">Rules</h2>
+
+- Use colors by their job, such as `color-text-default`. Raw colors stay the same in the dark.
+- Use `AppProvider` for the whole page, and `ThemeProvider` for one part of it.
+- Make a second theme with `colorScheme: 'dark'` if you have your own colors.
+- Keep the choice of the person, for example in a cookie.
+
+<h2 id="examples">Examples</h2>
+
+<h3>No white flash</h3>
+
+A server can't know what the device prefers. Put this in the `head`, before anything is drawn:
+
+```html
+<script>
+  document.documentElement.dataset.theme =
+    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+</script>
+```
+
+<h3>One dark part</h3>
+
+```tsx
+<ThemeProvider theme={DarkTheme}>…</ThemeProvider>
+```
+
+<h3>Without React</h3>
+
+```html
+<section data-theme="dark">…</section>
+```
+
+<h2 id="limits">Known limits</h2>
+
+- Super UI doesn't follow the device or remember a choice by itself.
+- Shadows have the same value in light and dark.
+
+</TabItem>
+</Tabs>

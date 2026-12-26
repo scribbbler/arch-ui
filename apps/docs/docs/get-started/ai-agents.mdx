@@ -1,0 +1,69 @@
+---
+sidebar_label: Use it with an AI agent
+title: "Use it with an AI agent"
+description: "AI agents can read these pages too, and build with the right parts."
+keywords: [AI, agent, MCP, llms.txt, Claude, Cursor, Copilot, ChatGPT, prompt, assistant]
+eyebrow: "Get started"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+
+<PageHeader />
+
+Putting AI in your own product? Go to [When to use AI](/patterns/ai-when-to-use).
+
+An agent that doesn't know Super UI makes things up: colors, names, settings. Give it our guide, and it uses what is really there.
+
+## Start with the guide
+
+`llms.txt` lists every component, with one sentence on what it is for. You find it in the top folder of the project.
+
+Give the file to your agent, then ask for something like this:
+
+> Build a page to book a pottery class, with Super UI. Read llms.txt first. Use only components and tokens you find there, and tell me what is missing.
+
+## Let it look things up
+
+The project also has a server that answers questions, such as "which component asks before deleting?". It uses MCP, a common way for agents to use tools.
+
+It works from a copy of the project only.
+
+1. Get a copy and run `pnpm install`, as in [Set it up](/get-started/set-it-up).
+2. Add this to the MCP settings of your agent, with your own folder:
+
+```json
+{
+  "mcpServers": {
+    "super-ui": {
+      "command": "pnpm",
+      "args": [
+        "--silent",
+        "--dir",
+        "/your/folder/arch-ui/packages/mcp-server",
+        "exec",
+        "tsx",
+        "/your/folder/arch-ui/packages/mcp-server/src/index.ts"
+      ]
+    }
+  }
+}
+```
+
+3. Start your agent again.
+
+**It worked** if you ask "Which props does the Super UI Button have?" and it answers with `kind` and `size`.
+
+## Check its work
+
+An agent can be wrong and sound sure. Look at these yourself:
+
+- Are the colors tokens, or codes like `#333333`?
+- Can you use the page with only a keyboard?
+- Do the words make sense to someone who is new?
+
+## Known limits
+
+- The search finds a component best by its name. For a question in your own words it may give the wrong one.
+- The check for code (`validate_usage`) rejects some correct code, such as `FormControl` with `required`.

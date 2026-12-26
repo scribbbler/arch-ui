@@ -1,9 +1,9 @@
 ---
-sidebar_label: Theming
-title: "Theming"
+sidebar_label: Make it yours
+title: "Make it yours"
 description: "Make Super UI look like your brand, with your color, font and corners."
-keywords: [brand, dark mode, accent, density, AppProvider, language]
-eyebrow: "Getting started"
+keywords: [brand, theme, theming, logo color, font, accent, density, customize, AppProvider]
+eyebrow: "Get started"
 status: "Draft"
 hide_title: true
 ---
@@ -12,23 +12,23 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Box } from '../../../../packages/components/src/Box';
 import { Button } from '../../../../packages/components/src/Button';
+import { Inline } from '../../../../packages/components/src/Inline';
 import { Tag } from '../../../../packages/components/src/Tag';
 import { ThemeProvider, DarkTheme, createTheme } from '../../../../packages/components/src/Theme';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
 
 export const kilnStreet = createTheme({name: 'Kiln Street', colorScheme: 'light', primitives: {primaryColor: '#8a3b12', baseRadius: '12px'}});
-export const Sample = () => <div style={{display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap'}}><Button>Book a class</Button><Button kind="secondary">Ask a question</Button><Tag>Beginner</Tag></div>;
+export const Parts = () => <Inline gap="spacing-component-md" align="center"><Button>Book a class</Button><Button kind="secondary">Ask a question</Button><Tag>Beginner</Tag></Inline>;
 
 <PageHeader />
+
+Only want a dark page? Go to [Dark mode](/get-started/dark-mode).
 
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<Demo><Sample /></Demo>
+<Sample><Parts /></Sample>
 
 Make Super UI look like your brand. One color is often enough.
 
@@ -39,7 +39,7 @@ Make Super UI look like your brand. One color is often enough.
 | **Theme** | Your color, your font and how round the corners are. Light or dark. |
 | **Accent** | A ready-made color for main buttons, links and selected things. |
 | **Density** | Compact makes things smaller, so more fits on the screen. |
-| **Words** | Your own words, or another language. |
+| **Words** | Your own words, or [another language](/get-started/right-to-left). |
 
 ## Make it helpful
 
@@ -47,7 +47,7 @@ Make Super UI look like your brand. One color is often enough.
 
 Pick the color of your brand. We work out the rest, like the text on a button and what it looks like when you press it.
 
-<Demo><ThemeProvider theme={kilnStreet}><Sample /></ThemeProvider></Demo>
+<Sample><ThemeProvider theme={kilnStreet}><Parts /></ThemeProvider></Sample>
 
 ### Use color for what matters
 
@@ -57,7 +57,7 @@ Black and white do most of the work. Color shows people where to go next.
 
 A color that looks good on white can be hard to see on black. Look at both.
 
-<Demo><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-md" background="color-background-default" radius="radius-component-md"><Sample /></Box></ThemeProvider></Demo>
+<Sample><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-md" background="color-background-default" radius="radius-component-md"><Parts /></Box></ThemeProvider></Sample>
 
 ## Watch out for
 
@@ -118,7 +118,7 @@ Change the ones you need. The others stay in English.
 
 <h3>Dark from the first moment</h3>
 
-A server doesn't know the look of the page until the app starts. Write it on the `html` element too, or people see a white flash.
+A server doesn't know the look of the page until the app starts. Write it on the `html` element too, or people see a white flash. [Dark mode](/get-started/dark-mode) has more.
 
 ```html
 <html lang="en" data-theme="dark">

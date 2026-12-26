@@ -1,0 +1,83 @@
+---
+sidebar_label: Set it up
+title: "Set it up"
+description: "Put Super UI in your project, step by step."
+keywords: [install, installation, setup, getting started, npm, pnpm, package, download]
+eyebrow: "Get started"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+
+<PageHeader />
+
+Only want to look? You can try every part on its own [page](/components), without setting anything up.
+
+:::note Not ready to install yet
+The packages aren't published. Use "Try it today" for now. The steps after that will work when they are.
+:::
+
+## Try it today
+
+You need Node 20 or newer, and pnpm.
+
+1. Get a copy of [the project on GitHub](https://github.com/scribbbler/arch-ui).
+2. Run these in its folder:
+
+```bash
+pnpm install
+pnpm --filter @superuikit/storybook dev
+```
+
+3. Open `http://localhost:6006`.
+
+**It worked** if you see a list of components on the left.
+
+## Later, in your own project
+
+You need React 19.
+
+**1. Add the packages**
+
+```bash
+pnpm add @superuikit/components @superuikit/tokens @superuikit/icons
+```
+
+**2. Load the font**
+
+Put this in the `head` of your page. Without it, people see the font of their own device.
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+```
+
+This asks Google for the font. If you'd rather not, keep a copy of Inter on your own site.
+
+**3. Add the wrapper and your first button**
+
+```tsx
+import '@superuikit/tokens/css';
+import { AppProvider, Button } from '@superuikit/components';
+
+export function App() {
+  return (
+    <AppProvider>
+      <Button>Book a class</Button>
+    </AppProvider>
+  );
+}
+```
+
+**It worked** if you see a black button with round corners and white text.
+
+## If it looks wrong
+
+| You see | Try this |
+|---------|----------|
+| A button without color | Import `@superuikit/tokens/css` once, at the top of your app |
+| Another font | Check step 2 |
+
+Next: [make it yours](/get-started/make-it-yours).
