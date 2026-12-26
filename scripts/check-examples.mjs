@@ -27,7 +27,7 @@ const SKIPPED = /(^|\/)(CHANGELOG\.md|decisions\/)|\.(png|jpe?g|gif|webp|ico|wof
 const FORBIDDEN = [
   'kilns?', 'glaz(?:e|es|ed|ing)', 'clays?', 'firings?', 'raku', 'bisque', 'vases?', 'mugs?', 'bowls?', 'pots?', 'teapots?',
   'potter(?:y|s)?', 'studios?', 'stoneware', 'earthenware', 'porcelain', 'terracotta', 'celadon', 'tenmoku', 'shino', 'kaolin',
-  'bone china', 'hand building', 'wheel throwing',
+  'bone china', 'hand ?building', 'wheel throwing', 'kiln ?street',
 ].join('|');
 /* "Wheel" is fine for a mouse or a picker that spins, so only these uses of it count. */
 const WHEEL = /\b(?:book|hold|confirm|held) (?:a |your |my )?wheels?\b(?! event)|["'`>]wheel["'`<] label=|label[=:] ?["']wheel\b/gi;

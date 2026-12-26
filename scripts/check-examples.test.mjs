@@ -8,6 +8,7 @@ test('finds the old words in text, in names and in links', () => {
   assert.deepEqual(words("<Tag>Raku</Tag>\nconst clayOptions = [];\nhref='/kiln'"), ['raku', 'clay', 'kiln']);
   assert.deepEqual(words('Ask the studio helper'), ['studio']);
   assert.deepEqual(words('celadon-cup.jpg'), ['celadon']);
+  assert.deepEqual(words('Two bowls, handbuilding, kilnstreet'), ['bowls', 'handbuilding', 'kilnstreet']);
   assert.deepEqual(findWords('Orders\nGlazes'), [{ line: 2, word: 'Glazes' }]);
 });
 
