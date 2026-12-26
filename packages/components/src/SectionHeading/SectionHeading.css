@@ -5,7 +5,8 @@
 .superui-section-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  /* What is at the end stands on the line of the heading, also with a second line under it. */
+  align-items: baseline;
   gap: var(--spacing-component-sm) var(--spacing-component-lg);
 }
 

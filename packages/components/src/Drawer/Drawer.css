@@ -31,7 +31,6 @@
   background-color: var(--drawer-bg);
   box-shadow: var(--drawer-shadow);
   color: var(--color-text-default);
-  border-radius: var(--radius-component-lg);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -54,6 +53,8 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
+/* Only the corners inside the window are round. The others touch its edge. */
+
 /* ─── Drawer — positions ─────────────────────────────────────────────────────── */
 
 /* End (inline-end) — slides from the right in LTR */
@@ -61,6 +62,8 @@
   inset-block: 0;
   inset-inline-end: 0;
   max-inline-size: 100%;
+  border-start-start-radius: var(--radius-component-lg);
+  border-end-start-radius: var(--radius-component-lg);
   block-size: 100%;
 }
 
@@ -69,6 +72,8 @@
   inset-block: 0;
   inset-inline-start: 0;
   max-inline-size: 100%;
+  border-start-end-radius: var(--radius-component-lg);
+  border-end-end-radius: var(--radius-component-lg);
   block-size: 100%;
 }
 
@@ -78,6 +83,8 @@
   inset-block-start: 0;
   inline-size: 100%;
   max-block-size: 100%;
+  border-end-start-radius: var(--radius-component-lg);
+  border-end-end-radius: var(--radius-component-lg);
 }
 
 /* Bottom */
@@ -86,6 +93,8 @@
   inset-block-end: 0;
   inline-size: 100%;
   max-block-size: 100%;
+  border-start-start-radius: var(--radius-component-lg);
+  border-start-end-radius: var(--radius-component-lg);
 }
 
 /* ─── Drawer — transitions ───────────────────────────────────────────────────── */

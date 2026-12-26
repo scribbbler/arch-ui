@@ -36,7 +36,7 @@ export const Default: Story = {
 
 export const SetHeights: Story = {
   ...Default,
-  args: { isOpen: true, title: 'Classes near you', heights: ['small', 'medium', 'large'], closeOnSwipe: true, isBlocking: false, children: 'Drag the handle, press it, or use the arrow keys.' },
+  args: { isOpen: true, title: 'Shops near you', heights: ['small', 'medium', 'large'], closeOnSwipe: true, isBlocking: false, children: 'Drag the handle, press it, or use the arrow keys.' },
 };
 
 export const Steps: Story = {
@@ -56,5 +56,5 @@ export const UpToTheWholeScreen: Story = {
 
 export const OwnSizes: Story = {
   ...Default,
-  args: { isOpen: true, title: 'Classes near you', heights: ['small', 'medium'], heightSizes: { small: '12rem', medium: '70vh' }, children: 'The low height always shows two classes.' },
+  args: { isOpen: true, title: 'Shops near you', heights: ['small', 'medium'], heightSizes: { small: '12rem', medium: '70vh' }, children: 'The low height always shows two shops.' },
 };

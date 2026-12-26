@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Tag, Tile, TileGroup } from '@superuikit/components';
+import { Stack, Tag, Tile, TileGroup } from '@superuikit/components';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 import { photo } from './photo';
 
@@ -18,31 +18,31 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    children: 'Tile',
+    children: 'Gift wrap',
   },
 };
 
 export const Selected: Story = {
   args: {
     selected: true,
-    children: 'Selected Tile',
+    children: 'Gift wrap',
   },
 };
 
 export const Disabled: Story = {
   args: {
     disabled: true,
-    children: 'Disabled Tile',
+    children: 'Gift wrap, sold out',
   },
 };
 
 export const WithContent: Story = {
   args: {
     children: (
-      <div style={{ padding: '16px' }}>
-        <strong>Tile Title</strong>
-        <p>This tile contains descriptive text to demonstrate content rendering inside a Tile.</p>
-      </div>
+      <Stack gap="spacing-component-xs">
+        <strong>Gift wrap</strong>
+        <span>We wrap everything in brown paper and add a card with your words.</span>
+      </Stack>
     ),
   },
 };
