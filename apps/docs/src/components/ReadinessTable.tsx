@@ -9,8 +9,8 @@ import StatusBadge from './StatusBadge';
 export default function ReadinessTable(): React.ReactElement {
   return (
     <div className="docs-readiness">
-      {groupPages(componentPages).map(([group, pages]) => (
-        <Table key={group} caption={group}>
+      {groupPages(componentPages).map(({ label, pages }) => (
+        <Table key={label} caption={label}>
           <Thead>
             <Tr>
               <Th scope="col">Component</Th>

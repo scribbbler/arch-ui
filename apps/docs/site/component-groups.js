@@ -1,6 +1,6 @@
 /**
  * The component groups, in menu order. The menu, the group name above each title and the
- * All components page all read this list.
+ * Overview page all read this list. A group can hold smaller `groups`, after its own pages.
  *
  * A page that is in no group still shows up: `eyebrow` in its front matter can name a group.
  * Without that it goes under "More", and the build says so.
@@ -8,57 +8,59 @@
 const COMPONENT_GROUPS = [
   { label: 'Buttons', pages: ['button', 'button-dock', 'button-group', 'floating-button', 'sliding-button', 'timed-button'] },
   {
-    label: 'Choices',
-    pages: ['checkbox', 'radio', 'segmented-control', 'slider', 'star-rating', 'stepper', 'tile', 'toggle'],
-  },
-  {
-    label: 'Form fields',
+    label: 'Input and selection',
     pages: [
       'calendar',
-      'combobox',
       'country-picker',
       'date-picker',
       'duration-picker',
       'file-upload',
-      'form-field',
-      'input',
-      'payment-card',
-      'phone-input',
-      'pin-code',
-      'search-field',
-      'select',
-      'textarea',
+      'menu',
+      'radio',
+      'segmented-control',
+      'slider',
+      'star-rating',
+      'stepper',
       'time-picker',
-      'input-mask',
+      'toggle',
+    ],
+    groups: [
+      {
+        label: 'Form fields',
+        pages: [
+          'checkbox',
+          'combobox',
+          'form-field',
+          'input',
+          'input-mask',
+          'payment-card',
+          'phone-input',
+          'pin-code',
+          'search-field',
+          'select',
+          'textarea',
+        ],
+      },
     ],
   },
   {
-    label: 'Messages',
-    pages: ['alert', 'announcer', 'banner', 'message-card', 'snackbar', 'system-banner', 'toast', 'tooltip', 'tour'],
+    label: 'Indicators and status',
+    pages: ['badge', 'empty-state', 'progress-bar', 'progress-circle', 'progress-steps', 'skeleton', 'spinner', 'tag'],
   },
   {
-    label: 'Progress and waiting',
-    pages: ['empty-state', 'progress-bar', 'progress-circle', 'progress-steps', 'skeleton', 'spinner'],
+    label: 'Content display',
+    pages: ['accordion', 'avatar', 'carousel', 'draggable-list', 'list', 'list-item', 'section-heading', 'tile'],
   },
   {
-    label: 'Content',
-    pages: [
-      'accordion',
-      'avatar',
-      'badge',
-      'card',
-      'carousel',
-      'divider',
-      'draggable-list',
-      'list',
-      'list-item',
-      'section-heading',
-      'tag',
-    ],
+    label: 'Messaging',
+    pages: ['alert', 'announcer', 'banner', 'dialog', 'message-card', 'snackbar', 'system-banner', 'toast', 'tooltip', 'tour'],
   },
-  { label: 'Panels', pages: ['dialog', 'drawer', 'menu', 'modal', 'modal-full-screen', 'popover', 'sheet'] },
   {
-    label: 'Finding your way',
+    label: 'Containers and layout',
+    pages: ['box', 'card', 'divider', 'drawer', 'grid', 'layout', 'modal', 'modal-full-screen', 'popover', 'sheet', 'stack'],
+  },
+  {
+    label: 'Navigation',
     pages: [
       'bottom-navigation',
       'breadcrumbs',
@@ -73,12 +75,14 @@ const COMPONENT_GROUPS = [
       'tree-view',
     ],
   },
-  { label: 'Page layout', pages: ['box', 'grid', 'layout', 'stack'] },
-  { label: 'Tables and charts', pages: ['charts', 'data-table', 'long-list', 'table', 'table-data'] },
+  { label: 'Data and tables', pages: ['charts', 'data-table', 'long-list', 'table', 'table-data'] },
   { label: 'Maps', pages: ['location-dot', 'map-controls', 'map-labels', 'map-markers', 'map-routes'] },
   { label: 'AI', pages: ['ai-chat', 'ai-feedback', 'ai-message', 'ai-prompt', 'ai-source'] },
-  { label: 'While you build', pages: ['accessibility-checker'] },
+  { label: 'Developer tools', pages: ['accessibility-checker'] },
 ];
+
+/** Every group in menu order, with the smaller ones after the one that holds them. */
+const ALL_GROUPS = COMPONENT_GROUPS.flatMap((group) => [group, ...(group.groups ?? [])]);
 
 /** Pages in the components folder that help people choose, but show no component. */
 const GUIDE_PAGES = ['index', 'which-one-do-i-need'];
@@ -122,11 +126,14 @@ const toPascalCase = (page) => page.replace(/(^|-)(\w)/g, (_, dash, letter) => l
 /** The folders in packages/components/src that a page is about. The first one matters most. */
 const getPageComponents = (page) => PAGE_COMPONENTS[page] ?? [toPascalCase(page)];
 
-/** The group of a page. `hint` is what its own front matter says. */
+/** The nearest group of a page. `hint` is what its own front matter says. */
 function getGroupLabel(page, hint = '') {
-  const listed = COMPONENT_GROUPS.find(({ pages }) => pages.includes(page));
-  const hinted = COMPONENT_GROUPS.find(({ label }) => label.toLowerCase() === hint.toLowerCase());
+  const listed = ALL_GROUPS.find(({ pages }) => pages.includes(page));
+  const hinted = ALL_GROUPS.find(({ label }) => label.toLowerCase() === hint.toLowerCase());
   return (listed ?? hinted)?.label ?? 'More';
 }
 
-export { COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents };
+/** The group that holds this one, such as "Input and selection" for "Form fields". */
+const getParentLabel = (label) => COMPONENT_GROUPS.find(({ groups }) => groups?.some((group) => group.label === label))?.label;
+
+export { ALL_GROUPS, COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents, getParentLabel };

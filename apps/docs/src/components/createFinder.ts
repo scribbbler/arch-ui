@@ -19,7 +19,7 @@ const SMALL_WORDS = new Set(
 const forgive = (term: string) => (term.length > 3 ? 0.2 : false);
 
 /**
- * Finds things by what people call them. The search and the All components filter use it.
+ * Finds things by what people call them. The search and the filter on Overview use it.
  * It forgives a small typing mistake, and finds a word from its first letters.
  */
 export function createFinder<Entry extends Findable>(entries: Entry[]) {

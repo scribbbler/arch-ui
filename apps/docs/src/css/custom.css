@@ -559,7 +559,7 @@ table:not([class*='superui-']) th {
   margin: 0;
 }
 
-/* ─── A card with a small picture: the homepage and All components ───────────── */
+/* ─── A card with a small picture: the homepage and Overview ────────────────── */
 
 .docs-card {
   position: relative;

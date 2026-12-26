@@ -1,24 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COMPONENT_GROUPS, GUIDE_PAGES } from './site/component-groups.js';
+import matter from 'gray-matter';
+import { ALL_GROUPS, COMPONENT_GROUPS, GUIDE_PAGES } from './site/component-groups.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-import matter from 'gray-matter';
-
 const DOCS = path.join(HERE, 'docs');
 const findFile = (id) => ['.mdx', '.md'].map((type) => path.join(DOCS, id + type)).find((file) => fs.existsSync(file));
 
 /** Only pages that are written get a place in the menu. */
 const written = (ids) => ids.filter((id) => findFile(id));
 
-const group = (label, ids) => {
-  const items = written(ids);
+const group = (label, ids, inside = []) => {
+  const items = [...written(ids), ...inside];
   return items.length ? [{ type: 'category', label, items }] : [];
 };
 
 /** Component pages that nobody put in a group. Their own front matter can name one. */
-const listed = [...GUIDE_PAGES, ...COMPONENT_GROUPS.flatMap(({ pages }) => pages)];
+const listed = [...GUIDE_PAGES, ...ALL_GROUPS.flatMap(({ pages }) => pages)];
 const unlisted = fs
   .readdirSync(path.join(DOCS, 'components'))
   .filter((name) => /^[^._].*\.mdx?$/.test(name))
@@ -26,9 +25,12 @@ const unlisted = fs
   .filter((page) => !listed.includes(page))
   .map((page) => [page, String(matter.read(findFile(`components/${page}`)).data.eyebrow ?? '').toLowerCase()]);
 const joining = (label) => unlisted.filter(([, hint]) => hint === label.toLowerCase()).map(([page]) => page);
-const isKnown = ([, hint]) => COMPONENT_GROUPS.some(({ label }) => label.toLowerCase() === hint);
+const isKnown = ([, hint]) => ALL_GROUPS.some(({ label }) => label.toLowerCase() === hint);
 
 const toIds = (pages) => pages.map((page) => `components/${page}`);
+
+const componentGroup = ({ label, pages, groups = [] }) =>
+  group(label, toIds([...pages, ...joining(label)]), groups.flatMap(componentGroup));
 
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 export default {
@@ -47,7 +49,7 @@ export default {
   ),
 
   foundations: [
-    ...group('Look', [
+    ...group('Styles', [
       'foundations/color',
       'foundations/typography',
       'foundations/spacing',
@@ -60,7 +62,7 @@ export default {
       'foundations/motion',
       'foundations/design-tokens',
     ]),
-    ...group('Words', ['foundations/writing']),
+    ...group('Content', ['foundations/writing']),
     ...group('Accessibility', [
       'foundations/accessibility',
       'foundations/alternative-text',
@@ -72,7 +74,7 @@ export default {
   components: [
     'components/index',
     'components/which-one-do-i-need',
-    ...COMPONENT_GROUPS.flatMap(({ label, pages }) => group(label, toIds([...pages, ...joining(label)]))),
+    ...COMPONENT_GROUPS.flatMap(componentGroup),
     ...group('More', toIds(unlisted.filter((page) => !isKnown(page)).map(([page]) => page))),
   ],
 

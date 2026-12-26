@@ -79,7 +79,7 @@ const firings = (
   </Table>
 );
 
-/** Content, finding your way, page layout, tables, maps and AI. */
+/** Content display, navigation, layout, tables, maps and AI. */
 export const content: Pictures = {
   accordion: {
     show: () => (

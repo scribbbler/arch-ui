@@ -11,10 +11,10 @@ export default function SiteFooter(): React.ReactElement {
       <nav aria-label="Footer">
         <ul className="docs-footer__links">
           <li>
-            <Link to="/get-started/whats-new">What’s new</Link>
+            <Link to="/get-started/whats-new">Changelog</Link>
           </li>
           <li>
-            <Link to="/get-started/how-ready">How ready is it?</Link>
+            <Link to="/get-started/how-ready">Component status</Link>
           </li>
           <li>
             <Link to="/foundations/accessibility">Accessibility</Link>

@@ -12,7 +12,7 @@ export default function NotFoundContent(): React.ReactElement {
       <PageMetadata title="We can’t find that page" />
       <h1>We can’t find that page</h1>
       <p>
-        It may have moved. Try the search, or see <Link to="/components">all components</Link>.
+        It may have moved. Try the search, or see the <Link to="/components">list of components</Link>.
       </p>
       <Button kind="secondary" startEnhancer={<SearchIcon />} onClick={openSearch}>
         Search

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE } from './component-groups.js';
+import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getParentLabel } from './component-groups.js';
 import { SOURCE } from './components.js';
 import { getDocId } from './front-matter.js';
 import { findLocalPaths } from './check-build.js';
@@ -19,7 +19,7 @@ const FOLDER_LABELS = {
   components: 'Components',
   patterns: 'Patterns',
 };
-const GROUP_ORDER = [...COMPONENT_GROUPS.map(({ label }) => label), 'More'];
+const GROUP_ORDER = [...ALL_GROUPS.map(({ label }) => label), 'More'];
 
 const warn = (text) => process.stderr.write(`[WARNING] ${text}\n`);
 const withoutSlash = (url) => url.replace(/(.)\/$/, '$1');
@@ -45,6 +45,7 @@ function listComponents(pages) {
       title,
       description,
       group: frontMatter.eyebrow,
+      parent: getParentLabel(frontMatter.eyebrow),
       status: frontMatter.status,
       accessibilityTest: frontMatter.accessibility_test,
       words: [...(frontMatter.keywords ?? []), ...(frontMatter.component_names ?? [])].join(', '),

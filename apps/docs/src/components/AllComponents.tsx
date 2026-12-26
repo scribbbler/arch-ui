@@ -12,7 +12,7 @@ import { componentPages, groupPages, type ComponentEntry } from './siteData';
 import './AllComponents.css';
 
 const VIEWS = [
-  { id: 'group', label: 'By group' },
+  { id: 'group', label: 'By category' },
   { id: 'name', label: 'A to Z' },
 ];
 
@@ -83,10 +83,10 @@ export default function AllComponents(): React.ReactElement {
       {!found && view === 'name' && <Grid pages={byName} />}
       {!found &&
         view === 'group' &&
-        groupPages(componentPages).map(([group, pages]) => (
-          <section key={group} aria-labelledby={toId(group)}>
-            <Heading as="h2" id={toId(group)}>
-              {group}
+        groupPages(componentPages).map(({ label, parent, pages }) => (
+          <section key={label} aria-labelledby={toId(label)}>
+            <Heading as={parent ? 'h3' : 'h2'} id={toId(label)}>
+              {label}
             </Heading>
             <Grid pages={pages} />
           </section>

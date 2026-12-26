@@ -1,6 +1,6 @@
 /**
  * Everyday words that lead to a page, on top of the `keywords` in its own front matter.
- * The search and the All components filter both use them. Add a word when people look for
+ * The search and the filter on Overview both use them. Add a word when people look for
  * something and don't find it.
  */
 export default {
@@ -62,5 +62,8 @@ export default {
   'components/tour': ['guide', 'help for new people'],
   'components/tree-view': ['files', 'folders'],
   'patterns/forms': ['login', 'log in', 'sign in', 'signature'],
-  'components/which-one-do-i-need': ['choose', 'compare', 'difference', 'help me choose'],
+  'get-started/set-it-up': ['set it up', 'install', 'getting started'],
+  'get-started/make-it-yours': ['make it yours', 'theme', 'brand'],
+  'get-started/how-ready': ['how ready is it', 'status', 'beta', 'stable'],
+  'components/which-one-do-i-need': ['which one do I need', 'choose', 'compare', 'difference', 'help me choose'],
 };

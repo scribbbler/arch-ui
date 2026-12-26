@@ -83,7 +83,7 @@ export default function Home(): React.ReactElement {
               Get started
             </Button>
             <Button as="a" kind="secondary" href={all}>
-              See all components
+              Components
             </Button>
           </div>
           <p className="docs-home__note">You can’t install it yet, but you can look around and try everything. Each page tells you how ready it is.</p>
@@ -106,7 +106,7 @@ export default function Home(): React.ReactElement {
         </ul>
 
         <section aria-labelledby="tasks">
-          <h2 id="tasks">What do you want to do?</h2>
+          <h2 id="tasks">Common tasks</h2>
           <ul className="docs-home__tasks">
             {TASKS.map(({ need, part, to }) => (
               <li key={part}>
@@ -115,7 +115,7 @@ export default function Home(): React.ReactElement {
             ))}
           </ul>
           <p>
-            Not sure? <Link to="/components/which-one-do-i-need">Which one do I need?</Link>
+            Not sure? <Link to="/components/which-one-do-i-need">Choosing a component</Link>
           </p>
         </section>
 
