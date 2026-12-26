@@ -25,6 +25,20 @@ describe('PinCode: typing and filling', () => {
     expect(onComplete).toHaveBeenCalledExactlyOnceWith('1234');
   });
 
+  it('says it again when people type the same code again, but not for the same digit', async () => {
+    const onComplete = vi.fn();
+    render(<PinCode onComplete={onComplete} />);
+    await userEvent.click(boxes()[0]);
+    await userEvent.keyboard('1234');
+    /* The last digit once more, and the same code from the phone. */
+    await userEvent.keyboard('4');
+    fireEvent.change(boxes()[0], { target: { value: '1234' } });
+    expect(onComplete).toHaveBeenCalledOnce();
+    boxes()[3].focus();
+    await userEvent.keyboard('{Backspace}4');
+    expect(onComplete.mock.calls).toEqual([['1234'], ['1234']]);
+  });
+
   it('takes a whole code that the phone fills in', () => {
     const onComplete = vi.fn();
     render(<PinCode length={6} onComplete={onComplete} />);

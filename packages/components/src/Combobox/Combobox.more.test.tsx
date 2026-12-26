@@ -59,6 +59,16 @@ describe('Combobox — on its own', () => {
     expect(input).toHaveAttribute('placeholder', 'Porcelain');
   });
 
+  it('does nothing when people press a disabled option', async () => {
+    const { input, onChange } = setup();
+    await userEvent.click(input);
+    await userEvent.click(screen.getByRole('option', { name: 'Raku' }));
+    expect(onChange).not.toHaveBeenCalled();
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue('');
+    expect(names()).toContain('Raku');
+  });
+
   it('forgets a search that led to nothing when people leave', async () => {
     const { input } = setup();
     await userEvent.type(input, 'xyz');

@@ -1,5 +1,6 @@
-import React, { StrictMode, useState } from 'react';
+import React, { StrictMode, useCallback, useRef, useState } from 'react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
+import { flushSync } from 'react-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Combobox } from '../Combobox';
@@ -10,6 +11,7 @@ import { Modal, ModalBody } from '../Modal';
 import { Popover } from '../Popover';
 import { Sheet } from '../Sheet';
 import { FocusTrap } from './FocusTrap';
+import { useOutsidePress } from './overlay';
 
 /** How the overlays built on FocusTrap behave together, and with what's inside them. */
 
@@ -420,5 +422,48 @@ describe('Overlays with a calendar open inside', () => {
     expect(panels()).toHaveLength(1);
     await user.keyboard('{Escape}');
     expect(panels()).toHaveLength(0);
+  });
+});
+
+describe('A press outside overlays without a backdrop', () => {
+  /** Closes at once, as a browser does between two listeners of one click. */
+  function Panel({ name, children }: { name: string; children?: React.ReactNode }) {
+    const [isOpen, setIsOpen] = useState(true);
+    const trapRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef(null);
+    const close = useCallback(() => flushSync(() => setIsOpen(false)), []);
+    useOutsidePress(trapRef, triggerRef, isOpen ? close : undefined);
+    if (!isOpen) return null;
+    return <><FocusTrap ref={trapRef} active isBlocking={false}><button>{name}</button></FocusTrap>{children}</>;
+  }
+  /* Not with user.click, which saves the work of React until the click is over. */
+  const press = () => {
+    screen.getByText('Page').dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    screen.getByText('Page').click();
+  };
+
+  /* Here the lower panel hears the click last, when the upper one is gone. */
+  it('closes only the topmost one', () => {
+    render(<><button>Page</button><Panel name="Lower"><Panel name="Upper" /></Panel></>);
+    press();
+    expect(screen.queryByText('Upper')).toBeNull();
+    expect(screen.getByText('Lower')).toBeInTheDocument();
+    press();
+    expect(screen.queryByText('Lower')).toBeNull();
+  });
+
+  it('leaves a covered Popover open when people use the Dialog above it', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <Popover isOpen onClose={onClose} isBlocking={false} content={<Opener name="Ask" Overlay={DialogOverlay}>Inside</Opener>}>
+        <button>Filter</button>
+      </Popover>
+    );
+    await open(user, 'Ask');
+    await user.click(screen.getByText('Inside'));
+    await user.click(topPanel().parentElement as HTMLElement);
+    await waitFor(() => expect(panels()).toHaveLength(0));
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

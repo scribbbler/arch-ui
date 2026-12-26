@@ -193,12 +193,13 @@ export function useOutsidePress(
       const path = event.composedPath();
       return [trapRef.current, triggerRef.current].every((item) => !item || !path.includes(item));
     };
+    const isTop = () => Boolean(trapRef.current && isTopmost(trapRef.current));
+    /* Asks at the start too: an overlay above can close in the middle of the same click. */
     const handleDown = (event: Event) => {
-      isPressOutside = isOutside(event);
+      isPressOutside = isTop() && isOutside(event);
     };
     const handleClick = (event: Event) => {
-      const isTop = trapRef.current && isTopmost(trapRef.current);
-      if (isPressOutside && isTop && isOutside(event)) onPress();
+      if (isPressOutside && isTop() && isOutside(event)) onPress();
       isPressOutside = false;
     };
     document.addEventListener('pointerdown', handleDown, true);
