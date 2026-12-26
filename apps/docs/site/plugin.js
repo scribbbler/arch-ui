@@ -8,6 +8,7 @@ import { SOURCE } from './components.js';
 import { getDocId } from './front-matter.js';
 import { findLocalPaths } from './check-build.js';
 import { createLlmsFiles } from './llms-text.js';
+import { createHomeData } from './home-data.js';
 import redirects from './redirects.js';
 import { createSearchEntries } from './search-index.js';
 
@@ -90,6 +91,7 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
 
       const components = listComponents(pages);
       await actions.createData('components.json', components);
+      await actions.createData('home.json', createHomeData(pages, components));
       await actions.createData('search.json', createSearchEntries(pages));
 
       const taken = new Set(pages.map(({ url }) => withoutSlash(url)));

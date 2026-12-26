@@ -13,6 +13,7 @@ import everydayWords from './everyday-words.js';
 import { createFinder } from '../src/components/createFinder.ts';
 import { readExports } from './changes.js';
 import { createAgentExample } from './agent-example.js';
+import { createHomeData, getContrast } from './home-data.js';
 import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
 import { toSiteAddress } from './page-links.js';
@@ -347,6 +348,35 @@ test('the build stops when the homepage would show a fact that is gone', () => {
 test('every component file has what the homepage says: options, when to use it, and what to avoid', () => {
   const files = Object.entries(createLlmsFiles([], '')).filter(([name]) => /^llms\/(?!tokens)/.test(name));
   for (const [name, text] of files) for (const heading of ['Props', 'Do', 'Do not']) assert.ok(text.includes(`\n## ${heading}\n- `), `${name} has no "${heading}"`);
+});
+
+test('the homepage counts and shows what is really there', () => {
+  const pages = [
+    { id: 'patterns/forms', title: 'Forms', url: '/patterns/forms/' },
+    { id: 'patterns/ai-scrolling', title: 'Chat scrolling', url: '/patterns/ai-scrolling/' },
+    { id: 'foundations/color', title: 'Color', url: '/foundations/color/' },
+  ];
+  const home = createHomeData(pages, [{ accessibilityTest: 'a.test.tsx' }, {}]);
+  assert.deepEqual([home.components, home.tested, home.patterns.length], [2, 1, 1]);
+  assert.ok(home.icons > 1000);
+  const { corner } = home;
+  assert.ok(corner.primitives.some(({ name }) => name === corner.start), 'the start is one of the choices');
+  for (const name of ['button-radius', 'tag-radius', 'alert-radius']) assert.ok(corner.followers.includes(name), `${name} follows ${corner.semantic}`);
+  for (const { label, ratio } of home.contrast) assert.ok(ratio >= 4.5, `${label} has a contrast of ${ratio}`);
+  assert.throws(() => createHomeData(pages, [], { tokens: {}, icons: [] }), /no such token/);
+});
+
+test('counts contrast as WCAG does, and never rounds up', () => {
+  assert.equal(getContrast('#000000', '#ffffff'), 21);
+  assert.equal(getContrast('#ffffff', '#ffffff'), 1);
+  assert.equal(getContrast('#777777', '#ffffff'), 4.4);
+});
+
+test('the homepage is about Super UI: only the configurator has a made-up business', () => {
+  const folder = path.join(ROOT, 'apps/docs/src/components/home');
+  const files = readdirSync(folder).filter((name) => /^[^.].*\.tsx$/.test(name));
+  const withStory = files.filter((name) => /blinkstead|cabin|pottery|kiln|glaze|\bpots?\b/i.test(readFileSync(path.join(folder, name), 'utf8')));
+  assert.deepEqual(withStory.sort(), ['CabinPicture.tsx', 'ExampleScreen.tsx']);
 });
 
 test('the homepage promises nothing that is not true', () => {
