@@ -150,6 +150,11 @@
     color: HighlightText;
   }
 
+  /* Buttons and counts keep the system's own colors, so they can be read on it. */
+  .superui-tree-view__end {
+    forced-color-adjust: auto;
+  }
+
   .superui-tree-view__node--selected:focus-visible > .superui-tree-view__node-content {
     outline-color: CanvasText;
     box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
