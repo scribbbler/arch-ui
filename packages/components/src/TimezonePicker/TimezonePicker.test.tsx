@@ -386,4 +386,12 @@ describe('TimezonePicker — zones', () => {
     rerender(<TimezonePicker aria-label="Timezone" />);
     expect(screen.getByRole('combobox')).toHaveValue('');
   });
+
+  it('opens at the chosen zone', () => {
+    const top = vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(900);
+    render(<TimezonePicker aria-label="Zone" defaultValue="Asia/Tokyo" />);
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('listbox').scrollTop).toBe(900);
+    top.mockRestore();
+  });
 });

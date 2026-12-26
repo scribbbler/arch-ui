@@ -314,3 +314,8 @@
     border: var(--border-width-default) solid CanvasText;
   }
 }
+
+/* On a tablet, two months get narrower before one would go below the other. */
+.superui-datepicker__popover .superui-datepicker__month-container {
+  flex-wrap: nowrap;
+}

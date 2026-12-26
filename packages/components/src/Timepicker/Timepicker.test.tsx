@@ -7,7 +7,7 @@ import { Timepicker } from './Timepicker';
 
 /** The same hint as FormErrorMessage has: a filled triangle that screen readers skip, then the text. */
 function expectErrorHint(message: string) {
-  const text = screen.getByText(message);
+  const text = screen.getByText(message, { ignore: '.superui-announcer *' });
   const hint = text.closest('.superui-form-error-message') as HTMLElement;
   const icon = hint.querySelector('svg') as SVGElement;
   const { container } = render(<WarningIcon filled />);

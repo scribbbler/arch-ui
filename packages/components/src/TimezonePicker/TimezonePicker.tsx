@@ -253,6 +253,14 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [open]);
 
+  /* The list opens at the chosen zone, which can be far down */
+  useEffect(() => {
+    if (!open) return;
+    const list = listRef.current;
+    const chosen = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (list && chosen) list.scrollTop = chosen.offsetTop - (list.clientHeight - chosen.offsetHeight) / 2;
+  }, [open]);
+
   /* Scroll the option the arrow keys are on into view */
   useEffect(() => {
     if (open && activeIndex >= 0) {
