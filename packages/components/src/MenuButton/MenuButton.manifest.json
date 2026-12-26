@@ -98,6 +98,16 @@
       "type": "React.ElementType",
       "default": "\"a\"",
       "description": "The link of your router, for items with an href."
+    },
+    "density": {
+      "type": "'default' | 'compact'",
+      "default": "\"default\"",
+      "description": "How much room the items take. Compact suits long menus on a computer."
+    },
+    "onReorder": {
+      "type": "(items: MenuItem[]) => void",
+      "default": "undefined",
+      "description": "Lets people put the items in their own order. Called with all items in the new order. Items in groups and submenus, and dividers, stay where they are."
     }
   },
   "usage": {

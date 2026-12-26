@@ -290,6 +290,7 @@ export {
   Menu,
   DEFAULT_MENU_LABELS,
   type MenuItem,
+  type MenuDensity,
   type MenuItemType,
   type MenuLabels,
   type MenuProps,

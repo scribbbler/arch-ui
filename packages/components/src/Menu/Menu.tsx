@@ -2,6 +2,7 @@ import React, { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useR
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { ChevronLeftIcon } from '@superuikit/icons/ChevronLeftIcon';
 import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { DragIndicatorIcon } from '@superuikit/icons/DragIndicatorIcon';
 import { OpenInNewIcon } from '@superuikit/icons/OpenInNewIcon';
 import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import { useAnnouncer } from '../announcer';
@@ -19,13 +20,17 @@ import {
   isCheckable,
   isEnabled,
   isLink,
+  isSwitch,
   searchItems,
   type MenuEntry,
   type MenuItem,
 } from './menuItems';
+import { useReorder } from './useReorder';
 import './Menu.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
+
+export type MenuDensity = 'default' | 'compact';
 
 export interface MenuProps extends React.HTMLAttributes<HTMLUListElement> {
   /** Array of menu items. Items with divider=true render as separators. */
@@ -37,6 +42,13 @@ export interface MenuProps extends React.HTMLAttributes<HTMLUListElement> {
    * to the box around both. Defaults to false.
    */
   searchable?: boolean;
+  /** How much room the items take. 'compact' suits long menus on a computer. Defaults to 'default'. */
+  density?: MenuDensity;
+  /**
+   * Lets people put the items in their own order. Called with all items in the new order. Items in
+   * groups and submenus, and dividers, stay where they are.
+   */
+  onReorder?: (items: MenuItem[]) => void;
   /** The link of your router, for items with an `href`. Defaults to a plain link. */
   linkComponent?: React.ElementType;
   /** Words to translate or change. */
@@ -105,13 +117,28 @@ interface MenuListProps extends React.HTMLAttributes<HTMLUListElement> {
   onLeave?: () => void;
   /** Goes to the search field above this menu. */
   toSearch?: () => void;
+  density?: MenuDensity;
+  onReorder?: (items: MenuItem[]) => void;
   linkComponent?: React.ElementType;
   /** The heading and the back item that a submenu has when it takes the place of its menu. */
   title?: string;
 }
 
 const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
-  { items, labels, onChoose, onLeave, toSearch, linkComponent: LinkTag = 'a', title, className, onBlur, ...rest },
+  {
+    items,
+    labels,
+    onChoose,
+    onLeave,
+    toSearch,
+    density = 'default',
+    onReorder,
+    linkComponent: LinkTag = 'a',
+    title,
+    className,
+    onBlur,
+    ...rest
+  },
   ref
 ) {
   const baseId = useId();
@@ -127,7 +154,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
 
   const entries = getEntries(items);
   const options = flatten(entries);
-  const hasMarks = options.some(({ item }) => isCheckable(item));
+  const hasMarks = options.some(({ item }) => isCheckable(item) && !isSwitch(item));
   const jump = useTypeToJump();
 
   /* ── Submenu ── */
@@ -149,6 +176,20 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
     findItems(listRef.current).find((item) => item.dataset.key === backTo)?.focus();
     setBackTo(null);
   }, [backTo]);
+
+  const focusAfterMove = useCallback((key: string) => {
+    /* Someone may have moved on already. */
+    const active = document.activeElement;
+    if (active === document.body || listRef.current?.contains(active)) setBackTo(key);
+  }, []);
+  const reorder = useReorder({
+    items,
+    entries,
+    labels: { ...DEFAULT_MENU_LABELS, ...labels },
+    onReorder,
+    find: (key) => findItems(listRef.current).find((item) => item.dataset.key === key),
+    focus: focusAfterMove,
+  });
 
   /* The mouse opens and closes submenus after a moment, so it can cut a corner on the way. */
   const hoverTimer = useRef(0);
@@ -219,6 +260,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>, choose: () => void, opensSubmenu: boolean) => {
+    if (reorder.handleKeyDown(event, event.currentTarget.dataset.key ?? '')) return;
     const isRtl = getComputedStyle(event.currentTarget).direction === 'rtl';
     const [onward, backward] = isRtl ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
     /* First, because a space can be part of what people type. */
@@ -253,8 +295,11 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
       opensTab && 'tab',
     ].filter(Boolean);
 
+    const isMovable = reorder.isMovable(key);
+    const edge = reorder.getEdge(key);
+
     const choose = () => {
-      if (item.disabled) return;
+      if (reorder.place(key) || item.disabled) return;
       stopHover();
       if (opensSubmenu) {
         setOpen({ key, takesFocus: true });
@@ -265,8 +310,15 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
 
     const content = (
       <>
+        {isMovable && (
+          <span className="superui-menu__item-handle" aria-hidden="true" {...reorder.handleProps(key)}>
+            <DragIndicatorIcon />
+          </span>
+        )}
         {hasMarks && (
-          <span className="superui-menu__item-mark">{isMarked && item.checked && <CheckIcon />}</span>
+          <span className="superui-menu__item-mark">
+            {isMarked && !isSwitch(item) && item.checked && <CheckIcon />}
+          </span>
         )}
         {(item.picture ?? item.icon) && (
           <span className="superui-menu__item-icon" aria-hidden={item.picture ? true : undefined}>
@@ -291,6 +343,11 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
             <VisuallyHidden>{labels.newTab ?? DEFAULT_MENU_LABELS.newTab}</VisuallyHidden>
           </span>
         )}
+        {isSwitch(item) && (
+          <span className={cx('superui-menu__item-switch', item.checked && 'superui-menu__item-switch--on')}>
+            <span className="superui-menu__item-switch-thumb" />
+          </span>
+        )}
         {opensSubmenu && <ChevronRightIcon className="superui-menu__item-chevron" />}
       </>
     );
@@ -304,10 +361,14 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
         item.disabled && 'superui-menu__item--disabled',
         item.danger && 'superui-menu__item--danger',
         Boolean(item.picture) && 'superui-menu__item--person',
-        isOpen && 'superui-menu__item--open'
+        isOpen && 'superui-menu__item--open',
+        reorder.isHeld(key) && 'superui-menu__item--held',
+        edge && `superui-menu__item--drop-${edge}`
       ),
       role: getRole(item),
       'data-key': key,
+      'data-picked': reorder.isPicked(key) ? '' : undefined,
+      'aria-keyshortcuts': isMovable ? 'Alt+ArrowUp Alt+ArrowDown' : undefined,
       tabIndex: index === tabStop ? 0 : -1,
       'aria-disabled': item.disabled || undefined,
       'aria-checked': isMarked ? !!item.checked : undefined,
@@ -336,7 +397,13 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
           <Tag
             {...props}
             {...link}
+            /* The browser would drag the address. */
+            draggable={isMovable ? false : undefined}
             onClick={(event: React.MouseEvent) => {
+              if (reorder.place(key)) {
+                event.preventDefault();
+                return;
+              }
               /* People open it in a new tab: nothing is chosen here, so the menu stays as it is. */
               if (!item.disabled && hasModifier(event)) return;
               choose();
@@ -359,6 +426,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
           <Submenu
             items={item.items ?? []}
             labels={{ empty: DEFAULT_MENU_LABELS.empty, ...labels }}
+            density={density}
             linkComponent={LinkTag}
             title={item.label}
             labelledBy={`${id}-label`}
@@ -395,7 +463,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
   return (
     <ul
       ref={setRef}
-      className={cx('superui-menu', isCovered && openEntry && 'superui-menu--covered', className)}
+      className={cx('superui-menu', density === 'compact' && 'superui-menu--compact', isCovered && openEntry && 'superui-menu--covered', className)}
       role="menu"
       onBlur={(event) => {
         onBlur?.(event);
@@ -440,6 +508,7 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(function MenuList(
 interface SubmenuProps {
   items: MenuItem[];
   labels: Partial<MenuLabels>;
+  density: MenuDensity;
   linkComponent: React.ElementType;
   title: string;
   labelledBy: string;
@@ -499,6 +568,8 @@ const SearchableMenu = forwardRef<HTMLUListElement, MenuListProps>(function Sear
     items,
     labels,
     onChoose,
+    density,
+    onReorder,
     linkComponent,
     className,
     onKeyDown,
@@ -577,6 +648,9 @@ const SearchableMenu = forwardRef<HTMLUListElement, MenuListProps>(function Sear
         id={`${id}-menu`}
         items={found}
         labels={{ ...labels, empty: search.trim() ? text.noResults : text.empty }}
+        density={density}
+        /* A part of the menu has no order of its own. */
+        onReorder={search.trim() ? undefined : onReorder}
         linkComponent={linkComponent}
         toSearch={() => inputRef.current?.focus()}
         onChoose={onChoose}

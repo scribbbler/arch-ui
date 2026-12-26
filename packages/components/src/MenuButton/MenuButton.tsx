@@ -2,7 +2,7 @@ import React, { forwardRef, useCallback, useEffect, useId, useImperativeHandle, 
 import { flushSync } from 'react-dom';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { Button, type ButtonProps } from '../Button';
-import { closesMenu, DEFAULT_MENU_LABELS, Menu, type MenuItem, type MenuLabels } from '../Menu';
+import { closesMenu, DEFAULT_MENU_LABELS, Menu, type MenuDensity, type MenuItem, type MenuLabels } from '../Menu';
 import { useMenuPlace } from '../placement/useMenuPlace';
 import './MenuButton.css';
 
@@ -27,6 +27,10 @@ export interface MenuButtonProps extends Omit<ButtonProps<'button'>, 'as' | 'ref
   showArrow?: boolean;
   /** Shows a search field above the items, for a long menu. Defaults to false. */
   searchable?: boolean;
+  /** How much room the items take. 'compact' suits long menus on a computer. Defaults to 'default'. */
+  density?: MenuDensity;
+  /** Lets people put the items in their own order. Called with all items in the new order. */
+  onReorder?: (items: MenuItem[]) => void;
   /** The link of your router, for items with an `href`. Defaults to a plain link. */
   linkComponent?: React.ElementType;
   /** Words to translate or change. */
@@ -45,6 +49,8 @@ interface MenuPanelProps {
   position: 'bottom' | 'top';
   align: 'start' | 'end';
   searchable: boolean;
+  density?: MenuDensity;
+  onReorder?: (items: MenuItem[]) => void;
   linkComponent?: React.ElementType;
   focusOn: 'first' | 'last';
   onItemSelect: (item: MenuItem) => void;
@@ -93,6 +99,8 @@ function MenuPanel({ buttonRef, panelRef, labelledBy, position, align, focusOn, 
       onKeyDownCapture={(event) => {
         /* In a search, Escape empties it first. */
         if (event.key === 'Escape' && event.target instanceof HTMLInputElement && event.target.value) return;
+        /* And it puts down an item that people are moving. */
+        if (event.key === 'Escape' && event.currentTarget.querySelector('[data-picked]')) return;
         if (event.key === 'Escape') {
           /* Close only the menu, not a dialog around it. */
           event.preventDefault();
@@ -135,6 +143,8 @@ const MenuButton = forwardRef<HTMLButtonElement, MenuButtonProps>(function MenuB
     align = 'start',
     showArrow = true,
     searchable = false,
+    density,
+    onReorder,
     linkComponent,
     labels = {},
     kind = 'secondary',
@@ -227,6 +237,8 @@ const MenuButton = forwardRef<HTMLButtonElement, MenuButtonProps>(function MenuB
           position={position}
           align={align}
           searchable={searchable}
+          density={density}
+          onReorder={onReorder}
           linkComponent={linkComponent}
           focusOn={focusOn}
           onClose={close}

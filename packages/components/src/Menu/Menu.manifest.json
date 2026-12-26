@@ -17,7 +17,9 @@
       "Enter",
       "Space",
       "Escape",
-      "Letters"
+      "Letters",
+      "Alt+ArrowUp",
+      "Alt+ArrowDown"
     ],
     "ariaAttributes": [
       "aria-label",
@@ -39,14 +41,16 @@
       "Menu renders only the list. Use MenuButton to open it from a button.",
       "An item with an href is a link with role='menuitem'. The browser opens it, so Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open.",
       "A link with target='_blank' shows an icon and has 'Opens in a new tab' as its description. A disabled link has no href.",
-      "With searchable, the search field is next to the menu, not in it. Down or Enter goes to the first item, and Up on the first item goes back to the field. The number of results is announced."
+      "With searchable, the search field is next to the menu, not in it. Down or Enter goes to the first item, and Up on the first item goes back to the field. The number of results is announced.",
+      "With onReorder, items have a handle at the start. Alt with ArrowUp or ArrowDown moves the item with focus, and aria-keyshortcuts says so. With a mouse or a finger, people drag the handle, or press it and then press the new place. The new place is announced.",
+      "A checkbox with mark 'switch' looks like a small switch. It keeps role=\"menuitemcheckbox\"."
     ]
   },
   "props": {
     "items": {
       "type": "MenuItem[]",
       "default": "[]",
-      "description": "The items, in order. Fields: label, icon, disabled, divider, id, type ('action', 'checkbox', 'radio' or 'group'), checked, danger, description, detail, badge, items (a submenu, or the items of a group), onSelect, keepOpen, href (a real link), target, picture (an Avatar in place of the icon)."
+      "description": "The items, in order. Fields: label, icon, disabled, divider, id, type ('action', 'checkbox', 'radio' or 'group'), checked, mark ('tick' or 'switch', for a checkbox), danger, description, detail, badge, items (a submenu, or the items of a group), onSelect, keepOpen, href (a real link), target, picture (an Avatar in place of the icon)."
     },
     "onItemSelect": {
       "type": "(item: MenuItem) => void",
@@ -72,6 +76,16 @@
       "type": "React.ElementType",
       "default": "\"a\"",
       "description": "The link of your router, for items with an href."
+    },
+    "density": {
+      "type": "'default' | 'compact'",
+      "default": "\"default\"",
+      "description": "How much room the items take. Compact suits long menus on a computer."
+    },
+    "onReorder": {
+      "type": "(items: MenuItem[]) => void",
+      "default": "undefined",
+      "description": "Lets people put the items in their own order. Called with all items in the new order. Items in groups and submenus, and dividers, stay where they are."
     }
   },
   "usage": {
@@ -86,15 +100,25 @@
     "dont": [
       "Do not use Menu for primary navigation. Use AppNavBar or SideNavigation instead.",
       "Do not use Menu to fill in a form. Use Select or Combobox.",
-      "Do not put a field or a switch from another component in an item. Use searchable for a search.",
+      "Do not put a field or a switch from another component in an item. Use searchable for a search, and mark: 'switch' for a setting.",
       "Do not go deeper than one submenu if you can avoid it."
     ]
   },
   "tokens": [
     "border-width-default",
     "border-width-focus",
+    "border-width-strong",
+    "color-accent-control",
+    "color-accent-fill-text",
+    "color-background-disabled",
+    "color-background-muted",
+    "color-border-control",
+    "color-border-default",
     "color-border-divider",
     "color-border-focus",
+    "color-border-strong",
+    "color-icon-disabled",
+    "color-icon-subtle",
     "color-text-danger",
     "color-text-default",
     "color-text-disabled",
@@ -110,14 +134,19 @@
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "radius-component-full",
+    "size-icon-medium",
     "size-icon-small",
+    "size-selection-thumb-xsmall",
+    "size-selection-thumb-xsmall-off",
+    "size-selection-track-x-xsmall",
+    "size-selection-track-y-xsmall",
     "spacing-component-lg",
     "spacing-component-md",
     "spacing-component-sm",
     "spacing-component-xl",
     "spacing-component-xs",
-    "spacing-container-padding-large",
     "spacing-control-gap",
+    "spacing-inline-xs",
     "typography-emphasis-strong",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-line-height",

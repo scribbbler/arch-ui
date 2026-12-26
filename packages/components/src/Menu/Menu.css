@@ -155,7 +155,6 @@
 
 .superui-menu--compact .superui-menu__item {
   padding-block: var(--spacing-component-xs);
-  padding-inline: var(--spacing-container-padding-large);
 }
 
 /* ─── Item: highlighted ────────────────────────────────────────────────────── */
@@ -173,6 +172,91 @@
 /* The item whose submenu is open. */
 .superui-menu__item--open {
   background-color: var(--menu-bg-hover);
+}
+
+/* ─── A new order ───────────────────────────────────────────────────────────── */
+
+.superui-menu__item-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Room for a finger, without moving the label far. */
+  align-self: stretch;
+  min-inline-size: var(--size-icon-medium);
+  margin-block: calc(-1 * var(--spacing-component-sm));
+  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  color: var(--color-icon-subtle);
+  cursor: grab;
+  touch-action: none;
+}
+
+.superui-menu__item--held {
+  background-color: var(--menu-bg-hover);
+}
+
+.superui-menu__item--held .superui-menu__item-handle {
+  color: var(--color-text-default);
+  cursor: grabbing;
+}
+
+/* A line where the item lands. */
+.superui-menu__item--drop-before::before,
+.superui-menu__item--drop-after::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  border-block-start: var(--border-width-strong) solid var(--color-border-strong);
+}
+
+.superui-menu__item--drop-after::before {
+  inset-block: auto 0;
+}
+
+/* ─── A small switch ───────────────────────────────────────────────────────── */
+/* Looks like a Toggle. The item itself is what people turn on. */
+
+.superui-menu__item-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--size-selection-track-x-xsmall);
+  block-size: var(--size-selection-track-y-xsmall);
+  padding: var(--spacing-inline-xs);
+  background-color: var(--color-background-muted);
+  border: var(--border-width-strong) solid var(--color-border-control);
+  border-radius: var(--radius-component-full);
+}
+
+.superui-menu__item-switch--on {
+  justify-content: flex-end;
+  background-color: var(--color-accent-control);
+  border-color: transparent;
+}
+
+.superui-menu__item-switch-thumb {
+  inline-size: var(--size-selection-thumb-xsmall-off);
+  block-size: var(--size-selection-thumb-xsmall-off);
+  background-color: var(--color-icon-subtle);
+  border-radius: var(--radius-component-full);
+}
+
+.superui-menu__item-switch--on .superui-menu__item-switch-thumb {
+  inline-size: var(--size-selection-thumb-xsmall);
+  block-size: var(--size-selection-thumb-xsmall);
+  color: var(--color-accent-fill-text);
+  background-color: currentColor;
+}
+
+.superui-menu__item--disabled .superui-menu__item-switch {
+  background-color: var(--color-background-disabled);
+  border-color: var(--color-border-default);
+}
+
+.superui-menu__item--disabled .superui-menu__item-switch-thumb {
+  background-color: var(--color-icon-disabled);
 }
 
 /* ─── Item: danger ──────────────────────────────────────────────────────────── */
@@ -353,7 +437,21 @@ a.superui-menu__item {
     color: GrayText;
   }
 
-  .superui-menu__item--open {
+  /* The browser removes fills. */
+  .superui-menu__item-switch,
+  .superui-menu__item-switch-thumb {
+    border-color: currentColor;
+    background-color: Canvas;
+  }
+
+  .superui-menu__item .superui-menu__item-switch-thumb {
+    forced-color-adjust: none;
+    color: inherit;
+    background-color: currentColor;
+  }
+
+  .superui-menu__item--open,
+  .superui-menu__item.superui-menu__item--held {
     outline: var(--border-width-default) solid CanvasText;
     outline-offset: calc(-1 * var(--border-width-default));
   }

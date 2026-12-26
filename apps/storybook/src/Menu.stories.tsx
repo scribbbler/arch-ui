@@ -84,3 +84,21 @@ export const Searchable: Story = {
     ],
   },
 };
+
+export const CompactWithASwitch: Story = {
+  args: {
+    density: 'compact',
+    items: [
+      { label: 'Reminders', type: 'checkbox', mark: 'switch', checked: true },
+      { label: 'Newsletter', type: 'checkbox', mark: 'switch' },
+      { label: 'All settings' },
+    ],
+  },
+};
+
+function SortedMenu() {
+  const [items, setItems] = React.useState(['Classes', 'Kiln times', 'Glazes', 'Shop'].map((label) => ({ label })));
+  return <Menu aria-label="Your pages" items={items} onReorder={setItems} />;
+}
+
+export const InTheirOwnOrder: Story = { render: () => <SortedMenu /> };

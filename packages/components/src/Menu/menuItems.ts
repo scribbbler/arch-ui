@@ -20,6 +20,8 @@ export interface MenuItem {
   type?: MenuItemType;
   /** On or chosen, for `checkbox` and `radio`. Your app keeps it. */
   checked?: boolean;
+  /** How a `checkbox` shows that it is on: a tick, or a small switch for a setting. Defaults to `tick`. */
+  mark?: 'tick' | 'switch';
   /** For something that can't be undone, such as deleting. */
   danger?: boolean;
   /** Makes the item a real link, which people can also open in a new tab. Not with `items` or a `checkbox` or `radio`. */
@@ -52,6 +54,7 @@ export interface MenuEntry {
 
 export const isGroup = (item: MenuItem) => item.type === 'group';
 export const isCheckable = (item: MenuItem) => item.type === 'checkbox' || item.type === 'radio';
+export const isSwitch = (item: MenuItem) => item.type === 'checkbox' && item.mark === 'switch';
 export const hasSubmenu = (item: MenuItem) => !isGroup(item) && item.items !== undefined;
 export const isLink = (item: MenuItem) =>
   item.href !== undefined && !item.items && (item.type ?? 'action') === 'action';

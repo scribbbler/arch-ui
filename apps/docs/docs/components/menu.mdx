@@ -64,6 +64,17 @@ export const ViewMenu = () => {
   );
 };
 
+export const SortedMenu = () => {
+  const [pages, setPages] = useState(['Classes', 'Kiln times', 'Glazes', 'Shop'].map((label) => ({ label })));
+  const [isOn, setIsOn] = useState(true);
+  return (
+    <>
+      <MenuButton density="compact" items={pages} onReorder={setPages}>Your pages</MenuButton>
+      <MenuButton items={[{ type: 'checkbox', mark: 'switch', label: 'Class reminders', checked: isOn, onSelect: () => setIsOn(!isOn) }, { label: 'All settings', href: '#settings' }]}>Settings</MenuButton>
+    </>
+  );
+};
+
 <PageHeader />
 
 <Tabs queryString="tab">
@@ -97,7 +108,7 @@ Keep the action people use most outside the menu, as a button.
 
 ### Turn things on, or choose one
 
-A tick shows what is on. The menu stays open for things people turn on or off, and closes when they choose one of several.
+A tick shows what is on. For a setting, a small switch can do that too. The menu stays open for things people turn on or off, and closes when they choose one of several.
 
 <Demo><ViewMenu /></Demo>
 
@@ -120,6 +131,12 @@ An item can be a link. It opens in a new tab the usual way, and people can copy 
 People can start typing as soon as it opens. Groups keep their headings.
 
 <Demo><MenuButton searchable items={classList}>Go to a class</MenuButton></Demo>
+
+### Let people choose the order
+
+Useful for favorites or pages. People drag the handles, or press a handle and then the new place.
+
+<Demo><SortedMenu /></Demo>
 
 ### Use submenus with care
 
@@ -185,6 +202,7 @@ export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 - Always give a button with only an icon an `aria-label` and `showArrow={false}`.
 - Keep `checked` in your app, and change it in `onSelect`. The menu doesn't remember it.
 - Give items an `id` if two of them can have the same label.
+- With `onReorder`, save the new order in your app. Use compact rows only where people have a mouse.
 - Always make a link with `href`. Never open a page in `onSelect`, because people then can't open it in a new tab.
 - Set `searchable` for a search. Never put a field in an item. Screen readers expect only menu items there.
 
@@ -209,8 +227,10 @@ export function ClassActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => v
 | `align` | `'start' \| 'end'` | `'start'` | The end of the button to line up with |
 | `showArrow` | `boolean` | `true` | The small arrow on the button |
 | `searchable` | `boolean` | `false` | A search above the items |
+| `density` | `'default' \| 'compact'` | `'default'` | Compact rows are 32px high, and the others 40px |
+| `onReorder` | `(items) => void` | | Lets people change the order. Called with all items. |
 | `linkComponent` | `ElementType` | `'a'` | The link of your router, for items with an `href` |
-| `labels` | `Partial<MenuLabels>` | | `back`, `empty`, `search`, `clearSearch`, `noResults`, `results`, `newTab` |
+| `labels` | `Partial<MenuLabels>` | | `back`, `empty`, `search`, `clearSearch`, `noResults`, `results`, `newTab`, `reorder`, `pickedUp`, `moved` |
 | `ref` | `Ref` | | Points to the button |
 
 It also takes the props of [Button](/components/button). `kind` is `'secondary'` unless you change it.
@@ -222,6 +242,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | `items` | `MenuItem[]` | `[]` | What is in the menu |
 | `onItemSelect` | `(item) => void` | | Called for items in submenus too |
 | `searchable` | `boolean` | `false` | A search above the items |
+| `density`, `onReorder` | | | As above |
 | `linkComponent` | `ElementType` | `'a'` | The link of your router |
 | `labels` | `Partial<MenuLabels>` | | The same words as above. An empty menu shows words only if you set them. |
 | `className` | `string` | | |
@@ -238,6 +259,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | `id` | `string` | Tells items with the same label apart |
 | `type` | `'action' \| 'checkbox' \| 'radio' \| 'group'` | `'action'` unless you set it |
 | `checked` | `boolean` | For `checkbox` and `radio` |
+| `mark` | `'tick' \| 'switch'` | How a `checkbox` shows that it is on. `'tick'` unless you set it |
 | `danger` | `boolean` | For something that can't be undone |
 | `href` | `string` | Makes it a link. Not for a submenu, `checkbox` or `radio` |
 | `target` | `string` | `'_blank'` opens a new tab, shows an icon and says so |
@@ -268,6 +290,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 - A menu is 240 to 320px wide and at most 480px tall.
 - Submenus have no triangle for the mouse. A short wait lets people cut the corner.
 - There is no right-click menu.
+- `onReorder` works for the items at the top level. Dividers and groups stay where they are. During a search there are no handles.
 - A search looks in `label`, and in `description` and `detail` if they are plain text.
 
 <h2 id="accessibility">Accessibility</h2>
@@ -277,6 +300,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 - Right opens a submenu and Left closes it. They swap in right-to-left pages.
 - The second line, the shortcut and the badge describe the item. They aren't part of its name.
 - A link is an `a` with `role="menuitem"`. Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open without `onSelect`.
+- With `onReorder`, Alt with Up or Down moves an item. The new place is announced.
 - With `searchable`, the button has `aria-haspopup="dialog"`, and focus starts in the search. Down or Enter goes to the items. Up on the first item goes back.
 - The number of results is said after a short pause.
 - A menu in a dialog closes first. The dialog stays open.
@@ -291,7 +315,7 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 
 <h2 id="release-notes">Release notes</h2>
 
-Not released yet: `MenuButton`, `searchable`, `linkComponent`, and all fields of an item after `divider`.
+Not released yet: `MenuButton`, `searchable`, `density`, `onReorder`, `linkComponent`, and all fields of an item after `divider`.
 
 </TabItem>
 </Tabs>

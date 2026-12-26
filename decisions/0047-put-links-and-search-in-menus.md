@@ -51,6 +51,13 @@ Search:
 - **Headings and submenus stay** when something in them fits. The app gets its own item back.
 - **The number of results is said** after a short pause.
 
+Order and settings:
+
+- **`onReorder` adds a handle to each item.** The handle isn't a button, because a menu item can't hold one. Alt with Up or Down moves the item with focus, and `aria-keyshortcuts` tells screen readers.
+- **Nobody has to drag.** People can press a handle and then press the new place.
+- **Dividers and groups stay where they are.** Only the items between them change places.
+- **`mark: 'switch'` only changes the look** of a `checkbox` item. It is still one menu item.
+
 An account at the top is an ordinary item with a `picture`. It makes the label bold. There is no new type of item.
 
 ### Positive Consequences
@@ -61,6 +68,7 @@ An account at the top is an ordinary item with a `picture`. It makes the label b
 ### Negative Consequences
 - A screen reader says "menu item" and not "link". The description covers the new tab, but nothing says that the item goes to another page.
 - With `searchable`, the `ref` and the `className` of `Menu` go to the box and not to the list
+- The shortcut for a new order is hard to find without the handles. Screen readers don't all read `aria-keyshortcuts`
 - `aria-haspopup` differs between menus with and without a search
 
 ---
