@@ -10,6 +10,7 @@ import { findLocalPaths } from './check-build.js';
 import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents } from './component-groups.js';
 import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
+import { createFinder } from '../src/components/createFinder.ts';
 import { readExports } from './changes.js';
 import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
@@ -162,6 +163,29 @@ test('a heading gets an address that opens its tab, and the name of the tab', ()
     ],
   );
   assert.deepEqual([...new Set(entries.slice(1).map(({ tab }) => tab))], ['Usage', 'Code']);
+});
+
+test('the search puts the page that people ask for first', () => {
+  const entries = createSearchEntries(
+    allPages.map(({ file, data, content }) => ({ title: data.title, description: data.description, url: file.replace(/\.mdx?$/, ''), frontMatter: data, content })),
+  );
+  const find = createFinder(entries.filter(({ page }) => !page));
+  const expected = {
+    button: ['button', 'button sizes', 'secondary button', 'quiet button', 'danger button', 'icon button', 'submit button'],
+    'button-group': ['button group'],
+    'floating-button': ['floating button'],
+    link: ['link button'],
+    tag: ['tag sizes'],
+    table: ['table sort'],
+    modal: ['popup'],
+    toast: ['notification'],
+    'date-picker': ['date range'],
+  };
+  for (const [page, queries] of Object.entries(expected)) {
+    for (const query of queries) assert.equal(find(query)[0]?.url, `components/${page}`, query);
+  }
+  /* A part of the words is not enough: a "popup" is a modal, a "popup message" is not. */
+  assert.notEqual(find('popup message')[0].url, 'components/modal');
 });
 
 test('a link to a neighbor becomes a full address', () => {

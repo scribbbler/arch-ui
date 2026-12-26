@@ -15,6 +15,8 @@ const SMALL_WORDS = new Set(
   'a an and are as at by can do for from how i in is it my of on or so some something that the this to up what when with you your'.split(' ')
 );
 
+const toOne = (word: string) => word.toLowerCase().replace(/s$/, '');
+
 /** One wrong letter in five. A short word has to be right. */
 const forgive = (term: string) => (term.length > 3 ? 0.2 : false);
 
@@ -47,9 +49,20 @@ export function createFinder<Entry extends Findable>(entries: Entry[]) {
     let found: SearchResult[] = [];
     for (const options of attempts) if (!found.length) found = index.search(text, options);
     const pages = found.flatMap(({ id }) => byUrl.get(id) ?? []);
-    /* "popup" is another name for a dialog, but only a part of "popup message". */
-    const isNamed = ({ title, words: names = '' }: Entry) =>
-      [...title.split(' '), title, ...names.split(', ')].some((name) => name.toLowerCase() === words.join(' '));
-    return [...pages.filter(isNamed), ...pages.filter((page) => !isNamed(page))];
+    const asked = words.join(' ');
+    const askedWords = new Set(words.map(toOne));
+    /** How well the names of a page fit. Pages that fit the same stay in the order of the search. */
+    const getPlace = ({ title, words: names = '' }: Entry) => {
+      if (title.toLowerCase() === asked) return 0;
+      const titleWords = title.split(' ');
+      /* "popup" is another name for a dialog, but only a part of "popup message". */
+      if ([...titleWords, ...names.split(', ')].some((name) => name.toLowerCase() === asked)) return 1;
+      /* "button sizes" is about Button, more than about Button group. */
+      return titleWords.every((word) => askedWords.has(toOne(word))) ? 2 : 3;
+    };
+    return pages
+      .map((page) => ({ page, place: getPlace(page) }))
+      .sort((a, b) => a.place - b.place)
+      .map(({ page }) => page);
   };
 }

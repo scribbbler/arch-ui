@@ -18,7 +18,7 @@ function createSearchEntries(pages) {
       section,
       description,
       words: words.join(', '),
-      text: toUniqueWords(`${intro.text} ${parts.map((part) => part.text).join(' ')}`),
+      text: toUniqueWords(`${intro.text} ${parts.map((part) => `${part.title} ${part.text}`).join(' ')}`),
     };
     const headings = parts.map((part) => ({
       url: `${url}${part.tab && part.tab !== 'usage' ? `?tab=${part.tab}` : ''}#${part.id}`,
