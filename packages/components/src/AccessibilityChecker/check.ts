@@ -5,6 +5,8 @@ export interface FoundElement {
   element: Element | null;
   /** A selector that finds it. */
   path: string;
+  /** What was measured there. */
+  detail?: string;
 }
 
 export interface Problem extends RuleWords {
@@ -41,6 +43,13 @@ const findTexts = () =>
         Array.from(element.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue?.trim()))
   );
 
+/** How much a text stands out, and how much it has to. */
+const describeContrast = ({ any }: axe.NodeResult) => {
+  const { contrastRatio, expectedContrastRatio } = (any[0]?.data ?? {}) as { contrastRatio?: number; expectedContrastRatio?: string };
+  if (!contrastRatio || !expectedContrastRatio) return undefined;
+  return `Now ${contrastRatio} to 1. It needs ${parseFloat(expectedContrastRatio)} to 1.`;
+};
+
 const split = <T,>(list: readonly T[], size: number) =>
   Array.from({ length: Math.ceil(list.length / size) }, (_, index) => list.slice(index * size, (index + 1) * size));
 
@@ -68,7 +77,7 @@ export async function checkPage(
     for (const node of rule.nodes) {
       const element = node.element ?? null;
       if (element && problem.elements.some((other) => other.element === element)) continue;
-      problem.elements.push({ element, path: node.target.flat().join(' ') });
+      problem.elements.push({ element, path: node.target.flat().join(' '), detail: rule.id === TEXT_RULE ? describeContrast(node) : undefined });
     }
   };
 

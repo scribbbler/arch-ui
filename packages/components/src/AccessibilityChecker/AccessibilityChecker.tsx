@@ -7,11 +7,11 @@ declare const process: { env: { NODE_ENV?: string } };
 export type AccessibilityCheckerCorner = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
 
 export interface AccessibilityCheckerProps {
-  /** The corner of the window it sits in. Defaults to 'bottom-start'. */
+  /** The corner of the window it starts in. People can move it. Defaults to 'bottom-start'. */
   corner?: AccessibilityCheckerCorner;
   /** Shows the list right away, not only the button. Defaults to false. */
   defaultIsOpen?: boolean;
-  /** The ids of rules to leave out, such as ['region']. The list shows the id of each problem. */
+  /** The ids of rules to leave out, such as ['region']. The list shows the name of each rule. */
   ignore?: readonly string[];
 }
 

@@ -17,7 +17,7 @@ import PageHeader from '@site/src/components/PageHeader';
 <Tabs queryString="tab">
 <TabItem value="use" label="Use it" default>
 
-<img src="/img/components/accessibility-checker.png" alt="A list in the corner of a page, titled 6 accessibility problems. The first says that a button has no name, who it affects and how to fix it. The button has a blue frame." width="480" />
+<img src="/img/components/accessibility-checker.png" alt="A list in the corner of a page, titled 3 accessibility problems. The first is open. It says that a button has no words, who has trouble with it and how to fix it. The button has a blue frame." width="480" />
 
 A small button in the corner counts the problems on the page. Press it to see the list. It works only while you build, so the people who use your app never see it.
 
@@ -25,9 +25,9 @@ A small button in the corner counts the problems on the page. Press it to see th
 
 | It says | For example |
 |---------|-------------|
-| **What is wrong** | A button has no name. |
-| **Who it affects** | People who use a screen reader or use their voice. |
-| **How to fix it** | Write text in it, or add a label that says what it does. |
+| **What is wrong** | A button has no words, so nobody hears what it does. |
+| **Who it affects** | People who listen to the page with a screen reader or control it with their voice. |
+| **How to fix it** | Write text in it. If it only has an icon, add an aria-label that says what it does. |
 | **Where it is** | Press Show, and the page scrolls there and puts a frame around it. |
 
 ## What it can't tell you
@@ -42,6 +42,10 @@ So also try these yourself:
 4. Ask people with disabilities to use it, and pay them for it.
 
 ## Make it helpful
+
+### Move it out of the way
+
+Is it on top of something? The button with four arrows moves it to another corner, and it stays there until you close the tab. The cross folds it into a small button.
 
 ### Start at the top
 
@@ -87,15 +91,16 @@ There is nothing else to install.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `corner` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | The corner of the window it sits in. |
+| `corner` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | The corner of the window it starts in. People can move it. |
 | `defaultIsOpen` | `boolean` | `false` | Shows the list right away, not only the button. |
-| `ignore` | `readonly string[]` |  | The ids of rules to leave out, such as ['region']. The list shows the id of each problem. |
+| `ignore` | `readonly string[]` |  | The ids of rules to leave out, such as ['region']. The list shows the name of each rule. |
 
 <h2 id="how-it-works">How it works</h2>
 
 - **Only in development.** It shows when `NODE_ENV` is `development`, not in tests or in production. A production build has no trace of it or of axe-core. A test builds one and looks.
 - **On demand.** Other Super UI components don't load it.
 - **Private.** It sends nothing over the network.
+- **Clear of what it shows.** While it shows an element, the list gets lower. It goes to another corner if it would cover the element.
 - **Out of the way.** It waits until the page has been quiet for a second, stops when you start typing, and goes on later. A page that never rests is checked every ten seconds.
 - **The rules** are those of [axe-core](https://github.com/dequelabs/axe-core) for WCAG 2.2, levels A and AA, and for good practice. The words are ours.
 
@@ -115,7 +120,7 @@ There is nothing else to install.
 | Key | Result |
 |-----|--------|
 | `Tab` | Moves to the button, or through the list |
-| `Enter`, `Space` | Opens the list, or shows an element |
+| `Enter`, `Space` | Opens the list or a problem, moves the list, or shows an element |
 | `Escape` | Closes the list |
 
 <h2 id="license">License</h2>

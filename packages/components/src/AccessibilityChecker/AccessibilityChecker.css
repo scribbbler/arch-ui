@@ -18,7 +18,9 @@
   pointer-events: none;
 }
 
+/* On top of the frame around an element. */
 .superui-checker > * {
+  position: relative;
   pointer-events: auto;
 }
 
@@ -57,11 +59,26 @@
   inline-size: var(--size-container-small);
   max-inline-size: 100%;
   max-block-size: 60vh;
+  max-block-size: 60dvh;
   overflow: hidden;
   border: var(--border-width-default) solid var(--color-border-default);
   border-radius: var(--radius-component-lg);
   background-color: var(--color-surface-overlay);
   box-shadow: var(--shadow-component-lg);
+}
+
+/* Lower, so there is room for the element that it shows. */
+.superui-checker__panel--showing {
+  max-block-size: 40vh;
+  max-block-size: 40dvh;
+}
+
+.superui-checker__panel--showing > .superui-checker__footer {
+  display: none;
+}
+
+.superui-checker__header {
+  border-block-end: var(--border-width-default) solid var(--color-border-default);
 }
 
 .superui-checker__header,
@@ -78,6 +95,11 @@
   border-block-start: var(--border-width-default) solid var(--color-border-default);
 }
 
+/* Text right under the header. The titles have room of their own. */
+.superui-checker__body > .superui-checker__text:first-child {
+  margin-block-start: var(--spacing-component-md);
+}
+
 .superui-checker__footer > .superui-button {
   flex-shrink: 0;
 }
@@ -88,6 +110,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-inline: var(--spacing-component-md);
+  padding-block-end: var(--spacing-component-md);
 }
 
 .superui-checker__body:not(:focus-visible) {
@@ -108,9 +131,50 @@
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.superui-checker__title {
-  font-size: inherit;
-  line-height: inherit;
+.superui-checker__heading--second {
+  margin-block-start: var(--spacing-component-lg);
+}
+
+.superui-checker__tools {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.superui-checker__opener {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-component-sm);
+  inline-size: 100%;
+  margin: 0;
+  padding-block: var(--spacing-component-md);
+  padding-inline: 0;
+  border: none;
+  border-radius: var(--radius-component-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.superui-checker__opener:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+@media (hover: hover) {
+  .superui-checker__opener:hover {
+    text-decoration: underline;
+  }
+}
+
+.superui-checker__arrow {
+  flex-shrink: 0;
+}
+
+.superui-checker__opener[aria-expanded="true"] .superui-checker__arrow {
+  transform: rotate(180deg);
 }
 
 .superui-checker__list {
@@ -119,22 +183,57 @@
   list-style: none;
 }
 
-.superui-checker__problem {
-  padding-block: var(--spacing-component-md);
+.superui-checker__problem + .superui-checker__problem {
   border-block-start: var(--border-width-default) solid var(--color-border-default);
 }
 
-.superui-checker__text,
-.superui-checker__id {
-  margin-block: var(--spacing-component-xs) 0;
+.superui-checker__part {
+  padding-block-end: var(--spacing-component-md);
 }
 
-.superui-checker__footer > .superui-checker__text {
+.superui-checker__text,
+.superui-checker__hint {
   margin: 0;
 }
 
-.superui-checker__id {
+.superui-checker__label {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.superui-checker__part > .superui-checker__label:not(:first-child) {
+  margin-block-start: var(--spacing-component-md);
+}
+
+.superui-checker__example {
+  margin: 0;
+  margin-block-start: var(--spacing-component-sm);
+  padding: var(--spacing-component-sm);
+  border-radius: var(--radius-component-md);
+  background-color: var(--color-background-subtle);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  direction: ltr;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.superui-checker__steps {
+  margin: 0;
+  padding-block: var(--spacing-component-sm) var(--spacing-component-md);
+  padding-inline-start: var(--spacing-component-xl);
+}
+
+.superui-checker__hint {
+  margin-block-start: var(--spacing-component-sm);
   color: var(--color-text-subtle);
+}
+
+.superui-checker__place {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
 }
 
 .superui-checker__element {
@@ -152,10 +251,11 @@
 }
 
 .superui-checker__element > .superui-button {
+  scroll-margin-block: var(--spacing-component-lg);
   flex-shrink: 0;
 }
 
-.superui-checker__status {
+.superui-checker > .superui-checker__status {
   position: absolute;
   inline-size: var(--border-width-default);
   block-size: var(--border-width-default);

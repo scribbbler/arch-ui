@@ -8,27 +8,28 @@
     "role": "region",
     "keyboardInteraction": [
       "Tab — reaches the button, and the list when it is open. The focus is never kept inside",
-      "Enter, Space — opens the list, or shows an element on the page",
+      "Enter, Space — opens the list or a problem, moves the list, or shows an element on the page",
       "Escape — closes the list, and nothing else"
     ],
     "ariaAttributes": [
       "aria-label",
       "aria-expanded",
-      "aria-controls",
-      "aria-pressed"
+      "aria-controls"
     ],
     "notes": [
       "It leaves itself out of the check.",
       "It speaks only after people press \"Check again\", not while they work.",
-      "Its position is fixed, so the page keeps its layout. The frame around an element lies on top of the page and changes nothing in it.",
-      "An empty list does not mean that a page is accessible. Also test with a keyboard, a screen reader and zoom."
+      "Its position is fixed, so the page keeps its layout. People can move it to another corner, and it stays there until they close the tab. The frame around an element lies on top of the page and changes nothing in it.",
+      "An empty list does not mean that a page is accessible. Also test with a keyboard, a screen reader and zoom.",
+      "While it shows an element, the list gets lower, and goes to another corner if it would cover the element.",
+      "Its words are English and marked so, on any page."
     ]
   },
   "props": {
     "corner": {
       "type": "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'",
       "default": "bottom-start",
-      "description": "The corner of the window it sits in."
+      "description": "The corner of the window it starts in. People can move it."
     },
     "defaultIsOpen": {
       "type": "boolean",
@@ -37,7 +38,7 @@
     },
     "ignore": {
       "type": "readonly string[]",
-      "description": "The ids of rules to leave out, such as ['region']. The list shows the id of each problem."
+      "description": "The ids of rules to leave out, such as ['region']. The list shows the name of each rule."
     }
   },
   "usage": {
@@ -66,17 +67,21 @@
     "border-width-default",
     "border-width-focus",
     "color-background-default",
+    "color-background-subtle",
     "color-border-default",
     "color-border-focus",
     "color-surface-overlay",
     "color-text-default",
     "color-text-subtle",
     "radius-component-lg",
+    "radius-component-md",
     "shadow-component-lg",
     "shadow-component-md",
     "size-container-small",
+    "spacing-component-lg",
     "spacing-component-md",
     "spacing-component-sm",
+    "spacing-component-xl",
     "spacing-component-xs",
     "spacing-focus-offset",
     "typography-emphasis-strong",
@@ -85,6 +90,7 @@
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
     "z-semantic-tooltip"
   ]
 }

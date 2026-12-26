@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server';
 import axe from 'axe-core';
 import { AccessibilityChecker } from './AccessibilityChecker';
 import { getRuleIds } from './check';
+import { reveal } from './place';
 import { describeRule, WORDS } from './words';
 
 const LONG = { timeout: 12000 };
@@ -18,8 +19,12 @@ beforeEach(() => {
   document.documentElement.lang = 'en';
 });
 afterEach(() => {
+  sessionStorage.clear();
   vi.unstubAllEnvs();
 });
+
+/* These need a layout, which jsdom doesn't have, so the check can't tell. */
+const UNSURE = ['color-contrast', 'landmark-one-main', 'page-has-heading-one'];
 
 const page = (extra?: React.ReactNode) => (
   <main>
@@ -43,23 +48,25 @@ describe('AccessibilityChecker', () => {
 
   it('says what is wrong, for whom, how to fix it and where', async () => {
     render(<>{page(<button id="empty" />)}<AccessibilityChecker defaultIsOpen /></>);
-    const item = (await heading('A button has no name.')).closest('li') as HTMLElement;
-    expect(item).toHaveTextContent('Who: People who use a screen reader or use their voice.');
-    expect(item).toHaveTextContent('Fix: Write text in it');
+    const item = (await heading(/A button has no words/)).closest('li') as HTMLElement;
+    expect(item).toHaveTextContent('People who listen to the page with a screen reader or control it with their voice.');
+    expect(item).toHaveTextContent('Write text in it');
+    expect(item).toHaveTextContent('<button aria-label="Close">');
+    expect(item).toHaveTextContent('notes in the code for screen readers');
     expect(item).toHaveTextContent('#empty');
     expect(screen.getByText(/finds only some problems/)).toBeInTheDocument();
   });
 
   it('does not report on itself, open or closed', async () => {
-    render(<StrictMode>{page()}<AccessibilityChecker defaultIsOpen /></StrictMode>);
-    expect(await heading('No problems found by the check')).toBeInTheDocument();
+    render(<StrictMode>{page()}<AccessibilityChecker defaultIsOpen ignore={UNSURE} /></StrictMode>);
+    expect(await heading('Nothing found')).toBeInTheDocument();
   });
 
   it('checks again after a change, and leaves out rules', async () => {
-    const { rerender } = render(<>{page()}<AccessibilityChecker defaultIsOpen ignore={['image-alt']} /></>);
-    await heading('No problems found by the check');
-    rerender(<>{page(<><img src="data:," /><input /></>)}<AccessibilityChecker defaultIsOpen ignore={['image-alt']} /></>);
-    expect(await heading('A field has no label.')).toBeInTheDocument();
+    const { rerender } = render(<>{page()}<AccessibilityChecker defaultIsOpen ignore={['image-alt', ...UNSURE]} /></>);
+    await heading('Nothing found');
+    rerender(<>{page(<><img src="data:," /><input /></>)}<AccessibilityChecker defaultIsOpen ignore={['image-alt', ...UNSURE]} /></>);
+    expect(await heading(/A field has no label/)).toBeInTheDocument();
     expect(screen.queryByText('image-alt', { exact: false })).toBeNull();
   });
 
@@ -68,11 +75,45 @@ describe('AccessibilityChecker', () => {
     const button = await screen.findByRole('button', { name: 'Show on the page: #empty' }, LONG);
     const before = document.querySelector('main')?.outerHTML;
     await userEvent.click(button);
-    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(button).toHaveAccessibleName('Hide the frame: #empty');
     expect(document.querySelector('.superui-checker__highlight')).not.toBeNull();
     expect(document.querySelector('main')?.outerHTML).toBe(before);
     await userEvent.click(button);
     expect(document.querySelector('.superui-checker__highlight')).toBeNull();
+  });
+
+  it('opens the first problem, and one at a time', async () => {
+    render(<>{page(<><button /><img src="data:," /></>)}<AccessibilityChecker defaultIsOpen /></>);
+    const button = await screen.findByRole('button', { name: /A button has no words/ }, LONG);
+    const picture = screen.getByRole('button', { name: /A picture has no words/ });
+    const state = () => [button, picture].map((one) => one.getAttribute('aria-expanded'));
+    expect(state()).toEqual(['true', 'false']);
+    await userEvent.click(picture);
+    expect(state()).toEqual(['false', 'true']);
+    await userEvent.click(picture);
+    expect(state()).toEqual(['false', 'false']);
+  });
+
+  it('says what to try when it finds nothing', async () => {
+    render(<>{page()}<AccessibilityChecker defaultIsOpen ignore={UNSURE} /></>);
+    await heading('Nothing found');
+    expect(within(await tool()).getAllByRole('listitem')).toHaveLength(3);
+  });
+
+  it('moves to another corner, and stays there after the page loads again', async () => {
+    const { unmount } = render(<>{page()}<AccessibilityChecker defaultIsOpen ignore={UNSURE} /></>);
+    const region = await tool();
+    const move = within(region).getByRole('button', { name: 'Move the list to another corner' });
+    const seen = [region.className];
+    for (let i = 0; i < 4; i += 1) {
+      await userEvent.click(move);
+      seen.push(region.className);
+    }
+    expect(seen.map((name) => name.split('--')[1])).toEqual(['bottom-start', 'top-start', 'top-end', 'bottom-end', 'bottom-start']);
+    await userEvent.click(move);
+    unmount();
+    render(<>{page()}<AccessibilityChecker corner="bottom-end" /></>);
+    expect(await tool()).toHaveClass('superui-checker--top-start');
   });
 
   it('works with the keyboard and lets the focus out', async () => {
@@ -121,6 +162,24 @@ describe('AccessibilityChecker', () => {
   });
 });
 
+describe('reveal', () => {
+  const at = (x: number, y: number, width: number, height: number) => {
+    const element = document.createElement('div');
+    element.getBoundingClientRect = () => new DOMRect(x, y, width, height);
+    return element;
+  };
+
+  it('stays when the element is free, and else goes where it covers the least', () => {
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(1000);
+    vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(800);
+    const tool = at(12, 400, 320, 388);
+    expect(reveal(at(600, 500, 100, 40), tool, 'bottom-start')).toBe('bottom-start');
+    expect(reveal(at(20, 500, 100, 40), tool, 'bottom-start')).toBe('top-start');
+    expect(reveal(at(20, 100, 100, 600), tool, 'bottom-start')).toBe('top-end');
+    vi.restoreAllMocks();
+  });
+});
+
 describe('AccessibilityChecker words', () => {
   it('has its own words for every rule it runs, and no others', () => {
     expect(Object.keys(WORDS).sort()).toEqual(getRuleIds().sort());
@@ -128,7 +187,7 @@ describe('AccessibilityChecker words', () => {
 
   it('falls back to the words of axe-core for a new rule', () => {
     expect(describeRule({ id: 'new', help: 'Help', description: 'Do this', tags: ['cat.keyboard'] })).toEqual({
-      problem: 'Help', fix: 'Do this', who: 'People who use only a keyboard',
+      problem: 'Help', fix: 'Do this', hints: [], who: 'People who use only a keyboard',
     });
   });
 });
