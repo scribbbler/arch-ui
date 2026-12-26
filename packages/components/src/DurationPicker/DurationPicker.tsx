@@ -6,6 +6,7 @@ import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { useField } from '../field/useField';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint } from '../FormControl';
 import { useLanguage } from '../language/useLanguage';
@@ -354,7 +355,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
           )}
         </span>
       </div>
-      {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
+      <FormValue name={name} value={value} disabled={disabled} />
       {loading && (
         <span id={loadingId}>
           <VisuallyHidden>{labels.loading}</VisuallyHidden>

@@ -49,6 +49,8 @@ const PaymentCardCode = forwardRef<HTMLInputElement, PaymentCardCodeProps>(
       <Input
         aria-invalid={error || undefined}
         {...rest}
+        /* Also for apps without TypeScript. */
+        name={undefined}
         ref={ref}
         size={INPUT_SIZES[size]}
         aria-label={name}

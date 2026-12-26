@@ -7,6 +7,7 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useField } from '../field/useField';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useLanguage } from '../language/useLanguage';
 import { useWords } from '../Locale/useWords';
@@ -26,6 +27,10 @@ export interface PhoneInputProps {
   defaultValue?: string;
   /** Called when the phone number changes. Receives digits only. */
   onChange?: (value: string) => void;
+  /** Name of the number in a form. Sends the digits, without the country. */
+  name?: string;
+  /** Name of the country in a form. Sends its ISO 2-letter code, such as US. */
+  countryName?: string;
   /** ISO 2-letter country code. Leave it out to let the field keep the country itself. */
   country?: string;
   /**
@@ -121,6 +126,8 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     value,
     defaultValue = '',
     onChange,
+    name,
+    countryName,
     country: countryProp,
     locale: givenLocale,
     countries,
@@ -306,6 +313,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
         ref={ref}
         id={id}
         type="tel"
+        name={name}
         inputMode="tel"
         value={value ?? ownValue}
         onChange={handleInputChange}
@@ -321,6 +329,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
         aria-describedby={describedBy}
         className={`superui-phone-input__input superui-phone-input__input--${sizeClass}`}
       />
+      <FormValue name={countryName} value={country} disabled={disabled} />
       {trailingIcon && (
         <span className="superui-phone-input__trailing-icon" aria-hidden="true">
           {trailingIcon}

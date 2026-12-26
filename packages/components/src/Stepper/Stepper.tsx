@@ -4,6 +4,7 @@ import { RemoveIcon } from '@superuikit/icons/RemoveIcon';
 import { useAnnouncer } from '../announcer';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { useField } from '../field/useField';
 import { Button } from '../Button';
@@ -20,6 +21,8 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   value?: number;
   /** The value at the start, for a stepper that keeps its own. Defaults to `min`. */
   defaultValue?: number;
+  /** Name of the field in a form. Sends the number, also with `formatValue`. */
+  name?: string;
   /** Called when the value changes. */
   onChange?: (value: number) => void;
   /** Minimum allowed value. Defaults to 0. */
@@ -67,6 +70,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     value: valueProp,
     defaultValue,
     onChange: onChangeProp,
+    name,
     min = 0,
     max = Infinity,
     step = 1,
@@ -259,6 +263,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
       />
     </div>
   );
+      <FormValue name={name} value={value} disabled={disabled} />
 });
 
 export { Stepper };

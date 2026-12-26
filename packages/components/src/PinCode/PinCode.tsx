@@ -4,6 +4,7 @@ import { Spinner } from '../Spinner';
 import { useAnnouncer } from '../announcer';
 import { useClearWithParent } from '../field/useClearWithParent';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormControl } from '../FormControl';
@@ -346,7 +347,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
           />
         ))}
       </div>
-      {name && <input type="hidden" name={name} value={value} disabled={disabled} />}
+      <FormValue name={name} value={value} disabled={disabled} />
       {loading && (
         <span className="superui-pincode__trailing-icon" aria-hidden="true">
           <Spinner size="xs" />

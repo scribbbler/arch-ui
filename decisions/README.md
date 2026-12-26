@@ -100,6 +100,9 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0053 | `0053-use-minisearch-for-the-website-search.md` | Use MiniSearch for the website's search | Proposed |
 | 0054 | `0054-keep-every-word-in-one-list.md` | Keep every built-in word in one list | Proposed |
 | 0055 | `0055-lift-the-second-button-off-dark-panels.md` | Lift the second button off dark panels | Proposed |
+| 0057 | `0057-send-form-values-without-page-language.md` | Send form values without the language of the page | Proposed |
+| 0058 | `0058-call-nothing-stable-before-version-1.md` | Call nothing stable before version 1 | Proposed |
+| 0059 | `0059-keep-page-styles-out-of-components.md` | Keep the styles of a page out of components | Proposed |
 
 0013 is reserved for the Vercel record.
 

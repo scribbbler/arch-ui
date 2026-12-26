@@ -7,6 +7,8 @@ import type { PaymentCardSize } from './index';
 export interface CardFieldProps
   extends Omit<
     InputProps,
+    /* Card data goes to the payment service, and not with a form to your own server. */
+    | 'name'
     | 'type'
     | 'size'
     | 'value'

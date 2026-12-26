@@ -9,6 +9,7 @@ import { StarIcon } from '@superuikit/icons/StarIcon';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type RatingLabels } from './Rating.labels';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { useField } from '../field/useField';
 import './Rating.css';
@@ -24,6 +25,8 @@ export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   value?: number;
   /** The rating at the start, for one that keeps its own. Use 0 for none. */
   defaultValue?: number;
+  /** Name of the field in a form. Sends the number, or an empty text without a rating. Not with `isCompact`. */
+  name?: string;
   /** Callback fired when a star is clicked. */
   onChange?: (value: number) => void;
   /** Total number of stars to display. Defaults to 5. */
@@ -83,6 +86,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     value: valueProp,
     defaultValue,
     onChange,
+    name,
     count: givenCount = 5,
     readOnly: readOnlyProp,
     disabled: disabledProp,
@@ -258,6 +262,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
       aria-invalid={field.invalid || undefined}
     >
       {stars}
+      <FormValue name={name} value={givenValue} disabled={field.disabled} />
     </div>
   );
 });

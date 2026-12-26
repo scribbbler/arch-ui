@@ -3,9 +3,10 @@ import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
 import { Button } from '../Button';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { CalendarView, NO_RANGE, type DateRange, type QuickChoice } from '../Calendar';
-import { formatDay, formatTime, getLimitsBeside, getPattern, isRangeAllowed, isSameDay, orderRange, parseTime } from '../date-utils/dates';
+import { addDays, getDateExample, getDateInWords, formatDay, formatTime, getLimitsBeside, getPattern, isRangeAllowed, isSameDay, orderRange, parseTime, toPlainDate } from '../date-utils/dates';
 import { useField } from '../field/useField';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { getHourFormat, useLanguage } from '../language/useLanguage';
@@ -31,6 +32,10 @@ export interface DateRangePickerProps
   defaultValue?: DateRange;
   /** Called after each choice. After the first one, `end` is null. */
   onChange?: (range: DateRange) => void;
+  /** Name of the start in a form. Sends 2026-03-14, or 2026-03-14T09:30 with `showTime`, in every language. */
+  startName?: string;
+  /** Name of the end in a form. */
+  endName?: string;
   /** Asks for a start and an end time as well. The end is always later than the start. */
   showTime?: boolean;
   /** 12 or 24 hours, with `showTime`. Defaults to what is usual in the language. */
@@ -80,6 +85,8 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     value: valueProp,
     defaultValue = NO_RANGE,
     onChange,
+    startName,
+    endName,
     minDate,
     maxDate,
     isDateBlocked,
@@ -410,6 +417,8 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
               showMonthLists={showMonthLists}
               quickChoices={quickChoices}
               labels={text}
+      <FormValue name={startName} value={toPlainDate(start, showTime)} disabled={disabled} />
+      <FormValue name={endName} value={toPlainDate(end, showTime)} disabled={disabled} />
               takesFocus
               onTabOut={showTime || needsApply ? undefined : popup.handleTabOut}
               onPick={(next) => {

@@ -11,6 +11,7 @@ import { useTopLayer } from '../top-layer/useTopLayer';
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { ErrorHint } from '../FormControl';
 import { getHourFormat, useLanguage } from '../language/useLanguage';
@@ -34,6 +35,8 @@ export interface TimepickerProps {
   value?: string | null;
   /** The time at the start, for a field that keeps its own. Use null to start empty. */
   defaultValue?: string | null;
+  /** Name of the field in a form. Sends 24 hours, such as 21:30, however people see it. */
+  name?: string;
   /** Callback fired when a time is selected. */
   onChange?: (time: string | null) => void;
   /** Step interval in minutes between each time slot. Defaults to 30. */
@@ -122,6 +125,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     value: valueProp,
     defaultValue,
     onChange,
+    name,
     step = 30,
     format,
     minTime,
@@ -426,6 +430,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
           {status}
         </>
       )}
+      <FormValue name={name} value={chosen === null ? '' : formatTime(chosen, '24')} disabled={disabled} />
       {typed.error && (
         <ErrorHint id={errorId}>{typed.error}</ErrorHint>
       )}

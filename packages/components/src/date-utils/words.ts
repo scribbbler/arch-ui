@@ -62,6 +62,20 @@ export function getWeekdayNames(locale: string, firstDayOfWeek: number) {
 export const getDayName = (date: Date, locale: string) =>
   getFormatter(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 
+/** A date that nobody reads in two ways, such as "March 4, 2026". */
+export const getDateInWords = (date: Date, locale: string) =>
+  getFormatter(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+
+/** The names as they stand beside a day. Some languages change them there, such as "4 марта". */
+const getMonthNamesInDates = (locale: string) =>
+  Array.from({ length: 12 }, (_, month) =>
+    getFormatter(locale, { day: 'numeric', month: 'long', year: 'numeric' })
+      .formatToParts(makeDay(2026, month, 1))
+      .filter(({ type }) => type === 'month')
+      .map(({ value }) => value)
+      .join('')
+  );
+
 /* ─── Short dates ────────────────────────────────────────────────────────────── */
 
 /** How a language writes a short date, such as DD.MM.YYYY. */
@@ -101,11 +115,13 @@ function toFullYear(year: number, thisYear: number) {
  */
 function findMonth(words: string[], locale: string, hasFullYear: boolean): number {
   const lower = (name: string) => name.toLocaleLowerCase(locale);
-  const months = getMonthNames(locale).map(lower);
+  const months = [...getMonthNames(locale), ...getMonthNamesInDates(locale)].map(lower);
   const weekdays = getWeekdayNames(locale, 0).map(({ name }) => lower(name));
   const found = words
     .map((word) => ({
-      fits: months.includes(word) ? [months.indexOf(word)] : months.flatMap((name, month) => (name.startsWith(word) ? month : [])),
+      fits: months.includes(word)
+        ? [months.indexOf(word) % 12]
+        : [...new Set(months.flatMap((name, index) => (name.startsWith(word) ? index % 12 : [])))],
       isWeekday: weekdays.some((name) => name.startsWith(word)),
     }))
     .filter(({ fits }) => fits.length);
@@ -161,6 +177,15 @@ export function parseDay(text: string, pattern: string, locale: string, now = ne
   return makeDay(year, m - 1, d);
 }
 
+/**
+ * A date to copy into a field, with the month as a word. In a language where we can't read that
+ * back, it is written like the dates in the field.
+ */
+export function getDateExample(date: Date, pattern: string, locale: string) {
+  const inWords = getDateInWords(date, locale);
+  return parseDay(inWords, pattern, locale)?.toDateString() === date.toDateString() ? inWords : formatDay(date, pattern);
+}
+
 /* ─── Times ──────────────────────────────────────────────────────────────────── */
 
 /** Minutes since midnight as 09:30, or 09:30 AM. */
@@ -169,6 +194,14 @@ export function formatTime(minutes: number, format: '12' | '24'): string {
   const two = (value: number) => String(value).padStart(2, '0');
   if (format === '24') return `${two(hour)}:${two(minute)}`;
   return `${two(hour % 12 || 12)}:${two(minute)} ${hour < 12 ? 'AM' : 'PM'}`;
+}
+
+/** For a server: 2026-03-14, or 2026-03-14T09:30 with the time. Where the reader is, and in no language. */
+export function toPlainDate(date: Date | null, hasTime = false): string {
+  if (!date || Number.isNaN(date.getTime())) return '';
+  const pad = (part: number, length = 2) => String(part).padStart(length, '0');
+  const day = `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return hasTime ? `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}` : day;
 }
 
 /** Reads a typed time, such as 9, 930, 9.30, 9:30 pm or 21h30, as minutes since midnight. */

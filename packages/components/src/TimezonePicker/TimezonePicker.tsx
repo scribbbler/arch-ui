@@ -8,6 +8,7 @@ import { useTopLayer } from '../top-layer/useTopLayer';
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { useLanguage } from '../language/useLanguage';
 import { TypedField } from '../typed-field/TypedField';
@@ -27,6 +28,8 @@ export interface TimezonePickerProps {
   value?: string | null;
   /** The timezone at the start, for a field that keeps its own. Use null to start empty. */
   defaultValue?: string | null;
+  /** Name of the field in a form. Sends the id, such as America/New_York. */
+  name?: string;
   /** Callback fired when a timezone is selected. */
   onChange?: (tz: string | null) => void;
   /**
@@ -102,6 +105,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     value: valueProp,
     defaultValue,
     onChange,
+    name,
     date,
     zones = 'common',
     showShortNames = false,
@@ -384,6 +388,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
           {status}
         </>
       )}
+      <FormValue name={name} value={value} disabled={disabled} />
       {open && (
         <div
           ref={listRef}

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  addDays, addMonths, clampDay, compareDays, formatDay, formatTime, getDayName, getDaysInMonth, getFirstDayOfWeek,
+  addDays, addMonths, clampDay, compareDays, formatDay, formatTime, getDateExample, getDateInWords, getDayName, getDaysInMonth, getFirstDayOfWeek,
   getMonthGrid, getMonthNames, getMonthsBetween, getMonthTitle, getPattern, getWeekdayNames, isInRange, isRangeAllowed,
   isSameDay, isSameRange, makeDay, orderRange, parseDay, parseTime,
 } from './dates';
@@ -159,4 +159,30 @@ describe('typed times', () => {
   it('writes 12 hours', () => {
     expect([0, 545, 720, 1439].map((minutes) => formatTime(minutes, '12'))).toEqual(['12:00 AM', '09:05 AM', '12:00 PM', '11:59 PM']);
   });
+});
+
+describe('a date in words', () => {
+  const day = makeDay(2026, 2, 4);
+
+  it.each([
+    ['en-US', 'March 4, 2026'],
+    ['en-GB', '4 March 2026'],
+    ['de', '4. März 2026'],
+    ['ru', '4 марта 2026 г.'],
+    ['pt-BR', '4 de março de 2026'],
+  ])('has the month as a word in %s', (locale, written) => {
+    expect(getDateInWords(day, locale)).toBe(written);
+    expect(getDateExample(day, getPattern(locale), locale)).toBe(written);
+  });
+
+  it.each(['ar', 'bn', 'cs', 'da', 'de', 'el', 'en-GB', 'en-US', 'es', 'fa', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'lt', 'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'th', 'tr', 'uk', 'vi', 'zh'])(
+    'can be typed as the example says in %s',
+    (locale) => {
+      for (let month = 0; month < 12; month += 1) {
+        const date = makeDay(2026, month, 4);
+        const pattern = getPattern(locale);
+        expect(parseDay(getDateExample(date, pattern, locale), pattern, locale)).toEqual(date);
+      }
+    }
+  );
 });

@@ -11,9 +11,10 @@ import {
 import { useKeptValue } from '../kept-value/useKeptValue';
 import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
-import { formatDay, formatTime, getPattern, isDayAllowed, parseTime, toDay } from '../date-utils/dates';
+import { getDateExample, formatDay, formatTime, getPattern, isDayAllowed, parseTime, toDay, toPlainDate } from '../date-utils/dates';
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { getHourFormat, useLanguage } from '../language/useLanguage';
@@ -72,6 +73,8 @@ export interface DatepickerProps extends DateFieldOptions {
    * Leave out `value` then.
    */
   defaultValue?: Date | null;
+  /** Name of the field in a form. Sends 2026-03-14, or 2026-03-14T09:30 with `showTime`, in every language. */
+  name?: string;
   /** Callback fired when a date is selected or cleared. */
   onChange?: (date: Date | null) => void;
   /** Placeholder text shown when no date is selected. Defaults to text.placeholder, or to the format if people can type. */
@@ -110,6 +113,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     value: valueProp,
     defaultValue,
     onChange,
+    name,
     minDate,
     maxDate,
     isDateBlocked,
@@ -361,6 +365,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         </>
       )}
       {typed.error && (
+      <FormValue name={name} value={toPlainDate(value, showTime)} disabled={disabled} />
         <ErrorHint id={errorId}>{typed.error}</ErrorHint>
       )}
       {popup.isOpen && (
