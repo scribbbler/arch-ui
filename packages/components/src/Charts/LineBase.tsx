@@ -1,10 +1,9 @@
 import { useCallback, type ReactNode, type Ref } from 'react';
+import { placeAlong } from './along';
 import {
   bottomHeight,
   BottomLabels,
   createFlip,
-  dropTouching,
-  fitNames,
   Label,
   lineHeightOf,
   MOST_OF_WIDTH,
@@ -13,8 +12,7 @@ import {
   tickCount,
 } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { foldSeries, toLegend, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow, type Series } from './data';
-import { dateTicks } from './dates';
+import { foldSeries, toLegend, toRuns, toSeries, toShares, type ChartColors, type ChartColumns, type ChartRow, type Series } from './data';
 import { describeSeries } from './describe';
 import { useNumbers, useTimeZone } from './format';
 import { readNames } from './names';
@@ -44,18 +42,6 @@ interface Props extends LineBaseProps {
   kind: 'line' | 'area';
   layout: 'overlap' | 'stacked' | 'percent';
   startAtZero: boolean;
-}
-
-/** The runs of points without a missing one between them. */
-function toRuns(values: (number | null)[]): number[][] {
-  const runs: number[][] = [];
-  values.forEach((value, i) => {
-    if (value === null) return;
-    const run = runs[runs.length - 1];
-    if (run && run[run.length - 1] === i - 1) run.push(i);
-    else runs.push([i]);
-  });
-  return runs;
 }
 
 /** Puts every group on top of the one before. A row with a missing part has no known sum, so all of it is a gap. */
@@ -126,31 +112,7 @@ export function LineBase({
 
       const place = (end: number) => {
         const inset = Math.min(radius * 2, (end - start) / 4);
-        const [from, to] = [start + inset, end - inset];
-        const times = names.dates?.times;
-        const time = times && linearScale(times[0], times[rows - 1], from, to);
-        const positions = Array.from({ length: rows }, (_, row) =>
-          rows === 1 ? (from + to) / 2 : time ? time(times[row]) : from + ((to - from) * row) / (rows - 1)
-        );
-        let bottomLabels = fitNames(names.short, positions, rows > 1 ? (to - from) / (rows - 1) : to - from, size, false);
-        if (names.dates && times && time && rows > 1) {
-          /* A few points each have their own date. */
-          bottomLabels = dropTouching(names.short, positions, size);
-          if (bottomLabels.length < rows) {
-            const { detail, timeZone: dateZone, axis: write } = names.dates;
-            const most = Math.floor((to - from) / (size.fontSize * 4));
-            /* The most round dates that fit. One alone says too little about how long this is. */
-            for (let wanted = most; wanted > 1; wanted--) {
-              const ticks = dateTicks(times[0], times[rows - 1], wanted, detail, dateZone);
-              const fitted = dropTouching(write(ticks.times, ticks.unit), ticks.times.map(time), size);
-              if (fitted.length > 1 && fitted.length === ticks.times.length) {
-                bottomLabels = fitted;
-                break;
-              }
-            }
-          }
-        }
-        return { positions, bottomLabels };
+        return placeAlong(names, start + inset, end - inset, size);
       };
 
       let end = size.width;

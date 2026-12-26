@@ -51,6 +51,8 @@ export interface PlotProps {
   describe: (place: Place) => Details;
   keyKind: KeyKind;
   patternId: PatternId;
+  /** How the keys work, if they work in another way than usual. */
+  hint?: string;
   /** Shown above the picture, unless the picture has the names. */
   legend?: React.ReactNode;
 }
@@ -71,6 +73,7 @@ export function Plot({
   describe,
   keyKind,
   patternId,
+  hint = labels.keyboardHint,
   legend,
 }: PlotProps) {
   const hintId = useId();
@@ -266,7 +269,7 @@ export function Plot({
           </div>
         )}
         <span id={hintId} className="superui-chart__hidden">
-          {labels.keyboardHint}
+          {hint}
         </span>
         <span className="superui-chart__hidden" aria-live="polite" aria-atomic="true">
           {spoken}

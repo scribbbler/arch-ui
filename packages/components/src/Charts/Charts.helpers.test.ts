@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { fillBox } from './boxes';
+import { placeStops, planFlow } from './flow';
+import { toPlaces } from './ranks';
 import { foldSeries, toLegend, toNumber, toSeries, toShares } from './data';
 import { dateTicks, fromWall, parseDates, toWall } from './dates';
 import { createDates, createNumbers } from './format';
@@ -281,5 +284,79 @@ describe('text', () => {
   it('breaks between words, over two lines at most', () => {
     expect(wrap('Wheel throwing', 60, 12)).toEqual(['Wheel', 'throwing']);
     expect(wrap('Hand building with slabs and coils', 80, 12)).toHaveLength(2);
+  });
+});
+
+/* ─── Boxes of a treemap ─────────────────────────────────────────────────────── */
+
+describe('fillBox', () => {
+  const whole = { x: 0, y: 0, width: 300, height: 200 };
+
+  it.each([[[6, 6, 4, 3, 2, 2, 1]], [[1]], [[1, 5, 2, 9]], [[1e9, 1, 1e-9]], [Array.from({ length: 200 }, (_, i) => 200 - i)]])(
+    'fills all of the space, by value: %j',
+    (values) => {
+      const boxes = fillBox(values, whole);
+      const sum = values.reduce((total, value) => total + value, 0);
+      boxes.forEach(({ x, y, width, height }, i) => {
+        expect(width * height).toBeCloseTo((values[i] / sum) * 60000, 3);
+        expect(x).toBeGreaterThanOrEqual(-1e-6);
+        expect(y).toBeGreaterThanOrEqual(-1e-6);
+        expect(x + width).toBeLessThanOrEqual(300 + 1e-6);
+        expect(y + height).toBeLessThanOrEqual(200 + 1e-6);
+      });
+    }
+  );
+
+  it('makes boxes that are close to squares', () => {
+    const shapes = fillBox([6, 6, 4, 3, 2, 2, 1], whole).map(({ width, height }) => Math.max(width / height, height / width));
+    expect(Math.max(...shapes)).toBeLessThan(3);
+  });
+});
+
+/* ─── Steps of a flow chart ──────────────────────────────────────────────────── */
+
+describe('planFlow', () => {
+  const plan = (...rows: [string, string, number][]) => planFlow(rows.map(([from, to, value]) => ({ from, to, value })));
+  const columnOf = (result: ReturnType<typeof plan>) => Object.fromEntries(result.steps.map((step) => [step.name, step.column]));
+
+  it('puts a step after everything that leads to it', () => {
+    expect(columnOf(plan(['a', 'c', 1], ['a', 'b', 1], ['b', 'c', 1], ['c', 'd', 1]))).toEqual({ a: 0, b: 1, c: 2, d: 3 });
+  });
+
+  it('leaves out bands that close a circle', () => {
+    const result = plan(['a', 'b', 1], ['b', 'c', 1], ['c', 'a', 1], ['b', 'b', 1]);
+    expect(result.goingBack).toBe(2);
+    expect(result.bands).toHaveLength(2);
+    expect(plan(['a', 'a', 1]).steps).toEqual([]);
+  });
+
+  it('uncrosses bands', () => {
+    const { steps } = plan(['a', 'y', 5], ['b', 'x', 5], ['c', 'y', 1]);
+    const [left, right] = [0, 1].map((column) => steps.filter((step) => step.column === column).map((step) => step.name));
+    expect(left.indexOf('a') < left.indexOf('b')).toBe(right.indexOf('y') < right.indexOf('x'));
+  });
+
+  it('gives every stop its own place, inside the picture', () => {
+    const result = plan(['a', 'b', 5], ['b', 'c', 3], ['a', 'c', 2], ['z', 'c', 4], ['c', 'd', 9], ['a', 'd', 1]);
+    const { scale, tops } = placeStops(result, 200, 16);
+    for (const list of result.columns) {
+      let end = 0;
+      for (const stop of list) {
+        expect(tops[stop]).toBeGreaterThanOrEqual(end - 1e-6);
+        end = tops[stop] + result.stops[stop].amount * scale;
+      }
+      expect(end).toBeLessThanOrEqual(200 + 1e-6);
+    }
+    /* A band that skips a column has a stop of its own there. */
+    expect(result.stops.length).toBeGreaterThan(result.steps.length);
+  });
+});
+
+/* ─── Places in a ranking ────────────────────────────────────────────────────── */
+
+describe('toPlaces', () => {
+  it('shares a place for equal numbers, and skips the next', () => {
+    expect(toPlaces([[5], [9], [5], [1], [null]], 'most-first').flat()).toEqual([2, 1, 2, 4, null]);
+    expect(toPlaces([[5], [9], [5], [1]], 'least-first').flat()).toEqual([2, 4, 2, 1]);
   });
 });

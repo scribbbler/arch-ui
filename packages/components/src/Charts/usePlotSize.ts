@@ -13,6 +13,7 @@ export interface PlotSize {
   barMax: number;
   rowSize: number;
   dotSize: number;
+  stepSize: number;
   isRtl: boolean;
 }
 
@@ -26,6 +27,7 @@ const GUESS: PlotSize = {
   barMax: 40,
   rowSize: 40,
   dotSize: 8,
+  stepSize: 12,
   isRtl: false,
 };
 const GUESSED_HEIGHTS: Record<ChartSize, number> = { small: 160, medium: 240, large: 320 };
@@ -46,6 +48,7 @@ function measure(element: HTMLElement, size: ChartSize, prefix: string): PlotSiz
     barMax: read('--chart-bar-max-size', GUESS.barMax),
     rowSize: read('--chart-row-size', GUESS.rowSize),
     dotSize: read('--chart-dot-size', GUESS.dotSize),
+    stepSize: read('--chart-step-size', GUESS.stepSize),
     isRtl: style.direction === 'rtl',
   };
 }

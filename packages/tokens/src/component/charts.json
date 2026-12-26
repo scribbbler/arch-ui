@@ -68,6 +68,21 @@
       "$value": "{size.mark.medium}",
       "$type": "dimension"
     },
+    "step-size": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension",
+      "$description": "How wide a step of a flow chart is"
+    },
+    "step": {
+      "$value": "{color.text.default}",
+      "$type": "color",
+      "$description": "A step of a flow chart"
+    },
+    "flow": {
+      "$value": "{color.chart.rest}",
+      "$type": "color",
+      "$description": "A band of a flow chart"
+    },
     "height-small": {
       "$value": "{size.column.small}",
       "$type": "dimension"

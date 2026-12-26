@@ -48,6 +48,8 @@ export interface ChartBaseProps
 export interface ChartTable {
   columns: string[];
   rows: string[][];
+  /** The columns after the first that hold words, not numbers. */
+  words?: number[];
 }
 
 export interface LegendItem {
@@ -132,6 +134,8 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
     </div>
   );
 
+  const cellClass = (column: number) => (table.words?.includes(column) ? undefined : 'superui-chart__number');
+
   return (
     <figure
       aria-labelledby={titleId}
@@ -171,7 +175,7 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
               <Thead>
                 <Tr>
                   {table.columns.map((column, i) => (
-                    <Th key={i} scope="col" className={i ? 'superui-chart__number' : undefined}>
+                    <Th key={i} scope="col" className={i ? cellClass(i) : undefined}>
                       {column}
                     </Th>
                   ))}
@@ -184,7 +188,7 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
                       {head}
                     </Th>
                     {cells.map((cell, i) => (
-                      <Td key={i} className="superui-chart__number">
+                      <Td key={i} className={cellClass(i + 1)}>
                         <bdi>{cell}</bdi>
                       </Td>
                     ))}

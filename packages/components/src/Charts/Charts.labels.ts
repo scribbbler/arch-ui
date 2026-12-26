@@ -24,6 +24,21 @@ export interface ChartLabels {
   keyboardHint: string;
   /** A range of a histogram. */
   range: (from: string, to: string) => string;
+  /** One band of a flow chart. */
+  flow: (from: string, to: string) => string;
+  /** How much of a step goes along one band, such as "40% of Website". */
+  flowShare: (share: string, from: string) => string;
+  /** What comes into a step of a flow chart, and what leaves it. */
+  flowIn: string;
+  flowOut: string;
+  /** Tells people who use the keyboard how to move around a flow chart. */
+  flowHint: string;
+  /** Shown when some bands go back to an earlier step, and so are only in the table. */
+  flowBack: (count: number) => string;
+  /** A place that more than one group has, in a ranking. */
+  tied: (place: string) => string;
+  /** What a screen reader says for a place in a ranking. */
+  place: (place: string, count: string) => string;
   /** What the size of a dot shows. */
   dotSize: (name: string) => string;
 }
@@ -43,5 +58,15 @@ export const DEFAULT_CHART_LABELS: ChartLabels = {
   chart: 'chart',
   keyboardHint: 'Use the arrow keys to move between points. Press Escape to close the details.',
   range: (from, to) => `${from} to ${to}`,
+  flow: (from, to) => `${from} to ${to}`,
+  flowShare: (share, from) => `${share} of ${from}`,
+  flowIn: 'In',
+  flowOut: 'Out',
+  flowHint:
+    'Use the up and down arrow keys to move between steps, and left and right for the bands that leave a step. Press Escape to close the details.',
+  flowBack: (count) =>
+    count === 1 ? 'One flow goes back to an earlier step. See it in the table.' : `${count} flows go back to earlier steps. See them in the table.`,
+  tied: (place) => `${place}, tied`,
+  place: (place, count) => `place ${place} of ${count}`,
   dotSize: (name) => `Bigger dots mean more: ${name}`,
 };

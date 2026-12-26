@@ -2,7 +2,7 @@
 sidebar_label: Charts
 title: "Charts"
 description: "Use a chart when people understand your numbers faster by seeing them than by reading them."
-keywords: [graph, plot, data visualization, bar chart, line chart, area chart, pie chart, donut, sparkline, histogram, scatter, bubble, waterfall]
+keywords: [graph, plot, data visualization, bar chart, line chart, area chart, pie chart, donut, sparkline, histogram, scatter, bubble, waterfall, treemap, box map, sankey, flow chart, bump chart, ranking]
 eyebrow: "DATA AND TABLES"
 status: "Draft"
 hide_title: true
@@ -16,8 +16,11 @@ import {
   Histogram,
   LineChart,
   PieChart,
+  RankingChart,
+  SankeyChart,
   ScatterChart,
   Sparkline,
+  TreemapChart,
   WaterfallChart,
 } from '../../../../packages/components/src/Charts';
 import PageHeader from '@site/src/components/PageHeader';
@@ -77,6 +80,41 @@ export const money = [
   {step: 'Rent', amount: -2200},
   {step: 'Left over', total: true},
 ];
+export const clayInStock = [
+  {clay: 'Speckled', family: 'Stoneware', kilos: 120},
+  {clay: 'Toasted', family: 'Stoneware', kilos: 84},
+  {clay: 'Dark', family: 'Stoneware', kilos: 46},
+  {clay: 'White', family: 'Porcelain', kilos: 74},
+  {clay: 'Translucent', family: 'Porcelain', kilos: 31},
+  {clay: 'Red', family: 'Earthenware', kilos: 58},
+  {clay: 'Terracotta', family: 'Earthenware', kilos: 40},
+  {clay: 'Buff', family: 'Earthenware', kilos: 14},
+];
+export const tools = [
+  {tool: 'Sponges', sold: 21},
+  {tool: 'Wire cutters', sold: 19},
+  {tool: 'Ribs', sold: 20},
+];
+export const visits = [
+  {from: 'Website', to: 'Trial class', people: 140},
+  {from: 'A friend', to: 'Trial class', people: 90},
+  {from: 'Trial class', to: 'Course', people: 120},
+  {from: 'Trial class', to: 'Left', people: 110},
+  {from: 'A friend', to: 'Course', people: 35},
+];
+export const oneStep = [{from: 'Trial class', to: 'Course', people: 120}];
+export const popular = [
+  {month: '2026-01', wheel: 30, hand: 22, glazing: 12, kids: 8},
+  {month: '2026-02', wheel: 34, hand: 31, glazing: 15, kids: 9},
+  {month: '2026-03', wheel: 33, hand: 38, glazing: 14, kids: 20},
+  {month: '2026-04', wheel: 38, hand: 35, glazing: 18, kids: 27},
+  {month: '2026-05', wheel: 40, hand: 33, glazing: 22, kids: 29},
+];
+export const close = [
+  {month: '2026-01', wheel: 41, hand: 40},
+  {month: '2026-02', wheel: 40, hand: 41},
+  {month: '2026-03', wheel: 42, hand: 41},
+];
 export const euros = {style: 'currency', currency: 'EUR'};
 
 <PageHeader />
@@ -112,6 +150,9 @@ Start with what you want people to see.
 | What is usual, and what is rare | **Histogram** |
 | If two things go together | **Scatter or bubbles** |
 | How you got from one amount to another | **Waterfall** |
+| Many parts of one whole | **Treemap** |
+| Where amounts come from and go to | **Flow chart** |
+| Who is first, and how that changes | **Ranking** |
 
 One or two numbers don't need a chart. Write them in large text. If people need to look up exact numbers, use a [table](./table).
 
@@ -193,12 +234,47 @@ It counts for you. Give it a list, such as how long each firing took.
   poor={<WaterfallChart title="Classes booked" summary="Did we end with 130 bookings?" data={classes} x="class" xName="Class" y={{key: 'bookings', name: 'Bookings'}} />}
 />
 
+### Treemap
+
+Each box is a part, and a bigger box is a bigger part. Groups share a color and stay together. Use it when you have too many parts for a donut.
+
+<Compare
+  goodWhy="A few large boxes stand out, and you see which family they belong to."
+  good={<TreemapChart title="Clay in stock" summary="Stoneware takes up half of our shelves." data={clayInStock} x="clay" xName="Clay" y={{key: 'kilos', name: 'Kilos'}} group="family" groupName="Family" unit="kg" />}
+  poorWhy="Three boxes of almost the same size. Bars would show which is biggest."
+  poor={<TreemapChart title="Tools sold" summary="Which tool sells best?" data={tools} x="tool" xName="Tool" y={{key: 'sold', name: 'Sold'}} />}
+/>
+
+### Flow chart
+
+Bands run from one step to the next. A thicker band is a larger amount. Point at a step to see everything that comes in and leaves.
+
+<Compare
+  goodWhy="You see where people come from, and where you lose them."
+  good={<SankeyChart title="From first visit to course" summary="Almost half of the people leave after a trial class." data={visits} from="from" fromName="From" to="to" toName="To" y={{key: 'people', name: 'People'}} unit="people" />}
+  poorWhy="One band between two steps is just a number. Write it as text."
+  poor={<SankeyChart title="Trial class to course" summary="120 people went on." data={oneStep} from="from" to="to" y="people" size="small" />}
+/>
+
+### Ranking
+
+Number 1 is at the top. The chart works out the places from your numbers.
+
+<Compare
+  goodWhy="Kids’ club climbs from fourth to third, and everyone can see when."
+  good={<RankingChart title="Most popular classes" summary="Hand building was first in March, and wheel throwing won it back." data={popular} x="month" xName="Month" y={[...three, {key: 'kids', name: 'Kids’ club'}]} unit="bookings" />}
+  poorWhy="These two are one booking apart. A ranking makes that look like a big change."
+  poor={<RankingChart title="Most popular classes" summary="Who is winning?" data={close} x="month" xName="Month" y={three.slice(0, 2)} unit="bookings" />}
+/>
+
 ## Watch out for
 
 - **Five groups are plenty.** After eight, the rest turn gray or are added up as “Other”. A donut does this after six parts.
 - **A missing number is a gap.** Write zero only if it really was zero.
 - **Long names get cut on small screens.** The full name is in the details and the table.
-- **Some charts aren't here.** You can't make rankings over time, box maps (treemaps) or flow charts yet.
+- **Small boxes and steps have no name.** Point at them, or open the table.
+- **A flow chart only goes one way.** If something goes back to an earlier step, a line of text says so, and the table has it.
+- **A ranking hides how far apart things are.** Use lines if that matters.
 
 ## Make it work for everyone
 
@@ -276,6 +352,10 @@ export function ClassesBooked() {
 | Scatter | `<ScatterChart />` |
 | Bubbles | `<ScatterChart bubble="pieces" />` |
 | Waterfall | `<WaterfallChart />` |
+| Treemap | `<TreemapChart />` |
+| Treemap with groups | `<TreemapChart group="family" />` |
+| Flow chart | `<SankeyChart />` |
+| Ranking | `<RankingChart />` |
 
 <h2 id="examples">Examples</h2>
 
@@ -315,6 +395,43 @@ A waterfall. `total: true` starts at zero, and works out its own number if you l
   format={{ style: 'currency', currency: 'EUR' }}
 />
 ```
+
+A flow chart. Each row is a band, and the same name in both columns is the same step:
+
+```tsx
+<SankeyChart
+  title="From first visit to course"
+  summary="Most people who visit book a trial class."
+  data={[
+    { from: 'Website', to: 'Trial class', people: 140 },
+    { from: 'Trial class', to: 'Course', people: 90 },
+    { from: 'Trial class', to: 'Left', people: 50 },
+  ]}
+  from="from"
+  to="to"
+  y="people"
+/>
+```
+
+A ranking. Pass the numbers, not the places:
+
+```tsx
+<RankingChart
+  title="Most popular classes"
+  summary="Hand building passed wheel throwing in February."
+  data={[
+    { month: '2026-01', wheel: 30, hand: 22 },
+    { month: '2026-02', wheel: 31, hand: 38 },
+  ]}
+  x="month"
+  y={[
+    { key: 'wheel', name: 'Wheel throwing' },
+    { key: 'hand', name: 'Hand building' },
+  ]}
+/>
+```
+
+If the fastest time wins, set `order="least-first"`. If your numbers are places already, set `order="given"`.
 
 One word for 1 and another for the rest:
 
@@ -437,6 +554,39 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `total` | `string` | `'total'` | The column that marks a total with `true`. A total starts at zero. Without a number of its own it shows the sum so far. |
 | `showValues` | `boolean` |  | Writes the number at each bar. By default, when every number fits. |
 
+<h3 id="treemapchart-props">TreemapChart</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each box. |
+| `x` | `string` | Required | The column with the names of the boxes. |
+| `xName` | `string` | `x` | What to call that column in the table. |
+| `y` | `string \| ChartSeries` | Required | The column with the numbers that set the size of each box. |
+| `group` | `string` |  | The column that puts boxes into groups, such as a type of clay. Boxes of a group sit together. |
+| `groupName` | `string` | `group` | What to call that column in the table. |
+
+<h3 id="sankeychart-props">SankeyChart</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each band: from where, to where, and how much. |
+| `from` | `string` | Required | The column with the step where a band starts. |
+| `fromName` | `string` | `from` | What to call that column in the table. |
+| `to` | `string` | Required | The column with the step where a band ends. The same name in both columns is the same step. |
+| `toName` | `string` | `to` | What to call that column in the table. |
+| `y` | `string \| ChartSeries` | Required | The column with the numbers that set how thick each band is. |
+
+<h3 id="rankingchart-props">RankingChart</h3>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each moment along the chart. |
+| `x` | `string` | Required | The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. |
+| `xName` | `string` | `x` | What to call that column in the table. |
+| `y` | `ChartColumns` | Required | The columns to rank against each other. |
+| `order` | `'most-first' \| 'least-first' \| 'given'` | `'most-first'` | Who is number 1: 'most-first' for the highest number, 'least-first' for the lowest, such as the fastest time. 'given' if your numbers are places already. |
+| `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
+
 <h3 id="types">Types</h3>
 
 | Type | What to pass |
@@ -454,7 +604,7 @@ Each has `className` and `ref`, and passes other HTML attributes to its root ele
 | `medium` | 240px high | 200px |
 | `large` | 320px high | 240px |
 
-Charts are as wide as their container. Sideways bars are 40px high each, or more with several groups, so the chart grows with its rows. A sparkline is 96 by 24px.
+Charts are as wide as their container. Sideways bars are 40px high each, or more with several groups, so the chart grows with its rows. `SankeyChart` and `RankingChart` get taller when there are more steps or places than fit. A sparkline is 96 by 24px.
 
 <h2 id="states">States</h2>
 
@@ -475,13 +625,16 @@ Charts are as wide as their container. Sideways bars are 40px high each, or more
 - **Dates:** one cell that isn't a date turns the whole column into names. `BarChart` gives every row the same space, also when dates are missing.
 - **Tables:** all rows are in the page at once. Add up thousands of rows first.
 - **One picture, one kind:** you can't mix bars and lines, use two scales, or hide a group from the legend.
-- **Not built:** ranking over time, treemap and flow charts.
+- **Treemap:** one or two levels. Zero, missing numbers and numbers below zero have no box. After eight groups, the smallest are gray and called “Other”.
+- **Flow chart:** a band that would close a circle isn't drawn. All bands have one color, and names tell the steps apart.
+- **Ranking:** equal numbers share a place, and the next place is skipped: 1, 2, 2, 4. With `order="given"`, a number below 1 is a gap.
 
 <h2 id="accessibility">Accessibility</h2>
 
 - The root is a `<figure>`, named by the title and described by the summary. Set `headingLevel` to make the title a heading.
 - The picture is one tab stop with `role="application"`. Its name is the title.
 - Left and right arrow keys move between points, as you see them. Up and down move between groups. Home and End go to the first and last point.
+- In a flow chart, up and down move between steps. Right goes through the bands that leave a step, and left goes back.
 - Escape closes the details without closing a dialog around the chart.
 - Each point is spoken with its name, group and number, such as “June, Hand building, 36 bookings”. Hover is not spoken.
 - A tap shows the same details as the mouse. They stay until the next tap.
@@ -503,6 +656,7 @@ Charts are as wide as their container. Sideways bars are 40px high each, or more
 | `chart-bar-max-size`, `chart-bar-radius`, `chart-row-size` | Bars |
 | `chart-line-width`, `chart-dot-size`, `chart-area-opacity` | Lines, dots and areas |
 | `chart-pattern-opacity`, `chart-pattern-width` | Patterns. Set the opacity to 0 for plain fills |
+| `chart-step`, `chart-step-size`, `chart-flow` | Steps and bands of a flow chart |
 | `chart-text`, `chart-grid`, `chart-baseline` | Text and lines around the chart |
 | `chart-details-bg`, `chart-details-radius`, `chart-details-shadow` | The details box |
 

@@ -23,6 +23,12 @@ const SCALE_STEPS = 5;
 
 export const readCell = (row: ChartRow, key: string): unknown => (row as Record<string, unknown> | null)?.[key];
 
+/** The words in a cell. Empty for anything else. */
+export function readText(row: ChartRow, key: string): string {
+  const value = readCell(row, key);
+  return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+}
+
 /** A number, or null for anything that is not one. Databases often send numbers as text. */
 export function toNumber(value: unknown): number | null {
   if (typeof value === 'bigint') return Number(value);
@@ -88,6 +94,18 @@ export function foldSeries(series: Series[], otherName: string): Series[] {
       ),
     },
   ];
+}
+
+/** The runs of points without a missing one between them. */
+export function toRuns(values: (number | null)[]): number[][] {
+  const runs: number[][] = [];
+  values.forEach((value, i) => {
+    if (value === null) return;
+    const run = runs[runs.length - 1];
+    if (run && run[run.length - 1] === i - 1) run.push(i);
+    else runs.push([i]);
+  });
+  return runs;
 }
 
 /** Turns a row into shares of its sum. Null if a part is missing or below zero, because then there are no shares. */

@@ -6,8 +6,11 @@ import {
   Histogram,
   LineChart,
   PieChart,
+  RankingChart,
+  SankeyChart,
   ScatterChart,
   Sparkline,
+  TreemapChart,
   WaterfallChart,
 } from '@superuikit/components';
 
@@ -60,6 +63,35 @@ const money = [
   { step: 'Clay', amount: -1100 },
   { step: 'Rent', amount: -2200 },
   { step: 'Left over', total: true },
+];
+const clayInStock = [
+  { clay: 'Speckled', family: 'Stoneware', kilos: 120 },
+  { clay: 'Toasted', family: 'Stoneware', kilos: 84 },
+  { clay: 'Dark', family: 'Stoneware', kilos: 46 },
+  { clay: 'White', family: 'Porcelain', kilos: 74 },
+  { clay: 'Translucent', family: 'Porcelain', kilos: 31 },
+  { clay: 'Red', family: 'Earthenware', kilos: 58 },
+  { clay: 'Terracotta', family: 'Earthenware', kilos: 40 },
+  { clay: 'Buff', family: 'Earthenware', kilos: 14 },
+];
+const visits = [
+  { from: 'Website', to: 'Trial class', people: 140 },
+  { from: 'A friend', to: 'Trial class', people: 90 },
+  { from: 'Walked past', to: 'Trial class', people: 45 },
+  { from: 'Website', to: 'Course', people: 30 },
+  { from: 'A friend', to: 'Course', people: 35 },
+  { from: 'Trial class', to: 'Course', people: 130 },
+  { from: 'Trial class', to: 'Left', people: 145 },
+  { from: 'Course', to: 'Member', people: 110 },
+  { from: 'Course', to: 'Left', people: 85 },
+];
+const popular = [
+  { month: '2026-01', wheel: 30, hand: 22, glazing: 12, raku: 25, kids: 8 },
+  { month: '2026-02', wheel: 34, hand: 31, glazing: 15, raku: 12, kids: 9 },
+  { month: '2026-03', wheel: 33, hand: 38, glazing: 14, raku: 14, kids: 20 },
+  { month: '2026-04', wheel: 38, hand: 38, glazing: 18, raku: 9, kids: 27 },
+  { month: '2026-05', wheel: 40, hand: 33, glazing: 22, raku: null, kids: 29 },
+  { month: '2026-06', wheel: 58, hand: 36, glazing: 25, raku: 30, kids: 24 },
 ];
 const euros = { style: 'currency', currency: 'EUR' } as const;
 
@@ -157,6 +189,27 @@ export const Waterfall: Story = {
     <WaterfallChart title="Our March money" summary="Rent took the largest part." data={money} x="step" y="amount" format={euros} />
   ),
 };
+
+const stock = { title: 'Clay in stock', summary: 'Stoneware takes up half of our shelves.', data: clayInStock, x: 'clay', y: 'kilos', unit: 'kg' };
+export const Treemap: Story = { render: () => <TreemapChart {...stock} /> };
+export const TreemapWithGroups: Story = { render: () => <TreemapChart {...stock} group="family" /> };
+
+const flow = { title: 'From first visit to member', summary: 'A trial class is how most people find a course.', from: 'from', to: 'to', y: 'people', unit: 'people' };
+export const Flow: Story = { render: () => <SankeyChart {...flow} data={visits} /> };
+export const FlowThatGoesBack: Story = {
+  render: () => <SankeyChart {...flow} summary="Some members take another trial class." data={[...visits, { from: 'Member', to: 'Trial class', people: 12 }]} />,
+};
+
+const ranking = {
+  title: 'Most popular classes',
+  summary: 'Hand building was first in March, and wheel throwing won it back.',
+  data: popular,
+  x: 'month',
+  y: [...groups, { key: 'raku', name: 'Raku' }, { key: 'kids', name: 'Kids’ club' }],
+  unit: 'bookings',
+};
+export const Ranking: Story = { render: () => <RankingChart {...ranking} /> };
+export const RankingAsTable: Story = { render: () => <RankingChart {...ranking} defaultView="table" /> };
 
 /* ─── States ─────────────────────────────────────────────────────────────────── */
 

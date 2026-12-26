@@ -53,7 +53,7 @@ ButtonTimed — A Button with a built-in countdown. Set moreTime to let people a
 Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
 Card — A surface container for grouping related content with optional clickability. CardMedia puts a picture above or beside the text, backgroundImage behind it.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.
-Charts — Eight accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart. Each has a title, a summary and a table view.
+Charts — Eleven accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart, TreemapChart, SankeyChart (flows), RankingChart (places over time). Each has a title, a summary and a table view.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
 CheckboxGroup — A group of checkboxes with a heading, an error message and an optional "select all" on top.
 CheckboxV2 — An enhanced checkbox component with built-in label and description text support.

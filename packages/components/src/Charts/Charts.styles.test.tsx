@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
-import { BarChart, LineChart, PieChart } from '.';
+import { BarChart, LineChart, PieChart, SankeyChart } from '.';
 
 const many = Array.from({ length: 8 }, (_, i) => `Kiln ${i + 1}`);
 const row = (month: string, more: number) => ({ month, ...Object.fromEntries(many.map((name, i) => [name, i + more])) });
@@ -45,6 +45,20 @@ describe('Charts — styles', () => {
     const lines = all('.superui-chart__svg .superui-chart__line');
     expect(new Set(lines.map((line) => resolveHighContrast(line, 'stroke-dasharray'))).size).toBe(8);
     expect(new Set(all('.superui-chart__svg .superui-chart__dot').map((dot) => dot.getAttribute('d'))).size).toBe(8);
+  });
+
+  it('keeps steps, bands and the chosen one apart in high contrast', () => {
+    render(<SankeyChart {...words} data={[{ a: 'x', b: 'y', n: 1 }]} from="a" to="b" y="n" />);
+    expect(resolveHighContrast(get('.superui-chart__step'), 'fill')).toBe('canvastext');
+    expect(resolveHighContrast(get('.superui-chart__flow'), 'fill')).toBe('graytext');
+    get('.superui-chart__flow').classList.add('superui-chart__flow--active');
+    expect(resolveHighContrast(get('.superui-chart__flow'), 'fill')).toBe('highlight');
+  });
+
+  it('writes the empty title smaller than the title of the chart', () => {
+    render(<BarChart {...words} data={[]} x="month" y={many} />);
+    expect(resolve(get('.superui-empty-state__text > *'), 'font-size')).toContain('label-medium');
+    expect(resolve(get('.superui-chart__title'), 'font-size')).toContain('label-large');
   });
 
   it('marks the chosen point with the highlight color in high contrast', () => {

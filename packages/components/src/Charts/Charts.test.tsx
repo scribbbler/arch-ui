@@ -11,8 +11,11 @@ import {
   Histogram,
   LineChart,
   PieChart,
+  RankingChart,
+  SankeyChart,
   ScatterChart,
   Sparkline,
+  TreemapChart,
   WaterfallChart,
 } from '.';
 
@@ -43,6 +46,17 @@ const money = [
   { step: 'Rent', amount: -2200 },
   { step: 'Left over', total: true },
 ];
+const clays = [
+  { clay: 'White', family: 'Porcelain', kilos: 30 },
+  { clay: 'Speckled', family: 'Stoneware', kilos: 120 },
+  { clay: 'Dark', family: 'Stoneware', kilos: 50 },
+];
+const visits = [
+  { from: 'Website', to: 'Trial class', people: 60 },
+  { from: 'A friend', to: 'Trial class', people: 40 },
+  { from: 'Trial class', to: 'Course', people: 70 },
+  { from: 'A friend', to: 'Course', people: 10 },
+];
 const words = { title: 'Classes booked', summary: 'Wheel throwing is the most popular class.', locale: 'en-US' };
 
 const charts: [string, React.ReactElement<{ data: unknown }>][] = [
@@ -56,6 +70,9 @@ const charts: [string, React.ReactElement<{ data: unknown }>][] = [
   ['ScatterChart', <ScatterChart {...words} data={firings} x="temperature" y="hours" group="clay" name="name" />],
   ['bubble ScatterChart', <ScatterChart {...words} data={firings} x="temperature" y="hours" bubble="pieces" />],
   ['WaterfallChart', <WaterfallChart {...words} data={money} x="step" y="amount" />],
+  ['TreemapChart', <TreemapChart {...words} data={clays} x="clay" y="kilos" />],
+  ['SankeyChart', <SankeyChart {...words} data={visits} from="from" to="to" y="people" />],
+  ['RankingChart', <RankingChart {...words} data={months} x="month" y={groups} />],
 ];
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
@@ -693,6 +710,218 @@ describe('WaterfallChart', () => {
     render(<WaterfallChart {...words} data={[{ s: 'a', n: 10 }, { s: 'b', n: null }, { s: 'c', n: -30 }, { s: 'd', total: true }]} x="s" y="n" />);
     fireEvent.click(screen.getByRole('button'));
     expect(screen.getAllByRole('row').slice(1).map((row) => row.textContent)).toEqual(['a+1010', 'bNo data10', 'c-30-20', 'd-20-20']);
+  });
+});
+
+describe('TreemapChart', () => {
+  const boxes = () => all('.superui-chart__box');
+  const area = (node: Element) => Number(node.getAttribute('width')) * Number(node.getAttribute('height'));
+
+  it('sizes boxes by their number', () => {
+    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" />);
+    const [speckled, dark, white] = boxes().map(area);
+    expect(speckled / dark).toBeCloseTo(120 / 50, 0);
+    expect(dark / white).toBeCloseTo(50 / 30, 0);
+  });
+
+  it('keeps groups together, in the same color, and says which one', async () => {
+    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" group="family" unit="kg" />);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Stoneware', 'Porcelain']);
+    expect(boxes()[0].getAttribute('class')).toBe(boxes()[1].getAttribute('class'));
+    expect(boxes()[2].getAttribute('class')).not.toBe(boxes()[1].getAttribute('class'));
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(spoken()).toBe('Speckled, Stoneware, 120 kg (60%)');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(spoken()).toBe('Dark, Stoneware, 50 kg (25%)');
+    await userEvent.keyboard('{ArrowDown}');
+    expect(spoken()).toBe('White, Porcelain, 30 kg (15%)');
+  });
+
+  it('gives a group the same color when its size changes', () => {
+    const colorOf = (name: string) => screen.getByText(name).parentElement?.querySelector('rect')?.getAttribute('class');
+    const { rerender } = render(<TreemapChart {...words} data={clays} x="clay" y="kilos" group="family" />);
+    const before = colorOf('Porcelain');
+    rerender(<TreemapChart {...words} data={clays.map((row) => ({ ...row, kilos: 200 - row.kilos }))} x="clay" y="kilos" group="family" />);
+    expect(colorOf('Porcelain')).toBe(before);
+  });
+
+  it('puts the smallest groups together after eight, at the end', () => {
+    const data = Array.from({ length: 10 }, (_, i) => ({ n: `Box ${i}`, g: `Shelf ${i}`, v: i + 1 }));
+    render(<TreemapChart {...words} data={data} x="n" y="v" group="g" />);
+    const names = screen.getAllByRole('listitem').map((item) => item.textContent);
+    expect(names).toHaveLength(8);
+    expect(names.at(-1)).toBe('Other');
+    expect(boxes()).toHaveLength(10);
+  });
+
+  it('hides names that do not fit, and shows them in the details', async () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(40);
+    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" />);
+    expect(texts()).toEqual([]);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(details()).toHaveTextContent('Speckled');
+  });
+
+  it('leaves out zero, less than zero and missing numbers, but lists them', () => {
+    const data = [...clays, { clay: 'Red', kilos: 0 }, { clay: 'Buff', kilos: -5 }, { clay: 'Raku', kilos: null }];
+    render(<TreemapChart {...words} data={data} x="clay" y="kilos" group="family" groupName="Family" />);
+    expect(boxes()).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['clay', 'Family', 'kilos', 'Share']);
+    expect(screen.getAllByRole('row').slice(4).map((row) => row.textContent)).toEqual(['Red00%', 'Buff-5No data', 'RakuNo dataNo data']);
+  });
+
+  it('finds the box under the mouse', () => {
+    box(640, 240);
+    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" />);
+    point('pointerMove', 20, 100);
+    expect(details()).toHaveTextContent('Speckled120 (60%)');
+    point('pointerMove', 630, 235);
+    expect(details()).toHaveTextContent('White');
+  });
+});
+
+describe('SankeyChart', () => {
+  const chart = <SankeyChart {...words} data={visits} from="from" to="to" y="people" unit="people" />;
+  const bands = () => all('.superui-chart__flow');
+
+  it('draws a step for every name, and a band for every row', () => {
+    render(chart);
+    expect(all('.superui-chart__step')).toHaveLength(4);
+    expect(bands()).toHaveLength(4);
+    expect(texts('.superui-chart__label--name').sort()).toEqual(['A friend', 'Course', 'Trial class', 'Website']);
+  });
+
+  it('moves between steps with up and down, and through their bands with left and right', async () => {
+    render(chart);
+    await userEvent.tab();
+    await userEvent.tab();
+    const said: (string | null | undefined)[] = [];
+    for (let i = 0; i < 4; i++) {
+      said.push(spoken());
+      await userEvent.keyboard('{ArrowDown}');
+    }
+    expect(said.slice(0, 2).sort()).toEqual(['A friend, 50 people', 'Website, 60 people']);
+    expect(said.slice(2)).toEqual(['Trial class, In 100 people, Out 70 people', 'Course, 80 people']);
+    await userEvent.keyboard('{ArrowUp}{ArrowRight}');
+    expect(spoken()).toBe('Trial class to Course, 70 people, 70% of Trial class');
+    expect(all('.superui-chart__flow--active')).toHaveLength(1);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(all('.superui-chart__flow--active')).toHaveLength(3);
+    expect(plot()).toHaveAccessibleDescription(/bands that leave a step/);
+  });
+
+  it('leaves out what goes back to an earlier step, and says so', () => {
+    const data = [...visits, { from: 'Course', to: 'Website', people: 5 }, { from: 'Course', to: 'Course', people: 3 }];
+    render(<SankeyChart {...words} data={data} from="from" to="to" y="people" />);
+    expect(bands()).toHaveLength(4);
+    expect(screen.getByText('2 flows go back to earlier steps. See them in the table.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getAllByRole('row')).toHaveLength(7);
+  });
+
+  it('adds up rows with the same steps, and skips rows without a step or an amount', () => {
+    const data = [
+      { from: 'a', to: 'b', people: 1 },
+      { from: 'a', to: 'b', people: 2 },
+      { from: 'a', people: 4 },
+      { from: 'a', to: 'c', people: 0 },
+      { from: 'a', to: 'd', people: null },
+    ];
+    render(<SankeyChart {...words} data={data} from="from" to="to" y="people" defaultView="table" />);
+    expect(screen.getAllByRole('row')).toHaveLength(6);
+    fireEvent.click(screen.getByRole('button'));
+    expect(bands()).toHaveLength(1);
+    expect(texts('.superui-chart__label--number')).toEqual(['3', '3']);
+  });
+
+  it('finds a step and a band under the mouse, and nothing between them', () => {
+    box(640, 240);
+    render(<SankeyChart {...words} data={[{ from: 'a', to: 'b', people: 3 }, { from: 'c', to: 'd', people: 3 }]} from="from" to="to" y="people" />);
+    point('pointerMove', 4, 50);
+    expect(details()).toHaveTextContent(/^a3$/);
+    point('pointerMove', 300, 50);
+    expect(details()).toHaveTextContent('a to b');
+    point('pointerMove', 300, 120);
+    expect(details()).not.toBeInTheDocument();
+  });
+
+  it('gets taller for many steps, so that names do not touch', () => {
+    const data = Array.from({ length: 30 }, (_, i) => ({ from: `Step ${i}`, to: 'All', people: 1 }));
+    render(<SankeyChart {...words} data={data} from="from" to="to" y="people" />);
+    expect(Number(plot().querySelector('svg')?.getAttribute('height'))).toBeGreaterThan(900);
+    expect(texts('.superui-chart__label--name')).toHaveLength(31);
+  });
+});
+
+describe('RankingChart', () => {
+  const data = [
+    { month: '2026-01', wheel: 30, hand: 22, glazing: 12 },
+    { month: '2026-02', wheel: 34, hand: 34, glazing: null },
+    { month: '2026-03', wheel: 33, hand: 38, glazing: 14 },
+  ];
+  const three = [...groups, { key: 'glazing', name: 'Glazing' }];
+  const cells = () => screen.getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
+  const chart = <RankingChart {...words} data={data} x="month" y={three} unit="bookings" />;
+
+  it('works out the places, with ties and gaps', () => {
+    render(React.cloneElement(chart, { defaultView: 'table' }));
+    expect(cells()).toEqual([
+      ['1 (30)', '2 (22)', '3 (12)'],
+      ['1, tied (34)', '1, tied (34)', 'No data'],
+      ['2 (33)', '1 (38)', '3 (14)'],
+    ]);
+  });
+
+  it('puts the lowest number first when asked', () => {
+    render(<RankingChart {...words} data={data} x="month" y={three} order="least-first" defaultView="table" />);
+    expect(cells()[0]).toEqual(['3 (30)', '2 (22)', '1 (12)']);
+  });
+
+  it('takes places as they are, and none before the first', () => {
+    render(<RankingChart {...words} data={[{ d: 'a', x: 1, y: 2 }, { d: 'b', x: 3, y: 0 }]} x="d" y={['x', 'y']} order="given" defaultView="table" />);
+    expect(cells()).toEqual([['1', '2'], ['3', 'No data']]);
+  });
+
+  it('has number 1 at the top, and names at both ends', () => {
+    render(chart);
+    expect(texts('.superui-chart__label--number')).toEqual(['1', '2', '3']);
+    const heights = all('.superui-chart__label--number').map((label) => Number(label.getAttribute('y')));
+    expect(heights).toEqual([...heights].sort((a, b) => a - b));
+    expect(texts('.superui-chart__label--end')).toEqual(['Wheel', 'Hand building', 'Glazing', 'Hand building', 'Wheel', 'Glazing']);
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  });
+
+  it('shows a legend when names are cut', () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+    render(chart);
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+  });
+
+  it('draws tied dots next to each other, not on top', () => {
+    render(chart);
+    const places = all('.superui-chart__dot').map((dot) => dot.getAttribute('transform'));
+    expect(new Set(places).size).toBe(places.length);
+  });
+
+  it('stops a line at a gap', () => {
+    render(chart);
+    expect(all('.superui-chart__line').map((line) => (line.getAttribute('d')?.match(/M/g) ?? []).length)).toEqual([1, 1, 0]);
+    expect(all('.superui-chart__dot')).toHaveLength(8);
+  });
+
+  it('says the place, how many there are, and the number', async () => {
+    render(chart);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(spoken()).toBe('January 2026, Wheel, place 1 of 3, 30 bookings');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(spoken()).toBe('February 2026, Wheel, place 1 of 2, tied, 34 bookings');
+    await userEvent.keyboard('{ArrowUp}{ArrowDown}{ArrowDown}');
+    expect(spoken()).toBe('February 2026, Glazing, No data');
+    expect(details()?.querySelector('.superui-chart__details-row--active')).toHaveTextContent('GlazingNo data');
   });
 });
 

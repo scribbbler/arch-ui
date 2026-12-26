@@ -242,6 +242,10 @@
   stroke-width: var(--border-width-divider);
 }
 
+.superui-chart__line--chosen {
+  stroke-width: calc(2 * var(--chart-line-width));
+}
+
 .superui-chart__wash {
   fill: var(--superui-chart-color);
   fill-opacity: var(--chart-area-opacity);
@@ -292,6 +296,40 @@
   fill: none;
   stroke: var(--chart-pointer-line);
   stroke-width: var(--chart-gap);
+}
+
+.superui-chart__chosen--box {
+  /* Black on a black box doesn't show, so there is a clear line inside the dark one. */
+  outline: var(--chart-gap) solid var(--chart-surface);
+  outline-offset: calc(-2 * var(--chart-gap));
+}
+
+/* ─── Flow chart: steps and bands ────────────────────────────────────────────── */
+
+/* The clear edge shows where one band ends and the next begins, also where they cross. */
+.superui-chart__flow {
+  fill: var(--chart-flow);
+  stroke: var(--chart-surface);
+  stroke-width: var(--chart-gap);
+}
+
+.superui-chart__step {
+  fill: var(--chart-step);
+}
+
+.superui-chart__flow--active,
+.superui-chart__step--active {
+  fill: var(--chart-single);
+}
+
+/* ─── Words on a color ───────────────────────────────────────────────────────── */
+
+.superui-chart__plate {
+  fill: var(--chart-surface);
+}
+
+.superui-chart__label--strong {
+  font-weight: var(--typography-emphasis-medium);
 }
 
 .superui-chart__empty-ring {
@@ -500,6 +538,12 @@
   place-content: center;
 }
 
+/* Smaller than the title of the chart. */
+.superui-chart .superui-chart__state--empty .superui-empty-state__text > :first-child {
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
+}
+
 /* ─── Sparkline ──────────────────────────────────────────────────────────────── */
 
 .superui-sparkline {
@@ -584,6 +628,28 @@
     fill: none;
     stroke: Highlight;
     stroke-width: var(--chart-gap);
+  }
+
+  .superui-chart__flow {
+    fill: GrayText;
+    stroke: Canvas;
+  }
+
+  .superui-chart__step {
+    fill: CanvasText;
+  }
+
+  .superui-chart__flow--active,
+  .superui-chart__step--active {
+    fill: Highlight;
+  }
+
+  .superui-chart__plate {
+    fill: Canvas;
+  }
+
+  .superui-chart__chosen--box {
+    outline-color: Canvas;
   }
 
   .superui-chart__empty-ring {

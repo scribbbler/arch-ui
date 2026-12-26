@@ -884,6 +884,9 @@
   --chart-bar-max-size: var(--size-slot-xsmall);
   --chart-row-size: var(--size-slot-xsmall);
   --chart-dot-size: var(--size-mark-medium);
+  --chart-step-size: var(--size-mark-large);
+  --chart-step: var(--color-text-default);
+  --chart-flow: var(--color-chart-rest);
   --chart-height-small: var(--size-column-small);
   --chart-height-medium: var(--size-container-xsmall);
   --chart-height-large: var(--size-container-small);

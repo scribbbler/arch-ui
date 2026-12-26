@@ -12,7 +12,7 @@ import {
   tickCount,
 } from './Axis';
 import { ChartFrame, mergeLabels, type ChartBaseProps } from './ChartFrame';
-import { readCell, toLegend, toNumber, toSeries, type ChartRow } from './data';
+import { readCell, readText, toLegend, toNumber, toSeries, type ChartRow } from './data';
 import { useNumbers, type ChartNumberFormat } from './format';
 import type { Drawing } from './Plot';
 import { linearScale, niceTicks } from './scales';
@@ -57,8 +57,6 @@ interface Item {
   row: number;
 }
 
-const textOf = (value: unknown) => (typeof value === 'string' || typeof value === 'number' ? String(value) : '');
-
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -93,8 +91,8 @@ export const ScatterChart = forwardRef<HTMLElement, ScatterChartProps>(function 
     x: toNumber(readCell(row, x)),
     y: toNumber(readCell(row, y)),
     amount: bubble ? toNumber(readCell(row, bubble)) : null,
-    name: name ? textOf(readCell(row, name)) : '',
-    group: group ? textOf(readCell(row, group)) : '',
+    name: name ? readText(row, name) : '',
+    group: group ? readText(row, group) : '',
     row: i,
   }));
   /* Not [...new Set()]: some builds compile that to code that doesn't work. */
