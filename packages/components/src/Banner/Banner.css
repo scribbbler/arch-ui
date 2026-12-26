@@ -108,6 +108,44 @@
   padding-inline-end: var(--banner-padding);
 }
 
+.superui-banner__beside {
+  display: flex;
+  align-items: center;
+  gap: var(--banner-gap);
+  min-inline-size: 0;
+}
+
+/* A narrow window has no room for actions beside the text, so there they go under it. */
+@media (width < 600px) {
+  .superui-banner:has(.superui-banner__beside) {
+    grid-template-columns: min-content minmax(0, 1fr) min-content;
+  }
+
+  .superui-banner__trailing:has(.superui-banner__beside),
+  .superui-banner__trailing-button:has(.superui-banner__beside) {
+    display: contents;
+  }
+
+  .superui-banner__beside {
+    grid-area: 2 / 2 / auto / -1;
+    flex-wrap: wrap;
+    gap: var(--spacing-component-xs);
+    /* Lines the first word up with the text above. */
+    padding-inline: calc(var(--banner-gap) - var(--spacing-component-sm)) var(--banner-padding);
+    margin-block: calc(var(--spacing-component-xs) - var(--banner-padding)) calc(var(--banner-padding) - var(--spacing-component-xs));
+  }
+
+  .superui-banner__message:first-child + .superui-banner__trailing .superui-banner__beside {
+    padding-inline-start: calc(var(--banner-padding) - var(--spacing-component-sm));
+  }
+
+  .superui-banner .superui-banner__beside + .superui-banner__close {
+    grid-area: 1 / 3;
+    margin-block-start: var(--banner-padding);
+    margin-inline-end: var(--banner-padding);
+  }
+}
+
 /* ─── Action button ───────────────────────────────────────────────────────────── */
 
 .superui-banner .superui-banner__action {

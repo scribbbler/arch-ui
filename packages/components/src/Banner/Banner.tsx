@@ -37,7 +37,7 @@ export interface BannerProps {
   secondaryActionText?: string;
   /** Callback fired when the second action button is clicked. */
   onSecondaryAction?: () => void;
-  /** Where the actions go: next to the text, or under it. Defaults to 'beside'. */
+  /** Where the actions go: next to the text, or under it. A narrow screen has them under it. Defaults to 'beside'. */
   actionPlacement?: 'beside' | 'below';
   /** When provided, a dismiss button is rendered. */
   onClose?: () => void;
@@ -131,7 +131,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
       {(hasActionsBeside || onClose) && (
         <div className="superui-banner__trailing">
           <div className="superui-banner__trailing-button">
-            {hasActionsBeside && actionButtons}
+            {hasActionsBeside && <div className="superui-banner__beside">{actionButtons}</div>}
             {onClose && (
               <Button
                 kind="tertiary"

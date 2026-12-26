@@ -68,6 +68,44 @@ describe.each(['light', 'dark'] as const)('Banner contrast in the %s theme', (th
   });
 });
 
+describe('Banner in a narrow window', () => {
+  const inWindow = (isNarrow: boolean) => createStyleResolver(['Button/Button.css', 'Banner/Banner.css'], { queries: { '(width < 600px)': isNarrow } });
+  const view = (
+    <Banner title="Kiln 2 is closed" actionText="See dates" onAction={() => undefined} onClose={() => undefined}>
+      We are fixing it.
+    </Banner>
+  );
+  const read = (resolve: typeof resolveStyle, name: string) => {
+    const button = screen.getByRole('button', { name });
+    return resolve(name === 'Dismiss banner' ? button : (button.parentElement as Element), 'grid-area').split(' / ').slice(0, 2);
+  };
+
+  it('puts the action under the text, and keeps the close button beside it', () => {
+    render(view);
+    const narrow = inWindow(true);
+    expect(resolveCells(narrow)).toEqual(['contents', 'contents']);
+    expect(read(narrow, 'See dates')).toEqual(['2', '2']);
+    expect(read(narrow, 'Dismiss banner')).toEqual(['1', '3']);
+  });
+
+  it('keeps both beside the text in a wide one', () => {
+    render(view);
+    const wide = inWindow(false);
+    expect(resolveCells(wide)).toEqual(['flex', 'flex']);
+    expect(read(wide, 'See dates')).toEqual(['']);
+  });
+
+  it('leaves a banner without actions as it is', () => {
+    render(<Banner onClose={() => undefined}>Message</Banner>);
+    expect(resolveCells(inWindow(true))).toEqual(['flex', 'flex']);
+  });
+
+  const resolveCells = (resolve: typeof resolveStyle) =>
+    ['.superui-banner__trailing', '.superui-banner__trailing-button'].map((cell) =>
+      resolve(document.querySelector(cell) as Element, 'display')
+    );
+});
+
 describe('Banner focus ring', () => {
   it('shows exactly one ring on its close button, whichever way Button draws its own', () => {
     render(<Banner onClose={() => undefined}>Message</Banner>);
