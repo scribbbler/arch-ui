@@ -8,6 +8,7 @@ status: "Draft"
 hide_title: true
 ---
 
+import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
@@ -40,7 +41,7 @@ export const Photos = () => {
 };
 export const nothing = () => {};
 export const OnePhoto = () => {
-  const [items, setItems] = React.useState([{ id: '1', name: 'celadon-cup.jpg', size: 1400000 }]);
+  const [items, setItems] = useState([{ id: '1', name: 'celadon-cup.jpg', size: 1400000 }]);
   return (
     <FileUpload
       accept="image/*"
