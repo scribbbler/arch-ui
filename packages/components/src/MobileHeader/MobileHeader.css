@@ -41,6 +41,11 @@
   min-inline-size: var(--size-control-medium);
 }
 
+/* Without a back button, the title starts where the page and the large title do. */
+.superui-mobile-header .superui-mobile-header__start--empty {
+  min-inline-size: var(--spacing-component-lg);
+}
+
 .superui-mobile-header__back {
   display: inline-flex;
   align-items: center;
@@ -163,7 +168,7 @@
   pointer-events: none;
 }
 
-.superui-mobile-header--floating .superui-mobile-header__start {
+.superui-mobile-header.superui-mobile-header--floating .superui-mobile-header__start {
   min-inline-size: 0;
 }
 

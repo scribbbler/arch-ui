@@ -108,7 +108,7 @@ const MobileHeader = forwardRef<HTMLElement, MobileHeaderProps>(
     }, [isLarge]);
 
     const start = (
-      <div className="superui-mobile-header__start">
+      <div className={`superui-mobile-header__start${onBack ? '' : ' superui-mobile-header__start--empty'}`}>
         {onBack && (
           <button
             type="button"
