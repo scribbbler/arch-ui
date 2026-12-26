@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findWords } from './check-examples.mjs';
+import { checkAgentFiles, findWords } from './check-examples.mjs';
 
 const words = (text) => findWords(text).map(({ word }) => word.toLowerCase());
 
@@ -19,4 +19,9 @@ test('finds a wheel people book, not one they turn', () => {
 
 test('leaves real words alone', () => {
   assert.deepEqual(words('Open Storybook in Visual Studio Code. tokens-studio.json. A potential spot, claypool, throws an error.'), []);
+});
+
+test('looks through the generated files for AI agents', () => {
+  assert.deepEqual(checkAgentFiles({ 'llms/Table.txt': 'Table\n\nFilter by Kiln' }), ['generated llms/Table.txt:3  Kiln']);
+  assert.deepEqual(checkAgentFiles(), []);
 });

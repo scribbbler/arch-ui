@@ -6,12 +6,17 @@
  * The words are in FORBIDDEN. `node scripts/check-examples.mjs` looks through every tracked file
  * of the folders below. Pass other folders to look there instead.
  *
+ * It also makes the text files for AI agents, `llms.txt` and `llms/Button.txt`, the way the docs
+ * site does, and looks through those. They come from the manifests and the tokens, so build the
+ * tokens first. Titles of docs pages are the only part that is left out.
+ *
  * Not checked: decision records and changelogs, because they are history.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createLlmsFiles } from '../apps/docs/site/llms-text.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDERS = ['packages', 'apps/storybook', '.changeset', 'README.md', 'llms.txt'];
@@ -42,15 +47,20 @@ export function findWords(text) {
   return found;
 }
 
+const report = (file, text) => findWords(`${file}\n${text}`).map(({ line, word }) => `${file}${line > 1 ? `:${line - 1}` : ''}  ${word}`);
+
+/** The words in the files for AI agents. A fix belongs in the manifest or in llms.txt. */
+export function checkAgentFiles(files = createLlmsFiles([], 'https://example.com')) {
+  return Object.entries(files).flatMap(([file, text]) => report(`generated ${file}`, text));
+}
+
 export function checkFiles(folders = FOLDERS) {
   const files = execFileSync('git', ['ls-files', '-z', '--', ...folders], { cwd: root, encoding: 'utf8', maxBuffer: 1e8 });
-  return files.split('\0').filter((file) => file && !SKIPPED.test(file)).flatMap((file) =>
-    findWords(`${file}\n${readFileSync(join(root, file), 'utf8')}`).map(({ line, word }) => `${file}${line > 1 ? `:${line - 1}` : ''}  ${word}`)
-  );
+  return files.split('\0').filter((file) => file && !SKIPPED.test(file)).flatMap((file) => report(file, readFileSync(join(root, file), 'utf8')));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const problems = checkFiles(process.argv.length > 2 ? process.argv.slice(2) : undefined);
+  const problems = [...checkFiles(process.argv.length > 2 ? process.argv.slice(2) : undefined), ...checkAgentFiles()];
   if (problems.length) {
     console.error(`${problems.join('\n')}\n\n${problems.length} words from the old pottery examples. Use an everyday example, such as an order, a file or a team.`);
     process.exitCode = 1;
