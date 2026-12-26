@@ -137,7 +137,8 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   const [value, setValue] = useKeptValue<Date | null>(
     valueProp === undefined && defaultValue === undefined ? null : valueProp,
     defaultValue ?? null,
-    onChange
+    onChange,
+    null
   );
 
   const wrapperRef = useRef<HTMLDivElement>(null);

@@ -330,6 +330,8 @@ export {
 export {
   TimezonePicker,
   DEFAULT_TIMEZONE_PICKER_LABELS,
+  type TimezoneList,
+  type TimezoneOption,
   type TimezonePickerLabels,
   type TimezonePickerProps,
   type TimezonePickerSize,

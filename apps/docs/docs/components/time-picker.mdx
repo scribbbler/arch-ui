@@ -93,6 +93,12 @@ If people are in different places, add a time zone. Its name and its offset stan
   <Field label="Time zone" id="tp-zone"><Kept as={TimezonePicker} id="tp-zone" start="America/New_York" clearable date={new Date(Date.UTC(2026, 6, 15))} /></Field>
 </Demo>
 
+The list has the zones that people use most. It can also have every zone in the world, or only yours. Short names such as EST help people who know them.
+
+<Demo>
+  <Field label="Your time zone, from the whole world" id="tp-all"><TimezonePicker id="tp-all" defaultValue="Asia/Tokyo" zones="all" showShortNames date={new Date(Date.UTC(2026, 6, 15))} /></Field>
+</Demo>
+
 ## Watch out for
 
 - **A long list is slow.** Keep steps at 15 minutes or more. People can type the rest.
@@ -136,7 +142,8 @@ export function ClassStart() {
 <h2 id="rules">Rules</h2>
 
 - Always give the field a label. In a [form field](/components/form-field), `FormLabel` is enough. Without one, use `htmlFor` or `aria-label`.
-- Keep the value in your app. The field doesn't remember it.
+- Keep the value in your app, or set `defaultValue`. Without either, the field doesn't remember it.
+- Save the id of a time zone, such as `'Asia/Kolkata'`. Names and offsets change.
 - Set `date` on a `TimezonePicker` when the moment isn't now.
 - Check the time on your server too.
 
@@ -176,6 +183,9 @@ export function ClassStart() {
 | `id` | `string` | | For the `htmlFor` of a label |
 | `value` | `string \| null` | `null` | Kept by your app |
 | `onChange` | `(zone) => void` | | Called with the zone, or `null` |
+| `defaultValue` | `string \| null` | | The zone at the start, for a field that keeps its own |
+| `zones` | `'common' \| 'all' \| (string \| { id, label })[]` | `'common'` | The 31 most used, every zone, or your own |
+| `showShortNames` | `boolean` | `false` | EST or CET, before the offset |
 | `date` | `Date` | Now | The moment that the offsets are for |
 | `locale` | `string` | | Language for the names |
 | `clearable` | `boolean` | `false` | A button that empties the field |
@@ -198,7 +208,10 @@ It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading
 
 - An end time is on the same day as its start.
 - With `deviceControl`, the device decides between 12 and 24 hours, and there are no error words or lengths.
-- `TimezonePicker` lists the most used zones. It shows any other zone that you set.
+- Without `zones`, `TimezonePicker` lists the 31 most used. It shows any other zone that you set.
+- About half of all zones have no short name. They show only the offset. Some names are used twice: IST is in India and in Israel.
+- A browser from before 2022 doesn't know every zone. `zones="all"` then shows the 31.
+- `onChange` gives the newer name of a place, such as `'Europe/Kyiv'`, in every browser.
 - Without a `locale`, zones have English names.
 
 <h2 id="accessibility">Accessibility</h2>
@@ -217,7 +230,7 @@ It also takes `size`, `disabled`, `readOnly`, `complete`, `incomplete`, `loading
 <h2 id="release-notes">Release notes</h2>
 
 - Not released yet, for `Timepicker`: `minTime`, `maxTime`, `startTime`, `allowTyping`, `deviceControl`, `clearable`, `readOnly` and `labels`.
-- Not released yet, for `TimezonePicker`: `locale`, `clearable`, `readOnly`, `labels` and zones that aren't in the list.
+- Not released yet, for `TimezonePicker`: `zones`, `showShortNames`, `defaultValue`, `locale`, `clearable`, `readOnly`, `labels` and zones that aren't in the list.
 
 </TabItem>
 </Tabs>

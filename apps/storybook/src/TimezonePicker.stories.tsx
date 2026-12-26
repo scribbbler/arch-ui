@@ -52,3 +52,15 @@ export const Disabled: Story = {
 export const French: Story = {
   args: { locale: 'fr', clearable: true, value: 'Europe/Paris', 'aria-label': 'Fuseau horaire' },
 };
+
+export const EveryZone: Story = {
+  args: { zones: 'all', showShortNames: true, defaultValue: 'Asia/Tokyo', 'aria-label': 'Timezone' },
+};
+
+export const YourOwnZones: Story = {
+  args: {
+    zones: [{ id: 'Europe/Lisbon', label: 'Lisbon studio' }, { id: 'Asia/Tokyo', label: 'Tokyo studio' }],
+    defaultValue: 'Europe/Lisbon',
+    'aria-label': 'Timezone',
+  },
+};

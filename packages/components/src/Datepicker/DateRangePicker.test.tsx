@@ -210,3 +210,16 @@ describe('DateRangePicker', () => {
     expect(renderToString(<DateRangePicker aria-label="A" />)).toContain('Start date');
   });
 });
+
+it.each([
+  ['Datepicker', <Datepicker aria-label="A" value={march(4)} />, <Datepicker aria-label="A" defaultValue={march(9)} />],
+  [
+    'DateRangePicker',
+    <DateRangePicker aria-label="A" value={{ start: march(4), end: march(5) }} />,
+    <DateRangePicker aria-label="A" />,
+  ],
+])('empties a %s when the app takes its value away', (_, before, after) => {
+  const { rerender } = render(before);
+  rerender(after);
+  document.querySelectorAll('input').forEach((input) => expect(input).toHaveValue(''));
+});

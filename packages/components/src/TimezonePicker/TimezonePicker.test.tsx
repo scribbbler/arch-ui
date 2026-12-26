@@ -309,3 +309,81 @@ describe('TimezonePicker — languages, other zones and clearing', () => {
     expect(ref.current).toBe(screen.getByRole('combobox'));
   });
 });
+
+/* ─── Which zones ────────────────────────────────────────────────────────────── */
+
+describe('TimezonePicker — zones', () => {
+  const july = new Date('2025-07-15T12:00:00Z');
+  const open = () => userEvent.click(screen.getByRole('combobox'));
+  const rows = () => screen.getAllByRole('option').map((row) => row.textContent);
+
+  it('lists 31 zones, or every zone the browser knows', async () => {
+    const { unmount } = render(<TimezonePicker aria-label="Timezone" date={july} />);
+    await open();
+    expect(rows()).toHaveLength(31);
+    unmount();
+    render(<TimezonePicker aria-label="Timezone" date={july} zones="all" />);
+    await open();
+    expect(rows().length).toBeGreaterThan(400);
+    expect(new Set(rows()).size).toBe(rows().length);
+    await userEvent.keyboard('buenos');
+    expect(rows()).toEqual(['Buenos AiresUTC-03:00']);
+  });
+
+  it('gives the newer spelling of a place, whatever the browser calls it', async () => {
+    const list = vi.spyOn(Intl, 'supportedValuesOf').mockReturnValue(['Asia/Calcutta', 'Asia/Saigon', 'Europe/Kiev']);
+    vi.resetModules();
+    const { TimezonePicker: Fresh } = await import('./TimezonePicker');
+    const onChange = vi.fn();
+    render(<Fresh aria-label="Timezone" date={july} zones="all" onChange={onChange} />);
+    await open();
+    expect(rows()).toHaveLength(33);
+    await userEvent.keyboard('kyiv{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenCalledWith('Europe/Kyiv');
+    list.mockRestore();
+  });
+
+  it('knows an older spelling that the app still has', async () => {
+    render(<TimezonePicker aria-label="Timezone" date={july} value="Asia/Calcutta" />);
+    expect(screen.getByRole('combobox')).toHaveValue('Mumbai, Kolkata (UTC+05:30)');
+    await open();
+    expect(rows()).toHaveLength(31);
+    expect(screen.getByRole('option', { selected: true })).toHaveTextContent('Mumbai, Kolkata');
+  });
+
+  it('lists only your own zones, with your own names, and skips what is not a zone', async () => {
+    render(
+      <TimezonePicker
+        aria-label="Timezone"
+        date={july}
+        zones={['Asia/Tokyo', { id: 'Europe/Lisbon', label: 'Our studio' }, 'Europe/Oslo', 'Moon/Base']}
+      />
+    );
+    await open();
+    expect(rows()).toEqual(['Our studioUTC+01:00', 'OsloUTC+02:00', 'TokyoUTC+09:00']);
+  });
+
+  it('shows and finds short names, for the season', async () => {
+    const { rerender } = render(<TimezonePicker aria-label="Timezone" showShortNames date={july} value="America/New_York" />);
+    expect(screen.getByRole('combobox')).toHaveValue('Eastern Time (US) (EDT, UTC-04:00)');
+    rerender(<TimezonePicker aria-label="Timezone" showShortNames date={new Date('2025-01-15T12:00:00Z')} value="America/New_York" />);
+    expect(screen.getByRole('combobox')).toHaveValue('Eastern Time (US) (EST, UTC-05:00)');
+    await open();
+    await userEvent.keyboard('jst');
+    expect(rows()).toEqual(['TokyoJST, UTC+09:00']);
+    await userEvent.clear(screen.getByRole('combobox'));
+    await userEvent.keyboard('caracas');
+    expect(rows()).toEqual(['CaracasUTC-04:00']);
+  });
+
+  it('can keep its own timezone, and empties when the app takes it away', async () => {
+    const { unmount } = render(<TimezonePicker aria-label="Timezone" date={july} defaultValue="Asia/Tokyo" />);
+    await open();
+    await userEvent.keyboard('dubai{ArrowDown}{Enter}');
+    expect(screen.getByRole('combobox')).toHaveValue('Dubai (UTC+04:00)');
+    unmount();
+    const { rerender } = render(<TimezonePicker aria-label="Timezone" value="Asia/Tokyo" />);
+    rerender(<TimezonePicker aria-label="Timezone" />);
+    expect(screen.getByRole('combobox')).toHaveValue('');
+  });
+});

@@ -72,7 +72,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   { value: valueProp, defaultValue = null, onChange, quickChoices, ...props },
   ref
 ) {
-  const [value, setValue] = useKeptValue<Date | null>(valueProp, defaultValue, onChange as (date: Date | null) => void);
+  const [value, setValue] = useKeptValue<Date | null>(valueProp, defaultValue, onChange as (date: Date | null) => void, null);
   const { view, className, rest } = splitProps(props);
   return (
     <div ref={ref} className={className} role="group" {...rest}>
@@ -99,7 +99,7 @@ const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(function Ra
   { value: valueProp, defaultValue = NO_RANGE, onChange, quickChoices, ...props },
   ref
 ) {
-  const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange);
+  const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange, NO_RANGE);
   const { view, className, rest } = splitProps(props);
   return (
     <div ref={ref} className={className} role="group" {...rest}>

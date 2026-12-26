@@ -7,7 +7,9 @@ import { Spinner } from '../Spinner';
 import { useTopLayer } from '../top-layer/useTopLayer';
 import { useField, type PassedFieldProps } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useKeptValue } from '../Calendar';
 import { TypedField } from '../typed-field/TypedField';
+import { getChosen, getEntries, getNewId, type TimezoneEntry, type TimezoneList } from './zones';
 import './TimezonePicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -19,6 +21,8 @@ export interface TimezonePickerProps {
   id?: string;
   /** The currently selected IANA timezone identifier (e.g. 'America/New_York'). */
   value?: string | null;
+  /** The timezone at the start, for a field that keeps its own. Use null to start empty. */
+  defaultValue?: string | null;
   /** Callback fired when a timezone is selected. */
   onChange?: (tz: string | null) => void;
   /**
@@ -26,6 +30,13 @@ export interface TimezonePickerProps {
    * offset for daylight saving. Defaults to now.
    */
   date?: Date;
+  /**
+   * What is in the list: 'common' has the 31 that people use most, and 'all' has every timezone.
+   * Or give your own ids, with a label if you like. Defaults to 'common'.
+   */
+  zones?: TimezoneList;
+  /** Shows the short name too, such as EST, for places that have one. Defaults to false. */
+  showShortNames?: boolean;
   /** The language for the names of time zones, such as `fr`. Without it they are in English. */
   locale?: string;
   /** Shows a button that empties the field. */
@@ -68,96 +79,10 @@ export const DEFAULT_TIMEZONE_PICKER_LABELS: TimezonePickerLabels = {
   clear: 'Clear the timezone',
 };
 
-/* ─── Timezone data ──────────────────────────────────────────────────────────── */
+/* ─── Helpers ────────────────────────────────────────────────────────────────── */
 
-/* The offsets are worked out for a date, because most of these places change theirs during the year. */
-const TIMEZONES = [
-  { id: 'Pacific/Midway', label: 'Midway Island' },
-  { id: 'Pacific/Honolulu', label: 'Hawaii' },
-  { id: 'America/Anchorage', label: 'Alaska' },
-  { id: 'America/Los_Angeles', label: 'Pacific Time (US)' },
-  { id: 'America/Denver', label: 'Mountain Time (US)' },
-  { id: 'America/Chicago', label: 'Central Time (US)' },
-  { id: 'America/New_York', label: 'Eastern Time (US)' },
-  { id: 'America/Caracas', label: 'Caracas' },
-  { id: 'America/Halifax', label: 'Atlantic Time (Canada)' },
-  { id: 'America/St_Johns', label: 'Newfoundland' },
-  { id: 'America/Sao_Paulo', label: 'Sao Paulo' },
-  { id: 'Atlantic/South_Georgia', label: 'Mid-Atlantic' },
-  { id: 'Atlantic/Azores', label: 'Azores' },
-  { id: 'UTC', label: 'UTC' },
-  { id: 'Europe/London', label: 'London' },
-  { id: 'Europe/Berlin', label: 'Berlin, Frankfurt' },
-  { id: 'Europe/Paris', label: 'Paris, Madrid' },
-  { id: 'Africa/Cairo', label: 'Cairo' },
-  { id: 'Europe/Istanbul', label: 'Istanbul' },
-  { id: 'Europe/Moscow', label: 'Moscow' },
-  { id: 'Asia/Dubai', label: 'Dubai' },
-  { id: 'Asia/Kolkata', label: 'Mumbai, Kolkata' },
-  { id: 'Asia/Kathmandu', label: 'Kathmandu' },
-  { id: 'Asia/Dhaka', label: 'Dhaka' },
-  { id: 'Asia/Bangkok', label: 'Bangkok, Jakarta' },
-  { id: 'Asia/Shanghai', label: 'Beijing, Shanghai' },
-  { id: 'Asia/Singapore', label: 'Singapore' },
-  { id: 'Asia/Tokyo', label: 'Tokyo' },
-  { id: 'Australia/Sydney', label: 'Sydney' },
-  { id: 'Pacific/Noumea', label: 'Noumea' },
-  { id: 'Pacific/Auckland', label: 'Auckland' },
-];
-
-interface TimezoneEntry {
-  id: string;
-  label: string;
-  /** Written as UTC-05:00. */
-  offset: string;
-}
-
-const formatters = new Map<string, Intl.DateTimeFormat>();
-
-/** The offset of a place at one moment, from the browser's own time zone data. */
-function getOffset(id: string, time: number) {
-  let formatter = formatters.get(id);
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat('en-US', { timeZone: id, timeZoneName: 'longOffset' });
-    formatters.set(id, formatter);
-  }
-  /* GMT-05:00, or only GMT when there is no difference. */
-  const name = formatter.formatToParts(time).find((part) => part.type === 'timeZoneName')?.value ?? '';
-  const [sign, hours, minutes] = name.match(/[+-]|\d+/g) ?? ['+', '00', '00'];
-  return {
-    offset: `UTC${sign}${hours}:${minutes}`,
-    minutes: (Number(hours) * 60 + Number(minutes)) * (sign === '-' ? -1 : 1),
-  };
-}
-
-/** The place in the id of a timezone, such as "New York". */
-const getPlace = (id: string) => id.split('/').at(-1)?.replace(/_/g, ' ') ?? id;
-
-/** The name of a timezone in a language, with its place: "heure de l’Est nord-américain, New York". */
-function getName(id: string, locale: string, time: number) {
-  const name = new Intl.DateTimeFormat(locale, { timeZone: id, timeZoneName: 'longGeneric' })
-    .formatToParts(time)
-    .find((part) => part.type === 'timeZoneName')?.value;
-  return [name, getPlace(id)].filter(Boolean).join(', ');
-}
-
-/** False for something that isn't a timezone, which the browser refuses. */
-function isTimezone(id: string) {
-  try {
-    return Boolean(new Intl.DateTimeFormat('en-US', { timeZone: id }));
-  } catch {
-    return false;
-  }
-}
-
-/** Every timezone with its offset at that moment, from west to east. Also the chosen one, if the list lacks it. */
-const getEntries = (time: number, value: string | null, locale?: string): TimezoneEntry[] => {
-  const isExtra = value !== null && !TIMEZONES.some(({ id }) => id === value) && isTimezone(value);
-  const zones = isExtra ? [...TIMEZONES, { id: value, label: getPlace(value) }] : TIMEZONES;
-  return zones
-    .map(({ id, label }) => ({ id, label: locale ? getName(id, locale, time) : label, ...getOffset(id, time) }))
-    .sort((a, b) => a.minutes - b.minutes);
-};
+/** "EST, UTC-05:00", or the offset alone. */
+const getDetail = ({ shortName, offset }: TimezoneEntry) => (shortName ? `${shortName}, ${offset}` : offset);
 
 const neverChanges = () => () => undefined;
 
@@ -188,9 +113,12 @@ const skeletonHeights = {
  */
 const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function TimezonePicker(
   {
-    value = null,
+    value: valueProp,
+    defaultValue,
     onChange,
     date,
+    zones = 'common',
+    showShortNames = false,
     locale,
     clearable = false,
     labels,
@@ -207,6 +135,15 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   ref
 ) {
   const given = rest as PassedFieldProps;
+  const [keptValue, setValue] = useKeptValue<string | null>(
+    /* Without a value and a default value the field stays empty, as it always has. */
+    valueProp === undefined && defaultValue === undefined ? null : valueProp,
+    defaultValue ?? null,
+    onChange,
+    null
+  );
+  /* An app can still have the older spelling of a place, such as Calcutta. */
+  const value = keptValue === null ? null : getNewId(keptValue);
   const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
   const { disabled, readOnly } = field;
   const [open, setOpen] = useState(false);
@@ -241,11 +178,17 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   const givenTime = date?.getTime();
   const hasDate = givenTime !== undefined && !Number.isNaN(givenTime);
   const time = hasDate ? givenTime : now;
-  const timezones = useMemo(() => getEntries(time, value, locale), [time, value, locale]);
-
+  /* A list written in the props is a new one each time. */
+  const zonesKey = JSON.stringify(zones);
+  const getList = useCallback(
+    () => getEntries(JSON.parse(zonesKey) as TimezoneList, value, { time, locale, hasShortNames: showShortNames }),
+    [zonesKey, value, time, locale, showShortNames]
+  );
+  /* The whole list only when people see it. Every timezone of the world takes a moment. */
+  const timezones = useMemo(() => (open ? getList() : []), [open, getList]);
   const selectedEntry = useMemo(
-    () => timezones.find((tz) => tz.id === value) ?? null,
-    [timezones, value]
+    () => getChosen(JSON.parse(zonesKey) as TimezoneList, value, { time, locale, hasShortNames: showShortNames }),
+    [zonesKey, value, time, locale, showShortNames]
   );
 
   /* The clocks can change between the server's moment and the browser's. So without a date, a
@@ -253,7 +196,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   const isHydrating = useIsHydrating();
   const selectedText =
     selectedEntry &&
-    (isHydrating && !hasDate ? selectedEntry.label : `${selectedEntry.label} (${selectedEntry.offset})`);
+    (isHydrating && !hasDate ? selectedEntry.label : `${selectedEntry.label} (${getDetail(selectedEntry)})`);
 
   const filteredTimezones = useMemo(() => {
     if (!search.trim()) return timezones;
@@ -262,7 +205,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
       (tz) =>
         tz.label.toLowerCase().includes(query) ||
         tz.id.toLowerCase().includes(query) ||
-        tz.offset.toLowerCase().includes(query)
+        getDetail(tz).toLowerCase().includes(query)
     );
   }, [search, timezones]);
 
@@ -324,7 +267,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   };
 
   const handleSelect = (tzId: string) => {
-    onChange?.(tzId);
+    setValue(tzId);
     closeList();
   };
 
@@ -336,7 +279,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
       if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
         e.preventDefault();
         openList();
-        setActiveIndex(Math.max(timezones.findIndex((tz) => tz.id === value), 0));
+        setActiveIndex(Math.max(getList().findIndex((tz) => tz.id === value), 0));
       } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         /* Opening swaps the chosen label for an empty search before the character lands. */
         openList();
@@ -431,7 +374,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
           status={status}
           clear={clearable && value !== null && !disabled && !readOnly ? text.clear : undefined}
           onClear={() => {
-            onChange?.(null);
+            setValue(null);
             inputRef.current?.focus();
           }}
         >
@@ -481,7 +424,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
                   onClick={() => handleSelect(tz.id)}
                 >
                   <span>{tz.label}</span>
-                  <span className="superui-timezone-picker__offset">{tz.offset}</span>
+                  <span className="superui-timezone-picker__offset">{getDetail(tz)}</span>
                 </button>
               );
             })

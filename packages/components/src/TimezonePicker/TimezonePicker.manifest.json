@@ -108,13 +108,30 @@
       "type": "Partial<TimezonePickerLabels>",
       "default": "undefined",
       "description": "Words to translate or change."
+    },
+    "zones": {
+      "type": "'common' | 'all' | (string | { id: string; label?: string })[]",
+      "default": "\"common\"",
+      "description": "What is in the list: the 31 zones that people use most, every zone the browser knows, or your own."
+    },
+    "showShortNames": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the short name too, such as EST, for places that have one. It follows the season of the date."
+    },
+    "defaultValue": {
+      "type": "string | null",
+      "default": "undefined",
+      "description": "The timezone at the start, for a field that keeps its own. Use null to start empty."
     }
   },
   "usage": {
     "do": [
       "Always provide an accessible label via aria-label or a linked FormLabel.",
       "Display the UTC offset alongside the timezone name for user clarity.",
-      "Pair with Datepicker and Timepicker for full date-time-zone selection, and pass the chosen date, so that the offsets are right for that day."
+      "Pair with Datepicker and Timepicker for full date-time-zone selection, and pass the chosen date, so that the offsets are right for that day.",
+      "Use zones='all' when people can be anywhere.",
+      "Save the id. Names and offsets change."
     ],
     "dont": [
       "Do not use for simple UTC offset selection — this is for IANA timezone selection.",

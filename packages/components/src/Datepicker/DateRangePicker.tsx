@@ -110,7 +110,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     'aria-describedby': ariaDescribedBy,
   });
   const { disabled, readOnly } = field;
-  const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange);
+  const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange, NO_RANGE);
   const { start, end } = value;
   /* The times for days that people haven't chosen yet, in minutes. */
   const [times, setTimes] = useState({ start: NINE, end: FIVE });
