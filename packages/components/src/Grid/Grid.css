@@ -11,11 +11,23 @@
 
 .superui-grid {
   display: grid;
-  grid-template-columns: var(--grid-columns, repeat(1, 1fr));
+  grid-template-columns: var(--grid-columns, minmax(0, 1fr));
   /* Each ends with a value: a minifier may write them as one, and one empty gap would then empty both. */
   gap: var(--grid-gap, 0);
   row-gap: var(--grid-row-gap, var(--grid-gap, 0));
   column-gap: var(--grid-col-gap, var(--grid-gap, 0));
+  /* The columns don't grow, so a word that is longer than its column goes on in the next line. */
+  overflow-wrap: break-word;
+}
+
+/* Pictures shrink to their column. A class of your own always wins. */
+:where(.superui-grid > img, .superui-grid > * > img) {
+  max-inline-size: 100%;
+}
+
+/* With both sizes in the HTML it would get narrower but not lower. */
+:where(.superui-grid > img[width][height], .superui-grid > * > img[width][height]) {
+  block-size: auto;
 }
 
 /* Only with the prop, so a class of your own can still set it. */

@@ -60,6 +60,10 @@ When one thing is higher than the others, put them at the top, in the middle or 
 
 <Demo><Box isContainer><Grid columns={3} gap="spacing-component-md" align="center"><Tile>Raku</Tile><Tile>Wheel throwing<br/>Four evenings<br/>Bring an apron</Tile><GridItem align="end"><Tile>At the bottom</Tile></GridItem></Grid></Box></Demo>
 
+### Wide content
+
+Columns never get wider than the grid. Long words go on in the next line, and pictures shrink to fit. In a [card](/components/card), put a picture above or beside the text.
+
 ### Last row
 
 By default, the last things keep their size. You can also stretch them.
@@ -140,6 +144,7 @@ On a phone there is one column, so each item takes one.
 - Start with `base`, and add more columns from a size up.
 - `gap` takes the name of a spacing token.
 - Things that take one column don't need a `GridItem`.
+- Put a wide table in a [Table](/components/table) and code in `<Code block>`. They scroll inside their column.
 
 ## Examples
 

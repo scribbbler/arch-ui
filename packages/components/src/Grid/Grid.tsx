@@ -32,9 +32,10 @@ export interface GridProps extends Omit<HTMLAttributes<HTMLElement>, "children" 
   className?: string;
 }
 
+/** Columns stay as wide as the grid allows. A plain `1fr` grows with a long word or a table, past the edge of a phone. */
 function columnsValue(n: number | "auto"): string {
-  if (n === "auto") return "repeat(auto-fill, minmax(var(--size-column-medium), 1fr))";
-  return `repeat(${n}, 1fr)`;
+  if (n === "auto") return "repeat(auto-fill, minmax(min(var(--size-column-medium), 100%), 1fr))";
+  return `repeat(${n}, minmax(0, 1fr))`;
 }
 
 function withNewNames(columns: NonNullable<GridProps["columns"]>): Responsive<number | "auto"> {

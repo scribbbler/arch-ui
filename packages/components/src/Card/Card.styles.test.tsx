@@ -41,4 +41,9 @@ describe('Card styles', () => {
     expect(resolveStyle(card, 'background-image', ['hover', 'active'])).toContain('var(--card-layer-active)');
     expect(resolveStyle(screen.getByText('Plain'), 'background-image', ['hover'])).toBe('');
   });
+
+  it('lets people scroll to content that is wider than the card', () => {
+    render(<Card><CardBody>Body</CardBody></Card>);
+    expect(resolveStyle(screen.getByText('Body'), 'overflow-x')).toBe('auto');
+  });
 });

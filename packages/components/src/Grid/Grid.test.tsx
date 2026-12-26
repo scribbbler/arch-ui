@@ -40,28 +40,28 @@ describe('Grid — columns', () => {
   it('defaults to 1 column', () => {
     const { container } = render(<Grid />);
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(1, 1fr)');
+    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(1, minmax(0, 1fr))');
   });
 
   it('sets numeric column count', () => {
     const { container } = render(<Grid columns={3} />);
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(3, 1fr)');
+    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(3, minmax(0, 1fr))');
   });
 
   it('sets auto columns', () => {
     const { container } = render(<Grid columns="auto" />);
     const root = container.firstChild as HTMLElement;
-    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(auto-fill, minmax(var(--size-column-medium), 1fr))');
+    expect(root.style.getPropertyValue('--grid-columns')).toBe('repeat(auto-fill, minmax(min(var(--size-column-medium), 100%), 1fr))');
   });
 
   it('sets responsive columns via object', () => {
     const { container } = render(<Grid columns={{ base: 1, md: 2, lg: 3 }} />);
     const root = container.firstChild as HTMLElement;
     const columns = root.style.getPropertyValue('--grid-columns');
-    expect(columns).toContain('var(--superui-at-base, repeat(1, 1fr))');
-    expect(columns).toContain('var(--superui-at-large, repeat(2, 1fr))');
-    expect(columns).toContain('var(--superui-at-xlarge, repeat(3, 1fr))');
+    expect(columns).toContain('var(--superui-at-base, repeat(1, minmax(0, 1fr)))');
+    expect(columns).toContain('var(--superui-at-large, repeat(2, minmax(0, 1fr)))');
+    expect(columns).toContain('var(--superui-at-xlarge, repeat(3, minmax(0, 1fr)))');
   });
 });
 
