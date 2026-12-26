@@ -205,6 +205,7 @@
   --color-border-control: #5e5e5e;
   --color-border-on-inverse: rgba(255, 255, 255, 0.45);
   --color-border-on-surface: rgba(0, 0, 0, 0);
+  --color-border-floating: rgba(0, 0, 0, 0);
   --color-border-focus: var(--color-accent-focus);
   --color-border-selected: var(--color-accent-border);
   --color-feedback-danger-bg: #fff0ee;

@@ -11,6 +11,14 @@
     "bg": {
       "$value": "{color.surface.raised}",
       "$type": "color"
+    },
+    "row-height": {
+      "$value": "{size.control.xlarge}",
+      "$type": "dimension"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
     }
   }
 }

@@ -3,6 +3,14 @@
     "max-height": {
       "$value": "{size.container.small}",
       "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.lg}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.floating}",
+      "$type": "color"
     }
   }
 }

@@ -213,6 +213,7 @@
   --color-border-control: #5e5e5e;
   --color-border-on-inverse: rgba(255, 255, 255, 0.45);
   --color-border-on-surface: rgba(0, 0, 0, 0);
+  --color-border-floating: rgba(0, 0, 0, 0);
   --color-feedback-danger-bg: #fff0ee;
   --color-feedback-danger-text: #bb032a;
   --color-feedback-danger-border: #ffe1de;
@@ -766,6 +767,8 @@
   --accordion-padding-y-compact: var(--spacing-cell-padding-y-small);
   --accordion-radius: var(--radius-component-lg);
   --accordion-border: var(--color-border-default);
+  --accordion-row-height: var(--size-control-xlarge);
+  --accordion-row-height-compact: var(--size-control-medium);
   --ai-chat-width: var(--size-container-large);
   --ai-chat-intro-bg: var(--color-background-subtle);
   --ai-feedback-form-width: var(--size-container-medium);
@@ -936,6 +939,8 @@
   --code-bg: var(--color-background-muted);
   --code-radius: var(--radius-component-sm);
   --combobox-max-height: var(--size-container-small);
+  --combobox-radius: var(--radius-component-lg);
+  --combobox-border: var(--color-border-floating);
   --datepicker-cell-size: var(--size-control-medium);
   --datepicker-cell-radius: var(--radius-component-full);
   --datepicker-cell-bg-selected: var(--color-accent-fill);
@@ -967,6 +972,8 @@
   --dnd-list-handle-size: var(--size-icon-large);
   --dnd-list-shadow-drag: var(--shadow-floating-lg);
   --dnd-list-bg: var(--color-surface-raised);
+  --dnd-list-row-height: var(--size-control-xlarge);
+  --dnd-list-divider: var(--color-border-divider);
   --drawer-bg: var(--color-surface-overlay);
   --drawer-shadow: var(--shadow-overlay);
   --drawer-padding: var(--spacing-container-padding-large);
@@ -1082,13 +1089,16 @@
   --map-route-width-other: var(--size-mark-xsmall);
   --map-route-casing-width: var(--size-mark-large);
   --menu-bg: var(--color-surface-overlay);
-  --menu-radius: var(--radius-component-md);
+  --menu-radius: var(--radius-component-lg);
   --menu-shadow: var(--shadow-component-lg);
   --menu-padding-x: var(--spacing-cell-padding-x);
   --menu-width-min: var(--size-container-xsmall);
   --menu-width-max: var(--size-container-small);
   --menu-height-max: var(--size-container-medium);
   --menu-bg-hover: var(--color-background-hover);
+  --menu-border: var(--color-border-floating);
+  --menu-item-height: var(--size-control-medium);
+  --menu-item-height-compact: var(--size-control-small);
   --message-card-radius: var(--radius-component-lg);
   --message-card-padding: var(--spacing-container-padding-medium);
   --message-card-media-size: var(--size-media-xxlarge);
@@ -1261,7 +1271,7 @@
   --table-border: var(--color-border-divider);
   --table-divider: var(--color-border-divider);
   --table-header-text: var(--color-text-default);
-  --table-header-weight: var(--typography-emphasis-strong);
+  --table-header-weight: var(--typography-emphasis-medium);
   --table-row-layer-hover: var(--color-background-hover);
   --table-row-layer-active: var(--color-background-active);
   --table-row-striped: var(--color-background-subtle);
@@ -1413,6 +1423,7 @@
   --color-border-control: #5e5e5e;
   --color-border-on-inverse: rgba(255, 255, 255, 0.45);
   --color-border-on-surface: rgba(0, 0, 0, 0);
+  --color-border-floating: rgba(0, 0, 0, 0);
   --color-feedback-danger-bg: #fff0ee;
   --color-feedback-danger-text: #bb032a;
   --color-feedback-danger-border: #ffe1de;
@@ -1524,6 +1535,7 @@
   --color-border-control: #ababab;
   --color-border-on-inverse: rgba(0, 0, 0, 0.45);
   --color-border-on-surface: rgba(255, 255, 255, 0.45);
+  --color-border-floating: #484848;
   --color-feedback-danger-bg: #520810;
   --color-feedback-danger-text: #ffb2ab;
   --color-feedback-danger-border: #bb032a;
@@ -2151,6 +2163,8 @@
   --accordion-padding-y-compact: var(--spacing-cell-padding-y-small);
   --accordion-radius: var(--radius-component-lg);
   --accordion-border: var(--color-border-default);
+  --accordion-row-height: var(--size-control-xlarge);
+  --accordion-row-height-compact: var(--size-control-medium);
   --ai-chat-width: var(--size-container-large);
   --ai-chat-intro-bg: var(--color-background-subtle);
   --ai-feedback-form-width: var(--size-container-medium);
@@ -2321,6 +2335,8 @@
   --code-bg: var(--color-background-muted);
   --code-radius: var(--radius-component-sm);
   --combobox-max-height: var(--size-container-small);
+  --combobox-radius: var(--radius-component-lg);
+  --combobox-border: var(--color-border-floating);
   --datepicker-cell-size: var(--size-control-medium);
   --datepicker-cell-radius: var(--radius-component-full);
   --datepicker-cell-bg-selected: var(--color-accent-fill);
@@ -2352,6 +2368,8 @@
   --dnd-list-handle-size: var(--size-icon-large);
   --dnd-list-shadow-drag: var(--shadow-floating-lg);
   --dnd-list-bg: var(--color-surface-raised);
+  --dnd-list-row-height: var(--size-control-xlarge);
+  --dnd-list-divider: var(--color-border-divider);
   --drawer-bg: var(--color-surface-overlay);
   --drawer-shadow: var(--shadow-overlay);
   --drawer-padding: var(--spacing-container-padding-large);
@@ -2467,13 +2485,16 @@
   --map-route-width-other: var(--size-mark-xsmall);
   --map-route-casing-width: var(--size-mark-large);
   --menu-bg: var(--color-surface-overlay);
-  --menu-radius: var(--radius-component-md);
+  --menu-radius: var(--radius-component-lg);
   --menu-shadow: var(--shadow-component-lg);
   --menu-padding-x: var(--spacing-cell-padding-x);
   --menu-width-min: var(--size-container-xsmall);
   --menu-width-max: var(--size-container-small);
   --menu-height-max: var(--size-container-medium);
   --menu-bg-hover: var(--color-background-hover);
+  --menu-border: var(--color-border-floating);
+  --menu-item-height: var(--size-control-medium);
+  --menu-item-height-compact: var(--size-control-small);
   --message-card-radius: var(--radius-component-lg);
   --message-card-padding: var(--spacing-container-padding-medium);
   --message-card-media-size: var(--size-media-xxlarge);
@@ -2646,7 +2667,7 @@
   --table-border: var(--color-border-divider);
   --table-divider: var(--color-border-divider);
   --table-header-text: var(--color-text-default);
-  --table-header-weight: var(--typography-emphasis-strong);
+  --table-header-weight: var(--typography-emphasis-medium);
   --table-row-layer-hover: var(--color-background-hover);
   --table-row-layer-active: var(--color-background-active);
   --table-row-striped: var(--color-background-subtle);

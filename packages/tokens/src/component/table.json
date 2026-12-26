@@ -29,7 +29,7 @@
       "$type": "color"
     },
     "header-weight": {
-      "$value": "{typography.emphasis.strong}",
+      "$value": "{typography.emphasis.medium}",
       "$type": "fontWeight"
     },
     "row-layer-hover": {
