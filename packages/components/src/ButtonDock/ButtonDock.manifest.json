@@ -28,6 +28,10 @@
       "default": "undefined",
       "description": "A secondary action button rendered below the primary action, or at the start of the row when the dock has 600px or more inside its padding."
     },
+    "moreActions": {
+      "type": "ReactNode",
+      "description": "More secondary buttons, after secondaryAction. Together with the others, four at most."
+    },
     "dismissAction": {
       "type": "ReactNode",
       "default": "undefined",

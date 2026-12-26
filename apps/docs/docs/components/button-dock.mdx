@@ -62,6 +62,14 @@ Say what helps people decide, such as a price or a deadline. A checkbox works to
 
 On a phone the buttons are stacked. On a wide screen they share one row.
 
+### Offer more than two things
+
+There is room for four buttons. Fewer is easier, so ask yourself if each one is needed here.
+
+<Demo>
+  <ButtonDock position="sticky" primaryAction={<Button>Fire this piece</Button>} secondaryAction={<Button kind="secondary">Save</Button>} moreActions={<><Button kind="secondary">Print the label</Button><Button kind="secondary">Share</Button></>} />
+</Demo>
+
 ## Watch out for
 
 - **It covers the end of the page.** Leave space below your content when the bar is always there.
@@ -93,7 +101,7 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 
 <h2 id="rules">Rules</h2>
 
-- Use one `primary` button.
+- Use one `primary` button, and four buttons at most.
 - Always leave room at the end of the page for a `fixed` dock.
 - Set `viewport-fit=cover` in the page's viewport tag if it draws behind the phone's home bar. The dock then makes room for it.
 
@@ -103,6 +111,7 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 |------|------|---------|-------------|
 | `primaryAction` | `ReactNode` |  | The primary action button (typically a full-width Button). |
 | `secondaryAction` | `ReactNode` |  | A secondary action button rendered below the primary action, or at the start of the row when the dock has 600px or more inside its padding. |
+| `moreActions` | `ReactNode` |  | More secondary buttons, after secondaryAction. Together with the others, four at most. |
 | `dismissAction` | `ReactNode` |  | A dismiss/cancel link rendered below the secondary action, or after it when the dock has 600px or more inside its padding. |
 | `position` | `'fixed' \| 'sticky'` | `'fixed'` | Controls whether the dock is fixed to the viewport or sticky within its scroll container. |
 | `note` | `ReactNode` |  | A short note or other content above the buttons, such as a price or a checkbox. |
@@ -136,6 +145,7 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 
 <h3>Unreleased</h3>
 
+- Added `moreActions`
 - It is no longer a `contentinfo` landmark
 - Added `note`, and room for the phone's home bar
 

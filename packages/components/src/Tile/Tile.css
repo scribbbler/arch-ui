@@ -133,6 +133,80 @@
   flex-shrink: 0;
 }
 
+.superui-tile__end {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  /* In the middle of the first line, whatever its own size. */
+  block-size: var(--typography-scale-label-medium-line-height);
+}
+
+.superui-tile__end svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+/* ─── Alignment and media at the top ─────────────────────────────────────────── */
+
+.superui-tile--align-center,
+.superui-tile--align-center .superui-tile__text {
+  text-align: center;
+}
+
+.superui-tile--align-end,
+.superui-tile--align-end .superui-tile__text {
+  text-align: end;
+}
+
+/* The media gets a line of its own, and what is at the end stays beside the text. */
+.superui-tile:is(.superui-tile--media-top, .superui-tile--media-cover) .superui-tile__layout {
+  flex-wrap: wrap;
+}
+
+.superui-tile:is(.superui-tile--media-top, .superui-tile--media-cover) .superui-tile__media {
+  flex-basis: 100%;
+}
+
+.superui-tile--align-center .superui-tile__media {
+  justify-content: center;
+}
+
+.superui-tile--align-end .superui-tile__media {
+  justify-content: flex-end;
+}
+
+/* Over the padding, up to the outline. */
+.superui-tile.superui-tile--media-cover .superui-tile__layout > .superui-tile__media {
+  flex-basis: calc(100% + 2 * var(--tile-padding));
+  margin-block-start: calc(-1 * var(--tile-padding));
+  margin-inline: calc(-1 * var(--tile-padding));
+  overflow: hidden;
+  border-start-start-radius: var(--tile-radius);
+  border-start-end-radius: var(--tile-radius);
+}
+
+.superui-tile--media-cover .superui-tile__media > :is(img, picture, video, svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* The outline is drawn under the picture, so it comes again on top. */
+.superui-tile--media-cover {
+  position: relative;
+}
+
+.superui-tile--media-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inherit;
+  pointer-events: none;
+}
+
 /* ─── Radio or checkbox ──────────────────────────────────────────────────────── */
 /* The real one is hidden. The mark shows if people can pick one tile or several. */
 

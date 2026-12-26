@@ -160,3 +160,15 @@ describe('ButtonDock — note', () => {
     expect(container.querySelector('.superui-button-dock__note')).toBeNull();
   });
 });
+
+describe('ButtonDock — more actions', () => {
+  it('puts them after the secondary action, in the same row', () => {
+    render(
+      <ButtonDock primaryAction={<button>Fire</button>} secondaryAction={<button>Save</button>} moreActions={<><button>Print</button><button>Share</button></>} dismissAction={<button>Discard</button>} />
+    );
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual(['Fire', 'Save', 'Print', 'Share', 'Discard']);
+    const group = document.querySelector('.superui-button-dock__action-group')!;
+    expect(group).toContainElement(screen.getByText('Share'));
+    expect(createStyleResolver(['ButtonDock/ButtonDock.css'])(screen.getByText('Share').parentElement!, 'display')).toBe('contents');
+  });
+});

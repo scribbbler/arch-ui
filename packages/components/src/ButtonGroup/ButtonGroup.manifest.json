@@ -29,6 +29,10 @@
       "type": "number | number[]",
       "description": "The selected index (radio mode) or indices (checkbox mode). Use [] while nothing is chosen. Leave it out when the buttons are plain actions: they then have no on or off state."
     },
+    "defaultSelected": {
+      "type": "number | number[]",
+      "description": "What is chosen at the start, if the group keeps the choice itself. Use [] for nothing."
+    },
     "onChange": {
       "type": "(event: React.MouseEvent, index: number) => void",
       "description": "Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault."
@@ -44,9 +48,14 @@
       "description": "Shape applied to all child buttons. First and last children get appropriate border-radius."
     },
     "kind": {
-      "type": "'primary' | 'secondary' | 'tertiary' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
+      "type": "'primary' | 'secondary' | 'tertiary' | 'minimal' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
       "default": "secondary",
-      "description": "Visual kind applied to all child buttons."
+      "description": "Visual kind applied to all child buttons. 'minimal' has no padding, so the words line up with the text around them."
+    },
+    "isOutlined": {
+      "type": "boolean",
+      "default": false,
+      "description": "Draws a line round each button, in place of the gray fill."
     },
     "disabled": {
       "type": "boolean",
@@ -90,6 +99,7 @@
     "border-width-default",
     "button-group-gap",
     "button-group-radius",
+    "color-border-control",
     "color-border-subtle",
     "radius-component-full",
     "spacing-component-lg",

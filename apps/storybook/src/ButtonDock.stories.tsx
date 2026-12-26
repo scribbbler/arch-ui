@@ -93,3 +93,12 @@ export const WithNote: Story = {
     secondaryAction: <Button kind="secondary" fullWidth>Save for later</Button>,
   },
 };
+
+export const FourActions: Story = {
+  args: {
+    position: 'sticky',
+    primaryAction: <Button>Fire this piece</Button>,
+    secondaryAction: <Button kind="secondary">Save</Button>,
+    moreActions: [<Button key="print" kind="secondary">Print the label</Button>, <Button key="share" kind="secondary">Share</Button>],
+  },
+};

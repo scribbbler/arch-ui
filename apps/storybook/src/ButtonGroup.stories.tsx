@@ -156,3 +156,11 @@ export const OneDisabled: Story = {
     ),
   },
 };
+
+export const Outlined: Story = {
+  args: { isOutlined: true, defaultSelected: 0, children: [<Button key="1">Morning</Button>, <Button key="2">Afternoon</Button>, <Button key="3" disabled>Evening</Button>] },
+};
+
+export const NoPadding: Story = {
+  args: { kind: 'minimal', children: [<Button key="1">Print</Button>, <Button key="2">Share</Button>, <Button key="3">Copy</Button>] },
+};

@@ -71,6 +71,16 @@ A few buttons that belong together. People pick one, pick several, or just press
   <ButtonGroup selected={0} aria-label="Time of day"><Button>Morning</Button><Button disabled>Afternoon</Button><Button>Evening</Button></ButtonGroup>
 </Demo>
 
+### Pick a quieter look
+
+Lines work well on a gray or busy page. Without padding, the words line up with your text.
+
+<Demo>
+  <ButtonGroup isOutlined defaultSelected={0} aria-label="Time of day"><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>
+  <br />
+  <ButtonGroup kind="minimal" aria-label="This class"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
+</Demo>
+
 ### Fit a phone
 
 Let a long group go on a new line, so people see every choice. Where there is only room for one line, let it scroll. The edge fades to show that there is more.
@@ -112,8 +122,8 @@ export function TimeOfDay() {
 
 <h2 id="rules">Rules</h2>
 
-- Always keep the choice yourself: `onChange` gives the index, and `selected` shows it.
-- Use `[]` while nothing is chosen. Leave `selected` out only for plain actions.
+- Use `defaultSelected` to let the group keep the choice, or `selected` to keep it yourself. `onChange` gives the index of the pressed button.
+- Use `[]` while nothing is chosen. Leave both out only for plain actions.
 - Set `kind`, `size` and `shape` on the group. It replaces those of its buttons.
 - Set `disabled` on one button, or on the group for all of them.
 - Never add anything but `Button`.
@@ -142,10 +152,12 @@ const [days, setDays] = useState<number[]>([]);
 |------|------|---------|-------------|
 | `mode` | `'radio' \| 'checkbox'` | `'radio'` | Selection mode. 'radio' for single selection, 'checkbox' for multi-selection. |
 | `selected` | `number \| number[]` |  | The selected index (radio mode) or indices (checkbox mode). Use [] while nothing is chosen. Leave it out when the buttons are plain actions: they then have no on or off state. |
+| `defaultSelected` | `number \| number[]` |  | What is chosen at the start, if the group keeps the choice itself. Use [] for nothing. |
 | `onChange` | `(event: React.MouseEvent, index: number) => void` |  | Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault. |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size applied to all child buttons. |
 | `shape` | `'default' \| 'pill' \| 'circle' \| 'square'` | `'default'` | Shape applied to all child buttons. First and last children get appropriate border-radius. |
-| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'secondary'` | Visual kind applied to all child buttons. |
+| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'secondary'` | Visual kind applied to all child buttons. 'minimal' has no padding, so the words line up with the text around them. |
+| `isOutlined` | `boolean` | `false` | Draws a line round each button, in place of the gray fill. |
 | `disabled` | `boolean` | `false` | Disables all buttons in the group. To disable one button, set disabled on that button. |
 | `children` | `ReactNode` |  | Button elements to render inside the group. |
 | `overflow` | `'wrap' \| 'scroll'` |  | What happens when the buttons don't fit: go on a new line, or scroll sideways. Without it they stay on one line and can stick out. |
@@ -182,6 +194,8 @@ Colors and sizes come from [Button](/components/button).
 
 <h3>Unreleased</h3>
 
+- Added `defaultSelected` and `isOutlined`
+- `kind="minimal"` has more space between the words
 - Added `overflow`, and HTML attributes such as `aria-label`
 - Buttons that are off now say so
 - Fixed a button's own `disabled` and `onClick`, which the group replaced

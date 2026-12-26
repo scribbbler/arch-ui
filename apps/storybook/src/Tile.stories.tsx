@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Tile, TileGroup } from '@superuikit/components';
+import { Tag, Tile, TileGroup } from '@superuikit/components';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
+import { photo } from './photo';
 
 const meta = {
   title: 'Content Display/Tile',
@@ -70,3 +72,34 @@ export const GroupError: Story = {
 export const Action: Story = { args: { label: 'Book a class', onClick: () => {} } };
 
 export const Loading: Story = { args: { label: 'Saving', loading: true, onClick: () => {} } };
+
+export const Alignment: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+      {(['start', 'center', 'end'] as const).map((align) => (
+        <Tile key={align} align={align} label="Raku" description="Fired outside" media={<ArrowForwardIcon />} mediaPlacement="top" onClick={() => {}} />
+      ))}
+    </div>
+  ),
+};
+
+export const EndContent: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+      <Tile label="See the studio" href="#tile" endContent={<ArrowForwardIcon />} />
+      <Tile label="Raku" description="Fired outside" onClick={() => {}} endContent={<Tag size="xsmall">New</Tag>} />
+    </div>
+  ),
+};
+
+export const Picture: Story = {
+  render: () => (
+    <TileGroup legend="Class" defaultValue="wheel">
+      <Tile value="wheel" label="Wheel throwing" description="Mondays" media={<img src={photo} alt="" />} mediaPlacement="cover" />
+      <Tile value="hand" label="Hand building" description="Fridays" media={<img src={photo} alt="" />} mediaPlacement="cover" />
+      <Tile value="glaze" label="Glazing" description="Full until May" media={<img src={photo} alt="" />} mediaPlacement="cover" disabled />
+    </TileGroup>
+  ),
+};
+
+export const KeepsItsState: Story = { args: { defaultSelected: true, children: 'Remind me' } };

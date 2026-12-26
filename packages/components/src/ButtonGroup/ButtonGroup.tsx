@@ -1,4 +1,4 @@
-import React, { forwardRef, Children, Fragment, isValidElement, cloneElement } from 'react';
+import React, { forwardRef, useState, Children, Fragment, isValidElement, cloneElement } from 'react';
 import type { ButtonKind, ButtonSize, ButtonShape } from '../Button';
 import '../scroll-row/scroll-row.css';
 import './ButtonGroup.css';
@@ -17,6 +17,8 @@ export interface ButtonGroupProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    * leave it out when the buttons are plain actions.
    */
   selected?: number | number[];
+  /** What is chosen at the start, if the group keeps the choice itself. */
+  defaultSelected?: number | number[];
   /**
    * Called when the user selects an option. Runs after the button's own `onClick`, and not if
    * that calls `preventDefault`.
@@ -28,6 +30,8 @@ export interface ButtonGroupProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   shape?: ButtonShape;
   /** Kind applied to all child buttons. Defaults to 'secondary'. */
   kind?: ButtonKind;
+  /** Draws a line round each button, in place of the gray fill. Defaults to false. */
+  isOutlined?: boolean;
   /**
    * What happens when the buttons don't fit: go on a new line, or scroll sideways. Without it they
    * stay on one line and can stick out.
@@ -85,8 +89,10 @@ function flatten(children: React.ReactNode): React.ReactNode[] {
 const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
   {
     mode = 'radio',
-    selected,
+    selected: selectedProp,
+    defaultSelected,
     onChange,
+    isOutlined = false,
     size = 'default',
     shape = 'default',
     kind = 'secondary',
@@ -98,8 +104,21 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
   },
   ref
 ) {
+  const [ownSelected, setOwnSelected] = useState(defaultSelected);
+  const selected = selectedProp ?? ownSelected;
+  const keepsChoice = selectedProp === undefined && defaultSelected !== undefined;
+
+  const choose = (index: number) => {
+    if (!keepsChoice) return;
+    const chosen = [selected ?? []].flat();
+    if (mode === 'radio') setOwnSelected(index);
+    else setOwnSelected(chosen.includes(index) ? chosen.filter((other) => other !== index) : [...chosen, index]);
+  };
+
   const rootClasses = [
     'superui-button-group',
+    isOutlined && 'superui-button-group--outlined',
+    kind === 'minimal' && 'superui-button-group--no-padding',
     shape === 'pill' && 'superui-button-group--pill',
     overflow === 'wrap' && 'superui-button-group--wrap',
     overflow === 'scroll' && 'superui-button-group--scroll superui-scroll-row',
@@ -133,7 +152,9 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
           onClick: (event: React.MouseEvent) => {
             if (childDisabled) return;
             (button.props.onClick as React.MouseEventHandler | undefined)?.(event);
-            if (!event.defaultPrevented) onChange?.(event, index);
+            if (event.defaultPrevented) return;
+            choose(index);
+            onChange?.(event, index);
           },
         });
       })}

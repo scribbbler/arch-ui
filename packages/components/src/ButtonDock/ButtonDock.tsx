@@ -12,6 +12,8 @@ export interface ButtonDockProps {
   primaryAction?: React.ReactNode;
   /** Secondary action button rendered below the primary action, or at the start when wide. */
   secondaryAction?: React.ReactNode;
+  /** More secondary buttons, after `secondaryAction`. Together with the others, four at most. */
+  moreActions?: React.ReactNode;
   /** Dismiss/cancel link rendered below the secondary action, or after it when wide. */
   dismissAction?: React.ReactNode;
   /** Controls whether the dock is fixed to the viewport or sticky. Defaults to 'fixed'. */
@@ -43,6 +45,7 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
       note,
       primaryAction,
       secondaryAction,
+      moreActions,
       dismissAction,
       position = 'fixed',
       className,
@@ -64,13 +67,14 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
           {primaryAction && (
             <div className="superui-button-dock__primary">{primaryAction}</div>
           )}
-          {(secondaryAction || dismissAction) && (
+          {(secondaryAction || moreActions || dismissAction) && (
             <div className="superui-button-dock__action-group">
               {secondaryAction && (
                 <div className="superui-button-dock__secondary">
                   {secondaryAction}
                 </div>
               )}
+              {moreActions && <div className="superui-button-dock__more">{moreActions}</div>}
               {dismissAction && (
                 <div className="superui-button-dock__dismiss">{dismissAction}</div>
               )}

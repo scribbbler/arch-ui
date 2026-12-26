@@ -5,8 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "button",
-    "keyboardInteraction": ["Enter", "Space", "Tab", "Shift+Tab"],
-    "ariaAttributes": ["aria-pressed", "aria-disabled"],
+    "keyboardInteraction": [
+      "Enter",
+      "Space",
+      "Tab",
+      "Shift+Tab"
+    ],
+    "ariaAttributes": [
+      "aria-pressed",
+      "aria-disabled"
+    ],
     "notes": [
       "Enter and Space toggle the selected state.",
       "Disabled tiles have aria-disabled='true' and are not focusable.",
@@ -117,6 +125,7 @@
     "radius-component-full",
     "radius-component-sm",
     "size-icon-large",
+    "size-icon-medium",
     "size-icon-small",
     "size-selection-box",
     "size-selection-dot",
@@ -137,5 +146,10 @@
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height"
   ],
-  "relatedComponents": ["TileGroup", "Radio", "Checkbox", "Card"]
+  "relatedComponents": [
+    "TileGroup",
+    "Radio",
+    "Checkbox",
+    "Card"
+  ]
 }

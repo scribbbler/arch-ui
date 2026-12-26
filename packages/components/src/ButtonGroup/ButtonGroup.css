@@ -35,8 +35,20 @@
   padding-inline: var(--spacing-component-lg);
 }
 
+/* Buttons without padding of their own, so the words need more space between them. */
 .superui-button-group--no-padding {
-  padding-inline: 0;
+  column-gap: var(--spacing-component-lg);
+}
+
+/* ─── Outlined ──────────────────────────────────────────────────────────────── */
+/* A shadow inside takes no room. The ring of a focused button takes its place. */
+
+.superui-button-group--outlined .superui-button-group__item:not(.superui-button--selected, :disabled, :focus-visible) {
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-control);
+}
+
+.superui-button-group--outlined .superui-button-group__item.superui-button--secondary:not(.superui-button--selected, :disabled) {
+  background-color: transparent;
 }
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */

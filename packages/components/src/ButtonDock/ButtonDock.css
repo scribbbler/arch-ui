@@ -62,6 +62,7 @@
 @container superui-button-dock (width >= 600px) {
   .superui-button-dock__action-group {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
   }
 }
@@ -97,6 +98,16 @@
 .superui-button-dock__secondary {
   display: flex;
   justify-content: center;
+}
+
+/* Its buttons share the space with the secondary one, so all gaps are the same. */
+
+.superui-button-dock__more {
+  display: contents;
+}
+
+.superui-button-dock__more > * {
+  align-self: center;
 }
 
 /* ─── Dismiss action slot ───────────────────────────────────────────────────── */

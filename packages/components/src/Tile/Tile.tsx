@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback } from 'react';
+import React, { forwardRef, useCallback, useState } from 'react';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
@@ -7,9 +7,14 @@ import './Tile.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
+export type TileAlign = 'start' | 'center' | 'end';
+export type TileMediaPlacement = 'start' | 'top' | 'cover';
+
 export interface TileProps {
   /** Whether the tile is in the selected state. A TileGroup decides this for you. */
   selected?: boolean;
+  /** Whether it is selected at the start, if a tile on its own keeps that itself. */
+  defaultSelected?: boolean;
   /** Callback fired when the tile is toggled. Receives the new selected state. */
   onChange?: (selected: boolean) => void;
   /** Tells the tiles in a TileGroup apart. Needed there. */
@@ -28,6 +33,15 @@ export interface TileProps {
   description?: React.ReactNode;
   /** An icon or a small picture at the start. */
   media?: React.ReactNode;
+  /**
+   * 'start' puts the media beside the text and 'top' above it. 'cover' is for a picture that fills
+   * the top of the tile, from edge to edge. Defaults to 'start'.
+   */
+  mediaPlacement?: TileMediaPlacement;
+  /** Lines up the text, and media at the top. Defaults to 'start'. */
+  align?: TileAlign;
+  /** A badge, an arrow or a tick at the end. Only to look at: the whole tile is one control. */
+  endContent?: React.ReactNode;
   /** Override default labels for internationalisation. */
   labels?: Partial<{
     /** Said to people who use a screen reader. */
@@ -60,7 +74,8 @@ export interface TileProps {
  */
 const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
   {
-    selected: selectedProp = false,
+    selected: selectedProp,
+    defaultSelected,
     onChange,
     value,
     href,
@@ -70,6 +85,9 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
     label,
     description,
     media,
+    mediaPlacement = 'start',
+    align = 'start',
+    endContent,
     labels,
     children,
     className,
@@ -77,9 +95,10 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
   ref
 ) {
   const group = useTileGroup();
+  const [ownSelected, setOwnSelected] = useState(defaultSelected ?? false);
   const isChoice = group !== null && value !== undefined;
   const isAction = !isChoice && (href !== undefined || onClick !== undefined);
-  const selected = isChoice ? group.values.includes(value) : selectedProp && !isAction;
+  const selected = isChoice ? group.values.includes(value) : (selectedProp ?? ownSelected) && !isAction;
   const disabled = disabledProp || Boolean(group?.disabled);
   const isBlocked = disabled || loading;
 
@@ -90,14 +109,18 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
     disabled && 'superui-tile--disabled',
     isChoice && group.invalid && 'superui-tile--error',
     loading && 'superui-tile--loading',
+    align !== 'start' && `superui-tile--align-${align}`,
+    media != null && mediaPlacement !== 'start' && `superui-tile--media-${mediaPlacement}`,
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const toggle = useCallback(() => {
-    if (!isBlocked) onChange?.(!selected);
-  }, [isBlocked, onChange, selected]);
+    if (isBlocked) return;
+    if (defaultSelected !== undefined) setOwnSelected(!selected);
+    onChange?.(!selected);
+  }, [isBlocked, onChange, selected, defaultSelected]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -110,7 +133,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
   /* ── Content ─────────────────────────────────────────────────────────── */
 
   const hasLayout =
-    isChoice || loading || label != null || description != null || media != null;
+    isChoice || loading || [label, description, media, endContent].some((part) => part != null);
   const content = hasLayout ? (
     <span className="superui-tile__layout">
       {media != null && <span className="superui-tile__media">{media}</span>}
@@ -119,6 +142,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
         {description != null && <span className="superui-tile__description">{description}</span>}
         {children}
       </span>
+      {endContent != null && <span className="superui-tile__end">{endContent}</span>}
       {loading ? (
         <span className="superui-tile__spinner">
           <span aria-hidden="true">

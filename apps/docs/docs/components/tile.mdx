@@ -11,6 +11,8 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Tile } from '../../../../packages/components/src/Tile';
+import { Tag } from '../../../../packages/components/src/Tag';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
 import { TileGroup } from '../../../../packages/components/src/TileGroup';
 import { BackHandIcon } from '@superuikit/icons/BackHandIcon';
 import { BrushIcon } from '@superuikit/icons/BrushIcon';
@@ -72,6 +74,24 @@ Squares in place of circles show that more than one is fine.
   </TileGroup>
 </Demo>
 
+### Lead with a picture
+
+<Demo>
+  <TileGroup legend="Class" defaultValue="wheel">
+    <Tile value="wheel" label="Wheel throwing" description="Mondays" media={<img src="/img/components/studio-shelf.svg" alt="" />} mediaPlacement="cover" />
+    <Tile value="hand" label="Hand building" description="Fridays" media={<img src="/img/components/studio-shelf.svg" alt="" />} mediaPlacement="cover" />
+  </TileGroup>
+</Demo>
+
+### Add a hint at the end
+
+An arrow says that a page opens. A tag says what is new.
+
+<Demo>
+  <Tile label="See the studio" href="#tile" endContent={<ArrowForwardIcon />} />{' '}
+  <Tile label="Raku" onClick={nothing} media={<BrushIcon />} mediaPlacement="top" align="center" endContent={<Tag size="xsmall">New</Tag>} />
+</Demo>
+
 ### Use it as a shortcut
 
 A gray tile does something right away, or opens a page.
@@ -129,7 +149,8 @@ export function ClassPicker() {
 - In a `TileGroup`, give each tile a `value`.
 - With `multiple`, `value` and `onChange` use an array.
 - Use `href` or `onClick` for a shortcut, not in a group.
-- Never put another control inside a tile.
+- Never put another control inside a tile, also not a switch in `endContent`. For a row with a switch, use a [list](/components/list).
+- Use `alt=""` for a picture that repeats the label.
 
 <h2 id="props">Props</h2>
 
@@ -139,11 +160,15 @@ export function ClassPicker() {
 |------|------|---------|-------------|
 | `label`, `description` | `ReactNode` | | |
 | `media` | `ReactNode` | | Icon or small picture at the start |
+| `mediaPlacement` | `'start' \| 'top' \| 'cover'` | `'start'` | start puts the media beside the text and top above it. cover is for a picture that fills the top of the tile, from edge to edge. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Lines up the text, and media at the top. |
+| `endContent` | `ReactNode` |  | A badge, an arrow or a tick at the end. Only to look at: the whole tile is one control. |
 | `children` | `ReactNode` | | Your own content, below the text |
 | `value` | `string` | | Needed in a `TileGroup` |
 | `href` | `string` | | Makes it a link |
 | `onClick` | `(event) => void` | | Makes it a button |
 | `selected` | `boolean` | `false` | For a tile on its own |
+| `defaultSelected` | `boolean` |  | Whether it is selected at the start, if a tile on its own keeps that itself. |
 | `onChange` | `(selected: boolean) => void` | | |
 | `disabled` | `boolean` | `false` | |
 | `loading` | `boolean` | `false` | Shows a spinner. It can't be used, but keeps the focus. |
@@ -188,6 +213,7 @@ export function ClassPicker() {
 
 <h3>Unreleased</h3>
 
+- Added `align`, `endContent`, `mediaPlacement` and `defaultSelected`
 - Added `TileGroup`
 - Added `label`, `description`, `media`, `href`, `onClick` and `loading`
 
