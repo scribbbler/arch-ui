@@ -52,16 +52,17 @@ export const Kinds = () => (
   </PictureMap>
 );
 
-const pots = [[30, 40], [64, 120], [120, 52], [150, 118], [196, 30], [214, 150], [262, 66], [58, 210], [128, 226], [190, 262], [268, 226], [300, 130]];
+export const pots = [[50, 70], [64, 130], [120, 62], [150, 118], [196, 60], [214, 150], [262, 76], [58, 210], [128, 226], [190, 262], [268, 226], [280, 130]];
 
 export const Crowded = () => {
   const [chosen, setChosen] = useState(4);
   return (
     <PictureMap>
-      {pots.map(([x, y], i) => i !== chosen && (
-        <MapMarker key={i} hasOutline size={i % 3 ? 'xs' : 'xxs'} shape={i % 3 ? 'circle' : 'square'} aria-label={`${i % 3 ? 'Studio' : 'Clay shop'} ${i + 1}`} position={{ x, y }} onClick={() => setChosen(i)} />
-      ))}
-      <MapMarker hasOutline isSelected label={`${chosen % 3 ? 'Studio' : 'Clay shop'} ${chosen + 1}`} position={{ x: pots[chosen][0], y: pots[chosen][1] }} onClick={() => {}} />
+      {pots.map(([x, y], i) => {
+        const name = `${i % 3 ? 'Studio' : 'Clay shop'} ${i + 1}`;
+        const look = i === chosen ? { label: name, isSelected: true } : { size: i % 3 ? 'xs' : 'xxs', shape: i % 3 ? 'circle' : 'square' };
+        return <MapMarker key={i} hasOutline aria-label={name} position={{ x, y }} onClick={() => setChosen(i)} {...look} />;
+      })}
     </PictureMap>
   );
 };
