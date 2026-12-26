@@ -1,8 +1,12 @@
+import { formatSize } from './checkFiles';
+
 export interface FileUploadLabels {
+  /** Writes the size of a file or a limit, such as "1.5 MB". */
+  size: (bytes: number) => string;
   /**
    * Returns the error message shown when files exceed the size limit.
    * @param count — number of oversized files
-   * @param limit — human-readable size limit (e.g. "5 MB")
+   * @param limit — the size limit, written by `size` (e.g. "5 MB")
    */
   fileSizeError: (count: number, limit: string) => string;
   /** Files smaller than minSize. */
@@ -33,6 +37,7 @@ const files = (count: number) => (count === 1 ? '1 file' : `${count} files`);
 
 /** Default English words. See decisions/0009-use-labels-prop-for-internationalisation.md. */
 export const DEFAULT_LABELS: FileUploadLabels = {
+  size: formatSize,
   fileSizeError: (count, limit) => `${files(count)} exceed${count === 1 ? 's' : ''} the ${limit} limit.`,
   tooSmallError: (count, limit) => `${files(count)} ${count === 1 ? 'is' : 'are'} smaller than ${limit}.`,
   typeError: (names) =>

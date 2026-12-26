@@ -97,9 +97,9 @@ export function checkFiles(files: File[], limits: FileLimits, labels: FileUpload
       case 'type':
         return labels.typeError(names);
       case 'too-large':
-        return labels.fileSizeError(names.length, formatSize(maxSize ?? 0));
+        return labels.fileSizeError(names.length, labels.size(maxSize ?? 0));
       case 'too-small':
-        return labels.tooSmallError(names.length, formatSize(minSize ?? 0));
+        return labels.tooSmallError(names.length, labels.size(minSize ?? 0));
       case 'too-many':
         return labels.tooManyError(maxFiles);
       default:

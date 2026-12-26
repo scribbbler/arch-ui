@@ -55,7 +55,7 @@
     },
     "labels": {
       "type": "Partial<FileUploadLabels>",
-      "description": "fileSizeError, tooSmallError, typeError, tooManyError, folderError, files, waiting, uploading, done, failed, retry, retryFile, remove, added, removed."
+      "description": "size(bytes) for file sizes and limits, fileSizeError, tooSmallError, typeError, tooManyError, folderError, files, waiting, uploading, done, failed, retry, retryFile, remove, added, removed."
     },
     "progressMessage": {
       "type": "string",

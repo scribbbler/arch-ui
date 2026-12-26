@@ -7,7 +7,6 @@ import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { ProgressBar } from '../ProgressBar';
-import { formatSize } from './checkFiles';
 import type { FileUploadLabels } from './FileUpload.labels';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -150,7 +149,7 @@ export function FileList({
                   {status === 'failed' && <WarningIcon filled />}
                   <span>
                     {words}
-                    {item.size !== undefined && status !== 'failed' && ` · ${formatSize(item.size)}`}
+                    {item.size !== undefined && status !== 'failed' && ` · ${labels.size(item.size)}`}
                   </span>
                 </span>
                 {status === 'failed' && onRetry && (

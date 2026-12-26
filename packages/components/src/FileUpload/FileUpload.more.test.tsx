@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { FormControl, FormErrorMessage, FormLabel } from '../FormControl';
+import { createStyleResolver } from '../test-utils/cascade';
 import { fitsAccept, formatSize } from './checkFiles';
 import {
   FileUpload,
@@ -60,6 +61,21 @@ describe('checking files', () => {
     expect(formatSize(size)).toBe(text);
   });
 
+  it('writes sizes in the language of the app, in the list and in the messages', () => {
+    const size = (bytes: number) => `${(bytes / 1000).toLocaleString('fr')} ko`;
+    render(
+      <FileUpload
+        multiple
+        maxSize={2500}
+        labels={{ size, fileSizeError: (_, limit) => `Trop lourd : ${limit} maximum.` }}
+        items={[{ id: 'a', name: 'bol.png', size: 1500 }]}
+      />
+    );
+    expect(screen.getByRole('listitem')).toHaveTextContent('1,5 ko');
+    drop([file('plat.png', 'image/png', 3000)]);
+    expect(screen.getByText('Trop lourd : 2,5 ko maximum.')).toBeInTheDocument();
+  });
+
   it('refuses dropped files, says why, and keeps the good ones', () => {
     const onDrop = vi.fn();
     const onReject = vi.fn();
@@ -98,6 +114,12 @@ describe('checking files', () => {
     drop([a, b, c]);
     expect(onDrop).toHaveBeenLastCalledWith([a, b]);
     expect(screen.getByRole('alert')).toHaveTextContent('You can add 3 files. The others were left out.');
+  });
+
+  it('breaks a very long word in the area and in the messages', () => {
+    render(<FileUpload>Drop</FileUpload>);
+    const root = zone().parentElement as HTMLElement;
+    expect(createStyleResolver(['FileUpload/FileUpload.css'])(root, 'overflow-wrap')).toBe('anywhere');
   });
 
   it('refuses a folder', () => {
