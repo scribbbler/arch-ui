@@ -250,6 +250,7 @@
 /* ─── Length, next to an end time ────────────────────────────────────────────── */
 
 .superui-timepicker__length {
-  margin-inline-start: var(--spacing-control-gap);
+  /* On both sides, because these words can run the other way than the list. */
+  margin-inline: var(--spacing-control-gap);
   color: var(--color-text-subtle);
 }
