@@ -78,6 +78,11 @@
       "default": "undefined",
       "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
     },
+    "hideTableButton": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+    },
     "format": {
       "type": "ChartNumberFormat",
       "default": "undefined",
@@ -155,6 +160,11 @@
           "type": "(view: ChartView) => void",
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
         },
         "format": {
           "type": "ChartNumberFormat",
@@ -277,6 +287,11 @@
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
         },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
         "format": {
           "type": "ChartNumberFormat",
           "default": "undefined",
@@ -383,6 +398,11 @@
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
         },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
         "format": {
           "type": "ChartNumberFormat",
           "default": "undefined",
@@ -488,6 +508,11 @@
           "type": "(view: ChartView) => void",
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
         },
         "format": {
           "type": "ChartNumberFormat",
@@ -601,6 +626,11 @@
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
         },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
         "format": {
           "type": "ChartNumberFormat",
           "default": "undefined",
@@ -691,6 +721,11 @@
           "type": "(view: ChartView) => void",
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
         },
         "locale": {
           "type": "string",
@@ -813,6 +848,11 @@
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
         },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
         "format": {
           "type": "ChartNumberFormat",
           "default": "undefined",
@@ -913,6 +953,11 @@
           "type": "(view: ChartView) => void",
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
         },
         "format": {
           "type": "ChartNumberFormat",
@@ -1015,6 +1060,11 @@
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
         },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
         "format": {
           "type": "ChartNumberFormat",
           "default": "undefined",
@@ -1115,6 +1165,11 @@
           "type": "(view: ChartView) => void",
           "default": "undefined",
           "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
         },
         "format": {
           "type": "ChartNumberFormat",
@@ -1281,6 +1336,7 @@
     "chart-flow-active",
     "chart-flow-edge",
     "typography-scale-label-medium-font-size",
-    "typography-scale-label-medium-line-height"
+    "typography-scale-label-medium-line-height",
+    "button-padding-x-xsmall"
   ]
 }

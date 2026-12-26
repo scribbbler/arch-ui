@@ -231,6 +231,18 @@ export const RankingWithTies: Story = {
 
 /* ─── States ─────────────────────────────────────────────────────────────────── */
 
+/** In a small card. The button would take more room than it is worth, and screen readers still get the table. */
+export const SmallWithoutButton: Story = {
+  args: { ...byProduct, size: 'small', hideTableButton: true },
+  decorators: [(Story) => <div style={{ maxInlineSize: '20rem' }}><Story /></div>],
+};
+
+/** No room beside the title: the button starts at the edge, like the words above it. */
+export const NarrowWithButton: Story = {
+  args: { ...byProduct, title: 'Orders of everything we sell', size: 'small' },
+  decorators: [(Story) => <div style={{ maxInlineSize: '14rem' }}><Story /></div>],
+};
+
 export const AsTable: Story = { args: { ...byProduct, defaultView: 'table' } };
 export const Loading: Story = { args: { data: [], loading: true } };
 export const LoadingAgain: Story = { args: { loading: true } };

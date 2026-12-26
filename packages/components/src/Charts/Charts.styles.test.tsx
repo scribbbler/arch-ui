@@ -19,6 +19,13 @@ const get = (selector: string) => {
 };
 
 describe('Charts — styles', () => {
+  it('starts "Show as table" at the edge when it has no room beside the title', () => {
+    render(<BarChart {...words} data={data} x="month" y={many} />);
+    const both = createStyleResolver(['Button/Button.css', 'Charts/Charts.css']);
+    const button = get('.superui-chart__switch');
+    expect(both(button, 'margin-inline-start')).toBe(`calc(-1 * ${both(button, 'padding-inline')})`);
+  });
+
   it('shows a ring around the picture for the Tab key only', () => {
     render(<BarChart {...words} data={data} x="month" y={many} />);
     const plot = get('.superui-chart__plot');
