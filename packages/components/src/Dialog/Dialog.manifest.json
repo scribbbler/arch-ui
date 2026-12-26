@@ -139,8 +139,8 @@
   "tokens": [
     "border-width-default",
     "border-width-focus",
+    "color-action-secondary",
     "color-background-overlay",
-    "color-background-subtle",
     "color-border-focus",
     "color-feedback-danger-bg",
     "color-text-danger",

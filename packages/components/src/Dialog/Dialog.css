@@ -199,7 +199,8 @@
   inline-size: var(--dialog-icon-surface-size);
   block-size: var(--dialog-icon-surface-size);
   border-radius: var(--radius-component-full);
-  background-color: var(--color-background-subtle);
+  /* Not the subtle background: in dark that is the color of the panel. */
+  background-color: var(--color-action-secondary);
 }
 
 .superui-dialog--danger .superui-dialog__icon:has(> svg) {
