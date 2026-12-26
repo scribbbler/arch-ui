@@ -1,12 +1,19 @@
 {
   "name": "PaymentCard",
   "version": "1.0.0",
-  "description": "A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover) from the first digits. Displays a card type indicator label at the start of the input.",
+  "description": "A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover, Diners Club, JCB, UnionPay, Maestro, Elo, UATP) from the first digits. Displays a card type indicator label at the start of the input.",
   "status": "stable",
   "accessibility": {
     "role": "textbox",
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
-    "ariaAttributes": ["aria-label", "aria-invalid", "aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-invalid",
+      "aria-disabled"
+    ],
     "notes": [
       "Without a FormLabel, the input is called 'Credit card number'.",
       "The card type indicator is aria-hidden so it does not pollute the accessible name.",
@@ -118,7 +125,7 @@
     },
     "labels": {
       "type": "Partial<PaymentCardLabels>",
-      "description": "cardNumber, clear, loading."
+      "description": "Words to translate or change: cardNumber, clear, loading, and brands for the short name of each kind of card."
     }
   },
   "usage": {
@@ -181,7 +188,11 @@
     "typography-scale-paragraph-xsmall-line-height"
   ],
   "helpers": {
-    "getCardType": "(digits: string) => 'visa' | 'mastercard' | 'amex' | 'discover' | 'unknown'"
+    "getCardType": "(digits: string) => 'visa' | 'mastercard' | 'amex' | 'discover' | 'diners' | 'jcb' | 'unionpay' | 'maestro' | 'elo' | 'uatp' | 'unknown'"
   },
-  "relatedComponents": ["PaymentCardExpiry", "PaymentCardCode", "FieldGroup"]
+  "relatedComponents": [
+    "PaymentCardExpiry",
+    "PaymentCardCode",
+    "FieldGroup"
+  ]
 }

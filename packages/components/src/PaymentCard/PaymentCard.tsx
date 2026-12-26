@@ -11,6 +11,7 @@ import { clearField } from '../field/clearField';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useInputMask } from '../input-mask';
+import { CARD_MASKS, getCardType } from './cardTypes';
 import { DEFAULT_PAYMENT_CARD_LABELS, type PaymentCardLabels } from './PaymentCard.labels';
 import './PaymentCard.css';
 
@@ -18,7 +19,6 @@ import './PaymentCard.css';
 
 export type PaymentCardSize = 'mini' | 'compact' | 'default' | 'large';
 
-export type CardType = 'visa' | 'mastercard' | 'amex' | 'discover' | 'unknown';
 
 export interface PaymentCardProps {
   /** Card number value (digits only). */
@@ -64,35 +64,7 @@ export interface PaymentCardProps {
   preloading?: boolean;
 }
 
-/* ─── Card type detection ─────────────────────────────────────────────────────── */
-
-/**
- * Tells the kind of card from its first digits.
- *
- * @example
- * getCardType('4111'); // 'visa'
- */
-export function getCardType(digits: string): CardType {
-  if (/^4/.test(digits)) return 'visa';
-  /* 51 to 55, and 2221 to 2720. */
-  if (/^(5([1-5]|$)|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(digits)) return 'mastercard';
-  if (/^3([47]|$)/.test(digits)) return 'amex';
-  if (/^6([045]|$)/.test(digits)) return 'discover';
-  return 'unknown';
-}
-
-const CARD_TYPE_LABELS: Record<CardType, string> = {
-  visa: 'Visa',
-  mastercard: 'MC',
-  amex: 'Amex',
-  discover: 'Disc',
-  unknown: '',
-};
-
-/* ─── Formatting ──────────────────────────────────────────────────────────────── */
-
-const cardMask = (digits: string) =>
-  getCardType(digits) === 'amex' ? '0000 000000 00000' : '0000 0000 0000 0000';
+const cardMask = (digits: string) => CARD_MASKS[getCardType(digits)];
 
 /* ─── Size map ────────────────────────────────────────────────────────────────── */
 
@@ -174,7 +146,8 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     'aria-describedby': ariaDescribedBy,
   });
   const { field, value: digits } = useInputMask({ mask: cardMask, value, defaultValue, onChange });
-  const cardLabel = CARD_TYPE_LABELS[getCardType(digits)];
+  const cardType = getCardType(digits);
+  const cardLabel = { ...DEFAULT_PAYMENT_CARD_LABELS.brands, ...labelsProp?.brands }[cardType];
   const loadingId = useId();
   /* An id of its own means that a label points to it. */
   const defaultName = labelledBy || idProp ? undefined : labels.cardNumber;

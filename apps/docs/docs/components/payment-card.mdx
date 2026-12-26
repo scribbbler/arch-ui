@@ -151,7 +151,7 @@ export function CardFields() {
 | `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
 | `placeholder` | `string` | `'Card number'` | |
 | `preloading` | `boolean` | `false` | Grey shape while the page loads |
-| `labels` | `Partial<PaymentCardLabels>` | | `cardNumber`, `clear`, `loading` |
+| `labels` | `Partial<PaymentCardLabels>` | | `cardNumber`, `clear`, `loading`, and `brands` for the short names |
 | `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<input>` |
@@ -170,12 +170,26 @@ It takes the same `size` and `error`, and everything else that [Input](/componen
 
 <h3>getCardType</h3>
 
-`getCardType(digits)` returns `'visa'`, `'mastercard'`, `'amex'`, `'discover'` or `'unknown'`.
+`getCardType(digits)` looks at the first digits.
+
+| It returns | Name in the field | Digits | Groups | Code |
+|------------|------------------|--------|--------|------|
+| `'visa'`, `'mastercard'`, `'discover'` | Visa, MC, Disc | 16 | 4 4 4 4 | 3 |
+| `'amex'` | Amex | 15 | 4 6 5 | 4 |
+| `'diners'` (Diners Club) | DC | 14 | 4 6 4 | 3 |
+| `'jcb'` | JCB | 16 | 4 4 4 4 | 3 |
+| `'unionpay'` | UPay | 16 to 19 | 4 4 4 4 3 | 3 |
+| `'maestro'` | Maes | 12 to 19 | 4 4 4 4 3 | 3 |
+| `'elo'` | Elo | 16 | 4 4 4 4 | 3 |
+| `'uatp'` | UATP | 15 | 4 5 6 | 3 |
+| `'unknown'` | A card icon | Up to 16 | 4 4 4 4 | 3 or 4 |
 
 <h2 id="limits">Known limits</h2>
 
 - Nothing checks if a number, date or code is real. Your provider does.
 - Other kinds of cards work with up to 16 digits, without a name.
+- Elo cards share their first digits with Visa, Discover and Maestro. The name changes to Elo at the sixth digit.
+- There is room for about four letters before the number, so some names are short.
 - "12/2028" and a missing zero, like "5/28", are understood.
 
 <h2 id="accessibility">Accessibility</h2>
@@ -192,6 +206,7 @@ The fields use the same `color-field` tokens as [Input](/components/input).
 <h3>Unreleased</h3>
 
 - Added `PaymentCardExpiry`, `PaymentCardCode` and `getCardType`
+- Knows Diners Club, JCB, UnionPay, Maestro, Elo and UATP
 - Added `clearable`, `readOnly`, `required`, `placeholder`, `labels`, `defaultValue` and `onBlur`
 - It reads `FormControl`
 - The cursor stays in place when people edit in the middle

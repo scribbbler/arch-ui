@@ -12,7 +12,10 @@ const field = () => screen.getByRole('textbox') as HTMLInputElement;
 describe('PaymentCard', () => {
   it.each([
     ['', 'unknown'], ['4', 'visa'], ['55', 'mastercard'], ['2221', 'mastercard'], ['2720', 'mastercard'],
-    ['2220', 'unknown'], ['2721', 'unknown'], ['34', 'amex'], ['36', 'unknown'], ['65', 'discover'], ['62', 'unknown'],
+    ['2220', 'unknown'], ['2721', 'unknown'], ['34', 'amex'], ['36', 'diners'], ['65', 'discover'], ['62', 'unionpay'],
+    ['3', 'amex'], ['6', 'discover'], ['5', 'mastercard'], ['300', 'diners'], ['306', 'unknown'], ['3095', 'diners'], ['3527', 'unknown'],
+    ['3528', 'jcb'], ['3589', 'jcb'], ['50', 'maestro'], ['6759', 'maestro'], ['401177', 'visa'], ['401178', 'elo'], ['50670', 'maestro'],
+    ['506700', 'elo'], ['650035', 'elo'], ['650034', 'discover'], ['1', 'uatp'], ['9', 'unknown'],
   ])('knows %s as %s', (digits, type) => {
     expect(getCardType(digits)).toBe(type);
   });
@@ -102,7 +105,7 @@ describe('PaymentCardExpiry', () => {
 });
 
 describe('PaymentCardCode', () => {
-  it.each([['visa', '123'], ['amex', '1234'], [undefined, '1234']] as const)('%s takes %s', async (cardType, value) => {
+  it.each([['visa', '123'], ['diners', '123'], ['jcb', '123'], ['unionpay', '123'], ['maestro', '123'], ['elo', '123'], ['uatp', '123'], ['amex', '1234'], [undefined, '1234']] as const)('%s takes %s', async (cardType, value) => {
     render(<PaymentCardCode cardType={cardType} />);
     await userEvent.type(field(), '12345');
     expect(field()).toHaveValue(value);
@@ -184,5 +187,32 @@ describe('PaymentCardExpiry and PaymentCardCode', () => {
     /* They pass their props to the same Input. */
     const shared = propsOf('PaymentCard/PaymentCard.manifest.json').concat('name', 'leftElement', 'rightElement');
     expect(propsOf(`${name}/${name}.manifest.json`)).toEqual(expect.arrayContaining(shared));
+  });
+});
+
+describe('PaymentCard — brands from around the world', () => {
+  it.each([
+    ['30569309025904', '3056 930902 5904', 'DC'],
+    ['3530111333300000', '3530 1113 3330 0000', 'JCB'],
+    ['6200000000000005', '6200 0000 0000 0005', 'UPay'],
+    ['6205500000000000004', '6205 5000 0000 0000 004', 'UPay'],
+    ['675964982643', '6759 6498 2643', 'Maes'],
+    ['6759649826438453000', '6759 6498 2643 8453 000', 'Maes'],
+    ['5066991111111118', '5066 9911 1111 1118', 'Elo'],
+    ['135410014004955', '1354 10014 004955', 'UATP'],
+  ])('groups %s as on the card', async (digits, written, name) => {
+    const onChange = vi.fn();
+    const { container } = render(<PaymentCard onChange={onChange} />);
+    const field = screen.getByRole('textbox');
+    await userEvent.type(field, `${digits}99999999`.slice(0, name === 'Maes' && digits.length < 16 ? digits.length : undefined));
+    expect((field as HTMLInputElement).value.startsWith(written)).toBe(true);
+    expect(container.querySelector('.superui-payment-card__indicator')).toHaveTextContent(name);
+    const most = { DC: 14, UATP: 15, UPay: 19, Maes: 19 }[name] ?? 16;
+    expect(onChange.mock.lastCall?.[0].length).toBe(digits.length < 14 ? digits.length : most);
+  });
+
+  it('takes other short names', () => {
+    render(<PaymentCard value="3530111333300000" labels={{ brands: { jcb: 'J' } }} />);
+    expect(screen.getByText('J')).toBeInTheDocument();
   });
 });
