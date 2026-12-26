@@ -158,7 +158,6 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   useFieldFocus(wrapperRef);
-  useFormReset(wrapperRef, resetValue);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const popover = useTopLayer(listRef, open);
@@ -207,6 +206,10 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     format: show,
     read,
     onCommit: setValue,
+  });
+  useFormReset(wrapperRef, () => {
+    typed.reset();
+    resetValue();
   });
 
   const setInputRef = useCallback(

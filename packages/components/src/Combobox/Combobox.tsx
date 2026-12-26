@@ -18,6 +18,7 @@ import { useAnnouncer } from '../announcer';
 import { Button } from '../Button';
 import { Dialog } from '../Dialog';
 import { useField } from '../field/useField';
+import { useFormReset } from '../field/useFormReset';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { OutsideFormControl } from '../FormControl';
 import { Portal } from '../Portal';
@@ -364,6 +365,12 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
     setOwnText(next);
     onInputChange?.(next);
   };
+
+  useFormReset(controlRef, () => {
+    setOwnValue(defaultValue);
+    if (text) changeText('');
+    close();
+  });
 
   /* A choice keeps its label when a search takes its option out of the list. */
   const ownKnown = useRef(new Map<string, ComboboxOption>());

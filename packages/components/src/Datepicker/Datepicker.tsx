@@ -13,6 +13,7 @@ import { TypedField } from '../typed-field/TypedField';
 import { useTypedText, type Reading } from '../typed-field/useTypedText';
 import { formatDay, formatTime, getPattern, isDayAllowed, parseTime, toDay } from '../date-utils/dates';
 import { useField, type PassedFieldProps } from '../field/useField';
+import { useFormReset } from '../field/useFormReset';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { getHourFormat, useLanguage } from '../language/useLanguage';
@@ -153,7 +154,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
   const { disabled, readOnly } = field;
   /* Without a value and a default value the field stays empty, as it always has. */
-  const [value, setValue] = useKeptValue<Date | null>(
+  const [value, setValue, resetValue] = useKeptValue<Date | null>(
     valueProp === undefined && defaultValue === undefined ? null : valueProp,
     defaultValue ?? null,
     onChange,
@@ -212,6 +213,10 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   };
 
   const typed = useTypedText({ value, format, read, onCommit: setValue });
+  useFormReset(wrapperRef, () => {
+    typed.reset();
+    resetValue();
+  });
 
   /* ── Calendar ── */
 

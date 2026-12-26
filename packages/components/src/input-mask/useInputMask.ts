@@ -3,6 +3,7 @@ import type { ChangeEvent, ChangeEventHandler } from 'react';
 import { applyMask, getCaret, isMaskComplete, isNumeric, readEdit, removeMask } from './mask';
 import type { InputMask } from './mask';
 import { useClearWithParent } from '../field/useClearWithParent';
+import { useFormReset } from '../field/useFormReset';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
@@ -49,6 +50,9 @@ export function useInputMask({
 }: UseInputMaskOptions): UseInputMaskResult {
   const [ownValue, setOwnValue] = useState(defaultValue);
   useClearWithParent(value, () => setOwnValue(''));
+  /* The field people type in. Until they do, there is nothing to put back. */
+  const fieldRef = useRef<HTMLInputElement | null>(null);
+  useFormReset(fieldRef, () => setOwnValue(defaultValue));
   const plain = removeMask(value ?? ownValue, mask);
   const text = applyMask(plain, mask);
 
@@ -71,6 +75,7 @@ export function useInputMask({
   const handleChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
       const input = event.currentTarget;
+      fieldRef.current = input;
       const caret = input.selectionStart ?? input.value.length;
       const inputType = (event.nativeEvent as InputEvent | undefined)?.inputType;
       const next = readEdit(input.value, caret, mask);

@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
+import { useFormReset } from '../field/useFormReset';
 import { useField } from '../field/useField';
 import { useWords } from '../Locale/useWords';
 import { checkFiles, type FileRejection } from './checkFiles';
@@ -138,6 +139,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
   useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
   const [isDragOver, setIsDragOver] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
+  useFormReset(inputRef, () => setErrors([]));
 
   const most = multiple ? (maxFiles ?? Infinity) : 1;
   const hidesZone = hideZoneWhenFull && (items?.length ?? 0) >= most;

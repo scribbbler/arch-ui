@@ -1,4 +1,5 @@
-import React, { forwardRef, useId } from 'react';
+import React, { forwardRef, useId, useImperativeHandle, useRef } from 'react';
+import { useFormReset } from '../field/useFormReset';
 import { useFormControl } from '../FormControl/index';
 import './Toggle.css';
 
@@ -71,6 +72,12 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
 ) {
   const ctx = useFormControl();
   const generatedId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
+  useFormReset(inputRef, () => {
+    /* The browser puts it back to how it was at first, and React doesn't notice. */
+    if (inputRef.current && checked !== undefined) inputRef.current.checked = checked;
+  });
 
   /* Merge props with context — explicit props take priority */
   const id = idProp ?? (ctx.id ? ctx.id : generatedId);
@@ -95,7 +102,7 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
     <label className={wrapperClasses} htmlFor={id}>
       <input
         {...rest}
-        ref={ref}
+        ref={inputRef}
         id={id}
         type="checkbox"
         role="switch"

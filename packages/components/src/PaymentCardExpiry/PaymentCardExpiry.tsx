@@ -1,5 +1,6 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { useClearWithParent } from '../field/useClearWithParent';
+import { useFormReset } from '../field/useFormReset';
 import { useInputMask } from '../input-mask';
 import { Input } from '../Input';
 import { INPUT_SIZES, useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
@@ -59,6 +60,9 @@ const PaymentCardExpiry = forwardRef<HTMLInputElement, PaymentCardExpiryProps>(
     const name = useDefaultName(words.expiryDate, props);
     const [ownValue, setOwnValue] = useState(defaultValue);
     useClearWithParent(value, () => setOwnValue(''));
+    const inputRef = useRef<HTMLInputElement>(null);
+    useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+    useFormReset(inputRef, () => setOwnValue(defaultValue));
 
     const commit = (digits: string) => {
       const next = withZero(digits);
@@ -90,7 +94,7 @@ const PaymentCardExpiry = forwardRef<HTMLInputElement, PaymentCardExpiryProps>(
       <Input
         aria-invalid={error || undefined}
         {...rest}
-        ref={ref}
+        ref={inputRef}
         size={INPUT_SIZES[size]}
         aria-label={name}
         placeholder={words.placeholder}

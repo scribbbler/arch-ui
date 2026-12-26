@@ -5,10 +5,14 @@ import { Combobox } from '../Combobox';
 import { CountryPicker } from '../CountryPicker';
 import { DateRangePicker, Datepicker } from '../Datepicker';
 import { DurationPicker } from '../DurationPicker';
+import { Input } from '../Input';
+import { PaymentCard } from '../PaymentCard';
 import { PaymentCardCode } from '../PaymentCardCode';
 import { PaymentCardExpiry } from '../PaymentCardExpiry';
 import { PhoneInput } from '../PhoneInput';
 import { PinCode } from '../PinCode';
+import { SearchField } from '../SearchField';
+import { Textarea } from '../Textarea';
 import { Timepicker } from '../Timepicker';
 import { TimezonePicker } from '../TimezonePicker';
 
@@ -25,10 +29,14 @@ const cases: Array<[name: string, show: Show, start: unknown, given: unknown]> =
   ['Datepicker, typed', (p) => <Datepicker {...all} allowTyping {...p} />, day, other],
   ['DateRangePicker', (p) => <DateRangePicker {...all} {...p} />, { start: day, end: other }, { start: other, end: other }],
   ['DurationPicker', (p) => <DurationPicker {...all} {...p} />, 90, 45],
+  ['Input', (p) => <Input {...all} clearable {...p} />, 'a', 'b'],
+  ['PaymentCard', (p) => <PaymentCard {...p} />, '4111', '3411'],
   ['PaymentCardCode', (p) => <PaymentCardCode {...p} />, '123', '456'],
   ['PaymentCardExpiry', (p) => <PaymentCardExpiry {...p} />, '0528', '0629'],
   ['PhoneInput', (p) => <PhoneInput {...all} {...p} />, '+14155550123', '+14155550199'],
   ['PinCode', (p) => <PinCode {...all} {...p} />, '1234', '4321'],
+  ['SearchField', (p) => <SearchField {...all} {...p} />, 'a', 'b'],
+  ['Textarea', (p) => <Textarea {...all} clearable {...p} />, 'a', 'b'],
   ['Timepicker, typed', (p) => <Timepicker {...all} allowTyping format="24" {...p} />, '09:00', '10:00'],
   ['TimezonePicker', (p) => <TimezonePicker {...all} date={day} {...p} />, 'UTC', 'Asia/Tokyo'],
 ];
@@ -55,7 +63,7 @@ describe.each(cases)('%s', (_, show, start, given) => {
   });
 });
 
-it.each(cases.filter(([name]) => /^(DurationPicker|Timepicker|TimezonePicker)/.test(name)))(
+it.each(cases.filter(([name]) => !/^PaymentCard(Code)?$/.test(name)))(
   '%s also starts over with the form after that',
   async (_, show, start, given) => {
     const atStart = readFresh(show({ defaultValue: start }));

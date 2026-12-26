@@ -10,6 +10,7 @@ import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { clearField } from '../field/clearField';
 import { useField } from '../field/useField';
+import { useOwnText } from '../field/useOwnText';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_INPUT_LABELS, type InputLabels } from './Input.labels';
@@ -152,17 +153,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const ariaDescribedBy =
     [describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined;
 
-  /* Only to know whether there is something to clear. */
-  const startValue = defaultValue ?? '';
-  const [ownValue, setOwnValue] = useState(startValue);
-  if (preloading && ownValue !== startValue) setOwnValue(startValue);
-  const isEmpty = String(value ?? ownValue) === '';
+  const { text, setOwnText, startOver, textProps } = useOwnText(internalRef, value, defaultValue);
+  if (preloading) startOver();
 
   const [isRevealed, setIsRevealed] = useState(false);
   const canReveal = revealable && type === 'password' && !disabled;
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setOwnValue(event.target.value);
+    setOwnText(event.target.value);
     onChange?.(event);
   };
 
@@ -186,7 +184,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   const resolvedRightElement = stateRightElement ?? rightElement;
 
-  const showClear = clearable && !disabled && !readOnly && !isEmpty;
+  const showClear = clearable && !disabled && !readOnly && text !== '';
   const buttonCount = Number(showClear) + Number(canReveal);
 
   const wrapperClasses = [
@@ -230,8 +228,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         type={canReveal && isRevealed ? 'text' : type}
         /* A shown password is still not a word to correct. */
         {...(canReveal && { spellCheck: false, autoCapitalize: 'none' })}
-        value={value}
-        defaultValue={defaultValue}
+        {...textProps}
         onChange={handleChange}
         disabled={disabled}
         readOnly={readOnly}

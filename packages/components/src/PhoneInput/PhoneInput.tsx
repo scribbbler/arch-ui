@@ -6,6 +6,7 @@ import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useField } from '../field/useField';
+import { useFormReset } from '../field/useFormReset';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useLanguage } from '../language/useLanguage';
 import { useWords } from '../Locale/useWords';
@@ -222,6 +223,10 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   useFieldFocus(wrapperRef);
+  useFormReset(wrapperRef, () => {
+    setOwnValue(defaultValue);
+    setOwnCountry(defaultCountry);
+  });
 
   const sizeClass = SIZE_MAP[size];
 

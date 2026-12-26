@@ -6,6 +6,7 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useField } from '../field/useField';
+import { useFormReset } from '../field/useFormReset';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useWords } from '../Locale/useWords';
 import { SELECT_WORDS } from './Select.labels';
@@ -122,6 +123,12 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
     [ref]
   );
   useFieldFocus(internalRef);
+  useFormReset(internalRef, () => {
+    /* The browser chooses what it had at first, and React doesn't notice. */
+    if (!internalRef.current || rest.value === undefined) return;
+    const chosen = [rest.value].flat().map(String);
+    for (const option of internalRef.current.options) option.selected = chosen.includes(option.value);
+  });
   const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
     id: idProp,
     disabled: disabledProp,

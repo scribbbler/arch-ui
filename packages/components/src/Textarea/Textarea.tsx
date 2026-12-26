@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useId, useLayoutEffect, useRef } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
@@ -8,6 +8,7 @@ import { Spinner } from '../Spinner';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { clearField } from '../field/clearField';
 import { useField } from '../field/useField';
+import { useOwnText } from '../field/useOwnText';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_TEXTAREA_LABELS, type TextareaLabels } from './Textarea.labels';
@@ -111,6 +112,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       id: idProp,
       'aria-describedby': ariaDescribedByProp,
       'aria-invalid': ariaInvalidProp,
+      value,
+      defaultValue,
       onChange,
       ...rest
     },
@@ -149,12 +152,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       [ref]
     );
 
-    /* Track value internally for clearable display */
-    const startValue = String(rest.defaultValue ?? '');
-    const [internalValue, setInternalValue] = useState(startValue);
+    const { text, setOwnText, startOver, textProps } = useOwnText(internalRef, value, defaultValue);
     /* The skeleton replaces the field, so what was typed in it is gone. */
-    if (preloading && internalValue !== startValue) setInternalValue(startValue);
-    const currentValue = rest.value !== undefined ? String(rest.value) : internalValue;
+    if (preloading) startOver();
 
     const fitHeight = useCallback(() => {
       const el = internalRef.current;
@@ -164,21 +164,22 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       el.style.height = `${el.scrollHeight}px`;
     }, [autoResize]);
 
-    /* Also for text that was there from the start, or that the parent changes. */
+    /* Also for text that was there from the start, or that the parent changes. An empty field
+       that never grew keeps the height of its rows. */
     useLayoutEffect(() => {
-      if (currentValue !== '') fitHeight();
-    }, [currentValue, fitHeight]);
+      if (text !== '' || internalRef.current?.style.height) fitHeight();
+    }, [text, fitHeight]);
 
     const handleChange = useCallback(
       (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        setInternalValue(event.target.value);
+        setOwnText(event.target.value);
         fitHeight();
         onChange?.(event);
       },
-      [fitHeight, onChange]
+      [fitHeight, onChange, setOwnText]
     );
 
-    const showClear = clearable && !disabled && !readOnly && currentValue !== '';
+    const showClear = clearable && !disabled && !readOnly && text !== '';
 
     const effectiveResize = autoResize ? 'none' : resize;
 
@@ -229,6 +230,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       <div className={wrapperClasses}>
         <textarea
           {...rest}
+          {...textProps}
           ref={setRef}
           id={id}
           rows={rows}

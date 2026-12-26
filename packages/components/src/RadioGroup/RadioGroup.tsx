@@ -115,7 +115,13 @@ const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     const [value, onChange, resetValue] = useKeptValue(valueProp, defaultValue, onChangeProp, '');
     const groupRef = useRef<HTMLFieldSetElement>(null);
     useImperativeHandle(ref, () => groupRef.current as HTMLFieldSetElement, []);
-    useFormReset(groupRef, resetValue);
+    useFormReset(groupRef, () => {
+      /* The browser chooses what it had at first, and React doesn't notice. */
+      for (const radio of groupRef.current?.querySelectorAll<HTMLInputElement>('input[type="radio"]') ?? []) {
+        if (radio.name === name) radio.checked = radio.value === value;
+      }
+      resetValue();
+    });
     const { disabled, required, invalid, describedBy } = useGroupState({
       id,
       disabled: disabledProp,

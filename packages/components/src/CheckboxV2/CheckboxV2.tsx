@@ -92,7 +92,11 @@ const CheckboxV2 = forwardRef<HTMLInputElement, CheckboxV2Props>(function Checkb
 
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, []);
-  useFormReset(inputRef, resetChecked);
+  useFormReset(inputRef, () => {
+    /* The browser puts the box back to how it was at first, and React doesn't notice. */
+    if (inputRef.current) inputRef.current.checked = checked;
+    resetChecked();
+  });
 
   /* Apply indeterminate DOM property — cannot be done via HTML attribute */
   useEffect(() => {

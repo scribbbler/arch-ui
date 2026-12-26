@@ -3,6 +3,7 @@ import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
 import { useAnnouncer } from '../announcer';
 import { useClearWithParent } from '../field/useClearWithParent';
+import { useFormReset } from '../field/useFormReset';
 import { useField } from '../field/useField';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useFormControl } from '../FormControl';
@@ -145,6 +146,10 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   /* `value` can't say which fields are empty, so remember where each digit is
      for as long as the parent keeps the same digits. */
   const [lastChars, setLastChars] = useState<string[]>([]);
+  useFormReset(firstRef, () => {
+    setLastChars([]);
+    setOwnValue(defaultValue);
+  });
   const chars =
     lastChars.length === length && lastChars.join('') === value
       ? lastChars

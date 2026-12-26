@@ -5,6 +5,7 @@ import { useKeptValue } from '../kept-value/useKeptValue';
 import { CalendarView, NO_RANGE, type DateRange, type QuickChoice } from '../Calendar';
 import { formatDay, formatTime, getLimitsBeside, getPattern, isRangeAllowed, isSameDay, orderRange, parseTime } from '../date-utils/dates';
 import { useField } from '../field/useField';
+import { useFormReset } from '../field/useFormReset';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { ErrorHint, OutsideFormControl } from '../FormControl';
 import { getHourFormat, useLanguage } from '../language/useLanguage';
@@ -56,6 +57,9 @@ const splitDates = (text: string) => text.split(/\s*[–—]\s*|\s+-\s+/).filter
 const addMinutes = (date: Date, count: number) => new Date(date.getTime() + count * 60_000);
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
+
+/** In minutes, until people choose others. */
+const USUAL_TIMES = { start: NINE, end: FIVE };
 
 /**
  * DateRangePicker
@@ -132,10 +136,10 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     'aria-describedby': ariaDescribedBy,
   });
   const { disabled, readOnly } = field;
-  const [value, setValue] = useKeptValue(valueProp, defaultValue, onChange, NO_RANGE);
+  const [value, setValue, resetValue] = useKeptValue(valueProp, defaultValue, onChange, NO_RANGE);
   const { start, end } = value;
   /* The times for days that people haven't chosen yet, in minutes. */
-  const [times, setTimes] = useState({ start: NINE, end: FIVE });
+  const [times, setTimes] = useState(USUAL_TIMES);
 
   const rootRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
@@ -248,6 +252,11 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     format: (range) => [range.start, range.end].map((date) => (date ? format(date) : '')).join(DASH),
     read: readBoth,
     onCommit: (range) => setBoth(range?.start ?? null, range?.end ?? null),
+  });
+  useFormReset(rootRef, () => {
+    [typedStart, typedEnd, typedBoth].forEach((typed) => typed.reset());
+    setTimes(USUAL_TIMES);
+    resetValue();
   });
   const error = isOneField ? typedBoth.error : typedStart.error || typedEnd.error;
   const lastTime = getLastTime(timeStep);
