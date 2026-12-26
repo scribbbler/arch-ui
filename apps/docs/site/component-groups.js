@@ -6,7 +6,7 @@
  * Without that it goes under "More", and the build says so.
  */
 const COMPONENT_GROUPS = [
-  { label: 'Buttons', pages: ['button', 'button-dock', 'button-group', 'sliding-button', 'timed-button'] },
+  { label: 'Buttons', pages: ['button', 'button-dock', 'button-group', 'floating-button', 'sliding-button', 'timed-button'] },
   {
     label: 'Choices',
     pages: ['checkbox', 'radio', 'segmented-control', 'slider', 'star-rating', 'stepper', 'tile', 'toggle'],
@@ -16,13 +16,16 @@ const COMPONENT_GROUPS = [
     pages: [
       'calendar',
       'combobox',
+      'country-picker',
       'date-picker',
+      'duration-picker',
       'file-upload',
       'form-field',
       'input',
       'payment-card',
       'phone-input',
       'pin-code',
+      'search-field',
       'select',
       'textarea',
       'time-picker',
@@ -74,6 +77,7 @@ const COMPONENT_GROUPS = [
   { label: 'Tables and charts', pages: ['charts', 'data-table', 'long-list', 'table', 'table-data'] },
   { label: 'Maps', pages: ['location-dot', 'map-controls', 'map-labels', 'map-markers', 'map-routes'] },
   { label: 'AI', pages: ['ai-chat', 'ai-feedback', 'ai-message', 'ai-prompt', 'ai-source'] },
+  { label: 'While you build', pages: ['accessibility-checker'] },
 ];
 
 /** Pages in the components folder that help people choose, but show no component. */

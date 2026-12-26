@@ -4,6 +4,7 @@
  * something and don't find it.
  */
 export default {
+  'components/accessibility-checker': ['find problems', 'test a page', 'contrast'],
   'components/accordion': ['show more', 'read more', 'questions'],
   'components/ai-chat': ['chatbot', 'ask a question'],
   'components/alert': ['warning', 'problem', 'something went wrong'],
@@ -18,14 +19,17 @@ export default {
   'components/charts': ['numbers', 'diagram'],
   'components/checkbox': ['tick', 'agree', 'terms', 'pick several'],
   'components/combobox': ['dropdown', 'search a list', 'suggestions'],
+  'components/country-picker': ['countries', 'nationality', 'where do you live'],
   'components/data-table': ['rows', 'sort', 'search a table'],
   'components/date-picker': ['day', 'when'],
   'components/dialog': ['popup', 'pop-up', 'are you sure', 'confirm'],
   'components/divider': ['line'],
   'components/draggable-list': ['drag', 'move', 'put in order'],
   'components/drawer': ['slide-out', 'filters', 'side'],
+  'components/duration-picker': ['how long', 'hours and minutes', 'length'],
   'components/empty-state': ['nothing here', 'empty'],
   'components/file-upload': ['attach', 'send a file', 'documents'],
+  'components/floating-button': ['round button', 'plus button', 'always there'],
   'components/form-field': ['form', 'question', 'field'],
   'components/input': ['type', 'name', 'email'],
   'components/link': ['go to a page', 'hyperlink', 'web address'],
@@ -38,6 +42,7 @@ export default {
   'components/popover': ['popup', 'pop-up'],
   'components/progress-bar': ['how long', 'waiting'],
   'components/progress-steps': ['steps', 'stages'],
+  'components/search-field': ['find', 'look for', 'magnifying glass'],
   'components/select': ['choose one', 'drop-down'],
   'components/sheet': ['bottom', 'phone panel', 'slide up'],
   'components/skeleton': ['waiting', 'gray boxes'],

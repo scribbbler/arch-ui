@@ -32,6 +32,25 @@ import { nothing, type Pictures } from './types';
  * pictures use the panel's own styles and parts around the same content.
  */
 export const messages: Pictures = {
+  'accessibility-checker': {
+    show: () => (
+      <div className="docs-picture__stack">
+        <div className="superui-checker__panel">
+          <div className="superui-checker__header">
+            <span className="superui-checker__heading">2 accessibility problems</span>
+          </div>
+          <List>
+            <ListItem>
+              <ListItemLabel>A button has no words</ListItemLabel>
+            </ListItem>
+            <ListItem>
+              <ListItemLabel>Text is hard to see</ListItemLabel>
+            </ListItem>
+          </List>
+        </div>
+      </div>
+    ),
+  },
   alert: {
     show: () => (
       <Alert variant="danger" title="Your card was declined" description="Use another card to keep your place." />

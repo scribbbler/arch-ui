@@ -9,8 +9,11 @@ import { ButtonTimed } from '../../../../../packages/components/src/ButtonTimed'
 import { Calendar } from '../../../../../packages/components/src/Calendar';
 import { Checkbox } from '../../../../../packages/components/src/Checkbox';
 import { CheckboxGroup } from '../../../../../packages/components/src/CheckboxGroup';
+import { CountryPicker } from '../../../../../packages/components/src/CountryPicker';
 import { Datepicker } from '../../../../../packages/components/src/Datepicker';
+import { DurationPicker } from '../../../../../packages/components/src/DurationPicker';
 import { FileUpload } from '../../../../../packages/components/src/FileUpload';
+import { FloatingButton } from '../../../../../packages/components/src/FloatingButton';
 import { FieldGroup, FormControl, FormHelperText, FormLabel } from '../../../../../packages/components/src/FormControl';
 import { Input } from '../../../../../packages/components/src/Input';
 import { PaymentCard } from '../../../../../packages/components/src/PaymentCard';
@@ -21,6 +24,7 @@ import { PinCode } from '../../../../../packages/components/src/PinCode';
 import { Radio } from '../../../../../packages/components/src/Radio';
 import { RadioGroup } from '../../../../../packages/components/src/RadioGroup';
 import { Rating } from '../../../../../packages/components/src/Rating';
+import { SearchField } from '../../../../../packages/components/src/SearchField';
 import { SegmentedControl } from '../../../../../packages/components/src/SegmentedControl';
 import { Select } from '../../../../../packages/components/src/Select';
 import { SlideButton } from '../../../../../packages/components/src/SlideButton';
@@ -51,6 +55,14 @@ export const controls: Pictures = {
         <Button>Morning</Button>
         <Button>Afternoon</Button>
       </ButtonGroup>
+    ),
+  },
+  'floating-button': {
+    show: () => (
+      <div className="docs-picture__stack">
+        <FloatingButton icon={<AddIcon />} label="New booking" corner="none" />
+        <FloatingButton icon={<AddIcon />} label="New booking" showLabel kind="neutral" corner="none" />
+      </div>
     ),
   },
   'sliding-button': { show: () => <SlideButton onConfirm={nothing}>Slide to book</SlideButton> },
@@ -120,11 +132,27 @@ export const controls: Pictures = {
       </FormControl>
     ),
   },
+  'country-picker': {
+    show: () => (
+      <FormControl>
+        <FormLabel>Country</FormLabel>
+        <CountryPicker value="PT" onChange={nothing} />
+      </FormControl>
+    ),
+  },
   'date-picker': {
     show: () => (
       <FormControl>
         <FormLabel>Class date</FormLabel>
         <Datepicker value={new Date(2026, 2, 12)} onChange={nothing} />
+      </FormControl>
+    ),
+  },
+  'duration-picker': {
+    show: () => (
+      <FormControl>
+        <FormLabel>Time in the kiln</FormLabel>
+        <DurationPicker value={90} onChange={nothing} />
       </FormControl>
     ),
   },
@@ -176,6 +204,9 @@ export const controls: Pictures = {
   },
   'phone-input': { show: () => <PhoneInput aria-label="Phone" /> },
   'pin-code': { show: () => <PinCode aria-label="Code" length={4} value="24" onChange={nothing} /> },
+  'search-field': {
+    show: () => <SearchField aria-label="Search classes" placeholder="Search classes" isLandmark={false} />,
+  },
   select: {
     show: () => (
       <FormControl>
