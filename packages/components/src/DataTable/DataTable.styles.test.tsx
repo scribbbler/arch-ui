@@ -31,4 +31,22 @@ describe('DataTable styles', () => {
     expect(resolveStyle(cell, 'font-size')).toBe('var(--typography-scale-paragraph-small-font-size)');
     expect(resolveStyle(cell, 'line-height')).toBe('var(--typography-scale-paragraph-small-line-height)');
   });
+
+  it('puts the checkbox and the row actions level with the first line of text', () => {
+    const { container } = render(
+      <DataTable
+        columns={[{ key: 'name', title: 'Name' }]}
+        data={[{ id: 1, name: 'Ada' }]}
+        isSelectable
+        renderRowActions={() => <button type="button">More</button>}
+      />
+    );
+    const checkbox = container.querySelector('tbody .superui-data-table__checkbox') as HTMLElement;
+    const actions = container.querySelector('tbody .superui-data-table__actions-content') as HTMLElement;
+    expect(resolveStyle(checkbox, 'margin-block')).toContain('paragraph-small-line-height');
+    expect(resolveStyle(actions, 'margin-block')).toBe('calc(-1 * var(--spacing-component-xs))');
+    for (const part of [checkbox, actions]) {
+      expect(resolveStyle(part.closest('td') as Element, 'vertical-align')).toBe('top');
+    }
+  });
 });

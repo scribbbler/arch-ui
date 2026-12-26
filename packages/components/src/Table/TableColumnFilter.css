@@ -24,7 +24,7 @@
 }
 
 .superui-table-filter__title {
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   overflow-wrap: anywhere;
 }
 

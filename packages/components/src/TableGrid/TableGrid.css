@@ -38,10 +38,10 @@
 .superui-table-grid__header {
   padding-block: var(--table-padding-y-small);
   padding-inline: var(--table-padding-x);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--table-header-text);
-  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 .superui-table-grid--pinned-header .superui-table-grid__header {

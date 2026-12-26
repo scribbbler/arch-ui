@@ -40,12 +40,12 @@
 
 .superui-data-table__th {
   text-align: start;
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   padding-block: var(--table-padding-y-medium);
-  padding-inline: var(--spacing-component-md);
-  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
+  padding-inline: var(--table-padding-x);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
   white-space: nowrap;
 }
 
@@ -66,11 +66,11 @@
   inline-size: 100%;
   height: 100%;
   padding-block: var(--table-padding-y-medium);
-  padding-inline: var(--spacing-component-md);
+  padding-inline: var(--table-padding-x);
   background: none;
   border: none;
   font: inherit;
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   cursor: pointer;
@@ -120,9 +120,10 @@
 
 .superui-data-table__td {
   padding-block: var(--table-padding-y-small);
-  padding-inline: var(--spacing-component-md);
+  padding-inline: var(--table-padding-x);
   border-block-end: var(--border-width-divider) solid var(--table-divider);
-  vertical-align: top;
+  /* Words line up with a tag or a button beside them, and long text still starts at the top. */
+  vertical-align: baseline;
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -165,8 +166,8 @@
 
 .superui-data-table__caption {
   caption-side: top;
-  padding-block: var(--table-padding-y-small);
-  padding-inline: var(--spacing-component-md);
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -279,9 +280,10 @@
   white-space: nowrap;
 }
 
-/* Checked or not, the box takes the same room. */
+/* In the middle of the first line of text, checked or not. The box has a taller line than the cells. */
 .superui-data-table__checkbox {
   vertical-align: top;
+  margin-block: calc((var(--typography-scale-paragraph-small-line-height) - var(--typography-scale-paragraph-medium-line-height)) / 2);
 }
 
 .superui-data-table--fixed .superui-data-table__tr > .superui-data-table__selection {
@@ -290,7 +292,10 @@
 
 .superui-data-table__tr > .superui-data-table__actions {
   inline-size: 0;
-  padding-block: var(--spacing-component-xs);
+}
+
+.superui-data-table__tr > :is(.superui-data-table__selection, .superui-data-table__actions) {
+  vertical-align: top;
 }
 
 .superui-data-table__actions-content {
@@ -298,6 +303,9 @@
   justify-content: flex-end;
   align-items: center;
   gap: var(--spacing-component-xs);
+  /* In the middle of the first line of text. Small buttons reach into the space of the cell. */
+  min-block-size: calc(var(--typography-scale-paragraph-small-line-height) + 2 * var(--spacing-component-xs));
+  margin-block: calc(-1 * var(--spacing-component-xs));
 }
 
 /* Out of sight, but still there for the Tab key. On a touch screen they always show. */
@@ -465,7 +473,7 @@
 .superui-data-table__tools {
   display: grid;
   gap: var(--spacing-component-md);
-  padding-block-end: var(--spacing-component-sm);
+  padding-block-end: var(--spacing-component-md);
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -477,7 +485,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-md);
 }
 
 .superui-data-table__search {
@@ -509,7 +517,7 @@
 }
 
 .superui-data-table__filter-title {
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 .superui-data-table__range {
@@ -583,9 +591,15 @@
   font-size: var(--typography-scale-paragraph-small-font-size);
 }
 
+.superui-data-table__bar--selection {
+  padding-inline: var(--table-padding-x);
+  border-radius: var(--table-radius);
+  background-color: var(--color-background-subtle);
+}
+
 .superui-data-table__bar--selection .superui-data-table__count {
   color: var(--color-text-default);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 .superui-data-table__bulk-actions {

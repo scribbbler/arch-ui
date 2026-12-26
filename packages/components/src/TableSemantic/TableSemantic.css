@@ -43,13 +43,13 @@
   position: sticky;
   inset-block-start: 0;
   text-align: start;
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   background-color: var(--color-background-default);
   white-space: nowrap;
   z-index: var(--z-semantic-raised);
-  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* A caption in the table's own voice, like Table's. */
@@ -64,9 +64,10 @@
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
 
 .superui-table-semantic td {
-  vertical-align: top;
+  vertical-align: baseline;
   color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Divider: horizontal (default) ─────────────────────────────────────────── */
