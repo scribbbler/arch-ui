@@ -296,11 +296,15 @@
 
 /* ─── Remove button ───────────────────────────────────────────────────────────── */
 
-/* The extra class outranks Button's own size, which is taller than the tag. */
-.superui-tag .superui-tag__remove {
-  flex-shrink: 0;
+/* Button's own size is taller than the tag. The class is written twice, so this one wins in
+   any order of the stylesheets. */
+.superui-tag .superui-tag__remove.superui-tag__remove {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
+}
+
+.superui-tag .superui-tag__remove {
+  flex-shrink: 0;
   min-block-size: 0;
   border-radius: inherit;
   color: inherit;

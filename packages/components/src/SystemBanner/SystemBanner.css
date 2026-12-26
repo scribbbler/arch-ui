@@ -156,11 +156,14 @@ a:hover:not(html):where(.superui-system-banner__press) {
 
 /* ─── Close button ────────────────────────────────────────────────────────────── */
 
-/* The extra class outranks Button's own size. */
-.superui-system-banner .superui-system-banner__close {
-  flex-shrink: 0;
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-system-banner .superui-system-banner__close.superui-system-banner__close {
   inline-size: var(--size-icon-large);
   block-size: var(--size-icon-large);
+}
+
+.superui-system-banner .superui-system-banner__close {
+  flex-shrink: 0;
   min-block-size: 0;
   padding: 0;
   overflow: visible;

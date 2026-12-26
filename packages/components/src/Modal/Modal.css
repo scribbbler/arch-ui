@@ -178,13 +178,16 @@
   margin: 0;
 }
 
-/* The extra class outranks Button's own size. */
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-modal .superui-modal__close.superui-modal__close {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
 .superui-modal .superui-modal__close {
   position: absolute;
   inset-block-start: var(--spacing-component-md);
   inset-inline-end: var(--spacing-component-md);
-  inline-size: var(--size-icon-large);
-  block-size: var(--size-icon-large);
   min-block-size: 0;
   padding: 0;
   overflow: visible;
