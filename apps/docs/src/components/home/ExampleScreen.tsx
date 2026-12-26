@@ -18,20 +18,22 @@ import { Stack } from '../../../../../packages/components/src/Stack';
 import { Stepper } from '../../../../../packages/components/src/Stepper';
 import { Tag } from '../../../../../packages/components/src/Tag';
 import { Toggle } from '../../../../../packages/components/src/Toggle';
-import CabinPicture from './CabinPicture';
+import business from '../../examples/travel/business.json';
+import { StayPicture } from '../../examples/travel/StayPicture';
+import { getStay, type Stay } from '../../examples/travel/stays';
 
 const STAYS = [2, 3, 7].map((nights) => ({ id: String(nights), label: String(nights) }));
-const PRICE = 96;
+const stay = getStay('orchard-cabin') as Stay;
 const BREAKFAST = 12;
 
-/** One screen of Blinkstead, a made-up business. Everything on it works, but nothing is sent. */
+/** One screen of the travel business from the examples. Everything on it works, but nothing is sent. */
 export default function ExampleScreen(): React.ReactElement {
   const [nights, setNights] = useState('3');
   const [guests, setGuests] = useState(2);
   const [hasBreakfast, setHasBreakfast] = useState(true);
   const [isSaved, setIsSaved] = useState(true);
   const [isBooked, setIsBooked] = useState(false);
-  const total = Number(nights) * (PRICE + (hasBreakfast ? BREAKFAST * guests : 0));
+  const total = Number(nights) * (stay.price + (hasBreakfast ? BREAKFAST * guests : 0));
   /* A change after booking starts a new one. */
   const change =
     <T,>(set: (value: T) => void) =>
@@ -50,7 +52,7 @@ export default function ExampleScreen(): React.ReactElement {
       <Stack gap="spacing-component-lg">
         <Inline gap="spacing-component-md" justify="space-between" align="center">
           <Label as="p" size="large">
-            Blinkstead
+            {business.name}
           </Label>
           <Avatar name="Ada Reed" size="small" />
         </Inline>
@@ -59,7 +61,7 @@ export default function ExampleScreen(): React.ReactElement {
             <Card>
               <Box position="relative">
                 <AspectRatioBox aspectRatio={3 / 2}>
-                  <CabinPicture />
+                  <StayPicture stay={stay} />
                 </AspectRatioBox>
                 <Box position="absolute" top="spacing-component-md" end="spacing-component-md">
                   <Button
@@ -68,7 +70,7 @@ export default function ExampleScreen(): React.ReactElement {
                     size="compact"
                     hasBackground
                     isSelected={isSaved}
-                    aria-label="Save Orchard Cabin"
+                    aria-label={`Save ${stay.name}`}
                     onClick={() => setIsSaved(!isSaved)}
                   >
                     <FavoriteIcon filled={isSaved} />
@@ -79,16 +81,16 @@ export default function ExampleScreen(): React.ReactElement {
                 <Stack gap="spacing-component-sm">
                   <Inline justify="space-between" gap="spacing-component-sm">
                     <Heading level={3} size="xsmall">
-                      Orchard Cabin
+                      {stay.name}
                     </Heading>
-                    <Rating isCompact value={4.7} size="sm" />
+                    <Rating isCompact value={stay.rating} size="sm" />
                   </Inline>
                   <Paragraph size="small" color="color-text-subtle">
                     A wooden cabin between old apple trees.
                   </Paragraph>
                   <Inline gap="spacing-component-sm">
-                    <Tag icon={<DirectionsWalkIcon size={16} />}>14 min walk</Tag>
-                    <Tag>Sleeps 4</Tag>
+                    <Tag icon={<DirectionsWalkIcon size={16} />}>{stay.walk} min walk</Tag>
+                    <Tag>Sleeps {stay.sleeps}</Tag>
                   </Inline>
                 </Stack>
               </CardBody>
@@ -112,7 +114,7 @@ export default function ExampleScreen(): React.ReactElement {
                   aria-label="Guests"
                   size="compact"
                   min={1}
-                  max={4}
+                  max={stay.sleeps}
                   value={guests}
                   onChange={change(setGuests)}
                 />

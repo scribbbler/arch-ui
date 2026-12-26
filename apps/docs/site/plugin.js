@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createAgentExample } from './agent-example.js';
 import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getParentLabel } from './component-groups.js';
 import { SOURCE } from './components.js';
+import { createExampleEntries, findPage, readExamples } from './examples.js';
 import { getDocId } from './front-matter.js';
 import { findLocalPaths } from './check-build.js';
 import { createLlmsFiles } from './llms-text.js';
@@ -68,7 +69,7 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
   return {
     name: 'super-ui-site',
 
-    getPathsToWatch: () => [path.join(SOURCE, '*/*.manifest.json'), path.join(HERE, '../../../llms.txt')],
+    getPathsToWatch: () => [path.join(SOURCE, '*/*.manifest.json'), path.join(HERE, '../../../llms.txt'), path.join(HERE, '../src/examples/**/*')],
 
     async allContentLoaded({ allContent, actions }) {
       const { docs } = allContent['docusaurus-plugin-content-docs'].default.loadedVersions[0];
@@ -92,7 +93,19 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
       const components = listComponents(pages);
       await actions.createData('components.json', components);
       await actions.createData('home.json', createHomeData(pages, components));
-      await actions.createData('search.json', createSearchEntries(pages));
+      await actions.createData('search.json', [...createSearchEntries(pages), ...createExampleEntries()]);
+
+      /* The code is large, so it is apart: a page asks for it when someone opens it. */
+      const examples = readExamples();
+      await actions.createData(
+        'examples.json',
+        examples.map(({ files: code, folders, ...example }) => ({
+          ...example,
+          components: folders.map((folder) => findPage(folder, pages)),
+          fileCount: code.length,
+        })),
+      );
+      for (const { id, files: code } of examples) await actions.createData(`example-${id}.json`, code);
 
       const taken = new Set(pages.map(({ url }) => withoutSlash(url)));
       for (const [from, id] of Object.entries(redirects)) {

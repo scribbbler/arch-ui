@@ -105,6 +105,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0058 | `0058-call-nothing-stable-before-version-1.md` | Call nothing stable before version 1 | Proposed |
 | 0059 | `0059-keep-page-styles-out-of-components.md` | Keep the styles of a page out of components | Proposed |
 | 0060 | `0060-use-standard-names-for-the-website.md` | Use standard names for the structure of the website | Proposed |
+| 0061 | `0061-show-examples-from-their-own-code.md` | Show the examples from their own code | Proposed |
 
 0013 is reserved for the Vercel record.
 

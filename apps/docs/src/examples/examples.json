@@ -1,0 +1,20 @@
+[
+  {
+    "id": "website",
+    "title": "Website",
+    "description": "Someone plans a trip: search, filters, a map, a stay and a booking with a demo payment.",
+    "file": "website/Website.tsx"
+  },
+  {
+    "id": "mobile-app",
+    "title": "Mobile app",
+    "description": "A guest on the way: the trip, checking in, a map, messages and a profile.",
+    "file": "mobile-app/MobileApp.tsx"
+  },
+  {
+    "id": "dashboard",
+    "title": "Dashboard",
+    "description": "A host with four stays: bookings, income, a calendar, messages and settings.",
+    "file": "dashboard/Dashboard.tsx"
+  }
+]

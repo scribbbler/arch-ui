@@ -1,0 +1,171 @@
+/* What the website needs next to Super UI. Every value is a token. */
+
+/* ─── On every page ──────────────────────────────────────────────────────────── */
+
+/* The name is as far from the first link as the links are from each other. */
+@media (width > 768px) {
+  .travel-nav.superui-app-nav-bar {
+    gap: var(--spacing-container-gap-xlarge);
+  }
+}
+
+/* A form field leaves space below itself for the next one. In the search bar there is no next one. */
+.travel-search {
+  margin-block-end: calc(-1 * var(--form-control-gap));
+}
+
+/* A list of facilities in columns. List puts everything in rows. */
+.travel-plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The booking box stays in view next to the text. */
+.travel-sticky {
+  position: sticky;
+  inset-block-start: var(--spacing-component-xl);
+}
+
+/* The fourth tile next to the pictures holds a button, so it needs a background. Stack has none. */
+.travel-more-pictures {
+  border-radius: var(--radius-component-md);
+  background: var(--color-surface-sunken);
+}
+
+/* ─── Home page: a picture from edge to edge, with the search on top of it ───── */
+
+.travel-hero {
+  position: relative;
+  isolation: isolate;
+  margin-block-end: calc(var(--spacing-layout-section-gap) + var(--spacing-component-xl));
+  background: var(--color-accent-subtle);
+}
+
+.travel-hero__search {
+  position: relative;
+}
+
+.travel-hero__picture {
+  block-size: var(--size-container-xsmall);
+}
+
+/* The search hangs half below the picture. */
+.travel-hero__search {
+  margin-block-end: calc(-1 * var(--spacing-component-xl));
+}
+
+@media (width >= 768px) {
+  .travel-hero__picture {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-semantic-behind);
+    block-size: auto;
+  }
+
+  .travel-hero__search {
+    padding-block-start: var(--size-column-medium);
+    inset-block-end: calc(-1 * var(--spacing-layout-section-gap));
+    margin-block-end: 0;
+  }
+}
+
+/* ─── The stops: a line with a dot for each, as on a sign in a train ─────────── */
+
+.travel-line-map {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.travel-line-map__stop {
+  position: relative;
+}
+
+/* The line */
+.travel-line-map__stop::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--spacing-component-sm);
+  inline-size: var(--size-track-medium);
+  background: var(--color-accent-fill);
+}
+
+/* The dot */
+.travel-line-map__stop::after {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--spacing-component-lg);
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  border: var(--size-track-medium) solid var(--color-accent-fill);
+  border-radius: var(--radius-component-full);
+  background: var(--color-surface-base);
+  pointer-events: none;
+}
+
+.travel-line-map__link {
+  display: grid;
+  gap: var(--spacing-component-xs);
+  margin-inline-start: var(--spacing-layout-edge);
+  padding: var(--spacing-component-md);
+  border-radius: var(--radius-component-md);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  text-decoration: none;
+}
+
+.travel-line-map__link:hover {
+  background: var(--color-background-hover);
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.travel-line-map__link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+}
+
+.travel-line-map__name {
+  font-size: var(--typography-scale-label-large-font-size);
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.travel-line-map__time {
+  color: var(--color-accent-text);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.travel-line-map__text {
+  color: var(--color-text-subtle);
+}
+
+@media (width >= 768px) {
+  .travel-line-map {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .travel-line-map__stop {
+    padding-block-start: var(--spacing-component-xl);
+  }
+
+  .travel-line-map__stop::before {
+    inset-block: var(--spacing-component-sm) auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: var(--size-track-medium);
+  }
+
+  .travel-line-map__stop::after {
+    inset-block-start: 0;
+    inset-inline-start: var(--spacing-component-md);
+  }
+
+  .travel-line-map__link {
+    margin-inline-start: 0;
+  }
+}

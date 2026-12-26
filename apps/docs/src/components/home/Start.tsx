@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
+import { DevicesIcon } from '@superuikit/icons/DevicesIcon';
 import { DownloadIcon } from '@superuikit/icons/DownloadIcon';
 import { ExtensionIcon } from '@superuikit/icons/ExtensionIcon';
 import { FactCheckIcon } from '@superuikit/icons/FactCheckIcon';
@@ -28,6 +29,12 @@ const PAGES = [
     to: '/get-started/how-ready',
     text: 'See how ready each component is.',
     Icon: FactCheckIcon,
+  },
+  {
+    title: 'Examples',
+    to: '/examples',
+    text: 'See a whole website, mobile app and dashboard.',
+    Icon: DevicesIcon,
   },
   {
     title: 'Patterns',

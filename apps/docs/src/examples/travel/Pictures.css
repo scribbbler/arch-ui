@@ -1,38 +1,45 @@
-/* A drawing, so there is no component for it. Another accent gives another picture. */
+/* The pictures are drawn with the accent color of the theme. Another accent gives other pictures. */
 
-.docs-cabin {
+.travel-picture {
   display: block;
   inline-size: 100%;
   block-size: 100%;
 }
 
-/* White in dark mode too, so the sun becomes a moon. */
-.docs-cabin-1 {
+/* White in dark mode too. */
+.travel-1 {
   fill: var(--color-accent-light-fill-text);
 }
-.docs-cabin-2 {
+.travel-2 {
   fill: var(--color-accent-subtle);
 }
-.docs-cabin-3 {
+.travel-3 {
   fill: var(--color-accent-dark-text-active);
 }
-.docs-cabin-4 {
+.travel-4 {
   fill: var(--color-accent-dark-text-hover);
 }
-.docs-cabin-6 {
+.travel-5 {
+  fill: var(--color-accent-fill);
+}
+.travel-6 {
   fill: var(--color-accent-fill-hover);
 }
-.docs-cabin-7 {
+.travel-7 {
   fill: var(--color-accent-fill-active);
 }
-.docs-cabin-8 {
+.travel-8 {
   fill: var(--color-accent-dark-subtle);
 }
 
-.docs-cabin-line {
+.travel-line {
   fill: none;
   stroke: var(--color-accent-dark-subtle);
   stroke-width: var(--border-width-strong);
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.travel-line--light {
+  stroke: var(--color-accent-light-fill-text);
 }

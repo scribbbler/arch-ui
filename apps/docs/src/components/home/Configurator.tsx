@@ -4,12 +4,14 @@ import { LightModeIcon } from '@superuikit/icons/LightModeIcon';
 import { Box } from '../../../../../packages/components/src/Box';
 import { Grid, GridItem } from '../../../../../packages/components/src/Grid';
 import { Heading } from '../../../../../packages/components/src/Heading';
+import { Inline } from '../../../../../packages/components/src/Inline';
 import { Label } from '../../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 import { SegmentedControl, type SegmentedControlOption } from '../../../../../packages/components/src/SegmentedControl';
 import { Stack } from '../../../../../packages/components/src/Stack';
 import { DarkTheme, LightTheme, ThemeProvider } from '../../../../../packages/components/src/Theme';
 import ExampleScreen from './ExampleScreen';
+import LinkButton from './LinkButton';
 import SiteLink from './SiteLink';
 
 const ACCENTS = ['black', 'blue', 'purple', 'magenta', 'teal', 'green'];
@@ -77,33 +79,40 @@ export default function Configurator(): React.ReactElement {
       radius="radius-component-lg"
       padding={{ base: 'spacing-component-sm', small: 'spacing-component-lg', large: 'spacing-32' }}
     >
-      <Grid columns={{ base: 1, xlarge: 12 }} gap="spacing-32" align="center">
-        <GridItem span={{ base: 1, xlarge: 4 }}>
-          <Stack gap="spacing-component-xl">
-            <Stack gap="spacing-component-xs">
-              <Heading level={2} size="medium">
-                Theming
-              </Heading>
-              <Paragraph>Make three choices. The whole screen follows.</Paragraph>
+      <Stack gap="spacing-32">
+        <Grid columns={{ base: 1, xlarge: 12 }} gap="spacing-32" align="center">
+          <GridItem span={{ base: 1, xlarge: 4 }}>
+            <Stack gap="spacing-component-xl">
+              <Stack gap="spacing-component-xs">
+                <Heading level={2} size="medium">
+                  Theming
+                </Heading>
+                <Paragraph>Make three choices. The whole screen follows.</Paragraph>
+              </Stack>
+              <Choice label="Accent" options={ACCENT_OPTIONS} value={accent} onChange={setAccent} />
+              <Choice label="Mode" options={MODES} value={mode} onChange={setMode} />
+              <Choice label="Density" options={DENSITIES} value={density} onChange={setDensity} />
+              <div>
+                <SiteLink to="/get-started/make-it-yours">Theming guide</SiteLink>
+              </div>
             </Stack>
-            <Choice label="Accent" options={ACCENT_OPTIONS} value={accent} onChange={setAccent} />
-            <Choice label="Mode" options={MODES} value={mode} onChange={setMode} />
-            <Choice label="Density" options={DENSITIES} value={density} onChange={setDensity} />
-            <div>
-              <SiteLink to="/get-started/make-it-yours">Theming guide</SiteLink>
-            </div>
-          </Stack>
-        </GridItem>
-        <GridItem span={{ base: 1, xlarge: 8 }}>
-          <ThemeProvider
-            theme={mode === 'dark' ? DarkTheme : LightTheme}
-            accent={accent}
-            density={density === 'compact' ? 'compact' : 'comfortable'}
-          >
-            <ExampleScreen />
-          </ThemeProvider>
-        </GridItem>
-      </Grid>
+          </GridItem>
+          <GridItem span={{ base: 1, xlarge: 8 }}>
+            <ThemeProvider
+              theme={mode === 'dark' ? DarkTheme : LightTheme}
+              accent={accent}
+              density={density === 'compact' ? 'compact' : 'comfortable'}
+            >
+              <ExampleScreen />
+            </ThemeProvider>
+          </GridItem>
+        </Grid>
+        <Inline justify="center">
+          <LinkButton to="/examples">
+            See full examples
+          </LinkButton>
+        </Inline>
+      </Stack>
     </Box>
   );
 }
