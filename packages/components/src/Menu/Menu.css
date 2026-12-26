@@ -11,8 +11,8 @@
   list-style: none;
   background-color: var(--menu-bg);
   border-radius: var(--menu-radius);
-  /* Keeps an edge over a dark panel, where a shadow doesn't show. */
-  border: var(--border-width-default) solid var(--color-border-divider);
+  /* Shows in dark only, where a shadow doesn't. */
+  border: var(--border-width-default) solid var(--menu-border);
   box-shadow: var(--menu-shadow);
   overflow: auto;
 }
@@ -66,7 +66,7 @@
   /* Always as wide, so that it doesn't jump while people search. */
   inline-size: min(var(--menu-width-max), 100%);
   background-color: var(--menu-bg);
-  border: var(--border-width-default) solid var(--color-border-divider);
+  border: var(--border-width-default) solid var(--menu-border);
   border-radius: var(--menu-radius);
   box-shadow: var(--menu-shadow);
   padding: 0;
@@ -116,9 +116,9 @@
   display: block;
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-subtle);
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-md) var(--spacing-component-xs);
   padding-inline: var(--menu-padding-x);
 }
 
@@ -129,7 +129,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-md);
+  min-block-size: var(--menu-item-height);
   color: var(--color-text-default);
   cursor: pointer;
   background-color: transparent;
@@ -154,7 +155,10 @@
 /* ─── Compact size ─────────────────────────────────────────────────────────── */
 
 .superui-menu--compact .superui-menu__item {
+  min-block-size: var(--menu-item-height-compact);
   padding-block: var(--spacing-component-xs);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Item: highlighted ────────────────────────────────────────────────────── */
@@ -318,12 +322,8 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   block-size: var(--size-icon-small);
 }
 
-.superui-menu__item--person {
-  gap: var(--spacing-component-md);
-}
-
 .superui-menu__item--person .superui-menu__item-label {
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* ─── Marks, extra text and arrows ─────────────────────────────────────────── */
@@ -346,6 +346,7 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-inline-xs);
 }
 
 .superui-menu__item-description {
@@ -379,7 +380,7 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   align-items: center;
   cursor: pointer;
   padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-xl);
+  padding-inline: var(--menu-padding-x);
   transition:
     color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
     background-color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
@@ -413,18 +414,16 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
 }
 
 .superui-menu__profile-title {
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
   margin: 0;
 }
 
-.superui-menu__profile-subtitle {
-  color: var(--color-text-default);
-  margin: 0;
-}
-
+.superui-menu__profile-subtitle,
 .superui-menu__profile-body {
-  color: var(--color-text-default);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   margin: 0;
 }
 
@@ -432,8 +431,8 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
 
 .superui-menu__divider {
   block-size: 0;
-  margin-block: var(--spacing-component-xs);
-  margin-inline: var(--spacing-component-md);
+  margin-block: var(--spacing-component-sm);
+  margin-inline: 0;
   border: none;
   border-block-start: var(--border-width-default) solid var(--color-border-divider);
   list-style: none;
@@ -450,6 +449,11 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
 /* The browser gives disabled the same colors, so this uses the system's gray. */
 
 @media (forced-colors: active) {
+  .superui-menu,
+  .superui-menu-search {
+    border-color: CanvasText;
+  }
+
   .superui-menu__item--disabled {
     color: GrayText;
   }
