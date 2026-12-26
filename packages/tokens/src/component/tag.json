@@ -68,6 +68,14 @@
       "$value": "{color.accent.fill-text}",
       "$type": "color"
     },
+    "bg-on-photo": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "text-on-photo": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
     "bg-neutral-strong": {
       "$value": "{color.background.inverse}",
       "$type": "color"

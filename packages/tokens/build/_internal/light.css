@@ -1244,6 +1244,8 @@
   --tag-border-neutral: var(--color-border-subtle);
   --tag-bg-primary: var(--color-accent-fill);
   --tag-text-primary: var(--color-accent-fill-text);
+  --tag-bg-on-photo: var(--color-surface-overlay);
+  --tag-text-on-photo: var(--color-text-default);
   --tag-bg-neutral-strong: var(--color-background-inverse);
   --tag-text-neutral-strong: var(--color-text-inverse);
   --tag-bg-info-strong: var(--color-feedback-info-text);

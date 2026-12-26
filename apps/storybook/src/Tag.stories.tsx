@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Tag } from '@superuikit/components';
+import { photo } from './photo';
 import { CircleIcon } from '@superuikit/icons/CircleIcon';
 import { StarIcon } from '@superuikit/icons/StarIcon';
 
@@ -136,4 +137,21 @@ export const OwnColors: Story = {
       <Tag colors={{ background: '#d9e8d2', text: '#1d3a16' }} disabled>Sold out</Tag>
     </div>
   ),
+};
+
+export const OnPhoto: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+      {['white', 'black', `url("${photo}") center / cover`].map((background) => (
+        <div key={background} style={{ ...row, background, padding: 'var(--spacing-component-lg)' }}>
+          {kinds.map((variant) => <Tag key={variant} variant={variant} isOnPhoto>{variant}</Tag>)}
+          {kinds.map((variant) => <Tag key={variant} variant={variant} emphasis="strong" isOnPhoto>{variant}</Tag>)}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const LongestWidth: Story = {
+  args: { maxWidth: '8rem', children: 'Raku with a crackle glaze', onRemove: () => {} },
 };

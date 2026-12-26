@@ -52,6 +52,15 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   disabled?: boolean;
   /** Optional icon rendered at the inline-start of the label. */
   icon?: React.ReactNode;
+  /** An icon or a small picture after the label. Hidden from screen readers, like `icon`. */
+  endIcon?: React.ReactNode;
+  /**
+   * For a tag on a photo or a map: a solid fill and a shadow, so it stands out on any picture.
+   * Defaults to false.
+   */
+  isOnPhoto?: boolean;
+  /** The longest the tag gets, such as '12rem'. Longer words end in dots. */
+  maxWidth?: string;
   /** Label content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -100,6 +109,9 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
     isChecked,
     disabled = false,
     icon,
+    endIcon,
+    isOnPhoto = false,
+    maxWidth,
     children,
     className,
     onClick,
@@ -121,13 +133,19 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
     colors && 'superui-tag--own-colors',
     clickable && !disabled && 'superui-tag--clickable',
     clickable && isChecked && 'superui-tag--checked',
+    isOnPhoto && 'superui-tag--on-photo',
     disabled && 'superui-tag--disabled',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const rootStyle = getOwnColorStyle(colors, style);
+  const rootStyle = getOwnColorStyle(
+    colors,
+    maxWidth === undefined
+      ? style
+      : ({ '--superui-tag-max-width': maxWidth, ...style } as React.CSSProperties)
+  );
 
   const content = (
     <>
@@ -136,7 +154,18 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
           {icon}
         </span>
       )}
-      <span className="superui-tag__label">{children}</span>
+      <span
+        className="superui-tag__label"
+        /* The whole text for people who point at it. Screen readers read it all anyway. */
+        title={maxWidth !== undefined && typeof children === 'string' ? children : undefined}
+      >
+        {children}
+      </span>
+      {endIcon && (
+        <span className="superui-tag__icon" aria-hidden="true">
+          {endIcon}
+        </span>
+      )}
     </>
   );
 

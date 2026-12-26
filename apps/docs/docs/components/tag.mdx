@@ -53,6 +53,12 @@ Gray is right most of the time. Use green, yellow and red only for good, careful
 
 <Demo><Row><Tag>Soft</Tag><Tag emphasis="strong">Strong</Tag><Tag variant="info">Info</Tag><Tag variant="info" emphasis="strong">Info</Tag><Tag colors={{background: '#7a2e1d', text: '#fff4ec'}}>Terracotta</Tag></Row></Demo>
 
+### On a photo or a map
+
+A tag on a picture needs a solid look, so people see it on snow and at night.
+
+<div style={{display: 'flex', alignItems: 'flex-end', minBlockSize: 160, padding: 'var(--spacing-component-md)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: 'url(/img/components/studio-shelf.svg) center / cover'}}><Tag isOnPhoto>Stoneware</Tag><Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag></div>
+
 ### When something else fits better
 
 | You want to | Use |
@@ -134,6 +140,12 @@ export function ClayFilter() {
 <TagGroup aria-label="My glazes" tags={tags} onRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />
 ```
 
+<h3>On a photo</h3>
+
+```tsx
+<Tag isOnPhoto endIcon={<ArrowForwardIcon />} maxWidth="12rem">Fired in the big kiln</Tag>
+```
+
 <h3>In another language</h3>
 
 ```tsx
@@ -153,9 +165,12 @@ export function ClayFilter() {
 | `isChecked` | `boolean` |  | Whether the tag is currently in a checked/selected state. Only relevant when clickable is true. Sets aria-pressed (aria-selected with role='option') and the visual checked style. Leave it out when pressing the tag does not switch it on or off. |
 | `disabled` | `boolean` | `false` | Disables pressing and removing the tag, and shows it in the disabled colours. |
 | `icon` | `ReactNode` |  | An optional icon rendered at the inline-start of the label. |
+| `endIcon` | `ReactNode` |  | An icon or a small picture after the label. Hidden from screen readers, like icon. |
 | `children` | `ReactNode` |  | The label content of the tag. |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'small'` | Height: 20, 24, 32 or 40px. |
 | `emphasis` | `'soft' \| 'strong'` |  | 'soft' is a light fill, 'strong' a dark one. Without it, 'primary' is strong and the rest are soft. |
+| `isOnPhoto` | `boolean` | `false` | For a tag on a photo or a map: a solid fill and a shadow, so it stands out on any picture. |
+| `maxWidth` | `string` |  | The longest the tag gets, such as '12rem'. Longer words end in dots. |
 | `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. In development, a warning tells you when they are hard to read together. |
 | `labels` | `Partial<TagLabels>` |  | Replaces the built-in word: remove, a function that gets the text of the tag. |
 | `className` | `string` |  | Additional CSS class names to apply to the root element. |
@@ -193,6 +208,7 @@ Other HTML attributes go to the root element.
 <h2 id="limits">Known limits</h2>
 
 - With `selected`, tags in a group use the soft and strong looks. You can't set `emphasis` for one of them.
+- Words cut by `maxWidth` show in full only to people who point at the tag, and to screen readers. Don't cut words that matter.
 - Without plain text in a `Tag`, its close button is only called "Remove". Set `labels`.
 
 <h2 id="accessibility">Accessibility</h2>
@@ -212,12 +228,14 @@ Other HTML attributes go to the root element.
 | `tag-height-small` and others | Height of each size |
 | `tag-bg-neutral`, `tag-text-neutral` and others | Colors of the soft look |
 | `tag-bg-neutral-strong`, `tag-text-neutral-strong` and others | Colors of the strong look |
+| `tag-bg-on-photo`, `tag-text-on-photo` | Colors on a photo |
 | `tag-radius` | Corners |
 
 <h2 id="release-notes">Release notes</h2>
 
 <h3>Unreleased</h3>
 
+- Added `isOnPhoto`, `endIcon` and `maxWidth` to `Tag`
 - Added `size`, `emphasis`, `colors` and `labels` to `Tag`
 - Added `selectionMode`, `overflow`, `size` and `labels` to `TagGroup`
 - Fixed tags in a disabled group, which looked like they still worked

@@ -10,7 +10,7 @@
   align-items: center;
   gap: var(--tag-gap);
   box-sizing: border-box;
-  max-inline-size: calc(100% - 2 * var(--spacing-component-xs));
+  max-inline-size: min(var(--superui-tag-max-width, 100%), calc(100% - 2 * var(--spacing-component-xs)));
   margin: var(--spacing-component-xs);
   border: var(--border-width-default) solid transparent;
   border-radius: var(--tag-radius);
@@ -133,6 +133,20 @@
 
 .superui-tag--primary.superui-tag--secondary {
   border-color: var(--color-border-strong);
+}
+
+/* ─── On a photo ──────────────────────────────────────────────────────────────── */
+
+/* The usual fills are solid already, but a light tag gets lost on a light photo. The shadow
+   gives it an edge, and gray gets the strongest text. */
+.superui-tag--on-photo {
+  border-color: transparent;
+  box-shadow: var(--shadow-component-md);
+}
+
+.superui-tag--on-photo.superui-tag--neutral:not(.superui-tag--strong, .superui-tag--own-colors) {
+  background-color: var(--tag-bg-on-photo);
+  color: var(--tag-text-on-photo);
 }
 
 /* ─── Hover and pressed ───────────────────────────────────────────────────────── */
