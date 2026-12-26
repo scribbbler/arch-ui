@@ -1,0 +1,309 @@
+/* The drawings of a component with its parts named. The lines and names are data, so they have
+   numbers of their own in the SVG. Everything else comes from tokens. */
+.docs-anatomy {
+  container-type: inline-size;
+  margin-block: var(--spacing-component-xl) var(--spacing-48);
+}
+
+.docs-anatomy__panel {
+  overflow: hidden;
+  border-radius: var(--radius-component-lg);
+  background: var(--color-background-subtle);
+}
+
+.docs-anatomy__drawings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.docs-anatomy__figure {
+  flex: 1 1 var(--size-container-xxsmall);
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The words around the component decide how much room is left for it. */
+.docs-anatomy__drawing {
+  --docs-anatomy-side: var(--size-container-xxsmall);
+  --docs-anatomy-end: var(--size-container-xxsmall);
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  padding: var(--spacing-48) var(--spacing-32);
+}
+
+.docs-anatomy__drawing--top {
+  padding-block-start: var(--spacing-96);
+}
+
+.docs-anatomy__drawing--bottom {
+  padding-block-end: var(--spacing-96);
+}
+
+.docs-anatomy__drawing--start {
+  padding-inline-start: var(--size-column-small);
+}
+
+.docs-anatomy__drawing--end {
+  padding-inline-end: var(--size-column-small);
+}
+
+.docs-anatomy__caption {
+  padding: 0 var(--spacing-component-lg) var(--spacing-component-xl);
+  text-align: center;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+/* ─── The component ──────────────────────────────────────────────────────────── */
+
+.docs-anatomy__stage {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  user-select: none;
+  /* Keeps a bar or a panel that sticks to the screen where it is drawn. */
+  contain: layout;
+}
+
+.docs-anatomy__stage--small {
+  inline-size: var(--size-container-small);
+}
+
+.docs-anatomy__stage--medium {
+  inline-size: var(--size-container-medium);
+}
+
+.docs-anatomy__stage--large {
+  inline-size: var(--size-container-large);
+}
+
+.docs-anatomy__stage--full {
+  inline-size: 100%;
+}
+
+/* A ratio, so there is no token for it. */
+.docs-anatomy__stage--scale-medium {
+  zoom: 1.5;
+}
+
+.docs-anatomy__stage--scale-large {
+  zoom: 2;
+}
+
+/* On the smallest phones the component is drawn smaller, so its parts keep their places. */
+@container (width < 320px) {
+  .docs-anatomy__stage {
+    zoom: 0.75;
+  }
+
+  .docs-anatomy__stage--scale-medium {
+    zoom: 1.125;
+  }
+
+  .docs-anatomy__stage--scale-large {
+    zoom: 1.5;
+  }
+}
+
+/* A picture stands still, or the lines would point at where a part was. */
+.docs-anatomy__stage :where(*, ::before, ::after) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* A panel sits where it is drawn, not on top of the page. */
+.docs-anatomy .docs-anatomy__in-place {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* A component beside or under the thing it belongs to. */
+.docs-anatomy__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-component-md);
+}
+
+.docs-anatomy__spot {
+  position: relative;
+  display: inline-flex;
+}
+
+.docs-anatomy__hug {
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+.docs-anatomy__grow {
+  flex: 1;
+}
+
+.docs-anatomy__wide {
+  inline-size: var(--size-container-xsmall);
+}
+
+/* As tall as a small screen. */
+.docs-anatomy .docs-anatomy__screen {
+  min-block-size: 0;
+  block-size: var(--size-container-small);
+}
+
+/* ─── Lines and names ────────────────────────────────────────────────────────── */
+
+.docs-anatomy__lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.docs-anatomy__lines--waiting {
+  visibility: hidden;
+}
+
+.docs-anatomy__part {
+  color: var(--color-feedback-info-text);
+}
+
+.docs-anatomy__part--required {
+  color: var(--color-feedback-danger-text);
+}
+
+.docs-anatomy__edge,
+.docs-anatomy__line {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.docs-anatomy__edge {
+  stroke: var(--color-background-subtle);
+  stroke-width: var(--border-width-thick);
+}
+
+.docs-anatomy__line {
+  stroke: currentColor;
+  stroke-width: var(--border-width-strong);
+}
+
+.docs-anatomy__label,
+.docs-anatomy__marker {
+  fill: currentColor;
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+.docs-anatomy__name,
+.docs-anatomy__marker {
+  font-weight: var(--typography-weight-bold);
+}
+
+.docs-anatomy__marker {
+  display: none;
+}
+
+.docs-anatomy__marker text {
+  fill: var(--color-feedback-danger-strong-text);
+}
+
+/* ─── The same parts in words ────────────────────────────────────────────────── */
+
+.docs-anatomy ol.docs-anatomy__parts {
+  margin: var(--spacing-component-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-anatomy .docs-anatomy__parts li {
+  margin: 0;
+  padding-block: var(--spacing-component-sm);
+}
+
+.docs-anatomy__word {
+  color: var(--color-feedback-info-text);
+}
+
+.docs-anatomy__word--required {
+  color: var(--color-feedback-danger-text);
+}
+
+@container (width >= 600px) {
+  .docs-anatomy .docs-anatomy__parts li {
+    display: grid;
+    grid-template-columns: var(--size-column-medium) var(--size-container-xxsmall) 1fr;
+    gap: var(--spacing-component-md);
+  }
+}
+
+/* ─── Too narrow for names beside it: numbers, which the list explains ────────── */
+
+@container (width < 600px) {
+  .docs-anatomy__figure {
+    flex-basis: var(--size-container-xsmall);
+  }
+
+  .docs-anatomy__drawing[class] {
+    --docs-anatomy-narrow: 1;
+    padding: var(--spacing-32) var(--spacing-component-lg);
+  }
+
+  .docs-anatomy__drawing.docs-anatomy__drawing--narrow-top {
+    padding-block-start: var(--spacing-56);
+  }
+
+  .docs-anatomy__drawing.docs-anatomy__drawing--narrow-bottom {
+    padding-block-end: var(--spacing-56);
+  }
+
+  .docs-anatomy__drawing.docs-anatomy__drawing--narrow-start {
+    padding-inline-start: var(--spacing-48);
+  }
+
+  .docs-anatomy__drawing.docs-anatomy__drawing--narrow-end {
+    padding-inline-end: var(--spacing-48);
+  }
+
+  .docs-anatomy__stage--scale-medium {
+    zoom: 1.25;
+  }
+
+  .docs-anatomy__stage--scale-large {
+    zoom: 1.5;
+  }
+
+  /* Still there to be measured, but not shown. */
+  .docs-anatomy__label {
+    visibility: hidden;
+  }
+
+  .docs-anatomy__marker {
+    display: inline;
+  }
+
+  .docs-anatomy ol.docs-anatomy__parts {
+    list-style: decimal inside;
+  }
+
+  .docs-anatomy__word::after {
+    content: '.';
+  }
+
+  .docs-anatomy__use {
+    display: block;
+  }
+}

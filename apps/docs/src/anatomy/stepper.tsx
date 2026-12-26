@@ -1,0 +1,27 @@
+import React from 'react';
+import { Stepper } from '../../../../packages/components/src/Stepper';
+import { nothing, type AnatomyData } from '../components/Anatomy/types';
+
+export default [
+  {
+    scale: 'medium',
+    show: () => <Stepper aria-label="Seats" value={2} onChange={nothing} />,
+    parts: [
+      {
+        name: 'Remove button',
+        need: 'required',
+        use: 'Lowers the number.',
+        find: '.superui-stepper__button--minus',
+        side: 'start',
+      },
+      { name: 'Value', need: 'required', use: 'The number now.', find: '.superui-stepper__value', side: 'top' },
+      {
+        name: 'Add button',
+        need: 'required',
+        use: 'Raises the number.',
+        find: '.superui-stepper__button--plus',
+        side: 'end',
+      },
+    ],
+  },
+] satisfies AnatomyData;
