@@ -661,6 +661,8 @@ export {
 
 // --- Windowing ---
 export { useWindowing } from './windowing';
+export { useColumnWindowing } from './windowing';
+export type { ColumnCellProps, ColumnPart, ColumnWindowing, UseColumnWindowingOptions } from './windowing';
 export type {
   UseWindowingOptions,
   Windowing,

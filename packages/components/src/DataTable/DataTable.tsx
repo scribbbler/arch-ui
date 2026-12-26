@@ -20,6 +20,7 @@ import {
 } from '../table-data';
 import { useScrollRegion } from '../table-scroll/useScrollRegion';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useColumnWindowing } from '../windowing';
 import { ColumnEdge } from './ColumnEdge';
 import { DEFAULT_LABELS, type DataTableLabels } from './DataTable.labels';
 import { ACTIONS_KEY, DataTableRows, getAlignClass, getPinProps, SELECTION_KEY, type RowSize } from './DataTableRows';
@@ -127,6 +128,9 @@ export interface DataTableProps<Row = any> extends Omit<UseTableDataOptions<Row>
   /** Draws only the rows near what people see. Defaults to true from 200 rows, with a maxHeight. */
   isWindowed?: boolean;
 
+  /** Draws only the columns near what people see, for a table with dozens of columns. */
+  isColumnWindowed?: boolean;
+
   /** The width of each column in pixels, by key. Held by your app together with onColumnWidthsChange. */
   columnWidths?: ColumnWidths;
   defaultColumnWidths?: ColumnWidths;
@@ -225,6 +229,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
     maxHeight,
     isHeaderPinned = Boolean(maxHeight),
     isWindowed: isWindowedProp,
+    isColumnWindowed = false,
     columnWidths,
     defaultColumnWidths,
     onColumnWidthsChange,
@@ -282,8 +287,8 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
     frameRef,
     keys: drawnKeys,
     pinnedKeys,
-    isNeeded: resizable || isWindowed || pinnedKeys.length > 0 || Boolean(chosenWidths),
-    isSteady: isWindowed && hasRows,
+    isNeeded: resizable || isWindowed || isColumnWindowed || pinnedKeys.length > 0 || Boolean(chosenWidths),
+    isSteady: (isWindowed || isColumnWindowed) && hasRows,
     chosen: chosenWidths,
   });
 
@@ -291,6 +296,17 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   const lastKey = columns[columns.length - 1]?.key;
   const fillKey = chosenWidths && Object.keys(chosenWidths).length ? lastKey : undefined;
   const tableWidth = widths.fixed ? drawnKeys.reduce((sum, key) => sum + (widths.fixed?.[key] ?? 0), 0) : 0;
+
+  /* Before the widths are known, the browser needs every column to work them out. */
+  const fixedWidths = isColumnWindowed ? widths.fixed : null;
+  const columnWindow = useColumnWindowing({
+    widths: columns.map(({ key }) => fixedWidths?.[key] ?? 0),
+    scrollRef: frameRef,
+    pinnedCount: pinnedColumns.filter((key) => key in widths.offsets).length,
+    startWidth: fixedWidths?.[SELECTION_KEY] ?? 0,
+    columnsBefore: isSelectable ? 1 : 0,
+    isDisabled: !fixedWidths,
+  });
 
   const changeWidth = (key: string, width: number) => {
     const now = Object.fromEntries(columns.map((column) => [column.key, Math.round(widths.current?.[column.key] ?? 0)]));
@@ -404,6 +420,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
           aria-busy={loading}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
+          aria-colcount={columnWindow.isDrawingAll ? undefined : drawnKeys.length}
           aria-rowcount={hasPlaces ? counts.matching + 1 : undefined}
         >
           {caption && <caption className="superui-data-table__caption">{caption}</caption>}
@@ -445,7 +462,9 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
                   )}
                 </th>
               )}
-              {columns.map((col) => {
+              {columnWindow.parts.map((part) => {
+                if (part.type === 'gap') return <td key={part.key} colSpan={part.count} className="superui-data-table__th" aria-hidden="true" />;
+                const col = columns[part.index];
                 const isSortable = sortable && col.sortable;
                 const direction: SortDirection = sort?.key === col.key ? sort.direction : 'none';
                 const pin = getPinProps(col.key, widths.offsets);
@@ -459,6 +478,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
                 return (
                   <th
                     key={col.key}
+                    {...(!columnWindow.isDrawingAll && columnWindow.getCellProps(part.index))}
                     data-column={col.key}
                     className={[
                       'superui-data-table__th',
@@ -508,6 +528,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
           <DataTableRows
             entries={hasSkeletons ? [] : visible}
             columns={columns}
+            columnWindow={columnWindow}
             offsets={widths.offsets}
             getCellText={getCellText}
             getRowName={getRowName}

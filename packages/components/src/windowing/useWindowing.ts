@@ -48,7 +48,7 @@ export interface Windowing {
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
 
 /** On a server a layout effect does nothing but warn. */
-const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
+export const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 /** The size of an item can differ by a rounding error. That is no reason to draw again. */
 const IS_SAME_SIZE = 0.5;
@@ -65,7 +65,7 @@ interface Jump {
 }
 
 /** Is true while the browser prints, so nothing is missing on paper. */
-function useIsPrinting(): boolean {
+export function useIsPrinting(): boolean {
   const [isPrinting, setIsPrinting] = useState(false);
   useEffect(() => {
     /* The browser takes the picture right after the event, so React can't wait. */

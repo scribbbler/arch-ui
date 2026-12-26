@@ -165,6 +165,11 @@
       "type": "boolean",
       "description": "Draws only the rows near what people see. Defaults to true from 200 rows, with a maxHeight."
     },
+    "isColumnWindowed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Draws only the columns near what people see, for a table with dozens of columns."
+    },
     "loading": {
       "type": "boolean",
       "default": false,

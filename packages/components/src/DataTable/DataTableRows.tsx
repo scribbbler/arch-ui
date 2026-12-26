@@ -2,7 +2,7 @@ import React, { memo, useRef, type RefObject } from 'react';
 import { Checkbox } from '../Checkbox';
 import { splitBySearch, type RowId, type TableData, type TableEntry } from '../table-data';
 import { VisuallyHidden } from '../VisuallyHidden';
-import { useWindowing, type WindowItemProps } from '../windowing';
+import { useWindowing, type ColumnPart, type ColumnWindowing, type WindowItemProps } from '../windowing';
 import type { DataTableColumn } from './DataTable';
 import type { ColumnWidths } from './useColumnWidths';
 
@@ -39,6 +39,9 @@ const join = (...classes: (string | false | undefined)[]) => classes.filter(Bool
 
 interface SharedRowProps<Row> {
   columns: DataTableColumn<Row>[];
+  columnParts: ColumnPart[];
+  /** Set when not all columns are drawn. */
+  getCellProps?: ColumnWindowing['getCellProps'];
   offsets: ColumnWidths;
   getCellText: TableData<Row>['getCellText'];
   getRowName: (row: Row) => string;
@@ -62,6 +65,8 @@ interface RowProps<Row> extends SharedRowProps<Row> {
 function DataTableRow<Row>({
   entry,
   columns,
+  columnParts,
+  getCellProps,
   offsets,
   getCellText,
   getRowName,
@@ -119,9 +124,12 @@ function DataTableRow<Row>({
           </Checkbox>
         </td>
       )}
-      {columns.map((column) => {
+      {columnParts.map((part) => {
+        if (part.type === 'gap') return <td key={part.key} colSpan={part.count} className="superui-data-table__td" aria-hidden="true" />;
+        const column = columns[part.index];
         const pin = getPinProps(column.key, offsets);
         const props = {
+          ...getCellProps?.(part.index),
           className: join(
             'superui-data-table__td',
             getAlignClass(column),
@@ -154,7 +162,8 @@ const MemoRow = memo(DataTableRow) as typeof DataTableRow;
 
 /* ─── Rows ───────────────────────────────────────────────────────────────────── */
 
-interface DataTableRowsProps<Row> extends SharedRowProps<Row> {
+interface DataTableRowsProps<Row> extends Omit<SharedRowProps<Row>, 'columnParts' | 'getCellProps'> {
+  columnWindow: ColumnWindowing;
   entries: TableEntry<Row>[];
   isSelected: (id: RowId) => boolean;
   markedRowId?: RowId;
@@ -181,6 +190,7 @@ export function DataTableRows<Row>({
   rowsBefore,
   hasPlaces,
   columnCount,
+  columnWindow,
   children,
   ...shared
 }: DataTableRowsProps<Row>) {
@@ -218,6 +228,8 @@ export function DataTableRows<Row>({
           <MemoRow
             key={part.key}
             {...shared}
+            columnParts={columnWindow.parts}
+            getCellProps={columnWindow.isDrawingAll ? undefined : columnWindow.getCellProps}
             entry={entry}
             isSelected={isSelected(entry.id)}
             isMarked={markedRowId !== undefined && entry.id === markedRowId}

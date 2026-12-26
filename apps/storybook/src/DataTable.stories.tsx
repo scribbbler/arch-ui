@@ -187,6 +187,28 @@ export const PinnedAndResizable: Story = {
   args: { ...firingArgs, columns: wideColumns, data: firings.slice(0, 8), resizable: true, lines: 'grid', markedRowId: 3 },
 };
 
+export const SixtyColumns: Story = {
+  args: {
+    caption: 'Heat every ten minutes',
+    columns: [
+      { key: 'name', title: 'Firing', type: 'text', isRowHeader: true, isPinned: true },
+      ...Array.from({ length: 59 }, (_, index): DataTableColumn => ({
+        key: `t${index}`,
+        title: `${Math.floor(index / 6)}:${index % 6}0`,
+        type: 'number',
+        sortable: true,
+        getValue: (row) => 20 + index * 18 + ((row.id * 7) % 30),
+        minWidth: '72px',
+      })),
+    ],
+    data: manyFirings.slice(0, 1000),
+    sortable: true,
+    isSelectable: true,
+    isColumnWindowed: true,
+    maxHeight: '480px',
+  },
+};
+
 export const TenThousandRows: Story = {
   args: { ...firingArgs, data: manyFirings, isSearchable: true, isSelectable: true, isStriped: true, maxHeight: '480px' },
 };

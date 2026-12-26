@@ -143,10 +143,43 @@ export function Glazes({ names }: { names: string[] }) {
 
 It returns `parts`, `getItemProps(index)`, `isDrawingAll`, and `scrollToIndex(index, { align })`. `align` is `'nearest'`, `'start'`, `'center'`, or `'end'`.
 
+<h3 id="columns">Many columns</h3>
+
+`useColumnWindowing` does the same sideways, for a table with dozens of columns. A [data table](/components/data-table) has it built in, as `isColumnWindowed`.
+
+```tsx
+const { parts, getCellProps } = useColumnWindowing({ widths, scrollRef, pinnedCount: 1 });
+
+<Tr>
+  {parts.map((part) =>
+    part.type === 'gap' ? (
+      <td key={part.key} colSpan={part.count} aria-hidden="true" />
+    ) : (
+      <Td key={part.key} {...getCellProps(part.index)}>{row[part.index]}</Td>
+    )
+  )}
+</Tr>
+```
+
+| Option | Type | Default | Description |
+|------|------|---------|-------------|
+| `widths` | `number[]` | Required | The width of each column, in pixels |
+| `scrollRef` | `RefObject` | Required | The element that scrolls sideways |
+| `pinnedCount` | `number` | `0` | How many of the first columns stay in view |
+| `startWidth` | `number` | `0` | The width of what comes before the first column |
+| `columnsBefore` | `number` | `0` | How many columns come before the first one |
+| `overscan` | `number` | `2` | Extra columns on each side |
+| `initialCount` | `number` | `10` | Columns to draw on a server. A table with this few is always drawn whole. |
+| `isDisabled` | `boolean` | `false` | Draws every column |
+
+- Give the table `table-layout: fixed`, and a `<colgroup>` with the same widths.
+- Use the same `parts` for the header and for every row.
+- Put `aria-colcount` on the table yourself.
+
 <h2 id="limits">Known limits</h2>
 
 - A browser can't draw an element taller than about 16 million pixels. With rows of 40px, that is 400,000 rows.
-- It works up and down, not sideways.
+- It works up and down. For columns, use `useColumnWindowing`.
 - When `itemSize` is a function, sizes are read again only when `count` or `getItemKey` changes.
 
 <h2 id="accessibility">Accessibility</h2>
