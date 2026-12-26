@@ -62,6 +62,8 @@
   display: flex;
   align-items: center;
   box-sizing: border-box;
+  min-block-size: var(--size-control-small);
+  border-radius: var(--radius-component-sm);
   color: var(--color-text-default);
   margin: 0;
   padding-block: var(--spacing-component-xs);
@@ -95,6 +97,7 @@
 
 .superui-tree-view__toggle {
   flex-shrink: 0;
+  min-inline-size: var(--size-icon-small);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,8 +114,13 @@
   margin-block: 0;
   margin-inline-end: var(--spacing-component-sm);
   margin-inline-start: 0;
-  inline-size: 0;
+  inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
+}
+
+/* Points to the start of the words in a right-to-left page. */
+.superui-tree-view__arrow:dir(rtl) {
+  transform: scaleX(-1);
 }
 
 /* ─── Label ─────────────────────────────────────────────────────────────────── */

@@ -18,3 +18,17 @@ describe('TreeView styles', () => {
     expect(contrast(resolveStyle(content, 'color'), [background], theme)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('TreeView rows', () => {
+  it('lines up the words of rows with and without an arrow', () => {
+    const { container } = render(
+      <TreeView items={[{ id: 'a', label: 'Folder', children: [{ id: 'c', label: 'Child' }] }, { id: 'b', label: 'File' }]} />
+    );
+    const arrow = container.querySelector('.superui-tree-view__toggle') as Element;
+    const space = container.querySelector('.superui-tree-view__toggle-spacer') as Element;
+    expect(arrow.querySelector('svg')).toBeInTheDocument();
+    expect(resolveStyle(arrow, 'min-inline-size')).toBe('var(--size-icon-small)');
+    expect(resolveStyle(space, 'inline-size')).toBe('var(--size-icon-small)');
+    expect(resolveStyle(space.parentElement as Element, 'min-block-size')).toBe('var(--size-control-small)');
+  });
+});
