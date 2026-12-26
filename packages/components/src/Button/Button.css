@@ -75,7 +75,6 @@
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
   min-block-size: var(--button-height-small);
-  border-radius: var(--button-radius-small);
 }
 
 .superui-button--default {
@@ -331,6 +330,10 @@ a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--dang
 }
 
 .superui-button--shape-square {
+  border-radius: var(--button-radius);
+}
+
+.superui-button--shape-square:where(.superui-button--micro, .superui-button--mini) {
   border-radius: var(--button-radius-small);
 }
 
