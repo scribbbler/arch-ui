@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getShownStatus } from '../../../packages/components/status.mjs';
 import { getPageComponents } from './component-groups.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -23,16 +24,13 @@ function readManifest(folder) {
   return file && readJson(path.join(SOURCE, folder, file));
 }
 
-/** "Stable" promises that nothing breaks. We can only promise that from version 1. */
-const hasStableVersion = () =>
-  Number(readJson(path.join(ROOT, 'packages/components/package.json')).version.split('.')[0]) >= 1;
+const { version } = readJson(path.join(ROOT, 'packages/components/package.json'));
 
 /** The status people see for these manifests: that of the least ready one. */
 function getStatus(found) {
   if (!found.length) return undefined;
   const least = LEAST_READY_FIRST.find((status) => found.some((manifest) => manifest.status === status));
-  if (least === 'stable' && !hasStableVersion()) return STATUS_LABELS.beta;
-  return STATUS_LABELS[least] ?? STATUS_LABELS.draft;
+  return STATUS_LABELS[getShownStatus(least, version)] ?? STATUS_LABELS.draft;
 }
 
 /** The test file that runs axe on the component, if there is one. */
