@@ -3,8 +3,11 @@
 ## What this is
 A React component library with 128 components, a three-layer token system, and an MCP server for AI agent consumption. Built for teams that want accessible, themeable UI primitives with first-class agent support.
 
+## Status
+Super UI is still being built. The packages are not on npm yet, so an app can't install them. Don't tell people to run npm install for a @superuikit package. The imports below work inside this repository, and will be the same once the packages are out.
+
 ## MCP Server
-npx @superuikit/mcp-server
+Run it from a clone of this repository: pnpm install, then pnpm --filter @superuikit/mcp-server start
 Tools: get_component, find_component, list_components, get_token, list_tokens, get_pattern, validate_usage, get_token_alias_chain, list_deprecated
 
 ## Token architecture
@@ -25,7 +28,9 @@ Set data-accent to black (default), blue, purple, magenta, teal, or green. Set d
 ## Accessibility
 All components target WCAG 2.1 AA. Every interactive component has keyboard and screen reader support.
 
-## Components — stable
+## Components
+Finished, but names can still change before version 1.
+
 AccessibilityChecker — A tool for development. Lists what is wrong on the page, who it affects and how to fix it. Render it once, after the app. An empty list does not mean the page is accessible.
 Accordion — A vertically stacked set of interactive headings that expand or collapse associated content panels. Compact and inset looks.
 AiChat — A conversation with AI: messages, message box and calm scrolling. Also AiStart, AiIntro and AiLauncher.
@@ -38,7 +43,6 @@ Announcer — Says a short update to people who use a screen reader, with announ
 AppNavBar — Top-level application navigation bar with a second level, a menu for phones and a menu for the person who is signed in.
 AppShell — A layout wrapper that provides a sticky sidebar and main content structure.
 AspectRatioBox — A container that maintains a fixed aspect ratio regardless of its content.
-AppProvider — One wrapper around an app for theme, accent, density, words and layers. Use ThemeProvider for one section.
 Avatar — A person's picture, or their initials, or an icon when there is no name.
 AvatarGroup — Wraps multiple Avatar components in a horizontal stack with overlap and overflow count.
 Badge — An inline label for status, count, or categorical information. max cuts large numbers, label gives them words.
@@ -50,7 +54,6 @@ Button — A button with 7 kinds, 4 sizes, 5 shapes, and a loading state. For an
 ButtonDock — A bar at the bottom of the screen for the main and secondary actions, with room for a short note above them.
 ButtonGroup — A group of buttons to pick one (radio), pick several (checkbox), or just press. overflow="wrap" or "scroll" when they may not fit.
 ButtonTimed — A Button with a built-in countdown. Set moreTime to let people add seconds, and isPaused to stop the clock.
-Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
 Card — A surface container for grouping related content with optional clickability. CardMedia puts a picture above or beside the text, backgroundImage behind it.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.
 Charts — Eleven accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart, TreemapChart, SankeyChart (flows), RankingChart (places over time). Each has a title, a summary and a table view.
@@ -93,13 +96,11 @@ MapLabel — One or two lines of text on a map, attached to a point or free. It 
 MapMarker — A pin for the places that matter most on a map. It can hold a label, icon, badge and caption, be pressed, and be moved with a pointer or the arrow keys.
 MapRoute — A line on a map: the way people chose, another way, or the part that is done.
 Menu — A list of actions, with submenus, groups, and items to turn on or choose.
-MenuButton — A button that opens a Menu.
 MessageCard — A card with a picture, a heading, a short text and one button or link.
 MobileHeader — Phone page header with a back button, a title that can be large or float over a map, and up to two actions.
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
 Notification — An inline notification component with icon, title, message, and optional close button.
 Overlay — A fixed-position semi-transparent backdrop.
-OverlayCloseButton — A button for inside a Modal, Drawer or Sheet that asks to close it, also when there are changes to lose.
 PageControl — A row of dots that shows how many pages there are and which one is current.
 Pagination — Page number buttons with previous/next controls and ellipsis truncation.
 Paragraph — Body text optimised for readability.
@@ -156,13 +157,18 @@ VisuallyHidden — Hides content visually while keeping it accessible to screen 
 Windowing — The useWindowing hook. Keeps a list or table of thousands fast by drawing only the rows near what people see.
 
 ## Components — beta
-(none)
+AppProvider — One wrapper around an app for theme, accent, density, words and layers. Use ThemeProvider for one section.
+OverlayCloseButton — A button for inside a Modal, Drawer or Sheet that asks to close it, also when there are changes to lose.
+
+## Components — draft
+Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
+MenuButton — A button that opens a Menu.
 
 ## Components — deprecated
 (none)
 
 ## Foundations
-Tokens, Grid, Typography, Color, Spacing, Motion, Icons, Accessibility, RTL
+Color, Typography, Spacing, Corner radius, Border, Elevation, Layout grids, Icons, Motion, Design tokens, Writing, Accessibility, Alternative text, Screen readers, Text resizing
 
 ## Do not
 - Do not use primitive tokens directly in components or application code — use semantic tokens

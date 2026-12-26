@@ -16,7 +16,7 @@ export default function PageTable(props: React.ComponentPropsWithoutRef<'table'>
     return () => observer.disconnect();
   }, []);
 
-  const wide = isWide ? { tabIndex: 0, role: 'region', 'aria-label': 'Table, scrolls sideways' } : {};
+  const wide = isWide ? { tabIndex: 0, role: 'group', 'aria-label': 'Table, scrolls sideways' } : {};
   return (
     <div ref={boxRef} className="docs-table" {...wide}>
       <table {...props} />
