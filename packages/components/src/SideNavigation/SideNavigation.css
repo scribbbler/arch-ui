@@ -44,6 +44,12 @@
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
+/* The name of the account, over a quiet second line. */
+:where(.superui-side-navigation__footer) :where(strong, b) {
+  color: var(--color-text-default);
+  font-weight: var(--typography-emphasis-medium);
+}
+
 .superui-side-navigation--collapsed :is(.superui-side-navigation__header, .superui-side-navigation__footer) {
   padding-inline: 0;
 }

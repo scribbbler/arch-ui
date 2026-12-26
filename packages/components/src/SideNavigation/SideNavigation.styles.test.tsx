@@ -47,6 +47,14 @@ describe('SideNavigation styles', () => {
     expect(resolveStyle(screen.getByRole('button'), 'color', ['hover'])).toBe('var(--color-text-disabled)');
   });
 
+  it('makes a name in the footer stronger than the line under it', () => {
+    render(<SideNavigation items={items} footer={<><strong>Ada Reed</strong> Design team</>} />);
+    const name = screen.getByText('Ada Reed');
+    expect(resolveStyle(name, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(name, 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolveStyle(name.parentElement as Element, 'color')).toBe('var(--color-text-subtle)');
+  });
+
   it('lines the header and footer up with the icons', () => {
     render(<SideNavigation items={items} header="Workspace" footer="Ada Reed" />);
     const start = 'calc(var(--spacing-component-xl) + var(--side-navigation-indicator-width))';

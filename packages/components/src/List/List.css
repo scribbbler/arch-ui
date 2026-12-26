@@ -146,8 +146,22 @@
 /* A checkbox takes the same room as an icon, so the text of all rows lines up. */
 .superui-list-item__control:first-child {
   display: flex;
+  align-items: center;
   justify-content: center;
   inline-size: var(--list-picture-width);
+}
+
+/* In the middle of a row with one or two lines. A taller row grows below it, so it stays at the
+   place it has in the other rows, beside the first lines. */
+.superui-list-item__artwork,
+.superui-list-item__control:first-child {
+  align-self: stretch;
+  min-block-size: min-content;
+  max-block-size: calc(var(--list-row-height) + var(--spacing-component-md));
+}
+
+.superui-list-item--sublist > :is(.superui-list-item__artwork, .superui-list-item__control:first-child) {
+  max-block-size: calc(var(--list-row-height-compact) + var(--spacing-component-sm));
 }
 
 .superui-list-item__control:last-child {
@@ -220,7 +234,7 @@
   padding-inline-start: 0;
 }
 
-.superui-list-item__artwork--round {
+.superui-list-item__artwork.superui-list-item__artwork--round > * {
   border-radius: var(--radius-component-full);
   overflow: hidden;
 }

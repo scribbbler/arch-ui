@@ -53,7 +53,7 @@
     "footer": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "Content rendered below the navigation list, pushed to the bottom."
+      "description": "Content rendered below the navigation list, pushed to the bottom. Put a name in <strong> to make it stronger than the text around it."
     },
     "className": {
       "type": "string",

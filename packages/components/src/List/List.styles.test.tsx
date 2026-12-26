@@ -79,6 +79,22 @@ describe('List styles', () => {
     expect(resolveStyle(find('content'), 'margin-block')).toBe(`calc(-1 * ${resolveStyle(find('body'), 'padding-block')})`);
   });
 
+  it('keeps an icon at the top of a tall row, at the place it has in a row with two lines', () => {
+    const { container } = render(
+      <List>
+        <ListItem artwork={<svg />}>Icon</ListItem>
+        <ListItem control={<input type="checkbox" />} controlPlacement="start" sublist>Choice</ListItem>
+      </List>
+    );
+    const [artwork, control] = ['artwork', 'control'].map((part) => container.querySelector(`.superui-list-item__${part}`) as HTMLElement);
+    for (const part of [artwork, control]) {
+      expect(resolveStyle(part, 'align-self')).toBe('stretch');
+      expect(resolveStyle(part, 'align-items')).toBe('center');
+    }
+    expect(resolveStyle(artwork, 'max-block-size')).toBe('calc(var(--list-row-height) + var(--spacing-component-md))');
+    expect(resolveStyle(control, 'max-block-size')).toBe('calc(var(--list-row-height-compact) + var(--spacing-component-sm))');
+  });
+
   it('has lower rows for a sublist, whatever its label says', () => {
     const { container } = render(
       <List>
