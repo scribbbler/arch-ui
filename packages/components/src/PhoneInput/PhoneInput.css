@@ -345,6 +345,22 @@
   outline: none;
 }
 
+/* One country: nothing to choose, so it is only text in front of the number. */
+.superui-phone-input.superui-phone-input--one-country .superui-phone-input__country-btn:disabled {
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  cursor: default;
+}
+
+.superui-phone-input--one-country:not(.superui-phone-input--positive, .superui-phone-input--error)
+  .superui-phone-input__country-btn.superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border);
+}
+
+.superui-phone-input--one-country .superui-phone-input__country-btn .superui-button__enhancer--end {
+  display: none;
+}
+
 .superui-phone-input.superui-phone-input--readonly .superui-phone-input__country-btn:disabled {
   border-color: var(--color-field-border-readonly);
   color: var(--color-field-text);

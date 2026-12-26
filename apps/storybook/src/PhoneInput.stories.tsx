@@ -76,3 +76,7 @@ export const Sizes: Story = {
     );
   },
 };
+
+export const GermanNames: Story = { args: { locale: 'de', countries: ['DE', 'AT', 'CH'] } };
+
+export const OneCountry: Story = { args: { countries: ['IN'] } };

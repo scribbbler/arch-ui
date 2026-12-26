@@ -350,3 +350,32 @@ describe('Country menu — styles', () => {
     });
   });
 });
+
+describe('PhoneInput — your own countries and language', () => {
+  it('lists only those countries, in that language', async () => {
+    render(<PhoneInput locale="de" countries={['AT', 'DE', 'CH']} labels={{ countryCode: (code, dialCode) => `Vorwahl ${code} ${dialCode}` }} />);
+    const button = screen.getByRole('button', { name: 'Vorwahl AT +43' });
+    await userEvent.click(button);
+    expect(screen.getAllByRole('option').map((row) => row.textContent)).toEqual(['Deutschland +49', 'Österreich +43', 'Schweiz +41']);
+    await userEvent.keyboard('germany{Enter}');
+    expect(button).toHaveAccessibleName('Vorwahl DE +49');
+  });
+
+  it('starts with the United States if it is one of them', () => {
+    render(<PhoneInput countries={['CA', 'US']} />);
+    expect(screen.getByRole('button')).toHaveAccessibleName('Country code US +1');
+  });
+
+  it('has nothing to open with one country', () => {
+    const { container } = render(<PhoneInput countries={['IN']} />);
+    expect(screen.getByRole('button', { name: 'Country code IN +91' })).toBeDisabled();
+    expect(container.firstChild).toHaveClass('superui-phone-input--one-country');
+    expect(screen.getByRole('textbox')).toBeEnabled();
+  });
+
+  it('takes your words for the number', () => {
+    render(<PhoneInput labels={{ phoneNumber: 'Telefonnummer', phoneNumberInput: 'Telefon' }} />);
+    expect(screen.getByRole('textbox', { name: 'Telefonnummer' })).toHaveAttribute('placeholder', 'Telefonnummer');
+    expect(screen.getByRole('group', { name: 'Telefon' })).toBeInTheDocument();
+  });
+});

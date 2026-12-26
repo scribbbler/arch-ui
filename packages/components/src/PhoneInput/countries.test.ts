@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { COUNTRIES, COUNTRY_DIAL_CODES, MAIN_COUNTRIES, searchCountries } from './countries';
+import { describe, expect, it, vi } from 'vitest';
+import { COUNTRIES, COUNTRY_DIAL_CODES, MAIN_COUNTRIES, getCountries, searchCountries } from './countries';
 
 const codes = (search: string, chosen?: string) => searchCountries(search, chosen).map(({ code }) => code);
 
@@ -95,5 +95,38 @@ describe('Searching countries', () => {
   it('finds nothing for a text that no country has', () => {
     expect(codes('zzz')).toEqual([]);
     expect(codes('+999')).toEqual([]);
+  });
+});
+
+describe('Countries in another language', () => {
+  const names = (locale: string, codes?: string[]) => getCountries(locale, codes).map(({ name }) => name);
+
+  it('takes the names and their order from the browser', () => {
+    expect(names('de', ['US', 'AT', 'DE', 'EG'])).toEqual(['Ägypten', 'Deutschland', 'Österreich', 'Vereinigte Staaten']);
+    expect(getCountries('ja')).toHaveLength(243);
+    expect(getCountries('de')).toBe(getCountries('de'));
+  });
+
+  it('finds the name in that language, and the English one', () => {
+    const german = getCountries('de');
+    expect(searchCountries('osterr', undefined, german)[0].code).toBe('AT');
+    expect(searchCountries('austria', undefined, german)[0].code).toBe('AT');
+    expect(searchCountries('43', undefined, german)[0].code).toBe('AT');
+  });
+
+  it('stays in English for English, and for a language that does not exist', () => {
+    expect(getCountries('en-GB')).toBe(COUNTRIES);
+    expect(getCountries('not a language')).toBe(COUNTRIES);
+    expect(getCountries('xx')).toBe(COUNTRIES);
+  });
+
+  it('stays in English in a browser without the names', () => {
+    vi.stubGlobal('Intl', { ...Intl, DisplayNames: undefined });
+    expect(getCountries('sv')).toBe(COUNTRIES);
+    vi.unstubAllGlobals();
+  });
+
+  it('leaves only the countries you choose, and ignores codes it does not know', () => {
+    expect(names('en', ['SE', 'DK', 'ZZ'])).toEqual(['Denmark', 'Sweden']);
   });
 });

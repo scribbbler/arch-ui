@@ -10,6 +10,8 @@ export interface Country {
   /** ISO 3166-1 two-letter code. */
   code: string;
   name: string;
+  /** The English name, when `name` is in another language. */
+  englishName?: string;
   /** With the plus sign, such as +44. */
   dialCode: string;
 }
@@ -266,6 +268,35 @@ export const COUNTRIES: Country[] = ROWS.map(([code, name, digits]) => ({
   dialCode: `+${digits}`,
 }));
 
+const byLocale = new Map<string, Country[]>();
+
+/** In the browser's own words. Names it doesn't know stay in English. */
+function translate(locale: string): Country[] {
+  try {
+    const names = new Intl.DisplayNames(locale, { type: 'region', fallback: 'none' });
+    /* A language that the browser doesn't have gives names in the language of the device. */
+    if (!Intl.DisplayNames.supportedLocalesOf(locale).length) return COUNTRIES;
+    const { compare } = new Intl.Collator(locale);
+    return COUNTRIES.map((country) => ({
+      ...country,
+      name: names.of(country.code) ?? country.name,
+      englishName: country.name,
+    })).sort((a, b) => compare(a.name, b.name));
+  } catch {
+    return COUNTRIES;
+  }
+}
+
+/** The countries in the order of their names in this language. `codes` leaves only those. */
+export function getCountries(locale = 'en', codes?: readonly string[]): Country[] {
+  let all = COUNTRIES;
+  if (!/^en\b/i.test(locale)) {
+    all = byLocale.get(locale) ?? translate(locale);
+    byLocale.set(locale, all);
+  }
+  return codes ? all.filter(({ code }) => codes.includes(code)) : all;
+}
+
 /** The dial code of each country, by its two-letter code. */
 export const COUNTRY_DIAL_CODES: Record<string, string> = Object.fromEntries(
   COUNTRIES.map(({ code, dialCode }) => [code, dialCode])
@@ -305,16 +336,17 @@ const sortByRank = (countries: Country[], getRank: (country: Country) => number)
  * the start of the dial code, with or without the plus sign.
  *
  * By dial code, the chosen country comes first, then the main country of each code. By name, an
- * exact code or short name comes first, then names that start with the text.
+ * exact code or short name comes first, then names that start with the text. The English name works
+ * in every language.
  */
-export function searchCountries(search: string, chosen?: string): Country[] {
+export function searchCountries(search: string, chosen?: string, countries = COUNTRIES): Country[] {
   const query = simplify(search);
-  if (!query) return COUNTRIES;
+  if (!query) return countries;
 
   if (/^\+?[\d\s]*$/.test(query)) {
     const dialCode = `+${query.replace(/\D/g, '')}`;
     return sortByRank(
-      COUNTRIES.filter((country) => country.dialCode.startsWith(dialCode)),
+      countries.filter((country) => country.dialCode.startsWith(dialCode)),
       (country) => {
         if (country.code === chosen) return 0;
         return (MAIN_COUNTRIES[country.dialCode] ?? country.code) === country.code ? 1 : 2;
@@ -326,7 +358,10 @@ export function searchCountries(search: string, chosen?: string): Country[] {
   const short = query.replace(/\./g, '');
   const exact = SHORT_NAMES[short] ?? short.toUpperCase();
   return sortByRank(
-    COUNTRIES.filter(({ code, name }) => code === exact || simplify(name).includes(query)),
+    countries.filter(
+      ({ code, name, englishName = '' }) =>
+        code === exact || simplify(name).includes(query) || simplify(englishName).includes(query)
+    ),
     ({ code, name }) => {
       if (code === exact) return 0;
       return simplify(name).startsWith(query) ? 1 : 2;

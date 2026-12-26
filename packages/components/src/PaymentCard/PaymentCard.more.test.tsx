@@ -207,7 +207,8 @@ describe('PaymentCard — brands from around the world', () => {
     await userEvent.type(field, `${digits}99999999`.slice(0, name === 'Maes' && digits.length < 16 ? digits.length : undefined));
     expect((field as HTMLInputElement).value.startsWith(written)).toBe(true);
     expect(container.querySelector('.superui-payment-card__indicator')).toHaveTextContent(name);
-    const most = { DC: 14, UATP: 15, UPay: 19, Maes: 19 }[name] ?? 16;
+    const lengths: Record<string, number> = { DC: 14, UATP: 15, UPay: 19, Maes: 19 };
+    const most = lengths[name] ?? 16;
     expect(onChange.mock.lastCall?.[0].length).toBe(digits.length < 14 ? digits.length : most);
   });
 

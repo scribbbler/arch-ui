@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import { Input } from '../Input';
 import { useTopLayer } from '../top-layer/useTopLayer';
-import { searchCountries } from './countries';
+import { searchCountries, type Country } from './countries';
 import type { PhoneInputLabels } from './PhoneInput.labels';
 
 /* The menu behind the country button of PhoneInput. Not part of the public API. */
@@ -12,6 +12,8 @@ interface CountryMenuProps {
   id: string;
   /** Two-letter code of the chosen country. */
   country: string;
+  /** What people can choose from. */
+  countries: Country[];
   labels: PhoneInputLabels;
   /** The button that opened the menu. It gets focus back when the menu closes. */
   buttonRef: React.RefObject<HTMLButtonElement | null>;
@@ -19,14 +21,14 @@ interface CountryMenuProps {
   onClose: () => void;
 }
 
-export function CountryMenu({ id, country, labels, buttonRef, onChoose, onClose }: CountryMenuProps) {
+export function CountryMenu({ id, country, countries: all, labels, buttonRef, onChoose, onClose }: CountryMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const activeRef = useRef<HTMLLIElement>(null);
   const popover = useTopLayer(menuRef, true);
 
   const [search, setSearch] = useState('');
-  const countries = useMemo(() => searchCountries(search, country), [search, country]);
+  const countries = useMemo(() => searchCountries(search, country, all), [search, country, all]);
   /* The row the arrow keys are on. Focus stays in the search field. */
   const [activeIndex, setActiveIndex] = useState(() =>
     Math.max(countries.findIndex(({ code }) => code === country), 0)
