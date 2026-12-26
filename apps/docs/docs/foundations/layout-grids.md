@@ -10,22 +10,15 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Box } from '../../../../packages/components/src/Box';
 import { Grid } from '../../../../packages/components/src/Grid';
 import Anatomy from '@site/src/components/Anatomy';
 import { gridParts, GridSizes, GridSpans, GridWidths } from '@site/src/components/Figures/GridFigures';
 import PageHeader from '@site/src/components/PageHeader';
 
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
-
-<Demo><Box isContainer><Grid columns={{base: 4, medium: 12}} gap="spacing-component-sm">{Array.from({length: 12}, (_, i) => <Box key={i} padding="spacing-component-md" background="color-background-muted" radius="radius-component-sm" />)}</Grid></Box></Demo>
 
 Columns help things line up. People find their way faster on a page where edges match.
 

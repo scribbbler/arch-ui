@@ -1,7 +1,7 @@
 /* The pictures on the foundation pages. Every value is a token, so a picture changes with it. */
 .docs-figure {
   container-type: inline-size;
-  margin-block: var(--spacing-component-xl);
+  margin-block: var(--spacing-component-xl) var(--spacing-48);
   border-radius: var(--radius-component-lg);
   background: var(--color-background-subtle);
 }
@@ -15,7 +15,7 @@
 }
 
 .docs-figure__content {
-  padding: var(--spacing-component-xl);
+  padding: var(--spacing-48) var(--spacing-32);
 }
 
 .docs-figure__row {
@@ -34,10 +34,51 @@
 }
 
 .docs-figure__caption {
-  margin-block-start: var(--spacing-component-md);
+  margin-block-start: var(--spacing-component-lg);
   text-align: center;
-  color: var(--color-text-subtle);
+  color: var(--color-feedback-info-text);
   font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.docs-figure__caption strong {
+  display: block;
+  font-weight: var(--typography-weight-bold);
+}
+
+/* Pictures of the same size, in columns. */
+.docs-figure__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-48) var(--spacing-component-xl);
+}
+
+.docs-figure__grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.docs-figure__stage {
+  display: grid;
+  place-items: center;
+}
+
+.docs-figure__grid--wide .docs-figure__stage {
+  block-size: var(--size-column-medium);
+}
+
+/* A piece of a page, for a live example. */
+.docs-figure__page {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-component-xl);
+  border-radius: var(--radius-component-md);
+  background: var(--color-background-default);
+}
+
+.docs-prices {
+  padding: var(--spacing-component-lg) var(--spacing-component-xl);
+  border-radius: var(--radius-component-md);
+  background: var(--color-background-default);
 }
 
 /* ─── A page with its margins, columns and gaps ──────────────────────────────── */
@@ -68,7 +109,7 @@
 
 .docs-screen {
   /* A ratio, so there is no token for it. */
-  zoom: 0.25;
+  zoom: 0.2;
   box-sizing: border-box;
   block-size: var(--breakpoint-medium);
   border-radius: var(--spacing-component-xl);
@@ -167,48 +208,116 @@
 
 /* ─── The space between things ───────────────────────────────────────────────── */
 
-.docs-scale {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: center;
-  gap: var(--spacing-component-sm) var(--spacing-component-lg);
+.docs-step {
+  display: flex;
 }
 
-.docs-scale__bar {
-  block-size: var(--spacing-component-lg);
-  background: var(--color-blue-300);
+.docs-step__block {
+  box-sizing: border-box;
+  inline-size: var(--size-slot-xsmall);
+  block-size: var(--size-slot-medium);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-sm);
+  background: var(--color-surface-raised);
 }
 
-.docs-scale__bar--spacing-component-xs {
+.docs-step__space--spacing-component-xs {
   inline-size: var(--spacing-component-xs);
 }
 
-.docs-scale__bar--spacing-component-sm {
+.docs-step__space--spacing-component-sm {
   inline-size: var(--spacing-component-sm);
 }
 
-.docs-scale__bar--spacing-component-md {
+.docs-step__space--spacing-component-md {
   inline-size: var(--spacing-component-md);
 }
 
-.docs-scale__bar--spacing-component-lg {
+.docs-step__space--spacing-component-lg {
   inline-size: var(--spacing-component-lg);
 }
 
-.docs-scale__bar--spacing-component-xl {
+.docs-step__space--spacing-component-xl {
   inline-size: var(--spacing-component-xl);
 }
 
-.docs-scale__bar--spacing-layout-section-gap {
+.docs-step__space--spacing-layout-section-gap {
   inline-size: var(--spacing-layout-section-gap);
 }
 
-/* ─── How a movement goes ────────────────────────────────────────────────────── */
-
-.docs-figure__row--fill {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--size-container-xxsmall), 1fr));
+/* The same tint as the sizes in an anatomy drawing. */
+.docs-step__space {
+  background: color-mix(in srgb, var(--color-blue-400) 60%, transparent);
 }
+
+/* ─── How long a movement takes ──────────────────────────────────────────────── */
+
+.docs-speeds {
+  display: grid;
+  gap: var(--spacing-component-xl);
+}
+
+.docs-speeds__row {
+  display: grid;
+  grid-template-columns: var(--size-slot-xxlarge) 1fr;
+  align-items: center;
+  gap: var(--spacing-component-lg);
+}
+
+.docs-figure .docs-speeds__name {
+  margin: 0;
+  text-align: start;
+}
+
+.docs-speeds__track {
+  position: relative;
+  block-size: var(--size-slot-xsmall);
+  padding-inline: var(--size-icon-medium);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-full);
+  background: var(--color-surface-raised);
+}
+
+.docs-speeds__marks {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: var(--color-blue-400);
+}
+
+.docs-speeds__dot {
+  position: absolute;
+  inset-block-start: calc(50% - var(--size-icon-medium) / 2);
+  inset-inline-start: calc(var(--size-icon-medium) / 2);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  border-radius: var(--radius-component-full);
+  background: var(--color-accent-fill);
+  transition: inset-inline-start var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
+}
+
+.docs-speeds__track--moved .docs-speeds__dot {
+  inset-inline-start: calc(100% - 1.5 * var(--size-icon-medium));
+}
+
+.docs-speeds__track--fast .docs-speeds__dot {
+  transition-duration: var(--motion-semantic-duration-fast);
+}
+
+.docs-speeds__track--slow .docs-speeds__dot {
+  transition-duration: var(--motion-semantic-duration-slow);
+}
+
+.docs-speeds__track--slower .docs-speeds__dot {
+  transition-duration: var(--motion-semantic-duration-slower);
+}
+
+.docs-speeds__action {
+  text-align: center;
+}
+
+/* ─── How a movement goes ────────────────────────────────────────────────────── */
 
 .docs-curve {
   display: block;
@@ -228,10 +337,45 @@
 .docs-curve__line {
   stroke: var(--color-feedback-info-text);
   stroke-width: var(--border-width-strong);
+  vector-effect: non-scaling-stroke;
 }
 
 .docs-curve__end {
   fill: var(--color-feedback-info-text);
+}
+
+/* ─── What has which shadow ──────────────────────────────────────────────────── */
+
+/* Ratios, so there are no tokens for them. */
+.docs-level {
+  zoom: 0.8;
+}
+
+.docs-level--small,
+.docs-level--medium {
+  zoom: 1.25;
+}
+
+.docs-level--overlay,
+.docs-level--sheet {
+  zoom: 0.55;
+}
+
+.docs-level--overlay {
+  inline-size: var(--size-container-small);
+}
+
+/* The end of a phone, with room above the sheet for its shadow. */
+.docs-level__screen {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  box-sizing: border-box;
+  inline-size: var(--size-container-small);
+  block-size: var(--size-container-small);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-lg);
+  background: var(--color-background-default);
 }
 
 /* ─── What covers what ───────────────────────────────────────────────────────── */
@@ -300,7 +444,7 @@
 .docs-word {
   display: block;
   inline-size: 100%;
-  max-inline-size: var(--size-container-large);
+  max-inline-size: var(--size-container-medium);
   margin-inline: auto;
 }
 
@@ -312,21 +456,77 @@
 
 .docs-word__line {
   stroke: var(--color-feedback-info-text);
+  stroke-width: var(--border-width-strong);
+  vector-effect: non-scaling-stroke;
 }
 
 .docs-word__name {
   fill: var(--color-feedback-info-text);
   font-family: var(--typography-family-body);
   font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-weight-bold);
 }
 
 .docs-word__name--start {
   text-anchor: end;
 }
 
-/* The picture shrinks on a phone, so its words start out larger. */
+.docs-word--numbers {
+  display: none;
+}
+
+.docs-word__marker {
+  fill: var(--color-feedback-info-text);
+}
+
+.docs-word__number {
+  fill: var(--color-feedback-danger-strong-text);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-weight-bold);
+  text-anchor: middle;
+}
+
 @container (width < 600px) {
-  .docs-word__name {
-    font-size: var(--typography-scale-heading-xsmall-font-size);
+  .docs-word--names {
+    display: none;
+  }
+
+  .docs-word--numbers {
+    display: block;
+  }
+}
+
+@container (width < 600px) {
+  .docs-figure__content {
+    padding: var(--spacing-32) var(--spacing-component-lg);
+  }
+
+  .docs-figure__grid[class] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-32) var(--spacing-component-md);
+  }
+
+  .docs-figure__grid--wide .docs-figure__stage {
+    block-size: var(--size-column-small);
+  }
+
+  .docs-level {
+    zoom: 0.6;
+  }
+
+  .docs-level--small,
+  .docs-level--medium {
+    zoom: 1;
+  }
+
+  .docs-level--overlay,
+  .docs-level--sheet {
+    zoom: 0.4;
+  }
+
+  .docs-speeds__row {
+    grid-template-columns: var(--size-slot-large) 1fr;
+    gap: var(--spacing-component-md);
   }
 }

@@ -21,17 +21,9 @@ import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
 import { ThemeProvider, LightTheme } from '../../../../packages/components/src/Theme';
 import Anatomy from '@site/src/components/Anatomy';
-import { SpacingScale, spacingParts } from '@site/src/components/Figures/FoundationFigures';
+import { Example } from '@site/src/components/Figures/Figure';
+import { SpacingSteps, spacingParts } from '@site/src/components/Figures/SpacingFigures';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample, Spaces } from '@site/src/components/Samples';
-
-export const near = [
-  { name: 'Extra small', token: 'spacing-component-xs' },
-  { name: 'Small', token: 'spacing-component-sm' },
-  { name: 'Medium', token: 'spacing-component-md' },
-  { name: 'Large', token: 'spacing-component-lg' },
-  { name: 'Extra large', token: 'spacing-component-xl' },
-];
 
 export const Row = ({ name, id }) => (
   <Stack gap="spacing-component-lg">
@@ -47,15 +39,13 @@ Placing things in columns? Go to [Layout grids](/foundations/layout-grids).
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Spaces steps={near} /></Sample>
+<Anatomy title="Two cards" drawings={spacingParts} />
 
 Things that belong together sit close. Things that don't are further apart. People see it before they read a word.
 
-<Anatomy title="Two cards" drawings={spacingParts} />
-
 ## Sizes
 
-<TokenFigure name="SpacingScale" tokens="spacing-component-* spacing-layout-section-gap" />
+<TokenFigure name="SpacingSteps" tokens="spacing-component-* spacing-layout-section-gap" />
 
 | Size | Choose it for |
 |------|---------------|
@@ -70,12 +60,12 @@ Things that belong together sit close. Things that don't are further apart. Peop
 
 ### Grouping
 
-<Sample>
+<Example>
   <Stack gap="spacing-layout-content-gap">
     <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Project review</Heading><Paragraph>Tuesday, in the small room</Paragraph></Stack>
     <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Team meeting</Heading><Paragraph>Friday, on a video call</Paragraph></Stack>
   </Stack>
-</Sample>
+</Example>
 
 You see two groups, without a line or a box.
 
@@ -83,12 +73,12 @@ You see two groups, without a line or a box.
 
 People who work with a tool all day may like tighter spacing. Compact makes fields, buttons and gaps smaller.
 
-<Sample>
-  <Box isContainer><Grid columns={{base: 1, medium: 2}} gap="spacing-layout-section-gap">
+<ThemeProvider theme={LightTheme}><Example>
+  <Box isContainer><Grid columns={{base: 1, small: 2}} gap="spacing-layout-section-gap">
     <ThemeProvider theme={LightTheme} density="comfortable"><Row id="name-comfortable" name="Comfortable" /></ThemeProvider>
     <ThemeProvider theme={LightTheme} density="compact"><Row id="name-compact" name="Compact" /></ThemeProvider>
   </Grid></Box>
-</Sample>
+</Example></ThemeProvider>
 
 ## Best practices
 

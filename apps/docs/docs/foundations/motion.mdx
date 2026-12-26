@@ -10,16 +10,8 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { EasingCurves } from '@site/src/components/Figures/FoundationFigures';
+import { EasingCurves, Speeds } from '@site/src/components/Figures/MotionFigures';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample, Speeds } from '@site/src/components/Samples';
-
-export const speeds = [
-  { name: 'Fast', speed: 'fast' },
-  { name: 'Normal', speed: 'normal' },
-  { name: 'Slow', speed: 'slow' },
-  { name: 'Slower', speed: 'slower' },
-];
 
 <PageHeader />
 
@@ -28,11 +20,13 @@ Showing that something takes time? Go to [Loading states](/patterns/waiting).
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Speeds speeds={speeds} /></Sample>
+<TokenFigure name="Speeds" tokens="motion-semantic-duration-* motion-semantic-easing-default" />
+
+There is a mark for every 50 milliseconds. More marks mean that it takes longer. Where they are close together, the movement is slow.
 
 All of these are quick. People should notice what changed, not the movement.
 
-If nothing slides here, your device may be set to show less motion. We follow that.
+If nothing slides when you press the button, your device may be set to show less motion. We follow that.
 
 ## Durations
 

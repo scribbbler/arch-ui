@@ -51,7 +51,7 @@ export function GridSizes(): React.ReactElement {
     <Figure label="A phone with 4 columns, a tablet with 6 and a laptop with 12. The gaps and margins grow too.">
       <div className="docs-figure__row docs-figure__row--end">
         {SCREENS.map(({ name, size, columns }) => (
-          <Panel key={size} caption={`${name}, ${columns} columns`}>
+          <Panel key={size} name={name} detail={`${columns} columns`}>
             <div className={`docs-screen docs-screen--${size}`}>
               <Grid
                 columns={columns}
@@ -108,7 +108,7 @@ export function GridWidths(): React.ReactElement {
     <Figure label="Two wide screens. In the first the columns fill the whole screen. In the second they stop at 1280 pixels and sit in the middle.">
       <div className="docs-figure__row">
         {['Fluid', 'Fixed'].map((name) => (
-          <Panel key={name} caption={name}>
+          <Panel key={name} name={name} detail={name === 'Fluid' ? 'Fills the screen' : 'Stops at one width'}>
             <div className="docs-screen docs-screen--wide">
               <div className={`docs-screen__page docs-screen__page--${name.toLowerCase()}`}>
                 <Grid columns={12} gap="spacing-layout-content-gap">

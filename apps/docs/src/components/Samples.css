@@ -26,12 +26,6 @@
   min-block-size: var(--size-slot-large);
 }
 
-/* Two blocks with one step of space between them */
-.docs-block {
-  inline-size: var(--size-slot-xsmall);
-  block-size: var(--size-slot-xsmall);
-}
-
 /* Lines */
 .docs-line {
   block-size: 0;
@@ -44,41 +38,6 @@
 
 .docs-line--focus {
   border-block-start: var(--border-width-focus) solid var(--color-border-focus);
-}
-
-/* A shape that crosses the row */
-.docs-motion {
-  position: relative;
-  block-size: var(--size-icon-xlarge);
-  border-radius: var(--radius-component-full);
-  background: var(--color-background-subtle);
-}
-
-.docs-motion__dot {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: var(--size-icon-xlarge);
-  block-size: var(--size-icon-xlarge);
-  border-radius: var(--radius-component-full);
-  background: var(--color-accent-fill);
-  transition: inset-inline-start var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
-}
-
-.docs-motion--moved .docs-motion__dot {
-  inset-inline-start: calc(100% - var(--size-icon-xlarge));
-}
-
-.docs-motion--fast .docs-motion__dot {
-  transition-duration: var(--motion-semantic-duration-fast);
-}
-
-.docs-motion--slow .docs-motion__dot {
-  transition-duration: var(--motion-semantic-duration-slow);
-}
-
-.docs-motion--slower .docs-motion__dot {
-  transition-duration: var(--motion-semantic-duration-slower);
 }
 
 /* A drawing in place of a photo */
