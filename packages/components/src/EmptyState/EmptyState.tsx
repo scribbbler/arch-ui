@@ -69,7 +69,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptySta
     description,
     action,
     kind = 'firstUse',
-    icon = ICONS[kind],
+    icon: iconProp,
     level = 2,
     size = 'large',
     isLoading = false,
@@ -80,6 +80,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptySta
   },
   ref
 ) {
+  const icon = iconProp === undefined ? ICONS[kind] : iconProp;
   const { loading } = { ...DEFAULT_LABELS, ...labels };
   const announce = useAnnouncer();
   const textRef = useRef<HTMLDivElement>(null);
