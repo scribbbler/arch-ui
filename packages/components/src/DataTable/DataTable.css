@@ -195,6 +195,18 @@
   white-space: nowrap;
 }
 
+/* Dates and numbers don't break, so without this the name would be the one that gives way.
+   An unseen copy keeps room for it. A longer name still wraps when there is no more room. */
+.superui-data-table:not(.superui-data-table--fixed) .superui-data-table__name-room::before {
+  content: attr(data-name);
+  display: block;
+  inline-size: max-content;
+  max-inline-size: var(--table-name-width);
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 .superui-data-table:not(.superui-data-table--fixed) .superui-data-table__th--floored {
   min-inline-size: var(--superui-data-table-col-min-width);
 }
@@ -278,6 +290,15 @@
 .superui-data-table__tr > .superui-data-table__selection {
   inline-size: 0;
   white-space: nowrap;
+}
+
+/* The next column brings its own space. A line between them needs space on both sides. */
+.superui-data-table:not(.superui-data-table--lines-vertical, .superui-data-table--lines-grid) .superui-data-table__selection {
+  padding-inline-end: 0;
+}
+
+.superui-data-table:not(.superui-data-table--lines-vertical, .superui-data-table--lines-grid) .superui-data-table__actions {
+  padding-inline-start: 0;
 }
 
 /* In the middle of the first line of text, checked or not. The box has a taller line than the cells. */

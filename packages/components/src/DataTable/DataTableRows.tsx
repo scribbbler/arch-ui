@@ -45,6 +45,8 @@ interface SharedRowProps<Row> {
   offsets: ColumnWidths;
   getCellText: TableData<Row>['getCellText'];
   getRowName: (row: Row) => string;
+  /** The column that keeps room for the name. None when the app gives it a width. */
+  nameKey?: string;
   selectRow: (row: string) => string;
   canSelectRow?: (row: Row) => boolean;
   onToggle?: (id: RowId) => void;
@@ -70,6 +72,7 @@ function DataTableRow<Row>({
   offsets,
   getCellText,
   getRowName,
+  nameKey,
   selectRow,
   canSelectRow,
   onToggle,
@@ -138,13 +141,21 @@ function DataTableRow<Row>({
           ),
           style: pin.style,
         };
+        const content = (
+          <>
+            {getContent(column)}
+            {column.key === nameKey && (
+              <span className="superui-data-table__name-room" data-name={getRowName(row)} aria-hidden="true" />
+            )}
+          </>
+        );
         return column.isRowHeader ? (
           <th key={column.key} {...props} scope="row">
-            {getContent(column)}
+            {content}
           </th>
         ) : (
           <td key={column.key} {...props}>
-            {getContent(column)}
+            {content}
           </td>
         );
       })}

@@ -1287,6 +1287,7 @@ export const tokens = {
   "tableFilterBar": "var(--table-filter-bar)",
   "tableFilterBarOut": "var(--table-filter-bar-out)",
   "tableFilterBarGap": "var(--table-filter-bar-gap)",
+  "tableNameWidth": "var(--table-name-width)",
   "tabsHeight": "var(--tabs-height)",
   "tabsPaddingX": "var(--tabs-padding-x)",
   "tabsGap": "var(--tabs-gap)",

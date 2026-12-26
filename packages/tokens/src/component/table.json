@@ -91,6 +91,10 @@
     "filter-bar-gap": {
       "$value": "{border.width.strong}",
       "$type": "dimension"
+    },
+    "name-width": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
     }
   }
 }

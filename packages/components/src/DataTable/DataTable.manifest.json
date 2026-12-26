@@ -305,6 +305,7 @@
     "z-semantic-sticky",
     "color-background-subtle",
     "typography-emphasis-medium",
-    "typography-scale-paragraph-medium-line-height"
+    "typography-scale-paragraph-medium-line-height",
+    "table-name-width"
   ]
 }

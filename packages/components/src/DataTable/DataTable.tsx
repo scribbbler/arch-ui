@@ -528,6 +528,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
             offsets={widths.offsets}
             getCellText={getCellText}
             getRowName={getRowName}
+            nameKey={nameColumn && !nameColumn.width && !nameColumn.minWidth ? nameColumn.key : undefined}
             selectRow={labels.selectRow}
             canSelectRow={canSelectRow}
             onToggle={isSelectable ? table.toggleRow : undefined}
