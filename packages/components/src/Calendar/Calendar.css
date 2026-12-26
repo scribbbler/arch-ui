@@ -54,6 +54,15 @@
   min-inline-size: max-content;
 }
 
+/* Less space than in a form, so the month and the year fit beside each other on a phone. */
+.superui-datepicker__month-lists .superui-select {
+  padding-inline: var(--spacing-component-sm) calc(var(--spacing-component-sm) + var(--size-icon-medium) + var(--spacing-component-xs));
+}
+
+.superui-datepicker__month-lists .superui-select__chevron {
+  inset-inline-end: var(--spacing-component-sm);
+}
+
 .superui-datepicker__nav-space {
   inline-size: var(--size-control-medium);
 }
