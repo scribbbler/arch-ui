@@ -1,0 +1,172 @@
+---
+sidebar_label: Duration picker
+title: "Duration picker"
+description: "A field for how long something takes, such as 1 hour and 30 minutes."
+keywords: [length of time, time span, hours and minutes, duration input]
+eyebrow: "INPUT AND SELECTION"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { FormControl, FormLabel, FormHelperText } from '../../../../packages/components/src/FormControl';
+import { DurationPicker } from '../../../../packages/components/src/DurationPicker';
+import PageHeader from '@site/src/components/PageHeader';
+
+export const Demo = ({children}) => (
+  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
+);
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="use" label="Use it" default>
+
+<Demo>
+  <FormControl id="du-demo"><FormLabel>How long is your class?</FormLabel><DurationPicker defaultValue={90} min={30} max={480} step={15} /><FormHelperText>30 minutes to 8 hours</FormHelperText></FormControl>
+</Demo>
+
+People fill in hours and minutes in one field. If they type 90 minutes, it becomes 1 hour and 30 minutes.
+
+## Pick it when
+
+You ask how long something takes: a class, a firing, a break.
+
+### When something else fits better
+
+| What is happening | Use |
+|-------------------|-----|
+| People choose a time of day | [Time picker](/components/time-picker) |
+| People choose when something ends | [Time picker](/components/time-picker), which can show the length too |
+| There are only a few lengths | [Radio](/components/radio) or [segmented control](/components/segmented-control) |
+| Most lengths are close to where you start | [Stepper](/components/stepper) |
+
+## Make it helpful
+
+### Ask for the right parts
+
+A firing takes days and hours. A break takes only minutes. Leave out what nobody needs.
+
+<Demo>
+  <FormControl id="du-firing"><FormLabel>Wood firing</FormLabel><DurationPicker units={['days', 'hours']} defaultValue={3000} /></FormControl>
+</Demo>
+
+### Start with the usual length
+
+Most people then don't have to do anything.
+
+### Speak their language
+
+<Demo>
+  <FormControl id="du-french"><FormLabel>Durée du cours</FormLabel><DurationPicker locale="fr" defaultValue={90} /></FormControl>
+</Demo>
+
+## Watch out for
+
+- **Limits nobody knows about.** Write them below the field.
+- **Lengths that are too exact.** If you plan in half days, offer half days.
+
+## Make it work for everyone
+
+- **Give it a label people can see.** Hours and minutes already have names of their own.
+- **The up and down arrows** change the length, so nobody has to type.
+- **Errors use words.** Screen readers hear them too.
+
+## Choose the words
+
+| Instead of | Write |
+|------------|-------|
+| Duration | How long is your class? |
+| Value out of range | Choose 30 min or more |
+
+</TabItem>
+<TabItem value="build" label="Build it">
+
+<h2 id="copy-this">Copy this</h2>
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { DurationPicker, FormControl, FormHelperText, FormLabel, formatDuration } from '@superuikit/components';
+
+export function ClassLength() {
+  const [minutes, setMinutes] = useState<number | null>(90);
+
+  return (
+    <FormControl id="length">
+      <FormLabel>How long is your class?</FormLabel>
+      <DurationPicker value={minutes} onChange={setMinutes} min={30} max={480} step={15} />
+      <FormHelperText>{minutes === null ? '30 minutes to 8 hours' : `Your class takes ${formatDuration(minutes)}.`}</FormHelperText>
+    </FormControl>
+  );
+}
+```
+
+<h2 id="rules">Rules</h2>
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- The value is a whole number of minutes, or `null` when it is empty. 0 is a length too.
+- Set `min={1}` if 0 makes no sense.
+- Set `locale` to the language of the page, and translate `labels` too.
+
+<h2 id="props">Props</h2>
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `number \| null` | | Minutes, kept by your app |
+| `defaultValue` | `number \| null` | `null` | Minutes at the start |
+| `onChange` | `(minutes: number \| null) => void` | | When people leave the field, press Enter or use the arrows |
+| `units` | `('days' \| 'hours' \| 'minutes')[]` | `['hours', 'minutes']` | |
+| `min`, `max` | `number` | `0`, `Infinity` | In minutes |
+| `step` | `number` | `5` | What the arrows add to the minutes. People can type the rest. |
+| `locale` | `string` | `'en'` | The language of the units |
+| `clearable` | `boolean` | `false` | A button that empties the field |
+| `size` | `'compact' \| 'default' \| 'large'` | `'default'` | 36, 48 or 56px high |
+| `name` | `string` | | Sends the minutes with the form |
+| `disabled`, `readOnly`, `required`, `positive` | `boolean` | From `FormControl` | |
+| `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |
+| `labels` | `Partial<DurationPickerLabels>` | | `clear`, `tooShort`, `tooLong`, `loading`, `units` |
+| `id` | `string` | From `FormControl` | On the first number |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the root `div` |
+
+Other HTML attributes go to the root element.
+
+<h3>formatDuration</h3>
+
+`formatDuration(90)` gives `'1 hr 30 min'`. It takes `{ locale, units }` as a second argument, and leaves out parts that are zero.
+
+<h2 id="states">States</h2>
+
+The same as [Input](/components/input). The number with focus also has a light gray background.
+
+<h2 id="limits">Known limits</h2>
+
+- It has no seconds, weeks or months.
+- The smallest part takes what is left. With `units={['hours']}`, 90 minutes show as 1.5.
+- The short words come from the browser. In some languages they are one letter. Set `labels.units` for others.
+
+<h2 id="accessibility">Accessibility</h2>
+
+| Key | What it does |
+|-----|--------------|
+| Tab | Goes to the next number |
+| Colon or Space | Also goes to the next number, as in 1:30 |
+| Up, Down | A longer or shorter length, within the limits |
+| Enter | Takes what was typed |
+| Escape | Goes back to the last length |
+
+- The field is a `group`, and each number is a `spinbutton`, such as "hours".
+- An error is announced, and describes both numbers.
+
+<h2 id="tokens">Tokens</h2>
+
+The same `color-field` tokens as [Input](/components/input). It has none of its own.
+
+<h2 id="release-notes">Release notes</h2>
+
+Not released yet: `DurationPicker` and `formatDuration`.
+
+</TabItem>
+</Tabs>

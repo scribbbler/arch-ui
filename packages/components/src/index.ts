@@ -249,6 +249,16 @@ export {
   type SearchFieldProps,
 } from "./SearchField";
 export { CountryPicker, type CountryPickerProps } from "./CountryPicker";
+export {
+  DurationPicker,
+  DEFAULT_DURATION_PICKER_LABELS,
+  formatDuration,
+  type DurationPickerLabels,
+  type DurationPickerProps,
+  type DurationPickerSize,
+  type DurationUnit,
+  type FormatDurationOptions,
+} from "./DurationPicker";
 export { Stepper, type StepperProps, type StepperSize, type StepperLabels } from "./Stepper";
 export { PinCode, type PinCodeProps, type PinCodeSize, type PinCodeLabels } from "./PinCode";
 export {

@@ -124,6 +124,7 @@ const sidebars = {
             'components/payment-card',
             'components/phone-input',
             'components/country-picker',
+            'components/duration-picker',
           ],
         },
       ],

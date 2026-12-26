@@ -1,0 +1,234 @@
+{
+  "name": "DurationPicker",
+  "version": "1.0.0",
+  "description": "A field for a length of time, such as 1 hour and 30 minutes. People fill in a number for each unit, and the value is in minutes.",
+  "category": "input",
+  "status": "stable",
+  "anatomy": {
+    "description": "One field with a number for each unit.",
+    "parts": [
+      {
+        "name": "number",
+        "description": "What people type, for each unit.",
+        "required": true
+      },
+      {
+        "name": "unit",
+        "description": "The short word after the number, or before it in some languages.",
+        "required": true
+      },
+      {
+        "name": "clear",
+        "description": "Empties the field.",
+        "required": false
+      }
+    ]
+  },
+  "accessibility": {
+    "role": "group (the field), spinbutton (each number)",
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Enter",
+      "Escape",
+      "Space",
+      ":"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-labelledby",
+      "aria-describedby",
+      "aria-valuenow",
+      "aria-valuemin",
+      "aria-invalid",
+      "aria-required"
+    ],
+    "notes": [
+      "The field is a group with the name of the label. Each number is a spin button with the name of its unit, such as 'hours'.",
+      "The length is read when people leave the whole field or press Enter. 90 minutes then become 1 hour and 30 minutes.",
+      "ArrowUp and ArrowDown change the length right away and stay between min and max. A colon or Space goes to the next number, so people can type 1:30.",
+      "A length that is too short or too long keeps its text. The reason shows below, with a filled warning icon that screen readers skip, and is announced. Escape goes back to the last length.",
+      "Reached with Tab, the field has the focus ring outside. Clicked into or typing, it has a thick outline. The number with focus has a light gray background."
+    ]
+  },
+  "props": {
+    "value": {
+      "type": "number | null",
+      "default": "undefined",
+      "description": "The length in minutes, or null for none. Leave it out to let the field keep it. Going back to undefined empties the field."
+    },
+    "defaultValue": {
+      "type": "number | null",
+      "default": "null",
+      "description": "The length to start with, when you don't pass value."
+    },
+    "onChange": {
+      "type": "(minutes: number | null) => void",
+      "default": "undefined",
+      "description": "Called with the minutes, or null, when people leave the field, press Enter or use the arrows."
+    },
+    "units": {
+      "type": "('days' | 'hours' | 'minutes')[]",
+      "default": "['hours', 'minutes']",
+      "description": "What people fill in. The smallest one takes what is left, so with hours alone 90 minutes are 1.5."
+    },
+    "min": {
+      "type": "number",
+      "default": 0,
+      "description": "The shortest length, in minutes."
+    },
+    "max": {
+      "type": "number",
+      "default": "Infinity",
+      "description": "The longest length, in minutes."
+    },
+    "step": {
+      "type": "number",
+      "default": 5,
+      "description": "How many minutes the arrow keys add or take away in the minutes. People can type the rest."
+    },
+    "locale": {
+      "type": "string",
+      "default": "\"en\"",
+      "description": "The language of the units, such as 'fr'. The words come from the browser."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that empties the field."
+    },
+    "size": {
+      "type": "'compact' | 'default' | 'large'",
+      "default": "\"default\"",
+      "description": "The height: 36, 48 or 56px."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the length, but nobody can change it. Also inherited from FormControl."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Also inherited from FormControl."
+    },
+    "positive": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a green outline. Also inherited from FormControl."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a green checkmark at the end."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a red cross at the end."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a spinner at the end."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the field."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the minutes."
+    },
+    "id": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Id of the first number, for a label. Inherited from FormControl."
+    },
+    "labels": {
+      "type": "Partial<DurationPickerLabels>",
+      "default": "DEFAULT_DURATION_PICKER_LABELS",
+      "description": "Words to translate or change: clear, tooShort, tooLong, loading, and units for your own words such as { hours: { name: 'Hours', short: 'h' } }."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the root element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Give it a label, with FormLabel or aria-label.",
+      "Say the limits next to the field, such as 'Up to 8 hours'.",
+      "Use formatDuration to show the length elsewhere."
+    ],
+    "dont": [
+      "Do not use it for a time of day. Use Timepicker.",
+      "Do not ask for minutes when people think in half days. Offer a few choices with Radio."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Length of a class",
+      "code": "<DurationPicker aria-label=\"Class length\" value={minutes} onChange={setMinutes} min={30} max={480} step={15} />"
+    },
+    {
+      "title": "How long a firing takes",
+      "code": "<DurationPicker aria-label=\"Firing\" units={['days', 'hours']} />"
+    }
+  ],
+  "relatedComponents": [
+    "Timepicker",
+    "Stepper",
+    "FormControl"
+  ],
+  "tokens": [
+    "border-width-control",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-hover",
+    "color-border-focus",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-success",
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-md",
+    "radius-component-sm",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-icon-medium",
+    "spacing-component-md",
+    "spacing-control-gap-small",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
+  ]
+}
