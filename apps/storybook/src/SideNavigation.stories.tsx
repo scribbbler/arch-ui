@@ -74,6 +74,7 @@ export const WithNestedItems: Story = {
         itemId: 'settings',
         title: 'Settings',
         icon: <SettingsIcon />,
+        activeIcon: <SettingsIcon filled />,
         subNav: [
           { itemId: 'profile', title: 'Profile' },
           { itemId: 'alerts', title: 'Alerts' },
@@ -82,6 +83,11 @@ export const WithNestedItems: Story = {
       },
     ],
   },
+};
+
+/** The current page is in a group, so the icon of the group shows where people are. */
+export const CollapsedWithNestedItems: Story = {
+  args: { ...WithNestedItems.args, collapsed: true },
 };
 
 export const WithHeaderFooter: Story = {

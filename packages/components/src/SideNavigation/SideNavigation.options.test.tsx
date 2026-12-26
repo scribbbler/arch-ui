@@ -47,6 +47,63 @@ describe('SideNavigation — links', () => {
   });
 });
 
+describe('SideNavigation — the current page in a group', () => {
+  const items: SideNavItem[] = [
+    { itemId: 'home', title: 'Home', icon: <svg /> },
+    {
+      itemId: 'projects',
+      title: 'Projects',
+      icon: <svg data-testid="outlined" />,
+      activeIcon: <svg data-testid="filled" />,
+      subNav: [{ itemId: 'europe', title: 'Europe', subNav: [{ itemId: 'website', title: 'Website' }] }],
+    },
+  ];
+  const active = 'superui-side-navigation__item--active';
+
+  it('marks the group in a collapsed menu, without saying that it is the page itself', () => {
+    render(<SideNavigation collapsed items={items} activeItemId="website" />);
+    expect(branch()).toHaveClass(active);
+    expect(branch()).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByTestId('filled')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Home' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('leaves the mark to the page itself in an open group', () => {
+    render(<SideNavigation items={items} activeItemId="website" />);
+    expect(branch()).not.toHaveClass(active);
+    expect(branch()).not.toHaveAttribute('aria-current');
+    expect(screen.getByTestId('outlined')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Website' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('marks the group while it is closed, and the page again when it opens', async () => {
+    render(<SideNavigation items={items} activeItemId="website" />);
+    await userEvent.click(branch());
+    expect(branch()).toHaveClass(active);
+    expect(branch()).toHaveAttribute('aria-current', 'true');
+    expect(branch()).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByTestId('filled')).toBeInTheDocument();
+    await userEvent.click(branch());
+    expect(branch()).not.toHaveClass(active);
+    expect(branch()).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('button', { name: 'Website' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('marks only the closed group nearest to the page', async () => {
+    render(<SideNavigation items={items} activeItemId="website" />);
+    const inner = screen.getByRole('button', { name: 'Europe' });
+    await userEvent.click(inner);
+    expect(inner).toHaveAttribute('aria-current', 'true');
+    expect(branch()).not.toHaveAttribute('aria-current');
+  });
+
+  it('marks no closed group without the current page', () => {
+    render(<SideNavigation items={items} activeItemId="home" />);
+    expect(branch()).not.toHaveClass(active);
+    expect(branch()).not.toHaveAttribute('aria-current');
+  });
+});
+
 it('scrolls a long menu to the current page', () => {
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
     return (this.tagName === 'UL' ? { top: 0, bottom: 300, height: 300 } : { top: 900, bottom: 940, height: 40 }) as DOMRect;

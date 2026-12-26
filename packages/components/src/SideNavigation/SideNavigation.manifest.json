@@ -13,6 +13,7 @@
     "notes": [
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Active item is marked with aria-current='page'.",
+      "While a group hides the current page, because the group is closed or the navigation is collapsed, the group is marked with aria-current='true'.",
       "Parent items with sub-navigation use aria-expanded to communicate state.",
       "All enabled items are keyboard navigable with visible focus indicators.",
       "A disabled item with an href is exposed as a disabled link. It has no href, so it can't be focused or followed.",
@@ -23,7 +24,7 @@
     "items": {
       "type": "SideNavItem[]",
       "default": "[]",
-      "description": "The items: { itemId, title, content?, icon?, activeIcon?, href?, badge?, disabled?, subNav? }. subNav holds the items under it. activeIcon replaces icon for the current item, such as the filled one."
+      "description": "The items: { itemId, title, content?, icon?, activeIcon?, href?, badge?, disabled?, subNav? }. subNav holds the items under it. activeIcon replaces icon for the current item, such as the filled one, and for a group while it hides the current page."
     },
     "activeItemId": {
       "type": "string",
