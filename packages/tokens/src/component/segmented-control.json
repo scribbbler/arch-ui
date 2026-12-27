@@ -13,7 +13,11 @@
       "$type": "color"
     },
     "bg-selected": {
-      "$value": "{color.surface.raised}",
+      "$value": "{color.surface.base}",
+      "$type": "color"
+    },
+    "border-selected": {
+      "$value": "{color.border.raised}",
       "$type": "color"
     },
     "text": {

@@ -266,6 +266,11 @@
         "$value": "{color.black-alpha.0}",
         "$type": "color",
         "$description": "A thin edge of a panel that floats over the page, such as a menu. In light its shadow is enough, so light has none"
+      },
+      "raised": {
+        "$value": "{color.black-alpha.0}",
+        "$type": "color",
+        "$description": "The edge of a raised part on a gray fill, such as a chosen segment. In light its shadow is enough, so light has none"
       }
     },
     "feedback": {

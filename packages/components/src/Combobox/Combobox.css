@@ -36,6 +36,11 @@
   border-color: var(--color-field-border-danger);
 }
 
+/* Room between the chosen options. */
+.superui-combobox__control:has(> .superui-tag) {
+  gap: var(--spacing-control-gap);
+}
+
 /* ─── Focus ─────────────────────────────────────────────────────────────────────── */
 
 /* useFieldFocus sets data-typing on the input. Reached with Tab, the box keeps its own

@@ -10,8 +10,7 @@
   align-items: center;
   gap: var(--tag-gap);
   box-sizing: border-box;
-  max-inline-size: min(var(--superui-tag-max-width, 100%), calc(100% - 2 * var(--spacing-component-xs)));
-  margin: var(--spacing-component-xs);
+  max-inline-size: min(var(--superui-tag-max-width, 100%), 100%);
   border: var(--border-width-default) solid transparent;
   border-radius: var(--tag-radius);
   font-family: inherit;

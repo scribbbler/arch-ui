@@ -102,6 +102,12 @@ export const Accessibility: Story = {
 /* ─── Around the line ────────────────────────────────────────────────────────── */
 
 export const ValueAndMarks: Story = {
+  render: (args) => (
+    <FormControl>
+      <FormLabel>Rent</FormLabel>
+      <Slider {...args} />
+    </FormControl>
+  ),
   args: {
     min: 600,
     max: 1300,

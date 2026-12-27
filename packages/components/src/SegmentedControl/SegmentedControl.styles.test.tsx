@@ -64,6 +64,31 @@ describe('SegmentedControl styles', () => {
     expect(contrast('var(--segmented-control-bg-selected)', [track], theme)).toBeGreaterThan(1.1);
   });
 
+  it('has an edge around the selected part in the dark theme only', () => {
+    renderControl();
+    const track = resolveStyle(screen.getByRole('radiogroup'), 'background-color');
+    const edge = 'var(--segmented-control-border-selected)';
+    expect(resolveStyle(screen.getByRole('radio', { name: 'Day' }), 'box-shadow')).toContain(edge);
+    expect(contrast(edge, [track], 'dark')).toBeGreaterThanOrEqual(3);
+    expect(contrast(edge, [track], 'light')).toBe(1);
+  });
+
+  it('has no edge around the selected part when it is disabled', () => {
+    render(<SegmentedControl aria-label="View" disabled activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day' }]} />);
+    expect(resolveStyle(screen.getByRole('radio'), 'box-shadow')).toBe('var(--shadow-component-sm)');
+  });
+
+  it('gives up the space beside the words before it scrolls', () => {
+    renderControl('compact');
+    const segment = screen.getByRole('radio', { name: 'Day' });
+    expect(resolveStyle(segment, 'flex')).toBe('1 1 auto');
+    expect(resolveStyle(segment, 'min-inline-size')).toBe('min-content');
+    const space = 'minmax(var(--spacing-component-sm), var(--superui-segment-padding))';
+    expect(resolveStyle(segment, 'grid-template-columns')).toBe(`${space} auto ${space}`);
+    expect(resolveStyle(segment, '--superui-segment-padding')).toBe('var(--spacing-control-padding-x-small)');
+    expect(resolveStyle(screen.getByText('Day'), 'grid-column')).toBe('2');
+  });
+
   it.each(themes)('keeps a gray badge apart from the control in the %s theme', (theme) => {
     const resolve = createStyleResolver(['Badge/Badge.css', 'SegmentedControl/SegmentedControl.css']);
     render(
@@ -115,7 +140,7 @@ describe('SegmentedControl label', () => {
   it('has the same weight when chosen, so the others stay where they are', () => {
     render(<SegmentedControl aria-label="View" activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }]} />);
     const resolve = createStyleResolver(['SegmentedControl/SegmentedControl.css']);
-    expect(resolve(screen.getByText('Day'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolve(screen.getByRole('radio', { name: 'Day' }), 'font-weight')).toBe('var(--typography-emphasis-medium)');
   });
 
   it('shows the other icon only while the segment is chosen', () => {

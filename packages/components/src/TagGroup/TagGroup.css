@@ -11,11 +11,6 @@
   gap: var(--spacing-component-sm);
 }
 
-/* The group makes the space between its tags. */
-.superui-tag-group .superui-tag {
-  margin: 0;
-}
-
 .superui-tag-group--scroll {
   flex-wrap: nowrap;
 }

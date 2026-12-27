@@ -290,7 +290,8 @@
 .superui-list-item__content {
   display: flex;
   align-items: center;
-  flex: 1 1 var(--list-text-width-min);
+  /* In a narrow row, something short stays beside the text: only what takes more than half goes below. */
+  flex: 1 1 min(var(--list-text-width-min), 50%);
   min-width: 0;
   box-sizing: border-box;
   min-height: var(--list-row-height);

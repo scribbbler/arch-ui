@@ -75,9 +75,15 @@ describe('List styles', () => {
     const find = (part: string) => container.querySelector(`.superui-list-item__${part}`) as HTMLElement;
     expect(find('body')).toContainElement(find('end-enhancer'));
     expect(resolveStyle(find('body'), 'flex-wrap')).toBe('wrap');
-    expect(resolveStyle(find('content'), 'flex')).toBe('1 1 var(--list-text-width-min)');
+    expect(resolveStyle(find('content'), 'flex')).toBe('1 1 min(var(--list-text-width-min), 50%)');
     /* The space off the content is back around both, so a row on one line keeps its height. */
     expect(resolveStyle(find('content'), 'margin-block')).toBe(`calc(-1 * ${resolveStyle(find('body'), 'padding-block')})`);
+  });
+
+  it('keeps something short beside the text in a narrow row', () => {
+    const { container } = render(<List><ListItem endEnhancer="−€3.20">Coffee</ListItem></List>);
+    /* What is at the end goes below only when it takes more than half of the row. */
+    expect(resolveStyle(container.querySelector('.superui-list-item__content') as HTMLElement, 'flex')).toContain('50%');
   });
 
   it.each([

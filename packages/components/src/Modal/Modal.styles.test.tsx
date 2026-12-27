@@ -78,6 +78,19 @@ describe.each(['light', 'dark'] as const)('Modal colors in the %s theme', (theme
 });
 
 describe('Modal focus ring', () => {
+  it('is on top of a full screen and inside the window, so the footer does not cover it', () => {
+    const resolve = createStyleResolver(['Modal/Modal.css']);
+    render(<Modal isOpen onClose={() => undefined} size="full">Text</Modal>);
+    const panel = screen.getByRole('dialog');
+    const trap = panel.parentElement as HTMLElement;
+    expect(resolve(panel, 'outline', ['focus', 'focus-visible'])).toBe('none');
+    /* With focus on the trap, when nothing inside can take it. */
+    expect(resolve(panel, 'outline', ['focus-visible'], '', trap)).toBe('none');
+    expect(resolve(trap, 'border', ['focus-visible'], '::after')).toContain('--color-border-focus');
+    expect(resolve(trap, 'inset', ['focus-visible'], '::after')).toMatch(/^0(px)?$/);
+    expect(resolve(trap, 'z-index', ['focus-visible'], '::after')).toBe(resolve(panel, 'z-index'));
+  });
+
   it('shows exactly one ring on its close button, whichever way Button draws its own', () => {
     render(<Modal isOpen onClose={() => undefined}><ModalHeader onClose={() => undefined}>Title</ModalHeader></Modal>);
     const resolve = createStyleResolver(['Button/Button.css', 'Modal/Modal.css']);

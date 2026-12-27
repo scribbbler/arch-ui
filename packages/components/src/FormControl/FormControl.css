@@ -11,6 +11,12 @@
   margin-block-end: var(--form-control-gap);
 }
 
+/* A label needs more space above it than a button or a checkbox. The space is below the field before
+   it, so fields side by side stay level. */
+.superui-form-control:has(+ .superui-form-control) {
+  margin-block-end: calc(var(--form-control-gap) + var(--form-control-label-gap));
+}
+
 /* ─── FormLabel ───────────────────────────────────────────────────────────── */
 
 .superui-form-label {

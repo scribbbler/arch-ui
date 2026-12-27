@@ -53,6 +53,11 @@
   line-height: var(--typography-scale-label-large-line-height);
 }
 
+/* Its words, and not its space, start at the edge when it has no room beside the title. */
+.superui-button.superui-chart__switch {
+  margin-inline-start: calc(-1 * var(--spacing-control-padding-x-xsmall));
+}
+
 .superui-chart .superui-chart__summary {
   flex-basis: 100%;
   order: 1;

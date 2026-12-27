@@ -317,3 +317,15 @@ export const Loading: Story = {
     </>
   ),
 };
+
+/** Something short stays beside the text. What needs more than half of the row goes below it. */
+export const NarrowRows: Story = {
+  render: () => (
+    <div style={{ inlineSize: '14rem' }}>
+      <List>
+        <ListItem artwork={<StarIcon />} endEnhancer="−€3.20"><ListItemLabel description="Today">Coffee</ListItemLabel></ListItem>
+        <ListItem artwork={<LocalShippingIcon />} endEnhancer="Arrives on Friday"><ListItemLabel>Parcel</ListItemLabel></ListItem>
+      </List>
+    </div>
+  ),
+};

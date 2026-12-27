@@ -273,6 +273,14 @@ describe('Pagination — labels (i18n)', () => {
     expect(screen.getByRole('button', { name: 'Go to page 1' })).toBeInTheDocument();
   });
 
+  it('can have its own name, which wins over the shared words', () => {
+    const { rerender } = render(<Pagination totalPages={3} aria-label="Pages of orders" labels={{ pagination: 'Pages', nextPage: 'Later' }} />);
+    expect(screen.getByRole('navigation', { name: 'Pages of orders' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Later' })).toBeInTheDocument();
+    rerender(<Pagination totalPages={3} labels={{ pagination: 'Pages' }} />);
+    expect(screen.getByRole('navigation', { name: 'Pages' })).toBeInTheDocument();
+  });
+
   it('accepts custom labels', () => {
     render(
       <Pagination

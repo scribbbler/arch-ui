@@ -25,8 +25,7 @@
 }
 
 .superui-segmented-control--full-width .superui-segmented-control__segment {
-  flex: 1 0 0%;
-  min-inline-size: max-content;
+  flex: 1 1 0%;
 }
 
 /* ─── Sizes — same heights as Button ─────────────────────────────────────────── */
@@ -37,7 +36,7 @@
 }
 
 .superui-segmented-control--mini .superui-segmented-control__segment {
-  padding-inline: var(--spacing-control-padding-x-xsmall);
+  --superui-segment-padding: var(--spacing-control-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
 }
@@ -47,7 +46,7 @@
 }
 
 .superui-segmented-control--compact .superui-segmented-control__segment {
-  padding-inline: var(--spacing-control-padding-x-small);
+  --superui-segment-padding: var(--spacing-control-padding-x-small);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
 }
@@ -57,7 +56,7 @@
 }
 
 .superui-segmented-control--default .superui-segmented-control__segment {
-  padding-inline: var(--spacing-control-padding-x-medium);
+  --superui-segment-padding: var(--spacing-control-padding-x-medium);
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
 }
@@ -67,7 +66,7 @@
 }
 
 .superui-segmented-control--large .superui-segmented-control__segment {
-  padding-inline: var(--spacing-control-padding-x-large);
+  --superui-segment-padding: var(--spacing-control-padding-x-large);
   font-size: var(--typography-scale-label-large-font-size);
   line-height: var(--typography-scale-label-large-line-height);
 }
@@ -100,6 +99,8 @@
   border-radius: var(--segmented-control-segment-radius);
   box-sizing: border-box;
   display: grid;
+  /* The space beside the words. It gets smaller first, before a crowded control scrolls. */
+  grid-template-columns: minmax(var(--spacing-component-sm), var(--superui-segment-padding)) auto minmax(var(--spacing-component-sm), var(--superui-segment-padding));
   align-items: center;
   justify-content: center;
   overflow: hidden;
@@ -107,7 +108,8 @@
   text-overflow: ellipsis;
   position: relative;
   margin: 0;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-inline-size: min-content;
   outline: none;
 
   transition:
@@ -142,7 +144,10 @@
   background-color: var(--segmented-control-bg-selected);
   color: var(--segmented-control-text-selected);
   font-weight: var(--typography-emphasis-medium);
-  box-shadow: var(--shadow-component-sm);
+  /* The shadow doesn't show on a dark control, so dark mode adds an edge. */
+  box-shadow:
+    var(--shadow-component-sm),
+    inset 0 0 0 var(--border-width-strong) var(--segmented-control-border-selected);
 }
 
 /* ─── Active indicator — positioned behind active segment ───────────────────── */
@@ -172,11 +177,8 @@
 
 /* ─── Label ─────────────────────────────────────────────────────────────────── */
 
-.superui-segmented-control__label {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  position: relative;
+.superui-segmented-control__segment > * {
+  grid-column: 2;
 }
 
 /* ─── Label block (label + badge container) ─────────────────────────────────── */
@@ -230,6 +232,11 @@
 .superui-segmented-control__segment:disabled {
   cursor: not-allowed;
   color: var(--color-text-disabled);
+}
+
+/* No bright edge around something that can't be used. */
+.superui-segmented-control__segment--active:disabled {
+  box-shadow: var(--shadow-component-sm);
 }
 
 /* ─── Segment panel ─────────────────────────────────────────────────────────── */

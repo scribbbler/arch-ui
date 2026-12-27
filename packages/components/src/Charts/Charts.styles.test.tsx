@@ -19,6 +19,12 @@ const get = (selector: string) => {
 };
 
 describe('Charts — styles', () => {
+  it('starts "Show as table" at the edge when it has no room beside the title', () => {
+    render(<BarChart {...words} data={data} x="month" y={many} />);
+    /* The space beside the words of a mini button. */
+    expect(resolve(get('.superui-chart__switch'), 'margin-inline-start')).toBe('calc(-1 * var(--spacing-control-padding-x-xsmall))');
+  });
+
   it('shows a ring around the picture for the Tab key only', () => {
     render(<BarChart {...words} data={data} x="month" y={many} />);
     const plot = get('.superui-chart__plot');

@@ -170,6 +170,6 @@ describe('SegmentedControl — more in a segment', () => {
     render(<View />);
     const resolve = createStyleResolver(['SegmentedControl/SegmentedControl.css']);
     expect(resolve(screen.getByRole('radiogroup'), 'overflow')).toBe('auto hidden');
-    expect(resolve(radio('Map'), 'flex')).toBe('1 0 auto');
+    expect(resolve(radio('Map'), 'min-inline-size')).toBe('min-content');
   });
 });

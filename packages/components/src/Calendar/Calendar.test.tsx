@@ -26,6 +26,17 @@ describe('Calendar', () => {
     expect(dayButton('Monday, March 16, 2026').closest('[role="gridcell"]')).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('has lists of months and years with little space, so both fit in one line on a phone', () => {
+    render(<Calendar aria-label="Class date" defaultMonth={march(1)} />);
+    const resolve = createStyleResolver(['Select/Select.css', 'Calendar/Calendar.css']);
+    const list = screen.getByRole('combobox', { name: 'Month' });
+    expect(resolve(list, 'padding-inline')).toBe(
+      'var(--spacing-component-sm) calc(var(--spacing-component-sm) + var(--size-icon-medium) + var(--spacing-component-xs))'
+    );
+    const arrow = list.parentElement?.querySelector('.superui-select__chevron') as Element;
+    expect(resolve(arrow, 'inset-inline-end')).toBe('var(--spacing-component-sm)');
+  });
+
   it('leaves the day to the app when the app keeps it', async () => {
     render(<Calendar aria-label="A" value={march(12)} />);
     await userEvent.click(dayButton('Monday, March 16, 2026'));

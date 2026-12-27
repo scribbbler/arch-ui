@@ -138,6 +138,20 @@ describe.each(charts)('%s', (_name, chart) => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('can go without "Show as table", and still gives screen readers the table', async () => {
+    const { container, rerender } = render(<BarChart title="Orders" summary="Chairs sell best." data={products} x="product" y="orders" hideTableButton />);
+    expect(screen.queryByRole('button', { name: 'Show as table' })).not.toBeInTheDocument();
+    const table = screen.getByRole('table', { name: 'Orders' });
+    expect(table.closest('.superui-chart__hidden')).not.toBeNull();
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(2);
+    expect(within(within(table).getByRole('rowheader', { name: 'Desks' }).closest('tr') as HTMLElement).getByRole('cell')).toHaveTextContent('18');
+    /* Nothing in it gets focus, because nobody would see where that is. */
+    expect(table.querySelector('[tabindex]')).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+    rerender(<BarChart title="Orders" summary="Chairs sell best." data={products} x="product" y="orders" hideTableButton view="table" />);
+    expect(screen.getByRole('table', { name: 'Orders' }).closest('.superui-chart__hidden')).toBeNull();
+  });
+
   it('is one tab stop, after "Show as table"', async () => {
     render(chart);
     await userEvent.tab();

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import {
+  Button,
   FormControl,
   FormLabel,
   FormHelperText,
@@ -144,4 +145,15 @@ export const JoinedFields: Story = {
       </>
     ),
   },
+};
+
+export const InAForm: Story = {
+  args: { children: null },
+  render: () => (
+    <form style={{ maxInlineSize: '24rem' }} onSubmit={(event) => event.preventDefault()}>
+      <FormControl><FormLabel>Name</FormLabel><Input defaultValue="Ada Reed" /></FormControl>
+      <FormControl><FormLabel>Email</FormLabel><Input type="email" defaultValue="ada@example.com" /></FormControl>
+      <Button fullWidth type="submit">Sign up</Button>
+    </form>
+  ),
 };
