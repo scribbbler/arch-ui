@@ -1,8 +1,18 @@
 name: Deploy Docs & Storybook
 
-# Only by hand, until the first version is out. Pull requests are built in ci.yml.
+# Only by hand. The original website stays where it is and gets a copy at /v1/. The version of the branch
+# you start it from goes to /v2/, to try it out. Every run replaces the whole website.
+# Pull requests are built in ci.yml.
 on:
   workflow_dispatch:
+    inputs:
+      content:
+        description: What to publish. "original only" puts the website back as it was, without /v1 and /v2.
+        type: choice
+        options:
+          - original and new version
+          - original only
+        default: original and new version
 
 permissions:
   contents: read
@@ -13,42 +23,97 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  DOCS_URL: https://scribbbler.github.io
+  # The last version of main that was published, in May 2026.
+  ORIGINAL: d8471a545bcad31e519e3dcfcb5f8e52cc92aaa6
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Get the original
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ORIGINAL }}
+          path: original
+
+      - name: Get the new version
+        if: inputs.content != 'original only'
+        uses: actions/checkout@v4
+        with:
+          path: new
+
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: original/package.json
+
+      # The original was always built with Node 20.
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm tokens:build
+          node-version: 20
 
-      - name: Build docs
-        run: pnpm --filter @superuikit/docs build
-        env:
-          DOCS_URL: https://scribbbler.github.io
-          DOCS_BASE_URL: /arch-ui/
-
-      - name: Build storybook
-        run: pnpm --filter @superuikit/storybook build
-        env:
-          STORYBOOK_BASE_PATH: /arch-ui/storybook/
-
-      - name: Combine outputs
+      - name: Install the original
+        working-directory: original
         run: |
-          mkdir -p _site
-          cp -r apps/docs/build/* _site/
-          mkdir -p _site/storybook
-          cp -r apps/storybook/storybook-static/* _site/storybook/
+          pnpm install --frozen-lockfile
+          pnpm tokens:build
+
+      - name: Build the original
+        working-directory: original
+        env:
+          CONTENT: ${{ inputs.content }}
+          SITE_BASE_URL: /arch-ui/
+        run: |
+          # The address is part of every file, so each place needs its own build.
+          build() {
+            pnpm -C apps/docs run clear
+            DOCS_BASE_URL="$1" pnpm -C apps/docs run build
+            STORYBOOK_BASE_PATH="$1storybook/" pnpm -C apps/storybook run build
+            mkdir -p "$2/storybook"
+            cp -r apps/docs/build/* "$2/"
+            cp -r apps/storybook/storybook-static/* "$2/storybook/"
+          }
+          build "$SITE_BASE_URL" "$GITHUB_WORKSPACE/_site"
+          if [ "$CONTENT" != "original only" ]; then
+            build "${SITE_BASE_URL}v1/" "$GITHUB_WORKSPACE/_site/v1"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: inputs.content != 'original only'
+        with:
+          node-version: 24
+
+      - name: Install the new version
+        if: inputs.content != 'original only'
+        working-directory: new
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm tokens:build
+
+      # While it is a test, search engines are asked to leave it out.
+      - name: Build the new version
+        if: inputs.content != 'original only'
+        working-directory: new
+        env:
+          DOCS_BASE_URL: /arch-ui/v2/
+          DOCS_NO_INDEX: 'true'
+          STORYBOOK_BASE_PATH: /arch-ui/v2/storybook/
+          STORYBOOK_NO_INDEX: 'true'
+        run: |
+          pnpm --filter @superuikit/docs build
+          pnpm --filter @superuikit/storybook build
+          mkdir -p "$GITHUB_WORKSPACE/_site/v2/storybook"
+          cp -r apps/docs/build/* "$GITHUB_WORKSPACE/_site/v2/"
+          cp -r apps/storybook/storybook-static/* "$GITHUB_WORKSPACE/_site/v2/storybook/"
 
       - name: Check that no folder of this computer shows
-        run: node apps/docs/site/check-build.js _site
+        if: inputs.content != 'original only'
+        run: node new/apps/docs/site/check-build.js _site/v2
 
       - uses: actions/upload-pages-artifact@v3
         with:
