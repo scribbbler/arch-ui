@@ -31,9 +31,9 @@ export default function ExamplePage({ id, children }: ExamplePageProps): React.R
       <main className="docs-examples">
         <Stack gap="spacing-layout-section-gap">
           <Stack gap="spacing-layout-content-gap">
-            <Inline justify="space-between" align="end" gap="spacing-component-lg">
+            <Inline justify="space-between" align="end" gap="spacing-component-large">
               <div className="docs-examples__text">
-                <Stack gap="spacing-component-md">
+                <Stack gap="spacing-component-medium">
                   <Heading size="xlarge">{title}</Heading>
                   <Paragraph size="large">{description}</Paragraph>
                   <Paragraph color="color-text-subtle">{children}</Paragraph>
@@ -46,17 +46,17 @@ export default function ExamplePage({ id, children }: ExamplePageProps): React.R
             <ExampleWindow id={id} isPhone={id === 'mobile-app'} />
           </Stack>
 
-          <Stack as="section" aria-labelledby="components" gap="spacing-component-lg">
+          <Stack as="section" aria-labelledby="components" gap="spacing-component-large">
             <SectionHeading titleId="components" title="Components" description={`${components.length} components of Super UI are in this example.`} />
-            <Inline as="ul" className="docs-examples__list" gap="spacing-component-sm">
+            <Inline as="ul" className="docs-examples__list" gap="spacing-component-small">
               {components.map(({ name, url, file = '' }) => (
                 <li key={name}>
                   {url ? (
-                    <Button as={Link} to={url} kind="secondary" size="compact">
+                    <Button as={Link} to={url} kind="secondary" size="small">
                       {name}
                     </Button>
                   ) : (
-                    <Button as="a" href={`${baseUrl}${file.slice(1)}`} kind="secondary" size="compact">
+                    <Button as="a" href={`${baseUrl}${file.slice(1)}`} kind="secondary" size="small">
                       {name}
                     </Button>
                   )}
@@ -65,7 +65,7 @@ export default function ExamplePage({ id, children }: ExamplePageProps): React.R
             </Inline>
           </Stack>
 
-          <Stack as="section" aria-labelledby="code" gap="spacing-component-lg">
+          <Stack as="section" aria-labelledby="code" gap="spacing-component-large">
             <SectionHeading titleId="code" title="Code" />
             <Paragraph>
               Read it here file by file, or give your AI agent <SiteFile to={`/llms/examples/${id}.txt`}>all of it in one file</SiteFile>.

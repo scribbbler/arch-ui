@@ -13,7 +13,7 @@
       "$type": "dimension"
     },
     "padding-x": {
-      "$value": "{spacing.inline.md}",
+      "$value": "{spacing.inline.medium}",
       "$type": "dimension"
     },
     "weight": {
@@ -73,7 +73,7 @@
       "$type": "dimension"
     },
     "radius-rectangle": {
-      "$value": "{radius.component.sm}",
+      "$value": "{radius.component.small}",
       "$type": "dimension"
     }
   }

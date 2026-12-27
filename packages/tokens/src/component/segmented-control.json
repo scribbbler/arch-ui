@@ -1,11 +1,11 @@
 {
   "segmented-control": {
     "radius": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "segment-radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "bg": {

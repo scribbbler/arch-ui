@@ -50,12 +50,12 @@ export interface RadioProps {
  *
  * @example
  * <RadioGroup legend="Size" name="size" value={size} onChange={setSize}>
- *   <Radio value="sm">Small</Radio>
- *   <Radio value="lg">Large</Radio>
+ *   <Radio value="small">Small</Radio>
+ *   <Radio value="large">Large</Radio>
  * </RadioGroup>
  *
  * @example
- * <Radio name="size" value="sm" checked={size === 'sm'} onChange={() => setSize('sm')}>
+ * <Radio name="size" value="small" checked={size === 'small'} onChange={() => setSize('small')}>
  *   Small
  * </Radio>
  */

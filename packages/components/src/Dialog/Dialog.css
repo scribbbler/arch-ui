@@ -59,7 +59,7 @@
 @keyframes superui-dialog-enter {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-50% + var(--spacing-component-lg)));
+    transform: translate(-50%, calc(-50% + var(--spacing-component-large)));
   }
 }
 
@@ -73,7 +73,7 @@
   @keyframes superui-dialog-enter-mobile {
     from {
       opacity: 0;
-      transform: translateX(-50%) translateY(var(--spacing-component-lg));
+      transform: translateX(-50%) translateY(var(--spacing-component-large));
     }
   }
 }
@@ -140,7 +140,7 @@
 @keyframes superui-dialog-enter-corner {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-component-lg));
+    transform: translateY(var(--spacing-component-large));
   }
 }
 
@@ -161,7 +161,7 @@
 @keyframes superui-dialog-enter-edge {
   from {
     opacity: 0;
-    transform: translate(-50%, var(--spacing-component-lg));
+    transform: translate(-50%, var(--spacing-component-large));
   }
 }
 
@@ -222,7 +222,7 @@
   flex-shrink: 0;
   margin: 0;
   /* Closer to its text than the other parts are to each other. */
-  margin-block-end: calc(-1 * var(--spacing-component-xs));
+  margin-block-end: calc(-1 * var(--spacing-component-xsmall));
   font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-small-font-size);
   font-weight: var(--typography-scale-heading-small-font-weight);

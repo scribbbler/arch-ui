@@ -8,7 +8,7 @@ export default [
   {
     do: {
       show: () => (
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           <strong>Seats, up to 12</strong>
           <Stepper value={2} max={12} onChange={nothing} aria-label="Seats" />
         </Stack>

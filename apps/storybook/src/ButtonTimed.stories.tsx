@@ -10,7 +10,7 @@ const meta = {
       control: 'select',
       options: ['primary', 'secondary', 'tertiary', 'dangerPrimary', 'dangerSecondary', 'dangerTertiary'],
     },
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] },
     initialTime: { control: 'number' },
     disabled: { control: 'boolean' },
   },

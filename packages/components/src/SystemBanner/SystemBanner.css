@@ -6,9 +6,9 @@
 .superui-system-banner {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-md);
-  margin: var(--spacing-component-lg);
-  border-radius: var(--radius-component-md);
+  gap: var(--spacing-component-medium);
+  margin: var(--spacing-component-large);
+  border-radius: var(--radius-component-medium);
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-medium);
 }
@@ -81,7 +81,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
 }
 
 .superui-system-banner--pressable .superui-system-banner__press::after {
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
 }
 
 @media (hover: hover) {
@@ -113,7 +113,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
 
 .superui-system-banner .superui-system-banner__action {
   flex-shrink: 0;
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -151,13 +151,13 @@ a:hover:not(html):where(.superui-system-banner__press) {
     flex-wrap: wrap;
     box-sizing: border-box;
     inline-size: 100%;
-    padding-block-end: var(--spacing-component-xs);
-    padding-inline: calc(var(--system-banner-padding-x) - var(--spacing-component-sm));
+    padding-block-end: var(--spacing-component-xsmall);
+    padding-inline: calc(var(--system-banner-padding-x) - var(--spacing-component-small));
   }
 
   .superui-system-banner__icon ~ .superui-system-banner__actions {
     padding-inline-start: calc(
-      var(--system-banner-padding-x) + var(--size-icon-medium) + var(--spacing-component-md) - var(--spacing-component-sm)
+      var(--system-banner-padding-x) + var(--size-icon-medium) + var(--spacing-component-medium) - var(--spacing-component-small)
     );
   }
 }
@@ -183,8 +183,8 @@ a:hover:not(html):where(.superui-system-banner__press) {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
-  block-size: calc(100% + 2 * var(--spacing-component-xs));
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: calc(100% + 2 * var(--spacing-component-xsmall));
   transform: translate(-50%, -50%);
 }
 

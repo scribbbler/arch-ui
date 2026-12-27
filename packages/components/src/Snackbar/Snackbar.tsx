@@ -162,7 +162,7 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
       {actionLabel && onAction && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           className="superui-snackbar__action"
           onClick={onAction}
         >

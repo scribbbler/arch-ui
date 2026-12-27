@@ -39,8 +39,8 @@
       "description": "Disables the input."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "'default'",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "'medium'",
       "description": "Controls the input height, padding, and font size."
     },
     "error": {
@@ -168,7 +168,7 @@
     "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-large",
     "size-control-medium",
     "size-control-small",

@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   inline-size: 100%;
   min-block-size: var(--accordion-row-height);
   padding-block: var(--accordion-padding-y);
@@ -84,7 +84,7 @@
 }
 
 .superui-accordion--compact .superui-accordion__content {
-  padding-block-end: var(--spacing-component-lg);
+  padding-block-end: var(--spacing-component-large);
 }
 
 .superui-accordion--compact .superui-accordion__arrow {
@@ -126,11 +126,11 @@
 
 /* The text still lines up with the title. */
 .superui-accordion--arrow-start .superui-accordion__content {
-  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-large) + var(--spacing-component-lg));
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-large) + var(--spacing-component-large));
 }
 
 .superui-accordion--arrow-start.superui-accordion--compact .superui-accordion__content {
-  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-medium) + var(--spacing-component-lg));
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-medium) + var(--spacing-component-large));
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
@@ -202,7 +202,7 @@
 
 .superui-accordion__content {
   /* No space above, so the text belongs to its title. */
-  padding-block-end: var(--spacing-component-xl);
+  padding-block-end: var(--spacing-component-xlarge);
   padding-inline: var(--accordion-padding-x); /* Lines up with the title. */
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);

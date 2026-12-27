@@ -72,11 +72,11 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   box-sizing: border-box;
   inline-size: 100%;
   margin: 0;
-  padding: var(--spacing-component-sm) var(--spacing-component-md);
+  padding: var(--spacing-component-small) var(--spacing-component-medium);
   border: var(--border-width-default) solid var(--superui-map-label-edge);
   border-radius: var(--map-label-radius);
   background-color: var(--superui-map-label-fill);
@@ -124,36 +124,36 @@
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.superui-map-label--sm .superui-map-label__bubble {
-  gap: var(--spacing-component-xs);
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+.superui-map-label--small .superui-map-label__bubble {
+  gap: var(--spacing-component-xsmall);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
 }
 
-.superui-map-label--sm .superui-map-label__text {
+.superui-map-label--small .superui-map-label__text {
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
 }
 
-.superui-map-label--sm .superui-map-label__icon svg {
+.superui-map-label--small .superui-map-label__icon svg {
   inline-size: var(--size-icon-xsmall);
   block-size: var(--size-icon-xsmall);
 }
 
-.superui-map-label--lg .superui-map-label__bubble {
-  padding: var(--spacing-component-md) var(--spacing-component-lg);
+.superui-map-label--large .superui-map-label__bubble {
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
 }
 
-.superui-map-label--lg .superui-map-label__text {
+.superui-map-label--large .superui-map-label__text {
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
 }
 
-.superui-map-label--lg .superui-map-label__detail {
+.superui-map-label--large .superui-map-label__detail {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-map-label--lg .superui-map-label__icon svg {
+.superui-map-label--large .superui-map-label__icon svg {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
 }

@@ -10,7 +10,7 @@ const meta = {
     hoverable: { control: 'boolean' },
     size: {
       control: 'select',
-      options: ['compact', 'default', 'spacious'],
+      options: ['small', 'medium', 'large'],
     },
   },
 } satisfies Meta<typeof TableSemantic>;
@@ -83,9 +83,9 @@ export const Hoverable: Story = {
   ),
 };
 
-export const Compact: Story = {
+export const Small: Story = {
   args: {
-    size: 'compact',
+    size: 'small',
     striped: true,
     hoverable: true,
   },
@@ -97,7 +97,7 @@ export const Compact: Story = {
 };
 
 export const GridLines: Story = {
-  args: { lines: 'grid', size: 'compact' },
+  args: { lines: 'grid', size: 'small' },
   render: (args) => (
     <TableSemantic {...args}>
       <TableContent />

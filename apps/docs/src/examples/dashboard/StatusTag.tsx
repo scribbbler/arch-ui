@@ -18,7 +18,7 @@ const looks: Record<BookingStatus, { variant: TagProps['variant']; icon?: React.
 export function StatusTag({ status }: { status: BookingStatus }) {
   const { variant, icon } = looks[status];
   return (
-    <Tag variant={variant} icon={icon && <Icon size="sm">{icon}</Icon>}>
+    <Tag variant={variant} icon={icon && <Icon size="small">{icon}</Icon>}>
       {status}
     </Tag>
   );

@@ -11,9 +11,9 @@ const ownStyle = { order: 2 };
 describe('Tag looks', () => {
   it('is small unless you say otherwise', () => {
     render(<><Tag data-testid="a">A</Tag><Tag data-testid="b" size="xsmall">B</Tag><Tag data-testid="c" size="large">C</Tag></>);
-    expect(screen.getByTestId('a')).toHaveClass('superui-tag--sm');
-    expect(screen.getByTestId('b')).toHaveClass('superui-tag--xs');
-    expect(screen.getByTestId('c')).toHaveClass('superui-tag--lg');
+    expect(screen.getByTestId('a')).toHaveClass('superui-tag--small');
+    expect(screen.getByTestId('b')).toHaveClass('superui-tag--xsmall');
+    expect(screen.getByTestId('c')).toHaveClass('superui-tag--large');
   });
 
   it.each(['neutral', 'info', 'success', 'warning', 'danger'] as const)('has a strong %s', (variant) => {

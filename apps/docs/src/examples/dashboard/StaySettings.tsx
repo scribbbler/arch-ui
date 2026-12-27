@@ -65,7 +65,7 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
 
   return (
     <form noValidate onSubmit={handleSubmit}>
-      <Grid columns={{ base: 1, xlarge: 3 }} gap="spacing-component-lg" align="start">
+      <Grid columns={{ base: 1, xlarge: 3 }} gap="spacing-component-large" align="start">
         <Card>
           <AspectRatioBox aspectRatio={3 / 2}>
             <StayPicture stay={saved} />
@@ -81,7 +81,7 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
                 ))}
               </Select>
             </FormControl>
-            <Stack gap="spacing-component-sm">
+            <Stack gap="spacing-component-small">
               <Toggle fullWidth labelPlacement="start" checked={isOpen} onChange={(event) => setIsOpen(event.target.checked)}>
                 Open for bookings
               </Toggle>
@@ -95,7 +95,7 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
         <GridItem span={{ base: 1, xlarge: 2 }}>
           <Card>
             <CardBody>
-              <Stack gap="spacing-component-sm">
+              <Stack gap="spacing-component-small">
                 <div>
                   <FormControl required invalid={isAsked && !hasName}>
                     <FormLabel>Name</FormLabel>
@@ -108,7 +108,7 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
                     <FormErrorMessage>Keep it under {LONGEST_TEXT} letters.</FormErrorMessage>
                   </FormControl>
                 </div>
-                <Grid columns={{ base: 1, small: 2 }} colGap="spacing-component-lg">
+                <Grid columns={{ base: 1, small: 2 }} colGap="spacing-component-large">
                   <FormControl required invalid={isAsked && !hasPrice}>
                     <FormLabel>Price per night, in euros</FormLabel>
                     <Input ref={priceRef} inputMode="numeric" value={price} onChange={(event) => setPrice(event.target.value)} autoComplete="off" />
@@ -120,7 +120,7 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
                     <Stepper fullWidth aria-label="Maximum guests" value={draft.sleeps} min={1} max={6} onChange={(sleeps) => setDraft({ ...draft, sleeps })} />
                   </FormControl>
                 </Grid>
-                <Stack gap="spacing-component-xl">
+                <Stack gap="spacing-component-xlarge">
                   <CheckboxGroup
                     legend="Facilities"
                     direction="horizontal"
@@ -131,7 +131,7 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
                       <CheckboxV2 key={id} value={id} label={name} />
                     ))}
                   </CheckboxGroup>
-                  <Inline gap="spacing-component-sm">
+                  <Inline gap="spacing-component-small">
                     <Button type="submit" disabled={!isChanged || draft.text.length > LONGEST_TEXT}>
                       Save changes
                     </Button>

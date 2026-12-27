@@ -8,7 +8,7 @@ export default {
   measures: [
     {
       name: 'Height',
-      find: '.superui-progressbar.superui-progressbar--md',
+      find: '.superui-progressbar.superui-progressbar--medium',
       property: 'block-size',
       area: 'height',
       side: 'start',

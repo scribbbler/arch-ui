@@ -21,22 +21,22 @@
 
 .superui-map-controls--top-start,
 .superui-map-controls--top-end {
-  inset-block-start: var(--spacing-component-md);
+  inset-block-start: var(--spacing-component-medium);
 }
 
 .superui-map-controls--bottom-start,
 .superui-map-controls--bottom-end {
-  inset-block-end: var(--spacing-component-md);
+  inset-block-end: var(--spacing-component-medium);
 }
 
 .superui-map-controls--top-start,
 .superui-map-controls--bottom-start {
-  inset-inline-start: var(--spacing-component-md);
+  inset-inline-start: var(--spacing-component-medium);
 }
 
 .superui-map-controls--top-end,
 .superui-map-controls--bottom-end {
-  inset-inline-end: var(--spacing-component-md);
+  inset-inline-end: var(--spacing-component-medium);
 }
 
 /* ─── Buttons ────────────────────────────────────────────────────────────────── */
@@ -98,13 +98,13 @@
   position: absolute;
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   inset-block-end: 0;
-  inset-inline-end: calc(100% + var(--spacing-component-sm));
+  inset-inline-end: calc(100% + var(--spacing-component-small));
   box-sizing: border-box;
   inline-size: var(--map-controls-message-width);
-  padding: var(--spacing-component-sm);
-  padding-inline-start: var(--spacing-component-md);
+  padding: var(--spacing-component-small);
+  padding-inline-start: var(--spacing-component-medium);
   border: var(--border-width-default) solid var(--map-controls-border);
   border-radius: var(--map-controls-radius);
   background-color: var(--map-controls-bg);
@@ -117,7 +117,7 @@
 
 .superui-map-controls--top-start .superui-map-controls__message,
 .superui-map-controls--bottom-start .superui-map-controls__message {
-  inset-inline: calc(100% + var(--spacing-component-sm)) auto;
+  inset-inline: calc(100% + var(--spacing-component-small)) auto;
 }
 
 .superui-map-controls--top-start .superui-map-controls__message,

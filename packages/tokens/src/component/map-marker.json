@@ -1,7 +1,7 @@
 {
   "map-marker": {
     "shadow": {
-      "$value": "{shadow.component.lg}",
+      "$value": "{shadow.component.large}",
       "$type": "shadow"
     },
     "stem-width": {
@@ -12,15 +12,15 @@
       "$value": "{size.container.xxsmall}",
       "$type": "dimension"
     },
-    "size-xsmall": {
+    "size-medium": {
       "$value": "{size.media.small}",
       "$type": "dimension"
     },
-    "size-small": {
+    "size-large": {
       "$value": "{size.media.medium}",
       "$type": "dimension"
     },
-    "size-xxsmall": {
+    "size-small": {
       "$value": "{size.media.xsmall}",
       "$type": "dimension"
     },
@@ -41,7 +41,7 @@
       "$type": "color"
     },
     "lift": {
-      "$value": "{spacing.component.sm}",
+      "$value": "{spacing.component.small}",
       "$type": "dimension"
     },
     "ground": {
@@ -88,11 +88,11 @@
       "$value": "{size.icon.medium}",
       "$type": "dimension"
     },
-    "size-dot": {
+    "size-xsmall": {
       "$value": "{size.mark.large}",
       "$type": "dimension"
     },
-    "size-dot-small": {
+    "size-xxsmall": {
       "$value": "{size.mark.medium}",
       "$type": "dimension"
     }

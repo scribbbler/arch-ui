@@ -47,7 +47,7 @@
 /* ─── ListItem shapes ────────────────────────────────────────────────────────── */
 
 .superui-list-item--round {
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
 }
 
 /* ─── ListItem interactive ───────────────────────────────────────────────────── */
@@ -157,11 +157,11 @@
 .superui-list-item__control:first-child {
   align-self: stretch;
   min-block-size: min-content;
-  max-block-size: calc(var(--list-row-height) + var(--spacing-component-md));
+  max-block-size: calc(var(--list-row-height) + var(--spacing-component-medium));
 }
 
 .superui-list-item--sublist > :is(.superui-list-item__artwork, .superui-list-item__control:first-child) {
-  max-block-size: calc(var(--list-row-height-compact) + var(--spacing-component-sm));
+  max-block-size: calc(var(--list-row-height-compact) + var(--spacing-component-small));
 }
 
 .superui-list-item__control:last-child {
@@ -204,7 +204,7 @@
 .superui-list-item__text-placeholder {
   display: grid;
   /* As tall as a label with two lines. */
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   inline-size: 100%;
   padding-block: var(--list-padding-y);
 }
@@ -224,7 +224,7 @@
   /* Icons and small pictures sit in the middle, so the text of all rows lines up. A large picture
      makes the room wider. */
   min-inline-size: var(--list-picture-width);
-  padding-inline: var(--spacing-component-md);
+  padding-inline: var(--spacing-component-medium);
   color: var(--color-text-default);
 }
 
@@ -274,7 +274,7 @@
   min-inline-size: 0;
   box-sizing: border-box;
   /* With the same space off the content, this only shows below something that moved down. */
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   border-block-end: var(--border-width-default) solid var(--list-divider);
   margin-inline-start: var(--list-padding-x);
 }
@@ -295,7 +295,7 @@
   min-width: 0;
   box-sizing: border-box;
   min-height: var(--list-row-height);
-  margin-block: calc(-1 * var(--spacing-component-sm));
+  margin-block: calc(-1 * var(--spacing-component-small));
   justify-content: space-between;
   padding-inline-end: var(--list-padding-x);
 }
@@ -318,11 +318,11 @@
 }
 
 .superui-list-item--sublist .superui-list-item__body {
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-component-xsmall);
 }
 
 .superui-list-item--sublist .superui-list-item__content {
-  margin-block: calc(-1 * var(--spacing-component-xs));
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
 }
 
 /* ─── End enhancer ───────────────────────────────────────────────────────────── */
@@ -330,11 +330,11 @@
 .superui-list-item__end-enhancer {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   flex-shrink: 0;
   box-sizing: border-box;
   max-inline-size: 100%;
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-component-xsmall);
   padding-inline-end: var(--list-padding-x);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -346,7 +346,7 @@
 }
 
 .superui-list-item--sublist .superui-list-item__end-enhancer {
-  padding-block: var(--spacing-inline-xs);
+  padding-block: var(--spacing-inline-xsmall);
 }
 
 /* Two lines at the end, such as a price and how it was paid. */
@@ -362,7 +362,7 @@
 .superui-list-item-label {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   padding-block: var(--list-padding-y);
 }
 
@@ -383,7 +383,7 @@
 
 :is(.superui-list-item--sublist .superui-list-item-label, .superui-list-item-label--sublist) {
   gap: 0;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
 }
 
 /* ─── ListHeading ────────────────────────────────────────────────────────────── */
@@ -406,8 +406,8 @@
   flex-grow: 1;
   flex-basis: 0;
   min-inline-size: 40%;
-  padding-block-start: var(--spacing-component-lg);
-  padding-block-end: var(--spacing-component-sm);
+  padding-block-start: var(--spacing-component-large);
+  padding-block-end: var(--spacing-component-small);
   padding-inline-end: var(--list-padding-x);
   margin-inline-start: var(--list-padding-x);
 }
@@ -418,7 +418,7 @@
   line-height: var(--typography-scale-heading-xsmall-line-height);
   color: var(--color-text-default);
   margin: 0;
-  margin-inline-end: var(--spacing-component-lg);
+  margin-inline-end: var(--spacing-component-large);
 }
 
 .superui-list-heading__heading--clamp {
@@ -433,7 +433,7 @@
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-subtle);
   margin: 0;
-  margin-inline-end: var(--spacing-component-lg);
+  margin-inline-end: var(--spacing-component-large);
 }
 
 .superui-list-heading__subheading--clamp {
@@ -447,7 +447,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding-block-end: var(--spacing-component-sm);
+  padding-block-end: var(--spacing-component-small);
   margin-inline-end: var(--list-padding-x);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
@@ -469,7 +469,7 @@
 .superui-description-list {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: var(--spacing-control-gap-small) var(--spacing-component-lg);
+  gap: var(--spacing-control-gap-small) var(--spacing-component-large);
   margin: 0;
   padding: 0;
   color: var(--color-text-default);

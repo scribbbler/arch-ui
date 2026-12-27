@@ -29,7 +29,7 @@ export const OnAPhoto: Story = { args: { hasBackground: true, showValue: true } 
 
 export const Pill: Story = {
   render: () => (
-    <Inline gap="spacing-component-lg" wrap>
+    <Inline gap="spacing-component-large" wrap>
       <ProgressPill label="Uploading" value={35} showValue size="small" />
       <ProgressPill label="Uploading" value={55} showValue />
       <ProgressPill label="Uploading" value={70} showValue size="large" />
@@ -39,7 +39,7 @@ export const Pill: Story = {
 
 export const PillStates: Story = {
   render: () => (
-    <Inline gap="spacing-component-lg" wrap>
+    <Inline gap="spacing-component-large" wrap>
       <ProgressPill label="Uploaded" value={100} />
       <ProgressPill label="Upload" value={50} showValue status="failed" />
       <ProgressPill label="Upload" value={50} showValue status="paused" />
@@ -51,7 +51,7 @@ const HoldSeat = () => {
   const [timeLeft, setTimeLeft] = useState(75);
   const [isPaused, setIsPaused] = useState(true);
   return (
-    <Inline gap="spacing-component-lg" wrap>
+    <Inline gap="spacing-component-large" wrap>
       <Countdown
         label="We hold your seat"
         size="large"
@@ -60,10 +60,10 @@ const HoldSeat = () => {
         onTimeLeftChange={setTimeLeft}
         isPaused={isPaused}
       />
-      <Button kind="secondary" size="compact" onClick={() => setTimeLeft((seconds) => seconds + 60)}>
+      <Button kind="secondary" size="small" onClick={() => setTimeLeft((seconds) => seconds + 60)}>
         I need more time
       </Button>
-      <Button kind="tertiary" size="compact" onClick={() => setIsPaused((on) => !on)}>
+      <Button kind="tertiary" size="small" onClick={() => setIsPaused((on) => !on)}>
         {isPaused ? 'Start' : 'Pause'}
       </Button>
     </Inline>
@@ -79,7 +79,7 @@ export const TimeLeftPill: Story = {
 
 export const WarningAndOwnColor: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-lg)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-large)' }}>
       <ProgressCircle label="Storage almost full" tone="warning" value={92} showValue />
       <ProgressPill label="Storage almost full" tone="warning" value={92} showValue />
       <ProgressCircle label="Purple progress" accent="purple" value={40} showValue />

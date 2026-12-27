@@ -14,11 +14,11 @@ import { Avatar } from '../../../../packages/components/src/Avatar';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)'}}>{children}</div>
 );
 
 export const people = ['Ada Reed', 'Omar Haddad', 'Chen Wei', 'Dina Osei', 'Eli Romero', 'Fay Novak', 'Hana Berg'];
@@ -89,12 +89,12 @@ A circle or a square with a picture, two initials, or a person icon.
 <SpecTable
   label="Size"
   rows={{
-    'Extra small (xsmall)': '.superui-avatar.superui-avatar--xsmall',
+    XSmall: '.superui-avatar.superui-avatar--xsmall',
     Small: '.superui-avatar.superui-avatar--small',
     Medium: '.superui-avatar.superui-avatar--medium',
     Large: '.superui-avatar.superui-avatar--large',
-    'Extra large (xlarge)': '.superui-avatar.superui-avatar--xlarge',
-    'Extra extra large (xxlarge)': '.superui-avatar.superui-avatar--xxlarge',
+    XLarge: '.superui-avatar.superui-avatar--xlarge',
+    XXLarge: '.superui-avatar.superui-avatar--xxlarge',
   }}
   columns={{
     'Width and height': 'inline-size',
@@ -185,7 +185,7 @@ export function Member({ name, photo }: { name: string; photo?: string }) {
 | `src` | `string` |  | URL of the avatar image. When absent or on load failure, initials are shown. |
 | `name` | `string` |  | Full name of the person. Drives the text for screen readers and the initials. Without it, an icon of a person shows. |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge' \| 'xxlarge'` | `'medium'` | Controls the rendered dimensions via CSS custom properties. |
-| `shape` | `'circle' \| 'square'` | `'circle'` | Circle uses radius-component-full; square uses radius-component-md. |
+| `shape` | `'circle' \| 'square'` | `'circle'` | Circle uses radius-component-full; square uses radius-component-medium. |
 | `isColored` | `boolean` | `false` | Gives each person one of six background colors, picked from the name. The same name always gets the same one. The color has no meaning. |
 | `labels` | `Partial<AvatarLabels>` |  | Replaces the built-in word: noName. |
 | `className` | `string` |  | Additional CSS class names to apply to the root element. |

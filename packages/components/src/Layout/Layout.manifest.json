@@ -65,7 +65,7 @@
     "layout-margin-large",
     "layout-margin-medium",
     "layout-margin-small",
-    "spacing-component-sm",
+    "spacing-component-small",
     "spacing-layout-page-gutter"
   ]
 }

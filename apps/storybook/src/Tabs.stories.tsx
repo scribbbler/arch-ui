@@ -62,7 +62,7 @@ export const RichTabs: Story = {
         activation="manual"
         activeValue={value}
         onChange={setValue}
-        endContent={<Button kind="secondary" size="compact">Add</Button>}
+        endContent={<Button kind="secondary" size="small">Add</Button>}
         tabs={[
           { value: 'projects', label: 'Projects', description: '12 this week', content: 'Projects' },
           { value: 'members', label: 'Members', description: '4 people', content: 'Members' },

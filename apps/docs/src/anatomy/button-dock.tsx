@@ -52,7 +52,7 @@ export default [
       },
       {
         name: 'Primary action',
-        need: 'recommended',
+        need: 'required',
         use: 'The main thing to do.',
         find: '.superui-button-dock__primary .superui-button',
         side: 'end',

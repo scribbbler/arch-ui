@@ -57,7 +57,7 @@ describe('SideNavigation styles', () => {
 
   it('lines the header and footer up with the icons', () => {
     render(<SideNavigation items={items} header="Workspace" footer="Ada Reed" />);
-    const start = 'calc(var(--spacing-component-xl) + var(--side-navigation-indicator-width))';
+    const start = 'calc(var(--spacing-component-xlarge) + var(--side-navigation-indicator-width))';
     for (const text of ['Workspace', 'Ada Reed']) expect(resolveStyle(screen.getByText(text), 'padding-inline')).toBe(start);
   });
 

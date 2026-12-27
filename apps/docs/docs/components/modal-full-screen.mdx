@@ -18,10 +18,10 @@ import { OverlayCloseButton } from '../../../../packages/components/src/OverlayC
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
-export const EditArticle = ({size = 'md', label}) => {
+export const EditArticle = ({size = 'medium', label}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('Five quiet lakes');
   const close = () => { setIsOpen(false); setName('Five quiet lakes'); };

@@ -106,7 +106,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   const actionGroup = actions.length > 0 && (
     <span className="superui-alert__actions">
       {actions.map(({ text, onClick }) => (
-        <Button key={text} kind="tertiary" size="compact" className="superui-alert__action" onClick={onClick}>
+        <Button key={text} kind="tertiary" size="small" className="superui-alert__action" onClick={onClick}>
           {text}
         </Button>
       ))}
@@ -142,7 +142,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       {showClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-alert__close"
           aria-label={mergedLabels.dismiss}

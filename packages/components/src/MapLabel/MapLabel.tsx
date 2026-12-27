@@ -6,7 +6,7 @@ import './MapLabel.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type MapLabelSize = 'sm' | 'md' | 'lg';
+export type MapLabelSize = 'small' | 'medium' | 'large';
 export type MapLabelSpot = 'circle' | 'square';
 
 export interface MapLabelProps {
@@ -18,7 +18,7 @@ export interface MapLabelProps {
   icon?: React.ReactNode;
   /** Drawn after the text, such as an icon or a few digits. */
   endEnhancer?: React.ReactNode;
-  /** How large the label is. Defaults to 'md'. */
+  /** How large the label is. Defaults to 'medium'. */
   size?: MapLabelSize;
   /** Draws a small circle or square on the exact spot. A free label has none. */
   spot?: MapLabelSpot;
@@ -58,7 +58,7 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
     detail,
     icon,
     endEnhancer,
-    size = 'md',
+    size = 'medium',
     spot,
     colors,
     placement = 'top',
@@ -111,7 +111,7 @@ const MapLabel = forwardRef<HTMLDivElement, MapLabelProps>(function MapLabel(
   const classes = [
     'superui-map-label',
     `superui-map-label--${side}`,
-    size !== 'md' && `superui-map-label--${size}`,
+    size !== 'medium' && `superui-map-label--${size}`,
     hasSpot && 'superui-map-label--spotted',
     colors && 'superui-map-label--own-colors',
     isSelected && 'superui-map-label--selected',

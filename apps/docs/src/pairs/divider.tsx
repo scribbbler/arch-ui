@@ -7,7 +7,7 @@ export default [
   {
     do: {
       show: () => (
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           <strong>Address</strong>
           <span>12 Mill Lane</span>
           <Divider />
@@ -19,7 +19,7 @@ export default [
     },
     dont: {
       show: () => (
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           <span>12 Mill Lane</span>
           <Divider />
           <span>Visa, ends in 4242</span>

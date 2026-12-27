@@ -28,7 +28,7 @@ export default [
         need: 'required',
         use: 'Says what the chart is about.',
         find: '.superui-chart__title',
-        side: 'start',
+        side: 'top',
       },
       {
         name: 'Summary',
@@ -36,6 +36,7 @@ export default [
         use: 'Says what people should take from it.',
         find: '.superui-chart__summary',
         side: 'start',
+        narrowSide: 'end',
       },
       {
         name: 'Table button',
@@ -56,7 +57,7 @@ export default [
         need: 'required',
         use: 'Names the colors. It shows with two or more series.',
         find: '.superui-chart__legend',
-        side: 'start',
+        side: 'end',
       },
     ],
   },

@@ -21,7 +21,7 @@ const get = (selector: string) => {
 describe('Charts — styles', () => {
   it('starts "Show as table" at the edge when it has no room beside the title', () => {
     render(<BarChart {...words} data={data} x="month" y={many} />);
-    /* The space beside the words of a mini button. */
+    /* The space beside the words of an xsmall button. */
     expect(resolve(get('.superui-chart__switch'), 'margin-inline-start')).toBe('calc(-1 * var(--spacing-control-padding-x-xsmall))');
   });
 

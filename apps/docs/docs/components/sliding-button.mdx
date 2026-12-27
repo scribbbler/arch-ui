@@ -16,7 +16,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const TryIt = ({works = true, children, ...rest}) => {
@@ -24,7 +24,7 @@ export const TryIt = ({works = true, children, ...rest}) => {
   return (
     <>
       <SlideButton key={turn} {...rest} onConfirm={() => new Promise((resolve, reject) => setTimeout(works ? resolve : reject, 1200))}>{children}</SlideButton>
-      <Button kind="tertiary" size="compact" onClick={() => setTurn(turn + 1)}>Start over</Button>
+      <Button kind="tertiary" size="small" onClick={() => setTurn(turn + 1)}>Start over</Button>
     </>
   );
 };

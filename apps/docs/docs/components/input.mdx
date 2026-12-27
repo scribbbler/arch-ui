@@ -16,7 +16,7 @@ import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
 );
 
 export const Search = (props) => {
@@ -104,10 +104,10 @@ A box people type in. An icon can sit at either end, and a Clear or Show button 
 <SpecTable
   label="Size"
   rows={{
-    'Extra small (xs)': '.superui-input.superui-input--xs',
-    'Small (sm)': '.superui-input.superui-input--sm',
-    'Medium (md)': '.superui-input.superui-input--md',
-    'Large (lg)': '.superui-input.superui-input--lg',
+    XSmall: '.superui-input.superui-input--xsmall',
+    Small: '.superui-input.superui-input--small',
+    Medium: '.superui-input.superui-input--medium',
+    Large: '.superui-input.superui-input--large',
   }}
   columns={{
     Height: 'block-size',
@@ -118,7 +118,7 @@ A box people type in. An icon can sit at either end, and a Clear or Show button 
   }}
 />
 
-The cross of the Clear button is as large as the other icons. Both sit 16px from the edge, or 12px in compact.
+The cross of the Clear button is as large as the other icons. Both sit 16px from the edge, or 12px in compact density.
 
 <SpecTable
   label="Part"
@@ -233,7 +233,7 @@ export function EmailField() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `type` | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'url' \| 'tel'` | `'text'` | |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
 | `leftElement`, `rightElement` | `ReactNode` | | Before and after the text, hidden from screen readers |
 | `clearable` | `boolean` | `false` | A clear button while there is text |
 | `revealable` | `boolean` | `false` | A button that shows the password. Only for `type="password"`. |

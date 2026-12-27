@@ -64,7 +64,7 @@
 .superui-breadcrumbs__link:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 /* A step without an address. */

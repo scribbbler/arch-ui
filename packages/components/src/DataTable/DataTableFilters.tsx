@@ -147,7 +147,7 @@ function DayFields<Row>({ column, filter, onChange, labels, locale }: DateFields
   return (
     <div className="superui-data-table__range">
       <Datepicker
-        size="compact"
+        size="small"
         locale={locale}
         aria-label={labels.from(column.title)}
         placeholder={labels.least}
@@ -156,7 +156,7 @@ function DayFields<Row>({ column, filter, onChange, labels, locale }: DateFields
         onChange={(date) => change('from', date)}
       />
       <Datepicker
-        size="compact"
+        size="small"
         locale={locale}
         aria-label={labels.to(column.title)}
         placeholder={labels.most}
@@ -179,7 +179,7 @@ function TimeFields<Row>({ column, filter, onChange, labels, locale }: DateField
   const write = (time?: string) => (time ? formatTime(parseTime(time) ?? 0, format) : null);
   const field = (end: 'timeFrom' | 'timeTo', name: string, placeholder: string) => (
     <Timepicker
-      size="compact"
+      size="small"
       format={format}
       allowTyping
       clearable
@@ -233,7 +233,7 @@ function DateFilter<Row>(props: FilterProps<Row>) {
     <>
       {modes.length > 1 && (
         <Select
-          size="sm"
+          size="small"
           aria-label={labels.filterBy(column.title)}
           value={mode}
           onChange={(event) => {
@@ -268,7 +268,7 @@ function NumberFilter<Row>({ column, filter, onChange, labels, rows, isServerDri
   const field = (end: 'min' | 'max', name: string, placeholder: string) => (
     <Input
       type="number"
-      size="sm"
+      size="small"
       aria-label={name}
       placeholder={placeholder}
       value={range?.[end] ?? ''}
@@ -302,7 +302,7 @@ function FilterFields<Row>(props: FilterProps<Row> & { titleId: string }) {
     case 'boolean':
       return (
         <Select
-          size="sm"
+          size="small"
           aria-labelledby={titleId}
           value={filter?.type === 'boolean' ? String(filter.is) : ''}
           onChange={(event) =>
@@ -319,7 +319,7 @@ function FilterFields<Row>(props: FilterProps<Row> & { titleId: string }) {
     default:
       return (
         <Input
-          size="sm"
+          size="small"
           aria-labelledby={titleId}
           value={filter?.type === 'text' ? filter.contains : ''}
           onChange={(event) => onChange({ type: 'text', contains: event.target.value })}
@@ -392,7 +392,7 @@ export function DataTableFilters<Row>({ id, columns, table, rows, isServerDriven
           />
         ))}
       </div>
-      <Button kind="secondary" size="compact" onClick={onClose}>
+      <Button kind="secondary" size="small" onClick={onClose}>
         {labels.closeFilters}
       </Button>
     </div>

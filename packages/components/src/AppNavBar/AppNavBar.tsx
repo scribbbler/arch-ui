@@ -8,6 +8,7 @@ import { MenuButton } from '../MenuButton';
 import { useMenuPlace } from '../placement/useMenuPlace';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AppNavBarLabels } from './AppNavBar.labels';
+import { NO_ROOM, useHasNoRoom } from './useHasNoRoom';
 import '../page-styles/pageStyles.css';
 import './AppNavBar.css';
 
@@ -59,8 +60,9 @@ export interface AppNavBarProps extends React.HTMLAttributes<HTMLElement> {
   /** The person who is signed in. Adds a menu at the end of the bar. Leave it out when nobody is. */
   person?: AppNavBarPerson;
   /**
-   * When true, the items go into a menu on small screens, behind a button at the start.
-   * Otherwise the row of items scrolls sideways. Defaults to false.
+   * When true, the items go into a menu behind a button at the start, on small screens and
+   * wherever they don't fit in the bar. Otherwise the row of items scrolls sideways.
+   * Defaults to false.
    */
   hasPhoneMenu?: boolean;
   /** The link of your router, for items with an `href`. Defaults to a plain link. */
@@ -234,8 +236,8 @@ function NavRows({ items, linkComponent, onFollow }: { items: NavItem[]; linkCom
  * AppNavBar
  *
  * Top-level application navigation bar with logo, menu items, and user profile area.
- * An item with `items` shows a second level. `hasPhoneMenu` moves the items into a menu on
- * small screens, and `person` adds the menu of the person who is signed in.
+ * An item with `items` shows a second level. `hasPhoneMenu` moves the items into a menu where
+ * they don't fit, and `person` adds the menu of the person who is signed in.
  *
  * @example
  * <AppNavBar
@@ -262,23 +264,26 @@ const AppNavBar = forwardRef<HTMLElement, AppNavBarProps>(function AppNavBar(
   const words = useWords('appNavBar', DEFAULT_LABELS, labels);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const hasMenu = hasPhoneMenu && items.length > 0;
+  const hasNoRoom = useHasNoRoom(listRef, hasMenu);
 
-  /* The stylesheet hides the button on a wide screen, for instance after a turn of the tablet. */
+  /* The stylesheet hides the button when there is room, for instance after a turn of the tablet.
+     The menu then closes, because the items are back in the bar. */
   useEffect(() => {
-    if (!isMenuOpen) return;
     const check = () => {
       const button = menuButtonRef.current;
       if (button && getComputedStyle(button).display === 'none') setIsMenuOpen(false);
     };
+    check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
-  }, [isMenuOpen]);
+  }, [hasNoRoom]);
 
   return (
     <nav
       ref={ref}
-      className={cx('superui-app-nav-bar', hasMenu && 'superui-app-nav-bar--phone-menu', className)}
+      className={cx('superui-app-nav-bar', hasMenu && 'superui-app-nav-bar--phone-menu', hasNoRoom && NO_ROOM, className)}
       aria-label={words.navigation}
       {...rest}
     >
@@ -300,7 +305,7 @@ const AppNavBar = forwardRef<HTMLElement, AppNavBarProps>(function AppNavBar(
         {title && <span className="superui-app-nav-bar__title">{title}</span>}
       </div>
 
-      <ul className="superui-app-nav-bar__items">
+      <ul ref={listRef} className="superui-app-nav-bar__items">
         {items.map((item, index) =>
           item.items ? (
             <NavGroup key={index} item={item} items={item.items} linkComponent={linkComponent} />
@@ -319,7 +324,7 @@ const AppNavBar = forwardRef<HTMLElement, AppNavBarProps>(function AppNavBar(
             <MenuButton
               className="superui-app-nav-bar__person"
               kind="tertiary"
-              size="compact"
+              size="small"
               align="end"
               items={person.items}
               onItemSelect={person.onItemSelect}

@@ -130,11 +130,11 @@ describe('MapLabel looks', () => {
   });
 
   it('has three sizes, and says what comes after the text', () => {
-    const { container, rerender } = render(<MapLabel text="12 min" size="sm" endEnhancer="+2" onClick={() => {}} />);
-    expect(container.firstChild).toHaveClass('superui-map-label--sm');
+    const { container, rerender } = render(<MapLabel text="12 min" size="small" endEnhancer="+2" onClick={() => {}} />);
+    expect(container.firstChild).toHaveClass('superui-map-label--small');
     expect(screen.getByRole('button', { name: /12 min\s*\+2/ })).toBeInTheDocument();
-    rerender(<MapLabel text="12 min" size="lg" />);
-    expect(container.firstChild).toHaveClass('superui-map-label--lg');
+    rerender(<MapLabel text="12 min" size="large" />);
+    expect(container.firstChild).toHaveClass('superui-map-label--large');
   });
 
   it('takes your own colors, and swaps them when chosen', () => {

@@ -8,14 +8,15 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'medium',
     show: () => (
-      <Stack gap="spacing-component-sm">
+      <Stack gap="spacing-component-small">
         <ListHeading
           heading="Recent files"
           subHeading="From this week"
           endEnhancer={
-            <Button size="mini" kind="tertiary" shape="square" startEnhancer={<MoreHorizIcon />} aria-label="More" />
+            <Button size="xsmall" kind="tertiary" shape="square" startEnhancer={<MoreHorizIcon />} aria-label="More" />
           }
         />
         <List>
@@ -34,14 +35,14 @@ export default [
         need: 'optional',
         use: 'Names the list.',
         find: '.superui-list-heading__heading',
-        side: 'start',
+        side: 'top',
       },
       {
         name: 'Supporting text',
         need: 'optional',
         use: 'A few more words under the heading.',
         find: '.superui-list-heading__subheading',
-        side: 'end',
+        side: 'start',
       },
       {
         name: 'Heading action',

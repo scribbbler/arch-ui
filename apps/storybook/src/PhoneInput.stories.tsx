@@ -6,7 +6,7 @@ const meta = {
   title: 'Input and Selection/PhoneInput',
   component: PhoneInput,
   args: {
-    size: 'default',
+    size: 'medium',
     placeholder: 'Phone number',
   },
   render: (args) => {
@@ -57,7 +57,7 @@ export const Error: Story = {
 
 export const Sizes: Story = {
   render: () => {
-    const sizes = ['mini', 'compact', 'default', 'large'] as const;
+    const sizes = ['xsmall', 'small', 'medium', 'large'] as const;
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '400px' }}>
         {sizes.map((s) => {

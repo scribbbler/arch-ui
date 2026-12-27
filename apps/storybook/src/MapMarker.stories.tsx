@@ -15,7 +15,7 @@ const meta = {
     label: { control: 'text' },
     size: {
       control: 'select',
-      options: ['xxs', 'xs', 'sm', 'md', 'lg'],
+      options: ['xxsmall', 'xsmall', 'small', 'medium', 'large'],
     },
     variant: {
       control: 'select',
@@ -56,7 +56,7 @@ export const Muted: Story = {
 export const Small: Story = {
   args: {
     label: 'Café',
-    size: 'sm',
+    size: 'small',
   },
 };
 
@@ -64,7 +64,7 @@ export const Large: Story = {
   args: {
     label: 'Station',
     icon: <TrainIcon filled />,
-    size: 'lg',
+    size: 'large',
   },
 };
 
@@ -90,7 +90,7 @@ export const OnALightMap: Story = { render: () => <PictureMap tone="light"><Pins
 
 export const OnADarkMap: Story = { render: () => <PictureMap tone="dark"><Pins hasOutline /></PictureMap> };
 
-const sizes = ['sm', 'md', 'lg'] as const;
+const sizes = ['small', 'medium', 'large'] as const;
 
 const Sizes = () => (
   <>
@@ -161,7 +161,7 @@ export const Moved: Story = { name: 'People move it', render: () => <Moving /> }
 
 const Dots = () => (
   <>
-    {(['xxs', 'xs'] as const).map((size, i) =>
+    {(['xxsmall', 'xsmall'] as const).map((size, i) =>
       (['circle', 'square'] as const).map((shape, j) => (
         <React.Fragment key={shape}>
           <MapMarker hasOutline size={size} shape={shape} position={{ x: 30 + i * 80 + j * 40, y: 40 }} />
@@ -170,7 +170,7 @@ const Dots = () => (
         </React.Fragment>
       ))
     )}
-    <MapMarker hasOutline size="xs" caption="Food hall" captionPlacement="end" position={{ x: 200, y: 40 }} />
+    <MapMarker hasOutline size="xsmall" caption="Food hall" captionPlacement="end" position={{ x: 200, y: 40 }} />
   </>
 );
 

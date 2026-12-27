@@ -8,9 +8,9 @@
     "danger-text": { "$value": "{color.action.destructive-text}", "$type": "color" },
     "danger-handle-bg": { "$value": "{color.action.destructive-text}", "$type": "color" },
     "danger-handle-icon": { "$value": "{color.action.destructive}", "$type": "color" },
-    "radius": { "$value": "{radius.component.md}", "$type": "dimension" },
-    "handle-radius": { "$value": "{radius.component.sm}", "$type": "dimension" },
-    "handle-gap": { "$value": "{spacing.component.xs}", "$type": "dimension" },
+    "radius": { "$value": "{radius.component.medium}", "$type": "dimension" },
+    "handle-radius": { "$value": "{radius.component.small}", "$type": "dimension" },
+    "handle-gap": { "$value": "{spacing.component.xsmall}", "$type": "dimension" },
     "height-medium": { "$value": "{size.control.medium}", "$type": "dimension" },
     "height-large": { "$value": "{size.control.large}", "$type": "dimension" },
     "max-width": { "$value": "{size.container.medium}", "$type": "dimension" }

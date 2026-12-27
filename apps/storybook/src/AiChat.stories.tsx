@@ -133,7 +133,7 @@ export const ManyMessages: Story = { render: () => <Assistant first={many} /> };
 
 export const WaysIn: Story = {
   render: () => (
-    <Stack gap="spacing-component-lg">
+    <Stack gap="spacing-component-large">
       <div>
         <AiLauncher>Ask about this order</AiLauncher>
       </div>

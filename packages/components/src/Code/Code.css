@@ -9,8 +9,8 @@
 /* Inline mode */
 .superui-code--inline {
   background-color: var(--code-bg);
-  padding-block: var(--spacing-inline-xs);
-  padding-inline: var(--spacing-inline-xs);
+  padding-block: var(--spacing-inline-xsmall);
+  padding-inline: var(--spacing-inline-xsmall);
   border-radius: var(--code-radius);
 }
 
@@ -18,8 +18,8 @@
 .superui-code-block {
   background-color: var(--code-bg);
   border-radius: var(--code-radius);
-  padding-block: var(--spacing-inline-sm);
-  padding-inline: var(--spacing-inline-sm);
+  padding-block: var(--spacing-inline-small);
+  padding-inline: var(--spacing-inline-small);
   overflow-x: auto;
   margin: 0;
 }

@@ -13,7 +13,6 @@ export default [
         need: 'required',
         use: 'Holds the text and the button.',
         find: '.superui-ai-prompt__box',
-        side: 'top',
       },
       {
         name: 'Text',

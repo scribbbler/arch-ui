@@ -44,7 +44,7 @@ describe('DataTable styles', () => {
     const checkbox = container.querySelector('tbody .superui-data-table__checkbox') as HTMLElement;
     const actions = container.querySelector('tbody .superui-data-table__actions-content') as HTMLElement;
     expect(resolveStyle(checkbox, 'margin-block')).toContain('paragraph-small-line-height');
-    expect(resolveStyle(actions, 'margin-block')).toBe('calc(-1 * var(--spacing-component-xs))');
+    expect(resolveStyle(actions, 'margin-block')).toBe('calc(-1 * var(--spacing-component-xsmall))');
     for (const part of [checkbox, actions]) {
       expect(resolveStyle(part.closest('td') as Element, 'vertical-align')).toBe('top');
     }

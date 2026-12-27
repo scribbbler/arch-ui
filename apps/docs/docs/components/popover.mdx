@@ -16,13 +16,13 @@ import { Popover } from '../../../../packages/components/src/Popover';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Panel = ({children, onDone}) => (
-  <div style={{display: 'grid', gap: 'var(--spacing-component-md)', padding: 'var(--spacing-component-lg)'}}>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-medium)', padding: 'var(--spacing-component-large)'}}>
     {children}
-    <Button size="compact" onClick={onDone}>Done</Button>
+    <Button size="small" onClick={onDone}>Done</Button>
   </div>
 );
 
@@ -214,7 +214,7 @@ export function MessageFilter() {
           <Checkbox checked={isUnread} onChange={() => setIsUnread(!isUnread)}>
             Only unread
           </Checkbox>
-          <Button size="compact" onClick={() => setIsOpen(false)}>Done</Button>
+          <Button size="small" onClick={() => setIsOpen(false)}>Done</Button>
         </div>
       }
     >

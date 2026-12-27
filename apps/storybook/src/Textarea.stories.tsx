@@ -12,7 +12,7 @@ const meta = {
     </FormControl>
   ),
   argTypes: {
-    size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
     resize: { control: 'select', options: ['none', 'vertical', 'both'] },
     autoResize: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -20,7 +20,7 @@ const meta = {
   },
   args: {
     placeholder: 'Enter your message…',
-    size: 'md',
+    size: 'medium',
     rows: 3,
   },
 } satisfies Meta<typeof Textarea>;
@@ -30,9 +30,9 @@ type Story = StoryObj<typeof meta>;
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-export const SizeSmall: Story = { args: { size: 'sm', placeholder: 'Small textarea' } };
-export const SizeMedium: Story = { args: { size: 'md', placeholder: 'Medium textarea' } };
-export const SizeLarge: Story = { args: { size: 'lg', placeholder: 'Large textarea' } };
+export const SizeSmall: Story = { args: { size: 'small', placeholder: 'Small textarea' } };
+export const SizeMedium: Story = { args: { size: 'medium', placeholder: 'Medium textarea' } };
+export const SizeLarge: Story = { args: { size: 'large', placeholder: 'Large textarea' } };
 
 /* ─── Resize Options ─────────────────────────────────────────────────────────── */
 

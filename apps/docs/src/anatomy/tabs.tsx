@@ -6,16 +6,21 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'medium',
     show: () => (
       <Tabs
         aria-label="Project"
         activeValue="anatomy-files"
         onChange={nothing}
         tabs={[
-          { value: 'anatomy-files', label: 'Files', artwork: <FolderIcon filled />, content: 'Three files, all up to date.' },
-          { value: 'anatomy-tasks', label: 'Tasks', badge: <Badge>4</Badge>, content: '' },
-          { value: 'anatomy-team', label: 'Team', content: '' },
+          {
+            value: 'anatomy-files',
+            label: 'Files',
+            artwork: <FolderIcon filled />,
+            content: 'Three files, all up to date.',
+          },
+          { value: 'anatomy-map', label: 'Map', badge: <Badge>4</Badge>, content: '' },
         ]}
       />
     ),
@@ -35,13 +40,22 @@ export default [
         side: 'top',
       },
       { name: 'Badge', need: 'optional', use: 'A count or a short word.', find: '.superui-tabs__badge', side: 'top' },
-      { name: 'Tab', need: 'required', use: 'Shows another part.', find: '.superui-tabs__tab:last-child', side: 'end' },
+      {
+        name: 'Tab',
+        need: 'required',
+        use: 'Shows another part.',
+        find: '.superui-tabs__tab:last-child',
+        side: 'end',
+        outline: 'box',
+      },
       {
         name: 'Panel',
         need: 'required',
         use: 'The content of the selected tab.',
         find: '.superui-tabs__panel',
         side: 'end',
+        outline: 'words',
+        narrowSide: 'bottom',
       },
     ],
   },

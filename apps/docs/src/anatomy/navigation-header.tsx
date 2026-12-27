@@ -16,10 +16,10 @@ export default [
           <strong>Projects</strong>
         </HeaderNavigationLeft>
         <HeaderNavigationRight>
-          <Button size="compact" kind="tertiary">
+          <Button size="small" kind="tertiary">
             Help
           </Button>
-          <Button size="compact">Sign in</Button>
+          <Button size="small">Sign in</Button>
         </HeaderNavigationRight>
       </HeaderNavigation>
     ),
@@ -29,7 +29,6 @@ export default [
         need: 'required',
         use: 'A row at the top of the page.',
         find: '.superui-header-navigation',
-        side: 'top',
       },
       {
         name: 'Start',

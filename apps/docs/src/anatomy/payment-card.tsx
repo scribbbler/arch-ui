@@ -7,7 +7,8 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'large',
+    width: 'small',
+    scale: 'medium',
     show: () => (
       <FormControl>
         <FormLabel>Card details</FormLabel>
@@ -21,7 +22,7 @@ export default [
     parts: [
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Names the whole group. It comes from the form field.',
         find: '.superui-form-label',
         side: 'start',
@@ -39,23 +40,23 @@ export default [
         use: 'Adds the spaces while people type.',
         find: '.superui-payment-card__input',
         side: 'top',
-        isJoined: true,
+        outline: 'words',
       },
       {
         name: 'Expiry date',
-        need: 'recommended',
+        need: 'optional',
         use: 'The month and year.',
         find: '[autocomplete="cc-exp"]',
         side: 'bottom',
-        isJoined: true,
+        outline: 'words',
       },
       {
         name: 'Security code',
-        need: 'recommended',
+        need: 'optional',
         use: 'The short code on the card.',
         find: '[autocomplete="cc-csc"]',
         side: 'bottom',
-        isJoined: true,
+        outline: 'words',
       },
     ],
   },

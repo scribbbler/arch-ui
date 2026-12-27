@@ -7,7 +7,7 @@
   "props": {
     "padding": {
       "type": "Responsive<string>",
-      "description": "Spacing token name for all sides padding (e.g. 'spacing-component-md').",
+      "description": "Spacing token name for all sides padding (e.g. 'spacing-component-medium').",
       "required": false
     },
     "paddingX": {
@@ -51,12 +51,12 @@
     },
     "radius": {
       "type": "Responsive<string>",
-      "description": "Radius token name (e.g. 'radius-component-md').",
+      "description": "Radius token name (e.g. 'radius-component-medium').",
       "required": false
     },
     "shadow": {
       "type": "Responsive<string>",
-      "description": "Shadow token name (e.g. 'shadow-component-sm').",
+      "description": "Shadow token name (e.g. 'shadow-component-small').",
       "required": false
     },
     "width": {
@@ -125,7 +125,7 @@
       "Use Box as the base container for layout composition",
       "Pass semantic token names as prop values",
       "Use paddingX/paddingY for directional padding (maps to CSS logical properties)",
-      "Give a value for each screen size where it helps: padding={{ base: 'spacing-component-sm', medium: 'spacing-layout-content-gap' }}"
+      "Give a value for each screen size where it helps: padding={{ base: 'spacing-component-small', medium: 'spacing-layout-content-gap' }}"
     ],
     "doNot": [
       "Do not pass raw CSS values — only token names",

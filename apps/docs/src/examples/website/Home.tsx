@@ -30,8 +30,8 @@ export function Home({ searchBar, saved, onSave, onStop }: HomeProps) {
     <>
       <div className="travel-hero">
         <div className="travel-centered">
-          <Box maxWidth="size-container-large" paddingY={{ base: 'spacing-component-xl', large: 'spacing-layout-section-gap' }}>
-            <Stack gap="spacing-component-md">
+          <Box maxWidth="size-container-large" paddingY={{ base: 'spacing-component-xlarge', large: 'spacing-layout-section-gap' }}>
+            <Stack gap="spacing-component-medium">
               <Display as="h1" size="medium">
                 Stays you can walk to from the train
               </Display>
@@ -51,7 +51,7 @@ export function Home({ searchBar, saved, onSave, onStop }: HomeProps) {
 
       <div className="travel-centered">
         <Stack gap="spacing-layout-section-gap">
-          <Stack as="section" aria-labelledby="stops" gap="spacing-component-xl">
+          <Stack as="section" aria-labelledby="stops" gap="spacing-component-xlarge">
             <SectionHeading titleId="stops" title="Stops on the line" description="Trains leave Aldercross Central every hour." />
             <ol className="travel-line-map">
               {stops.map(({ id, name, minutes, text }) => (
@@ -67,18 +67,18 @@ export function Home({ searchBar, saved, onSave, onStop }: HomeProps) {
             </ol>
           </Stack>
 
-          <Stack as="section" aria-labelledby="short-walks" gap="spacing-component-xl">
+          <Stack as="section" aria-labelledby="short-walks" gap="spacing-component-xlarge">
             <SectionHeading
               titleId="short-walks"
               title="Short walks"
               description="Seven minutes or less from the platform."
               endEnhancer={
-                <Button as="a" href="#/stays" kind="tertiary" size="compact">
+                <Button as="a" href="#/stays" kind="tertiary" size="small">
                   See all stays
                 </Button>
               }
             />
-            <Grid columns={{ base: 1, small: 2, xlarge: 4 }} gap="spacing-component-xl">
+            <Grid columns={{ base: 1, small: 2, xlarge: 4 }} gap="spacing-component-xlarge">
               {shortWalks.map((stay) => (
                 <StayCard key={stay.id} stay={stay} isSaved={saved.includes(stay.id)} onSave={onSave} />
               ))}
@@ -89,10 +89,10 @@ export function Home({ searchBar, saved, onSave, onStop }: HomeProps) {
             as="section"
             aria-labelledby="checked"
             background="color-accent-subtle"
-            radius="radius-component-lg"
-            padding={{ base: 'spacing-component-xl', large: 'spacing-layout-edge' }}
+            radius="radius-component-large"
+            padding={{ base: 'spacing-component-xlarge', large: 'spacing-layout-edge' }}
           >
-            <Grid columns={{ base: 1, large: 2 }} gap="spacing-component-xl" align="center">
+            <Grid columns={{ base: 1, large: 2 }} gap="spacing-component-xlarge" align="center">
               <SectionHeading
                 titleId="checked"
                 size="large"

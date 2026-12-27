@@ -1,34 +1,32 @@
 import React from 'react';
 import Layout from '@theme/Layout';
-import { Box } from '../../../../packages/components/src/Box';
-import { Stack } from '../../../../packages/components/src/Stack';
-import Accessibility from '../components/home/Accessibility';
-import AgentFacts from '../components/home/AgentFacts';
-import Inside from '../components/home/Inside';
+import { HtmlClassNameProvider } from '@docusaurus/theme-common';
+import SiteFooter from '../components/SiteFooter';
+import Agents from '../components/home/Agents';
 import Opening from '../components/home/Opening';
 import Start from '../components/home/Start';
-import TokenChain from '../components/home/TokenChain';
-import SiteFooter from '../components/SiteFooter';
-import './index.css';
+import Theming from '../components/home/Theming';
+import Tiles from '../components/home/Tiles';
+import Together from '../components/home/Together';
+import '../components/home/home.css';
 
+/** The homepage, from top to bottom. */
 export default function Home(): React.ReactElement {
   return (
-    <Layout description="Buttons, forms, menus and the other parts an app needs. Free to use, and explained in plain words.">
-      <main>
-        <Opening />
-        <Inside />
-        <TokenChain />
-        <Accessibility />
-        <AgentFacts />
-        <Start />
-        <Box paddingX={{ base: 'spacing-layout-page-gutter', large: 'spacing-layout-edge' }}>
-          <Stack align="center">
-            <Box width="full" maxWidth="size-container-page">
-              <SiteFooter />
-            </Box>
-          </Stack>
-        </Box>
-      </main>
-    </Layout>
+    <HtmlClassNameProvider className="home-page">
+      <Layout description="Super UI is an open source design system for websites and apps: buttons, forms, colors and icons that fit together.">
+        <main className="home">
+          <Opening />
+          <Together />
+          <Tiles />
+          <Theming />
+          <Agents />
+          <Start />
+          <div className="home__inner">
+            <SiteFooter />
+          </div>
+        </main>
+      </Layout>
+    </HtmlClassNameProvider>
   );
 }

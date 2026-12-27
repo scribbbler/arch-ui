@@ -13,7 +13,6 @@ export default [
         need: 'required',
         use: 'Keeps the words readable on any map.',
         find: '.superui-map-label__bubble',
-        side: 'top',
       },
       {
         name: 'Icon',
@@ -22,7 +21,14 @@ export default [
         find: '.superui-map-label__icon',
         side: 'start',
       },
-      { name: 'Text', need: 'required', use: 'One or two words.', find: '.superui-map-label__text', side: 'end' },
+      {
+        name: 'Text',
+        need: 'required',
+        use: 'One or two words.',
+        find: '.superui-map-label__text',
+        side: 'top',
+        outline: 'words',
+      },
       { name: 'Detail', need: 'optional', use: 'A few more words.', find: '.superui-map-label__detail', side: 'end' },
       {
         name: 'Pointer',

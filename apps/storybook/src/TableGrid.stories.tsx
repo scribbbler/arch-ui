@@ -44,7 +44,7 @@ export const Default: Story = {
 };
 
 export const CellsPeopleEdit: Story = {
-  args: { columns: '2fr 1fr 1fr', 'aria-label': 'Supply order', hasCellNavigation: true, lines: 'grid', size: 'md' },
+  args: { columns: '2fr 1fr 1fr', 'aria-label': 'Supply order', hasCellNavigation: true, lines: 'grid', size: 'medium' },
   render: (args) => (
     <TableGrid {...args}>
       <TableGridRow>
@@ -55,7 +55,7 @@ export const CellsPeopleEdit: Story = {
       <TableGridRow>
         <TableGridCell rowSpan={2}>Printer paper</TableGridCell>
         <TableGridCell>
-          <Input size="xs" aria-label="Boxes of printer paper" defaultValue="2" />
+          <Input size="xsmall" aria-label="Boxes of printer paper" defaultValue="2" />
         </TableGridCell>
         <TableGridCell>$36</TableGridCell>
       </TableGridRow>

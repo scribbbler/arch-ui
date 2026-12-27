@@ -1,7 +1,7 @@
 {
   "banner": {
     "radius": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "padding": {
@@ -9,7 +9,7 @@
       "$type": "dimension"
     },
     "gap": {
-      "$value": "{spacing.component.lg}",
+      "$value": "{spacing.component.large}",
       "$type": "dimension"
     },
     "picture-size": {

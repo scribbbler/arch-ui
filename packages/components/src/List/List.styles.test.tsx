@@ -114,8 +114,8 @@ describe('List styles', () => {
       expect(resolveStyle(part, 'align-self')).toBe('stretch');
       expect(resolveStyle(part, 'align-items')).toBe('center');
     }
-    expect(resolveStyle(artwork, 'max-block-size')).toBe('calc(var(--list-row-height) + var(--spacing-component-md))');
-    expect(resolveStyle(control, 'max-block-size')).toBe('calc(var(--list-row-height-compact) + var(--spacing-component-sm))');
+    expect(resolveStyle(artwork, 'max-block-size')).toBe('calc(var(--list-row-height) + var(--spacing-component-medium))');
+    expect(resolveStyle(control, 'max-block-size')).toBe('calc(var(--list-row-height-compact) + var(--spacing-component-small))');
   });
 
   it('has lower rows for a sublist, whatever its label says', () => {
@@ -128,7 +128,7 @@ describe('List styles', () => {
     const [row, lowRow] = screen.getAllByRole('listitem');
     expect([row, lowRow].map((r) => resolveStyle(r, 'min-height'))).toEqual(['var(--list-row-height)', 'var(--list-row-height-compact)']);
     const labels = [...container.querySelectorAll<HTMLElement>('.superui-list-item-label')];
-    expect(labels.map((label) => resolveStyle(label, 'padding-block'))).toEqual(['var(--list-padding-y)', 'var(--spacing-component-sm)']);
+    expect(labels.map((label) => resolveStyle(label, 'padding-block'))).toEqual(['var(--list-padding-y)', 'var(--spacing-component-small)']);
   });
 
   it('sizes an icon by artworkSize, and leaves it alone without', () => {

@@ -20,7 +20,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Choices = () => {
@@ -75,7 +75,7 @@ A checkbox is small. In a row with a control, people can press the name, the pic
 
 They work on their own, so pressing "Reserve" doesn't open the row. With little room, like on a phone, something that takes more than half of the row moves below the text. So do two buttons with words. Something short, like a price or an icon, stays beside it.
 
-<Demo><List><ListItem href="#large-room" artwork={<ScheduleIcon />} endEnhancer={<><Button size="compact" kind="secondary">Reserve</Button><Button size="compact" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large room</ListItemLabel></ListItem></List></Demo>
+<Demo><List><ListItem href="#large-room" artwork={<ScheduleIcon />} endEnhancer={<><Button size="small" kind="secondary">Reserve</Button><Button size="small" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large room</ListItemLabel></ListItem></List></Demo>
 
 ### Disabled
 

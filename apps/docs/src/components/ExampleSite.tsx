@@ -48,10 +48,10 @@ export function ExampleHead({ id, isApp = false }: { id: ExampleId; isApp?: bool
 export function DemoBar({ id }: { id: ExampleId }) {
   return (
     <AppProvider density="compact" applyToRoot={false}>
-      <Box as="aside" aria-label="About this demo" background="color-surface-sunken" paddingX="spacing-component-lg" paddingY="spacing-component-sm">
-        <Inline justify="space-between" gap="spacing-component-sm">
+      <Box as="aside" aria-label="About this demo" background="color-surface-sunken" paddingX="spacing-component-large" paddingY="spacing-component-small">
+        <Inline justify="space-between" gap="spacing-component-small">
           <Paragraph size="small">Demo. {business.name} is made up.</Paragraph>
-          <Button as={Link} to={getExample(id).url} kind="tertiary" size="mini" startEnhancer={<ArrowBackIcon />}>
+          <Button as={Link} to={getExample(id).url} kind="tertiary" size="xsmall" startEnhancer={<ArrowBackIcon />}>
             Back to Super UI
           </Button>
         </Inline>

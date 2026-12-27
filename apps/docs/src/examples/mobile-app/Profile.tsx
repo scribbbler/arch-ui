@@ -36,10 +36,10 @@ export function Profile({ name, onRename, isOffline, onOffline, onSignOut }: Pro
   ];
 
   return (
-    <Stack gap="spacing-component-xl">
-      <Inline gap="spacing-component-lg">
+    <Stack gap="spacing-component-xlarge">
+      <Inline gap="spacing-component-large">
         <Avatar name={name} size="large" />
-        <Stack gap="spacing-component-xs">
+        <Stack gap="spacing-component-xsmall">
           <Heading level={2} size="small">
             {name}
           </Heading>
@@ -66,7 +66,7 @@ export function Profile({ name, onRename, isOffline, onOffline, onSignOut }: Pro
         </List>
       </Card>
 
-      <Stack as="section" aria-labelledby="notifications" gap="spacing-component-md">
+      <Stack as="section" aria-labelledby="notifications" gap="spacing-component-medium">
         <SectionHeading titleId="notifications" title="Notifications" size="small" />
         <Card>
           <List>
@@ -79,7 +79,7 @@ export function Profile({ name, onRename, isOffline, onOffline, onSignOut }: Pro
         </Card>
       </Stack>
 
-      <Stack as="section" aria-labelledby="demo" gap="spacing-component-md">
+      <Stack as="section" aria-labelledby="demo" gap="spacing-component-medium">
         <SectionHeading titleId="demo" title="Demo" size="small" />
         <Card>
           <List>

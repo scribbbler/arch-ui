@@ -1,77 +1,113 @@
 import React from 'react';
-import Drawing, { NEED_WORDS } from './Drawing';
-import type { AnatomyData, AnatomyPart } from './types';
+import Drawing from './Drawing';
+import { type AnyPart, listRows, numberParts } from './listParts';
+import NumberKey, { NEED_WORDS, NeedWord } from './NumberKey';
+import PartsTable from './PartsTable';
+import type { AnatomyData, FigureData } from './types';
+import './look.css';
 import './Anatomy.css';
 
 /* React 18 only knows `inert` as text. */
 const LOCKED = { inert: '' } as Record<string, string>;
 
-/** Every part once, in the order of the drawings. */
-export function listParts(drawings: AnatomyData): AnatomyPart[] {
-  const parts = new Map<string, AnatomyPart>();
-  for (const part of drawings.flatMap((drawing) => drawing.parts))
-    if (!parts.has(part.name)) parts.set(part.name, part);
-  return Array.from(parts.values());
+/** "Optional. Required in Icon only.", when a part counts for more or less in another drawing. */
+function PartNeed({ part: { name, need }, drawings }: { part: AnyPart; drawings: AnatomyData | FigureData }) {
+  const others = drawings.flatMap(({ caption, parts }) =>
+    parts.flatMap((part) =>
+      part.name === name && part.need && part.need !== need ? { caption, need: part.need } : [],
+    ),
+  );
+  if (!need) return null;
+  return (
+    <>
+      <NeedWord need={need} />
+      {others.map(({ caption, need: other }) => (
+        <React.Fragment key={caption}>
+          . <NeedWord need={other} /> in {caption}.
+        </React.Fragment>
+      ))}
+    </>
+  );
 }
 
-/** "In “Icon only” it is required.", when a part counts for more or less in another drawing. */
-function getExceptions(drawings: AnatomyData, { name, need }: AnatomyPart): string {
-  return drawings
-    .flatMap(({ caption, parts }) =>
-      parts.filter((part) => part.name === name && part.need !== need).map((part) => ({ caption, part })),
-    )
-    .map(({ caption, part }) => ` In “${caption}” it is ${part.need}.`)
-    .join('');
+function Figure({
+  drawing,
+  isShared,
+}: {
+  drawing: (AnatomyData | FigureData)[number];
+  isShared: boolean;
+}): React.ReactElement {
+  const numbers = numberParts(drawing.parts);
+  return (
+    <div className={`docs-anatomy__figure${isShared ? ' docs-anatomy__figure--shared' : ''}`}>
+      <Drawing drawing={drawing} numbers={numbers} />
+      {drawing.caption && <div className="docs-anatomy__caption">{drawing.caption}</div>}
+      <NumberKey
+        items={drawing.parts
+          .filter(({ side }) => side)
+          .map(({ name, need, ...part }) => ({
+            number: numbers.get(name) ?? 0,
+            need,
+            words: (
+              <>
+                <strong>{name}</strong> {need ? NEED_WORDS[need] : 'detail' in part && part.detail}
+              </>
+            ),
+          }))}
+      />
+    </div>
+  );
 }
 
 /**
- * The real component with its parts outlined and named, and the same parts as a list. On a narrow
- * screen numbers stand for the names. A page gets it from its file in src/anatomy.
+ * The real component with its parts outlined and named, and a table that says what each is for. A
+ * page gets it from its file in src/anatomy. The look is in look.css.
  */
-export default function Anatomy({ title, drawings }: { title: string; drawings: AnatomyData }): React.ReactElement {
-  const parts = listParts(drawings);
-  const names = parts.map(({ name }) => name);
+export default function Anatomy({
+  title,
+  drawings,
+}: {
+  title: string;
+  drawings: AnatomyData | FigureData;
+}): React.ReactElement {
+  const rows = listRows(drawings);
+  const hasNeed = rows.some(({ part }) => part.need);
+  const hasDetail = rows.some(({ part }) => 'detail' in part);
   return (
     <div className="docs-anatomy">
       <div
         className="docs-anatomy__panel"
         role="img"
-        aria-label={`${title} with its parts outlined and named. The list below has the same parts.`}
+        aria-label={`${title} with its parts named. The table below has the same parts.`}
       >
         <div className="docs-anatomy__drawings" aria-hidden="true" {...LOCKED}>
           {drawings.map((drawing, index) => (
-            <div key={index} className="docs-anatomy__figure">
-              <Drawing drawing={drawing} numbers={drawing.parts.map(({ name }) => names.indexOf(name) + 1)} />
-              {drawing.caption && <div className="docs-anatomy__caption">{drawing.caption}</div>}
-            </div>
+            <Figure key={index} drawing={drawing} isShared={drawings.length > 1} />
           ))}
         </div>
       </div>
-      <ol
-        className={`docs-anatomy__parts${parts.some(({ need, detail }) => need || detail) ? '' : ' docs-anatomy__parts--plain'}`}
-      >
-        {parts.map((part) => (
-          <li key={part.name}>
-            <strong>{part.name}</strong>{' '}
-            {part.detail && (
-              <>
-                <span className="docs-anatomy__word">{part.detail}</span>{' '}
-              </>
-            )}
-            {part.need && (
-              <>
-                <span className={`docs-anatomy__word docs-anatomy__word--${part.need}`}>
-                  {NEED_WORDS[part.need]}
-                </span>{' '}
-              </>
-            )}
-            <span className="docs-anatomy__use">
-              {part.use}
-              {getExceptions(drawings, part)}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <PartsTable
+        columns={[
+          'Part',
+          hasNeed && (
+            <React.Fragment key="need">
+              <span className="docs-anatomy__wide-word">Required or optional</span>
+              <span className="docs-anatomy__narrow-word">Need</span>
+            </React.Fragment>
+          ),
+          hasDetail && 'Size',
+          'What it is for',
+        ].filter(Boolean)}
+        rows={rows.map(({ part, isOption }) => ({
+          name: part.name,
+          isOption,
+          cells: [
+            hasNeed && <PartNeed key="need" part={part} drawings={drawings} />,
+            hasDetail && 'detail' in part && part.detail,
+            part.use,
+          ].filter(Boolean),
+        }))}
+      />
     </div>
   );
 }

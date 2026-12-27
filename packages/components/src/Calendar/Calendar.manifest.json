@@ -117,9 +117,9 @@
       "description": "Where more months go. Stacked, they are below each other, also on a phone."
     },
     "cellSize": {
-      "type": "'default' | 'compact'",
-      "default": "\"default\"",
-      "description": "Compact days are 36px high, for a tight space."
+      "type": "'small' | 'medium'",
+      "default": "\"medium\"",
+      "description": "Small days are 36px high, for a tight space."
     },
     "getDayMark": {
       "type": "(date: Date) => string | null | undefined",
@@ -167,19 +167,19 @@
     "datepicker-cell-text-selected",
     "datepicker-padding",
     "radius-component-full",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
     "size-control-xsmall",
     "size-icon-medium",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap",
     "spacing-focus-offset",
-    "spacing-inline-xs",
+    "spacing-inline-xsmall",
     "typography-emphasis-strong",
     "typography-scale-label-large-font-size",
     "typography-scale-label-large-font-weight",

@@ -13,11 +13,11 @@ import { DateRangePicker, Datepicker } from '../../../../packages/components/src
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Field = ({label, id, children}) => (
-  <div style={{flex: '1 1 calc(var(--spacing-component-xl) * 8)', minWidth: 0}}>
+  <div style={{flex: '1 1 calc(var(--spacing-component-xlarge) * 8)', minWidth: 0}}>
     <label id={`${id}-label`} htmlFor={id}>{label}</label>
     {children}
   </div>
@@ -92,7 +92,7 @@ On a phone, a wheel is quick for a day soon and a time. Use the calendar when fr
 If a new date makes the page load for a while, let people press a button when they are done.
 
 <Demo>
-  <Field label="Orders between" id="dp-apply"><DateRangePicker id="dp-apply" aria-label="Orders between" isOneField needsApply cellSize="compact" defaultValue={{ start: march(2), end: march(8) }} /></Field>
+  <Field label="Orders between" id="dp-apply"><DateRangePicker id="dp-apply" aria-label="Orders between" isOneField needsApply cellSize="small" defaultValue={{ start: march(2), end: march(8) }} /></Field>
 </Demo>
 
 ### Locked date
@@ -141,8 +141,8 @@ A field people can type in, a button with a calendar icon, and a [calendar](/com
 <SpecTable
   label="Size"
   rows={{
-    Compact: '.superui-datepicker.superui-datepicker--compact',
-    Default: '.superui-datepicker.superui-datepicker--default',
+    Small: '.superui-datepicker.superui-datepicker--small',
+    Medium: '.superui-datepicker.superui-datepicker--medium',
     Large: '.superui-datepicker.superui-datepicker--large',
   }}
   columns={{
@@ -258,7 +258,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 | `formatString` | `string` | From the locale | Made of `DD`, `MM` and `YYYY` |
 | `months` | `number` | `1`, or `2` for a range | How many months |
 | `monthLayout` | `'side' \| 'stacked'` | `'side'` | Stacked months are below each other, also on a phone |
-| `cellSize` | `'default' \| 'compact'` | `'default'` | Compact days are 36px high |
+| `cellSize` | `'medium' \| 'small'` | `'medium'` | Small days are 36px high |
 | `getDayMark` | `(date) => string \| null` | | Puts a dot under a day. Give words for it, which screen readers say. |
 | `showMonthLists` | `boolean` | `false` | Lists of months and years |
 | `quickChoices` | `QuickChoice[]` | | Buttons above the calendar |
@@ -267,7 +267,7 @@ For one date, use `<Datepicker id="date" allowTyping value={date} onChange={setD
 | `timeStep` | `number` | `30` | Minutes between times |
 | `needsApply` | `boolean` | `false` | Cancel and Apply below the calendar. Nothing changes until people press Apply. |
 | `clearable` | `boolean` | `false` | A button that empties the field |
-| `size` | `'compact' \| 'default' \| 'large'` | `'default'` | Height of the field |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Height of the field |
 | `disabled`, `readOnly` | `boolean` | `false` | |
 | `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon in the field |
 | `preloading` | `boolean` | `false` | A gray shape in place of the field |

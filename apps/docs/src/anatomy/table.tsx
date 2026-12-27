@@ -4,12 +4,13 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'medium',
     show: () => (
       <Table caption="Orders">
         <Thead>
           <Tr>
-            <Th scope="col" sort="ascending" onSort={nothing}>
+            <Th scope="col" sort="asc" onSort={nothing}>
               Order
             </Th>
             <Th scope="col">Status</Th>
@@ -43,7 +44,7 @@ export default [
         find: '.superui-table-sort',
         side: 'start',
       },
-      { name: 'Row heading', need: 'recommended', use: 'Names a row.', find: 'tbody th', side: 'start' },
+      { name: 'Row heading', need: 'optional', use: 'Names a row.', find: 'tbody th', side: 'start' },
       { name: 'Cell', need: 'required', use: 'One value.', find: 'tbody tr:last-child td', side: 'end' },
     ],
   },

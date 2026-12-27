@@ -18,11 +18,11 @@ import ExamplePicture from '@site/src/components/ExamplePicture';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{margin: 'var(--spacing-component-lg) 0'}}>{children}</div>
+  <div>{children}</div>
 );
 
 export const Tiny = ({lines}) => (
-  <Table caption="Prices" size="sm" lines={lines}>
+  <Table caption="Prices" size="small" lines={lines}>
     <Thead><Tr><Th scope="col">Plan</Th><Th scope="col">Price</Th></Tr></Thead>
     <Tbody><Tr><Td>Basic</Td><Td>$18</Td></Tr><Tr><Td>Team</Td><Td>$24</Td></Tr></Tbody>
   </Table>
@@ -161,7 +161,7 @@ The button beside a column name opens a list. The number on it says how many are
     <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Event</Th></Tr></Thead>
     <Tbody>
       <TableEmptyRow columns={2}>
-        <EmptyState size="small" level={4} title="No guests yet" description="Share the event to invite people." action={<Button size="compact">Share event</Button>} />
+        <EmptyState size="small" level={4} title="No guests yet" description="Share the event to invite people." action={<Button size="small">Share event</Button>} />
       </TableEmptyRow>
     </Tbody>
   </Table>
@@ -200,9 +200,9 @@ A header row, the rows, and an optional footer row. A caption above says what th
 <SpecTable
   label="Size"
   rows={{
-    'Small (sm)': '.superui-table.superui-table--sm',
-    'Medium (md)': '.superui-table',
-    'Large (lg)': '.superui-table.superui-table--lg',
+    Small: '.superui-table.superui-table--small',
+    Medium: '.superui-table',
+    Large: '.superui-table.superui-table--large',
   }}
   columns={{
     'Cell, above and below': '.superui-tr .superui-td => padding-block',
@@ -213,18 +213,18 @@ A header row, the rows, and an optional footer row. A caption above says what th
 
 | Size | `Table` and `TableGrid`, above and below | `TableSemantic`, all around |
 |------|------|------|
-| Small | `sm`, 8px | `compact`, 12px |
-| Medium | `md`, 12px | `default`, 16px |
-| Large | `lg`, 16px | `spacious`, 24px |
+| Small | 8px | 12px |
+| Medium | 12px | 16px |
+| Large | 16px | 24px |
 
-`Table` and `TableGrid` have 16px at the sides of a cell. All sizes but `spacious` follow the density setting.
+`Table` and `TableGrid` have 16px at the sides of a cell. All sizes follow the density setting, except Large in `TableSemantic`.
 
 The text in a row shares one line, also beside a tag or a button. Long text wraps, and the row gets taller.
 
 <SpecTable
   label="Part"
   rows={{
-    'Filter icon in a header': '.superui-button.superui-table-filter.superui-table-filter.superui-button--mini svg',
+    'Filter icon in a header': '.superui-button.superui-table-filter.superui-table-filter.superui-button--xsmall svg',
   }}
   columns={{
     Size: 'inline-size',
@@ -391,7 +391,7 @@ There are three simple tables. Start with `Table`.
 | `lines` | `'horizontal' \| 'vertical' \| 'grid' \| 'none'` | `'horizontal'` | Lines between cells |
 | `bordered` | `boolean` | `false` | The same as `lines="grid"` |
 | `striped` | `boolean` | `false` | Tints every other row |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Space in the cells |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Space in the cells |
 | `maxHeight` | `string` | | The tallest it gets, such as `'320px'` |
 | `isHeaderPinned` | `boolean` | `false` | Keeps the header in view |
 | `isFirstColumnPinned` | `boolean` | `false` | Keeps the first column in view |
@@ -417,7 +417,7 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `lines` | As `Table` | `'horizontal'` | Lines between cells |
-| `size` | `'compact' \| 'default' \| 'spacious'` | `'default'` | Space in the cells |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Space in the cells |
 | `striped` | `boolean` | `false` | Tints every other row |
 | `hoverable` | `boolean` | `false` | Adds a stronger tint under the pointer |
 | `maxHeight` | `string` | | The tallest it gets. The header always stays in view. |
@@ -430,7 +430,7 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 | `role` | `'grid' \| 'table'` | `'grid'` | Set `'table'` for facts people only read |
 | `hasCellNavigation` | `boolean` | `false` | Moves between cells with the arrow keys. For cells people edit. |
 | `lines` | As `Table` | `'horizontal'` | Lines between cells |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | Space in the cells |
+| `size` | `'small' \| 'medium' \| 'large'` | `'small'` | Space in the cells |
 | `maxHeight`, `isHeaderPinned` | As `Table` | | |
 
 `TableGridHeader` takes `sort` and `onSort`. It and `TableGridCell` take `colSpan` and `rowSpan`.

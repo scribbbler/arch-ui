@@ -7,13 +7,13 @@ export default [
   {
     do: {
       show: () => (
-        <Inline gap="spacing-component-sm">
-          <Spinner size="sm" />
+        <Inline gap="spacing-component-small">
+          <Spinner size="small" />
           Saving your report…
         </Inline>
       ),
       reason: 'The words say what is going on.',
     },
-    dont: { show: () => <Spinner size="sm" />, reason: 'Without words, nobody knows what they wait for.' },
+    dont: { show: () => <Spinner size="small" />, reason: 'Without words, nobody knows what they wait for.' },
   },
 ] satisfies Pair[];

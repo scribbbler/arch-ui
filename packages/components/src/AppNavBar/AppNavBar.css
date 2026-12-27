@@ -9,7 +9,7 @@
   align-items: center;
   gap: var(--spacing-container-gap-xlarge);
   min-block-size: var(--size-control-large);
-  padding-inline: var(--spacing-component-lg);
+  padding-inline: var(--spacing-component-large);
   background-color: var(--app-nav-bar-bg);
   border-block-end: var(--border-width-default) solid var(--app-nav-bar-divider);
 }
@@ -21,7 +21,7 @@
   align-items: center;
   gap: var(--spacing-control-gap);
   flex-shrink: 0;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
 }
 
 .superui-app-nav-bar__logo {
@@ -46,16 +46,16 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  inline-size: var(--size-control-small);
-  block-size: var(--size-control-small);
+  inline-size: var(--size-target-minimum);
+  block-size: var(--size-target-minimum);
   background-color: transparent;
   color: var(--color-text-default);
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   padding: 0;
   margin: 0;
   /* Lines the icon up with the edge of the page. */
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  margin-inline-start: calc((var(--size-icon-large) - var(--size-target-minimum)) / 2);
   cursor: pointer;
   appearance: none;
 }
@@ -98,7 +98,7 @@
 @media (max-width: 768px) {
   /* The items are gone, so the name goes next to the button. */
   .superui-app-nav-bar--phone-menu {
-    gap: var(--spacing-component-sm);
+    gap: var(--spacing-component-small);
   }
 
   .superui-app-nav-bar--phone-menu .superui-app-nav-bar__side-menu-btn {
@@ -128,6 +128,29 @@
   .superui-app-nav-bar .superui-app-nav-bar__person {
     gap: var(--spacing-control-gap-small);
   }
+}
+
+/* The same when the items don't fit in the bar, such as beside a side navigation. */
+.superui-app-nav-bar--no-room {
+  gap: var(--spacing-component-small);
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__side-menu-btn {
+  display: flex;
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__items {
+  display: none;
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__start {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ─── Main menu item ───────────────────────────────────────────────────────── */
@@ -211,13 +234,13 @@ button.superui-app-nav-bar__item {
   box-sizing: border-box;
   inline-size: max-content;
   min-inline-size: var(--size-container-xsmall);
-  max-inline-size: min(var(--size-container-small), 100dvw - 2 * var(--spacing-component-sm));
-  max-block-size: calc(var(--superui-menu-room) - 2 * var(--spacing-component-sm));
+  max-inline-size: min(var(--size-container-small), 100dvw - 2 * var(--spacing-component-small));
+  max-block-size: calc(var(--superui-menu-room) - 2 * var(--spacing-component-small));
   overflow-y: auto;
   margin: 0;
-  padding: var(--spacing-component-sm);
+  padding: var(--spacing-component-small);
   border: none;
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background-color: var(--app-nav-bar-panel-bg);
   box-shadow: var(--app-nav-bar-panel-shadow);
   list-style: none;
@@ -233,7 +256,7 @@ button.superui-app-nav-bar__item {
 
 .superui-app-nav-bar__rows-title {
   display: block;
-  padding-block: var(--spacing-component-lg) var(--spacing-component-xs);
+  padding-block: var(--spacing-component-large) var(--spacing-component-xsmall);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-label-small-font-size);
   font-weight: var(--typography-emphasis-medium);
@@ -247,10 +270,10 @@ button.superui-app-nav-bar__item {
   gap: var(--spacing-control-gap);
   inline-size: 100%;
   min-block-size: var(--size-control-medium);
-  padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-md);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-component-medium);
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background: none;
   color: var(--color-text-default);
   font: inherit;
@@ -263,8 +286,8 @@ button.superui-app-nav-bar__item {
 
 /* The text lines up with the title. The fill on hover goes out to both sides. */
 .superui-app-nav-bar__rows .superui-app-nav-bar__row {
-  inline-size: calc(100% + 2 * var(--spacing-component-md));
-  margin-inline: calc(-1 * var(--spacing-component-md));
+  inline-size: calc(100% + 2 * var(--spacing-component-medium));
+  margin-inline: calc(-1 * var(--spacing-component-medium));
 }
 
 @media (hover: hover) {
@@ -321,9 +344,9 @@ button.superui-app-nav-bar__item {
 .superui-app-nav-bar__end {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   margin-inline-start: auto;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   flex-shrink: 0;
 }
 

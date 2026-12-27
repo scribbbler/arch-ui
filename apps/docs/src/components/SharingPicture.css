@@ -20,7 +20,7 @@
 }
 
 .docs-sharing__text {
-  margin-block: var(--spacing-component-lg) var(--spacing-layout-section-gap);
+  margin-block: var(--spacing-component-large) var(--spacing-layout-section-gap);
   font-size: var(--typography-scale-heading-large-font-size);
   line-height: var(--typography-scale-heading-large-line-height);
   color: var(--color-text-subtle);

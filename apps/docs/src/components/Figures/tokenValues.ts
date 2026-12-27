@@ -1,4 +1,4 @@
-/** `{ "spacing-component-xs": "4px" }`, which the build fills in (see site/page-pieces.js). */
+/** `{ "spacing-component-xsmall": "4px" }`, which the build fills in (see site/page-pieces.js). */
 export interface TokenValues {
   values: string;
 }

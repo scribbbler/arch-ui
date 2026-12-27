@@ -57,7 +57,7 @@
       "type": "(expandedItems: string[]) => void",
       "description": "Called when the set of expanded items changes. Receives indices of expanded items as string array."
     },
-    "size": {
+    "density": {
       "type": "'default' | 'compact'",
       "default": "default",
       "description": "'compact' has smaller text and less space, for settings and side panels."
@@ -118,8 +118,8 @@
     "motion-semantic-easing-default",
     "size-icon-large",
     "size-icon-medium",
-    "spacing-component-lg",
-    "spacing-component-xl",
+    "spacing-component-large",
+    "spacing-component-xlarge",
     "typography-emphasis-medium",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-line-height",

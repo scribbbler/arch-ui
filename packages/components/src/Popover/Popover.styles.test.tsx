@@ -32,8 +32,8 @@ describe('Popover styles', () => {
   });
 
   it.each([
-    { position: 'start', ltr: 'inset-inline-end', rtl: 'calc(-1 * var(--spacing-component-xs)) auto' },
-    { position: 'end', ltr: 'inset-inline-start', rtl: 'auto calc(-1 * var(--spacing-component-xs))' },
+    { position: 'start', ltr: 'inset-inline-end', rtl: 'calc(-1 * var(--spacing-component-xsmall)) auto' },
+    { position: 'end', ltr: 'inset-inline-start', rtl: 'auto calc(-1 * var(--spacing-component-xsmall))' },
   ] as const)('keeps the $position arrow next to the trigger in right-to-left pages', ({ position, ltr, rtl }) => {
     render(
       <Popover isOpen showArrow position={position} onClose={() => undefined} content="Details">
@@ -41,7 +41,7 @@ describe('Popover styles', () => {
       </Popover>
     );
     const arrow = document.querySelector('.superui-popover__arrow') as Element;
-    expect(resolveStyle(arrow, ltr)).toBe('calc(-1 * var(--spacing-component-xs))');
+    expect(resolveStyle(arrow, ltr)).toBe('calc(-1 * var(--spacing-component-xsmall))');
     document.documentElement.dir = 'rtl';
     expect(resolveStyle(arrow, 'inset-inline')).toBe(rtl);
     document.documentElement.removeAttribute('dir');
@@ -58,6 +58,6 @@ describe('Popover edge', () => {
     const line = 'var(--border-width-default) solid var(--popover-border)';
     expect(resolveStyle(screen.getByRole('dialog'), 'border')).toBe(line);
     expect(resolveStyle(document.querySelector('.superui-popover__arrow') as Element, 'border')).toBe(line);
-    expect(resolveStyle(screen.getByText('Details'), 'padding')).toBe('var(--spacing-component-lg)');
+    expect(resolveStyle(screen.getByText('Details'), 'padding')).toBe('var(--spacing-component-large)');
   });
 });

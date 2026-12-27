@@ -10,7 +10,7 @@ export default {
       <CardHeader>Team meeting</CardHeader>
       <CardBody>Friday, 14:00 to 15:00</CardBody>
       <CardFooter>
-        <Button size="compact">Join</Button>
+        <Button size="small">Join</Button>
       </CardFooter>
     </Card>
   ),

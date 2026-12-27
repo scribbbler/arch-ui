@@ -15,7 +15,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 <PageHeader />
@@ -24,7 +24,7 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <SectionHeading title="Recent projects" description="Opened in the last seven days." endEnhancer={<Button kind="secondary" size="compact">See all projects</Button>} />
+  <SectionHeading title="Recent projects" description="Opened in the last seven days." endEnhancer={<Button kind="secondary" size="small">See all projects</Button>} />
 </Demo>
 
 Use one above each section of a longer page. If a page has only one, its page title is enough.
@@ -58,7 +58,7 @@ Use it for something people need before they read on, like a deadline.
 Put one small button, icon or link at the end of the row. If there isn't room, it moves below the words.
 
 <Demo>
-  <SectionHeading title="Team members" endEnhancer={<Button kind="secondary" size="compact">Invite</Button>} />
+  <SectionHeading title="Team members" endEnhancer={<Button kind="secondary" size="small">Invite</Button>} />
 </Demo>
 
 ### Loading
@@ -156,7 +156,7 @@ export function RecentProjects({ onSeeAll }: { onSeeAll: () => void }) {
         title="Recent projects"
         description="Opened in the last seven days."
         endEnhancer={
-          <Button kind="secondary" size="compact" onClick={onSeeAll}>
+          <Button kind="secondary" size="small" onClick={onSeeAll}>
             See all projects
           </Button>
         }

@@ -23,8 +23,6 @@ export default [
         need: 'required',
         use: 'Holds one message.',
         find: '.superui-message-card',
-        side: 'start',
-        isGroup: true,
       },
       { name: 'Picture', need: 'optional', use: 'Sets the scene.', find: '.superui-message-card__image', side: 'end' },
       {
@@ -36,7 +34,7 @@ export default [
       },
       {
         name: 'Title',
-        need: 'recommended',
+        need: 'optional',
         use: 'Says it in a few words.',
         find: '.superui-message-card__heading',
         side: 'end',

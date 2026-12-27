@@ -55,13 +55,13 @@ describe('createTheme', () => {
     expect(theme.overrides).not.toHaveProperty('typography-family-code');
   });
 
-  it('maps baseRadius to both sm and md radius tokens', () => {
+  it('maps baseRadius to both small and medium radius tokens', () => {
     const theme = createTheme({
       colorScheme: 'light',
       primitives: { baseRadius: '8px' },
     });
-    expect(theme.overrides?.['radius-component-sm']).toBe('8px');
-    expect(theme.overrides?.['radius-component-md']).toBe('8px');
+    expect(theme.overrides?.['radius-component-small']).toBe('8px');
+    expect(theme.overrides?.['radius-component-medium']).toBe('8px');
   });
 
   it('allows direct overrides to take precedence over primitives', () => {
@@ -319,7 +319,7 @@ describe('ThemeProvider with applyToRoot', () => {
     expect(root).toHaveAttribute('data-accent', 'blue');
     expect(root).toHaveAttribute('data-density', 'compact');
     expect(root).not.toHaveClass('dark');
-    expect(root.style.getPropertyValue('--radius-component-md')).toBe('2px');
+    expect(root.style.getPropertyValue('--radius-component-medium')).toBe('2px');
 
     unmount();
     expect(root).toHaveAttribute('data-theme', 'dark');
@@ -327,7 +327,7 @@ describe('ThemeProvider with applyToRoot', () => {
     expect(root).not.toHaveAttribute('data-density');
     expect(root).toHaveClass('dark');
     expect(root).not.toHaveClass('superui-theme');
-    expect(root.style.getPropertyValue('--radius-component-md')).toBe('');
+    expect(root.style.getPropertyValue('--radius-component-medium')).toBe('');
   });
 
   const light = createTheme({ colorScheme: 'light', primitives: { baseRadius: '2px' } });
@@ -336,7 +336,7 @@ describe('ThemeProvider with applyToRoot', () => {
 
   /** Notes the look of the page at the moment a component inside would measure itself. */
   function Measures({ onMeasure }: { onMeasure: (look: (string | null)[]) => void }) {
-    useLayoutEffect(() => { onMeasure([...getLook(), root.style.getPropertyValue('--radius-component-md')]); });
+    useLayoutEffect(() => { onMeasure([...getLook(), root.style.getPropertyValue('--radius-component-medium')]); });
     return null;
   }
 
@@ -363,7 +363,7 @@ describe('ThemeProvider with applyToRoot', () => {
     expect(getLook()).toEqual(['light', null, null]);
     unmount();
     expect(getLook()).toEqual([null, null, null]);
-    expect(root.style.getPropertyValue('--radius-component-md')).toBe('');
+    expect(root.style.getPropertyValue('--radius-component-medium')).toBe('');
   });
 
   it('leaves the page alone when a section inside has its own look', () => {

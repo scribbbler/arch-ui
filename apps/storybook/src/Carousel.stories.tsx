@@ -16,10 +16,10 @@ const events = [
 const EventCard = ({ name, time }: { name: string; time: string }) => (
   <Card>
     <CardBody>
-      <Stack gap="spacing-component-sm">
+      <Stack gap="spacing-component-small">
         <Heading level={3} size="xsmall">{name}</Heading>
         <Paragraph size="small">{time}</Paragraph>
-        <Button size="compact" kind="secondary" aria-label={`Join ${name}`}>Join</Button>
+        <Button size="small" kind="secondary" aria-label={`Join ${name}`}>Join</Button>
       </Stack>
     </CardBody>
   </Card>
@@ -71,10 +71,10 @@ export const OneItem: Story = { args: { children: cards.slice(0, 1) } };
 const Controlled = () => {
   const [index, setIndex] = useState(0);
   return (
-    <Stack gap="spacing-component-lg">
-      <Inline gap="spacing-component-sm">
-        <Button size="compact" onClick={() => setIndex(0)}>Start of the week</Button>
-        <Button size="compact" kind="secondary" onClick={() => setIndex(5)}>Weekend</Button>
+    <Stack gap="spacing-component-large">
+      <Inline gap="spacing-component-small">
+        <Button size="small" onClick={() => setIndex(0)}>Start of the week</Button>
+        <Button size="small" kind="secondary" onClick={() => setIndex(5)}>Weekend</Button>
       </Inline>
       <Carousel label="Events this week" header={title} index={index} onIndexChange={setIndex}>
         {cards}

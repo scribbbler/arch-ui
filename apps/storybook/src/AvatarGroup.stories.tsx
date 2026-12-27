@@ -40,6 +40,7 @@ export const SizeLarge: Story = {
   render: () => <AvatarGroup max={3} size="large">{avatars('large')}</AvatarGroup>,
 };
 
-export const SizeExtraLarge: Story = {
+export const SizeXLarge: Story = {
+  name: 'Size XLarge',
   render: () => <AvatarGroup max={4} size="xlarge">{avatars('xlarge')}</AvatarGroup>,
 };

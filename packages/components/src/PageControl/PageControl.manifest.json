@@ -47,8 +47,8 @@
       "description": "Called when the user selects a different page dot."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Size of the dots: 4, 8 or 12 pixels."
     },
     "maxDots": {
@@ -108,11 +108,11 @@
     "page-control-dot-size-large",
     "page-control-gap",
     "radius-component-full",
-    "radius-component-lg",
+    "radius-component-large",
     "size-mark-small",
     "size-mark-xsmall",
     "size-scale-selected",
-    "spacing-component-md",
+    "spacing-component-medium",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-focus-offset"

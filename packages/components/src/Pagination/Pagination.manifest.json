@@ -43,8 +43,8 @@
       "description": "Called when the user navigates to a new page. Receives the target page number."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "compact",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "small",
       "description": "Size of the page buttons."
     },
     "shape": {
@@ -65,7 +65,7 @@
     "hasPagePicker": {
       "type": "boolean",
       "default": "false",
-      "description": "People pick the page from a list instead of numbers in a row."
+      "description": "People pick the page from a list instead of numbers in a row. When that doesn't fit on one line, the buttons to the first and last page go away, then the number of pages, and then the list itself: only the current page is left."
     },
     "pageSizes": {
       "type": "number[]",
@@ -123,9 +123,9 @@
     "size-icon-large",
     "size-icon-medium",
     "size-icon-xlarge",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xl",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "typography-scale-label-large-font-size",

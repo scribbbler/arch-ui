@@ -15,14 +15,14 @@ import { TreeView } from '../../../../packages/components/src/TreeView';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Files = () => {
   const [open, setOpen] = useState(['photos']);
   const [selected, setSelected] = useState('summer');
   const row = (id, label, more) => ({id, label, isExpanded: open.includes(id), ...more});
-  return <TreeView aria-label="Files" showGuides selectedId={selected} onSelect={setSelected} onToggle={(id) => setOpen(open.includes(id) ? open.filter((o) => o !== id) : [...open, id])} items={[row('photos', 'Photos', {children: [row('summer', 'Summer', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>}), row('team', 'Team', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>})]}), row('invoices', 'Invoices', {children: [row('march', 'March'), row('april', 'April')]})]} />;
+  return <TreeView aria-label="Files" showGuides selectedId={selected} onSelect={setSelected} onToggle={(id) => setOpen(open.includes(id) ? open.filter((o) => o !== id) : [...open, id])} items={[row('photos', 'Photos', {children: [row('summer', 'Summer', {endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button>}), row('team', 'Team', {endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button>})]}), row('invoices', 'Invoices', {children: [row('march', 'March'), row('april', 'April')]})]} />;
 };
 
 <PageHeader />
@@ -194,7 +194,7 @@ export function Files() {
 ### Row actions
 
 ```tsx
-{ id: 'summer', label: 'Summer', endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }
+{ id: 'summer', label: 'Summer', endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }
 ```
 
 ### Custom icons

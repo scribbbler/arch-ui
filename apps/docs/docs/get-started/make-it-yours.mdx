@@ -19,7 +19,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
 export const brandTheme = createTheme({name: 'My brand', colorScheme: 'light', primitives: {primaryColor: '#8a3b12', baseRadius: '12px'}});
-export const Actions = () => <Inline gap="spacing-component-md" align="center"><Button>Create project</Button><Button kind="secondary">Invite people</Button><Tag>Active</Tag></Inline>;
+export const Actions = () => <Inline gap="spacing-component-medium" align="center"><Button>Create project</Button><Button kind="secondary">Invite people</Button><Tag>Active</Tag></Inline>;
 
 <PageHeader />
 
@@ -57,7 +57,7 @@ Black and white do most of the work. Color shows people where to go next.
 
 A color that looks good on white can be hard to see on black. Look at both.
 
-<Sample><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-md" background="color-background-default" radius="radius-component-md"><Actions /></Box></ThemeProvider></Sample>
+<Sample><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-medium" background="color-background-default" radius="radius-component-medium"><Actions /></Box></ThemeProvider></Sample>
 
 ## Best practices
 
@@ -147,7 +147,7 @@ Set tokens in your own stylesheet, after ours. `@superuikit/tokens/brand-templat
 
 ```css
 :root {
-  --radius-component-sm: 12px;
+  --radius-component-small: 12px;
 }
 ```
 

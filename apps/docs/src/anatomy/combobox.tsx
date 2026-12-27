@@ -23,7 +23,6 @@ export default [
         need: 'required',
         use: 'The box people type in.',
         find: '.superui-combobox__control',
-        side: 'top',
       },
       {
         name: 'Input',

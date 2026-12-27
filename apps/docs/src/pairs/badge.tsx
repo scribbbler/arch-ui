@@ -8,8 +8,8 @@ export default [
   {
     do: {
       show: () => (
-        <Stack gap="spacing-component-sm">
-          <Inline gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
+          <Inline gap="spacing-component-small">
             Messages <Badge variant="info">New</Badge>
           </Inline>
           <span>Tasks</span>
@@ -20,14 +20,14 @@ export default [
     },
     dont: {
       show: () => (
-        <Stack gap="spacing-component-sm">
-          <Inline gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
+          <Inline gap="spacing-component-small">
             Messages <Badge variant="info">New</Badge>
           </Inline>
-          <Inline gap="spacing-component-sm">
+          <Inline gap="spacing-component-small">
             Tasks <Badge variant="info">New</Badge>
           </Inline>
-          <Inline gap="spacing-component-sm">
+          <Inline gap="spacing-component-small">
             Files <Badge variant="info">New</Badge>
           </Inline>
         </Stack>

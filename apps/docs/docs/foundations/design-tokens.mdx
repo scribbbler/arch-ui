@@ -27,7 +27,7 @@ export const names = [
 
 export const brown = createTheme({ name: 'Brown', colorScheme: 'light', overrides: { 'color-action-primary': '#8a3b12' } });
 
-export const Actions = () => <Inline gap="spacing-component-md"><Button>Publish</Button><Button>Invite people</Button><Tag>In review</Tag></Inline>;
+export const Actions = () => <Inline gap="spacing-component-medium"><Button>Publish</Button><Button>Invite people</Button><Tag>In review</Tag></Inline>;
 
 <PageHeader />
 
@@ -84,10 +84,10 @@ Don't use the color for danger because you like red. When it changes one day, yo
 @import '@superuikit/tokens/css';
 
 .project-note {
-  padding: var(--spacing-component-lg);
+  padding: var(--spacing-component-large);
   color: var(--color-text-default);
   background: var(--color-background-subtle);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
 }
 ```
 
@@ -103,7 +103,7 @@ Don't use the color for danger because you like red. When it changes one day, yo
 | Type | Example |
 |------|---------|
 | Primitive | `color-gray-100`, `spacing-16` |
-| Semantic | `color-background-subtle`, `spacing-component-lg` |
+| Semantic | `color-background-subtle`, `spacing-component-large` |
 | Component | `button-radius`, `card-border` |
 
 A component name points to a semantic one, and that points to a primitive one:

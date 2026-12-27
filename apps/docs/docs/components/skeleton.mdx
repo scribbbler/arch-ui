@@ -16,7 +16,7 @@ import { Skeleton, SkeletonGroup } from '../../../../packages/components/src/Ske
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Cards = () => {
@@ -27,7 +27,7 @@ export const Cards = () => {
         <img src={useBaseUrl('/img/components/landscape.svg')} alt="A lake with mountains behind it" style={{display: 'block', inlineSize: '100%', blockSize: 120, objectFit: 'cover'}} />
         <div style={{marginBlockStart: 'var(--spacing-16)'}}>A weekend at the lake. 12 photos, shared by Mei Tanaka.</div>
       </SkeletonGroup>
-      <Button size="compact" kind="secondary" onClick={() => setIsLoading(!isLoading)}>{isLoading ? 'Finish loading' : 'Load again'}</Button>
+      <Button size="small" kind="secondary" onClick={() => setIsLoading(!isLoading)}>{isLoading ? 'Finish loading' : 'Load again'}</Button>
     </div>
   );
 };

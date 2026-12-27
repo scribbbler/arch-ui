@@ -104,8 +104,8 @@ describe('RadioV2 — defaultChecked', () => {
     const user = userEvent.setup();
     render(
       <>
-        <RadioV2 name="size" value="sm" label="Small" defaultChecked />
-        <RadioV2 name="size" value="lg" label="Large" />
+        <RadioV2 name="size" value="small" label="Small" defaultChecked />
+        <RadioV2 name="size" value="large" label="Large" />
       </>
     );
     const [small, large] = screen.getAllByRole('radio');

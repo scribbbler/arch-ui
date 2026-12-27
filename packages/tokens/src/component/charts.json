@@ -51,7 +51,7 @@
       "$description": "Space between shapes that touch"
     },
     "bar-radius": {
-      "$value": "{radius.component.sm}",
+      "$value": "{radius.component.small}",
       "$type": "dimension"
     },
     "bar-max-size": {
@@ -130,11 +130,11 @@
       "$type": "color"
     },
     "details-radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "details-shadow": {
-      "$value": "{shadow.component.md}",
+      "$value": "{shadow.component.medium}",
       "$type": "shadow"
     },
     "details-max-width": {

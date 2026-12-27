@@ -20,7 +20,6 @@ export default [
         need: 'required',
         use: 'Shows on top of the page for a while.',
         find: '.superui-toast',
-        side: 'top',
       },
       {
         name: 'Icon',
@@ -39,7 +38,7 @@ export default [
       },
       {
         name: 'Close button',
-        need: 'recommended',
+        need: 'optional',
         use: 'Puts the message away.',
         find: '.superui-toast__close',
         side: 'end',

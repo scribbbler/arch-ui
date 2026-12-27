@@ -16,6 +16,7 @@ const OLD_TABS = { use: 'usage', build: 'code' };
 /** Headings under "Build it" that had the same name as one under "Use it", or have it now. */
 const OLD_CODE_HEADINGS = {
   accessibility: [
+    'accessibility-implementation',
     'keyboard-and-screen-readers',
     'screen-readers',
     'contrast',
@@ -31,13 +32,15 @@ const getTab = (value) => OLD_TABS[value] ?? value;
 
 /**
  * The heading on this page for one in an address. An old "Pick a button" is under "Types" now.
- * `pathname` says which page it is, such as `/components/alert/`.
+ * `oldTab` is the tab in the address, and `pathname` says which page it is, such as
+ * `/components/alert/`.
  */
 function getHeadingId(id, oldTab, hasHeading, pathname = '') {
   const own = oldTab === 'build' ? OLD_CODE_HEADINGS[id] : undefined;
   const page = pathname.match(/\/components\/([^/]+)/)?.[1];
-  const onPage = OLD_COMPONENT_HEADINGS[page]?.find(([old]) => old === id)?.slice(1);
-  const wanted = [...(own ?? []), id, ...(onPage ?? []), ...(OLD_HEADINGS[id] ?? []), ...(id.startsWith('pick-') ? ['types'] : [])];
+  const findOnPage = (name) => OLD_COMPONENT_HEADINGS[page]?.find(([old]) => old === name)?.slice(1) ?? [];
+  const onPage = findOnPage(id);
+  const wanted = [...(own ?? []), ...findOnPage(`${getTab(oldTab) ?? PAGE_TABS[0].value}/${id}`), id, ...onPage, ...(OLD_HEADINGS[id] ?? []), ...(id.startsWith('pick-') ? ['types'] : [])];
   return wanted.find(hasHeading) ?? id;
 }
 

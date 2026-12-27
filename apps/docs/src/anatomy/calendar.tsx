@@ -42,7 +42,7 @@ export default [
       },
       {
         name: 'Selected day',
-        need: 'required',
+        need: 'optional',
         use: 'The day people chose.',
         find: '[aria-selected="true"]',
         side: 'end',

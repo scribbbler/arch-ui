@@ -25,12 +25,11 @@ export default [
         need: 'required',
         use: 'The whole tile can be pressed.',
         find: '.superui-tile',
-        side: 'top',
       },
       { name: 'Media', need: 'optional', use: 'A picture or an icon.', find: '.superui-tile__media', side: 'start' },
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what the choice is.',
         find: '.superui-tile__label',
         side: 'top',

@@ -66,7 +66,7 @@ export function Speeds({ values }: TokenValues): React.ReactElement {
           );
         })}
         <div className="docs-speeds__action">
-          <Button size="compact" onClick={() => setIsMoved(!isMoved)}>
+          <Button size="small" onClick={() => setIsMoved(!isMoved)}>
             Move them
           </Button>
         </div>

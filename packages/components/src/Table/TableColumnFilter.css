@@ -3,23 +3,23 @@
 
 /* Taller than the words beside it, but the header stays as high as without it. */
 .superui-button.superui-table-filter {
-  margin-block: calc(-1 * var(--spacing-component-xs));
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
   font-variant-numeric: tabular-nums;
 }
 
 /* The class is written twice, so this wins over Button's own size for icons, also beside the number. */
-.superui-button.superui-table-filter.superui-table-filter.superui-button--mini svg {
+.superui-button.superui-table-filter.superui-table-filter.superui-button--xsmall svg {
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
 }
 
 .superui-table-filter__panel {
   display: grid;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   box-sizing: border-box;
   inline-size: var(--size-container-xsmall);
   max-inline-size: 100%;
-  padding: var(--spacing-component-lg);
+  padding: var(--spacing-component-large);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
@@ -33,9 +33,9 @@
    keeps the focus ring of a checkbox whole. */
 .superui-table-filter__list {
   display: grid;
-  gap: var(--spacing-component-sm);
-  margin: calc(-1 * var(--spacing-component-xs));
-  padding: var(--spacing-component-xs);
+  gap: var(--spacing-component-small);
+  margin: calc(-1 * var(--spacing-component-xsmall));
+  padding: var(--spacing-component-xsmall);
 }
 
 /* The shadow says there is more. */
@@ -59,7 +59,7 @@
 
 .superui-table-filter__actions {
   display: flex;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-button.superui-table-filter__done {

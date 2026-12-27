@@ -10,7 +10,7 @@ function isBroken(list: HTMLElement): boolean {
 }
 
 /**
- * How many times to leave out page numbers, so the row stays on one line. It starts again from 0
+ * How many times to leave something out, such as page numbers, so the row stays on one line. It starts again from 0
  * when `contents` changes, and when the element around the component gets another width.
  */
 export function useFewerPages(contents: string, most: number): [RefObject<HTMLOListElement | null>, number] {

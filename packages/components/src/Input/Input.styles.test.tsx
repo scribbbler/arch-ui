@@ -67,7 +67,7 @@ describe('Input styles', () => {
     }
   });
 
-  it.each(['xs', 'sm', 'md', 'lg'] as const)('has a skeleton as tall as the %s field', (size) => {
+  it.each(['xsmall', 'small', 'medium', 'large'] as const)('has a skeleton as tall as the %s field', (size) => {
     const height = resolveStyle(renderField({ size }), 'block-size');
     const { container } = render(<Input aria-label="Field" size={size} preloading />);
     const wrapper = container.firstElementChild as HTMLElement;

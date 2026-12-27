@@ -39,7 +39,7 @@ export const Disabled: Story = {
 export const WithContent: Story = {
   args: {
     children: (
-      <Stack gap="spacing-component-xs">
+      <Stack gap="spacing-component-xsmall">
         <strong>Gift wrap</strong>
         <span>We wrap everything in brown paper and add a card with your words.</span>
       </Stack>
@@ -75,7 +75,7 @@ export const Loading: Story = { args: { label: 'Saving', loading: true, onClick:
 
 export const Alignment: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-medium)' }}>
       {(['start', 'center', 'end'] as const).map((align) => (
         <Tile key={align} align={align} label="Share" description="Send a link" media={<ArrowForwardIcon />} mediaPlacement="top" onClick={() => {}} />
       ))}
@@ -85,7 +85,7 @@ export const Alignment: Story = {
 
 export const EndContent: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-medium)' }}>
       <Tile label="See the report" href="#tile" endContent={<ArrowForwardIcon />} />
       <Tile label="Share" description="Send a link" onClick={() => {}} endContent={<Tag size="xsmall">New</Tag>} />
     </div>

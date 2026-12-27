@@ -1,17 +1,14 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useId, useLayoutEffect, useRef, useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { findPart } from './findPart';
-import { keepApart } from './keepApart';
-import { placeLabels, type Placed, type Rect } from './placeLabels';
-import type { AnatomyDrawing, AnatomyPart, Area, Side } from './types';
+import { partOutlines, placeLabels, type Placed, type Pointer, type Rect } from './placeLabels';
+import { NEED_WORDS } from './NumberKey';
+import type { AnatomyDrawing, AnatomyPart, Area, Need, Side } from './types';
 
 /* The server has no layout to measure, and warns about it. */
 const useBrowserLayoutEffect = typeof window === 'undefined' ? () => undefined : useLayoutEffect;
 
-const NAME_HEIGHT = 18;
-/** A name, and the line below it when there is one. */
-const getLabelHeight = ({ need, detail }: DrawnPart) => (need || detail ? 2 : 1) * NAME_HEIGHT;
-const MARKER_SIZE = 24;
+const MARKER_SIZE = 20;
 
 const ANCHORS: Record<Side, 'middle' | 'end' | 'start'> = {
   top: 'middle',
@@ -21,9 +18,17 @@ const ANCHORS: Record<Side, 'middle' | 'end' | 'start'> = {
 };
 
 interface Layout {
-  /** The outline of each part, unless it has a bracket. */
+  /** The outline of each part, or the edge of a size. */
   outlines: string[];
+  /** The space that a size is of. */
+  areas: string[];
   labels: Placed[];
+  /** The dark surface, where the lines are light. */
+  dark?: Rect & { radius: number };
+  /** The top of the component, for the words above the names. */
+  top: number;
+  /** The height of one line of a label. */
+  lineHeight: number;
 }
 
 function join(rects: Rect[]): Rect {
@@ -50,43 +55,59 @@ const grow = ({ left, top, right, bottom }: Rect, by: number): Rect => ({
   bottom: bottom + by,
 });
 
-/** The space between a part and its outline, so the line never touches its edge or its words. */
-const ROOM = 4;
-/** What a part around other parts gets on top of that, so their outlines fit inside its own. */
-const ROOM_AROUND = 3;
-/** How far the line goes into a part that is joined to the next one. */
-const REACH_INSIDE = 7;
-
 const getZoom = (element: Element) => (element as Element & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
 
-/** The element has a look of its own: a fill, a border, a shadow or a picture. */
-function isSeen(element: Element): boolean {
-  const { backgroundColor, borderTopWidth, boxShadow } = getComputedStyle(element);
-  return (
-    element.matches('button, img, svg, svg *') ||
-    !/^(transparent|rgba\(.*, 0\))$/.test(backgroundColor) ||
-    parseFloat(borderTopWidth) > 0 ||
-    boxShadow !== 'none'
-  );
+/** How wide the words in a field are. They are no element, so nothing else knows. */
+function measureWords(field: HTMLInputElement, font: string): number {
+  const context = document.createElement('canvas').getContext('2d');
+  if (!context) return 0;
+  context.font = font;
+  return context.measureText(field.value || field.placeholder).width;
 }
 
-/**
- * What people see of an element: its box, or only what is in it when it has no look of its own.
- * A title fills its row, and an outline as wide as the row would say little.
- */
-function getSeenRect(element: Element): Rect {
-  if (isSeen(element) || element.matches('input, textarea, select')) return element.getBoundingClientRect();
+/** A line of text takes the whole width, but people only see its words. */
+function fitText(element: Element, outline: AnatomyPart['outline']): Rect {
+  const box: Rect = element.getBoundingClientRect();
+  if (outline === 'box') return box;
+  const style = getComputedStyle(element);
+  const read = (name: string) => (parseFloat(style.getPropertyValue(name)) || 0) * getZoom(element);
+  if (outline !== 'words') {
+    const isText = Array.from(element.childNodes).every((node) => node.nodeType === Node.TEXT_NODE);
+    if (!isText || !element.textContent?.trim()) return box;
+    if (style.backgroundColor !== 'rgba(0, 0, 0, 0)' || read('border-left-width')) return box;
+  }
+  if (element instanceof HTMLInputElement) {
+    const left = box.left + read('border-left-width') + read('padding-left');
+    const right = box.right - read('border-right-width') - read('padding-right');
+    const free = Math.max(0, right - left - measureWords(element, style.font) * getZoom(element));
+    const before = { center: free / 2, end: free, right: free }[style.textAlign] ?? 0;
+    const middle = (box.top + box.bottom) / 2;
+    const half = read('line-height') / 2 || (box.bottom - box.top) / 2;
+    return meet(box, {
+      left: left + before,
+      right: right - free + before,
+      top: middle - half,
+      bottom: middle + half,
+    });
+  }
   const range = document.createRange();
   range.selectNodeContents(element);
-  const { left, top, right, bottom, width } = range.getBoundingClientRect();
-  if (!width) return element.getBoundingClientRect();
-  const inked = { left, top, right, bottom };
-  return getComputedStyle(element).overflowX === 'visible' ? inked : meet(inked, element.getBoundingClientRect());
+  /* Beside an icon, only the words count. */
+  const texts = Array.from(element.childNodes).filter((node) => node instanceof Text && node.data.trim());
+  if (texts.length) {
+    range.setStartBefore(texts[0]);
+    range.setEndAfter(texts[texts.length - 1]);
+  }
+  const words = range.getBoundingClientRect();
+  /* The words are lower than their line. */
+  const [line] = Array.from(range.getClientRects());
+  const lead = Math.max(0, (read('line-height') - line.height) / 2);
+  return meet(box, { left: words.left, right: words.right, top: words.top - lead, bottom: words.bottom + lead });
 }
 
 /** Leaves out what an element around it cuts off, such as the empty end of a bar. */
-function clip(rect: Rect, element: Element, stage: Element): Rect {
-  let clipped = rect;
+function clip(element: Element, stage: Element, outline: AnatomyPart['outline']): Rect {
+  let clipped = fitText(element, outline);
   for (let at = element.parentElement; at && at !== stage; at = at.parentElement) {
     if (getComputedStyle(at).overflowX === 'visible') continue;
     clipped = meet(clipped, at.getBoundingClientRect());
@@ -94,80 +115,43 @@ function clip(rect: Rect, element: Element, stage: Element): Rect {
   return clipped;
 }
 
-interface Thing {
-  node: Node;
-  ink: Rect;
-}
+/** On whole pixels, so a thin line is sharp. */
+const sharpen = ({ left, top, right, bottom }: Rect): Rect => ({
+  left: Math.round(left) + 0.5,
+  top: Math.round(top) + 0.5,
+  right: Math.round(right) - 0.5,
+  bottom: Math.round(bottom) - 0.5,
+});
 
-/**
- * Every line of text and every box in the component, as close around it as we can tell. A line of
- * text has empty space above its letters, a fifth of their size, and much less below.
- */
-function listThings(stage: Element): Thing[] {
-  const things: Thing[] = [];
-  const add = (node: Node, element: Element, rect: Rect) => {
-    const ink = clip(rect, element, stage);
-    if (ink.right - ink.left > 2 && ink.bottom - ink.top > 2) things.push({ node, ink });
-  };
-  for (const element of Array.from(stage.querySelectorAll('*'))) {
-    if (element.matches('svg *') || getComputedStyle(element).visibility === 'hidden') continue;
-    if (isSeen(element) || element.matches('input, textarea, select'))
-      add(element, element, element.getBoundingClientRect());
-    for (const node of Array.from(element.childNodes)) {
-      if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      const { left, top, right, bottom } = range.getBoundingClientRect();
-      const lines = Math.max(range.getClientRects().length, 1);
-      const size = parseFloat(getComputedStyle(element).fontSize) * getZoom(element);
-      const air = Math.min(size / 5, (bottom - top) / lines / 4);
-      add(node, element, { left, top: top + air, right, bottom: bottom - air / 6 });
-    }
-  }
-  return things;
-}
-
-/** The four corners, in the order of `border-radius`: which sides meet there. */
-const CORNERS = [
-  ['TopLeft', 'left', 'top'],
-  ['TopRight', 'right', 'top'],
-  ['BottomRight', 'right', 'bottom'],
-  ['BottomLeft', 'left', 'bottom'],
-] as const;
-
-/**
- * How round each corner of an element is. A picture at the edge of a card has square corners, but
- * the card cuts them off, so the roundest corner in the same place counts.
- */
-function getRadii(element: Element, stage: Element): number[] {
-  const own = element.getBoundingClientRect();
-  return CORNERS.map(([corner, side, end]) => {
-    let radius = 0;
-    for (let at: Element | null = element; at && at !== stage; at = at.parentElement) {
-      const rect = at.getBoundingClientRect();
-      if (Math.abs(rect[side] - own[side]) > ROOM || Math.abs(rect[end] - own[end]) > ROOM) break;
-      const value = getComputedStyle(at)[`border${corner}Radius`].split(' ')[0];
-      radius = Math.max(
-        radius,
-        value.endsWith('%') ? (parseFloat(value) / 100) * rect.width : parseFloat(value) * getZoom(at) || 0,
-      );
-    }
-    return Math.min(radius, own.width / 2, own.height / 2);
-  });
-}
-
-function drawOutline({ left, top, right, bottom }: Rect, [a, b, c, d]: number[]): string {
-  const arc = (radius: number, x: number, y: number) => `A${radius} ${radius} 0 0 1 ${x} ${y}`;
-  return (
-    `M${left + a} ${top}H${right - b}${arc(b, right, top + b)}V${bottom - c}${arc(c, right - c, bottom)}` +
-    `H${left + d}${arc(d, left, bottom - d)}V${top + a}${arc(a, left + a, top)}Z`
-  );
-}
+const drawBox = ({ left, top, right, bottom }: Rect) => `M${left} ${top}H${right}V${bottom}H${left}Z`;
 
 /** A part of the drawing: one of the component, or one of its sizes. */
-export type DrawnPart = Omit<AnatomyPart, 'use'>;
+export type DrawnPart = Omit<AnatomyPart, 'use' | 'need'> & {
+  need?: Need;
+  /** Marks a space or a size of the part, instead of its outline. */
+  area?: Area;
+  /** A size, under the name. */
+  detail?: string;
+  /** Two lines under each other in the place of the name, each with its own number. */
+  lines?: string[];
+};
+type MarkedPart = DrawnPart & { side: Side };
 
-const isBracket = ({ isGroup, area }: DrawnPart) => isGroup || area === 'height' || area === 'width';
+const isMarked = (part: DrawnPart): part is MarkedPart => Boolean(part.side);
+/** Empty space has a tint and only its number beside it. */
+const isSpace = ({ area }: DrawnPart) =>
+  area !== undefined && !['height', 'width', 'corner', 'whole', 'text'].includes(area);
+/** The lines of its label: the name with a word or a size under it, or only the number of a space. */
+const getWords = (part: DrawnPart): string[] => {
+  if (part.lines) return part.lines;
+  if (part.need) return [part.name, NEED_WORDS[part.need]];
+  if (isSpace(part)) return [part.detail ?? part.name];
+  return part.detail ? [part.name, part.detail] : [part.name];
+};
+const getPointer = (part: DrawnPart): Pointer => {
+  if (part.isGroup || part.area === 'height' || part.area === 'width') return part.lines ? 'measure' : 'bar';
+  return isSpace(part) && !part.lines ? 'none' : 'line';
+};
 
 /** Where a size is: the strip of space on one side, the space up to the next part, or a corner. */
 function getArea(element: Element, area: Area): Rect {
@@ -197,7 +181,7 @@ function getArea(element: Element, area: Area): Rect {
   }
   if (area === 'corner') {
     const radius = Math.min(parseFloat(style.borderTopLeftRadius) * zoom, (bottom - top) / 2);
-    return { left, top, right: left + radius, bottom: top + radius };
+    return { left, top, right: left + 2 * radius, bottom: top + 2 * radius };
   }
   if (area === 'top') return { left, top, right, bottom: top + inside('Top') };
   if (area === 'bottom') return { left, top: bottom - inside('Bottom'), right, bottom };
@@ -210,135 +194,255 @@ function getArea(element: Element, area: Area): Rect {
   return { left, top, right, bottom };
 }
 
-function drawArea({ left, top, right, bottom }: Rect, area: Area): string {
-  if (area === 'corner') return `M${left} ${bottom}A${right - left} ${bottom - top} 0 0 1 ${right} ${top}`;
-  /* The edge lies inside the space, so it never touches what is next to it. */
-  return `M${left + 1} ${top + 1}H${right - 1}V${bottom - 1}H${left + 1}Z`;
+/** The same for a picture of one size: only the padding, without the border, and a few more places. */
+function getExactArea(element: Element, area: Area): Rect {
+  const box = element.getBoundingClientRect();
+  const style = getComputedStyle(element);
+  const zoom = getZoom(element);
+  const read = (name: string) => (parseFloat(style.getPropertyValue(name)) || 0) * zoom;
+  const { left, top, right, bottom } = {
+    left: box.left + read('border-left-width'),
+    top: box.top + read('border-top-width'),
+    right: box.right - read('border-right-width'),
+    bottom: box.bottom - read('border-bottom-width'),
+  };
+  if (area === 'start') return { left, top: box.top, right: left + read('padding-left'), bottom: box.bottom };
+  if (area === 'end') return { left: right - read('padding-right'), top: box.top, right, bottom: box.bottom };
+  if (area === 'text') {
+    const middle = (top + bottom) / 2;
+    const half = read('line-height') / 2;
+    return {
+      left: left + read('padding-left'),
+      top: middle - half,
+      right: right - read('padding-right'),
+      bottom: middle + half,
+    };
+  }
+  if (area === 'after') {
+    const around = (element.parentElement ?? element).getBoundingClientRect();
+    return { left: box.right, top: around.top, right: around.right, bottom: around.bottom };
+  }
+  if (area === 'rest') {
+    const next = (element.nextElementSibling ?? element).getBoundingClientRect();
+    const width = read('padding-right') - (box.right - next.left);
+    return { left: next.left - width, top: box.top, right: next.left, bottom: box.bottom };
+  }
+  if (area === 'corner') {
+    const radius = Math.min(read('border-top-right-radius'), box.height / 2);
+    return { left: box.right - radius, top: box.top, right: box.right, bottom: box.top + radius };
+  }
+  return getArea(element, area);
 }
 
-function measure(box: HTMLElement, parts: DrawnPart[]): Layout | undefined {
+/** From the corner to the bracket around it, and how long the two ends of the bracket are. */
+const BRACKET_ROOM = 5;
+const BRACKET_END = 3;
+/** The middle of a quarter of a circle, as a part of its radius. */
+const HALF_WAY = Math.SQRT1_2;
+
+/** A line along the round part of the corner, and no longer, a little outside of it. */
+function drawBracket({ left, top, right }: Rect): string {
+  const radius = right - left + BRACKET_ROOM;
+  return (
+    `M${left} ${top - BRACKET_ROOM + BRACKET_END}v${-BRACKET_END}` +
+    `a${radius} ${radius} 0 0 1 ${radius} ${radius}h${-BRACKET_END}`
+  );
+}
+
+/** The point of that line that is nearest to the name. */
+function getBracketMiddle({ left, right, bottom }: Rect): Rect {
+  const away = (right - left + BRACKET_ROOM) * HALF_WAY;
+  return { left: left + away, right: left + away, top: bottom - away - 1, bottom: bottom - away + 1 };
+}
+
+/** The circle that the corner is a piece of. */
+function drawCorner({ left, top, right }: Rect): string {
+  const size = right - left;
+  return `M${left} ${top + size / 2}a${size / 2} ${size / 2} 0 1 0 ${size} 0a${size / 2} ${size / 2} 0 1 0 ${-size} 0Z`;
+}
+
+function measure(box: HTMLElement, parts: MarkedPart[], isAtEdge: boolean, darkPart?: string): Layout | undefined {
   const stage = box.querySelector('.docs-anatomy__stage');
   const origin = box.getBoundingClientRect();
   if (!stage || !origin.width) return undefined;
-  const isNarrow = getComputedStyle(box).getPropertyValue('--docs-anatomy-narrow').trim() === '1';
+  const style = getComputedStyle(box);
+  const look = (name: string) => parseFloat(style.getPropertyValue(`--docs-anatomy-${name}`)) || 0;
+  const hasNumbers = box.classList.contains(NUMBERS);
+  const names = Array.from(box.querySelectorAll<SVGGElement>('.docs-anatomy__label'));
+  const lineHeight = Math.round(parseFloat(getComputedStyle(names[0]).fontSize) * 1.35);
+  const room = look('room');
+
   const toRect = ({ left, top, right, bottom }: Rect): Rect => ({
     left: left - origin.left,
     top: top - origin.top,
     right: right - origin.left,
     bottom: bottom - origin.top,
   });
-  const found = parts.map((part) => findPart(stage, part));
-  /* How many outlines lie inside this one, one around the other. */
-  const isAround = (outer: Element[], inner: Element[]) =>
-    outer.some((element) => inner.some((other) => element !== other && element.contains(other)));
-  const isDrawn = ({ isGroup, isJoined }: DrawnPart) => !isGroup && !isJoined;
-  const getLevel = (elements: Element[]): number =>
-    Math.max(
-      0,
-      ...found
-        .filter((other, index) => isDrawn(parts[index]) && isAround(elements, other))
-        .map((other) => getLevel(other) + 1),
-    );
-  const room = found.map((elements) => ROOM + getLevel(elements) * ROOM_AROUND);
-  const things = listThings(stage);
-  const rects = found.map((elements, index) => {
+  const found = parts.map((part) => {
+    const elements = findPart(stage, part);
     if (!elements.length) return undefined;
-    const box = join(elements.map((element) => clip(getSeenRect(element), element, stage)));
-    if (parts[index].isGroup) return toRect(grow(box, ROOM));
-    const { area } = parts[index];
-    if (area) return toRect(getArea(elements[0], area));
-    if (parts[index].isJoined) {
-      return toRect(grow(box, -Math.min(REACH_INSIDE, (box.right - box.left) / 2, (box.bottom - box.top) / 2)));
+    if (part.lines && part.area) {
+      const area = toRect(getExactArea(elements[0], part.area));
+      return part.area === 'whole' || part.area === 'text' ? sharpen(area) : area;
     }
-    const outline = grow(box, room[index]);
-    const own = things.filter(({ node }) => elements.some((element) => element.contains(node)));
-    const others = things.filter(
-      ({ node }) => !elements.some((element) => element.contains(node) || node.contains(element)),
-    );
-    const ink = own.length ? join(own.map((thing) => thing.ink)) : box;
-    return toRect(
-      keepApart(
-        outline,
-        ink,
-        others.map((thing) => thing.ink),
-      ),
-    );
+    if (part.area) return toRect(getArea(elements[0], part.area));
+    const box = toRect(join(elements.map((element) => clip(element, stage, part.outline))));
+    if (part.isGroup || part.isJoined || isAtEdge) return box;
+    return sharpen(grow(box, room));
   });
-  const outlines = rects.map((rect, index) => {
-    if (!rect || !isDrawn(parts[index]) || isBracket(parts[index])) return '';
-    const { area } = parts[index];
-    if (area) return drawArea(rect, area);
-    const elements = found[index];
-    if (elements.length !== 1 || !isSeen(elements[0])) {
-      return drawOutline(
-        rect,
-        CORNERS.map(() => ROOM),
-      );
-    }
-    return drawOutline(
-      rect,
-      getRadii(elements[0], stage).map((radius) => radius && radius + room[index]),
-    );
-  });
+  const hasOutline = (part: MarkedPart) => !isAtEdge && !part.isJoined && !part.area && getPointer(part) === 'line';
+  const parted = partOutlines(
+    found.map((rect, index) => (hasOutline(parts[index]) ? rect : undefined)),
+    look('outline-gap'),
+  );
+  const rects = found.map((rect, index) => parted[index] ?? rect);
   /* A part can stick out of the component, such as a list that is open. */
   const component = join([
     ...Array.from(stage.children, (child) => toRect(child.getBoundingClientRect())),
     ...rects.filter((rect): rect is Rect => Boolean(rect)),
   ]);
-  const names = Array.from(box.querySelectorAll<SVGGElement>('.docs-anatomy__label'));
-  const items = parts.map((part, index) => ({
-    side: (isNarrow && part.narrowSide) || part.side,
-    isGroup: isBracket(part),
-    rect: rects[index] ?? component,
-    width: isNarrow ? MARKER_SIZE : names[index].getBBox().width,
-    height: isNarrow ? MARKER_SIZE : getLabelHeight(part),
-  }));
-  const labels = placeLabels(
-    items,
-    component,
-    isNarrow ? { reach: 14, rowGap: 4, columnGap: 4 } : { reach: 32, rowGap: 28, columnGap: 12 },
-  );
-  return { outlines, labels };
+
+  const outlines = rects.map((rect, index) => {
+    const part = parts[index];
+    if (!rect || isAtEdge || part.isJoined || getPointer(part) !== 'line' || isSpace(part)) return '';
+    if (part.area === 'corner' && part.lines) return drawBracket(rect);
+    return part.area === 'corner' ? drawCorner(rect) : drawBox(rect);
+  });
+  const areas = rects.map((rect, index) => {
+    if (!rect || !parts[index].area) return '';
+    if (isSpace(parts[index])) return drawBox(rect);
+    return parts[index].area === 'corner' && !parts[index].lines ? drawCorner(rect) : '';
+  });
+
+  const items = parts.map((part, index) => {
+    const side = (isNarrow(box) && part.narrowSide) || part.side;
+    const outline = rects[index] ?? component;
+    const rect = part.lines && part.area === 'corner' ? getBracketMiddle(outline) : outline;
+    const isAcross = side === 'top' || side === 'bottom';
+    /* Into the middle of a part that has no outline, and from the edge when the parts have no outlines. */
+    const middle = isAcross ? (rect.top + rect.bottom) / 2 : (rect.left + rect.right) / 2;
+    const into = isAcross ? { top: middle, bottom: middle } : { left: middle, right: middle };
+    const across = isAcross
+      ? { top: component.top, bottom: component.bottom }
+      : { left: component.left, right: component.right };
+    return {
+      side,
+      pointer: getPointer(part),
+      isSliding: isSpace(part),
+      rect: { ...rect, ...(part.isJoined ? into : {}), ...(isAtEdge ? across : {}) },
+      width: hasNumbers ? MARKER_SIZE : names[index].getBBox().width,
+      height: hasNumbers ? MARKER_SIZE : getWords(part).length * lineHeight,
+    };
+  });
+  const labels = placeLabels(items, component, {
+    reach: look('reach'),
+    air: hasNumbers ? 0 : look('air'),
+    rowGap: hasNumbers ? 4 : look('name-gap'),
+    columnGap: hasNumbers ? 4 : 6,
+  });
+  const surface = darkPart && stage.querySelector(darkPart);
+  const dark = surface
+    ? {
+        ...toRect(surface.getBoundingClientRect()),
+        radius: parseFloat(getComputedStyle(surface).borderTopLeftRadius) * getZoom(surface),
+      }
+    : undefined;
+  return { outlines, areas, labels, dark, top: component.top, lineHeight };
 }
 
-/** Where the words of a label start: above, below or beside the end of the line. */
-const getNameTop = (side: Side, y: number, height: number) =>
-  ({ top: y - height, bottom: y, start: y - height / 2, end: y - height / 2 })[side];
+/** Under this width the names on a phone get their sides from `narrowSide`. The CSS has the same number. */
+const NARROW = 600;
+/** The room for the whole picture counts, as two drawings can share it. */
+const isNarrow = (box: HTMLElement) => (box.closest('.docs-anatomy') ?? box).clientWidth < NARROW;
+const NUMBERS = 'docs-anatomy__drawing--numbers';
+
+/** On a phone every picture of a size has numbers, also a small one, so all of them look the same. */
+const needsNumbers = (box: HTMLElement, parts: MarkedPart[], isWanted: boolean) =>
+  isNarrow(box) && (isWanted || parts.some(({ lines }) => lines));
+
+/** The names are inside the panel, and there is enough room left for the component. */
+function hasRoom(box: HTMLElement, parts: MarkedPart[], layout: Layout, isFluid: boolean): boolean {
+  const stage = box.querySelector<HTMLElement>('.docs-anatomy__stage');
+  if (!stage) return true;
+  const least = parseFloat(getComputedStyle(box).getPropertyValue('--docs-anatomy-least')) || 0;
+  if (isFluid && stage.getBoundingClientRect().width < least) return false;
+  const room = box.getBoundingClientRect();
+  const isInside = Array.from(stage.children, (child) => child.getBoundingClientRect()).every(
+    ({ left, right }) => left >= room.left && right <= room.right,
+  );
+  if (!isInside) return false;
+  const names = Array.from(box.querySelectorAll<SVGGElement>('.docs-anatomy__label'));
+  if (parts.some(({ lines }, index) => lines && layout.labels[index].isBent)) return false;
+  return parts.every((part, index) => {
+    const side = (isNarrow(box) && part.narrowSide) || part.side;
+    const { x } = layout.labels[index];
+    const { width } = names[index].getBBox();
+    const left = { top: x - width / 2, bottom: x - width / 2, start: x - width, end: x }[side];
+    return left >= 2 && left + width <= box.clientWidth - 2;
+  });
+}
 
 const MARKER_OFFSETS: Record<Side, [number, number]> = { top: [0, -1], bottom: [0, 1], start: [-1, 0], end: [1, 0] };
 
+/** Where the first line of a label begins: above, below or beside the end of its line. */
+const getNameTop = (side: Side, y: number, height: number) =>
+  ({ top: y - height, bottom: y, start: y - height / 2, end: y - height / 2 })[side];
+
 /** One component with its parts outlined, and a line from each part to its name. */
 export default function Drawing({
-  drawing: { show, parts, width, scale },
+  drawing: { show, parts: allParts, width, scale, columns, darkPart, ...drawing },
   numbers,
 }: {
   drawing: Omit<AnatomyDrawing, 'parts'> & { parts: DrawnPart[] };
-  /** The place of each part in the list below the drawings. */
-  numbers: number[];
+  /** The place of each part in the list below the drawing. */
+  numbers: Map<string, number>;
 }): React.ReactElement {
   const picture = useBaseUrl('/img/components/landscape.svg');
   const boxRef = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState<Layout>();
+  const darkId = useId().replace(/:/g, '');
+  const [layout, setLayout] = useState<Layout & { isNarrow: boolean }>();
+  const parts = allParts.filter(isMarked);
+  const isAtEdge = Boolean(drawing.isAtEdge);
+  const hasPhoneNumbers = Boolean(drawing.hasPhoneNumbers);
 
   useBrowserLayoutEffect(() => {
     const box = boxRef.current;
     if (!box) return undefined;
-    const update = () => setLayout(measure(box, parts));
-    const observer = new ResizeObserver(update);
+    const marked = allParts.filter(isMarked);
+    const update = () => {
+      /* First with names. When they don't fit, once more with numbers. */
+      box.classList.remove(NUMBERS);
+      let next = measure(box, marked, isAtEdge, darkPart);
+      if (next && (needsNumbers(box, marked, hasPhoneNumbers) || !hasRoom(box, marked, next, Boolean(width)))) {
+        box.classList.add(NUMBERS);
+        next = measure(box, marked, isAtEdge, darkPart);
+      }
+      setLayout(next && { ...next, isNarrow: isNarrow(box) });
+    };
+    /* In the next frame, as numbers can change the size of what is being watched. */
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    });
     observer.observe(box);
     const stage = box.querySelector('.docs-anatomy__stage');
     if (stage) {
-      const watched = [...Array.from(stage.children), ...parts.flatMap((part) => findPart(stage, part))];
+      const watched = [...Array.from(stage.children), ...marked.flatMap((part) => findPart(stage, part))];
       watched.forEach((element) => observer.observe(element));
     }
     void document.fonts?.ready.then(() => boxRef.current && update());
-    return () => observer.disconnect();
-  }, [parts]);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [allParts, darkPart, isAtEdge, hasPhoneNumbers, width]);
 
   const classes = new Set(['docs-anatomy__drawing']);
   for (const { side, narrowSide = side } of parts) {
     classes.add(`docs-anatomy__drawing--${side}`);
     classes.add(`docs-anatomy__drawing--narrow-${narrowSide}`);
+    if (side === 'top' || side === 'bottom') classes.add('docs-anatomy__drawing--across');
   }
   const stageClasses = [
     'docs-anatomy__stage',
@@ -350,51 +454,108 @@ export default function Drawing({
     <div ref={boxRef} className={Array.from(classes).join(' ')}>
       <div className={stageClasses.filter(Boolean).join(' ')}>{show(picture)}</div>
       <svg className={`docs-anatomy__lines${layout ? '' : ' docs-anatomy__lines--waiting'}`}>
-        {parts.map(
-          ({ name, need, detail = need && NEED_WORDS[need], area, side, narrowSide = side, isJoined }, index) => {
-            const label = layout?.labels[index] ?? { x: 0, y: 0, line: '', start: { x: 0, y: 0 } };
-            const top = getNameTop(side, label.y, getLabelHeight(parts[index]));
-            const [across, down] = MARKER_OFFSETS[narrowSide];
-            const isSpace = area && !['height', 'width', 'corner', 'whole'].includes(area);
-            const lines = `${(!isSpace && layout?.outlines[index]) || ''}${label.line}`;
+        {layout?.areas.map((area, index) => area && <path key={index} className="docs-anatomy__area" d={area} />)}
+        {layout &&
+          columns &&
+          (['start', 'end'] as const).map((side) => {
+            const first = parts.findIndex((part) => part.side === side);
             return (
-              <g key={name} className={`docs-anatomy__part docs-anatomy__part--${need ?? 'plain'}`}>
-                {isSpace && <path className="docs-anatomy__area" d={layout?.outlines[index]} />}
-                {/* A light edge under every line, so it shows on a dark component too. */}
-                <path className="docs-anatomy__edge" d={lines} />
-                <path className="docs-anatomy__line" d={lines} />
-                {isJoined && layout && (
-                  <circle className="docs-anatomy__point" cx={label.start.x} cy={label.start.y} r="3" />
-                )}
-                <g className="docs-anatomy__label" textAnchor={ANCHORS[side]}>
-                  <text className="docs-anatomy__name" x={label.x} y={top + NAME_HEIGHT - 4}>
-                    {name}
-                  </text>
-                  <text className="docs-anatomy__need" x={label.x} y={top + 2 * NAME_HEIGHT - 4}>
-                    {detail}
-                  </text>
-                </g>
-                <g className="docs-anatomy__marker" textAnchor="middle">
-                  <circle
-                    cx={label.x + (across * MARKER_SIZE) / 4}
-                    cy={label.y + (down * MARKER_SIZE) / 4}
-                    r={MARKER_SIZE / 2}
-                  />
-                  <text
-                    x={label.x + (across * MARKER_SIZE) / 4}
-                    y={label.y + (down * MARKER_SIZE) / 4}
-                    dominantBaseline="central"
-                  >
-                    {numbers[index]}
-                  </text>
-                </g>
-              </g>
+              <text
+                key={side}
+                className="docs-anatomy__side-title"
+                x={layout.labels[first]?.x}
+                y={layout.top + layout.lineHeight / 2}
+                textAnchor={ANCHORS[side]}
+              >
+                {columns[side]}
+              </text>
             );
-          },
+          })}
+        {parts.map((part, index) => {
+          const side = (layout?.isNarrow && part.narrowSide) || part.side;
+          const label = layout?.labels[index] ?? { x: 0, y: 0, line: '', isBent: false };
+          const lineHeight = layout?.lineHeight ?? 0;
+          return (
+            <DrawnLabel
+              key={index}
+              line={`${layout?.outlines[index] ?? ''}${label.line}`}
+              isBent={label.isBent}
+              side={side}
+              x={label.x}
+              y={label.y}
+              lineHeight={lineHeight}
+              words={getWords(part)}
+              need={part.need}
+              number={numbers.get(part.name) ?? 0}
+            />
+          );
+        })}
+        {layout?.dark && (
+          <>
+            <clipPath id={darkId}>
+              <rect
+                x={layout.dark.left}
+                y={layout.dark.top}
+                width={layout.dark.right - layout.dark.left}
+                height={layout.dark.bottom - layout.dark.top}
+                rx={layout.dark.radius}
+              />
+            </clipPath>
+            <g clipPath={`url(#${darkId})`}>
+              {parts.map(({ need }, index) => (
+                <path
+                  key={index}
+                  className={`docs-anatomy__line docs-anatomy__line--on-dark docs-anatomy__need--${need}`}
+                  d={`${layout.outlines[index]}${layout.labels[index].line}`}
+                />
+              ))}
+            </g>
+          </>
         )}
       </svg>
     </div>
   );
 }
 
-export const NEED_WORDS = { required: 'Required', optional: 'Optional', recommended: 'Recommended' };
+interface DrawnLabelProps {
+  line: string;
+  isBent: boolean;
+  side: Side;
+  x: number;
+  y: number;
+  lineHeight: number;
+  /** The name, and under it a size or whether the part is required. */
+  words: string[];
+  need?: Need;
+  number: number;
+}
+
+function DrawnLabel({ line, isBent, side, x, y, lineHeight, words, need, number }: DrawnLabelProps) {
+  const [across, down] = MARKER_OFFSETS[side];
+  const marker = { x: x + (across * MARKER_SIZE) / 2, y: y + (down * MARKER_SIZE) / 2 };
+  const top = getNameTop(side, y, words.length * lineHeight);
+  const baseline = top + lineHeight * 0.75;
+  return (
+    <g className={need && `docs-anatomy__need--${need}`} data-bent={isBent || undefined}>
+      <path className="docs-anatomy__line" d={line} />
+      <g className="docs-anatomy__label" textAnchor={ANCHORS[side]}>
+        {words.map((line, index) => (
+          <text
+            key={index}
+            className={index ? undefined : 'docs-anatomy__name'}
+            x={x}
+            y={baseline + index * lineHeight}
+          >
+            {line}
+          </text>
+        ))}
+      </g>
+      <g className="docs-anatomy__marker" textAnchor="middle">
+        <circle cx={marker.x} cy={marker.y} r={MARKER_SIZE / 2} />
+        <text x={marker.x} y={marker.y} dominantBaseline="central">
+          {number}
+        </text>
+      </g>
+    </g>
+  );
+}

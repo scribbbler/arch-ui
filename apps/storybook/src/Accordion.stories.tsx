@@ -43,7 +43,7 @@ export const OpenAll: Story = {
     const [open, setOpen] = React.useState<string[]>([]);
     return (
       <>
-        <Button kind="secondary" size="compact" onClick={() => setOpen(['0', '1', '2'])}>Open all</Button>
+        <Button kind="secondary" size="small" onClick={() => setOpen(['0', '1', '2'])}>Open all</Button>
         <Accordion {...args} expanded={open} onChange={setOpen} />
       </>
     );
@@ -51,7 +51,7 @@ export const OpenAll: Story = {
 };
 
 export const Compact: Story = {
-  args: { items: sampleItems, size: 'compact', defaultExpanded: [0] },
+  args: { items: sampleItems, density: 'compact', defaultExpanded: [0] },
 };
 
 export const Inset: Story = {
@@ -59,5 +59,5 @@ export const Inset: Story = {
 };
 
 export const CompactInset: Story = {
-  args: { items: sampleItems, size: 'compact', variant: 'inset' },
+  args: { items: sampleItems, density: 'compact', variant: 'inset' },
 };

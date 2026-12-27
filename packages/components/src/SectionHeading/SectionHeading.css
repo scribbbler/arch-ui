@@ -7,14 +7,14 @@
   flex-wrap: wrap;
   /* What is at the end stands on the line of the heading, also with a second line under it. */
   align-items: baseline;
-  gap: var(--spacing-component-sm) var(--spacing-component-lg);
+  gap: var(--spacing-component-small) var(--spacing-component-large);
 }
 
 .superui-section-heading__text {
   display: flex;
   flex-direction: column;
   flex: 1 1 var(--size-column-medium);
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   min-inline-size: 0;
   /* A long web address or name breaks, so it stays on the page. */
   overflow-wrap: anywhere;
@@ -42,7 +42,7 @@
   inline-size: 50%;
   block-size: auto;
   line-height: var(--typography-scale-heading-small-line-height);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 .superui-section-heading--small .superui-section-heading__title-placeholder {
@@ -57,7 +57,7 @@
   inline-size: 75%;
   block-size: auto;
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 .superui-section-heading--small .superui-section-heading__description-placeholder {

@@ -37,7 +37,7 @@ describe('MapMarker — rendering', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('MapMarker — sizes', () => {
-  const sizes = ['sm', 'md', 'lg'] as const;
+  const sizes = ['small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
@@ -46,9 +46,9 @@ describe('MapMarker — sizes', () => {
     });
   });
 
-  it('defaults to size="md"', () => {
+  it('defaults to size="medium"', () => {
     const { container } = render(<MapMarker />);
-    expect(container.querySelector('.superui-map-marker')).toHaveClass('superui-map-marker--md');
+    expect(container.querySelector('.superui-map-marker')).toHaveClass('superui-map-marker--medium');
   });
 });
 
@@ -157,8 +157,8 @@ describe('MapMarker — parts', () => {
     const head = container.querySelector('.superui-map-marker__head') as Element;
     const resolve = createStyleResolver(['MapMarker/MapMarker.css']);
     /* The badge covers the last 8px of the marker, and the words stop 12px before the end. */
-    expect(resolve(head, 'padding')).toBe('var(--spacing-component-xs) var(--spacing-component-md)');
-    expect(resolve(container.querySelector('.superui-map-marker__badge') as Element, 'inset-inline-start')).toContain('--spacing-component-sm');
+    expect(resolve(head, 'padding')).toBe('var(--spacing-component-xsmall) var(--spacing-component-medium)');
+    expect(resolve(container.querySelector('.superui-map-marker__badge') as Element, 'inset-inline-start')).toContain('--spacing-component-small');
   });
 
   it('gives the point that touches the map', () => {
@@ -338,7 +338,7 @@ describe('MapMarker — moved', () => {
 });
 
 describe('MapMarker as a dot', () => {
-  it.each(['xs', 'xxs'] as const)('%s lies on the spot, and keeps its words for screen readers', (size) => {
+  it.each(['xsmall', 'xxsmall'] as const)('%s lies on the spot, and keeps its words for screen readers', (size) => {
     const { container } = render(
       <MapMarker size={size} shape="square" stem="long" label="Office" badge={3} badgeLabel="3 places left" endEnhancer="4.8" position={{ x: 1, y: 2 }} />
     );
@@ -351,7 +351,7 @@ describe('MapMarker as a dot', () => {
   });
 
   it('can be pressed, and can show a name beside it', () => {
-    render(<MapMarker size="xxs" caption="Café" onClick={() => {}} />);
+    render(<MapMarker size="xxsmall" caption="Café" onClick={() => {}} />);
     expect(screen.getByRole('button', { name: 'Café' })).toHaveTextContent('Café');
   });
 });

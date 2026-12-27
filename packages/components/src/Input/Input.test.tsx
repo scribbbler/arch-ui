@@ -29,13 +29,13 @@ describe('Input — rendering', () => {
     expect(screen.getByRole('textbox')).toHaveClass('superui-input');
   });
 
-  it('applies the default size class superui-input--md', () => {
+  it('applies the default size class superui-input--medium', () => {
     render(<Input aria-label="field" />);
-    expect(screen.getByRole('textbox')).toHaveClass('superui-input--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-input--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
+    const sizes = ['small', 'medium', 'large'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Input aria-label="field" size={size} />);
       expect(screen.getByRole('textbox')).toHaveClass(`superui-input--${size}`);

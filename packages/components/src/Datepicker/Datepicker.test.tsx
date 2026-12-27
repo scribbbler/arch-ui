@@ -67,14 +67,14 @@ describe('Datepicker — disabled', () => {
 /* ─── Size variants ──────────────────────────────────────────────────────────── */
 
 describe('Datepicker — sizes', () => {
-  it('defaults to default size class', () => {
+  it('defaults to medium size class', () => {
     const { container } = render(<Datepicker />);
-    expect(container.querySelector('.superui-datepicker')).toHaveClass('superui-datepicker--default');
+    expect(container.querySelector('.superui-datepicker')).toHaveClass('superui-datepicker--medium');
   });
 
-  it('applies compact size class', () => {
-    const { container } = render(<Datepicker size="compact" />);
-    expect(container.querySelector('.superui-datepicker')).toHaveClass('superui-datepicker--compact');
+  it('applies small size class', () => {
+    const { container } = render(<Datepicker size="small" />);
+    expect(container.querySelector('.superui-datepicker')).toHaveClass('superui-datepicker--small');
   });
 
   it('applies large size class', () => {

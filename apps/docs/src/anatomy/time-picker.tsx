@@ -16,7 +16,7 @@ export default [
     parts: [
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Says which time. It comes from the form field.',
         find: '.superui-form-label',
         side: 'start',

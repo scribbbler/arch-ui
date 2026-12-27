@@ -5,7 +5,7 @@ const meta = {
   title: 'Input and Selection/CountryPicker',
   component: CountryPicker,
   args: { 'aria-label': 'Country' },
-  argTypes: { size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] } },
+  argTypes: { size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] } },
 } satisfies Meta<typeof CountryPicker>;
 
 export default meta;

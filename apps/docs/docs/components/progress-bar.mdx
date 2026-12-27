@@ -14,7 +14,7 @@ import { ProgressBar } from '../../../../packages/components/src/ProgressBar';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Column = ({children}) => <div style={{display: 'grid', gap: 'var(--spacing-24)'}}>{children}</div>;
@@ -101,9 +101,9 @@ A track, and a fill that grows along it. A label and a message below are optiona
 <SpecTable
   label="Size"
   rows={{
-    'Small (sm)': '.superui-progressbar.superui-progressbar--sm',
-    'Medium (md)': '.superui-progressbar.superui-progressbar--md',
-    'Large (lg)': '.superui-progressbar.superui-progressbar--lg',
+    Small: '.superui-progressbar.superui-progressbar--small',
+    Medium: '.superui-progressbar.superui-progressbar--medium',
+    Large: '.superui-progressbar.superui-progressbar--large',
   }}
   columns={{
     Height: 'block-size',
@@ -216,7 +216,7 @@ export function Upload({ percent, hasFailed }: { percent: number; hasFailed: boo
 |------|------|---------|-------------|
 | `value` | `number` | `min` | How far it is, between min and max. Ignored when indeterminate is true. |
 | `indeterminate` | `boolean` | `false` | When true, the bar animates continuously to indicate an operation of unknown duration. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | How thick the bar is: 2, 4 or 8 pixels. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How thick the bar is: 2, 4 or 8 pixels. |
 | `label` | `string` |  | What is in progress. The name for screen readers. |
 | `aria-label` | `string` |  | The name, if you don't set `label`. |
 | `successValue` | `number` | `max` | The value at which the bar turns green. |

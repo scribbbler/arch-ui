@@ -25,7 +25,7 @@ export const Default: Story = {
     const [isOpen, setIsOpen] = useState(args.isOpen);
     return (
       <>
-        <Button size="compact" onClick={() => setIsOpen(true)}>
+        <Button size="small" onClick={() => setIsOpen(true)}>
           Open the sheet
         </Button>
         <Sheet {...args} isOpen={isOpen} onClose={() => setIsOpen(false)} />

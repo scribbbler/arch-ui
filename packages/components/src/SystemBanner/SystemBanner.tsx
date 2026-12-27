@@ -100,7 +100,7 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
     <Button
       key={action.text}
       kind="tertiary"
-      size="compact"
+      size="small"
       className="superui-system-banner__action"
       onClick={action.onAction}
     >
@@ -148,7 +148,7 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
       {onClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-system-banner__close"
           aria-label={words.dismiss}

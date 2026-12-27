@@ -102,7 +102,7 @@ export const Accessibility: Story = {
   },
 };
 
-const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-sm)' } as const;
+const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-small)' } as const;
 const kinds = ['neutral', 'primary', 'info', 'success', 'warning', 'danger'] as const;
 
 export const Sizes: Story = {
@@ -119,7 +119,7 @@ export const Emphasis: Story = {
   render: () => (
     <>
       {(['soft', 'strong'] as const).map((emphasis) => (
-        <div key={emphasis} style={{ ...row, marginBlockEnd: 'var(--spacing-component-sm)' }}>
+        <div key={emphasis} style={{ ...row, marginBlockEnd: 'var(--spacing-component-small)' }}>
           {kinds.map((variant) => (
             <Tag key={variant} variant={variant} emphasis={emphasis} clickable onClick={() => {}} onRemove={() => {}}>{variant}</Tag>
           ))}
@@ -141,9 +141,9 @@ export const OwnColors: Story = {
 
 export const OnPhoto: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-medium)' }}>
       {['white', 'black', `url("${photo}") center / cover`].map((background) => (
-        <div key={background} style={{ ...row, background, padding: 'var(--spacing-component-lg)' }}>
+        <div key={background} style={{ ...row, background, padding: 'var(--spacing-component-large)' }}>
           {kinds.map((variant) => <Tag key={variant} variant={variant} isOnPhoto>{variant}</Tag>)}
           {kinds.map((variant) => <Tag key={variant} variant={variant} emphasis="strong" isOnPhoto>{variant}</Tag>)}
         </div>

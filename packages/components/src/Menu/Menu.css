@@ -6,7 +6,7 @@
 .superui-menu {
   position: relative;
   margin: 0;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: 0;
   list-style: none;
   background-color: var(--menu-bg);
@@ -31,10 +31,10 @@
   box-sizing: border-box;
   --superui-menu-room: 100dvh;
   min-inline-size: min(var(--menu-width-min), 100dvw);
-  max-inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-sm));
+  max-inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-small));
   max-block-size: min(
     var(--menu-height-max),
-    var(--superui-menu-room) - 2 * var(--spacing-component-sm)
+    var(--superui-menu-room) - 2 * var(--spacing-component-small)
   );
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -74,12 +74,12 @@
 }
 
 .superui-menu-search.superui-menu--floating {
-  inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-sm));
+  inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-small));
 }
 
 .superui-menu-search__field {
   flex-shrink: 0;
-  padding: var(--spacing-component-sm);
+  padding: var(--spacing-component-small);
   border-block-end: var(--border-width-default) solid var(--color-border-divider);
 }
 
@@ -101,7 +101,7 @@
   outline: none;
   background-color: transparent;
   margin-block-end: 0;
-  padding: var(--spacing-component-xl);
+  padding: var(--spacing-component-xlarge);
 }
 
 /* ─── Optgroup header ──────────────────────────────────────────────────────── */
@@ -118,7 +118,7 @@
   line-height: var(--typography-scale-label-small-line-height);
   font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-subtle);
-  padding-block: var(--spacing-component-md) var(--spacing-component-xs);
+  padding-block: var(--spacing-component-medium) var(--spacing-component-xsmall);
   padding-inline: var(--menu-padding-x);
 }
 
@@ -129,13 +129,13 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   min-block-size: var(--menu-item-height);
   color: var(--color-text-default);
   cursor: pointer;
   background-color: transparent;
   margin-block-end: 0;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: var(--menu-padding-x);
   transition:
     color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
@@ -152,11 +152,11 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-/* ─── Compact size ─────────────────────────────────────────────────────────── */
+/* ─── Compact ──────────────────────────────────────────────────────────────── */
 
 .superui-menu--compact .superui-menu__item {
   min-block-size: var(--menu-item-height-compact);
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-component-xsmall);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
@@ -188,8 +188,8 @@
   /* Room for a finger, without moving the label far. */
   align-self: stretch;
   min-inline-size: var(--size-icon-medium);
-  margin-block: calc(-1 * var(--spacing-component-sm));
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  margin-block: calc(-1 * var(--spacing-component-small));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
   color: var(--color-icon-subtle);
   cursor: grab;
   touch-action: none;
@@ -228,7 +228,7 @@
   box-sizing: border-box;
   inline-size: var(--size-selection-track-x-xsmall);
   block-size: var(--size-selection-track-y-xsmall);
-  padding: var(--spacing-inline-xs);
+  padding: var(--spacing-inline-xsmall);
   background-color: var(--color-background-muted);
   border: var(--border-width-strong) solid var(--color-border-control);
   border-radius: var(--radius-component-full);
@@ -346,7 +346,7 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-inline-xs);
+  gap: var(--spacing-inline-xsmall);
 }
 
 .superui-menu__item-description {
@@ -379,7 +379,7 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: var(--menu-padding-x);
   transition:
     color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
@@ -410,7 +410,7 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  margin-inline-start: var(--spacing-component-lg);
+  margin-inline-start: var(--spacing-component-large);
 }
 
 .superui-menu__profile-title {
@@ -431,7 +431,7 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
 
 .superui-menu__divider {
   block-size: 0;
-  margin-block: var(--spacing-component-sm);
+  margin-block: var(--spacing-component-small);
   margin-inline: 0;
   border: none;
   border-block-start: var(--border-width-default) solid var(--color-border-divider);

@@ -41,7 +41,7 @@
 
 /* Close to its title, but a line of its own. */
 .superui-alert__title + .superui-alert__description {
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 .superui-alert__description {
@@ -53,13 +53,13 @@
 .superui-alert__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
 }
 
 /* Lines the first word up with the text above. */
 .superui-alert__body > .superui-alert__actions {
-  margin-block: var(--spacing-component-xs) calc(-1 * var(--spacing-component-xs));
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  margin-block: var(--spacing-component-xsmall) calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
 /* Beside the text. A narrow window has no room for that, so there they go under it. */
@@ -76,19 +76,19 @@
     order: 1;
     flex-shrink: 1;
     inline-size: 100%;
-    margin-block: calc(-1 * var(--spacing-component-xs));
-    margin-inline-start: calc(-1 * var(--spacing-component-sm));
+    margin-block: calc(-1 * var(--spacing-component-xsmall));
+    margin-inline-start: calc(-1 * var(--spacing-component-small));
   }
 
   .superui-alert__icon + .superui-alert__body + .superui-alert__actions {
-    margin-inline-start: calc(var(--alert-icon-size) + var(--alert-gap) - var(--spacing-component-sm));
+    margin-inline-start: calc(var(--alert-icon-size) + var(--alert-gap) - var(--spacing-component-small));
   }
 }
 
 .superui-alert .superui-alert__action {
   flex-shrink: 1;
   min-inline-size: 0;
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -124,8 +124,8 @@
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
-  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 

@@ -1,7 +1,8 @@
 /**
  * Headings of the component pages from before the standard names, and where they are now, as
  * `old>new`. They were matched by their place on the page. See old-headings.js for those that
- * many pages share.
+ * many pages share. With a tab, such as `usage/icons>iconography`, it is only for a link to that
+ * tab, as another tab has a heading with the old name now. A link without a tab is one to Usage.
  */
 const PAGES = {
   'accessibility-checker': `
@@ -43,9 +44,13 @@ const PAGES = {
   'button-group': `
     turn-off-one-choice>disabled-option fit-a-phone>small-screens`,
   button: `
-    for-things-that-are-hard-to-undo>danger-types show-that-something-is-happening>loading add-an-icon>icons
-    fill-a-narrow-space>full-width let-people-switch-something-on>on-and-off put-it-on-a-photo>on-a-photo
-    give-one-button-an-accent>accent use-a-color-of-your-own>custom-colors`,
+    for-things-that-are-hard-to-undo>danger-types show-that-something-is-happening>loading add-an-icon>iconography
+    fill-a-narrow-space>width let-people-switch-something-on>on-and-off put-it-on-a-photo>on-a-photo
+    give-one-button-an-accent>accent use-a-color-of-your-own>custom-colors
+    usage/icons>iconography full-width>width shapes>corners colors>type-and-color primary-by-state>colors-by-state
+    choose-the-words>labels content-guidelines>labels code/examples>variants icons-1>with-an-icon
+    full-width-1>full-width-button on-and-off-1>toggle-button accent-1>accent-color
+    with-label>anatomy icon-only>anatomy`,
   calendar: `
     block-days-that-are-full>blocked-days mark-days>marked-days choose-from-one-day-to-another>range
     offer-quick-choices>quick-choices`,
@@ -101,20 +106,23 @@ const PAGES = {
     give-the-main-thing-more-room>column-span line-things-up>alignment keep-the-last-row-tidy>last-row`,
   input: `
     let-people-start-over>clear-button let-people-check-their-password>password
-    show-that-youre-looking-something-up>loading add-a-hint-of-what-goes-in>leading-and-trailing-content`,
+    show-that-youre-looking-something-up>loading add-a-hint-of-what-goes-in>leading-and-trailing-content
+    leading-content>anatomy trailing-content>anatomy`,
   layout: `
     make-room-on-a-phone>small-screens pick-the-margins>margins`,
   link: `
     say-where-it-goes>link-text warn-people-about-a-new-tab>new-tab`,
   'list-item': `
-    let-people-press-the-whole-row>controls add-up-to-two-buttons>actions say-why-a-row-is-off>disabled`,
+    let-people-press-the-whole-row>controls add-up-to-two-buttons>actions say-why-a-row-is-off>disabled
+    parts-of-a-row>anatomy`,
   list: `
     while-it-loads>loading when-its-empty>empty-state`,
   'map-labels': `
     point-at-the-exact-spot>spot-size-and-color`,
   'map-markers': `
     when-there-are-many-places>dots put-something-in-it>content-of-a-marker give-it-your-own-look>custom-colors
-    let-people-move-it>draggable-marker`,
+    let-people-move-it>draggable-marker
+    marker>anatomy place-marker>anatomy`,
   menu: `
     turn-things-on-or-choose-one>checkbox-and-radio-items put-related-actions-together>groups
     put-danger-last>danger-items let-people-go-somewhere>links add-a-search-to-a-long-menu>search
@@ -154,7 +162,7 @@ const PAGES = {
     add-a-second-line>description offer-one-thing-to-do>action keep-the-place-while-it-loads>loading`,
   select: `
     put-a-long-list-in-groups>groups start-with-the-likely-answer>default-answer
-    show-whats-already-decided>read-only`,
+    show-whats-already-decided>states read-only>states choose-the-words>labels content-guidelines>labels`,
   sheet: `
     on-a-wide-screen>wide-screens go-through-a-few-steps>steps take-the-whole-screen>full-height
     leave-the-page-free>non-blocking dont-let-work-get-lost>unsaved-changes`,
@@ -187,7 +195,8 @@ const PAGES = {
     say-a-little-more>descriptions-and-badges keep-a-button-at-hand>action`,
   tag: `
     filter-a-list>filter keep-filters-on-one-line>overflow let-people-take-tags-away>removable
-    on-a-photo-or-a-map>on-a-photo`,
+    on-a-photo-or-a-map>on-a-photo
+    to-show>anatomy to-remove>anatomy`,
   textarea: `
     make-room-for-the-answer>height let-people-start-over>clear-button say-when-theres-a-limit>character-limit`,
   tile: `

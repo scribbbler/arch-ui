@@ -23,8 +23,8 @@
       "description": "Controls the colour palette of the badge. Maps to feedback colour tokens, except neutral which uses muted background."
     },
     "size": {
-      "type": "'sm' | 'md'",
-      "default": "md",
+      "type": "'small' | 'medium'",
+      "default": "medium",
       "description": "Controls the font size of the badge. Height and padding are the same for both sizes."
     },
     "dot": {
@@ -138,8 +138,8 @@
     "radius-component-full",
     "size-mark-small",
     "size-mark-xsmall",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap-small",
     "typography-line-height-single",
     "typography-scale-label-small-font-size",

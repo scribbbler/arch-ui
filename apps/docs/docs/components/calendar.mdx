@@ -13,11 +13,11 @@ import { Calendar, RangeCalendar } from '../../../../packages/components/src/Cal
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Field = ({label, id, children}) => (
-  <div style={{flex: '1 1 calc(var(--spacing-component-xl) * 8)', minWidth: 0}}>
+  <div style={{flex: '1 1 calc(var(--spacing-component-xlarge) * 8)', minWidth: 0}}>
     <label id={`${id}-label`} htmlFor={id}>{label}</label>
     {children}
   </div>
@@ -60,7 +60,7 @@ Blocked days are crossed out. Say on the page why they are blocked. "We are clos
 A dot says that something is on that day. Tell people nearby what it means.
 
 <Demo>
-  <Calendar aria-label="Your meetings" cellSize="compact" defaultValue={march(12)} getDayMark={(date) => ([10, 17, 24].includes(date.getDate()) ? 'Team meeting' : null)} />
+  <Calendar aria-label="Your meetings" cellSize="small" defaultValue={march(12)} getDayMark={(date) => ([10, 17, 24].includes(date.getDate()) ? 'Team meeting' : null)} />
 </Demo>
 
 ### Range
@@ -108,10 +108,10 @@ A header with the month and two arrows, a row of weekdays, and the days. A small
 ## Sizes
 
 <SpecTable
-  label="Density"
+  label="Size"
   rows={{
-    Default: '.superui-datepicker__day',
-    Compact: '.superui-datepicker__day.superui-datepicker__day--compact',
+    Small: '.superui-datepicker__day.superui-datepicker__day--small',
+    Medium: '.superui-datepicker__day',
   }}
   columns={{
     'Height of a day': 'block-size',
@@ -227,7 +227,7 @@ export function PickupDate() {
 | `firstDayOfWeek` | `number` | From the locale | 0 for Sunday to 6 for Saturday |
 | `months` | `number` | `1` | How many months |
 | `monthLayout` | `'side' \| 'stacked'` | `'side'` | Stacked months are below each other, also on a phone |
-| `cellSize` | `'default' \| 'compact'` | `'default'` | Compact days are 36px high |
+| `cellSize` | `'medium' \| 'small'` | `'medium'` | Small days are 36px high |
 | `getDayMark` | `(date) => string \| null` | | Puts a dot under a day. Give words for it, which screen readers say. |
 | `lockedDate` | `'start' \| 'end'` | | For `RangeCalendar`. People change only the other date. |
 | `showMonthLists` | `boolean` | `true` | Lists of months and years |

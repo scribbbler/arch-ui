@@ -30,14 +30,14 @@ export function Trips({ trips, isNew }: { trips: Trip[]; isNew: boolean }) {
     <div className="travel-centered">
       <Box paddingY="spacing-layout-edge">
         <Stack gap="spacing-layout-content-gap">
-          <Stack gap="spacing-component-xs">
+          <Stack gap="spacing-component-xsmall">
             <Heading size="large">{isNew ? 'You’re booked' : 'Trips'}</Heading>
             {isNew && <Paragraph size="large">Pack light. The code of the door is below.</Paragraph>}
           </Stack>
           {trips.length ? (
             trips.map(({ code, stay, search: { dates, guests } }) => (
               <Card key={code}>
-                <Grid columns={{ base: 1, xlarge: 12 }} gap="spacing-component-lg">
+                <Grid columns={{ base: 1, xlarge: 12 }} gap="spacing-component-large">
                   <GridItem span={{ base: 1, xlarge: 5 }}>
                     <AspectRatioBox aspectRatio={3 / 2}>
                       <StayPicture stay={stay} />
@@ -45,12 +45,12 @@ export function Trips({ trips, isNew }: { trips: Trip[]; isNew: boolean }) {
                   </GridItem>
                   <GridItem span={{ base: 1, xlarge: 7 }}>
                     <CardBody>
-                      <Stack gap="spacing-component-lg">
-                        <Stack gap="spacing-component-sm" align="start">
+                      <Stack gap="spacing-component-large">
+                        <Stack gap="spacing-component-small" align="start">
                           <Tag
                             variant="success"
                             icon={
-                              <Icon size="sm">
+                              <Icon size="small">
                                 <CheckCircleIcon filled />
                               </Icon>
                             }
@@ -106,7 +106,7 @@ export function Saved({ saved, onSave }: { saved: string[]; onSave: (id: string)
         <Stack gap="spacing-layout-content-gap">
           <Heading size="large">Saved</Heading>
           {list.length ? (
-            <Grid columns={{ base: 1, small: 2, xlarge: 4 }} gap="spacing-component-xl">
+            <Grid columns={{ base: 1, small: 2, xlarge: 4 }} gap="spacing-component-xlarge">
               {list.map((stay) => (
                 <StayCard key={stay.id} stay={stay} isSaved onSave={onSave} level={2} />
               ))}

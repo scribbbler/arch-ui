@@ -4,7 +4,8 @@ import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { KeyboardDoubleArrowLeftIcon } from '@superuikit/icons/KeyboardDoubleArrowLeftIcon';
 import { KeyboardDoubleArrowRightIcon } from '@superuikit/icons/KeyboardDoubleArrowRightIcon';
 import { Button, type ButtonSize, type ButtonShape } from '../Button';
-import { Select, type SelectSize } from '../Select';
+import { Select } from '../Select';
+import { VisuallyHidden } from '../VisuallyHidden';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type PaginationLabels } from './Pagination.labels';
 import { useFewerPages } from './useFewerPages';
@@ -13,7 +14,7 @@ import './Pagination.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type PaginationSize = 'mini' | 'compact' | 'default' | 'large';
+export type PaginationSize = 'xsmall' | 'small' | 'medium' | 'large';
 export type PaginationShape = 'circle' | 'square';
 
 export interface PaginationProps {
@@ -25,7 +26,7 @@ export interface PaginationProps {
   defaultPage?: number;
   /** Called with the target page number when the user navigates. */
   onChange?: (page: number) => void;
-  /** Size of the pagination buttons. Defaults to 'compact'. */
+  /** Size of the pagination buttons. Defaults to 'small'. */
   size?: PaginationSize;
   /** Shape of the pagination buttons. Defaults to 'square', which has the corners of any other button. */
   shape?: PaginationShape;
@@ -113,13 +114,12 @@ function shortenPageRange(
 /* ─── Size class map for CSS ─────────────────────────────────────────────────── */
 
 const sizeClassMap: Record<PaginationSize, string> = {
-  mini: 'superui-pagination--mini',
-  compact: 'superui-pagination--compact',
-  default: 'superui-pagination--default',
+  xsmall: 'superui-pagination--xsmall',
+  small: 'superui-pagination--small',
+  medium: 'superui-pagination--medium',
   large: 'superui-pagination--large',
 };
 
-const selectSizes: Record<PaginationSize, SelectSize> = { mini: 'xs', compact: 'sm', default: 'md', large: 'lg' };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -135,7 +135,7 @@ const selectSizes: Record<PaginationSize, SelectSize> = { mini: 'xs', compact: '
  *   totalPages={20}
  *   currentPage={5}
  *   onChange={setPage}
- *   size="compact"
+ *   size="small"
  *   showFirstLast
  *   siblingCount={1}
  * />
@@ -146,7 +146,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     currentPage: currentPageProp,
     defaultPage = 1,
     onChange: onChangeProp,
-    size = 'compact',
+    size = 'small',
     shape = 'square',
     showFirstLast = false,
     siblingCount = 1,
@@ -173,13 +173,23 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
 
   const id = useId();
   const mergedLabels = useWords('pagination', DEFAULT_LABELS, labels);
+  const ofPages = mergedLabels.ofPages(totalPages);
+  /* With a list to pick from, first the jumps go, because the list has these pages too. Then the
+     number of pages, and then the list: only the current page is left, as in a row of numbers. */
+  const pickerSteps = showFirstLast ? 3 : 2;
   const [listRef, times] = useFewerPages(
-    [currentPage, totalPages, siblingCount, size, showFirstLast].join(),
-    hasPagePicker ? 0 : siblingCount + 2
+    (hasPagePicker
+      ? ['picker', ofPages, size, showFirstLast]
+      : [currentPage, totalPages, siblingCount, size, showFirstLast]
+    ).join(),
+    hasPagePicker ? pickerSteps : siblingCount + 2
   );
+  const hasJumps = showFirstLast && !(hasPagePicker && times > 0);
+  const isPickerShown = hasPagePicker && times < pickerSteps;
+  const isShortPicker = isPickerShown && times === pickerSteps - 1;
   const pages = useMemo(
-    () => shortenPageRange(currentPage, totalPages, siblingCount, times),
-    [currentPage, totalPages, siblingCount, times]
+    () => (hasPagePicker ? [currentPage] : shortenPageRange(currentPage, totalPages, siblingCount, times)),
+    [currentPage, hasPagePicker, totalPages, siblingCount, times]
   );
 
   const isPrevDisabled = currentPage <= 1;
@@ -198,7 +208,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           <label htmlFor={`${id}-rows`}>{mergedLabels.rowsPerPage}</label>
           <Select
             id={`${id}-rows`}
-            size={selectSizes[size]}
+            size={size}
             value={pageSize ?? pageSizes[0]}
             onChange={(event) => {
               const count = Number(event.target.value);
@@ -216,7 +226,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
       )}
       <ol ref={listRef} className="superui-pagination__list">
         {/* First page */}
-        {showFirstLast && (
+        {hasJumps && (
           <li className="superui-pagination__item">
             <Button
               kind="tertiary"
@@ -248,11 +258,13 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         </li>
 
         {/* Page numbers and ellipses */}
-        {hasPagePicker && (
-          <li className="superui-pagination__item superui-pagination__picker">
+        {isPickerShown && (
+          <li
+            className={`superui-pagination__item superui-pagination__picker${isShortPicker ? ' superui-pagination__picker--short' : ''}`}
+          >
             <Select
               aria-label={mergedLabels.page}
-              size={selectSizes[size]}
+              size={size}
               value={currentPage}
               onChange={(event) => onChange(Number(event.target.value))}
             >
@@ -262,10 +274,10 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                 </option>
               ))}
             </Select>
-            <span>{mergedLabels.ofPages(totalPages)}</span>
+            {isShortPicker ? <VisuallyHidden>{ofPages}</VisuallyHidden> : <span>{ofPages}</span>}
           </li>
         )}
-        {!hasPagePicker && pages.map((page) => {
+        {!isPickerShown && pages.map((page) => {
           if (page === 'ellipsis-start' || page === 'ellipsis-end') {
             return (
               <li key={page} className="superui-pagination__item">
@@ -312,7 +324,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         </li>
 
         {/* Last page */}
-        {showFirstLast && (
+        {hasJumps && (
           <li className="superui-pagination__item">
             <Button
               kind="tertiary"

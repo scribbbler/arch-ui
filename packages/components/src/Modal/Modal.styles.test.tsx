@@ -59,7 +59,7 @@ describe('Modal styles', () => {
     );
     expect(resolveStyle(screen.getByRole('button', { name: /close/i }), 'inline-size')).toBe('var(--size-control-small)');
     expect(resolveStyle(screen.getByText('Text'), 'color')).toBe('var(--color-text-default)');
-    expect(resolveStyle(screen.getByText('Text'), 'padding-block-start')).toBe('var(--spacing-component-sm)');
+    expect(resolveStyle(screen.getByText('Text'), 'padding-block-start')).toBe('var(--spacing-component-small)');
   });
 });
 

@@ -85,7 +85,7 @@ export const TableColumnFilter = forwardRef<HTMLButtonElement, TableColumnFilter
       </div>
       {isSearchable && (
         <Input
-          size="sm"
+          size="small"
           type="search"
           leftElement={<SearchIcon />}
           clearable
@@ -109,11 +109,11 @@ export const TableColumnFilter = forwardRef<HTMLButtonElement, TableColumnFilter
       </div>
       <div className="superui-table-filter__actions">
         {chosen.length > 0 && (
-          <Button kind="tertiary" size="compact" onClick={clear}>
+          <Button kind="tertiary" size="small" onClick={clear}>
             {labels.clear}
           </Button>
         )}
-        <Button ref={doneRef} size="compact" className="superui-table-filter__done" onClick={close}>
+        <Button ref={doneRef} size="small" className="superui-table-filter__done" onClick={close}>
           {labels.done}
         </Button>
       </div>
@@ -127,7 +127,7 @@ export const TableColumnFilter = forwardRef<HTMLButtonElement, TableColumnFilter
         ref={ref}
         type="button"
         kind={chosen.length ? 'secondary' : 'tertiary'}
-        size="mini"
+        size="xsmall"
         shape={chosen.length ? 'default' : 'square'}
         aria-label={labels.button(column, chosen.length)}
         startEnhancer={chosen.length ? <FilterListIcon /> : undefined}

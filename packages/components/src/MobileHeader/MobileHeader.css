@@ -37,26 +37,32 @@
 .superui-mobile-header__start {
   display: flex;
   align-items: center;
+  justify-content: center;
   pointer-events: auto;
   min-inline-size: var(--size-control-medium);
 }
 
 /* Without a back button, the title starts where the page and the large title do. */
 .superui-mobile-header .superui-mobile-header__start--empty {
+  justify-content: flex-start;
   min-inline-size: 0;
-  padding-inline-start: var(--spacing-component-lg);
+  padding-inline-start: var(--spacing-component-large);
 }
 
+/* The buttons themselves are large enough for a thumb, so they need no unseen area. */
 .superui-mobile-header__back {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-component-xs);
+  min-inline-size: var(--size-target-minimum);
+  min-block-size: var(--size-target-minimum);
+  padding: var(--spacing-component-xsmall);
   font-family: inherit;
   color: var(--color-text-default);
   background: none;
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   cursor: pointer;
 }
 
@@ -66,7 +72,7 @@
 
 .superui-mobile-header__back:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
-  outline-offset: var(--spacing-focus-offset);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Title ─────────────────────────────────────────────────────────────────── */
@@ -88,7 +94,7 @@
 .superui-mobile-header .superui-mobile-header__title--expanded {
   box-sizing: border-box;
   block-size: var(--mobile-header-title-height);
-  padding-inline: var(--spacing-component-lg);
+  padding-inline: var(--spacing-component-large);
   font-size: var(--typography-scale-heading-medium-font-size);
   font-weight: var(--typography-scale-heading-medium-font-weight);
   line-height: var(--mobile-header-title-height);
@@ -111,23 +117,29 @@
 
 /* ─── Action buttons container (end) ────────────────────────────────────────── */
 
+/* As far from the edge as the back button. */
 .superui-mobile-header__end {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  padding-inline-end: calc((var(--size-control-medium) - var(--size-target-minimum)) / 2);
   grid-column: 3 / 4;
   pointer-events: auto;
 }
 
 .superui-mobile-header__action {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-component-xs);
+  min-inline-size: var(--size-target-minimum);
+  min-block-size: var(--size-target-minimum);
+  padding: var(--spacing-component-xsmall);
   font-family: inherit;
   color: var(--color-text-default);
   background: none;
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   cursor: pointer;
 }
 
@@ -137,7 +149,7 @@
 
 .superui-mobile-header__action:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
-  outline-offset: var(--spacing-focus-offset);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 .superui-mobile-header__action:disabled {
@@ -147,7 +159,7 @@
 }
 
 .superui-mobile-header__action--word {
-  padding-inline: var(--spacing-component-md);
+  padding-inline: var(--spacing-component-medium);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-emphasis-medium);
   white-space: nowrap;
@@ -163,8 +175,8 @@
   z-index: var(--z-semantic-sticky);
   box-sizing: border-box;
   align-items: center;
-  gap: var(--spacing-component-sm);
-  padding: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
+  padding: var(--spacing-component-small);
   background-color: transparent;
   pointer-events: none;
 }
@@ -175,7 +187,8 @@
 }
 
 .superui-mobile-header--floating .superui-mobile-header__end {
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
+  padding-inline-end: 0;
 }
 
 /* Each part has a fill of its own, so it can be read on any picture. */
@@ -184,13 +197,6 @@
 .superui-mobile-header--floating .superui-mobile-header__title {
   background-color: var(--mobile-header-floating-bg);
   box-shadow: var(--mobile-header-floating-shadow);
-}
-
-.superui-mobile-header--floating .superui-mobile-header__back,
-.superui-mobile-header--floating .superui-mobile-header__action {
-  box-sizing: border-box;
-  min-inline-size: var(--size-control-small);
-  min-block-size: var(--size-control-small);
 }
 
 .superui-mobile-header--floating .superui-mobile-header__back:hover,
@@ -202,8 +208,8 @@
   justify-self: center;
   max-inline-size: 100%;
   box-sizing: border-box;
-  padding: var(--spacing-component-xs) var(--spacing-component-md);
-  border-radius: var(--radius-component-md);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-medium);
+  border-radius: var(--radius-component-medium);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

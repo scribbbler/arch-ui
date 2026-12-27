@@ -49,16 +49,16 @@ export function SearchBar({ search, onChange, onSearch, isLoading, isPlain }: Se
       as="form"
       role="search"
       aria-label="Stays"
-      padding={isPlain ? undefined : { base: 'spacing-component-lg', large: 'spacing-component-xl' }}
+      padding={isPlain ? undefined : { base: 'spacing-component-large', large: 'spacing-component-xlarge' }}
       background="color-surface-raised"
-      radius="radius-component-lg"
-      shadow={isPlain ? undefined : 'shadow-floating-lg'}
+      radius="radius-component-large"
+      shadow={isPlain ? undefined : 'shadow-floating-large'}
       onSubmit={(event: React.FormEvent) => {
         event.preventDefault();
         onSearch();
       }}
     >
-      <Grid className="travel-search" columns={{ base: 1, large: 2, xlarge: 12 }} colGap="spacing-component-lg" rowGap="spacing-component-sm" align="end">
+      <Grid className="travel-search" columns={{ base: 1, large: 2, xlarge: 12 }} colGap="spacing-component-large" rowGap="spacing-component-small" align="end">
         <GridItem span={{ base: 1, xlarge: 4 }}>
           <FormControl>
             <FormLabel>Place</FormLabel>

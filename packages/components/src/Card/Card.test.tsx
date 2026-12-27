@@ -40,11 +40,11 @@ describe('Card — rendering', () => {
 describe('Card — padding', () => {
   it('sets CSS custom property for padding using the token name', () => {
     const { container } = render(
-      <Card padding="spacing-component-lg">Content</Card>
+      <Card padding="spacing-component-large">Content</Card>
     );
     const card = container.firstChild as HTMLElement;
     expect(card.style.getPropertyValue('--superui-card-padding')).toBe(
-      'var(--spacing-component-lg)'
+      'var(--spacing-component-large)'
     );
   });
 

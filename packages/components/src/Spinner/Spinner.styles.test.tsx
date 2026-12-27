@@ -8,10 +8,10 @@ import { Spinner, type SpinnerSize } from './Spinner';
 
 const resolveStyle = createStyleResolver(['Spinner/Spinner.css']);
 const sizes: [size: SpinnerSize, icon: string][] = [
-  ['xs', 'small'],
-  ['sm', 'large'],
-  ['md', 'emphasis'],
-  ['lg', 'xlarge'],
+  ['xsmall', 'small'],
+  ['small', 'large'],
+  ['medium', 'emphasis'],
+  ['large', 'xlarge'],
 ];
 
 describe('Spinner styles', () => {

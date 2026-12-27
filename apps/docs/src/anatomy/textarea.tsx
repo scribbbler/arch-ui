@@ -16,12 +16,12 @@ export default [
     parts: [
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what to write. It comes from the form field.',
         find: '.superui-form-label',
         side: 'start',
       },
-      { name: 'Container', need: 'required', use: 'The box people type in.', find: 'textarea', side: 'top' },
+      { name: 'Container', need: 'required', use: 'The box people type in.', find: 'textarea' },
       {
         name: 'Clear button',
         need: 'optional',

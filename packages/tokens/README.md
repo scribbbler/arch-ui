@@ -15,7 +15,7 @@ The values behind Super UI: colors, spaces, corners, text sizes and movement. Th
 ```css
 .card {
   background: var(--color-surface-raised);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
 }
 ```
 

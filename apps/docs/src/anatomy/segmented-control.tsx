@@ -6,7 +6,8 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'medium',
     show: () => (
       <SegmentedControl
         aria-label="View"
@@ -26,7 +27,6 @@ export default [
         need: 'required',
         use: 'Holds two or more segments.',
         find: '.superui-segmented-control',
-        side: 'top',
       },
       {
         name: 'Selected',
@@ -34,7 +34,7 @@ export default [
         use: 'The view people see now.',
         find: '.superui-segmented-control__segment--active',
         side: 'start',
-        isJoined: true,
+        narrowSide: 'top',
       },
       {
         name: 'Icon',
@@ -57,7 +57,7 @@ export default [
         use: 'Another view to choose.',
         find: '.superui-segmented-control__segment:last-of-type',
         side: 'end',
-        isJoined: true,
+        narrowSide: 'top',
       },
     ],
   },

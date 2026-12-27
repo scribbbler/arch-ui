@@ -1,69 +1,58 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
-import { DevicesIcon } from '@superuikit/icons/DevicesIcon';
-import { DownloadIcon } from '@superuikit/icons/DownloadIcon';
-import { ExtensionIcon } from '@superuikit/icons/ExtensionIcon';
-import { FactCheckIcon } from '@superuikit/icons/FactCheckIcon';
-import { PaletteIcon } from '@superuikit/icons/PaletteIcon';
 import { Display } from '../../../../../packages/components/src/Display';
-import { Grid, GridItem } from '../../../../../packages/components/src/Grid';
-import { List, ListItem, ListItemLabel } from '../../../../../packages/components/src/List';
-import HomeSection from './HomeSection';
+import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 
-const PAGES = [
+const LINKS = [
   {
-    title: 'Installation',
+    name: 'Welcome',
+    text: 'What Super UI is, and what you can do with it',
+    to: '/get-started/welcome',
+  },
+  {
+    name: 'Installation',
+    text: 'Put it in your project, step by step',
     to: '/get-started/set-it-up',
-    text: 'Try it from a copy of the project. It isn’t on npm yet.',
-    Icon: DownloadIcon,
   },
   {
-    title: 'Theming',
-    to: '/get-started/make-it-yours',
-    text: 'Use your own color, font and corners.',
-    Icon: PaletteIcon,
-  },
-  {
-    title: 'Component status',
+    name: 'Component status',
+    text: 'What works today, and what may still change',
     to: '/get-started/how-ready',
-    text: 'See how ready each component is.',
-    Icon: FactCheckIcon,
   },
   {
-    title: 'Examples',
-    to: '/examples',
-    text: 'See a whole website, mobile app and dashboard.',
-    Icon: DevicesIcon,
-  },
-  {
-    title: 'Patterns',
-    to: '/patterns/forms',
-    text: 'Put components together, starting with forms.',
-    Icon: ExtensionIcon,
+    name: 'FAQs',
+    text: 'Short answers to what people ask first',
+    to: '/get-started/questions',
   },
 ];
 
 /** Where to go from here. */
 export default function Start(): React.ReactElement {
   return (
-    <HomeSection id="start" isGray>
-      <Grid columns={{ base: 1, xlarge: 12 }} gap="spacing-32">
-        <GridItem span={{ base: 1, xlarge: 4 }}>
-          <Display as="h2" id="start" size="medium" className="docs-home__heading">
-            Get started
+    <section className="home__section" aria-labelledby="home-start">
+      <div className="home__inner home__start">
+        <div>
+          <Display as="h2" className="home__heading">
+            <span id="home-start">Get started</span>
           </Display>
-        </GridItem>
-        <GridItem span={{ base: 1, xlarge: 8 }}>
-          <List variant="none">
-            {PAGES.map(({ title, to, text, Icon }) => (
-              <ListItem key={to} href={to} linkComponent={Link} artwork={<Icon />} endEnhancer={<ArrowForwardIcon rtl />}>
-                <ListItemLabel description={text}>{title}</ListItemLabel>
-              </ListItem>
-            ))}
-          </List>
-        </GridItem>
-      </Grid>
-    </HomeSection>
+          <Paragraph color="color-text-subtle" className="home__npm">
+            Super UI isn’t on npm yet. Until then, use a copy of the project.
+          </Paragraph>
+        </div>
+        <ul className="home__links">
+          {LINKS.map(({ name, text, to }) => (
+            <li key={to}>
+              <Link to={to} className="home__link">
+                <span>
+                  {name} <span className="home__link-text">{text}</span>
+                </span>
+                <ArrowForwardIcon rtl aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

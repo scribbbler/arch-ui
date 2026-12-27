@@ -34,8 +34,8 @@ export const Default: Story = {
         <a href="#help">Help</a>
       </HeaderNavigationLeft>
       <HeaderNavigationRight>
-        <Button kind="tertiary" size="compact">Sign in</Button>
-        <Button size="compact">Register</Button>
+        <Button kind="tertiary" size="small">Sign in</Button>
+        <Button size="small">Register</Button>
       </HeaderNavigationRight>
     </HeaderNavigation>
   ),

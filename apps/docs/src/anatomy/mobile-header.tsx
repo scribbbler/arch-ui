@@ -6,6 +6,7 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 export default [
   {
     width: 'small',
+    scale: 'medium',
     show: () => (
       <MobileHeader
         title="Invoice"
@@ -19,7 +20,6 @@ export default [
         need: 'required',
         use: 'Stays at the top of a phone screen.',
         find: '.superui-mobile-header',
-        side: 'top',
       },
       {
         name: 'Back button',
@@ -30,7 +30,7 @@ export default [
       },
       {
         name: 'Title',
-        need: 'recommended',
+        need: 'optional',
         use: 'Names this screen.',
         find: '.superui-mobile-header__title',
         side: 'bottom',

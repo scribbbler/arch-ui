@@ -45,8 +45,8 @@
       "description": "When true, all cells have visible borders. The same as lines='grid'."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Controls cell padding density."
     },
     "lines": {
@@ -97,7 +97,7 @@
       "Always provide a caption that describes the table's purpose.",
       "Use scope='col' on header cells in Thead and scope='row' on header cells in Tbody.",
       "Use striped for long tables to aid row scanning.",
-      "Use size='sm' for dense data tables within compact layouts.",
+      "Use size='small' for dense data tables within compact layouts.",
       "Sort the rows yourself in onSort, or use useTableData.",
       "Set maxHeight together with isHeaderPinned.",
       "Use TableColumnFilter for a column with a few values that repeat, such as a team or a status."
@@ -126,10 +126,10 @@
     "size-container-xsmall",
     "size-control-large",
     "size-icon-small",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap-small",
     "spacing-focus-offset",
     "table-border",

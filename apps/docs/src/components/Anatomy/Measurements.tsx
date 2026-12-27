@@ -1,6 +1,8 @@
 import React from 'react';
 import Drawing from './Drawing';
+import PartsTable from './PartsTable';
 import type { Measure, MeasureDrawing } from './types';
+import './look.css';
 import './Anatomy.css';
 
 /* React 18 only knows `inert` as text. */
@@ -21,7 +23,7 @@ const listTokens = (tokens: string[]) =>
   ));
 
 /**
- * The real component with its sizes marked, and the same sizes as a list with their tokens. The
+ * The real component with its sizes marked, and the same sizes in a table with their tokens. The
  * build puts it on a page, and fills in `values` from the CSS (see site/measurements.js).
  */
 export default function Measurements({
@@ -40,29 +42,34 @@ export default function Measurements({
     area,
     side,
     narrowSide,
-    detail: values[index].text,
+    detail: values[index].text.replace(/px$/, ''),
   }));
   return (
-    <div className="docs-anatomy">
-      <div
-        className="docs-anatomy__panel"
-        role="img"
-        aria-label={`${title} with its sizes marked. The list below has the same sizes.`}
-      >
-        <div className="docs-anatomy__drawings" aria-hidden="true" {...LOCKED}>
-          <div className="docs-anatomy__figure">
-            <Drawing drawing={{ ...drawing, parts }} numbers={parts.map((_, index) => index + 1)} />
+    <div className="docs-anatomy docs-anatomy--sizes">
+      <div className="docs-anatomy__section">
+        <div
+          className="docs-anatomy__panel"
+          role="img"
+          aria-label={`${title} with its sizes marked. The table below has the same sizes.`}
+        >
+          <div className="docs-anatomy__drawings" aria-hidden="true" {...LOCKED}>
+            <div className="docs-anatomy__figure">
+              <Drawing
+                drawing={{ ...drawing, parts }}
+                numbers={new Map(parts.map(({ name }, index) => [name, index + 1]))}
+              />
+            </div>
           </div>
         </div>
+        <PartsTable
+          columns={['Part', 'Size', 'Token']}
+          rows={measures.map(({ name }, index) => ({
+            name,
+            number: index + 1,
+            cells: [values[index].text, listTokens(values[index].tokens)],
+          }))}
+        />
       </div>
-      <ol className="docs-anatomy__parts">
-        {measures.map(({ name }, index) => (
-          <li key={name}>
-            <strong>{name}</strong> <span>{values[index].text}</span>{' '}
-            <span className="docs-anatomy__use">{listTokens(values[index].tokens)}</span>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

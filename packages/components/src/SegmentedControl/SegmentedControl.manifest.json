@@ -41,9 +41,9 @@
       "default": "undefined"
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
-      "description": "Size of the control, matching Button size scale (mini=28, compact=36, default=48, large=56)."
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Size of the control, matching Button size scale (xsmall=28, small=36, medium=48, large=56)."
     },
     "disabled": {
       "type": "boolean",
@@ -109,15 +109,15 @@
     "segmented-control-segment-radius",
     "segmented-control-text",
     "segmented-control-text-selected",
-    "shadow-component-sm",
+    "shadow-component-small",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
     "size-control-xsmall",
     "size-slot-xsmall",
-    "spacing-component-lg",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap",
     "spacing-control-padding-x-large",
     "spacing-control-padding-x-medium",

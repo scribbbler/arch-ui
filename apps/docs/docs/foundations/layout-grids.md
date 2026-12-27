@@ -48,8 +48,8 @@ We use the same six sizes everywhere, in design and in code.
 | **Small** | 480px | A big phone, or a phone on its side |
 | **Medium** | 600px | A small tablet |
 | **Large** | 768px | A tablet |
-| **Extra large** | 1024px | A laptop |
-| **Extra extra large** | 1280px | A wide screen |
+| **XLarge** | 1024px | A laptop |
+| **XXLarge** | 1280px | A wide screen |
 
 You don't need all six. Most pages change once or twice.
 
@@ -98,7 +98,7 @@ export function ProductPage() {
   return (
     <Layout margins="fixed">
       <LayoutContent>
-        <Grid columns={{ base: 4, medium: 6, xlarge: 12 }} gap={{ base: 'spacing-component-lg', xlarge: 'spacing-layout-content-gap' }}>
+        <Grid columns={{ base: 4, medium: 6, xlarge: 12 }} gap={{ base: 'spacing-component-large', xlarge: 'spacing-layout-content-gap' }}>
           <GridItem span={{ base: 'full', xlarge: 8 }}>About this product</GridItem>
           <GridItem span={{ base: 'full', xlarge: 4 }}>Price</GridItem>
         </Grid>

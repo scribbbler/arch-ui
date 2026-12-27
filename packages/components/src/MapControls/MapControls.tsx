@@ -192,7 +192,7 @@ const MapControls = forwardRef<HTMLDivElement, MapControlsProps>(function MapCon
             {isDenied ? labels.denied : <VisuallyHidden>{hasAsked && messages[locateStatus]}</VisuallyHidden>}
           </div>
           {isDenied && (
-            <Button kind="tertiary" size="compact" shape="square" aria-label={labels.close} onClick={closeMessage}>
+            <Button kind="tertiary" size="small" shape="square" aria-label={labels.close} onClick={closeMessage}>
               <CloseIcon />
             </Button>
           )}

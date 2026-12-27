@@ -32,7 +32,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 
 /** The space around the panel, in pixels: to its trigger, and to the edges of the window. */
 const readGap = (panel: Element) =>
-  parseFloat(getComputedStyle(panel).getPropertyValue('--spacing-component-sm')) || 0;
+  parseFloat(getComputedStyle(panel).getPropertyValue('--spacing-component-small')) || 0;
 
 /**
  * Works out where a panel goes, as a position on the page. It keeps the side you ask for if

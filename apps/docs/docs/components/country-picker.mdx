@@ -14,7 +14,7 @@ import { CountryPicker } from '../../../../packages/components/src/CountryPicker
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
 );
 
 <PageHeader />
@@ -87,9 +87,9 @@ It is a [Combobox](/components/combobox) with a list of countries, so it looks t
   components="Combobox"
   label="Size"
   rows={{
-    Mini: '.superui-combobox.superui-combobox--mini',
-    Compact: '.superui-combobox.superui-combobox--compact',
-    Default: '.superui-combobox.superui-combobox--default',
+    XSmall: '.superui-combobox.superui-combobox--xsmall',
+    Small: '.superui-combobox.superui-combobox--small',
+    Medium: '.superui-combobox.superui-combobox--medium',
     Large: '.superui-combobox.superui-combobox--large',
   }}
   columns={{

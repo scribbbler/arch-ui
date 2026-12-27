@@ -16,7 +16,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Times = () => {
@@ -49,9 +49,9 @@ Put buttons in a group when they answer the same question, or act on the same th
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Radio** | <ExamplePicture label="A group where one button is chosen"><ButtonGroup size="compact" selected={0} aria-label="Time"><Button>Morning</Button><Button>Evening</Button></ButtonGroup></ExamplePicture> | Only one answer makes sense, like a time of day. |
-| **Checkbox** | <ExamplePicture label="A group where two buttons are chosen"><ButtonGroup size="compact" mode="checkbox" selected={[0, 2]} aria-label="Days"><Button>Mon</Button><Button>Tue</Button><Button>Wed</Button></ButtonGroup></ExamplePicture> | People can mix, like the days they are free. |
-| **Actions** | <ExamplePicture label="A group of actions"><ButtonGroup size="compact" aria-label="This page"><Button>Print</Button><Button>Share</Button></ButtonGroup></ExamplePicture> | Each button does something right away, like "Print" and "Share". |
+| **Radio** | <ExamplePicture label="A group where one button is chosen"><ButtonGroup size="small" selected={0} aria-label="Time"><Button>Morning</Button><Button>Evening</Button></ButtonGroup></ExamplePicture> | Only one answer makes sense, like a time of day. |
+| **Checkbox** | <ExamplePicture label="A group where two buttons are chosen"><ButtonGroup size="small" mode="checkbox" selected={[0, 2]} aria-label="Days"><Button>Mon</Button><Button>Tue</Button><Button>Wed</Button></ButtonGroup></ExamplePicture> | People can mix, like the days they are free. |
+| **Actions** | <ExamplePicture label="A group of actions"><ButtonGroup size="small" aria-label="This page"><Button>Print</Button><Button>Share</Button></ButtonGroup></ExamplePicture> | Each button does something right away, like "Print" and "Share". |
 
 </div>
 
@@ -131,7 +131,7 @@ The buttons are ordinary buttons. The group adds the space between them, and giv
 
 ## Tokens
 
-Colors, sizes and corners come from the tokens of [Button](/components/button?tab=specs#tokens).
+Colors, sizes and corners come from the tokens of [Button](/components/button?tab=code#related-tokens).
 
 <TokenTable />
 
@@ -213,7 +213,7 @@ const [days, setDays] = useState<number[]>([]);
 | `selected` | `number \| number[]` |  | The selected index (radio mode) or indices (checkbox mode). Use [] while nothing is chosen. Leave it out when the buttons are plain actions: they then have no on or off state. |
 | `defaultSelected` | `number \| number[]` |  | What is chosen at the start, if the group keeps the choice itself. Use [] for nothing. |
 | `onChange` | `(event: React.MouseEvent, index: number) => void` |  | Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault. |
-| `size` | `'micro' \| 'mini' \| 'compact' \| 'default' \| 'large' \| 'xlarge'` | `'default'` | Size applied to all child buttons. |
+| `size` | `'xxsmall' \| 'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'medium'` | Size applied to all child buttons. |
 | `shape` | `'default' \| 'pill' \| 'round' \| 'circle' \| 'square'` | `'default'` | Shape applied to all child buttons. First and last children get appropriate border-radius. |
 | `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'secondary'` | Visual kind applied to all child buttons. 'minimal' has no padding, so the words line up with the text around them. |
 | `isOutlined` | `boolean` | `false` | Draws a line round each button, in place of the gray fill. |

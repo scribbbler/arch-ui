@@ -14,7 +14,7 @@ import { EmptyState } from '../../../../packages/components/src/EmptyState';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 <PageHeader />
@@ -72,7 +72,7 @@ Repeat what people searched for. They may spot a typing mistake.
 Use the small size inside a card or panel.
 
 <Demo>
-  <EmptyState size="small" title="No photos" description="Add one, so people recognize this place." action={<Button kind="secondary" size="compact">Add a photo</Button>} />
+  <EmptyState size="small" title="No photos" description="Add one, so people recognize this place." action={<Button kind="secondary" size="small">Add a photo</Button>} />
 </Demo>
 
 ### Loading

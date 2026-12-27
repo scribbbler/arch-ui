@@ -1,43 +1,56 @@
 import React from 'react';
 import { Display } from '../../../../../packages/components/src/Display';
-import { Grid, GridItem } from '../../../../../packages/components/src/Grid';
-import { Inline } from '../../../../../packages/components/src/Inline';
 import { Paragraph } from '../../../../../packages/components/src/Paragraph';
-import { Stack } from '../../../../../packages/components/src/Stack';
-import Configurator from './Configurator';
-import HomeSection from './HomeSection';
+import { DarkTheme, LightTheme, ThemeProvider } from '../../../../../packages/components/src/Theme';
 import LinkButton from './LinkButton';
+import { products } from './products';
 
-/** What Super UI is, and a screen that people can change. */
+const COLUMNS = [['music'], ['report'], ['bank', 'files'], ['chat', 'alerts']];
+
+function Screen({ id }: { id: string }) {
+  const { content, isDark } = products[id];
+  return (
+    <ThemeProvider theme={isDark ? DarkTheme : LightTheme} accent="blue">
+      <div className={`home__screen home__screen--${id}`}>{content}</div>
+    </ThemeProvider>
+  );
+}
+
+/** What it is, and right under it what you can make with it. */
 export default function Opening(): React.ReactElement {
   return (
-    <HomeSection id="home-title" isFirst>
-      <Stack gap="spacing-32">
-        <Display as="h1" id="home-title" size="large" className="docs-home__title">
-          One design system for websites and apps.
+    <section className="home__opening" aria-labelledby="home-title">
+      <div className="home__inner">
+        <Display as="h1" className="home__title">
+          <span id="home-title">
+            <span>A design system </span>
+            <span>for websites and apps</span>
+          </span>
         </Display>
-        <Grid columns={{ base: 1, xlarge: 2 }} gap="spacing-component-xl" align="end">
-          <GridItem>
-            <Stack gap="spacing-component-sm">
-              <Paragraph size="large">
-                Super UI is free and open source. Its components, colors, icons and guidance belong together.
-              </Paragraph>
-              <Paragraph size="small" color="color-text-subtle">
-                You can’t install it yet. You can read every page and try the components.
-              </Paragraph>
-            </Stack>
-          </GridItem>
-          <Inline gap="spacing-component-md" justify={{ base: 'start', xlarge: 'end' }}>
+        <div className="home__intro">
+          <Paragraph className="home__lead">
+            Super UI gives you the buttons, forms, colors and icons, made to fit together. It’s free and open source.
+          </Paragraph>
+          <div className="home__actions">
             <LinkButton to="/get-started/welcome" size="large">
               Get started
             </LinkButton>
             <LinkButton to="/components" size="large" kind="secondary">
               Components
             </LinkButton>
-          </Inline>
-        </Grid>
-      </Stack>
-      <Configurator />
-    </HomeSection>
+          </div>
+        </div>
+        {/* Only a picture: nobody can click or read it, so it is hidden from the keyboard and screen readers. */}
+        <div className="home__stage" aria-hidden="true" {...{ inert: '' }}>
+          {COLUMNS.map((ids) => (
+            <div key={ids[0]} className="home__stack">
+              {ids.map((id) => (
+                <Screen key={id} id={id} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

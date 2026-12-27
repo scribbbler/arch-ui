@@ -72,7 +72,7 @@ export function MobileApp() {
     if (screen === 'map') return <VillageScreen isCheckedIn={isCheckedIn} />;
     if (screen === 'messages') return <Thread name={stay.host} messages={messages} isTyping={thread.isTyping} onSend={thread.send} onRetry={thread.retry} />;
     return (
-      <Box paddingX="spacing-component-lg" paddingY="spacing-component-md">
+      <Box paddingX="spacing-component-large" paddingY="spacing-component-medium">
         {screen === 'profile' ? (
           <Profile name={name} onRename={setName} isOffline={isOffline} onOffline={setIsOffline} onSignOut={() => setIsSignedOut(true)} />
         ) : isCanceled ? (

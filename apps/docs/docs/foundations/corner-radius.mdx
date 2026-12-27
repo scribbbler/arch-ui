@@ -22,15 +22,15 @@ import PageHeader from '@site/src/components/PageHeader';
 import { Sample, Boxes } from '@site/src/components/Samples';
 
 export const corners = [
-  { name: 'Small', radius: 'radius-component-sm' },
-  { name: 'Medium', radius: 'radius-component-md' },
-  { name: 'Large', radius: 'radius-component-lg' },
+  { name: 'Small', radius: 'radius-component-small' },
+  { name: 'Medium', radius: 'radius-component-medium' },
+  { name: 'Large', radius: 'radius-component-large' },
   { name: 'Full', radius: 'radius-component-full' },
 ];
 
-export const square = createTheme({ name: 'Square', colorScheme: 'light', overrides: { 'radius-component-sm': '0px', 'radius-component-md': '0px', 'radius-component-lg': '0px' } });
+export const square = createTheme({ name: 'Square', colorScheme: 'light', overrides: { 'radius-component-small': '0px', 'radius-component-medium': '0px', 'radius-component-large': '0px' } });
 
-export const Examples = () => <Inline gap="spacing-component-md"><Button>Add to calendar</Button><Tag>Weekly</Tag><Avatar name="Mei Tanaka" /></Inline>;
+export const Examples = () => <Inline gap="spacing-component-medium"><Button>Add to calendar</Button><Tag>Weekly</Tag><Avatar name="Mei Tanaka" /></Inline>;
 
 <PageHeader />
 
@@ -63,7 +63,7 @@ Something inside a card gets a smaller corner than the card. The two lines then 
 Corners say something about your product. Round feels friendly, and straight feels strict. Change them in one place.
 
 <ThemeProvider theme={LightTheme}><Example>
-  <Stack gap="spacing-component-lg">
+  <Stack gap="spacing-component-large">
     <Examples />
     <ThemeProvider theme={square}><Examples /></ThemeProvider>
   </Stack>
@@ -93,9 +93,9 @@ const rounder = createTheme({
   name: 'Rounder',
   colorScheme: 'light',
   overrides: {
-    'radius-component-sm': '8px',
-    'radius-component-md': '12px',
-    'radius-component-lg': '20px',
+    'radius-component-small': '8px',
+    'radius-component-medium': '12px',
+    'radius-component-large': '20px',
   },
 });
 
@@ -110,7 +110,7 @@ export function App() {
 
 ## Rules
 
-- Use `radius-component-*`. Never use a primitive step such as `radius-xl` in your own components.
+- Use `radius-component-*`. Never use a primitive step such as `radius-xlarge` in your own components.
 - Use `overrides` to set each corner. `baseRadius` gives small and medium the same one, and leaves large as it is.
 - Always write a unit, also for zero: `0px`.
 
@@ -118,9 +118,9 @@ export function App() {
 
 | Token | Value | For |
 |-------|-------|-----|
-| `radius-component-sm` | 4px | Checkbox, small buttons, tag, tabs, skeleton |
-| `radius-component-md` | 8px | Button, fields, alert, toast, tooltip, large tags, table |
-| `radius-component-lg` | 12px | Card, menu, popover, dialog, modal, sheet, tile, file upload |
+| `radius-component-small` | 4px | Checkbox, small buttons, tag, tabs, skeleton |
+| `radius-component-medium` | 8px | Button, fields, alert, toast, tooltip, large tags, table |
+| `radius-component-large` | 12px | Card, menu, popover, dialog, modal, sheet, tile, file upload |
 | `radius-component-full` | 9999px | Avatar, badge, radio, toggle, progress bar |
 
 Most components also have a token of their own, such as `button-radius` or `card-radius`. Set it to change one kind of component.

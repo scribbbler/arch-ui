@@ -14,26 +14,28 @@ export default [
   {
     width: 'xsmall',
     show: () => (
-      <SideNavigation
-        aria-label="Pages"
-        activeItemId="projects"
-        onChange={nothing}
-        header="Website team"
-        footer={
-          <Inline gap="spacing-component-sm">
-            <Avatar name="Ada Reed" size="small" />
-            <strong>Ada Reed</strong>
-          </Inline>
-        }
-        items={[
-          { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
-          { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, activeIcon: <FolderIcon filled /> },
-          { itemId: 'messages', title: 'Messages', icon: <MailIcon />, badge: 4 },
-          { itemId: 'reports', title: 'Reports', icon: <DescriptionIcon /> },
-          { itemId: 'team', title: 'Team', icon: <GroupIcon /> },
-          { itemId: 'settings', title: 'Settings', icon: <SettingsIcon /> },
-        ]}
-      />
+      <div className="docs-anatomy__edged">
+        <SideNavigation
+          aria-label="Pages"
+          activeItemId="projects"
+          onChange={nothing}
+          header="Website team"
+          footer={
+            <Inline gap="spacing-component-small">
+              <Avatar name="Ada Reed" size="small" />
+              <strong>Ada Reed</strong>
+            </Inline>
+          }
+          items={[
+            { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
+            { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, activeIcon: <FolderIcon filled /> },
+            { itemId: 'messages', title: 'Messages', icon: <MailIcon />, badge: 4 },
+            { itemId: 'reports', title: 'Reports', icon: <DescriptionIcon /> },
+            { itemId: 'team', title: 'Team', icon: <GroupIcon /> },
+            { itemId: 'settings', title: 'Settings', icon: <SettingsIcon /> },
+          ]}
+        />
+      </div>
     ),
     parts: [
       {

@@ -6,7 +6,7 @@
 
 - Checkbox, CheckboxV2, Radio, RadioV2 and Toggle: you press the row you see, at least 24px tall. In a `CheckboxGroup` or `RadioGroup`, the space between two options belongs to them, so there is no gap.
 - Toggle: the smallest size is in the middle of its label.
-- Button: `micro`, `mini` and `compact` have no unseen area. For touch screens, use `default` or larger, or leave space around them.
+- Button: `xxsmall`, `xsmall` and `small` have no unseen area. For touch screens, use `medium` or larger, or leave space around them.
 - DataTable: the whole cell of a checkbox can be pressed.
 - PageControl: the areas of two dots no longer overlap. The row is 8px taller.
 - The close buttons of messages and dialogs, the thumbs of AiFeedback and the handle of a Sheet no longer cover what is beside them.

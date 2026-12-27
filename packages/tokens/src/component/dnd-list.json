@@ -5,7 +5,7 @@
       "$type": "dimension"
     },
     "shadow-drag": {
-      "$value": "{shadow.floating.lg}",
+      "$value": "{shadow.floating.large}",
       "$type": "shadow"
     },
     "bg": {

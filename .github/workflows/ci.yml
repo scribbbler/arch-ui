@@ -33,6 +33,11 @@ jobs:
       - name: Check for the old name
         run: node scripts/rename-check.mjs
 
+      - name: Check the names of sizes
+        run: |
+          node --test scripts/check-size-names.test.mjs
+          node scripts/check-size-names.mjs
+
       - name: Check that examples are plain
         run: |
           node --test scripts/check-examples.test.mjs

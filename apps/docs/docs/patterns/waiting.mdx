@@ -29,7 +29,7 @@ export const Projects = () => {
   }, [isLoading]);
   return (
     <>
-      <SkeletonGroup isLoading={isLoading} placeholder={<Stack gap="spacing-component-lg"><Skeleton /><Skeleton /><Skeleton /></Stack>}>
+      <SkeletonGroup isLoading={isLoading} placeholder={<Stack gap="spacing-component-large"><Skeleton /><Skeleton /><Skeleton /></Stack>}>
         <List><ListItem>Website</ListItem><ListItem>Yearly report</ListItem><ListItem>Move to a new office</ListItem></List>
       </SkeletonGroup>
       <div><Button kind="secondary" isLoading={isLoading} loadingText="Loading projects" onClick={() => setIsLoading(true)}>Load the projects again</Button></div>
@@ -105,7 +105,7 @@ import '@superuikit/tokens/css';
 import { List, ListItem, Skeleton, SkeletonGroup, Stack } from '@superuikit/components';
 
 const shapes = (
-  <Stack gap="spacing-component-lg">
+  <Stack gap="spacing-component-large">
     <Skeleton />
     <Skeleton />
     <Skeleton />

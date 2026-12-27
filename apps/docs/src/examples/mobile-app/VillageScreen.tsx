@@ -45,15 +45,15 @@ export function VillageScreen({ isCheckedIn }: { isCheckedIn: boolean }) {
                 onClick={() => setPlaceId(id)}
               />
             ))}
-            <MapMarker hasOutline size="sm" label={stay.name} position={place(stay.at)} isSelected={placeId === 'stay'} onClick={() => setPlaceId('stay')} />
+            <MapMarker hasOutline size="small" label={stay.name} position={place(stay.at)} isSelected={placeId === 'stay'} onClick={() => setPlaceId('stay')} />
             {isCheckedIn && <LocationDot aria-label="You are here" position={place({ x: stay.at.x, y: stay.at.y + 14 })} accuracyRadius={24} />}
           </>
         )}
       </VillageMap>
-      <Box position="absolute" bottom="spacing-component-lg" start="spacing-component-lg" end="spacing-component-lg" role="status">
+      <Box position="absolute" bottom="spacing-component-large" start="spacing-component-large" end="spacing-component-large" role="status">
         <Card>
           <CardBody>
-            <Stack gap="spacing-component-xs">
+            <Stack gap="spacing-component-xsmall">
               <Label size="small" color="color-text-subtle">
                 {chosen.kind}
               </Label>

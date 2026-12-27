@@ -30,8 +30,8 @@ describe('Stepper — rendering', () => {
   });
 
   it('applies size class', () => {
-    render(<Stepper value={0} onChange={vi.fn()} size="compact" />);
-    expect(screen.getByRole('group')).toHaveClass('superui-stepper--compact');
+    render(<Stepper value={0} onChange={vi.fn()} size="small" />);
+    expect(screen.getByRole('group')).toHaveClass('superui-stepper--small');
   });
 
   it('forwards a ref to the root element', () => {

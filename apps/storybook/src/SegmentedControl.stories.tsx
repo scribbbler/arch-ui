@@ -24,14 +24,14 @@ const meta = {
   component: SegmentedControl,
   render: (args) => <SegmentedControlDemo {...args} />,
   argTypes: {
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] },
     disabled: { control: 'boolean' },
     fullWidth: { control: 'boolean' },
   },
   args: {
     options: sampleOptions,
     activeId: 'week',
-    size: 'default',
+    size: 'medium',
   },
 } satisfies Meta<typeof SegmentedControl>;
 
@@ -51,7 +51,7 @@ export const Default: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
-      {(['mini', 'compact', 'default', 'large'] as const).map((size) => (
+      {(['xsmall', 'small', 'medium', 'large'] as const).map((size) => (
         <SegmentedControlDemo
           key={size}
           options={[

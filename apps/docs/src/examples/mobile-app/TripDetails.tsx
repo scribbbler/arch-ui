@@ -54,13 +54,13 @@ export function TripDetails({ isCheckedIn, onCancel }: TripDetailsProps) {
   };
 
   return (
-    <Stack gap="spacing-component-xl">
+    <Stack gap="spacing-component-xlarge">
       <Card>
         <AspectRatioBox aspectRatio={2}>
           <StayPicture stay={stay} room="living-room" />
         </AspectRatioBox>
         <CardBody>
-          <Stack gap="spacing-component-xs">
+          <Stack gap="spacing-component-xsmall">
             <Heading level={2} size="small">
               {stay.name}
             </Heading>
@@ -97,9 +97,9 @@ export function TripDetails({ isCheckedIn, onCancel }: TripDetailsProps) {
         </List>
       </Card>
 
-      <Stack as="section" aria-labelledby="paid" gap="spacing-component-md">
+      <Stack as="section" aria-labelledby="paid" gap="spacing-component-medium">
         <SectionHeading titleId="paid" title="Payment" size="small" description="Paid on 2 May" />
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           {paid.map(({ name, amount }) => (
             <Inline key={name} justify="space-between">
               <Paragraph as="span">{name}</Paragraph>
@@ -127,7 +127,7 @@ export function TripDetails({ isCheckedIn, onCancel }: TripDetailsProps) {
         onClose={() => setIsAsking(false)}
         title="Cancel this booking?"
         footer={
-          <Stack gap="spacing-component-sm">
+          <Stack gap="spacing-component-small">
             <Button kind="dangerPrimary" fullWidth onClick={onCancel}>
               Cancel booking
             </Button>

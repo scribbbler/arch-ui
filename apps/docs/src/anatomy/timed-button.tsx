@@ -4,6 +4,7 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
+    darkPart: '.superui-button-timed',
     show: () => (
       <ButtonTimed initialTime={30} isPaused onTimeout={nothing}>
         Confirm order
@@ -15,7 +16,6 @@ export default [
         need: 'required',
         use: 'Fills up as time runs out.',
         find: '.superui-button-timed',
-        side: 'top',
       },
       {
         name: 'Label',

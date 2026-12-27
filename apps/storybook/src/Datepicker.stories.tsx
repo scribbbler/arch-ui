@@ -13,7 +13,7 @@ const meta = {
   render: (args) => <DatepickerDemo {...args} />,
   argTypes: {
     disabled: { control: 'boolean' },
-    size: { control: 'select', options: ['compact', 'default', 'large'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
     placeholder: { control: 'text' },
   },
 } satisfies Meta<typeof Datepicker>;
@@ -41,9 +41,9 @@ export const Disabled: Story = {
   },
 };
 
-export const Compact: Story = {
+export const Small: Story = {
   args: {
-    size: 'compact',
+    size: 'small',
     'aria-label': 'Select date',
   },
 };
@@ -82,7 +82,7 @@ export const ApplyButton: Story = {
 const project = { start: new Date(2026, 2, 4), end: new Date(2026, 2, 12) };
 
 export const RangeInOneField: Story = {
-  render: () => <DateRangePicker aria-label="Project dates" isOneField needsApply cellSize="compact" defaultValue={project} />,
+  render: () => <DateRangePicker aria-label="Project dates" isOneField needsApply cellSize="small" defaultValue={project} />,
 };
 
 export const RangeWithLockedStart: Story = {

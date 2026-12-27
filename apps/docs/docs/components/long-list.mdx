@@ -22,18 +22,18 @@ export const Messages = () => {
   const list = useRef(null);
   const { parts, getItemProps, scrollToIndex } = useWindowing({ count: 10000, scrollRef: frame, listRef: list, itemSize: 48, hasChangingSizes: true });
   return (
-    <div style={{margin: 'var(--spacing-component-lg) 0'}}>
-      <div ref={frame} role="region" aria-label="Messages" tabIndex={0} style={{height: '320px', overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>
+    <div>
+      <div ref={frame} role="region" aria-label="Messages" tabIndex={0} style={{height: '320px', overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-medium)'}}>
         <ul ref={list} style={{margin: 0, padding: 0, listStyle: 'none'}}>
           {parts.map((part) => part.type === 'gap'
             ? <li key={part.key} aria-hidden="true" style={{height: part.size, margin: 0}} />
-            : <li key={part.key} {...getItemProps(part.index)} style={{margin: 0, padding: 'var(--spacing-component-md) var(--spacing-component-lg)', borderBottom: 'var(--border-width-default) solid var(--color-border-subtle)'}}>
+            : <li key={part.key} {...getItemProps(part.index)} style={{margin: 0, padding: 'var(--spacing-component-medium) var(--spacing-component-large)', borderBottom: 'var(--border-width-default) solid var(--color-border-subtle)'}}>
                 Message {part.index + 1}: {names[part.index % 6]}. {notes[part.index % 3]}
               </li>)}
         </ul>
       </div>
-      <div style={{marginTop: 'var(--spacing-component-md)'}}>
-        <Button kind="secondary" size="compact" onClick={() => scrollToIndex(4999, { align: 'start' })}>Go to message 5,000</Button>
+      <div style={{marginTop: 'var(--spacing-component-medium)'}}>
+        <Button kind="secondary" size="small" onClick={() => scrollToIndex(4999, { align: 'start' })}>Go to message 5,000</Button>
       </div>
     </div>
   );

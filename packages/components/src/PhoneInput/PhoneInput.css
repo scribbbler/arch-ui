@@ -19,7 +19,7 @@
   padding-inline: var(--spacing-field-padding-x);
   border: var(--border-width-control) solid var(--color-field-border);
   border-inline-end: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   border-start-end-radius: 0;
   border-end-end-radius: 0;
   background-color: var(--color-field-bg);
@@ -48,17 +48,17 @@
   color: var(--color-field-text-disabled);
 }
 
-.superui-phone-input--mini .superui-phone-input__country-btn {
+.superui-phone-input--xsmall .superui-phone-input__country-btn {
   min-inline-size: var(--size-slot-small);
   block-size: var(--size-control-xsmall);
 }
 
-.superui-phone-input--compact .superui-phone-input__country-btn {
+.superui-phone-input--small .superui-phone-input__country-btn {
   min-inline-size: var(--size-slot-medium);
   block-size: var(--size-control-small);
 }
 
-.superui-phone-input--default .superui-phone-input__country-btn {
+.superui-phone-input--medium .superui-phone-input__country-btn {
   min-inline-size: var(--size-slot-large);
   block-size: var(--size-control-medium);
 }
@@ -76,15 +76,15 @@
 }
 
 /* Size-based flag font sizes */
-.superui-phone-input--mini .superui-phone-input__flag {
+.superui-phone-input--xsmall .superui-phone-input__flag {
   font-size: var(--size-icon-medium);
 }
 
-.superui-phone-input--compact .superui-phone-input__flag {
+.superui-phone-input--small .superui-phone-input__flag {
   font-size: var(--size-icon-large);
 }
 
-.superui-phone-input--default .superui-phone-input__flag {
+.superui-phone-input--medium .superui-phone-input__flag {
   font-size: var(--size-icon-emphasis);
 }
 
@@ -95,7 +95,7 @@
 /* ─── Dial code ──────────────────────────────────────────────────────────────── */
 
 .superui-phone-input__dial-code {
-  margin-inline-start: var(--spacing-component-xs);
+  margin-inline-start: var(--spacing-component-xsmall);
   display: flex;
   align-items: center;
 }
@@ -156,21 +156,21 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
   /* Never taller than the window, such as a phone on its side. */
-  max-block-size: min(var(--phone-input-max-height), calc(100dvh - 2 * var(--spacing-component-xs)));
+  max-block-size: min(var(--phone-input-max-height), calc(100dvh - 2 * var(--spacing-component-xsmall)));
   overflow: hidden;
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  border: var(--border-width-default) solid var(--color-border-floating);
+  border-radius: var(--radius-component-large);
   background-color: var(--color-surface-overlay);
   color: var(--color-text-default);
-  box-shadow: var(--shadow-component-lg);
+  box-shadow: var(--shadow-component-large);
 }
 
 /* The padding leaves room for the focus ring of the search field. */
 .superui-phone-input__search {
   flex-shrink: 0;
-  padding: var(--spacing-component-sm);
+  padding: var(--spacing-component-small);
 }
 
 .superui-phone-input__countries {
@@ -189,7 +189,7 @@
   justify-content: space-between;
   gap: var(--spacing-control-gap);
   min-block-size: var(--size-target-minimum);
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: var(--spacing-field-padding-x);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -231,7 +231,7 @@
 }
 
 .superui-phone-input__no-countries:not(:empty) {
-  padding-block: var(--spacing-component-sm) var(--spacing-component-lg);
+  padding-block: var(--spacing-component-small) var(--spacing-component-large);
   padding-inline: var(--spacing-field-padding-x);
 }
 
@@ -251,7 +251,7 @@
   appearance: none;
   border: var(--border-width-control) solid var(--color-field-border);
   border-inline-start-width: var(--border-width-divider);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   border-start-start-radius: 0;
   border-end-start-radius: 0;
   background-color: var(--color-field-bg);
@@ -273,19 +273,19 @@
   }
 }
 
-.superui-phone-input--mini .superui-phone-input__input {
+.superui-phone-input--xsmall .superui-phone-input__input {
   block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.superui-phone-input--compact .superui-phone-input__input {
+.superui-phone-input--small .superui-phone-input__input {
   block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-phone-input--default .superui-phone-input__input {
+.superui-phone-input--medium .superui-phone-input__input {
   block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
@@ -436,7 +436,7 @@
 .superui-phone-input:dir(rtl) .superui-phone-input__input {
   direction: ltr;
   text-align: end;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }

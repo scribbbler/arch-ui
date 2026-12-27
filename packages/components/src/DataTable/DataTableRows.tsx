@@ -13,7 +13,7 @@ export const SELECTION_KEY = 'superui-selection';
 export const ACTIONS_KEY = 'superui-actions';
 
 /** How tall a row with one line is, by size. Only a first guess: rows are measured. */
-const ROW_HEIGHTS = { sm: 37, md: 45, lg: 53 };
+const ROW_HEIGHTS = { small: 37, medium: 45, large: 53 };
 
 export type RowSize = keyof typeof ROW_HEIGHTS;
 

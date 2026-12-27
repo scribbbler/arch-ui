@@ -84,7 +84,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
       {showClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-notification__close"
           aria-label={words.close}

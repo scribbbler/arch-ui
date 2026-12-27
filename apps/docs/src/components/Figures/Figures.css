@@ -1,8 +1,7 @@
 /* The pictures on the foundation pages. Every value is a token, so a picture changes with it. */
 .docs-figure {
   container-type: inline-size;
-  margin-block: var(--spacing-component-xl) var(--spacing-48);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background: var(--color-background-subtle);
 }
 
@@ -22,7 +21,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--spacing-component-xl);
+  gap: var(--spacing-component-xlarge);
 }
 
 .docs-figure__row--end {
@@ -34,7 +33,7 @@
 }
 
 .docs-figure__caption {
-  margin-block-start: var(--spacing-component-lg);
+  margin-block-start: var(--spacing-component-large);
   text-align: center;
   color: var(--color-feedback-info-text);
   font-size: var(--typography-scale-label-small-font-size);
@@ -50,7 +49,7 @@
 .docs-figure__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-48) var(--spacing-component-xl);
+  gap: var(--spacing-48) var(--spacing-component-xlarge);
 }
 
 .docs-figure__grid--four {
@@ -70,14 +69,14 @@
 .docs-figure__page {
   display: flex;
   flex-direction: column;
-  padding: var(--spacing-component-xl);
-  border-radius: var(--radius-component-md);
+  padding: var(--spacing-component-xlarge);
+  border-radius: var(--radius-component-medium);
   background: var(--color-background-default);
 }
 
 .docs-prices {
-  padding: var(--spacing-component-lg) var(--spacing-component-xl);
-  border-radius: var(--radius-component-md);
+  padding: var(--spacing-component-large) var(--spacing-component-xlarge);
+  border-radius: var(--radius-component-medium);
   background: var(--color-background-default);
 }
 
@@ -86,9 +85,9 @@
 .docs-grid {
   display: grid;
   grid-template-columns:
-    var(--spacing-component-xl)
+    var(--spacing-component-xlarge)
     repeat(5, 1fr var(--spacing-layout-page-gutter))
-    1fr var(--spacing-component-xl);
+    1fr var(--spacing-component-xlarge);
   block-size: var(--size-column-medium);
   background: var(--color-background-default);
 }
@@ -112,7 +111,7 @@
   zoom: 0.2;
   box-sizing: border-box;
   block-size: var(--breakpoint-medium);
-  border-radius: var(--spacing-component-xl);
+  border-radius: var(--spacing-component-xlarge);
   background: var(--color-background-default);
   overflow: hidden;
 }
@@ -124,7 +123,7 @@
 
 .docs-screen--tablet {
   inline-size: var(--breakpoint-large);
-  padding-inline: var(--spacing-component-xl);
+  padding-inline: var(--spacing-component-xlarge);
 }
 
 .docs-screen--laptop {
@@ -167,8 +166,8 @@
 .docs-spans {
   position: relative;
   display: grid;
-  gap: var(--spacing-component-md);
-  padding-block: var(--spacing-component-lg);
+  gap: var(--spacing-component-medium);
+  padding-block: var(--spacing-component-large);
 }
 
 .docs-spans .docs-spans__columns {
@@ -183,8 +182,8 @@
 .docs-spans__block {
   position: relative;
   box-sizing: border-box;
-  padding: var(--spacing-component-md);
-  border-radius: var(--radius-component-sm);
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-small);
   background: var(--color-background-inverse);
   color: var(--color-text-inverse);
   font-size: var(--typography-scale-label-small-font-size);
@@ -202,7 +201,7 @@
   }
 
   .docs-spans__block {
-    padding-inline: var(--spacing-component-xs);
+    padding-inline: var(--spacing-component-xsmall);
   }
 }
 
@@ -217,28 +216,28 @@
   inline-size: var(--size-slot-xsmall);
   block-size: var(--size-slot-medium);
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   background: var(--color-surface-raised);
 }
 
-.docs-step__space--spacing-component-xs {
-  inline-size: var(--spacing-component-xs);
+.docs-step__space--spacing-component-xsmall {
+  inline-size: var(--spacing-component-xsmall);
 }
 
-.docs-step__space--spacing-component-sm {
-  inline-size: var(--spacing-component-sm);
+.docs-step__space--spacing-component-small {
+  inline-size: var(--spacing-component-small);
 }
 
-.docs-step__space--spacing-component-md {
-  inline-size: var(--spacing-component-md);
+.docs-step__space--spacing-component-medium {
+  inline-size: var(--spacing-component-medium);
 }
 
-.docs-step__space--spacing-component-lg {
-  inline-size: var(--spacing-component-lg);
+.docs-step__space--spacing-component-large {
+  inline-size: var(--spacing-component-large);
 }
 
-.docs-step__space--spacing-component-xl {
-  inline-size: var(--spacing-component-xl);
+.docs-step__space--spacing-component-xlarge {
+  inline-size: var(--spacing-component-xlarge);
 }
 
 .docs-step__space--spacing-layout-section-gap {
@@ -254,14 +253,14 @@
 
 .docs-speeds {
   display: grid;
-  gap: var(--spacing-component-xl);
+  gap: var(--spacing-component-xlarge);
 }
 
 .docs-speeds__row {
   display: grid;
   grid-template-columns: var(--size-slot-xxlarge) 1fr;
   align-items: center;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
 }
 
 .docs-figure .docs-speeds__name {
@@ -374,7 +373,7 @@
   inline-size: var(--size-container-small);
   block-size: var(--size-container-small);
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background: var(--color-background-default);
 }
 
@@ -391,11 +390,11 @@
   display: flex;
   justify-content: space-between;
   box-sizing: border-box;
-  padding: var(--spacing-component-xs) var(--spacing-component-md);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-medium);
   border: var(--border-width-default) solid var(--color-border-control);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background: var(--color-surface-raised);
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-medium);
   font-size: var(--typography-scale-label-small-font-size);
 }
 
@@ -455,16 +454,16 @@
 }
 
 .docs-word__line {
-  stroke: var(--color-feedback-info-text);
-  stroke-width: var(--border-width-strong);
+  stroke: var(--docs-anatomy-mark);
+  stroke-width: var(--docs-anatomy-line-width);
   vector-effect: non-scaling-stroke;
 }
 
 .docs-word__name {
-  fill: var(--color-feedback-info-text);
+  fill: var(--docs-anatomy-mark);
   font-family: var(--typography-family-body);
-  font-size: var(--typography-scale-label-small-font-size);
-  font-weight: var(--typography-weight-bold);
+  font-size: var(--docs-anatomy-name-size);
+  font-weight: var(--docs-anatomy-name-weight);
 }
 
 .docs-word__name--start {
@@ -476,11 +475,11 @@
 }
 
 .docs-word__marker {
-  fill: var(--color-feedback-info-text);
+  fill: var(--docs-anatomy-mark);
 }
 
 .docs-word__number {
-  fill: var(--color-feedback-danger-strong-text);
+  fill: var(--docs-anatomy-on-mark);
   font-family: var(--typography-family-body);
   font-size: var(--typography-scale-label-small-font-size);
   font-weight: var(--typography-weight-bold);
@@ -495,16 +494,20 @@
   .docs-word--numbers {
     display: block;
   }
+
+  .docs-anatomy:has(.docs-word) .docs-anatomy__number {
+    display: inline;
+  }
 }
 
 @container (width < 600px) {
   .docs-figure__content {
-    padding: var(--spacing-32) var(--spacing-component-lg);
+    padding: var(--spacing-32) var(--spacing-component-large);
   }
 
   .docs-figure__grid[class] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-32) var(--spacing-component-md);
+    gap: var(--spacing-32) var(--spacing-component-medium);
   }
 
   .docs-figure__grid--wide .docs-figure__stage {
@@ -527,6 +530,6 @@
 
   .docs-speeds__row {
     grid-template-columns: var(--size-slot-large) 1fr;
-    gap: var(--spacing-component-md);
+    gap: var(--spacing-component-medium);
   }
 }

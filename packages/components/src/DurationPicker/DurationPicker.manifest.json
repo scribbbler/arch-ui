@@ -100,8 +100,8 @@
       "description": "Shows a button that empties the field."
     },
     "size": {
-      "type": "'compact' | 'default' | 'large'",
-      "default": "\"default\"",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "\"medium\"",
       "description": "The height: 36, 48 or 56px."
     },
     "disabled": {
@@ -214,13 +214,13 @@
     "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
-    "radius-component-sm",
+    "radius-component-medium",
+    "radius-component-small",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
     "size-icon-medium",
-    "spacing-component-md",
+    "spacing-component-medium",
     "spacing-control-gap-small",
     "spacing-field-padding-x",
     "spacing-focus-offset",

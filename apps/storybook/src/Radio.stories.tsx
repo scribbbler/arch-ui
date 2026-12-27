@@ -40,7 +40,7 @@ export const ControlledOnItsOwn: Story = {
   render: () => {
     const [delivery, setDelivery] = useState('standard');
     return (
-      <Stack role="radiogroup" aria-label="Delivery" gap="spacing-component-md">
+      <Stack role="radiogroup" aria-label="Delivery" gap="spacing-component-medium">
         <Radio name="delivery" value="standard" checked={delivery === 'standard'} onChange={() => setDelivery('standard')}>
           Standard
         </Radio>
@@ -55,7 +55,7 @@ export const ControlledOnItsOwn: Story = {
 export const DefaultChecked: Story = {
   args: { value: 'daily' },
   render: () => (
-    <Stack role="radiogroup" aria-label="Email" gap="spacing-component-md">
+    <Stack role="radiogroup" aria-label="Email" gap="spacing-component-medium">
       <Radio name="email" value="daily" defaultChecked>Every day</Radio>
       <Radio name="email" value="weekly">Every week</Radio>
     </Stack>

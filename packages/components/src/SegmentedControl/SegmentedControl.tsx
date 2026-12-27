@@ -26,7 +26,7 @@ export interface SegmentedControlOption {
   disabled?: boolean;
 }
 
-export type SegmentedControlSize = 'mini' | 'compact' | 'default' | 'large';
+export type SegmentedControlSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface SegmentedControlProps {
   /** Array of segment options. */
@@ -37,7 +37,7 @@ export interface SegmentedControlProps {
   defaultActiveId?: string;
   /** Called when the user selects a segment. */
   onChange?: (id: string) => void;
-  /** Size of the control. Defaults to 'default'. */
+  /** Size of the control. Defaults to 'medium'. */
   size?: SegmentedControlSize;
   /** Disables the entire control. */
   disabled?: boolean;
@@ -54,9 +54,9 @@ export interface SegmentedControlProps {
 /* ─── Size class mapping ─────────────────────────────────────────────────────── */
 
 const sizeClassMap: Record<SegmentedControlSize, string> = {
-  mini: 'superui-segmented-control--mini',
-  compact: 'superui-segmented-control--compact',
-  default: 'superui-segmented-control--default',
+  xsmall: 'superui-segmented-control--xsmall',
+  small: 'superui-segmented-control--small',
+  medium: 'superui-segmented-control--medium',
   large: 'superui-segmented-control--large',
 };
 
@@ -87,7 +87,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
       activeId: activeIdProp,
       defaultActiveId = '',
       onChange: onChangeProp,
-      size = 'default',
+      size = 'medium',
       disabled = false,
       fullWidth = false,
       'aria-label': ariaLabel,

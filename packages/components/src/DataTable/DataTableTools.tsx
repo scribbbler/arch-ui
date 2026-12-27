@@ -77,7 +77,7 @@ export function DataTableTools<Row>({
             <Input
               ref={searchRef}
               type="search"
-              size="sm"
+              size="small"
               className="superui-data-table__search"
               leftElement={<SearchIcon />}
               clearable
@@ -91,7 +91,7 @@ export function DataTableTools<Row>({
             <Button
               ref={filterButtonRef}
               kind="secondary"
-              size="compact"
+              size="small"
               startEnhancer={<FilterListIcon />}
               aria-expanded={isOpen}
               aria-controls={isOpen ? panelId : undefined}
@@ -131,7 +131,7 @@ export function DataTableTools<Row>({
           ))}
           <Button
             kind="tertiary"
-            size="mini"
+            size="xsmall"
             onClick={() => {
               table.clearNarrowing();
               focusTools();
@@ -156,11 +156,11 @@ export function DataTableTools<Row>({
         >
           <span className="superui-data-table__count">{labels.selected(counts.selected, counts.selectedHidden)}</span>
           {canSelectMore && (
-            <Button kind="tertiary" size="mini" onClick={table.selectMatching}>
+            <Button kind="tertiary" size="xsmall" onClick={table.selectMatching}>
               {labels.selectAll(counts.matching)}
             </Button>
           )}
-          <Button kind="tertiary" size="mini" onClick={clearSelection}>
+          <Button kind="tertiary" size="xsmall" onClick={clearSelection}>
             {labels.clearSelection}
           </Button>
           {renderBulkActions && (

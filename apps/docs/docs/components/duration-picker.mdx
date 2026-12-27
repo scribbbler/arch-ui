@@ -14,7 +14,7 @@ import { DurationPicker } from '../../../../packages/components/src/DurationPick
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
 );
 
 <PageHeader />
@@ -90,8 +90,8 @@ One box with a number field for each unit, and the name of the unit after each n
 <SpecTable
   label="Size"
   rows={{
-    Compact: '.superui-duration-picker.superui-duration-picker--compact',
-    Default: '.superui-duration-picker.superui-duration-picker--default',
+    Small: '.superui-duration-picker.superui-duration-picker--small',
+    Medium: '.superui-duration-picker.superui-duration-picker--medium',
     Large: '.superui-duration-picker.superui-duration-picker--large',
   }}
   columns={{
@@ -166,7 +166,7 @@ export function MeetingLength() {
 | `step` | `number` | `5` | What the arrows add to the minutes. People can type the rest. |
 | `locale` | `string` | `lang` of the page | The language of the units |
 | `clearable` | `boolean` | `false` | A button that empties the field |
-| `size` | `'compact' \| 'default' \| 'large'` | `'default'` | 36, 48 or 56px high |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | 36, 48 or 56px high |
 | `name` | `string` | | Sends the minutes with the form |
 | `disabled`, `readOnly`, `required`, `positive` | `boolean` | From `FormControl` | |
 | `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |

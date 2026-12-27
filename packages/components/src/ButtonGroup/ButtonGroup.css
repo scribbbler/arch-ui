@@ -10,14 +10,14 @@
   row-gap: var(--button-group-gap);
 }
 
-/* ─── Size-specific row-gap — uses smaller gap for mini/xSmall ─────────────── */
+/* ─── Size-specific row-gap — uses smaller gap for xsmall ────────────────────── */
 
-.superui-button-group--mini {
+.superui-button-group--xsmall {
   row-gap: var(--spacing-container-gap-medium);
 }
 
-.superui-button-group--compact,
-.superui-button-group--default,
+.superui-button-group--small,
+.superui-button-group--medium,
 .superui-button-group--large {
   row-gap: var(--button-group-gap);
 }
@@ -32,12 +32,12 @@
 /* ─── Padding variants — PADDING.default uses scale600 (16px) ─────────────── */
 
 .superui-button-group--padded {
-  padding-inline: var(--spacing-component-lg);
+  padding-inline: var(--spacing-component-large);
 }
 
 /* Buttons without padding of their own, so the words need more space between them. */
 .superui-button-group--no-padding {
-  column-gap: var(--spacing-component-lg);
+  column-gap: var(--spacing-component-large);
 }
 
 /* ─── Outlined ──────────────────────────────────────────────────────────────── */
@@ -118,7 +118,7 @@
 .superui-button-group--joined .superui-button-group__item + .superui-button-group__item::before {
   content: "";
   position: absolute;
-  inset-block: var(--spacing-component-xs);
+  inset-block: var(--spacing-component-xsmall);
   inset-inline: 0 auto;
   inline-size: var(--border-width-default);
   background-color: var(--color-border-subtle);
@@ -162,7 +162,7 @@
   }
 
   .superui-button-group--no-padding .superui-button-group__item.superui-button.superui-button {
-    padding-inline: var(--spacing-component-md);
+    padding-inline: var(--spacing-component-medium);
   }
 
   .superui-button-group--no-padding .superui-button-group__item.superui-button.superui-button.superui-button:not(.superui-button--selected, :focus-visible) {

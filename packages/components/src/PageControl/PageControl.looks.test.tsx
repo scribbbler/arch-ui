@@ -30,7 +30,7 @@ describe('PageControl — looks and default value', () => {
   });
 
   it('has a large size, also for the dots at the ends', () => {
-    render(<PageControl numPages={9} maxDots={3} defaultPage={4} size="lg" />);
+    render(<PageControl numPages={9} maxDots={3} defaultPage={4} size="large" />);
     const [first, current] = screen.getAllByRole('tab');
     expect(resolveStyle(current, 'inline-size')).toBe('var(--page-control-dot-size-large)');
     expect(resolveStyle(first, 'inline-size')).toBe('var(--page-control-dot-size)');

@@ -15,11 +15,11 @@ import { TimezonePicker } from '../../../../packages/components/src/TimezonePick
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Field = ({label, id, children}) => (
-  <div style={{flex: '1 1 calc(var(--spacing-component-xl) * 8)', minWidth: 0}}>
+  <div style={{flex: '1 1 calc(var(--spacing-component-xlarge) * 8)', minWidth: 0}}>
     <label id={`${id}-label`} htmlFor={id}>{label}</label>
     {children}
   </div>
@@ -137,8 +137,8 @@ A field people can type in, with a list or a wheel that opens under it.
 <SpecTable
   label="Size"
   rows={{
-    Compact: '.superui-timepicker.superui-timepicker--compact',
-    Default: '.superui-timepicker.superui-timepicker--default',
+    Small: '.superui-timepicker.superui-timepicker--small',
+    Medium: '.superui-timepicker.superui-timepicker--medium',
     Large: '.superui-timepicker.superui-timepicker--large',
   }}
   columns={{
@@ -256,7 +256,7 @@ export function MeetingStart() {
 | `deviceControl` | `boolean` | `false` | The control of the phone or browser |
 | `clearable` | `boolean` | `false` | A button that empties the field |
 | `placeholder` | `string` | `'Select time'` | An example, with `allowTyping` |
-| `size` | `'compact' \| 'default' \| 'large'` | `'default'` | Height of the field |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Height of the field |
 | `disabled`, `readOnly` | `boolean` | `false` | |
 | `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon in the field |
 | `preloading` | `boolean` | `false` | A gray shape in place of the field |

@@ -27,18 +27,18 @@ export default function SharingPicture(): React.ReactElement {
       <div>
         <p className="docs-sharing__title">Super UI</p>
         <p className="docs-sharing__text">Buttons, forms, menus and the other components an app needs</p>
-        <Inline gap="spacing-component-md">
+        <Inline gap="spacing-component-medium">
           <Button size="large">Create project</Button>
           <Button size="large" kind="secondary">
             Invite people
           </Button>
         </Inline>
       </div>
-      <Stack gap="spacing-component-xl">
+      <Stack gap="spacing-component-xlarge">
         <Alert variant="success" title="Changes saved" description="Everyone in the project can see them." />
         <Card>
           <CardBody>
-            <Stack gap="spacing-component-xl">
+            <Stack gap="spacing-component-xlarge">
               <SegmentedControl
                 aria-label="Period"
                 activeId="week"
@@ -49,7 +49,7 @@ export default function SharingPicture(): React.ReactElement {
                   { id: 'year', label: 'Year' },
                 ]}
               />
-              <Inline gap="spacing-component-lg" align="center">
+              <Inline gap="spacing-component-large" align="center">
                 <Tag icon={<StarIcon />}>Favorite</Tag>
                 <Rating value={4} onChange={nothing} aria-label="Rating" />
               </Inline>

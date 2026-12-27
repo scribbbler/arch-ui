@@ -7,7 +7,7 @@ export default [
   {
     caption: 'Plain',
     show: () => (
-      <Stack gap="spacing-component-lg">
+      <Stack gap="spacing-component-large">
         <span>Name and address</span>
         <Divider />
         <span>Payment</span>

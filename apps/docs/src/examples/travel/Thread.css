@@ -12,9 +12,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   min-block-size: 0;
-  padding: var(--spacing-component-lg);
+  padding: var(--spacing-component-large);
   overflow-y: auto;
 }
 
@@ -28,7 +28,7 @@
   flex-direction: column;
   align-items: flex-start;
   align-self: flex-start;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   max-inline-size: 80%;
   overflow-wrap: anywhere;
 }
@@ -39,8 +39,8 @@
 }
 
 .travel-message__text {
-  padding: var(--spacing-component-md) var(--spacing-component-lg);
-  border-radius: var(--radius-component-lg);
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
+  border-radius: var(--radius-component-large);
   background-color: var(--color-surface-sunken);
 }
 
@@ -55,8 +55,8 @@
 
 .travel-thread__form {
   display: flex;
-  gap: var(--spacing-component-sm);
-  padding: var(--spacing-component-md) var(--spacing-component-lg);
+  gap: var(--spacing-component-small);
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
   border-block-start: var(--border-width-default) solid var(--color-border-default);
   background-color: var(--color-background-default);
 }

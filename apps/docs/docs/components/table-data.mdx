@@ -25,7 +25,7 @@ export const columns = [{ key: 'name', type: 'text' }, { key: 'color', type: 'ca
 export const Products = () => {
   const { search, setSearch, visible, counts } = useTableData({ rows: products, columns, defaultSort: { key: 'name', direction: 'asc' } });
   return (
-    <div style={{display: 'grid', gap: 'var(--spacing-component-md)', maxWidth: '400px', margin: 'var(--spacing-component-lg) 0'}}>
+    <div style={{display: 'grid', gap: 'var(--spacing-component-medium)', maxWidth: '400px'}}>
       <Input aria-label="Search products" placeholder="Try green" value={search} onChange={(event) => setSearch(event.target.value)} />
       <span role="status">{counts.matching} of {counts.total} products</span>
       <ul style={{margin: 0}}>{visible.map(({ id, row }) => <li key={id}>{row.name}, {row.color.toLowerCase()}, €{row.price}</li>)}</ul>

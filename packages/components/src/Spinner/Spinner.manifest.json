@@ -15,9 +15,9 @@
   },
   "props": {
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
-      "description": "Controls the diameter of the spinner. xs=16px, sm=24px, md=28px, lg=32px."
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Controls the diameter of the spinner. xsmall=16px, small=24px, medium=28px, large=32px."
     },
     "aria-label": {
       "type": "string",
@@ -36,15 +36,15 @@
     }
   },
   "sizes": {
-    "xs": "16px diameter — use only in extremely compact contexts such as inline button icons.",
-    "sm": "24px diameter — suitable for dense list rows or input adornments.",
-    "md": "28px diameter — default; suitable for most page-level loading states.",
-    "lg": "32px diameter — use for full-section or full-page loading states."
+    "xsmall": "16px diameter — use only in extremely compact contexts such as inline button icons.",
+    "small": "24px diameter — suitable for dense list rows or input adornments.",
+    "medium": "28px diameter — default; suitable for most page-level loading states.",
+    "large": "32px diameter — use for full-section or full-page loading states."
   },
   "usage": {
     "do": [
       "Always provide a meaningful aria-label when the default 'Loading' is not descriptive enough.",
-      "Use the lg size for full-page loading and xs/sm inside buttons or tight containers.",
+      "Use the large size for full-page loading and xsmall or small inside buttons or tight containers.",
       "Pair with VisuallyHidden text if you need visible copy alongside the spinner."
     ],
     "dont": [

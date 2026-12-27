@@ -40,7 +40,7 @@ export const Example = () => {
       </PictureMap>
       <List>
         {places.map(({ name, address }) => (
-          <ListItem key={name} endEnhancer={<Button kind="secondary" size="compact" isSelected={chosen === name} aria-label={`Show ${name}`} onClick={() => setChosen(name)}>Show</Button>}>
+          <ListItem key={name} endEnhancer={<Button kind="secondary" size="small" isSelected={chosen === name} aria-label={`Show ${name}`} onClick={() => setChosen(name)}>Show</Button>}>
             {name}, {address}
           </ListItem>
         ))}

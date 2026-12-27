@@ -15,7 +15,7 @@ export default [
           <Button
             className="superui-drawer__close"
             kind="tertiary"
-            size="compact"
+            size="small"
             shape="square"
             aria-label="Close"
             startEnhancer={<CloseIcon />}
@@ -44,12 +44,10 @@ export default [
         need: 'required',
         use: 'Slides in from an edge of the screen.',
         find: '.superui-drawer',
-        side: 'start',
-        isGroup: true,
       },
       {
         name: 'Title',
-        need: 'recommended',
+        need: 'optional',
         use: 'Says what the drawer is for.',
         find: '.superui-drawer__title',
         side: 'top',

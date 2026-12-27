@@ -17,7 +17,7 @@ import './Textarea.css';
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
 export type TextareaResize = 'none' | 'vertical' | 'both';
-export type TextareaSize = 'xs' | 'sm' | 'md' | 'lg';
+export type TextareaSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface TextareaProps
   extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'size'> {
@@ -37,7 +37,7 @@ export interface TextareaProps
   clearable?: boolean;
   /** Shows a positive (success/valid) border style. */
   positive?: boolean;
-  /** Size variant — controls padding and font size. Defaults to 'md'. */
+  /** Size variant — controls padding and font size. Defaults to 'medium'. */
   size?: TextareaSize;
   /** Disables the textarea. Also inherited from FormControl context. */
   disabled?: boolean;
@@ -59,10 +59,10 @@ export interface TextareaProps
 
 /* The line height and padding of each size in Textarea.css. */
 const lines = {
-  xs: ['typography-scale-paragraph-xsmall-line-height', 'spacing-component-xs'],
-  sm: ['typography-scale-paragraph-small-line-height', 'spacing-component-sm'],
-  md: ['typography-scale-paragraph-medium-line-height', 'spacing-field-padding-y'],
-  lg: ['typography-scale-paragraph-large-line-height', 'spacing-component-lg'],
+  xsmall: ['typography-scale-paragraph-xsmall-line-height', 'spacing-component-xsmall'],
+  small: ['typography-scale-paragraph-small-line-height', 'spacing-component-small'],
+  medium: ['typography-scale-paragraph-medium-line-height', 'spacing-field-padding-y'],
+  large: ['typography-scale-paragraph-large-line-height', 'spacing-component-large'],
 } as const;
 
 /** The skeleton is as tall as the field it stands for. */
@@ -99,7 +99,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       autoResize = false,
       clearable = false,
       positive: positiveProp = false,
-      size = 'md',
+      size = 'medium',
       labels: labelsProp,
       disabled: disabledProp,
       readOnly: readOnlyProp,
@@ -198,7 +198,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     /* Determine trailing icon: loading > complete > incomplete */
     let trailingIcon: React.ReactNode = null;
     if (loading) {
-      trailingIcon = <Spinner size="xs" />;
+      trailingIcon = <Spinner size="xsmall" />;
     } else if (complete) {
       trailingIcon = (
         <CheckCircleIcon filled />
@@ -247,7 +247,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         {showClear && (
           <Button
             kind="tertiary"
-            size="compact"
+            size="small"
             shape="square"
             className="superui-textarea__clear"
             onClick={() => clearField(internalRef.current)}

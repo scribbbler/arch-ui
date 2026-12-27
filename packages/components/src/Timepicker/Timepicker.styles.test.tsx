@@ -30,7 +30,7 @@ describe('Timepicker styles', () => {
     render(<Timepicker aria-label="Field" />);
     await userEvent.click(screen.getByRole('combobox'));
     expect(resolveStyle(screen.getByRole('listbox').closest('.superui-timepicker__dropdown') as Element, 'border-radius')).toBe(
-      'var(--radius-component-lg)'
+      'var(--radius-component-large)'
     );
   });
 

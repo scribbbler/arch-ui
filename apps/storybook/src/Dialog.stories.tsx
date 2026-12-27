@@ -7,7 +7,7 @@ function DialogDemo(props: React.ComponentProps<typeof Dialog>) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Button size="compact" onClick={() => setIsOpen(true)}>Open the dialog</Button>
+      <Button size="small" onClick={() => setIsOpen(true)}>Open the dialog</Button>
       <Dialog
         {...props}
         isOpen={isOpen}

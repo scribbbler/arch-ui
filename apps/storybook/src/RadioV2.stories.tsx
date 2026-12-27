@@ -48,7 +48,7 @@ export const Checked: Story = {
 export const DefaultChecked: Story = {
   args: { label: 'Every day' },
   render: () => (
-    <Stack role="radiogroup" aria-label="Email" gap="spacing-component-md">
+    <Stack role="radiogroup" aria-label="Email" gap="spacing-component-medium">
       <RadioV2 name="email" value="daily" label="Every day" defaultChecked />
       <RadioV2 name="email" value="weekly" label="Every week" />
     </Stack>

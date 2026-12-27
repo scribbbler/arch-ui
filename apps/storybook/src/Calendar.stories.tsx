@@ -35,8 +35,8 @@ export const Range: Story = {
   render: () => <RangeCalendar aria-label="Project dates" months={2} defaultValue={{ start: march(24), end: new Date(2026, 3, 8) }} />,
 };
 
-export const CompactWithMarks: Story = {
-  args: { cellSize: 'compact', getDayMark: (date) => (date.getDay() === 2 ? 'Team meeting' : null) },
+export const SmallWithMarks: Story = {
+  args: { cellSize: 'small', getDayMark: (date) => (date.getDay() === 2 ? 'Team meeting' : null) },
 };
 
 export const StackedMonths: Story = { args: { months: 3, monthLayout: 'stacked' } };

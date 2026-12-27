@@ -26,7 +26,7 @@
 
 .superui-badge--rectangle {
   border-radius: var(--badge-radius-rectangle);
-  padding-inline: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-xsmall);
 }
 
 .superui-badge--pill {
@@ -36,13 +36,13 @@
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.superui-badge--sm {
+.superui-badge--small {
   --superui-badge-height: var(--badge-height-small);
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
 
-.superui-badge--md {
+.superui-badge--medium {
   font-size: var(--typography-scale-label-small-font-size);
   font-weight: var(--typography-scale-label-small-font-weight);
 }
@@ -50,7 +50,7 @@
 /* One figure is a circle, not an oval. */
 .superui-badge--pill.superui-badge--single {
   min-inline-size: var(--superui-badge-height);
-  padding-inline: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-xsmall);
 }
 
 /* ─── Strong ────────────────────────────────────────────────────────────────── */
@@ -115,7 +115,7 @@
   min-inline-size: var(--badge-height);
   border-radius: var(--radius-component-full);
   padding-block: 0;
-  padding-inline: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
@@ -136,7 +136,7 @@
 .superui-badge--dot {
   /* Matches the height, so a dot without a label is a circle. */
   min-inline-size: var(--superui-badge-height);
-  padding: var(--spacing-component-xs);
+  padding: var(--spacing-component-xsmall);
 }
 
 .superui-badge__dot {
@@ -146,12 +146,12 @@
   background-color: currentColor;
 }
 
-.superui-badge--sm .superui-badge__dot {
+.superui-badge--small .superui-badge__dot {
   inline-size: var(--size-mark-xsmall);
   block-size: var(--size-mark-xsmall);
 }
 
-.superui-badge--md .superui-badge__dot {
+.superui-badge--medium .superui-badge__dot {
   inline-size: var(--size-mark-small);
   block-size: var(--size-mark-small);
 }
@@ -209,13 +209,13 @@
 }
 
 .superui-badge--topEdge {
-  inset-block-start: calc(-1 * var(--spacing-component-sm));
+  inset-block-start: calc(-1 * var(--spacing-component-small));
   inset-inline-start: 50%;
   transform: translateX(calc(var(--superui-badge-side) * -50%));
 }
 
 .superui-badge--bottomEdge {
-  inset-block-end: calc(-1 * var(--spacing-component-sm));
+  inset-block-end: calc(-1 * var(--spacing-component-small));
   inset-inline-start: 50%;
   transform: translateX(calc(var(--superui-badge-side) * -50%));
 }
@@ -253,7 +253,7 @@
 
 /* Inside, the badge keeps a small space to the edge, and doesn't hang over it. */
 .superui-badge--inside.superui-badge--inside {
-  --superui-badge-inset: var(--spacing-component-sm);
+  --superui-badge-inset: var(--spacing-component-small);
   transform: none;
 }
 

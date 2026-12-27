@@ -91,7 +91,7 @@ const AiIntro = forwardRef<HTMLElement, AiIntroProps>(function AiIntro(
       {children && <div className="superui-ai-intro__more">{children}</div>}
       {onDone && (
         <Button
-          size="compact"
+          size="small"
           className="superui-ai-intro__done"
           onClick={(event: React.MouseEvent) => {
             onDone();

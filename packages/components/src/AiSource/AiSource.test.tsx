@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
@@ -60,10 +60,23 @@ describe('AiSourceList', () => {
 
   it('lists the sources by title', () => {
     render(<AiSourceList items={items} />);
-    expect(screen.getByRole('region', { name: 'Sources' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Sources' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
     expect(screen.getAllByRole('link')).toHaveLength(1);
     expect(screen.getByText('No longer available')).toBeInTheDocument();
+  });
+
+  it('is no landmark, so a conversation can have many', async () => {
+    const { container } = render(<><AiSourceList items={items} /><AiSourceList items={items} /></>);
+    expect(screen.getAllByRole('list', { name: 'Sources' })).toHaveLength(2);
+    expect(screen.queryByRole('region')).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('is a landmark with your own name', () => {
+    render(<AiSourceList items={items} aria-label="Sources about delivery" />);
+    const region = screen.getByRole('region', { name: 'Sources about delivery' });
+    expect(within(region).getByRole('list', { name: 'Sources' })).toBeInTheDocument();
   });
 
   it('opens and closes the passage', async () => {
@@ -82,7 +95,7 @@ describe('AiSourceList', () => {
 
   it('takes your words, and shows nothing without sources', () => {
     const { container, rerender } = render(<AiSourceList items={items} label="Where this comes from" />);
-    expect(screen.getByRole('region', { name: 'Where this comes from' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Where this comes from' })).toBeInTheDocument();
     rerender(<AiSourceList items={[]} />);
     expect(container).toBeEmptyDOMElement();
   });

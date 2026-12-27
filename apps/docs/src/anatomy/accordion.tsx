@@ -4,13 +4,15 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'medium',
+    hasPhoneNumbers: true,
     show: () => (
       <Accordion
         defaultExpanded={[0]}
         items={[
-          { title: 'When does my plan renew?', content: 'On the first day of each month.' },
-          { title: 'Can I change my plan?', content: 'Yes, at any time.' },
+          { title: 'When do I pay?', content: 'On the first day.' },
+          { title: 'How do I stop?', content: 'Yes, at any time.' },
         ]}
       />
     ),
@@ -27,8 +29,9 @@ export default [
         name: 'Title',
         need: 'required',
         use: 'People press it to open the item.',
-        find: '.superui-accordion__trigger',
+        find: '.superui-accordion__trigger > span',
         side: 'top',
+        outline: 'words',
       },
       {
         name: 'Arrow',
@@ -43,6 +46,7 @@ export default [
         use: 'Shows when the item is open.',
         find: '.superui-accordion__content',
         side: 'end',
+        outline: 'words',
       },
     ],
   },

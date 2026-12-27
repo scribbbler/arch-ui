@@ -173,7 +173,7 @@
   box-sizing: border-box;
   padding-block: var(--message-card-padding);
   padding-inline-start: var(--message-card-padding);
-  padding-inline-end: var(--spacing-component-sm);
+  padding-inline-end: var(--spacing-component-small);
 }
 
 /* ─── Heading ───────────────────────────────────────────────────────────────── */
@@ -191,14 +191,14 @@
 .superui-message-card__paragraph {
   margin: 0;
   color: inherit;
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 .superui-button.superui-message-card__styled-button {
   align-self: flex-start;
-  margin-block-start: var(--spacing-component-md);
+  margin-block-start: var(--spacing-component-medium);
 }
 
 /* ─── Button ────────────────────────────────────────────────────────────────── */
@@ -206,11 +206,11 @@
 /* Looks like the secondary Button. */
 .superui-message-card__button {
   align-self: flex-start;
-  margin-block-start: var(--spacing-component-md);
-  padding-block: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-medium);
+  padding-block: var(--spacing-component-small);
   padding-inline: var(--message-card-padding);
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-action-secondary);
   color: var(--color-action-secondary-text);
   font: inherit;
@@ -241,19 +241,19 @@
    people can press. */
 .superui-message-card .superui-message-card__close {
   position: absolute;
-  inset-block-start: var(--spacing-component-sm);
-  inset-inline-end: var(--spacing-component-sm);
+  inset-block-start: var(--spacing-component-small);
+  inset-inline-end: var(--spacing-component-small);
   z-index: var(--z-semantic-raised);
   color: inherit;
 }
 
 /* The first line ends before the button. */
 .superui-message-card--closable:not(.superui-message-card--layout-top, .superui-message-card--layout-trailing) .superui-message-card__body > :first-child {
-  margin-inline-end: calc(var(--size-control-small) + var(--spacing-component-xs));
+  margin-inline-end: calc(var(--size-control-small) + var(--spacing-component-xsmall));
 }
 
 .superui-message-card--closable:not(:has(.superui-message-card__image-wrapper)) .superui-message-card__body > :first-child {
-  margin-inline-end: calc(var(--size-control-small) + var(--spacing-component-xs));
+  margin-inline-end: calc(var(--size-control-small) + var(--spacing-component-xsmall));
 }
 
 /* See-through, and readable on any picture. */

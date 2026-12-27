@@ -48,7 +48,7 @@ import { TreeView } from '../../../../../packages/components/src/TreeView';
 import { PictureMap } from '../../../../../packages/components/src/test-utils/PictureMap';
 import { nothing, type Pictures } from './types';
 
-const block = <Box className="docs-picture__block" background="color-background-inverse" radius="radius-component-sm" />;
+const block = <Box className="docs-picture__block" background="color-background-inverse" radius="radius-component-small" />;
 
 const orders = (
   <Table caption="Orders">
@@ -94,7 +94,7 @@ export const content: Pictures = {
   },
   avatar: {
     show: () => (
-      <Inline gap="spacing-component-md">
+      <Inline gap="spacing-component-medium">
         <Avatar name="Ada Reed" />
         <Avatar name="Omar Haddad" />
         <Avatar />
@@ -103,7 +103,7 @@ export const content: Pictures = {
   },
   badge: {
     show: () => (
-      <Inline gap="spacing-component-md">
+      <Inline gap="spacing-component-medium">
         <Badge variant="success">Open</Badge>
         <Badge variant="danger" emphasis="strong">
           3
@@ -135,7 +135,7 @@ export const content: Pictures = {
   },
   divider: {
     show: () => (
-      <Stack gap="spacing-component-md">
+      <Stack gap="spacing-component-medium">
         <span>Project review, Tuesday</span>
         <Divider />
         <span>Team meeting, Friday</span>
@@ -170,7 +170,7 @@ export const content: Pictures = {
   'list-item': {
     show: () => (
       <List>
-        <ListItem artwork={<ScheduleIcon />} endEnhancer={<Button size="mini" kind="secondary">Join</Button>}>
+        <ListItem artwork={<ScheduleIcon />} endEnhancer={<Button size="xsmall" kind="secondary">Join</Button>}>
           <ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel>
         </ListItem>
       </List>
@@ -182,7 +182,7 @@ export const content: Pictures = {
         title="This week"
         description="Three meetings and two deadlines."
         endEnhancer={
-          <Button kind="secondary" size="compact">
+          <Button kind="secondary" size="small">
             See all
           </Button>
         }
@@ -191,7 +191,7 @@ export const content: Pictures = {
   },
   tag: {
     show: () => (
-      <Inline gap="spacing-component-sm">
+      <Inline gap="spacing-component-small">
         <Tag>Office</Tag>
         <Tag variant="success">In stock</Tag>
         <Tag variant="warning">Last two</Tag>
@@ -231,10 +231,10 @@ export const content: Pictures = {
           <strong>My app</strong>
         </HeaderNavigationLeft>
         <HeaderNavigationRight>
-          <Button size="compact" kind="tertiary">
+          <Button size="small" kind="tertiary">
             Projects
           </Button>
-          <Button size="compact">Sign in</Button>
+          <Button size="small">Sign in</Button>
         </HeaderNavigationRight>
       </HeaderNavigation>
     ),
@@ -308,14 +308,14 @@ export const content: Pictures = {
 
   box: {
     show: () => (
-      <Box padding="spacing-component-xl" background="color-background-muted" radius="radius-component-md">
+      <Box padding="spacing-component-xlarge" background="color-background-muted" radius="radius-component-medium">
         Your trial ends on Friday.
       </Box>
     ),
   },
   grid: {
     show: () => (
-      <Grid columns={3} gap="spacing-component-md">
+      <Grid columns={3} gap="spacing-component-medium">
         {[1, 2, 3, 4, 5, 6].map((number) => (
           <React.Fragment key={number}>{block}</React.Fragment>
         ))}
@@ -334,7 +334,7 @@ export const content: Pictures = {
   },
   stack: {
     show: () => (
-      <Stack gap="spacing-component-md">
+      <Stack gap="spacing-component-medium">
         {block}
         {block}
         {block}
@@ -362,9 +362,9 @@ export const content: Pictures = {
   'data-table': {
     isWide: true,
     show: () => (
-      <Stack gap="spacing-component-md">
-        <Inline gap="spacing-component-sm">
-          <Button size="compact" kind="secondary">
+      <Stack gap="spacing-component-medium">
+        <Inline gap="spacing-component-small">
+          <Button size="small" kind="secondary">
             Filter
           </Button>
           <Tag>This week</Tag>
@@ -388,7 +388,7 @@ export const content: Pictures = {
   table: { isWide: true, show: () => orders },
   'table-data': {
     show: () => (
-      <Stack gap="spacing-component-sm">
+      <Stack gap="spacing-component-small">
         <strong>2 of 48 products</strong>
         <span>Desk lamp, green, €45</span>
         <span>Office chair, green, €189</span>
@@ -464,7 +464,7 @@ export const content: Pictures = {
   'ai-message': {
     isWide: true,
     show: () => (
-      <Stack gap="spacing-component-lg">
+      <Stack gap="spacing-component-large">
         <AiMessage from="person">When is the report due?</AiMessage>
         <AiMessage name="Help assistant">On Friday, 6 March. Mei still has to review it.</AiMessage>
       </Stack>

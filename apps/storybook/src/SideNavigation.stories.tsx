@@ -95,7 +95,7 @@ export const WithHeaderFooter: Story = {
     activeItemId: 'people',
     header: 'Workspace',
     footer: (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-md)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-medium)' }}>
         <Avatar name="Ada Reed" size="small" />
         <span><strong>Ada Reed</strong><br />Design team</span>
       </div>

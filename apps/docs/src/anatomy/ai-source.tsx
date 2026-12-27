@@ -5,7 +5,6 @@ import type { AnatomyData } from '../components/Anatomy/types';
 export default [
   {
     caption: 'In the text',
-    scale: 'medium',
     show: () => <AiSource number={1} title="Team calendar" href="#" />,
     parts: [
       {
@@ -26,6 +25,7 @@ export default [
   },
   {
     caption: 'In the list',
+    width: 'small',
     show: () => (
       <AiSourceList
         items={[{ title: 'Team calendar', href: '#', detail: 'Updated today', excerpt: 'Friday, 14:00' }]}
@@ -37,7 +37,7 @@ export default [
         need: 'required',
         use: 'Names the list.',
         find: '.superui-ai-source-list__label',
-        side: 'end',
+        side: 'start',
       },
       {
         name: 'Title',
@@ -51,7 +51,7 @@ export default [
         need: 'optional',
         use: 'Says where in the source.',
         find: '.superui-ai-source-list__detail',
-        side: 'end',
+        side: 'start',
       },
       {
         name: 'Passage button',

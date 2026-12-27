@@ -67,10 +67,10 @@ describe('Tag styles', () => {
   });
 
   it('has icons that fit its text, and room between them in the large sizes', () => {
-    render(<><Tag size="small" icon={<svg data-testid="sm" />}>A</Tag><Tag size="large" icon={<svg data-testid="lg" />}>B</Tag></>);
-    expect(resolveStyle(screen.getByTestId('sm'), 'inline-size')).toBe('var(--size-icon-xsmall)');
-    expect(resolveStyle(screen.getByTestId('lg'), 'inline-size')).toBe('var(--size-icon-medium)');
-    expect(resolveStyle(screen.getByTestId('lg').closest('.superui-tag') as Element, 'gap')).toBe('var(--tag-gap-large)');
+    render(<><Tag size="small" icon={<svg data-testid="small" />}>A</Tag><Tag size="large" icon={<svg data-testid="large" />}>B</Tag></>);
+    expect(resolveStyle(screen.getByTestId('small'), 'inline-size')).toBe('var(--size-icon-xsmall)');
+    expect(resolveStyle(screen.getByTestId('large'), 'inline-size')).toBe('var(--size-icon-medium)');
+    expect(resolveStyle(screen.getByTestId('large').closest('.superui-tag') as Element, 'gap')).toBe('var(--tag-gap-large)');
   });
 });
 

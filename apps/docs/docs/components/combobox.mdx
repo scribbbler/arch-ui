@@ -14,7 +14,7 @@ import { Combobox } from '../../../../packages/components/src/Combobox';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
 );
 
 export const Dot = ({token}) => <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill={`var(--color-${token}-300, currentColor)`} /></svg>;
@@ -121,9 +121,9 @@ A field with an arrow, and a list that opens under it. Each option can have an i
 <SpecTable
   label="Size"
   rows={{
-    Mini: '.superui-combobox.superui-combobox--mini',
-    Compact: '.superui-combobox.superui-combobox--compact',
-    Default: '.superui-combobox.superui-combobox--default',
+    XSmall: '.superui-combobox.superui-combobox--xsmall',
+    Small: '.superui-combobox.superui-combobox--small',
+    Medium: '.superui-combobox.superui-combobox--medium',
     Large: '.superui-combobox.superui-combobox--large',
   }}
   columns={{
@@ -137,9 +137,9 @@ A field with an arrow, and a list that opens under it. Each option can have an i
 <SpecTable
   label="Options, by size"
   rows={{
-    Mini: '.superui-combobox__listbox.superui-combobox__listbox--mini',
-    Compact: '.superui-combobox__listbox.superui-combobox__listbox--compact',
-    Default: '.superui-combobox__listbox.superui-combobox__listbox--default',
+    XSmall: '.superui-combobox__listbox.superui-combobox__listbox--xsmall',
+    Small: '.superui-combobox__listbox.superui-combobox__listbox--small',
+    Medium: '.superui-combobox__listbox.superui-combobox__listbox--medium',
     Large: '.superui-combobox__listbox.superui-combobox__listbox--large',
   }}
   columns={{
@@ -282,7 +282,7 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 | `loading` | `boolean` | `false` | |
 | `loadError` | `string` | | Shown in the list |
 | `placeholder` | `string` | `'Select...'` | |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | 28, 36, 48 or 56px high |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | 28, 36, 48 or 56px high |
 | `name` | `string` | | Sends each id with the form |
 | `error`, `positive`, `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
 | `complete`, `incomplete`, `preloading` | `boolean` | `false` | As in `Input` |

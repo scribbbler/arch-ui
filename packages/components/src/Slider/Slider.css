@@ -40,12 +40,12 @@
 
 .superui-slider__end--start {
   grid-area: 2 / 1;
-  margin-inline-end: var(--spacing-component-md);
+  margin-inline-end: var(--spacing-component-medium);
 }
 
 .superui-slider__end--end {
   grid-area: 2 / 3;
-  margin-inline-start: var(--spacing-component-md);
+  margin-inline-start: var(--spacing-component-medium);
 }
 
 /* ─── Values ─────────────────────────────────────────────────────────────────── */
@@ -62,9 +62,9 @@
 
 .superui-slider__value {
   flex: none;
-  padding-block: var(--spacing-component-xs);
-  padding-inline: var(--spacing-component-md);
-  border-radius: var(--radius-component-md);
+  padding-block: var(--spacing-component-xsmall);
+  padding-inline: var(--spacing-component-medium);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
   font-size: var(--typography-scale-label-small-font-size);
@@ -75,7 +75,7 @@
 }
 
 .superui-slider__value + .superui-slider__part + .superui-slider__value {
-  margin-inline-start: var(--spacing-component-xs);
+  margin-inline-start: var(--spacing-component-xsmall);
 }
 
 /* Takes no room, so nothing moves when it shows. */
@@ -114,7 +114,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   inline-size: 0;
   margin-inline-start: calc(var(--superui-slider-at) * 100%);
 }
@@ -232,7 +232,7 @@
   border: none;
   border-radius: var(--slider-thumb-radius);
   background-color: var(--slider-thumb-bg);
-  box-shadow: var(--shadow-component-sm);
+  box-shadow: var(--shadow-component-small);
   cursor: inherit;
 }
 
@@ -243,7 +243,7 @@
   border: none;
   border-radius: var(--slider-thumb-radius);
   background-color: var(--slider-thumb-bg);
-  box-shadow: var(--shadow-component-sm);
+  box-shadow: var(--shadow-component-small);
   cursor: inherit;
 }
 

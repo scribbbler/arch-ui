@@ -59,11 +59,11 @@
 }
 
 /* Rules for the whole table reach its own cells, not those of a table inside a cell. */
-:is(.superui-table--sm, .superui-table--sm > *) > .superui-tr > :is(.superui-th, .superui-td) {
+:is(.superui-table--small, .superui-table--small > *) > .superui-tr > :is(.superui-th, .superui-td) {
   padding-block: var(--table-padding-y-small);
 }
 
-:is(.superui-table--lg, .superui-table--lg > *) > .superui-tr > :is(.superui-th, .superui-td) {
+:is(.superui-table--large, .superui-table--large > *) > .superui-tr > :is(.superui-th, .superui-td) {
   padding-block: var(--table-padding-y-large);
 }
 
@@ -159,11 +159,11 @@
   cursor: pointer;
 }
 
-.superui-table--sm .superui-table-sort {
+.superui-table--small .superui-table-sort {
   padding-block: var(--table-padding-y-small);
 }
 
-.superui-table--lg .superui-table-sort {
+.superui-table--large .superui-table-sort {
   padding-block: var(--table-padding-y-large);
 }
 
@@ -212,7 +212,7 @@
 }
 
 .superui-th--sortable .superui-th__action {
-  padding-inline-end: var(--spacing-component-sm);
+  padding-inline-end: var(--spacing-component-small);
 }
 
 /* ─── Header and first column that stay in view ──────────────────────────────── */

@@ -9,14 +9,14 @@ export default {
   measures: [
     {
       name: 'Corners',
-      find: '.superui-textarea.superui-textarea--md',
+      find: '.superui-textarea.superui-textarea--medium',
       property: 'border-radius',
       area: 'corner',
       side: 'top',
     },
     {
       name: 'Side padding',
-      find: '.superui-textarea.superui-textarea--md',
+      find: '.superui-textarea.superui-textarea--medium',
       property: 'padding-inline-start',
       area: 'start',
       side: 'start',

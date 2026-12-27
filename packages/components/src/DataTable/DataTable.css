@@ -220,16 +220,16 @@
   justify-content: center;
 }
 
-.superui-data-table--md .superui-data-table__td {
+.superui-data-table--medium .superui-data-table__td {
   padding-block: var(--table-padding-y-medium);
 }
 
-.superui-data-table--lg :is(.superui-data-table__td, .superui-data-table__th:not(.superui-data-table__th--sortable), .superui-data-table__sort-button) {
+.superui-data-table--large :is(.superui-data-table__td, .superui-data-table__th:not(.superui-data-table__th--sortable), .superui-data-table__sort-button) {
   padding-block: var(--table-padding-y-large);
 }
 
 .superui-data-table__match {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   background-color: var(--table-match);
   color: inherit;
   font-weight: var(--table-header-weight);
@@ -339,10 +339,10 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   /* In the middle of the first line of text. Small buttons reach into the space of the cell. */
-  min-block-size: calc(var(--typography-scale-paragraph-small-line-height) + 2 * var(--spacing-component-xs));
-  margin-block: calc(-1 * var(--spacing-component-xs));
+  min-block-size: calc(var(--typography-scale-paragraph-small-line-height) + 2 * var(--spacing-component-xsmall));
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
 }
 
 /* Out of sight, but still there for the Tab key. On a touch screen they always show. */
@@ -471,12 +471,12 @@
 .superui-data-table__edge {
   position: absolute;
   inset-block: 0;
-  inset-inline-end: calc(-1 * var(--spacing-component-sm));
+  inset-inline-end: calc(-1 * var(--spacing-component-small));
   z-index: var(--z-semantic-raised);
   display: flex;
   justify-content: center;
   align-items: center;
-  inline-size: calc(2 * var(--spacing-component-sm));
+  inline-size: calc(2 * var(--spacing-component-small));
   cursor: col-resize;
   touch-action: none;
   user-select: none;
@@ -509,8 +509,8 @@
 
 .superui-data-table__tools {
   display: grid;
-  gap: var(--spacing-component-md);
-  padding-block-end: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
+  padding-block-end: var(--spacing-component-medium);
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -522,7 +522,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
 }
 
 .superui-data-table__search {
@@ -532,9 +532,9 @@
 
 .superui-data-table__filters {
   display: grid;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   justify-items: start;
-  padding: var(--spacing-component-lg);
+  padding: var(--spacing-component-large);
   border: var(--border-width-default) solid var(--table-border);
   border-radius: var(--table-radius);
 }
@@ -542,7 +542,7 @@
 .superui-data-table__filter-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-container-xsmall)), 1fr));
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   inline-size: 100%;
 }
 
@@ -560,12 +560,12 @@
 .superui-data-table__range {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-data-table__options {
   display: grid;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 /* A long list scrolls, so it doesn't push the table off the screen. The shadow says there is more. */
@@ -581,7 +581,7 @@
 
 /* Under the choices, with a little more room, because it is about all of them. */
 .superui-data-table__except {
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 /* The bars stand on one line, with the lowest and highest number under them. */
@@ -619,7 +619,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   min-block-size: var(--size-control-medium);
 }
 
@@ -642,15 +642,15 @@
 .superui-data-table__bulk-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   margin-inline-start: auto;
 }
 
 /* ─── Below the table ───────────────────────────────────────────────────────── */
 
 .superui-data-table__footer {
-  gap: var(--spacing-component-md);
-  padding-block-start: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
+  padding-block-start: var(--spacing-component-medium);
 }
 
 .superui-data-table__footer--more {
@@ -660,7 +660,7 @@
 .superui-data-table__page-size {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   white-space: nowrap;
 }

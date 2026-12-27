@@ -22,7 +22,7 @@ export default [
       },
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what the option is.',
         find: '.superui-radio__label',
         side: 'bottom',
@@ -31,6 +31,7 @@ export default [
   },
   {
     caption: 'A group',
+    scale: 'medium',
     show: () => (
       <RadioGroup legend="Delivery" name="anatomy-group" value="standard" onChange={nothing}>
         <Radio value="standard">Standard</Radio>
@@ -38,13 +39,13 @@ export default [
       </RadioGroup>
     ),
     parts: [
-      { name: 'Group label', need: 'required', use: 'Says what to choose.', find: 'legend', side: 'end' },
+      { name: 'Group label', need: 'required', use: 'Says what to choose.', find: 'legend', side: 'top' },
       {
         name: 'Options',
         need: 'required',
         use: 'The radios that belong together.',
         find: '.superui-radio',
-        side: 'end',
+        side: 'bottom',
         isEvery: true,
       },
     ],

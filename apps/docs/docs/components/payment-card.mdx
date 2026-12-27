@@ -17,7 +17,7 @@ import { PaymentCardExpiry } from '../../../../packages/components/src/PaymentCa
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
 );
 
 export const Card = (props) => {
@@ -97,9 +97,9 @@ A field with a card icon that changes with the number, and next to it the date a
 <SpecTable
   label="Size"
   rows={{
-    Mini: '.superui-payment-card.superui-payment-card--mini',
-    Compact: '.superui-payment-card.superui-payment-card--compact',
-    Default: '.superui-payment-card.superui-payment-card--default',
+    XSmall: '.superui-payment-card.superui-payment-card--xsmall',
+    Small: '.superui-payment-card.superui-payment-card--small',
+    Medium: '.superui-payment-card.superui-payment-card--medium',
     Large: '.superui-payment-card.superui-payment-card--large',
   }}
   columns={{
@@ -119,7 +119,7 @@ A field with a card icon that changes with the number, and next to it the date a
   }}
 />
 
-The cross sits 16px from the edge, or 12px in compact.
+The cross sits 16px from the edge, or 12px in compact density.
 
 ## Colors
 
@@ -210,7 +210,7 @@ export function CardFields() {
 | `value`, `defaultValue` | `string` | | Digits only |
 | `onChange` | `(digits: string) => void` | | |
 | `onBlur` | `(event) => void` | | A good time to check |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
 | `error`, `positive` | `boolean` | From `FormControl` | Red or green outline |
 | `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon at the end |
 | `clearable` | `boolean` | `false` | Adds a button that empties the field |

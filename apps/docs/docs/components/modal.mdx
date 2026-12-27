@@ -18,10 +18,10 @@ import { OverlayCloseButton } from '../../../../packages/components/src/OverlayC
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
-export const EditProject = ({size = 'md', label}) => {
+export const EditProject = ({size = 'medium', label}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('Website');
   const close = () => { setIsOpen(false); setName('Website'); };
@@ -57,7 +57,7 @@ Use a modal for one task with a clear end, such as editing a project. Change the
 |------|-------------|
 | **Small** | One or two fields |
 | **Medium** | Most tasks. Not sure? Start here. |
-| **Large**, **extra large** | A table, or a picture next to a form |
+| **Large**, **XLarge** | A table, or a picture next to a form |
 | **Full screen** | Long work. See [Full-screen modal](/components/modal-full-screen). |
 
 ## When to use something else
@@ -108,10 +108,10 @@ A header with a title and a Close button, a body that scrolls, and a footer with
 <SpecTable
   label="Size"
   rows={{
-    'Small (sm)': '.superui-modal.superui-modal--sm',
-    'Medium (md)': '.superui-modal.superui-modal--md',
-    'Large (lg)': '.superui-modal.superui-modal--lg',
-    'Extra large (xl)': '.superui-modal.superui-modal--xl',
+    Small: '.superui-modal.superui-modal--small',
+    Medium: '.superui-modal.superui-modal--medium',
+    Large: '.superui-modal.superui-modal--large',
+    XLarge: '.superui-modal.superui-modal--xlarge',
     Full: '.superui-modal.superui-modal--full',
   }}
   columns={{
@@ -223,10 +223,10 @@ export function EditProject({ saved, onSave }: { saved: string; onSave: (name: s
 
 | Name | Code |
 |------|------|
-| Small | `size="sm"` |
-| Medium | `size="md"` |
-| Large | `size="lg"` |
-| Extra large | `size="xl"` |
+| Small | `size="small"` |
+| Medium | `size="medium"` |
+| Large | `size="large"` |
+| XLarge | `size="xlarge"` |
 | Full screen | `size="full"` |
 
 ### Modal
@@ -235,7 +235,7 @@ export function EditProject({ saved, onSave }: { saved: string; onSave: (name: s
 |---|---|---|---|
 | `isOpen` | `boolean` | Required | Open or not |
 | `onClose` | `() => void` | Required | Called to close, after the question if there is one |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | |
+| `size` | `'small' \| 'medium' \| 'large' \| 'xlarge' \| 'full'` | `'medium'` | |
 | `placement` | `'center' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'center'` | |
 | `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
 | `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |

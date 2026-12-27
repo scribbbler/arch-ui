@@ -14,7 +14,7 @@ import { Stepper } from '../../../../packages/components/src/Stepper';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const inHours = (minutes) => [minutes >= 60 && `${Math.floor(minutes / 60)} h`, (minutes % 60 || minutes < 60) && `${minutes % 60} min`].filter(Boolean).join(' ');
@@ -94,9 +94,9 @@ A minus button, the number, and a plus button in one box. The number can be a fi
 <SpecTable
   label="Size"
   rows={{
-    Mini: '.superui-stepper.superui-stepper--mini',
-    Compact: '.superui-stepper.superui-stepper--compact',
-    Default: '.superui-stepper.superui-stepper--default',
+    XSmall: '.superui-stepper.superui-stepper--xsmall',
+    Small: '.superui-stepper.superui-stepper--small',
+    Medium: '.superui-stepper.superui-stepper--medium',
     Large: '.superui-stepper.superui-stepper--large',
   }}
   columns={{
@@ -190,7 +190,7 @@ People see "1 h 30 min", and type 90.
 | `min` | `number` | `0` | Minimum allowed value. |
 | `max` | `number` | `Infinity` | Maximum allowed value. |
 | `step` | `number` | `1` | Step increment/decrement amount. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant controlling height and font size. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | Size variant controlling height and font size. |
 | `fullWidth` | `boolean` | `false` | As wide as the space around it, with the number in the middle. |
 | `disabled` | `boolean` | `false` | Disables both increment and decrement buttons. |
 | `readOnly` | `boolean` | `false` | Shows the number, but nobody can change it. |

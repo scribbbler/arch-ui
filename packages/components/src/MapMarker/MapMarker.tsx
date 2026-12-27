@@ -17,7 +17,7 @@ import './MapMarker.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type MapMarkerSize = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
+export type MapMarkerSize = 'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large';
 export type MapMarkerShape = 'circle' | 'square';
 export type MapMarkerVariant = 'default' | 'active' | 'muted';
 export type MapMarkerStem = 'pointer' | 'short' | 'medium' | 'long' | 'none';
@@ -26,7 +26,7 @@ export interface MapMarkerProps {
   /** Text label displayed on or near the marker. */
   label?: string;
   /**
-   * Controls the marker size. Defaults to 'md'. 'xs' and 'xxs' are plain dots for a crowded map:
+   * Controls the marker size. Defaults to 'medium'. 'xsmall' and 'xxsmall' are plain dots for a crowded map:
    * they lie on the spot itself, and the label, icon and badge only name them.
    */
   size?: MapMarkerSize;
@@ -82,7 +82,7 @@ export interface MapMarkerProps {
 }
 
 /** Too small to hold anything. */
-const isDotSize = (size?: MapMarkerSize) => size === 'xs' || size === 'xxs';
+const isDotSize = (size?: MapMarkerSize) => size === 'xsmall' || size === 'xxsmall';
 
 /* ─── Anchor ─────────────────────────────────────────────────────────────────── */
 
@@ -137,7 +137,7 @@ function Edge({ kind, ...stem }: { kind: 'inner' | 'outer'; stem: MapMarkerStem;
  * A map pin/marker component for location indicators.
  *
  * @example
- * <MapMarker label="HQ" size="lg" variant="active" />
+ * <MapMarker label="HQ" size="large" variant="active" />
  *
  * @example
  * <MapMarker label="Branch" variant="muted" />
@@ -148,7 +148,7 @@ function Edge({ kind, ...stem }: { kind: 'inner' | 'outer'; stem: MapMarkerStem;
 const MapMarker = forwardRef<HTMLDivElement, MapMarkerProps>(function MapMarker(
   {
     label,
-    size = 'md',
+    size = 'medium',
     variant = 'default',
     className,
     icon,

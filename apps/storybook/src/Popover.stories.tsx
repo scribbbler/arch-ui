@@ -3,12 +3,12 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Paragraph, Heading, Button, Popover } from '@superuikit/components';
 
 const deliveryNote = (
-  <div className="superui-popover__padding" style={{ display: 'grid', gap: 'var(--spacing-component-lg)', justifyItems: 'start', maxInlineSize: '280px' }}>
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-xs)' }}>
+  <div className="superui-popover__padding" style={{ display: 'grid', gap: 'var(--spacing-component-large)', justifyItems: 'start', maxInlineSize: '280px' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-xsmall)' }}>
       <Heading level={3} size="xsmall">Order before noon</Heading>
       <Paragraph size="small">Orders placed before noon leave the same day. Later ones leave the next morning.</Paragraph>
     </div>
-    <Button size="compact">See delivery days</Button>
+    <Button size="small">See delivery days</Button>
   </div>
 );
 
@@ -22,7 +22,7 @@ function PopoverDemo(props: Omit<React.ComponentProps<typeof Popover>, 'children
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
       >
-        <Button kind="secondary" size="compact" onClick={() => setIsOpen((o) => !o)}>Delivery</Button>
+        <Button kind="secondary" size="small" onClick={() => setIsOpen((o) => !o)}>Delivery</Button>
       </Popover>
     </div>
   );

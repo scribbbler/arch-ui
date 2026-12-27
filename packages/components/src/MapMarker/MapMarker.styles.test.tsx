@@ -30,13 +30,13 @@ describe('MapMarker styles', () => {
   });
 
   it('has rounded corners', () => {
-    expect(resolveStyle(renderMarker('default').head, 'border-radius')).toBe('var(--radius-component-md)');
+    expect(resolveStyle(renderMarker('default').head, 'border-radius')).toBe('var(--radius-component-medium)');
   });
 
   it.each([
-    ['sm', 'var(--spacing-component-xs) var(--spacing-component-sm)'],
-    ['md', 'var(--spacing-component-xs) var(--spacing-component-md)'],
-    ['lg', 'var(--spacing-component-sm) var(--spacing-component-lg)'],
+    ['small', 'var(--spacing-component-xsmall) var(--spacing-component-small)'],
+    ['medium', 'var(--spacing-component-xsmall) var(--spacing-component-medium)'],
+    ['large', 'var(--spacing-component-small) var(--spacing-component-large)'],
   ] as const)('leaves room beside the words in size %s', (size, padding) => {
     render(<MapMarker label="Office" size={size} />);
     const head = screen.getByText('Office').parentElement as HTMLElement;

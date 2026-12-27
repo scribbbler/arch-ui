@@ -10,7 +10,7 @@ import { ShareIcon } from '@superuikit/icons/ShareIcon';
 const items = [
   { label: 'Edit project', icon: <EditIcon />, detail: 'E' },
   { label: 'Copy project', icon: <ContentCopyIcon />, description: 'With all its tasks' },
-  { label: 'Share', icon: <ShareIcon />, badge: <Badge size="sm">2</Badge>, items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
+  { label: 'Share', icon: <ShareIcon />, badge: <Badge size="small">2</Badge>, items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
   { label: '', divider: true },
   { label: 'Delete project', icon: <DeleteIcon />, danger: true },
 ];

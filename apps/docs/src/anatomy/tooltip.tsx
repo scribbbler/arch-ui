@@ -22,7 +22,7 @@ export default [
       </Tooltip>
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'Holds a few words of help.', find: '.superui-tooltip', side: 'end' },
+      { name: 'Container', need: 'required', use: 'Holds a few words of help.', find: '.superui-tooltip' },
       {
         name: 'Arrow',
         need: 'optional',

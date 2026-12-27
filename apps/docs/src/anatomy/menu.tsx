@@ -8,6 +8,7 @@ import type { AnatomyData } from '../components/Anatomy/types';
 export default [
   {
     width: 'xsmall',
+    scale: 'medium',
     show: () => (
       <Menu
         aria-label="File"
@@ -26,7 +27,7 @@ export default [
       />
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'Opens beside a button.', find: '.superui-menu', side: 'top' },
+      { name: 'Container', need: 'required', use: 'Opens beside a button.', find: '.superui-menu' },
       {
         name: 'Group heading',
         need: 'optional',
@@ -56,7 +57,7 @@ export default [
         find: '.superui-menu__item-description',
         side: 'end',
       },
-      { name: 'Divider', need: 'optional', use: 'Sets groups apart.', find: '.superui-menu__divider', side: 'end' },
+      { name: 'Divider', need: 'optional', use: 'Sets groups apart.', find: '.superui-menu__divider', side: 'start' },
     ],
   },
 ] satisfies AnatomyData;

@@ -15,7 +15,7 @@ const meta = {
   title: 'Input and Selection/PaymentCard',
   component: PaymentCard,
   args: {
-    size: 'default',
+    size: 'medium',
   },
   render: (args) => {
     const [value, setValue] = useState(args.value ?? '');
@@ -97,7 +97,7 @@ export const Sending: Story = {
 
 export const MoreBrands: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-medium)' }}>
       {['30569309025904', '3530111333300000', '6200000000000005', '6759649826438453', '5066991111111118', '135410014004955'].map(
         (number) => <PaymentCard key={number} defaultValue={number} />
       )}

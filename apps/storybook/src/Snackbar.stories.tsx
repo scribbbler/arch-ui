@@ -39,7 +39,7 @@ function SnackbarTrigger({
 }) {
   const { snackbar } = useSnackbar();
   return (
-    <Button kind="secondary" size="compact"
+    <Button kind="secondary" size="small"
       type="button"
       onClick={() =>
         snackbar({

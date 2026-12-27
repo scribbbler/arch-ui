@@ -186,7 +186,7 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
       {onAdd && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           className="superui-tag-group__add"
           onClick={onAdd}
           disabled={disabled}

@@ -148,12 +148,14 @@ function readSelector(selector) {
 }
 
 const toKey = (token) => token.replace(/["'\s]/g, '');
+/** `:has(option)` counts when the element is written with the same words. */
+const toName = ({ token, inside }) => toKey(inside === undefined ? token : `${token}(${inside})`);
 
 /**
  * An element with the ones around it, from `.superui-card .superui-card__title:hover`. What isn't
  * named isn't true, so a rule with `:not(:disabled)` counts and one with `:disabled` doesn't.
  */
-const readElement = (selector) => readSelector(selector).map(({ tests }) => new Set(tests.map(({ token }) => toKey(token))));
+const readElement = (selector) => readSelector(selector).map(({ tests }) => new Set(tests.map(toName)));
 
 /** `[1, 2, 0]` for how much a selector counts, or undefined when it isn't about this element. */
 function match(steps, chain) {
@@ -174,8 +176,10 @@ function match(steps, chain) {
       if (token === ':not' ? found.length : !found.length) return undefined;
       if (token !== ':where') add((token === ':not' ? options.map(weigh) : found).sort(compare).at(-1));
     } else if (token === '*') continue;
-    else if (inside !== undefined) return undefined;
-    else if (element.has(toKey(token))) add(weighToken(token));
+    else if (inside !== undefined) {
+      if (token !== ':has' || !element.has(toName({ token, inside }))) return undefined;
+      add(splitCommas(inside).map((part) => weigh(readSelector(part))).sort(compare).at(-1));
+    } else if (element.has(toKey(token))) add(weighToken(token));
     else return undefined;
   }
   if (steps.length === 1) return weight;

@@ -5,6 +5,7 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 export default [
   {
     width: 'medium',
+    darkPart: '.superui-slide-button',
     show: () => <SlideButton onConfirm={nothing}>Slide to pay</SlideButton>,
     parts: [
       {
@@ -12,7 +13,6 @@ export default [
         need: 'required',
         use: 'The track that the handle slides along.',
         find: '.superui-slide-button',
-        side: 'top',
       },
       {
         name: 'Handle',

@@ -13,7 +13,7 @@ const meta = {
   render: (args) => <TimezonePickerDemo {...args} />,
   argTypes: {
     disabled: { control: 'boolean' },
-    size: { control: 'select', options: ['compact', 'default', 'large'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
   },
 } satisfies Meta<typeof TimezonePicker>;
 

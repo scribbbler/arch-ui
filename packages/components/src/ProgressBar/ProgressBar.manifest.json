@@ -35,8 +35,8 @@
       "description": "When true, the bar animates continuously to indicate an operation of unknown duration."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "How thick the bar is: 2, 4 or 8 pixels."
     },
     "label": {
@@ -126,14 +126,14 @@
     "progress-bar-height",
     "progress-bar-radius",
     "progress-bar-track",
-    "radius-component-md",
-    "shadow-component-sm",
+    "radius-component-medium",
+    "shadow-component-small",
     "size-icon-small",
     "size-track-large",
     "size-track-small",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-xsmall",
     "spacing-control-gap",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-font-weight",

@@ -38,7 +38,7 @@ describe('Badge styles', () => {
     });
   });
 
-  it.each(['sm', 'md'] as const)('has rounded ends and side padding at size %s', (size) => {
+  it.each(['small', 'medium'] as const)('has rounded ends and side padding at size %s', (size) => {
     render(<Badge size={size}>Label</Badge>);
     const badge = screen.getByText('Label');
     expect(resolveStyle(badge, 'border-radius')).toBe('var(--badge-radius)');
@@ -53,9 +53,9 @@ describe('Badge styles', () => {
   });
 
   it('is a circle with one figure, and a pill with more', () => {
-    render(<><Badge>3</Badge><Badge>12</Badge><Badge size="sm">7</Badge></>);
+    render(<><Badge>3</Badge><Badge>12</Badge><Badge size="small">7</Badge></>);
     expect(resolveStyle(screen.getByText('3'), 'min-inline-size')).toBe('var(--superui-badge-height)');
-    expect(resolveStyle(screen.getByText('3'), 'padding-inline')).toBe('var(--spacing-component-xs)');
+    expect(resolveStyle(screen.getByText('3'), 'padding-inline')).toBe('var(--spacing-component-xsmall)');
     expect(resolveStyle(screen.getByText('12'), 'min-inline-size')).toBe('');
     expect(resolveStyle(screen.getByText('7'), '--superui-badge-height')).toBe('var(--badge-height-small)');
   });

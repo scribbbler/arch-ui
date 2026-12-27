@@ -19,8 +19,8 @@
   gap: var(--spacing-control-gap);
   inline-size: 100%;
   /* Stays above the line at the bottom of some phones. */
-  padding-block: var(--spacing-component-md) max(var(--spacing-component-md), env(safe-area-inset-bottom));
-  padding-inline: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-medium) max(var(--spacing-component-medium), env(safe-area-inset-bottom));
+  padding-inline: var(--spacing-component-small);
   border-block-start: var(--border-width-divider) solid var(--bottom-navigation-divider);
   background-color: var(--bottom-navigation-bg);
 }
@@ -87,7 +87,7 @@
   flex-shrink: 0;
   box-sizing: border-box;
   min-inline-size: var(--size-icon-small);
-  padding-inline: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-xsmall);
   border-radius: var(--radius-component-full);
   background-color: var(--bottom-navigation-badge);
   color: var(--bottom-navigation-badge-text);
@@ -108,14 +108,14 @@
 /* On the corner of the icon, with a thin edge that keeps the two apart. */
 .superui-bottom-navigation__item .superui-bottom-navigation__badge {
   position: absolute;
-  inset-block-start: calc(-1 * var(--spacing-component-xs));
-  inset-inline-start: calc(50% + var(--spacing-component-xs));
+  inset-block-start: calc(-1 * var(--spacing-component-xsmall));
+  inset-inline-start: calc(50% + var(--spacing-component-xsmall));
   box-shadow: 0 0 0 var(--border-width-strong) var(--bottom-navigation-bg);
 }
 
 .superui-bottom-navigation__item .superui-bottom-navigation__badge--dot {
   inset-block-start: 0;
-  inset-inline-start: calc(50% + var(--spacing-component-sm));
+  inset-inline-start: calc(50% + var(--spacing-component-small));
 }
 
 /* ─── The sheet with the other places ──────────────────────────────────────── */
@@ -129,16 +129,16 @@
 .superui-bottom-navigation__row {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   box-sizing: border-box;
   /* A little wider than the text, so the fill on hover has room around it. */
-  inline-size: calc(100% + 2 * var(--spacing-component-sm));
-  margin-inline: calc(-1 * var(--spacing-component-sm));
+  inline-size: calc(100% + 2 * var(--spacing-component-small));
+  margin-inline: calc(-1 * var(--spacing-component-small));
   min-block-size: var(--size-control-xlarge);
   padding-block: 0;
-  padding-inline: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-small);
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background: none;
   color: var(--color-text-default);
   font: inherit;

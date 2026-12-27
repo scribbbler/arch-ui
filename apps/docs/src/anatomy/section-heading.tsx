@@ -11,7 +11,7 @@ export default [
         title="Team"
         description="Four people work on this."
         endEnhancer={
-          <Button kind="secondary" size="compact">
+          <Button kind="secondary" size="small">
             Invite
           </Button>
         }

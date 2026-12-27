@@ -82,7 +82,7 @@ const AiChat = forwardRef<HTMLDivElement, AiChatProps>(function AiChat(
           {hasMore && (
             <Button
               kind="secondary"
-              size="compact"
+              size="small"
               shape="pill"
               className="superui-ai-chat__jump"
               startEnhancer={<ArrowDownwardIcon />}

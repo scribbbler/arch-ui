@@ -36,9 +36,9 @@ export const signals = [
 ];
 
 export const Notice = () => (
-  <Stack gap="spacing-component-lg">
+  <Stack gap="spacing-component-large">
     <Alert variant="warning" title="Your storage is almost full" description="You have used 9.2 GB of 10 GB." />
-    <Inline gap="spacing-component-md"><Button>Get more storage</Button><Button kind="secondary">See files</Button><Tag>Free plan</Tag></Inline>
+    <Inline gap="spacing-component-medium"><Button>Get more storage</Button><Button kind="secondary">See files</Button><Tag>Free plan</Tag></Inline>
   </Stack>
 );
 
@@ -87,15 +87,15 @@ One warning and one black button. People see where to look first.
 ### Color with words
 
 <Guidance.Grid>
-  <Guidance.Do description="The words carry the meaning, so everyone gets it."><Inline gap="spacing-component-sm"><Tag variant="success">Paid</Tag><Tag variant="danger">Overdue</Tag></Inline></Guidance.Do>
-  <Guidance.Dont description="Two spots of color look the same to many people."><Inline gap="spacing-component-sm"><Tag variant="success">Invoice 1</Tag><Tag variant="danger">Invoice 2</Tag></Inline></Guidance.Dont>
+  <Guidance.Do description="The words carry the meaning, so everyone gets it."><Inline gap="spacing-component-small"><Tag variant="success">Paid</Tag><Tag variant="danger">Overdue</Tag></Inline></Guidance.Do>
+  <Guidance.Dont description="Two spots of color look the same to many people."><Inline gap="spacing-component-small"><Tag variant="success">Invoice 1</Tag><Tag variant="danger">Invoice 2</Tag></Inline></Guidance.Dont>
 </Guidance.Grid>
 
 ### Dark mode
 
 Every color has a partner for [dark mode](/get-started/dark-mode). You choose the job, and we switch the color.
 
-<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-lg" background="color-background-default" radius="radius-component-md"><Notice /></Box></ThemeProvider></Sample>
+<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-large" background="color-background-default" radius="radius-component-medium"><Notice /></Box></ThemeProvider></Sample>
 
 ## Best practices
 

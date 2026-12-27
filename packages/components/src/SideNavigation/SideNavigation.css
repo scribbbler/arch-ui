@@ -6,7 +6,7 @@
 .superui-side-navigation {
   display: flex;
   flex-direction: column;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   background-color: var(--color-surface-base);
   height: 100%;
 }
@@ -24,10 +24,10 @@
 
 .superui-side-navigation__header {
   /* Lines up with the icons. */
-  padding-inline: calc(var(--spacing-component-xl) + var(--side-navigation-indicator-width));
-  padding-block: var(--spacing-component-sm) var(--spacing-component-lg);
+  padding-inline: calc(var(--spacing-component-xlarge) + var(--side-navigation-indicator-width));
+  padding-block: var(--spacing-component-small) var(--spacing-component-large);
   border-block-end: var(--border-width-divider) solid var(--color-border-divider);
-  margin-block-end: var(--spacing-component-lg);
+  margin-block-end: var(--spacing-component-large);
   color: var(--color-text-default);
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
@@ -36,8 +36,8 @@
 
 .superui-side-navigation__footer {
   margin-block-start: auto;
-  padding-block: var(--spacing-component-md) var(--spacing-component-xs);
-  padding-inline: calc(var(--spacing-component-xl) + var(--side-navigation-indicator-width));
+  padding-block: var(--spacing-component-medium) var(--spacing-component-xsmall);
+  padding-inline: calc(var(--spacing-component-xlarge) + var(--side-navigation-indicator-width));
   border-block-start: var(--border-width-divider) solid var(--color-border-divider);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -69,7 +69,7 @@
 .superui-side-navigation__list {
   flex: 0 1 auto;
   min-block-size: 0;
-  margin-block-end: var(--spacing-component-lg);
+  margin-block-end: var(--spacing-component-large);
   overflow-y: auto;
 }
 
@@ -103,13 +103,13 @@
 
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   width: 100%;
   min-block-size: var(--size-control-medium);
   box-sizing: border-box;
-  padding-block: var(--spacing-component-md);
-  padding-inline-start: calc(var(--side-navigation-indent) * var(--superui-side-nav-level) + var(--spacing-component-xl));
-  padding-inline-end: var(--spacing-component-lg);
+  padding-block: var(--spacing-component-medium);
+  padding-inline-start: calc(var(--side-navigation-indent) * var(--superui-side-nav-level) + var(--spacing-component-xlarge));
+  padding-inline-end: var(--spacing-component-large);
 
   font-family: inherit;
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -227,7 +227,7 @@ a:hover:not(html):where(.superui-side-navigation__item:not(.superui-side-navigat
   box-sizing: border-box;
   min-inline-size: var(--size-tag-xsmall);
   min-block-size: var(--size-tag-xsmall);
-  padding-inline: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-label-xsmall-line-height);

@@ -21,7 +21,7 @@ export const Top: Story = {
   args: {
     content: 'Download as PDF',
     position: 'top',
-    children: <Button kind="secondary" size="compact">Download</Button>,
+    children: <Button kind="secondary" size="small">Download</Button>,
   },
 };
 
@@ -29,7 +29,7 @@ export const Bottom: Story = {
   args: {
     content: 'Download as PDF',
     position: 'bottom',
-    children: <Button kind="secondary" size="compact">Download</Button>,
+    children: <Button kind="secondary" size="small">Download</Button>,
   },
 };
 
@@ -37,7 +37,7 @@ export const Start: Story = {
   args: {
     content: 'Download as PDF',
     position: 'start',
-    children: <Button kind="secondary" size="compact">Download</Button>,
+    children: <Button kind="secondary" size="small">Download</Button>,
   },
 };
 
@@ -45,7 +45,7 @@ export const End: Story = {
   args: {
     content: 'Download as PDF',
     position: 'end',
-    children: <Button kind="secondary" size="compact">Download</Button>,
+    children: <Button kind="secondary" size="small">Download</Button>,
   },
 };
 
@@ -54,7 +54,7 @@ export const NoDelay: Story = {
     content: 'Download as PDF',
     position: 'top',
     delay: 0,
-    children: <Button kind="secondary" size="compact">Download</Button>,
+    children: <Button kind="secondary" size="small">Download</Button>,
   },
 };
 
@@ -63,21 +63,21 @@ export const LongDelay: Story = {
     content: 'Download as PDF',
     position: 'top',
     delay: 1000,
-    children: <Button kind="secondary" size="compact">Download</Button>,
+    children: <Button kind="secondary" size="small">Download</Button>,
   },
 };
 
 export const WithArrow: Story = {
-  args: { content: 'Download as PDF', showArrow: true, delay: 0, children: <Button kind="secondary" size="compact">Download</Button> },
+  args: { content: 'Download as PDF', showArrow: true, delay: 0, children: <Button kind="secondary" size="small">Download</Button> },
 };
 
 export const ShownByTheApp: Story = {
-  args: { content: 'New: share reports here', defaultIsOpen: true, hasCloseButton: true, showArrow: true, position: 'bottom', children: <Button kind="secondary" size="compact">Reports</Button> },
+  args: { content: 'New: share reports here', defaultIsOpen: true, hasCloseButton: true, showArrow: true, position: 'bottom', children: <Button kind="secondary" size="small">Reports</Button> },
 };
 
 /** Closes after five seconds, but waits while you point at it. */
 export const HidesAfterAWhile: Story = {
-  args: { content: 'Drag to change the order', defaultIsOpen: true, hideAfter: 5000, children: <Button kind="secondary" size="compact">Folder 2</Button> },
+  args: { content: 'Drag to change the order', defaultIsOpen: true, hideAfter: 5000, children: <Button kind="secondary" size="small">Folder 2</Button> },
 };
 
 export const LinesUpWithAnEnd: Story = {

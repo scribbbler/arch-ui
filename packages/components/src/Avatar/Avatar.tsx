@@ -54,8 +54,8 @@ function getColorNumber(name: string): number {
  * Always provide `name` — it powers the alt text and the initials fallback.
  *
  * @example
- * <Avatar src="/images/jane.jpg" name="Jane Doe" size="md" />
- * <Avatar name="John Smith" size="lg" shape="square" />
+ * <Avatar src="/images/jane.jpg" name="Jane Doe" size="medium" />
+ * <Avatar name="John Smith" size="large" shape="square" />
  */
 const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   {

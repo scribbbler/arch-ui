@@ -51,7 +51,7 @@ function listFilters(filters: Filters): { tag: TagItem; without: Filters }[] {
 }
 
 const placeholder = (
-  <Grid columns={{ base: 1, small: 2, xxlarge: 3 }} gap="spacing-component-xl">
+  <Grid columns={{ base: 1, small: 2, xxlarge: 3 }} gap="spacing-component-xlarge">
     {[1, 2, 3, 4, 5, 6].map((key) => (
       <Card key={key}>
         <AspectRatioBox aspectRatio={3 / 2}>
@@ -93,8 +93,8 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
               </Button>
             </GridItem>
           </Grid>
-          <Inline justify="space-between" align="end" gap="spacing-component-lg">
-            <Stack gap="spacing-component-xs">
+          <Inline justify="space-between" align="end" gap="spacing-component-large">
+            <Stack gap="spacing-component-xsmall">
               <Heading size="medium">{search.stop ? `Stays in ${getStop(search.stop).name}` : 'Stays on the Estuary Line'}</Heading>
               <div role="status">
                 <Paragraph color="color-text-subtle">
@@ -102,9 +102,16 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
                 </Paragraph>
               </div>
             </Stack>
-            <Inline gap="spacing-component-sm">
+            <Inline gap="spacing-component-small">
+              <Grid>
+                <GridItem hide={{ base: false, xlarge: true }}>
+                  <Button kind="secondary" startEnhancer={<TuneIcon />} onClick={() => setSheet('filters')}>
+                    {active.length ? `Filters (${active.length})` : 'Filters'}
+                  </Button>
+                </GridItem>
+              </Grid>
               <Box>
-                <Select aria-label="Order" size="sm" value={order} onChange={(event) => setOrder(event.target.value as Order)}>
+                <Select aria-label="Order" value={order} onChange={(event) => setOrder(event.target.value as Order)}>
                   <option value="line">By stop</option>
                   <option value="walk">By walk</option>
                   <option value="price">By price</option>
@@ -113,7 +120,6 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
               </Box>
               <SegmentedControl
                 aria-label="View"
-                size="compact"
                 activeId={view}
                 onChange={setView}
                 options={[
@@ -121,13 +127,6 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
                   { id: 'map', label: 'Map' },
                 ]}
               />
-              <Grid>
-                <GridItem hide={{ base: false, xlarge: true }}>
-                  <Button kind="secondary" size="compact" startEnhancer={<TuneIcon />} onClick={() => setSheet('filters')}>
-                    {active.length ? `Filters (${active.length})` : 'Filters'}
-                  </Button>
-                </GridItem>
-              </Grid>
             </Inline>
           </Inline>
 
@@ -163,7 +162,7 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
                 ) : view === 'map' ? (
                   <StayMap key={search.stop} found={found} saved={saved} onSave={onSave} />
                 ) : order === 'line' ? (
-                  <Grid columns={{ base: 1, small: 2, xxlarge: 3 }} colGap="spacing-component-xl" rowGap="spacing-layout-content-gap" align="start">
+                  <Grid columns={{ base: 1, small: 2, xxlarge: 3 }} colGap="spacing-component-xlarge" rowGap="spacing-layout-content-gap" align="start">
                     {stops
                       .map((stop) => ({ stop, list: found.filter((stay) => stay.stop === stop.id) }))
                       .filter(({ list }) => list.length)
@@ -173,14 +172,14 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
                         const narrow = Math.min(list.length, 2);
                         return (
                           <GridItem key={stop.id} span={{ base: 1, small: narrow, xxlarge: wide }}>
-                            <Stack as="section" aria-labelledby={`stop-${stop.id}`} gap="spacing-component-lg">
+                            <Stack as="section" aria-labelledby={`stop-${stop.id}`} gap="spacing-component-large">
                               <SectionHeading
                                 titleId={`stop-${stop.id}`}
                                 title={stop.name}
                                 size="small"
                                 description={`${formatMinutes(stop.minutes)} by train`}
                               />
-                              <Grid columns={{ base: 1, small: narrow, xxlarge: wide }} gap="spacing-component-xl">
+                              <Grid columns={{ base: 1, small: narrow, xxlarge: wide }} gap="spacing-component-xlarge">
                                 {list.map((stay) => card(stay, 3))}
                               </Grid>
                             </Stack>
@@ -189,7 +188,7 @@ export function Results({ searchBar, filters, onFilters, saved, onSave }: Result
                       })}
                   </Grid>
                 ) : (
-                  <Grid columns={{ base: 1, small: 2, xxlarge: 3 }} gap="spacing-component-xl">
+                  <Grid columns={{ base: 1, small: 2, xxlarge: 3 }} gap="spacing-component-xlarge">
                     {found.map((stay) => card(stay, 2))}
                   </Grid>
                 )}

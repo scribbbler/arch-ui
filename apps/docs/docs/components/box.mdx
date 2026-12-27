@@ -13,7 +13,7 @@ import { Box } from '../../../../packages/components/src/Box';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 <PageHeader />
@@ -21,7 +21,7 @@ export const Demo = ({children}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Box padding="spacing-layout-content-gap" background="color-background-muted" radius="radius-component-md">Your free trial ends on Friday. You can choose a plan until then.</Box></Demo>
+<Demo><Box padding="spacing-layout-content-gap" background="color-background-muted" radius="radius-component-medium">Your free trial ends on Friday. You can choose a plan until then.</Box></Demo>
 
 A box has no style of its own. You choose what it gives.
 
@@ -41,13 +41,13 @@ Use it when nothing else fits. Most of the time something does.
 
 On a phone, every bit of width counts. Give the box less space there.
 
-<Demo><Box padding={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap'}} background="color-background-muted" radius="radius-component-md">Make the window wider or narrower to see it change.</Box></Demo>
+<Demo><Box padding={{base: 'spacing-component-small', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap'}} background="color-background-muted" radius="radius-component-medium">Make the window wider or narrower to see it change.</Box></Demo>
 
 ### Maximum width
 
 Long lines are hard to read. Give the box a widest size, and a text color that goes with its background.
 
-<Demo><Box maxWidth="size-container-small" padding="spacing-layout-content-gap" background="color-background-inverse" color="color-text-inverse" radius="radius-component-md">Your order is packed. We send it on Thursday, and you can pick it up on Friday.</Box></Demo>
+<Demo><Box maxWidth="size-container-small" padding="spacing-layout-content-gap" background="color-background-inverse" color="color-text-inverse" radius="radius-component-medium">Your order is packed. We send it on Thursday, and you can pick it up on Friday.</Box></Demo>
 
 ## Best practices
 
@@ -107,9 +107,9 @@ import { Box } from '@superuikit/components';
 export function Note() {
   return (
     <Box
-      padding={{ base: 'spacing-component-sm', medium: 'spacing-layout-content-gap' }}
+      padding={{ base: 'spacing-component-small', medium: 'spacing-layout-content-gap' }}
       background="color-background-muted"
-      radius="radius-component-md"
+      radius="radius-component-medium"
     >
       Your free trial ends on Friday.
     </Box>
@@ -142,7 +142,7 @@ In a narrow panel, the width of the screen says little. With `isContainer`, thin
 ```tsx
 <Box position="relative" width="full" maxWidth="size-container-small">
   <img src={photo} alt="A lake with mountains behind it" />
-  <Box position="absolute" bottom="spacing-component-sm" start="spacing-component-sm" background="color-background-inverse" color="color-text-inverse">
+  <Box position="absolute" bottom="spacing-component-small" start="spacing-component-small" background="color-background-inverse" color="color-text-inverse">
     Lake, 12 photos
   </Box>
 </Box>
@@ -152,7 +152,7 @@ In a narrow panel, the width of the screen says little. With `isContainer`, thin
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `padding` | `Responsive<string>` |  | Spacing token name for all sides padding (e.g. 'spacing-component-md'). |
+| `padding` | `Responsive<string>` |  | Spacing token name for all sides padding (e.g. 'spacing-component-medium'). |
 | `paddingX` | `Responsive<string>` |  | Spacing token for inline (horizontal) padding. |
 | `paddingY` | `Responsive<string>` |  | Spacing token for block (vertical) padding. |
 | `margin` | `Responsive<string>` |  | Spacing token name for all sides margin. |
@@ -161,8 +161,8 @@ In a narrow panel, the width of the screen says little. With `isContainer`, thin
 | `background` | `Responsive<string>` |  | Color token name for background (e.g. 'color-surface-raised'). |
 | `color` | `Responsive<string>` |  | Color token for the text. Pick one that is easy to read on the background. |
 | `border` | `Responsive<string>` |  | Color token name for border color. |
-| `radius` | `Responsive<string>` |  | Radius token name (e.g. 'radius-component-md'). |
-| `shadow` | `Responsive<string>` |  | Shadow token name (e.g. 'shadow-component-sm'). |
+| `radius` | `Responsive<string>` |  | Radius token name (e.g. 'radius-component-medium'). |
+| `shadow` | `Responsive<string>` |  | Shadow token name (e.g. 'shadow-component-small'). |
 | `width` | `Responsive<string>` |  | Size token for the width, 'full' for all the room there is, or 'fit' for as much as the content needs. |
 | `maxWidth` | `Responsive<string>` |  | The most it can be wide. |
 | `height` | `Responsive<string>` |  | Size token for the height, or 'full' or 'fit'. Text can need more, so prefer minHeight. |

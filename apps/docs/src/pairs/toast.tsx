@@ -11,7 +11,7 @@ export default [
     },
     dont: {
       show: () => (
-        <Stack gap="spacing-component-xs">
+        <Stack gap="spacing-component-xsmall">
           <Toast variant="success" title="Photo saved" />
           <Toast variant="success" title="Photo saved" />
           <Toast variant="success" title="Photo saved" />

@@ -21,7 +21,7 @@ describe('Menu styles', () => {
     render(<Menu items={[{ label: 'Edit', icon: <span>*</span> }]} />);
     const item = screen.getByRole('menuitem');
     expect(resolveStyle(item, 'display')).toBe('flex');
-    expect(resolveStyle(item, 'gap')).toBe('var(--spacing-component-md)');
+    expect(resolveStyle(item, 'gap')).toBe('var(--spacing-component-medium)');
   });
 
   it('draws the focus ring inside the item, where the menu does not clip it', () => {

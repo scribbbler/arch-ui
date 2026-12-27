@@ -14,11 +14,11 @@ import { Badge } from '../../../../packages/components/src/Badge';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)'}}>{children}</div>
 );
 
 export const Spot = ({children}) => <span style={{position: 'relative', display: 'inline-flex'}}>{children}</span>;
@@ -69,7 +69,7 @@ Nobody needs to know that it's 1,204. "99+" says enough.
 
 A badge can hang over any corner or the middle of any edge. On a photo, keep it inside, so nothing cuts it off.
 
-<Demo><Row>{['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'].map((place, index) => <Spot key={place}><span style={{inlineSize: 'var(--size-media-large)', blockSize: 'var(--size-media-large)', borderRadius: 'var(--radius-component-md)', background: 'var(--color-background-muted)'}} /><Badge placement={place} variant="info" emphasis="strong">{index + 1}</Badge></Spot>)}</Row><br/><Spot><span style={{inlineSize: 'var(--size-container-xsmall)', blockSize: 'var(--size-media-xxlarge)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}} /><Badge placement="topLeft" isInside>New photo</Badge></Spot></Demo>
+<Demo><Row>{['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'].map((place, index) => <Spot key={place}><span style={{inlineSize: 'var(--size-media-large)', blockSize: 'var(--size-media-large)', borderRadius: 'var(--radius-component-medium)', background: 'var(--color-background-muted)'}} /><Badge placement={place} variant="info" emphasis="strong">{index + 1}</Badge></Spot>)}</Row><br/><Spot><span style={{inlineSize: 'var(--size-container-xsmall)', blockSize: 'var(--size-media-xxlarge)', borderRadius: 'var(--radius-component-medium)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}} /><Badge placement="topLeft" isInside>New photo</Badge></Spot></Demo>
 
 ### Removal
 
@@ -102,8 +102,8 @@ A small box with a number or a word. A dot has no words at all.
 <SpecTable
   label="Type"
   rows={{
-    'Small (sm)': '.superui-badge.superui-badge--sm.superui-badge--pill',
-    'Medium (md)': '.superui-badge.superui-badge--md.superui-badge--pill',
+    Small: '.superui-badge.superui-badge--small.superui-badge--pill',
+    Medium: '.superui-badge.superui-badge--medium.superui-badge--pill',
     'Notification circle': '.superui-badge.superui-badge--notification-circle',
     'Hint dot': '.superui-badge.superui-badge--hint-dot',
   }}
@@ -221,7 +221,7 @@ export function Inbox({ unread }: { unread: number }) {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Controls the colour palette of the badge. Maps to feedback colour tokens, except neutral which uses muted background. |
-| `size` | `'sm' \| 'md'` | `'md'` | Controls the font size of the badge. Height and padding are the same for both sizes. |
+| `size` | `'small' \| 'medium'` | `'medium'` | Controls the font size of the badge. Height and padding are the same for both sizes. |
 | `dot` | `boolean` | `false` | When true, renders a small circular indicator instead of text content. Requires aria-label when children are absent. |
 | `placement` | `'topRight' \| 'topLeft' \| 'bottomRight' \| 'bottomLeft' \| 'top' \| 'bottom' \| 'left' \| 'right'` |  | Puts the badge over a corner, or the middle of an edge, of the element around it. That element must have position: relative. Left and right swap from right to left.
 | `isInside` | `boolean` | `false` | With placement, keeps the whole badge inside, such as on a photo. |

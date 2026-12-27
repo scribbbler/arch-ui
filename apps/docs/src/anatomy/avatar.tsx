@@ -6,6 +6,7 @@ export default [
   {
     caption: 'Initials',
     scale: 'large',
+    darkPart: '.superui-avatar',
     show: () => <Avatar name="Ada Reed" />,
     parts: [
       {
@@ -28,6 +29,7 @@ export default [
   {
     caption: 'Nothing known',
     scale: 'large',
+    darkPart: '.superui-avatar',
     show: () => <Avatar />,
     parts: [
       {

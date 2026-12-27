@@ -6,14 +6,14 @@ function DrawerDemo(props: React.ComponentProps<typeof Drawer>) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Button size="compact" onClick={() => setIsOpen(true)}>Open the drawer</Button>
+      <Button size="small" onClick={() => setIsOpen(true)}>Open the drawer</Button>
       <Drawer {...props} isOpen={isOpen} onClose={() => setIsOpen(false)}>
         {props.title ? (
           <Paragraph>12 orders are waiting for a delivery day.</Paragraph>
         ) : (
-          <div style={{ display: 'grid', gap: 'var(--spacing-component-lg)', justifyItems: 'start', padding: 'var(--spacing-component-xl)' }}>
+          <div style={{ display: 'grid', gap: 'var(--spacing-component-large)', justifyItems: 'start', padding: 'var(--spacing-component-xlarge)' }}>
             <Paragraph>12 orders are waiting for a delivery day.</Paragraph>
-            <Button kind="secondary" size="compact" onClick={() => setIsOpen(false)}>Close</Button>
+            <Button kind="secondary" size="small" onClick={() => setIsOpen(false)}>Close</Button>
           </div>
         )}
       </Drawer>

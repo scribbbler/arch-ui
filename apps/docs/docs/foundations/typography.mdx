@@ -83,7 +83,7 @@ Put less space below a heading than above it. People then see what belongs toget
 ## Best practices
 
 - **Use a smaller size on phones.** Text doesn't shrink by itself, and a very large line can fill the whole screen.
-- **Keep extra small text for details.** It is hard to read, so never use it for something people need.
+- **Keep XSmall text for details.** It is hard to read, so never use it for something people need.
 - **Load our font.** Without it, people see the font of their own device. This is for the person building the page.
 
 ## Accessibility
@@ -103,7 +103,7 @@ import { Heading, Label, Paragraph, Stack } from '@superuikit/components';
 
 export function ProjectIntro() {
   return (
-    <Stack gap="spacing-component-sm">
+    <Stack gap="spacing-component-small">
       <Heading level={2} size="medium">Plan your first project</Heading>
       <Paragraph>Add the tasks, invite your team and choose a date.</Paragraph>
       <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
@@ -166,7 +166,7 @@ Letters / line, in pixels:
 | Label | | | 18 / 24 | 16 / 20 | 14 / 16 | 12 / 16 |
 
 - **Weight:** 700 for display and headings, 500 for labels, 400 for paragraphs.
-- **Code:** 14 / 20 for `code-md`, 12 / 20 for `code-sm`.
+- **Code:** 14 / 20 for `code-small`, 12 / 20 for `code-xsmall`.
 - **Heading without a `size`:** level 1 is `xxlarge`, level 2 `xlarge`, and so on to level 6 with `xsmall`.
 - **Without a `size`:** `Paragraph` and `Label` are `medium`, `Display` is `large`.
 

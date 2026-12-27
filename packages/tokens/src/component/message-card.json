@@ -1,7 +1,7 @@
 {
   "message-card": {
     "radius": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "padding": {

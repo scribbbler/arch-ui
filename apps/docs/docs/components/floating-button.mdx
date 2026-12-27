@@ -17,14 +17,14 @@ import { EditIcon } from '@superuikit/icons/EditIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>
-    <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>
+    <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)'}}>{children}</div>
   </div>
 );
 
 export const Screen = ({children, photo}) => {
   const picture = useBaseUrl('/img/components/landscape.svg');
-  return <div style={{position: 'relative', minHeight: 280, overflow: 'hidden', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)', background: photo ? `url(${picture}) center / cover` : undefined}}>{children}</div>;
+  return <div style={{position: 'relative', minHeight: 280, overflow: 'hidden', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)', background: photo ? `url(${picture}) center / cover` : undefined}}>{children}</div>;
 };
 
 <PageHeader />
@@ -112,22 +112,22 @@ A button that floats above the page, with an icon, a word, or both.
 ## Sizes
 
 <Demo>
-  <FloatingButton corner="none" size="mini" icon={<AddIcon />} label="Mini" showLabel />
-  <FloatingButton corner="none" size="compact" icon={<AddIcon />} label="Compact" showLabel />
-  <FloatingButton corner="none" icon={<AddIcon />} label="Default" showLabel />
+  <FloatingButton corner="none" size="xsmall" icon={<AddIcon />} label="XSmall" showLabel />
+  <FloatingButton corner="none" size="small" icon={<AddIcon />} label="Small" showLabel />
+  <FloatingButton corner="none" icon={<AddIcon />} label="Medium" showLabel />
   <FloatingButton corner="none" size="large" icon={<AddIcon />} label="Large" showLabel />
-  <FloatingButton corner="none" size="xlarge" icon={<AddIcon />} label="Xlarge" showLabel />
+  <FloatingButton corner="none" size="xlarge" icon={<AddIcon />} label="XLarge" showLabel />
 </Demo>
 
 <SpecTable
   components="Button, FloatingButton"
   label="Size"
   rows={{
-    Mini: '.superui-floating-button.superui-button.superui-floating-button--mini',
-    Compact: '.superui-floating-button.superui-button.superui-floating-button--compact',
-    Default: '.superui-floating-button.superui-button.superui-floating-button--default',
+    XSmall: '.superui-floating-button.superui-button.superui-floating-button--xsmall',
+    Small: '.superui-floating-button.superui-button.superui-floating-button--small',
+    Medium: '.superui-floating-button.superui-button.superui-floating-button--medium',
     Large: '.superui-floating-button.superui-button.superui-floating-button--large',
-    'Extra large (xlarge)': '.superui-floating-button.superui-button.superui-floating-button--xlarge',
+    XLarge: '.superui-floating-button.superui-button.superui-floating-button--xlarge',
   }}
   columns={{
     Height: 'min-block-size',
@@ -232,7 +232,7 @@ export function Messages({ messages, onAdd }: { messages: string[]; onAdd: () =>
 | `showLabel` | `boolean` | `false` | Writes the label beside the icon. A long one wraps. |
 | `kind` | `'primary' \| 'neutral' \| 'accent'` | `'primary'` | primary is black, or white in the dark theme. neutral has the color of the page. accent follows the theme. |
 | `accent` | `'black' \| 'blue' \| 'purple' \| 'magenta' \| 'teal' \| 'green'` |  | With kind accent, another accent for this one button. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large' \| 'xlarge'` | `'default'` | 40, 48, 56, 64 or 80px tall. With only an icon it is as wide as it is tall. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'medium'` | 40, 48, 56, 64 or 80px tall. With only an icon it is as wide as it is tall. |
 | `shape` | `'default' \| 'circle'` | `'default'` | circle rounds it fully, also with a label. |
 | `isSeeThrough` | `boolean` | `false` | Lets the page, a map or a photo show through a little. The words stay readable on anything. |
 | `corner` | `'bottom-end' \| 'bottom-start' \| 'top-end' \| 'top-start' \| 'none'` | `'bottom-end'` | Where it floats. none leaves it where it is in the page. |

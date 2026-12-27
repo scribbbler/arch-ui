@@ -24,8 +24,8 @@ describe('Radio without a RadioGroup', () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     function Example() {
-      const [size, setSize] = useState('sm');
-      return ['sm', 'lg'].map((value) => (
+      const [size, setSize] = useState('small');
+      return ['small', 'large'].map((value) => (
         <Radio
           key={value}
           name="size"
@@ -41,13 +41,13 @@ describe('Radio without a RadioGroup', () => {
       ));
     }
     render(<Example />);
-    expect(radio('sm')).toBeChecked();
-    await user.click(radio('lg'));
-    expect(onChange.mock.calls).toEqual([['lg']]);
-    expect(radio('lg')).toBeChecked();
-    expect(radio('lg').closest('label')).toHaveClass('superui-radio--selected');
-    expect(radio('sm')).not.toBeChecked();
-    expect(radio('sm').closest('label')).not.toHaveClass('superui-radio--selected');
+    expect(radio('small')).toBeChecked();
+    await user.click(radio('large'));
+    expect(onChange.mock.calls).toEqual([['large']]);
+    expect(radio('large')).toBeChecked();
+    expect(radio('large').closest('label')).toHaveClass('superui-radio--selected');
+    expect(radio('small')).not.toBeChecked();
+    expect(radio('small').closest('label')).not.toHaveClass('superui-radio--selected');
   });
 
   it('stays as checked says when the parent does nothing', async () => {
@@ -61,8 +61,8 @@ describe('Radio without a RadioGroup', () => {
     const user = userEvent.setup();
     render(
       <>
-        <Radio name="size" value="sm" defaultChecked>Small</Radio>
-        <Radio name="size" value="lg">Large</Radio>
+        <Radio name="size" value="small" defaultChecked>Small</Radio>
+        <Radio name="size" value="large">Large</Radio>
       </>
     );
     expect(radio('Small')).toBeChecked();
@@ -96,16 +96,16 @@ describe('Radio inside a RadioGroup', () => {
     const onChange = vi.fn();
     const onOwnChange = vi.fn();
     render(
-      <RadioGroup legend="Size" name="size" value="sm" onChange={onChange}>
-        <Radio value="sm" checked={false}>Small</Radio>
-        <Radio value="md" checked onChange={onOwnChange}>Medium</Radio>
-        <Radio value="lg" defaultChecked name="other">Large</Radio>
+      <RadioGroup legend="Size" name="size" value="small" onChange={onChange}>
+        <Radio value="small" checked={false}>Small</Radio>
+        <Radio value="medium" checked onChange={onOwnChange}>Medium</Radio>
+        <Radio value="large" defaultChecked name="other">Large</Radio>
       </RadioGroup>
     );
     expect(screen.getAllByRole('radio').map((item) => (item as HTMLInputElement).checked)).toEqual([true, false, false]);
     expect(radio('Large')).toHaveAttribute('name', 'size');
     await user.click(radio('Medium'));
-    expect(onChange.mock.calls).toEqual([['md']]);
+    expect(onChange.mock.calls).toEqual([['medium']]);
     expect(onOwnChange).not.toHaveBeenCalled();
   });
 });

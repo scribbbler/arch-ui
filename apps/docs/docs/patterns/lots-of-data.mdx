@@ -33,7 +33,7 @@ export const orders = [
 ];
 
 export const Orders = () => (
-  <DataTable caption="Orders in May" columns={columns} data={orders} sortable isSearchable isSelectable defaultPageSize={5} getRowName={(row) => row.name} renderBulkActions={() => <Button kind="secondary" size="mini">Print labels</Button>} />
+  <DataTable caption="Orders in May" columns={columns} data={orders} sortable isSearchable isSelectable defaultPageSize={5} getRowName={(row) => row.name} renderBulkActions={() => <Button kind="secondary" size="xsmall">Print labels</Button>} />
 );
 
 <PageHeader />
@@ -125,7 +125,7 @@ export function Orders({ orders, onPrint }: OrdersProps) {
       defaultSort={{ key: 'day', direction: 'desc' }}
       getRowName={(row) => row.name}
       renderBulkActions={({ selectedIds }) => (
-        <Button kind="secondary" size="mini" onClick={() => onPrint(selectedIds)}>Print labels</Button>
+        <Button kind="secondary" size="xsmall" onClick={() => onPrint(selectedIds)}>Print labels</Button>
       )}
     />
   );

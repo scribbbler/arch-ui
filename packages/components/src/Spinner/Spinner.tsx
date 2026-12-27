@@ -5,10 +5,10 @@ import './Spinner.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg';
+export type SpinnerSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** Diameter of the spinner. xs=16px, sm=24px, md=28px, lg=32px. Defaults to 'md'. */
+  /** Diameter of the spinner. xsmall=16px, small=24px, medium=28px, large=32px. Defaults to 'medium'. */
   size?: SpinnerSize;
   /** Accessible label announced by screen readers. Defaults to 'Loading'. */
   'aria-label'?: string;
@@ -29,11 +29,11 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
  *
  * @example
  * <Spinner />
- * <Spinner size="lg" aria-label="Saving changes" />
+ * <Spinner size="large" aria-label="Saving changes" />
  */
 const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   {
-    size = 'md',
+    size = 'medium',
     'aria-label': ariaLabel,
     labels,
     className,

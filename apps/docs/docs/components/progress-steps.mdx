@@ -16,12 +16,12 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Order = () => {
   const [step, setStep] = useState(0);
-  const next = (words) => <Button size="compact" onClick={() => setStep(step + 1)}>{words}</Button>;
+  const next = (words) => <Button size="small" onClick={() => setStep(step + 1)}>{words}</Button>;
   return <ProgressSteps aria-label="Order" orientation="vertical" currentStep={step} steps={[{label: 'Choose a delivery', content: next('At home')}, {label: 'Write a gift card', isOptional: true, content: next('Skip')}, {label: 'Pay', content: next('Pay $45')}]} />;
 };
 

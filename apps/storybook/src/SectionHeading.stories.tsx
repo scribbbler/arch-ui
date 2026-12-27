@@ -18,14 +18,14 @@ export const WithDescription: Story = { args: { description: 'Change an order by
 export const WithButton: Story = {
   args: {
     description: 'Change an order by noon the day before.',
-    endEnhancer: <Button kind="secondary" size="compact">See all orders</Button>,
+    endEnhancer: <Button kind="secondary" size="small">See all orders</Button>,
   },
 };
 
 export const WithIconButton: Story = {
   args: {
     endEnhancer: (
-      <Button kind="tertiary" size="compact" shape="square" startEnhancer={<MoreHorizIcon />} aria-label="More about orders" />
+      <Button kind="tertiary" size="small" shape="square" startEnhancer={<MoreHorizIcon />} aria-label="More about orders" />
     ),
   },
 };
@@ -39,7 +39,7 @@ export const Large: Story = { args: { size: 'large', description: 'Change an ord
 export const LongTitle: Story = {
   args: {
     title: 'Everything you need to know before you send your first invoice',
-    endEnhancer: <Button kind="secondary" size="compact">Read the guide</Button>,
+    endEnhancer: <Button kind="secondary" size="small">Read the guide</Button>,
   },
 };
 

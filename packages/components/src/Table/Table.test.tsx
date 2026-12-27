@@ -8,7 +8,7 @@ import { Table, TableEmptyRow, TableLoadingRows, Thead, Tbody, Tfoot, Tr, Th, Td
 
 /* ─── Fixture ────────────────────────────────────────────────────────────────── */
 
-function BasicTable({ striped = false, bordered = false, size = 'md' as const }) {
+function BasicTable({ striped = false, bordered = false, size = 'medium' as const }) {
   return (
     <Table caption="Monthly revenue" striped={striped} bordered={bordered} size={size}>
       <Thead>
@@ -127,14 +127,14 @@ describe('Table — bordered', () => {
 /* ─── Size ───────────────────────────────────────────────────────────────────── */
 
 describe('Table — size', () => {
-  it('defaults to size md', () => {
+  it('defaults to size medium', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).toHaveClass('superui-table--md');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--medium');
   });
 
-  it('applies superui-table--sm class when size=sm', () => {
-    render(<BasicTable size="sm" />);
-    expect(screen.getByRole('table')).toHaveClass('superui-table--sm');
+  it('applies superui-table--small class when size=small', () => {
+    render(<BasicTable size="small" />);
+    expect(screen.getByRole('table')).toHaveClass('superui-table--small');
   });
 });
 
@@ -233,8 +233,8 @@ describe('Table — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('passes axe with size=sm', async () => {
-    const { container } = render(<BasicTable size="sm" />);
+  it('passes axe with size=small', async () => {
+    const { container } = render(<BasicTable size="small" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
@@ -315,7 +315,7 @@ describe('Table — lines, height and pinned parts', () => {
 
   it('passes other attributes to the table, its sections and its rows', () => {
     render(
-      <Table caption="Projects" id="projects" size="lg">
+      <Table caption="Projects" id="projects" size="large">
         <Tbody id="body"><Tr id="row" data-team="2"><Td>6</Td></Tr></Tbody>
       </Table>
     );

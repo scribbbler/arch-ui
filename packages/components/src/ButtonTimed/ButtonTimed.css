@@ -32,7 +32,7 @@
 }
 
 /* Same corners as Button, so the overlay and focus ring follow its shape. */
-.superui-button-timed--mini .superui-button-timed__progress {
+.superui-button-timed--xsmall .superui-button-timed__progress {
   border-radius: var(--button-radius-small);
 }
 

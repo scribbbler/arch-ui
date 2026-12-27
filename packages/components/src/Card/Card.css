@@ -164,10 +164,10 @@ a:hover:not(html):where(.superui-card--clickable) {
   float: inline-end;
   inline-size: var(--card-thumbnail-size);
   block-size: var(--card-thumbnail-size);
-  margin-block-end: var(--spacing-component-md);
-  margin-inline-start: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-medium);
+  margin-inline-start: var(--spacing-component-medium);
   object-fit: cover;
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
 }
 
 /* ─── Contents ───────────────────────────────────────────────────────────────── */
@@ -180,7 +180,7 @@ a:hover:not(html):where(.superui-card--clickable) {
 
 .superui-card__title {
   margin: 0;
-  margin-block-end: var(--spacing-component-xs);
+  margin-block-end: var(--spacing-component-xsmall);
   padding: 0;
   font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-xsmall-font-size);
@@ -222,7 +222,7 @@ a:hover:not(html):where(.superui-card--clickable) {
 /* The text belongs to its title. */
 .superui-card__header + .superui-card__body {
   padding-block-start: max(
-    var(--spacing-component-xs),
+    var(--spacing-component-xsmall),
     calc(var(--border-width-focus) + var(--spacing-focus-offset))
   );
 }
@@ -248,7 +248,7 @@ a:hover:not(html):where(.superui-card--clickable) {
 .superui-card__footer:has(> .superui-button) {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

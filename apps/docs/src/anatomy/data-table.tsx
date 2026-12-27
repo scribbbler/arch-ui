@@ -18,7 +18,7 @@ export default [
         selectedIds={['1042']}
         onSelectionChange={nothing}
         renderRowActions={(row) => (
-          <Button size="mini" kind="tertiary" aria-label={`More for ${row.id}`} startEnhancer={<MoreHorizIcon />} />
+          <Button size="xsmall" kind="tertiary" aria-label={`More for ${row.id}`} startEnhancer={<MoreHorizIcon />} />
         )}
         columns={[
           { key: 'id', title: 'Invoice', sortable: true, isRowHeader: true },

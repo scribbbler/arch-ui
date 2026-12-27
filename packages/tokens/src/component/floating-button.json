@@ -21,7 +21,7 @@
       "$type": "dimension"
     },
     "radius": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "gap": {
@@ -29,11 +29,11 @@
       "$type": "dimension"
     },
     "padding-x": {
-      "$value": "{spacing.component.lg}",
+      "$value": "{spacing.component.large}",
       "$type": "dimension"
     },
     "padding-x-large": {
-      "$value": "{spacing.component.xl}",
+      "$value": "{spacing.component.xlarge}",
       "$type": "dimension"
     },
     "offset": {
@@ -41,7 +41,7 @@
       "$type": "dimension"
     },
     "shadow": {
-      "$value": "{shadow.floating.lg}",
+      "$value": "{shadow.floating.large}",
       "$type": "shadow"
     },
     "bg-neutral": {

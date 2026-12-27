@@ -10,7 +10,7 @@ const root = () => screen.getByText(/Draft|Sold/).closest('.superui-tag') as HTM
 describe('Tag on a photo, after the label and with a width', () => {
   it('has a shadow and the strongest text on a photo', () => {
     render(<Tag isOnPhoto>Draft</Tag>);
-    expect(resolveStyle(root(), 'box-shadow')).toBe('var(--shadow-component-md)');
+    expect(resolveStyle(root(), 'box-shadow')).toBe('var(--shadow-component-medium)');
     expect(resolveStyle(root(), 'background-color')).toBe('var(--tag-bg-on-photo)');
     expect(resolveStyle(root(), 'color')).toBe('var(--tag-text-on-photo)');
   });

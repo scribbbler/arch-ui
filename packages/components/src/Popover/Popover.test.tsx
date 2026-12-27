@@ -154,7 +154,7 @@ describe('Popover — focus management', () => {
 describe('Popover — placement', () => {
   /* The space around the panel comes from a token, and tests have no stylesheet. */
   const tokens = document.createElement('style');
-  tokens.textContent = '* { --spacing-component-sm: 8px; }';
+  tokens.textContent = '* { --spacing-component-small: 8px; }';
   beforeEach(() => document.head.append(tokens));
   afterEach(() => {
     tokens.remove();

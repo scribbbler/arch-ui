@@ -17,10 +17,10 @@
 .superui-tree-view__group {
   list-style: none;
   margin-block: 0;
-  margin-inline-start: var(--spacing-component-md);
+  margin-inline-start: var(--spacing-component-medium);
   margin-inline-end: 0;
   padding-block: 0;
-  padding-inline-start: var(--spacing-component-sm);
+  padding-inline-start: var(--spacing-component-small);
   padding-inline-end: 0;
   overflow: auto;
   position: relative;
@@ -63,11 +63,11 @@
   align-items: center;
   box-sizing: border-box;
   min-block-size: var(--size-control-small);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   color: var(--color-text-default);
   margin: 0;
-  padding-block: var(--spacing-component-xs);
-  padding-inline: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-xsmall);
+  padding-inline: var(--spacing-component-small);
   cursor: pointer;
 }
 
@@ -102,7 +102,7 @@
   align-items: center;
   justify-content: center;
   margin-block: 0;
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
   margin-inline-start: 0;
 }
 
@@ -112,7 +112,7 @@
   align-items: center;
   justify-content: center;
   margin-block: 0;
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
   margin-inline-start: 0;
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
@@ -137,7 +137,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-control-gap-small);
-  margin-inline-start: var(--spacing-component-sm);
+  margin-inline-start: var(--spacing-component-small);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
@@ -155,7 +155,7 @@
     forced-color-adjust: auto;
     background-color: Canvas;
     color: CanvasText;
-    border-radius: var(--radius-component-sm);
+    border-radius: var(--radius-component-small);
   }
 
   .superui-tree-view__node--selected:focus-visible > .superui-tree-view__node-content {

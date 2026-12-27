@@ -29,7 +29,7 @@
       "$type": "color"
     },
     "pointer-size": {
-      "$value": "{spacing.component.sm}",
+      "$value": "{spacing.component.small}",
       "$type": "dimension"
     },
     "max-width": {
@@ -37,11 +37,11 @@
       "$type": "dimension"
     },
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "shadow": {
-      "$value": "{shadow.component.lg}",
+      "$value": "{shadow.component.large}",
       "$type": "shadow"
     },
     "spot-size": {

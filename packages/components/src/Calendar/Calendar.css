@@ -19,7 +19,7 @@
 .superui-datepicker__view {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
 }
 
 /* ─── Quick choices ──────────────────────────────────────────────────────────── */
@@ -56,11 +56,11 @@
 
 /* Less space than in a form, so the month and the year fit beside each other on a phone. */
 .superui-datepicker__month-lists .superui-select {
-  padding-inline: var(--spacing-component-sm) calc(var(--spacing-component-sm) + var(--size-icon-medium) + var(--spacing-component-xs));
+  padding-inline: var(--spacing-component-small) calc(var(--spacing-component-small) + var(--size-icon-medium) + var(--spacing-component-xsmall));
 }
 
 .superui-datepicker__month-lists .superui-select__chevron {
-  inset-inline-end: var(--spacing-component-sm);
+  inset-inline-end: var(--spacing-component-small);
 }
 
 .superui-datepicker__nav-space {
@@ -73,7 +73,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
 }
 
 .superui-datepicker__month {
@@ -104,7 +104,7 @@
   min-block-size: var(--size-control-large);
 }
 
-.superui-datepicker__header--compact {
+.superui-datepicker__header--small {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -124,7 +124,7 @@
   font-weight: var(--typography-scale-label-large-font-weight);
   line-height: var(--typography-scale-label-large-line-height);
   block-size: var(--size-control-large);
-  padding-block: var(--spacing-component-md);
+  padding-block: var(--spacing-component-medium);
   padding-inline: var(--datepicker-padding);
   outline: none;
 }
@@ -137,7 +137,7 @@
 .superui-datepicker__header-icon {
   display: flex;
   align-items: center;
-  margin-inline-start: var(--spacing-component-md);
+  margin-inline-start: var(--spacing-component-medium);
 }
 
 /* Nav buttons */
@@ -149,7 +149,7 @@
   box-sizing: border-box;
   background-color: transparent;
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   color: var(--color-text-default);
   cursor: pointer;
   block-size: var(--size-control-medium);
@@ -216,7 +216,7 @@
 /* ─── Week row ───────────────────────────────────────────────────────────────── */
 
 .superui-datepicker__week {
-  margin-block-end: var(--spacing-inline-xs);
+  margin-block-end: var(--spacing-inline-xsmall);
 }
 
 /* ─── Day grid ───────────────────────────────────────────────────────────────── */
@@ -245,7 +245,7 @@
   inline-size: 100%;
   block-size: var(--size-control-large);
   text-align: center;
-  padding: var(--spacing-component-sm);
+  padding: var(--spacing-component-small);
   margin: 0;
   outline: none;
   background-color: transparent;
@@ -257,11 +257,11 @@
   font-family: inherit;
 }
 
-.superui-datepicker__view--compact :is(.superui-datepicker__weekdays, .superui-datepicker__week) {
+.superui-datepicker__view--small :is(.superui-datepicker__weekdays, .superui-datepicker__week) {
   grid-template-columns: repeat(7, minmax(0, var(--size-control-small)));
 }
 
-.superui-datepicker__day--compact {
+.superui-datepicker__day--small {
   block-size: var(--size-control-small);
   padding: 0;
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -284,7 +284,7 @@
   z-index: var(--z-semantic-behind);
 }
 
-.superui-datepicker__day--compact::after {
+.superui-datepicker__day--small::after {
   inline-size: var(--datepicker-cell-size-small);
 }
 
@@ -365,7 +365,7 @@
 
 .superui-datepicker__day-mark {
   position: absolute;
-  inset-block-end: var(--spacing-component-sm);
+  inset-block-end: var(--spacing-component-small);
   inset-inline: 0;
   margin-inline: auto;
   inline-size: 0;
@@ -373,8 +373,8 @@
   border-radius: var(--radius-component-full);
 }
 
-.superui-datepicker__day--compact .superui-datepicker__day-mark {
-  inset-block-end: var(--spacing-component-xs);
+.superui-datepicker__day--small .superui-datepicker__day-mark {
+  inset-block-end: var(--spacing-component-xsmall);
 }
 
 /* ─── Day label (sub-label below date number) ────────────────────────────────── */
@@ -422,7 +422,7 @@
   aspect-ratio: 1 / 2;
 }
 
-.superui-datepicker__day--compact.superui-datepicker__day--in-range::before {
+.superui-datepicker__day--small.superui-datepicker__day--in-range::before {
   max-block-size: var(--datepicker-cell-size-small);
 }
 

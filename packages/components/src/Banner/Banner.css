@@ -44,7 +44,7 @@
   block-size: var(--banner-picture-size);
   margin-block: var(--banner-padding);
   margin-inline-start: var(--banner-padding);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   overflow: hidden;
 }
 
@@ -63,7 +63,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   padding-block: var(--banner-padding);
   padding-inline: var(--banner-gap) var(--banner-padding);
   overflow-wrap: anywhere;
@@ -82,9 +82,9 @@
 .superui-banner__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-xs);
-  margin-block: var(--spacing-component-xs) calc(-1 * var(--spacing-component-xs));
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  gap: var(--spacing-component-xsmall);
+  margin-block: var(--spacing-component-xsmall) calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
 /* The close button then goes to the top, next to the first line. */
@@ -129,14 +129,14 @@
   .superui-banner__beside {
     grid-area: 2 / 2 / auto / -1;
     flex-wrap: wrap;
-    gap: var(--spacing-component-xs);
+    gap: var(--spacing-component-xsmall);
     /* Lines the first word up with the text above. */
-    padding-inline: calc(var(--banner-gap) - var(--spacing-component-sm)) var(--banner-padding);
-    margin-block: calc(var(--spacing-component-xs) - var(--banner-padding)) calc(var(--banner-padding) - var(--spacing-component-xs));
+    padding-inline: calc(var(--banner-gap) - var(--spacing-component-small)) var(--banner-padding);
+    margin-block: calc(var(--spacing-component-xsmall) - var(--banner-padding)) calc(var(--banner-padding) - var(--spacing-component-xsmall));
   }
 
   .superui-banner__message:first-child + .superui-banner__trailing .superui-banner__beside {
-    padding-inline-start: calc(var(--banner-padding) - var(--spacing-component-sm));
+    padding-inline-start: calc(var(--banner-padding) - var(--spacing-component-small));
   }
 
   .superui-banner .superui-banner__beside + .superui-banner__close {
@@ -150,7 +150,7 @@
 
 .superui-banner .superui-banner__action {
   flex-shrink: 1;
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -186,8 +186,8 @@
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
-  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 

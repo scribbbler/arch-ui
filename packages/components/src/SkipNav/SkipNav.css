@@ -21,18 +21,18 @@ a:hover:not(html):where(.superui-skip-nav) {
 
 .superui-skip-nav:focus-visible {
   position: fixed;
-  inset-block-start: var(--spacing-component-sm);
-  inset-inline-start: var(--spacing-component-sm);
+  inset-block-start: var(--spacing-component-small);
+  inset-inline-start: var(--spacing-component-small);
   z-index: var(--skip-nav-layer);
   width: auto;
   height: auto;
-  padding: var(--spacing-component-sm) var(--spacing-component-md);
+  padding: var(--spacing-component-small) var(--spacing-component-medium);
   margin: 0;
   overflow: visible;
   clip: auto;
   white-space: normal;
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-medium);
 }

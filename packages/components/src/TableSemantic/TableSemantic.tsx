@@ -4,7 +4,7 @@ import './TableSemantic.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type TableSemanticSize = 'compact' | 'default' | 'spacious';
+export type TableSemanticSize = 'small' | 'medium' | 'large';
 
 /** Which lines the table draws between its cells. */
 export type TableSemanticLines = 'horizontal' | 'vertical' | 'grid' | 'none';
@@ -16,7 +16,7 @@ export interface TableSemanticProps extends Omit<React.TableHTMLAttributes<HTMLT
   striped?: boolean;
   /** When true, rows highlight on hover. */
   hoverable?: boolean;
-  /** Controls cell padding density. Defaults to 'default'. */
+  /** Controls cell padding density. Defaults to 'medium'. */
   size?: TableSemanticSize;
   /** Which lines to draw between cells. Defaults to 'horizontal'. */
   lines?: TableSemanticLines;
@@ -41,7 +41,7 @@ const LINE_CLASSES: Record<TableSemanticLines, string | false> = {
  * A simple semantic HTML table wrapper with consistent styling.
  *
  * @example
- * <TableSemantic striped hoverable size="compact">
+ * <TableSemantic striped hoverable size="small">
  *   <thead>
  *     <tr>
  *       <th scope="col">Name</th>
@@ -62,7 +62,7 @@ const TableSemantic = forwardRef<HTMLTableElement, TableSemanticProps>(
       children,
       striped = false,
       hoverable = false,
-      size = 'default',
+      size = 'medium',
       lines = 'horizontal',
       maxHeight,
       className,

@@ -111,7 +111,7 @@ describe('Menu — rows', () => {
   it('can be compact, also in a submenu', async () => {
     const resolveStyle = createStyleResolver(['Menu/Menu.css']);
     render(<Menu density="compact" items={[{ label: 'Move to', items: [{ label: 'Drafts' }] }]} />);
-    expect(resolveStyle(item('Move to'), 'padding-block')).toBe('var(--spacing-component-xs)');
+    expect(resolveStyle(item('Move to'), 'padding-block')).toBe('var(--spacing-component-xsmall)');
     item('Move to').focus();
     await userEvent.keyboard('{Enter}');
     expect(item('Drafts').parentElement).toHaveClass('superui-menu--compact');

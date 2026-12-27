@@ -14,7 +14,7 @@
 
 .superui-checkbox-group__legend {
   padding: 0;
-  margin-block-end: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
@@ -39,7 +39,7 @@
 .superui-checkbox-group__items {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
 }
 
 .superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2) {
@@ -53,7 +53,7 @@
   content: '';
   position: absolute;
   z-index: var(--z-semantic-behind);
-  inset: calc(var(--spacing-component-md) / -2) 0;
+  inset: calc(var(--spacing-component-medium) / -2) 0;
 }
 
 .superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2):first-child::before {
@@ -67,7 +67,7 @@
 .superui-checkbox-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--spacing-component-md) var(--spacing-component-lg);
+  gap: var(--spacing-component-medium) var(--spacing-component-large);
   align-items: center;
 }
 
@@ -75,7 +75,7 @@
 /* The others start below its label, so it looks like their parent. */
 
 .superui-checkbox-group__all {
-  margin-block-end: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-medium);
 }
 
 .superui-checkbox-group__items--below {

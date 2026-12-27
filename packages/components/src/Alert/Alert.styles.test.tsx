@@ -22,7 +22,7 @@ describe('Alert styles', () => {
     expect(resolveStyle(close, 'block-size')).toBe('var(--size-icon-large)');
     expect(resolveStyle(close, 'overflow')).toBe('visible');
     /* No wider than the space around it, so it never covers a button or link beside it. */
-    const area = 'min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)))';
+    const area = 'min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)))';
     expect(resolveStyle(close, 'block-size', [], '::before')).toBe(area);
     expect(resolveStyle(close, 'inline-size', [], '::before')).toBe(area);
   });
@@ -52,6 +52,6 @@ describe('Alert text', () => {
     render(<Alert variant="success" title="Title" description="Message" />);
     const root = screen.getByText('Message').closest('.superui-alert') as Element;
     expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
-    expect(resolveStyle(screen.getByText('Message'), 'margin-block-start')).toBe('var(--spacing-component-xs)');
+    expect(resolveStyle(screen.getByText('Message'), 'margin-block-start')).toBe('var(--spacing-component-xsmall)');
   });
 });

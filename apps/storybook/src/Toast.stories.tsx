@@ -47,19 +47,19 @@ function ToastTriggerDemo() {
   const { toast } = useToast();
   return (
     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Default toast', variant: 'default' })}>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Default toast', variant: 'default' })}>
         Default
       </Button>
-      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Success', description: 'Operation completed.', variant: 'success' })}>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Success', description: 'Operation completed.', variant: 'success' })}>
         Success
       </Button>
-      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Warning', description: 'Check your input.', variant: 'warning' })}>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Warning', description: 'Check your input.', variant: 'warning' })}>
         Warning
       </Button>
-      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Error', description: 'Something went wrong.', variant: 'danger' })}>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Error', description: 'Something went wrong.', variant: 'danger' })}>
         Danger
       </Button>
-      <Button kind="secondary" size="compact" onClick={() => toast({ title: 'Persistent', description: 'This will not auto-dismiss.', duration: 0 })}>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Persistent', description: 'This will not auto-dismiss.', duration: 0 })}>
         Persistent
       </Button>
     </div>
@@ -97,7 +97,7 @@ function SavingDemo() {
     const saving = toast({ title: 'Saving', isLoading: true });
     setTimeout(() => saving.update({ title: 'Saved', variant: 'success', isLoading: false }), 1500);
   };
-  return <Button kind="secondary" size="compact" onClick={save}>Save</Button>;
+  return <Button kind="secondary" size="small" onClick={save}>Save</Button>;
 }
 
 export const SavingToSaved: Story = {

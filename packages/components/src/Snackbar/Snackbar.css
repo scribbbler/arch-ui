@@ -11,12 +11,12 @@
   gap: var(--spacing-control-gap);
   pointer-events: none;
   inset-inline: 0;
-  margin: var(--spacing-component-sm);
+  margin: var(--spacing-component-small);
 }
 
 @media (width >= 600px) {
   .superui-snackbar-container {
-    margin: var(--spacing-component-lg);
+    margin: var(--spacing-component-large);
   }
 }
 
@@ -86,7 +86,7 @@
 @keyframes superui-snackbar-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-component-sm));
+    transform: translateY(var(--spacing-component-small));
   }
   to {
     opacity: 1;
@@ -101,7 +101,7 @@
   }
   to {
     opacity: 0;
-    transform: translateY(var(--spacing-component-sm));
+    transform: translateY(var(--spacing-component-small));
   }
 }
 
@@ -154,14 +154,14 @@
 }
 
 .superui-snackbar__icon + .superui-snackbar__message {
-  padding-inline-start: var(--spacing-component-lg);
+  padding-inline-start: var(--spacing-component-large);
 }
 
 /* ─── Action button ───────────────────────────────────────────────────────────── */
 
 .superui-snackbar .superui-snackbar__action {
   flex-shrink: 0;
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -176,7 +176,7 @@
 }
 
 .superui-snackbar .superui-snackbar__action {
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
 }
 
 /* The default snackbar is dark on a light page and light on a dark one, so the usual hover

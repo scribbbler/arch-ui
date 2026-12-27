@@ -5,7 +5,7 @@ import type { AnatomyData } from '../components/Anatomy/types';
 export default [
   {
     scale: 'large',
-    show: () => <Spinner size="lg" aria-label="Loading" />,
+    show: () => <Spinner size="large" aria-label="Loading" />,
     parts: [
       {
         name: 'Ring',

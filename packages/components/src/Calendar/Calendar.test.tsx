@@ -31,10 +31,10 @@ describe('Calendar', () => {
     const resolve = createStyleResolver(['Select/Select.css', 'Calendar/Calendar.css']);
     const list = screen.getByRole('combobox', { name: 'Month' });
     expect(resolve(list, 'padding-inline')).toBe(
-      'var(--spacing-component-sm) calc(var(--spacing-component-sm) + var(--size-icon-medium) + var(--spacing-component-xs))'
+      'var(--spacing-component-small) calc(var(--spacing-component-small) + var(--size-icon-medium) + var(--spacing-component-xsmall))'
     );
     const arrow = list.parentElement?.querySelector('.superui-select__chevron') as Element;
-    expect(resolve(arrow, 'inset-inline-end')).toBe('var(--spacing-component-sm)');
+    expect(resolve(arrow, 'inset-inline-end')).toBe('var(--spacing-component-small)');
   });
 
   it('leaves the day to the app when the app keeps it', async () => {
@@ -191,7 +191,7 @@ describe('Calendar styles', () => {
   it('never cuts off a month or a year, and puts them on two lines without room', () => {
     /* The styles of Select come first, as in an app. A test has no layout, so this checks the rules. */
     const withSelect = createStyleResolver(['Select/Select.css', 'Calendar/Calendar.css']);
-    render(<Calendar aria-label="A" locale="de" cellSize="compact" defaultValue={march(12)} />);
+    render(<Calendar aria-label="A" locale="de" cellSize="small" defaultValue={march(12)} />);
     const month = screen.getByRole('combobox', { name: 'Month' });
     expect(withSelect(month, 'min-inline-size')).toBe('max-content');
     expect(withSelect(month.parentElement as Element, 'flex')).toBe('1 0 auto');

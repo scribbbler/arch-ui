@@ -13,6 +13,7 @@ import { listTokens, lookUp } from './css-values.js';
 import oldComponentHeadings from './old-component-headings.js';
 import oldHeadings from './old-headings.js';
 import { PAGE_TABS, getHeadingId, getTab } from './page-tabs.js';
+import { MOVED_PAGES } from './moved-pages.js';
 import { getPageHeadings } from './page-text.js';
 
 const DOCS = path.join(import.meta.dirname, '../docs');
@@ -26,7 +27,7 @@ const pages = readdirSync(DOCS, { recursive: true })
 const findAll = (isComponent) =>
   pages
     .filter((page) => page.isComponent === isComponent)
-    .flatMap(({ file, content }) => findStructureProblems(content, { isComponent }).map((problem) => `${file}: ${problem}`));
+    .flatMap(({ file, page, content }) => findStructureProblems(content, { isComponent, isMoved: isComponent && MOVED_PAGES.includes(page) }).map((problem) => `${file}: ${problem}`));
 
 const createPage = (change = (tabs) => tabs) =>
   change(PAGE_TABS.map(({ value, label }, i) => `<TabItem value="${value}" label="${label}"${i ? '' : ' default'}>\n\n## Sizes\n\nText.\n\n</TabItem>`)).join('\n');
@@ -55,6 +56,79 @@ test('finds "When to use something else" at another level', () => {
   assert.match(check(createPage().replace('## Sizes', '### When to use something else')).join(), /is an H3, not an H2/);
 });
 
+const MOVED = `
+<TabItem value="usage" label="Usage" default>
+
+**Common alternative names**
+
+Chip, label
+
+## Anatomy
+
+### Shape
+
+## Usage
+
+### Types
+
+#### Danger types
+
+### When to use something else
+
+## Behavior
+
+### States
+
+### Undo
+
+## Related components
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Labels
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+## Basic usage
+
+### Rules
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+</TabItem>`;
+const checkMoved = (from = '', to = '') => {
+  assert.ok(MOVED.includes(from));
+  return findStructureProblems(MOVED.replace(from, to), { isComponent: true, isMoved: true }).join();
+};
+
+test('finds a section of a moved page that is unknown, in another place, or there twice', () => {
+  assert.equal(checkMoved(), '');
+  assert.match(checkMoved('## Props', '## Quick start'), /"Quick start" doesn't belong in the tab code/);
+  assert.match(checkMoved('### Shape', '### Corners'), /"Corners" doesn't belong in "Anatomy"/);
+  assert.match(checkMoved('## Props\n\n## Basic usage', '## Basic usage\n\n## Props'), /"Props" is too late in the tab code/);
+  assert.match(checkMoved('### States\n\n### Undo', '### Undo\n\n### States'), /"States" is too late in "Behavior"/);
+  assert.match(checkMoved('## Labels', '## Anatomy'), /"Anatomy" is there twice/);
+  assert.match(checkMoved('### Types\n\n', ''), /"Danger types" skips a level/);
+  assert.match(checkMoved('**Common alternative names**', ''), /no line "Common alternative names"/);
+  assert.match(check(MOVED).join(), /is an H3, not an H2/);
+});
+
+test('every page on the list of moved pages is there', () => {
+  assert.deepEqual(MOVED_PAGES.filter((page) => !pages.some((found) => found.isComponent && found.page === page)), []);
+});
+
 test('get started, foundations, patterns and the guides use the standard names', () => {
   assert.deepEqual(findAll(false), []);
 });
@@ -74,6 +148,14 @@ test('links from before open the right tab and heading', () => {
   assert.equal(getHeadingId('nothing', undefined, has('types')), 'nothing');
 });
 
+test('an old name that another tab has now still leads to its new place', () => {
+  const find = (id, tab) => getHeadingId(id, tab, () => true, '/components/button/');
+  assert.equal(find('icons'), 'iconography');
+  assert.equal(find('icons', 'content'), 'icons');
+  assert.equal(find('examples', 'code'), 'variants');
+  assert.equal(find('examples'), 'examples');
+});
+
 test('every old heading leads to one that some page has', () => {
   const ids = new Set(pages.flatMap(({ content }) => getPageHeadings(content).headings.map(({ id }) => id)));
   const forComponents = ['quick-start', 'behavior', 'best-practices', 'content-guidelines', 'props', 'changelog', 'known-limits', 'when-to-use', 'when-to-use-something-else', 'accessibility'];
@@ -86,7 +168,10 @@ test('every old heading of a component page leads to its new place there', () =>
     const content = pages.find((found) => found.file === `components/${page}.mdx`)?.content ?? '';
     const ids = new Set(getPageHeadings(content).headings.map(({ id }) => id));
     return pairs
-      .filter(([old, now]) => !ids.has(now) || getHeadingId(old, undefined, (id) => ids.has(id), `/components/${page}/`) !== now)
+      .filter(([name, now]) => {
+        const [old, tab] = name.split('/').reverse();
+        return !ids.has(now) || getHeadingId(old, tab, (id) => ids.has(id), `/components/${page}/`) !== now;
+      })
       .map((pair) => `${page}: ${pair.join('>')}`);
   });
   assert.deepEqual(lost, []);
@@ -102,10 +187,13 @@ test('the menu has every group once, with Form fields inside Input and selection
 });
 
 test('reads sizes and tokens from the CSS of a component', () => {
-  assert.deepEqual(lookUp(['Button'], '.superui-button.superui-button--mini', 'min-block-size').tokens, ['button-height-xsmall']);
-  assert.match(lookUp(['Button'], '.superui-button.superui-button--mini', 'min-block-size').text, /^\d+px$/);
+  assert.deepEqual(lookUp(['Button'], '.superui-button.superui-button--xsmall', 'min-block-size').tokens, ['button-height-xsmall']);
+  assert.match(lookUp(['Button'], '.superui-button.superui-button--xsmall', 'min-block-size').text, /^\d+px$/);
   assert.equal(lookUp(['Button'], '.superui-button', 'columns'), undefined);
   assert.throws(() => lookUp(['Button'], '.superui-nothing', 'height'), /no class \.superui-nothing/);
+  const hint = '.superui-select:has(option[value=""]:checked)';
+  assert.deepEqual(lookUp(['Select'], hint, 'color').tokens, ['color-field-placeholder']);
+  assert.deepEqual(lookUp(['Select'], '.superui-select', 'color').tokens, ['color-field-text']);
   assert.ok(listTokens(['Button']).some(({ name }) => name === 'button-radius'));
 });
 

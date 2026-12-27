@@ -20,7 +20,7 @@ export interface FilterPanelProps {
 export function FilterPanel({ filters, onChange }: FilterPanelProps) {
   const { walk, price, kinds } = filters;
   return (
-    <Stack gap="spacing-component-sm">
+    <Stack gap="spacing-component-small">
       <div>
         <FormControl>
           <FormLabel endContent={`Up to ${walk} min`}>Walk from the train</FormLabel>
@@ -38,7 +38,7 @@ export function FilterPanel({ filters, onChange }: FilterPanelProps) {
           />
         </FormControl>
       </div>
-      <Stack gap="spacing-component-xl">
+      <Stack gap="spacing-component-xlarge">
         <CheckboxGroup legend="Type of stay" value={kinds} onChange={(value) => onChange({ ...filters, kinds: value as StayKind[] })}>
           {KINDS.map((kind) => (
             <CheckboxV2 key={kind} value={kind} label={kind} />
@@ -49,7 +49,7 @@ export function FilterPanel({ filters, onChange }: FilterPanelProps) {
             <CheckboxV2 key={id} value={id} label={name} />
           ))}
         </CheckboxGroup>
-        <Button kind="secondary" size="compact" onClick={() => onChange(NO_FILTERS)}>
+        <Button kind="secondary" size="small" onClick={() => onChange(NO_FILTERS)}>
           Clear filters
         </Button>
       </Stack>

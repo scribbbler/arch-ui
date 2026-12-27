@@ -16,10 +16,10 @@ import { Stack } from '../../../../packages/components/src/Stack';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
-export const Tile = ({children}) => <Box padding="spacing-component-md" background="color-background-muted" radius="radius-component-md">{children}</Box>;
+export const Tile = ({children}) => <Box padding="spacing-component-medium" background="color-background-muted" radius="radius-component-medium">{children}</Box>;
 
 export const things = ['Photos', 'Videos', 'Music', 'Reports', 'Invoices', 'Notes'];
 
@@ -28,7 +28,7 @@ export const things = ['Photos', 'Videos', 'Music', 'Reports', 'Invoices', 'Note
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Box isContainer><Grid columns={{base: 1, small: 2, medium: 3}} gap="spacing-component-md">{things.map((name) => <Tile key={name}>{name}</Tile>)}</Grid></Box></Demo>
+<Demo><Box isContainer><Grid columns={{base: 1, small: 2, medium: 3}} gap="spacing-component-medium">{things.map((name) => <Tile key={name}>{name}</Tile>)}</Grid></Box></Demo>
 
 Columns that line up. There are fewer on a phone and more on a wide screen.
 
@@ -52,13 +52,13 @@ Columns that line up. There are fewer on a phone and more on a wide screen.
 
 An item can take several columns, and leave some empty.
 
-<Demo><Box isContainer><Grid columns={{base: 1, small: 6}} gap="spacing-component-md"><GridItem span={{small: 4}}><Tile>Desk lamp, green</Tile></GridItem><GridItem span={{small: 2}}><Tile>$45</Tile></GridItem><GridItem span={{small: 3}} skip={{small: 3}}><Tile>Two left in stock</Tile></GridItem><GridItem span="full"><Tile>Delivery is included.</Tile></GridItem></Grid></Box></Demo>
+<Demo><Box isContainer><Grid columns={{base: 1, small: 6}} gap="spacing-component-medium"><GridItem span={{small: 4}}><Tile>Desk lamp, green</Tile></GridItem><GridItem span={{small: 2}}><Tile>$45</Tile></GridItem><GridItem span={{small: 3}} skip={{small: 3}}><Tile>Two left in stock</Tile></GridItem><GridItem span="full"><Tile>Delivery is included.</Tile></GridItem></Grid></Box></Demo>
 
 ### Alignment
 
 When one thing is higher than the others, put them at the top, in the middle or at the bottom.
 
-<Demo><Box isContainer><Grid columns={3} gap="spacing-component-md" align="center"><Tile>Free</Tile><Tile>Team<br/>Five seats<br/>10 GB</Tile><GridItem align="end"><Tile>Pro</Tile></GridItem></Grid></Box></Demo>
+<Demo><Box isContainer><Grid columns={3} gap="spacing-component-medium" align="center"><Tile>Free</Tile><Tile>Team<br/>Five seats<br/>10 GB</Tile><GridItem align="end"><Tile>Pro</Tile></GridItem></Grid></Box></Demo>
 
 ### Wide content
 
@@ -105,7 +105,7 @@ Every prop with `Responsive` takes one value, or a value from each screen size u
 | `xlarge` | 1024px | A laptop |
 | `xxlarge` | 1280px | A wide screen |
 
-They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box. In older code you may see `sm`, `md`, `lg` and `xl` in `columns`. Those are 480, 768, 1024 and 1280px.
+They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
 
 ## Tokens
 
@@ -177,7 +177,7 @@ On a phone there is one column, so each item takes one.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `columns` | `Responsive<number \| 'auto'>` | `1` | How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size: base, small (480px), medium (600px), large (768px), xlarge (1024px), xxlarge (1280px). The old names sm, md, lg and xl still work, for 480, 768, 1024 and 1280px. |
+| `columns` | `Responsive<number \| 'auto'>` | `1` | How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size: base, small (480px), medium (600px), large (768px), xlarge (1024px), xxlarge (1280px). |
 | `gap` | `Responsive<string>` |  | Spacing token for both row and column gap. |
 | `rowGap` | `Responsive<string>` |  | Spacing token for row gap (overrides gap for rows). |
 | `colGap` | `Responsive<string>` |  | Spacing token for column gap (overrides gap for columns). |

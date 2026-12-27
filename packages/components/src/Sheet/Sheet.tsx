@@ -277,7 +277,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
                 {onBack && (
                   <Button
                     kind="tertiary"
-                    size="compact"
+                    size="small"
                     shape="square"
                     className="superui-sheet__back"
                     aria-label={words.back}
@@ -291,7 +291,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
                 {headerActions && <div className="superui-sheet__actions">{headerActions}</div>}
                 <Button
                   kind="tertiary"
-                  size="compact"
+                  size="small"
                   shape="square"
                   className="superui-sheet__close"
                   aria-label={words.close}

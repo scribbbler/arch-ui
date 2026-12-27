@@ -18,7 +18,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Pick = ({options, ...props}) => {
@@ -93,9 +93,9 @@ A track with two or more segments. A lighter box marks the one that's chosen.
 <SpecTable
   label="Size"
   rows={{
-    Mini: '.superui-segmented-control.superui-segmented-control--mini',
-    Compact: '.superui-segmented-control.superui-segmented-control--compact',
-    Default: '.superui-segmented-control.superui-segmented-control--default',
+    XSmall: '.superui-segmented-control.superui-segmented-control--xsmall',
+    Small: '.superui-segmented-control.superui-segmented-control--small',
+    Medium: '.superui-segmented-control.superui-segmented-control--medium',
     Large: '.superui-segmented-control.superui-segmented-control--large',
   }}
   columns={{
@@ -183,7 +183,7 @@ export function PeriodControl() {
 | `activeId` | `string` | | The chosen option, kept by your app |
 | `defaultActiveId` | `string` | | Chosen at the start, for a control that keeps track itself. Always set one of the two. |
 | `onChange` | `(id: string) => void` | | |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | As high as a [Button](/components/button) |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | As high as a [Button](/components/button) |
 | `fullWidth` | `boolean` | `false` | Options share the width |
 | `disabled` | `boolean` | `false` | Turns off all options |
 | `aria-label`, `aria-labelledby` | `string` | | Names the control |

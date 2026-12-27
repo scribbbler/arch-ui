@@ -67,8 +67,8 @@
       "description": "With kind accent, another accent for this one button."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large' | 'xlarge'",
-      "default": "default",
+      "type": "'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'",
+      "default": "medium",
       "description": "40, 48, 56, 64 or 80px tall. With only an icon it is as wide as it is tall."
     },
     "shape": {
@@ -134,9 +134,9 @@
     "accent": "The accent of the theme, or the one given with accent."
   },
   "sizes": {
-    "mini": "40px, 20px icon, 14px label.",
-    "compact": "48px, 20px icon, 16px label.",
-    "default": "56px, 24px icon, 16px label.",
+    "xsmall": "40px, 20px icon, 14px label.",
+    "small": "48px, 20px icon, 16px label.",
+    "medium": "56px, 24px icon, 16px label.",
     "large": "64px, 24px icon, 18px label.",
     "xlarge": "80px, 32px icon, 18px label."
   },

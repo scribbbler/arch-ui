@@ -55,8 +55,8 @@ describe('PinCode — states', () => {
   });
 
   it('applies size class', () => {
-    render(<PinCode value="" onChange={vi.fn()} size="compact" />);
-    expect(screen.getByRole('group')).toHaveClass('superui-pincode--compact');
+    render(<PinCode value="" onChange={vi.fn()} size="small" />);
+    expect(screen.getByRole('group')).toHaveClass('superui-pincode--small');
   });
 
   it('uses password input type when mask is true', () => {

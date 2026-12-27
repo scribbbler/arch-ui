@@ -25,7 +25,7 @@ export const Default: Story = {
       <CardHeader>Team dinner</CardHeader>
       <CardBody>Friday at 18:00, at the long table by the window. Food and drinks are included.</CardBody>
       <CardFooter>
-        <Button size="compact">Save my seat</Button>
+        <Button size="small">Save my seat</Button>
       </CardFooter>
     </Card>
   ),
@@ -68,7 +68,7 @@ export const WithImage: Story = {
       <CardHeader>A day in the hills</CardHeader>
       <CardBody>Eight kilometers, with a long stop for lunch.</CardBody>
       <CardFooter>
-        <Button size="compact">Join the walk</Button>
+        <Button size="small">Join the walk</Button>
       </CardFooter>
     </Card>
   ),
@@ -79,15 +79,15 @@ export const WithHeaderAndFooter: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <div style={{ display: 'grid', gap: 'var(--spacing-component-xs)' }}>
+        <div style={{ display: 'grid', gap: 'var(--spacing-component-xsmall)' }}>
           <Label size="small">Report</Label>
           Orders in May
         </div>
       </CardHeader>
       <CardBody>All reports are in. Ada Reed added the numbers for the last week.</CardBody>
       <CardFooter>
-        <Button size="compact">Open the report</Button>
-        <Button kind="secondary" size="compact">Not now</Button>
+        <Button size="small">Open the report</Button>
+        <Button kind="secondary" size="small">Not now</Button>
       </CardFooter>
     </Card>
   ),
@@ -96,7 +96,7 @@ export const WithHeaderAndFooter: Story = {
 const grid = {
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-  gap: 'var(--spacing-component-lg)',
+  gap: 'var(--spacing-component-large)',
 } as const;
 
 const white =
@@ -127,7 +127,7 @@ export const PictureBehind: Story = {
         <CardHeader>On a white picture</CardHeader>
         <CardBody>The words can still be read.</CardBody>
         <CardFooter>
-          <Button size="compact">Book</Button>
+          <Button size="small">Book</Button>
         </CardFooter>
       </Card>
     </div>

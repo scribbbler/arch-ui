@@ -102,7 +102,7 @@ export const RichContent: Story = {
 
 export const RightToLeft: Story = {
   render: (args) => (
-    <Stack gap="spacing-component-lg">
+    <Stack gap="spacing-component-large">
       <AiMessage {...args} from="person" name={undefined}>أي خطة أفضل لفريق صغير؟</AiMessage>
       <AiMessage {...args}>
         <p>خطة الفريق خيار جيد. تشمل شيئين:</p>

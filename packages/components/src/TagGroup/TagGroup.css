@@ -8,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-tag-group--scroll {

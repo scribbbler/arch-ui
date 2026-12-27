@@ -1,7 +1,7 @@
 @media (min-width: 997px) {
   .menu {
     flex-grow: 1;
-    padding: var(--spacing-component-sm);
+    padding: var(--spacing-component-small);
   }
   /*
    * Default Docusaurus behavior zeroes padding-right and relies on
@@ -11,7 +11,7 @@
    */
   @supports (scrollbar-gutter: stable) {
     .menu {
-      padding: var(--spacing-component-sm);
+      padding: var(--spacing-component-small);
       scrollbar-gutter: stable;
     }
   }
@@ -38,6 +38,6 @@
     background-size: contain;
   }
   .menu :global(.menu__caret) {
-    padding: var(--spacing-component-sm);
+    padding: var(--spacing-component-small);
   }
 }

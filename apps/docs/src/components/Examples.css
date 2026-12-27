@@ -22,7 +22,7 @@
   display: block;
   overflow: hidden;
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background-color: var(--color-surface-sunken);
 }
 

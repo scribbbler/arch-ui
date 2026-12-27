@@ -108,14 +108,14 @@ export const SelectAndAct: Story = {
     defaultPageSize: 8,
     pageSizeOptions: [8, 16, 48],
     renderBulkActions: ({ clearSelection }) => (
-      <Button kind="dangerSecondary" size="mini" onClick={clearSelection}>
+      <Button kind="dangerSecondary" size="xsmall" onClick={clearSelection}>
         Delete
       </Button>
     ),
     renderRowActions: (row) => (
       <MenuButton
         kind="tertiary"
-        size="mini"
+        size="xsmall"
         shape="square"
         align="end"
         showArrow={false}
@@ -152,7 +152,7 @@ export const RowActionsOnHover: Story = {
     defaultPageSize: 8,
     showRowActions: 'hover',
     renderRowActions: (row) => (
-      <Button kind="secondary" size="mini" aria-label={`Open ${row.name}`}>
+      <Button kind="secondary" size="xsmall" aria-label={`Open ${row.name}`}>
         Open
       </Button>
     ),
@@ -173,7 +173,7 @@ export const OwnEmptyState: Story = {
         level={3}
         title="No projects yet"
         description="Start one to see it here."
-        action={<Button size="compact">Start a project</Button>}
+        action={<Button size="small">Start a project</Button>}
       />
     ),
   },

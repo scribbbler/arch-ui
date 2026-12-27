@@ -9,6 +9,7 @@ export default [
   {
     caption: 'Marker',
     scale: 'medium',
+    darkPart: '.superui-map-marker__head',
     show: () => <MapMarker label="Office" icon={<ApartmentIcon />} badge={2} badgeLabel="2 messages" />,
     parts: [
       {
@@ -16,14 +17,14 @@ export default [
         need: 'optional',
         use: 'A count or a short word.',
         find: '.superui-map-marker__badge',
-        side: 'end',
+        side: 'top',
       },
       {
         name: 'Icon',
         need: 'optional',
         use: 'A small picture of the place.',
         find: '.superui-map-marker__icon',
-        side: 'start',
+        side: 'top',
       },
       {
         name: 'Label',
@@ -31,14 +32,13 @@ export default [
         use: 'Names the place.',
         find: '.superui-map-marker__label',
         side: 'bottom',
-        narrowSide: 'end',
       },
       {
         name: 'Stem',
         need: 'optional',
         use: 'Its end is the exact place.',
         find: '.superui-map-marker__stem',
-        side: 'bottom',
+        side: 'start',
         isJoined: true,
       },
     ],
@@ -46,7 +46,11 @@ export default [
   {
     caption: 'Place marker',
     scale: 'medium',
-    show: () => <PlaceMarker name="Café" icon={<LocalCafeIcon />} size="medium" showName namePlacement="bottom" />,
+    show: () => (
+      <div className="docs-anatomy__hanging">
+        <PlaceMarker name="Café" icon={<LocalCafeIcon />} size="medium" showName namePlacement="bottom" />
+      </div>
+    ),
     parts: [
       {
         name: 'Shape',

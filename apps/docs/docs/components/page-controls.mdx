@@ -16,7 +16,7 @@ import { Box } from '../../../../packages/components/src/Box';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Dots = ({ start = 1, pages = 5, ...props }) => {
@@ -39,15 +39,15 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 |------|-------------------|-------------|
 | **All dots** | <ExamplePicture label="Five dots"><PageControl numPages={5} defaultPage={1} /></ExamplePicture> | There are up to seven pages |
 | **Shorter row** | <ExamplePicture label="A shorter row, with small dots at both ends"><PageControl numPages={20} defaultPage={9} maxDots={5} /></ExamplePicture> | There are more. Small dots at the ends say that the row goes on |
-| **With a background** | <ExamplePicture label="Dots with a fill behind them"><Box padding="spacing-component-sm" background="color-background-muted" radius="radius-component-md"><PageControl numPages={5} defaultPage={1} hasBackground /></Box></ExamplePicture> | The dots are on top of a photo |
-| **Fixed colors** | <ExamplePicture label="Dots for a dark background"><Box padding="spacing-component-sm" background="color-background-inverse" radius="radius-component-md"><PageControl numPages={5} defaultPage={1} theme="dark" /></Box></ExamplePicture> | What is behind them has one color, in the light and the dark theme |
+| **With a background** | <ExamplePicture label="Dots with a fill behind them"><Box padding="spacing-component-small" background="color-background-muted" radius="radius-component-medium"><PageControl numPages={5} defaultPage={1} hasBackground /></Box></ExamplePicture> | The dots are on top of a photo |
+| **Fixed colors** | <ExamplePicture label="Dots for a dark background"><Box padding="spacing-component-small" background="color-background-inverse" radius="radius-component-medium"><PageControl numPages={5} defaultPage={1} theme="dark" /></Box></ExamplePicture> | What is behind them has one color, in the light and the dark theme |
 
 </div>
 
 <Demo>
   <Dots pages={20} start={9} maxDots={7} />
-  <div style={{padding: 'var(--spacing-component-lg)', background: 'linear-gradient(90deg, var(--color-text-default), var(--color-background-muted))'}}><Dots hasBackground /></div>
-  <div data-theme="dark" style={{padding: 'var(--spacing-component-lg)', background: 'var(--color-background-default)'}}><Dots theme="dark" size="lg" /></div>
+  <div style={{padding: 'var(--spacing-component-large)', background: 'linear-gradient(90deg, var(--color-text-default), var(--color-background-muted))'}}><Dots hasBackground /></div>
+  <div data-theme="dark" style={{padding: 'var(--spacing-component-large)', background: 'var(--color-background-default)'}}><Dots theme="dark" size="large" /></div>
 </Demo>
 
 ## When to use something else
@@ -86,9 +86,9 @@ A dot for each page. The one people are on has a stronger color and is a little 
 <SpecTable
   label="Size"
   rows={{
-    'Small (sm)': '.superui-page-control.superui-page-control--sm',
-    'Medium (md)': '.superui-page-control',
-    'Large (lg)': '.superui-page-control.superui-page-control--lg',
+    Small: '.superui-page-control.superui-page-control--small',
+    Medium: '.superui-page-control',
+    Large: '.superui-page-control.superui-page-control--large',
   }}
   columns={{
     Dot: '.superui-page-control__dot => inline-size',
@@ -180,7 +180,7 @@ export function PhotoDots() {
 | `currentPage` | `number` |  | The page now, kept by your app. The first page is 0. |
 | `defaultPage` | `number` | `0` | The page at the start, kept by the dots |
 | `onChange` | `(page: number) => void` |  |  |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Dots of 4, 8 or 12 pixels |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Dots of 4, 8 or 12 pixels |
 | `maxDots` | `number` | All pages | The most dots to show |
 | `theme` | `'light' \| 'dark'` | The page's theme | Keeps the dots the same in both themes: `'light'` for a light background, `'dark'` for a dark one |
 | `hasBackground` | `boolean` | `false` | A fill behind the dots |

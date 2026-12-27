@@ -1,12 +1,12 @@
 import React from 'react';
 import { Grid, GridItem } from '../../../../../packages/components/src/Grid';
-import type { AnatomyData } from '../Anatomy/types';
+import type { FigureData } from '../Anatomy/types';
 import Figure, { Panel } from './Figure';
 
 const list = (count: number) => Array.from({ length: count }, (_, index) => index);
 
 /** A page with its margins, columns and gaps, each as an element, so a line can point at it. */
-export const gridParts: AnatomyData = [
+export const gridParts: FigureData = [
   {
     width: 'full',
     show: () => (
@@ -83,13 +83,13 @@ export function GridSpans(): React.ReactElement {
   return (
     <Figure label="Content on a grid of 12 columns: one block takes all 12, one takes 8 beside one of 4, and one leaves 3 empty and takes 6.">
       <div className="docs-spans">
-        <Grid className="docs-spans__columns" columns={12} gap="spacing-component-sm">
+        <Grid className="docs-spans__columns" columns={12} gap="spacing-component-small">
           {list(12).map((index) => (
             <div key={index} />
           ))}
         </Grid>
         {SPANS.map((row, index) => (
-          <Grid key={index} columns={12} gap="spacing-component-sm">
+          <Grid key={index} columns={12} gap="spacing-component-small">
             {row.map(({ words, ...place }) => (
               <GridItem key={words} className="docs-spans__block" {...place}>
                 {words}

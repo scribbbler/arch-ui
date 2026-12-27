@@ -14,7 +14,7 @@
 
 .superui-radio-group__legend {
   padding: 0;
-  margin-block-end: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
@@ -38,7 +38,7 @@
 .superui-radio-group__items {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
 }
 
 .superui-radio-group__items > :is(.superui-radio, .superui-radio-v2) {
@@ -52,7 +52,7 @@
   content: '';
   position: absolute;
   z-index: var(--z-semantic-behind);
-  inset: calc(var(--spacing-component-md) / -2) 0;
+  inset: calc(var(--spacing-component-medium) / -2) 0;
 }
 
 .superui-radio-group__items > :is(.superui-radio, .superui-radio-v2):first-child::before {
@@ -66,6 +66,6 @@
 .superui-radio-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--spacing-component-md) var(--spacing-component-lg);
+  gap: var(--spacing-component-medium) var(--spacing-component-large);
   align-items: center;
 }

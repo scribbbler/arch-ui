@@ -86,13 +86,13 @@ function Pages() {
             activeItemId={page.id || 'overview'}
             items={items.map(({ id, title, icon, activeIcon, href }) => ({ itemId: id, title, icon, activeIcon, href }))}
             header={
-              <Inline gap="spacing-component-sm">
+              <Inline gap="spacing-component-small">
                 <BusinessMark />
                 {business.name}
               </Inline>
             }
             footer={
-              <Inline gap="spacing-component-sm">
+              <Inline gap="spacing-component-small">
                 <Avatar name={HOST} size="small" />
                 <strong>{HOST}</strong>
               </Inline>
@@ -104,12 +104,12 @@ function Pages() {
           as="main"
           id="main"
           tabIndex={-1}
-          padding={{ base: 'spacing-component-lg', xlarge: 'spacing-component-xl' }}
+          padding={{ base: 'spacing-component-large', xlarge: 'spacing-component-xlarge' }}
           background="color-surface-sunken"
           minHeight="size-overlay-height-full"
         >
-          <Stack gap="spacing-component-xl">
-            <Stack gap="spacing-component-xs">
+          <Stack gap="spacing-component-xlarge">
+            <Stack gap="spacing-component-xsmall">
               <Heading size="medium">{page.title}</Heading>
               <Paragraph size="small" color="color-text-subtle">
                 {formatLongDay(TODAY)}

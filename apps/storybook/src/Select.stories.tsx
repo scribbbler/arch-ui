@@ -21,11 +21,11 @@ const meta = {
     </FormControl>
   ),
   argTypes: {
-    size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
     disabled: { control: 'boolean' },
   },
   args: {
-    size: 'md',
+    size: 'medium',
     placeholder: 'Select a country',
     children: options,
   },
@@ -36,9 +36,9 @@ type Story = StoryObj<typeof meta>;
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-export const SizeSmall: Story = { args: { size: 'sm' } };
-export const SizeMedium: Story = { args: { size: 'md' } };
-export const SizeLarge: Story = { args: { size: 'lg' } };
+export const SizeSmall: Story = { args: { size: 'small' } };
+export const SizeMedium: Story = { args: { size: 'medium' } };
+export const SizeLarge: Story = { args: { size: 'large' } };
 
 /* ─── States ─────────────────────────────────────────────────────────────────── */
 

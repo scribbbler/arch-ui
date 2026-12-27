@@ -23,7 +23,7 @@ export interface MessagesProps {
 export function Messages({ inbox, openId, getUnread }: MessagesProps) {
   const open = inbox.find(({ id }) => id === openId) ?? inbox[0];
   return (
-    <Grid columns={{ base: 1, xlarge: 3 }} gap="spacing-component-lg" align="start">
+    <Grid columns={{ base: 1, xlarge: 3 }} gap="spacing-component-large" align="start">
       <GridItem hide={{ base: Boolean(openId), xlarge: false }}>
         <Card>
           <List>
@@ -55,11 +55,11 @@ export function Messages({ inbox, openId, getUnread }: MessagesProps) {
       <GridItem span={{ base: 1, xlarge: 2 }} hide={{ base: !openId, xlarge: false }}>
         <Card>
           <div className="travel-inbox">
-            <Box padding="spacing-component-lg">
-              <Inline gap="spacing-component-md">
+            <Box padding="spacing-component-large">
+              <Inline gap="spacing-component-medium">
                 <Grid>
                   <GridItem hide={{ base: false, xlarge: true }}>
-                    <Button as="a" href="#/messages" kind="tertiary" size="compact" aria-label="Back to all messages" startEnhancer={<ArrowBackIcon />} />
+                    <Button as="a" href="#/messages" kind="tertiary" size="small" aria-label="Back to all messages" startEnhancer={<ArrowBackIcon />} />
                   </GridItem>
                 </Grid>
                 <Avatar name={open.name} size="small" />

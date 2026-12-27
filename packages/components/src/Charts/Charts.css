@@ -26,7 +26,7 @@
 .superui-chart {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   min-inline-size: 0;
   margin: 0;
   overflow-wrap: break-word;
@@ -39,7 +39,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-xs) var(--spacing-component-lg);
+  gap: var(--spacing-component-xsmall) var(--spacing-component-large);
 }
 
 /* Beats the styles a page gives its own headings and paragraphs. */
@@ -82,8 +82,8 @@
 .superui-chart__legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-xs) var(--spacing-component-lg);
-  margin-block-end: var(--spacing-component-md);
+  gap: var(--spacing-component-xsmall) var(--spacing-component-large);
+  margin-block-end: var(--spacing-component-medium);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
@@ -91,7 +91,7 @@
 .superui-chart .superui-chart__legend-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-xs) var(--spacing-component-lg);
+  gap: var(--spacing-component-xsmall) var(--spacing-component-large);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -100,7 +100,7 @@
 .superui-chart .superui-chart__legend-item {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   min-inline-size: 0;
   margin: 0;
   overflow-wrap: anywhere;
@@ -139,7 +139,7 @@
 
 .superui-chart__plot {
   position: relative;
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   font-size: var(--typography-scale-label-xsmall-font-size);
   /* A finger moves along the chart sideways, and scrolls the page up and down. */
   touch-action: pan-y;
@@ -391,7 +391,7 @@
 .superui-chart--pie .superui-chart__stage {
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-xl);
+  gap: var(--spacing-component-xlarge);
 }
 
 .superui-chart--pie .superui-chart__picture {
@@ -422,9 +422,9 @@
 .superui-chart .superui-chart__part {
   display: flex;
   align-items: baseline;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   margin: 0;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
 }
 
 .superui-chart .superui-chart__part + .superui-chart__part {
@@ -462,8 +462,8 @@
   box-sizing: border-box;
   inline-size: max-content;
   max-inline-size: min(100%, var(--chart-details-max-width));
-  padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-md);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-component-medium);
   border: var(--border-width-default) solid var(--color-border-divider);
   border-radius: var(--chart-details-radius);
   background-color: var(--chart-details-bg);
@@ -483,7 +483,7 @@
 .superui-chart__details-row {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-chart__details-name {
@@ -557,9 +557,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-component-md);
-  padding: var(--spacing-component-lg);
-  border-radius: var(--radius-component-md);
+  gap: var(--spacing-component-medium);
+  padding: var(--spacing-component-large);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-background-subtle);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);

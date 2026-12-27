@@ -7,7 +7,7 @@ const meta = {
   component: Stepper,
   args: {
     value: 1,
-    size: 'default',
+    size: 'medium',
   },
   render: function StepperStory(args) {
     const [value, setValue] = useState(args.value ?? 1);
@@ -40,9 +40,9 @@ export const Sizes: Story = {
     const [v4, setV4] = useState(4);
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
-        <Stepper value={v1} onChange={setV1} size="mini" />
-        <Stepper value={v2} onChange={setV2} size="compact" />
-        <Stepper value={v3} onChange={setV3} size="default" />
+        <Stepper value={v1} onChange={setV1} size="xsmall" />
+        <Stepper value={v2} onChange={setV2} size="small" />
+        <Stepper value={v3} onChange={setV3} size="medium" />
         <Stepper value={v4} onChange={setV4} size="large" />
       </div>
     );

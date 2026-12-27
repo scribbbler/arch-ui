@@ -5,16 +5,17 @@ import { Label } from '../../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../../packages/components/src/Stack';
 import Anatomy from '../Anatomy';
-import type { AnatomyData } from '../Anatomy/types';
+import PartsTable from '../Anatomy/PartsTable';
+import type { FigureData } from '../Anatomy/types';
 import Figure, { Panel } from './Figure';
 import { readValues, type TokenValues } from './tokenValues';
 
 /** The three kinds of text that most pages have. */
-export const introParts: AnatomyData = [
+export const introParts: FigureData = [
   {
     width: 'small',
     show: () => (
-      <Stack gap="spacing-component-md">
+      <Stack gap="spacing-component-medium">
         <Heading level={2} size="medium">
           Plan your first project
         </Heading>
@@ -42,18 +43,18 @@ interface TextStyle {
 const HEADINGS: TextStyle[] = [
   { size: 'large', name: 'Large', words: 'Your projects', use: 'The name of a page.' },
   { size: 'small', name: 'Small', words: 'Tasks this week', use: 'A smaller section.' },
-  { size: 'xsmall', name: 'Extra small', words: 'Write the report', use: 'The name of a card.' },
+  { size: 'xsmall', name: 'XSmall', words: 'Write the report', use: 'The name of a card.' },
 ];
 
 const PARAGRAPHS: TextStyle[] = [
   { size: 'large', name: 'Large', words: 'All the work of your team.', use: 'The first lines of a page.' },
   { size: 'medium', name: 'Medium', words: 'Ada shares the plan on Friday.', use: 'Almost everything.' },
   { size: 'small', name: 'Small', words: 'Only your team can see this.', use: 'Notes and help.' },
-  { size: 'xsmall', name: 'Extra small', words: 'Last changed on 3 May.', use: 'The fine print.' },
+  { size: 'xsmall', name: 'XSmall', words: 'Last changed on 3 May.', use: 'The fine print.' },
 ];
 
 const DISPLAYS: TextStyle[] = [
-  { size: 'xsmall', name: 'Extra small', words: 'Made for everyone', use: 'One line that welcomes people.' },
+  { size: 'xsmall', name: 'XSmall', words: 'Made for everyone', use: 'One line that welcomes people.' },
 ];
 
 /** Lines of text, each with its style and the font size of that token. */
@@ -62,12 +63,12 @@ function drawStyles(
   kind: string,
   values: string,
   show: (style: TextStyle) => React.ReactElement,
-): AnatomyData {
+): FigureData {
   const sizes = Object.fromEntries(readValues(values));
   return [
     {
       width: 'small',
-      show: () => <Stack gap="spacing-component-xl">{styles.map(show)}</Stack>,
+      show: () => <Stack gap="spacing-component-xlarge">{styles.map(show)}</Stack>,
       parts: styles.map(({ size, name, use }, index) => ({
         name,
         detail: sizes[`typography-scale-${kind}-${size}-font-size`],
@@ -125,7 +126,7 @@ export function NumberWidths(): React.ReactElement {
             name={isMono ? 'Monospaced' : 'Usual'}
             detail={isMono ? 'Digits line up' : 'Digits shift'}
           >
-            <Stack className="docs-prices" gap="spacing-component-sm" align="end">
+            <Stack className="docs-prices" gap="spacing-component-small" align="end">
               {PRICES.map((price) => (
                 <Label key={price} size="large" isMono={isMono}>
                   {price}
@@ -174,7 +175,7 @@ export function TextAnatomy(): React.ReactElement {
     </text>
   );
   return (
-    <div className="docs-anatomy">
+    <div className="docs-anatomy docs-anatomy--sizes">
       <div
         className="docs-anatomy__panel"
         role="img"
@@ -219,23 +220,20 @@ export function TextAnatomy(): React.ReactElement {
           </svg>
         </div>
       </div>
-      <ol className="docs-anatomy__parts docs-anatomy__parts--plain">
-        {HEIGHTS.map(({ name, use }) => (
-          <li key={name}>
-            <strong>{name}</strong> <span className="docs-anatomy__use">{use}</span>
-          </li>
-        ))}
-      </ol>
+      <PartsTable
+        columns={['Line', 'What it is']}
+        rows={HEIGHTS.map(({ name, use }, index) => ({ name, number: index + 1, cells: [use] }))}
+      />
     </div>
   );
 }
 
 /** A real page with each kind of text named, from the most important to the least. */
-export const hierarchyParts: AnatomyData = [
+export const hierarchyParts: FigureData = [
   {
     width: 'small',
     show: () => (
-      <Stack gap="spacing-component-lg">
+      <Stack gap="spacing-component-large">
         <Heading level={2} size="large">
           Plan your project
         </Heading>

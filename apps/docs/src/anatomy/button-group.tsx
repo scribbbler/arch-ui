@@ -5,6 +5,8 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
+    scale: 'medium',
+    darkPart: '.superui-button-group__item',
     show: () => (
       <ButtonGroup aria-label="View" selected={0} onChange={nothing}>
         <Button>Day</Button>
@@ -19,7 +21,6 @@ export default [
         use: 'The choice that is on.',
         find: '.superui-button-group__item',
         side: 'top',
-        isJoined: true,
       },
       {
         name: 'Button',
@@ -27,7 +28,6 @@ export default [
         use: 'One choice or action in the group.',
         find: '.superui-button-group__item:nth-child(2)',
         side: 'bottom',
-        isJoined: true,
       },
     ],
   },

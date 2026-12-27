@@ -11,9 +11,9 @@ import { SegmentedControl, type SegmentedControlSize } from './SegmentedControl'
 const resolveStyle = createStyleResolver(['SegmentedControl/SegmentedControl.css']);
 const themes: Theme[] = ['light', 'dark'];
 const heights: [SegmentedControlSize, string][] = [
-  ['mini', 'xsmall'],
-  ['compact', 'small'],
-  ['default', 'medium'],
+  ['xsmall', 'xsmall'],
+  ['small', 'small'],
+  ['medium', 'medium'],
   ['large', 'large'],
 ];
 
@@ -75,15 +75,15 @@ describe('SegmentedControl styles', () => {
 
   it('has no edge around the selected part when it is disabled', () => {
     render(<SegmentedControl aria-label="View" disabled activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day' }]} />);
-    expect(resolveStyle(screen.getByRole('radio'), 'box-shadow')).toBe('var(--shadow-component-sm)');
+    expect(resolveStyle(screen.getByRole('radio'), 'box-shadow')).toBe('var(--shadow-component-small)');
   });
 
   it('gives up the space beside the words before it scrolls', () => {
-    renderControl('compact');
+    renderControl('small');
     const segment = screen.getByRole('radio', { name: 'Day' });
     expect(resolveStyle(segment, 'flex')).toBe('1 1 auto');
     expect(resolveStyle(segment, 'min-inline-size')).toBe('min-content');
-    const space = 'minmax(var(--spacing-component-sm), var(--superui-segment-padding))';
+    const space = 'minmax(var(--spacing-component-small), var(--superui-segment-padding))';
     expect(resolveStyle(segment, 'grid-template-columns')).toBe(`${space} auto ${space}`);
     expect(resolveStyle(segment, '--superui-segment-padding')).toBe('var(--spacing-control-padding-x-small)');
     expect(resolveStyle(screen.getByText('Day'), 'grid-column')).toBe('2');

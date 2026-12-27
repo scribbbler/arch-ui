@@ -17,10 +17,10 @@ const warmTheme = createTheme({
 
 const app = (
   <Box padding="spacing-layout-content-gap" background="color-background-default">
-    <Stack gap="spacing-component-lg">
+    <Stack gap="spacing-component-large">
       <Heading level={2} size="small">Product demo</Heading>
       <ProgressBar label="Places taken" value={70} />
-      <Inline gap="spacing-component-md">
+      <Inline gap="spacing-component-medium">
         <Button>Book a place</Button>
         <Button kind="secondary">Ask a question</Button>
         <Tag>New</Tag>

@@ -11,14 +11,14 @@ export default {
   measures: [
     {
       name: 'Lowest height',
-      find: '.superui-combobox.superui-combobox--default .superui-combobox__control',
+      find: '.superui-combobox.superui-combobox--medium .superui-combobox__control',
       property: 'min-block-size',
       area: 'height',
       side: 'start',
     },
     {
       name: 'Side padding',
-      find: '.superui-combobox.superui-combobox--default .superui-combobox__control',
+      find: '.superui-combobox.superui-combobox--medium .superui-combobox__control',
       property: 'padding-inline-start',
       area: 'start',
       side: 'bottom',

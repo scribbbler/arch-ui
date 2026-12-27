@@ -27,7 +27,7 @@ const meta = {
   title: 'Input and Selection/Combobox',
   component: Combobox,
   argTypes: {
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] },
     multi: { control: 'boolean' },
     creatable: { control: 'boolean' },
     clearable: { control: 'boolean' },
@@ -38,7 +38,7 @@ const meta = {
   },
   args: {
     options: sampleOptions,
-    size: 'default',
+    size: 'medium',
     placeholder: 'Select a country...',
   },
 } satisfies Meta<typeof Combobox>;
@@ -178,8 +178,9 @@ export const Error: Story = {
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-export const SizeMini: Story = {
-  args: { size: 'mini' },
+export const SizeXSmall: Story = {
+  name: 'Size XSmall',
+  args: { size: 'xsmall' },
   render: (args) => {
     const [value, setValue] = useState<string>('');
     const [inputValue, setInputValue] = useState('');
@@ -195,8 +196,8 @@ export const SizeMini: Story = {
   },
 };
 
-export const SizeCompact: Story = {
-  args: { size: 'compact' },
+export const SizeSmall: Story = {
+  args: { size: 'small' },
   render: (args) => {
     const [value, setValue] = useState<string>('');
     const [inputValue, setInputValue] = useState('');
@@ -212,8 +213,8 @@ export const SizeCompact: Story = {
   },
 };
 
-export const SizeDefault: Story = {
-  args: { size: 'default' },
+export const SizeMedium: Story = {
+  args: { size: 'medium' },
   render: (args) => {
     const [value, setValue] = useState<string>('');
     const [inputValue, setInputValue] = useState('');

@@ -1,7 +1,10 @@
 import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { createStyleResolver } from '../test-utils/cascade';
 import { Icon } from './Icon';
+
+const resolveStyle = createStyleResolver(['Icon/Icon.css']);
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
 
@@ -30,7 +33,7 @@ describe('Icon — rendering', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('Icon — sizes', () => {
-  const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+  const sizes = ['xsmall', 'small', 'medium', 'large', 'xlarge'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
@@ -39,9 +42,9 @@ describe('Icon — sizes', () => {
     });
   });
 
-  it('defaults to size="md"', () => {
+  it('defaults to size="medium"', () => {
     const { container } = render(<Icon><svg /></Icon>);
-    expect(container.querySelector('.superui-icon')).toHaveClass('superui-icon--md');
+    expect(container.querySelector('.superui-icon')).toHaveClass('superui-icon--medium');
   });
 });
 
@@ -52,6 +55,17 @@ describe('Icon — color', () => {
     const { container } = render(<Icon color="color-text-default"><svg /></Icon>);
     const el = container.querySelector('.superui-icon') as HTMLElement;
     expect(el.style.getPropertyValue('--superui-icon-color')).toBe('var(--color-text-default)');
+  });
+
+  it('uses the token as the color of the drawing', () => {
+    const { container } = render(<Icon color="color-text-danger"><svg className="superui-icon" /></Icon>);
+    const icon = container.querySelector('span') as HTMLElement;
+    const drawing = container.querySelector('svg') as SVGElement;
+    /* The color reads the variable, and the drawing takes the color of the icon. */
+    const [, name, fallback] = resolveStyle(icon, 'color').match(/^var\((--[\w-]+), (\w+)\)$/) ?? [];
+    expect(icon.style.getPropertyValue(name)).toBe('var(--color-text-danger)');
+    expect(fallback.toLowerCase()).toBe('currentcolor');
+    expect(resolveStyle(drawing, 'fill').toLowerCase()).toBe('currentcolor');
   });
 
   it('does not set style when color is not provided', () => {

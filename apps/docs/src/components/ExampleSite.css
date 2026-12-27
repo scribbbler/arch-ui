@@ -5,7 +5,7 @@
   inline-size: 100%;
   block-size: 80svh;
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background-color: var(--color-background-default);
 }
 
@@ -19,7 +19,7 @@
     display: flex;
     justify-content: center;
     padding: var(--spacing-layout-content-gap);
-    border-radius: var(--radius-component-lg);
+    border-radius: var(--radius-component-large);
     background-color: var(--color-surface-sunken);
   }
 
@@ -27,7 +27,7 @@
     inline-size: var(--size-overlay-small);
     max-block-size: var(--size-container-xlarge);
     border: var(--border-width-strong) solid var(--color-border-strong);
-    border-radius: calc(2 * var(--radius-component-lg));
+    border-radius: calc(2 * var(--radius-component-large));
   }
 }
 
@@ -63,6 +63,6 @@
 
   .docs-example-screen .docs-example-window--phone iframe {
     border: var(--border-width-strong) solid var(--color-border-strong);
-    border-radius: calc(2 * var(--radius-component-lg));
+    border-radius: calc(2 * var(--radius-component-large));
   }
 }

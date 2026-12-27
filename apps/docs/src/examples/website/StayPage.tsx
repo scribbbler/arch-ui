@@ -47,7 +47,7 @@ const rules = [
 const Pictures = ({ stay, itemSize }: { stay: Stay; itemSize: 'full' | 'large' }) => (
   <Carousel label={`Pictures of ${stay.name}`} itemSize={itemSize}>
     {ROOMS.map(({ room, name }) => (
-      <Stack key={room} gap="spacing-component-sm">
+      <Stack key={room} gap="spacing-component-small">
         <AspectRatioBox aspectRatio={3 / 2}>
           <StayPicture stay={stay} room={room} label={`${stay.name}: ${name.toLowerCase()}`} />
         </AspectRatioBox>
@@ -67,17 +67,17 @@ export function StayPage({ stay, isSaved, onSave, ...booking }: StayPageProps) {
       <Box paddingY="spacing-layout-content-gap">
         <Stack gap="spacing-layout-content-gap">
           <Breadcrumbs items={[{ label: 'Stays', href: '#/stays' }, { label: stay.name }]} />
-          <Inline justify="space-between" align="end" gap="spacing-component-lg">
-            <Stack gap="spacing-component-sm">
+          <Inline justify="space-between" align="end" gap="spacing-component-large">
+            <Stack gap="spacing-component-small">
               <Heading size="large">{stay.name}</Heading>
-              <Inline gap="spacing-component-md">
+              <Inline gap="spacing-component-medium">
                 <Rating isCompact value={stay.rating} reviewCount={stay.reviews} />
                 <Paragraph as="span" color="color-text-subtle">
                   {stay.kind} in {stop.name}
                 </Paragraph>
               </Inline>
             </Stack>
-            <Button kind="secondary" size="compact" isSelected={isSaved} startEnhancer={<FavoriteIcon filled={isSaved} />} onClick={() => onSave(stay.id)}>
+            <Button kind="secondary" isSelected={isSaved} startEnhancer={<FavoriteIcon filled={isSaved} />} onClick={() => onSave(stay.id)}>
               {isSaved ? 'Saved' : 'Save'}
             </Button>
           </Inline>
@@ -87,18 +87,18 @@ export function StayPage({ stay, isSaved, onSave, ...booking }: StayPageProps) {
               <Pictures stay={stay} itemSize="full" />
             </GridItem>
             <GridItem hide={{ base: true, medium: false }}>
-              <Grid columns={2} gap="spacing-component-sm">
+              <Grid columns={2} gap="spacing-component-small">
                 <AspectRatioBox aspectRatio={4 / 3}>
                   <StayPicture stay={stay} label={`${stay.name} from the outside`} />
                 </AspectRatioBox>
-                <Grid columns={2} gap="spacing-component-sm">
+                <Grid columns={2} gap="spacing-component-small">
                   {ROOMS.slice(1).map(({ room, name }) => (
                     <AspectRatioBox key={room} aspectRatio={4 / 3}>
                       <StayPicture stay={stay} room={room} label={name} />
                     </AspectRatioBox>
                   ))}
                   <Stack className="travel-more-pictures" align="center" justify="center">
-                    <Button kind="tertiary" size="compact" onClick={() => setOpen('pictures')}>
+                    <Button kind="tertiary" size="small" onClick={() => setOpen('pictures')}>
                       See all pictures
                     </Button>
                   </Stack>
@@ -110,35 +110,35 @@ export function StayPage({ stay, isSaved, onSave, ...booking }: StayPageProps) {
           <Grid columns={{ base: 1, xlarge: 12 }} gap="spacing-layout-section-gap" align="start">
             <GridItem span={{ base: 1, xlarge: 8 }}>
               <Stack gap="spacing-layout-section-gap">
-                <Stack gap="spacing-component-lg">
+                <Stack gap="spacing-component-large">
                   <SectionHeading title={`${stay.walk} minutes on foot, sleeps ${stay.sleeps}`} description={`${stay.beds}. ${stay.path} from the platform.`} />
                   <Paragraph size="large">{stay.text}</Paragraph>
-                  <Inline gap="spacing-component-md">
+                  <Inline gap="spacing-component-medium">
                     <Avatar name={stay.host} size="small" />
                     <Paragraph as="span">{stay.host} is your host</Paragraph>
                   </Inline>
                 </Stack>
 
-                <Stack as="section" aria-labelledby="facilities" gap="spacing-component-lg">
+                <Stack as="section" aria-labelledby="facilities" gap="spacing-component-large">
                   <SectionHeading titleId="facilities" title="Facilities" size="small" />
-                  <Grid as="ul" className="travel-plain-list" columns={{ base: 2, medium: 3 }} gap="spacing-component-lg">
+                  <Grid as="ul" className="travel-plain-list" columns={{ base: 2, medium: 3 }} gap="spacing-component-large">
                     {stay.facilities.map((id) => (
-                      <Inline as="li" key={id} gap="spacing-component-sm" wrap={false}>
-                        <Icon size="lg">{facilities[id].icon}</Icon>
+                      <Inline as="li" key={id} gap="spacing-component-small" wrap={false}>
+                        <Icon size="large">{facilities[id].icon}</Icon>
                         <Paragraph as="span">{facilities[id].name}</Paragraph>
                       </Inline>
                     ))}
                   </Grid>
                 </Stack>
 
-                <Stack as="section" aria-labelledby="route" gap="spacing-component-lg">
+                <Stack as="section" aria-labelledby="route" gap="spacing-component-large">
                   <SectionHeading
                     titleId="route"
                     title="Route from the station"
                     size="small"
                     description={`${stop.name} is ${formatMinutes(stop.minutes)} from Aldercross Central.`}
                   />
-                  <Grid columns={{ base: 1, medium: 3 }} gap="spacing-component-xl" align="center">
+                  <Grid columns={{ base: 1, medium: 3 }} gap="spacing-component-xlarge" align="center">
                     <GridItem span={{ base: 1, medium: 2 }}>
                       <AspectRatioBox aspectRatio={3 / 2}>
                         <VillageMap
@@ -156,20 +156,20 @@ export function StayPage({ stay, isSaved, onSave, ...booking }: StayPageProps) {
                   </Grid>
                 </Stack>
 
-                <Stack as="section" aria-labelledby="reviews" gap="spacing-component-lg">
+                <Stack as="section" aria-labelledby="reviews" gap="spacing-component-large">
                   <SectionHeading titleId="reviews" title="Reviews" size="small" description={`${stay.rating} out of 5, from ${stay.reviews} guests`} />
-                  <Grid columns={{ base: 1, medium: reviews[stay.id].length }} gap="spacing-component-lg">
+                  <Grid columns={{ base: 1, medium: reviews[stay.id].length }} gap="spacing-component-large">
                     {reviews[stay.id].map(({ name, month, rating, text }) => (
                       <Card key={name}>
                         <CardBody>
-                          <Stack gap="spacing-component-md">
+                          <Stack gap="spacing-component-medium">
                             <Inline justify="space-between">
                               <Label>{name}</Label>
                               <Paragraph as="span" size="small" color="color-text-subtle">
                                 {month}
                               </Paragraph>
                             </Inline>
-                            <Rating readOnly size="sm" value={rating} />
+                            <Rating readOnly size="small" value={rating} />
                             <Paragraph>{text}</Paragraph>
                           </Stack>
                         </CardBody>
@@ -178,7 +178,7 @@ export function StayPage({ stay, isSaved, onSave, ...booking }: StayPageProps) {
                   </Grid>
                 </Stack>
 
-                <Stack as="section" aria-labelledby="rules" gap="spacing-component-lg">
+                <Stack as="section" aria-labelledby="rules" gap="spacing-component-large">
                   <SectionHeading titleId="rules" title="Good to know" size="small" />
                   <Accordion items={rules} defaultExpanded={[0]} allowMultiple />
                 </Stack>
@@ -208,7 +208,7 @@ export function StayPage({ stay, isSaved, onSave, ...booking }: StayPageProps) {
         <Sheet isOpen={open === 'booking'} onClose={() => setOpen('')} title={stay.name} heights={['large']}>
           {box}
         </Sheet>
-        <Modal isOpen={open === 'pictures'} onClose={() => setOpen('')} size="xl">
+        <Modal isOpen={open === 'pictures'} onClose={() => setOpen('')} size="xlarge">
           <ModalHeader onClose={() => setOpen('')}>Pictures</ModalHeader>
           <ModalBody>
             <Pictures stay={stay} itemSize="full" />

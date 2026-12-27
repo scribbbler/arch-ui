@@ -16,14 +16,13 @@ export default [
         need: 'required',
         use: 'Goes across the whole page.',
         find: '.superui-system-banner',
-        side: 'top',
       },
       {
         name: 'Icon',
         need: 'optional',
         use: 'Shows the kind of message without color.',
-        find: '.superui-system-banner__icon',
         side: 'start',
+        find: '.superui-system-banner__status-icon',
       },
       {
         name: 'Message',
@@ -31,6 +30,8 @@ export default [
         use: 'Says what is going on.',
         find: '.superui-system-banner__content',
         side: 'bottom',
+        outline: 'words',
+        narrowSide: 'top',
       },
       {
         name: 'Action',

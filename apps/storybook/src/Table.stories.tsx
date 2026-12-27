@@ -80,11 +80,11 @@ export const StripedAndBordered: Story = {
 };
 
 export const SmallSize: Story = {
-  args: { caption: 'Compact table', size: 'sm' },
+  args: { caption: 'Small table', size: 'small' },
 };
 
 export const MediumSize: Story = {
-  args: { caption: 'Default size table', size: 'md' },
+  args: { caption: 'Medium table', size: 'medium' },
 };
 
 export const UprightLines: Story = {
@@ -92,7 +92,7 @@ export const UprightLines: Story = {
 };
 
 export const NoLines: Story = {
-  args: { caption: 'Monthly sales data', lines: 'none', size: 'lg' },
+  args: { caption: 'Monthly sales data', lines: 'none', size: 'large' },
 };
 
 export const Loading: Story = {

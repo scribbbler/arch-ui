@@ -7,7 +7,7 @@ export default [
   {
     do: {
       show: () => (
-        <Inline gap="spacing-component-xs">
+        <Inline gap="spacing-component-xsmall">
           <Tag variant="success">Paid</Tag>
           <Tag variant="danger">Overdue</Tag>
         </Inline>
@@ -16,7 +16,7 @@ export default [
     },
     dont: {
       show: () => (
-        <Inline gap="spacing-component-xs">
+        <Inline gap="spacing-component-xsmall">
           <Tag variant="success">Invoice</Tag>
           <Tag variant="danger">Invoice</Tag>
         </Inline>

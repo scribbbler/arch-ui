@@ -8,7 +8,7 @@ export default [
   {
     do: {
       show: () => (
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           <Toggle checked onChange={nothing}>
             Email updates
           </Toggle>
@@ -21,7 +21,7 @@ export default [
     },
     dont: {
       show: () => (
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           <Toggle checked onChange={nothing}>
             Email updates are on
           </Toggle>

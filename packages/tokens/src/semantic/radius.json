@@ -1,18 +1,18 @@
 {
   "radius": {
     "component": {
-      "sm": {
-        "$value": "{radius.sm}",
+      "small": {
+        "$value": "{radius.small}",
         "$type": "dimension",
         "$description": "Small parts: checkboxes, small buttons, tabs, tooltips"
       },
-      "md": {
-        "$value": "{radius.md}",
+      "medium": {
+        "$value": "{radius.medium}",
         "$type": "dimension",
         "$description": "Controls and messages: buttons, fields, small tags, alerts, menus, tables"
       },
-      "lg": {
-        "$value": "{radius.lg}",
+      "large": {
+        "$value": "{radius.large}",
         "$type": "dimension",
         "$description": "Large surfaces: cards, tiles, dialogs, sheets, large tags"
       },

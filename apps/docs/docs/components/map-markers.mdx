@@ -22,7 +22,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
+  <div>{children}</div>
 );
 
 export const Choose = () => {
@@ -61,7 +61,7 @@ export const Crowded = () => {
     <PictureMap>
       {spots.map(([x, y], i) => {
         const name = `${i % 3 ? 'Café' : 'Bookshop'} ${i + 1}`;
-        const look = i === chosen ? { label: name, isSelected: true } : { size: i % 3 ? 'xs' : 'xxs', shape: i % 3 ? 'circle' : 'square' };
+        const look = i === chosen ? { label: name, isSelected: true } : { size: i % 3 ? 'xsmall' : 'xxsmall', shape: i % 3 ? 'circle' : 'square' };
         return <MapMarker key={i} hasOutline aria-label={name} position={{ x, y }} onClick={() => setChosen(i)} {...look} />;
       })}
     </PictureMap>
@@ -179,9 +179,9 @@ A head with an icon or words, and a stem that points at the place. Small ones ar
 <SpecTable
   label="Size"
   rows={{
-    'Small (sm)': '.superui-map-marker.superui-map-marker--sm',
-    'Medium (md)': '.superui-map-marker.superui-map-marker--md',
-    'Large (lg)': '.superui-map-marker.superui-map-marker--lg',
+    Small: '.superui-map-marker.superui-map-marker--small',
+    Medium: '.superui-map-marker.superui-map-marker--medium',
+    Large: '.superui-map-marker.superui-map-marker--large',
   }}
   columns={{
     Head: '.superui-map-marker__head => min-block-size ?? .',
@@ -193,8 +193,8 @@ A head with an icon or words, and a stem that points at the place. Small ones ar
 <SpecTable
   label="Dots"
   rows={{
-    Dot: '.superui-map-marker--dot',
-    'Smallest dot (xxs)': '.superui-map-marker--dot.superui-map-marker--xxs',
+    XXSmall: '.superui-map-marker--dot.superui-map-marker--xxsmall',
+    XSmall: '.superui-map-marker--dot',
   }}
   columns={{
     Width: '.superui-map-marker__head => inline-size',
@@ -307,7 +307,7 @@ export function LibraryMarkers() {
 - With an icon and no label, set `aria-label`.
 - With `badge`, set `badgeLabel`, such as "3 spaces left".
 - `endEnhancer` isn't read aloud. Put its meaning in `aria-label`.
-- `size="xs"` and `"xxs"` show no label, icon or badge. A label still names the dot.
+- `size="xsmall"` and `"xxsmall"` show no label, icon or badge. A label still names the dot.
 - Pass `onClick` to make it a button. Never wrap it in one.
 - Save in `onMoveEnd`, not in `onPositionChange`.
 
@@ -345,7 +345,7 @@ These are shares of the width and height, from the top left corner.
 |------|------|
 | Map marker | `<MapMarker label="Library" hasOutline />` |
 | Selected | `<MapMarker isSelected />` |
-| Dot | `<MapMarker size="xs" shape="square" />` |
+| Dot | `<MapMarker size="xsmall" shape="square" />` |
 | Muted | `<MapMarker variant="muted" />` |
 | Place marker | `<PlaceMarker name="Café" />` |
 | Entrance marker | `<PlaceMarker kind="entrance" name="North door" />` |
@@ -355,7 +355,7 @@ These are shares of the width and height, from the top left corner.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `label` | `string` |  | Text label displayed on or near the marker. |
-| `size` | `'xxs' \| 'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | How large the marker is: 24, 36 or 48px tall for 'sm', 'md' and 'lg'. 'xs' and 'xxs' are plain dots of 12 and 8px. |
+| `size` | `'xxsmall' \| 'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | How large the marker is: 24, 36 or 48px tall for 'small', 'medium' and 'large'. 'xsmall' and 'xxsmall' are plain dots of 12 and 8px. |
 | `shape` | `'circle' \| 'square'` | `'circle'` | The shape of a dot. |
 | `variant` | `'default' \| 'active' \| 'muted'` | `'default'` | Visual variant of the marker. 'active' looks like 'default'. To show the chosen marker, use isSelected. |
 | `icon` | `React.ReactNode` |  | Drawn in the marker, before the label. |

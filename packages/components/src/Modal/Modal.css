@@ -80,9 +80,9 @@
   background-color: var(--modal-bg);
   border-radius: var(--modal-radius);
   box-shadow: var(--modal-shadow);
-  margin: var(--spacing-component-lg);
+  margin: var(--spacing-component-large);
   inline-size: 100%;
-  max-block-size: calc(100% - 2 * var(--spacing-component-lg));
+  max-block-size: calc(100% - 2 * var(--spacing-component-large));
   overflow-y: auto; /* For content that isn't directly in a ModalBody */
   display: flex;
   flex-direction: column;
@@ -95,7 +95,7 @@
 
 .superui-modal:not(.superui-modal--visible) {
   opacity: 0;
-  transform: translateY(var(--spacing-component-xl));
+  transform: translateY(var(--spacing-component-xlarge));
 }
 
 .superui-modal:focus {
@@ -127,10 +127,10 @@
 
 /* ─── Modal — sizes ──────────────────────────────────────────────────────────── */
 
-.superui-modal--sm  { max-inline-size: var(--modal-width-small); }
-.superui-modal--md  { max-inline-size: var(--modal-width-medium); }
-.superui-modal--lg  { max-inline-size: var(--modal-width-large); }
-.superui-modal--xl  { max-inline-size: var(--modal-width-xlarge); }
+.superui-modal--small  { max-inline-size: var(--modal-width-small); }
+.superui-modal--medium  { max-inline-size: var(--modal-width-medium); }
+.superui-modal--large  { max-inline-size: var(--modal-width-large); }
+.superui-modal--xlarge  { max-inline-size: var(--modal-width-xlarge); }
 .superui-modal--full {
   max-inline-size: 100%;
   max-block-size: 100%;
@@ -144,7 +144,7 @@
 @keyframes superui-modal-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-component-xl));
+    transform: translateY(var(--spacing-component-xlarge));
   }
   to {
     opacity: 1;
@@ -179,7 +179,7 @@
   padding-block-start: var(--modal-padding);
   padding-inline-start: var(--modal-padding);
   /* Room for the close button, so a long title does not run under it. */
-  padding-inline-end: calc(var(--size-control-small) + var(--spacing-component-lg) + var(--spacing-component-sm));
+  padding-inline-end: calc(var(--size-control-small) + var(--spacing-component-large) + var(--spacing-component-small));
   flex-shrink: 0;
   color: var(--color-text-default);
 }
@@ -203,12 +203,12 @@
 .superui-modal .superui-modal__close {
   position: absolute;
   /* Level with the first line of the title, with its cross on the edge of the text. */
-  inset-block-start: calc(var(--spacing-component-xl) - var(--spacing-inline-xs));
-  inset-inline-end: var(--spacing-component-lg);
+  inset-block-start: calc(var(--spacing-component-xlarge) - var(--spacing-inline-xsmall));
+  inset-inline-end: var(--spacing-component-large);
   min-block-size: 0;
   padding: 0;
   overflow: visible;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   color: var(--color-text-default);
 }
 
@@ -217,8 +217,8 @@
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
-  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 
@@ -236,7 +236,7 @@
 /* ─── Modal — body ───────────────────────────────────────────────────────────── */
 
 .superui-modal__body {
-  padding-block-start: var(--spacing-component-lg);
+  padding-block-start: var(--spacing-component-large);
   padding-block-end: var(--modal-padding);
   padding-inline: var(--modal-padding);
   overflow-y: auto;
@@ -252,7 +252,7 @@
 }
 
 .superui-modal__header + .superui-modal__body {
-  padding-block-start: var(--spacing-component-sm);
+  padding-block-start: var(--spacing-component-small);
 }
 
 /* ─── Modal — footer ─────────────────────────────────────────────────────────── */
@@ -262,7 +262,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--spacing-control-gap);
-  padding-block: var(--spacing-component-lg) var(--modal-padding);
+  padding-block: var(--spacing-component-large) var(--modal-padding);
   padding-inline: var(--modal-padding);
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -280,7 +280,7 @@
 }
 
 .superui-modal__body:has(+ .superui-modal__footer) {
-  padding-block-end: var(--spacing-component-sm);
+  padding-block-end: var(--spacing-component-small);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

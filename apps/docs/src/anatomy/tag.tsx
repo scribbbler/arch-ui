@@ -1,40 +1,48 @@
 import React from 'react';
-import { CheckIcon } from '@superuikit/icons/CheckIcon';
+import { FavoriteIcon } from '@superuikit/icons/FavoriteIcon';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { Tag } from '../../../../packages/components/src/Tag';
 import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
     caption: 'To show',
-    scale: 'medium',
+    scale: 'large',
     show: () => (
-      <Tag icon={<CheckIcon />} variant="success">
-        Paid
+      <Tag className="docs-anatomy__edged" size="medium" icon={<FavoriteIcon />} endIcon={<KeyboardArrowDownIcon />}>
+        Label
       </Tag>
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'Its color fits the word.', find: '.superui-tag', side: 'top' },
+      { name: 'Container', need: 'required', use: 'Its color fits the word.', find: '.superui-tag' },
       {
-        name: 'Icon',
+        name: 'Leading icon',
         need: 'optional',
         use: 'Helps people tell tags apart.',
         find: '.superui-tag__icon',
         side: 'bottom',
       },
-      { name: 'Label', need: 'required', use: 'One or two words.', find: '.superui-tag__label', side: 'bottom' },
+      { name: 'Label', need: 'required', use: 'One to three words.', find: '.superui-tag__label', side: 'top' },
+      {
+        name: 'Trailing icon',
+        need: 'optional',
+        use: 'An icon or a small picture after the label.',
+        find: '.superui-tag__label + .superui-tag__icon',
+        side: 'bottom',
+      },
     ],
   },
   {
     caption: 'To remove',
-    scale: 'medium',
+    scale: 'large',
     show: () => (
-      <Tag onRemove={nothing} closeable>
-        Design
+      <Tag className="docs-anatomy__edged" size="medium" onRemove={nothing}>
+        Label
       </Tag>
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'Its color fits the word.', find: '.superui-tag', side: 'top' },
-      { name: 'Label', need: 'required', use: 'One or two words.', find: '.superui-tag__label', side: 'bottom' },
+      { name: 'Container', need: 'required', use: 'Its color fits the word.', find: '.superui-tag' },
+      { name: 'Label', need: 'required', use: 'One to three words.', find: '.superui-tag__label', side: 'top' },
       {
         name: 'Remove button',
         need: 'optional',

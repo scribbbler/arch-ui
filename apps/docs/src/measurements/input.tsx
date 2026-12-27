@@ -10,14 +10,14 @@ export default {
   measures: [
     {
       name: 'Height',
-      find: '.superui-input-wrapper.superui-input-wrapper--has-left .superui-input.superui-input--md',
+      find: '.superui-input-wrapper.superui-input-wrapper--has-left .superui-input.superui-input--medium',
       property: 'block-size',
       area: 'height',
       side: 'start',
     },
     {
       name: 'Corners',
-      find: '.superui-input-wrapper.superui-input-wrapper--has-left .superui-input.superui-input--md',
+      find: '.superui-input-wrapper.superui-input-wrapper--has-left .superui-input.superui-input--medium',
       property: 'border-radius',
       area: 'corner',
       side: 'top',
@@ -25,7 +25,7 @@ export default {
     { name: 'Icon', find: '.superui-input__element svg', property: 'inline-size', area: 'whole', side: 'bottom' },
     {
       name: 'Side padding',
-      find: '.superui-input-wrapper.superui-input-wrapper--has-left .superui-input.superui-input--md',
+      find: '.superui-input-wrapper.superui-input-wrapper--has-left .superui-input.superui-input--medium',
       property: 'padding-inline-end',
       area: 'end',
       side: 'bottom',

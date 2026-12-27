@@ -35,6 +35,19 @@ describe('MobileHeader — actions', () => {
   });
 });
 
+describe('MobileHeader — size of the buttons', () => {
+  it.each([false, true])('are large enough for a thumb, over a map too (%s)', (isFloating) => {
+    render(
+      <MobileHeader title="Photo" isFloating={isFloating} onBack={() => undefined} actions={[{ label: 'Save', onClick: () => undefined }]} />
+    );
+    for (const button of screen.getAllByRole('button')) {
+      expect(resolve(button, 'min-inline-size')).toBe('var(--size-target-minimum)');
+      expect(resolve(button, 'min-block-size')).toBe('var(--size-target-minimum)');
+      expect(resolve(button, 'box-sizing')).toBe('border-box');
+    }
+  });
+});
+
 describe('MobileHeader — large title', () => {
   const place = (headingTop: number) =>
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
@@ -89,8 +102,8 @@ describe('MobileHeader — without a back button', () => {
   };
 
   it('starts the title at the edge of the page, not after an empty button', () => {
-    expect(getRoom(<MobileHeader title="Orders" />)).toEqual(['0px', 'var(--spacing-component-lg)']);
-    expect(getRoom(<MobileHeader title="Orders" titleSize="large" />)).toEqual(['0px', 'var(--spacing-component-lg)']);
+    expect(getRoom(<MobileHeader title="Orders" />)).toEqual(['0px', 'var(--spacing-component-large)']);
+    expect(getRoom(<MobileHeader title="Orders" titleSize="large" />)).toEqual(['0px', 'var(--spacing-component-large)']);
     expect(getRoom(<MobileHeader title="Orders" onBack={() => undefined} />)).toEqual(['var(--size-control-medium)', '']);
   });
 

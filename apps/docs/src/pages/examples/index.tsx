@@ -23,17 +23,17 @@ function Preview({ id, title, description: text, url }: Example) {
     'mobile-app': { src: useBaseUrl('/img/examples/mobile-app.webp'), width: 1280, height: 800 },
   };
   return (
-    <Stack as="article" gap="spacing-component-lg">
+    <Stack as="article" gap="spacing-component-large">
       <Link to={url} className="docs-examples__picture" aria-hidden="true" tabIndex={-1}>
         <img {...pictures[id]} alt="" loading={id === 'website' ? 'eager' : 'lazy'} />
       </Link>
-      <Stack gap="spacing-component-sm">
+      <Stack gap="spacing-component-small">
         <Heading level={2} size="medium">
           {title}
         </Heading>
         <Paragraph>{text}</Paragraph>
       </Stack>
-      <Inline gap="spacing-component-sm">
+      <Inline gap="spacing-component-small">
         <Button as={Link} to={url} aria-label={`Open the ${title.toLowerCase()} example`}>
           Open example
         </Button>
@@ -51,12 +51,12 @@ export default function Examples(): React.ReactElement {
       <main className="docs-examples">
         <Stack gap="spacing-layout-section-gap">
           <div className="docs-examples__text">
-            <Stack gap="spacing-component-md">
+            <Stack gap="spacing-component-medium">
               <Heading size="xlarge">Examples</Heading>
               <Paragraph size="large">{description}</Paragraph>
             </Stack>
           </div>
-          <Grid columns={{ base: 1, large: 2 }} colGap="spacing-component-xl" rowGap="spacing-layout-section-gap">
+          <Grid columns={{ base: 1, large: 2 }} colGap="spacing-component-xlarge" rowGap="spacing-layout-section-gap">
             {exampleList.map((example, i) => (
               <GridItem key={example.id} span={{ base: 1, large: i === 0 ? 2 : 1 }}>
                 <Preview {...example} />

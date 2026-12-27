@@ -27,7 +27,7 @@ export type InputType =
   | 'url'
   | 'tel';
 
-export type InputSize = 'xs' | 'sm' | 'md' | 'lg';
+export type InputSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface InputProps
   extends Omit<
@@ -36,7 +36,7 @@ export interface InputProps
   > {
   /** HTML input type. Defaults to 'text'. */
   type?: InputType;
-  /** Size variant controlling height, padding, and font size. Defaults to 'md'. */
+  /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: InputSize;
   /** Node rendered in the leading (inline-start) slot — typically an icon. */
   leftElement?: React.ReactNode;
@@ -68,10 +68,10 @@ export interface InputProps
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  xs: 'var(--size-control-xsmall)',
-  sm: 'var(--size-control-small)',
-  md: 'var(--size-control-medium)',
-  lg: 'var(--size-control-large)',
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
 } as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -98,7 +98,7 @@ const skeletonHeights = {
 const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     type = 'text',
-    size = 'md',
+    size = 'medium',
     leftElement,
     rightElement,
     clearable = false,
@@ -175,7 +175,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   /* ── State-driven right element (complete > incomplete > loading > rightElement) */
   const stateRightElement = loading ? (
-    <Spinner size="xs" />
+    <Spinner size="xsmall" />
   ) : complete ? (
     <CheckCircleIcon filled />
   ) : incomplete ? (
@@ -245,7 +245,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {showClear && (
             <Button
               kind="tertiary"
-              size="compact"
+              size="small"
               shape="square"
               className="superui-input__clear"
               onClick={() => clearField(internalRef.current)}
@@ -256,7 +256,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {canReveal && (
             <Button
               kind="tertiary"
-              size="compact"
+              size="small"
               shape="square"
               className="superui-input__reveal"
               onClick={() => setIsRevealed(!isRevealed)}

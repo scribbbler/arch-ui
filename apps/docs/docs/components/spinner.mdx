@@ -32,10 +32,10 @@ It tells people that you are working on it. It can't say how long it takes.
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Extra small** | <ExamplePicture label="An extra small spinner"><Spinner size="xs" aria-label="Loading" /></ExamplePicture> | Next to small text |
-| **Small** | <ExamplePicture label="A small spinner"><Spinner size="sm" aria-label="Loading" /></ExamplePicture> | Next to normal text |
-| **Medium** | <ExamplePicture label="A medium spinner"><Spinner size="md" aria-label="Loading" /></ExamplePicture> | A small area of a page. Not sure which to pick? Start here. |
-| **Large** | <ExamplePicture label="A large spinner"><Spinner size="lg" aria-label="Loading" /></ExamplePicture> | A bigger area, on its own |
+| **XSmall** | <ExamplePicture label="An XSmall spinner"><Spinner size="xsmall" aria-label="Loading" /></ExamplePicture> | Next to small text |
+| **Small** | <ExamplePicture label="A small spinner"><Spinner size="small" aria-label="Loading" /></ExamplePicture> | Next to normal text |
+| **Medium** | <ExamplePicture label="A medium spinner"><Spinner size="medium" aria-label="Loading" /></ExamplePicture> | A small area of a page. Not sure which to pick? Start here. |
+| **Large** | <ExamplePicture label="A large spinner"><Spinner size="large" aria-label="Loading" /></ExamplePicture> | A bigger area, on its own |
 
 </div>
 
@@ -85,10 +85,10 @@ A ring with one stronger part that turns.
 <SpecTable
   label="Size"
   rows={{
-    'Extra small (xs)': '.superui-spinner.superui-spinner--xs',
-    'Small (sm)': '.superui-spinner.superui-spinner--sm',
-    'Medium (md)': '.superui-spinner.superui-spinner--md',
-    'Large (lg)': '.superui-spinner.superui-spinner--lg',
+    XSmall: '.superui-spinner.superui-spinner--xsmall',
+    Small: '.superui-spinner.superui-spinner--small',
+    Medium: '.superui-spinner.superui-spinner--medium',
+    Large: '.superui-spinner.superui-spinner--large',
   }}
   columns={{
     Width: 'inline-size',
@@ -125,8 +125,8 @@ import { Inline, Spinner } from '@superuikit/components';
 
 export function LoadingClasses() {
   return (
-    <Inline gap="spacing-component-md" align="center">
-      <Spinner size="sm" aria-label="Loading messages" />
+    <Inline gap="spacing-component-medium" align="center">
+      <Spinner size="small" aria-label="Loading messages" />
       <span aria-hidden="true">Loading messages</span>
     </Inline>
   );
@@ -143,7 +143,7 @@ export function LoadingClasses() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | How large it is |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | How large it is |
 | `aria-label` | `string` | `'Loading'` | What screen readers say. Wins over `labels`. |
 | `labels` | `Partial<SpinnerLabels>` | | Replaces the built-in word: `loading` |
 | `className` | `string` | | |

@@ -26,7 +26,7 @@ const MAIN_TOKENS = [
 const readTokens = () => JSON.parse(fs.readFileSync(TOKENS, 'utf8'));
 const listTokens = (tokens) => Object.entries(tokens).filter(([, { layer }]) => layer === 'semantic');
 
-/** `spacing-component-lg` stays as it is. The sizes of text are one line for each group. */
+/** `spacing-component-large` stays as it is. The sizes of text are one line for each group. */
 function getMainTokens(tokens) {
   const names = listTokens(tokens).map(([name]) => name);
   const lines = MAIN_TOKENS.map(([label, pattern]) => `- ${label}: ${names.filter((name) => pattern.test(name)).join(', ')}`);

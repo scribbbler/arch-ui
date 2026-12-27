@@ -14,11 +14,11 @@ import { Rating } from '../../../../packages/components/src/Rating';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)'}}>{children}</div>
 );
 
 export const Rate = ({label, start, icon}) => {
@@ -96,9 +96,9 @@ A row of stars. The short form is one star with a score and the number of review
 <SpecTable
   label="Size"
   rows={{
-    'Small (sm)': '.superui-rating.superui-rating--sm',
-    'Medium (md)': '.superui-rating.superui-rating--md',
-    'Large (lg)': '.superui-rating.superui-rating--lg',
+    Small: '.superui-rating.superui-rating--small',
+    Medium: '.superui-rating.superui-rating--medium',
+    Large: '.superui-rating.superui-rating--large',
   }}
   columns={{
     Star: '.superui-rating__star => font-size',
@@ -108,9 +108,9 @@ A row of stars. The short form is one star with a score and the number of review
 <SpecTable
   label="Short form"
   rows={{
-    'Small (sm)': '.superui-rating.superui-rating--compact.superui-rating--sm',
-    'Medium (md)': '.superui-rating.superui-rating--compact.superui-rating--md',
-    'Large (lg)': '.superui-rating.superui-rating--compact.superui-rating--lg',
+    Small: '.superui-rating.superui-rating--compact.superui-rating--small',
+    Medium: '.superui-rating.superui-rating--compact.superui-rating--medium',
+    Large: '.superui-rating.superui-rating--compact.superui-rating--large',
   }}
   columns={{
     'Font size': 'font-size',
@@ -205,7 +205,7 @@ export function RateProduct() {
 | `count` | `number` | `5` | Total number of stars to display. |
 | `readOnly` | `boolean` | `false` | When true, displays the rating without interaction. Supports half-star display. |
 | `disabled` | `boolean` | `false` | Shows the rating, but nobody can change it now. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `"md"` | Controls the size of each star icon. |
+| `size` | `'small' \| 'medium' \| 'large'` | `"medium"` | Controls the size of each star icon. |
 | `icon` | `'star' \| 'heart' \| 'face' \| { empty: ReactNode; filled: ReactNode }` | `'star'` | What to choose from. 'face' shows five faces from very bad to very good, and only the chosen one lights up. Or give your own empty and filled icon. |
 | `isCompact` | `boolean` | `false` | Shows one icon and the number, such as "4.7", for a list or a card. It is read-only. |
 | `reviewCount` | `number` |  | How many people rated it. Shown with isCompact. |

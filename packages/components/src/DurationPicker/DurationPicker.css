@@ -14,11 +14,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--spacing-component-md);
+  column-gap: var(--spacing-component-medium);
   inline-size: 100%;
   padding-inline: var(--spacing-field-padding-x);
   border: var(--border-width-control) solid var(--color-field-border);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-field-bg);
   color: var(--color-field-text);
   cursor: text;
@@ -45,7 +45,7 @@
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   background-color: transparent;
   color: inherit;
   caret-color: var(--color-field-text);
@@ -67,13 +67,13 @@
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.superui-duration-picker--compact .superui-duration-picker__box {
+.superui-duration-picker--small .superui-duration-picker__box {
   min-block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-duration-picker--default .superui-duration-picker__box {
+.superui-duration-picker--medium .superui-duration-picker__box {
   min-block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);

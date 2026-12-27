@@ -7,7 +7,7 @@ export default [
   {
     do: {
       show: () => (
-        <Inline gap="spacing-component-sm">
+        <Inline gap="spacing-component-small">
           <Button>Send invoice</Button>
           <Button kind="tertiary">Cancel</Button>
         </Inline>
@@ -16,7 +16,7 @@ export default [
     },
     dont: {
       show: () => (
-        <Inline gap="spacing-component-sm">
+        <Inline gap="spacing-component-small">
           <Button>Send invoice</Button>
           <Button>Cancel</Button>
         </Inline>

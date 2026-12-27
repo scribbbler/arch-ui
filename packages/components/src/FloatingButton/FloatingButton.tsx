@@ -6,7 +6,7 @@ import './FloatingButton.css';
 /* See decisions/0049-float-one-button-over-the-page.md. */
 
 export type FloatingButtonKind = 'primary' | 'neutral' | 'accent';
-export type FloatingButtonSize = 'mini' | 'compact' | 'default' | 'large' | 'xlarge';
+export type FloatingButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 export type FloatingButtonCorner = 'bottom-end' | 'bottom-start' | 'top-end' | 'top-start' | 'none';
 
 export interface FloatingButtonProps
@@ -25,7 +25,7 @@ export interface FloatingButtonProps
   kind?: FloatingButtonKind;
   /** With `kind="accent"`, another accent for this one button. */
   accent?: Accent;
-  /** 40, 48, 56, 64 or 80px tall. Defaults to 'default', 56px. */
+  /** 40, 48, 56, 64 or 80px tall. Defaults to 'medium', 56px. */
   size?: FloatingButtonSize;
   /** 'circle' rounds it fully, also with a label. Defaults to 'default'. */
   shape?: 'default' | 'circle';
@@ -62,7 +62,7 @@ export const FloatingButton = forwardRef<HTMLButtonElement, FloatingButtonProps>
     showLabel = false,
     kind = 'primary',
     accent,
-    size = 'default',
+    size = 'medium',
     shape = 'default',
     isSeeThrough = false,
     corner = 'bottom-end',

@@ -17,7 +17,7 @@ import { MailIcon } from '@superuikit/icons/MailIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Show = ({label, children}) => {
@@ -132,7 +132,7 @@ A title, a short message, and one to three buttons. A picture or an icon above t
 <SpecTable
   label="Size"
   rows={{
-    'Extra small (xsmall)': '.superui-dialog.superui-dialog--xsmall',
+    XSmall: '.superui-dialog.superui-dialog--xsmall',
     Small: '.superui-dialog.superui-dialog--small',
     Medium: '.superui-dialog',
     Large: '.superui-dialog.superui-dialog--large',
@@ -145,7 +145,7 @@ A title, a short message, and one to three buttons. A picture or an icon above t
   }}
 />
 
-Extra small is for a few words and one button. The title sits 4px closer to its text than the other parts do.
+XSmall is for a few words and one button. The title sits 4px closer to its text than the other parts do.
 
 On a window under 600px wide it leaves 16px at each side. The picture is 240px high, and gives up height in a low window. Long text scrolls, and the title and buttons stay.
 

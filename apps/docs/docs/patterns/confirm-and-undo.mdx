@@ -32,7 +32,7 @@ export const Files = () => {
     const bar = snackbar({ message: `${file} removed`, actionLabel: 'Undo', onAction: () => { setFiles(before); bar.close(); } });
   };
   return files.length
-    ? <List>{files.map((file) => <ListItem key={file} endEnhancer={<Button kind="tertiary" size="compact" aria-label={`Remove ${file}`} onClick={() => remove(file)}>Remove</Button>}>{file}</ListItem>)}</List>
+    ? <List>{files.map((file) => <ListItem key={file} endEnhancer={<Button kind="tertiary" size="small" aria-label={`Remove ${file}`} onClick={() => remove(file)}>Remove</Button>}>{file}</ListItem>)}</List>
     : <Button kind="secondary" onClick={() => setFiles(start)}>Bring the files back</Button>;
 };
 
@@ -80,8 +80,8 @@ Undo is best. If you ask each time, people press "Yes" without reading.
 5. **Say what the other button does.** "Keep project".
 
 <Guidance.Grid>
-  <Guidance.Do description="You can choose from the buttons alone."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">Keep file</Button><Button kind="dangerPrimary" size="compact">Delete file</Button></Inline></Guidance.Do>
-  <Guidance.Dont description="Yes to what? You have to read the question again."><Inline gap="spacing-component-sm"><Button kind="secondary" size="compact">No</Button><Button kind="dangerPrimary" size="compact">Yes</Button></Inline></Guidance.Dont>
+  <Guidance.Do description="You can choose from the buttons alone."><Inline gap="spacing-component-small"><Button kind="secondary" size="small">Keep file</Button><Button kind="dangerPrimary" size="small">Delete file</Button></Inline></Guidance.Do>
+  <Guidance.Dont description="Yes to what? You have to read the question again."><Inline gap="spacing-component-small"><Button kind="secondary" size="small">No</Button><Button kind="dangerPrimary" size="small">Yes</Button></Inline></Guidance.Dont>
 </Guidance.Grid>
 
 ## Unsaved changes
@@ -134,7 +134,7 @@ function Files({ start }: { start: string[] }) {
         <ListItem
           key={file}
           endEnhancer={
-            <Button kind="tertiary" size="compact" aria-label={`Remove ${file}`} onClick={() => remove(file)}>
+            <Button kind="tertiary" size="small" aria-label={`Remove ${file}`} onClick={() => remove(file)}>
               Remove
             </Button>
           }

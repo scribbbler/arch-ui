@@ -10,7 +10,7 @@
   border-block-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
   block-size: 0;
   inline-size: 100%;
-  margin-block: var(--spacing-component-sm);
+  margin-block: var(--spacing-component-small);
 }
 
 /* ─── Vertical ───────────────────────────────────────────────────────────────── */
@@ -21,7 +21,7 @@
   border-inline-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
   inline-size: 0;
   block-size: var(--size-text-height);
-  margin-inline: var(--spacing-component-sm);
+  margin-inline: var(--spacing-component-small);
   vertical-align: middle;
 }
 
@@ -33,7 +33,7 @@
   gap: var(--spacing-control-gap);
   border: none;
   block-size: auto;
-  margin-block: var(--spacing-component-sm);
+  margin-block: var(--spacing-component-small);
 }
 
 .superui-divider__line {

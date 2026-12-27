@@ -261,7 +261,7 @@ describe('DataTable — selection', () => {
   });
 
   it('has a named column for row actions, and marks a row', () => {
-    show({ markedRowId: 2, renderRowActions: (row) => <Button size="mini">Open {row.name}</Button> });
+    show({ markedRowId: 2, renderRowActions: (row) => <Button size="xsmall">Open {row.name}</Button> });
     expect(screen.getByRole('columnheader', { name: 'Actions' })).toBeInTheDocument();
     const row = screen.getByRole('button', { name: 'Open Growth' }).closest('tr');
     expect(row).toHaveAttribute('aria-current', 'true');
@@ -477,7 +477,7 @@ describe('DataTable — look and words', () => {
   });
 
   it('has sizes and lines', () => {
-    show({ size: 'lg', lines: 'vertical' });
+    show({ size: 'large', lines: 'vertical' });
     const cell = screen.getByText('Rebrand');
     expect(resolveStyle(cell, 'padding-block')).toBe('var(--table-padding-y-large)');
     expect(resolveStyle(cell, 'border-block-end')).toBe('none');

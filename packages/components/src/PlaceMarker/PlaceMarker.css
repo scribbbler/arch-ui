@@ -32,7 +32,7 @@
 }
 
 .superui-place-marker--entrance .superui-place-marker__shape {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
@@ -84,7 +84,7 @@
 }
 
 .superui-place-marker--entrance .superui-place-marker__mark--button {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 /* Keeps the area that can be pressed at 44px or more, without changing the look. */

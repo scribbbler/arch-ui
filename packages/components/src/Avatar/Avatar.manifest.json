@@ -35,7 +35,7 @@
     "shape": {
       "type": "'circle' | 'square'",
       "default": "circle",
-      "description": "Circle uses radius-component-full; square uses radius-component-md."
+      "description": "Circle uses radius-component-full; square uses radius-component-medium."
     },
     "isColored": {
       "type": "boolean",
@@ -83,7 +83,7 @@
     "border-width-default",
     "color-background-inverse",
     "color-text-inverse",
-    "radius-component-md",
+    "radius-component-medium",
     "typography-line-height-single",
     "typography-scale-display-medium-font-size",
     "typography-scale-display-medium-font-weight",

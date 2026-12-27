@@ -70,7 +70,7 @@ describe('Dialog styles', () => {
 
   it('puts the title closer to its text than to the icon above it', () => {
     const { title } = renderDialog();
-    expect(resolverFor(false)(title, 'margin-block-end')).toBe('calc(-1 * var(--spacing-component-xs))');
+    expect(resolverFor(false)(title, 'margin-block-end')).toBe('calc(-1 * var(--spacing-component-xsmall))');
   });
 });
 

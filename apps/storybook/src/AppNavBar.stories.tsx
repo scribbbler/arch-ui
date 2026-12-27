@@ -45,7 +45,7 @@ export const WithLogo: Story = {
       { label: 'Product', href: '#', active: true },
       { label: 'Pricing', href: '#pricing' },
     ],
-    userInfo: <Button size="compact">Sign in</Button>,
+    userInfo: <Button size="small">Sign in</Button>,
   },
 };
 
@@ -62,6 +62,14 @@ export const WithActiveItem: Story = {
 };
 
 export const WithMenus: Story = {
+  /* As wide as the window, because an app has its bar over the whole page. */
+  decorators: [
+    (Story) => (
+      <div style={{ inlineSize: 'min(960px, 100vw - 48px)', marginInlineStart: 'calc((100% - min(960px, 100vw - 48px)) / 2)' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     logo: <DeployedCodeIcon />,
     title: 'Workspace',
@@ -79,4 +87,9 @@ export const WithMenus: Story = {
     ],
     person: { name: 'Ada Reed', description: 'Design team', items: [{ label: 'Your orders' }, { label: 'Sign out' }] },
   },
+};
+
+/** The items don't fit beside the name of the person, so they go into the menu on any screen. */
+export const LittleRoom: Story = {
+  args: WithMenus.args,
 };

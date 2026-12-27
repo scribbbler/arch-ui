@@ -120,7 +120,7 @@ describe('Banner text', () => {
     const root = screen.getByText('Message').closest('.superui-banner') as Element;
     expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
     expect(resolveStyle(screen.getByText('Title'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
-    expect(resolveStyle(screen.getByText('Title').parentElement as Element, 'gap')).toBe('var(--spacing-component-xs)');
+    expect(resolveStyle(screen.getByText('Title').parentElement as Element, 'gap')).toBe('var(--spacing-component-xsmall)');
     // The page decides on the space around it.
     expect(resolveStyle(root, 'margin')).toBe('');
   });

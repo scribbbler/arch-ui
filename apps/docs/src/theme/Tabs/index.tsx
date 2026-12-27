@@ -43,21 +43,26 @@ function useOldAddress(values: string[]) {
 function TabSet(props: Props) {
   const { selectedValue, selectValue, tabValues } = useTabs(props);
   const { blockElementScrollPositionUntilNextRender } = useScrollPositionBlocker();
-  const { hash, pathname } = useLocation();
+  const { hash, pathname, search } = useLocation();
   const id = useId();
   const tabs = useRef(new Map<string, HTMLButtonElement | null>());
   const panels = useRef<HTMLDivElement>(null);
   const items = React.Children.toArray(props.children) as ReactElement<TabItemProps>[];
 
-  /* A link to a heading in the other tab opens that tab, then goes to the heading. */
+  /* A link to a heading in the other tab opens that tab, then goes to the heading. The address can
+     also name a tab that the heading was in before. */
   const select = useRef(selectValue);
   select.current = selectValue;
+  const askedTab = useRef<string | null>(null);
+  askedTab.current = new URLSearchParams(search).get('tab');
   useOldAddress(tabValues.map(({ value }) => value));
   useEffect(() => {
     if (!hash || !panels.current) return undefined;
     const own = Array.from(panels.current.children) as HTMLElement[];
     const panel = own.find((candidate) => isWithHeading(candidate, hash));
-    if (!panel?.hidden || !panel.dataset.tab) return undefined;
+    if (!panel?.dataset.tab) return undefined;
+    const isInAnotherTab = askedTab.current !== null && getTab(askedTab.current) !== panel.dataset.tab;
+    if (!panel.hidden && !isInAnotherTab) return undefined;
     select.current(panel.dataset.tab);
     const frame = requestAnimationFrame(() =>
       document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(),
@@ -124,6 +129,7 @@ function TabSet(props: Props) {
           <div
             key={item.props.value}
             role="tabpanel"
+            className="docs-flow"
             id={`${id}-${item.props.value}-panel`}
             aria-labelledby={`${id}-${item.props.value}`}
             data-tab={item.props.value}

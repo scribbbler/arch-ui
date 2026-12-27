@@ -33,20 +33,20 @@ export function StayCard({ stay, isSaved, onSave, level = 3 }: StayCardProps) {
           <StayPicture stay={stay} />
         </AspectRatioBox>
         <CardBody>
-          <Stack gap="spacing-component-sm">
-            <Inline justify="space-between" align="start" wrap={false} gap="spacing-component-sm">
+          <Stack gap="spacing-component-small">
+            <Inline justify="space-between" align="start" wrap={false} gap="spacing-component-small">
               <Heading level={level} size="xsmall">
                 {stay.name}
               </Heading>
-              <Rating isCompact value={stay.rating} size="sm" />
+              <Rating isCompact value={stay.rating} size="small" />
             </Inline>
             <Paragraph size="small" color="color-text-subtle">
               {stay.kind} in {getStop(stay.stop).name}, sleeps {stay.sleeps}
             </Paragraph>
-            <Inline justify="space-between" gap="spacing-component-sm">
+            <Inline justify="space-between" gap="spacing-component-small">
               <Tag
                 icon={
-                  <Icon size="sm">
+                  <Icon size="small">
                     <DirectionsWalkIcon />
                   </Icon>
                 }
@@ -56,11 +56,10 @@ export function StayCard({ stay, isSaved, onSave, level = 3 }: StayCardProps) {
           </Stack>
         </CardBody>
       </Card>
-      <Box position="absolute" top="spacing-component-md" end="spacing-component-md">
+      <Box position="absolute" top="spacing-component-medium" end="spacing-component-medium">
         <Button
           kind="secondary"
           shape="circle"
-          size="compact"
           hasBackground
           isSelected={isSaved}
           aria-label={`Save ${stay.name}`}

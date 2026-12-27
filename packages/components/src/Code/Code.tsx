@@ -1,14 +1,14 @@
 import { forwardRef, type CSSProperties, type ReactNode } from "react";
 import "./Code.css";
 
-type CodeSize = "code-md" | "code-sm";
+type CodeSize = "small" | "xsmall";
 
 export interface CodeProps {
   /** When true, renders as a block-level pre+code element. Default: false. */
   block?: boolean;
   /** Optional language hint for the code content. Sets data-language attribute. */
   language?: string;
-  /** Typography scale size. Default: 'code-md'. */
+  /** Typography scale size. Default: 'small'. */
   size?: CodeSize;
   /** Code content. */
   children?: ReactNode;
@@ -17,8 +17,8 @@ export interface CodeProps {
 }
 
 const SIZE_TOKEN_MAP: Record<CodeSize, string> = {
-  "code-md": "typography-scale-code-md",
-  "code-sm": "typography-scale-code-sm",
+  "small": "typography-scale-code-small",
+  "xsmall": "typography-scale-code-xsmall",
 };
 
 const Code = forwardRef<HTMLElement, CodeProps>(
@@ -26,7 +26,7 @@ const Code = forwardRef<HTMLElement, CodeProps>(
     {
       block = false,
       language,
-      size = "code-md",
+      size = "small",
       className,
       children,
       ...rest

@@ -183,7 +183,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       {closeable && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-toast__close"
           aria-label={mergedLabels.dismiss}

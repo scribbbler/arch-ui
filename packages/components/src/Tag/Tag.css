@@ -21,32 +21,32 @@
 
 /* ─── Sizes ───────────────────────────────────────────────────────────────────── */
 
-.superui-tag--xs {
+.superui-tag--xsmall {
   height: var(--tag-height-xsmall);
   padding-inline: var(--tag-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
 }
 
-.superui-tag--sm {
+.superui-tag--small {
   height: var(--tag-height-small);
   padding-inline: var(--tag-padding-x-small);
   font-size: var(--typography-scale-label-small-font-size);
 }
 
-.superui-tag--md {
+.superui-tag--medium {
   height: var(--tag-height-medium);
   padding-inline: var(--tag-padding-x-medium);
   font-size: var(--typography-scale-label-small-font-size);
 }
 
-.superui-tag--lg {
+.superui-tag--large {
   height: var(--tag-height-large);
   padding-inline: var(--tag-padding-x-large);
   font-size: var(--typography-scale-label-medium-font-size);
 }
 
-.superui-tag--md,
-.superui-tag--lg {
+.superui-tag--medium,
+.superui-tag--large {
   gap: var(--tag-gap-large);
   border-radius: var(--tag-radius-large);
 }
@@ -141,7 +141,7 @@
    gives it an edge, and gray gets the strongest text. */
 .superui-tag--on-photo {
   border-color: transparent;
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-medium);
 }
 
 /* No shadow shows on black, so a dark tag has a thin edge there, as FloatingButton has. */
@@ -295,13 +295,13 @@
   block-size: var(--size-icon-xsmall);
 }
 
-.superui-tag:is(.superui-tag--md, .superui-tag--lg) .superui-tag__icon > svg,
-.superui-tag:is(.superui-tag--md, .superui-tag--lg) .superui-tag__remove.superui-tag__remove svg {
+.superui-tag:is(.superui-tag--medium, .superui-tag--large) .superui-tag__icon > svg,
+.superui-tag:is(.superui-tag--medium, .superui-tag--large) .superui-tag__remove.superui-tag__remove svg {
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
 }
 
-.superui-tag.superui-tag--lg .superui-tag__icon > svg {
+.superui-tag.superui-tag--large .superui-tag__icon > svg {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
 }

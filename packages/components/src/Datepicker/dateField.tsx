@@ -11,8 +11,8 @@ import type { DatepickerLabels } from './Datepicker.labels';
 
 /** The skeleton is as tall as the field it stands for. */
 export const skeletonHeights = {
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -21,7 +21,7 @@ export function getStatus({ loading, complete, incomplete }: { loading?: boolean
   if (!loading && !complete && !incomplete) return null;
   return (
     <span className="superui-datepicker__trailing-icon" aria-hidden="true">
-      {loading ? <Spinner size="xs" /> : complete ? <CheckCircleIcon filled /> : <CancelIcon filled />}
+      {loading ? <Spinner size="xsmall" /> : complete ? <CheckCircleIcon filled /> : <CancelIcon filled />}
     </span>
   );
 }
@@ -38,8 +38,8 @@ interface ApplyBarProps {
 export function ApplyBar({ labels, isReady, onCancel, onApply }: ApplyBarProps) {
   return (
     <div className="superui-datepicker__apply">
-      <Button kind="tertiary" size="compact" onClick={onCancel}>{labels.cancel}</Button>
-      <Button size="compact" disabled={!isReady} onClick={onApply}>{labels.apply}</Button>
+      <Button kind="tertiary" size="small" onClick={onCancel}>{labels.cancel}</Button>
+      <Button size="small" disabled={!isReady} onClick={onApply}>{labels.apply}</Button>
     </div>
   );
 }

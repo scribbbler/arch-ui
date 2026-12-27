@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     numPages: { control: 'number' },
     currentPage: { control: 'number' },
-    size: { control: 'select', options: ['sm', 'md'] },
+    size: { control: 'select', options: ['small', 'medium'] },
   },
 } satisfies Meta<typeof PageControl>;
 
@@ -31,7 +31,7 @@ export const FivePages: Story = {
   args: {
     numPages: 5,
     currentPage: 2,
-    size: 'md',
+    size: 'medium',
     onChange: () => {},
   },
   render: function Render(args) {
@@ -54,10 +54,10 @@ export const Disabled: Story = {
 
 /** It keeps the page itself, and stays the same when the theme changes. */
 export const LargeOnADarkBackground: Story = {
-  args: { numPages: 5, size: 'lg', theme: 'dark', defaultPage: 2 },
+  args: { numPages: 5, size: 'large', theme: 'dark', defaultPage: 2 },
   decorators: [
     (StoryComponent) => (
-      <div data-theme="dark" style={{ inlineSize: 'fit-content', padding: 'var(--spacing-component-lg)', background: 'var(--color-background-default)' }}>
+      <div data-theme="dark" style={{ inlineSize: 'fit-content', padding: 'var(--spacing-component-large)', background: 'var(--color-background-default)' }}>
         <StoryComponent />
       </div>
     ),

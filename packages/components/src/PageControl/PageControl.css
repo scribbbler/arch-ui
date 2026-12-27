@@ -9,8 +9,8 @@
   gap: var(--page-control-gap);
   inline-size: fit-content;
   padding-block: var(--spacing-control-gap);
-  padding-inline: var(--spacing-component-md);
-  border-radius: var(--radius-component-lg);
+  padding-inline: var(--spacing-component-medium);
+  border-radius: var(--radius-component-large);
 }
 
 /* ─── Background protection kind ───────────────────────────────────────────── */
@@ -77,31 +77,31 @@
 
 /* ─── Medium size ──────────────────────────────────────────────────────────── */
 
-.superui-page-control--md .superui-page-control__dot {
+.superui-page-control--medium .superui-page-control__dot {
   inline-size: var(--size-mark-small);
   block-size: var(--size-mark-small);
 }
 
 /* ─── Small size ───────────────────────────────────────────────────────────── */
 
-.superui-page-control--sm .superui-page-control__dot {
+.superui-page-control--small .superui-page-control__dot {
   inline-size: var(--size-mark-xsmall);
   block-size: var(--size-mark-xsmall);
 }
 
-.superui-page-control--sm {
+.superui-page-control--small {
   gap: var(--spacing-control-gap-small);
 }
 
 /* ─── Large size ───────────────────────────────────────────────────────────── */
 
-.superui-page-control--lg .superui-page-control__dot {
+.superui-page-control--large .superui-page-control__dot {
   inline-size: var(--page-control-dot-size-large);
   block-size: var(--page-control-dot-size-large);
 }
 
 /* The small dots at the ends grow along. */
-.superui-page-control--lg .superui-page-control__dot--end[class] {
+.superui-page-control--large .superui-page-control__dot--end[class] {
   inline-size: var(--page-control-dot-size);
   block-size: var(--page-control-dot-size);
 }

@@ -91,7 +91,7 @@ describe('Button — on a photo', () => {
   it.each(['tertiary', 'minimal', 'dangerTertiary'] as const)('gives %s a solid background', (kind) => {
     render(<Button kind={kind} hasBackground>Share</Button>);
     expect(getStyle(button(), 'background-color')).toBe('var(--color-background-default)');
-    expect(getStyle(button(), 'box-shadow')).toBe('var(--shadow-component-md)');
+    expect(getStyle(button(), 'box-shadow')).toBe('var(--shadow-component-medium)');
   });
 
   it('keeps the fill of the others', () => {

@@ -16,7 +16,7 @@ import { Link } from '../../../../packages/components/src/Link';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 <PageHeader />
@@ -25,7 +25,7 @@ export const Demo = ({children}) => (
 <TabItem value="usage" label="Usage" default>
 
 <Demo>
-  <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-xlarge)'}}>
     <AiMessage from="person">What do I need for the Berlin trip?</AiMessage>
     <AiMessage name="Help assistant" sources={<AiSourceList items={[{title: 'Trip plan', href: '#trip-plan', detail: 'Shared by Omar Haddad'}]} />} actions={<AiFeedback />}>
       <p>You leave on Monday at 9:15, and the meeting starts at 14:00. <AiSource number={1} title="Trip plan" href="#trip-plan" /></p>
@@ -59,7 +59,7 @@ A person's message can also be Sending or Failed.
 ### Thinking and streaming
 
 <Demo>
-  <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-xlarge)'}}>
     <AiMessage name="Help assistant" status="thinking" isAnnounced={false} />
     <AiMessage name="Help assistant" status="streaming" isAnnounced={false}>You leave on Monday at 9:15, and the meeting</AiMessage>
   </div>
@@ -70,7 +70,7 @@ A person's message can also be Sending or Failed.
 Say what happened, and let people try again without typing.
 
 <Demo>
-  <div style={{display: 'grid', gap: 'var(--spacing-component-xl)'}}>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-xlarge)'}}>
     <AiMessage from="person" status="failed" onRetry={() => {}} isAnnounced={false}>What do I need for the Berlin trip?</AiMessage>
     <AiMessage name="Help assistant" status="failed" onRetry={() => {}} isAnnounced={false} />
   </div>

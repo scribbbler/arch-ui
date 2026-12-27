@@ -49,7 +49,7 @@ export function Thread({ name, messages, isTyping, onSend, onRetry }: ThreadProp
               </Paragraph>
             </div>
             {message.state === 'failed' ? (
-              <Inline gap="spacing-component-xs">
+              <Inline gap="spacing-component-xsmall">
                 <ErrorIcon filled size={16} color="var(--color-text-danger)" />
                 <Paragraph as="span" size="small" color="color-text-danger">
                   Not sent

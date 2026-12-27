@@ -10,9 +10,11 @@ import { register } from 'tsx/cjs/api';
 
 import { WITHOUT_DRAWING, listDrawings, listFiles } from './anatomy.js';
 import { GUIDE_PAGES, getPageComponents } from './component-groups.js';
-import { lookUp } from './css-values.js';
+import { listTokens, lookUp } from './css-values.js';
 import { DOCS } from './front-matter.js';
-import { MEASUREMENTS, readValues } from './measurements.js';
+import { readManifests } from './components.js';
+import { MEASUREMENTS, TABLE_TITLE, readSizes, readValues } from './measurements.js';
+import { readSections } from './page-text.js';
 import { PAIRS } from './pairs.js';
 
 /* The components run from their source, as on the site: with the React of the site, and no styles. */
@@ -95,10 +97,21 @@ const { default: React, act } = await import('react');
 /* tsx reads the settings of this app only, so it wants React by its name in files from elsewhere. */
 globalThis.React = React;
 const { createRoot } = await import('react-dom/client');
+/* Only a running site has this one. A drawing uses it for the address of its photo. */
+const Module = require('node:module');
+const findFile = Module._resolveFilename;
+Module._resolveFilename = (name, ...rest) => (name === '@docusaurus/useBaseUrl' ? name : findFile(name, ...rest));
+require.cache['@docusaurus/useBaseUrl'] = {
+  id: '@docusaurus/useBaseUrl',
+  loaded: true,
+  exports: { __esModule: true, default: (address) => address },
+};
 /* tsx turns the code of this app into CommonJS. */
 const load = (file) => require(path.join(import.meta.dirname, '../src', file));
+const { default: Anatomy } = load('components/Anatomy/Anatomy.tsx');
 const { findPart } = load('components/Anatomy/findPart.ts');
-const { keepApart } = load('components/Anatomy/keepApart.ts');
+const { partOutlines, placeLabels } = load('components/Anatomy/placeLabels.ts');
+const { listParts, listRows, numberParts } = load('components/Anatomy/listParts.ts');
 
 const drawn = listDrawings();
 const pages = readdirSync(path.join(import.meta.dirname, '../docs/components'))
@@ -118,26 +131,160 @@ async function findMissing(show, parts) {
   return missing;
 }
 
-test('the outlines of two parts that are close never touch', () => {
-  const title = { left: 0, top: 4, right: 60, bottom: 20 };
-  const text = { left: 0, top: 24, right: 110, bottom: 40 };
-  const grow = ({ left, top, right, bottom }) => ({
-    left: left - 3,
-    top: top - 7,
-    right: right + 3,
-    bottom: bottom + 3,
+const COMPONENT = { left: 200, top: 100, right: 400, bottom: 180 };
+const SPACE = { reach: 24, air: 6, rowGap: 16, columnGap: 6 };
+const place = (items) => placeLabels(items, COMPONENT, SPACE);
+/** The points that a line goes through. */
+const getPoints = (line) => line.match(/[\d.]+ [\d.]+/g).map((point) => point.split(' ').map(Number));
+
+test('a line is straight, and goes from the middle of its part to its name', () => {
+  const rect = { left: 220, top: 130, right: 240, bottom: 150 };
+  const label = { rect, pointer: 'line', width: 60, height: 16 };
+  assert.deepEqual(place([{ ...label, side: 'bottom' }]), [
+    { x: 230, y: 210, line: 'M230 150L230 204', isBent: false },
+  ]);
+  assert.deepEqual(place([{ ...label, side: 'start' }]), [{ x: 170, y: 140, line: 'M220 140L176 140', isBent: false }]);
+});
+
+test('the names of small parts that are close move apart, and their lines stay straight', () => {
+  const make = (left) => ({
+    rect: { left, top: 130, right: left + 24, bottom: 150 },
+    side: 'bottom',
+    pointer: 'line',
+    width: 70,
+    height: 16,
   });
-  const above = keepApart(grow(title), title, [text]);
-  const below = keepApart(grow(text), text, [title]);
-  assert.ok(above.bottom < below.top, 'one above the other');
-  assert.ok(above.bottom > title.bottom && below.top < text.top, 'the letters stay inside');
+  const [first, second, third] = place([make(220), make(280), make(340)]);
+  assert.ok(second.x - first.x >= 86 && third.x - second.x >= 86, 'the names have room between them');
+  for (const [index, { line, isBent }] of [first, second, third].entries()) {
+    const [from, to] = getPoints(line);
+    assert.equal(from[0], to[0], 'the line is straight');
+    assert.equal(from[0], 232 + index * 60, 'and still starts at its part');
+    assert.equal(isBent, false);
+  }
+});
 
-  const name = { left: 0, top: 0, right: 60, bottom: 16 };
-  const time = { left: 64, top: 0, right: 90, bottom: 16 };
-  assert.ok(keepApart(grow(name), name, [time]).right < keepApart(grow(time), time, [name]).left, 'side by side');
+test('the outlines of two lines of text have a gap, and others stay as they are', () => {
+  const box = (left, top, right, bottom) => ({ left, top, right, bottom });
+  const title = box(10, 10.5, 90, 30.5);
+  assert.deepEqual(partOutlines([title, box(10, 28.5, 90, 48.5)], 2), [
+    box(10, 10.5, 90, 28.5),
+    box(10, 31.5, 90, 48.5),
+  ]);
+  for (const other of [box(100, 28.5, 120, 48.5), box(20, 12.5, 40, 20.5), box(10, 40.5, 90, 60.5), undefined]) {
+    assert.deepEqual(partOutlines([title, other], 2), [title, other], 'beside it, in it, further away or without one');
+  }
+});
 
-  const badge = { left: 50, top: -5, right: 70, bottom: 10 };
-  assert.deepEqual(keepApart(grow(name), name, [badge]), grow(name), 'one on top of the other stays');
+test('a part that holds other parts gets a bar as long as it is', () => {
+  const rect = { left: 210, top: 110, right: 390, bottom: 160 };
+  const [{ line, y }] = place([{ rect, side: 'start', pointer: 'bar', width: 60, height: 16 }]);
+  assert.deepEqual(getPoints(line), [
+    [188, 114],
+    [188, 156],
+  ]);
+  assert.equal(y, 135);
+});
+
+test('a size gets a bar with two ends, exactly as long as it is', () => {
+  const rect = { left: 200, top: 100, right: 400, bottom: 180 };
+  const [{ line, y }] = place([{ rect, side: 'start', pointer: 'measure', width: 60, height: 32 }]);
+  const points = getPoints(line).map(([, along]) => along);
+  assert.deepEqual([Math.min(...points), Math.max(...points)], [100.5, 179.5], 'the line is one pixel wide');
+  assert.equal(y, 140);
+});
+
+test('the line of a narrow space moves only as far as it has to, and stays in the space', () => {
+  const make = (left, width) => ({
+    rect: { left, top: 100, right: left + 24, bottom: 180 },
+    side: 'bottom',
+    pointer: 'line',
+    isSliding: true,
+    width,
+    height: 32,
+  });
+  assert.equal(getPoints(place([make(300, 70)])[0].line)[0][0], 312, 'a space with room keeps its line in the middle');
+  const spaces = [make(200, 75), make(260, 123), make(376, 75)];
+  for (const [index, { line, isBent }] of place(spaces).entries()) {
+    const [[from], [to]] = getPoints(line);
+    assert.ok(!isBent && from === to, 'the line is straight');
+    assert.ok(from > spaces[index].rect.left && from < spaces[index].rect.right, 'and begins in its space');
+  }
+});
+
+test('the table has the parts of all drawings in the order people see them', () => {
+  const { default: drawings } = load('anatomy/dialog.tsx');
+  assert.deepEqual(
+    listParts(drawings).map(({ name }) => name),
+    [
+      'Overlay',
+      'Heading area',
+      'Picture',
+      'Icon',
+      'Title',
+      'Body',
+      'Button area',
+      'Cancel button',
+      'Alternative button',
+      'Confirm button',
+    ],
+  );
+});
+
+test('what a part can be comes after it in the table, as its options', () => {
+  const icon = { name: 'Icon', side: 'start' };
+  const words = [
+    { name: 'Label', side: 'start' },
+    { name: 'Arrow', side: 'end' },
+  ];
+  const drawings = [
+    {
+      parts: [
+        { name: 'Start', side: 'start' },
+        { name: 'Label', side: 'top' },
+        { name: 'End', side: 'end' },
+      ],
+    },
+    { columns: { start: 'Start', end: 'End' }, parts: [icon, ...words] },
+  ];
+  assert.deepEqual(
+    listRows(drawings).map(({ part, isOption }) => `${isOption ? '- ' : ''}${part.name}`),
+    ['Start', '- Icon', 'Label', 'End', '- Arrow'],
+  );
+  assert.ok(!listRows([{ columns: { start: 'Before', end: 'After' }, parts: [icon] }])[0].isOption);
+});
+
+for (const [file, name] of [
+  ['Type', 'introParts'],
+  ['Type', 'hierarchyParts'],
+  ['Spacing', 'spacingParts'],
+  ['Grid', 'gridParts'],
+]) {
+  test(`${name}: a picture without required and optional parts has no words about that`, async () => {
+    const drawings = load(`components/Figures/${file}Figures.tsx`)[name];
+    const table = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(table);
+    await act(async () => root.render(React.createElement(Anatomy, { title: 'A picture', drawings })));
+    const cells = [...table.querySelectorAll('th, td')].map(({ textContent }) => textContent);
+    const labels = [...table.querySelectorAll('.docs-anatomy__label')].map(({ textContent }) => textContent);
+    const missing = drawings.flatMap(({ parts }) => parts).filter((part) => !findPart(table, part).length);
+    await act(async () => root.unmount());
+    table.remove();
+    assert.deepEqual(missing, [], 'not found in the drawing');
+    assert.ok(cells.length > 4 && cells.every(Boolean), 'a cell of the table is empty');
+    assert.equal(labels.length, drawings.flatMap(({ parts }) => parts).length, 'every part has its name');
+    assert.ok(![...cells, ...labels].some((words) => /required|optional/i.test(words)), cells.join(' | '));
+  });
+}
+
+test('a part that is neither required nor optional has a color too', () => {
+  const look = readFileSync(path.join(import.meta.dirname, '../src/components/Anatomy/look.css'), 'utf8');
+  assert.match(look.match(/^\.docs-anatomy \{[\s\S]*?^\}/m)[0], /--docs-anatomy-mark: var\(--docs-anatomy-size\)/);
+});
+
+test('a number stands for one name, and only for a name in the picture', () => {
+  const numbers = numberParts([{ name: 'Container' }, { name: 'Icon', side: 'start' }, { name: 'Label', side: 'end' }]);
+  assert.deepEqual(Object.fromEntries(numbers), { Icon: 1, Label: 2 });
 });
 
 test('every component page has a drawing of its parts, or a reason why not', () => {
@@ -159,19 +306,25 @@ for (const page of drawn) {
   test(`${page}: its parts are really there`, async () => {
     const { default: drawings } = load(`anatomy/${page}.tsx`);
     const uses = new Map();
-    for (const { caption, show, real, parts } of drawings) {
-      assert.ok(drawings.length === 1 || caption, 'with more than one drawing, each needs a caption');
+    assert.ok(drawings.length === 1 || drawings.every(({ caption }) => caption), 'two in one picture need a caption');
+    assert.equal(new Set(drawings.map(({ scale }) => scale)).size, 1, 'all drawings of a page have one scale');
+    for (const { show, real, parts, darkPart } of drawings) {
       assert.equal(
         new Set(parts.map(({ name }) => name)).size,
         parts.length,
         'two parts of one drawing have the same name',
       );
-      for (const { name, use } of parts) {
+      for (const { name, use, need, side } of parts) {
+        assert.ok(['required', 'optional'].includes(need), `${name}: say if it is required or optional`);
+        assert.ok(name !== 'Container' || !side, 'the container is always there, so it is only in the table');
         assert.match(use, /^[A-Z].*\.$/, `${name}: say what it is for in a sentence`);
         assert.equal(uses.get(name) ?? use, use, `${name} is for the same thing in every drawing of a page`);
         uses.set(name, use);
       }
-      assert.deepEqual(await findMissing(show, parts), [], 'not found in the drawing');
+      /* A part without a name in the picture can be in the real component only. */
+      const named = real ? parts.filter(({ side }) => side) : parts;
+      const looked = darkPart ? [...named, { name: 'The dark part', find: darkPart }] : named;
+      assert.deepEqual(await findMissing(show, looked), [], 'not found in the drawing');
       if (real) assert.deepEqual(await findMissing(real, parts), [], 'not found in the real component');
     }
   });
@@ -179,8 +332,16 @@ for (const page of drawn) {
 
 /* ─── Measurements ───────────────────────────────────────────────────────────── */
 
+/** The title and the text of a component page. */
+function readPage(page) {
+  const [, head, content] = readFileSync(path.join(DOCS, 'components', `${page}.mdx`), 'utf8').match(
+    /^---\n([\s\S]*?)\n---\n([\s\S]*)$/,
+  );
+  return { title: head.match(/^title: "?(.+?)"?$/m)[1], content };
+}
+
 /** Every cell of the tables of sizes on a page: the element, the property and the value. */
-function readSizes(page, folders) {
+function readTables(page, folders) {
   const source = readFileSync(path.join(DOCS, 'components', `${page}.mdx`), 'utf8');
   const tables = [...source.matchAll(/<SpecTable\b([\s\S]*?)\/>/g)];
   return tables.flatMap(([, settings]) => {
@@ -205,7 +366,10 @@ const getClasses = (find) => find.match(/\.[\w-]+/g) ?? [];
 const isSameElement = (find, other) =>
   getLast(find) === getLast(other) && getClasses(other).every((name) => getClasses(find).includes(name));
 
-for (const page of listFiles(MEASUREMENTS)) {
+const measuredPages = listFiles(MEASUREMENTS);
+const pagesWithSizes = measuredPages.filter((page) => readSizes(page).length);
+
+for (const page of measuredPages.filter((each) => !pagesWithSizes.includes(each))) {
   const { measures, show } = load(`measurements/${page}.tsx`).default;
 
   test(`the sizes on the page ${page} are of parts that the component has`, async () => {
@@ -214,12 +378,65 @@ for (const page of listFiles(MEASUREMENTS)) {
   });
 
   test(`the drawing on the page ${page} agrees with its table of sizes`, () => {
-    const sizes = readSizes(page, getPageComponents(page)).filter(({ text }) => text);
+    const sizes = readTables(page, getPageComponents(page)).filter(({ text }) => text);
     const values = readValues(page);
     measures.forEach(({ name, find, property }, index) => {
       const same = sizes.filter((size) => isSameElement(find, size.find) && isSameProperty(property, size.property));
       for (const size of same) assert.equal(values[index].text, size.text, `${name}: ${size.find}`);
     });
+  });
+}
+
+for (const page of pagesWithSizes) {
+  const { sizes, measures, show, sample } = load(`measurements/${page}.tsx`).default;
+  const { title, content } = readPage(page);
+
+  test(`the page ${page} shows every size that the component has, from small to large`, () => {
+    assert.deepEqual(readSizes(page), sizes, 'the build reads the same list as the drawing');
+    const known = readManifests().find(({ manifest }) => manifest.name === title).manifest.props.size.type;
+    assert.deepEqual(
+      sizes.map(({ value }) => value),
+      [...known.matchAll(/'([^']+)'/g)].map(([, value]) => value),
+    );
+    const names = [...sizes.map(({ name }) => name), TABLE_TITLE];
+    const headings = readSections(content).map((section) => section.title);
+    assert.deepEqual(
+      names.filter((name) => headings.includes(name)),
+      [],
+      'a heading of the page has the name of a size',
+    );
+    assert.ok(new Set(names).size === names.length);
+  });
+
+  test(`every size on the page ${page} has all its numbers, and the component has the parts`, async () => {
+    for (const size of sizes) {
+      const parts = measures.map((measure) => ({ ...measure, find: measure.find.replaceAll('{size}', size.value) }));
+      assert.deepEqual(
+        await findMissing(() => show(size.value), parts),
+        [],
+        `${size.name}: these are not in the component`,
+      );
+      assert.deepEqual(await findMissing(() => sample(size), [{ name: 'the row', find: '*' }]), []);
+      const values = readValues(page, undefined, size.value);
+      assert.deepEqual(
+        values.map(({ name }) => name),
+        measures.map(({ name }) => name),
+      );
+      for (const { name, text, tokens } of values) {
+        assert.match(text, /^\d+px$/, `${size.name}: ${name}`);
+        assert.ok(tokens.length, `${size.name}: ${name} comes from a token`);
+      }
+    }
+    const related = new Set(listTokens(getPageComponents(page)).map(({ name }) => name));
+    const shown = sizes.flatMap(({ value }) => readValues(page, undefined, value).flatMap(({ tokens }) => tokens));
+    assert.deepEqual(
+      shown.filter((name) => !related.has(name)),
+      [],
+      'the table has no names, so Related tokens has all of them',
+    );
+    const names = measures.map(({ name }) => name);
+    for (const { under } of measures)
+      assert.ok(!under || names.includes(under), `there is no "${under}" to stand under`);
   });
 }
 

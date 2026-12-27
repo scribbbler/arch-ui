@@ -22,41 +22,41 @@
       }
     },
     "component": {
-      "xs": {
+      "xsmall": {
         "$value": "{spacing.4}",
         "$type": "dimension"
       },
-      "sm": {
+      "small": {
         "$value": "{spacing.8}",
         "$type": "dimension"
       },
-      "md": {
+      "medium": {
         "$value": "{spacing.12}",
         "$type": "dimension"
       },
-      "lg": {
+      "large": {
         "$value": "{spacing.16}",
         "$type": "dimension"
       },
-      "xl": {
+      "xlarge": {
         "$value": "{spacing.24}",
         "$type": "dimension"
       }
     },
     "inline": {
-      "xs": {
+      "xsmall": {
         "$value": "{spacing.2}",
         "$type": "dimension"
       },
-      "sm": {
+      "small": {
         "$value": "{spacing.4}",
         "$type": "dimension"
       },
-      "md": {
+      "medium": {
         "$value": "{spacing.8}",
         "$type": "dimension"
       },
-      "lg": {
+      "large": {
         "$value": "{spacing.12}",
         "$type": "dimension",
         "$extensions": {

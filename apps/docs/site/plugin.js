@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { createAgentExample } from './agent-example.js';
 import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getParentLabel } from './component-groups.js';
 import { SOURCE } from './components.js';
 import { createExampleEntries, findPage, readExamples } from './examples.js';
@@ -96,7 +95,7 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
 
       const components = listComponents(pages);
       await actions.createData('components.json', components);
-      await actions.createData('home.json', createHomeData(pages, components));
+      await actions.createData('home.json', createHomeData(components));
       await actions.createData('search.json', [...createSearchEntries(pages), ...createExampleEntries()]);
 
       /* The code is large, so it is apart: a page asks for it when someone opens it. */
@@ -128,7 +127,6 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
       }
 
       files = createLlmsFiles(pages, siteUrl);
-      await actions.createData('agent-example.json', createAgentExample(files));
 
       const list = (found) => found.map(({ page }) => page).join(', ');
       const lost = components.filter(({ group }) => group === 'More');

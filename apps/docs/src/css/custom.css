@@ -158,11 +158,11 @@
   --ifm-heading-color: var(--color-text-default);
   --ifm-background-color: var(--color-background-default);
   --ifm-background-surface-color: var(--color-surface-base);
-  --ifm-code-font-size: var(--typography-scale-code-md-font-size);
+  --ifm-code-font-size: var(--typography-scale-code-small-font-size);
   --ifm-code-background: var(--color-background-subtle);
-  --ifm-code-border-radius: var(--radius-component-sm);
+  --ifm-code-border-radius: var(--radius-component-small);
   --ifm-pre-background: var(--color-background-default);
-  --ifm-pre-border-radius: var(--radius-component-lg);
+  --ifm-pre-border-radius: var(--radius-component-large);
   --ifm-table-border-color: var(--color-border-default);
   --ifm-table-stripe-background: transparent;
   --ifm-toc-border-color: var(--color-border-divider);
@@ -228,7 +228,7 @@ button.clean-btn:focus-visible,
 .navbar__link--active {
   text-decoration: underline;
   text-decoration-thickness: var(--border-width-strong);
-  text-underline-offset: var(--spacing-component-sm);
+  text-underline-offset: var(--spacing-component-small);
 }
 
 .navbar__brand {
@@ -243,11 +243,11 @@ button.clean-btn:focus-visible,
 .docs-search-button {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   min-block-size: var(--size-control-small);
-  padding-inline: var(--spacing-component-md);
+  padding-inline: var(--spacing-component-medium);
   border: var(--border-width-control) solid var(--color-border-control);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background: var(--color-background-default);
   color: var(--color-text-default);
   font: inherit;
@@ -278,7 +278,7 @@ button.clean-btn:focus-visible,
 .navbar a.navbar__link--active {
   text-decoration: underline;
   text-decoration-thickness: var(--border-width-strong);
-  text-underline-offset: var(--spacing-component-sm);
+  text-underline-offset: var(--spacing-component-small);
 }
 
 /* ─── Side menu and "On this page" ───────────────────────────────────────────── */
@@ -300,7 +300,7 @@ button.clean-btn:focus-visible,
 }
 
 .table-of-contents li {
-  margin-block: var(--spacing-component-md);
+  margin-block: var(--spacing-component-medium);
 }
 
 .table-of-contents__link:hover,
@@ -320,30 +320,124 @@ button.clean-btn:focus-visible,
 
 /* ─── The text of a page ─────────────────────────────────────────────────────── */
 
-/* Docusaurus makes a heading smaller inside a tab. Here it is the same everywhere. The headings
-   in our examples keep their own size. */
-.markdown h2:not([class*='superui-'], .superui-ai-message *),
-.markdown > h2 {
-  margin-block: var(--spacing-layout-section-gap) var(--spacing-component-lg);
-  font-size: var(--typography-scale-heading-small-font-size);
-  line-height: var(--typography-scale-heading-small-line-height);
+/* The space on a page has three sizes, and nothing else:
+     heading   from a heading to what is below it, also to another heading
+     block     between two things in the same section, like a text and a table
+     section   before the next heading, and after the last thing on the page
+   Only the rules here set it. A part of a page has no space of its own around it, so leave
+   `margin-block` out of a new one. site/spacing.test.mjs looks for that. */
+:root {
+  --docs-space-heading: var(--spacing-component-large);
+  --docs-space-block: var(--spacing-layout-content-gap);
+  --docs-space-section: var(--spacing-layout-section-gap);
 }
 
-.markdown h3:not([class*='superui-'], .superui-ai-message *),
-.markdown > h3 {
-  margin-block: var(--spacing-component-xl) var(--spacing-component-md);
-  font-size: var(--typography-scale-heading-xsmall-font-size);
-  line-height: var(--typography-scale-heading-xsmall-line-height);
+/* `docs-flow` is for a box with headings inside a page, like a tab. Only its children get the
+   space, so the live examples keep theirs. */
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > * {
+  margin-block: 0;
+}
+
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > * + *,
+.theme-doc-markdown.markdown > .docs-page-header {
+  margin-block-start: var(--docs-space-block);
+}
+
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > * + :where(h2, h3, h4, section.docs-flow, .docs-storybook-link) {
+  margin-block-start: var(--docs-space-section);
+}
+
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > :is(h2, h3, h4) + * {
+  margin-block-start: var(--docs-space-heading);
+}
+
+/* The names are as close to their title as a text is to its heading. */
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > .docs-names-title + * {
+  margin-block-start: var(--docs-space-heading);
+}
+
+/* A picture between two texts, without the room a line keeps for letters like g */
+:is(.theme-doc-markdown, .docs-flow) > img {
+  display: block;
+}
+
+.theme-doc-footer,
+.pagination-nav {
+  margin-block-start: var(--docs-space-section);
+}
+
+/* The type of a page. Every step comes from our typography tokens, so nothing here falls back to
+   Docusaurus. site/type.test.mjs looks for that. */
+:root {
+  --docs-font-h1: var(--typography-scale-display-medium-font-weight) var(--typography-scale-display-medium-font-size) /
+    var(--typography-scale-display-medium-line-height) var(--typography-family-heading);
+  --docs-font-h2: var(--typography-scale-heading-large-font-weight) var(--typography-scale-heading-large-font-size) /
+    var(--typography-scale-heading-large-line-height) var(--typography-family-heading);
+  --docs-font-h3: var(--typography-scale-heading-small-font-weight) var(--typography-scale-heading-small-font-size) /
+    var(--typography-scale-heading-small-line-height) var(--typography-family-heading);
+  --docs-font-h4: var(--typography-scale-heading-xsmall-font-weight) var(--typography-scale-heading-xsmall-font-size) /
+    var(--typography-scale-heading-xsmall-line-height) var(--typography-family-heading);
+  --docs-font-text: var(--typography-scale-paragraph-medium-font-weight) var(--typography-scale-paragraph-medium-font-size) /
+    var(--typography-scale-paragraph-medium-line-height) var(--typography-family-body);
+}
+
+@media (width < 600px) {
+  :root {
+    --docs-font-h1: var(--typography-scale-display-xsmall-font-weight) var(--typography-scale-display-xsmall-font-size) /
+      var(--typography-scale-display-xsmall-line-height) var(--typography-family-heading);
+    --docs-font-h2: var(--typography-scale-heading-medium-font-weight) var(--typography-scale-heading-medium-font-size) /
+      var(--typography-scale-heading-medium-line-height) var(--typography-family-heading);
+    --docs-font-h3: var(--typography-scale-heading-xsmall-font-weight) var(--typography-scale-heading-xsmall-font-size) /
+      var(--typography-scale-heading-xsmall-line-height) var(--typography-family-heading);
+    --docs-font-h4: var(--typography-weight-bold) var(--typography-scale-label-medium-font-size) /
+      var(--typography-scale-label-medium-line-height) var(--typography-family-heading);
+  }
+}
+
+/* Only the headings and the text of the page itself. An example keeps its own type. */
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > h2 {
+  font: var(--docs-font-h2);
+}
+
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > h3 {
+  font: var(--docs-font-h3);
+}
+
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > h4 {
+  font: var(--docs-font-h4);
+}
+
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > p:not([class*='superui-']),
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > :is(ul, ol):not([class]),
+.markdown .docs-page-header__instead,
+.markdown .docs-guidance__reason,
+.markdown :is(blockquote, .theme-admonition > div) > p,
+.markdown .docs-table :is(th, td):not([class]),
+.markdown .docs-anatomy__parts :is(th, td) {
+  font: var(--docs-font-text);
+}
+
+.markdown .docs-table th:not([class]) {
+  font-weight: var(--typography-weight-bold);
+}
+
+/* The column with the examples. They get the line height that an example has outside a table. */
+.markdown .docs-variants td:not([class]):nth-child(2) {
+  line-height: var(--ifm-line-height-base);
 }
 
 .docs-table {
-  margin-block-end: var(--spacing-component-xl);
   overflow-x: auto;
 }
 
 .docs-table > table {
   display: table;
   margin: 0;
+}
+
+/* Every size of a component and all its numbers. It has many columns, so they stand close. */
+.docs-value-table :is(th, td) {
+  padding-inline: var(--spacing-component-small);
 }
 
 /* Live examples stay below the top menu, the sidebar and open menus. Dialogs, menus and tooltips
@@ -369,7 +463,7 @@ main {
 .docs-variants__row {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 /* Room for the parts of a map that place themselves */
@@ -415,7 +509,7 @@ main {
 @media (width < 600px) {
   .docs-variants :is(th, td):not([class]):not(:last-child) {
     inline-size: 1%;
-    padding-inline-end: var(--spacing-component-sm);
+    padding-inline-end: var(--spacing-component-small);
   }
 
   .docs-variants :is(th, td):not([class]) {
@@ -437,8 +531,8 @@ table:not([class*='superui-']) th {
 }
 
 /* A link to a heading stops below the top menu. */
-.markdown :is(h2, h3)[id] {
-  scroll-margin-block-start: calc(var(--ifm-navbar-height) + var(--spacing-component-lg));
+.markdown :is(h2, h3, h4)[id] {
+  scroll-margin-block-start: calc(var(--ifm-navbar-height) + var(--spacing-component-large));
 }
 
 /* White, because green and red words are hard to read on gray. */
@@ -452,31 +546,9 @@ table:not([class*='superui-']) th {
   container-type: inline-size;
 }
 
-/* A thick line comes before a new part, a thin one before a part of that. */
-.theme-doc-markdown hr:not(.superui-divider) {
-  block-size: 0;
-  margin: 0;
-  border: 0;
-  background: var(--color-background-subtle);
-}
-
-.theme-doc-markdown hr:not(.superui-divider):has(+ h2) {
-  block-size: var(--size-8);
-  margin-block: var(--spacing-layout-section-gap);
-}
-
-.theme-doc-markdown hr:not(.superui-divider):has(+ h3) {
-  block-size: var(--size-2);
-  margin-block: var(--spacing-layout-edge);
-}
-
 .docs-readiness {
   display: grid;
-  gap: var(--spacing-component-xl);
-}
-
-.docs-storybook-link {
-  margin-block: var(--spacing-layout-section-gap) 0;
+  gap: var(--docs-space-block);
 }
 
 .docs-moved {
@@ -488,10 +560,6 @@ table:not([class*='superui-']) th {
 
 /* ─── Page header ────────────────────────────────────────────────────────────── */
 
-.docs-page-header {
-  margin-block: var(--spacing-component-xl);
-}
-
 .docs-page-header__eyebrow {
   margin: 0;
   color: var(--color-text-subtle);
@@ -502,14 +570,19 @@ table:not([class*='superui-']) th {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-sm) var(--spacing-component-md);
+  gap: var(--spacing-component-small) var(--spacing-component-medium);
 }
 
 /* `.markdown h1` of Docusaurus is stronger than one class. */
 .docs-page-header .docs-page-header__title:first-child {
+  min-inline-size: 0;
   margin: 0;
-  font-size: var(--typography-scale-heading-xxlarge-font-size);
-  line-height: var(--typography-scale-heading-xxlarge-line-height);
+  font: var(--docs-font-h1);
+  /* A word that is longer than the screen of a small phone breaks. Chrome gives a word with a capital
+     no hyphen by itself, so put a soft hyphen in such a title. */
+  hyphens: auto;
+  hyphenate-limit-chars: 18;
+  overflow-wrap: break-word;
 }
 
 .docs-page-header__status {
@@ -522,14 +595,14 @@ table:not([class*='superui-']) th {
 
 .docs-page-header__description {
   max-inline-size: var(--size-container-large);
-  margin-block: var(--spacing-component-lg) 0;
+  margin-block: var(--docs-space-heading) 0;
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
 .docs-page-header__instead {
   max-inline-size: var(--size-container-large);
-  margin-block: var(--spacing-component-sm) 0;
+  margin-block: var(--docs-space-block) 0;
   color: var(--color-text-subtle);
 }
 
@@ -537,8 +610,8 @@ table:not([class*='superui-']) th {
 
 .docs-tabs__list {
   display: flex;
-  gap: var(--spacing-component-xl);
-  margin-block-end: var(--spacing-component-xl);
+  gap: var(--spacing-component-xlarge);
+  margin-block-end: var(--docs-space-block);
   /* A line inside the row, so that the line of the open tab can cover it. */
   box-shadow: inset 0 calc(-1 * var(--border-width-divider)) 0 var(--color-border-divider);
 }
@@ -591,12 +664,16 @@ table:not([class*='superui-']) th {
   vertical-align: text-bottom;
 }
 
+/* The sample never stands alone at the end of a line. */
+.docs-color-value {
+  white-space: nowrap;
+}
+
 /* ─── A do and don't pair (src/components/Guidance.tsx) ──────────────────────── */
 
 .docs-guidance {
   display: grid;
-  gap: var(--spacing-component-xl);
-  margin-block: var(--spacing-component-xl);
+  gap: var(--docs-space-block);
 }
 
 @container (width >= 480px) {
@@ -610,7 +687,7 @@ table:not([class*='superui-']) th {
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   margin: 0;
 }
 
@@ -618,10 +695,10 @@ table:not([class*='superui-']) th {
   display: grid;
   place-content: center;
   min-inline-size: 0;
-  padding: var(--spacing-component-xl);
+  padding: var(--spacing-component-xlarge);
   border: var(--border-width-default) solid var(--color-border-default);
   border-block-end: var(--border-width-thick) solid var(--color-border-success);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
 }
 
 .docs-guidance__side--dont .docs-guidance__example {
@@ -631,10 +708,11 @@ table:not([class*='superui-']) th {
 .docs-guidance__label {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   margin: 0;
   color: var(--color-text-success);
   font-weight: var(--typography-emphasis-strong);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
 .docs-guidance__side--dont .docs-guidance__label {
@@ -650,14 +728,14 @@ table:not([class*='superui-']) th {
 .docs-card {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background: var(--color-surface-base);
-  box-shadow: var(--shadow-component-sm);
+  box-shadow: var(--shadow-component-small);
   transition: box-shadow var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 .docs-card:hover {
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-medium);
 }
 
 /* High contrast mode has no shadows. */
@@ -673,7 +751,7 @@ table:not([class*='superui-']) th {
 }
 
 .docs-card__text {
-  padding: var(--spacing-component-md) var(--spacing-component-lg) var(--spacing-component-lg);
+  padding: var(--spacing-component-medium) var(--spacing-component-large) var(--spacing-component-large);
 }
 
 .docs-card__title {
@@ -699,7 +777,7 @@ table:not([class*='superui-']) th {
 }
 
 .docs-card__description {
-  margin: var(--spacing-component-xs) 0 0;
+  margin: var(--spacing-component-xsmall) 0 0;
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -715,12 +793,12 @@ table:not([class*='superui-']) th {
 }
 
 .docs-search__form {
-  padding-inline: var(--spacing-component-xl);
+  padding-inline: var(--spacing-component-xlarge);
 }
 
 .docs-search__count {
-  margin: var(--spacing-component-md) 0 0;
-  padding-inline: var(--spacing-component-xl);
+  margin: var(--spacing-component-medium) 0 0;
+  padding-inline: var(--spacing-component-xlarge);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
 }
@@ -739,18 +817,18 @@ table:not([class*='superui-']) th {
 .docs-search__page,
 .docs-search__heading {
   display: block;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   color: var(--color-text-default);
   text-decoration: none;
 }
 
 .docs-search__page {
-  padding: var(--spacing-component-md);
+  padding: var(--spacing-component-medium);
 }
 
 .docs-search__heading {
-  margin-inline-start: var(--spacing-component-xl);
-  padding: var(--spacing-component-sm) var(--spacing-component-md);
+  margin-inline-start: var(--spacing-component-xlarge);
+  padding: var(--spacing-component-small) var(--spacing-component-medium);
   font-size: var(--typography-scale-paragraph-small-font-size);
 }
 
@@ -766,7 +844,7 @@ table:not([class*='superui-']) th {
 }
 
 .docs-search__section {
-  margin-inline-start: var(--spacing-component-sm);
+  margin-inline-start: var(--spacing-component-small);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
 }
@@ -778,22 +856,22 @@ table:not([class*='superui-']) th {
 }
 
 .docs-search__hint {
-  margin-block: 0 var(--spacing-component-sm);
+  margin-block: 0 var(--spacing-component-small);
 }
 
 /* ─── Footer ─────────────────────────────────────────────────────────────────── */
 
 .docs-footer {
   margin-block-start: var(--spacing-layout-section-gap);
-  padding-block: var(--spacing-component-xl) var(--spacing-layout-section-gap);
+  padding-block: var(--spacing-component-xlarge) var(--spacing-layout-section-gap);
   border-block-start: var(--border-width-divider) solid var(--color-border-divider);
 }
 
 .docs-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-md) var(--spacing-component-xl);
-  margin: 0 0 var(--spacing-component-lg);
+  gap: var(--spacing-component-medium) var(--spacing-component-xlarge);
+  margin: 0 0 var(--spacing-component-large);
   padding: 0;
   list-style: none;
 }
@@ -832,7 +910,7 @@ table:not([class*='superui-']) th {
 }
 
 .docs-external-link-icon {
-  margin-inline-start: var(--spacing-component-xs);
+  margin-inline-start: var(--spacing-component-xsmall);
   vertical-align: text-bottom;
 }
 
@@ -845,8 +923,7 @@ table:not([class*='superui-']) th {
 .superui-docs-help-assistant {
   block-size: var(--size-overlay-message);
   max-block-size: var(--size-overlay-max-height);
-  margin-block: var(--spacing-component-lg);
   overflow: hidden;
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
 }

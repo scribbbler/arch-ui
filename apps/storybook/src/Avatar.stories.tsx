@@ -21,6 +21,7 @@ type Story = StoryObj<typeof meta>;
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 export const XSmall: Story = {
+  name: 'XSmall',
   args: { size: 'xsmall', name: 'Alice Brown' },
 };
 
@@ -76,7 +77,7 @@ export const BrokenImage: Story = {
   },
 };
 
-const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)' } as const;
+const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)' } as const;
 
 export const NoName: Story = {
   render: () => (

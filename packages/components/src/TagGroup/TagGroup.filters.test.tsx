@@ -105,7 +105,7 @@ describe('TagGroup — the rest', () => {
 
   it('passes the size on and scrolls', () => {
     const { container } = render(<TagGroup tags={teams} size="large" overflow="scroll" />);
-    expect(container.querySelectorAll('.superui-tag--lg')).toHaveLength(3);
+    expect(container.querySelectorAll('.superui-tag--large')).toHaveLength(3);
     expect(screen.getByRole('group')).toHaveClass('superui-scroll-row');
   });
 

@@ -42,7 +42,7 @@
   background-color: var(--toggle-bg-off);
   border: var(--border-width-strong) solid var(--toggle-border-off);
   border-radius: var(--toggle-radius);
-  padding: var(--spacing-component-xs);
+  padding: var(--spacing-component-xsmall);
   transition:
     background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
     border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
@@ -122,71 +122,71 @@
   background-color: var(--color-icon-disabled);
 }
 
-/* ─── Size: md (default) ─────────────────────────────────────────────────────── */
+/* ─── Size: medium (default) ─────────────────────────────────────────────────────── */
 
-.superui-toggle--md .superui-toggle__track {
+.superui-toggle--medium .superui-toggle__track {
   inline-size: var(--size-selection-track-x-medium);
   block-size: var(--size-selection-track-y-medium);
 }
 
-.superui-toggle--md .superui-toggle__thumb {
+.superui-toggle--medium .superui-toggle__thumb {
   --superui-toggle-travel: calc(
     var(--size-selection-track-x-medium) - (var(--size-selection-track-y-medium) + var(--size-selection-thumb-medium)) / 2 -
-      var(--border-width-strong) - var(--spacing-component-xs)
+      var(--border-width-strong) - var(--spacing-component-xsmall)
   );
 
   inline-size: var(--size-selection-thumb-medium-off);
   block-size: var(--size-selection-thumb-medium-off);
 }
 
-.superui-toggle--md .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
+.superui-toggle--medium .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
   inline-size: var(--size-selection-thumb-medium);
   block-size: var(--size-selection-thumb-medium);
 }
 
-/* ─── Size: sm ───────────────────────────────────────────────────────────────── */
+/* ─── Size: small ───────────────────────────────────────────────────────────────── */
 
-.superui-toggle--sm .superui-toggle__track {
+.superui-toggle--small .superui-toggle__track {
   inline-size: var(--size-selection-track-x-small);
   block-size: var(--size-selection-track-y-small);
 }
 
-.superui-toggle--sm .superui-toggle__thumb {
+.superui-toggle--small .superui-toggle__thumb {
   --superui-toggle-travel: calc(
     var(--size-selection-track-x-small) - (var(--size-selection-track-y-small) + var(--size-selection-thumb-small)) / 2 -
-      var(--border-width-strong) - var(--spacing-component-xs)
+      var(--border-width-strong) - var(--spacing-component-xsmall)
   );
 
   inline-size: var(--size-selection-thumb-small-off);
   block-size: var(--size-selection-thumb-small-off);
 }
 
-.superui-toggle--sm .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
+.superui-toggle--small .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
   inline-size: var(--size-selection-thumb-small);
   block-size: var(--size-selection-thumb-small);
 }
 
-/* ─── Size: xs ───────────────────────────────────────────────────────────────── */
+/* ─── Size: xsmall ───────────────────────────────────────────────────────────────── */
 
-.superui-toggle--xs .superui-toggle__track {
+.superui-toggle--xsmall .superui-toggle__track {
   inline-size: var(--size-selection-track-x-xsmall);
   block-size: var(--size-selection-track-y-xsmall);
   /* In the middle of the row, with or without a label. */
   margin-block: calc((var(--size-control-xxsmall) - var(--size-selection-track-y-xsmall)) / 2);
-  padding: var(--spacing-inline-xs);
+  padding: var(--spacing-inline-xsmall);
 }
 
-.superui-toggle--xs .superui-toggle__thumb {
+.superui-toggle--xsmall .superui-toggle__thumb {
   --superui-toggle-travel: calc(
     var(--size-selection-track-x-xsmall) - (var(--size-selection-track-y-xsmall) + var(--size-selection-thumb-xsmall)) / 2 -
-      var(--border-width-strong) - var(--spacing-inline-xs)
+      var(--border-width-strong) - var(--spacing-inline-xsmall)
   );
 
   inline-size: var(--size-selection-thumb-xsmall-off);
   block-size: var(--size-selection-thumb-xsmall-off);
 }
 
-.superui-toggle--xs .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
+.superui-toggle--xsmall .superui-toggle__input:checked ~ .superui-toggle__track .superui-toggle__thumb {
   inline-size: var(--size-selection-thumb-xsmall);
   block-size: var(--size-selection-thumb-xsmall);
 }
@@ -199,18 +199,18 @@
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   font-weight: var(--typography-emphasis-medium);
-  padding-inline-start: var(--spacing-component-md);
+  padding-inline-start: var(--spacing-component-medium);
   /* In the middle of the switch. */
-  padding-block-start: var(--spacing-inline-xs);
+  padding-block-start: var(--spacing-inline-xsmall);
 }
 
-.superui-toggle--sm .superui-toggle__label {
+.superui-toggle--small .superui-toggle__label {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  padding-block-start: var(--spacing-inline-xs);
+  padding-block-start: var(--spacing-inline-xsmall);
 }
 
-.superui-toggle--xs .superui-toggle__label {
+.superui-toggle--xsmall .superui-toggle__label {
   padding-block-start: 0;
 }
 
@@ -219,7 +219,7 @@
 }
 
 .superui-toggle--label-start .superui-toggle__label {
-  padding-inline: 0 var(--spacing-component-md);
+  padding-inline: 0 var(--spacing-component-medium);
 }
 
 /* ─── A row of settings ──────────────────────────────────────────────────────── */
@@ -236,25 +236,25 @@
 /* ─── Icon in the handle ─────────────────────────────────────────────────────── */
 /* The handle has one size, so the icon does too. Without icons, it grows. */
 
-.superui-toggle--with-icons.superui-toggle--md .superui-toggle__thumb {
+.superui-toggle--with-icons.superui-toggle--medium .superui-toggle__thumb {
   --superui-toggle-travel: calc(var(--size-selection-track-x-medium) - var(--size-selection-track-y-medium));
 
   inline-size: var(--size-selection-thumb-medium);
   block-size: var(--size-selection-thumb-medium);
   margin-inline-start: calc(
     (var(--size-selection-track-y-medium) - var(--size-selection-thumb-medium)) / 2 - var(--border-width-strong) -
-      var(--spacing-component-xs)
+      var(--spacing-component-xsmall)
   );
 }
 
-.superui-toggle--with-icons.superui-toggle--sm .superui-toggle__thumb {
+.superui-toggle--with-icons.superui-toggle--small .superui-toggle__thumb {
   --superui-toggle-travel: calc(var(--size-selection-track-x-small) - var(--size-selection-track-y-small));
 
   inline-size: var(--size-selection-thumb-small);
   block-size: var(--size-selection-thumb-small);
   margin-inline-start: calc(
     (var(--size-selection-track-y-small) - var(--size-selection-thumb-small)) / 2 - var(--border-width-strong) -
-      var(--spacing-component-xs)
+      var(--spacing-component-xsmall)
   );
 }
 
@@ -289,7 +289,7 @@
   block-size: var(--size-icon-small);
 }
 
-.superui-toggle--sm .superui-toggle__icon svg {
+.superui-toggle--small .superui-toggle__icon svg {
   inline-size: var(--size-icon-xsmall);
   block-size: var(--size-icon-xsmall);
 }

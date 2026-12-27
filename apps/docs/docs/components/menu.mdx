@@ -21,7 +21,7 @@ import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
 import { ShareIcon } from '@superuikit/icons/ShareIcon';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const eventItems = [
@@ -146,7 +146,7 @@ One level is fine. Deeper menus are hard to follow. On a phone, a submenu takes 
 An item can have an icon, a second line, a shortcut or a badge. Pick one or two. If you use icons, give every item one.
 
 <Demo>
-  <MenuButton items={[{ label: 'Waiting list', badge: <Badge size="sm">3</Badge> }, { label: 'Print', detail: 'Ctrl P' }, { label: 'Move to June', disabled: true, description: 'June opens in May' }]}>Team meeting</MenuButton>
+  <MenuButton items={[{ label: 'Waiting list', badge: <Badge size="small">3</Badge> }, { label: 'Print', detail: 'Ctrl P' }, { label: 'Move to June', disabled: true, description: 'June opens in May' }]}>Team meeting</MenuButton>
 </Demo>
 
 ## Best practices

@@ -34,7 +34,7 @@
 
 /* What the label adds, such as "(optional)". */
 .superui-form-label__note {
-  margin-inline-start: var(--spacing-component-xs);
+  margin-inline-start: var(--spacing-component-xsmall);
   font-weight: var(--typography-emphasis-regular);
   color: var(--color-text-subtle);
 }
@@ -44,7 +44,7 @@
 .superui-form-label-row {
   display: flex;
   align-items: baseline;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   margin-block-end: var(--spacing-field-label-gap);
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -52,7 +52,7 @@
 
 /* The text of a small field is small, so its label is too. */
 .superui-form-control:has(
-  :is(.superui-input--sm, .superui-input--xs, .superui-select--sm, .superui-select--xs, .superui-textarea--sm, .superui-textarea--xs)
+  :is(.superui-input--small, .superui-input--xsmall, .superui-select--small, .superui-select--xsmall, .superui-textarea--small, .superui-textarea--xsmall)
 ) :is(.superui-form-label, .superui-form-label-row) {
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
@@ -98,7 +98,7 @@
 .superui-form-label-container {
   display: flex;
   width: 100%;
-  margin-block: var(--spacing-component-sm);
+  margin-block: var(--spacing-component-small);
 }
 
 /* ─── Label end enhancer ──────────────────────────────────────────────────── */
@@ -139,7 +139,7 @@
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-subtle);
   padding: 0;
-  margin-block: var(--spacing-component-sm);
+  margin-block: var(--spacing-component-small);
   display: flex;
 }
 
@@ -165,8 +165,8 @@
 
 .superui-form-caption__icon {
   display: flex;
-  padding-block-start: var(--spacing-component-xs);
-  padding-inline-end: var(--spacing-component-xs);
+  padding-block-start: var(--spacing-component-xsmall);
+  padding-inline-end: var(--spacing-component-xsmall);
   flex-shrink: 0;
 }
 

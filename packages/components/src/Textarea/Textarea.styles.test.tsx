@@ -67,7 +67,7 @@ describe('Textarea styles', () => {
     }
   });
 
-  it.each(['xs', 'sm', 'md', 'lg'] as const)('has a skeleton as tall as the %s field', (size) => {
+  it.each(['xsmall', 'small', 'medium', 'large'] as const)('has a skeleton as tall as the %s field', (size) => {
     const field = renderField({ size });
     const line = resolveStyle(field, 'line-height');
     const padding = resolveStyle(field.parentElement as Element, '--superui-textarea-padding');

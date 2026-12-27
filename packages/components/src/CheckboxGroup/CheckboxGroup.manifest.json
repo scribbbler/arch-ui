@@ -98,8 +98,8 @@
     "color-text-danger",
     "color-text-default",
     "spacing-cell-padding-x",
-    "spacing-component-lg",
-    "spacing-component-md",
+    "spacing-component-large",
+    "spacing-component-medium",
     "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size",
     "z-semantic-behind"

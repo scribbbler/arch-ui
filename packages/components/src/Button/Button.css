@@ -41,7 +41,7 @@
 /* ─── Sizes ──────────────────────────────────────────────────────────────────
    The height comes from min-block-size, so there is no block padding. */
 
-.superui-button--micro {
+.superui-button--xxsmall {
   padding-inline: var(--button-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
@@ -49,7 +49,7 @@
   border-radius: var(--button-radius-small);
 }
 
-.superui-button--mini {
+.superui-button--xsmall {
   padding-inline: var(--button-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
@@ -57,14 +57,14 @@
   border-radius: var(--button-radius-small);
 }
 
-.superui-button--compact {
+.superui-button--small {
   padding-inline: var(--button-padding-x-small);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
   min-block-size: var(--button-height-small);
 }
 
-.superui-button--default {
+.superui-button--medium {
   padding-inline: var(--button-padding-x-medium);
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -288,9 +288,9 @@ a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--dang
 }
 
 /* Icon sizes per button size */
-.superui-button:is(.superui-button--micro, .superui-button--mini) .superui-button__enhancer svg { width: var(--size-icon-xsmall); height: var(--size-icon-xsmall); }
-.superui-button--compact .superui-button__enhancer svg { width: var(--size-icon-small); height: var(--size-icon-small); }
-.superui-button--default .superui-button__enhancer svg { width: var(--size-icon-medium); height: var(--size-icon-medium); }
+.superui-button:is(.superui-button--xxsmall, .superui-button--xsmall) .superui-button__enhancer svg { width: var(--size-icon-xsmall); height: var(--size-icon-xsmall); }
+.superui-button--small .superui-button__enhancer svg { width: var(--size-icon-small); height: var(--size-icon-small); }
+.superui-button--medium .superui-button__enhancer svg { width: var(--size-icon-medium); height: var(--size-icon-medium); }
 .superui-button:is(.superui-button--large, .superui-button--xlarge) .superui-button__enhancer svg { width: var(--size-icon-large); height: var(--size-icon-large); }
 
 .superui-button__label { display: inline; }
@@ -318,7 +318,7 @@ a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--dang
   border-radius: var(--button-radius);
 }
 
-.superui-button--shape-square:where(.superui-button--micro, .superui-button--mini) {
+.superui-button--shape-square:where(.superui-button--xxsmall, .superui-button--xsmall) {
   border-radius: var(--button-radius-small);
 }
 
@@ -328,26 +328,26 @@ a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--dang
 }
 
 /* Lock circle/square to exact dimensions per size */
-.superui-button--micro.superui-button--shape-circle,
-.superui-button--micro.superui-button--shape-square {
+.superui-button--xxsmall.superui-button--shape-circle,
+.superui-button--xxsmall.superui-button--shape-square {
   inline-size: var(--button-height-xxsmall);
   block-size: var(--button-height-xxsmall);
 }
 
-.superui-button--mini.superui-button--shape-circle,
-.superui-button--mini.superui-button--shape-square {
+.superui-button--xsmall.superui-button--shape-circle,
+.superui-button--xsmall.superui-button--shape-square {
   inline-size: var(--button-height-xsmall);
   block-size: var(--button-height-xsmall);
 }
 
-.superui-button--compact.superui-button--shape-circle,
-.superui-button--compact.superui-button--shape-square {
+.superui-button--small.superui-button--shape-circle,
+.superui-button--small.superui-button--shape-square {
   inline-size: var(--button-height-small);
   block-size: var(--button-height-small);
 }
 
-.superui-button--default.superui-button--shape-circle,
-.superui-button--default.superui-button--shape-square {
+.superui-button--medium.superui-button--shape-circle,
+.superui-button--medium.superui-button--shape-square {
   inline-size: var(--button-height-medium);
   block-size: var(--button-height-medium);
 }
@@ -401,7 +401,7 @@ a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--dang
    picture of its own color. */
 
 .superui-button--on-photo {
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-medium);
 }
 
 .superui-button--on-photo:is(

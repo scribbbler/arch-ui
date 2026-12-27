@@ -5,11 +5,11 @@
       "$type": "color"
     },
     "radius": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "shadow": {
-      "$value": "{shadow.component.lg}",
+      "$value": "{shadow.component.large}",
       "$type": "shadow"
     },
     "padding-x": {

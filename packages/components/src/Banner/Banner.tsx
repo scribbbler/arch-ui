@@ -99,7 +99,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     { text: secondaryActionText, onClick: onSecondaryAction },
   ].filter(({ text, onClick }) => text && onClick);
   const actionButtons = actions.map(({ text, onClick }) => (
-    <Button key={text} kind="tertiary" size="compact" className="superui-banner__action" onClick={onClick}>
+    <Button key={text} kind="tertiary" size="small" className="superui-banner__action" onClick={onClick}>
       {text}
     </Button>
   ));
@@ -135,7 +135,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
             {onClose && (
               <Button
                 kind="tertiary"
-                size="compact"
+                size="small"
                 shape="square"
                 className="superui-banner__close"
                 aria-label={words.dismiss}

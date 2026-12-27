@@ -1,11 +1,11 @@
 {
   "button": {
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "radius-small": {
-      "$value": "{radius.component.sm}",
+      "$value": "{radius.component.small}",
       "$type": "dimension"
     },
     "gap": {

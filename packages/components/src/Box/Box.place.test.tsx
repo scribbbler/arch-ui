@@ -8,7 +8,7 @@ const resolveStyle = createStyleResolver(['Box/Box.css']);
 describe('Box — color, size and place', () => {
   it('takes tokens, full, fit and 0', () => {
     render(
-      <Box color="color-text-inverse" width="full" maxWidth="size-container-small" height="fit" position="absolute" top="0" end="spacing-component-sm" zIndex="z-semantic-raised">
+      <Box color="color-text-inverse" width="full" maxWidth="size-container-small" height="fit" position="absolute" top="0" end="spacing-component-small" zIndex="z-semantic-raised">
         Note
       </Box>
     );
@@ -20,7 +20,7 @@ describe('Box — color, size and place', () => {
     expect(read('height')).toBe('fit-content');
     expect(read('position')).toBe('absolute');
     expect(read('top')).toBe('0');
-    expect(read('end')).toBe('var(--spacing-component-sm)');
+    expect(read('end')).toBe('var(--spacing-component-small)');
     expect(read('z-index')).toBe('var(--z-semantic-raised)');
     expect(resolveStyle(screen.getByText('Note'), 'position')).toBe('var(--box-position, static)');
   });
@@ -31,7 +31,7 @@ describe('Box — color, size and place', () => {
   });
 
   it('sets nothing without the props, so a class of your own can', () => {
-    render(<Box padding="spacing-component-sm">Note</Box>);
+    render(<Box padding="spacing-component-small">Note</Box>);
     expect(screen.getByText('Note')).toHaveClass('superui-box', { exact: true });
   });
 });

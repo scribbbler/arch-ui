@@ -3,7 +3,7 @@
 "@superuikit/components": minor
 ---
 
-**Breaking:** a new look, set from the tokens. All 413 earlier token names still exist, but some values change: black text, a black main action, stronger borders, and a darker dark mode.
+**Breaking:** a new look, set from the tokens. All 413 earlier tokens still exist, some with a longer name for their size, but some values change: black text, a black main action, stronger borders, and a darker dark mode.
 
 - A third layer of tokens sets one component at a time, such as `button-radius`.
 - `data-accent` picks one of six accents: black, blue, purple, magenta, teal or green.
@@ -20,12 +20,12 @@
 - Links someone has visited are lighter in dark mode, so they can be read.
 - `color-action-primary-hover` and `-active` are visible steps in dark mode too, for buttons you style yourself.
 
-If you override earlier names, most still change the components, such as `radius-md`, `spacing-16`, `shadow-md` and `typography-family-sans`. In a section with its own theme or accent, sizes that density changes only follow if the section also sets `data-density`. These names still have a value, but no longer change a component:
+If you override earlier names, most still change the components, such as `radius-medium`, `spacing-16`, `shadow-medium` and `typography-family-sans`. In a section with its own theme or accent, sizes that density changes only follow if the section also sets `data-density`. These names still have a value, but no longer change a component:
 
 | Earlier name | Use instead |
 |---|---|
 | `color-action-primary-hover`, `color-action-primary-active` | `color-accent-light-layer-hover`, `color-accent-light-layer-active`, and the same with `dark` |
 | `color-action-secondary-hover`, `color-action-secondary-active`, `color-action-destructive-active` | `color-background-hover`, `color-background-active` |
-| `radius-none`, `radius-xs`, `radius-xl` | `radius-component-sm`, `-md` or `-lg` |
-| `shadow-xs`, `shadow-shallow-above`, `shadow-shallow-below` | `shadow-component-sm`, `-md` or `-lg` |
+| `radius-none`, `radius-xsmall`, `radius-xlarge` | `radius-component-small`, `-medium` or `-large` |
+| `shadow-xsmall`, `shadow-shallow-above`, `shadow-shallow-below` | `shadow-component-small`, `-medium` or `-large` |
 | `spacing-0`, `-1`, `-14`, `-18`, `-28`, `-36`, `-48`, `-56`, `-64`, `-80`, `-96`, `-112`, `-128` | The `spacing-*` and `size-*` names in `brand-template.css` |

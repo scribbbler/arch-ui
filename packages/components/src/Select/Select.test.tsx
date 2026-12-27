@@ -29,13 +29,13 @@ describe('Select — rendering', () => {
     expect(screen.getByRole('combobox')).toHaveClass('superui-select');
   });
 
-  it('applies the default md size class', () => {
+  it('applies the default medium size class', () => {
     render(<Select aria-label="pick one" />);
-    expect(screen.getByRole('combobox')).toHaveClass('superui-select--md');
+    expect(screen.getByRole('combobox')).toHaveClass('superui-select--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    (['sm', 'md', 'lg'] as const).forEach((size) => {
+    (['small', 'medium', 'large'] as const).forEach((size) => {
       const { unmount } = render(
         <Select aria-label="pick one" size={size} />
       );

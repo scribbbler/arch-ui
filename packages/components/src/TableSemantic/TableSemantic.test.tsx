@@ -70,7 +70,7 @@ describe('TableSemantic — variants', () => {
 /* ─── Sizes ─────────────────────────────────────────────────────────────────── */
 
 describe('TableSemantic — sizes', () => {
-  const sizes = ['compact', 'default', 'spacious'] as const;
+  const sizes = ['small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
@@ -79,9 +79,9 @@ describe('TableSemantic — sizes', () => {
     });
   });
 
-  it('defaults to size="default"', () => {
+  it('defaults to size="medium"', () => {
     render(<TableSemantic />);
-    expect(screen.getByRole('table')).toHaveClass('superui-table-semantic--default');
+    expect(screen.getByRole('table')).toHaveClass('superui-table-semantic--medium');
   });
 });
 
@@ -149,7 +149,7 @@ describe('TableSemantic — lines, height and sorting', () => {
 
   it('has a sort button that fills the header', async () => {
     const user = userEvent.setup();
-    const { container, onSort } = renderProjects({ size: 'compact' });
+    const { container, onSort } = renderProjects({ size: 'small' });
     const button = screen.getByRole('button', { name: 'Team' });
     await user.click(button);
     expect(onSort).toHaveBeenCalledOnce();

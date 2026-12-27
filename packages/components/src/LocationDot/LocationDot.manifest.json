@@ -29,8 +29,8 @@
       "description": "'arrow' is for finding the way, when the direction matters most."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "How large the drawing is."
     },
     "heading": {

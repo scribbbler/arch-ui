@@ -10,7 +10,7 @@ export default [
         <EmptyState
           title="No files yet"
           description="Files that you upload show up here."
-          action={<Button size="compact">Upload</Button>}
+          action={<Button size="small">Upload</Button>}
         />
       ),
       reason: 'It says what goes here, and has one button.',

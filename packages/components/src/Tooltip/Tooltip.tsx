@@ -346,7 +346,7 @@ function Tooltip({
                 <Button
                   ref={closeRef}
                   kind="tertiary"
-                  size="micro"
+                  size="xxsmall"
                   shape="circle"
                   className="superui-tooltip__close"
                   aria-label={words.close}

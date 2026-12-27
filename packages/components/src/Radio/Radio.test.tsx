@@ -168,8 +168,8 @@ describe('Radio — tab order', () => {
   const renderGroup = (value: string) =>
     render(
       <RadioGroup legend="Size" name="size" value={value} onChange={() => undefined}>
-        <Radio value="sm">Small</Radio>
-        <Radio value="lg">Large</Radio>
+        <Radio value="small">Small</Radio>
+        <Radio value="large">Large</Radio>
       </RadioGroup>
     );
 
@@ -182,7 +182,7 @@ describe('Radio — tab order', () => {
 
   it('goes to the selected radio with Tab', async () => {
     const user = userEvent.setup();
-    renderGroup('lg');
+    renderGroup('large');
     await user.tab();
     expect(screen.getByRole('radio', { name: 'Large' })).toHaveFocus();
   });

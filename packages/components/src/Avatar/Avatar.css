@@ -25,7 +25,7 @@
 }
 
 .superui-avatar--square {
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
 }
 
 /* ─── Fallback background (behind initials) ──────────────────────────────────── */

@@ -201,7 +201,7 @@ const AiMessage = forwardRef<HTMLElement, AiMessageProps>(function AiMessage(
             {noteText}
           </div>
           {canRetry && (
-            <Button kind="secondary" size="compact" onClick={handleRetry}>
+            <Button kind="secondary" size="small" onClick={handleRetry}>
               {words.retry}
             </Button>
           )}

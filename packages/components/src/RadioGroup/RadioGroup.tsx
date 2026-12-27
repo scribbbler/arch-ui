@@ -89,9 +89,9 @@ export interface RadioGroupProps {
  *
  * @example
  * <RadioGroup legend="Preferred size" name="size" value={size} onChange={setSize}>
- *   <Radio value="sm">Small</Radio>
- *   <Radio value="md">Medium</Radio>
- *   <Radio value="lg">Large</Radio>
+ *   <Radio value="small">Small</Radio>
+ *   <Radio value="medium">Medium</Radio>
+ *   <Radio value="large">Large</Radio>
  * </RadioGroup>
  */
 const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(

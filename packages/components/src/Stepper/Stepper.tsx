@@ -14,7 +14,7 @@ import './Stepper.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type StepperSize = 'mini' | 'compact' | 'default' | 'large';
+export type StepperSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   /** Current numeric value. Leave it out to let the stepper keep its own. */
@@ -31,7 +31,7 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   max?: number;
   /** Step increment/decrement amount. Defaults to 1. */
   step?: number;
-  /** Size variant controlling height and font size. Defaults to 'default'. */
+  /** Size variant controlling height and font size. Defaults to 'medium'. */
   size?: StepperSize;
   /**
    * Lets people type a number between the buttons. A number that is too high or too low becomes
@@ -76,7 +76,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     min = 0,
     max = Infinity,
     step = 1,
-    size = 'default',
+    size = 'medium',
     disabled: disabledProp,
     readOnly: readOnlyProp,
     isEditable = false,

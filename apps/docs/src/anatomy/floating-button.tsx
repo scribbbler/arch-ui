@@ -7,6 +7,7 @@ export default [
   {
     caption: 'With label',
     scale: 'medium',
+    darkPart: '.superui-floating-button',
     show: () => <FloatingButton icon={<AddIcon />} label="New task" showLabel corner="none" />,
     parts: [
       {
@@ -14,7 +15,6 @@ export default [
         need: 'required',
         use: 'Floats above the page.',
         find: '.superui-floating-button',
-        side: 'top',
       },
       {
         name: 'Icon',
@@ -35,6 +35,7 @@ export default [
   {
     caption: 'Icon only',
     scale: 'medium',
+    darkPart: '.superui-floating-button',
     show: () => <FloatingButton icon={<AddIcon />} label="New task" corner="none" />,
     parts: [
       {
@@ -42,7 +43,6 @@ export default [
         need: 'required',
         use: 'Floats above the page.',
         find: '.superui-floating-button',
-        side: 'top',
       },
       {
         name: 'Icon',

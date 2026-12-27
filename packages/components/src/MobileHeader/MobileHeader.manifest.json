@@ -12,7 +12,8 @@
       "The back button includes an accessible label via backLabel prop or defaults to 'Back'.",
       "The title is rendered as a heading element for screen reader navigation.",
       "Name the actionIcon button with actionLabel. A button in actions is named by its label.",
-      "With a large title there is one heading. The copy in the bar is hidden from screen readers."
+      "With a large title there is one heading. The copy in the bar is hidden from screen readers.",
+      "Every button is at least 44px wide and high, so it is easy to press with a thumb."
     ]
   },
   "props": {
@@ -99,14 +100,13 @@
     "mobile-header-title-height",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-medium",
-    "size-control-small",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
-    "spacing-focus-offset",
+    "size-target-minimum",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "typography-emphasis-medium",
     "typography-scale-heading-medium-font-size",
     "typography-scale-heading-medium-font-weight",

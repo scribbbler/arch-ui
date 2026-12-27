@@ -102,7 +102,7 @@ export const DotsWithAProblem: Story = { args: { ...WithAProblem.args, marker: '
 
 function PlaceAnOrder() {
   const [step, setStep] = useState(0);
-  const next = (label: string) => <Button size="compact" onClick={() => setStep(step + 1)}>{label}</Button>;
+  const next = (label: string) => <Button size="small" onClick={() => setStep(step + 1)}>{label}</Button>;
   return (
     <ProgressSteps
       orientation="vertical"

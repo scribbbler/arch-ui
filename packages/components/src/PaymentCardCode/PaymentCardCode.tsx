@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { useInputMask } from '../input-mask';
 import { Input } from '../Input';
 import type { CardType } from '../PaymentCard';
-import { INPUT_SIZES, useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
+import { useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
 import { useWords } from '../Locale/useWords';
 import { PAYMENT_CARD_CODE_WORDS } from './PaymentCardCode.labels';
 
@@ -30,7 +30,7 @@ const PaymentCardCode = forwardRef<HTMLInputElement, PaymentCardCodeProps>(
       defaultValue,
       onChange,
       cardType = 'unknown',
-      size = 'default',
+      size = 'medium',
       error = false,
       placeholder,
       ...rest
@@ -52,7 +52,7 @@ const PaymentCardCode = forwardRef<HTMLInputElement, PaymentCardCodeProps>(
         /* Also for apps without TypeScript. */
         name={undefined}
         ref={ref}
-        size={INPUT_SIZES[size]}
+        size={size}
         aria-label={name}
         placeholder={words.placeholder}
         autoComplete="cc-csc"

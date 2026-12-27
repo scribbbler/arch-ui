@@ -50,7 +50,7 @@ export const Error: Story = {
 };
 
 export const Small: Story = {
-  args: { size: 'small', level: 3, action: <Button kind="secondary" size="compact">Upload a file</Button> },
+  args: { size: 'small', level: 3, action: <Button kind="secondary" size="small">Upload a file</Button> },
   render: (args) => (
     <Card>
       <EmptyState {...args} />

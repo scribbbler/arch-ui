@@ -14,7 +14,7 @@ import HelpAssistant from '@site/src/components/HelpAssistant';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 <PageHeader />
@@ -52,7 +52,7 @@ Not sure that you need AI? Read [When to use AI](/patterns/ai-when-to-use) first
 Use the button next to other actions. Use the field where people would start typing.
 
 <Demo>
-  <div style={{display: 'grid', gap: 'var(--spacing-component-lg)', justifyItems: 'start'}}>
+  <div style={{display: 'grid', gap: 'var(--spacing-component-large)', justifyItems: 'start'}}>
     <AiLauncher>Ask about this report</AiLauncher>
     <AiLauncher kind="field">Ask about projects, files or your account</AiLauncher>
   </div>

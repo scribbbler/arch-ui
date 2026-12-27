@@ -1,31 +1,31 @@
 {
   "shadow": {
     "component": {
-      "sm": {
-        "$value": "{shadow.dark-sm}",
+      "small": {
+        "$value": "{shadow.dark-small}",
         "$type": "shadow"
       },
-      "md": {
-        "$value": "{shadow.dark-md}",
+      "medium": {
+        "$value": "{shadow.dark-medium}",
         "$type": "shadow"
       },
-      "lg": {
-        "$value": "{shadow.dark-lg}",
+      "large": {
+        "$value": "{shadow.dark-large}",
         "$type": "shadow"
       }
     },
     "floating": {
-      "sm": {
-        "$value": "{shadow.dark-edge-sm}",
+      "small": {
+        "$value": "{shadow.dark-edge-small}",
         "$type": "shadow"
       },
-      "lg": {
-        "$value": "{shadow.dark-edge-lg}",
+      "large": {
+        "$value": "{shadow.dark-edge-large}",
         "$type": "shadow"
       }
     },
     "overlay": {
-      "$value": "{shadow.dark-edge-xl}",
+      "$value": "{shadow.dark-edge-xlarge}",
       "$type": "shadow"
     },
     "sheet": {

@@ -43,8 +43,8 @@
       "description": "Drawn after the text, such as an icon or a few digits."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "How large the label is."
     },
     "spot": {
@@ -123,10 +123,10 @@
     "size-icon-small",
     "size-icon-xsmall",
     "size-target-minimum",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
     "typography-family-body",
     "typography-scale-label-medium-font-size",

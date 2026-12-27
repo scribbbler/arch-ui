@@ -7,7 +7,8 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'medium',
     show: () => (
       <BottomNavigation
         aria-label="App"
@@ -26,7 +27,6 @@ export default [
         need: 'required',
         use: 'Stays at the bottom of a phone screen.',
         find: '.superui-bottom-navigation',
-        side: 'top',
       },
       {
         name: 'Current item',
@@ -40,14 +40,14 @@ export default [
         need: 'required',
         use: 'Helps people find an item.',
         find: '.superui-bottom-navigation__item:last-child .superui-bottom-navigation__icon',
-        side: 'end',
+        side: 'top',
       },
       {
         name: 'Label',
         need: 'required',
         use: 'Names the item.',
         find: '.superui-bottom-navigation__item:last-child .superui-bottom-navigation__label',
-        side: 'end',
+        side: 'bottom',
       },
       {
         name: 'Badge',

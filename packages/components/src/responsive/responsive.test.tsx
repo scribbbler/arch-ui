@@ -69,9 +69,9 @@ describe('Box, Stack and Inline', () => {
 });
 
 describe('Grid', () => {
-  it('reads the first names of the sizes the way it always did', () => {
-    const old = first(<Grid columns={{ base: 1, sm: 2, md: 3, lg: 4, xl: 6 }} />);
-    expect(bySize(old, '--grid-count')).toEqual(['1', '2', '2', '3', '4', '6']);
+  it('has columns for each screen size', () => {
+    const grid = first(<Grid columns={{ base: 1, small: 2, large: 3, xlarge: 4, xxlarge: 6 }} />);
+    expect(bySize(grid, '--grid-count')).toEqual(['1', '2', '2', '3', '4', '6']);
   });
 
   it('gives an item a span, a skip and a place', () => {

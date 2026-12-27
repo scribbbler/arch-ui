@@ -33,14 +33,14 @@ export function TripHome({ isCheckedIn, unread, lastMessage }: TripHomeProps) {
   const { stay, start, end, train } = trip;
   const stop = getStop(stay.stop).name;
   return (
-    <Stack gap="spacing-component-xl">
+    <Stack gap="spacing-component-xlarge">
       <Card>
         <AspectRatioBox aspectRatio={16 / 10}>
           <StayPicture stay={stay} />
         </AspectRatioBox>
         <CardBody>
-          <Stack gap="spacing-component-lg">
-            <Stack gap="spacing-component-xs">
+          <Stack gap="spacing-component-large">
+            <Stack gap="spacing-component-xsmall">
               <Heading level={2} size="small">
                 {stay.name}
               </Heading>
@@ -48,7 +48,7 @@ export function TripHome({ isCheckedIn, unread, lastMessage }: TripHomeProps) {
                 {stop}, {formatDay(start)} to {formatDay(end)}
               </Paragraph>
             </Stack>
-            <Grid columns={2} gap="spacing-component-sm">
+            <Grid columns={2} gap="spacing-component-small">
               <Button as="a" href="#/check-in" fullWidth>
                 {isCheckedIn ? 'Door code' : 'Check in'}
               </Button>
@@ -61,7 +61,7 @@ export function TripHome({ isCheckedIn, unread, lastMessage }: TripHomeProps) {
       </Card>
 
       {!isCheckedIn && (
-        <Stack as="section" aria-labelledby="way" gap="spacing-component-lg">
+        <Stack as="section" aria-labelledby="way" gap="spacing-component-large">
           <SectionHeading titleId="way" title={`${stop} in ${train.minutesLeft} min`} size="small" description="You are on the train. It is on time." />
           <ProgressBar value={((train.minutes - train.minutesLeft) / train.minutes) * 100} label="Train ride" />
           <ProgressSteps
@@ -77,7 +77,7 @@ export function TripHome({ isCheckedIn, unread, lastMessage }: TripHomeProps) {
         </Stack>
       )}
 
-      <Stack as="section" aria-labelledby="host" gap="spacing-component-md">
+      <Stack as="section" aria-labelledby="host" gap="spacing-component-medium">
         <SectionHeading titleId="host" title="Your host" size="small" />
         <Card>
           <List>
@@ -100,7 +100,7 @@ export function TripHome({ isCheckedIn, unread, lastMessage }: TripHomeProps) {
         </Card>
       </Stack>
 
-      <Stack as="section" aria-labelledby="past" gap="spacing-component-md">
+      <Stack as="section" aria-labelledby="past" gap="spacing-component-medium">
         <SectionHeading titleId="past" title="Past trips" size="small" />
         <Card>
           <List>

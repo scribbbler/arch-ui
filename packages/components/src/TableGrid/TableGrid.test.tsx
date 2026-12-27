@@ -174,10 +174,10 @@ describe('TableGrid — rows, roles and spans', () => {
   });
 
   it('takes a size, lines, a height and a pinned header', () => {
-    renderTeams({ size: 'lg', lines: 'grid', maxHeight: '200px', isHeaderPinned: true });
+    renderTeams({ size: 'large', lines: 'grid', maxHeight: '200px', isHeaderPinned: true });
     const grid = screen.getByRole('grid');
     expect(grid).toHaveClass(
-      'superui-table-grid--lg',
+      'superui-table-grid--large',
       'superui-table-grid--lines-grid',
       'superui-table-grid--limited',
       'superui-table-grid--pinned-header'
@@ -278,7 +278,7 @@ describe('TableGrid — fields in cells', () => {
       <TableGrid columns="1fr" aria-label="Order">
         <TableGridRow>
           <TableGridCell>
-            <Input size="xs" aria-label="Boxes" />
+            <Input size="xsmall" aria-label="Boxes" />
           </TableGridCell>
         </TableGridRow>
       </TableGrid>

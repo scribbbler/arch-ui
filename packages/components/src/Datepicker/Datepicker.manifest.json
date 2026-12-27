@@ -158,8 +158,8 @@
       "description": "Disables the datepicker input and prevents opening the calendar. Also inherited from FormControl."
     },
     "size": {
-      "type": "'compact' | 'default' | 'large'",
-      "default": "\"default\"",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "\"medium\"",
       "description": "Controls the input height, padding, and font size."
     },
     "formatString": {
@@ -198,9 +198,9 @@
       "description": "Where more months go. Stacked, they are below each other, also on a phone."
     },
     "cellSize": {
-      "type": "'default' | 'compact'",
-      "default": "\"default\"",
-      "description": "Compact days are 36px high, for a tight space."
+      "type": "'small' | 'medium'",
+      "default": "\"medium\"",
+      "description": "Small days are 36px high, for a tight space."
     },
     "getDayMark": {
       "type": "(date: Date) => string | null | undefined",
@@ -305,7 +305,7 @@
     "datepicker-wheel-width",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
@@ -313,17 +313,17 @@
     "size-icon-medium",
     "size-icon-small",
     "size-slot-large",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-field-icon-gap",
     "spacing-field-message-gap",
     "spacing-field-padding-x",
     "spacing-focus-offset",
-    "spacing-inline-xs",
+    "spacing-inline-xsmall",
     "spacing-layout-edge",
     "typography-emphasis-strong",
     "typography-scale-label-large-font-size",

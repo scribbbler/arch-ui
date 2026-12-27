@@ -1,18 +1,10 @@
 import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
-import { asIs, createLayoutVars, tokenVar, type Responsive, type ScreenSize } from "../responsive/responsive";
+import { asIs, createLayoutVars, tokenVar, type Responsive } from "../responsive/responsive";
 import "./Grid.css";
-
-/** The first names of the screen sizes. They still work: sm is small, md is large, lg is xlarge, xl is xxlarge. */
-interface OldScreenSizes {
-  sm?: number;
-  md?: number;
-  lg?: number;
-  xl?: number;
-}
 
 export interface GridProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size. */
-  columns?: Responsive<number | "auto"> | (OldScreenSizes & { base?: number });
+  columns?: Responsive<number | "auto">;
   /** Spacing token for gap. */
   gap?: Responsive<string>;
   /** Spacing token for row gap. */
@@ -38,18 +30,6 @@ function columnsValue(n: number | "auto"): string {
   return `repeat(${n}, minmax(0, 1fr))`;
 }
 
-function withNewNames(columns: NonNullable<GridProps["columns"]>): Responsive<number | "auto"> {
-  if (typeof columns !== "object") return columns;
-  const { sm, md, lg, xl, ...sizes } = columns as OldScreenSizes & Partial<Record<ScreenSize, number | "auto">>;
-  return {
-    ...sizes,
-    ...(sm && { small: sm }),
-    ...(md && { large: md }),
-    ...(lg && { xlarge: lg }),
-    ...(xl && { xxlarge: xl }),
-  };
-}
-
 const Grid = forwardRef<HTMLElement, GridProps>(
   (
     {
@@ -67,10 +47,9 @@ const Grid = forwardRef<HTMLElement, GridProps>(
     ref,
   ) => {
     const vars = createLayoutVars();
-    const sizes = withNewNames(columns);
-    vars.set("--grid-columns", sizes, columnsValue, columnsValue(1));
+    vars.set("--grid-columns", columns, columnsValue, columnsValue(1));
     /* So an item can't be wider than the grid. With 'auto' nobody knows, so 12. */
-    vars.set("--grid-count", sizes, (count) => (count === "auto" ? "12" : String(count)), "1");
+    vars.set("--grid-count", columns, (count) => (count === "auto" ? "12" : String(count)), "1");
     vars.set("--grid-gap", gap, tokenVar, "0px");
     vars.set("--grid-row-gap", rowGap, tokenVar, "var(--grid-gap, 0px)");
     vars.set("--grid-col-gap", colGap, tokenVar, "var(--grid-gap, 0px)");

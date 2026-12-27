@@ -14,7 +14,7 @@ import { Textarea } from '../../../../packages/components/src/Textarea';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
 );
 
 <PageHeader />
@@ -78,10 +78,10 @@ A box with room for several lines. It has no icons inside, except the mark that 
 <SpecTable
   label="Size"
   rows={{
-    'Extra small (xs)': '.superui-textarea.superui-textarea--xs',
-    'Small (sm)': '.superui-textarea.superui-textarea--sm',
-    'Medium (md)': '.superui-textarea.superui-textarea--md',
-    'Large (lg)': '.superui-textarea.superui-textarea--lg',
+    XSmall: '.superui-textarea.superui-textarea--xsmall',
+    Small: '.superui-textarea.superui-textarea--small',
+    Medium: '.superui-textarea.superui-textarea--medium',
+    Large: '.superui-textarea.superui-textarea--large',
   }}
   columns={{
     'Font size': 'font-size',
@@ -103,7 +103,7 @@ The height comes from the number of lines you set with `rows`.
   }}
 />
 
-The cross sits 16px from the edge, or 12px in compact.
+The cross sits 16px from the edge, or 12px in compact density.
 
 ## States
 
@@ -159,7 +159,7 @@ export function BookingNote() {
 | `rows` | `number` | `3` | Lines to start with |
 | `autoResize` | `boolean` | `false` | Grows with the text |
 | `resize` | `'none' \| 'vertical' \| 'both'` | `'vertical'` | How people can stretch it |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Text size and space |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | Text size and space |
 | `clearable` | `boolean` | `false` | A clear button while there is text |
 | `loading`, `complete`, `incomplete` | `boolean` | `false` | A spinner, check mark or cross at the end of the first line |
 | `positive` | `boolean` | `false` | A green outline |

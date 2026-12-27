@@ -85,7 +85,7 @@ Baselines are Linux images in `apps/storybook/visual-tests/__snapshots__/linux/`
 - Not covered yet: hover and focus states, and components that open on click, such as Modal and Drawer. Their stories show only the button that opens them.
 
 ### Areas to press
-`visual-tests/press-areas.spec.ts` presses controls with a real mouse, and looks in every story for a control whose unseen area covers another one. Run only this with `pnpm --filter @superuikit/storybook exec playwright test press-areas`.
+`visual-tests/press-areas.spec.ts` presses controls with a real mouse, and looks in every story for a control whose unseen area covers another one. Run only this with `pnpm --filter @superuikit/storybook exec playwright test press-areas`. `visual-tests/layout.spec.ts` measures sizes, colors and what fits on a line in a few stories.
 
 ### Workflow
 - A pull request that changes visual output fails the visual test. So does a new story without a baseline.

@@ -16,7 +16,7 @@ import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
+  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
 );
 
 export const icons = { onIcon: <CheckIcon />, offIcon: <CloseIcon /> };
@@ -48,7 +48,7 @@ export const icons = { onIcon: <CheckIcon />, offIcon: <CloseIcon /> };
 Put the label first and the switch at the end.
 
 <Demo>
-  <Stack gap="spacing-component-md">
+  <Stack gap="spacing-component-medium">
     <Toggle labelPlacement="start" fullWidth defaultChecked>Reminders</Toggle>
     <Toggle labelPlacement="start" fullWidth>Product news</Toggle>
     <Toggle labelPlacement="start" fullWidth disabled>Text messages</Toggle>
@@ -90,9 +90,9 @@ A track with a thumb that slides from one end to the other. The label sits befor
 <SpecTable
   label="Size"
   rows={{
-    'Extra small (xs)': '.superui-toggle.superui-toggle--xs',
-    'Small (sm)': '.superui-toggle.superui-toggle--sm',
-    'Medium (md)': '.superui-toggle.superui-toggle--md',
+    XSmall: '.superui-toggle.superui-toggle--xsmall',
+    Small: '.superui-toggle.superui-toggle--small',
+    Medium: '.superui-toggle.superui-toggle--medium',
   }}
   columns={{
     'Track, width': '.superui-toggle__track => inline-size',
@@ -170,10 +170,10 @@ export function ReminderSetting() {
 | `children` | `ReactNode` | | Label |
 | `checked`, `defaultChecked` | `boolean` | | |
 | `onChange` | `(event) => void` | | |
-| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium'` | `'medium'` | |
 | `labelPlacement` | `'start' \| 'end'` | `'end'` | |
 | `fullWidth` | `boolean` | `false` | Label and switch at opposite ends |
-| `onIcon`, `offIcon` | `ReactNode` | | In the handle. Not at size `xs`. |
+| `onIcon`, `offIcon` | `ReactNode` | | In the handle. Not at size `xsmall`. |
 | `id`, `required`, `disabled` | | From `FormControl` | |
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<input>` |

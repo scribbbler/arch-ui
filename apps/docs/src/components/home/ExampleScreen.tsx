@@ -45,29 +45,29 @@ export default function ExampleScreen(): React.ReactElement {
     <Box
       background="color-background-default"
       border="color-border-default"
-      radius="radius-component-lg"
-      shadow="shadow-component-md"
-      padding={{ base: 'spacing-component-lg', large: 'spacing-component-xl' }}
+      radius="radius-component-large"
+      shadow="shadow-component-medium"
+      padding={{ base: 'spacing-component-large', large: 'spacing-component-xlarge' }}
     >
-      <Stack gap="spacing-component-lg">
-        <Inline gap="spacing-component-md" justify="space-between" align="center">
+      <Stack gap="spacing-component-large">
+        <Inline gap="spacing-component-medium" justify="space-between" align="center">
           <Label as="p" size="large">
             {business.name}
           </Label>
           <Avatar name="Ada Reed" size="small" />
         </Inline>
-        <Grid columns={{ base: 1, large: 2 }} gap="spacing-component-xl">
+        <Grid columns={{ base: 1, large: 2 }} gap="spacing-component-xlarge">
           <GridItem>
             <Card>
               <Box position="relative">
                 <AspectRatioBox aspectRatio={3 / 2}>
                   <StayPicture stay={stay} />
                 </AspectRatioBox>
-                <Box position="absolute" top="spacing-component-md" end="spacing-component-md">
+                <Box position="absolute" top="spacing-component-medium" end="spacing-component-medium">
                   <Button
                     kind="secondary"
                     shape="circle"
-                    size="compact"
+                    size="small"
                     hasBackground
                     isSelected={isSaved}
                     aria-label={`Save ${stay.name}`}
@@ -78,17 +78,17 @@ export default function ExampleScreen(): React.ReactElement {
                 </Box>
               </Box>
               <CardBody>
-                <Stack gap="spacing-component-sm">
-                  <Inline justify="space-between" gap="spacing-component-sm">
+                <Stack gap="spacing-component-small">
+                  <Inline justify="space-between" gap="spacing-component-small">
                     <Heading level={3} size="xsmall">
                       {stay.name}
                     </Heading>
-                    <Rating isCompact value={stay.rating} size="sm" />
+                    <Rating isCompact value={stay.rating} size="small" />
                   </Inline>
                   <Paragraph size="small" color="color-text-subtle">
                     A wooden cabin between old apple trees.
                   </Paragraph>
-                  <Inline gap="spacing-component-sm">
+                  <Inline gap="spacing-component-small">
                     <Tag icon={<DirectionsWalkIcon size={16} />}>{stay.walk} min walk</Tag>
                     <Tag>Sleeps {stay.sleeps}</Tag>
                   </Inline>
@@ -97,8 +97,8 @@ export default function ExampleScreen(): React.ReactElement {
             </Card>
           </GridItem>
           <GridItem>
-            <Stack gap="spacing-component-lg">
-              <Stack gap="spacing-component-sm">
+            <Stack gap="spacing-component-large">
+              <Stack gap="spacing-component-small">
                 <Label as="p">Nights</Label>
                 <SegmentedControl
                   aria-label="Nights"
@@ -108,11 +108,11 @@ export default function ExampleScreen(): React.ReactElement {
                   fullWidth
                 />
               </Stack>
-              <Inline gap="spacing-component-md" justify="space-between" align="center">
+              <Inline gap="spacing-component-medium" justify="space-between" align="center">
                 <Label as="p">Guests</Label>
                 <Stepper
                   aria-label="Guests"
-                  size="compact"
+                  size="small"
                   min={1}
                   max={stay.sleeps}
                   value={guests}
@@ -127,7 +127,21 @@ export default function ExampleScreen(): React.ReactElement {
               >
                 Breakfast, €{BREAKFAST} each
               </Toggle>
-              <Inline gap="spacing-component-md" justify="space-between">
+              <Stack gap="spacing-component-small">
+                <Inline gap="spacing-component-medium" justify="space-between">
+                  <Paragraph color="color-text-subtle">
+                    €{stay.price} × {nights} nights
+                  </Paragraph>
+                  <Paragraph color="color-text-subtle">€{stay.price * Number(nights)}</Paragraph>
+                </Inline>
+                {hasBreakfast && (
+                  <Inline gap="spacing-component-medium" justify="space-between">
+                    <Paragraph color="color-text-subtle">Breakfast</Paragraph>
+                    <Paragraph color="color-text-subtle">€{BREAKFAST * guests * Number(nights)}</Paragraph>
+                  </Inline>
+                )}
+              </Stack>
+              <Inline gap="spacing-component-medium" justify="space-between">
                 <Label as="p" size="large">
                   Total
                 </Label>

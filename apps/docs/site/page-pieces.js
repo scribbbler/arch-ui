@@ -2,7 +2,7 @@
  * Fills in the parts of a component page that come from the code. A page writes one of these
  * tags, and the build puts a table or a list in its place, so the facts can't get old:
  *
- *   <SpecTable rows={{ Mini: '.superui-button.superui-button--mini' }} columns={{ Height: 'min-block-size' }} />
+ *   <SpecTable rows={{ XSmall: '.superui-button.superui-button--xsmall' }} columns={{ Height: 'min-block-size' }} />
  *   <TokenTable />
  *   <ComponentStatus />
  *   <ComponentChanges />
@@ -35,6 +35,12 @@ const tag = (name, attributes, children = []) => ({
   attributes: Object.entries(attributes).map(([key, value]) => ({ type: 'mdxJsxAttribute', name: key, value })),
   children,
 });
+/** A value with a sample of its color. The sample stays on the line of the first word. */
+function toColor(token, words) {
+  const [first, ...rest] = words.split(' ');
+  const start = tag('span', { className: 'docs-color-value' }, [tag('ColorSample', { token }), text(` ${first}`)]);
+  return rest.length ? [start, text(` ${rest.join(' ')}`)] : [start];
+}
 const paragraph = (children) => ({ type: 'paragraph', children });
 const heading = (words) => ({ type: 'heading', depth: 3, children: [text(words)] });
 const cell = (children) => ({ type: 'tableCell', children });
@@ -81,9 +87,9 @@ function toWords(value, property) {
 function toValueCell(found, property, hasNames) {
   const color = found.tokens.find(isColorToken);
   const words = toWords(found.text, property);
-  const sample = color && words !== 'None' ? [tag('ColorSample', { token: color }), text(' ')] : [];
+  const value = color && words !== 'None' ? toColor(color, words) : [text(words)];
   const names = (hasNames ? found.tokens : []).flatMap((name) => [tag('br', {}), tag('small', {}, [code(name)])]);
-  return [...sample, text(words), ...names];
+  return [...value, ...names];
 }
 
 /**
@@ -107,6 +113,18 @@ function createSpecTable({ rows, columns, label = 'Size' }, folders) {
   ]);
   return [table([[label, ...Object.keys(columns)].map((name) => [text(name)]), ...lines])];
 }
+
+/** A table of sizes: a name and then the values in each row. <TokenTable> has the names of the tokens. */
+const createValueTable = (head, rows) => ({
+  data: { hProperties: { className: ['docs-value-table'] } },
+  ...table([
+    head.map((name) => [text(name)]),
+    ...rows.map(([name, ...values]) => [
+      [{ type: 'strong', children: [text(name)] }],
+      ...values.map((value) => toValueCell(value, '')),
+    ]),
+  ]),
+});
 
 /** What a token is for, from the properties it is used in. */
 const PURPOSES = [
@@ -136,7 +154,7 @@ function createTokenTable(_, folders) {
   const head = ['Token', 'Value', ...(hasDark ? ['In dark mode'] : []), 'Used for'];
   const rows = tokens.map(({ name, type, value, dark, properties }) => [
     [code(name)],
-    [...(type === 'color' ? [tag('ColorSample', { token: name }), text(' ')] : []), text(value)],
+    type === 'color' ? toColor(name, value) : [text(value)],
     ...(hasDark ? [[text(dark && dark !== value ? dark : 'Same')]] : []),
     [text(toPurpose(properties))],
   ]);
@@ -179,6 +197,11 @@ function readSettings({ attributes }) {
   );
 }
 
+/** The line above the other names of a component. It looks like a title, and is not a heading. */
+const NAMES_TITLE = 'Common alternative names';
+const isNamesTitle = ({ type, children }) =>
+  type === 'paragraph' && children.length === 1 && children[0].type === 'strong' && children[0].children[0]?.value === NAMES_TITLE;
+
 /** The remark plugin that puts them in the page. */
 function pagePieces() {
   return (tree, file) => {
@@ -186,6 +209,7 @@ function pagePieces() {
     const visit = (node) => {
       if (!node.children) return;
       node.children = node.children.flatMap((child) => {
+        if (isNamesTitle(child)) child.data = { hProperties: { className: ['docs-names-title'] } };
         const create = /^mdxJsx/.test(child.type) && PIECES[child.name];
         if (!create) {
           visit(child);
@@ -204,4 +228,4 @@ function pagePieces() {
   };
 }
 
-export { pagePieces };
+export { createValueTable, pagePieces };

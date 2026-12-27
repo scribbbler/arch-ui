@@ -12,7 +12,7 @@ import './Table.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type TableSize = 'sm' | 'md' | 'lg';
+export type TableSize = 'small' | 'medium' | 'large';
 
 /** Which lines the table draws between its cells. */
 export type TableLines = 'horizontal' | 'vertical' | 'grid' | 'none';
@@ -26,7 +26,7 @@ export interface TableProps extends Omit<React.TableHTMLAttributes<HTMLTableElem
   bordered?: boolean;
   /** Which lines to draw between cells. Defaults to 'horizontal', or 'grid' when bordered. */
   lines?: TableLines;
-  /** Cell padding density. Defaults to 'md'. */
+  /** Cell padding density. Defaults to 'medium'. */
   size?: TableSize;
   /** The tallest the table gets, such as '320px'. After that it scrolls. */
   maxHeight?: string;
@@ -283,7 +283,7 @@ const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
     striped = false,
     bordered = false,
     lines = bordered ? 'grid' : 'horizontal',
-    size = 'md',
+    size = 'medium',
     maxHeight,
     isHeaderPinned = false,
     isFirstColumnPinned = false,

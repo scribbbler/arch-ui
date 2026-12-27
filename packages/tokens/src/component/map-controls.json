@@ -9,11 +9,11 @@
       "$type": "color"
     },
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "shadow": {
-      "$value": "{shadow.component.lg}",
+      "$value": "{shadow.component.large}",
       "$type": "shadow"
     },
     "message-width": {

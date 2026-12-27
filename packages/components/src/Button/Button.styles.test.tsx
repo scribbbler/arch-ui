@@ -104,12 +104,12 @@ describe('Button styles — colors', () => {
   });
 
   it('has small corners only when it is very small, also as a square', () => {
-    const corner = (size: 'mini' | 'compact' | 'large', shape: 'default' | 'square') => {
+    const corner = (size: 'xsmall' | 'small' | 'large', shape: 'default' | 'square') => {
       const { container } = render(<Button size={size} shape={shape} aria-label="More" />);
       return resolveStyle(container.firstElementChild as Element, 'border-radius');
     };
-    expect(corner('mini', 'square')).toBe('var(--button-radius-small)');
-    expect(corner('compact', 'default')).toBe('var(--button-radius)');
+    expect(corner('xsmall', 'square')).toBe('var(--button-radius-small)');
+    expect(corner('small', 'default')).toBe('var(--button-radius)');
     expect(corner('large', 'square')).toBe('var(--button-radius)');
   });
 });

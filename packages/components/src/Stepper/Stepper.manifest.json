@@ -61,8 +61,8 @@
       "description": "Step increment/decrement amount."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Size variant controlling height and font size."
     },
     "fullWidth": {
@@ -142,7 +142,7 @@
     "size-slot-medium",
     "size-slot-small",
     "size-slot-xsmall",
-    "spacing-component-sm",
+    "spacing-component-small",
     "stepper-border",
     "stepper-radius",
     "typography-emphasis-medium",

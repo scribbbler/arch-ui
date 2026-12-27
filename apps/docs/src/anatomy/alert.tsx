@@ -16,7 +16,7 @@ export default [
       />
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'Its color fits the message.', find: '.superui-alert', side: 'top' },
+      { name: 'Container', need: 'required', use: 'Its color fits the message.', find: '.superui-alert' },
       {
         name: 'Icon',
         need: 'optional',
@@ -24,7 +24,7 @@ export default [
         find: '.superui-alert__icon',
         side: 'start',
       },
-      { name: 'Title', need: 'recommended', use: 'Says what happened.', find: '.superui-alert__title', side: 'top' },
+      { name: 'Title', need: 'optional', use: 'Says what happened.', find: '.superui-alert__title', side: 'top' },
       {
         name: 'Description',
         need: 'optional',

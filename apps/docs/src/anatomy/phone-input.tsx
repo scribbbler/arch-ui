@@ -4,7 +4,8 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'medium',
     show: () => <PhoneInput aria-label="Phone" defaultCountry="PT" defaultValue="912345678" complete />,
     parts: [
       {
@@ -12,7 +13,6 @@ export default [
         need: 'required',
         use: 'Holds the country and the number.',
         find: '.superui-phone-input',
-        side: 'top',
       },
       {
         name: 'Country button',
@@ -20,7 +20,7 @@ export default [
         use: 'Shows the country, and opens the list.',
         find: '.superui-phone-input__country-btn',
         side: 'start',
-        isJoined: true,
+        narrowSide: 'top',
       },
       {
         name: 'Number',
@@ -28,14 +28,15 @@ export default [
         use: 'Adds the spaces while people type.',
         find: '.superui-phone-input__input',
         side: 'bottom',
-        isJoined: true,
+        outline: 'words',
       },
       {
         name: 'Trailing icon',
         need: 'optional',
         use: 'Shows a state, such as complete.',
-        find: '.superui-phone-input__trailing-icon',
         side: 'end',
+        find: '.superui-phone-input__trailing-icon svg',
+        narrowSide: 'top',
       },
     ],
   },

@@ -13,7 +13,7 @@
       "$type": "dimension"
     },
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "border": {

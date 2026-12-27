@@ -66,7 +66,7 @@ function ProblemItem({ problem, isOpen, onToggle, shown, onShow }: ProblemItemPr
         </span>
         <Button
           kind="secondary"
-          size="mini"
+          size="xsmall"
           disabled={!element?.isConnected}
           aria-label={`${isShown ? 'Hide the frame' : 'Show on the page'}: ${path}`}
           onClick={() => onShow(isShown ? null : element)}
@@ -231,8 +231,8 @@ export function Checker({ corner = 'bottom-start', defaultIsOpen = false, ignore
           <div className="superui-checker__header">
             <h2 className="superui-checker__heading">{summary}</h2>
             <span className="superui-checker__tools">
-              <Button kind="tertiary" size="compact" shape="circle" aria-label="Move the list to another corner" title="Move to another corner" startEnhancer={<OpenWithIcon />} onClick={move} />
-              <Button kind="tertiary" size="compact" shape="circle" aria-label="Close the list" title="Close the list" startEnhancer={<CloseIcon />} onClick={close} />
+              <Button kind="tertiary" size="small" shape="circle" aria-label="Move the list to another corner" title="Move to another corner" startEnhancer={<OpenWithIcon />} onClick={move} />
+              <Button kind="tertiary" size="small" shape="circle" aria-label="Close the list" title="Close the list" startEnhancer={<CloseIcon />} onClick={close} />
             </span>
           </div>
           <div className="superui-checker__body" role="group" aria-label="Results" tabIndex={0}>
@@ -264,7 +264,7 @@ export function Checker({ corner = 'bottom-start', defaultIsOpen = false, ignore
             )}
             <Button
               kind="secondary"
-              size="compact"
+              size="small"
               onClick={() => {
                 isAskedRef.current = true;
                 setMessage('');
@@ -280,7 +280,7 @@ export function Checker({ corner = 'bottom-start', defaultIsOpen = false, ignore
         ref={toggleRef}
         {...ENGLISH}
         kind={sure.length ? 'dangerPrimary' : 'secondary'}
-        size="compact"
+        size="small"
         shape="pill"
         className="superui-checker__toggle"
         aria-expanded={isOpen}

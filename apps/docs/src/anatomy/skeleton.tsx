@@ -8,7 +8,7 @@ export default [
   {
     width: 'medium',
     show: () => (
-      <Inline gap="spacing-component-md" wrap={false}>
+      <Inline gap="spacing-component-medium" wrap={false}>
         <Skeleton variant="circular" width="48px" height="48px" />
         <Box className="docs-anatomy__grow">
           <Skeleton rows={2} />

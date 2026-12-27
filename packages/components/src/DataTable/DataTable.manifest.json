@@ -146,8 +146,8 @@
       "description": "Lines between cells."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "sm",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "small",
       "description": "Space in the cells."
     },
     "isStriped": {
@@ -235,7 +235,7 @@
     },
     {
       "title": "Select and act",
-      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} isSelectable renderBulkActions={({ selectedIds }) => <Button size=\"mini\" onClick={() => remove(selectedIds)}>Delete</Button>} />"
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} isSelectable renderBulkActions={({ selectedIds }) => <Button size=\"xsmall\" onClick={() => remove(selectedIds)}>Delete</Button>} />"
     },
     {
       "title": "Thousands of rows",
@@ -260,7 +260,7 @@
     "color-border-strong",
     "color-text-default",
     "color-text-subtle",
-    "radius-component-sm",
+    "radius-component-small",
     "size-column-medium",
     "size-container-small",
     "size-container-xsmall",
@@ -268,10 +268,10 @@
     "size-control-large",
     "size-control-medium",
     "size-icon-small",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap-small",
     "spacing-field-label-gap",
     "spacing-focus-offset",

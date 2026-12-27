@@ -18,7 +18,7 @@ import './PhoneInput.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type PhoneInputSize = 'mini' | 'compact' | 'default' | 'large';
+export type PhoneInputSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface PhoneInputProps {
   /** Phone number value (digits only). Leave it out to let the field keep the number itself. */
@@ -58,7 +58,7 @@ export interface PhoneInputProps {
   'aria-labelledby'?: string;
   /** Id of a text that explains the number field. Picked up from FormControl. */
   'aria-describedby'?: string;
-  /** Size variant controlling height, padding, and font size. Defaults to 'default'. */
+  /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: PhoneInputSize;
   /** Shows an error (invalid) border style. */
   error?: boolean;
@@ -80,28 +80,11 @@ export interface PhoneInputProps {
   labels?: Partial<PhoneInputLabels>;
 }
 
-/* ─── Size map ────────────────────────────────────────────────────────────────── */
-
-const SIZE_MAP: Record<PhoneInputSize, string> = {
-  mini: 'mini',
-  compact: 'compact',
-  default: 'default',
-  large: 'large',
-};
-
-/* Map PhoneInput sizes to Button sizes */
-const BUTTON_SIZE_MAP: Record<PhoneInputSize, 'mini' | 'compact' | 'default' | 'large'> = {
-  mini: 'mini',
-  compact: 'compact',
-  default: 'default',
-  large: 'large',
-};
-
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  mini: 'var(--size-control-xsmall)',
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -143,7 +126,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
-    size = 'default',
+    size = 'medium',
     error: errorProp = false,
     positive: positiveProp = false,
     placeholder: placeholderProp,
@@ -237,12 +220,10 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     setOwnCountry(defaultCountry);
   });
 
-  const sizeClass = SIZE_MAP[size];
-
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
   if (loading) {
-    trailingIcon = <Spinner size="xs" />;
+    trailingIcon = <Spinner size="xsmall" />;
   } else if (complete) {
     trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
@@ -254,7 +235,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
     'superui-popup-scope',
     'superui-popup-anchor',
     isOpen && 'superui-phone-input--open',
-    `superui-phone-input--${sizeClass}`,
+    `superui-phone-input--${size}`,
     error ? 'superui-phone-input--error' : '',
     positive ? 'superui-phone-input--positive' : '',
     disabled ? 'superui-phone-input--disabled' : '',
@@ -285,7 +266,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
       <Button
         ref={buttonRef}
         kind="secondary"
-        size={BUTTON_SIZE_MAP[size]}
+        size={size}
         disabled={disabled || readOnly || hasOneCountry}
         className="superui-phone-input__country-btn"
         type="button"
@@ -329,7 +310,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneI
         aria-label={labelledBy ? undefined : (ariaLabel ?? labels.phoneNumber)}
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
-        className={`superui-phone-input__input superui-phone-input__input--${sizeClass}`}
+        className={`superui-phone-input__input superui-phone-input__input--${size}`}
       />
       <FormValue name={countryName} value={country} disabled={disabled} />
       {trailingIcon && (

@@ -17,11 +17,11 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)'}}>{children}</div>
 );
 
 export const topics = ['Design', 'Research', 'Marketing', 'Sales', 'Support', 'Finance', 'Legal', 'Travel'].map((label) => ({id: label, label}));
@@ -60,7 +60,7 @@ Gray is right most of the time. Use green, yellow and red only for good, careful
 
 A tag on a picture needs a solid background, so people see it on snow and at night. A thin edge keeps a dark tag in sight on a black part of the picture.
 
-<div style={{display: 'flex', alignItems: 'flex-end', gap: 'var(--spacing-component-sm)', minBlockSize: 160, padding: 'var(--spacing-component-md)', margin: 'var(--spacing-component-lg) 0', borderRadius: 'var(--radius-component-lg)', background: `url(${useBaseUrl('/img/components/landscape.svg')}) center / cover`}}><Tag isOnPhoto>Photo print</Tag><Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag></div>
+<div style={{display: 'flex', alignItems: 'flex-end', gap: 'var(--spacing-component-small)', minBlockSize: 160, padding: 'var(--spacing-component-medium)', borderRadius: 'var(--radius-component-large)', background: `url(${useBaseUrl('/img/components/landscape.svg')}) center / cover`}}><Tag isOnPhoto>Photo print</Tag><Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag></div>
 
 ## When to use something else
 
@@ -116,10 +116,10 @@ A short word, with an optional icon or picture before it and a Remove button aft
 <SpecTable
   label="Size"
   rows={{
-    'Extra small (xsmall)': '.superui-tag.superui-tag--xs',
-    Small: '.superui-tag.superui-tag--sm',
-    Medium: '.superui-tag.superui-tag--md',
-    Large: '.superui-tag.superui-tag--lg',
+    XSmall: '.superui-tag.superui-tag--xsmall',
+    Small: '.superui-tag.superui-tag--small',
+    Medium: '.superui-tag.superui-tag--medium',
+    Large: '.superui-tag.superui-tag--large',
   }}
   columns={{
     Height: 'block-size',

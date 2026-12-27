@@ -1,0 +1,79 @@
+/*
+ * THE LOOK OF EVERY ANATOMY AND SIZE PICTURE.
+ *
+ * Change a line here and all pages follow. The drawing code reads the lengths from here too, so
+ * nothing else has a number of its own.
+ */
+.docs-anatomy {
+  /* The panel */
+  --docs-anatomy-panel: var(--color-background-subtle);
+  --docs-anatomy-panel-edge: var(--color-border-default);
+  --docs-anatomy-panel-corner: var(--radius-component-medium);
+  --docs-anatomy-panel-height: var(--size-240);
+  --docs-anatomy-panel-padding: var(--spacing-56);
+  /* Room for the names at the sides, on a wide screen and on a phone. */
+  --docs-anatomy-side: var(--size-column-small);
+  --docs-anatomy-side-shared: var(--size-96);
+  --docs-anatomy-side-narrow: var(--size-slot-xxlarge);
+  /* When less than this is left for the component, numbers take the place of the names. */
+  --docs-anatomy-least: var(--size-160);
+
+  /* A part that the component needs is red, and one that it can go without is blue: its name, the
+     word under it, its line and its outline. The second color is for a number on the first. */
+  --docs-anatomy-required: var(--color-feedback-danger-text);
+  --docs-anatomy-on-required: var(--color-feedback-danger-bg);
+  --docs-anatomy-optional: var(--color-feedback-info-text);
+  --docs-anatomy-on-optional: var(--color-feedback-info-bg);
+  /* The same over a dark part, such as a black marker. In dark mode that part is light. */
+  --docs-anatomy-required-on-dark: var(--color-red-300);
+  --docs-anatomy-optional-on-dark: var(--color-blue-300);
+  /* Sizes and spaces. Neither red nor blue, as these say what is required and what is optional. */
+  --docs-anatomy-size: var(--color-purple-700);
+  --docs-anatomy-on-size: var(--color-purple-50);
+  /* What everything has that is neither required nor optional. */
+  --docs-anatomy-mark: var(--docs-anatomy-size);
+  --docs-anatomy-on-mark: var(--docs-anatomy-on-size);
+
+  --docs-anatomy-line-width: var(--border-width-default);
+  /* Between a part and its outline. */
+  --docs-anatomy-room: var(--spacing-1);
+  /* Between the outlines of two parts that touch, such as two lines of text. */
+  --docs-anatomy-outline-gap: var(--spacing-2);
+  /* From the edge of the component to the end of a line, and from there to the name. */
+  --docs-anatomy-reach: var(--spacing-24);
+  --docs-anatomy-air: var(--spacing-6);
+  /* Between two names in a row. */
+  --docs-anatomy-name-gap: var(--spacing-16);
+
+  /* The names, with "Required" or "Optional" under them in regular weight. */
+  --docs-anatomy-name-size: var(--typography-scale-label-small-font-size);
+  --docs-anatomy-name-weight: var(--typography-weight-bold);
+
+  /* The tint of a space in a picture of sizes */
+  --docs-anatomy-tint: var(--opacity-25);
+}
+
+[data-theme='dark'] .docs-anatomy {
+  --docs-anatomy-required-on-dark: var(--color-red-700);
+  --docs-anatomy-optional-on-dark: var(--color-blue-700);
+  --docs-anatomy-size: var(--color-purple-300);
+  --docs-anatomy-on-size: var(--color-purple-900);
+}
+
+/* A picture of sizes has quiet names. */
+.docs-anatomy--sizes {
+  --docs-anatomy-name-size: var(--typography-scale-label-xsmall-font-size);
+  --docs-anatomy-name-weight: var(--typography-weight-regular);
+}
+
+.docs-anatomy__need--required {
+  --docs-anatomy-mark: var(--docs-anatomy-required);
+  --docs-anatomy-on-mark: var(--docs-anatomy-on-required);
+  --docs-anatomy-mark-on-dark: var(--docs-anatomy-required-on-dark);
+}
+
+.docs-anatomy__need--optional {
+  --docs-anatomy-mark: var(--docs-anatomy-optional);
+  --docs-anatomy-on-mark: var(--docs-anatomy-on-optional);
+  --docs-anatomy-mark-on-dark: var(--docs-anatomy-optional-on-dark);
+}

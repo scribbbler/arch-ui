@@ -27,8 +27,8 @@
   min-block-size: var(--dnd-list-row-height);
   list-style: none;
   background-color: var(--dnd-list-bg);
-  padding-block: var(--spacing-component-lg);
-  padding-inline: var(--spacing-component-lg);
+  padding-block: var(--spacing-component-large);
+  padding-inline: var(--spacing-component-large);
   color: var(--color-text-default);
   cursor: grab;
   /* Only shows around a row that is picked up. */
@@ -42,20 +42,20 @@
   content: '';
   position: absolute;
   inset-block-end: calc(-1 * var(--border-width-strong));
-  inset-inline: calc(var(--dnd-list-handle-size) + 2 * var(--spacing-component-lg))
+  inset-inline: calc(var(--dnd-list-handle-size) + 2 * var(--spacing-component-large))
     calc(-1 * var(--border-width-strong));
   border-block-end: var(--border-width-default) solid var(--dnd-list-divider);
 }
 
 /* The items touch, so together they make one block with rounded corners. */
 .superui-dnd-list__item:first-child {
-  border-start-start-radius: var(--radius-component-lg);
-  border-start-end-radius: var(--radius-component-lg);
+  border-start-start-radius: var(--radius-component-large);
+  border-start-end-radius: var(--radius-component-large);
 }
 
 .superui-dnd-list__item:last-child {
-  border-end-start-radius: var(--radius-component-lg);
-  border-end-end-radius: var(--radius-component-lg);
+  border-end-start-radius: var(--radius-component-large);
+  border-end-end-radius: var(--radius-component-large);
 }
 
 @media (hover: hover) {
@@ -91,7 +91,7 @@
 /* Dragging, or picked up with a keyboard */
 .superui-dnd-list__item--dragging {
   cursor: grabbing;
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   box-shadow: var(--dnd-list-shadow-drag);
 }
 
@@ -113,7 +113,7 @@
   background: none;
   border: none;
   padding: 0;
-  margin-inline-end: var(--spacing-component-lg);
+  margin-inline-end: var(--spacing-component-large);
   inline-size: var(--dnd-list-handle-size);
   cursor: grab;
   color: var(--color-text-subtle);
@@ -127,14 +127,14 @@
 .superui-dnd-list__handle::before {
   content: '';
   position: absolute;
-  inset-block: calc(-1 * var(--spacing-component-md));
-  inset-inline: calc(-1 * var(--spacing-component-lg)) calc(-1 * var(--spacing-component-sm));
+  inset-block: calc(-1 * var(--spacing-component-medium));
+  inset-inline: calc(-1 * var(--spacing-component-large)) calc(-1 * var(--spacing-component-small));
 }
 
 .superui-dnd-list__handle:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 .superui-dnd-list__handle:active {
@@ -168,7 +168,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  margin-inline-start: var(--spacing-component-sm);
+  margin-inline-start: var(--spacing-component-small);
   inline-size: var(--size-icon-large);
   block-size: var(--size-icon-large);
   cursor: pointer;
@@ -183,7 +183,7 @@
 .superui-dnd-list__remove:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 .superui-dnd-list__remove svg {

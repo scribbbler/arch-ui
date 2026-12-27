@@ -58,25 +58,25 @@ describe("Code", () => {
     expect(codeEl.parentElement).toHaveClass("superui-code-block", "custom");
   });
 
-  it("applies correct CSS variables for default size code-md", () => {
+  it("applies correct CSS variables for the default size, small", () => {
     render(<Code>snippet</Code>);
     const el = screen.getByText("snippet");
     expect(el.style.getPropertyValue("--code-font-size")).toBe(
-      "var(--typography-scale-code-md-font-size)",
+      "var(--typography-scale-code-small-font-size)",
     );
     expect(el.style.getPropertyValue("--code-line-height")).toBe(
-      "var(--typography-scale-code-md-line-height)",
+      "var(--typography-scale-code-small-line-height)",
     );
     expect(el.style.getPropertyValue("--code-letter-spacing")).toBe(
-      "var(--typography-scale-code-md-letter-spacing)",
+      "var(--typography-scale-code-small-letter-spacing)",
     );
   });
 
-  it("applies correct CSS variables for size code-sm", () => {
-    render(<Code size="code-sm">snippet</Code>);
+  it("applies correct CSS variables for size xsmall", () => {
+    render(<Code size="xsmall">snippet</Code>);
     const el = screen.getByText("snippet");
     expect(el.style.getPropertyValue("--code-font-size")).toBe(
-      "var(--typography-scale-code-sm-font-size)",
+      "var(--typography-scale-code-xsmall-font-size)",
     );
   });
 
@@ -84,7 +84,7 @@ describe("Code", () => {
     render(<Code block>snippet</Code>);
     const preEl = screen.getByText("snippet").parentElement;
     expect(preEl?.style.getPropertyValue("--code-font-size")).toBe(
-      "var(--typography-scale-code-md-font-size)",
+      "var(--typography-scale-code-small-font-size)",
     );
   });
 

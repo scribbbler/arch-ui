@@ -9,7 +9,7 @@
       "$type": "color"
     },
     "gap": {
-      "$value": "{spacing.component.sm}",
+      "$value": "{spacing.component.small}",
       "$type": "dimension"
     }
   }

@@ -1,7 +1,7 @@
 /**
  * Puts the drawing of the parts on a component page. A page has one when src/anatomy has a file
- * with its name. It goes at the end of the section "Anatomy". A page without that section gets
- * one, at the start of its specs.
+ * with its name. It goes into the section "Anatomy", below its text and above the smaller headings
+ * there, such as "Shape". A page without that section gets one, at the start of its specs.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -69,16 +69,19 @@ const element = (name, attributes) => ({
 const isHeading = (node, depth = 6) => node.type === 'heading' && node.depth <= depth;
 const getText = (node) => node.value ?? node.children?.map(getText).join('') ?? '';
 
-/** Adds it to the section whose heading is like `title`, wherever that is: at the end, or right under the heading. */
-function addToSection(parent, title, node, isFirst = false) {
+/**
+ * Adds it to the section whose heading is like `title`, wherever that is. `place` is `end`,
+ * `start` for right under the heading, or `text` for the end of its own text, above any heading.
+ */
+function addToSection(parent, title, node, place = 'end') {
   const children = parent.children ?? [];
   const start = children.findIndex((child) => isHeading(child) && title.test(getText(child)));
-  if (start < 0) return children.some((child) => addToSection(child, title, node, isFirst));
-  if (isFirst) {
+  if (start < 0) return children.some((child) => addToSection(child, title, node, place));
+  if (place === 'start') {
     children.splice(start + 1, 0, node);
     return true;
   }
-  const length = children.slice(start + 1).findIndex((child) => isHeading(child, children[start].depth));
+  const length = children.slice(start + 1).findIndex((child) => isHeading(child, place === 'text' ? undefined : children[start].depth));
   children.splice(length < 0 ? children.length : start + 1 + length, 0, node);
   return true;
 }
@@ -105,7 +108,7 @@ function anatomy() {
       title: file.data.frontMatter?.title ?? page,
       drawings: expression('anatomyOfThisPage'),
     });
-    if (!addToSection(tree, /^Anatomy\b/, node) && !addSection(tree, node))
+    if (!addToSection(tree, /^Anatomy\b/, node, 'text') && !addSection(tree, node))
       throw new Error(`${page}.mdx has no place for its anatomy: no such section, and no specs.`);
     tree.children.unshift(
       importNode({ PageAnatomy: '@site/src/components/Anatomy', anatomyOfThisPage: `@site/src/anatomy/${page}` }),

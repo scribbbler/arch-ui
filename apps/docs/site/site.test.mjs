@@ -13,7 +13,6 @@ import everydayWords from './everyday-words.js';
 import { FOLDER as EXAMPLES, createExampleEntries, createExampleText, findPage, readExamples } from './examples.js';
 import { createFinder } from '../src/components/createFinder.ts';
 import { readExports } from './changes.js';
-import { createAgentExample } from './agent-example.js';
 import { createHomeData, getContrast } from './home-data.js';
 import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
@@ -263,7 +262,7 @@ test('a component page says when to use something else, and agrees with its own 
     }
     const links = [...(data.instead ?? '').matchAll(/\]\((\/[^)#?]+)/g)].map(([, url]) => url);
     assert.ok(links.length, `${page} has no \`instead\` with a link`);
-    const table = content.match(/^## When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
+    const table = content.match(/^#{2,3} When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
     for (const link of links) {
       assert.ok(hasPage(link.slice(1)), `${page} points to ${link}, which isn't there`);
       if (table) assert.ok(table.includes(`(${link})`), `${page}: ${link} is not in its table`);
@@ -322,10 +321,10 @@ test('the files for AI agents have the facts of the code', () => {
     const text = files[`llms/${name}.txt`];
     for (const prop of Object.keys(props)) assert.ok(text.includes(`- ${prop}`), `${name} doesn't say what ${prop} is`);
   }
-  assert.match(files['llms/Button.txt'], /- size: 'micro' \| 'mini' .*Default: default\./);
+  assert.match(files['llms/Button.txt'], /- size: 'xxsmall' \| 'xsmall' .*Default: medium\./);
   assert.match(files['llms/Button.txt'], /https:\/\/example\.com\/components\/button\/\?tab=code/);
   assert.match(guide, /\bcolor-text-subtle\b/);
-  assert.match(files['llms/tokens.txt'], /^- spacing-component-lg: \d+px$/m);
+  assert.match(files['llms/tokens.txt'], /^- spacing-component-large: \d+px$/m);
   assert.ok(guide.length < 50_000, `llms.txt is ${guide.length} characters: too long to read at once`);
   /* The code of an example may say `: undefined` itself. */
   const facts = Object.keys(files).filter((name) => !name.startsWith('llms/examples/'));
@@ -334,19 +333,13 @@ test('the files for AI agents have the facts of the code', () => {
 
 /* ─── Homepage ──────────────────────────────────────────────────────────────── */
 
-test('the homepage shows whole lines of the file that agents get', () => {
-  const files = createLlmsFiles([], '');
-  const example = createAgentExample(files);
-  const lines = files[example.file].split('\n');
-  for (const line of [...example.props.map((prop) => prop.line), ...example.do, ...example.doNot]) assert.ok(lines.includes(line), line);
-  assert.ok(example.props.find(({ name }) => name === 'kind').values.includes('primary'));
-  for (const { values } of example.props) assert.ok(values.length > 1);
-});
+const readHome = (name) => readFileSync(path.join(ROOT, 'apps/docs/src/components/home', name), 'utf8');
 
-test('the build stops when the homepage would show a fact that is gone', () => {
+test('the homepage shows rules that are in the files agents get', () => {
   const files = createLlmsFiles([], '');
-  assert.throws(() => createAgentExample(files, { component: 'Button', props: ['notAProp'], sentences: 2 }), /notAProp/);
-  assert.throws(() => createAgentExample(files, { component: 'NotAComponent', props: [], sentences: 2 }), /NotAComponent/);
+  const rules = [...readHome('Agents.tsx').matchAll(/name: '(\w+)', rule: '([^']+)'/g)];
+  assert.equal(rules.length, 3);
+  for (const [, name, rule] of rules) assert.ok(files[`llms/${name}.txt`].includes(`\n- ${rule}`), `${name}: ${rule}`);
 });
 
 test('every component file has what the homepage says: options, when to use it, and what to avoid', () => {
@@ -354,20 +347,17 @@ test('every component file has what the homepage says: options, when to use it, 
   for (const [name, text] of files) for (const heading of ['Props', 'Do', 'Do not']) assert.ok(text.includes(`\n## ${heading}\n- `), `${name} has no "${heading}"`);
 });
 
-test('the homepage counts and shows what is really there', () => {
-  const pages = [
-    { id: 'patterns/forms', title: 'Forms', url: '/patterns/forms/' },
-    { id: 'patterns/ai-scrolling', title: 'Chat scrolling', url: '/patterns/ai-scrolling/' },
-    { id: 'foundations/color', title: 'Color', url: '/foundations/color/' },
-  ];
-  const home = createHomeData(pages, [{ accessibilityTest: 'a.test.tsx' }, {}]);
-  assert.deepEqual([home.components, home.tested, home.patterns.length], [2, 1, 1]);
+test('the homepage counts what is really there', () => {
+  const home = createHomeData([{}, {}]);
+  assert.equal(home.components, 2);
   assert.ok(home.icons > 1000);
-  const { corner } = home;
-  assert.ok(corner.primitives.some(({ name }) => name === corner.start), 'the start is one of the choices');
-  for (const name of ['button-radius', 'tag-radius-large', 'alert-radius']) assert.ok(corner.followers.includes(name), `${name} follows ${corner.semantic}`);
-  for (const { label, ratio } of home.contrast) assert.ok(ratio >= 4.5, `${label} has a contrast of ${ratio}`);
-  assert.throws(() => createHomeData(pages, [], { tokens: {}, icons: [] }), /no such token/);
+});
+
+test('the homepage names real tokens', () => {
+  const tokens = JSON.parse(readFileSync(path.join(ROOT, 'packages/tokens/build/json/tokens.json'), 'utf8'));
+  const names = [...readHome('pictures.tsx').matchAll(/home__mark--\w+">\s*([\w-]+)\s*</g)].map(([, name]) => name);
+  assert.equal(names.length, 3);
+  for (const name of names) assert.ok(tokens[name], name);
 });
 
 test('counts contrast as WCAG does, and never rounds up', () => {
@@ -387,8 +377,7 @@ test('the homepage promises nothing that is not true', () => {
   const folder = path.join(ROOT, 'apps/docs/src/components/home');
   const text = readdirSync(folder).filter((name) => /^[^.].*\.tsx$/.test(name)).map((name) => readFileSync(path.join(folder, name), 'utf8')).join('\n');
   assert.doesNotMatch(text, /hallucinat|every time|error-free|always right|never wrong|npm install|pnpm add|MCP/i);
-  assert.match(text, /can’t install it yet/);
-  assert.match(text, /can still make mistakes/);
+  assert.match(text, /isn’t on npm yet/);
 });
 
 test('finds the folder of the person who made the build', () => {

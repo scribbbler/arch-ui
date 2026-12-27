@@ -11,7 +11,7 @@ const steps: TourProps['steps'] = [
 const Example = (args: TourProps) => {
   const [isOpen, setIsOpen] = useState(true);
   return (
-    <Inline gap="spacing-component-lg">
+    <Inline gap="spacing-component-large">
       <Button onClick={() => setIsOpen(true)}>Show me around</Button>
       <Button id="tour-find" kind="secondary">Find an order</Button>
       <Button id="tour-invoices" kind="secondary">Invoices</Button>

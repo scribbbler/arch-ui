@@ -16,17 +16,17 @@ import { Tag } from '../../../../packages/components/src/Tag';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
-export const Tile = ({children}) => <Box padding="spacing-component-md" background="color-background-muted" radius="radius-component-md">{children}</Box>;
+export const Tile = ({children}) => <Box padding="spacing-component-medium" background="color-background-muted" radius="radius-component-medium">{children}</Box>;
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Stack gap="spacing-component-sm"><Tile>Choose a plan</Tile><Tile>Invite your team</Tile><Tile>Start a project</Tile></Stack></Demo>
+<Demo><Stack gap="spacing-component-small"><Tile>Choose a plan</Tile><Tile>Invite your team</Tile><Tile>Start a project</Tile></Stack></Demo>
 
 Puts the same space between things. A stack goes down, an inline goes across.
 
@@ -36,12 +36,12 @@ Puts the same space between things. A stack goes down, an inline goes across.
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Stack** | <Stack gap="spacing-component-sm" align="start"><Tag>Design</Tag><Tag>Urgent</Tag></Stack> | Things go under each other, like the fields of a form. |
-| **Inline** | <Inline gap="spacing-component-sm"><Tag>Design</Tag><Tag>Urgent</Tag></Inline> | Small things share a row, like tags. They move to the next row when it's full. |
+| **Stack** | <Stack gap="spacing-component-small" align="start"><Tag>Design</Tag><Tag>Urgent</Tag></Stack> | Things go under each other, like the fields of a form. |
+| **Inline** | <Inline gap="spacing-component-small"><Tag>Design</Tag><Tag>Urgent</Tag></Inline> | Small things share a row, like tags. They move to the next row when it's full. |
 
 </div>
 
-<Demo><Inline gap="spacing-component-sm"><Tag>Design</Tag><Tag>Urgent</Tag><Tag>This week</Tag><Tag>Shared with me</Tag></Inline></Demo>
+<Demo><Inline gap="spacing-component-small"><Tag>Design</Tag><Tag>Urgent</Tag><Tag>This week</Tag><Tag>Shared with me</Tag></Inline></Demo>
 
 ## Behavior
 
@@ -49,7 +49,7 @@ Puts the same space between things. A stack goes down, an inline goes across.
 
 Put things under each other on a phone, and next to each other when there is room.
 
-<Demo><Stack direction={{base: 'column', medium: 'row'}} gap={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap'}}><Tile>Photos</Tile><Tile>Videos</Tile><Tile>Music</Tile></Stack></Demo>
+<Demo><Stack direction={{base: 'column', medium: 'row'}} gap={{base: 'spacing-component-small', medium: 'spacing-layout-content-gap'}}><Tile>Photos</Tile><Tile>Videos</Tile><Tile>Music</Tile></Stack></Demo>
 
 ### Grouping
 
@@ -117,7 +117,7 @@ import { Button, Stack } from '@superuikit/components';
 
 export function Actions() {
   return (
-    <Stack direction={{ base: 'column', medium: 'row' }} gap="spacing-component-sm">
+    <Stack direction={{ base: 'column', medium: 'row' }} gap="spacing-component-small">
       <Button>Create project</Button>
       <Button kind="secondary">Invite people</Button>
     </Stack>
@@ -137,7 +137,7 @@ export function Actions() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `gap` | `Responsive<string>` |  | Spacing token name for gap between children (e.g. 'spacing-component-md'). |
+| `gap` | `Responsive<string>` |  | Spacing token name for gap between children (e.g. 'spacing-component-medium'). |
 | `align` | `Responsive<'start' \| 'center' \| 'end' \| 'stretch'>` | `'stretch'` | Cross-axis alignment (maps to align-items). |
 | `justify` | `Responsive<'start' \| 'center' \| 'end' \| 'space-between'>` | `'start'` | Main-axis alignment (maps to justify-content). |
 | `direction` | `Responsive<'column' \| 'column-reverse' \| 'row' \| 'row-reverse'>` | `'column'` | Which way things go. \{ base: 'column', medium: 'row' \} puts them next to each other from 600px. The reversed ones change only the look, not the reading order. |

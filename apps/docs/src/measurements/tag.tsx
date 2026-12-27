@@ -11,11 +11,11 @@ export default {
     </Tag>
   ),
   measures: [
-    { name: 'Height', find: '.superui-tag.superui-tag--sm', property: 'block-size', area: 'height', side: 'start' },
-    { name: 'Corners', find: '.superui-tag.superui-tag--sm', property: 'border-radius', area: 'corner', side: 'top' },
+    { name: 'Height', find: '.superui-tag.superui-tag--small', property: 'block-size', area: 'height', side: 'start' },
+    { name: 'Corners', find: '.superui-tag.superui-tag--small', property: 'border-radius', area: 'corner', side: 'top' },
     {
       name: 'Side padding',
-      find: '.superui-tag.superui-tag--sm',
+      find: '.superui-tag.superui-tag--small',
       property: 'padding-inline-end',
       area: 'end',
       side: 'bottom',

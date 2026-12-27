@@ -47,11 +47,11 @@ export function Bookings({ bookings, onOpen, onAnswerMany }: BookingsProps) {
   ];
 
   return (
-    <Stack gap="spacing-component-lg">
+    <Stack gap="spacing-component-large">
       <Inline>
         <SegmentedControl
           aria-label="Which bookings"
-          size="compact"
+          size="small"
           activeId={group}
           onChange={(id: string) => setGroup(id as Group)}
           options={[
@@ -83,7 +83,7 @@ export function Bookings({ bookings, onOpen, onAnswerMany }: BookingsProps) {
                   <Button
                     key={status}
                     kind={status === 'Confirmed' ? 'primary' : 'secondary'}
-                    size="compact"
+                    size="small"
                     onClick={() => {
                       onAnswerMany(selectedRows, status);
                       clearSelection();
@@ -95,7 +95,7 @@ export function Bookings({ bookings, onOpen, onAnswerMany }: BookingsProps) {
               </>
             )}
             renderRowActions={(booking: Booking) => (
-              <Button kind="tertiary" size="compact" aria-label={`Open the booking of ${booking.guest}`} onClick={() => onOpen(booking)}>
+              <Button kind="tertiary" size="small" aria-label={`Open the booking of ${booking.guest}`} onClick={() => onOpen(booking)}>
                 Open
               </Button>
             )}

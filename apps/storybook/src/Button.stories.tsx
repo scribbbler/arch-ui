@@ -13,7 +13,7 @@ const meta = {
       control: 'select',
       options: ['primary', 'secondary', 'tertiary', 'dangerPrimary', 'dangerSecondary', 'dangerTertiary'],
     },
-    size: { control: 'select', options: ['micro', 'mini', 'compact', 'default', 'large', 'xlarge'] },
+    size: { control: 'select', options: ['xxsmall', 'xsmall', 'small', 'medium', 'large', 'xlarge'] },
     shape: { control: 'radio', options: ['default', 'pill', 'circle', 'square'] },
     isSelected: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -23,7 +23,7 @@ const meta = {
   args: {
     children: 'Button',
     kind: 'primary',
-    size: 'default',
+    size: 'medium',
   },
 } satisfies Meta<typeof Button>;
 
@@ -58,16 +58,17 @@ export const DangerTertiary: Story = {
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-export const Mini: Story = {
-  args: { size: 'mini', children: 'Mini' },
+export const XSmall: Story = {
+  name: 'XSmall',
+  args: { size: 'xsmall', children: 'XSmall' },
 };
 
-export const Compact: Story = {
-  args: { size: 'compact', children: 'Compact' },
+export const Small: Story = {
+  args: { size: 'small', children: 'Small' },
 };
 
-export const Default: Story = {
-  args: { size: 'default', children: 'Default' },
+export const Medium: Story = {
+  args: { size: 'medium', children: 'Medium' },
 };
 
 export const Large: Story = {
@@ -139,8 +140,8 @@ export const FullWidth: Story = {
 const onPhoto: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
-  gap: 'var(--spacing-component-lg)',
-  padding: 'var(--spacing-component-xl)',
+  gap: 'var(--spacing-component-large)',
+  padding: 'var(--spacing-component-xlarge)',
   backgroundImage: `url("${photo}")`,
   backgroundSize: 'cover',
 };
@@ -161,7 +162,7 @@ export const OnAPhoto: Story = {
 
 export const OwnColors: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-large)' }}>
       <Button colors={{ background: '#7A3B2E', text: '#FFFFFF' }}>Order now</Button>
       <Button colors={{ background: '#D9E4CF', text: '#1F3A1C' }} startEnhancer={<AddIcon />}>Add item</Button>
       <Button colors={{ background: '#D9E4CF', text: '#1F3A1C' }} isSelected>Chosen</Button>
@@ -181,7 +182,7 @@ export const OnAndOff: Story = {
 /** One button in another color, in three strengths. The rest of the page keeps its own accent. */
 export const Accent: Story = {
   render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-large)' }}>
       <Button accent="blue">Send invite</Button>
       <Button accent="blue" kind="secondary">Join waitlist</Button>
       <Button accent="blue" kind="tertiary">See dates</Button>
@@ -194,9 +195,9 @@ export const Accent: Story = {
 export const WithoutSpace: Story = {
   render: () => (
     <Stack>
-      <Button kind="tertiary" size="mini">Email</Button>
-      <Button kind="tertiary" size="mini">Phone</Button>
-      <Button kind="tertiary" size="mini">Post</Button>
+      <Button kind="tertiary" size="xsmall">Email</Button>
+      <Button kind="tertiary" size="xsmall">Phone</Button>
+      <Button kind="tertiary" size="xsmall">Post</Button>
     </Stack>
   ),
 };

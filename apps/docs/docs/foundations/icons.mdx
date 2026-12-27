@@ -47,8 +47,8 @@ The word says what the button does. The icon helps people find it again next tim
 ## Styles
 
 <Sample isRow>
-  <Inline gap="spacing-component-sm" align="center"><FavoriteIcon /><Label>Outlined</Label></Inline>
-  <Inline gap="spacing-component-sm" align="center"><FavoriteIcon filled /><Label>Filled</Label></Inline>
+  <Inline gap="spacing-component-small" align="center"><FavoriteIcon /><Label>Outlined</Label></Inline>
+  <Inline gap="spacing-component-small" align="center"><FavoriteIcon filled /><Label>Filled</Label></Inline>
 </Sample>
 
 | Style | Choose it for |
@@ -136,11 +136,21 @@ Names come from Google's Material Symbols: `calendar_month` is `CalendarMonthIco
 |------|------|---------|-------------|
 | `size` | `16 \| 20 \| 24` | `24` | Width and height in pixels: small, medium and large |
 | `filled` | `boolean` | `false` | The filled style |
-| `color` | `string` | `'currentColor'` | Any CSS color. Use a token. |
+| `color` | `string` | `'currentColor'` | Any CSS color. Use a token, such as `var(--color-text-danger)`. |
 | `aria-label` | `string` | | The name of an icon that stands alone |
 | `rtl` | `boolean` | Set for each icon | Turns the icon around in right-to-left pages |
 
 Other SVG attributes and `ref` go to the `<svg>`.
+
+### Icon
+
+`Icon` from `@superuikit/components` goes around an icon or your own SVG, and gives it a size and a color.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'medium'` | 12, 16, 20, 24 or 32px |
+| `color` | `string` | The color of the text | The name of a color token, such as `color-text-danger`. Anything else does nothing. |
+| `title` | `string` | | The name of an icon that stands alone |
 
 ## Examples
 

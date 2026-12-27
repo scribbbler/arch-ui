@@ -76,6 +76,43 @@ describe('Pagination with little room', () => {
     expect(row()).toEqual(['1', '2', '…', '20']);
   });
 
+  describe('and a list to pick from', () => {
+    const names = () => screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'));
+
+    /** The browser breaks the row by its width: 1 for a button, 2 for the list, 1 for the number of pages. */
+    const fit = (width: number) =>
+      vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function offsetTop(this: HTMLElement) {
+        const items = Array.from(this.parentElement?.children ?? []);
+        const isLong = items.reduce((sum, item) => {
+          const isPicker = item.classList.contains('superui-pagination__picker');
+          return sum + (isPicker ? (item.classList.contains('superui-pagination__picker--short') ? 2 : 3) : 1);
+        }, 0) > width;
+        return isLong && this === items.at(-1) ? 40 : 0;
+      });
+
+    it.each([
+      [7, 4, 'visible'],
+      [6, 2, 'visible'],
+      [4, 2, 'hidden'],
+    ])('with room for %i, leaves out the jumps first, then the number of pages', (width, buttons, number) => {
+      fit(width);
+      render(<Pagination totalPages={20} defaultPage={10} hasPagePicker showFirstLast />);
+      expect(names()).toHaveLength(buttons);
+      expect(names()).toContain('Next');
+      expect(screen.getByRole('combobox', { name: 'Page' })).toHaveValue('10');
+      /* Screen readers still hear it. */
+      expect(screen.getByText('of 20').classList.contains('superui-visually-hidden')).toBe(number === 'hidden');
+    });
+
+    it('leaves only the current page in the end, as in a row of numbers', () => {
+      fit(3);
+      render(<Pagination totalPages={20} defaultPage={10} hasPagePicker showFirstLast />);
+      expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+      expect(names()).toEqual(['Prev', 'Go to page 10', 'Next']);
+      expect(screen.getByRole('button', { name: 'Go to page 10' })).toHaveAttribute('aria-current', 'page');
+    });
+  });
+
   it('renders every number on a server', () => {
     expect(renderToString(<Pagination totalPages={20} defaultPage={10} />)).toContain('Go to page 11');
   });

@@ -150,7 +150,7 @@ const Tile = forwardRef<HTMLDivElement, TileProps>(function Tile(
       {loading ? (
         <span className="superui-tile__spinner">
           <span aria-hidden="true">
-            <Spinner size="xs" />
+            <Spinner size="xsmall" />
           </span>
           <VisuallyHidden>{words.loading}</VisuallyHidden>
         </span>

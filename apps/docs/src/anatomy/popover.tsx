@@ -6,7 +6,8 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'small',
+    width: 'xsmall',
+    scale: 'medium',
     show: () => (
       <div className="docs-anatomy__column">
         <Button kind="secondary">Options</Button>
@@ -37,21 +38,27 @@ export default [
       </Popover>
     ),
     parts: [
-      { name: 'Anchor', need: 'required', use: 'The button that opens it.', find: '.superui-button', side: 'start' },
+      { name: 'Anchor', need: 'required', use: 'The button that opens it.', find: '.superui-button', side: 'top' },
       {
         name: 'Container',
         need: 'required',
         use: 'Sits beside the button, on top of the page.',
         find: '.superui-popover',
-        side: 'bottom',
       },
-      { name: 'Arrow', need: 'optional', use: 'Points at the button.', find: '.superui-popover__arrow', side: 'end' },
+      {
+        name: 'Arrow',
+        need: 'optional',
+        use: 'Points at the button.',
+        find: '.superui-popover__arrow',
+        side: 'start',
+        isJoined: true,
+      },
       {
         name: 'Content',
         need: 'required',
         use: 'Anything small, such as a few choices.',
         find: '.superui-checkbox',
-        side: 'end',
+        side: 'bottom',
       },
     ],
   },

@@ -15,7 +15,7 @@ import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const items = [
@@ -46,7 +46,7 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 | **User menu** | Somebody is signed in |
 | **Button** | Nobody is signed in yet |
 
-<Demo><Bar aria-label="Example with a button" userInfo={<Button size="compact">Sign in</Button>} /></Demo>
+<Demo><Bar aria-label="Example with a button" userInfo={<Button size="small">Sign in</Button>} /></Demo>
 
 ## When to use something else
 
@@ -58,7 +58,7 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 
 ## Behavior
 
-- On a phone, the places move into a menu. The button for it is at the start of the bar.
+- On a phone, or when the places don't fit in the bar, they move into a menu. The button for it is at the start of the bar.
 - In a group, a short second line helps people choose.
 
 ## Best practices
@@ -85,7 +85,7 @@ export const Bar = (props) => <div style={{width: '100%'}}><AppNavBar aria-label
 
 ## Anatomy
 
-The name or logo, the places in the middle, and the person's menu at the end. On a narrow window the places move into a side menu.
+The name or logo, the places in the middle, and the person's menu at the end. When there is little room, the places move into a side menu.
 
 ## Sizes
 
@@ -182,7 +182,7 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 
 - Always set `active` on the current page yourself. Its group is then marked as well.
 - With icons, pass the outlined one as `icon` and the filled one as `activeIcon`.
-- Use `hasPhoneMenu` for new code. Without it, the row scrolls sideways on a phone.
+- Use `hasPhoneMenu` for new code. Without it, the row scrolls sideways when the places don't fit.
 - Set `linkComponent` to the link of your router.
 - Never put a link or a button in `content`. The whole item is already one.
 
@@ -195,7 +195,7 @@ export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
 | `items` | `NavItem[]` | `[]` | See below |
 | `person` | `AppNavBarPerson` | | `{ name, description, src, items, onItemSelect }`. `description` is a second line under the name. The items are those of [Menu](/components/menu) |
 | `userInfo` | `ReactNode` | | Your own content at the end |
-| `hasPhoneMenu` | `boolean` | `false` | A menu below 768 pixels |
+| `hasPhoneMenu` | `boolean` | `false` | A menu below 768 pixels, and wherever the items don't fit |
 | `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
 | `labels` | `Partial<AppNavBarLabels>` | | `navigation`, `menu`, `close`, `person(name)` |
 | `className`, `ref` | | | Go to the `<nav>` |

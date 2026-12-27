@@ -39,7 +39,7 @@
 }
 
 .superui-notification__title + .superui-notification__content {
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 .superui-notification__content {
@@ -67,8 +67,8 @@
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
-  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 

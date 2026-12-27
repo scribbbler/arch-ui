@@ -30,6 +30,11 @@ export interface AiSourceListProps extends Omit<React.HTMLAttributes<HTMLElement
   label?: string;
   /** Replaces the built-in words. */
   labels?: Partial<AiSourceLabels>;
+  /**
+   * Makes this list a landmark with this name, such as "Sources about delivery". Give each list on
+   * a page another one. Leave it out in a conversation, where every answer has its own list.
+   */
+  'aria-label'?: string;
 }
 
 interface RowProps {
@@ -105,6 +110,8 @@ function Row({ item, number, words }: RowProps) {
  * AiSourceList
  *
  * The sources under an answer. A row can open to show the passage that the answer used.
+ * The words above it name the list. It is a landmark only with an `aria-label`, because a
+ * conversation has many of these, and landmarks with the same name are of no help.
  *
  * @example
  * <AiSourceList items={[{ title: 'Delivery guide', href: '/guides/delivery', detail: 'Help center, page 12' }]} />
@@ -119,7 +126,6 @@ const AiSourceList = forwardRef<HTMLElement, AiSourceListProps>(function AiSourc
 
   return (
     <section
-      aria-labelledby={id}
       {...rest}
       ref={ref}
       className={['superui-ai-source-list', className].filter(Boolean).join(' ')}
@@ -127,7 +133,7 @@ const AiSourceList = forwardRef<HTMLElement, AiSourceListProps>(function AiSourc
       <div id={id} className="superui-ai-source-list__label">
         {label ?? words.sources}
       </div>
-      <ol role="list" className="superui-ai-source-list__items">
+      <ol role="list" aria-labelledby={id} className="superui-ai-source-list__items">
         {items.map((item, index) => (
           <Row key={`${index}-${item.title}`} item={item} number={index + 1} words={words} />
         ))}

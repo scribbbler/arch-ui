@@ -5,20 +5,21 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
+    scale: 'small',
     show: () => (
-      <FormControl>
-        <FormLabel>Role</FormLabel>
-        <Select defaultValue="editor" complete>
-          <option value="editor">Editor</option>
+      <FormControl className="docs-anatomy__flush">
+        <FormLabel>Label</FormLabel>
+        <Select defaultValue="choice" complete>
+          <option value="choice">Choice</option>
         </Select>
-        <FormHelperText>You can change it later.</FormHelperText>
+        <FormHelperText>Supporting text</FormHelperText>
       </FormControl>
     ),
     parts: [
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what to choose. It comes from the form field.',
         find: '.superui-form-label',
         side: 'start',
@@ -28,14 +29,13 @@ export default [
         need: 'required',
         use: 'Shows the choice, and opens the list.',
         find: '.superui-select',
-        side: 'top',
       },
       {
-        name: 'Trailing icon',
+        name: 'State icon',
         need: 'optional',
-        use: 'Shows a state, such as complete.',
+        use: 'Shows that the field is busy, done or not right.',
         find: '.superui-select__trailing-icon',
-        side: 'bottom',
+        side: 'top',
       },
       {
         name: 'Arrow',

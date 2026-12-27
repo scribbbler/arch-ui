@@ -82,7 +82,7 @@ describe('TimezonePicker — a11y', () => {
 /* ─── Size classes ──────────────────────────────────────────────────────────── */
 
 describe('TimezonePicker — sizes', () => {
-  const sizes = ['compact', 'default', 'large'] as const;
+  const sizes = ['small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {

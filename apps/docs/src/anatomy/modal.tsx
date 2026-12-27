@@ -32,17 +32,17 @@ export default [
       </Modal>
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'Sits on top of the page.', find: '.superui-modal', side: 'top' },
+      { name: 'Container', need: 'required', use: 'Sits on top of the page.', find: '.superui-modal' },
       {
         name: 'Title',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what the modal is for.',
         find: '.superui-modal__title',
         side: 'start',
       },
       {
         name: 'Close button',
-        need: 'recommended',
+        need: 'required',
         use: 'Closes the modal.',
         find: '.superui-modal__close',
         side: 'end',

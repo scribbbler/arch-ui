@@ -45,17 +45,17 @@
   overflow: hidden;
 }
 
-/* ─── Sizes — sm=2px, md=4px, lg=8px ──────────────────────────────── */
+/* ─── Sizes — small=2px, medium=4px, large=8px ──────────────────────────────── */
 
-.superui-progressbar--sm {
+.superui-progressbar--small {
   block-size: var(--size-track-small);
 }
 
-.superui-progressbar--md {
+.superui-progressbar--medium {
   block-size: var(--progress-bar-height);
 }
 
-.superui-progressbar--lg {
+.superui-progressbar--large {
   block-size: var(--size-track-large);
 }
 
@@ -117,7 +117,7 @@
 .superui-progressbar__error {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-danger);
@@ -139,10 +139,10 @@
 
 .superui-progressbar__wrapper--on-photo {
   box-sizing: border-box;
-  padding: var(--spacing-component-md);
-  border-radius: var(--radius-component-md);
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-medium);
   background-color: var(--progress-bar-bg);
-  box-shadow: var(--shadow-component-sm);
+  box-shadow: var(--shadow-component-small);
 }
 
 /* ─── Stepped progress bar — gap between segments ───────────────────────────── */
@@ -150,7 +150,7 @@
 .superui-progressbar--stepped {
   /* Leaves room for the outlines of the parts in high contrast mode. */
   overflow: visible;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   background-color: transparent;
 }
 
@@ -166,7 +166,7 @@
 
 .superui-progressbar__label {
   text-align: center;
-  padding-inline: var(--spacing-component-lg);
+  padding-inline: var(--spacing-component-large);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);

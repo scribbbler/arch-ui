@@ -5,14 +5,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   box-sizing: border-box;
-  padding: var(--spacing-container-gap-xlarge) var(--spacing-component-lg);
+  padding: var(--spacing-container-gap-xlarge) var(--spacing-component-large);
   text-align: center;
 }
 
 .superui-empty-state--small {
-  padding: var(--spacing-component-xl) var(--spacing-component-lg);
+  padding: var(--spacing-component-xlarge) var(--spacing-component-large);
 }
 
 /* ─── Icon ───────────────────────────────────────────────────────────────────── */
@@ -58,7 +58,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   inline-size: 100%;
   max-inline-size: var(--empty-state-text-width);
   overflow-wrap: anywhere;
@@ -69,9 +69,9 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   max-inline-size: 100%;
-  margin-block-start: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-small);
 }
 
 /* ─── Loading ────────────────────────────────────────────────────────────────── */
@@ -96,14 +96,14 @@
   inline-size: 50%;
   block-size: auto;
   line-height: var(--typography-scale-heading-small-line-height);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 .superui-empty-state .superui-empty-state__description-placeholder {
   inline-size: 75%;
   block-size: auto;
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 .superui-empty-state--small .superui-empty-state__title-placeholder {

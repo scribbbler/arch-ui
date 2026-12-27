@@ -35,7 +35,7 @@ export const WithImage: Story = {
   },
 };
 
-const stack = { display: 'grid', gap: 'var(--spacing-component-lg)' } as const;
+const stack = { display: 'grid', gap: 'var(--spacing-component-large)' } as const;
 
 export const ImagePlacement: Story = {
   render: () => (
@@ -94,7 +94,7 @@ export const OwnColors: Story = {
 
 export const Closable: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-lg)' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-large)' }}>
       {(['top', 'start', 'end', undefined] as const).map((imagePlacement) => (
         <MessageCard key={String(imagePlacement)} image={imagePlacement && photo} imagePlacement={imagePlacement} heading="Bring a friend" paragraph="Your friend's first month is free in March." buttonLabel="Send an invite" onClose={() => {}} />
       ))}

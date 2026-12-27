@@ -91,7 +91,7 @@ describe('Table styles for lines and rows', () => {
 
   it('pins the header and first column over the rows, and nothing shows through', () => {
     render(
-      <Table caption="Sales" isHeaderPinned isFirstColumnPinned maxHeight="200px" size="lg">
+      <Table caption="Sales" isHeaderPinned isFirstColumnPinned maxHeight="200px" size="large">
         <Thead><Tr><Th scope="col">Month</Th></Tr></Thead>
         <Tbody><Tr><Td>May</Td></Tr></Tbody>
       </Table>
@@ -105,7 +105,7 @@ describe('Table styles for lines and rows', () => {
 
   it('keeps its size and lines out of a table inside a cell', () => {
     render(
-      <Table caption="Teams" size="sm" lines="grid">
+      <Table caption="Teams" size="small" lines="grid">
         <Tbody><Tr><Td>
           <Table caption="Tasks"><Tbody><Tr><Td>Top</Td><Td>6 left</Td></Tr></Tbody></Table>
         </Td></Tr></Tbody>

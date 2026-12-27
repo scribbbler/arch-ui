@@ -33,7 +33,7 @@ const Row = ({ name, amount, isTotal }: { name: string; amount: number; isTotal?
 export function PriceList({ stay, search }: { stay: Stay; search: TripSearch }) {
   const price = getPrice(stay, search);
   return (
-    <Stack gap="spacing-component-sm">
+    <Stack gap="spacing-component-small">
       <Row name={`${formatPrice(stay.price)} for ${formatCount(price.nights, 'night')}`} amount={price.stay} />
       <Row name="Cleaning" amount={price.cleaning} />
       <Divider />
@@ -57,8 +57,8 @@ export function BookingBox({ stay, search, onChange, onBook }: BookingBoxProps) 
   const free = isFree(stay, dates);
   const problem = !free ? 'Someone else has one of these nights. Choose other dates.' : !nights ? 'Choose a first and a last day.' : '';
   return (
-    <Stack gap="spacing-component-md">
-      <Inline gap="spacing-component-xs" align="baseline">
+    <Stack gap="spacing-component-medium">
+      <Inline gap="spacing-component-xsmall" align="baseline">
         <Heading level={2} size="small">
           {formatPrice(stay.price)}
         </Heading>

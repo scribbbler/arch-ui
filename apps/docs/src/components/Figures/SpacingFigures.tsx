@@ -5,29 +5,29 @@ import { Heading } from '../../../../../packages/components/src/Heading';
 import { Inline } from '../../../../../packages/components/src/Inline';
 import { Paragraph } from '../../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../../packages/components/src/Stack';
-import type { AnatomyData } from '../Anatomy/types';
+import type { FigureData } from '../Anatomy/types';
 import Figure, { Panel } from './Figure';
 import { readValues, type TokenValues } from './tokenValues';
 
 /** Two real cards, with the space in and around them marked. */
-export const spacingParts: AnatomyData = [
+export const spacingParts: FigureData = [
   {
     width: 'medium',
     show: () => (
-      <Stack gap="spacing-component-md">
+      <Stack gap="spacing-component-medium">
         {['Team meeting', 'Project review'].map((title) => (
-          <Card key={title} padding="spacing-component-xl">
+          <Card key={title} padding="spacing-component-xlarge">
             <CardBody>
-              <Stack className="docs-space__groups" gap="spacing-component-lg">
-                <Stack className="docs-space__words" gap="spacing-component-sm">
+              <Stack className="docs-space__groups" gap="spacing-component-large">
+                <Stack className="docs-space__words" gap="spacing-component-small">
                   <Heading level={3} size="xsmall">
                     {title}
                   </Heading>
                   <Paragraph>Friday, on a video call</Paragraph>
                 </Stack>
-                <Inline className="docs-space__buttons" gap="spacing-component-sm">
-                  <Button size="compact">Join</Button>
-                  <Button size="compact" kind="secondary">
+                <Inline className="docs-space__buttons" gap="spacing-component-small">
+                  <Button size="small">Join</Button>
+                  <Button size="small" kind="secondary">
                     Share
                   </Button>
                 </Inline>
@@ -40,7 +40,7 @@ export const spacingParts: AnatomyData = [
     parts: [
       {
         name: 'Inside a card',
-        detail: 'Extra large',
+        detail: 'XLarge',
         use: 'Keeps the content away from the edge.',
         find: '.superui-card__body',
         area: 'start',
@@ -83,11 +83,11 @@ export const spacingParts: AnatomyData = [
 ];
 
 const STEPS: Record<string, string> = {
-  'spacing-component-xs': 'Extra small',
-  'spacing-component-sm': 'Small',
-  'spacing-component-md': 'Medium',
-  'spacing-component-lg': 'Large',
-  'spacing-component-xl': 'Extra large',
+  'spacing-component-xsmall': 'XSmall',
+  'spacing-component-small': 'Small',
+  'spacing-component-medium': 'Medium',
+  'spacing-component-large': 'Large',
+  'spacing-component-xlarge': 'XLarge',
   'spacing-layout-section-gap': 'Section',
 };
 

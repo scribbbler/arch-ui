@@ -23,7 +23,7 @@ import { Sample } from '@site/src/components/Samples';
 <Sample>
   <HeaderNavigation aria-label="Example">
     <HeaderNavigationLeft><Label>My app</Label></HeaderNavigationLeft>
-    <HeaderNavigationRight><a href="#projects">Projects</a><Button size="compact">Sign in</Button></HeaderNavigationRight>
+    <HeaderNavigationRight><a href="#projects">Projects</a><Button size="small">Sign in</Button></HeaderNavigationRight>
   </HeaderNavigation>
 </Sample>
 
@@ -139,7 +139,7 @@ export function SiteHeader({ onSignIn }: { onSignIn: () => void }) {
       </HeaderNavigationLeft>
       <HeaderNavigationRight>
         <a href="/projects" aria-current="page">Projects</a>
-        <Button size="compact" onClick={onSignIn}>Sign in</Button>
+        <Button size="small" onClick={onSignIn}>Sign in</Button>
       </HeaderNavigationRight>
     </HeaderNavigation>
   );

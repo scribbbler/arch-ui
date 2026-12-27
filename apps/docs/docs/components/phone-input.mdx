@@ -14,7 +14,7 @@ import { PhoneInput } from '../../../../packages/components/src/PhoneInput';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
 );
 
 <PageHeader />
@@ -94,9 +94,9 @@ A button with a country code, and next to it the field for the number. Pressing 
 <SpecTable
   label="Size"
   rows={{
-    Mini: '.superui-phone-input.superui-phone-input--mini',
-    Compact: '.superui-phone-input.superui-phone-input--compact',
-    Default: '.superui-phone-input.superui-phone-input--default',
+    XSmall: '.superui-phone-input.superui-phone-input--xsmall',
+    Small: '.superui-phone-input.superui-phone-input--small',
+    Medium: '.superui-phone-input.superui-phone-input--medium',
     Large: '.superui-phone-input.superui-phone-input--large',
   }}
   columns={{
@@ -183,7 +183,7 @@ export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
 | `onCountryChange` | `(country: string) => void` | | The number stays |
 | `countries` | `string[]` | All 243 | Only these. They show in the order of their names. |
 | `locale` | `string` | `lang` of the page | The language of the names, such as `'de'` |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
 | `placeholder` | `string` | `labels.phoneNumber` | |
 | `error`, `positive`, `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
 | `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |

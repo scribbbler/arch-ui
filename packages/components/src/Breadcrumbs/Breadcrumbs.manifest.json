@@ -69,7 +69,7 @@
     "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-sm",
+    "radius-component-small",
     "size-icon-small",
     "spacing-focus-offset",
     "typography-emphasis-medium"

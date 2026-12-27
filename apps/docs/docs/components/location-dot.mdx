@@ -16,7 +16,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
+  <div>{children}</div>
 );
 
 export const Dots = () => (
@@ -56,9 +56,9 @@ The dot answers "where am I?". Around it, you can show how sure that is and whic
 
 <Demo>
   <PictureMap>
-    <LocationDot position={{ x: 60, y: 160 }} kind="arrow" size="sm" heading={45} />
+    <LocationDot position={{ x: 60, y: 160 }} kind="arrow" size="small" heading={45} />
     <LocationDot position={{ x: 160, y: 160 }} kind="arrow" heading={45} />
-    <LocationDot position={{ x: 270, y: 160 }} kind="arrow" size="lg" heading={45} />
+    <LocationDot position={{ x: 270, y: 160 }} kind="arrow" size="large" heading={45} />
   </PictureMap>
 </Demo>
 
@@ -97,9 +97,9 @@ A dot with a light edge. A cone shows the direction, and a pale circle shows how
 <SpecTable
   label="Size"
   rows={{
-    'Small (sm)': '.superui-location-dot.superui-location-dot--sm',
-    'Medium (md)': '.superui-location-dot',
-    'Large (lg)': '.superui-location-dot.superui-location-dot--lg',
+    Small: '.superui-location-dot.superui-location-dot--small',
+    Medium: '.superui-location-dot',
+    Large: '.superui-location-dot.superui-location-dot--large',
   }}
   columns={{
     Width: 'inline-size',
@@ -182,7 +182,7 @@ export function YouAreHere() {
 |------|------|---------|-------------|
 | `position` | `MapPosition` |  | Where someone is, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
 | `kind` | `'dot' \| 'arrow'` | `'dot'` | 'arrow' is for finding the way, when the direction matters most. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | How large the drawing is. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How large the drawing is. |
 | `heading` | `number` |  | Which way someone faces, in degrees clockwise from the top of the map. |
 | `accuracyRadius` | `number` | `0` | How far off the place can be, in pixels. Draws a circle. |
 | `isLost` | `boolean` | `false` | There is no signal, so this is the last known place. Hides the circle and the direction. |

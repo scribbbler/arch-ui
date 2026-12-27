@@ -4,22 +4,23 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    scale: 'large',
+    scale: 'xlarge',
     show: () => <LocationDot heading={0} accuracyRadius={28} />,
     parts: [
       {
         name: 'Dot',
         need: 'required',
         use: 'The place where someone is.',
-        find: '.superui-location-dot__edge',
         side: 'bottom',
+        find: '.superui-location-dot__fill circle',
       },
       {
         name: 'Direction',
         need: 'optional',
         use: 'Points the way they face.',
-        find: '.superui-location-dot__turning',
         side: 'end',
+        find: '.superui-location-dot__fill .superui-location-dot__turning',
+        isJoined: true,
       },
       {
         name: 'Accuracy circle',

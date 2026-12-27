@@ -33,9 +33,9 @@ describe('PageControl — rendering', () => {
     expect(screen.getByRole('tablist')).toHaveClass('superui-page-control', 'my-control');
   });
 
-  it('applies sm size class', () => {
-    render(<PageControl {...defaultProps} size="sm" />);
-    expect(screen.getByRole('tablist')).toHaveClass('superui-page-control--sm');
+  it('applies small size class', () => {
+    render(<PageControl {...defaultProps} size="small" />);
+    expect(screen.getByRole('tablist')).toHaveClass('superui-page-control--small');
   });
 });
 

@@ -134,7 +134,7 @@ describe('Dialog — interaction', () => {
   });
 });
 
-describe('Dialog — middle of an edge, and extra small', () => {
+describe('Dialog — middle of an edge, and xsmall', () => {
   it.each(['top', 'bottom'] as const)('goes to the middle of the %s', (placement) => {
     render(<Dialog isOpen onClose={() => {}} onConfirm={() => {}} title="Keep it?" placement={placement} size="xsmall" />);
     const panel = screen.getByRole('alertdialog');

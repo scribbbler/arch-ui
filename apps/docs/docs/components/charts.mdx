@@ -25,13 +25,13 @@ import {
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-24)', margin: 'var(--spacing-16) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-24)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-medium)'}}>{children}</div>
 );
 
 export const Compare = ({good, goodWhy, poor, poorWhy}) => (
-  <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'var(--spacing-16)', margin: 'var(--spacing-16) 0'}}>
+  <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'var(--spacing-16)'}}>
     {[['Easy to read', good, goodWhy], ['Hard to read', poor, poorWhy]].map(([label, chart, why]) => (
-      <div key={label} style={{minWidth: 0, padding: 'var(--spacing-16)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>
+      <div key={label} style={{minWidth: 0, padding: 'var(--spacing-16)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-medium)'}}>
         <p style={{margin: '0 0 var(--spacing-16)'}}><strong>{label}.</strong> {why}</p>
         {chart}
       </div>

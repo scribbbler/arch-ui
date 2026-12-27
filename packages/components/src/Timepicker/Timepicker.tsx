@@ -25,7 +25,7 @@ import './Timepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type TimepickerSize = 'compact' | 'default' | 'large';
+export type TimepickerSize = 'small' | 'medium' | 'large';
 export type TimepickerFormat = '12' | '24';
 
 export interface TimepickerProps {
@@ -69,7 +69,7 @@ export interface TimepickerProps {
   placeholder?: string;
   /** Disables the timepicker input. Also inherited from FormControl. */
   disabled?: boolean;
-  /** Controls the input height, padding, and font size. Defaults to 'default'. */
+  /** Controls the input height, padding, and font size. Defaults to 'medium'. */
   size?: TimepickerSize;
   /** Additional CSS class names applied to the root wrapper element. */
   className?: string;
@@ -98,8 +98,8 @@ const getSlots = (step: number, first: number, last: number) =>
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -139,7 +139,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
     labels,
     placeholder: givenPlaceholder,
     disabled: disabledProp,
-    size = 'default',
+    size = 'medium',
     className,
     complete = false,
     incomplete = false,
@@ -233,7 +233,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
   if (loading) {
-    trailingIcon = <Spinner size="xs" />;
+    trailingIcon = <Spinner size="xsmall" />;
   } else if (complete) {
     trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
@@ -461,7 +461,7 @@ const Timepicker = forwardRef<HTMLDivElement, TimepickerProps>(function Timepick
                   },
                 })}
               />
-              <Button size="compact" fullWidth onClick={(e) => handleSelect(wheelTime, e.detail > 0)}>{text.done}</Button>
+              <Button size="small" fullWidth onClick={(e) => handleSelect(wheelTime, e.detail > 0)}>{text.done}</Button>
             </>
           )}
           {!isWheel && slots.map((minutes, index) => {

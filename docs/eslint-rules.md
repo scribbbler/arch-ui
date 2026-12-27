@@ -31,8 +31,8 @@ font-size: 14px;
 ```css
 /* Correct */
 background-color: var(--color-action-primary);
-padding: var(--spacing-component-md);
-border-radius: var(--radius-component-md);
+padding: var(--spacing-component-medium);
+border-radius: var(--radius-component-medium);
 ```
 
 **Exception:** `0` (zero) and `100%` are allowed without a token. Transitions and transforms that use `translate`, `scale`, or `rotate` with geometric values are allowed.

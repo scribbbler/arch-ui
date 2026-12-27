@@ -44,8 +44,8 @@
       "description": "Moves between cells with the arrow keys. Only for cells people edit. Needs TableGridRow."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "sm",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "small",
       "description": "Controls cell padding density."
     },
     "lines": {

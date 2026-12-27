@@ -15,13 +15,14 @@ export default [
         use: 'How much is done, as a number.',
         find: '.superui-progress-circle__inside',
         side: 'bottom',
+        outline: 'words',
       },
     ],
   },
   {
     caption: 'Pill',
     scale: 'large',
-    show: () => <ProgressPill label="Upload" value={40} showLabel showValue />,
+    show: () => <ProgressPill label="Upload" value={5} showLabel showValue />,
     parts: [
       {
         name: 'Label',

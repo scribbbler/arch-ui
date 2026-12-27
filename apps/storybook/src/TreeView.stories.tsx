@@ -93,8 +93,8 @@ function FilesTree(props: Omit<React.ComponentProps<typeof TreeView>, 'items'>) 
           children: [
             node('events', 'Events', {
               children: [
-                node('picnic', 'Summer picnic', { endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }),
-                node('party', 'Winter party', { endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }),
+                node('picnic', 'Summer picnic', { endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }),
+                node('party', 'Winter party', { endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }),
               ],
             }),
             node('products', 'Products'),

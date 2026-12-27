@@ -27,15 +27,15 @@ export function StayMap({ found, saved, onSave }: StayMapProps) {
   const chosen = here.find(({ id }) => id === stayId) ?? here[0];
 
   return (
-    <Stack gap="spacing-component-lg">
+    <Stack gap="spacing-component-large">
       {open.length > 1 && (
-        <ButtonGroup aria-label="Stop" size="compact" overflow="scroll" selected={open.indexOf(stop)} onChange={(_, index) => setStopId(open[index].id)}>
+        <ButtonGroup aria-label="Stop" size="small" overflow="scroll" selected={open.indexOf(stop)} onChange={(_, index) => setStopId(open[index].id)}>
           {open.map(({ id, name }) => (
             <Button key={id}>{name}</Button>
           ))}
         </ButtonGroup>
       )}
-      <Grid columns={{ base: 1, small: 3 }} gap="spacing-component-lg" align="start">
+      <Grid columns={{ base: 1, small: 3 }} gap="spacing-component-large" align="start">
         <GridItem span={{ base: 1, small: 2 }}>
           <AspectRatioBox aspectRatio={4 / 3}>
             <VillageMap

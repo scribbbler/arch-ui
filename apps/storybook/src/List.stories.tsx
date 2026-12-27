@@ -43,7 +43,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <List>
-      <ListItem artwork={<Avatar name="Ada Reed" size="small" />} endEnhancer={<Button kind="secondary" size="compact">Message</Button>}>
+      <ListItem artwork={<Avatar name="Ada Reed" size="small" />} endEnhancer={<Button kind="secondary" size="small">Message</Button>}>
         <ListItemLabel description="Design team">Ada Reed</ListItemLabel>
       </ListItem>
       <ListItem artwork={<WorkIcon />}>
@@ -120,8 +120,8 @@ export const TwoActions: Story = {
           artwork={<Avatar name={name} size="small" />}
           endEnhancer={
             <>
-              <Button kind="tertiary" size="compact" aria-label={`Decline ${name}`}>Decline</Button>
-              <Button size="compact" aria-label={`Accept ${name}`}>Accept</Button>
+              <Button kind="tertiary" size="small" aria-label={`Decline ${name}`}>Decline</Button>
+              <Button size="small" aria-label={`Accept ${name}`}>Accept</Button>
             </>
           }
         >
@@ -132,8 +132,8 @@ export const TwoActions: Story = {
         artwork={<Avatar name="Mia Berg" size="small" />}
         endEnhancer={
           <>
-            <Button kind="secondary" size="compact" shape="circle" aria-label="Call Mia Berg" startEnhancer={<CallIcon />} />
-            <Button kind="secondary" size="compact" shape="circle" aria-label="Write to Mia Berg" startEnhancer={<MailIcon />} />
+            <Button kind="secondary" size="small" shape="circle" aria-label="Call Mia Berg" startEnhancer={<CallIcon />} />
+            <Button kind="secondary" size="small" shape="circle" aria-label="Write to Mia Berg" startEnhancer={<MailIcon />} />
           </>
         }
       >
@@ -182,7 +182,7 @@ export const WithHeading: Story = {
 export const HeadingWithButton: Story = {
   render: () => (
     <List>
-      <ListHeading heading="Recent orders" endEnhancer={<Button kind="tertiary" size="compact">See all</Button>} />
+      <ListHeading heading="Recent orders" endEnhancer={<Button kind="tertiary" size="small">See all</Button>} />
       <ListItem><ListItemLabel description="Arrives on Friday">Desk lamp</ListItemLabel></ListItem>
       <ListHeading heading="Orders from last year that you can still return" endEnhancer={<Link href="#orders">See all</Link>} />
       <ListItem><ListItemLabel description="Return by 12 January">Office chair</ListItemLabel></ListItem>
@@ -250,8 +250,8 @@ export const Links: Story = {
         artwork={<StarIcon />}
         endEnhancer={
           <>
-            <Button size="compact" kind="secondary">Reserve</Button>
-            <Button size="compact" kind="tertiary">Hide</Button>
+            <Button size="small" kind="secondary">Reserve</Button>
+            <Button size="small" kind="tertiary">Hide</Button>
           </>
         }
       >
@@ -273,7 +273,7 @@ function ChoiceRows() {
   const [remind, setRemind] = useState(true);
   const [day, setDay] = useState('friday');
   return (
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-xl)' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-xlarge)' }}>
       <List>
         <ListItem control={<Checkbox checked={giftWrap} onChange={(e) => setGiftWrap(e.target.checked)} />} controlPlacement="start">
           <ListItemLabel description="Paper and a ribbon">Gift wrap</ListItemLabel>

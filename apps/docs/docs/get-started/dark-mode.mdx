@@ -23,11 +23,11 @@ import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
 export const Screen = () => (
-  <Box padding="spacing-component-xl" background="color-background-default" border="color-border-default" radius="radius-component-lg">
-    <Stack gap="spacing-component-lg">
-      <Stack gap="spacing-component-xs"><Heading level={2} size="xsmall">Project settings</Heading><Paragraph color="color-text-subtle">Last changed on Friday</Paragraph></Stack>
+  <Box padding="spacing-component-xlarge" background="color-background-default" border="color-border-default" radius="radius-component-large">
+    <Stack gap="spacing-component-large">
+      <Stack gap="spacing-component-xsmall"><Heading level={2} size="xsmall">Project settings</Heading><Paragraph color="color-text-subtle">Last changed on Friday</Paragraph></Stack>
       <Alert title="Your changes are saved" description="Everyone in the project can see them." />
-      <Inline gap="spacing-component-sm"><Button>Invite people</Button><Button kind="secondary">See activity</Button></Inline>
+      <Inline gap="spacing-component-small"><Button>Invite people</Button><Button kind="secondary">See activity</Button></Inline>
     </Stack>
   </Box>
 );

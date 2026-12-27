@@ -15,7 +15,7 @@ import { Countdown, ProgressCircle, ProgressPill } from '../../../../packages/co
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-xl)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-xlarge)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const HoldTickets = () => {
@@ -24,8 +24,8 @@ export const HoldTickets = () => {
   return (
     <>
       <Countdown label="We hold your tickets" size="large" showLabel duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} isPaused={!isRunning} />
-      <Button kind="secondary" size="compact" onClick={() => setTimeLeft((seconds) => seconds + 60)}>I need more time</Button>
-      <Button kind="tertiary" size="compact" onClick={() => setIsRunning((on) => !on)}>{isRunning ? 'Pause' : 'Start'}</Button>
+      <Button kind="secondary" size="small" onClick={() => setTimeLeft((seconds) => seconds + 60)}>I need more time</Button>
+      <Button kind="tertiary" size="small" onClick={() => setIsRunning((on) => !on)}>{isRunning ? 'Pause' : 'Start'}</Button>
     </>
   );
 };
@@ -96,7 +96,7 @@ Some people read slowly or need a break. Let them add time with one press.
 Give it a background, or the ring gets lost in the picture.
 
 <Demo>
-  <div style={{padding: 'var(--spacing-component-xl)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}}>
+  <div style={{padding: 'var(--spacing-component-xlarge)', borderRadius: 'var(--radius-component-medium)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}}>
     <ProgressCircle label="Uploading photo" value={60} showValue hasBackground />
   </div>
 </Demo>

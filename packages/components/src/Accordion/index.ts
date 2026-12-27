@@ -1,1 +1,1 @@
-export { Accordion, type AccordionProps, type AccordionItem, type AccordionSize, type AccordionVariant } from './Accordion';
+export { Accordion, type AccordionProps, type AccordionItem, type AccordionDensity, type AccordionVariant } from './Accordion';

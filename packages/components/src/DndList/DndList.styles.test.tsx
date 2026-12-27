@@ -18,7 +18,7 @@ describe('DndList styles', () => {
   it('rounds the outer corners of the whole block, and not those between items', () => {
     render(<DndList items={['a', 'b', 'c'].map((id) => ({ id, label: id }))} onChange={() => undefined} />);
     const [first, middle, last] = screen.getAllByRole('listitem');
-    const corner = 'var(--radius-component-lg)';
+    const corner = 'var(--radius-component-large)';
     expect(resolveStyle(first, 'border-start-start-radius')).toBe(corner);
     expect(resolveStyle(first, 'border-end-end-radius')).toBe('');
     expect(resolveStyle(middle, 'border-start-start-radius')).toBe('');

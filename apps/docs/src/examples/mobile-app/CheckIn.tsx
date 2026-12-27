@@ -46,20 +46,20 @@ export function CheckIn({ isCheckedIn, onCheckIn }: CheckInProps) {
   }, [isCheckedIn]);
 
   return (
-    <Stack gap="spacing-component-xl">
+    <Stack gap="spacing-component-xlarge">
       <Card>
         <AspectRatioBox aspectRatio={2}>
           <StayPicture stay={stay} />
         </AspectRatioBox>
         <CardBody>
-          <Stack gap="spacing-component-md" align="start">
+          <Stack gap="spacing-component-medium" align="start">
             {isCheckedIn && (
               <Tag
                 ref={statusRef}
                 tabIndex={-1}
                 variant="success"
                 icon={
-                  <Icon size="sm">
+                  <Icon size="small">
                     <CheckCircleIcon filled />
                   </Icon>
                 }
@@ -85,7 +85,7 @@ export function CheckIn({ isCheckedIn, onCheckIn }: CheckInProps) {
         </CardBody>
       </Card>
 
-      <Stack as="section" aria-labelledby="steps" gap="spacing-component-lg">
+      <Stack as="section" aria-labelledby="steps" gap="spacing-component-large">
         <SectionHeading titleId="steps" title="Check-in steps" size="small" />
         <ProgressSteps
           orientation="vertical"
@@ -99,7 +99,7 @@ export function CheckIn({ isCheckedIn, onCheckIn }: CheckInProps) {
       </Stack>
 
       {!isCheckedIn && (
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           <SlideButton onConfirm={onCheckIn}>Slide to check in</SlideButton>
           <Paragraph size="small" color="color-text-subtle">
             Slide when you’re inside. Ines then knows that everything went well.
@@ -107,7 +107,7 @@ export function CheckIn({ isCheckedIn, onCheckIn }: CheckInProps) {
         </Stack>
       )}
 
-      <Stack as="section" aria-labelledby="help" gap="spacing-component-sm">
+      <Stack as="section" aria-labelledby="help" gap="spacing-component-small">
         <SectionHeading titleId="help" title="Help" size="small" />
         <Accordion items={help} />
       </Stack>

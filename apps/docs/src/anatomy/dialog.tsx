@@ -2,10 +2,125 @@ import React from 'react';
 import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import { Dialog } from '../../../../packages/components/src/Dialog';
-import { nothing, type AnatomyData } from '../components/Anatomy/types';
+import { nothing, type AnatomyData, type AnatomyPart } from '../components/Anatomy/types';
+
+const footer = (
+  <div className="superui-dialog__footer">
+    <Button kind="tertiary" className="superui-dialog__cancel">
+      Cancel
+    </Button>
+    <Button kind="secondary" className="superui-dialog__alternative">
+      Archive
+    </Button>
+    <Button className="superui-dialog__confirm">Delete</Button>
+  </div>
+);
+
+/* The parts at the start are areas. The ones at the end and below are what is in them. */
+const headingArea = {
+  name: 'Heading area',
+  need: 'required',
+  use: 'Everything above the body.',
+  find: '.superui-dialog__picture, .superui-dialog__icon, .superui-dialog__title',
+  side: 'start',
+  isEvery: true,
+  isGroup: true,
+} satisfies AnatomyPart;
+
+const parts = [
+  { name: 'Title', need: 'required', use: 'Asks the question.', find: '.superui-dialog__title', side: 'end' },
+  {
+    name: 'Body',
+    need: 'optional',
+    use: 'Says what will happen.',
+    find: '.superui-dialog__body',
+    side: 'start',
+    isGroup: true,
+  },
+  {
+    name: 'Button area',
+    need: 'required',
+    use: 'One to three buttons.',
+    find: '.superui-dialog__footer',
+    side: 'start',
+    isGroup: true,
+  },
+  {
+    name: 'Cancel button',
+    need: 'optional',
+    use: 'Closes it, and nothing changes.',
+    find: '.superui-dialog__cancel',
+    side: 'bottom',
+    narrowSide: 'end',
+  },
+  {
+    name: 'Alternative button',
+    need: 'optional',
+    use: 'A third way out.',
+    find: '.superui-dialog__alternative',
+    side: 'bottom',
+    narrowSide: 'end',
+  },
+  {
+    name: 'Confirm button',
+    need: 'required',
+    use: 'Does what the title asks.',
+    find: '.superui-dialog__confirm',
+    side: 'bottom',
+    narrowSide: 'end',
+  },
+] satisfies AnatomyPart[];
+
+/* It is only in the table, as the picture shows the dialog alone. */
+const overlay = {
+  name: 'Overlay',
+  need: 'optional',
+  use: 'The shade over the page. People can’t use the page under it.',
+  find: '.superui-overlay',
+} satisfies AnatomyPart;
 
 export default [
   {
+    caption: 'With a picture',
+    width: 'medium',
+    show: (picture) => (
+      <div className="superui-dialog docs-anatomy__in-place">
+        <div className="superui-dialog__picture">
+          <img src={picture} alt="" />
+        </div>
+        <div className="superui-dialog__title">Delete this album?</div>
+        <div className="superui-dialog__body">You can’t undo this.</div>
+        {footer}
+      </div>
+    ),
+    real: () => (
+      <Dialog
+        isOpen
+        onClose={nothing}
+        onConfirm={nothing}
+        title="Delete this album?"
+        picture={<img src="" alt="" />}
+        alternativeLabel="Archive"
+        onAlternative={nothing}
+      >
+        You can’t undo this.
+      </Dialog>
+    ),
+    parts: [
+      overlay,
+      headingArea,
+      {
+        name: 'Picture',
+        need: 'optional',
+        use: 'Shows what it is about, from edge to edge.',
+        find: '.superui-dialog__picture',
+        side: 'end',
+      },
+      ...parts,
+    ],
+  },
+  {
+    caption: 'With an icon',
     width: 'medium',
     show: () => (
       <div className="superui-dialog docs-anatomy__in-place">
@@ -14,15 +129,7 @@ export default [
         </span>
         <div className="superui-dialog__title">Delete this file?</div>
         <div className="superui-dialog__body">You can’t undo this.</div>
-        <div className="superui-dialog__footer">
-          <Button kind="tertiary" className="superui-dialog__cancel">
-            Cancel
-          </Button>
-          <Button kind="secondary" className="superui-dialog__alternative">
-            Archive
-          </Button>
-          <Button className="superui-dialog__confirm">Delete</Button>
-        </div>
+        {footer}
       </div>
     ),
     real: () => (
@@ -39,39 +146,16 @@ export default [
       </Dialog>
     ),
     parts: [
+      overlay,
+      headingArea,
       {
         name: 'Icon',
         need: 'optional',
         use: 'Sets the tone at a glance.',
         find: '.superui-dialog__icon',
-        side: 'start',
+        side: 'end',
       },
-      { name: 'Title', need: 'required', use: 'Asks the question.', find: '.superui-dialog__title', side: 'start' },
-      { name: 'Body', need: 'optional', use: 'Says what will happen.', find: '.superui-dialog__body', side: 'start' },
-      {
-        name: 'Cancel button',
-        need: 'recommended',
-        use: 'Closes it, and nothing changes.',
-        find: '.superui-dialog__cancel',
-        side: 'bottom',
-        narrowSide: 'end',
-      },
-      {
-        name: 'Alternative button',
-        need: 'optional',
-        use: 'A third way out.',
-        find: '.superui-dialog__alternative',
-        side: 'bottom',
-        narrowSide: 'end',
-      },
-      {
-        name: 'Confirm button',
-        need: 'required',
-        use: 'Does what the title asks.',
-        find: '.superui-dialog__confirm',
-        side: 'bottom',
-        narrowSide: 'end',
-      },
+      ...parts,
     ],
   },
 ] satisfies AnatomyData;

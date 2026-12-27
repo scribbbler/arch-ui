@@ -51,13 +51,13 @@
       "With as=\"a\" the role is link. While disabled or loading, the link has no href, so nothing can follow it. It keeps the link role and its tab stop, and sets aria-disabled=\"true\".",
       "A component passed to `as`, such as a router link, keeps its address, and the click is prevented instead. The component must leave the click alone when event.defaultPrevented is true, as router links do.",
       "Keyboard focus shows a 2px ring around the button in var(--color-border-focus), with a 2px gap inside the button. The ring stays while the button is hovered or pressed, and replaces the ring of a selected button. A click does not show it.",
-      "Only what you see can be pressed, so a press never reaches a button above or below. micro, mini and compact are below 44px: on touch screens, use default or larger, or leave space around them.",
+      "Only what you see can be pressed, so a press never reaches a button above or below. xxsmall, xsmall and small are below 44px: on touch screens, use medium or larger, or leave space around them.",
       "With reduced motion on, state transitions are removed and the spinner stops turning.",
       "isSelected sets aria-pressed=\"true\" or \"false\". Without it there is no aria-pressed, unless you pass one.",
       "aria-busy and aria-disabled are controlled by the component; values passed by the consumer are ignored.",
       "With colors, a selected button keeps its fill and gets a ring. Disabled and high contrast looks win over colors.",
       "With hasBackground, the focus ring has a second gap outside it, so it shows on any picture.",
-      "micro is 24px, the smallest size WCAG 2.2 allows for a target."
+      "xxsmall is 24px, the smallest size WCAG 2.2 allows for a target."
     ]
   },
   "props": {
@@ -67,8 +67,8 @@
       "description": "Visual style and emphasis."
     },
     "size": {
-      "type": "'micro' | 'mini' | 'compact' | 'default' | 'large' | 'xlarge'",
-      "default": "default",
+      "type": "'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'",
+      "default": "medium",
       "description": "Controls height, padding, font, and icon size."
     },
     "shape": {
@@ -163,10 +163,10 @@
     "dangerTertiary": "Low-emphasis start for an action that is hard to undo, such as in table rows."
   },
   "sizes": {
-    "micro": "24px min height, 12px text and icon, 4px corners. For tight tools used with a mouse.",
-    "mini": "28px min height, 12px text and icon, 4px corners. For dense layouts.",
-    "compact": "36px min height, 14px text, 16px icon, 8px corners. For dense layouts.",
-    "default": "48px min height, 16px text, 20px icon, 8px corners.",
+    "xxsmall": "24px min height, 12px text and icon, 4px corners. For tight tools used with a mouse.",
+    "xsmall": "28px min height, 12px text and icon, 4px corners. For dense layouts.",
+    "small": "36px min height, 14px text, 16px icon, 8px corners. For dense layouts.",
+    "medium": "48px min height, 16px text, 20px icon, 8px corners.",
     "large": "56px min height, 18px text, 24px icon, 8px corners.",
     "xlarge": "64px min height, 18px text, 24px icon, 8px corners. For kiosks and big screens."
   },
@@ -304,7 +304,7 @@
     "motion-semantic-easing-default",
     "motion-semantic-easing-linear",
     "radius-component-full",
-    "shadow-component-md",
+    "shadow-component-medium",
     "size-icon-large",
     "size-icon-medium",
     "size-icon-small",

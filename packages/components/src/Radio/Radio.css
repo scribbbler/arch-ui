@@ -51,7 +51,7 @@
 }
 
 .superui-radio-group--horizontal .superui-radio {
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
 }
 
 .superui-radio--disabled {
@@ -211,7 +211,7 @@
 
 .superui-radio-group--horizontal .superui-radio__description {
   margin-inline-start: 0;
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

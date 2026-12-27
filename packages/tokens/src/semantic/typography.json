@@ -325,7 +325,7 @@
           "$type": "dimension"
         }
       },
-      "code-md": {
+      "code-small": {
         "font-size": {
           "$value": "{typography.size.14}",
           "$type": "dimension"
@@ -346,7 +346,7 @@
           "$type": "dimension"
         }
       },
-      "code-sm": {
+      "code-xsmall": {
         "font-size": {
           "$value": "{typography.size.12}",
           "$type": "dimension"

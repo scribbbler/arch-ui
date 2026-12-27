@@ -29,13 +29,13 @@ describe('Textarea — rendering', () => {
     expect(screen.getByRole('textbox')).toHaveClass('superui-textarea');
   });
 
-  it('applies default size class superui-textarea--md', () => {
+  it('applies default size class superui-textarea--medium', () => {
     render(<Textarea aria-label="notes" />);
-    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
+    const sizes = ['small', 'medium', 'large'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Textarea aria-label="notes" size={size} />);
       expect(screen.getByRole('textbox')).toHaveClass(`superui-textarea--${size}`);

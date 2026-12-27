@@ -31,31 +31,31 @@
 /* ─── Sizes — same heights as Button ─────────────────────────────────────────── */
 /* The segments stretch to fill the control, so they need no block padding. */
 
-.superui-segmented-control--mini {
+.superui-segmented-control--xsmall {
   min-block-size: var(--size-control-xsmall);
 }
 
-.superui-segmented-control--mini .superui-segmented-control__segment {
+.superui-segmented-control--xsmall .superui-segmented-control__segment {
   --superui-segment-padding: var(--spacing-control-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
 }
 
-.superui-segmented-control--compact {
+.superui-segmented-control--small {
   min-block-size: var(--size-control-small);
 }
 
-.superui-segmented-control--compact .superui-segmented-control__segment {
+.superui-segmented-control--small .superui-segmented-control__segment {
   --superui-segment-padding: var(--spacing-control-padding-x-small);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
 }
 
-.superui-segmented-control--default {
+.superui-segmented-control--medium {
   min-block-size: var(--size-control-medium);
 }
 
-.superui-segmented-control--default .superui-segmented-control__segment {
+.superui-segmented-control--medium .superui-segmented-control__segment {
   --superui-segment-padding: var(--spacing-control-padding-x-medium);
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -100,7 +100,7 @@
   box-sizing: border-box;
   display: grid;
   /* The space beside the words. It gets smaller first, before a crowded control scrolls. */
-  grid-template-columns: minmax(var(--spacing-component-sm), var(--superui-segment-padding)) auto minmax(var(--spacing-component-sm), var(--superui-segment-padding));
+  grid-template-columns: minmax(var(--spacing-component-small), var(--superui-segment-padding)) auto minmax(var(--spacing-component-small), var(--superui-segment-padding));
   align-items: center;
   justify-content: center;
   overflow: hidden;
@@ -146,7 +146,7 @@
   font-weight: var(--typography-emphasis-medium);
   /* The shadow doesn't show on a dark control, so dark mode adds an edge. */
   box-shadow:
-    var(--shadow-component-sm),
+    var(--shadow-component-small),
     inset 0 0 0 var(--border-width-strong) var(--segmented-control-border-selected);
 }
 
@@ -198,7 +198,7 @@
 
 .superui-segmented-control .superui-segmented-control__segment--with-description {
   align-content: center;
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-component-xsmall);
 }
 
 /* ─── Description ───────────────────────────────────────────────────────────── */
@@ -236,7 +236,7 @@
 
 /* No bright edge around something that can't be used. */
 .superui-segmented-control__segment--active:disabled {
-  box-shadow: var(--shadow-component-sm);
+  box-shadow: var(--shadow-component-small);
 }
 
 /* ─── Segment panel ─────────────────────────────────────────────────────────── */
@@ -247,7 +247,7 @@
 }
 
 .superui-segmented-control__panel--padded {
-  padding: var(--spacing-component-lg);
+  padding: var(--spacing-component-large);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

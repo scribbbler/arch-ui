@@ -1,6 +1,7 @@
 import React from 'react';
-import { Avatar } from '../../../../packages/components/src/Avatar';
+import { MailIcon } from '@superuikit/icons/MailIcon';
 import { Badge } from '../../../../packages/components/src/Badge';
+import { Button } from '../../../../packages/components/src/Button';
 import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
@@ -9,17 +10,24 @@ export default [
     scale: 'large',
     show: () => <Badge variant="success">Active</Badge>,
     parts: [
-      { name: 'Container', need: 'required', use: 'Its color fits the message.', find: '.superui-badge', side: 'top' },
-      { name: 'Label', need: 'required', use: 'A short word or a count.', find: '.superui-badge', side: 'bottom' },
+      { name: 'Container', need: 'required', use: 'Its color fits the message.', find: '.superui-badge' },
+      {
+        name: 'Label',
+        need: 'required',
+        use: 'A short word or a count.',
+        find: '.superui-badge',
+        side: 'bottom',
+        outline: 'words',
+      },
     ],
   },
   {
     caption: 'On another component',
-    scale: 'medium',
+    scale: 'large',
     show: () => (
       <span className="docs-anatomy__spot">
-        <Avatar name="Ada Reed" size="large" />
-        <Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" label="3 new messages">
+        <Button className="docs-anatomy__edged" kind="secondary" aria-label="Messages" startEnhancer={<MailIcon />} />
+        <Badge placement="topRight" variant="danger" emphasis="strong" label="3 new messages">
           3
         </Badge>
       </span>
@@ -29,7 +37,7 @@ export default [
         name: 'Anchor',
         need: 'optional',
         use: 'The component that the badge sits on.',
-        find: '.superui-avatar',
+        find: '.superui-button',
         side: 'bottom',
         isGroup: true,
       },

@@ -55,7 +55,7 @@ describe('Card styles', () => {
         <CardFooter>Footer</CardFooter>
       </Card>
     );
-    expect(resolveStyle(screen.getByText('Body'), 'padding-block-start')).toContain('var(--spacing-component-xs)');
+    expect(resolveStyle(screen.getByText('Body'), 'padding-block-start')).toContain('var(--spacing-component-xsmall)');
     expect(resolveStyle(screen.getByText('Footer'), 'padding-block-start')).toMatch(/^0(px)?$/);
     expect(resolveStyle(screen.getByText('Footer'), 'border-block-start')).toBe('');
   });

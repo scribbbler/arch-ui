@@ -81,9 +81,9 @@
     "motion-semantic-duration-fast",
     "motion-semantic-duration-slower",
     "motion-semantic-easing-default",
-    "radius-component-sm",
+    "radius-component-small",
     "size-text-height",
-    "spacing-component-xs",
+    "spacing-component-xsmall",
     "spacing-focus-offset"
   ]
 }

@@ -11,7 +11,7 @@ export default [
           <div className="superui-checker__header">
             <h2 className="superui-checker__heading">1 accessibility problem</h2>
             <span className="superui-checker__tools">
-              <Button kind="tertiary" size="compact">
+              <Button kind="tertiary" size="small">
                 Check again
               </Button>
             </span>

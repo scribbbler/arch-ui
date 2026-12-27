@@ -140,6 +140,6 @@ describe('TableColumnFilter', () => {
   it('does not make the header taller', () => {
     renderFilter();
     const resolve = createStyleResolver(['Button/Button.css', 'Table/TableColumnFilter.css']);
-    expect(resolve(button(), 'margin-block')).toContain('-1 * var(--spacing-component-xs)');
+    expect(resolve(button(), 'margin-block')).toContain('-1 * var(--spacing-component-xsmall)');
   });
 });

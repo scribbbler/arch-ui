@@ -21,7 +21,7 @@
   box-sizing: border-box;
   padding-inline: var(--spacing-field-padding-x);
   border: var(--border-width-control) solid var(--color-field-border);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-field-bg);
   cursor: pointer;
   outline: none;
@@ -134,9 +134,9 @@
   border: none;
   background-color: transparent;
   cursor: pointer;
-  padding: var(--spacing-inline-xs);
+  padding: var(--spacing-inline-xsmall);
   color: var(--color-field-icon);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 @media (hover: hover) {
@@ -224,9 +224,9 @@
   /* Shows in dark only, where a shadow doesn't. */
   border: var(--border-width-default) solid var(--combobox-border);
   border-radius: var(--combobox-radius);
-  box-shadow: var(--shadow-component-lg);
-  margin-block-start: var(--spacing-component-xs);
-  padding-block: var(--spacing-component-sm);
+  box-shadow: var(--shadow-component-large);
+  margin-block-start: var(--spacing-component-xsmall);
+  padding-block: var(--spacing-component-small);
   padding-inline: 0;
   list-style: none;
   margin-inline: 0;
@@ -237,7 +237,7 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   cursor: pointer;
   color: var(--color-text-default);
   font-family: inherit;
@@ -279,7 +279,7 @@
 .superui-combobox__media > img {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   object-fit: cover;
 }
 
@@ -290,7 +290,7 @@
 
 .superui-combobox__description {
   display: block;
-  margin-block-start: var(--spacing-inline-xs);
+  margin-block-start: var(--spacing-inline-xsmall);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-regular);
@@ -309,13 +309,13 @@
 }
 
 .superui-combobox__group:not(:first-child) {
-  margin-block-start: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-small);
   border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
 .superui-combobox__group-name {
   display: block;
-  padding-block: var(--spacing-component-md) var(--spacing-component-xs);
+  padding-block: var(--spacing-component-medium) var(--spacing-component-xsmall);
   padding-inline: var(--spacing-field-padding-x);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-label-small-font-size);
@@ -324,7 +324,7 @@
 }
 
 .superui-combobox__empty {
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: var(--spacing-field-padding-x);
   color: var(--color-text-subtle);
 }
@@ -334,62 +334,62 @@
 /* The list renders in a portal, so its options take their size from the list,
    not from .superui-combobox--{size}. */
 
-.superui-combobox--mini .superui-combobox__control {
-  padding-block: var(--spacing-inline-xs);
+.superui-combobox--xsmall .superui-combobox__control {
+  padding-block: var(--spacing-inline-xsmall);
   min-block-size: var(--size-control-xsmall);
 }
 
-.superui-combobox--mini .superui-combobox__input {
+.superui-combobox--xsmall .superui-combobox__input {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.superui-combobox__listbox--mini .superui-combobox__option {
+.superui-combobox__listbox--xsmall .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-component-xsmall);
   padding-inline: var(--spacing-field-padding-x);
   min-block-size: var(--size-control-xsmall);
 }
 
-.superui-combobox--compact .superui-combobox__control {
-  padding-block: var(--spacing-component-xs);
+.superui-combobox--small .superui-combobox__control {
+  padding-block: var(--spacing-component-xsmall);
   min-block-size: var(--size-control-small);
 }
 
-.superui-combobox--compact .superui-combobox__input {
+.superui-combobox--small .superui-combobox__input {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-combobox__listbox--compact .superui-combobox__option {
+.superui-combobox__listbox--small .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: var(--spacing-field-padding-x);
   min-block-size: var(--size-control-small);
 }
 
-.superui-combobox--default .superui-combobox__control {
-  padding-block: var(--spacing-component-sm);
+.superui-combobox--medium .superui-combobox__control {
+  padding-block: var(--spacing-component-small);
   min-block-size: var(--size-control-medium);
 }
 
-.superui-combobox--default .superui-combobox__input {
+.superui-combobox--medium .superui-combobox__input {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.superui-combobox__listbox--default .superui-combobox__option {
+.superui-combobox__listbox--medium .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  padding-block: var(--spacing-component-md);
+  padding-block: var(--spacing-component-medium);
   padding-inline: var(--spacing-field-padding-x);
   min-block-size: var(--size-control-medium);
 }
 
 .superui-combobox--large .superui-combobox__control {
-  padding-block: var(--spacing-component-md);
+  padding-block: var(--spacing-component-medium);
   min-block-size: var(--size-control-large);
 }
 
@@ -401,7 +401,7 @@
 .superui-combobox__listbox--large .superui-combobox__option {
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
-  padding-block: var(--spacing-component-lg);
+  padding-block: var(--spacing-component-large);
   padding-inline: var(--spacing-field-padding-x);
   min-block-size: var(--size-control-large);
 }
@@ -410,7 +410,7 @@
 /* The list is part of the page there, right below the search. */
 
 .superui-combobox--inside {
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-combobox__listbox--inside {

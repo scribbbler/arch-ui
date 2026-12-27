@@ -6,7 +6,7 @@ import './PageControl.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type PageControlSize = 'sm' | 'md' | 'lg';
+export type PageControlSize = 'small' | 'medium' | 'large';
 
 export interface PageControlProps {
   /** Total number of pages (dots) to render. */
@@ -17,7 +17,7 @@ export interface PageControlProps {
   defaultPage?: number;
   /** Called when the user selects a different page dot. */
   onChange?: (page: number) => void;
-  /** Size of the dots. Defaults to 'md'. */
+  /** Size of the dots. Defaults to 'medium'. */
   size?: PageControlSize;
   /**
    * The most dots to show. With more pages, the dots move along, and small dots at the ends
@@ -56,7 +56,7 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
     currentPage: currentPageProp,
     defaultPage = 0,
     onChange,
-    size = 'md',
+    size = 'medium',
     maxDots,
     theme,
     hasBackground = false,
@@ -128,7 +128,7 @@ const PageControl = forwardRef<HTMLDivElement, PageControlProps>(function PageCo
 
   const rootClasses = [
     'superui-page-control',
-    size !== 'md' && `superui-page-control--${size}`,
+    size !== 'medium' && `superui-page-control--${size}`,
     hasBackground && 'superui-page-control--bg-protection',
     className,
   ]

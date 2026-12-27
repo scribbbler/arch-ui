@@ -16,7 +16,7 @@ export default [
             <Button
               className="superui-sheet__back"
               kind="tertiary"
-              size="compact"
+              size="small"
               shape="square"
               aria-label="Back"
               startEnhancer={<ArrowBackIcon className="superui-sheet__back-icon" />}
@@ -25,7 +25,7 @@ export default [
             <Button
               className="superui-sheet__close"
               kind="tertiary"
-              size="compact"
+              size="small"
               shape="square"
               aria-label="Close"
               startEnhancer={<CloseIcon className="superui-sheet__close-icon" />}
@@ -60,7 +60,7 @@ export default [
       },
       {
         name: 'Title',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what the sheet is for.',
         find: '.superui-sheet__title',
         side: 'top',

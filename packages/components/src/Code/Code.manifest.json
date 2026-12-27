@@ -17,10 +17,10 @@
       "required": false
     },
     "size": {
-      "type": "'code-md' | 'code-sm'",
+      "type": "'small' | 'xsmall'",
       "description": "Typography scale size. Maps to typography-scale-code-* tokens.",
       "required": false,
-      "default": "code-md"
+      "default": "small"
     },
     "children": {
       "type": "React.ReactNode",
@@ -49,17 +49,17 @@
     "notes": "Code elements convey programmatic text semantics to assistive technologies. The <pre> wrapper in block mode preserves whitespace as authored. No additional ARIA is required for basic usage."
   },
   "tokens": [
-    "typography-scale-code-md-font-size",
-    "typography-scale-code-md-line-height",
-    "typography-scale-code-md-letter-spacing",
-    "typography-scale-code-sm-font-size",
-    "typography-scale-code-sm-line-height",
-    "typography-scale-code-sm-letter-spacing",
+    "typography-scale-code-small-font-size",
+    "typography-scale-code-small-line-height",
+    "typography-scale-code-small-letter-spacing",
+    "typography-scale-code-xsmall-font-size",
+    "typography-scale-code-xsmall-line-height",
+    "typography-scale-code-xsmall-letter-spacing",
     "code-family",
     "color-text-default",
     "code-bg",
     "code-radius",
-    "spacing-inline-xs",
-    "spacing-inline-sm"
+    "spacing-inline-xsmall",
+    "spacing-inline-small"
   ]
 }

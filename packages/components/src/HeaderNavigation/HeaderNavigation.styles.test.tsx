@@ -63,7 +63,7 @@ describe('HeaderNavigation styles', () => {
   it('keeps clear space between links', () => {
     renderLink();
     const [style] = getRules(document.querySelector('.superui-header-navigation__left') as Element).map(({ style }) => style);
-    expect(style.getPropertyValue('gap')).toBe('var(--spacing-component-sm) var(--spacing-component-xl)');
+    expect(style.getPropertyValue('gap')).toBe('var(--spacing-component-small) var(--spacing-component-xlarge)');
     expect(style.getPropertyValue('flex-wrap')).toBe('wrap');
   });
 });

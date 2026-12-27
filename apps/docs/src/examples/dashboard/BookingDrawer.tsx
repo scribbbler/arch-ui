@@ -41,14 +41,14 @@ export function BookingDrawer({ booking, onClose, onAnswer }: BookingDrawerProps
       initialFocus="panel"
       footer={
         booking.status === 'New' ? (
-          <Inline gap="spacing-component-sm">
+          <Inline gap="spacing-component-small">
             <Button onClick={() => answer('Confirmed')}>Accept</Button>
             <Button kind="secondary" onClick={() => answer('Canceled')}>
               Decline
             </Button>
           </Inline>
         ) : booking.status === 'Confirmed' ? (
-          <Inline gap="spacing-component-sm">
+          <Inline gap="spacing-component-small">
             <Button as="a" href="#/messages" startEnhancer={<ChatIcon />} onClick={onClose}>
               Messages
             </Button>
@@ -59,7 +59,7 @@ export function BookingDrawer({ booking, onClose, onAnswer }: BookingDrawerProps
         ) : undefined
       }
     >
-      <Stack gap="spacing-component-lg">
+      <Stack gap="spacing-component-large">
         <AspectRatioBox aspectRatio={2}>
           <StayPicture stay={getStay(booking.stay) as Stay} />
         </AspectRatioBox>

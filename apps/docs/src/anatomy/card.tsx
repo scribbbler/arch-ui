@@ -9,10 +9,10 @@ export default [
     show: (picture) => (
       <Card>
         <CardMedia src={picture} alt="" />
-        <CardHeader>Team meeting</CardHeader>
-        <CardBody>Friday, 14:00 to 15:00</CardBody>
+        <CardHeader>Meeting</CardHeader>
+        <CardBody>Friday, 14:00</CardBody>
         <CardFooter>
-          <Button size="compact">Join</Button>
+          <Button size="small">Join</Button>
         </CardFooter>
       </Card>
     ),
@@ -22,7 +22,6 @@ export default [
         need: 'required',
         use: 'Holds things that belong together.',
         find: '.superui-card',
-        side: 'top',
       },
       {
         name: 'Media',
@@ -44,7 +43,7 @@ export default [
         need: 'optional',
         use: 'Room for actions or a last detail.',
         find: '.superui-card__footer',
-        side: 'start',
+        side: 'bottom',
       },
     ],
   },

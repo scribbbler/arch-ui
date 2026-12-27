@@ -8,13 +8,13 @@ const meta = {
   title: 'Input and Selection/Toggle',
   component: Toggle,
   argTypes: {
-    size: { control: 'select', options: ['sm', 'md'] },
+    size: { control: 'select', options: ['small', 'medium'] },
     checked: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
   args: {
     children: 'Enable notifications',
-    size: 'md',
+    size: 'medium',
     /* Without it, React warns about the stories that set `checked`. */
     onChange: () => {},
   },
@@ -26,11 +26,11 @@ type Story = StoryObj<typeof meta>;
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 export const SizeSmall: Story = {
-  args: { size: 'sm', children: 'Small toggle' },
+  args: { size: 'small', children: 'Small toggle' },
 };
 
 export const SizeMedium: Story = {
-  args: { size: 'md', children: 'Medium toggle' },
+  args: { size: 'medium', children: 'Medium toggle' },
 };
 
 /* ─── States ─────────────────────────────────────────────────────────────────── */
@@ -101,9 +101,9 @@ export const WithIcons: Story = {
 export const WithoutSpace: Story = {
   render: () => (
     <Stack>
-      <Toggle size="xs">Email</Toggle>
-      <Toggle size="xs">Phone</Toggle>
-      <Toggle size="xs">Post</Toggle>
+      <Toggle size="xsmall">Email</Toggle>
+      <Toggle size="xsmall">Phone</Toggle>
+      <Toggle size="xsmall">Post</Toggle>
     </Stack>
   ),
 };

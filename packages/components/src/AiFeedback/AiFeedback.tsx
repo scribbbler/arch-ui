@@ -139,10 +139,10 @@ const AiFeedback = forwardRef<HTMLDivElement, AiFeedbackProps>(function AiFeedba
             onChange={(event) => setComment(event.target.value)}
           />
           <div className="superui-ai-feedback__buttons">
-            <Button size="compact" disabled={!comment.trim()} onClick={sendComment}>
+            <Button size="small" disabled={!comment.trim()} onClick={sendComment}>
               {words.send}
             </Button>
-            <Button kind="tertiary" size="compact" onClick={finish}>
+            <Button kind="tertiary" size="small" onClick={finish}>
               {words.cancel}
             </Button>
           </div>

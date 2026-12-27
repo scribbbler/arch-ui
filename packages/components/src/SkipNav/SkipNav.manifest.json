@@ -43,13 +43,13 @@
   "tokens": [
     "border-width-focus",
     "color-border-focus",
-    "radius-component-sm",
-    "shadow-component-md",
+    "radius-component-small",
+    "shadow-component-medium",
     "skip-nav-bg",
     "skip-nav-layer",
     "skip-nav-text",
-    "spacing-component-md",
-    "spacing-component-sm",
+    "spacing-component-medium",
+    "spacing-component-small",
     "spacing-focus-offset"
   ]
 }

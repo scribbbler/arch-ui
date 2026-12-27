@@ -19,7 +19,7 @@ export default [
           <Button
             className="superui-tour__close"
             kind="tertiary"
-            size="compact"
+            size="small"
             shape="square"
             aria-label="Close"
             startEnhancer={<CloseIcon />}
@@ -28,10 +28,10 @@ export default [
         <div className="superui-tour__content">Search by name or by person.</div>
         <div className="superui-tour__footer">
           <span className="superui-tour__count">2 of 3</span>
-          <Button kind="secondary" size="compact">
+          <Button kind="secondary" size="small">
             Back
           </Button>
-          <Button size="compact">Next</Button>
+          <Button size="small">Next</Button>
         </div>
       </div>
     ),

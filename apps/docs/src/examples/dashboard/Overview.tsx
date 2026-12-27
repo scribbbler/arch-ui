@@ -21,7 +21,7 @@ function Figure({ name, value, note }: { name: string; value: string; note: stri
   return (
     <Card>
       <CardBody>
-        <Stack gap="spacing-component-xs">
+        <Stack gap="spacing-component-xsmall">
           <Label as="h2" size="small" color="color-text-subtle">
             {name}
           </Label>
@@ -39,7 +39,7 @@ function Figure({ name, value, note }: { name: string; value: string; note: stri
 const CardTitle = React.forwardRef<HTMLElement, { title: string; note: string; children?: React.ReactNode }>(({ title, note, children }, ref) => (
   <CardBody>
     <Inline justify="space-between" wrap={false}>
-      <Stack gap="spacing-component-xs">
+      <Stack gap="spacing-component-xsmall">
         <Label as="h2" size="large">
           <span ref={ref} tabIndex={-1}>
             {title}
@@ -75,17 +75,17 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
   const emptiest = occupancy.rows[occupancy.rows.length - 1];
 
   return (
-    <Stack gap="spacing-component-lg">
-      <Grid columns={{ base: 2, xxlarge: 4 }} gap="spacing-component-lg">
+    <Stack gap="spacing-component-large">
+      <Grid columns={{ base: 2, xxlarge: 4 }} gap="spacing-component-large">
         <Figure name="Income in May so far" value={formatPrice(income.may)} note={`${formatPrice(income.ahead)} more is booked`} />
         <Figure name="Nights booked in May" value={`${occupancy.share}%`} note={`${occupancy.nights} of ${occupancy.all} nights`} />
         <Figure name="Arrivals today" value={String(arrivals.length)} note={`${formatCount(leaving.length, 'check-out')} this morning`} />
         <Figure name="Booking requests" value={String(requests.length)} note={requests.length ? 'Answer within 24 hours' : 'All answered'} />
       </Grid>
 
-      <Grid columns={{ base: 1, xxlarge: 12 }} gap="spacing-component-lg" align="start">
+      <Grid columns={{ base: 1, xxlarge: 12 }} gap="spacing-component-large" align="start">
         <GridItem span={{ base: 1, xxlarge: 7 }}>
-          <Stack gap="spacing-component-lg">
+          <Stack gap="spacing-component-large">
             <Card>
               <CardTitle title="Arrivals today" note={arrivals.length ? `${inCount} of ${arrivals.length} checked in` : 'Nobody arrives today'} />
               {arrivals.length ? (
@@ -102,7 +102,7 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                               <Tag
                                 variant="success"
                                 icon={
-                                  <Icon size="sm">
+                                  <Icon size="small">
                                     <CheckCircleIcon filled />
                                   </Icon>
                                 }
@@ -113,7 +113,7 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                             <Button
                               key="mark"
                               kind={isIn ? 'tertiary' : 'secondary'}
-                              size="compact"
+                              size="small"
                               aria-label={isIn ? `Undo for ${booking.guest}` : `Mark arrived: ${booking.guest}`}
                               onClick={() => onArrive(booking)}
                             >
@@ -138,7 +138,7 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                 title="Booking requests"
                 note={requests.length ? `${formatCount(requests.length, 'guest')} waiting for an answer` : 'You answered everybody'}
               >
-                <Button as="a" href="#/bookings" kind="tertiary" size="compact">
+                <Button as="a" href="#/bookings" kind="tertiary" size="small">
                   See all bookings
                 </Button>
               </CardTitle>
@@ -156,10 +156,10 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
                         artwork={<Avatar name={booking.guest} size="small" />}
                         endEnhancer={
                           <>
-                            <Button kind="tertiary" size="compact" aria-label={`Decline ${booking.guest}`} onClick={() => answer('Canceled')}>
+                            <Button kind="tertiary" size="small" aria-label={`Decline ${booking.guest}`} onClick={() => answer('Canceled')}>
                               Decline
                             </Button>
-                            <Button size="compact" aria-label={`Accept ${booking.guest}`} onClick={() => answer('Confirmed')}>
+                            <Button size="small" aria-label={`Accept ${booking.guest}`} onClick={() => answer('Confirmed')}>
                               Accept
                             </Button>
                           </>
@@ -182,7 +182,7 @@ export function Overview({ bookings, arrived, onArrive, onAnswer }: OverviewProp
         </GridItem>
 
         <GridItem span={{ base: 1, xxlarge: 5 }}>
-          <Stack gap="spacing-component-lg">
+          <Stack gap="spacing-component-large">
             <Card>
               <CardBody>
                 <BarChart

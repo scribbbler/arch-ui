@@ -62,8 +62,8 @@
   inset-block: 0;
   inset-inline-end: 0;
   max-inline-size: 100%;
-  border-start-start-radius: var(--radius-component-lg);
-  border-end-start-radius: var(--radius-component-lg);
+  border-start-start-radius: var(--radius-component-large);
+  border-end-start-radius: var(--radius-component-large);
   block-size: 100%;
 }
 
@@ -72,8 +72,8 @@
   inset-block: 0;
   inset-inline-start: 0;
   max-inline-size: 100%;
-  border-start-end-radius: var(--radius-component-lg);
-  border-end-end-radius: var(--radius-component-lg);
+  border-start-end-radius: var(--radius-component-large);
+  border-end-end-radius: var(--radius-component-large);
   block-size: 100%;
 }
 
@@ -83,8 +83,8 @@
   inset-block-start: 0;
   inline-size: 100%;
   max-block-size: 100%;
-  border-end-start-radius: var(--radius-component-lg);
-  border-end-end-radius: var(--radius-component-lg);
+  border-end-start-radius: var(--radius-component-large);
+  border-end-end-radius: var(--radius-component-large);
 }
 
 /* Bottom */
@@ -93,8 +93,8 @@
   inset-block-end: 0;
   inline-size: 100%;
   max-block-size: 100%;
-  border-start-start-radius: var(--radius-component-lg);
-  border-start-end-radius: var(--radius-component-lg);
+  border-start-start-radius: var(--radius-component-large);
+  border-start-end-radius: var(--radius-component-large);
 }
 
 /* ─── Drawer — transitions ───────────────────────────────────────────────────── */
@@ -133,8 +133,8 @@
   flex-shrink: 0;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--spacing-component-md);
-  padding-block: var(--drawer-padding) var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
+  padding-block: var(--drawer-padding) var(--spacing-component-medium);
   padding-inline: var(--drawer-padding);
 }
 
@@ -152,8 +152,8 @@
    title and with the edge of the content. */
 .superui-drawer .superui-drawer__close {
   flex-shrink: 0;
-  margin-block: calc(-1 * var(--spacing-component-xs));
-  margin-inline-end: calc(-1 * var(--spacing-component-sm));
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-end: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-drawer__body {
@@ -162,7 +162,7 @@
   overflow-y: auto;
   overflow-wrap: anywhere;
   /* Room above for the focus ring of a field, because what scrolls also clips. */
-  padding-block: var(--spacing-component-xs) var(--drawer-padding);
+  padding-block: var(--spacing-component-xsmall) var(--drawer-padding);
   padding-inline: var(--drawer-padding);
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -184,7 +184,7 @@
   flex-shrink: 0;
   flex-wrap: wrap;
   gap: var(--spacing-control-gap);
-  padding-block: var(--spacing-component-md) max(var(--spacing-component-lg), env(safe-area-inset-bottom));
+  padding-block: var(--spacing-component-medium) max(var(--spacing-component-large), env(safe-area-inset-bottom));
   padding-inline: var(--drawer-padding);
   border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }

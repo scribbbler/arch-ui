@@ -23,7 +23,7 @@ describe('Accordion styles', () => {
     expect(resolveStyle(title, 'min-block-size')).toBe('var(--accordion-row-height)');
     expect(resolveStyle(content, 'padding-block-start')).toBe('');
     expect(resolveStyle(content, 'color')).toBe('var(--color-text-subtle)');
-    rerender(<Accordion size="compact" items={[{ title: 'Title', content: 'Text' }]} />);
+    rerender(<Accordion density="compact" items={[{ title: 'Title', content: 'Text' }]} />);
     expect(resolveStyle(title, 'min-block-size')).toBe('var(--accordion-row-height-compact)');
   });
 

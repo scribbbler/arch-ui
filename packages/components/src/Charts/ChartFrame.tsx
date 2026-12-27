@@ -161,7 +161,7 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
           {summary}
         </p>
         {state === 'ready' && !hideTableButton && (
-          <Button kind="tertiary" size="mini" className="superui-chart__switch" onClick={toggle}>
+          <Button kind="tertiary" size="xsmall" className="superui-chart__switch" onClick={toggle}>
             {isTable ? labels.showChart : labels.showTable}
           </Button>
         )}
@@ -204,7 +204,7 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
         )}
         {isTable && (
           <div className="superui-chart__table">
-            <Table caption={title} size="sm">
+            <Table caption={title} size="small">
               <Thead>
                 <Tr>
                   {table.columns.map((column, i) => (

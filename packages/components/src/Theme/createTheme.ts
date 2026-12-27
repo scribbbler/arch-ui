@@ -100,8 +100,8 @@ function primitivesToOverrides(primitives: ThemePrimitives): ThemeOverrides {
   }
 
   if (primitives.baseRadius) {
-    overrides['radius-component-sm'] = primitives.baseRadius;
-    overrides['radius-component-md'] = primitives.baseRadius;
+    overrides['radius-component-small'] = primitives.baseRadius;
+    overrides['radius-component-medium'] = primitives.baseRadius;
   }
 
   return overrides;

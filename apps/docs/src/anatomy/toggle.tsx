@@ -6,10 +6,11 @@ import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    scale: 'medium',
+    scale: 'xlarge',
+    darkPart: '.superui-toggle__thumb',
     show: () => (
-      <Toggle checked onChange={nothing} onIcon={<CheckIcon />} offIcon={<CloseIcon />}>
-        Email updates
+      <Toggle checked={false} onChange={nothing} onIcon={<CheckIcon />} offIcon={<CloseIcon />}>
+        Email
       </Toggle>
     ),
     parts: [
@@ -31,12 +32,12 @@ export default [
         name: 'Icon',
         need: 'optional',
         use: 'Shows on and off without color.',
-        find: '.superui-toggle__icon--on',
+        find: '.superui-toggle__icon--off',
         side: 'bottom',
       },
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what the setting does.',
         find: '.superui-toggle__label',
         side: 'end',

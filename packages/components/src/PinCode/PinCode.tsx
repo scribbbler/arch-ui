@@ -14,7 +14,7 @@ import './PinCode.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type PinCodeSize = 'mini' | 'compact' | 'default' | 'large';
+export type PinCodeSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface PinCodeProps {
   /** Number of digit fields. Defaults to 4. */
@@ -50,7 +50,7 @@ export interface PinCodeProps {
   'aria-describedby'?: string;
   /** Override default labels for internationalisation. */
   labels?: Partial<PinCodeLabels>;
-  /** Size variant controlling input dimensions. Defaults to 'default'. */
+  /** Size variant controlling input dimensions. Defaults to 'medium'. */
   size?: PinCodeSize;
   /** Shows dots instead of digits (for passwords). Defaults to false. */
   mask?: boolean;
@@ -66,9 +66,9 @@ export interface PinCodeProps {
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  mini: 'var(--size-control-xsmall)',
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -105,7 +105,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
     'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
     labels: labelsProp,
-    size = 'default',
+    size = 'medium',
     mask = false,
     placeholder = '\u25CB',
     className,
@@ -350,7 +350,7 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
       <FormValue name={name} value={value} disabled={disabled} />
       {loading && (
         <span className="superui-pincode__trailing-icon" aria-hidden="true">
-          <Spinner size="xs" />
+          <Spinner size="xsmall" />
         </span>
       )}
     </div>

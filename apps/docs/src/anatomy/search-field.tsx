@@ -7,7 +7,7 @@ export default [
     width: 'medium',
     show: () => <SearchField aria-label="Search files" defaultValue="report" isLandmark={false} onSearch={nothing} />,
     parts: [
-      { name: 'Container', need: 'required', use: 'The box people type in.', find: '.superui-input', side: 'top' },
+      { name: 'Container', need: 'required', use: 'The box people type in.', find: '.superui-input' },
       {
         name: 'Search icon',
         need: 'required',

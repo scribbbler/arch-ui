@@ -58,7 +58,7 @@ function getPatterns(): Pattern[] {
       example: `const [isOpen, setIsOpen] = useState(false);
 
 <Button onClick={() => setIsOpen(true)}>Delete item</Button>
-<Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="sm">
+<Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="small">
   <ModalHeader onClose={() => setIsOpen(false)}>Confirm deletion</ModalHeader>
   <ModalBody>This action cannot be undone.</ModalBody>
   <ModalFooter>
@@ -69,7 +69,7 @@ function getPatterns(): Pattern[] {
       guidance: [
         'Always provide a close button in the header.',
         'Keep modal content focused on a single action.',
-        'Use size="sm" for simple confirmations.',
+        'Use size="small" for simple confirmations.',
       ],
     });
   }

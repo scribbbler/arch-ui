@@ -26,9 +26,9 @@ import { SpacingSteps, spacingParts } from '@site/src/components/Figures/Spacing
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Row = ({ name, id }) => (
-  <Stack gap="spacing-component-lg">
+  <Stack gap="spacing-component-large">
     <FormControl id={id}><FormLabel>{name}</FormLabel><Input defaultValue="Website" /></FormControl>
-    <Inline gap="spacing-component-sm"><Button>Save changes</Button><Button kind="secondary">Cancel</Button></Inline>
+    <Inline gap="spacing-component-small"><Button>Save changes</Button><Button kind="secondary">Cancel</Button></Inline>
   </Stack>
 );
 
@@ -49,11 +49,11 @@ Things that belong together sit close. Things that don't are further apart. Peop
 
 | Size | Choose it for |
 |------|---------------|
-| **Extra small** | An icon and its word |
+| **XSmall** | An icon and its word |
 | **Small** | A title and its text, or two buttons |
 | **Medium** | Items in a list |
 | **Large** | Fields in a form. Not sure which to pick? Start here. |
-| **Extra large** | The inside of a card or panel |
+| **XLarge** | The inside of a card or panel |
 | **Section** | Two sections of a page |
 
 ## Guidelines
@@ -62,8 +62,8 @@ Things that belong together sit close. Things that don't are further apart. Peop
 
 <Example>
   <Stack gap="spacing-layout-content-gap">
-    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Project review</Heading><Paragraph>Tuesday, in the small room</Paragraph></Stack>
-    <Stack gap="spacing-component-xs"><Heading level={3} size="xsmall">Team meeting</Heading><Paragraph>Friday, on a video call</Paragraph></Stack>
+    <Stack gap="spacing-component-xsmall"><Heading level={3} size="xsmall">Project review</Heading><Paragraph>Tuesday, in the small room</Paragraph></Stack>
+    <Stack gap="spacing-component-xsmall"><Heading level={3} size="xsmall">Team meeting</Heading><Paragraph>Friday, on a video call</Paragraph></Stack>
   </Stack>
 </Example>
 
@@ -103,11 +103,11 @@ import { Heading, Paragraph, Stack } from '@superuikit/components';
 export function Meetings() {
   return (
     <Stack gap="spacing-layout-content-gap">
-      <Stack gap="spacing-component-xs">
+      <Stack gap="spacing-component-xsmall">
         <Heading level={3} size="xsmall">Project review</Heading>
         <Paragraph>Tuesday, in the small room</Paragraph>
       </Stack>
-      <Stack gap="spacing-component-xs">
+      <Stack gap="spacing-component-xsmall">
         <Heading level={3} size="xsmall">Team meeting</Heading>
         <Paragraph>Friday, on a video call</Paragraph>
       </Stack>
@@ -129,11 +129,11 @@ export function Meetings() {
 
 | Token | Comfortable | Compact |
 |-------|-------------|---------|
-| `spacing-component-xs` | 4px | 4px |
-| `spacing-component-sm` | 8px | 6px |
-| `spacing-component-md` | 12px | 8px |
-| `spacing-component-lg` | 16px | 12px |
-| `spacing-component-xl` | 24px | 16px |
+| `spacing-component-xsmall` | 4px | 4px |
+| `spacing-component-small` | 8px | 6px |
+| `spacing-component-medium` | 12px | 8px |
+| `spacing-component-large` | 16px | 12px |
+| `spacing-component-xlarge` | 24px | 16px |
 
 ### Layout
 
@@ -165,7 +165,7 @@ Between two form fields, the last two are added up.
 
 | Control | Comfortable | Compact |
 |---------|-------------|---------|
-| Extra small | 28px | 24px |
+| XSmall | 28px | 24px |
 | Small | 36px | 32px |
 | Medium | 48px | 40px |
 | Large | 56px | 48px |
@@ -173,7 +173,7 @@ Between two form fields, the last two are added up.
 ## Known limits
 
 - Compact changes sizes and gaps, not text.
-- A step is one value. For less space on a phone, pass a value for each screen size: `gap={{ base: 'spacing-component-md', medium: 'spacing-component-xl' }}`.
+- A step is one value. For less space on a phone, pass a value for each screen size: `gap={{ base: 'spacing-component-medium', medium: 'spacing-component-xlarge' }}`.
 
 ## Target size
 

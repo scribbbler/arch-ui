@@ -15,7 +15,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 <PageHeader />
@@ -205,7 +205,8 @@ export function CostAnswer() {
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `items` | `AiSourceItem[]` | Required | `title`, `href`, `detail`, `excerpt`, `isUnavailable`, `opensNewTab` |
-| `label` | `string` | `'Sources'` | Words above the list |
+| `label` | `string` | `'Sources'` | Words above the list. They also name it for screen readers. |
+| `aria-label` | `string` | | Makes the list a landmark with this name. Leave it out in a conversation. |
 | `labels` | `Partial<AiSourceLabels>` | | `sources`, `unavailable`, `newTab`, `showPassage`, `hidePassage` |
 
 Both take `className`, `ref` and other HTML attributes. They go to the root element.
@@ -219,6 +220,7 @@ Both take `className`, `ref` and other HTML attributes. They go to the root elem
 - A source in the text is read as "Source 1 Travel costs".
 - "Show the passage" is a button with `aria-expanded`, and its name includes the title.
 - Links that open a new tab say so.
+- A list with an `aria-label` is a landmark, so people can jump to it. Give each one on a page its own name. In a conversation, every answer has a list, and that would be too many.
 
 ## Known limits
 

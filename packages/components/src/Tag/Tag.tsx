@@ -79,7 +79,6 @@ const checkedAttribute: Record<string, string> = {
   switch: 'aria-checked',
 };
 
-const sizeClass: Record<TagSize, string> = { xsmall: 'xs', small: 'sm', medium: 'md', large: 'lg' };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -127,7 +126,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
 
   const classes = [
     'superui-tag',
-    `superui-tag--${sizeClass[size]}`,
+    `superui-tag--${size}`,
     `superui-tag--${variant}`,
     emphasis && !colors && `superui-tag--${emphasis}`,
     colors && (clickable ? OWN_COLORS_PRESSABLE_CLASS : OWN_COLORS_CLASS),
@@ -173,7 +172,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
   const removeButton = showRemove && (
     <Button
       kind="tertiary"
-      size="compact"
+      size="small"
       shape="square"
       className="superui-tag__remove"
       aria-label={remove(typeof children === 'string' ? children : '')}

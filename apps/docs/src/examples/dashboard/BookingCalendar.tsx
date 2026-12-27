@@ -72,31 +72,31 @@ export function BookingCalendar({ bookings, onOpen }: BookingCalendarProps) {
   const title = `${formatDay(from)} to ${formatDay(days[DAYS - 1])}`;
 
   return (
-    <Stack gap="spacing-component-lg">
+    <Stack gap="spacing-component-large">
       <Card>
         <CardBody>
-          <Stack gap="spacing-component-lg">
-            <Inline justify="space-between" gap="spacing-component-md">
+          <Stack gap="spacing-component-large">
+            <Inline justify="space-between" gap="spacing-component-medium">
               <div role="status">
                 <Label as="h2" size="large">
                   {title}
                 </Label>
               </div>
-              <Inline gap="spacing-component-sm">
+              <Inline gap="spacing-component-small">
                 <Button
                   kind="secondary"
-                  size="compact"
+                  size="small"
                   startEnhancer={<ChevronLeftIcon />}
                   aria-label="Two weeks earlier"
                   disabled={from < addDays(TODAY, -16)}
                   onClick={() => setFrom(addDays(from, -DAYS))}
                 />
-                <Button kind="secondary" size="compact" onClick={() => setFrom(MONDAY)}>
+                <Button kind="secondary" size="small" onClick={() => setFrom(MONDAY)}>
                   Today
                 </Button>
                 <Button
                   kind="secondary"
-                  size="compact"
+                  size="small"
                   startEnhancer={<ChevronRightIcon />}
                   aria-label="Two weeks later"
                   disabled={from > addDays(TODAY, 24)}
@@ -104,7 +104,7 @@ export function BookingCalendar({ bookings, onOpen }: BookingCalendarProps) {
                 />
               </Inline>
             </Inline>
-            <Table caption={`Bookings, ${title}`} className="travel-calendar" lines="grid" size="sm" isFirstColumnPinned>
+            <Table caption={`Bookings, ${title}`} className="travel-calendar" lines="grid" size="small" isFirstColumnPinned>
               <Thead>
                 <Tr>
                   <Th scope="col">Stay</Th>
@@ -129,7 +129,7 @@ export function BookingCalendar({ bookings, onOpen }: BookingCalendarProps) {
                         {booking && (
                           <Button
                             fullWidth
-                            size="mini"
+                            size="xsmall"
                             kind={booking.status === 'New' || booking.status === 'Past' ? 'secondary' : 'primary'}
                             startEnhancer={booking.status === 'New' ? <ScheduleIcon filled /> : undefined}
                             aria-label={`${booking.guest}, ${formatDay(booking.start)}, ${formatCount(booking.nights, 'night')}, ${booking.status.toLowerCase()}`}
@@ -150,7 +150,7 @@ export function BookingCalendar({ bookings, onOpen }: BookingCalendarProps) {
           </Stack>
         </CardBody>
       </Card>
-      <Grid columns={{ base: 1, xlarge: 2 }} gap="spacing-component-lg">
+      <Grid columns={{ base: 1, xlarge: 2 }} gap="spacing-component-large">
         <NextDays title="Next check-ins" bookings={active} field="start" onOpen={onOpen} />
         <NextDays title="Next check-outs" bookings={active} field="end" onOpen={onOpen} />
       </Grid>

@@ -86,13 +86,18 @@ export function BookingPage({ stay, search, onDone }: BookingPageProps) {
 
                 {step === 0 ? (
                   <form noValidate onSubmit={handleDetails}>
-                    <Alert
-                      title="Try it with a made-up person"
-                      description="This is a demo. What you type stays on this page and is gone when you close it."
-                      actionText="Fill in for me"
-                      onAction={() => setDetails({ ...details, name: 'Noor Vey', email: 'noor@example.com' })}
-                    />
-                    <Box paddingY="spacing-component-lg">
+                    <Stack gap="spacing-component-medium">
+                      <Alert
+                        title="Try it with a made-up person"
+                        description="This is a demo. What you type stays on this page and is gone when you close it."
+                      />
+                      <div>
+                        <Button kind="secondary" onClick={() => setDetails({ ...details, name: 'Noor Vey', email: 'noor@example.com' })}>
+                          Fill in for me
+                        </Button>
+                      </div>
+                    </Stack>
+                    <Box paddingY="spacing-component-xlarge">
                       <FormControl required invalid={isAsked && !hasName}>
                         <FormLabel>Name</FormLabel>
                         <Input ref={nameRef} value={details.name} onChange={change('name')} autoComplete="off" />
@@ -124,7 +129,7 @@ export function BookingPage({ stay, search, onDone }: BookingPageProps) {
                     </Button>
                   </form>
                 ) : (
-                  <Stack gap="spacing-component-xl">
+                  <Stack gap="spacing-component-xlarge">
                     <Alert
                       variant="warning"
                       title="No real payment"
@@ -141,7 +146,7 @@ export function BookingPage({ stay, search, onDone }: BookingPageProps) {
                       <RadioV2 value="works" label="Card that works" description="The booking goes through." />
                       <RadioV2 value="declined" label="Card that is declined" description="You see what happens when a payment fails." />
                     </RadioGroup>
-                    <Inline gap="spacing-component-md">
+                    <Inline gap="spacing-component-medium">
                       <Button size="large" isLoading={payment === 'busy'} loadingText="Paying" onClick={() => setPayment('busy')}>
                         Pay {total} (demo)
                       </Button>
@@ -160,8 +165,8 @@ export function BookingPage({ stay, search, onDone }: BookingPageProps) {
                   <StayPicture stay={stay} />
                 </AspectRatioBox>
                 <CardBody>
-                  <Stack gap="spacing-component-lg">
-                    <Stack gap="spacing-component-xs">
+                  <Stack gap="spacing-component-large">
+                    <Stack gap="spacing-component-xsmall">
                       <Heading level={2} size="xsmall">
                         {stay.name}
                       </Heading>

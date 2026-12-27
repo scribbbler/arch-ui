@@ -138,14 +138,14 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  margin-inline-start: var(--spacing-component-lg);
+  margin-inline-start: var(--spacing-component-large);
 }
 
 /* ─── Artwork container ─────────────────────────────────────────────────────── */
 
 .superui-tabs-motion__artwork {
   display: flex;
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
 }
 
 /* ─── Tab border ────────────────────────────────────────────────────────────── */

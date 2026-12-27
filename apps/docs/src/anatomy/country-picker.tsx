@@ -15,7 +15,7 @@ export default [
     parts: [
       {
         name: 'Label',
-        need: 'recommended',
+        need: 'required',
         use: 'Says what to choose. It comes from the form field.',
         find: '.superui-form-label',
         side: 'start',
@@ -25,7 +25,6 @@ export default [
         need: 'required',
         use: 'The box people type in.',
         find: '.superui-combobox__control',
-        side: 'top',
       },
       {
         name: 'Input',

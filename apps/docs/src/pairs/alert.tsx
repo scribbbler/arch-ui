@@ -11,7 +11,7 @@ export default [
     },
     dont: {
       show: () => (
-        <Stack gap="spacing-component-sm">
+        <Stack gap="spacing-component-small">
           <Alert variant="warning" title="A file didn’t upload" />
           <Alert variant="warning" title="Another file didn’t upload" />
         </Stack>

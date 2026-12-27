@@ -25,7 +25,6 @@ export default [
         need: 'required',
         use: 'Stays at the top of every page.',
         find: '.superui-app-nav-bar',
-        side: 'top',
       },
       {
         name: 'Logo',

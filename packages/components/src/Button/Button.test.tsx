@@ -103,9 +103,9 @@ describe('Button — kinds', () => {
 
 describe('Button — sizes', () => {
   const sizes = [
-    { size: 'mini', expectedClass: 'superui-button--mini' },
-    { size: 'compact', expectedClass: 'superui-button--compact' },
-    { size: 'default', expectedClass: 'superui-button--default' },
+    { size: 'xsmall', expectedClass: 'superui-button--xsmall' },
+    { size: 'small', expectedClass: 'superui-button--small' },
+    { size: 'medium', expectedClass: 'superui-button--medium' },
     { size: 'large', expectedClass: 'superui-button--large' },
   ] as const;
 
@@ -117,9 +117,9 @@ describe('Button — sizes', () => {
     });
   });
 
-  it('defaults to size="default"', () => {
+  it('defaults to size="medium"', () => {
     render(<Button>Default</Button>);
-    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--default');
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--medium');
   });
 });
 

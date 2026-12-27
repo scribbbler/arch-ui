@@ -33,7 +33,7 @@ In CSS output, tokens are prefixed with `--` and segments are separated by `-`:
 ```css
 --color-action-primary
 --color-action-primary-hover
---spacing-component-md
+--spacing-component-medium
 --button-radius
 ```
 
@@ -69,11 +69,11 @@ color-gray-100
 color-blue-500
 spacing-4
 spacing-16
-radius-sm
-radius-lg
+radius-small
+radius-large
 typography-size-14
 typography-weight-semibold
-shadow-sm
+shadow-small
 motion-duration-fast
 opacity-25
 size-scale-135
@@ -84,7 +84,7 @@ Rules:
 - Colour steps are numeric: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950
 - Spacing steps are the pixel value as a number: `spacing-4` = 4px
 - Opacity steps are the percentage: `opacity-25` = 0.25. Scale steps are the percentage too: `size-scale-135` = 1.35
-- Named scales (sm, md, lg) only for radius, shadow, and motion — not colour or spacing
+- Named scales only for radius and shadow (`small`, `medium`, `large`), and for motion (`fast`, `slow`) — not colour or spacing
 - CSS can't read a breakpoint token inside `@media` or `@container`. Write its number there, as `(width < 600px)` or `(width >= 600px)`. The token check fails a number that is not in `primitive/breakpoint.json`
 - Props that change with the screen size use the same names, and `base` for everything below: `{ base: 1, medium: 2 }` (ADR 0043)
 
@@ -115,15 +115,15 @@ color-feedback-danger-bg
 color-feedback-success-bg
 spacing-layout-section-gap
 spacing-layout-page-gutter
-spacing-component-sm
-spacing-component-md
+spacing-component-small
+spacing-component-medium
 spacing-control-gap
 spacing-container-padding-medium
-radius-component-sm
-radius-component-md
+radius-component-small
+radius-component-medium
 radius-component-full
-shadow-component-sm
-shadow-component-md
+shadow-component-small
+shadow-component-medium
 shadow-overlay
 opacity-faint
 motion-semantic-delay-short
@@ -153,11 +153,11 @@ button-text-disabled
 button-border-default
 button-border-focus
 button-radius
-button-padding-x-sm
-button-padding-x-md
-button-padding-x-lg
-button-padding-y-sm
-button-padding-y-md
+button-padding-x-small
+button-padding-x-medium
+button-padding-x-large
+button-padding-y-small
+button-padding-y-medium
 input-bg-default
 input-bg-error
 input-border-default
@@ -190,6 +190,27 @@ Rules:
 
 ---
 
+## Size Names
+
+A size has one of seven names, everywhere: in tokens, props, class names, docs and Storybook ([decision 0064](../decisions/0064-use-one-set-of-size-names.md)).
+
+| In code and tokens | For people |
+|---|---|
+| `xxsmall` | XXSmall |
+| `xsmall` | XSmall |
+| `small` | Small |
+| `medium` | Medium |
+| `large` | Large |
+| `xlarge` | XLarge |
+| `xxlarge` | XXLarge |
+
+- Use only the sizes that a component has. The usual one is `medium`, and larger and smaller ones go from there.
+- Never write xs, sm, md, lg, xl, 2xl, micro or mini. Never call a size `default`, `compact` or `spacious`.
+- `compact` is a density: how much room the same thing takes. Menu, MenuButton and Accordion have it as `density`.
+- `node scripts/check-size-names.mjs` finds the old names.
+
+---
+
 ## Accepted Abbreviations
 
 These are the only abbreviations permitted. Use the full word for everything else.
@@ -197,10 +218,6 @@ These are the only abbreviations permitted. Use the full word for everything els
 | Abbreviation | Full word |
 |---|---|
 | `bg` | background |
-| `sm` | small |
-| `md` | medium |
-| `lg` | large |
-| `xl` | extra large |
 | `x` | horizontal (in padding/margin context) |
 | `y` | vertical (in padding/margin context) |
 | `z` | z-index |

@@ -175,7 +175,7 @@ describe('how the calendar looks', () => {
 
   it('can have smaller days', () => {
     const resolveStyle = createStyleResolver(['Calendar/Calendar.css']);
-    render(<Calendar aria-label="Meetings" value={march(4)} cellSize="compact" />);
+    render(<Calendar aria-label="Meetings" value={march(4)} cellSize="small" />);
     expect(resolveStyle(day(/March 4, /), 'block-size')).toBe('var(--size-control-small)');
   });
 

@@ -8,10 +8,10 @@
   z-index: var(--z-semantic-popover);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   box-sizing: border-box;
   inline-size: var(--tour-width);
-  max-inline-size: calc(100% - 2 * var(--spacing-component-sm));
+  max-inline-size: calc(100% - 2 * var(--spacing-component-small));
   max-block-size: var(--size-overlay-max-height);
   padding: var(--tour-padding);
   overflow-y: auto;
@@ -47,7 +47,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-tour__title {
@@ -58,8 +58,8 @@
 /* The cross lines up with the edge of the text, and with the first line of the title. */
 .superui-button.superui-tour__close {
   flex-shrink: 0;
-  margin-block: calc(-1 * var(--spacing-component-xs));
-  margin-inline-end: calc(-1 * var(--spacing-component-sm));
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-end: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-tour__close svg {
@@ -69,7 +69,7 @@
 
 /* Closer to its title than to the buttons. */
 .superui-tour__header + .superui-tour__content {
-  margin-block-start: calc(-1 * var(--spacing-component-sm));
+  margin-block-start: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-tour__content {
@@ -85,8 +85,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--spacing-component-sm);
-  margin-block-start: var(--spacing-component-xs);
+  gap: var(--spacing-component-small);
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 .superui-tour__count {

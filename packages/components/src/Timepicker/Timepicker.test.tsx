@@ -106,7 +106,7 @@ describe('Timepicker — a11y', () => {
 /* ─── Size classes ──────────────────────────────────────────────────────────── */
 
 describe('Timepicker — sizes', () => {
-  const sizes = ['compact', 'default', 'large'] as const;
+  const sizes = ['small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {

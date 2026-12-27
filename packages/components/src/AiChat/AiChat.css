@@ -35,7 +35,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   /* The space above a question when it stops at the top. */
-  scroll-padding-block: var(--spacing-component-lg);
+  scroll-padding-block: var(--spacing-component-large);
   outline: none;
 }
 
@@ -58,7 +58,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-container-gap-large);
-  padding-block: var(--spacing-component-xl);
+  padding-block: var(--spacing-component-xlarge);
 }
 
 /* In the middle, or from the top when there is no room. */
@@ -72,29 +72,29 @@
 
 .superui-ai-chat__prompt {
   flex-shrink: 0;
-  padding-block: var(--spacing-component-sm) var(--spacing-component-lg);
+  padding-block: var(--spacing-component-small) var(--spacing-component-large);
 }
 
 /* Two classes, to win over Button. */
 .superui-ai-chat .superui-ai-chat__jump {
   position: absolute;
-  inset-block-end: var(--spacing-component-sm);
+  inset-block-end: var(--spacing-component-small);
   inset-inline: 0;
   inline-size: max-content;
   margin-inline: auto;
   border: var(--border-width-default) solid var(--color-border-divider);
   background-color: var(--color-surface-overlay);
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-medium);
 }
 
 /* A low window, such as above an on-screen keyboard. */
 @media (height < 400px) {
   .superui-ai-chat__content {
-    padding-block: var(--spacing-component-md);
+    padding-block: var(--spacing-component-medium);
   }
 
   .superui-ai-chat__prompt {
-    padding-block: var(--spacing-component-xs) var(--spacing-component-sm);
+    padding-block: var(--spacing-component-xsmall) var(--spacing-component-small);
   }
 }
 
@@ -104,7 +104,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   inline-size: 100%;
   min-inline-size: 0;
 }
@@ -116,7 +116,7 @@
 
 .superui-ai-start .superui-ai-start__suggestions {
   max-inline-size: var(--size-container-medium);
-  margin-block-start: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-small);
 }
 
 /* ─── First-time introduction ────────────────────────────────────────────────── */
@@ -125,12 +125,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: var(--ai-chat-width);
   padding: var(--spacing-container-padding-large);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background-color: var(--ai-chat-intro-bg);
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -142,13 +142,13 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-ai-intro__lists {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-lg) var(--spacing-component-xl);
+  gap: var(--spacing-component-large) var(--spacing-component-xlarge);
   inline-size: 100%;
 }
 
@@ -158,7 +158,7 @@
 }
 
 .superui-ai-intro .superui-ai-intro__heading {
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-small);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
   font-weight: var(--typography-emphasis-medium);
@@ -167,7 +167,7 @@
 .superui-ai-intro__items {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -204,15 +204,15 @@
 .superui-ai-launcher--field {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: var(--size-control-large);
   margin: 0;
-  padding: var(--spacing-component-sm) var(--spacing-component-lg);
+  padding: var(--spacing-component-small) var(--spacing-component-large);
   appearance: none;
   border: var(--border-width-control) solid var(--color-border-control);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background-color: var(--color-field-bg);
   color: var(--color-text-default);
   font-family: inherit;

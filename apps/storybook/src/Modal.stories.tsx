@@ -6,7 +6,7 @@ function ModalDemo(props: React.ComponentProps<typeof Modal>) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Button size="compact" onClick={() => setIsOpen(true)}>Open the modal</Button>
+      <Button size="small" onClick={() => setIsOpen(true)}>Open the modal</Button>
       <Modal {...props} isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <ModalHeader onClose={() => setIsOpen(false)}>Edit your profile</ModalHeader>
         <ModalBody>
@@ -33,19 +33,19 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const SmallSize: Story = {
-  args: { size: 'sm' },
+  args: { size: 'small' },
 };
 
 export const MediumSize: Story = {
-  args: { size: 'md' },
+  args: { size: 'medium' },
 };
 
 export const LargeSize: Story = {
-  args: { size: 'lg' },
+  args: { size: 'large' },
 };
 
 export const ExtraLargeSize: Story = {
-  args: { size: 'xl' },
+  args: { size: 'xlarge' },
 };
 
 export const FullSize: Story = {

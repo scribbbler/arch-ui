@@ -159,7 +159,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
               </h2>
               <Button
                 kind="tertiary"
-                size="compact"
+                size="small"
                 shape="square"
                 className="superui-drawer__close"
                 aria-label={words.close}

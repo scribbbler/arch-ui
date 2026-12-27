@@ -91,7 +91,7 @@ export const messages: Pictures = {
         <div className="superui-tour__content">Search by name or date.</div>
         <div className="superui-tour__footer">
           <span className="superui-tour__count">1 of 3</span>
-          <Button size="compact">Next</Button>
+          <Button size="small">Next</Button>
         </div>
       </div>
     ),
@@ -120,7 +120,7 @@ export const messages: Pictures = {
       </div>
     ),
   },
-  spinner: { show: () => <Spinner size="lg" aria-label="Loading" /> },
+  spinner: { show: () => <Spinner size="large" aria-label="Loading" /> },
 
   dialog: {
     isWide: true,

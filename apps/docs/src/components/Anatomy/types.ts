@@ -1,33 +1,38 @@
 import type { ReactElement } from 'react';
 
 export type Side = 'top' | 'bottom' | 'start' | 'end';
-export type Need = 'required' | 'optional' | 'recommended';
+/** Required is what the component can't work without, also for people with a screen reader. */
+export type Need = 'required' | 'optional';
 
 /** One part of a component, and where its name goes. */
 export interface AnatomyPart {
   /** The same part has the same name on every page, such as "Label" or "Leading icon". */
   name: string;
-  /** Not for the parts of a layout, such as its columns. */
-  need?: Need;
-  /** Words in the place of `need`, such as the size of a space. */
-  detail?: string;
-  /** Marks a space or a size of the part, instead of its outline. */
-  area?: Area;
+  /** Decides the color, and the word under the name. */
+  need: Need;
   /** What it is for, in one short sentence. */
   use: string;
   /** A selector for the part in the drawn component. The first match counts. */
   find: string;
-  /** The side of the component that the name goes on. */
-  side: Side;
+  /**
+   * The side of the component that the name goes on. Without it the part is only in the table,
+   * such as the container, which is always there.
+   */
+  side?: Side;
   /** The side for its number on a narrow screen, when the component puts it somewhere else there. */
   narrowSide?: Side;
+  /**
+   * A line of text gets an outline around its words, and everything else around its whole box. This
+   * says it for a part where the other one is better, such as a badge or a field with words in it.
+   */
+  outline?: 'words' | 'box';
   /** Several elements are one part, so the outline goes around all of them. */
   isEvery?: boolean;
-  /** Draws a bracket along the side instead of an outline. For a part that holds other parts. */
+  /** Draws a bar along the side instead of an outline. For a part that holds other parts. */
   isGroup?: boolean;
   /**
-   * The part touches the next one, like two buttons in one set. An outline of its own would make
-   * them look apart, so only the line points into it.
+   * The part touches the next one, like two buttons in one set, or it is too small for an outline.
+   * Only a line points into it.
    */
   isJoined?: boolean;
 }
@@ -35,8 +40,10 @@ export interface AnatomyPart {
 /**
  * What a size is of: how high or wide the part is, the space inside it on one side, the space
  * between its first two children, how round its first corner is, or all of it, such as an icon.
+ * Three more are for a picture of each size: a line of `text`, the space `after` the part, up to the
+ * edge of the box it is in, and `rest`, the padding at the end that the part behind it leaves free.
  */
-export type Area = 'height' | 'width' | Side | 'gap' | 'corner' | 'whole';
+export type Area = 'height' | 'width' | Side | 'gap' | 'corner' | 'whole' | 'text' | 'after' | 'rest';
 
 /** One size of a component. The number comes from its CSS, and is never written here. */
 export interface Measure {
@@ -51,14 +58,60 @@ export interface Measure {
   narrowSide?: Side;
 }
 
-/** The component of one page with its sizes. */
+/** The component of one page with its sizes, when it has only one. */
 export interface MeasureDrawing extends Pick<AnatomyDrawing, 'show' | 'width' | 'scale'> {
   measures: Measure[];
 }
 
+/** A number of a component that comes in several sizes. */
+export type SizeMeasure = Omit<Measure, 'area' | 'side' | 'narrowSide'> & {
+  /** When the property is a sum: the token in it that this is about. */
+  token?: string;
+} & (
+    | { area: Area; side: Side }
+    /** Its name goes under the name of another one, such as the height of a line under the size of its text. */
+    | { under: string }
+  );
+
+/**
+ * A component in several sizes. The page gets all of them in a row, a picture of each, and a table.
+ * In `find`, `{size}` stands for the value of the size, so everything is written once.
+ */
+export interface SizeDrawing {
+  /** From small to large. The page, the pictures and the table all take the names from here. */
+  sizes: { name: string; value: string }[];
+  /** The component in one size, in the row of all sizes. */
+  sample: (size: { name: string; value: string }) => ReactElement;
+  /** Writes the name above each one in that row, for a component that can't show it by itself. */
+  hasNames?: boolean;
+  /** The component in one size, in its picture. */
+  show: (size: string) => ReactElement;
+  width?: AnatomyDrawing['width'];
+  /** The same for all sizes, so people see which one is larger. */
+  scale: 'medium' | 'large' | 'xlarge';
+  measures: SizeMeasure[];
+}
+
 export interface AnatomyDrawing {
-  /** What sets this one apart, when there is more than one, such as "Icon only". */
+  /**
+   * Under the component, such as "Icon only". Every drawing has one when there are several. They
+   * stand beside each other as long as they fit. The table is about all of them.
+   */
   caption?: string;
+  /**
+   * The lines begin at the edge of the component, and the parts have no outlines. For many rows
+   * that each show one kind of thing, where more than one outline would be too much.
+   */
+  isAtEdge?: boolean;
+  /** Above the names at the start and at the end, for what they have in common. */
+  columns?: { start: string; end: string };
+  /**
+   * A selector for the dark surface of a component, such as a black marker. The lines over it are
+   * light, as red on black can hardly be seen. In dark mode it is the other way around.
+   */
+  darkPart?: string;
+  /** Always numbers on a phone, when the names fit there but leave too little room for the words. */
+  hasPhoneNumbers?: boolean;
   /** The component. Nobody can use it here, so nothing happens. It gets the address of a photo. */
   show: (picture: string) => ReactElement;
   /**
@@ -67,14 +120,28 @@ export interface AnatomyDrawing {
    */
   real?: () => ReactElement;
   /** How much room the component gets. Without it, it is as wide as it wants to be. */
-  width?: 'xsmall' | 'small' | 'medium' | 'large' | 'full';
-  /** How much larger it is drawn, so small parts can be told apart. */
-  scale?: 'medium' | 'large' | 'xlarge';
+  width?: 'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large' | 'full';
+  /** How much larger it is drawn, so small parts can be told apart. The same for all drawings of a page. */
+  scale?: 'small' | 'medium' | 'large' | 'xlarge';
   parts: AnatomyPart[];
 }
 
 /** The drawings of one page. The first ones name every part the page has. */
 export type AnatomyData = AnatomyDrawing[];
+
+/**
+ * A part of a picture that is not about a component, such as the parts of a page on Typography. It
+ * is neither required nor optional, so it has the color of the sizes, and the table says nothing
+ * about it.
+ */
+export type FigurePart = Omit<AnatomyPart, 'need'> & {
+  need?: undefined;
+  /** Its size or its style, under the name and in the table. */
+  detail?: string;
+  /** Marks a space instead of an outline. */
+  area?: Area;
+};
+export type FigureData = (Omit<AnatomyDrawing, 'parts'> & { parts: FigurePart[] })[];
 
 /** The components in a drawing can't be used, so nothing happens. */
 export const nothing = () => undefined;

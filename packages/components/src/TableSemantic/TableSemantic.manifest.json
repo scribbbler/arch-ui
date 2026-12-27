@@ -1,7 +1,7 @@
 {
   "name": "TableSemantic",
   "version": "1.1.0",
-  "description": "A simple semantic HTML table wrapper with consistent styling. The header stays in view. Supports line styles, striped rows, hoverable rows, and three size presets (compact, default, spacious).",
+  "description": "A simple semantic HTML table wrapper with consistent styling. The header stays in view. Supports line styles, striped rows, hoverable rows, and three sizes (small, medium, large).",
   "status": "stable",
   "accessibility": {
     "role": "table",
@@ -36,8 +36,8 @@
       "description": "When true, rows highlight on hover."
     },
     "size": {
-      "type": "'compact' | 'default' | 'spacious'",
-      "default": "default",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Controls cell padding density."
     },
     "lines": {
@@ -60,8 +60,8 @@
     "do": [
       "Use striped for long tables to improve row scanning.",
       "Use hoverable when rows represent selectable or navigable items.",
-      "Use size='compact' for dense data displays.",
-      "Use size='spacious' for tables with fewer rows that benefit from breathing room."
+      "Use size='small' for dense data displays.",
+      "Use size='large' for tables with fewer rows that benefit from breathing room."
     ],
     "dont": [
       "Do not use TableSemantic for layout — it is strictly for tabular data.",
@@ -78,7 +78,7 @@
     "color-border-focus",
     "color-text-default",
     "color-text-subtle",
-    "spacing-component-xl",
+    "spacing-component-xlarge",
     "spacing-focus-offset",
     "table-divider",
     "table-header-weight",

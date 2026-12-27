@@ -15,14 +15,14 @@ export const Default: Story = {
 
 export const WithPadding: Story = {
   args: {
-    padding: 'spacing-layout-md',
+    padding: 'spacing-component-medium',
     children: 'Padded box',
   },
 };
 
 export const WithBackground: Story = {
   args: {
-    padding: 'spacing-layout-md',
+    padding: 'spacing-component-medium',
     background: 'color-surface-secondary',
     children: 'Box with background',
   },
@@ -30,26 +30,26 @@ export const WithBackground: Story = {
 
 export const WithBorder: Story = {
   args: {
-    padding: 'spacing-layout-md',
+    padding: 'spacing-component-medium',
     border: 'color-border-default',
-    radius: 'border-radius-md',
+    radius: 'border-radius-medium',
     children: 'Box with border and radius',
   },
 };
 
 export const WithShadow: Story = {
   args: {
-    padding: 'spacing-layout-md',
-    shadow: 'shadow-md',
-    radius: 'border-radius-md',
+    padding: 'spacing-component-medium',
+    shadow: 'shadow-medium',
+    radius: 'border-radius-medium',
     children: 'Box with shadow',
   },
 };
 
 export const WithDirectionalPadding: Story = {
   args: {
-    paddingX: 'spacing-layout-lg',
-    paddingY: 'spacing-layout-sm',
+    paddingX: 'spacing-component-large',
+    paddingY: 'spacing-component-small',
     background: 'color-surface-secondary',
     children: 'Asymmetric padding',
   },
@@ -58,7 +58,7 @@ export const WithDirectionalPadding: Story = {
 export const AsSection: Story = {
   args: {
     as: 'section',
-    padding: 'spacing-layout-md',
+    padding: 'spacing-component-medium',
     border: 'color-border-default',
     children: 'Rendered as <section>',
   },
@@ -66,17 +66,17 @@ export const AsSection: Story = {
 
 export const ByScreenSize: Story = {
   args: {
-    padding: { base: 'spacing-component-sm', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap' },
+    padding: { base: 'spacing-component-small', medium: 'spacing-layout-content-gap', xlarge: 'spacing-layout-section-gap' },
     background: 'color-background-muted',
-    radius: { medium: 'radius-component-md' },
+    radius: { medium: 'radius-component-medium' },
     children: 'More space on a wider screen',
   },
 };
 
 export const SizeAndPlace: Story = {
   render: () => (
-    <Box position="relative" width="full" maxWidth="size-container-small" minHeight="size-container-xxsmall" background="color-background-muted" radius="radius-component-md">
-      <Box position="absolute" bottom="spacing-component-sm" end="spacing-component-sm" padding="spacing-component-sm" background="color-background-inverse" color="color-text-inverse" radius="radius-component-sm">
+    <Box position="relative" width="full" maxWidth="size-container-small" minHeight="size-container-xxsmall" background="color-background-muted" radius="radius-component-medium">
+      <Box position="absolute" bottom="spacing-component-small" end="spacing-component-small" padding="spacing-component-small" background="color-background-inverse" color="color-text-inverse" radius="radius-component-small">
         Ready on Friday
       </Box>
     </Box>

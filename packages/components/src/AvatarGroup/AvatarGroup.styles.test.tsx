@@ -35,7 +35,7 @@ describe('AvatarGroup styles', () => {
       );
       return resolveStyle(container.children[0], '--superui-avatar-group-overlap');
     };
-    expect(overlapAt('xsmall')).toBe('var(--spacing-component-xs)');
-    expect(overlapAt('xxlarge')).toBe('var(--spacing-component-xl)');
+    expect(overlapAt('xsmall')).toBe('var(--spacing-component-xsmall)');
+    expect(overlapAt('xxlarge')).toBe('var(--spacing-component-xlarge)');
   });
 });

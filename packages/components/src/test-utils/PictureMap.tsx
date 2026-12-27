@@ -16,7 +16,7 @@ const box: React.CSSProperties = {
   position: 'relative',
   overflow: 'hidden',
   height: 'var(--size-container-small)',
-  borderRadius: 'var(--radius-component-md)',
+  borderRadius: 'var(--radius-component-medium)',
   border: 'var(--border-width-default) solid var(--color-border-default)',
 };
 

@@ -15,7 +15,7 @@ import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 
 export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
 );
 
 export const Pages = (props) => {
@@ -37,8 +37,8 @@ export const Pages = (props) => {
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Numbers** | <ExamplePicture label="Page numbers"><Pagination size="mini" totalPages={3} currentPage={2} onChange={() => {}} /></ExamplePicture> | Most of the time |
-| **Page picker** | <ExamplePicture label="A page picker"><Pagination size="mini" totalPages={20} currentPage={2} onChange={() => {}} hasPagePicker /></ExamplePicture> | On a phone, or when people often jump far |
+| **Numbers** | <ExamplePicture label="Page numbers"><Pagination size="xsmall" totalPages={3} currentPage={2} onChange={() => {}} /></ExamplePicture> | Most of the time |
+| **Page picker** | <ExamplePicture label="A page picker"><Pagination size="xsmall" totalPages={20} currentPage={2} onChange={() => {}} hasPagePicker /></ExamplePicture> | On a phone, or when people often jump far |
 
 </div>
 
@@ -61,7 +61,7 @@ The buttons have the corners of any other button. They can also be circles.
 
 ### Little room
 
-When the numbers don't fit on one line, the row shows fewer of them. Both arrows always stay.
+When the numbers don't fit on one line, the row shows fewer of them. With a page picker, the buttons to the first and last page go first, then the number of pages, then the list. Both arrows always stay.
 
 ### Rows per page
 
@@ -98,9 +98,9 @@ Previous and Next with the page numbers between them. Three dots stand for the p
 <SpecTable
   label="Size"
   rows={{
-    Mini: '.superui-pagination.superui-pagination--mini',
-    Compact: '.superui-pagination.superui-pagination--compact',
-    Default: '.superui-pagination.superui-pagination--default',
+    XSmall: '.superui-pagination.superui-pagination--xsmall',
+    Small: '.superui-pagination.superui-pagination--small',
+    Medium: '.superui-pagination.superui-pagination--medium',
     Large: '.superui-pagination.superui-pagination--large',
   }}
   columns={{
@@ -112,7 +112,7 @@ Previous and Next with the page numbers between them. Three dots stand for the p
 
 ## Tokens
 
-The buttons use the tokens of [Button](/components/button?tab=specs#tokens).
+The buttons use the tokens of [Button](/components/button?tab=code#related-tokens).
 
 <TokenTable />
 
@@ -173,7 +173,7 @@ export function ResultPages({ resultCount }: { resultCount: number }) {
 | `currentPage` | `number` |  | The page now, kept by your app. The first page is 1. |
 | `defaultPage` | `number` | `1` | The page at the start, kept by the component |
 | `onChange` | `(page: number) => void` |  |  |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'compact'` |  |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'small'` |  |
 | `shape` | `'circle' \| 'square'` | `'square'` | `'square'` has the corners of any other button |
 | `siblingCount` | `number` | `1` | Numbers on each side of the current page. With little room, it shows fewer. |
 | `showFirstLast` | `boolean` | `false` | Buttons for the first and the last page |

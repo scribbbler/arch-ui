@@ -16,14 +16,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Tag = ({ children }: { children: React.ReactNode }) => (
-  <Box padding="spacing-component-xs" background="color-surface-secondary" border="color-border-default" radius="border-radius-sm">
+  <Box padding="spacing-component-xsmall" background="color-surface-secondary" border="color-border-default" radius="border-radius-small">
     {children}
   </Box>
 );
 
 export const Default: Story = {
   args: {
-    gap: 'spacing-component-md',
+    gap: 'spacing-component-medium',
     children: (
       <>
         <Tag>Alpha</Tag>
@@ -36,7 +36,7 @@ export const Default: Story = {
 
 export const SmallGap: Story = {
   args: {
-    gap: 'spacing-component-xs',
+    gap: 'spacing-component-xsmall',
     children: (
       <>
         <Tag>One</Tag>
@@ -50,13 +50,13 @@ export const SmallGap: Story = {
 
 export const CenterAligned: Story = {
   args: {
-    gap: 'spacing-component-md',
+    gap: 'spacing-component-medium',
     align: 'center',
     children: (
       <>
-        <Box padding="spacing-component-xs" background="color-surface-secondary">Small</Box>
-        <Box padding="spacing-component-md" background="color-surface-secondary">Taller</Box>
-        <Box padding="spacing-component-xs" background="color-surface-secondary">Small</Box>
+        <Box padding="spacing-component-xsmall" background="color-surface-secondary">Small</Box>
+        <Box padding="spacing-component-medium" background="color-surface-secondary">Taller</Box>
+        <Box padding="spacing-component-xsmall" background="color-surface-secondary">Small</Box>
       </>
     ),
   },
@@ -64,7 +64,7 @@ export const CenterAligned: Story = {
 
 export const SpaceBetween: Story = {
   args: {
-    gap: 'spacing-component-md',
+    gap: 'spacing-component-medium',
     justify: 'space-between',
     children: (
       <>
@@ -77,7 +77,7 @@ export const SpaceBetween: Story = {
 
 export const Wrapping: Story = {
   args: {
-    gap: 'spacing-component-sm',
+    gap: 'spacing-component-small',
     wrap: true,
     children: (
       <>
@@ -91,7 +91,7 @@ export const Wrapping: Story = {
 
 export const NoWrap: Story = {
   args: {
-    gap: 'spacing-component-sm',
+    gap: 'spacing-component-small',
     wrap: false,
     children: (
       <>

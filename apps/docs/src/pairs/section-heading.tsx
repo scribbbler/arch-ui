@@ -11,7 +11,7 @@ export default [
         <SectionHeading
           title="Team"
           endEnhancer={
-            <Button kind="secondary" size="compact">
+            <Button kind="secondary" size="small">
               Invite
             </Button>
           }
@@ -24,14 +24,14 @@ export default [
         <SectionHeading
           title="Team"
           endEnhancer={
-            <Inline gap="spacing-component-xs">
-              <Button kind="secondary" size="mini">
+            <Inline gap="spacing-component-xsmall">
+              <Button kind="secondary" size="xsmall">
                 Invite
               </Button>
-              <Button kind="secondary" size="mini">
+              <Button kind="secondary" size="xsmall">
                 Export
               </Button>
-              <Button kind="secondary" size="mini">
+              <Button kind="secondary" size="xsmall">
                 Edit
               </Button>
             </Inline>

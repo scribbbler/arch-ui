@@ -51,7 +51,7 @@
 .superui-skeleton--rows {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   inline-size: 100%;
   background-color: transparent;
 }

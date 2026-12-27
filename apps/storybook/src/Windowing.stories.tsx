@@ -28,7 +28,7 @@ function LongList({ count, hasChangingSizes }: LongListProps) {
         .long-list li[data-window-index] { box-sizing: border-box; min-block-size: 44px; padding: 12px 16px; border-block-end: 1px solid var(--color-border-subtle); }
         .long-list li[aria-hidden] { block-size: var(--gap); }
       `}</style>
-      <Button kind="secondary" size="compact" onClick={() => scrollToIndex(count - 1)}>
+      <Button kind="secondary" size="small" onClick={() => scrollToIndex(count - 1)}>
         Go to the last report
       </Button>
       {/* The frame takes focus, so people can scroll it with the arrow keys. */}
