@@ -117,31 +117,33 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
                   <Stepper fullWidth aria-label="Maximum guests" value={draft.sleeps} min={1} max={6} onChange={(sleeps) => setDraft({ ...draft, sleeps })} />
                 </FormControl>
               </Grid>
-              <CheckboxGroup
-                legend="Facilities"
-                direction="horizontal"
-                value={draft.facilities}
-                onChange={(value) => setDraft({ ...draft, facilities: (Object.keys(facilities) as Facility[]).filter((id) => value.includes(id)) })}
-              >
-                {Object.entries(facilities).map(([id, { name }]) => (
-                  <CheckboxV2 key={id} value={id} label={name} />
-                ))}
-              </CheckboxGroup>
-              <Inline gap="spacing-component-sm">
-                <Button type="submit" disabled={!isChanged || draft.text.length > LONGEST_TEXT}>
-                  Save changes
-                </Button>
-                <Button kind="tertiary" disabled={!isChanged} onClick={() => load(saved)}>
-                  Discard
-                </Button>
-                <div role="status">
-                  {isChanged && (
-                    <Paragraph as="span" size="small" color="color-text-subtle">
-                      Not saved yet
-                    </Paragraph>
-                  )}
-                </div>
-              </Inline>
+              <Stack gap="spacing-component-xl">
+                <CheckboxGroup
+                  legend="Facilities"
+                  direction="horizontal"
+                  value={draft.facilities}
+                  onChange={(value) => setDraft({ ...draft, facilities: (Object.keys(facilities) as Facility[]).filter((id) => value.includes(id)) })}
+                >
+                  {Object.entries(facilities).map(([id, { name }]) => (
+                    <CheckboxV2 key={id} value={id} label={name} />
+                  ))}
+                </CheckboxGroup>
+                <Inline gap="spacing-component-sm">
+                  <Button type="submit" disabled={!isChanged || draft.text.length > LONGEST_TEXT}>
+                    Save changes
+                  </Button>
+                  <Button kind="tertiary" disabled={!isChanged} onClick={() => load(saved)}>
+                    Discard
+                  </Button>
+                  <div role="status">
+                    {isChanged && (
+                      <Paragraph as="span" size="small" color="color-text-subtle">
+                        Not saved yet
+                      </Paragraph>
+                    )}
+                  </div>
+                </Inline>
+              </Stack>
             </CardBody>
           </Card>
         </GridItem>
