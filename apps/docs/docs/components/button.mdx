@@ -237,10 +237,8 @@ Circle and square buttons are as wide as they are high.
   rows={{
     'Space next to an icon': '.superui-button',
     'Spinner, in every size': '.superui-button .superui-button__spinner',
-    'Area that reacts to a tap': '.superui-button::before',
   }}
   columns={{
-    'Lowest height': 'min-block-size ?? Follows the size',
     Space: 'gap ?? None',
     Width: 'inline-size ?? Fits the words',
   }}
@@ -569,7 +567,7 @@ Other native props, such as `id`, `href`, `aria-label` and `data-*`, go to the r
 
 ## Known limits
 
-- **Touch targets:** `micro`, `mini` and `compact` have a see-through layer that makes them 44px tall to tap, but not wider. `circle` and `square` have none.
+- **Touch screens:** `micro`, `mini` and `compact` are under 44px tall. Use `default` or larger there, or leave space around small buttons.
 - **Long labels:** text never wraps or shortens. It overflows a narrow container.
 - **Same look:** `pill` and `round` are identical.
 - **Own colors:** a color name such as `white` works, but its contrast isn't checked.
