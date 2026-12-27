@@ -5,7 +5,12 @@
   "status": "stable",
   "accessibility": {
     "role": "button (trigger)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter", "Space"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter",
+      "Space"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-disabled"
@@ -56,25 +61,5 @@
       "Do not omit an accessible label — children text serves as the button label."
     ]
   },
-  "tokens": [
-    "spacing-control-gap",
-    "color-background-default",
-    "border-width-default",
-    "color-border-control",
-    "radius-component-md",
-    "color-text-default",
-    "typography-scale-paragraph-small-font-size",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "motion-semantic-duration-fast",
-    "motion-semantic-easing-default",
-    "color-background-hover",
-    "color-background-active",
-    "border-width-focus",
-    "color-border-focus",
-    "spacing-focus-offset",
-    "color-background-disabled",
-    "color-text-disabled",
-    "size-text-height"
-  ]
+  "tokens": []
 }

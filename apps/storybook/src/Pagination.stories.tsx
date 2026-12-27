@@ -89,3 +89,16 @@ export const KeepsItself: Story = {
 export const Round: Story = {
   args: { shape: "circle" },
 };
+
+/** Fewer numbers when there is less room, so the arrows stay on the same line. */
+export const LittleRoom: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "16px" }}>
+      {["100%", "300px", "240px", "150px"].map((maxWidth) => (
+        <div key={maxWidth} style={{ maxWidth }}>
+          <Pagination totalPages={20} defaultPage={10} />
+        </div>
+      ))}
+    </div>
+  ),
+};

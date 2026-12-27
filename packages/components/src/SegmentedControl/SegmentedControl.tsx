@@ -14,6 +14,8 @@ export interface SegmentedControlOption {
   id: string;
   /** An icon before the label. */
   artwork?: React.ReactNode;
+  /** Replaces `artwork` while the segment is chosen, such as the filled icon. */
+  activeArtwork?: React.ReactNode;
   /** When true, only the artwork shows. The label still names the segment. */
   isLabelHidden?: boolean;
   /** A short second line under the label. */
@@ -202,7 +204,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
                   <span className="superui-segmented-control__label-block">
                     {option.artwork && (
                       <span className="superui-segmented-control__artwork" aria-hidden="true">
-                        {option.artwork}
+                        {isActive ? (option.activeArtwork ?? option.artwork) : option.artwork}
                       </span>
                     )}
                     {!option.isLabelHidden && option.label}

@@ -26,7 +26,7 @@
   },
   "props": {
     "options": {
-      "type": "Array<{ label: string; id: string; artwork?: ReactNode; isLabelHidden?: boolean; description?: ReactNode; badge?: ReactNode; disabled?: boolean }>",
+      "type": "Array<{ label: string; id: string; artwork?: ReactNode; activeArtwork?: ReactNode; isLabelHidden?: boolean; description?: ReactNode; badge?: ReactNode; disabled?: boolean }>",
       "required": true,
       "description": "Array of segment options. Each has a label and a unique id. Optional are an icon, a hidden label that still names the segment, a second line, a badge, and a disabled flag."
     },
@@ -116,13 +116,13 @@
     "size-slot-xsmall",
     "spacing-component-lg",
     "spacing-component-xs",
-    "spacing-control-gap-small",
+    "spacing-control-gap",
     "spacing-control-padding-x-large",
     "spacing-control-padding-x-medium",
     "spacing-control-padding-x-small",
     "spacing-control-padding-x-xsmall",
+    "typography-emphasis-medium",
     "typography-emphasis-regular",
-    "typography-emphasis-strong",
     "typography-scale-label-large-font-size",
     "typography-scale-label-large-line-height",
     "typography-scale-label-medium-font-size",

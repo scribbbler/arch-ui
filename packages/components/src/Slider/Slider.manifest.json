@@ -138,7 +138,7 @@
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-full",
-    "radius-component-sm",
+    "radius-component-md",
     "shadow-component-sm",
     "size-control-medium",
     "size-icon-medium",
@@ -155,14 +155,18 @@
     "slider-value-offset",
     "spacing-component-lg",
     "spacing-component-md",
-    "spacing-component-sm",
     "spacing-component-xs",
     "spacing-control-gap-small",
     "spacing-focus-offset",
+    "typography-emphasis-medium",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-line-height",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height"
   ],
-  "relatedComponents": ["RangeSlider", "Stepper", "Input"]
+  "relatedComponents": [
+    "RangeSlider",
+    "Stepper",
+    "Input"
+  ]
 }

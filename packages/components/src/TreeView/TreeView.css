@@ -150,9 +150,12 @@
     color: HighlightText;
   }
 
-  /* Buttons and counts keep the system's own colors, so they can be read on it. */
-  .superui-tree-view__end {
+  /* Buttons and counts keep the system's own colors, on a background of their own. */
+  .superui-tree-view__node--selected > .superui-tree-view__node-content > .superui-tree-view__end {
     forced-color-adjust: auto;
+    background-color: Canvas;
+    color: CanvasText;
+    border-radius: var(--radius-component-sm);
   }
 
   .superui-tree-view__node--selected:focus-visible > .superui-tree-view__node-content {

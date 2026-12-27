@@ -43,3 +43,11 @@ describe('Sheet focus ring', () => {
     expect(getRings(screen.getByRole('button', { name: /close/i }), resolve)).toHaveLength(1);
   });
 });
+
+describe('Sheet title', () => {
+  it('is smaller than the title of a dialog', () => {
+    render(<h2 className="superui-sheet__title">Filters</h2>);
+    const resolve = createStyleResolver(['Sheet/Sheet.css']);
+    expect(resolve(screen.getByText('Filters'), 'font-size')).toBe('var(--typography-scale-heading-xsmall-font-size)');
+  });
+});

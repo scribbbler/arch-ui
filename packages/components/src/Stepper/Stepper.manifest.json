@@ -65,6 +65,11 @@
       "default": "default",
       "description": "Size variant controlling height and font size."
     },
+    "fullWidth": {
+      "type": "boolean",
+      "default": "false",
+      "description": "As wide as the space around it, with the number in the middle. Without it, the stepper is as wide as its content."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,
@@ -140,6 +145,7 @@
     "spacing-component-sm",
     "stepper-border",
     "stepper-radius",
+    "typography-emphasis-medium",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",

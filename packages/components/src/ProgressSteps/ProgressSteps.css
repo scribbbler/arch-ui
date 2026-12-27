@@ -227,6 +227,25 @@
   color: var(--color-text-danger);
 }
 
+/* ─── Narrow screens ─────────────────────────────────────────────────────────── */
+/* Five steps or more leave little room for each, so smaller text keeps the words whole. */
+
+@media (width < 480px) {
+  .superui-progress-steps--horizontal:has(> :nth-child(5)) .superui-progress-steps__text {
+    padding-inline: 0;
+  }
+
+  .superui-progress-steps--horizontal:has(> :nth-child(5)) .superui-progress-steps__label {
+    font-size: var(--typography-scale-label-small-font-size);
+    line-height: var(--typography-scale-label-small-line-height);
+  }
+
+  .superui-progress-steps--horizontal:has(> :nth-child(5)) :is(.superui-progress-steps__description, .superui-progress-steps__optional) {
+    font-size: var(--typography-scale-paragraph-xsmall-font-size);
+    line-height: var(--typography-scale-paragraph-xsmall-line-height);
+  }
+}
+
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes fills, so markers get an edge. Lines and dots of steps that are
    done are drawn in the text color, and the rest is thinner or empty. */

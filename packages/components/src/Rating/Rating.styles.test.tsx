@@ -31,3 +31,13 @@ describe('Rating styles', () => {
     expect(contrast(empty, ['var(--color-background-default)'], theme)).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('Rating spacing', () => {
+  it('keeps small stars together, and nothing after the last', () => {
+    render(<Rating size="sm" value={3} onChange={() => undefined} />);
+    const stars = [...document.querySelectorAll('.superui-rating__star')];
+    const resolve = createStyleResolver(['Rating/Rating.css']);
+    expect(resolve(stars[0], 'margin-inline-end')).toBe('var(--spacing-component-xs)');
+    expect(resolve(stars[stars.length - 1], 'margin-inline-end')).toMatch(/^0(px)?$/);
+  });
+});

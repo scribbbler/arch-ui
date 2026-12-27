@@ -190,22 +190,18 @@
   box-sizing: border-box;
   position: relative;
   cursor: default;
-  display: block;
-  block-size: var(--size-control-large);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--size-control-small);
   text-align: center;
   line-height: var(--typography-scale-paragraph-large-line-height);
-  padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-sm);
+  padding: 0;
   margin: 0;
   background-color: transparent;
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   color: var(--color-text-subtle);
-}
-
-.superui-datepicker__weekday--compact {
-  block-size: var(--size-control-small);
-  padding: 0;
 }
 
 /* ─── Week row ───────────────────────────────────────────────────────────────── */

@@ -181,9 +181,9 @@ button.superui-sheet__handle:focus-visible::after {
   outline: none;
   overflow-wrap: anywhere;
   font-family: var(--typography-family-heading);
-  font-size: var(--typography-scale-heading-medium-font-size);
-  font-weight: var(--typography-scale-heading-medium-font-weight);
-  line-height: var(--typography-scale-heading-medium-line-height);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
   color: var(--color-text-default);
   margin: 0;
 }
@@ -219,11 +219,6 @@ button.superui-sheet__handle:focus-visible::after {
 
 .superui-sheet .superui-sheet__close {
   flex-shrink: 0;
-  color: var(--color-text-subtle);
-}
-
-.superui-sheet .superui-sheet__close:hover {
-  color: var(--color-text-default);
 }
 
 .superui-sheet .superui-sheet__close:focus-visible {
@@ -233,8 +228,8 @@ button.superui-sheet__handle:focus-visible::after {
 }
 
 .superui-sheet__close-icon {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* ─── Body ──────────────────────────────────────────────────────────────────── */

@@ -1038,6 +1038,7 @@
   --list-padding-y: var(--spacing-cell-padding-y-large);
   --list-divider: var(--color-border-divider);
   --list-text-width-min: var(--size-container-xxsmall);
+  --list-text-width-min-actions: var(--size-container-xsmall);
   --location-dot-size: var(--size-slot-small);
   --location-dot-fill: var(--color-accent-border);
   --location-dot-casing: var(--color-background-default);
@@ -1138,11 +1139,11 @@
   --place-marker-size-large: var(--size-control-small);
   --place-marker-bg: var(--color-background-default);
   --place-marker-icon: var(--color-icon-default);
-  --place-marker-border: var(--color-border-control);
+  --place-marker-border: var(--color-border-on-surface);
   --place-marker-bg-selected: var(--color-background-inverse);
   --place-marker-icon-selected: var(--color-text-inverse);
   --place-marker-border-selected: var(--color-background-default);
-  --place-marker-shadow: var(--shadow-component-sm);
+  --place-marker-shadow: var(--shadow-floating-sm);
   --popover-bg: var(--color-surface-overlay);
   --popover-radius: var(--radius-component-lg);
   --popover-shadow: var(--shadow-component-lg);
@@ -1202,7 +1203,7 @@
   --rating-icon: var(--color-icon-empty);
   --segmented-control-radius: var(--radius-component-lg);
   --segmented-control-segment-radius: var(--radius-component-md);
-  --segmented-control-bg: var(--color-background-muted);
+  --segmented-control-bg: var(--color-action-secondary);
   --segmented-control-bg-selected: var(--color-surface-raised);
   --segmented-control-text: var(--color-text-subtle);
   --segmented-control-text-selected: var(--color-accent-text);
@@ -1214,7 +1215,7 @@
   --sheet-padding: var(--spacing-container-padding-medium);
   --sheet-handle-width: var(--size-icon-xlarge);
   --sheet-handle-height: var(--size-track-medium);
-  --sheet-handle: var(--color-border-control);
+  --sheet-handle: var(--color-border-strong);
   --sheet-height-small: var(--size-overlay-height-small);
   --sheet-height-medium: var(--size-overlay-height-medium);
   --sheet-height-large: var(--size-overlay-max-height);
@@ -1339,7 +1340,7 @@
   --tile-radius: var(--radius-component-lg);
   --tile-border: var(--color-border-default);
   --tile-border-selected: var(--color-accent-border);
-  --tile-bg-selected: var(--color-accent-subtle);
+  --tile-bg-selected: var(--color-surface-raised);
   --tile-padding: var(--spacing-container-padding-medium);
   --tile-min-width: var(--size-container-xxsmall);
   --timepicker-max-height: var(--size-container-xsmall);
@@ -2442,6 +2443,7 @@
   --list-padding-y: var(--spacing-cell-padding-y-large);
   --list-divider: var(--color-border-divider);
   --list-text-width-min: var(--size-container-xxsmall);
+  --list-text-width-min-actions: var(--size-container-xsmall);
   --location-dot-size: var(--size-slot-small);
   --location-dot-fill: var(--color-accent-border);
   --location-dot-casing: var(--color-background-default);
@@ -2542,11 +2544,11 @@
   --place-marker-size-large: var(--size-control-small);
   --place-marker-bg: var(--color-background-default);
   --place-marker-icon: var(--color-icon-default);
-  --place-marker-border: var(--color-border-control);
+  --place-marker-border: var(--color-border-on-surface);
   --place-marker-bg-selected: var(--color-background-inverse);
   --place-marker-icon-selected: var(--color-text-inverse);
   --place-marker-border-selected: var(--color-background-default);
-  --place-marker-shadow: var(--shadow-component-sm);
+  --place-marker-shadow: var(--shadow-floating-sm);
   --popover-bg: var(--color-surface-overlay);
   --popover-radius: var(--radius-component-lg);
   --popover-shadow: var(--shadow-component-lg);
@@ -2606,7 +2608,7 @@
   --rating-icon: var(--color-icon-empty);
   --segmented-control-radius: var(--radius-component-lg);
   --segmented-control-segment-radius: var(--radius-component-md);
-  --segmented-control-bg: var(--color-background-muted);
+  --segmented-control-bg: var(--color-action-secondary);
   --segmented-control-bg-selected: var(--color-surface-raised);
   --segmented-control-text: var(--color-text-subtle);
   --segmented-control-text-selected: var(--color-accent-text);
@@ -2618,7 +2620,7 @@
   --sheet-padding: var(--spacing-container-padding-medium);
   --sheet-handle-width: var(--size-icon-xlarge);
   --sheet-handle-height: var(--size-track-medium);
-  --sheet-handle: var(--color-border-control);
+  --sheet-handle: var(--color-border-strong);
   --sheet-height-small: var(--size-overlay-height-small);
   --sheet-height-medium: var(--size-overlay-height-medium);
   --sheet-height-large: var(--size-overlay-max-height);
@@ -2743,7 +2745,7 @@
   --tile-radius: var(--radius-component-lg);
   --tile-border: var(--color-border-default);
   --tile-border-selected: var(--color-accent-border);
-  --tile-bg-selected: var(--color-accent-subtle);
+  --tile-bg-selected: var(--color-surface-raised);
   --tile-padding: var(--spacing-container-padding-medium);
   --tile-min-width: var(--size-container-xxsmall);
   --timepicker-max-height: var(--size-container-xsmall);
@@ -2893,7 +2895,6 @@
   --tag-bg-primary: var(--color-accent-fill);
   --tag-text-primary: var(--color-accent-fill-text);
   --tile-border-selected: var(--color-accent-border);
-  --tile-bg-selected: var(--color-accent-subtle);
   --toggle-bg-on: var(--color-accent-control);
   --toggle-bg-on-hover: var(--color-accent-control-hover);
   --toggle-thumb-on: var(--color-accent-fill-text);

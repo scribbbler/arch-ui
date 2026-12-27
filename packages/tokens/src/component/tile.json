@@ -13,7 +13,7 @@
       "$type": "color"
     },
     "bg-selected": {
-      "$value": "{color.accent.subtle}",
+      "$value": "{color.surface.raised}",
       "$type": "color"
     },
     "padding": {

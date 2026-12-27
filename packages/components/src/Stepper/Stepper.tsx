@@ -42,6 +42,8 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   formatValue?: (value: number) => string;
   /** Replaces the built-in words. */
   labels?: Partial<StepperLabels>;
+  /** As wide as the space around it, with the number in the middle. Defaults to false. */
+  fullWidth?: boolean;
   /** Disables the stepper. */
   disabled?: boolean;
   /** Shows the number, but nobody can change it. */
@@ -80,6 +82,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     isEditable = false,
     formatValue = String,
     labels,
+    fullWidth = false,
     className,
     id: idProp,
     'aria-label': ariaLabel,
@@ -185,6 +188,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   const classes = [
     'superui-stepper',
     `superui-stepper--${size}`,
+    fullWidth && 'superui-stepper--full-width',
     isInvalid && 'superui-stepper--invalid',
     disabled && 'superui-stepper--disabled',
     className,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { createStyleResolver } from '../test-utils/cascade';
+import { createStyleResolver, readSource } from '../test-utils/cascade';
 import { contrast, type Theme } from '../test-utils/contrast';
 import { Tile } from './Tile';
 
@@ -52,5 +52,15 @@ describe('Tile styles', () => {
     const tile = screen.getByRole('button');
     const colors = [resolveStyle(tile, 'background-color')];
     expect(contrast(resolveStyle(tile, 'color'), colors, theme)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('Tile fills', () => {
+  it('stays light when chosen, because the outline shows that', () => {
+    render(<><Tile selected>Chosen</Tile><Tile onClick={() => undefined}>Action</Tile></>);
+    const tile = (name: string) => screen.getByText(name).closest('.superui-tile') as Element;
+    expect(resolveStyle(tile('Chosen'), 'background-color')).toBe('var(--tile-bg-selected)');
+    expect(readSource('../../tokens/build/css/tokens.css')).toMatch(/--tile-bg-selected: var\(--color-surface-raised\)/);
+    expect(resolveStyle(tile('Action'), 'background-color')).toBe('var(--color-background-subtle)');
   });
 });

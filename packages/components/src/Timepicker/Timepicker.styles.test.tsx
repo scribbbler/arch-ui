@@ -67,3 +67,17 @@ describe('Timepicker styles', () => {
     expect(contrast('var(--color-text-default)', layers, theme)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('Timepicker list', () => {
+  it('has text as large as the field', () => {
+    render(<button className="superui-timepicker__option">09:00</button>);
+    const resolve = createStyleResolver(['Timepicker/Timepicker.css']);
+    expect(resolve(screen.getByText('09:00'), 'font-size')).toBe('var(--typography-scale-paragraph-medium-font-size)');
+  });
+
+  it('keeps space between a time and its length in both directions of text', () => {
+    render(<bdi className="superui-timepicker__length">30 min</bdi>);
+    const resolve = createStyleResolver(['Timepicker/Timepicker.css']);
+    expect(resolve(screen.getByText('30 min'), 'margin-inline')).toBe('var(--spacing-control-gap)');
+  });
+});

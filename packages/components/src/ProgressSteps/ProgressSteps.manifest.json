@@ -91,9 +91,13 @@
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-font-weight",
     "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height"
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

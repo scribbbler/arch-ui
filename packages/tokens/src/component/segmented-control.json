@@ -9,7 +9,7 @@
       "$type": "dimension"
     },
     "bg": {
-      "$value": "{color.background.muted}",
+      "$value": "{color.action.secondary}",
       "$type": "color"
     },
     "bg-selected": {

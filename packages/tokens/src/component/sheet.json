@@ -25,7 +25,7 @@
       "$type": "dimension"
     },
     "handle": {
-      "$value": "{color.border.control}",
+      "$value": "{color.border.strong}",
       "$type": "color"
     },
     "height-small": {

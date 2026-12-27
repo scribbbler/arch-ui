@@ -141,7 +141,7 @@
 .superui-segmented-control__segment--active {
   background-color: var(--segmented-control-bg-selected);
   color: var(--segmented-control-text-selected);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   box-shadow: var(--shadow-component-sm);
 }
 
@@ -183,7 +183,7 @@
 
 .superui-segmented-control__label-block {
   display: flex;
-  gap: var(--spacing-control-gap-small);
+  gap: var(--spacing-control-gap);
   align-items: center;
   justify-content: center;
 }

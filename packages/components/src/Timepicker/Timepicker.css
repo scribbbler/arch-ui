@@ -123,7 +123,7 @@
   z-index: var(--z-semantic-dropdown);
   margin-block-start: var(--spacing-component-xs);
   background-color: var(--color-surface-overlay);
-  border: var(--border-width-default) solid var(--color-border-default);
+  border: var(--border-width-default) solid var(--color-border-floating);
   border-radius: var(--radius-component-md);
   box-shadow: var(--shadow-component-lg);
   max-block-size: var(--timepicker-max-height);
@@ -149,7 +149,7 @@
   inline-size: var(--timepicker-wheel-width);
   margin-block-start: var(--spacing-component-xs);
   padding: var(--spacing-component-md);
-  border: var(--border-width-default) solid var(--color-border-default);
+  border: var(--border-width-default) solid var(--color-border-floating);
   border-radius: var(--radius-component-md);
   background-color: var(--color-surface-overlay);
   box-shadow: var(--shadow-component-lg);
@@ -167,10 +167,11 @@
   box-sizing: border-box;
   background: none;
   border: none;
+  min-block-size: var(--size-control-medium);
   padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-control-padding-x-small);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
+  padding-inline: var(--spacing-field-padding-x);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
   cursor: pointer;
   text-align: start;
@@ -179,7 +180,7 @@
 
 .superui-timepicker__option--selected {
   background-color: var(--color-background-selected);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* See-through layers, so they also show on the chosen option. */
@@ -249,6 +250,7 @@
 /* ─── Length, next to an end time ────────────────────────────────────────────── */
 
 .superui-timepicker__length {
-  margin-inline-start: var(--spacing-control-gap);
+  /* On both sides, because these words can run the other way than the list. */
+  margin-inline: var(--spacing-control-gap);
   color: var(--color-text-subtle);
 }

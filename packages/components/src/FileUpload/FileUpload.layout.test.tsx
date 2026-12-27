@@ -82,3 +82,17 @@ describe('hideZoneWhenFull', () => {
     expect(zone()).not.toBeNull();
   });
 });
+
+describe('spacing', () => {
+  const resolve = createStyleResolver(['FileUpload/FileUpload.css']);
+
+  it('leaves the space between lines of text to the zone', () => {
+    render(<FileUpload aria-label="Photos"><p>Drop photos here</p><p>Up to 2 MB</p></FileUpload>);
+    expect(resolve(screen.getByText('Up to 2 MB'), 'margin')).toMatch(/^0(px)?$/);
+  });
+
+  it('starts "Try again" where the other words of a picture start', () => {
+    render(<FileUpload aria-label="Photos" layout="grid" items={[{ id: '2', name: 'office.jpg', status: 'failed' }]} onRetry={nothing}>Choose</FileUpload>);
+    expect(resolve(screen.getByRole('button', { name: /Try again/ }), 'margin-inline-start')).toContain('var(--spacing-control-padding-x-small)');
+  });
+});
