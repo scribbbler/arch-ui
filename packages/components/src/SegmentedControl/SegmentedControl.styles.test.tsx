@@ -73,6 +73,11 @@ describe('SegmentedControl styles', () => {
     expect(contrast(edge, [track], 'light')).toBe(1);
   });
 
+  it('has no edge around the selected part when it is disabled', () => {
+    render(<SegmentedControl aria-label="View" disabled activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day' }]} />);
+    expect(resolveStyle(screen.getByRole('radio'), 'box-shadow')).toBe('var(--shadow-component-sm)');
+  });
+
   it('gives up the space beside the words before it scrolls', () => {
     renderControl('compact');
     const segment = screen.getByRole('radio', { name: 'Day' });

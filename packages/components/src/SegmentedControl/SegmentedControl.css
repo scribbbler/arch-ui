@@ -234,6 +234,11 @@
   color: var(--color-text-disabled);
 }
 
+/* No bright edge around something that can't be used. */
+.superui-segmented-control__segment--active:disabled {
+  box-shadow: var(--shadow-component-sm);
+}
+
 /* ─── Segment panel ─────────────────────────────────────────────────────────── */
 
 .superui-segmented-control__panel {
