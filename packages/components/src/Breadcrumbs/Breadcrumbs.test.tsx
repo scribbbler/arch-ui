@@ -20,6 +20,11 @@ describe('Breadcrumbs — rendering', () => {
     expect(screen.getByRole('navigation', { name: 'Breadcrumbs navigation' })).toBeInTheDocument();
   });
 
+  it('can have its own name, for a page with more than one', () => {
+    render(<Breadcrumbs items={defaultItems} aria-label="Folders" />);
+    expect(screen.getByRole('navigation', { name: 'Folders' })).toBeInTheDocument();
+  });
+
   it('renders all item labels', () => {
     render(<Breadcrumbs items={defaultItems} />);
     expect(screen.getByText('Home')).toBeInTheDocument();

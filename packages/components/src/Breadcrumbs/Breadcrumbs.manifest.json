@@ -36,6 +36,11 @@
       "default": "false",
       "description": "When true, there is a separator after the last item too."
     },
+    "aria-label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Names this trail, such as \"Order steps\", when a page has more than one. Defaults to \"Breadcrumbs navigation\"."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
