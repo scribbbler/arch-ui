@@ -7,11 +7,6 @@
       "count": 2
     }
   },
-  "apps/storybook/src/CheckboxV2.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "apps/storybook/src/Combobox.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1

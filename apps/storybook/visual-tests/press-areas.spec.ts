@@ -6,7 +6,7 @@
  * decision 0062.
  */
 
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -22,8 +22,14 @@ const open = async (page: Page, id: string, density: string) => {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 };
 
+const getBox = (locator: Locator) =>
+  locator.evaluate((element) => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return { x, y, width, height };
+  });
+
 // The colors don't matter here, so once is enough.
-test.beforeEach(({}, testInfo) => test.skip(testInfo.project.name !== 'light'));
+test.beforeEach(() => test.skip(test.info().project.name !== 'light'));
 
 for (const density of ['comfortable', 'compact']) {
   test.describe(`a press on a row picks that row (${density})`, () => {
@@ -41,7 +47,7 @@ for (const density of ['comfortable', 'compact']) {
         const rows = page.locator('label:has(input)');
         expect(await rows.count()).toBeGreaterThan(1);
         for (const row of await rows.all()) {
-          const box = (await row.boundingBox())!;
+          const box = await getBox(row);
           expect(box.height).toBeGreaterThanOrEqual(24);
           const input = row.locator('input');
           if (await input.isDisabled()) continue;
@@ -67,13 +73,13 @@ for (const density of ['comfortable', 'compact']) {
     test('small buttons without space', async ({ page }) => {
       await open(page, 'buttons-button--without-space', density);
       for (const button of await page.locator('.superui-button').all()) {
-        const box = (await button.boundingBox())!;
+        const box = await getBox(button);
         await page.evaluate(() => document.addEventListener('click', ({ target }) => {
           document.body.dataset.pressed = (target as Element).closest('button')?.textContent ?? '';
         }));
         for (const y of [box.y + 1, box.y + box.height - 1]) {
           await page.mouse.click(box.x + box.width / 2, y);
-          await expect(page.locator('body')).toHaveAttribute('data-pressed', (await button.textContent())!);
+          await expect(page.locator('body')).toHaveAttribute('data-pressed', await button.innerText());
         }
       }
     });
