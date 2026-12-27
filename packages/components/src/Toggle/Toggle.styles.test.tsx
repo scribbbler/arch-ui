@@ -110,4 +110,13 @@ describe('Toggle styles', () => {
     expect(resolveStyle(label, 'font-weight')).toBe('var(--typography-emphasis-medium)');
     expect(resolveStyle(label, 'padding-block-start')).toBe('var(--spacing-inline-xs)');
   });
+
+  it('has the smallest switch in the middle of a row of 24px', () => {
+    const { container, getByText } = render(<Toggle size="xs" checked onChange={() => undefined}>Reminders</Toggle>);
+    expect(resolveStyle(container.querySelector('.superui-toggle') as Element, 'min-block-size')).toBe('var(--size-control-xxsmall)');
+    expect(resolveStyle(container.querySelector('.superui-toggle__track') as Element, 'margin-block')).toBe(
+      'calc((var(--size-control-xxsmall) - var(--size-selection-track-y-xsmall)) / 2)'
+    );
+    expect(resolveStyle(getByText('Reminders'), 'padding-block-start')).toMatch(/^0(px)?$/);
+  });
 });

@@ -171,6 +171,8 @@
 .superui-toggle--xs .superui-toggle__track {
   inline-size: var(--size-selection-track-x-xsmall);
   block-size: var(--size-selection-track-y-xsmall);
+  /* In the middle of the row, with or without a label. */
+  margin-block: calc((var(--size-control-xxsmall) - var(--size-selection-track-y-xsmall)) / 2);
   padding: var(--spacing-inline-xs);
 }
 
@@ -206,6 +208,10 @@
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   padding-block-start: var(--spacing-inline-xs);
+}
+
+.superui-toggle--xs .superui-toggle__label {
+  padding-block-start: 0;
 }
 
 .superui-toggle--label-start {
