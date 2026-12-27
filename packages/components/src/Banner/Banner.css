@@ -181,14 +181,13 @@
   color: inherit;
 }
 
-/* A larger area to press than the button you see. */
+/* A larger area to press than the button you see. It ends before anything beside it. */
 .superui-banner .superui-banner__close::before {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: var(--size-target-minimum);
-  block-size: var(--size-target-minimum);
-  min-block-size: 0;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)));
   transform: translate(-50%, -50%);
 }
 

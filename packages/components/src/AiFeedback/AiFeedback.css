@@ -57,14 +57,6 @@
   transition: background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-/* A see-through layer makes it easier to hit. */
-.superui-ai-feedback__thumb::before {
-  content: '';
-  position: absolute;
-  inset-block: calc((var(--size-control-small) - var(--size-target-minimum)) / 2);
-  inset-inline: calc(-1 * var(--spacing-control-gap-small));
-}
-
 .superui-ai-feedback__thumb svg {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
