@@ -113,8 +113,7 @@
     "size-mark-xsmall",
     "size-scale-selected",
     "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-focus-offset"
   ]

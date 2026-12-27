@@ -8,7 +8,7 @@
   align-items: center;
   gap: var(--page-control-gap);
   inline-size: fit-content;
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-control-gap);
   padding-inline: var(--spacing-component-md);
   border-radius: var(--radius-component-lg);
 }
@@ -38,11 +38,13 @@
   position: relative;
 }
 
-/* Touch target */
-.superui-page-control__dot::before {
+/* A larger area to press than the dot you see. It meets the areas beside it halfway, and
+   stays inside the row. The active dot does nothing, so it needs none. */
+.superui-page-control__dot:not(.superui-page-control__dot--active)::before {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--spacing-component-sm));
+  inset-block: calc(-1 * var(--spacing-control-gap));
+  inset-inline: calc(var(--page-control-gap) / -2);
 }
 
 @media (prefers-reduced-motion: reduce) {
