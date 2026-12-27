@@ -78,18 +78,17 @@ describe.each(['light', 'dark'] as const)('Modal colors in the %s theme', (theme
 });
 
 describe('Modal focus ring', () => {
-  it.each([true, false])('is inside a full screen, where the window ends, and outside a smaller panel (high contrast: %s)', (isHighContrast) => {
-    const resolve = createStyleResolver(['Modal/Modal.css'], { queries: { '(forced-colors: active)': isHighContrast } });
-    const { rerender } = render(<Modal isOpen onClose={() => undefined} size="full">Text</Modal>);
-    const offsets = () => {
-      const panel = screen.getByRole('dialog');
-      expect(resolve(panel, 'outline', ['focus', 'focus-visible'])).toContain('--color-border-focus');
-      return [resolve(panel, 'outline-offset', ['focus', 'focus-visible']), resolve(panel, 'outline-offset', ['focus-visible'], '', panel.parentElement as HTMLElement)];
-    };
-    const inside = 'calc(-1 * var(--border-width-focus))';
-    expect(offsets()).toEqual([inside, inside]);
-    rerender(<Modal isOpen onClose={() => undefined} size="medium">Text</Modal>);
-    expect(offsets()).toEqual(['var(--spacing-focus-offset)', 'var(--spacing-focus-offset)']);
+  it('is on top of a full screen and inside the window, so the footer does not cover it', () => {
+    const resolve = createStyleResolver(['Modal/Modal.css']);
+    render(<Modal isOpen onClose={() => undefined} size="full">Text</Modal>);
+    const panel = screen.getByRole('dialog');
+    const trap = panel.parentElement as HTMLElement;
+    expect(resolve(panel, 'outline', ['focus', 'focus-visible'])).toBe('none');
+    /* With focus on the trap, when nothing inside can take it. */
+    expect(resolve(panel, 'outline', ['focus-visible'], '', trap)).toBe('none');
+    expect(resolve(trap, 'border', ['focus-visible'], '::after')).toContain('--color-border-focus');
+    expect(resolve(trap, 'inset', ['focus-visible'], '::after')).toMatch(/^0(px)?$/);
+    expect(resolve(trap, 'z-index', ['focus-visible'], '::after')).toBe(resolve(panel, 'z-index'));
   });
 
   it('shows exactly one ring on its close button, whichever way Button draws its own', () => {

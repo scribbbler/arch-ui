@@ -108,10 +108,21 @@
   outline-offset: var(--spacing-focus-offset);
 }
 
-/* A full screen reaches the edge of the window, so the ring is inside it. Outside, nobody sees it. */
-.superui-modal--full:focus-visible,
-.superui-modal__trap:focus-visible > .superui-modal--full {
-  outline-offset: calc(-1 * var(--border-width-focus));
+/* A full screen reaches the edge of the window, so its ring is inside. It lies on top, because the
+   footer would cover an outline. */
+.superui-modal.superui-modal--full:focus-visible,
+.superui-modal__trap:focus-visible > .superui-modal.superui-modal--full {
+  outline: none;
+}
+
+.superui-modal__trap:has(> .superui-modal--full:focus-visible)::after,
+.superui-modal__trap:focus-visible:has(> .superui-modal--full)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-semantic-modal);
+  border: var(--border-width-focus) solid var(--color-border-focus);
+  pointer-events: none;
 }
 
 /* ─── Modal — sizes ──────────────────────────────────────────────────────────── */
