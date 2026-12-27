@@ -5,9 +5,9 @@ import { LocalCafeIcon } from '@superuikit/icons/LocalCafeIcon';
 import { ShareIcon } from '@superuikit/icons/ShareIcon';
 import { Button } from '../../../../../packages/components/src/Button';
 import { Card, CardBody, CardHeader } from '../../../../../packages/components/src/Card';
-import { MapControls } from '../../../../../packages/components/src/MapControls';
 import { Menu } from '../../../../../packages/components/src/Menu';
 import { PlaceMarker } from '../../../../../packages/components/src/PlaceMarker';
+import { SegmentedControl } from '../../../../../packages/components/src/SegmentedControl';
 import { nothing } from '../Anatomy/types';
 import '../Anatomy/Anatomy.css';
 import Figure, { Panel } from './Figure';
@@ -27,10 +27,20 @@ const LEVELS = [
   },
   {
     name: 'Small',
-    use: 'Place on a map',
-    show: <PlaceMarker name="Café" icon={<LocalCafeIcon />} size="medium" />,
+    use: 'Chosen segment',
+    show: (
+      <SegmentedControl
+        aria-label="Period"
+        activeId="week"
+        onChange={nothing}
+        options={[
+          { id: 'week', label: 'Week' },
+          { id: 'month', label: 'Month' },
+        ]}
+      />
+    ),
   },
-  { name: 'Medium', use: 'Map button', show: <MapControls onZoomIn={nothing} onZoomOut={nothing} /> },
+  { name: 'Medium', use: 'Place on a map', show: <PlaceMarker name="Café" icon={<LocalCafeIcon />} size="medium" /> },
   {
     name: 'Large',
     use: 'Menu',
