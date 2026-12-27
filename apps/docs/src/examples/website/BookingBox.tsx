@@ -64,31 +64,33 @@ export function BookingBox({ stay, search, onChange, onBook }: BookingBoxProps) 
         </Heading>
         <Paragraph as="span">a night</Paragraph>
       </Inline>
-      <FormControl invalid={!free || (isAsked && Boolean(problem))}>
-        <FormLabel>Dates</FormLabel>
-        <DateRangePicker
-          value={dates}
-          onChange={(next) => onChange({ ...search, dates: next })}
-          minDate={TODAY}
-          isDateBlocked={(date) => isTaken(stay, date)}
-          months={1}
-          formatString="DD/MM/YYYY"
-          isOneField
-          clearable
-        />
-        <FormErrorMessage>{problem}</FormErrorMessage>
-      </FormControl>
-      <FormControl>
-        <FormLabel>Guests</FormLabel>
-        <Stepper
-          fullWidth
-          aria-label="Guests"
-          value={Math.min(guests, stay.sleeps)}
-          min={1}
-          max={stay.sleeps}
-          onChange={(next) => onChange({ ...search, guests: next })}
-        />
-      </FormControl>
+      <div>
+        <FormControl invalid={!free || (isAsked && Boolean(problem))}>
+          <FormLabel>Dates</FormLabel>
+          <DateRangePicker
+            value={dates}
+            onChange={(next) => onChange({ ...search, dates: next })}
+            minDate={TODAY}
+            isDateBlocked={(date) => isTaken(stay, date)}
+            months={1}
+            formatString="DD/MM/YYYY"
+            isOneField
+            clearable
+          />
+          <FormErrorMessage>{problem}</FormErrorMessage>
+        </FormControl>
+        <FormControl>
+          <FormLabel>Guests</FormLabel>
+          <Stepper
+            fullWidth
+            aria-label="Guests"
+            value={Math.min(guests, stay.sleeps)}
+            min={1}
+            max={stay.sleeps}
+            onChange={(next) => onChange({ ...search, guests: next })}
+          />
+        </FormControl>
+      </div>
       {nights > 0 && free && <PriceList stay={stay} search={search} />}
       <Button size="large" fullWidth onClick={() => (problem ? setIsAsked(true) : onBook())}>
         Book

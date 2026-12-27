@@ -20,35 +20,39 @@ export interface FilterPanelProps {
 export function FilterPanel({ filters, onChange }: FilterPanelProps) {
   const { walk, price, kinds } = filters;
   return (
-    <Stack gap="spacing-component-lg">
-      <FormControl>
-        <FormLabel endContent={`Up to ${walk} min`}>Walk from the train</FormLabel>
-        <Slider min={5} max={LONGEST_WALK} value={walk} onChange={(value) => onChange({ ...filters, walk: value })} />
-      </FormControl>
-      <FormControl>
-        <FormLabel endContent={`${formatPrice(price[0])} to ${formatPrice(price[1])}`}>Price a night</FormLabel>
-        <RangeSlider
-          min={PRICES[0]}
-          max={PRICES[1]}
-          step={5}
-          value={price}
-          formatValue={formatPrice}
-          onChange={(value) => onChange({ ...filters, price: value })}
-        />
-      </FormControl>
-      <CheckboxGroup legend="Type of stay" value={kinds} onChange={(value) => onChange({ ...filters, kinds: value as StayKind[] })}>
-        {KINDS.map((kind) => (
-          <CheckboxV2 key={kind} value={kind} label={kind} />
-        ))}
-      </CheckboxGroup>
-      <CheckboxGroup legend="Facilities" value={filters.facilities} onChange={(value) => onChange({ ...filters, facilities: value as Facility[] })}>
-        {Object.entries(facilities).map(([id, { name }]) => (
-          <CheckboxV2 key={id} value={id} label={name} />
-        ))}
-      </CheckboxGroup>
-      <Button kind="secondary" size="compact" onClick={() => onChange(NO_FILTERS)}>
-        Clear filters
-      </Button>
+    <Stack gap="spacing-component-sm">
+      <div>
+        <FormControl>
+          <FormLabel endContent={`Up to ${walk} min`}>Walk from the train</FormLabel>
+          <Slider min={5} max={LONGEST_WALK} value={walk} onChange={(value) => onChange({ ...filters, walk: value })} />
+        </FormControl>
+        <FormControl>
+          <FormLabel endContent={`${formatPrice(price[0])} to ${formatPrice(price[1])}`}>Price a night</FormLabel>
+          <RangeSlider
+            min={PRICES[0]}
+            max={PRICES[1]}
+            step={5}
+            value={price}
+            formatValue={formatPrice}
+            onChange={(value) => onChange({ ...filters, price: value })}
+          />
+        </FormControl>
+      </div>
+      <Stack gap="spacing-component-xl">
+        <CheckboxGroup legend="Type of stay" value={kinds} onChange={(value) => onChange({ ...filters, kinds: value as StayKind[] })}>
+          {KINDS.map((kind) => (
+            <CheckboxV2 key={kind} value={kind} label={kind} />
+          ))}
+        </CheckboxGroup>
+        <CheckboxGroup legend="Facilities" value={filters.facilities} onChange={(value) => onChange({ ...filters, facilities: value as Facility[] })}>
+          {Object.entries(facilities).map(([id, { name }]) => (
+            <CheckboxV2 key={id} value={id} label={name} />
+          ))}
+        </CheckboxGroup>
+        <Button kind="secondary" size="compact" onClick={() => onChange(NO_FILTERS)}>
+          Clear filters
+        </Button>
+      </Stack>
     </Stack>
   );
 }

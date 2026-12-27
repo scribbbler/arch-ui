@@ -58,7 +58,7 @@ export function SearchBar({ search, onChange, onSearch, isLoading, isPlain }: Se
         onSearch();
       }}
     >
-      <Grid className="travel-search" columns={{ base: 1, large: 2, xlarge: 12 }} colGap="spacing-component-lg" align="end">
+      <Grid className="travel-search" columns={{ base: 1, large: 2, xlarge: 12 }} colGap="spacing-component-lg" rowGap="spacing-component-sm" align="end">
         <GridItem span={{ base: 1, xlarge: 4 }}>
           <FormControl>
             <FormLabel>Place</FormLabel>

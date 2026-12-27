@@ -134,7 +134,7 @@ A label above, the field, and below it a hint or an error. A counter or a note c
   }}
 />
 
-The label is as large as the text in the field, so a small field has a small label. Fields are 24px apart.
+The label is as large as the text in the field, so a small field has a small label. There are 24px between two fields, and 16px between a field and anything else.
 
 ## Colors
 
@@ -200,6 +200,7 @@ export function AboutYou() {
 
 ## Rules
 
+- Put fields right under each other, without a `gap`. Each one brings its own space. If your form makes the space itself, set `--form-control-gap` and `--form-control-label-gap` to `0px` in your CSS.
 - Use one `FormControl` for each answer. Never put one inside another.
 - Set states on `FormControl`. A field's own prop wins over it.
 - Set `invalid` yourself when `FormCounter` is over the limit.

@@ -101,9 +101,11 @@ A track with two or more segments. A lighter box marks the one that's chosen.
   columns={{
     'Lowest height': 'min-block-size',
     'Font size': '.superui-segmented-control__segment => font-size',
-    'Sides of a segment': '.superui-segmented-control__segment => padding-inline',
+    'Sides of a segment': '.superui-segmented-control__segment => --superui-segment-padding',
   }}
 />
+
+With little room, the sides shrink to 8px first. After that, the control scrolls.
 
 ## Colors
 
@@ -119,6 +121,8 @@ A track with two or more segments. A lighter box marks the one that's chosen.
     Weight: 'font-weight',
   }}
 />
+
+In dark mode, the chosen segment has a light edge, because a shadow doesn't show there.
 
 ## Tokens
 

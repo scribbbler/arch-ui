@@ -18,10 +18,10 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Pages = ({ name, ...props }) => {
+export const Pages = (props) => {
   const [page, setPage] = useState(3);
   const [rows, setRows] = useState(25);
-  return <Pagination labels={{ pagination: name }} totalPages={20} currentPage={page} onChange={setPage} pageSize={rows} onPageSizeChange={(next) => { setRows(next); setPage(1); }} {...props} />;
+  return <Pagination totalPages={20} currentPage={page} onChange={setPage} pageSize={rows} onPageSizeChange={(next) => { setRows(next); setPage(1); }} {...props} />;
 };
 
 <PageHeader />
@@ -29,7 +29,7 @@ export const Pages = ({ name, ...props }) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Pages name="Search results" /></Demo>
+<Demo><Pages aria-label="Search results" /></Demo>
 
 ## Types
 
@@ -42,7 +42,7 @@ export const Pages = ({ name, ...props }) => {
 
 </div>
 
-<Demo><Pages name="Search results, with a page picker" hasPagePicker /></Demo>
+<Demo><Pages aria-label="Search results, with a page picker" hasPagePicker /></Demo>
 
 ## When to use something else
 
@@ -57,7 +57,7 @@ export const Pages = ({ name, ...props }) => {
 
 The buttons have the corners of any other button. They can also be circles.
 
-<Demo><Pages name="Search results, with circles" shape="circle" /></Demo>
+<Demo><Pages aria-label="Search results, with circles" shape="circle" /></Demo>
 
 ### Little room
 
@@ -67,7 +67,7 @@ When the numbers don't fit on one line, the row shows fewer of them. Both arrows
 
 Let people choose how much they see at once.
 
-<Demo><Pages name="Search results, with rows per page" hasPagePicker pageSizes={[10, 25, 50]} /></Demo>
+<Demo><Pages aria-label="Search results, with rows per page" hasPagePicker pageSizes={[10, 25, 50]} /></Demo>
 
 ## Best practices
 
@@ -160,7 +160,7 @@ export function ResultPages({ resultCount }: { resultCount: number }) {
 
 ## Rules
 
-- With two on one page, give each a name: `labels={{ pagination: 'Invoices' }}`. It has no `aria-label`.
+- With two on one page, give each a name with `aria-label`, such as "Pages of invoices".
 - Always count from 1.
 - Always go to a page that exists in `onPageSizeChange`.
 - Use `hasPagePicker` below 600 pixels.
@@ -181,7 +181,8 @@ export function ResultPages({ resultCount }: { resultCount: number }) {
 | `pageSizes` | `number[]` |  | Shows the list for rows |
 | `pageSize`, `defaultPageSize` | `number` | The first of `pageSizes` | Kept by your app, or by the component |
 | `onPageSizeChange` | `(pageSize: number) => void` |  |  |
-| `labels` | `Partial<PaginationLabels>` |  | All words. `pagination` is the name of the `<nav>`. |
+| `labels` | `Partial<PaginationLabels>` |  | All words |
+| `aria-label` | `string` | "Pagination" | Names it, when a page has more than one |
 | `className`, `ref` |  |  | Go to the `<nav>` |
 
 ## Keyboard and screen readers

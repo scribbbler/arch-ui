@@ -95,54 +95,58 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
         <GridItem span={{ base: 1, xlarge: 2 }}>
           <Card>
             <CardBody>
-              <FormControl required invalid={isAsked && !hasName}>
-                <FormLabel>Name</FormLabel>
-                <Input ref={nameRef} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} autoComplete="off" />
-                <FormErrorMessage>Give your stay a name.</FormErrorMessage>
-              </FormControl>
-              <FormControl invalid={draft.text.length > LONGEST_TEXT}>
-                <FormLabel endContent={<FormCounter count={draft.text.length} max={LONGEST_TEXT} />}>Description</FormLabel>
-                <Textarea rows={3} value={draft.text} onChange={(event) => setDraft({ ...draft, text: event.target.value })} />
-                <FormErrorMessage>Keep it under {LONGEST_TEXT} letters.</FormErrorMessage>
-              </FormControl>
-              <Grid columns={{ base: 1, small: 2 }} colGap="spacing-component-lg">
-                <FormControl required invalid={isAsked && !hasPrice}>
-                  <FormLabel>Price per night, in euros</FormLabel>
-                  <Input ref={priceRef} inputMode="numeric" value={price} onChange={(event) => setPrice(event.target.value)} autoComplete="off" />
-                  <FormHelperText>Cleaning is extra.</FormHelperText>
-                  <FormErrorMessage>Write a whole number from 40 to 500.</FormErrorMessage>
-                </FormControl>
-                <FormControl>
-                  <FormLabel>Maximum guests</FormLabel>
-                  <Stepper fullWidth aria-label="Maximum guests" value={draft.sleeps} min={1} max={6} onChange={(sleeps) => setDraft({ ...draft, sleeps })} />
-                </FormControl>
-              </Grid>
-              <Stack gap="spacing-component-xl">
-                <CheckboxGroup
-                  legend="Facilities"
-                  direction="horizontal"
-                  value={draft.facilities}
-                  onChange={(value) => setDraft({ ...draft, facilities: (Object.keys(facilities) as Facility[]).filter((id) => value.includes(id)) })}
-                >
-                  {Object.entries(facilities).map(([id, { name }]) => (
-                    <CheckboxV2 key={id} value={id} label={name} />
-                  ))}
-                </CheckboxGroup>
-                <Inline gap="spacing-component-sm">
-                  <Button type="submit" disabled={!isChanged || draft.text.length > LONGEST_TEXT}>
-                    Save changes
-                  </Button>
-                  <Button kind="tertiary" disabled={!isChanged} onClick={() => load(saved)}>
-                    Discard
-                  </Button>
-                  <div role="status">
-                    {isChanged && (
-                      <Paragraph as="span" size="small" color="color-text-subtle">
-                        Not saved yet
-                      </Paragraph>
-                    )}
-                  </div>
-                </Inline>
+              <Stack gap="spacing-component-sm">
+                <div>
+                  <FormControl required invalid={isAsked && !hasName}>
+                    <FormLabel>Name</FormLabel>
+                    <Input ref={nameRef} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} autoComplete="off" />
+                    <FormErrorMessage>Give your stay a name.</FormErrorMessage>
+                  </FormControl>
+                  <FormControl invalid={draft.text.length > LONGEST_TEXT}>
+                    <FormLabel endContent={<FormCounter count={draft.text.length} max={LONGEST_TEXT} />}>Description</FormLabel>
+                    <Textarea rows={3} value={draft.text} onChange={(event) => setDraft({ ...draft, text: event.target.value })} />
+                    <FormErrorMessage>Keep it under {LONGEST_TEXT} letters.</FormErrorMessage>
+                  </FormControl>
+                </div>
+                <Grid columns={{ base: 1, small: 2 }} colGap="spacing-component-lg">
+                  <FormControl required invalid={isAsked && !hasPrice}>
+                    <FormLabel>Price per night, in euros</FormLabel>
+                    <Input ref={priceRef} inputMode="numeric" value={price} onChange={(event) => setPrice(event.target.value)} autoComplete="off" />
+                    <FormHelperText>Cleaning is extra.</FormHelperText>
+                    <FormErrorMessage>Write a whole number from 40 to 500.</FormErrorMessage>
+                  </FormControl>
+                  <FormControl>
+                    <FormLabel>Maximum guests</FormLabel>
+                    <Stepper fullWidth aria-label="Maximum guests" value={draft.sleeps} min={1} max={6} onChange={(sleeps) => setDraft({ ...draft, sleeps })} />
+                  </FormControl>
+                </Grid>
+                <Stack gap="spacing-component-xl">
+                  <CheckboxGroup
+                    legend="Facilities"
+                    direction="horizontal"
+                    value={draft.facilities}
+                    onChange={(value) => setDraft({ ...draft, facilities: (Object.keys(facilities) as Facility[]).filter((id) => value.includes(id)) })}
+                  >
+                    {Object.entries(facilities).map(([id, { name }]) => (
+                      <CheckboxV2 key={id} value={id} label={name} />
+                    ))}
+                  </CheckboxGroup>
+                  <Inline gap="spacing-component-sm">
+                    <Button type="submit" disabled={!isChanged || draft.text.length > LONGEST_TEXT}>
+                      Save changes
+                    </Button>
+                    <Button kind="tertiary" disabled={!isChanged} onClick={() => load(saved)}>
+                      Discard
+                    </Button>
+                    <div role="status">
+                      {isChanged && (
+                        <Paragraph as="span" size="small" color="color-text-subtle">
+                          Not saved yet
+                        </Paragraph>
+                      )}
+                    </div>
+                  </Inline>
+                </Stack>
               </Stack>
             </CardBody>
           </Card>

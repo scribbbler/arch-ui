@@ -278,7 +278,7 @@ Number 1 is at the top. The chart works out the places from your numbers.
 ## Accessibility
 
 - **Write the summary every time.** People who can't see the picture hear it first.
-- **Leave “Show as table” where it is.** It has the same numbers, for anyone who prefers to read them.
+- **Leave “Show as table” where it is.** It has the same numbers, for anyone who prefers to read them. Hide it only for a small chart in a card, and write the most important numbers next to it.
 - **Don't say “the blue line”.** Use its name. Each group also has its own pattern or shape.
 - **Never let a sparkline stand alone.** It is skipped when the screen is read aloud.
 
@@ -526,6 +526,7 @@ Every chart except `Sparkline` takes these:
 | `view` | `'chart' \| 'table'` |  | 'chart' or 'table'. Use with onViewChange to control it. |
 | `defaultView` | `'chart' \| 'table'` | `'chart'` | What to show first. |
 | `onViewChange` | `(view: ChartView) => void` |  | Called when someone presses "Show as table" or "Show as chart". |
+| `hideTableButton` | `boolean` | `false` | Hides "Show as table", for a small chart in a card. Screen readers still get the table. |
 | `format` | `ChartNumberFormat` |  | How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function. |
 | `unit` | `ChartUnit` |  | What is counted, such as "orders", or a function that picks "order" for 1. It follows the number in the details. |
 | `locale` | `string` | The page's, then the reader's | A language tag such as 'de-DE', for numbers and dates. |

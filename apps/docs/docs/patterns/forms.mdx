@@ -41,14 +41,18 @@ export const EventForm = () => {
   };
   return (
     <form ref={form} noValidate onSubmit={send}>
-      <Stack gap="spacing-component-xl">
+      <Stack gap="spacing-component-sm">
+        <div>
         <FormControl id="event-name" required invalid={Boolean(errors.name)}><FormLabel>Name</FormLabel><Input name="name" autoComplete="name" /><FormErrorMessage>{errors.name}</FormErrorMessage></FormControl>
         <FormControl id="event-email" required invalid={Boolean(errors.email)}><FormLabel>Email</FormLabel><Input name="email" type="email" autoComplete="email" /><FormHelperText>We send your confirmation here.</FormHelperText><FormErrorMessage>{errors.email}</FormErrorMessage></FormControl>
         <FormControl id="event-day" required invalid={Boolean(errors.day)}><FormLabel>Day</FormLabel><Select name="day" placeholder="Choose a day" defaultValue=""><option value="tue">Tuesday, 3 March</option><option value="wed">Wednesday, 4 March</option><option value="thu">Thursday, 5 March</option></Select><FormErrorMessage>{errors.day}</FormErrorMessage></FormControl>
+        </div>
+        <Stack gap="spacing-component-xl">
         <RadioGroup legend="How will you join?" name="place" value={place} onChange={setPlace}><Radio value="here">In person</Radio><Radio value="online">Online</Radio></RadioGroup>
         <Checkbox name="news">Tell me about other events</Checkbox>
         <div><Button type="submit">Sign up for the event</Button></div>
         {isSent && <Alert variant="success" title="You are signed up" description="This is an example, so nothing was sent." />}
+        </Stack>
       </Stack>
     </form>
   );
@@ -113,7 +117,7 @@ Press the button with nothing filled in. You go to the first field that needs yo
 ```tsx
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import '@superuikit/tokens/css';
-import { Button, FormControl, FormErrorMessage, FormHelperText, FormLabel, Input, Stack } from '@superuikit/components';
+import { Button, FormControl, FormErrorMessage, FormHelperText, FormLabel, Input } from '@superuikit/components';
 
 interface Errors { name?: string; email?: string }
 
@@ -140,20 +144,18 @@ export function SignUpForm({ onSignUp }: { onSignUp: (data: FormData) => void })
 
   return (
     <form ref={form} noValidate onSubmit={send}>
-      <Stack gap="spacing-component-xl">
-        <FormControl required invalid={Boolean(errors.name)}>
-          <FormLabel>Name</FormLabel>
-          <Input name="name" autoComplete="name" />
-          <FormErrorMessage>{errors.name}</FormErrorMessage>
-        </FormControl>
-        <FormControl required invalid={Boolean(errors.email)}>
-          <FormLabel>Email</FormLabel>
-          <Input name="email" type="email" autoComplete="email" />
-          <FormHelperText>We send your confirmation here.</FormHelperText>
-          <FormErrorMessage>{errors.email}</FormErrorMessage>
-        </FormControl>
-        <Button type="submit">Sign up for the event</Button>
-      </Stack>
+      <FormControl required invalid={Boolean(errors.name)}>
+        <FormLabel>Name</FormLabel>
+        <Input name="name" autoComplete="name" />
+        <FormErrorMessage>{errors.name}</FormErrorMessage>
+      </FormControl>
+      <FormControl required invalid={Boolean(errors.email)}>
+        <FormLabel>Email</FormLabel>
+        <Input name="email" type="email" autoComplete="email" />
+        <FormHelperText>We send your confirmation here.</FormHelperText>
+        <FormErrorMessage>{errors.email}</FormErrorMessage>
+      </FormControl>
+      <Button type="submit">Sign up for the event</Button>
     </form>
   );
 }
@@ -161,6 +163,7 @@ export function SignUpForm({ onSignUp }: { onSignUp: (data: FormData) => void })
 
 ## Rules
 
+- Put fields right under each other. `FormControl` makes the space between them.
 - Put each field in its own `FormControl`, and set `required` and `invalid` there.
 - Use a real `<form>` and a `Button` with `type="submit"`, so Enter works.
 - Set `noValidate`, or the browser shows messages of its own.

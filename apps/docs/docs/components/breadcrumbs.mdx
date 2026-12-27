@@ -18,7 +18,7 @@ import { Sample } from '@site/src/components/Samples';
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Breadcrumbs items={[{ label: 'Home', href: '#home' }, { label: 'Invoices', href: '#invoices' }, { label: 'March' }]} /></Sample>
+<Sample><Breadcrumbs aria-label="Path to March" items={[{ label: 'Home', href: '#home' }, { label: 'Invoices', href: '#invoices' }, { label: 'March' }]} /></Sample>
 
 Useful for people who came from a search and landed in the middle. The last word is the page they are on.
 
@@ -52,13 +52,13 @@ If the page is called "Invoices", say so here too.
 
 A group of pages may have no page of its own. Show its name as plain text.
 
-<Sample><Breadcrumbs items={[{ label: 'Home', href: '#home' }, { label: 'Archive' }, { label: 'Website, first version' }]} /></Sample>
+<Sample><Breadcrumbs aria-label="Path to Website" items={[{ label: 'Home', href: '#home' }, { label: 'Archive' }, { label: 'Website, first version' }]} /></Sample>
 
 ### Trailing separator
 
 A line after the last name shows that what follows is inside it.
 
-<Sample><Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Holiday photos' }]} /></Sample>
+<Sample><Breadcrumbs aria-label="Path to Holiday photos" hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Holiday photos' }]} /></Sample>
 
 ## Best practices
 
@@ -144,7 +144,7 @@ export function InvoicePath() {
 
 - Always put the current page last. It is never a link, also when it has an `href`.
 - Leave `href` out when there is no page. Don't use `#`.
-- Never use two on one page.
+- Use one on a page. If there have to be two, give each a name with `aria-label`.
 
 ## Examples
 
@@ -161,13 +161,14 @@ export function InvoicePath() {
 | `items` | `BreadcrumbItem[]` | Required | `label` and `href` of each page, from the top down. Without an `href`, a step is plain text. |
 | `separator` | `ReactNode` | A small arrow | What stands between the words. For a slash, set `separator="/"`. |
 | `hasLastSeparator` | `boolean` | `false` | One after the last item too |
+| `aria-label` | `string` | "Breadcrumbs navigation" | Names it, when a page has more than one |
 | `className` | `string` | | |
 
 `ref` goes to the `<nav>`. Other HTML attributes aren't passed on.
 
 ## Keyboard and screen readers
 
-- It is a `<nav>` named "Breadcrumbs navigation", with an ordered list. Change the name with `breadcrumbs.ariaLabel` in the `locale` of `AppProvider`.
+- It is a `<nav>` named "Breadcrumbs navigation", with an ordered list. Change the name with `aria-label`, or for the whole app with `breadcrumbs.ariaLabel` in the `locale` of `AppProvider`.
 - The last item has `aria-current="page"`.
 - The signs between the words are hidden from screen readers.
 
