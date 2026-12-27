@@ -37,7 +37,7 @@
       "Leave free space at the end of the page, at least the height of the button and 32px, so the button never covers the last item.",
       "A focused item can hide under the button. Set scroll-padding-bottom on the page to the same space (WCAG 2.4.11).",
       "The focus ring has a gap on both sides, so it shows on any picture.",
-      "All sizes are 40px or more. mini has a touch area 44px tall.",
+      "All sizes are 40px or more.",
       "See-through colors are tested over pure white and pure black, so the words can be read on every picture, also without the blur.",
       "With reduced transparency or high contrast on, the button is solid."
     ]

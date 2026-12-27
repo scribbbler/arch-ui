@@ -114,16 +114,12 @@
 }
 
 /* ─── Separator between items (joined mode) ─────────────────────────────────── */
-/* Takes the place of the layer that Button uses for its touch area. */
 
 .superui-button-group--joined .superui-button-group__item + .superui-button-group__item::before {
   content: "";
   position: absolute;
   inset-block: var(--spacing-component-xs);
   inset-inline: 0 auto;
-  block-size: auto;
-  min-block-size: 0;
-  transform: none;
   inline-size: var(--border-width-default);
   background-color: var(--color-border-subtle);
   pointer-events: none;
