@@ -56,7 +56,7 @@ export function Thread({ name, messages, isTyping, onSend, onRetry }: ThreadProp
                 <Paragraph as="span" size="small" color="color-text-danger">
                   Not sent
                 </Paragraph>
-                <Button kind="tertiary" size="micro" onClick={() => onRetry(message.id)}>
+                <Button kind="tertiary" onClick={() => onRetry(message.id)}>
                   Try again
                 </Button>
               </Inline>

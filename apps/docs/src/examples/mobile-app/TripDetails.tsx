@@ -84,7 +84,6 @@ export function TripDetails({ isCheckedIn, onCancel }: TripDetailsProps) {
               endEnhancer={
                 <Button
                   kind="tertiary"
-                  size="compact"
                   shape="square"
                   aria-label={`Copy: ${name}`}
                   startEnhancer={<ContentCopyIcon />}

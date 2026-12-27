@@ -72,7 +72,7 @@ export function CheckIn({ isCheckedIn, onCheckIn }: CheckInProps) {
               {isShown || isCheckedIn ? door : '••••'}
             </Display>
             {!isCheckedIn && (
-              <Button kind="secondary" size="compact" isSelected={isShown} onClick={() => setIsShown(!isShown)}>
+              <Button kind="secondary" isSelected={isShown} onClick={() => setIsShown(!isShown)}>
                 {isShown ? 'Hide code' : 'Show code'}
               </Button>
             )}
