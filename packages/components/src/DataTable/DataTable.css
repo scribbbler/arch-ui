@@ -314,6 +314,7 @@
 
 .superui-checkbox.superui-data-table__checkbox {
   position: static;
+  min-block-size: 0;
 }
 
 .superui-data-table__checkbox::before {
