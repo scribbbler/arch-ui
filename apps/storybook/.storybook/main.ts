@@ -5,6 +5,10 @@ import { resolve } from 'node:path';
 
 const interLicense = createRequire(__filename).resolve('@fontsource-variable/inter/LICENSE');
 
+/* A Storybook that is online as a test asks search engines to stay away with STORYBOOK_NO_INDEX=true. */
+const addNoIndex = (head = '') =>
+  process.env.STORYBOOK_NO_INDEX === 'true' ? `${head}\n<meta name="robots" content="noindex, nofollow">` : head;
+
 const config: StorybookConfig = {
   stories: [
     '../src/**/*.stories.@(ts|tsx)',
@@ -20,6 +24,8 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
   },
+  managerHead: addNoIndex,
+  previewHead: addNoIndex,
   viteFinal: async (config) => {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {

@@ -12,7 +12,8 @@ import { pagePieces } from './site/page-pieces.js';
 process.env.USE_SIMPLE_CSS_MINIFIER = 'true';
 
 /* DOCS_URL wins. On Vercel, use the project's production domain, also in previews. Without either, the
-   build is one to try things out: it names no website, and asks search engines to stay away. */
+   build is one to try things out: it names no website, and asks search engines to stay away. A test that does
+   have an address asks the same with DOCS_NO_INDEX=true. */
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const address = process.env.DOCS_URL || (productionHost && `https://${productionHost}`);
 const baseUrl = process.env.DOCS_BASE_URL || '/';
@@ -23,7 +24,7 @@ const config = {
   title: 'Super UI',
   tagline: 'Buttons, forms, menus and the other parts an app needs',
   url: address || 'http://localhost:3000',
-  noIndex: !address,
+  noIndex: !address || process.env.DOCS_NO_INDEX === 'true',
   baseUrl,
   // Storybook needs its trailing slash, and GitHub Pages adds one anyway.
   trailingSlash: true,

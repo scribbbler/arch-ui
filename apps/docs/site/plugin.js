@@ -139,7 +139,7 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
     },
 
     async postBuild() {
-      const texts = { ...files, 'robots.txt': createRobotsText(hasAddress && siteUrl), 'fonts/LICENSE.txt': readFontLicense() };
+      const texts = { ...files, 'robots.txt': createRobotsText(!siteConfig.noIndex && siteUrl), 'fonts/LICENSE.txt': readFontLicense() };
       for (const [name, text] of Object.entries(texts)) {
         fs.mkdirSync(path.dirname(path.join(outDir, name)), { recursive: true });
         fs.writeFileSync(path.join(outDir, name), text);
