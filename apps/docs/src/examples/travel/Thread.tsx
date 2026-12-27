@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { SendIcon } from '@superuikit/icons/SendIcon';
 import { Button } from '../../../../../packages/components/src/Button';
-import { Icon } from '../../../../../packages/components/src/Icon';
 import { Inline } from '../../../../../packages/components/src/Inline';
 import { Input } from '../../../../../packages/components/src/Input';
 import { Paragraph } from '../../../../../packages/components/src/Paragraph';
@@ -24,11 +23,12 @@ export function Thread({ name, messages, isTyping, onSend, onRetry }: ThreadProp
   const [text, setText] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
 
-  /* After the page has moved to its top for a new screen. */
+  /* After the page has moved to its top for a new screen. A message that wasn't sent is taller. */
+  const lastState = messages.at(-1)?.state;
   useEffect(() => {
     const frame = requestAnimationFrame(() => endRef.current?.scrollIntoView({ block: 'nearest' }));
     return () => cancelAnimationFrame(frame);
-  }, [messages.length, isTyping]);
+  }, [messages.length, lastState, isTyping]);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -50,9 +50,7 @@ export function Thread({ name, messages, isTyping, onSend, onRetry }: ThreadProp
             </div>
             {message.state === 'failed' ? (
               <Inline gap="spacing-component-xs">
-                <Icon size="sm" color="color-text-danger">
-                  <ErrorIcon filled />
-                </Icon>
+                <ErrorIcon filled size={16} color="var(--color-text-danger)" />
                 <Paragraph as="span" size="small" color="color-text-danger">
                   Not sent
                 </Paragraph>
