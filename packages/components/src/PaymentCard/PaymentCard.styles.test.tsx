@@ -102,3 +102,9 @@ describe('PaymentCard styles', () => {
     ).toBeGreaterThanOrEqual(3);
   });
 });
+
+it('has a cross as large as the other icons in a field', () => {
+  const resolve = createStyleResolver(['PaymentCard/PaymentCard.css', 'Button/Button.css']);
+  const { container } = render(<PaymentCard aria-label="Card" clearable defaultValue="4242" />);
+  expect(resolve(container.querySelector('.superui-payment-card__clear svg') as Element, 'inline-size')).toBe('var(--size-icon-medium)');
+});

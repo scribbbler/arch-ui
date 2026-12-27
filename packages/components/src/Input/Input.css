@@ -178,9 +178,10 @@
 /* ─── Clear and show password ───────────────────────────────────────────────────── */
 
 /* Buttons, made small enough for every size of field. A status icon stays at the end. */
+/* The cross is as far from the edge as any other icon. */
 .superui-input__buttons {
   position: absolute;
-  inset-inline-end: var(--spacing-control-gap-small);
+  inset-inline-end: calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2);
   display: inline-flex;
   align-items: center;
 }
@@ -196,7 +197,8 @@
   min-block-size: 0;
 }
 
-.superui-input__buttons svg {
+/* Two classes more than Button's own size for icons. */
+.superui-input-wrapper .superui-input__buttons .superui-button svg {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
 }
@@ -207,7 +209,7 @@
 }
 
 .superui-input-wrapper--has-buttons .superui-input {
-  padding-inline-end: calc(2 * var(--size-control-xsmall) + 2 * var(--spacing-control-gap-small));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + 2 * var(--size-control-xsmall));
 }
 
 .superui-input-wrapper--has-right.superui-input-wrapper--has-button .superui-input {

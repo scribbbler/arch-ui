@@ -102,6 +102,8 @@
   align-items: center;
   gap: var(--spacing-control-gap);
   margin-inline-start: auto;
+  /* As far from the edge as the arrow of a Select and the cross of an Input. */
+  margin-inline-end: calc(-1 * var(--border-width-control));
   flex-shrink: 0;
   color: var(--color-field-icon);
 }

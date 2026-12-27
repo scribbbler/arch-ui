@@ -133,12 +133,15 @@ function parse(css: string, queries: Map<string, boolean>): FlatRule[] {
   return rules;
 }
 
+/** The same size in other words. One file can set `width`, and another `inline-size`. */
+const SAME: Record<string, string> = { 'inline-size': 'width', 'block-size': 'height', width: 'inline-size', height: 'block-size' };
+
 /**
  * Reads a declaration, including a background color set with the `background`
  * shorthand. Only a single color or `none` is supported in the shorthand.
  */
 function getValue(style: CSSStyleDeclaration, property: string): string {
-  const value = style.getPropertyValue(property);
+  const value = style.getPropertyValue(property) || (SAME[property] ? style.getPropertyValue(SAME[property]) : '');
   if (value || property !== 'background-color') return value;
   const shorthand = style.getPropertyValue('background');
   return shorthand === 'none' ? 'transparent' : shorthand;
