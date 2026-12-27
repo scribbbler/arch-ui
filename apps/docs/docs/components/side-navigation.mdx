@@ -22,14 +22,14 @@ export const Demo = ({children}) => (
 );
 
 export const Side = ({ items, ...props }) => {
-  const [id, setId] = useState(props.collapsed ? 'home' : 'website');
+  const [id, setId] = useState('website');
   return <div style={{width: props.collapsed ? 64 : 240, height: 300}}><SideNavigation
     aria-label="Example"
     activeItemId={id}
     onChange={setId}
     items={items ?? [
       { itemId: 'home', title: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
-      { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, badge: 12, subNav: [{ itemId: 'website', title: 'Website' }, { itemId: 'report', title: 'Yearly report' }] },
+      { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, activeIcon: <FolderIcon filled />, badge: 12, subNav: [{ itemId: 'website', title: 'Website' }, { itemId: 'report', title: 'Yearly report' }] },
       { itemId: 'people', title: 'People', icon: <PersonIcon />, activeIcon: <PersonIcon filled /> },
     ]}
     {...props}
@@ -69,6 +69,7 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 ## Behavior
 
 - Group places that belong together. The group with the current page opens by itself.
+- When the group is closed, or the menu shows only icons, the group itself is marked. People still see where they are.
 - A long menu scrolls to the current page. What you put above and below it stays in view.
 
 <Demo><Side aria-label="Long example" items={many} header="My app" footer="Settings" /></Demo>
@@ -205,14 +206,14 @@ export function MainMenu({ page }: { page: string }) {
 | `itemId`, `title` | `string` | Required |
 | `content` | `ReactNode` | Shown instead of the title |
 | `icon`, `badge` | `ReactNode` | |
-| `activeIcon` | `ReactNode` | Icon for the current item, such as the filled one |
+| `activeIcon` | `ReactNode` | Icon for the current item, such as the filled one. A group uses it while it hides the current page. |
 | `href` | `string` | Makes the item a link |
 | `disabled` | `boolean` | |
 | `subNav` | `SideNavItem[]` | A group |
 
 ## Keyboard and screen readers
 
-- A `<nav>` with lists. The current page has `aria-current="page"`, and a group has `aria-expanded`.
+- A `<nav>` with lists. The current page has `aria-current="page"`, and a group has `aria-expanded`. A group that hides the current page has `aria-current="true"`.
 - A group opens when its page becomes the current one. It stays as people left it otherwise.
 - From 50 items, the browser skips the work for those out of view. The Find command still finds them.
 

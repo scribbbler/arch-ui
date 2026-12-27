@@ -22,7 +22,7 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Bar = ({ items, ...props }) => {
+export const Bar = ({ items, name, ...props }) => {
   const [key, setKey] = useState('home');
   const all = [
     { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
@@ -31,7 +31,7 @@ export const Bar = ({ items, ...props }) => {
     { key: 'you', label: 'You', icon: <PersonIcon />, badge: true },
     { key: 'settings', label: 'Settings', icon: <SettingsIcon /> },
   ];
-  return <div style={{width: '100%', maxWidth: 390}}><BottomNavigation aria-label="Main" items={all.slice(0, items)} activeKey={key} onChange={setKey} {...props} /></div>;
+  return <div style={{width: '100%', maxWidth: 390}}><BottomNavigation aria-label={name} items={all.slice(0, items)} activeKey={key} onChange={setKey} {...props} /></div>;
 };
 
 <PageHeader />
@@ -39,13 +39,13 @@ export const Bar = ({ items, ...props }) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Bar items={3} /></Demo>
+<Demo><Bar name="Example app" items={3} /></Demo>
 
 ## Number of places
 
 Three to five places fit well. With more, the last one is More. It opens a list with the rest.
 
-<Demo><Bar items={5} maxItems={4} /></Demo>
+<Demo><Bar name="Example app with More" items={5} maxItems={4} /></Demo>
 
 ## When to use something else
 

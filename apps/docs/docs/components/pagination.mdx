@@ -18,10 +18,10 @@ export const Demo = ({children}) => (
   <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
 );
 
-export const Pages = (props) => {
+export const Pages = ({ name, ...props }) => {
   const [page, setPage] = useState(3);
   const [rows, setRows] = useState(25);
-  return <Pagination aria-label="Search results" totalPages={20} currentPage={page} onChange={setPage} pageSize={rows} onPageSizeChange={(next) => { setRows(next); setPage(1); }} {...props} />;
+  return <Pagination labels={{ pagination: name }} totalPages={20} currentPage={page} onChange={setPage} pageSize={rows} onPageSizeChange={(next) => { setRows(next); setPage(1); }} {...props} />;
 };
 
 <PageHeader />
@@ -29,7 +29,7 @@ export const Pages = (props) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Pages /></Demo>
+<Demo><Pages name="Search results" /></Demo>
 
 ## Types
 
@@ -37,12 +37,12 @@ export const Pages = (props) => {
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Numbers** | <ExamplePicture label="Page numbers"><Pagination aria-label="Results" size="compact" totalPages={3} currentPage={2} onChange={() => {}} /></ExamplePicture> | Most of the time |
-| **Page picker** | <ExamplePicture label="A page picker"><Pagination aria-label="Results" size="compact" totalPages={20} currentPage={2} onChange={() => {}} hasPagePicker /></ExamplePicture> | On a phone, or when people often jump far |
+| **Numbers** | <ExamplePicture label="Page numbers"><Pagination size="compact" totalPages={3} currentPage={2} onChange={() => {}} /></ExamplePicture> | Most of the time |
+| **Page picker** | <ExamplePicture label="A page picker"><Pagination size="compact" totalPages={20} currentPage={2} onChange={() => {}} hasPagePicker /></ExamplePicture> | On a phone, or when people often jump far |
 
 </div>
 
-<Demo><Pages hasPagePicker /></Demo>
+<Demo><Pages name="Search results, with a page picker" hasPagePicker /></Demo>
 
 ## When to use something else
 
@@ -57,13 +57,17 @@ export const Pages = (props) => {
 
 The buttons have the corners of any other button. They can also be circles.
 
-<Demo><Pages shape="circle" /></Demo>
+<Demo><Pages name="Search results, with circles" shape="circle" /></Demo>
+
+### Little room
+
+When the numbers don't fit on one line, the row shows fewer of them. Both arrows always stay.
 
 ### Rows per page
 
 Let people choose how much they see at once.
 
-<Demo><Pages hasPagePicker pageSizes={[10, 25, 50]} /></Demo>
+<Demo><Pages name="Search results, with rows per page" hasPagePicker pageSizes={[10, 25, 50]} /></Demo>
 
 ## Best practices
 
@@ -156,6 +160,7 @@ export function ResultPages({ resultCount }: { resultCount: number }) {
 
 ## Rules
 
+- With two on one page, give each a name: `labels={{ pagination: 'Invoices' }}`. It has no `aria-label`.
 - Always count from 1.
 - Always go to a page that exists in `onPageSizeChange`.
 - Use `hasPagePicker` below 600 pixels.
@@ -170,13 +175,13 @@ export function ResultPages({ resultCount }: { resultCount: number }) {
 | `onChange` | `(page: number) => void` |  |  |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'compact'` |  |
 | `shape` | `'circle' \| 'square'` | `'square'` | `'square'` has the corners of any other button |
-| `siblingCount` | `number` | `1` | Numbers on each side of the current page |
+| `siblingCount` | `number` | `1` | Numbers on each side of the current page. With little room, it shows fewer. |
 | `showFirstLast` | `boolean` | `false` | Buttons for the first and the last page |
 | `hasPagePicker` | `boolean` | `false` | A list instead of numbers |
 | `pageSizes` | `number[]` |  | Shows the list for rows |
 | `pageSize`, `defaultPageSize` | `number` | The first of `pageSizes` | Kept by your app, or by the component |
 | `onPageSizeChange` | `(pageSize: number) => void` |  |  |
-| `labels` | `Partial<PaginationLabels>` |  | All words |
+| `labels` | `Partial<PaginationLabels>` |  | All words. `pagination` is the name of the `<nav>`. |
 | `className`, `ref` |  |  | Go to the `<nav>` |
 
 ## Keyboard and screen readers

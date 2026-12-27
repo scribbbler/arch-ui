@@ -73,7 +73,7 @@ A checkbox is small. In a row with a control, people can press the name, the pic
 
 ### Actions
 
-They work on their own, so pressing "Reserve" doesn't open the row. With little room, like on a phone, buttons move below the text.
+They work on their own, so pressing "Reserve" doesn't open the row. With little room, like on a phone, buttons move below the text. Two buttons with words move first. Two with only an icon stay beside it.
 
 <Demo><List><ListItem href="#large-room" artwork={<ScheduleIcon />} endEnhancer={<><Button size="compact" kind="secondary">Reserve</Button><Button size="compact" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large room</ListItemLabel></ListItem></List></Demo>
 
@@ -198,6 +198,7 @@ export function Extras() {
 ## Rules
 
 - Use one of `href`, `onClick` and `control` in a row.
+- Use at most two buttons at the end.
 - Use a `Checkbox`, `Radio` or `Toggle` without words in `control`. The content of the row is its label.
 - Put `Radio` rows in a `RadioGroup`, around the `List`.
 - With `onClick`, a click on a button at the end also runs the row's `onClick`. Call `stopPropagation` in the button. With `href` and `control` this isn't needed.

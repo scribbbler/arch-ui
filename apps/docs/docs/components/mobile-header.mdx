@@ -33,7 +33,7 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Phone label="A small title between a back button and two actions."><MobileHeader title="Summer photos" onBack={() => {}} actions={actions} /></Phone></Demo>
+<Demo><Phone label="A small title between a back button and two actions."><MobileHeader level={2} title="Summer photos" onBack={() => {}} actions={actions} /></Phone></Demo>
 
 ## Types
 
@@ -44,8 +44,8 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 | **Floating** | The page is a map or a photo |
 
 <Demo>
-  <Phone scrolls label="A large title under the buttons, with a list below it."><MobileHeader title="Your projects" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
-  <Phone map label="A title and buttons that float over a map."><MobileHeader title="Shops near you" isFloating onBack={() => {}} actions={actions} /></Phone>
+  <Phone scrolls label="A large title under the buttons, with a list below it."><MobileHeader level={3} title="Your projects" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
+  <Phone map label="A title and buttons that float over a map."><MobileHeader level={3} title="Shops near you" isFloating onBack={() => {}} actions={actions} /></Phone>
 </Demo>
 
 ## When to use something else
@@ -61,7 +61,7 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 
 An action can be an icon or a word. Use a word when an icon is not clear, such as Save.
 
-<Demo><Phone label="A title with the word Save at the end."><MobileHeader title="Edit product" onBack={() => {}} backLabel="Cancel" actions={[{ label: 'Save', onClick: () => {} }]} /></Phone></Demo>
+<Demo><Phone label="A title with the word Save at the end."><MobileHeader level={4} title="Edit product" onBack={() => {}} backLabel="Cancel" actions={[{ label: 'Save', onClick: () => {} }]} /></Phone></Demo>
 
 ## Best practices
 

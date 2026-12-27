@@ -177,6 +177,7 @@ An area to drop files on, a hint below it, and a list with each file, its progre
   columns={{
     Preview: '.superui-file-upload__preview => inline-size ?? Fills its cell',
     'Space between': '.superui-file-upload__item => gap',
+    'Name of a file': '.superui-file-upload__item-name => font-size',
   }}
 />
 
@@ -301,7 +302,7 @@ const send = (file: File, { onProgress, signal }: SendFileOptions) =>
 | Name | Code |
 |------|------|
 | Area to drop files | `<FileUpload>` |
-| Single button | `<FileUploaderBasic>` |
+| Single button | `<FileUploaderBasic>`. It looks like a secondary [Button](/components/button). |
 
 ### FileUpload
 

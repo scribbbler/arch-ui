@@ -114,7 +114,7 @@ export function StaySettings({ stays, onSave }: StaySettingsProps) {
                 </FormControl>
                 <FormControl>
                   <FormLabel>Maximum guests</FormLabel>
-                  <Stepper aria-label="Maximum guests" value={draft.sleeps} min={1} max={6} onChange={(sleeps) => setDraft({ ...draft, sleeps })} />
+                  <Stepper fullWidth aria-label="Maximum guests" value={draft.sleeps} min={1} max={6} onChange={(sleeps) => setDraft({ ...draft, sleeps })} />
                 </FormControl>
               </Grid>
               <CheckboxGroup

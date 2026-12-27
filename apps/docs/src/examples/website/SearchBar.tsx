@@ -82,7 +82,7 @@ export function SearchBar({ search, onChange, onSearch, isLoading, isPlain }: Se
         <GridItem span={{ base: 1, xlarge: 2 }}>
           <FormControl>
             <FormLabel>Guests</FormLabel>
-            <Stepper aria-label="Guests" value={guests} min={1} max={6} onChange={(next) => onChange({ ...search, guests: next })} />
+            <Stepper fullWidth aria-label="Guests" value={guests} min={1} max={6} onChange={(next) => onChange({ ...search, guests: next })} />
           </FormControl>
         </GridItem>
         <GridItem span={{ base: 1, xlarge: 2 }}>

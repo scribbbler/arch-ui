@@ -240,7 +240,7 @@ export const content: Pictures = {
     ),
   },
   'page-controls': { show: () => <PageControl numPages={5} currentPage={2} onChange={nothing} /> },
-  pagination: { show: () => <Pagination aria-label="Search results" totalPages={4} currentPage={2} onChange={nothing} /> },
+  pagination: { show: () => <Pagination totalPages={4} currentPage={2} onChange={nothing} /> },
   'side-navigation': {
     show: () => (
       <SideNavigation

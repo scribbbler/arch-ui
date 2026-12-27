@@ -28,9 +28,9 @@ export const Pick = ({options, ...props}) => {
 
 export const PERIODS = [{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }];
 export const VIEWS = [
-  { id: 'list', label: 'List', artwork: <ListIcon size={20} /> },
-  { id: 'map', label: 'Map', artwork: <MapIcon size={20} /> },
-  { id: 'dates', label: 'Dates', artwork: <CalendarMonthIcon size={20} /> },
+  { id: 'list', label: 'List', artwork: <ListIcon size={20} />, activeArtwork: <ListIcon size={20} filled /> },
+  { id: 'map', label: 'Map', artwork: <MapIcon size={20} />, activeArtwork: <MapIcon size={20} filled /> },
+  { id: 'dates', label: 'Dates', artwork: <CalendarMonthIcon size={20} />, activeArtwork: <CalendarMonthIcon size={20} filled /> },
 ];
 
 <PageHeader />
@@ -53,7 +53,7 @@ export const VIEWS = [
 
 </div>
 
-<Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 meetings' }, { id: 'week', label: 'Week', description: '12 meetings' }]} /></Demo>
+<Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as, with icons only" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 meetings' }, { id: 'week', label: 'Week', description: '12 meetings' }]} /></Demo>
 
 ## When to use something else
 
@@ -168,6 +168,7 @@ export function PeriodControl() {
 - Always give it an `aria-label` or an `aria-labelledby`.
 - Always keep one option chosen.
 - A form receives nothing from it, because it only switches what people see. For an answer in a form, use a [Radio](/components/radio).
+- With icons, pass the outlined one as `artwork` and the filled one as `activeArtwork`.
 - Use `isLabelHidden` instead of an empty `label`. The label is the name.
 
 ## Props
@@ -190,6 +191,7 @@ export function PeriodControl() {
 |---|---|---|
 | `id`, `label` | `string` | Required |
 | `artwork` | `ReactNode` | Icon before the label |
+| `activeArtwork` | `ReactNode` | Icon while the option is chosen, such as the filled one |
 | `isLabelHidden` | `boolean` | Shows only the icon |
 | `description` | `ReactNode` | Second line |
 | `badge` | `ReactNode` | After the label |

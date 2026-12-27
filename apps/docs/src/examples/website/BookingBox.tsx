@@ -81,6 +81,7 @@ export function BookingBox({ stay, search, onChange, onBook }: BookingBoxProps) 
       <FormControl>
         <FormLabel>Guests</FormLabel>
         <Stepper
+          fullWidth
           aria-label="Guests"
           value={Math.min(guests, stay.sleeps)}
           min={1}

@@ -29,7 +29,7 @@ export const Count = ({label, start, ...rest}) => {
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><div style={{maxInlineSize: 240}}><Count label="Guests" start={2} min={1} max={12} /></div></Demo>
+<Demo><Count label="Guests" start={2} min={1} max={12} /></Demo>
 
 It is good for small changes, like two guests instead of one.
 
@@ -51,11 +51,17 @@ Use it when most people need a small number, close to where it starts.
 
 Pressing plus 30 times is no fun. When a number can be large, let people type it.
 
-<Demo><div style={{maxInlineSize: 240}}><Count label="Copies" start={24} min={1} max={500} isEditable /></div></Demo>
+<Demo><Count label="Copies" start={24} min={1} max={500} isEditable /></Demo>
 
 ### Value format
 
-<Demo><div style={{maxInlineSize: 240}}><Count label="Meeting length" start={90} step={15} max={600} isEditable formatValue={inHours} /></div></Demo>
+<Demo><Count label="Meeting length" start={90} step={15} max={600} isEditable formatValue={inHours} /></Demo>
+
+### Width
+
+A stepper is as wide as its content. In a form, it can be as wide as the fields around it.
+
+<Demo><div style={{maxInlineSize: 320}}><Count label="Seats" start={2} min={1} max={12} fullWidth /></div></Demo>
 
 ### Default number
 
@@ -185,6 +191,7 @@ People see "1 h 30 min", and type 90.
 | `max` | `number` | `Infinity` | Maximum allowed value. |
 | `step` | `number` | `1` | Step increment/decrement amount. |
 | `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant controlling height and font size. |
+| `fullWidth` | `boolean` | `false` | As wide as the space around it, with the number in the middle. |
 | `disabled` | `boolean` | `false` | Disables both increment and decrement buttons. |
 | `readOnly` | `boolean` | `false` | Shows the number, but nobody can change it. |
 | `isEditable` | `boolean` | `false` | Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed. |
@@ -210,7 +217,6 @@ Other HTML attributes go to the root element.
 
 ## Known limits
 
-- It fills the width it gets. Put it in something narrow.
 - The value can't be empty.
 - `onChange` runs when people press Enter or leave the field, not for every digit.
 
