@@ -51,6 +51,8 @@ export interface PaginationProps {
   onPageSizeChange?: (pageSize: number) => void;
   /** Override default labels for internationalisation. */
   labels?: Partial<PaginationLabels>;
+  /** Names these pages, such as "Pages of orders", when a page has more than one. Wins over `labels`. */
+  'aria-label'?: string;
   /** Additional class names applied to the nav element. */
   className?: string;
 }
@@ -154,6 +156,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     defaultPageSize,
     onPageSizeChange,
     labels,
+    'aria-label': ariaLabel,
     className,
   },
   ref
@@ -189,7 +192,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   const classes = ['superui-pagination', sizeClassMap[size], className].filter(Boolean).join(' ');
 
   return (
-    <nav ref={ref} aria-label={mergedLabels.pagination} className={classes}>
+    <nav ref={ref} aria-label={ariaLabel ?? mergedLabels.pagination} className={classes}>
       {pageSizes && pageSizes.length > 0 && (
         <span className="superui-pagination__picker superui-pagination__rows">
           <label htmlFor={`${id}-rows`}>{mergedLabels.rowsPerPage}</label>

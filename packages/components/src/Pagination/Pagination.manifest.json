@@ -88,6 +88,11 @@
       "default": "{ pagination: 'Pagination', firstPage: 'Go to first page', previousPage: 'Go to previous page', nextPage: 'Go to next page', lastPage: 'Go to last page', goToPage: (page) => `Go to page ${page}` }",
       "description": "Override default labels for internationalisation. PaginationLabels: { pagination, firstPage, previousPage, nextPage, lastPage: string; goToPage: (page: number) => string }."
     },
+    "aria-label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Names these pages, such as \"Pages of orders\", when a page has more than one. Wins over `labels`."
+    },
     "className": {
       "type": "string",
       "default": "undefined",

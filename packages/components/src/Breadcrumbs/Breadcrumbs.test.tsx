@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
+import { AppProvider } from '../AppProvider';
 import { Breadcrumbs } from './Breadcrumbs';
 
 /* ─── Fixtures ───────────────────────────────────────────────────────────────── */
@@ -20,8 +21,14 @@ describe('Breadcrumbs — rendering', () => {
     expect(screen.getByRole('navigation', { name: 'Breadcrumbs navigation' })).toBeInTheDocument();
   });
 
-  it('can have its own name, for a page with more than one', () => {
-    render(<Breadcrumbs items={defaultItems} aria-label="Folders" />);
+  it('can have its own name, which wins over the words of the app', () => {
+    render(
+      <AppProvider locale={{ breadcrumbs: { ariaLabel: 'Path' } }}>
+        <Breadcrumbs items={defaultItems} />
+        <Breadcrumbs items={defaultItems} aria-label="Folders" />
+      </AppProvider>
+    );
+    expect(screen.getByRole('navigation', { name: 'Path' })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Folders' })).toBeInTheDocument();
   });
 
