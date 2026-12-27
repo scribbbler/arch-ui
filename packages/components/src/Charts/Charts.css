@@ -55,7 +55,7 @@
 
 /* Its words, and not its space, start at the edge when it has no room beside the title. */
 .superui-button.superui-chart__switch {
-  margin-inline-start: calc(-1 * var(--button-padding-x-xsmall));
+  margin-inline-start: calc(-1 * var(--spacing-control-padding-x-xsmall));
 }
 
 .superui-chart .superui-chart__summary {
