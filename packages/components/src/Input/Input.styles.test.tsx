@@ -92,3 +92,17 @@ describe('Input styles', () => {
     expect(contrast('var(--color-field-border-danger)', layers, theme)).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('Input clear button', () => {
+  const resolve = createStyleResolver(['Input/Input.css', 'Button/Button.css']);
+
+  it('has a cross as large as the other icons, 16px from the edge like the arrow of a Select', () => {
+    const { container } = render(<Input aria-label="Field" clearable defaultValue="Text" />);
+    const cross = container.querySelector('.superui-input__buttons svg') as Element;
+    expect(resolve(cross, 'inline-size')).toBe('var(--size-icon-medium)');
+    expect(resolve(cross, 'block-size')).toBe('var(--size-icon-medium)');
+    expect(resolve(container.querySelector('.superui-input__buttons') as Element, 'inset-inline-end')).toBe(
+      'calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2)'
+    );
+  });
+});

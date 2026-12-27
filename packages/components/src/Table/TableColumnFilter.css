@@ -7,7 +7,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.superui-table-filter.superui-button--mini svg {
+/* The class is written twice, so this wins over Button's own size for icons, also beside the number. */
+.superui-button.superui-table-filter.superui-table-filter.superui-button--mini svg {
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
 }

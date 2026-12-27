@@ -123,7 +123,7 @@
   margin-block-start: var(--spacing-component-xs);
   background-color: var(--color-surface-overlay);
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-lg);
   box-shadow: var(--shadow-component-lg);
   max-block-size: var(--timepicker-max-height);
   overflow-y: auto;

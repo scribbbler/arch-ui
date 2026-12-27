@@ -161,7 +161,7 @@
   max-block-size: min(var(--phone-input-max-height), calc(100dvh - 2 * var(--spacing-component-xs)));
   overflow: hidden;
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-lg);
   background-color: var(--color-surface-overlay);
   color: var(--color-text-default);
   box-shadow: var(--shadow-component-lg);

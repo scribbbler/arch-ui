@@ -105,3 +105,9 @@ describe('Textarea styles', () => {
     expect(contrast('var(--color-field-border-danger)', layers, theme)).toBeGreaterThanOrEqual(3);
   });
 });
+
+it('has a cross as large as the other icons in a field', () => {
+  const resolve = createStyleResolver(['Textarea/Textarea.css', 'Button/Button.css']);
+  const { container } = render(<Textarea aria-label="Field" clearable defaultValue="Text" />);
+  expect(resolve(container.querySelector('.superui-textarea__clear svg') as Element, 'inline-size')).toBe('var(--size-icon-medium)');
+});

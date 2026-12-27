@@ -124,7 +124,7 @@
   margin-block-start: var(--spacing-component-xs);
   background-color: var(--color-surface-overlay);
   border: var(--border-width-default) solid var(--color-border-floating);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-lg);
   box-shadow: var(--shadow-component-lg);
   max-block-size: var(--timepicker-max-height);
   overflow-y: auto;
@@ -150,7 +150,7 @@
   margin-block-start: var(--spacing-component-xs);
   padding: var(--spacing-component-md);
   border: var(--border-width-default) solid var(--color-border-floating);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-lg);
   background-color: var(--color-surface-overlay);
   box-shadow: var(--shadow-component-lg);
 }

@@ -21,8 +21,10 @@ describe('Notification styles', () => {
     const close = screen.getByRole('button');
     expect(resolveStyle(close, 'block-size')).toBe('var(--size-icon-large)');
     expect(resolveStyle(close, 'overflow')).toBe('visible');
-    expect(resolveStyle(close, 'block-size', [], '::before')).toBe('var(--size-target-minimum)');
-    expect(resolveStyle(close, 'inline-size', [], '::before')).toBe('var(--size-target-minimum)');
+    /* No wider than the space around it, so it never covers a button or link beside it. */
+    const area = 'min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-md)))';
+    expect(resolveStyle(close, 'block-size', [], '::before')).toBe(area);
+    expect(resolveStyle(close, 'inline-size', [], '::before')).toBe(area);
   });
 });
 

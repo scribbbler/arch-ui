@@ -34,19 +34,6 @@
   .superui-button { transition: none; }
 }
 
-/* ─── Touch area ─────────────────────────────────────────────────────────────
-   A see-through layer keeps the clickable area 44px tall when the button is
-   shorter. It doesn't change the look or move anything. */
-.superui-button::before {
-  content: '';
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline: 0;
-  block-size: 100%;
-  min-block-size: var(--size-target-minimum);
-  transform: translateY(-50%);
-}
-
 /* ─── Full width ─────────────────────────────────────────────────────────────── */
 
 .superui-button--full-width { width: 100%; }
@@ -313,8 +300,6 @@ a:hover:not(html):where(.superui-button--danger-secondary, .superui-button--dang
 .superui-button--shape-pill,
 .superui-button--shape-round { border-radius: var(--radius-component-full); }
 
-/* The clipping also keeps the touch area inside the button. Tag and other
-   components put a small square button close to other things you can click. */
 .superui-button--shape-circle,
 .superui-button--shape-square {
   padding: 0;

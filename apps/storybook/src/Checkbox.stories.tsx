@@ -4,6 +4,7 @@ import {
   Checkbox,
   FormControl,
   FormErrorMessage,
+  Stack,
 } from '@superuikit/components';
 
 const meta = {
@@ -85,4 +86,15 @@ export const Accessibility: Story = {
 
 export const KeepsItsOwnValue: Story = {
   args: { checked: undefined, defaultChecked: true, children: 'Send me a copy' },
+};
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  render: () => (
+    <Stack>
+      <Checkbox>Email</Checkbox>
+      <Checkbox>Phone</Checkbox>
+      <Checkbox>Post</Checkbox>
+    </Stack>
+  ),
 };

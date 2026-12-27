@@ -41,6 +41,12 @@ describe('TableColumnFilter', () => {
     expect(onChange).toHaveBeenLastCalledWith(['Design']);
   });
 
+  it.each([[[]], [['Design']]])('has an icon of 16px with %j chosen', (defaultValue) => {
+    const resolve = createStyleResolver(['Table/TableColumnFilter.css', 'Button/Button.css']);
+    renderFilter({ defaultValue });
+    expect(resolve(button().querySelector('svg') as Element, 'inline-size')).toBe('var(--size-icon-small)');
+  });
+
   it('says and shows how many are chosen', async () => {
     renderFilter({ defaultValue: ['Design', 's'] });
     expect(button()).toHaveAccessibleName('Filter by Team, 2 chosen');

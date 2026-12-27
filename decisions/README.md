@@ -106,6 +106,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0059 | `0059-keep-page-styles-out-of-components.md` | Keep the styles of a page out of components | Proposed |
 | 0060 | `0060-use-standard-names-for-the-website.md` | Use standard names for the structure of the website | Proposed |
 | 0061 | `0061-show-examples-from-their-own-code.md` | Show the examples from their own code | Proposed |
+| 0062 | `0062-press-only-what-people-see.md` | Press only what people see, and more only where nothing else is | Proposed |
 
 0013 is reserved for the Vercel record.
 

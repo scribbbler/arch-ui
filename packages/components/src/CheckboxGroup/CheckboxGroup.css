@@ -42,6 +42,28 @@
   gap: var(--spacing-component-md);
 }
 
+.superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2) {
+  /* Keeps the area below behind the label, so a link in the label still works. */
+  isolation: isolate;
+}
+
+/* Half of the space above and below belongs to each choice, so there is no gap where a
+   press does nothing. It never covers the next choice, or what is around the group. */
+.superui-checkbox-group__items:not(.superui-checkbox-group__items--horizontal) > :is(.superui-checkbox, .superui-checkbox-v2)::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-semantic-behind);
+  inset: calc(var(--spacing-component-md) / -2) 0;
+}
+
+.superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2):first-child::before {
+  inset-block-start: 0;
+}
+
+.superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2):last-child::before {
+  inset-block-end: 0;
+}
+
 .superui-checkbox-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;

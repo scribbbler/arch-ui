@@ -215,7 +215,8 @@
 
 .superui-payment-card .superui-payment-card__clear {
   position: absolute;
-  inset-inline-end: var(--spacing-control-gap-small);
+  /* The cross is as far from the edge as any other icon. */
+  inset-inline-end: calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2);
   inline-size: var(--size-control-xsmall);
   min-inline-size: 0;
   block-size: var(--size-control-xsmall);
@@ -226,7 +227,7 @@
   inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap-small));
 }
 
-.superui-payment-card__clear svg {
+.superui-payment-card .superui-payment-card__clear.superui-button svg {
   inline-size: var(--size-icon-medium);
   block-size: var(--size-icon-medium);
 }

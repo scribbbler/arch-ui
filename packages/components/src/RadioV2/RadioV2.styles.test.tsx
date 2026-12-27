@@ -83,11 +83,11 @@ describe('RadioV2 styles', () => {
     expect(resolve(circle, 'color', [], '::after')).toBe('inherit');
   });
 
-  it('is as tall as its text, with an unseen area that is easy to press', () => {
+  it('is as tall as its text, and has no unseen area over the choice above', () => {
     render(<RadioV2 value="a" label="Friday" />);
     const row = screen.getByText('Friday').closest('.superui-radio-v2') as Element;
-    expect(resolveStyle(row, 'min-block-size')).toBe('');
-    expect(resolveStyle(row, 'min-block-size', [], '::before')).toBe('var(--size-target-minimum)');
+    expect(resolveStyle(row, 'min-block-size')).toBe('var(--size-control-xxsmall)');
+    expect(resolveStyle(row, 'content', [], '::before')).toBe('');
     expect(resolveStyle(screen.getByText('Friday'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
   });
 });

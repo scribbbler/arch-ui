@@ -81,3 +81,15 @@ export const Accessibility: Story = {
 export const LabelOnTop: Story = {
   args: { value: 'email', name: 'start', labelPlacement: 'top', children: 'Email' },
 };
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  args: { value: 'email' },
+  render: () => (
+    <Stack role="radiogroup" aria-label="Contact">
+      <Radio name="contact" value="email">Email</Radio>
+      <Radio name="contact" value="phone">Phone</Radio>
+      <Radio name="contact" value="post">Post</Radio>
+    </Stack>
+  ),
+};

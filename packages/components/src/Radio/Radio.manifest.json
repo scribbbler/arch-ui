@@ -22,7 +22,7 @@
       "Without a RadioGroup, put the radios in a fieldset with a legend, or in an element with role='radiogroup' and a label.",
       "Focus indicator appears on the visual circle via :focus-visible using var(--color-border-focus).",
       "RadioGroup manages the arrow keys. Without one, the browser does, for radios that share a name.",
-      "The clickable area is at least 44px tall, through a see-through layer on the wrapper.",
+      "Only what you see can be pressed, at least 24px tall, so a press never reaches the choice above or below. In a group, the space between the choices belongs to them.",
       "The browser makes the group one tab stop: the selected radio, or the first when none is selected."
     ]
   },
@@ -122,14 +122,13 @@
     "radio-gap",
     "radio-radius",
     "radio-size",
-    "size-target-minimum",
+    "size-control-xxsmall",
     "spacing-component-sm",
     "spacing-focus-offset",
     "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height",
-    "z-semantic-behind"
+    "typography-scale-paragraph-small-line-height"
   ]
 }

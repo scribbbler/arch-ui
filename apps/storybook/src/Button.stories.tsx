@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from '@superuikit/components';
+import { Button, Stack } from '@superuikit/components';
 import { photo } from './photo';
 import { AddIcon } from '@superuikit/icons/AddIcon';
 import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
@@ -187,5 +187,16 @@ export const Accent: Story = {
       <Button accent="blue" kind="tertiary">See dates</Button>
       <Button accent="black">Neutral</Button>
     </div>
+  ),
+};
+
+/** Small buttons without space. A press on a button never reaches the one above. */
+export const WithoutSpace: Story = {
+  render: () => (
+    <Stack>
+      <Button kind="tertiary" size="mini">Email</Button>
+      <Button kind="tertiary" size="mini">Phone</Button>
+      <Button kind="tertiary" size="mini">Post</Button>
+    </Stack>
   ),
 };
