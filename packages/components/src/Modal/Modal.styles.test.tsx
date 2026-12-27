@@ -78,6 +78,20 @@ describe.each(['light', 'dark'] as const)('Modal colors in the %s theme', (theme
 });
 
 describe('Modal focus ring', () => {
+  it.each([true, false])('is inside a full screen, where the window ends, and outside a smaller panel (high contrast: %s)', (isHighContrast) => {
+    const resolve = createStyleResolver(['Modal/Modal.css'], { queries: { '(forced-colors: active)': isHighContrast } });
+    const { rerender } = render(<Modal isOpen onClose={() => undefined} size="full">Text</Modal>);
+    const offsets = () => {
+      const panel = screen.getByRole('dialog');
+      expect(resolve(panel, 'outline', ['focus', 'focus-visible'])).toContain('--color-border-focus');
+      return [resolve(panel, 'outline-offset', ['focus', 'focus-visible']), resolve(panel, 'outline-offset', ['focus-visible'], '', panel.parentElement as HTMLElement)];
+    };
+    const inside = 'calc(-1 * var(--border-width-focus))';
+    expect(offsets()).toEqual([inside, inside]);
+    rerender(<Modal isOpen onClose={() => undefined} size="medium">Text</Modal>);
+    expect(offsets()).toEqual(['var(--spacing-focus-offset)', 'var(--spacing-focus-offset)']);
+  });
+
   it('shows exactly one ring on its close button, whichever way Button draws its own', () => {
     render(<Modal isOpen onClose={() => undefined}><ModalHeader onClose={() => undefined}>Title</ModalHeader></Modal>);
     const resolve = createStyleResolver(['Button/Button.css', 'Modal/Modal.css']);
