@@ -3,6 +3,8 @@
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
+/* Only what you see can be pressed. A larger area would cover the choice above.
+   In a group, the space between the choices belongs to them. See decision 0062. */
 .superui-radio-v2 {
   display: inline-flex;
   align-items: flex-start;
@@ -10,20 +12,7 @@
   cursor: pointer;
   user-select: none;
   position: relative;
-  isolation: isolate;
-}
-
-/* A see-through layer keeps the clickable area 44px tall. It sits behind the
-   label, so a link in the label still works. */
-.superui-radio-v2::before {
-  content: '';
-  position: absolute;
-  z-index: var(--z-semantic-behind);
-  inset-inline: 0;
-  inset-block-start: 50%;
-  block-size: 100%;
-  min-block-size: var(--size-target-minimum);
-  transform: translateY(-50%);
+  min-block-size: var(--size-control-xxsmall);
 }
 
 .superui-radio-v2--label-start {

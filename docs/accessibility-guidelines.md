@@ -20,7 +20,7 @@ Claude Code must read this document before writing any component. These rules ar
 - Keyboard interaction pattern defined and implemented (tab, enter, space, escape, arrow keys where applicable)
 - Focus visible style using `var(--color-border-focus)` token, minimum 3:1 contrast ratio against adjacent colours
 - Selected and disabled can be told apart in high contrast mode, where the browser removes fills and shadows. Inside `@media (forced-colors: active)`, use `Highlight` and `HighlightText` for selected, and `GrayText` for disabled
-- Touch target minimum size: 44×44px for any interactive element
+- Touch target size: 44×44px for the main actions, and never less than 24px tall. An unseen area may never cover another control. See `decisions/0062-press-only-what-people-see.md`
 
 ---
 
@@ -79,7 +79,7 @@ Before marking a component complete, verify:
 - [ ] Correct ARIA role assigned
 - [ ] All states have aria attributes (not just CSS classes)
 - [ ] `:focus-visible` style uses `var(--color-border-focus)`
-- [ ] Interactive elements meet 44×44px touch target
+- [ ] Main actions meet 44×44px touch target, and nothing is less than 24px tall
 - [ ] Does not rely on colour alone
 - [ ] `prefers-reduced-motion` respected (animations stop)
 - [ ] axe-core passes with zero violations

@@ -307,6 +307,21 @@
   margin-block: calc((var(--typography-scale-paragraph-small-line-height) - var(--typography-scale-paragraph-medium-line-height)) / 2);
 }
 
+/* The whole cell can be pressed. A pinned cell sets its own position. */
+:where(.superui-data-table__selection) {
+  position: relative;
+}
+
+.superui-checkbox.superui-data-table__checkbox {
+  position: static;
+}
+
+.superui-data-table__checkbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
 .superui-data-table--fixed .superui-data-table__tr > .superui-data-table__selection {
   inline-size: auto;
 }

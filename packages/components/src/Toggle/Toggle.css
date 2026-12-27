@@ -5,26 +5,14 @@
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
+/* Only what you see can be pressed. A larger area would cover the choice above. See decision 0062. */
 .superui-toggle {
   display: inline-flex;
   vertical-align: middle;
   align-items: flex-start;
   position: relative;
-  isolation: isolate;
+  min-block-size: var(--size-control-xxsmall);
   cursor: pointer;
-}
-
-/* A see-through layer keeps the clickable area 44px tall. It sits behind the
-   label, so a link in the label still works. */
-.superui-toggle::before {
-  content: '';
-  position: absolute;
-  z-index: var(--z-semantic-behind);
-  inset-inline: 0;
-  inset-block-start: 50%;
-  block-size: 100%;
-  min-block-size: var(--size-target-minimum);
-  transform: translateY(-50%);
 }
 
 .superui-toggle.superui-toggle--disabled {

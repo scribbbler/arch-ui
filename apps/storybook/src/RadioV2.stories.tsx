@@ -90,3 +90,15 @@ export const Error: Story = {
 export const LabelOnTop: Story = {
   args: { value: 'email', name: 'top', labelPlacement: 'top', label: 'Email', description: 'We reply in a day' },
 };
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  args: { value: 'email' },
+  render: () => (
+    <Stack role="radiogroup" aria-label="Contact">
+      <RadioV2 name="contact" value="email" label="Email" />
+      <RadioV2 name="contact" value="phone" label="Phone" />
+      <RadioV2 name="contact" value="post" label="Post" />
+    </Stack>
+  ),
+};

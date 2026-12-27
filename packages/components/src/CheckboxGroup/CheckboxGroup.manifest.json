@@ -101,6 +101,7 @@
     "spacing-component-lg",
     "spacing-component-md",
     "typography-emphasis-medium",
-    "typography-scale-paragraph-medium-font-size"
+    "typography-scale-paragraph-medium-font-size",
+    "z-semantic-behind"
   ]
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Toggle, FormControl } from '@superuikit/components';
+import { Toggle, FormControl, Stack } from '@superuikit/components';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 
@@ -95,4 +95,15 @@ export const LabelFirst: Story = { args: { labelPlacement: 'start', fullWidth: t
 
 export const WithIcons: Story = {
   args: { onIcon: <CheckIcon />, offIcon: <CloseIcon />, defaultChecked: true, children: 'Notifications' },
+};
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  render: () => (
+    <Stack>
+      <Toggle size="xs">Email</Toggle>
+      <Toggle size="xs">Phone</Toggle>
+      <Toggle size="xs">Post</Toggle>
+    </Stack>
+  ),
 };

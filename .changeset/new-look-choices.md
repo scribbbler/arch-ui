@@ -12,5 +12,4 @@
 - `Slider` sets `--superui-slider-progress` on its input, from 0 to 1.
 - `Toggle`: when it is on, the track has the accent color. It now also works in right-to-left pages.
 - `CheckboxGroup`: its checkboxes now look disabled when the group is.
-- `Checkbox`, `Radio` and `Toggle` have a clickable area at least 44px tall.
 - `Checkbox`, `Radio`, `Toggle` and `Slider` show their state in high contrast mode.
