@@ -248,9 +248,9 @@ export const SizeLarge: Story = {
 
 /* ─── Groups, pictures, long lists ───────────────────────────────────────────── */
 
-const swatch = (
+const swatch = (color: string) => (
   <svg viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10" fill="currentColor" />
+    <circle cx="12" cy="12" r="10" fill={`var(--color-${color})`} />
   </svg>
 );
 
@@ -259,9 +259,9 @@ export const GroupsAndPictures: Story = {
     'aria-label': 'Color',
     placeholder: 'Search for a color',
     options: [
-      { id: 'coral', label: 'Coral', group: 'Warm', description: 'Pale orange', media: swatch },
-      { id: 'amber', label: 'Amber', group: 'Warm', description: 'Dark yellow', media: swatch },
-      { id: 'teal', label: 'Teal', group: 'Cool', description: 'Blue and green', media: swatch },
+      { id: 'coral', label: 'Coral', group: 'Warm', description: 'Orange', media: swatch('orange-400') },
+      { id: 'amber', label: 'Amber', group: 'Warm', description: 'Dark yellow', media: swatch('yellow-400') },
+      { id: 'teal', label: 'Teal', group: 'Cool', description: 'Blue and green', media: swatch('teal-500') },
     ],
   },
 };
