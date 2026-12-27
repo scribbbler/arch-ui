@@ -26,6 +26,14 @@ describe('Timepicker styles', () => {
     expect(resolveStyle(field, 'outline')).toBe(ring);
   });
 
+  it('has a list with the corners of the other lists', async () => {
+    render(<Timepicker aria-label="Field" />);
+    await userEvent.click(screen.getByRole('combobox'));
+    expect(resolveStyle(screen.getByRole('listbox').closest('.superui-timepicker__dropdown') as Element, 'border-radius')).toBe(
+      'var(--radius-component-lg)'
+    );
+  });
+
   it('shows no ring after a choice with the mouse', async () => {
     const user = userEvent.setup();
     render(<Timepicker aria-label="Field" />);
