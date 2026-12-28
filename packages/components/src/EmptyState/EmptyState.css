@@ -1,5 +1,5 @@
 /* EmptyState — Super UI component styles
-   Heading and Paragraph set the text. */
+   Heading and Paragraph set the text. The size of the illustration is in illustration-slot. */
 
 .superui-empty-state {
   display: flex;
@@ -13,43 +13,6 @@
 
 .superui-empty-state--small {
   padding: var(--spacing-component-xlarge) var(--spacing-component-large);
-}
-
-/* ─── Icon ───────────────────────────────────────────────────────────────────── */
-
-.superui-empty-state__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  inline-size: var(--size-media-large);
-  block-size: var(--size-media-large);
-  border-radius: var(--radius-component-full);
-  background-color: var(--empty-state-icon-bg);
-  color: var(--color-icon-default);
-}
-
-.superui-empty-state__icon > svg {
-  inline-size: var(--size-icon-xlarge);
-  block-size: var(--size-icon-xlarge);
-}
-
-.superui-empty-state--small .superui-empty-state__icon {
-  inline-size: var(--size-media-medium);
-  block-size: var(--size-media-medium);
-}
-
-.superui-empty-state--small .superui-empty-state__icon > svg {
-  inline-size: var(--size-icon-large);
-  block-size: var(--size-icon-large);
-}
-
-.superui-empty-state--all-done .superui-empty-state__icon {
-  color: var(--color-icon-success);
-}
-
-.superui-empty-state--error .superui-empty-state__icon {
-  color: var(--color-icon-danger);
 }
 
 /* ─── Text and buttons ───────────────────────────────────────────────────────── */
@@ -76,16 +39,6 @@
 
 /* ─── Loading ────────────────────────────────────────────────────────────────── */
 /* An empty line of text sets the height. Two classes, to win over the sizes of Skeleton. */
-
-.superui-empty-state .superui-empty-state__icon-placeholder {
-  inline-size: var(--size-media-large);
-  block-size: var(--size-media-large);
-}
-
-.superui-empty-state--small .superui-empty-state__icon-placeholder {
-  inline-size: var(--size-media-medium);
-  block-size: var(--size-media-medium);
-}
 
 .superui-empty-state .superui-empty-state__title-placeholder::before,
 .superui-empty-state .superui-empty-state__description-placeholder::before {

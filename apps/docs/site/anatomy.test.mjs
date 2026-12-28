@@ -234,6 +234,7 @@ test('the table has the parts of all drawings in the order people see them', () 
       'Heading area',
       'Picture',
       'Icon',
+      'Badge',
       'Title',
       'Body',
       'Button area',

@@ -46,7 +46,7 @@ AiFeedback — Thumbs up and down for an answer, with an optional comment.
 AiMessage — One question or answer, in any state: thinking, streaming, done, stopped, failed, unsure, cannotHelp. Also AiLabel, the word AI. Pass text or React content, never HTML from a model.
 AiPrompt — The message box, with Send and Stop. Also AiSuggestions, questions people can press.
 AiSource — A named source in a sentence. Also AiSourceList, and isSafeAiLink to check links from a model.
-Alert — An inline feedback message for communicating status or important information.
+Alert — An inline feedback message for communicating status or important information. An illustration can take the place of its icon.
 Announcer — Says a short update to people who use a screen reader, with announce() or useAnnouncer(). Shows nothing on screen.
 AppNavBar — Top-level application navigation bar with a second level, a menu for phones and a menu for the person who is signed in.
 AppProvider — One wrapper around an app for theme, accent, density, words and layers. Use ThemeProvider for one section.
@@ -55,7 +55,7 @@ AspectRatioBox — A container that maintains a fixed aspect ratio regardless of
 Avatar — A person's picture, or their initials, or an icon when there is no name.
 AvatarGroup — Wraps multiple Avatar components in a horizontal stack with overlap and overflow count.
 Badge — An inline label for status, count, or categorical information. max cuts large numbers, label gives them words.
-Banner — A full-width top-of-page announcement bar.
+Banner — A full-width top-of-page announcement bar. An illustration or a picture can take the place of its icon.
 BottomNavigation — Mobile bottom tab bar navigation for switching between top-level views.
 Box — Generic container with token-based styling props. isContainer makes things inside follow its width.
 Breadcrumbs — An ordered list of links showing the user's location in a hierarchy.
@@ -63,7 +63,7 @@ Button — A button in several kinds, sizes and shapes, with a loading state. Fo
 ButtonDock — A bar at the bottom of the screen for the main and secondary actions, with room for a short note above them.
 ButtonGroup — A group of buttons to pick one (radio), pick several (checkbox), or just press. overflow="wrap" or "scroll" when they may not fit.
 ButtonTimed — A Button with a built-in countdown. Set moreTime to let people add seconds, and isPaused to stop the clock.
-Card — A surface container for grouping related content with optional clickability. CardMedia puts a picture above or beside the text, backgroundImage behind it. linkComponent takes the link of a router.
+Card — One topic from four parts: CardHeader (eyebrow, logo, heading, amount, paragraph, illustration, onClose), CardMedia, CardBody and CardFooter. CardMedia goes above, between, under or beside the text, backgroundImage behind it. clickable makes the whole card a link or button and keeps the buttons in it, isSelected is for any number of cards, isLoading shows shapes. CardFeed lists cards without boxes. linkComponent takes the link of a router.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.
 Charts — Accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart, TreemapChart, SankeyChart (flows), RankingChart (places over time). Each has a title, a summary and a table view.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
@@ -74,13 +74,13 @@ Combobox — A field with a list to search and choose from. Takes one choice or 
 CountryPicker — A field for a country, with a list to search. Names in any language; the value is a two-letter code.
 DataTable — A table people can sort, search, filter, select from and act on. Has pages, pinned and resizable columns, and stays quick with thousands of rows.
 Datepicker — A field for a date, with a calendar that opens. DateRangePicker is for a start and an end.
-Dialog — A lightweight confirmation dialog for simple confirm/cancel actions.
+Dialog — A lightweight confirmation dialog for simple confirm/cancel actions. It can have an illustration, an icon or a picture above the title.
 Display — Large display text for hero sections and visual emphasis.
 Divider — A thin or thick line with an optional label.
 DndList — A list people reorder by dragging (mouse, touch, pen), arrow keys or move buttons.
 Drawer — A panel that slides in from a configurable side of the screen.
 DurationPicker — A field for a length of time, such as 1 hour and 30 minutes. The value is in minutes.
-EmptyState — Fills the place where content would be, with an icon, a title, a short text and buttons. Kinds: firstUse, allDone, notFound, error.
+EmptyState — Fills the place where content would be, with a badge illustration, a title, a short text and buttons. Kinds: firstUse, allDone, notFound, error.
 FileUpload — An area to drop or choose files, with a list that shows progress, errors, retry, remove and pictures. useFileUploads keeps the list. The app sends the files.
 FileUploaderBasic — A simple single file upload button.
 FlexGrid — Items of the same size with even space, or items with a span of 12.

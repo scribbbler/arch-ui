@@ -92,6 +92,15 @@
       "type": "ReactNode",
       "description": "An icon above the title. Decorative."
     },
+    "illustration": {
+      "type": "ReactNode",
+      "description": "A badge illustration above the title, instead of the icon: any SVG or image. Decorative, unless it has an alt or aria-label."
+    },
+    "illustrationSize": {
+      "type": "'medium' | 'large' | 'xlarge'",
+      "default": "large",
+      "description": "How large the illustration is: 56, 64 or 80px."
+    },
     "picture": {
       "type": "ReactNode",
       "description": "A picture at the top, from edge to edge. An img fills the space and is cropped to fit."
@@ -139,8 +148,8 @@
   "tokens": [
     "border-width-default",
     "border-width-focus",
-    "color-action-secondary",
     "color-background-overlay",
+    "color-action-secondary",
     "color-border-focus",
     "color-feedback-danger-bg",
     "color-text-danger",

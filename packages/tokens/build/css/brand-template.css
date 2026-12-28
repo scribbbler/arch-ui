@@ -279,6 +279,8 @@
   /* --size-overlay-height-full: var(--size-screen-100); */
   /* --size-overlay-reach: var(--size-screen-beyond); */
   /* --size-blur-surface: var(--size-16); */
+  /* --size-picture-small: var(--size-160); */
+  /* --size-picture-large: var(--size-240); */
   /* --spacing-layout-page-gutter: var(--spacing-16); */
   /* --spacing-layout-content-gap: var(--spacing-24); */
   /* --spacing-layout-edge: var(--spacing-40); */

@@ -1,11 +1,8 @@
 import React, { forwardRef, useEffect, useRef } from 'react';
-import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
-import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
-import { InboxIcon } from '@superuikit/icons/InboxIcon';
-import { SearchOffIcon } from '@superuikit/icons/SearchOffIcon';
 import { useAnnouncer } from '../announcer';
 import { Heading } from '../Heading';
 import { Paragraph } from '../Paragraph';
+import { IllustrationSlot } from '../illustration-slot/IllustrationSlot';
 import { Skeleton } from '../Skeleton';
 import { VisuallyHidden } from '../VisuallyHidden';
 import { useWords } from '../Locale/useWords';
@@ -24,10 +21,13 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   description?: React.ReactNode;
   /** One button, or two next to each other. */
   action?: React.ReactNode;
-  /** Why it is empty. Sets the icon, and whether it is announced. Defaults to 'firstUse'. */
+  /** Why it is empty. Decides whether it is announced. Defaults to 'firstUse'. */
   kind?: EmptyStateKind;
-  /** Replaces the icon of the kind. `null` shows none. */
-  icon?: React.ReactNode;
+  /**
+   * A badge illustration above the title: any SVG or image. It is 64px, or 48px when small.
+   * Without one, there are only words and buttons.
+   */
+  illustration?: React.ReactNode;
   /** The heading level in the page outline. Defaults to 2. */
   level?: 1 | 2 | 3 | 4 | 5 | 6;
   /** 'large' for a page or its main area, 'small' inside a card, panel or list. Defaults to 'large'. */
@@ -43,13 +43,6 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   labels?: Partial<EmptyStateLabels>;
 }
 
-const ICONS: Record<EmptyStateKind, React.ReactNode> = {
-  firstUse: <InboxIcon />,
-  allDone: <CheckCircleIcon filled />,
-  notFound: <SearchOffIcon />,
-  error: <ErrorIcon filled />,
-};
-
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
@@ -59,6 +52,7 @@ const ICONS: Record<EmptyStateKind, React.ReactNode> = {
  *
  * @example
  * <EmptyState
+ *   illustration={<img src="/folder.svg" alt="" />}
  *   title="No files yet"
  *   description="Upload a file to find it here."
  *   action={<Button>Upload a file</Button>}
@@ -70,7 +64,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptySta
     description,
     action,
     kind = 'firstUse',
-    icon: iconProp,
+    illustration,
     level = 2,
     size = 'large',
     isLoading = false,
@@ -81,7 +75,6 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptySta
   },
   ref
 ) {
-  const icon = iconProp === undefined ? ICONS[kind] : iconProp;
   const { loading } = useWords('emptyState', DEFAULT_LABELS, labels);
   const announce = useAnnouncer();
   const textRef = useRef<HTMLDivElement>(null);
@@ -99,18 +92,20 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptySta
   const classes = [
     'superui-empty-state',
     `superui-empty-state--${size}`,
-    kind === 'allDone' && 'superui-empty-state--all-done',
-    kind === 'error' && 'superui-empty-state--error',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
+  const picture = illustration != null && illustration !== false && (
+    <IllustrationSlot size={size === 'small' ? 'small' : 'large'} isLoading={isLoading}>{illustration}</IllustrationSlot>
+  );
+
   if (isLoading) {
     return (
       <div {...rest} ref={ref} className={classes} aria-busy>
         <VisuallyHidden>{loading}</VisuallyHidden>
-        {icon !== null && <Skeleton variant="circular" className="superui-empty-state__icon-placeholder" />}
+        {picture}
         <div className="superui-empty-state__text">
           <Skeleton className="superui-empty-state__title-placeholder" />
           <Skeleton className="superui-empty-state__description-placeholder" />
@@ -121,11 +116,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptySta
 
   return (
     <div {...rest} ref={ref} className={classes}>
-      {icon !== null && (
-        <div className="superui-empty-state__icon" aria-hidden="true">
-          {icon}
-        </div>
-      )}
+      {picture}
       <div ref={textRef} className="superui-empty-state__text">
         <Heading level={level} size={size === 'small' ? 'xsmall' : 'small'}>
           {title}

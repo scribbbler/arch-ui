@@ -96,5 +96,5 @@ export function RepairGuide() {
 | `CardMedia` | From `alt` |
 | Icons | Silent, until you set `aria-label` |
 | Charts | From `title` and `summary` |
-| `Banner` | From the `alt` of the `<img>` in `picture` |
-| `EmptyState` | From its title. The icon is always silent. |
+| `Banner` | From the `alt` of the `<img>` in `picture`. A badge is silent, like in an alert. |
+| `EmptyState`, `Alert`, `Dialog` | From their words. A badge is silent, unless it has an `alt` or `aria-label`. |

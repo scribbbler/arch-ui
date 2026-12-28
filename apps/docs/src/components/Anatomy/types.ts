@@ -81,6 +81,8 @@ export type Measure = {
 
 /** How a component with its numbers is drawn. */
 interface MeasuredDrawing {
+  /** The components whose CSS has the numbers, such as `Input, Button`, when they aren't those of the page. */
+  from?: string;
   width?: AnatomyDrawing['width'];
   /** The same for all sizes, so people see which one is larger. */
   scale: 'half' | 'real' | 'medium' | 'large' | 'xlarge';
@@ -114,8 +116,6 @@ export interface Size {
 export interface SizeDrawing extends MeasuredDrawing {
   /** From small to large. The page, the pictures and the table all take the names from here. */
   sizes: Size[];
-  /** The components whose CSS has the numbers, such as `Input, Button`, when they aren't those of the page. */
-  from?: string;
   /** The component in one size, in the row of all sizes. */
   sample: (size: Size) => ReactElement;
   /** Writes the name above each one in that row, for a component that can't show it by itself. */

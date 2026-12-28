@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from '../../../../packages/components/src/Box';
-import { Card, CardBody, CardHeader, CardMedia } from '../../../../packages/components/src/Card';
+import { Card, CardHeader, CardMedia } from '../../../../packages/components/src/Card';
 import { Label } from '../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import type { Pair } from '../components/Pairs';
@@ -11,8 +11,7 @@ function Trip(): React.ReactElement {
   return (
     <Card>
       <CardMedia src={useLake()} alt="" />
-      <CardHeader>Five quiet lakes</CardHeader>
-      <CardBody>By train, 2 days</CardBody>
+      <CardHeader heading="Five quiet lakes" paragraph="By train, 2 days" />
     </Card>
   );
 }

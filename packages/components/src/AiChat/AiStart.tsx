@@ -40,7 +40,6 @@ const AiStart = forwardRef<HTMLDivElement, AiStartProps>(function AiStart(
     <div {...rest} ref={ref} className={['superui-ai-start', className].filter(Boolean).join(' ')}>
       <AiLabel className="superui-ai-start__label">{words.ai}</AiLabel>
       <EmptyState
-        icon={null}
         level={level}
         title={title}
         description={description}

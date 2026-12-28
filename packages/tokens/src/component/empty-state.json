@@ -1,9 +1,5 @@
 {
   "empty-state": {
-    "icon-bg": {
-      "$value": "{color.background.subtle}",
-      "$type": "color"
-    },
     "text-width": {
       "$value": "{size.overlay.small}",
       "$type": "dimension"

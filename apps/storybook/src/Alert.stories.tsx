@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Alert } from '@superuikit/components';
 import { StarIcon } from '@superuikit/icons/StarIcon';
+import { BadgePlaceholder } from './Placeholder';
 
 const meta = {
   title: 'Messaging/Alert',
@@ -75,3 +76,15 @@ export const WithActions: Story = {
 };
 
 export const Strong: Story = { args: { ...WithActions.args, emphasis: 'strong' } };
+
+export const WithIllustration: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-large)' }}>
+      {(['soft', 'strong'] as const).flatMap((emphasis) =>
+        (['info', 'success', 'warning', 'danger'] as const).map((variant) => (
+          <Alert key={emphasis + variant} illustration={<BadgePlaceholder />} emphasis={emphasis} variant={variant} title={variant} description="Message with a badge." onClose={() => {}} />
+        ))
+      )}
+    </div>
+  ),
+};

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button, Card, EmptyState } from '@superuikit/components';
-import { PaletteIcon } from '@superuikit/icons/PaletteIcon';
+import { BadgePlaceholder } from './Placeholder';
 
 const meta = {
   title: 'Indicators and Status/EmptyState',
@@ -58,6 +58,8 @@ export const Small: Story = {
   ),
 };
 
-export const OwnIcon: Story = { args: { icon: <PaletteIcon /> } };
+export const WithIllustration: Story = { args: { illustration: <BadgePlaceholder /> } };
 
-export const Loading: Story = { args: { isLoading: true } };
+export const SmallWithIllustration: Story = { args: { size: 'small', illustration: <BadgePlaceholder /> } };
+
+export const Loading: Story = { args: { isLoading: true, illustration: <BadgePlaceholder /> } };

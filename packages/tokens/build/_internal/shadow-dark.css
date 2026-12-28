@@ -537,6 +537,8 @@
   --size-overlay-height-full: var(--size-screen-100);
   --size-overlay-reach: var(--size-screen-beyond);
   --size-blur-surface: var(--size-16);
+  --size-picture-small: var(--size-160);
+  --size-picture-large: var(--size-240);
   --spacing-0: 0px;
   --spacing-1: 1px;
   --spacing-2: 2px;

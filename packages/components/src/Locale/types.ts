@@ -12,6 +12,7 @@ import type { BottomNavigationLabels } from '../BottomNavigation/BottomNavigatio
 import type { BreadcrumbsWords } from '../Breadcrumbs/Breadcrumbs.labels';
 import type { ButtonTimedLabels } from '../ButtonTimed/ButtonTimed.labels';
 import type { CalendarLabels } from '../Calendar/Calendar.labels';
+import type { CardLabels } from '../Card/Card.labels';
 import type { CarouselLabels } from '../Carousel/Carousel.labels';
 import type { ChartLabels } from '../Charts/Charts.labels';
 import type { ComboboxWords } from '../Combobox/Combobox.labels';
@@ -105,6 +106,8 @@ export interface Locale {
   buttonTimed: ButtonTimedLabels;
   /** Also for the calendar of `Datepicker` and `DateRangePicker`. */
   calendar: CalendarLabels;
+  /** For `CardHeader` and `CardMedia`. */
+  card: CardLabels;
   carousel: CarouselLabels;
   /** For every chart. */
   charts: ChartLabels;

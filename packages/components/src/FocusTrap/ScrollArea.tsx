@@ -4,7 +4,7 @@ import { getFocusableElements } from './overlay';
 /**
  * ScrollArea
  *
- * A div for overlay content that can scroll. It is a tab stop only while its
+ * A div for the content of an overlay or a card that can scroll. It is a tab stop only while its
  * content is cut off and nothing inside it can take focus, because then the
  * keyboard has no other way to scroll it. Not part of the public API.
  */
@@ -20,7 +20,8 @@ const ScrollArea = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
 
       const update = () =>
         setIsTabStop(
-          element.scrollHeight > element.clientHeight && getFocusableElements(element).length === 0
+          (element.scrollHeight > element.clientHeight || element.scrollWidth > element.clientWidth) &&
+            getFocusableElements(element).length === 0
         );
       update();
 

@@ -5,6 +5,7 @@ import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
+import { IllustrationSlot } from '../illustration-slot/IllustrationSlot';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type BannerLabels } from './Banner.labels';
 import './Banner.css';
@@ -27,6 +28,12 @@ export interface BannerProps {
    * When undefined, the default icon for the variant is used.
    */
   icon?: React.ReactNode;
+  /**
+   * A badge illustration instead of the icon, such as one for the status: any SVG or image. It is
+   * 40px, in the middle beside the text. On the strong look it keeps its own colors, and gets a
+   * thin edge in the color of the text. It is decorative, unless it has an `alt` or `aria-label`.
+   */
+  illustration?: React.ReactNode;
   /** A small picture at the start, instead of the icon. An <img> needs an `alt`. */
   picture?: React.ReactNode;
   /** Text for an inline action button rendered alongside the message. */
@@ -77,6 +84,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     title,
     children,
     icon,
+    illustration,
     picture,
     actionText,
     onAction,
@@ -118,6 +126,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     'superui-banner',
     `superui-banner--${variant}`,
     emphasis === 'strong' && 'superui-banner--strong',
+    illustration && !picture && 'superui-banner--illustrated',
     className,
   ]
     .filter(Boolean)
@@ -126,7 +135,12 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   return (
     <div ref={ref} role={role} className={classes}>
       {picture && <div className="superui-banner__picture">{picture}</div>}
-      {!picture && resolvedIcon !== null && (
+      {!picture && illustration && (
+        <IllustrationSlot size="xsmall" hasEdge={emphasis === 'strong'} className="superui-banner__illustration">
+          {illustration}
+        </IllustrationSlot>
+      )}
+      {!picture && !illustration && resolvedIcon !== null && (
         <span className="superui-banner__icon" aria-hidden="true">
           {resolvedIcon}
         </span>

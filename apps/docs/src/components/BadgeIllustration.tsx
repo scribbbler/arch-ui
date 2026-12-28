@@ -9,6 +9,9 @@ export type BadgeIllustrationSize = 40 | 48 | 56 | 64 | 80 | 96;
 const badges = data as { hasDrawings: boolean; pictures: string[]; status: string[] };
 export const { hasDrawings, pictures, status } = badges;
 
+/** The sign in these drawings is a hole, so the color behind them shows through. */
+const WITH_HOLES = ['information'];
+
 /** A badge illustration, or a gray shape in its place. The words beside it say the same, so nobody hears about it. */
 export function BadgeIllustration({ name, size = 48, className }: {
   name: string;
@@ -26,7 +29,9 @@ export function BadgeIllustration({ name, size = 48, className }: {
       </svg>
     );
   return (
-    <span className={`${classes} docs-badge-illustration--drawing`}>
+    <span
+      className={[classes, 'docs-badge-illustration--drawing', WITH_HOLES.includes(name) && 'docs-badge-illustration--round-back'].filter(Boolean).join(' ')}
+    >
       <img src={address} width={size} height={size} alt="" />
     </span>
   );

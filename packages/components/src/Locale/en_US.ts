@@ -12,6 +12,7 @@ import { DEFAULT_LABELS as bottomNavigation } from '../BottomNavigation/BottomNa
 import { BREADCRUMBS_WORDS as breadcrumbs } from '../Breadcrumbs/Breadcrumbs.labels';
 import { DEFAULT_LABELS as buttonTimed } from '../ButtonTimed/ButtonTimed.labels';
 import { DEFAULT_CALENDAR_LABELS as calendar } from '../Calendar/Calendar.labels';
+import { DEFAULT_LABELS as card } from '../Card/Card.labels';
 import { DEFAULT_LABELS as carousel } from '../Carousel/Carousel.labels';
 import { DEFAULT_CHART_LABELS as charts } from '../Charts/Charts.labels';
 import { COMBOBOX_WORDS as combobox } from '../Combobox/Combobox.labels';
@@ -96,6 +97,7 @@ const en_US: Locale = {
   breadcrumbs,
   buttonTimed,
   calendar,
+  card,
   carousel,
   charts,
   combobox,

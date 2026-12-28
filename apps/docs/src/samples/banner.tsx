@@ -10,6 +10,7 @@ import { Label } from '../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
 import { nothing } from '../components/Anatomy/types';
+import { ExampleBadge } from '../components/ExampleBadge';
 import ExamplePicture from '../components/ExamplePicture';
 
 /** A banner that people can close, and bring back here. */
@@ -30,6 +31,29 @@ export const ClosedOnMonday = () => (
     You can still place orders. We send them on Tuesday.
   </Hideable>
 );
+
+const TYPES = [
+  { variant: 'info', badge: 'information', title: 'Version 2 is here', children: 'It opens faster.' },
+  { variant: 'success', badge: 'success', title: 'All files are saved', children: 'You can close this page.' },
+  { variant: 'warning', badge: 'warning', title: 'Plan ends soon', children: 'Renew it by May 2.' },
+  { variant: 'danger', badge: 'error', title: 'Payment failed', children: 'Use another card.' },
+] as const;
+
+const showBadges = (emphasis: 'soft' | 'strong') => (
+  <ExamplePicture label={`An info, a success, a warning and a danger banner, each with its own badge, in the ${emphasis} look`}>
+    <Stack gap="spacing-component-small">
+      {TYPES.map(({ badge, ...banner }) => (
+        <Banner key={badge} {...banner} emphasis={emphasis} illustration={<ExampleBadge name={badge} size={40} />} />
+      ))}
+    </Stack>
+  </ExamplePicture>
+);
+
+/** All types with the badge of their status. */
+export const StatusBadges = [
+  { name: 'Soft', sample: showBadges('soft') },
+  { name: 'Strong', sample: showBadges('strong') },
+];
 
 /* In the table of types. A real banner would be read aloud. */
 const inTable = (label: string, variant: BannerProps['variant'], words: string) => () => (
@@ -60,6 +84,17 @@ export const TwoActions = () => (
     actionPlacement="below"
   >
     You keep all your files when you renew.
+  </Banner>
+);
+
+export const WithBadge = () => (
+  <Banner
+    illustration={<ExampleBadge name="gift" size={40} />}
+    title="You can now share a folder"
+    actionText="Try it"
+    onAction={nothing}
+  >
+    Open a folder and press Share.
   </Banner>
 );
 

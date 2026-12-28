@@ -9,6 +9,7 @@ import { Radio } from '../../../../packages/components/src/Radio';
 import { RadioGroup } from '../../../../packages/components/src/RadioGroup';
 import { Stack } from '../../../../packages/components/src/Stack';
 import { nothing } from '../components/Anatomy/types';
+import { ExampleBadge } from '../components/ExampleBadge';
 import ExamplePicture from '../components/ExamplePicture';
 
 export const Declined = () => (
@@ -22,6 +23,39 @@ export const Declined = () => (
     onSecondaryAction={nothing}
   />
 );
+
+export const WithBadge = () => (
+  <Alert
+    illustration={<ExampleBadge name="gift" size={40} />}
+    title="You can now share a folder"
+    description="Open a folder and press Share."
+    actionText="Try it"
+    onAction={nothing}
+  />
+);
+
+const TYPES = [
+  { variant: 'info', badge: 'information', title: 'Version 2 is here', description: 'It opens faster.' },
+  { variant: 'success', badge: 'success', title: 'Order placed', description: 'It arrives on Friday.' },
+  { variant: 'warning', badge: 'warning', title: 'Plan ends soon', description: 'Renew it by May 2.' },
+  { variant: 'danger', badge: 'error', title: 'Payment failed', description: 'Use another card.' },
+] as const;
+
+const showBadges = (emphasis: 'soft' | 'strong') => (
+  <ExamplePicture label={`An info, a success, a warning and a danger alert, each with its own badge, in the ${emphasis} look`}>
+    <Stack gap="spacing-component-small">
+      {TYPES.map(({ badge, ...alert }) => (
+        <Alert key={badge} {...alert} emphasis={emphasis} illustration={<ExampleBadge name={badge} size={40} />} />
+      ))}
+    </Stack>
+  </ExamplePicture>
+);
+
+/** All types with the badge of their status. */
+export const StatusBadges = [
+  { name: 'Soft', sample: showBadges('soft') },
+  { name: 'Strong', sample: showBadges('strong') },
+];
 
 /* In the table of types. A real alert would be read aloud. */
 const inTable = (label: string, variant: AlertProps['variant'], title: string) => () => (

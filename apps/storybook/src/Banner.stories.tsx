@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Banner } from '@superuikit/components';
+import { BadgePlaceholder } from './Placeholder';
 
 const meta = {
   title: 'Messaging/Banner',
@@ -72,4 +73,16 @@ export const Accessibility: Story = {
 
 export const Strong: Story = {
   args: { variant: 'warning', emphasis: 'strong', title: 'The office is closed on Monday', children: 'We are putting in new desks.', actionText: 'See dates', onAction: () => {}, secondaryActionText: 'Hide', onSecondaryAction: () => {}, actionPlacement: 'below' },
+};
+
+export const WithIllustration: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-large)' }}>
+      {(['soft', 'strong'] as const).flatMap((emphasis) =>
+        (['info', 'success', 'warning', 'danger'] as const).map((variant) => (
+          <Banner key={emphasis + variant} illustration={<BadgePlaceholder />} emphasis={emphasis} variant={variant} title={variant} onClose={() => {}}>Message with a badge.</Banner>
+        ))
+      )}
+    </div>
+  ),
 };

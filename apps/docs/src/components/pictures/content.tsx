@@ -46,6 +46,7 @@ import { Tabs } from '../../../../../packages/components/src/Tabs';
 import { Tag } from '../../../../../packages/components/src/Tag';
 import { TreeView } from '../../../../../packages/components/src/TreeView';
 import { PictureMap } from '../../../../../packages/components/src/test-utils/PictureMap';
+import { ExampleBadge } from '../ExampleBadge';
 import { nothing, type Pictures } from './types';
 
 const block = <Box className="docs-picture__block" background="color-background-inverse" radius="radius-component-small" />;
@@ -115,8 +116,11 @@ export const content: Pictures = {
   card: {
     show: () => (
       <Card>
-        <CardHeader>Team meeting</CardHeader>
-        <CardBody>Friday, 10 AM. Bring your questions.</CardBody>
+        <CardHeader
+          heading="Team meeting"
+          paragraph="Friday, 10 AM"
+          illustration={<ExampleBadge name="calendar" size={56} />}
+        />
       </Card>
     ),
   },

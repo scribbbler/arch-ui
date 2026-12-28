@@ -13,7 +13,7 @@
       "Danger and warning alerts use role='alert' (assertive, interrupts screen readers).",
       "Success and info alerts use role='status' (polite, waits for idle).",
       "When onClose is provided, a dismiss button is rendered with an accessible label.",
-      "The icon is aria-hidden — decorative only.",
+      "The icon is aria-hidden — decorative only. So is the illustration, unless it has an alt or aria-label of its own.",
       "Default icons are filled Material Symbols with a different shape for each variant, so the variant does not depend on colour or fill alone.",
       "Title is bold and rendered as a strong element."
     ]
@@ -75,6 +75,11 @@
       "default": "variant default icon",
       "description": "Override the default variant icon. Pass null to suppress. An icon you pass in keeps its own size."
     },
+    "illustration": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "A badge illustration instead of the icon, such as one for the status: any SVG or image, 40px, in the middle beside the text. On the strong look it keeps its own colors, and gets a thin edge in the color of the text."
+    },
     "labels": {
       "type": "Partial<AlertLabels>",
       "default": "{ dismiss: 'Close' }",
@@ -88,6 +93,7 @@
   },
   "usage": {
     "do": [
+      "Use the icon by default. Use a badge illustration when the alert stands alone and people should notice it.",
       "Use 'danger' for errors or destructive consequences.",
       "Use 'warning' for non-critical cautions that require attention.",
       "Use 'success' for confirmations of completed actions.",
@@ -95,6 +101,7 @@
       "Always include a title or description — never an empty alert."
     ],
     "dont": [
+      "Do not mix icons and badge illustrations in one place.",
       "Do not use Alert for transient notifications — use Toast instead.",
       "Do not use 'danger' for general information.",
       "Do not place multiple alerts on a page when one summary would suffice."
@@ -128,10 +135,7 @@
     "color-feedback-warning-border",
     "color-feedback-warning-strong",
     "color-feedback-warning-strong-text",
-    "color-icon-danger",
-    "color-icon-info",
-    "color-icon-success",
-    "color-icon-warning",
+    "color-icon-default",
     "color-text-default",
     "size-container-xsmall",
     "size-icon-large",

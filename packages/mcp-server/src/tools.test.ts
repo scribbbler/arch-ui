@@ -53,7 +53,7 @@ describe('validate_usage', () => {
   });
 
   it('says so when it knows a part but not its props', () => {
-    const { valid, warnings } = validate('CardHeader', { anything: true });
+    const { valid, warnings } = validate('ListItem', { anything: true });
     expect(valid).toBe(true);
     expect(warnings).toEqual([expect.stringContaining("weren't checked")]);
   });

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MailIcon } from '@superuikit/icons/MailIcon';
+import { BadgePlaceholder } from './Placeholder';
 import { Button, Dialog } from '@superuikit/components';
 
 function DialogDemo(props: React.ComponentProps<typeof Dialog>) {
@@ -75,4 +76,8 @@ export const AtTheBottom: Story = {
 
 export const WithIcon: Story = {
   args: { ...base, title: 'Check your email', children: 'We sent you a link to sign in.', icon: <MailIcon />, showCancel: false, confirmLabel: 'Got it', size: 'small' },
+};
+
+export const WithIllustration: Story = {
+  args: { ...base, title: 'Check your email', children: 'We sent you a link to sign in.', illustration: <BadgePlaceholder />, showCancel: false, confirmLabel: 'Got it', size: 'small' },
 };

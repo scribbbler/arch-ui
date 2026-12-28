@@ -41,6 +41,10 @@
       "default": "variant default icon",
       "description": "Override the default variant icon. Pass null to hide the icon."
     },
+    "illustration": {
+      "type": "ReactNode",
+      "description": "A badge illustration instead of the icon, such as one for the status: any SVG or image, 40px, in the middle beside the text. On the strong look it keeps its own colors, and gets a thin edge in the color of the text."
+    },
     "picture": {
       "type": "ReactNode",
       "description": "A small picture at the start, instead of the icon. An <img> needs an alt."
@@ -85,12 +89,14 @@
   },
   "usage": {
     "do": [
+      "Use the icon by default. Use a badge illustration when the banner stands alone and people should notice it.",
       "Place at the top of the page it is about, under the navigation. For a message about the whole product, use SystemBanner.",
       "Keep banner content brief — one or two sentences at most.",
       "Use 'danger' for maintenance windows or breaking issues.",
       "Use 'info' for news about the page. For a promotion, use MessageCard."
     ],
     "dont": [
+      "Do not mix icons and badge illustrations in one place.",
       "Do not use Banner for form-level errors — use Alert.",
       "Do not show multiple banners simultaneously.",
       "Do not place more than one small picture inside a Banner."
@@ -119,10 +125,7 @@
     "color-feedback-warning-bg",
     "color-feedback-warning-strong",
     "color-feedback-warning-strong-text",
-    "color-icon-danger",
-    "color-icon-info",
-    "color-icon-success",
-    "color-icon-warning",
+    "color-icon-default",
     "color-text-default",
     "radius-component-small",
     "size-container-xsmall",

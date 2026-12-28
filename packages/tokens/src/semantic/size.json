@@ -348,6 +348,17 @@
         "$value": "{size.16}",
         "$type": "dimension"
       }
+    },
+    "picture": {
+      "small": {
+        "$value": "{size.160}",
+        "$type": "dimension",
+        "$description": "Height of a picture in a card"
+      },
+      "large": {
+        "$value": "{size.240}",
+        "$type": "dimension"
+      }
     }
   }
 }

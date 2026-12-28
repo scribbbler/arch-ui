@@ -5,6 +5,7 @@ import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
 import { InfoIcon } from '@superuikit/icons/InfoIcon';
 import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
+import { IllustrationSlot } from '../illustration-slot/IllustrationSlot';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type AlertLabels } from './Alert.labels';
 import './Alert.css';
@@ -44,6 +45,12 @@ export interface AlertProps {
    * When undefined, the default icon for the variant is used.
    */
   icon?: React.ReactNode;
+  /**
+   * A badge illustration instead of the icon, such as one for the status: any SVG or image. It is
+   * 40px, in the middle beside the text. On the strong look it keeps its own colors, and gets a
+   * thin edge in the color of the text. It is decorative, unless it has an `alt` or `aria-label`.
+   */
+  illustration?: React.ReactNode;
   /** Your own words, for example in another language. */
   labels?: Partial<AlertLabels>;
   /** Additional CSS class names. */
@@ -86,6 +93,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     onClose,
     closeable,
     icon,
+    illustration,
     labels,
     className,
   },
@@ -125,6 +133,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     'superui-alert',
     `superui-alert--${variant}`,
     emphasis === 'strong' && 'superui-alert--strong',
+    illustration && 'superui-alert--illustrated',
     className,
   ]
     .filter(Boolean)
@@ -132,7 +141,10 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
 
   return (
     <div ref={ref} role={role} className={classes}>
-      {resolvedIcon !== null && (
+      {illustration && (
+        <IllustrationSlot size="xsmall" hasEdge={emphasis === 'strong'}>{illustration}</IllustrationSlot>
+      )}
+      {!illustration && resolvedIcon !== null && (
         <span className="superui-alert__icon" aria-hidden="true">
           {resolvedIcon}
         </span>

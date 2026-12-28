@@ -23,6 +23,7 @@ import { Snackbar } from '../../../../../packages/components/src/Snackbar';
 import { Spinner } from '../../../../../packages/components/src/Spinner';
 import { SystemBanner } from '../../../../../packages/components/src/SystemBanner';
 import { Toast } from '../../../../../packages/components/src/Toast';
+import { ExampleBadge } from '../ExampleBadge';
 import { nothing, type Pictures } from './types';
 
 /**
@@ -99,7 +100,13 @@ export const messages: Pictures = {
 
   'empty-state': {
     isWide: true,
-    show: () => <EmptyState title="No messages yet" description="Invite someone to start a conversation." />,
+    show: () => (
+      <EmptyState
+        illustration={<ExampleBadge name="chat" size={64} />}
+        title="No messages yet"
+        description="Invite someone to start a conversation."
+      />
+    ),
   },
   'progress-bar': { show: () => <ProgressBar label="Uploading photos" value={65} showLabel /> },
   'progress-circle': { show: () => <ProgressCircle label="Uploading photos" size="large" value={40} showValue /> },

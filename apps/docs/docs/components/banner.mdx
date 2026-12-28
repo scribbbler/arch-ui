@@ -10,16 +10,18 @@ hide_title: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample } from '@site/src/components/Samples';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
 import {
   ClosedOnMonday,
   Danger,
   Info,
   Reports,
+  StatusBadges,
   Strong,
   Success,
   TwoActions,
   Warning,
+  WithBadge,
   WithPicture,
 } from '@site/src/samples/banner';
 
@@ -38,13 +40,29 @@ Page message, announcement bar, notice, notification bar
 
 ## Anatomy
 
-A message, with a title above it. An icon or a small picture at the start, an action and a Close button are optional.
+A message, with a title above it. An icon, a badge or a small picture at the start, an action and a Close button are optional.
 
 ### Iconography
 
-Each type has its own icon shape, so color is never the only sign.
+Each type has its own icon, so color is never the only sign. The icon has the color of the words.
 
-For good news, a small picture says more than an icon. Use a simple drawing.
+A badge is a small drawing that takes the place of the icon. Each type has a badge for its status.
+
+- **Use the icon by default.** It is calm, and it fits everywhere.
+- **Use a badge when the banner stands alone** and people should notice it.
+- **Use only icons or only badges in one place.** Together, they look like a mistake.
+
+<NamedSamples columns={2} items={StatusBadges} />
+
+On the strong look, a badge keeps its own colors. A thin edge in the color of the text sets it apart from the background.
+
+A badge can also show what the banner is about, such as a gift for a new feature.
+
+<Sample>
+  <WithBadge />
+</Sample>
+
+A picture is larger, and fills the start of the banner. Use it when people have to see something, such as a new device.
 
 <Sample>
   <WithPicture />
@@ -183,6 +201,8 @@ A page of reports. The banner is about all of them, so it stands above the title
   }}
 />
 
+A badge is 40px, in the middle beside the text.
+
 Actions beside the text go under it when a longer text would get narrower than 240px.
 
 ### Spacing
@@ -240,11 +260,11 @@ Actions beside the text go under it when a longer text would get narrower than 2
   }}
 />
 
-The words are black, and light in dark mode. The background and the icon show the kind of news.
+The words and the icon are black, and light in dark mode. The background shows the kind of news.
 
 ### Strong
 
-The icon takes the color of the text.
+The icon takes the color of the text. A badge keeps its own colors, and gets a thin edge in the color of the text.
 
 <SpecTable
   label="Type"
@@ -267,6 +287,7 @@ The icon takes the color of the text.
 | **Role** | An alert for a warning or an error, and a status for the others |
 | **Name** | None. The title and the message are read as text. |
 | **Icon** | Nothing |
+| **Badge** | Nothing, unless you give it a name |
 | **Picture** | Its description, if it has one |
 | **Actions** | Buttons with their words |
 | **Close button** | "Dismiss banner" |
@@ -304,7 +325,8 @@ Say where the action goes.
 | `title` | `string` | | Bold line above the text |
 | `children` | `ReactNode` | | The text |
 | `icon` | `ReactNode \| null` | The variant's icon | `null` hides it |
-| `picture` | `ReactNode` | | Shows instead of the icon |
+| `illustration` | `ReactNode` | | A badge instead of the icon, such as one for the status: an SVG or an image, 40px |
+| `picture` | `ReactNode` | | Shows instead of the icon and the badge |
 | `actionText`, `onAction` | | | First action |
 | `secondaryActionText`, `onSecondaryAction` | | | Second action |
 | `actionPlacement` | `'beside' \| 'below'` | `'beside'` | Beside the text, actions go below when it gets too narrow |
@@ -329,6 +351,8 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 
 - Always add the space around it yourself, for example with a `Stack`. The banner has none, so it lines up with the page.
 - Always give an action both its words and its function. Without one of them, it doesn't show.
+- Use the icon by default. Set `illustration` when the banner stands alone and people should notice it.
+- Never mix icons and badges in one place.
 - Never put more than one banner on a page.
 
 ## Variants
@@ -346,6 +370,14 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 </Banner>
 ```
 
+### Banner with a badge
+
+```tsx
+<Banner variant="warning" illustration={<img src="/badges/warning.svg" alt="" />} title="Your plan ends soon" onClose={close}>
+  Renew it by May 2.
+</Banner>
+```
+
 ## Keyboard interaction
 
 | Key | Action |
@@ -356,7 +388,8 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 ## Accessibility implementation
 
 - `warning` and `danger` have the role `alert`. The others have `status`.
-- The icon is hidden from screen readers. The picture isn't, so an `<img>` needs an `alt`.
+- The icon and a badge are hidden from screen readers. A badge with an `alt` or `aria-label` is read.
+- The picture isn't hidden, so an `<img>` needs an `alt`.
 
 ## Related tokens
 
@@ -364,6 +397,7 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 
 ## Known limits
 
+- **Badges with holes:** on the strong look the background shows through, and the thin edge goes around each hole too. Fill the holes in your drawing.
 - **Closing:** it doesn't hide itself. Your app does, in `onClose`.
 
 </TabItem>

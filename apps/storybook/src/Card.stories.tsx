@@ -1,5 +1,7 @@
 import React from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react';
+import { FeedOfCards, layouts } from './CardLayouts';
+import { cardColors, ownParts, surfaces } from './CardSurfaces';
 import { photo } from './photo';
 import { Label, Button, Card, CardMedia, CardHeader, CardBody, CardFooter } from '@superuikit/components';
 
@@ -134,6 +136,34 @@ export const PictureBehind: Story = {
   ),
 };
 
+const Layouts = ({ isLoading = false }) => (
+  <div style={{ ...grid, alignItems: 'start' }}>
+    {layouts.slice(0, -1).map(([name, draw]) => (
+      <section key={name} aria-label={name}>{draw(isLoading)}</section>
+    ))}
+  </div>
+);
+
+/** The same four parts, in many orders. */
+export const AllLayouts: Story = { render: () => <Layouts /> };
+
+export const Loading: Story = { render: () => <Layouts isLoading /> };
+
+export const Feed: Story = { render: () => <FeedOfCards /> };
+
+export const FeedLoading: Story = { render: () => <FeedOfCards isLoading /> };
+
+/** Before the content is there. A layer of the header is `true` then. */
+export const LoadingWithoutContent: Story = {
+  decorators: [oneCard],
+  render: () => (
+    <Card isLoading>
+      <CardHeader eyebrow heading amount illustration />
+      <CardFooter />
+    </Card>
+  ),
+};
+
 export const OwnColors: Story = {
   render: () => (
     <div style={grid}>
@@ -148,3 +178,21 @@ export const OwnColors: Story = {
     </div>
   ),
 };
+
+const InOwnColors = ({ tone }: { tone: 'dark' | 'light' }) => (
+  <div style={grid}>
+    <div data-surface="The parts of the card">{ownParts(cardColors[tone])}</div>
+    {Object.entries(surfaces).map(([name, surface]) => (
+      <div key={name} data-surface={name}>
+        <Card colors={cardColors[tone]}>
+          <CardBody>{surface}</CardBody>
+        </Card>
+      </div>
+    ))}
+  </div>
+);
+
+/** Everything with a background of its own keeps the colors of the theme. visual-tests measures it. */
+export const InDarkColors: Story = { render: () => <InOwnColors tone="dark" /> };
+
+export const InLightColors: Story = { render: () => <InOwnColors tone="light" /> };

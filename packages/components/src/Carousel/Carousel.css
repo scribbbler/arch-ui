@@ -6,6 +6,9 @@
 .superui-carousel {
   /* How many items fit side by side. The size of the carousel decides, not the window. */
   --superui-carousel-per-view: 1;
+  /* Space at both ends of the row. Something around it, such as a card, can set it to let the row
+     run to its edges. */
+  --superui-carousel-inset: var(--superui-carousel-gutter, 0px);
 
   container-type: inline-size;
   box-sizing: border-box;
@@ -24,7 +27,8 @@
   gap: var(--spacing-component-small) var(--spacing-component-large);
   margin-block-end: var(--spacing-component-small);
   /* Lines up with the last item, which leaves room for its focus ring. */
-  padding-inline-end: calc(var(--spacing-focus-offset) + var(--border-width-focus));
+  padding-inline-start: var(--superui-carousel-inset);
+  padding-inline-end: calc(var(--spacing-focus-offset) + var(--border-width-focus) + var(--superui-carousel-inset));
 }
 
 .superui-carousel__heading {
@@ -66,11 +70,12 @@
   margin-block: calc(-1 * var(--superui-carousel-ring));
   margin-inline-start: calc(-1 * var(--superui-carousel-ring));
   padding: var(--superui-carousel-ring);
+  padding-inline: calc(var(--superui-carousel-ring) + var(--superui-carousel-inset));
   border-radius: var(--radius-component-medium);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scroll-padding-inline: var(--superui-carousel-ring);
+  scroll-padding-inline: calc(var(--superui-carousel-ring) + var(--superui-carousel-inset));
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
