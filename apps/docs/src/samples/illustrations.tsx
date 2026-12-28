@@ -7,7 +7,7 @@ import { Label } from '../../../../packages/components/src/Label';
 import { List, ListItem, ListItemLabel } from '../../../../packages/components/src/List';
 import { Stack } from '../../../../packages/components/src/Stack';
 import { DarkTheme, LightTheme, ThemeProvider } from '../../../../packages/components/src/Theme';
-import { BadgeIllustration, hasDrawings, pictures, status } from '../components/BadgeIllustration';
+import { BadgeIllustration, pictures, status } from '../components/BadgeIllustration';
 import './illustrations.css';
 
 const BENEFITS = [
@@ -49,16 +49,6 @@ export function BothThemes(): React.ReactElement {
         </Panel>
       </Grid>
     </Box>
-  );
-}
-
-/** Whose drawings these are. A build without them says so instead. */
-export function BadgeCredit(): React.ReactElement {
-  if (!hasDrawings) return <p>The drawings aren’t in this copy of the website. A gray shape stands in for each one.</p>;
-  return (
-    <p>
-      These badges are drawn by Uber and used here for now. They aren’t part of Super UI or its license, so please don’t copy them.
-    </p>
   );
 }
 
