@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { listBadges } from './badges.js';
 import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getParentLabel } from './component-groups.js';
 import { SOURCE } from './components.js';
 import { createExampleEntries, findPage, readExamples } from './examples.js';
@@ -96,6 +97,7 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
       const components = listComponents(pages);
       await actions.createData('components.json', components);
       await actions.createData('home.json', createHomeData(components));
+      await actions.createData('badges.json', listBadges());
       await actions.createData('search.json', [...createSearchEntries(pages), ...createExampleEntries()]);
 
       /* The code is large, so it is apart: a page asks for it when someone opens it. */

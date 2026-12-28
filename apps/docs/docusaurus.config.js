@@ -1,3 +1,4 @@
+import { copyBadges } from './site/badges.js';
 import { addSiteData } from './site/front-matter.js';
 import { anatomy } from './site/anatomy.js';
 import { measurements } from './site/measurements.js';
@@ -21,6 +22,9 @@ const address = process.env.DOCS_URL || (productionHost && `https://${production
 const baseUrl = process.env.DOCS_BASE_URL || '/';
 const github = 'https://github.com/scribbbler/arch-ui';
 
+/* Without BADGES_FOLDER, pages show a gray shape in place of a badge illustration. */
+const hasBadges = copyBadges();
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Super UI',
@@ -31,6 +35,7 @@ const config = {
   // Storybook needs its trailing slash, and GitHub Pages adds one anyway.
   trailingSlash: true,
   favicon: 'img/favicon.svg',
+  staticDirectories: hasBadges ? ['static', '.badges'] : ['static'],
   onBrokenLinks,
   onBrokenAnchors: onBrokenLinks,
 

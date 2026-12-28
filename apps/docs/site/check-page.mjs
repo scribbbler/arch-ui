@@ -33,6 +33,8 @@ import { tables } from './tables.js';
 
 /** The travel business, which is only on the homepage and in the examples. */
 const travel = JSON.parse(fs.readFileSync(path.join(DOCS, '../src/examples/travel/business.json'), 'utf8'));
+/** Pages where the owner wants to say what is on its way. */
+const SAYS_WHAT_IS_NEXT = ['illustrations'];
 const MOST_WORDS = 20;
 const count = (text, pattern) => text.match(pattern)?.length ?? 0;
 const readDoc = (file) => matter(fs.readFileSync(file, 'utf8'));
@@ -92,7 +94,7 @@ async function findProblems(page) {
       ...findBritishWords(text).map(({ found, instead }) => `${name}: "${found}" is British. Write "${instead}"`),
       ...findMissingImports(text).map((words) => `${name}: our packages have no ${words}`),
       ...(name.endsWith('.css') ? findOwnSpace(text).map((words) => `${name}: space of its own: ${words}`) : []),
-      ...[...text.matchAll(new RegExp(`coming soon|—|\\b${travel.name}\\b`, 'gi'))].map(([words]) => `${name}: don't write "${words}"`),
+      ...[...text.matchAll(new RegExp(`${SAYS_WHAT_IS_NEXT.includes(page) ? '' : 'coming soon|'}—|\\b${travel.name}\\b`, 'gi'))].map(([words]) => `${name}: don't write "${words}"`),
     ]),
   ];
   const styles = files.reduce((sum, { text }) => sum + count(text, /\bstyle=\{/g), 0);

@@ -16,6 +16,7 @@ import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
 import { MusicNoteIcon } from '@superuikit/icons/MusicNoteIcon';
 import { NotificationsIcon } from '@superuikit/icons/NotificationsIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
+import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import { ShareIcon } from '@superuikit/icons/ShareIcon';
 import { TvIcon } from '@superuikit/icons/TvIcon';
 import { VolumeUpIcon } from '@superuikit/icons/VolumeUpIcon';
@@ -30,6 +31,7 @@ import { Tag } from '../../../../packages/components/src/Tag';
 import { Tile } from '../../../../packages/components/src/Tile';
 import { Toggle } from '../../../../packages/components/src/Toggle';
 import { nothing } from '../components/Anatomy/types';
+import { BadgeIllustration } from '../components/BadgeIllustration';
 import type { Pair, PairGroups } from '../components/Pairs';
 
 interface Row extends Omit<ListItemProps, 'children'> {
@@ -319,6 +321,25 @@ export const groups: PairGroups = {
           { name: 'Mei Tanaka' },
         ]),
         reason: 'A large picture, a small icon, then nothing. The names jump.',
+      },
+    },
+    {
+      isFull: true,
+      do: {
+        show: show([
+          { name: 'Shared calendar', detail: 'For the whole team', artwork: <BadgeIllustration name="calendar" /> },
+          { name: 'Reminders', detail: 'An hour before you start', artwork: <BadgeIllustration name="bell" /> },
+          { name: 'Quick search', detail: 'In all your projects', artwork: <BadgeIllustration name="search" /> },
+        ]),
+        reason: 'Every row has a badge, so all three look equally important.',
+      },
+      dont: {
+        show: show([
+          { name: 'Shared calendar', detail: 'For the whole team', artwork: <BadgeIllustration name="calendar" /> },
+          { name: 'Reminders', detail: 'An hour before you start', artwork: <NotificationsIcon /> },
+          { name: 'Quick search', detail: 'In all your projects', artwork: <SearchIcon /> },
+        ]),
+        reason: 'One badge and two small icons. The first row shouts, and the words don’t line up.',
       },
     },
   ],

@@ -147,6 +147,7 @@ const FOUNDATION_GROUPS = [
       'see-through-surfaces',
       'layout-grids',
       'icons',
+      'illustrations',
       'motion',
       'design-tokens',
     ],

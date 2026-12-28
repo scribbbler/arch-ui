@@ -12,5 +12,5 @@
     }
   },
   "files": ["../../node_modules/.pnpm/node_modules/@docusaurus/module-type-aliases/src/index.d.ts"],
-  "include": ["src/pairs", "src/samples"]
+  "include": ["src/pairs", "src/samples", "src/generated.d.ts"]
 }

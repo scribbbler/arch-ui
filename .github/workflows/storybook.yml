@@ -64,11 +64,29 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm tokens:build
 
+      # Someone else drew them, so they are in a secret and not in the repository. See decision 0070.
+      # This step alone gets the secret. An archive with anything else in it stops the run, and the website stays as it is.
+      - name: Unpack the badge illustrations
+        id: badges
+        if: inputs.content != 'original only'
+        working-directory: new
+        env:
+          BADGES_ARCHIVE: ${{ secrets.BADGES_ARCHIVE }}
+        run: |
+          if [ -z "$BADGES_ARCHIVE" ]; then
+            echo "::notice title=No badge illustrations::There is no secret BADGES_ARCHIVE. The website shows gray shapes in their place."
+            exit 0
+          fi
+          node scripts/badges-archive.mjs unpack "$RUNNER_TEMP/badges"
+          echo "folder=$RUNNER_TEMP/badges" >> "$GITHUB_OUTPUT"
+
       - name: Build the new version
         if: inputs.content != 'original only'
         working-directory: new
         env:
           SITE_BASE_URL: /arch-ui/
+          # Empty without the secret.
+          BADGES_FOLDER: ${{ steps.badges.outputs.folder }}
         run: |
           # The address is part of every file, so each place needs its own build.
           build() {

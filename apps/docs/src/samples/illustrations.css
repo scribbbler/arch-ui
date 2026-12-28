@@ -1,0 +1,56 @@
+/* The examples on the page of Illustrations, and its do and don't pairs. */
+
+.docs-illustrations-gallery {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Two classes, to win over the space between list items on a page */
+.docs-illustrations-gallery > .docs-illustrations-gallery__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-component-small);
+  margin: 0;
+  text-align: center;
+}
+
+/* The place of a drawing that we don't have yet */
+.docs-illustrations-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: var(--border-width-default) dashed var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.docs-illustrations-frame--small {
+  inline-size: var(--size-128);
+  block-size: var(--size-128);
+}
+
+.docs-illustrations-frame--large {
+  inline-size: var(--size-200);
+  block-size: var(--size-200);
+}
+
+/* The mistakes: too small, and stretched. Without the drawings, the gray shape has the class itself. */
+svg.docs-illustrations-tiny,
+.docs-illustrations-tiny > img {
+  inline-size: var(--size-20);
+  block-size: var(--size-20);
+}
+
+.docs-illustrations-stretched {
+  transform: scaleX(1.7);
+}
+
+/* Room for the white surfaces, which go past the drawings */
+.docs-illustrations-dark {
+  padding-block: var(--spacing-component-small);
+}

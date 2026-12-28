@@ -48,6 +48,11 @@ jobs:
           node --test scripts/check-tokens.test.mjs
           node scripts/check-tokens.mjs
 
+      - name: Check that private badges stay out
+        run: |
+          node --test scripts/check-private-badges.test.mjs scripts/badges-archive.test.mjs
+          node scripts/check-private-badges.mjs
+
       - name: Check that styles survive minifying and bundling
         run: |
           node --test scripts/check-minified-css.test.mjs

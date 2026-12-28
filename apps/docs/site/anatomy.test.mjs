@@ -11,6 +11,7 @@ import { register } from 'tsx/cjs/api';
 import { WITHOUT_DRAWING, listDrawings, listFiles } from './anatomy.js';
 import { GUIDE_PAGES, getPageComponents } from './component-groups.js';
 import { findTokens, listTokens, lookUp } from './css-values.js';
+import { listBadges } from './badges.js';
 import { DOCS } from './front-matter.js';
 import { readManifests } from './components.js';
 import {
@@ -108,12 +109,15 @@ const { createRoot } = await import('react-dom/client');
 /* Only a running site has this one. A drawing uses it for the address of its photo. */
 const Module = require('node:module');
 const findFile = Module._resolveFilename;
-Module._resolveFilename = (name, ...rest) => (name === '@docusaurus/useBaseUrl' ? name : findFile(name, ...rest));
+const BADGES = '@generated/super-ui-site/default/badges.json';
+Module._resolveFilename = (name, ...rest) => (['@docusaurus/useBaseUrl', BADGES].includes(name) ? name : findFile(name, ...rest));
 require.cache['@docusaurus/useBaseUrl'] = {
   id: '@docusaurus/useBaseUrl',
   loaded: true,
   exports: { __esModule: true, default: (address) => address },
 };
+/* The build makes this one. */
+require.cache[BADGES] = { id: BADGES, loaded: true, exports: { __esModule: true, default: listBadges(false) } };
 /* tsx turns the code of this app into CommonJS. */
 const load = (file) => require(path.join(import.meta.dirname, '../src', file));
 const { default: Anatomy } = load('components/Anatomy/Anatomy.tsx');
