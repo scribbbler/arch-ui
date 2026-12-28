@@ -51,11 +51,57 @@ test('only the drawings on the lists are copied, and nothing in them changes', (
     assert.deepEqual(texts.sort(), files.map((file) => `<svg><title>${file}</title></svg>\n`).sort());
   }));
 
-test('the page Illustrations says whose drawings these are, in the words of the owner', () => {
-  const text = fs.readFileSync(new URL('../src/samples/illustrations.tsx', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+const SITE = path.join(import.meta.dirname, '..');
+const read = (file) => fs.readFileSync(path.join(SITE, file), 'utf8');
+const list = (folder, end) =>
+  fs
+    .readdirSync(path.join(SITE, folder), { recursive: true })
+    .filter((name) => name.endsWith(end) && !path.basename(name).startsWith('.'))
+    .map((name) => path.join(folder, name));
+
+test('the credit says whose drawings these are, in the words of the owner', () => {
   const words =
     'These badges are drawn by Uber and used here for now. They aren’t part of Super UI or its license, so please don’t copy them.';
-  assert.ok(text.includes(`<p> ${words} </p>`));
-  const page = fs.readFileSync(new URL('../docs/foundations/illustrations.mdx', import.meta.url), 'utf8');
-  assert.match(page, /^<BadgeCredit \/>$/m);
+  assert.ok(read('src/components/BadgeCredit.tsx').replace(/\s+/g, ' ').includes(`hasDrawings ? ( <> ${words} </>`));
+  assert.match(read('docs/foundations/illustrations.mdx'), /^<BadgeCredit \/>$/m);
+});
+
+/** Files with a badge that no single page owns, and the reason that they have no credit. */
+const WITHOUT_CREDIT = {
+  'src/components/ExampleBadge.tsx': 'The badge itself, under another name.',
+  'src/components/BadgeCredit.tsx': 'The credit itself.',
+  'src/components/pictures/content.tsx': 'The small picture of a card in the overview of all components.',
+  'src/components/pictures/messages.tsx': 'The small picture of an empty state in the overview of all components.',
+};
+
+/** Pages with a badge, by the name of a file that shows one: [the page, the value of the tab]. */
+function findPages(file, pages) {
+  const name = path.basename(file, '.tsx');
+  const [, folder] = file.match(/^src\/(anatomy|pairs|measurements|samples)\//) ?? [];
+  if (!folder) return [];
+  const isOnPage = (page) =>
+    folder === 'samples' ? read(page).includes(`'@site/src/samples/${name}'`) : path.basename(page, '.mdx') === name;
+  return pages.filter(isOnPage).map((page) => [page, folder === 'measurements' ? 'specs' : 'usage']);
+}
+
+test('every tab that shows a badge has the credit, once', () => {
+  const pages = list('docs', '.mdx');
+  const files = list('src', '.tsx').filter((file) => /from '[./\w]*\/(BadgeIllustration|ExampleBadge)'/.test(read(file)));
+  assert.ok(files.length > 15, `only ${files.length} files with a badge`);
+
+  const tabs = new Set();
+  for (const file of files) {
+    const found = findPages(file, pages);
+    if (file in WITHOUT_CREDIT) assert.deepEqual(found, [], `${file} is on a page, so take it off the list`);
+    else assert.ok(found.length > 0, `No page is known for ${file}. Add the credit there, or a reason to WITHOUT_CREDIT.`);
+    for (const place of found) tabs.add(place.join(' '));
+  }
+  assert.deepEqual(Object.keys(WITHOUT_CREDIT).filter((file) => !files.includes(file)), [], 'no badge there anymore');
+
+  const missing = [...tabs].filter((place) => {
+    const [page, tab] = place.split(' ');
+    const text = read(page).split(`<TabItem value="${tab}"`)[1]?.split('</TabItem>')[0] ?? '';
+    return text.match(/^<BadgeCredit( isCaption)? \/>$/gm)?.length !== 1;
+  });
+  assert.deepEqual(missing, [], 'Put <BadgeCredit isCaption /> once under the first badge on that tab.');
 });

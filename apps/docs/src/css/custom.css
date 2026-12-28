@@ -388,6 +388,11 @@ html:has(> body[style*='overflow: hidden']) #__docusaurus {
   margin-block-start: var(--docs-space-heading);
 }
 
+/* A caption is close to the example it is about. */
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > * + .docs-badge-credit {
+  margin-block-start: var(--docs-space-heading);
+}
+
 /* A picture between two texts, without the room a line keeps for letters like g */
 :is(.theme-doc-markdown, .docs-flow) > img {
   display: block;
