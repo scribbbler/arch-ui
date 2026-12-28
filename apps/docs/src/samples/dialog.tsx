@@ -11,6 +11,7 @@ import { Input } from '../../../../packages/components/src/Input';
 import { Label } from '../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
+import { ExampleBadge } from '../components/ExampleBadge';
 import { OpenSample } from '../components/Samples';
 
 type SampleProps = Omit<DialogProps, 'isOpen' | 'onClose' | 'onConfirm' | 'onAlternative'> & { openLabel: string };
@@ -87,6 +88,18 @@ export const AskAtBottom = () => (
     title="Keep this layout?"
   >
     You moved three columns.
+  </Ask>
+);
+
+export const WithBadge = () => (
+  <Ask
+    openLabel="Dialog with a badge"
+    illustration={<ExampleBadge name="calendar" size={64} />}
+    title="Add this to your calendar?"
+    confirmLabel="Add"
+    cancelLabel="Not now"
+  >
+    The team meeting is on Friday at 2 PM.
   </Ask>
 );
 

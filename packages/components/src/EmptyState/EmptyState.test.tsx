@@ -4,8 +4,6 @@ import { act, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
 import { Button } from '../Button';
-import { createStyleResolver } from '../test-utils/cascade';
-import { contrast } from '../test-utils/contrast';
 import { EmptyState, type EmptyStateKind } from './EmptyState';
 
 const kinds: EmptyStateKind[] = ['firstUse', 'allDone', 'notFound', 'error'];
@@ -31,23 +29,18 @@ describe('EmptyState', () => {
     expect(screen.getByRole('heading', { level: 4 })).toBeInTheDocument();
   });
 
-  it('has a different icon for each kind, hidden from screen readers', () => {
-    const icons = kinds.map((kind) => {
+  it('has no picture of its own', () => {
+    kinds.forEach((kind) => {
       const { container, unmount } = render(<EmptyState title="Nothing" kind={kind} />);
-      const icon = container.querySelector('.superui-empty-state__icon');
-      expect(icon).toHaveAttribute('aria-hidden', 'true');
-      const drawing = icon?.innerHTML;
+      expect(container.querySelector('svg, img, .superui-illustration-slot')).toBeNull();
       unmount();
-      return drawing;
     });
-    expect(new Set(icons).size).toBe(4);
   });
 
-  it('takes another icon, or none', () => {
-    const { container, rerender } = render(<EmptyState title="Nothing" icon={<svg data-testid="picture" />} />);
-    expect(screen.getByTestId('picture')).toBeInTheDocument();
-    rerender(<EmptyState title="Nothing" icon={null} />);
-    expect(container.querySelector('svg')).toBeNull();
+  it('puts the illustration above the title', () => {
+    render(<EmptyState title="Nothing" illustration={<svg data-testid="picture" />} />);
+    const place = screen.getByTestId('picture').parentElement as Element;
+    expect(place.compareDocumentPosition(screen.getByRole('heading')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it.each(['small', 'large'] as const)('has the size %s', (size) => {
@@ -61,7 +54,7 @@ describe('EmptyState', () => {
     expect(screen.queryByRole('button')).toBeNull();
     expect(screen.getByText('Un moment')).toBeInTheDocument();
     expect(container.firstChild).toHaveAttribute('aria-busy', 'true');
-    expect(container.querySelectorAll('.superui-skeleton')).toHaveLength(3);
+    expect(container.querySelectorAll('.superui-skeleton')).toHaveLength(2);
   });
 
   it('passes on className, other attributes and the ref', () => {
@@ -78,17 +71,6 @@ describe('EmptyState', () => {
   it.each(kinds)('has no accessibility violations (%s)', async (kind) => {
     const { container } = render(React.cloneElement(full, { kind }));
     expect(await axe(container)).toHaveNoViolations();
-  });
-
-  it.each(['light', 'dark'] as const)('has icons that stand out in the %s theme', (theme) => {
-    const getStyle = createStyleResolver(['EmptyState/EmptyState.css']);
-    kinds.forEach((kind) => {
-      const { container, unmount } = render(<EmptyState title="Nothing" kind={kind} />);
-      const icon = container.querySelector('.superui-empty-state__icon') as Element;
-      const color = getStyle(icon, 'color');
-      expect(contrast(color, [getStyle(icon, 'background-color')], theme)).toBeGreaterThanOrEqual(3);
-      unmount();
-    });
   });
 });
 

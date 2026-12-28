@@ -167,10 +167,19 @@ export {
   CardBody,
   CardFooter,
   CardMedia,
+  CardFeed,
   type CardProps,
-  type CardSubProps,
+  type CardHeaderProps,
+  type CardBodyProps,
+  type CardFooterProps,
+  type CardFooterAlign,
   type CardMediaProps,
   type CardMediaPlacement,
+  type CardMediaSize,
+  type CardFeedProps,
+  type CardMaxLines,
+  type CardLabels,
+  type CardSubProps,
 } from "./Card";
 export {
   List,
@@ -420,6 +429,7 @@ export {
 // --- Overlays ---
 export {
   Dialog,
+  type DialogIllustrationSize,
   type DialogInitialFocus,
   type DialogPlacement,
   type DialogProps,

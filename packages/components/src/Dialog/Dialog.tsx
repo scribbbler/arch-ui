@@ -11,6 +11,7 @@ import {
   type OverlayPlacement,
 } from '../FocusTrap';
 import { Button } from '../Button';
+import { IllustrationSlot } from '../illustration-slot/IllustrationSlot';
 import { useWords } from '../Locale/useWords';
 import { DIALOG_WORDS } from './Dialog.labels';
 import '../page-styles/pageStyles.css';
@@ -22,6 +23,7 @@ export type DialogVariant = 'default' | 'danger';
 export type DialogSize = 'xsmall' | 'small' | 'medium' | 'large';
 /** 'top' and 'bottom' are in the middle of that edge. */
 export type DialogPlacement = OverlayPlacement | 'top' | 'bottom';
+export type DialogIllustrationSize = 'medium' | 'large' | 'xlarge';
 export type DialogInitialFocus = InitialFocus | 'cancel' | 'confirm';
 
 export interface DialogProps {
@@ -51,6 +53,13 @@ export interface DialogProps {
   isConfirmLoading?: boolean;
   /** An icon above the title. It is decorative, so say what matters in the title. */
   icon?: React.ReactNode;
+  /**
+   * A badge illustration above the title, instead of the icon: any SVG or image. It is
+   * decorative, unless it has an `alt` or `aria-label`.
+   */
+  illustration?: React.ReactNode;
+  /** 'medium' is 56px, 'large' 64px and 'xlarge' 80px. Defaults to 'large'. */
+  illustrationSize?: DialogIllustrationSize;
   /** A picture at the top, from edge to edge. Give it `alt` text, empty if it is decorative. */
   picture?: React.ReactNode;
   /** How wide it is. Defaults to 'medium'. */
@@ -104,6 +113,8 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     onAlternative,
     isConfirmLoading = false,
     icon,
+    illustration,
+    illustrationSize = 'large',
     picture,
     size = 'medium',
     placement = 'center',
@@ -174,7 +185,12 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
             className={classes}
           >
             {picture && <div className="superui-dialog__picture">{picture}</div>}
-            {icon && (
+            {illustration && (
+              <IllustrationSlot size={illustrationSize} className="superui-dialog__illustration">
+                {illustration}
+              </IllustrationSlot>
+            )}
+            {icon && !illustration && (
               <span className="superui-dialog__icon" aria-hidden="true">
                 {icon}
               </span>

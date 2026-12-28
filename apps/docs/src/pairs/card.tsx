@@ -17,8 +17,7 @@ import '../samples/card.css';
 function Lamp(): React.ReactElement {
   return (
     <Card>
-      <CardHeader>Desk lamp, green</CardHeader>
-      <CardBody>Follows the daylight. €45</CardBody>
+      <CardHeader heading="Desk lamp, green" amount="€45.00" paragraph="Follows the daylight" />
       <CardFooter>
         <Button size="small">Add to cart</Button>
       </CardFooter>
@@ -29,8 +28,11 @@ function Lamp(): React.ReactElement {
 function LampAndMore(): React.ReactElement {
   return (
     <Card>
-      <CardHeader>Desk lamp, green</CardHeader>
-      <CardBody>€45. Also: chairs at half the price until Sunday. And get our news every Friday.</CardBody>
+      <CardHeader
+        heading="Desk lamp, green"
+        amount="€45.00"
+        paragraph="Also: chairs at half the price until Sunday. And get our news every Friday."
+      />
       <CardFooter>
         <Inline gap="spacing-component-small">
           <Button size="small">Add to cart</Button>
@@ -51,9 +53,9 @@ function Article({ hasLinks = false }: { hasLinks?: boolean }): React.ReactEleme
   const content = (
     <>
       <CardMedia src={useLake()} alt="" />
-      <CardHeader>Five quiet lakes</CardHeader>
-      <CardBody>
-        {hasLinks ? (
+      <CardHeader heading="Five quiet lakes" paragraph={hasLinks ? undefined : 'By Mei Tanaka, 4 minutes'} />
+      {hasLinks && (
+        <CardBody>
           <Inline gap="spacing-component-small">
             {TOPICS.map((topic) => (
               <Link key={topic} href="#card">
@@ -61,10 +63,8 @@ function Article({ hasLinks = false }: { hasLinks?: boolean }): React.ReactEleme
               </Link>
             ))}
           </Inline>
-        ) : (
-          'By Mei Tanaka, 4 minutes'
-        )}
-      </CardBody>
+        </CardBody>
+      )}
     </>
   );
   return hasLinks ? (
@@ -84,8 +84,7 @@ function Row({ hasDots = false }: { hasDots?: boolean }): React.ReactElement {
       <div className="docs-card-row">
         {['Lentil soup', 'Apple cake', 'Rice salad'].map((name) => (
           <Card key={name}>
-            <CardHeader>{name}</CardHeader>
-            <CardBody>30 minutes</CardBody>
+            <CardHeader heading={name} paragraph="30 minutes" />
           </Card>
         ))}
       </div>
@@ -108,8 +107,10 @@ const NEWS =
 function ShortNews(): React.ReactElement {
   return (
     <Card clickable href="#card">
-      <CardHeader>The library opens again</CardHeader>
-      <CardBody>On Monday, with 40 new seats, a quiet floor and a room for children.</CardBody>
+      <CardHeader
+        heading="The library opens again"
+        paragraph="On Monday, with 40 new seats, a quiet floor and a room for children."
+      />
     </Card>
   );
 }
@@ -117,7 +118,7 @@ function ShortNews(): React.ReactElement {
 function ScrollingNews(): React.ReactElement {
   return (
     <Card>
-      <CardHeader>The library opens again</CardHeader>
+      <CardHeader heading="The library opens again" />
       <CardBody>
         <div className="docs-card-scroll">{NEWS}</div>
       </CardBody>
@@ -133,8 +134,7 @@ const showProjects = (first: string) =>
       <Grid columns={2} gap="spacing-component-medium" align="start">
         {[first, PROJECTS[1]].map((name) => (
           <Card key={name}>
-            <CardHeader>{name}</CardHeader>
-            <CardBody>5 tasks</CardBody>
+            <CardHeader heading={name} paragraph="5 tasks" />
           </Card>
         ))}
       </Grid>
@@ -155,8 +155,7 @@ function Walks({ isPoster = false }: { isPoster?: boolean }): React.ReactElement
   const lake = useLake();
   return (
     <Card backgroundImage={isPoster ? POSTER : lake}>
-      <CardHeader>Weekend walks</CardHeader>
-      <CardBody>Easy paths, close to a station.</CardBody>
+      <CardHeader heading="Weekend walks" paragraph="Easy paths, close to a station" />
     </Card>
   );
 }
@@ -165,12 +164,31 @@ const showRoom = (shape: 'default' | 'pill') =>
   function Room() {
     return (
       <Card>
-        <CardHeader>Quiet room</CardHeader>
-        <CardBody>For 6 people, with a screen.</CardBody>
+        <CardHeader heading="Quiet room" paragraph="For 6 people, with a screen" />
         <CardFooter>
           <Button fullWidth shape={shape}>
             Book this room
           </Button>
+        </CardFooter>
+      </Card>
+    );
+  };
+
+/* ─── Buttons ────────────────────────────────────────────────────────────────── */
+
+const showInvoice = (hasMany: boolean) =>
+  function Invoice() {
+    return (
+      <Card>
+        <CardHeader heading="Your invoice for May" paragraph="Due on June 5" />
+        <CardFooter>
+          <Button size="small">Pay now</Button>
+          {hasMany &&
+            ['Download', 'Send', 'Ask a question'].map((name) => (
+              <Button key={name} size="small" kind="secondary">
+                {name}
+              </Button>
+            ))}
         </CardFooter>
       </Card>
     );
@@ -203,7 +221,7 @@ const showPlants = (isMixed: boolean) =>
       <Grid columns={2} gap="spacing-component-medium">
         {PLANTS.map(({ name, price, text }, index) => (
           <Card key={name}>
-            <CardHeader>{isMixed && index === 1 ? price : name}</CardHeader>
+            <CardHeader heading={isMixed && index === 1 ? price : name} />
             <CardBody>
               <Paragraph>{text}</Paragraph>
               <Paragraph>{isMixed && index === 1 ? name : price}</Paragraph>
@@ -240,8 +258,7 @@ function FileCards(): React.ReactElement {
     <Stack gap="spacing-component-small">
       {FILES.map(([name, date]) => (
         <Card key={name}>
-          <CardHeader>{name}</CardHeader>
-          <CardBody>{date}</CardBody>
+          <CardHeader heading={name} paragraph={date} />
         </Card>
       ))}
     </Stack>
@@ -296,6 +313,11 @@ export const groups: PairGroups = {
     },
   ],
   Buttons: [
+    {
+      isFull: true,
+      do: { show: showInvoice(false), reason: 'One button, so everyone knows the next step.' },
+      dont: { show: showInvoice(true), reason: 'Four buttons, and people have to read all of them first.' },
+    },
     {
       isFull: true,
       do: { show: showRoom('default'), reason: 'A normal button can fill the card.' },

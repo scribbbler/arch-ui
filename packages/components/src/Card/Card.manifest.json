@@ -1,35 +1,46 @@
 {
   "name": "Card",
   "version": "1.0.0",
-  "description": "A surface container for grouping related content. Supports optional clickability with link or button semantics. Sub-components CardHeader, CardBody, and CardFooter provide semantic structure.",
+  "description": "One topic with its picture, words and buttons, as something to look at or to press. Build it from four parts: CardHeader, CardBody, CardFooter and CardMedia. CardFeed shows cards under each other, or in a grid when there is room.",
   "status": "stable",
   "accessibility": {
-    "role": "varies — 'button' when clickable without href, link when clickable with href",
+    "role": "none. With clickable, the heading holds a link or a button.",
     "keyboardInteraction": [
+      "Tab",
       "Enter",
       "Space"
     ],
-    "ariaAttributes": [],
+    "ariaAttributes": [
+      "aria-pressed",
+      "aria-current",
+      "aria-busy",
+      "aria-labelledby",
+      "aria-describedby"
+    ],
     "notes": [
-      "When clickable and href is provided, the card renders as an <a> element.",
-      "When clickable and onClick is provided (no href), the card renders as role='button' with tabIndex=0.",
-      "Enter and Space activate clickable cards.",
-      "Non-clickable cards have no interactive role.",
-      "Focus indicator uses var(--color-border-focus).",
-      "CardMedia needs alt. Use an empty text when the words of the card say it already.",
-      "A background picture has an empty alt. Say what matters in words."
+      "With clickable, the heading of CardHeader is a real link (with href) or button. Its area covers the whole card, so people can press anywhere. Screen readers hear the heading once.",
+      "Close, the action on a picture, play and anything you put in the card lie above that area. Each is a stop of its own, and nothing is nested.",
+      "Without a CardHeader, the link or button comes before the content and is named by all words of the card, so those are heard twice. Use CardHeader.",
+      "isSelected sets aria-pressed on the button, or aria-current on the link.",
+      "Text can't be selected on a card with clickable.",
+      "The illustration is decorative. One with an alt or aria-label of its own is read out.",
+      "CardMedia needs alt with src. Use an empty text when the words of the card say it already.",
+      "A background picture has an empty alt. Say what matters in words.",
+      "While loading, the card has aria-busy and says so once. In a CardFeed that loads, only the feed says it.",
+      "CardBody scrolls sideways when its content is wider than the card, and is then a Tab stop if nothing in it is.",
+      "Focus indicator uses var(--color-border-focus), on the edge of the card. With colors, it has the text color and lies inside the edge."
     ]
   },
   "props": {
     "clickable": {
       "type": "boolean",
       "default": false,
-      "description": "When true, the card is interactive. Use href for navigation, onClick for actions."
+      "description": "Lets people press anywhere on the card. Use href for navigation, onClick for actions. Other buttons in the card keep working."
     },
     "href": {
       "type": "string",
       "default": "undefined",
-      "description": "When provided with clickable=true, renders the card as an <a> element."
+      "description": "With clickable, the address of the link."
     },
     "linkComponent": {
       "type": "React.ElementType",
@@ -37,9 +48,9 @@
       "description": "The link of your router, for a card with clickable and href. It gets the href."
     },
     "onClick": {
-      "type": "() => void",
+      "type": "React.MouseEventHandler<HTMLElement>",
       "default": "undefined",
-      "description": "Click handler. When clickable=true and no href, renders with role='button'."
+      "description": "With clickable, runs when people press the card."
     },
     "padding": {
       "type": "string",
@@ -52,7 +63,7 @@
     },
     "colors": {
       "type": "OwnColors",
-      "description": "Your own background and text color, as { background, text }. In development, a warning tells you when they are hard to read together."
+      "description": "Your own background and text color, as { background, text }. What lies directly in a part of the card takes the text color: texts, links, lists, lines, a ProgressBar, quiet buttons, the close button and the shapes while loading. A primary Button there takes both the other way around. Everything deeper, such as in a Stack or another Card, keeps the colors of the theme, and so does any other component. Leave colors out for fields with labels, tables and those. In development, a warning tells you when the two are hard to read together. They do nothing with backgroundImage."
     },
     "backgroundImage": {
       "type": "string",
@@ -63,46 +74,262 @@
       "default": "'center'",
       "description": "The part of the background picture to keep in view, such as 'top' or '30% 20%'."
     },
+    "isSelected": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Draws a thick line on the edge. Set it to true or false on a card that people choose. For choosing exactly one, use TileGroup."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a shape for every part. Write a layer of the header as true when you don't have its content yet."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names."
     }
   },
-  "subcomponents": {
-    "CardHeader": "Renders a styled header area above card body content.",
-    "CardBody": "Renders the primary content area of the card.",
-    "CardFooter": "Renders a styled footer area below card body content.",
-    "CardMedia": "A picture above or beside the text. Props: src, alt, placement ('top', the default | 'start' | 'end'), focalPoint (the part to keep in view, such as 'top' or '30% 20%'), className."
-  },
   "usage": {
     "do": [
-      "Use CardHeader, CardBody, and CardFooter to structure content semantically.",
-      "Use href for cards that navigate to another page or route.",
-      "Use onClick for cards that trigger an action without navigation.",
-      "Ensure clickable cards always have a meaningful accessible name.",
-      "Put CardMedia first in the card."
+      "One topic for each card, and one place to go.",
+      "Put the parts in the order that people should read them.",
+      "Use one button. Two are possible.",
+      "Keep a card shorter than the screen.",
+      "Give a card that people press a CardHeader with a heading."
     ],
     "dont": [
-      "Do not place interactive controls (buttons, links) inside a clickable card — this creates nested interactive elements.",
-      "Do not use Card for tabular or list data — use Table or List instead.",
-      "Do not change the padding token to a raw value.",
-      "Do not use backgroundImage for a picture with words in it."
+      "Do not use Card for things that people compare side by side. Use List or Table.",
+      "Do not use isSelected for choosing exactly one. Use TileGroup.",
+      "Do not put a Carousel in a card with clickable. People could not swipe it.",
+      "Do not limit the lines of an amount. People need the whole number.",
+      "Do not use backgroundImage for a picture with words in it.",
+      "Do not change the padding token to a raw value."
     ]
   },
+  "subcomponents": {
+    "CardHeader": {
+      "description": "The top part. Its layers always show in the same order, and it takes any of them. Without layers, its children are the title.",
+      "props": {
+        "eyebrow": {
+          "type": "React.ReactNode",
+          "description": "A small line above the heading. One line."
+        },
+        "eyebrowIcon": {
+          "type": "React.ReactNode",
+          "description": "An icon before the small line. Decorative."
+        },
+        "logo": {
+          "type": "React.ReactNode",
+          "description": "A logo above the heading, as an SVG or an image with alt."
+        },
+        "heading": {
+          "type": "React.ReactNode",
+          "description": "The title. Up to four lines. On a card with clickable it holds the link or the button."
+        },
+        "level": {
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "default": "3",
+          "description": "The heading level in the page outline."
+        },
+        "amount": {
+          "type": "React.ReactNode",
+          "description": "A large number, such as a price. All digits are equally wide. It is never cut."
+        },
+        "paragraph": {
+          "type": "React.ReactNode",
+          "description": "The text under the heading."
+        },
+        "illustration": {
+          "type": "React.ReactNode",
+          "description": "A badge illustration at the end: any SVG or image, 56px. Decorative, unless it has an alt or aria-label."
+        },
+        "maxLines": {
+          "type": "{ eyebrow?: number | false; heading?: number | false; amount?: number | false; paragraph?: number | false }",
+          "default": "{ eyebrow: 1, heading: 4 }",
+          "description": "How many lines each layer can have. amount and paragraph have no limit. false takes one away."
+        },
+        "onClose": {
+          "type": "() => void",
+          "description": "Adds a close button at the end of the first line, and runs when people press it. Take the card away then, and move the focus to what comes next."
+        },
+        "labels": {
+          "type": "Partial<CardLabels>",
+          "description": "Your own words, for example in another language. CardLabels: { close: string; play: (name: string) => string }."
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "description": "Your own title instead of the layers, or more under them."
+        },
+        "className": {
+          "type": "string",
+          "description": "Additional CSS class names."
+        }
+      }
+    },
+    "CardBody": {
+      "description": "Anything: tags, a list, progress, a form. Scrolls sideways if something is wider than the card.",
+      "props": {
+        "hasPadding": {
+          "type": "boolean",
+          "default": true,
+          "description": "Set to false for content with space of its own at the sides, such as a List or a Table. It then runs to the edges of the card, and its rows line up with the words."
+        },
+        "placeholder": {
+          "type": "React.ReactNode",
+          "default": "two lines",
+          "description": "What shows while the card loads."
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "description": "The content."
+        },
+        "className": {
+          "type": "string",
+          "description": "Additional CSS class names."
+        }
+      }
+    },
+    "CardFooter": {
+      "description": "The buttons. One is best.",
+      "props": {
+        "align": {
+          "type": "'start' | 'center' | 'full'",
+          "default": "start",
+          "description": "Where the buttons go. 'full' makes them as wide as the card."
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "description": "One button, or two."
+        },
+        "className": {
+          "type": "string",
+          "description": "Additional CSS class names."
+        }
+      }
+    },
+    "CardMedia": {
+      "description": "A picture, video, map or carousel. It goes where you write it: above, between or under the other parts.",
+      "props": {
+        "src": {
+          "type": "string",
+          "description": "The address of a picture."
+        },
+        "alt": {
+          "type": "string",
+          "description": "What the picture shows. Needed with src. Use an empty text if the words of the card say it already."
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "description": "Your own content instead of src, such as a video, a map or a Carousel. A Carousel runs to the edge of the card, and its items line up with the words."
+        },
+        "placement": {
+          "type": "'top' | 'start' | 'end'",
+          "default": "top",
+          "description": "'top' fills the width, wherever it stands. 'start' and 'end' put it beside the text; write it first then."
+        },
+        "size": {
+          "type": "'small' | 'large'",
+          "description": "How high it is: 160 or 240px. Without it, a picture is 16 by 9."
+        },
+        "isInset": {
+          "type": "boolean",
+          "default": false,
+          "description": "Leaves space around it and rounds its corners, instead of filling the card from edge to edge."
+        },
+        "focalPoint": {
+          "type": "string",
+          "default": "'center'",
+          "description": "The part to keep in view when the picture is cut, such as 'top' or '30% 20%'."
+        },
+        "onPlay": {
+          "type": "() => void",
+          "description": "Shows a play button in the middle, for a video. It is named after alt."
+        },
+        "action": {
+          "type": "React.ReactNode",
+          "description": "One button in the top corner, such as a heart. Needs src or children. Without them nothing shows, and a warning says so in development."
+        },
+        "labels": {
+          "type": "Partial<CardLabels>",
+          "description": "Your own words, for example in another language. CardLabels: { close: string; play: (name: string) => string }."
+        },
+        "className": {
+          "type": "string",
+          "description": "Additional CSS class names."
+        }
+      }
+    },
+    "CardFeed": {
+      "description": "A list of cards without boxes. In a narrow place they go under each other from edge to edge, with a thick line between them. From 600px of its own width they form a grid without lines. A card with colors or a backgroundImage keeps its background, and is a card with round corners in the grid. For cards with a box, use Grid.",
+      "props": {
+        "label": {
+          "type": "string",
+          "description": "What the cards are, for screen readers, such as \"Your week\"."
+        },
+        "isLoading": {
+          "type": "boolean",
+          "default": false,
+          "description": "All cards in it load. It says so once."
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "description": "The cards. Each one is an item of the list, also in a fragment."
+        },
+        "className": {
+          "type": "string",
+          "description": "Additional CSS class names."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "title": "A reminder with a badge",
+      "code": "<Card>\n  <CardHeader\n    eyebrow=\"Reminder\"\n    heading=\"Your library books are due on Friday\"\n    paragraph=\"Renew all three at once, or bring them back.\"\n    illustration={<img src=\"/badges/books.svg\" alt=\"\" />}\n    onClose={hide}\n  />\n  <CardFooter><Button>Renew</Button></CardFooter>\n</Card>"
+    },
+    {
+      "title": "The whole card is a link",
+      "code": "<Card clickable href=\"/walks/12\">\n  <CardMedia src=\"/hills.jpg\" alt=\"\" />\n  <CardHeader heading=\"A day in the hills\" paragraph=\"Eight kilometers, with a stop for lunch.\" />\n</Card>"
+    },
+    {
+      "title": "Before the content is there",
+      "code": "<Card isLoading>\n  <CardHeader eyebrow heading amount illustration />\n</Card>"
+    },
+    {
+      "title": "A feed",
+      "code": "<CardFeed label=\"Your week\">\n  <Card>…</Card>\n  <Card>…</Card>\n</CardFeed>"
+    }
+  ],
+  "relatedComponents": [
+    "Grid",
+    "Carousel",
+    "TileGroup",
+    "MessageCard",
+    "List"
+  ],
   "tokens": [
     "border-width-focus",
+    "border-width-strong",
     "card-bg",
     "card-border",
+    "card-border-selected",
     "card-border-width",
+    "card-button-height",
+    "card-button-radius",
+    "card-feed-gap",
+    "card-feed-line",
+    "card-feed-line-width",
     "card-layer-active",
+    "card-layer-gap",
     "card-layer-hover",
     "card-media-size",
     "card-padding",
     "card-photo-height",
+    "card-picture-height-large",
+    "card-picture-height-small",
     "card-radius",
     "card-shadow",
-    "card-thumbnail-size",
     "color-background-inverse",
     "color-background-inverse-active",
     "color-background-inverse-hover",
@@ -110,19 +337,33 @@
     "color-background-subtle",
     "color-border-focus",
     "color-text-default",
-    "radius-component-large",
-    "spacing-component-medium",
+    "color-text-subtle",
+    "radius-component-medium",
+    "radius-component-small",
+    "size-container-xsmall",
+    "size-container-xxsmall",
+    "size-control-small",
+    "size-icon-large",
+    "size-icon-small",
     "spacing-component-small",
     "spacing-component-xsmall",
+    "spacing-container-padding-medium",
     "spacing-focus-offset",
     "spacing-layout-edge",
+    "typography-family-body",
     "typography-family-heading",
+    "typography-scale-heading-large-font-size",
+    "typography-scale-heading-large-font-weight",
+    "typography-scale-heading-large-line-height",
     "typography-scale-heading-xsmall-font-size",
     "typography-scale-heading-xsmall-font-weight",
     "typography-scale-heading-xsmall-line-height",
-    "typography-scale-label-medium-font-size",
-    "typography-scale-label-medium-font-weight",
     "typography-scale-paragraph-medium-font-size",
-    "typography-scale-paragraph-medium-line-height"
+    "typography-scale-paragraph-medium-font-weight",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-font-weight",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-raised"
   ]
 }

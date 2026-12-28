@@ -1,11 +1,13 @@
 import React from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { Alert } from '../../../../packages/components/src/Alert';
 import { Banner, type BannerProps } from '../../../../packages/components/src/Banner';
 import { Box } from '../../../../packages/components/src/Box';
 import { Label } from '../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
 import { nothing } from '../components/Anatomy/types';
+import { ExampleBadge } from '../components/ExampleBadge';
 import type { Pair, PairGroups } from '../components/Pairs';
 
 /** With a cross, unless it says otherwise. */
@@ -65,6 +67,20 @@ const Photo = () => <img src={useBaseUrl('/img/components/landscape.svg')} alt="
 
 const member = { title: 'Mei Tanaka joined your team', children: 'She works on design.' };
 const trial = { variant: 'warning', title: 'Your trial ends on Friday' } as const;
+const trialBadge = <ExampleBadge name="warning" size={40} />;
+
+/** A banner at the top of a page, and an alert in it. */
+const showBoth = (hasBadge: boolean) =>
+  function Page() {
+    return (
+      <Stack gap="spacing-component-large">
+        <Banner {...trial} illustration={hasBadge ? trialBadge : undefined} />
+        <Label>Payment</Label>
+        <Alert variant="danger" title="Your card has expired" />
+      </Stack>
+    );
+  };
+
 const hours = 'New opening hours from June';
 const holiday = { title: 'Our office is closed on Monday', children: 'We answer your mail on Tuesday.' };
 
@@ -135,6 +151,11 @@ export const groups: PairGroups = {
         show: show({ ...member, picture: <Photo /> }),
         reason: 'The photo is too small to see, and pulls the eye from the words.',
       },
+    },
+    {
+      isFull: true,
+      do: { show: showBoth(false), reason: 'Both have an icon, so they belong together.' },
+      dont: { show: showBoth(true), reason: 'The larger badge pulls the eye from the expired card, which is more urgent.' },
     },
   ],
   Color: [

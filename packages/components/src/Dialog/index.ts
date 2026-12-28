@@ -1,5 +1,6 @@
 export {
   Dialog,
+  type DialogIllustrationSize,
   type DialogInitialFocus,
   type DialogPlacement,
   type DialogProps,

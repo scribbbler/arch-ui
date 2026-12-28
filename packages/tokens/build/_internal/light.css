@@ -537,6 +537,8 @@
   --size-overlay-height-full: var(--size-screen-100);
   --size-overlay-reach: var(--size-screen-beyond);
   --size-blur-surface: var(--size-16);
+  --size-picture-small: var(--size-160);
+  --size-picture-large: var(--size-240);
   --spacing-0: 0px;
   --spacing-1: 1px;
   --spacing-2: 2px;
@@ -879,6 +881,15 @@
   --card-thumbnail-size: var(--size-slot-xxlarge);
   --card-media-size: var(--size-media-xxlarge);
   --card-photo-height: var(--size-container-xsmall);
+  --card-border-selected: var(--color-border-selected);
+  --card-picture-height-small: var(--size-picture-small);
+  --card-picture-height-large: var(--size-picture-large);
+  --card-layer-gap: var(--spacing-component-xsmall);
+  --card-feed-line: var(--color-background-muted);
+  --card-feed-line-width: var(--spacing-component-small);
+  --card-feed-gap: var(--spacing-container-gap-large);
+  --card-button-height: var(--size-control-medium);
+  --card-button-radius: var(--radius-component-medium);
   --carousel-gap: var(--spacing-container-gap-medium);
   --carousel-peek: var(--spacing-container-padding-xlarge);
   --chart-single: var(--color-accent-border);
@@ -978,7 +989,6 @@
   --drawer-shadow: var(--shadow-overlay);
   --drawer-padding: var(--spacing-container-padding-large);
   --drawer-width: var(--size-container-small);
-  --empty-state-icon-bg: var(--color-background-subtle);
   --empty-state-text-width: var(--size-overlay-small);
   --file-upload-radius: var(--radius-component-large);
   --file-upload-border: var(--color-border-control);

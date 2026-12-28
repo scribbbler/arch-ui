@@ -7,6 +7,7 @@ import { Label } from '../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { Stack } from '../../../../packages/components/src/Stack';
 import { nothing } from '../components/Anatomy/types';
+import { ExampleBadge } from '../components/ExampleBadge';
 import type { Pair, PairGroups } from '../components/Pairs';
 
 const show = (...alerts: AlertProps[]) =>
@@ -19,6 +20,8 @@ const show = (...alerts: AlertProps[]) =>
       </Stack>
     );
   };
+
+const warningBadge = <ExampleBadge name="warning" size={40} />;
 
 const box = (words: string) => (
   <Box
@@ -128,6 +131,25 @@ export const groups: PairGroups = {
       isFull: true,
       do: { show: showName(true), reason: 'The message is where people have to type.' },
       dont: { show: showName(false), reason: 'People read it at the top, and then look for the field.' },
+    },
+  ],
+  Icons: [
+    {
+      isFull: true,
+      do: {
+        show: show(
+          { variant: 'danger', title: 'Your payment failed' },
+          { variant: 'warning', title: 'Your plan ends on Friday' },
+        ),
+        reason: 'Both have an icon, so they belong together.',
+      },
+      dont: {
+        show: show(
+          { variant: 'danger', title: 'Your payment failed' },
+          { variant: 'warning', title: 'Your plan ends on Friday', illustration: warningBadge },
+        ),
+        reason: 'The larger badge makes the second one look more urgent, and it isn’t.',
+      },
     },
   ],
   Color: [

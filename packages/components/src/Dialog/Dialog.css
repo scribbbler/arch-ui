@@ -192,6 +192,10 @@
   margin-block-end: var(--dialog-gap);
 }
 
+.superui-dialog__illustration {
+  margin-block-end: var(--dialog-gap);
+}
+
 /* On a round surface, so a thin icon isn't lost at the top. */
 .superui-dialog__icon:has(> svg) {
   align-items: center;

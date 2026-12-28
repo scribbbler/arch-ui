@@ -134,6 +134,7 @@ const cases: Record<keyof Ui.Locale, ReactElement> = {
   breadcrumbs: <Ui.Breadcrumbs items={[{ label: '1' }]} />,
   buttonTimed: <Ui.ButtonTimed initialTime={90} onTimeout={no} moreTime={30}>1</Ui.ButtonTimed>,
   calendar: <Ui.Calendar aria-label="1" value={day} isDateBlocked={() => true} />,
+  card: <Ui.Card><Ui.CardHeader heading="1" onClose={no} /><Ui.CardMedia src="/a.jpg" alt="2" onPlay={no} /></Ui.Card>,
   carousel: <Ui.Carousel label="1"><i /><i /></Ui.Carousel>,
   charts: <Ui.BarChart {...chart} />,
   combobox: <Ui.Combobox options={[]} loading />,

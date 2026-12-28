@@ -1,8 +1,9 @@
 import React from 'react';
-import { FolderOpenIcon } from '@superuikit/icons/FolderOpenIcon';
-import { RocketLaunchIcon } from '@superuikit/icons/RocketLaunchIcon';
+import { EventIcon } from '@superuikit/icons/EventIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import { EmptyState, type EmptyStateProps } from '../../../../packages/components/src/EmptyState';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { ExampleBadge } from '../components/ExampleBadge';
 import type { Pair, PairGroups } from '../components/Pairs';
 
 /** Small, and silent, because the page shows it all the time. */
@@ -75,12 +76,24 @@ export default [
   },
   {
     do: {
-      show: show({ icon: <FolderOpenIcon />, title: 'No files yet', description: 'Files that you upload show up here.' }),
-      reason: 'An open folder fits what goes here.',
+      show: show({
+        illustration: <ExampleBadge name="calendar" />,
+        title: 'No events yet',
+        description: 'Events that you add show up here.',
+      }),
+      reason: 'One small badge is enough. The words do the work.',
     },
     dont: {
-      show: show({ icon: <RocketLaunchIcon />, title: 'No files yet', description: 'Files that you upload show up here.' }),
-      reason: 'What does a rocket have to do with files?',
+      show: show({
+        illustration: <ExampleBadge name="calendar" />,
+        title: (
+          <Inline justify="center" gap="spacing-component-small">
+            <EventIcon /> No events yet
+          </Inline>
+        ),
+        description: 'Events that you add show up here.',
+      }),
+      reason: 'A badge and an icon say the same thing twice.',
     },
   },
   {

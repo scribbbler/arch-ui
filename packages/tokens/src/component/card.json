@@ -47,6 +47,45 @@
     "photo-height": {
       "$value": "{size.container.xsmall}",
       "$type": "dimension"
+    },
+    "border-selected": {
+      "$value": "{color.border.selected}",
+      "$type": "color"
+    },
+    "picture-height-small": {
+      "$value": "{size.picture.small}",
+      "$type": "dimension"
+    },
+    "picture-height-large": {
+      "$value": "{size.picture.large}",
+      "$type": "dimension"
+    },
+    "layer-gap": {
+      "$value": "{spacing.component.xsmall}",
+      "$type": "dimension",
+      "$description": "Between the layers of the header"
+    },
+    "feed-line": {
+      "$value": "{color.background.muted}",
+      "$type": "color",
+      "$description": "Between the cards of a feed on a narrow screen"
+    },
+    "feed-line-width": {
+      "$value": "{spacing.component.small}",
+      "$type": "dimension"
+    },
+    "feed-gap": {
+      "$value": "{spacing.container.gap-large}",
+      "$type": "dimension"
+    },
+    "button-height": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension",
+      "$description": "The shape of a button while loading"
+    },
+    "button-radius": {
+      "$value": "{radius.component.medium}",
+      "$type": "dimension"
     }
   }
 }

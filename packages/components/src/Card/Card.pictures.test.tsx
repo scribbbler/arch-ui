@@ -9,11 +9,12 @@ import { Card, CardBody, CardHeader, CardMedia } from './Card';
 describe('Card pictures and colors', () => {
   it('puts a picture on top, or beside the text', () => {
     const { rerender } = render(<Card><CardMedia src="/a.jpg" alt="A lake" /><CardBody>Hi</CardBody></Card>);
-    expect(screen.getByRole('img', { name: 'A lake' })).toHaveClass('superui-card__media--top');
+    expect(screen.getByRole('img', { name: 'A lake' })).toHaveClass('superui-card__picture');
+    expect(screen.getByRole('img').parentElement).toHaveClass('superui-card__media--top');
     rerender(<Card><CardMedia src="/a.jpg" alt="A lake" placement="end" focalPoint="30% 20%" /><CardBody>Hi</CardBody></Card>);
-    const img = screen.getByRole('img', { name: 'A lake' });
-    expect(img).toHaveClass('superui-card__media--end');
-    expect(img.style.getPropertyValue('--superui-card-focal-point')).toBe('30% 20%');
+    const media = screen.getByRole('img', { name: 'A lake' }).parentElement as HTMLElement;
+    expect(media).toHaveClass('superui-card__media--end');
+    expect(media.style.getPropertyValue('--superui-card-focal-point')).toBe('30% 20%');
   });
 
   it('puts the words on a dark layer over a background picture', () => {
@@ -32,8 +33,8 @@ describe('Card pictures and colors', () => {
 
   it('takes own colors and keeps its padding', () => {
     render(<Card data-testid="c" clickable onClick={() => {}} colors={{ background: '#7a2e1d', text: '#ffffff' }}>Sale</Card>);
-    const card = screen.getByRole('button', { name: 'Sale' });
-    expect(card).toHaveClass('superui-own-colors--pressable');
+    const card = screen.getByRole('button', { name: 'Sale' }).closest('.superui-card') as HTMLElement;
+    expect(card).toHaveClass('superui-own-colors');
     expect(card.style.getPropertyValue('--superui-card-padding')).toBe('var(--card-padding)');
   });
 

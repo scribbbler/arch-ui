@@ -21,6 +21,7 @@ import {
   TeamMember,
   ThreeButtons,
   TwoButtons,
+  WithBadge,
   WithIcon,
   WithPicture,
 } from '@site/src/samples/dialog';
@@ -40,13 +41,18 @@ Alert dialog, confirmation, prompt, popup
 
 ## Anatomy
 
-A title, and one to three buttons. A short message, and a picture or an icon above the title, are optional.
+A title, and one to three buttons. A short message is optional. So is a badge, a picture or an icon above the title.
 
 ### Iconography
 
-An icon says what kind of question it is. It sits on a round surface, which is red for something dangerous. A picture suits good news. Leave both out when they add nothing.
+Choose one of three, or none when they add nothing.
+
+- **A badge** is a small, simple drawing of the subject. It suits news and friendly questions.
+- **A picture** goes from edge to edge. Use it when people have to see something, such as their photos.
+- **An icon** says what kind of question it is. It sits on a round surface, which is red for something dangerous.
 
 <Sample isRow>
+  <WithBadge />
   <WithIcon />
   <WithPicture />
 </Sample>
@@ -152,7 +158,7 @@ Every answer closes the dialog. Escape and a press outside it do the same as Can
 
 - People can always leave with the Escape key.
 - For a dangerous question, let the keyboard start on the safe button.
-- The icon isn't read out loud, so the title must say it all.
+- The icon isn't read out loud. Neither is a badge, unless it has a name. So the title must say it all.
 
 ## Examples
 
@@ -193,6 +199,14 @@ On a window under 600px wide it leaves 16px at each side.
 ### Picture and icon
 
 The picture is 240px high, and gives up height in a low window. The icon is 32px, on a round surface of 64px.
+
+A badge has three sizes, and stands alone. It is 64px, unless you choose another one.
+
+| Badge | Size |
+|-------|------|
+| **Medium** | 56px |
+| **Large** | 64px |
+| **XLarge** | 80px |
 
 ### Timing
 
@@ -239,6 +253,7 @@ The title keeps its color in both types. Only the icon and the main button turn 
 | **Role** | An alert dialog. When people can use the page next to it, it is a dialog. |
 | **Description** | The text below the title |
 | **Icon** | Nothing |
+| **Badge** | Nothing, unless you give it a name |
 | **Picture** | Its text alternative, if it has one |
 | **Main button while it works** | That it is busy |
 
@@ -272,7 +287,9 @@ Each button says what it does, like "Delete file" and "Keep it", not "Yes" and "
 | `alternativeLabel`, `onAlternative` | `string`, `() => void` | | The third button |
 | `isConfirmLoading` | `boolean` | `false` | Shows a spinner on the main button |
 | `variant` | `'default' \| 'danger'` | `'default'` | |
-| `icon`, `picture` | `ReactNode` | | Above the title |
+| `illustration` | `ReactNode` | | A badge above the title: an SVG or an image |
+| `illustrationSize` | `'medium' \| 'large' \| 'xlarge'` | `'large'` | 56px, 64px or 80px |
+| `icon`, `picture` | `ReactNode` | | Above the title. A badge takes the place of the icon. |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
 | `placement` | `'center' \| 'top' \| 'bottom' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'center'` | `top` and `bottom` are in the middle of that edge |
 | `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
@@ -362,6 +379,20 @@ export function DeleteFile({ onDelete }: { onDelete: () => void }) {
 >
   You changed the title and the due date.
 </Dialog>
+```
+
+### Dialog with a badge
+
+```tsx
+<Dialog
+  isOpen={isOpen}
+  onClose={close}
+  onConfirm={openAlbum}
+  illustration={<img src="/badges/gift.svg" alt="" />}
+  illustrationSize="xlarge"
+  title="Your album is ready"
+  confirmLabel="See the photos"
+/>
 ```
 
 ### Busy main button

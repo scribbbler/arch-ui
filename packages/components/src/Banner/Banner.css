@@ -19,6 +19,7 @@
    the middle of the first line. */
 .superui-banner__icon {
   display: inline-flex;
+  color: var(--color-icon-default);
   align-items: center;
   flex-shrink: 0;
   align-self: flex-start;
@@ -34,6 +35,15 @@
 .superui-banner__status-icon {
   inline-size: var(--size-icon-large);
   block-size: var(--size-icon-large);
+}
+
+/* ─── Illustration ───────────────────────────────────────────────────────────── */
+
+/* In the middle beside the text, with the same space on all sides. */
+.superui-banner__illustration {
+  align-self: center;
+  margin-block: var(--banner-padding);
+  margin-inline-start: var(--banner-padding);
 }
 
 /* ─── Picture ─────────────────────────────────────────────────────────────────── */
@@ -220,19 +230,11 @@
   color: var(--color-text-default);
 }
 
-.superui-banner--info .superui-banner__icon {
-  color: var(--color-icon-info);
-}
-
 /* ─── Variant: success ────────────────────────────────────────────────────────── */
 
 .superui-banner--success {
   background-color: var(--color-feedback-success-bg);
   color: var(--color-text-default);
-}
-
-.superui-banner--success .superui-banner__icon {
-  color: var(--color-icon-success);
 }
 
 /* ─── Variant: warning ────────────────────────────────────────────────────────── */
@@ -242,19 +244,11 @@
   color: var(--color-text-default);
 }
 
-.superui-banner--warning .superui-banner__icon {
-  color: var(--color-icon-warning);
-}
-
 /* ─── Variant: danger ─────────────────────────────────────────────────────────── */
 
 .superui-banner--danger {
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-text-default);
-}
-
-.superui-banner--danger .superui-banner__icon {
-  color: var(--color-icon-danger);
 }
 
 /* ─── Strong look ─────────────────────────────────────────────────────────────── */

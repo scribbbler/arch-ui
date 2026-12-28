@@ -18,6 +18,7 @@
 
 .superui-alert__icon {
   display: inline-flex;
+  color: var(--color-icon-default);
   flex-shrink: 0;
 }
 
@@ -25,6 +26,18 @@
 .superui-alert__status-icon {
   inline-size: var(--alert-icon-size);
   block-size: var(--alert-icon-size);
+}
+
+/* ─── Illustration ───────────────────────────────────────────────────────────── */
+
+/* In the middle beside the text, with the same space on all sides. The close button stays at the top. */
+.superui-alert--illustrated {
+  align-items: center;
+  gap: var(--alert-padding);
+}
+
+.superui-alert--illustrated .superui-alert__close {
+  align-self: flex-start;
 }
 
 /* ─── Body ────────────────────────────────────────────────────────────────────── */
@@ -151,20 +164,12 @@
   color: var(--color-text-default);
 }
 
-.superui-alert--info .superui-alert__icon {
-  color: var(--color-icon-info);
-}
-
 /* ─── Variant: success ────────────────────────────────────────────────────────── */
 
 .superui-alert--success {
   border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
   color: var(--color-text-default);
-}
-
-.superui-alert--success .superui-alert__icon {
-  color: var(--color-icon-success);
 }
 
 /* ─── Variant: warning ────────────────────────────────────────────────────────── */
@@ -175,20 +180,12 @@
   color: var(--color-text-default);
 }
 
-.superui-alert--warning .superui-alert__icon {
-  color: var(--color-icon-warning);
-}
-
 /* ─── Variant: danger ─────────────────────────────────────────────────────────── */
 
 .superui-alert--danger {
   border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-text-default);
-}
-
-.superui-alert--danger .superui-alert__icon {
-  color: var(--color-icon-danger);
 }
 
 /* ─── Strong look ─────────────────────────────────────────────────────────────── */

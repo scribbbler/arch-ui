@@ -111,6 +111,8 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0064 | `0064-use-one-set-of-size-names.md` | Use one set of size names | Proposed |
 | 0065 | `0065-messages-wait-for-a-place.md` | Show one snackbar and three toasts, and let the others wait | Proposed |
 | 0066 | `0066-give-foundations-and-patterns-the-same-sections.md` | Give foundation and pattern pages the same sections | Proposed |
+| 0068 | `0068-give-badges-a-place-without-drawings.md` | Give badges a place, without drawings | Proposed |
+| 0069 | `0069-build-cards-from-four-parts.md` | Build cards from four parts | Proposed |
 | 0070 | `0070-show-badges-of-someone-else-on-the-website-for-now.md` | Show badges of someone else on the website for now | Proposed |
 
 0013 is reserved for the Vercel record.

@@ -65,11 +65,6 @@ describe('Card — clickable with role=button', () => {
     expect(screen.getByRole('button', { name: 'Card' })).toBeInTheDocument();
   });
 
-  it('is focusable with tabIndex=0', () => {
-    render(<Card clickable onClick={vi.fn()}>Card</Card>);
-    expect(screen.getByRole('button')).toHaveAttribute('tabindex', '0');
-  });
-
   it('fires onClick when clicked', async () => {
     const user = userEvent.setup();
     const handler = vi.fn();
@@ -98,7 +93,7 @@ describe('Card — clickable with role=button', () => {
 
   it('has the superui-card--clickable class', () => {
     render(<Card clickable onClick={vi.fn()}>Card</Card>);
-    expect(screen.getByRole('button')).toHaveClass('superui-card--clickable');
+    expect(screen.getByRole('button').closest('.superui-card')).toHaveClass('superui-card--clickable');
   });
 });
 
@@ -209,8 +204,7 @@ describe('Card — the link of a router', () => {
     const link = screen.getByRole('link', { name: 'Report' });
     expect(link).toHaveAttribute('data-router');
     expect(link).toHaveAttribute('href', '/report');
-    expect(link).toHaveClass('superui-card--clickable');
-    expect(ref.current).toBe(link);
+    expect(ref.current).toBe(link.closest('.superui-card--clickable'));
     await userEvent.click(link);
     expect(onClick).toHaveBeenCalledOnce();
   });

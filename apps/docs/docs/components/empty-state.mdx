@@ -19,6 +19,7 @@ import {
   NoPhotos,
   NotFound,
   ProductSearch,
+  WithBadge,
 } from '@site/src/samples/empty-state';
 
 <PageHeader />
@@ -36,7 +37,15 @@ Blank state, zero state, no results
 
 ## Anatomy
 
-An icon in a circle, a title, a sentence, and one or two buttons under them.
+A title says what is missing, and it is always there. A badge above it, a sentence, and one or two buttons under them are optional.
+
+### Iconography
+
+A badge is a small, simple drawing of what belongs here, such as a calendar for events. It stands alone, without a circle or a color behind it. Leave it out when you have no drawing that fits.
+
+<Sample>
+  <WithBadge />
+</Sample>
 
 ## Usage
 
@@ -95,7 +104,7 @@ Use the small size inside a card or panel.
 
 ### Loading
 
-Show gray shapes until you know if there is something.
+Show gray shapes until you know if there is something. A badge gets a shape too.
 
 <Sample>
   <LoadingContacts />
@@ -104,7 +113,8 @@ Show gray shapes until you know if there is something.
 ## Best practices
 
 - **Use one button.** Two is the most.
-- **Say everything in words.** Some people can't see the picture.
+- **Say everything in words.** Some people can't see the badge.
+- **Use the same badge for the same thing.** People learn what it stands for.
 
 ## Accessibility
 
@@ -139,20 +149,16 @@ People search for a lamp, and make a typing mistake. They clear the search or ty
 
 ### Sizes
 
-Text is at most 384px wide.
+The badge is 64px, and 48px in the small size. Text is at most 384px wide.
 
 ## Type and color
 
-<SpecTable
-  label="Type"
-  rows={{
-    Default: '.superui-empty-state',
-    'All done': '.superui-empty-state.superui-empty-state--all-done',
-    Error: '.superui-empty-state.superui-empty-state--error',
-  }}
-  columns={{
-    Icon: '.superui-empty-state__icon => color',
-    Circle: '.superui-empty-state__icon => background-color',
+The title has the normal text color, and the text is a little softer. All types look the same.
+
+<TokenTable
+  tokens={{
+    'color-text-default': 'Title',
+    'color-text-subtle': 'Text',
   }}
 />
 
@@ -161,7 +167,7 @@ Text is at most 384px wide.
 | What | Announced |
 |------|-----------|
 | **Title** | A heading |
-| **Icon** | Nothing |
+| **Badge** | Nothing, unless you give it a name |
 | **Not found and Error** | The title and the text, as soon as they appear |
 | **While it loads** | "Loading" |
 
@@ -206,8 +212,8 @@ Say what went wrong in plain words, without a number. See [error messages](/patt
 | `title` | `ReactNode` | Required | What is missing |
 | `description` | `ReactNode` | | Why, and what to do |
 | `action` | `ReactNode` | | One or two buttons |
-| `kind` | `'firstUse' \| 'allDone' \| 'notFound' \| 'error'` | `'firstUse'` | Sets the icon, and whether it is announced |
-| `icon` | `ReactNode` | From `kind` | Another icon. `null` shows none. |
+| `kind` | `'firstUse' \| 'allDone' \| 'notFound' \| 'error'` | `'firstUse'` | Why it is empty. Decides whether it is announced. |
+| `illustration` | `ReactNode` | | A badge above the title: an SVG or an image. It is 64px, or 48px when small. |
 | `level` | `1` to `6` | `2` | Heading level in the page outline |
 | `size` | `'small' \| 'large'` | `'large'` | Large for a page, small for a card |
 | `isLoading` | `boolean` | `false` | Shows placeholders |
@@ -257,9 +263,19 @@ export function NoProducts({ search, onClear }: { search: string; onClear: () =>
 | Small | `<EmptyState size="small" title="No photos" />` |
 | Loading | `<EmptyState isLoading title="Contacts" />` |
 
+### Badge above the title
+
+```tsx
+<EmptyState
+  illustration={<img src="/badges/calendar.svg" alt="" />}
+  title="No events yet"
+  description="Events that you add show up here."
+/>
+```
+
 ## Accessibility implementation
 
-- The title is a real heading. The icon is hidden from screen readers.
+- The title is a real heading. The badge is hidden from screen readers, unless it has an `alt` or `aria-label`.
 - Announcements are polite and go through the [announcer](/components/announcer). The same words are spoken once.
 - While loading, the root has `aria-busy="true"` and there is no heading.
 - Only the buttons in `action` take focus.
@@ -271,7 +287,7 @@ export function NoProducts({ search, onClear }: { search: string; onClear: () =>
 ## Known limits
 
 - It is as tall as its content. To center it in a taller area, lay out the area around it.
-- It has room for an icon only. A larger drawing becomes as small as an icon.
+- The library has no drawings. Your app brings them, and any size fits.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

@@ -1,8 +1,8 @@
 import React from 'react';
-import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import { EmptyState } from '../../../../packages/components/src/EmptyState';
 import type { AnatomyData } from '../components/Anatomy/types';
+import { ExampleBadge } from '../components/ExampleBadge';
 
 export default [
   {
@@ -10,7 +10,7 @@ export default [
     show: () => (
       <EmptyState
         className="docs-anatomy__edged"
-        icon={<FolderIcon />}
+        illustration={<ExampleBadge name="checklist" size={64} />}
         title="No files yet"
         description="Files that you upload show up here."
         action={<Button>Upload</Button>}
@@ -18,10 +18,10 @@ export default [
     ),
     parts: [
       {
-        name: 'Icon',
+        name: 'Badge',
         need: 'optional',
-        use: 'A small picture of what belongs here, in a circle.',
-        find: '.superui-empty-state__icon',
+        use: 'A small drawing of what belongs here.',
+        find: '.superui-illustration-slot',
         side: 'end',
       },
       {

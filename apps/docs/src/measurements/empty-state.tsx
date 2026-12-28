@@ -1,14 +1,16 @@
 import React from 'react';
-import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { EmptyState, type EmptyStateSize } from '../../../../packages/components/src/EmptyState';
 import type { SizeDrawing } from '../components/Anatomy/types';
+import { ExampleBadge } from '../components/ExampleBadge';
+
+const showBadge = (size: string) => <ExampleBadge name="checklist" size={size === 'small' ? 48 : 64} />;
 
 export default {
   sizes: [
     { name: 'Small', value: 'small' },
     { name: 'Large', value: 'large', isPlain: true },
   ],
-  from: 'EmptyState, Heading, Paragraph',
+  from: 'EmptyState, illustration-slot, Heading, Paragraph',
   hasNames: true,
   isWide: true,
   /* The component has a real heading. This is only a picture, so it stays out of the outline of the page. */
@@ -16,7 +18,7 @@ export default {
     <div aria-hidden="true">
       <EmptyState
         size={value as EmptyStateSize}
-        icon={<FolderIcon />}
+        illustration={showBadge(value)}
         title="No files yet"
         description="Upload the first one."
       />
@@ -26,7 +28,7 @@ export default {
     <EmptyState
       className="docs-anatomy__edged"
       size={size as EmptyStateSize}
-      icon={<FolderIcon />}
+      illustration={showBadge(size)}
       title="No files yet"
       description="Add one"
     />
@@ -42,16 +44,10 @@ export default {
       side: 'start',
     },
     {
-      name: 'Circle',
-      find: '.superui-empty-state.superui-empty-state--{size} .superui-empty-state__icon',
-      property: 'block-size',
-      area: 'height',
-      side: 'start',
-    },
-    {
-      name: 'Icon',
-      find: '.superui-empty-state.superui-empty-state--{size} .superui-empty-state__icon > svg',
+      name: 'Badge',
+      find: '.superui-illustration-slot',
       property: 'inline-size',
+      tokens: { small: 'size-slot-small', large: 'size-slot-large' },
       area: 'whole',
       side: 'end',
     },

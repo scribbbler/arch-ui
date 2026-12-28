@@ -3,6 +3,7 @@ import { ShareIcon } from '@superuikit/icons/ShareIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import { Dialog } from '../../../../packages/components/src/Dialog';
 import { nothing, type AnatomyData, type AnatomyPart } from '../components/Anatomy/types';
+import { ExampleBadge } from '../components/ExampleBadge';
 
 const footer = (
   <div className="superui-dialog__footer">
@@ -21,7 +22,7 @@ const headingArea = {
   name: 'Heading area',
   need: 'required',
   use: 'Everything above the body.',
-  find: '.superui-dialog__picture, .superui-dialog__icon, .superui-dialog__title',
+  find: '.superui-dialog__picture, .superui-dialog__illustration, .superui-dialog__icon, .superui-dialog__title',
   side: 'start',
   isEvery: true,
   isGroup: true,
@@ -78,6 +79,8 @@ const overlay = {
   use: 'The shade over the page. People can’t use the page under it.',
   find: '.superui-overlay',
 } satisfies AnatomyPart;
+
+const badge = <ExampleBadge name="gift" size={64} />;
 
 export default [
   {
@@ -153,6 +156,43 @@ export default [
         need: 'optional',
         use: 'Sets the tone at a glance.',
         find: '.superui-dialog__icon',
+        side: 'end',
+      },
+      ...parts,
+    ],
+  },
+  {
+    caption: 'With a badge',
+    width: 'medium',
+    show: () => (
+      <div className="superui-dialog docs-anatomy__in-place">
+        <span className="superui-illustration-slot superui-illustration-slot--large superui-dialog__illustration">{badge}</span>
+        <div className="superui-dialog__title">Share this gift?</div>
+        <div className="superui-dialog__body">Your whole team can see it.</div>
+        {footer}
+      </div>
+    ),
+    real: () => (
+      <Dialog
+        isOpen
+        onClose={nothing}
+        onConfirm={nothing}
+        title="Share this gift?"
+        illustration={badge}
+        alternativeLabel="Copy link"
+        onAlternative={nothing}
+      >
+        Your whole team can see it.
+      </Dialog>
+    ),
+    parts: [
+      overlay,
+      headingArea,
+      {
+        name: 'Badge',
+        need: 'optional',
+        use: 'A small drawing of the subject, for news and friendly questions.',
+        find: '.superui-dialog__illustration',
         side: 'end',
       },
       ...parts,

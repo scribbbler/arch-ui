@@ -1,8 +1,6 @@
-import React, { createContext, forwardRef, useContext, useEffect, useRef } from 'react';
-import { useAnnouncer } from '../announcer';
-import { VisuallyHidden } from '../VisuallyHidden';
-import { useWords } from '../Locale/useWords';
-import { DEFAULT_LABELS, type SkeletonGroupLabels } from './SkeletonGroup.labels';
+import React, { forwardRef } from 'react';
+import type { SkeletonGroupLabels } from './SkeletonGroup.labels';
+import { LoadingGroupProvider, useLoadingGroup } from './useLoadingGroup';
 import './Skeleton.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -19,9 +17,6 @@ export interface SkeletonGroupProps extends React.HTMLAttributes<HTMLDivElement>
   /** Replaces the built-in words. */
   labels?: Partial<SkeletonGroupLabels>;
 }
-
-/* The outer group speaks for the groups inside it. */
-const IsInGroupContext = createContext(false);
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -40,20 +35,10 @@ const SkeletonGroup = forwardRef<HTMLDivElement, SkeletonGroupProps>(function Sk
   { isLoading = true, placeholder, children, isAnnounced = true, labels, className, ...rest },
   ref
 ) {
-  const text = useWords('skeletonGroup', DEFAULT_LABELS, labels);
-  const isInGroup = useContext(IsInGroupContext);
-  const isHeard = isAnnounced && !isInGroup;
-
-  const announce = useAnnouncer();
-  const wasLoading = useRef(false);
-  useEffect(() => {
-    if (wasLoading.current === isLoading) return;
-    wasLoading.current = isLoading;
-    if (isHeard) announce(isLoading ? text.loading : text.loaded);
-  });
+  const { word } = useLoadingGroup({ isLoading, isAnnounced, labels });
 
   return (
-    <IsInGroupContext.Provider value={true}>
+    <LoadingGroupProvider value={true}>
       <div
         {...rest}
         ref={ref}
@@ -62,14 +47,14 @@ const SkeletonGroup = forwardRef<HTMLDivElement, SkeletonGroupProps>(function Sk
       >
         {isLoading ? (
           <>
-            {isHeard && <VisuallyHidden>{text.loading}</VisuallyHidden>}
+            {word}
             {placeholder}
           </>
         ) : (
           children
         )}
       </div>
-    </IsInGroupContext.Provider>
+    </LoadingGroupProvider>
   );
 });
 

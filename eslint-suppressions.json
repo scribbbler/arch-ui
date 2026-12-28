@@ -52,11 +52,6 @@
       "count": 4
     }
   },
-  "packages/components/src/Card/Card.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 3
-    }
-  },
   "packages/components/src/CheckboxV2/CheckboxV2.css": {
     "superui/no-hardcoded-values": {
       "count": 3

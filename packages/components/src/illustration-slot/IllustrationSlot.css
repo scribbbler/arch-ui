@@ -1,0 +1,51 @@
+/* The place for a badge. All values must be var(--token-name). */
+
+.superui-illustration-slot {
+  display: block;
+  flex: none;
+}
+
+/* Two classes, to win over the size that an icon or an image brings. */
+.superui-illustration-slot > :is(svg, img, picture, picture > img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.superui-illustration-slot--xsmall {
+  inline-size: var(--size-slot-xsmall);
+  block-size: var(--size-slot-xsmall);
+}
+
+.superui-illustration-slot--small {
+  inline-size: var(--size-slot-small);
+  block-size: var(--size-slot-small);
+}
+
+.superui-illustration-slot--medium {
+  inline-size: var(--size-slot-medium);
+  block-size: var(--size-slot-medium);
+}
+
+.superui-illustration-slot--large {
+  inline-size: var(--size-slot-large);
+  block-size: var(--size-slot-large);
+}
+
+.superui-illustration-slot--xlarge {
+  inline-size: var(--size-slot-xlarge);
+  block-size: var(--size-slot-xlarge);
+}
+
+/* Follows the shape of the drawing, whatever it is. */
+.superui-illustration-slot--edge {
+  filter: drop-shadow(var(--border-width-default) 0 0 currentColor)
+    drop-shadow(calc(-1 * var(--border-width-default)) 0 0 currentColor)
+    drop-shadow(0 var(--border-width-default) 0 currentColor)
+    drop-shadow(0 calc(-1 * var(--border-width-default)) 0 currentColor);
+}
+
+.superui-illustration-slot .superui-illustration-slot__shape {
+  border-radius: var(--radius-component-medium);
+}
