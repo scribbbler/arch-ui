@@ -133,7 +133,45 @@ function getGroupLabel(page, hint = '') {
   return (listed ?? hinted)?.label ?? 'More';
 }
 
+/** The groups of the pages under Foundations, in menu order. */
+const FOUNDATION_GROUPS = [
+  {
+    label: 'Styles',
+    pages: [
+      'color',
+      'typography',
+      'spacing',
+      'corner-radius',
+      'border',
+      'elevation',
+      'see-through-surfaces',
+      'layout-grids',
+      'icons',
+      'motion',
+      'design-tokens',
+    ],
+  },
+  { label: 'Content', pages: ['writing'] },
+  { label: 'Accessibility', pages: ['accessibility', 'alternative-text', 'screen-readers', 'text-resizing'] },
+];
+
+/**
+ * Which sections a page has, from its id, such as `foundations/color`:
+ *
+ * - `component`: five tabs
+ * - `style`: a page of the group Styles, with the tabs Usage, Tokens, Code, and Status & changelog
+ * - `article`: one page without tabs, for the other foundations and all patterns
+ * - undefined: a page with sections of its own, such as those under Get started
+ */
+function getPageKind(id = '') {
+  const [folder, page] = id.split('/');
+  if (folder === 'components') return GUIDE_PAGES.includes(page) ? undefined : 'component';
+  if (folder === 'patterns') return 'article';
+  if (folder !== 'foundations') return undefined;
+  return FOUNDATION_GROUPS[0].pages.includes(page) ? 'style' : 'article';
+}
+
 /** The group that holds this one, such as "Input and selection" for "Form fields". */
 const getParentLabel = (label) => COMPONENT_GROUPS.find(({ groups }) => groups?.some((group) => group.label === label))?.label;
 
-export { ALL_GROUPS, COMPONENT_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents, getParentLabel };
+export { ALL_GROUPS, COMPONENT_GROUPS, FOUNDATION_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents, getPageKind, getParentLabel };

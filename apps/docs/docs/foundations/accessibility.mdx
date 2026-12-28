@@ -2,33 +2,20 @@
 sidebar_label: Accessibility
 title: "Accessibility"
 description: "Make things that everyone can use, whatever they can see, hear or press."
+instead: "Looking for one topic? See [Alternative text](/foundations/alternative-text), [Screen readers](/foundations/screen-readers) or [Text resizing](/foundations/text-resizing)."
 keywords: [a11y, disability, keyboard, contrast, WCAG, inclusive, blind, focus]
 eyebrow: "Accessibility"
 status: "Draft"
 hide_title: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Checkbox } from '../../../../packages/components/src/Checkbox';
-import { FormControl, FormLabel, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Input } from '../../../../packages/components/src/Input';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
+import { KeyboardForm } from '@site/src/samples/accessibility';
 
 <PageHeader />
 
-Looking for one topic? See [Alternative text](/foundations/alternative-text), [Screen readers](/foundations/screen-readers) or [Text resizing](/foundations/text-resizing).
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
-
-<Sample isNarrow>
-  <FormControl id="a11y-email" invalid required><FormLabel>Email</FormLabel><Input type="email" defaultValue="ada@example" /><FormErrorMessage>{'Add the end of the address, like ada@example.com'}</FormErrorMessage></FormControl>
-  <Checkbox>Tell me when my order is ready</Checkbox>
-  <div><Button>Save</Button></div>
-</Sample>
+<Sample isNarrow><KeyboardForm /></Sample>
 
 Try this without your mouse. Press Tab to move, Space to check the box and Enter to press the button. A blue ring shows where you are.
 
@@ -71,13 +58,24 @@ These are up to you.
 ## Best practices
 
 - **Look at the whole page.** A perfect button with the word "OK" still doesn't help.
-- **Put a name above each field.** Text inside it is gone when people start to type.
+- **Put a name above each field.** [Form field](/components/form-field) shows why.
 - **Start on the first day.** Fixing things at the end takes longer, and people can't wait.
+- **Ask people who need it.** Let someone who uses a screen reader try the first draft, not the last one.
+- **Follow the device.** Some people need [dark mode](/get-started/dark-mode) for their eyes, so don't make them search for it.
 
-</TabItem>
-<TabItem value="code" label="Code">
+### Navigation
 
-## Quick start
+### Layout
+
+Make the main actions large enough for a thumb. Small things need space around them. [Standards](#standards) has the sizes.
+
+### Time
+
+### Pictures
+
+## Code
+
+### Basic usage
 
 A page that people can move through:
 
@@ -99,7 +97,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Use a real `<button>` for actions and a real link for going somewhere. Our `Button` and `Link` are.
 - Never remove the focus ring.
@@ -109,17 +107,17 @@ export function Page({ children }: { children: React.ReactNode }) {
 - Add ARIA only when HTML can't say it. Wrong ARIA is worse than none.
 - Keep the [accessibility checker](/components/accessibility-checker) on the page while you build. It lists common mistakes.
 
-## Keyboard
+### Keyboard interaction
 
-| Key | What it does |
-|-----|--------------|
+| Key | Action |
+|-----|--------|
 | Tab, and Shift with Tab | Next or previous thing |
 | Enter | Presses a button or opens a link |
 | Space | Presses a button, checks a box or flips a switch |
 | Arrow keys | Move inside tabs, menus, lists and sliders |
 | Escape | Closes what is on top |
 
-## Standards
+### Standards
 
 WCAG 2.1, level AA.
 
@@ -129,19 +127,16 @@ WCAG 2.1, level AA.
 | Large text, icons and lines people need | 3:1 contrast |
 | Things to press | At least 24px for every control, and 44px or more for main actions on touch screens |
 
-## Test coverage
+### Test coverage
 
 - **Automatic checks:** most components have a test with axe, a tool that finds common mistakes.
 - **Keyboard:** tested in Chromium.
 - **Colors:** a script checks the contrast of the pairs we use.
 - **High contrast mode:** checked in Chromium, not on a Windows computer.
 
-## Known limits
+### Known limits
 
 - We haven't tested with a real screen reader yet, nor in Safari, Firefox or on phones.
 - Automatic checks find only part of the problems. We don't claim that every page you make passes.
 - The line around an empty field is fainter than 3:1. See [Color](/foundations/color).
 - Tags, breadcrumbs, links in text and small buttons are lower than 44px.
-
-</TabItem>
-</Tabs>

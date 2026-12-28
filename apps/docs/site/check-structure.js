@@ -1,5 +1,5 @@
-import { SECTIONS, isMoved } from './page-sections.js';
-import { PAGE_TABS } from './page-tabs.js';
+import { ARTICLE_CODE, ARTICLE_CODE_END, ARTICLE_ENDS, SECTIONS, STYLE_SECTIONS } from './page-sections.js';
+import { CODE_SECTION, PAGE_TABS, TABS_OF } from './page-tabs.js';
 import { readSections } from './page-text.js';
 
 /** The pictures of these come from src/anatomy and src/measurements, so there can be no words. */
@@ -59,7 +59,7 @@ function findOrderProblems(titles, known, { where, hasOwnTopics = false }) {
 }
 
 /** The only place of each fixed heading. */
-const HOMES = Object.entries(SECTIONS).flatMap(([tab, sections]) =>
+const listHomes = (all) => Object.entries(all).flatMap(([tab, sections]) =>
   sections.flatMap(({ title, parts = [] }) => [{ title, tab, level: 2 }, ...parts.map((part) => ({ title: part, tab, level: 3, section: title }))]),
 );
 
@@ -69,7 +69,12 @@ const RETIRED_FIRST_STATES = ['At rest', 'Default', 'Normal', 'Empty or filled']
 /** What is wrong with the tables that look the same on every page. */
 function findTableProblems(content) {
   const problems = [];
-  const read = (title) => content.match(new RegExp(`^#{2,3} ${title}\\n([\\s\\S]*?)(?=^#{2,3} |</TabItem>)`, 'm'))?.[1] ?? '';
+  /* A table that sends people somewhere has the same first column everywhere. */
+  for (const [, first, second] of content.matchAll(/^\| ([^|]+?) +\| ([^|]+?) +\|\n\|[\s|:-]+$/gm)) {
+    if (second === 'Use' && first !== 'Need') problems.push(`a table with the column "Use" starts with "${first}", not "Need"`);
+  }
+
+  const read = (title) => content.match(new RegExp(`^#{2,3} ${title}\\n([\\s\\S]*?)(?=^#{2,3} |</TabItem>|(?![\\s\\S]))`, 'm'))?.[1] ?? '';
 
   const others = read('When to use something else');
   if (others.includes('\n|') && !/^\| Need +\|/m.test(others)) problems.push('the table "When to use something else" doesn\'t start with "Need"');
@@ -105,15 +110,53 @@ function findTableProblems(content) {
   return problems;
 }
 
+/** A level that is skipped, a heading that is there twice, and a section without content. */
+function findHeadingProblems(content, headings, filled) {
+  const problems = [];
+  headings.forEach(({ title, level, tab }, index) => {
+    const before = headings[index - 1];
+    if (level > (before && before.tab === tab ? before.level : 1) + 1) problems.push(`the heading "${title}" skips a level`);
+    if (headings.findIndex((heading) => heading.title === title) < index) problems.push(`the heading "${title}" is there twice`);
+  });
+  return [...problems, ...findEmptySections(content, filled)];
+}
+
+/** What is out of place on a page without tabs. Its own topics go first, and all code is at the end. */
+function findArticleProblems(content, filled) {
+  const problems = [];
+  const [, ...headings] = readSections(content);
+  const titles = headings.filter(({ level }) => level === 2).map(({ title }) => title);
+  const isEnd = (title) => ARTICLE_ENDS.includes(title);
+  const firstEnd = titles.findIndex(isEnd);
+  for (const title of titles.slice(firstEnd < 0 ? titles.length : firstEnd)) {
+    if (!isEnd(title)) problems.push(`the heading "${title}" is too late. Only ${ARTICLE_ENDS.join(', ')} go last`);
+  }
+  problems.push(...findOrderProblems(titles.filter(isEnd), ARTICLE_ENDS, { where: 'the page' }));
+
+  const start = headings.findIndex(({ id, level }) => id === CODE_SECTION && level === 2);
+  const inCode = start < 0 ? [] : headings.slice(start + 1);
+  const names = inCode.filter(({ level }) => level === 3).map(({ title }) => title);
+  problems.push(...findOrderProblems(names.filter((title) => title !== ARTICLE_CODE_END), ARTICLE_CODE, { where: '"Code"', hasOwnTopics: true }));
+  if (names.includes(ARTICLE_CODE_END) && names.at(-1) !== ARTICLE_CODE_END) problems.push(`the heading "${ARTICLE_CODE_END}" is not the last one in "Code"`);
+  for (const { title } of start < 0 ? headings : headings.slice(0, start)) {
+    if ([...ARTICLE_CODE, ARTICLE_CODE_END].includes(title)) problems.push(`the heading "${title}" belongs in "Code"`);
+  }
+  if (!startsWithExample(content.replace(/^[\s\S]*?<PageHeader \/>/, ''))) problems.push('it doesn\'t start with a large example. A line about another page goes in "instead", in the front matter');
+  return [...problems, ...findHeadingProblems(content, headings, filled)];
+}
+
+const startsWithExample = (text) => /^\s*<[A-Z]/.test(text);
+
 /**
- * What is wrong with the sections of a page that has moved to the new structure: a section in
+ * What is wrong with the sections of a component page, or of a page of the group Styles: a section in
  * another tab or order, an empty one, a level that is skipped, or a heading that is there twice.
  */
-function findSectionProblems(content, filled) {
+function findSectionProblems(content, filled, isStyle) {
+  const all = isStyle ? STYLE_SECTIONS : SECTIONS;
   const problems = [];
   const [, ...headings] = readSections(content);
 
-  for (const [tab, sections] of Object.entries(SECTIONS)) {
+  for (const [tab, sections] of Object.entries(all)) {
     const own = headings.filter((heading) => heading.tab === tab);
     const titles = own.filter(({ level }) => level === 2).map(({ title }) => title);
     problems.push(...findOrderProblems(titles, sections.map(({ title }) => title), { where: `the tab ${tab}` }));
@@ -126,38 +169,43 @@ function findSectionProblems(content, filled) {
     }
   }
 
+  const usage = content.split(/<TabItem[^>]*>/)[1] ?? '';
+  if (isStyle && !startsWithExample(usage)) problems.push('the tab usage doesn\'t start with a large example');
+  if (isStyle && /<PageHeader \/>\s*[^\s<]/.test(content)) problems.push('there is text above the tabs. A line about another page goes in "instead", in the front matter');
+  if (isStyle && ['Types', 'Scale'].every((name) => headings.some(({ title, level }) => level === 2 && title === name))) problems.push('it has both "Types" and "Scale". Use Types for kinds, and Scale for steps');
+
   /* The first section, so people find it at the same place on every page. Principles may go before it. */
   const inUsage = headings.filter(({ tab, level }) => tab === 'usage' && level === 2).map(({ title }) => title);
   if (inUsage.filter((title) => title !== 'Principles').indexOf('Anatomy') > 0) problems.push('the heading "Anatomy" is not the first section of the tab usage');
 
+  const homes = listHomes(all);
   let section;
   for (const { title, level, tab } of headings) {
     if (level === 2) section = title;
-    const home = HOMES.find((each) => each.title === title);
+    const home = homes.find((each) => each.title === title);
     if (home && (level !== home.level || tab !== home.tab || (home.section && home.section !== section))) {
       problems.push(`the heading "${title}" belongs in the tab ${home.tab}${home.section ? `, in "${home.section}"` : ''}, as an H${home.level}`);
     }
   }
 
-  headings.forEach(({ title, level, tab }, index) => {
-    const before = headings[index - 1];
-    if (level > (before?.tab === tab ? before.level : 1) + 1) problems.push(`the heading "${title}" skips a level`);
-    if (headings.findIndex((heading) => heading.title === title) < index) problems.push(`the heading "${title}" is there twice`);
-  });
-  problems.push(...findEmptySections(content, filled));
-  problems.push(...findTableProblems(content));
+  problems.push(...findHeadingProblems(content, headings, filled));
   if (!/^\*\*Common alternative names\*\*$/m.test(content)) problems.push('it has no line "Common alternative names"');
   return problems;
 }
 
+/** The tabs that a page should have: all of its kind, or for another page the ones it needs. */
+function listTabs(values, kind) {
+  const { tabs, mayMiss = [] } = TABS_OF[kind] ?? {};
+  if (tabs) return tabs.filter((value) => values.includes(value) || !mayMiss.includes(value));
+  return PAGE_TABS.map(({ value }) => value).filter((value) => value !== 'tokens' && values.includes(value));
+}
+
 /**
- * What is wrong with the structure of a page, in words, or an empty list. A component page has
- * all five tabs. Another page uses the ones it needs, or none, in the same order. A component page
- * that has moved also needs the sections of page-sections.js. `filled` are the headings that have
- * something under them without any text.
+ * What is wrong with the structure of a page, in words, or an empty list. `kind` comes from
+ * getPageKind in component-groups.js. A component page has all five tabs. A page without a kind uses
+ * the ones it needs, or none, in the same order. All others need the sections of page-sections.js. `filled` are the headings that have something under them without any text.
  */
-function findStructureProblems(content, { isComponent, filled = [] }) {
-  const hasNewSections = isComponent && isMoved(content);
+function findStructureProblems(content, { kind, filled = [] }) {
   const problems = [];
   const tabs = [...content.matchAll(/<TabItem\b([^>]*)>([\s\S]*?)<\/TabItem>/g)].map(([, attributes, text]) => ({
     value: attributes.match(/\bvalue="([^"]*)"/)?.[1],
@@ -166,10 +214,10 @@ function findStructureProblems(content, { isComponent, filled = [] }) {
     text,
   }));
   const values = tabs.map(({ value }) => value);
-  const expected = PAGE_TABS.filter(({ value }) => isComponent || values.includes(value));
+  const expected = listTabs(values, kind);
 
-  if (values.join() !== expected.map(({ value }) => value).join()) {
-    problems.push(`the tabs are "${values.join(', ')}", not "${expected.map(({ value }) => value).join(', ')}"`);
+  if (values.join() !== expected.join()) {
+    problems.push(`the tabs are "${values.join(', ')}", not "${expected.join(', ')}"`);
   }
   for (const { value, label, text } of tabs) {
     const tab = PAGE_TABS.find((known) => known.value === value);
@@ -186,9 +234,8 @@ function findStructureProblems(content, { isComponent, filled = [] }) {
     const instead = RETIRED_HEADINGS.find(([name]) => name.test(title))?.[1];
     if (instead) problems.push(`the heading "${title}" is retired: use ${instead}`);
   }
-  if (hasNewSections) problems.push(...findSectionProblems(content, filled));
-  for (const { title, level } of readSections(content)) {
-    if (!hasNewSections && title === 'When to use something else' && level !== 2) problems.push(`the heading "${title}" is an H${level}, not an H2`);
+  if (kind) {
+    problems.push(...(kind === 'article' ? findArticleProblems(content, filled) : findSectionProblems(content, filled, kind === 'style')), ...findTableProblems(content));
   }
   for (const [name] of content.matchAll(RETIRED_TYPES)) problems.push(`${name} is retired: use the name of the code`);
   if (/["“](Use|Build) it["”] (tab|has|shows)|\btab=(use|build)\b/.test(content)) problems.push('it still names the tabs Use it or Build it');

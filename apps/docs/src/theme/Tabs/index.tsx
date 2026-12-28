@@ -7,9 +7,8 @@
  * single pages in site/old-headings.
  */
 import React, { useEffect, useId, useRef, type ReactElement } from 'react';
-import { useHistory, useLocation } from '@docusaurus/router';
+import { useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
-import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import {
   sanitizeTabsChildren,
   useScrollPositionBlocker,
@@ -17,37 +16,13 @@ import {
   type TabItemProps,
 } from '@docusaurus/theme-common/internal';
 import type { Props } from '@theme/Tabs';
-import { getHeadingId, getTab } from '../../../site/page-tabs';
+import { getTab } from '../../../site/page-tabs';
+import { useOldAddress } from '../../components/useOldAddress';
 
 const isWithHeading = (panel: HTMLElement, hash: string) => {
   const heading = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
   return Boolean(heading) && panel.contains(heading as HTMLElement);
 };
-
-/** Is this heading on the page, or in this tab of it? */
-const hasHeading = (id: string, tab?: string) => {
-  const heading = document.getElementById(id);
-  return Boolean(heading) && (!tab || heading?.closest<HTMLElement>('[data-tab]')?.dataset.tab === tab);
-};
-
-/** Turns an address from before into the one of now, such as `?tab=build#copy-this`. */
-function useOldAddress(values: string[]) {
-  const { hash, pathname, search } = useLocation();
-  const { old_headings: oldHeadings } = useDoc().frontMatter as { old_headings?: Record<string, string> };
-  const history = useHistory();
-  const known = useRef(values);
-  known.current = values;
-  useEffect(() => {
-    const query = new URLSearchParams(search);
-    const asked = query.get('tab');
-    const tab = asked && getTab(asked);
-    if (tab && tab !== asked && known.current.includes(tab)) query.set('tab', tab);
-    const id = hash && decodeURIComponent(hash.slice(1));
-    const heading = id && getHeadingId(id, asked, hasHeading, oldHeadings);
-    const next = { pathname, search: query.toString() && `?${query}`, hash: heading && `#${heading}` };
-    if (query.get('tab') !== asked || heading !== id) history.replace(next);
-  }, [hash, history, oldHeadings, pathname, search]);
-}
 
 function TabSet(props: Props) {
   const { selectedValue, selectValue, tabValues } = useTabs(props);
@@ -64,7 +39,7 @@ function TabSet(props: Props) {
   select.current = selectValue;
   const askedTab = useRef<string | null>(null);
   askedTab.current = new URLSearchParams(search).get('tab');
-  useOldAddress(tabValues.map(({ value }) => value));
+  useOldAddress(true);
   useEffect(() => {
     if (!hash || !panels.current) return undefined;
     const own = Array.from(panels.current.children) as HTMLElement[];

@@ -1,0 +1,18 @@
+/* The do and don't pairs on the page of Forms. */
+
+/* A form that goes on below what people see */
+.docs-forms-long {
+  overflow: hidden;
+  max-block-size: var(--size-container-xsmall);
+  mask-image: linear-gradient(black 70%, transparent);
+}
+
+/* What a browser offers below a field */
+.docs-forms-offer {
+  display: grid;
+  padding: var(--spacing-component-medium);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-surface-overlay);
+  box-shadow: var(--shadow-component-medium);
+}

@@ -81,7 +81,7 @@ Use the small size inside a card or panel.
 
 - A page, a list or a panel has nothing to show.
 - A search or a filter finds nothing.
-- The content can't load.
+- The content couldn't load.
 
 ### When to use something else
 
@@ -194,7 +194,7 @@ Say what went wrong in plain words, without a number. See [error messages](/patt
 
 | Instead of | Write |
 |------------|-------|
-| Error 503 | We can't load your messages |
+| Error 503 | We couldn't load your messages |
 
 </TabItem>
 <TabItem value="code" label="Code">
@@ -253,7 +253,7 @@ export function NoProducts({ search, onClear }: { search: string; onClear: () =>
 | First use | `<EmptyState title="No contacts yet" />` |
 | All done | `<EmptyState kind="allDone" title="All tasks are done" />` |
 | Not found | `<EmptyState kind="notFound" title="No products match “lanp”" />` |
-| Error | `<EmptyState kind="error" title="We can’t load your messages" />` |
+| Error | `<EmptyState kind="error" title="We couldn’t load your messages" />` |
 | Small | `<EmptyState size="small" title="No photos" />` |
 | Loading | `<EmptyState isLoading title="Contacts" />` |
 
@@ -271,7 +271,7 @@ export function NoProducts({ search, onClear }: { search: string; onClear: () =>
 ## Known limits
 
 - It is as tall as its content. To center it in a taller area, lay out the area around it.
-- There are no illustrations yet, only icons.
+- It has room for an icon only. A larger drawing becomes as small as an icon.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

@@ -2,6 +2,7 @@
 sidebar_label: Motion
 title: "Motion"
 description: "Short movements show people what changed, and where it went."
+instead: "Showing that something takes time? Go to [Loading states](/patterns/waiting)."
 keywords: [animation, transition, speed, duration, easing, reduced motion]
 eyebrow: "Styles"
 status: "Draft"
@@ -15,23 +16,35 @@ import PageHeader from '@site/src/components/PageHeader';
 
 <PageHeader />
 
-Showing that something takes time? Go to [Loading states](/patterns/waiting).
-
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
 <TokenFigure name="Speeds" tokens="motion-semantic-duration-* motion-semantic-easing-default" />
 
-There is a mark for every 50 milliseconds. More marks mean that it takes longer. Where they are close together, the movement is slow.
+**Common alternative names**
 
-All of these are quick. People should notice what changed, not the movement.
+Animation, transition, movement
+
+## Usage
+
+All of our movements are quick. People should notice what changed, not the movement.
+
+### Speed
+
+In the picture above, there is a mark for every 50 milliseconds. More marks mean that it takes longer. Where they are close together, the movement is slow.
 
 If nothing slides when you press the button, your device may be set to show less motion. We follow that.
 
-## Durations
+### Purpose
 
-| Duration | Choose it for |
-|-------|---------------|
+A good movement answers a question. Where did my message come from? Which tab am I on now?
+
+## Types
+
+### Durations
+
+| Duration | When to use |
+|----------|-------------|
 | **Fast** | A small change of color, like a button under the mouse |
 | **Normal** | Something that appears, like a menu. Not sure which to pick? Start here. |
 | **Slow** | Something that travels, like a line that moves to another tab |
@@ -39,27 +52,25 @@ If nothing slides when you press the button, your device may be set to show less
 
 Our components already move at the right speed. You only choose for components you make yourself.
 
-## Easing
+### Easing
 
 <TokenFigure name="EasingCurves" tokens="motion-semantic-easing-*" />
 
 Each curve goes from the start of a movement to its end. Where it is steep, the movement is fast.
-
-## Guidelines
-
-### Purpose
-
-A good movement answers a question. Where did my message come from? Which tab am I on now?
-
-### One movement at a time
-
-When two things move, people don't know which to follow.
 
 ## Best practices
 
 - **Never make people wait for a movement.** Something that opens fifty times a day should be almost instant.
 - **Keep endless movement for real waiting.** It pulls the eye away from reading.
 - **Keep movements small.** Big things that fly in make some people feel sick.
+
+In the pictures below, blue things move and gray things stand still.
+
+### Direction
+
+### One at a time
+
+### The end
 
 ## Accessibility
 
@@ -68,9 +79,49 @@ When two things move, people don't know which to follow.
 - Nothing should flash more than three times a second. It can cause a seizure.
 
 </TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+### Duration
+
+<TokenTable
+  tokens={{
+    'motion-semantic-duration-instant': 'No movement',
+    'motion-semantic-duration-fast': 'Buttons, fields, checkboxes and links',
+    'motion-semantic-duration-normal': 'Menu, dialog, sheet, toast, tooltip and accordion',
+    'motion-semantic-duration-slow': 'Progress circle, and the line under a tab',
+    'motion-semantic-duration-slower': 'The shine on a skeleton',
+    'motion-semantic-duration-loop': 'One turn of a spinner',
+  }}
+/>
+
+### Easing curves
+
+<TokenTable
+  tokens={{
+    'motion-semantic-easing-default': 'Changes that start and end in view',
+    'motion-semantic-easing-enter': 'Things that appear',
+    'motion-semantic-easing-exit': 'Things that go away',
+    'motion-semantic-easing-linear': 'Turning, and progress',
+    'motion-semantic-easing-settle': 'Very fast at first, then a soft stop. The toggle uses it.',
+  }}
+/>
+
+### Delay
+
+<TokenTable
+  tokens={{
+    'motion-semantic-delay-short': 'Between the dots while AI is busy',
+    'motion-semantic-delay-long': 'Before a tooltip opens',
+    'motion-semantic-delay-hold': 'How long to hold a finger on something to see its tooltip',
+  }}
+/>
+
+</TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Basic usage
 
 ```css
 .file-row {
@@ -82,43 +133,17 @@ When two things move, people don't know which to follow.
 }
 ```
 
-## Rules
+### Rules
 
 - Use a duration token for every movement. With reduced motion they become `0ms`, so you write nothing extra.
 - Move `opacity` and `transform`. Moving `width`, `height` or `top` makes the page do more work.
 - Never delay what people can press.
 - Check `prefers-reduced-motion` yourself when JavaScript moves something.
 
-## Tokens
+## Accessibility implementation
 
-### Duration
-
-| Token | Value | For |
-|-------|-------|-----|
-| `motion-semantic-duration-instant` | 0ms | No movement |
-| `motion-semantic-duration-fast` | 100ms | Buttons, fields, checkboxes and links |
-| `motion-semantic-duration-normal` | 200ms | Menu, dialog, sheet, toast, tooltip and accordion |
-| `motion-semantic-duration-slow` | 300ms | Progress circle, and the line under a tab |
-| `motion-semantic-duration-slower` | 500ms | The shine on a skeleton |
-| `motion-semantic-duration-loop` | 800ms | One turn of a spinner |
-
-### Easing
-
-| Token | Value | For |
-|-------|-------|-----|
-| `motion-semantic-easing-default` | cubic-bezier(0.4, 0, 0.2, 1) | Changes that start and end in view |
-| `motion-semantic-easing-enter` | cubic-bezier(0, 0, 0.2, 1) | Things that appear |
-| `motion-semantic-easing-exit` | cubic-bezier(0.4, 0, 1, 1) | Things that go away |
-| `motion-semantic-easing-linear` | linear | Turning, and progress |
-| `motion-semantic-easing-settle` | cubic-bezier(0.27, 1.06, 0.18, 1) | Very fast at first, then a soft stop. The toggle uses it. |
-
-### Delay
-
-| Token | Value | For |
-|-------|-------|-----|
-| `motion-semantic-delay-short` | 200ms | Between the dots while AI is busy |
-| `motion-semantic-delay-long` | 300ms | Before a tooltip opens |
-| `motion-semantic-delay-hold` | 500ms | How long to hold a finger on something to see its tooltip |
+- All durations are `0ms` when people ask for less motion, also the loop. This is done with `prefers-reduced-motion`.
+- Movement that starts by itself and lasts more than five seconds needs a way to stop it (WCAG 2.2.2).
 
 ## Known limits
 
@@ -126,10 +151,18 @@ When two things move, people don't know which to follow.
 - Delays stay the same with reduced motion.
 - A drawer appears at once, without sliding.
 
-## Reduced motion
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- All durations are `0ms` when people ask for less motion, also the loop. This is done with `prefers-reduced-motion`.
-- Movement that starts by itself and lasts more than five seconds needs a way to stop it (WCAG 2.2.2).
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="motion-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

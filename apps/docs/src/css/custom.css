@@ -505,6 +505,17 @@ html:has(> body[style*='overflow: hidden']) #__docusaurus {
   padding-inline: var(--spacing-component-medium) var(--spacing-component-xsmall);
 }
 
+@media (width >= 600px) {
+  /* The name of a token stays on one line. */
+  .docs-table > .docs-token-table > tbody > tr > td:first-child code {
+    white-space: nowrap;
+  }
+
+  .docs-table > .docs-token-table > tbody > tr > td {
+    vertical-align: middle;
+  }
+}
+
 @media (width < 600px) {
   /* There is so little room that a name may break anywhere. */
   .docs-table :is(th, td):not([class]) code {
@@ -560,6 +571,23 @@ html:has(> body[style*='overflow: hidden']) #__docusaurus {
 
   .docs-stacked-table > tbody > tr > td + td {
     margin-block-start: var(--spacing-component-medium);
+  }
+
+  /* The values of a token stand beside each other, to compare them. */
+  .docs-stacked-table.docs-token-table > tbody > tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .docs-stacked-table.docs-contrast-table > tbody > tr {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  /* With two values, the sample is above them. */
+  .docs-token-table:not(.docs-contrast-table) > tbody > tr > td:nth-child(2):nth-last-child(4),
+  .docs-token-table > tbody > tr > td:first-child,
+  .docs-token-table:not(.docs-contrast-table) > tbody > tr > td:last-child {
+    grid-column: 1 / -1;
   }
 
   /* A screen reader says the name of the column by itself, so the second value has no words for it. */

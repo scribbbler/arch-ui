@@ -1,0 +1,28 @@
+/* The do and don't pairs on the page of Spacing. */
+
+.docs-spacing-photo {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--size-slot-xxlarge);
+  border-radius: var(--radius-component-small);
+  object-fit: cover;
+}
+
+/* A finger on a button, a bit too low, as it often is. */
+.docs-spacing-press {
+  position: relative;
+}
+
+.docs-spacing-press::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - var(--size-target-minimum) / 2 + var(--spacing-10));
+  inset-inline-start: calc(70% - var(--size-target-minimum) / 2);
+  z-index: var(--z-semantic-raised);
+  box-sizing: border-box;
+  inline-size: var(--size-target-minimum);
+  block-size: var(--size-target-minimum);
+  border: var(--border-width-strong) solid var(--color-blue-600);
+  border-radius: var(--radius-component-full);
+  background: color-mix(in srgb, var(--color-blue-400) 60%, transparent);
+}

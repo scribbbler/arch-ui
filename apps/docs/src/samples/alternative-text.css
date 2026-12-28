@@ -1,0 +1,82 @@
+/* The drawings in the do and don't pairs on the page of Alternative text */
+
+.docs-alternative-text-picture,
+.docs-alternative-text-garland,
+.docs-alternative-text-lake {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.docs-alternative-text-picture {
+  border-radius: var(--radius-component-medium);
+  background: var(--color-gray-100);
+}
+
+.docs-alternative-text-picture--door {
+  background: var(--color-green-800);
+}
+
+.docs-alternative-text-lake {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-component-medium);
+  object-fit: cover;
+}
+
+.docs-alternative-text__blue {
+  fill: var(--color-blue-500);
+}
+
+.docs-alternative-text__dark {
+  fill: var(--color-blue-700);
+}
+
+.docs-alternative-text__line {
+  fill: none;
+  stroke: var(--color-gray-500);
+  stroke-width: 3;
+}
+
+.docs-alternative-text__zip {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.docs-alternative-text__flag--1 {
+  fill: var(--color-magenta-400);
+}
+
+.docs-alternative-text__flag--2 {
+  fill: var(--color-yellow-300);
+}
+
+.docs-alternative-text__flag--3 {
+  fill: var(--color-teal-500);
+}
+
+.docs-alternative-text__glass {
+  fill: var(--color-blue-200);
+}
+
+.docs-alternative-text__shine {
+  fill: var(--color-white);
+  opacity: var(--opacity-faint);
+}
+
+.docs-alternative-text__paper {
+  fill: var(--color-white);
+}
+
+.docs-alternative-text__print {
+  fill: var(--color-gray-700);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  text-anchor: middle;
+}
+
+.docs-alternative-text__print--small {
+  font-size: var(--size-8);
+  font-weight: var(--typography-emphasis-regular);
+}

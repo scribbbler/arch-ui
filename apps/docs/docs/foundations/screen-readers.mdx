@@ -2,30 +2,22 @@
 sidebar_label: Screen readers
 title: "Screen readers"
 description: "A screen reader reads a page aloud. Here is how to make yours sound right."
+instead: "Writing words for a picture? Go to [Alternative text](/foundations/alternative-text)."
 keywords: [VoiceOver, TalkBack, NVDA, JAWS, blind, read aloud, speech, phone, live region]
 eyebrow: "Accessibility"
 status: "Draft"
 hide_title: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { SeenAndHeard } from '@site/src/samples/screen-readers';
 
 <PageHeader />
 
-Writing words for a picture? Go to [Alternative text](/foundations/alternative-text).
+<Sample><SeenAndHeard /></Sample>
 
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
-
-| On the screen | What people hear, more or less |
-|---------------|--------------------------------|
-| A heading | "Team members, heading, level 2" |
-| A button | "Invite someone, button" |
-| A checked box | "Email me about replies, checked, checkbox" |
-
-Each screen reader says it a little differently. They all need the same: a name, and what kind of thing it is.
+Each thing that people see is followed by what they hear, more or less. Each screen reader says it a little differently. They all need the same: a name, and what kind of thing it is.
 
 ## Navigation
 
@@ -41,7 +33,10 @@ So each part has to make sense by itself.
 
 ### Accessible names
 
-Five links called "Read more" sound the same. "Read about refunds" doesn't.
+Give every button, link and field a short name.
+
+- **Name what it does now.** A button that does something else gets another name. A [toggle](/components/toggle) keeps its name, and says if it's on.
+- **Save hints for unusual things,** such as a list that people sort with the arrow keys. Never put news in a hint.
 
 ### Announcements
 
@@ -49,7 +44,7 @@ People may not notice a message in the corner. Our toasts, snackbars and error t
 
 ### Fewer announcements
 
-Don't announce every small change. It interrupts what people are listening to.
+Don't announce every small change. It interrupts what people are listening to. [Announcer](/components/announcer) has more about this.
 
 ## Mobile screen readers
 
@@ -76,10 +71,9 @@ Check that nothing needs a drag, a long press or a shake as the only way. Our [d
 
 - **Test your own pages.** We built for screen readers and checked what the browser tells them. We haven't tested with real ones yet.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 Say something that changed on the page:
 
@@ -102,7 +96,7 @@ export function AddToBasket({ onAdd }: { onAdd: () => void }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Give every control a name: with its text, a `FormLabel` or `aria-label`.
 - Start an `aria-label` with the words on the screen. People who speak to their device say those.
@@ -112,9 +106,9 @@ export function AddToBasket({ onAdd }: { onAdd: () => void }) {
 - Use headings in order, one `h1` on a page.
 - Never set `aria-hidden` on something that can take focus.
 
-## Examples
+### Variants
 
-### Hidden text
+#### Hidden text
 
 ```tsx
 <Link href="/events/12">
@@ -122,13 +116,13 @@ export function AddToBasket({ onAdd }: { onAdd: () => void }) {
 </Link>
 ```
 
-### Urgent announcements
+#### Urgent announcements
 
 ```tsx
 announce('You are offline. Your last changes are not saved.', { isUrgent: true });
 ```
 
-## Built-in announcements
+### Built-in announcements
 
 | Component | When | How |
 |-----------|------|-----|
@@ -138,10 +132,7 @@ announce('You are offline. Your last changes are not saved.', { isUrgent: true }
 | `Spinner` | When it appears | "Loading", or your own words |
 | Data table | After sorting, searching or a new page | After what is being read |
 
-## Known limits
+### Known limits
 
 - Not tested yet with VoiceOver, TalkBack, NVDA or JAWS.
 - Built-in words are in English until you change them. See [Writing](/foundations/writing).
-
-</TabItem>
-</Tabs>

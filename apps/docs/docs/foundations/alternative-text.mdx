@@ -2,37 +2,19 @@
 sidebar_label: Alternative text
 title: "Alternative text"
 description: "A few words that take the place of a picture for people who can't see it."
+instead: "Naming a button or a field? Go to [Writing](/foundations/writing)."
 keywords: [alt text, alt, image description, picture, photo, blind, decorative]
 eyebrow: "Accessibility"
 status: "Draft"
 hide_title: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Avatar } from '../../../../packages/components/src/Avatar';
-import { Card, CardBody, CardMedia } from '../../../../packages/components/src/Card';
-import { Heading } from '../../../../packages/components/src/Heading';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { Label } from '../../../../packages/components/src/Label';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
-
-export const CrackedPhone = ({ label }) => (
-  <svg viewBox="0 0 160 90" className="docs-drawing" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-    <rect x="57" y="5" width="46" height="80" rx="8" fill="none" stroke="currentColor" strokeWidth="4" />
-    <path d="M74 76h12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-    <path d="M99 11l-9 9 2 9-11 5-1 11M92 29l7 5M81 34l-8-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+import { CrackedPhone } from '@site/src/samples/alternative-text';
 
 <PageHeader />
-
-Naming a button or a field? Go to [Writing](/foundations/writing).
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
 
 <Sample>
   <CrackedPhone label="A phone with a crack from the top corner to the middle of the screen" />
@@ -64,8 +46,6 @@ One sentence is enough most of the time. If you need more, put it on the page, w
 
 ### Repeated text
 
-<Sample isRow><Avatar name="Ada Reed" /><Label>Ada Reed, project lead</Label></Sample>
-
 If a photo stands next to a name, you don't have to say the name twice.
 
 ## Content guidelines
@@ -74,19 +54,16 @@ If a photo stands next to a name, you don't have to say the name twice.
 |------------|-------|
 | Image of a phone | A blue phone, seen from the back |
 | IMG_2041.jpg | Six people around a meeting table |
-| Magnifying glass | Search |
 | Chart | Orders doubled between March and June |
 
 ## Best practices
 
 - **Always decide what to write, even if it is nothing.** Otherwise some screen readers read the name of the file, letter by letter.
-- **Use real text for words.** Words inside a picture can't be made larger or translated.
 - **Say what people do.** Don't guess their age or where they are from.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -104,14 +81,14 @@ export function RepairGuide() {
 }
 ```
 
-## Rules
+### Rules
 
 - Always set `alt` on an `<img>`. For a picture that is only nice, write `alt=""`. Never leave `alt` out.
-- Never put `alt` text and the same text next to it.
+- Never put `alt` text and the same text next to it. For a photo beside its name, set `aria-hidden` on `Avatar`.
 - Never write "image of". Screen readers say that already.
 - Give an `<svg>` that means something `role="img"` and `aria-label`. Give any other `aria-hidden="true"`.
 
-## Components
+### Components
 
 | Component | How it gets its text |
 |-----------|----------------------|
@@ -119,7 +96,5 @@ export function RepairGuide() {
 | `CardMedia` | From `alt` |
 | Icons | Silent, until you set `aria-label` |
 | Charts | From `title` and `summary` |
-| `Banner`, `EmptyState` | Give your own `<img>` an `alt` |
-
-</TabItem>
-</Tabs>
+| `Banner` | From the `alt` of the `<img>` in `picture` |
+| `EmptyState` | From its title. The icon is always silent. |

@@ -1,0 +1,29 @@
+/* The do and don't pairs on the page of Corner radius. */
+
+.docs-corner-radius-photo {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--size-slot-xxlarge);
+  border-radius: var(--radius-component-medium);
+  object-fit: cover;
+}
+
+/* The mistake: round inside sharp. */
+.docs-corner-radius-photo--round {
+  border-radius: var(--radius-xxlarge);
+}
+
+.docs-corner-radius-sharp.superui-box {
+  border-radius: var(--radius-none);
+}
+
+/* The mistake: a field from another product. */
+.docs-corner-radius-sharp .superui-input {
+  border-radius: var(--radius-none);
+}
+
+/* The mistake: a tag that looks like a button. */
+.docs-corner-radius-pill.superui-tag {
+  padding-inline: var(--spacing-component-large);
+  border-radius: var(--radius-component-full);
+}

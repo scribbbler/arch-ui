@@ -1,22 +1,28 @@
 /**
- * Fills in the parts of a component page that come from the code. A page writes one of these
+ * Fills in the parts of a page that come from the code. A page writes one of these
  * tags, and the build puts a table or a list in its place, so the facts can't get old:
  *
  *   <SpecTable rows={{ XSmall: '.superui-button.superui-button--xsmall' }} columns={{ Height: 'min-block-size' }} />
  *   <TokenTable />
  *   <ComponentStatus />
  *   <ComponentChanges />
+ *   <TokenTable tokens={{ 'color-text-default': 'Default text' }} />, on a page about styles: these tokens, and what each is for.
+ *     `isCompact` compares the two densities
+ *   <ContrastTable on="color-background-default" tokens={{ 'color-text-default': 4.5 }} />, with the contrast that each needs
+ *   <ComponentChanges tokens="color-" />, the changes that name a token starting with one of these
  *   <TokenFigure name="EasingCurves" tokens="motion-semantic-easing-*" />, a picture with the values of these tokens
  *
- * They are about the component of the page. `components="Modal, Button"` names other folders
+ * The first four are about the component of the page. `components="Modal, Button"` names other folders
  * in packages/components/src.
  */
 import path from 'node:path';
-import { getChanges } from './changes.js';
+import { getChanges, getTokenChanges } from './changes.js';
 import { getPageComponents } from './component-groups.js';
 import { describePage } from './components.js';
 import { findTokens, isColorToken, listTokens, lookUp } from './css-values.js';
-import { DOCS } from './front-matter.js';
+import { getDocId } from './front-matter.js';
+import { getContrast } from './home-data.js';
+import { getValue, writeValue } from './token-values.js';
 
 const STATUS_TEXTS = {
   Draft: 'We are still working on it. It can change a lot.',
@@ -36,9 +42,9 @@ const tag = (name, attributes, children = []) => ({
   children,
 });
 /** A value with a sample of its color. The sample stays on the line of the first word. */
-function toColor(token, words) {
+function toColor(token, words, theme = 'light') {
   const [first, ...rest] = words.split(' ');
-  const start = tag('span', { className: 'docs-color-value' }, [tag('ColorSample', { token }), text(` ${first}`)]);
+  const start = tag('span', { className: 'docs-color-value' }, [tag('ColorSample', { token, theme }), text(` ${first}`)]);
   return rest.length ? [start, text(` ${rest.join(' ')}`)] : [start];
 }
 const paragraph = (children) => ({ type: 'paragraph', children });
@@ -46,6 +52,7 @@ const heading = (words) => ({ type: 'heading', depth: 3, children: [text(words)]
 const cell = (children) => ({ type: 'tableCell', children });
 const row = (cells) => ({ type: 'tableRow', children: cells.map(cell) });
 const table = (rows) => ({ type: 'table', children: rows.map(row) });
+const withClass = (names, node) => ({ data: { hProperties: { className: names.split(' ') } }, ...node });
 const list = (items) => ({
   type: 'list',
   ordered: false,
@@ -61,7 +68,7 @@ function toInline(line) {
     .map((part) => {
       if (/^`.+`$/.test(part)) return code(part.slice(1, -1));
       if (/^\*\*.+\*\*$/.test(part)) return { type: 'strong', children: toInline(part.slice(2, -2)) };
-      const [, words, url] = part.match(/^\[(.+)\]\((https?:.+)\)$/) ?? [];
+      const [, words, url] = part.match(/^\[(.+)\]\((https?:.+|\/.+)\)$/) ?? [];
       return url ? { type: 'link', url, children: [text(words)] } : text(part);
     });
 }
@@ -112,7 +119,7 @@ function createSpecTable({ rows, columns, label = 'Size' }, folders) {
     }),
   ]);
   const rowsOfTable = [[label, ...Object.keys(columns)].map((name) => [text(name)]), ...lines];
-  return [{ data: { hProperties: { className: ['docs-spec-table'] } }, ...table(rowsOfTable) }];
+  return [withClass('docs-spec-table', table(rowsOfTable))];
 }
 
 /** A table of sizes: a name and then the values in each row. <TokenTable> has the names of the tokens. */
@@ -150,7 +157,47 @@ function toPurpose(properties) {
   return found.join(', ') || 'Other';
 }
 
-function createTokenTable(_, folders) {
+/** Which picture fits a token. A color has its sample beside each value. */
+const SAMPLES = [
+  ['corner', /^radius-/],
+  ['shadow', /^shadow-/],
+  ['line', /^border-width-/],
+  ['space', /^spacing-/],
+];
+
+/** The tokens of a page about styles, as `{ 'color-text-default': 'Default text' }`. A name can be two, with a comma. */
+function createStyleTable({ tokens, isCompact = false }) {
+  const rows = Object.entries(tokens).map(([names, use]) => ({ names: names.split(/,\s*/), use }));
+  const all = rows.flatMap(({ names }) => names);
+  const hasDark = all.some((name) => isColorToken(name) || getValue(name) !== getValue(name, 'dark'));
+  const plain = hasDark ? [['Light', 'light'], ['Dark', 'dark']] : [['Value', 'light']];
+  const modes = isCompact ? [['Comfortable', 'light'], ['Compact', 'compact']] : plain;
+  const sample = SAMPLES.find(([, pattern]) => all.every((name) => pattern.test(name)))?.[0];
+  const join = (names, create) => names.flatMap((name, index) => [...(index ? [text(', ')] : []), ...create(name)]);
+  const toValue = (name, mode) => {
+    const words = writeValue(getValue(name, mode));
+    return isColorToken(name) && words !== 'None' ? toColor(name, words, mode) : [text(words)];
+  };
+  const head = ['Token', ...(sample ? ['Sample'] : []), ...modes.map(([label]) => label), 'For'];
+  /* On a phone the first cell is the title of the row, so that is the name. */
+  const lines = rows.map(({ names, use }) => [
+    join(names, (name) => [code(name)]),
+    ...(sample ? [names.map((token) => tag('TokenSample', { token, kind: sample }))] : []),
+    ...modes.map(([, mode]) => join(names, (name) => toValue(name, mode))),
+    toInline(use),
+  ]);
+  return [withClass('docs-token-table', table([head.map((name) => [text(name)]), ...lines]))];
+}
+
+/** How well each color can be read on another one, in both themes. */
+function createContrastTable({ on, tokens }) {
+  const count = (name, mode) => `${getContrast(getValue(name, mode), getValue(on, mode))}:1`;
+  const rows = Object.entries(tokens).map(([name, needed]) => [[code(name)], [text(count(name, 'light'))], [text(count(name, 'dark'))], [text(`${needed}:1`)]]);
+  return [withClass('docs-token-table docs-contrast-table', table([['Color', 'Light', 'Dark', 'Needed'].map((name) => [text(name)]), ...rows]))];
+}
+
+function createTokenTable(settings, folders) {
+  if (settings.tokens) return createStyleTable(settings);
   const tokens = listTokens(folders);
   if (!tokens.length) return [paragraph([text('It has no tokens of its own.')])];
   const hasDark = tokens.some(({ dark }) => dark);
@@ -164,8 +211,8 @@ function createTokenTable(_, folders) {
   return [table([head.map((name) => [text(name)]), ...rows])];
 }
 
-function createStatus(_, folders, page) {
-  const { status = 'Draft' } = describePage(page, folders);
+function createStatus({ components }, folders, page, { status: own } = {}) {
+  const { status = 'Draft' } = own && !components ? { status: own } : describePage(page, folders);
   return [
     paragraph([
       { type: 'strong', children: [text(`${status}.`)] },
@@ -176,9 +223,9 @@ function createStatus(_, folders, page) {
   ];
 }
 
-function createChanges(_, folders) {
-  const releases = getChanges(folders);
-  if (!releases.length) return [paragraph([text('No changes yet.')])];
+function createChanges({ tokens }, folders) {
+  const releases = tokens ? getTokenChanges(tokens.split(/[\s,]+/)) : getChanges(folders);
+  if (!releases.length) return [paragraph([text(tokens ? 'No change names one of these tokens yet.' : 'No changes yet.')])];
   return releases.flatMap(({ version, lines }) => [
     ...(version ? [heading(version)] : [paragraph([text('Not released yet. This comes with the next release:')])]),
     list(lines.map(toInline)),
@@ -191,7 +238,7 @@ function createTokenFigure({ name, tokens }) {
   return [{ type: 'mdxJsxFlowElement', name, attributes: [{ type: 'mdxJsxAttribute', name: 'values', value: JSON.stringify(values) }], children: [] }];
 }
 
-const PIECES = { TokenFigure: createTokenFigure, SpecTable: createSpecTable, TokenTable: createTokenTable, ComponentStatus: createStatus, ComponentChanges: createChanges };
+const PIECES = { TokenFigure: createTokenFigure, SpecTable: createSpecTable, TokenTable: createTokenTable, ContrastTable: createContrastTable, ComponentStatus: createStatus, ComponentChanges: createChanges };
 
 /** The settings of a tag. They are plain values from our own pages, never something to run. */
 function readSettings({ attributes }) {
@@ -208,7 +255,7 @@ const isNamesTitle = ({ type, children }) =>
 /** The remark plugin that puts them in the page. */
 function pagePieces() {
   return (tree, file) => {
-    const page = path.relative(path.join(DOCS, 'components'), file.path).replace(/\.mdx?$/, '');
+    const page = path.basename(getDocId(file.path) ?? file.path);
     const visit = (node) => {
       if (!node.children) return;
       node.children = node.children.flatMap((child) => {
@@ -221,9 +268,9 @@ function pagePieces() {
         try {
           const settings = readSettings(child);
           const folders = settings.components?.split(/[\s,]+/) ?? file.data.frontMatter?.components ?? getPageComponents(page);
-          return create(settings, folders, page);
+          return create(settings, folders, page, file.data.frontMatter);
         } catch (error) {
-          throw new Error(`<${child.name}> in ${page}.mdx, line ${child.position?.start.line}: ${error.message}`, { cause: error });
+          throw new Error(`<${child.name}> in ${path.basename(file.path)}, line ${child.position?.start.line}: ${error.message}`, { cause: error });
         }
       });
     };

@@ -2,46 +2,18 @@
 sidebar_label: Data tables
 title: "Data tables"
 description: "Help people find, compare and change things in a long list or a big table."
+instead: "Want to show a trend, not every number? Use a [chart](/components/charts)."
 keywords: [lots of data, table, data, grid, list, filter, search, sort, pages, select rows, bulk actions, dashboard]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { DataTable } from '../../../../packages/components/src/DataTable';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
-
-export const columns = [
-  { key: 'name', title: 'Customer', type: 'text', sortable: true, isRowHeader: true },
-  { key: 'shipping', title: 'Shipping', type: 'category', isFilterable: true },
-  { key: 'items', title: 'Items', type: 'number', sortable: true },
-  { key: 'day', title: 'Day', type: 'date', sortable: true },
-];
-
-export const orders = [
-  { id: 1, name: 'Ada Reed', shipping: 'Standard', items: 42, day: '2027-05-04' },
-  { id: 2, name: 'Omar Haddad', shipping: 'Express', items: 18, day: '2027-05-07' },
-  { id: 3, name: 'Mei Tanaka', shipping: 'Pickup', items: 9, day: '2027-05-08' },
-  { id: 4, name: 'Lucia Ferri', shipping: 'Standard', items: 31, day: '2027-05-11' },
-  { id: 5, name: 'Jonas Berg', shipping: 'Express', items: 60, day: '2027-05-12' },
-  { id: 6, name: 'Priya Nair', shipping: 'Standard', items: 38, day: '2027-05-18' },
-  { id: 7, name: 'Sam Okoro', shipping: 'Express', items: 16, day: '2027-05-21' },
-];
-
-export const Orders = () => (
-  <DataTable caption="Orders in May" columns={columns} data={orders} sortable isSearchable isSelectable defaultPageSize={5} getRowName={(row) => row.name} renderBulkActions={() => <Button kind="secondary" size="xsmall">Print labels</Button>} />
-);
+import { Orders } from '@site/src/samples/lots-of-data';
 
 <PageHeader />
-
-Want to show a trend, not every number? Use a [chart](/components/charts).
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
 
 <Sample><Orders /></Sample>
 
@@ -49,8 +21,8 @@ Search, sort by the number of items, and check two rows. A bar appears with what
 
 ## Display options
 
-| People want to | Use |
-|----------------|-----|
+| Need | Use |
+|------|-----|
 | Compare things on several points | [Data table](/components/data-table) |
 | Read a few facts | [Table](/components/table) |
 | Pick one thing and open it | [List](/components/list) |
@@ -67,7 +39,7 @@ Search, sort by the number of items, and check two rows. A bar appears with what
 
 ## Row selection
 
-- **Say how many,** right where the actions are. "3 selected" stops mistakes.
+- **Say how many,** right where the actions are.
 - **"Select all" takes this page first.** Our table then offers all pages, as a second step.
 - **Hide actions that don't fit.** If nothing can be done with a pick, leave the checkboxes out.
 - **Ask or offer undo** before many things go away. See [Confirm and undo](/patterns/confirm-and-undo).
@@ -82,9 +54,6 @@ Search, sort by the number of items, and check two rows. A bar appears with what
 
 ## Best practices
 
-- **Never leave an empty screen.** Say which search gave nothing, and offer to clear it.
-- **Line up the numbers.** Put them at the end of the column, all with the same number of digits after the dot.
-- **Use a list if people often use a phone.** A table scrolls sideways there.
 - **Keep the chosen rows** when people go to the next page. Ours stay.
 
 ## Accessibility
@@ -92,10 +61,9 @@ Search, sort by the number of items, and check two rows. A bar appears with what
 - Give the table a name, so people who listen know which one they are in.
 - Make the first column name the row. It is read with every other cell.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -132,28 +100,25 @@ export function Orders({ orders, onPrint }: OrdersProps) {
 }
 ```
 
-## Rules
+### Rules
 
 - Always set `caption`, and `isRowHeader` on one column.
 - Set `getRowName`, so each checkbox has a clear name.
 - Give every row an `id`. Picks then stay right when rows move.
 - Write `columns` outside the component.
 
-## Large datasets
+### Large datasets
 
-| Rows | Use |
+| Need | Use |
 |------|-----|
-| Up to a few hundred | All rows in `data`, with `defaultPageSize` |
-| Thousands, all in the browser | `isWindowed` with `maxHeight`, so only rows in view are drawn |
+| Up to a few hundred rows | All rows in `data`, with `defaultPageSize` |
+| Thousands of rows, all in the browser | `isWindowed` with `maxHeight`, so only rows in view are drawn |
 | More than that | `isServerDriven` with `totalRows`. Your server sorts, filters and searches. |
 
 [Data table](/components/data-table) has the code for each.
 
-## Known limits
+### Known limits
 
 - It sorts by one column at a time.
 - With `isServerDriven`, people can't pick the rows of all pages at once.
 - "Show more" is a button. Rows don't load by themselves.
-
-</TabItem>
-</Tabs>

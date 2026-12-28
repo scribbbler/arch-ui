@@ -2,6 +2,7 @@
 sidebar_label: Corner radius
 title: "Corner radius"
 description: "Round corners make components look soft and easy to press. Bigger ones get rounder corners."
+instead: "Looking for the line around something? Go to [Border](/foundations/border)."
 keywords: [rounded corners, border radius, round, pill, square, shape]
 eyebrow: "Styles"
 status: "Draft"
@@ -10,70 +11,44 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Avatar } from '../../../../packages/components/src/Avatar';
-import { Button } from '../../../../packages/components/src/Button';
-import { Card } from '../../../../packages/components/src/Card';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { Tag } from '../../../../packages/components/src/Tag';
-import { Stack } from '../../../../packages/components/src/Stack';
-import { ThemeProvider, LightTheme, createTheme } from '../../../../packages/components/src/Theme';
-import { Example } from '@site/src/components/Figures/Figure';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample, Boxes } from '@site/src/components/Samples';
-
-export const corners = [
-  { name: 'Small', radius: 'radius-component-small' },
-  { name: 'Medium', radius: 'radius-component-medium' },
-  { name: 'Large', radius: 'radius-component-large' },
-  { name: 'Full', radius: 'radius-component-full' },
-];
-
-export const square = createTheme({ name: 'Square', colorScheme: 'light', overrides: { 'radius-component-small': '0px', 'radius-component-medium': '0px', 'radius-component-large': '0px' } });
-
-export const Examples = () => <Inline gap="spacing-component-medium"><Button>Add to calendar</Button><Tag>Weekly</Tag><Avatar name="Mei Tanaka" /></Inline>;
+import { Corners, RoundAndSquare } from '@site/src/samples/corner-radius';
 
 <PageHeader />
-
-Looking for the line around something? Go to [Border](/foundations/border).
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Boxes items={corners} /></Sample>
+<Corners />
+
+**Common alternative names**
+
+Border radius, rounded corners, roundness
+
+## Usage
 
 You rarely choose a corner yourself. Every component already has the right one.
-
-## Sizes
-
-| Size | Choose it for |
-|--------|---------------|
-| **Small** | Small things, like a checkbox or a tag |
-| **Medium** | Things people press or fill in, like buttons and fields. Not sure? Start here. |
-| **Large** | Things that hold other things, like cards and dialogs |
-| **Full** | Round things, like a person's picture or a count |
-
-## Guidelines
-
-### Nested corners
-
-Something inside a card gets a smaller corner than the card. The two lines then follow each other.
 
 ### Customization
 
 Corners say something about your product. Round feels friendly, and straight feels strict. Change them in one place.
 
-<ThemeProvider theme={LightTheme}><Example>
-  <Stack gap="spacing-component-large">
-    <Examples />
-    <ThemeProvider theme={square}><Examples /></ThemeProvider>
-  </Stack>
-</Example></ThemeProvider>
+<RoundAndSquare />
 
 People's pictures stay round in this example, because only the first three corners changed.
 
+## Scale
+
+| Size | When to use |
+|------|-------------|
+| **Small** | Small things, like a checkbox or a tag |
+| **Medium** | Things people press or fill in, like buttons and fields. Not sure which to pick? Start here. |
+| **Large** | Things that hold other things, like cards and dialogs |
+| **Full** | Round things, like a person's picture or a count |
+
 ## Best practices
 
-- **Give small things small corners.** With large ones a tag turns into a pill, and people may think it is a button.
+- **Go one step smaller inside.** Something in a card gets a smaller corner than the card.
 - **Cut the corners of a photo that fills a card.** Our card does this for you.
 
 ## Accessibility
@@ -81,9 +56,37 @@ People's pictures stay round in this example, because only the first three corne
 A corner has no meaning for people who don't see it. Never use a different shape as the only sign.
 
 </TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+<TokenTable
+  tokens={{
+    'radius-component-small': 'Checkbox, small buttons, tag, tabs, skeleton',
+    'radius-component-medium': 'Button, fields, alert, toast, tooltip, large tags, table',
+    'radius-component-large': 'Card, menu, popover, dialog, modal, sheet, tile, file upload',
+    'radius-component-full': 'Avatar, badge, radio, toggle, progress bar',
+  }}
+/>
+
+## Component tokens
+
+Most components also have a token of their own. Set it to change one kind of component. Here are a few, and each component page has its own under Code.
+
+<TokenTable
+  tokens={{
+    'button-radius': 'Button',
+    'tag-radius': 'Tag',
+    'card-radius': 'Card',
+    'dialog-radius': 'Dialog',
+    'avatar-radius': 'Avatar',
+  }}
+/>
+
+</TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -108,27 +111,29 @@ export function App() {
 }
 ```
 
-## Rules
+### Rules
 
 - Use `radius-component-*`. Never use a primitive step such as `radius-xlarge` in your own components.
 - Use `overrides` to set each corner. `baseRadius` gives small and medium the same one, and leaves large as it is.
 - Always write a unit, also for zero: `0px`.
 
-## Tokens
-
-| Token | Value | For |
-|-------|-------|-----|
-| `radius-component-small` | 4px | Checkbox, small buttons, tag, tabs, skeleton |
-| `radius-component-medium` | 8px | Button, fields, alert, toast, tooltip, large tags, table |
-| `radius-component-large` | 12px | Card, menu, popover, dialog, modal, sheet, tile, file upload |
-| `radius-component-full` | 9999px | Avatar, badge, radio, toggle, progress bar |
-
-Most components also have a token of their own, such as `button-radius` or `card-radius`. Set it to change one kind of component.
-
 ## Known limits
 
 - `Box` takes one corner for all four sides.
 - Corners don't change with the density or the screen size.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="radius-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

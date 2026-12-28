@@ -2,6 +2,7 @@
 sidebar_label: Uncertain answers
 title: "Uncertain answers"
 description: "Help people see how much they can trust an answer."
+instead: "No answer at all? Go to [Refusals](/patterns/ai-cannot-help)."
 keywords: [AI, when an answer may be wrong, unsure, wrong answer, mistake, trust, sources, hallucination, confidence]
 eyebrow: "Patterns"
 status: "Draft"
@@ -14,8 +15,6 @@ import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
-
-No answer at all? Go to [Refusals](/patterns/ai-cannot-help).
 
 <Sample>
   <AiMessage name="Help assistant" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask the shop before you order." sources={<AiSourceList items={[{title: 'Charger test results', href: '#charger-tests', detail: 'Tested in March', excerpt: 'Charger A works with Model 4. Model 7 has not been tested.'}]} />}>Charger A probably works with your phone, but I found no test for Model 7.</AiMessage>
@@ -35,15 +34,7 @@ Your app decides which one it is. For example, count an answer as sure only if i
 
 ## Content guidelines
 
-Say what is uncertain, then what to do. People can act on that.
-
-| Instead of | Write |
-|------------|-------|
-| This may be inaccurate | I found no test for Model 7 |
-| Confidence: 62% | I'm not sure about this |
-| Please verify | Ask the shop before you order |
-
-Leave out percentages. They look exact, and nobody knows what to do with 62%.
+Say what is uncertain, then what to do. People can act on that. "Please verify" says neither. "Ask the shop before you order" does.
 
 ## Warning placement
 

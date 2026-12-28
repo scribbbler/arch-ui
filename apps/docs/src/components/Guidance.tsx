@@ -4,7 +4,8 @@ import { CloseIcon } from '@superuikit/icons/CloseIcon';
 
 /**
  * One good example next to one mistake, each with its reason. Use it only where seeing the
- * mistake teaches faster than a sentence. A component page has its pairs in src/pairs instead.
+ * mistake teaches faster than a sentence. Pages about components, styles and patterns have their
+ * pairs in src/pairs, and this draws them.
  *
  *   import Guidance from '@site/src/components/Guidance';
  *

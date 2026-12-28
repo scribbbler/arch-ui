@@ -2,38 +2,18 @@
 sidebar_label: Error handling
 title: "Error handling"
 description: "How to say what happened and help people go on. Also how to choose a message."
+instead: "Is a field filled in wrong? [Forms](/patterns/forms) shows a whole form with its errors."
 keywords: [when something goes wrong, errors, error, failure, warning, alert, message, notification, 404, offline, try again, success]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
 
-import { useState } from 'react';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Alert } from '../../../../packages/components/src/Alert';
-import { Button } from '../../../../packages/components/src/Button';
-import { EmptyState } from '../../../../packages/components/src/EmptyState';
-import { FormControl, FormLabel, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Input } from '../../../../packages/components/src/Input';
-import { Stack } from '../../../../packages/components/src/Stack';
-import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
-
-export const Orders = () => {
-  const [isBack, setIsBack] = useState(false);
-  return isBack
-    ? <Alert variant="success" title="The orders are back" actionText="Show the error again" onAction={() => setIsBack(false)} />
-    : <EmptyState kind="error" title="We can't show your orders" description="Our side has a problem. Nothing is lost." action={<Button onClick={() => setIsBack(true)}>Try again</Button>} />;
-};
+import { Orders } from '@site/src/samples/errors';
 
 <PageHeader />
-
-Is a field filled in wrong? [Forms](/patterns/forms) shows a whole form with its errors.
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
 
 <Sample><Orders /></Sample>
 
@@ -51,25 +31,20 @@ It says what is wrong, that nothing is lost, and what to do now.
 
 This works for good news too.
 
-| What you want to say | Use |
-|----------------------|-----|
-| This field isn't right | The error text of a [form field](/components/form-field) |
-| Something about this section of the page | [Alert](/components/alert) |
-| Something about the whole page | [Banner](/components/banner) |
-| Something about the whole product, like a day without service | [System banner](/components/system-banner) |
-| It worked | [Toast](/components/toast) |
-| It worked, and people can undo it | [Snackbar](/components/snackbar) |
-| Stop, this needs an answer first | [Dialog](/components/dialog) |
-| There is nothing to show here | [Empty state](/components/empty-state) |
+| Need | Use |
+|------|-----|
+| Say that a field isn't right | The error text of a [form field](/components/form-field) |
+| Say something about one section of the page | [Alert](/components/alert) |
+| Say something about the whole page | [Banner](/components/banner) |
+| Say something about the whole product, like a day without service | [System banner](/components/system-banner) |
+| Say that it worked | [Toast](/components/toast) |
+| Say that it worked, and let people undo it | [Snackbar](/components/snackbar) |
+| Stop, and get an answer first | [Dialog](/components/dialog) |
+| Say that there is nothing to show here | [Empty state](/components/empty-state) |
 
 **Don't put bad news only in a message that goes away.** People may be looking at something else.
 
 ## Content guidelines
-
-<Guidance.Grid>
-  <Guidance.Do description="It names the problem and the way out."><Alert variant="danger" title="We couldn't save your message" description="You are offline. We'll keep it on this page until you are back." /></Guidance.Do>
-  <Guidance.Dont description="It blames people, and they still don't know what to do."><Alert variant="danger" title="Error 503" description="Invalid request. Please try again later." /></Guidance.Dont>
-</Guidance.Grid>
 
 | Instead of | Write |
 |------------|-------|
@@ -83,20 +58,17 @@ Only promise what is true. Don't write "saved" if it isn't.
 ## Best practices
 
 - **Offer another way after two tries.** "Try again" doesn't always work.
-- **Show one message.** If five things failed, join them.
 - **Keep the rest of the page.** One small section that failed shouldn't take over everything.
 - **Keep red for things that really stopped people.** If everything is red, nothing stands out.
 
 ## Accessibility
 
-- Red isn't enough. Always write what is wrong.
 - Give people time. Let bad news stay until they close it.
 - Tell listeners too. Our messages are spoken when they appear.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -114,9 +86,9 @@ export function Orders({ orders, hasFailed, isTrying, onTryAgain }: OrdersProps)
     return (
       <EmptyState
         kind="error"
-        title="We can't show your orders"
+        title="We couldn't load your orders"
         description="Our side has a problem. Nothing is lost."
-        action={<Button isLoading={isTrying} loadingText="Trying again" onClick={onTryAgain}>Try again</Button>}
+        action={<Button isLoading={isTrying} loadingText="Trying again…" onClick={onTryAgain}>Try again</Button>}
       />
     );
   }
@@ -128,14 +100,14 @@ export function Orders({ orders, hasFailed, isTrying, onTryAgain }: OrdersProps)
 }
 ```
 
-## Rules
+### Rules
 
 - Set `invalid` on `FormControl` for a mistake in a field. Don't use an `Alert` for it.
 - Use `duration: 0` for a toast with bad news, so it stays.
 - Never show the text of an exception to people. Write it to your log.
 - Keep the rest of the page working when one section fails.
 
-## Variants
+### Variants
 
 | Component | For bad news |
 |---------|-------------------|
@@ -143,11 +115,9 @@ export function Orders({ orders, hasFailed, isTrying, onTryAgain }: OrdersProps)
 | Snackbar, System banner | `variant="error"` |
 | Empty state | `kind="error"` |
 
-## Keyboard and screen readers
+### Accessibility implementation
 
 - Bad news has the role `alert`, so it is spoken right away. Other messages have `status` and wait.
+- Warnings in an `Alert`, `Banner` or `SystemBanner` have the role `alert` too.
 - A message has to appear after the page is there. One that was there from the start may not be spoken.
 - Don't move focus to a toast or snackbar. Do move it to the first field with a mistake.
-
-</TabItem>
-</Tabs>

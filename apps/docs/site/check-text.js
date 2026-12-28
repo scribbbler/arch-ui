@@ -8,10 +8,15 @@ import { readSections } from './page-text.js';
 /* Names that look like code, but are words people know. */
 const NAMES = /\b(iPhone|iPhones|iPad|TalkBack|VoiceOver|GitHub|TypeScript|JavaScript)\b/g;
 
+/** What everyone reads: the tabs Usage and Content, or on a page without tabs all that is above "Code". */
+function readForEveryone(content, isArticle = false) {
+  if (isArticle) return content.split(/^## Code$/m)[0].replace(/^[\s\S]*?<PageHeader \/>/, '');
+  return [...content.matchAll(/<TabItem[^>]*\bvalue="(?:usage|content)"[^>]*>([\s\S]*?)<\/TabItem>/g)].map(([, text]) => text).join('\n');
+}
+
 /** What on the Usage and Content tabs looks like code: `quoted`, a block, isLoading, FormLabel, or --a-token. */
-function findCode(content) {
-  const found = [...content.matchAll(/<TabItem[^>]*\bvalue="(?:usage|content)"[^>]*>([\s\S]*?)<\/TabItem>/g)];
-  const tab = found.map(([, text]) => text).join('\n');
+function findCode(content, isArticle) {
+  const tab = readForEveryone(content, isArticle);
   const words = readSections(tab)
     .map(({ title = '', text }) => `${title} ${text}`)
     .join(' ')
@@ -83,4 +88,4 @@ function readInstead({ instead = '' }, content) {
   return { links, missing: table ? links.filter((link) => !table.includes(`(${link})`)) : [] };
 }
 
-export { findBritishWords, findCode, findDescriptionProblems, findMissingImports, findThemeColors, readInstead };
+export { readForEveryone, findBritishWords, findCode, findDescriptionProblems, findMissingImports, findThemeColors, readInstead };

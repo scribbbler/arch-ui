@@ -2,6 +2,7 @@
 sidebar_label: Color
 title: "Color"
 description: "Color shows people what they can press, what went wrong and what matters most."
+instead: "Want your own brand color? Go to [Theming](/get-started/make-it-yours)."
 keywords: [palette, colour, contrast, brand color, hex, swatch]
 eyebrow: "Styles"
 status: "Draft"
@@ -10,99 +11,85 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Alert } from '../../../../packages/components/src/Alert';
-import { Box } from '../../../../packages/components/src/Box';
-import { Button } from '../../../../packages/components/src/Button';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { Stack } from '../../../../packages/components/src/Stack';
-import { Tag } from '../../../../packages/components/src/Tag';
-import { ThemeProvider, DarkTheme } from '../../../../packages/components/src/Theme';
-import Guidance from '@site/src/components/Guidance';
+import { ColorScales } from '@site/src/components/Figures/ColorFigures';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample, Swatches } from '@site/src/components/Samples';
-
-export const main = [
-  { name: 'Default background', token: 'color-background-default' },
-  { name: 'Subtle background', token: 'color-background-subtle' },
-  { name: 'Default text', token: 'color-text-default' },
-  { name: 'Subtle text', token: 'color-text-subtle' },
-];
-
-export const signals = [
-  { name: 'Danger', token: 'color-text-danger' },
-  { name: 'Warning', token: 'color-text-warning' },
-  { name: 'Success', token: 'color-text-success' },
-  { name: 'Info', token: 'color-text-info' },
-];
-
-export const Notice = () => (
-  <Stack gap="spacing-component-large">
-    <Alert variant="warning" title="Your storage is almost full" description="You have used 9.2 GB of 10 GB." />
-    <Inline gap="spacing-component-medium"><Button>Get more storage</Button><Button kind="secondary">See files</Button><Tag>Free plan</Tag></Inline>
-  </Stack>
-);
+import { Sample } from '@site/src/components/Samples';
+import { BothThemes, DarkNotice, InvoiceNote, RoleColor, StorageNotice } from '@site/src/samples/color';
 
 <PageHeader />
-
-Want your own brand color? Go to [Theming](/get-started/make-it-yours).
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Swatches colors={main} /></Sample>
+<BothThemes />
+
+**Common alternative names**
+
+Palette, color palette, color scheme, color system
+
+## Usage
 
 Black, white and gray do most of the work. That leaves color free to mean something.
 
-## Color roles
-
-| Role | Choose it for |
-|-------|---------------|
-| **Default text** | Everything people need to read |
-| **Subtle text** | Extra details, like a date under a title |
-| **Default background** | The background of the page |
-| **Subtle background** | A section that sits apart from the page |
-| **Primary action** | The one thing people came to do. It is black until you choose a brand color. |
-
-### Feedback colors
-
-<Sample><Swatches colors={signals} /></Sample>
-
-| Color | It says |
-|-------|---------|
-| **Danger**, red | Something went wrong, or will be removed |
-| **Warning**, amber | Take care |
-| **Success**, green | It worked |
-| **Info**, blue | Good to know |
-
-Use them only for that. A red price looks like a mistake.
-
-## Guidelines
-
 ### Emphasis
 
-<Sample><Notice /></Sample>
+One warning and one strong button. People see where to look first.
 
-One warning and one black button. People see where to look first.
-
-### Color with words
-
-<Guidance.Grid>
-  <Guidance.Do description="The words carry the meaning, so everyone gets it."><Inline gap="spacing-component-small"><Tag variant="success">Paid</Tag><Tag variant="danger">Overdue</Tag></Inline></Guidance.Do>
-  <Guidance.Dont description="Two spots of color look the same to many people."><Inline gap="spacing-component-small"><Tag variant="success">Invoice 1</Tag><Tag variant="danger">Invoice 2</Tag></Inline></Guidance.Dont>
-</Guidance.Grid>
+<Sample><StorageNotice /></Sample>
 
 ### Dark mode
 
 Every color has a partner for [dark mode](/get-started/dark-mode). You choose the job, and we switch the color.
 
-<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-large" background="color-background-default" radius="radius-component-medium"><Notice /></Box></ThemeProvider></Sample>
+<DarkNotice />
+
+## Types
+
+Each color has a role. Choose it by what it has to do, not by how it looks.
+
+<div className="docs-variants">
+
+| Role | Color | When to use |
+|------|-------|-------------|
+| **Default text** | <RoleColor token="color-text-default" /> | Everything people need to read |
+| **Subtle text** | <RoleColor token="color-text-subtle" /> | Extra details, like a date under a title |
+| **Default background** | <RoleColor token="color-background-default" /> | The background of the page |
+| **Subtle background** | <RoleColor token="color-background-subtle" /> | A section that sits apart from the page |
+| **Primary action** | <RoleColor token="color-action-primary" /> | The one thing people came to do. It is black on a light page and light gray on a dark one, until you choose a brand color. |
+
+</div>
+
+### Feedback colors
+
+Use them only for what they say. A red price looks like a mistake.
+
+<div className="docs-variants">
+
+| Color | Sample | Choose it for |
+|-------|--------|---------|
+| **Danger**, red | <RoleColor token="color-text-danger" /> | Something went wrong, or will be removed |
+| **Warning**, amber | <RoleColor token="color-text-warning" /> | Take care |
+| **Success**, green | <RoleColor token="color-text-success" /> | It worked |
+| **Info**, blue | <RoleColor token="color-text-info" /> | Good to know |
+
+</div>
 
 ## Best practices
 
-- **Keep colored text on the white page.** On gray it is a little too pale to read well. Or use a message with its own background.
+- **Keep colored text on the plain page.** On gray it is a little too pale to read well. Or use a message with its own background.
 - **Use lines only to set things apart.** They are faint, so don't let a line carry a meaning.
 - **Put a name above every field.** The line around an empty field is faint too, and the name helps people find it.
 - **Keep news out of disabled text.** That text is hard to read on purpose.
+
+### Meaning
+
+### Hierarchy
+
+One strong button for each place. [Button](/components/button) explains how to choose the others.
+
+### Selection
+
+### Your own colors
 
 ## Accessibility
 
@@ -111,9 +98,138 @@ Every color has a partner for [dark mode](/get-started/dark-mode). You choose th
 - Look at your page in black and white. Can you still tell what is wrong?
 
 </TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Primitive tokens
+
+These are the raw colors that the others are made of. Don't use them in your own styles, because they stay the same in dark mode.
+
+<TokenFigure name="ColorScales" tokens="color-gray-50 color-gray-100 color-gray-200 color-gray-300 color-gray-400 color-gray-500 color-gray-600 color-gray-700 color-gray-800 color-gray-900 color-gray-dark-* color-red-* color-orange-* color-amber-* color-yellow-* color-lime-* color-green-* color-teal-* color-blue-* color-purple-* color-magenta-*" />
+
+There are also `color-white` and `color-black`. `color-white-alpha-*` and `color-black-alpha-*` are the same two, but see-through.
+
+## Semantic tokens
+
+Use these. Each has one job, and a value for light and for dark.
+
+### Text
+
+<TokenTable
+  tokens={{
+    'color-text-default': 'Default text',
+    'color-text-subtle': 'Subtle text',
+    'color-text-placeholder': 'Hints inside a field',
+    'color-text-disabled': 'Things people can’t use now',
+    'color-text-inverse': 'Text on a dark area',
+    'color-text-link': 'Links',
+    'color-text-link-visited': 'Links people have opened',
+    'color-text-danger': 'Danger',
+    'color-text-warning': 'Warning',
+    'color-text-success': 'Success',
+    'color-text-info': 'Info',
+  }}
+/>
+
+### Backgrounds
+
+<TokenTable
+  tokens={{
+    'color-background-default': 'Page',
+    'color-background-subtle': 'Subtle area',
+    'color-background-muted': 'A step darker than the subtle area',
+    'color-background-inverse': 'The opposite of the page',
+    'color-surface-raised': 'Cards and menus',
+    'color-surface-overlay': 'Dialogs, drawers and sheets',
+  }}
+/>
+
+### Borders
+
+<TokenTable
+  tokens={{
+    'color-border-default': 'Lines around things',
+    'color-border-subtle': 'A softer line',
+    'color-border-control': 'Lines that people need to see',
+    'color-border-raised': 'The edge of a chosen part on gray, such as a segment. In light mode, its shadow is enough.',
+    'color-border-focus': 'The ring when people move with the keyboard',
+    'color-field-border': 'The line around a field',
+  }}
+/>
+
+### Icons
+
+<TokenTable
+  tokens={{
+    'color-icon-default': 'Icons that go with the default text',
+    'color-icon-subtle': 'Quiet icons',
+    'color-icon-disabled': 'Icons people can’t use now',
+    'color-icon-inverse': 'Icons on a dark area',
+    'color-icon-danger': 'Danger',
+    'color-icon-warning': 'Warning',
+    'color-icon-success': 'Success',
+    'color-icon-info': 'Info',
+  }}
+/>
+
+### Actions
+
+<TokenTable
+  tokens={{
+    'color-action-primary': 'Primary button',
+    'color-action-primary-text': 'Text on it',
+    'color-action-secondary': 'Secondary button',
+    'color-action-secondary-text': 'Text on it',
+    'color-action-destructive': 'Button that removes something',
+    'color-action-destructive-text': 'Text on it',
+  }}
+/>
+
+### Feedback
+
+<TokenTable
+  tokens={{
+    'color-feedback-info-bg': 'Behind an info message',
+    'color-feedback-info-text': 'Text on it',
+    'color-feedback-success-bg': 'Behind a success message',
+    'color-feedback-success-text': 'Text on it',
+    'color-feedback-warning-bg': 'Behind a warning',
+    'color-feedback-warning-text': 'Text on it',
+    'color-feedback-danger-bg': 'Behind a danger message',
+    'color-feedback-danger-text': 'Text on it',
+  }}
+/>
+
+### Contrast
+
+This is the contrast with the page, `color-background-default`.
+
+<ContrastTable
+  on="color-background-default"
+  tokens={{
+    'color-text-default': 4.5,
+    'color-text-subtle': 4.5,
+    'color-text-danger': 4.5,
+    'color-text-warning': 4.5,
+    'color-text-success': 4.5,
+    'color-text-info': 4.5,
+    'color-border-control': 3,
+    'color-border-focus': 3,
+  }}
+/>
+
+- Text in messages has at least 5.5:1 in light and 8.5:1 in dark.
+- A script checks the color pairs that components use, in light, dark and each accent.
+
+## Component tokens
+
+Many components have names of their own for their colors, such as `tag-bg-info-strong`. Most of them point to a name from above. Each component page lists them in the tab Code, under Related tokens.
+
+Charts have colors of their own. See [Charts](/components/charts).
+
+</TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Basic usage
 
 ```css
 .event-note {
@@ -126,7 +242,7 @@ Every color has a partner for [dark mode](/get-started/dark-mode). You choose th
 }
 ```
 
-## Rules
+### Rules
 
 - Use a color by its job. Never write a hex value in your styles.
 - Use names that start with `color-text`, `color-background`, `color-border`, `color-icon`, `color-action` or `color-feedback`.
@@ -134,71 +250,20 @@ Every color has a partner for [dark mode](/get-started/dark-mode). You choose th
 - Always pair a `color-feedback-*-text` with the `color-feedback-*-bg` of the same name.
 - Set your brand color with `createTheme`, not color by color. See [Theming](/get-started/make-it-yours).
 
-## Tokens
+## Variants
 
-### Text
+### Message colors
 
-| Token | Light | Dark | For |
-|-------|-------|------|-----|
-| `color-text-default` | `#000000` | `#DEDEDE` | Default text |
-| `color-text-subtle` | `#5E5E5E` | `#C4C4C4` | Subtle text |
-| `color-text-placeholder` | `#5E5E5E` | `#ABABAB` | Hints inside a field |
-| `color-text-disabled` | `#A6A6A6` | `#5D5D5D` | Things people can't use now |
-| `color-text-inverse` | `#FFFFFF` | `#000000` | Text on a dark area |
-| `color-text-link` | `#000000` | `#DEDEDE` | Links |
-| `color-text-link-visited` | `#727272` | `#ABABAB` | Links people have opened |
-| `color-text-danger` | `#DE1135` | `#FC7F79` | Danger |
-| `color-text-warning` | `#9F6402` | `#D79900` | Warning |
-| `color-text-success` | `#0E8345` | `#06C167` | Success |
-| `color-text-info` | `#276EF1` | `#6DAAFB` | Info |
+The background and the text of a message come as a pair. They stay easy to read in both themes.
 
-### Backgrounds
+<Sample><InvoiceNote /></Sample>
 
-| Token | Light | Dark | For |
-|-------|-------|------|-----|
-| `color-background-default` | `#FFFFFF` | `#161616` | Page |
-| `color-background-subtle` | `#F3F3F3` | `#292929` | Subtle area |
-| `color-background-muted` | `#E8E8E8` | `#383838` | A step darker than the subtle area |
-| `color-background-inverse` | `#000000` | `#F3F3F3` | The opposite of the page |
-| `color-surface-raised` | `#FFFFFF` | `#292929` | Cards and menus |
-| `color-surface-overlay` | `#FFFFFF` | `#292929` | Dialogs, drawers and sheets |
-
-### Borders
-
-| Token | Light | Dark | For |
-|-------|-------|------|-----|
-| `color-border-default` | `#DDDDDD` | `#484848` | Lines around things |
-| `color-border-subtle` | `#E8E8E8` | `#383838` | A softer line |
-| `color-border-control` | `#5E5E5E` | `#ABABAB` | Lines that people need to see |
-| `color-border-raised` | None | `#DEDEDE` | The edge of a chosen part on gray, such as a segment. In light mode, its shadow is enough. |
-| `color-border-focus` | `#276EF1` | `#6DAAFB` | The ring when people move with the keyboard |
-| `color-field-border` | `#C6C6C6` | `#5D5D5D` | The line around a field |
-
-### Actions
-
-| Token | Light | Dark | For |
-|-------|-------|------|-----|
-| `color-action-primary` | `#000000` | `#C4C4C4` | Primary button |
-| `color-action-primary-text` | `#FFFFFF` | `#000000` | Text on it |
-| `color-action-secondary` | `#F3F3F3` | `#383838` | Secondary button |
-| `color-action-secondary-text` | `#000000` | `#FFFFFF` | Text on it |
-| `color-action-destructive` | `#DE1135` | `#DE1135` | Button that removes something |
-| `color-action-destructive-text` | `#FFFFFF` | `#FFFFFF` | Text on it |
-
-### Feedback
-
-| Token | Light | Dark | For |
-|-------|-------|------|-----|
-| `color-feedback-info-bg` | `#EFF4FE` | `#002661` | Behind an info message |
-| `color-feedback-info-text` | `#175BCC` | `#A9C9FF` | Text on it |
-| `color-feedback-success-bg` | `#EAF6ED` | `#002F14` | Behind a success message |
-| `color-feedback-success-text` | `#166C3B` | `#7FD99A` | Text on it |
-| `color-feedback-warning-bg` | `#FDF2DC` | `#392300` | Behind a warning |
-| `color-feedback-warning-text` | `#845201` | `#F6BC2F` | Text on it |
-| `color-feedback-danger-bg` | `#FFF0EE` | `#520810` | Behind a danger message |
-| `color-feedback-danger-text` | `#BB032A` | `#FFB2AB` | Text on it |
-
-Charts have colors of their own. See [Charts](/components/charts).
+```css
+.invoice-note {
+  color: var(--color-feedback-danger-text);
+  background: var(--color-feedback-danger-bg);
+}
+```
 
 ## Known limits
 
@@ -208,23 +273,18 @@ Charts have colors of their own. See [Charts](/components/charts).
 - **Faint lines:** `color-border-default` is 1.4:1 in light and 2:1 in dark.
 - **Disabled text:** `color-text-disabled` is 2.4:1 in light and 2.7:1 in dark.
 
-## Contrast
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Contrast with the page, `color-background-default`:
+## Status
 
-| Color | Light | Dark | Needed |
-|-------|-------|------|--------|
-| `color-text-default` | 21:1 | 13.4:1 | 4.5:1 |
-| `color-text-subtle` | 6.4:1 | 10.3:1 | 4.5:1 |
-| `color-text-danger` | 4.9:1 | 7.2:1 | 4.5:1 |
-| `color-text-warning` | 4.8:1 | 7.2:1 | 4.5:1 |
-| `color-text-success` | 4.8:1 | 7.6:1 | 4.5:1 |
-| `color-text-info` | 4.5:1 | 7.5:1 | 4.5:1 |
-| `color-border-control` | 6.4:1 | 7.8:1 | 3:1 |
-| `color-border-focus` | 4.5:1 | 7.5:1 | 3:1 |
+<ComponentStatus />
 
-- Text in messages has at least 5.5:1 in light and 8.5:1 in dark.
-- A script checks the color pairs that components use, in light, dark and each accent.
+## Changelog
+
+<ComponentChanges tokens="color-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

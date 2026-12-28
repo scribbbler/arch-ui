@@ -2,63 +2,26 @@
 sidebar_label: Confirm and undo
 title: "Confirm and undo"
 description: "Protect people from mistakes, without a question at every step."
+instead: "Is it already too late, because something failed? Go to [Error handling](/patterns/errors)."
 keywords: [delete, remove, are you sure, confirmation, undo, cancel, unsaved changes, danger]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
 
-import { useState } from 'react';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Dialog } from '../../../../packages/components/src/Dialog';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { List, ListItem } from '../../../../packages/components/src/List';
-import { SnackbarProvider, useSnackbar } from '../../../../packages/components/src/Snackbar';
-import { Stack } from '../../../../packages/components/src/Stack';
-import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
-
-export const start = ['Budget.xlsx', 'Meeting notes.pdf', 'Team photo.jpg'];
-
-export const Files = () => {
-  const [files, setFiles] = useState(start);
-  const { snackbar } = useSnackbar();
-  const remove = (file) => {
-    const before = files;
-    setFiles(files.filter((other) => other !== file));
-    const bar = snackbar({ message: `${file} removed`, actionLabel: 'Undo', onAction: () => { setFiles(before); bar.close(); } });
-  };
-  return files.length
-    ? <List>{files.map((file) => <ListItem key={file} endEnhancer={<Button kind="tertiary" size="small" aria-label={`Remove ${file}`} onClick={() => remove(file)}>Remove</Button>}>{file}</ListItem>)}</List>
-    : <Button kind="secondary" onClick={() => setFiles(start)}>Bring the files back</Button>;
-};
-
-export const DeleteProject = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const close = () => setIsOpen(false);
-  return (
-    <>
-      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete project</Button>
-      <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" title="Delete the project Website?" confirmLabel="Delete project" cancelLabel="Keep project">All 24 tasks and 310 files go away. We can't bring them back.</Dialog>
-    </>
-  );
-};
+import { DeleteProject, RemoveFiles } from '@site/src/samples/confirm-and-undo';
 
 <PageHeader />
 
-Is it already too late, because something failed? Go to [Error handling](/patterns/errors).
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
-
-<SnackbarProvider><Sample><Files /></Sample></SnackbarProvider>
+<Sample><RemoveFiles /></Sample>
 
 Remove a file. It goes at once, and you can bring it back. Nobody had to answer a question.
 
 ## Confirmation levels
+
+Undo is best. Ask only when there is no way back.
 
 | What happens | What to do |
 |--------------|------------|
@@ -66,8 +29,6 @@ Remove a file. It goes at once, and you can bring it back. Nobody had to answer 
 | Something goes away, and you can bring it back | Do it, and offer **Undo** |
 | It can't be brought back | Ask first, in a [dialog](/components/dialog) that names what will be lost |
 | Nothing is lost, but it is physical or important, like unlocking a door or paying | A [sliding button](/components/sliding-button), which needs a slide or two presses |
-
-Undo is best. If you ask each time, people press "Yes" without reading.
 
 ## Confirmation dialogs
 
@@ -79,11 +40,6 @@ Undo is best. If you ask each time, people press "Yes" without reading.
 4. **Repeat the verb on the button.** "Delete project".
 5. **Say what the other button does.** "Keep project".
 
-<Guidance.Grid>
-  <Guidance.Do description="You can choose from the buttons alone."><Inline gap="spacing-component-small"><Button kind="secondary" size="small">Keep file</Button><Button kind="dangerPrimary" size="small">Delete file</Button></Inline></Guidance.Do>
-  <Guidance.Dont description="Yes to what? You have to read the question again."><Inline gap="spacing-component-small"><Button kind="secondary" size="small">No</Button><Button kind="dangerPrimary" size="small">Yes</Button></Inline></Guidance.Dont>
-</Guidance.Grid>
-
 ## Unsaved changes
 
 Ask only if they changed something. Better still, save as they go, and nobody has to think about it.
@@ -92,17 +48,15 @@ Ask only if they changed something. Better still, save as they go, and nobody ha
 
 - **Keep a list of what was removed, for big things.** Undo goes away after five seconds, and that is short.
 - **Ask first when undo can't undo everything.** You can't take back an email.
-- **Ask once.** One clear question is enough, never two dialogs in a row.
 
 ## Accessibility
 
 - Red alone doesn't warn everyone. The words have to do it.
 - Not everyone reaches the Undo button in five seconds. Give them a second place to bring things back.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 Remove at once, with a way back:
 
@@ -181,18 +135,15 @@ export function DeleteProject({ isOpen, isDeleting, onClose, onDelete }: DeleteP
 }
 ```
 
-## Rules
+### Rules
 
 - Close or change the snackbar in `onAction`. It stays open otherwise.
 - Always set `confirmLabel` and `cancelLabel`. Never leave "Confirm" and "Cancel" in a dialog about losing something.
 - Use `hasUnsavedChanges` on `Modal`, `Drawer` or `Sheet` for a form people haven't saved.
 - Keep what was removed on your server until Undo is gone.
 
-## Known limits
+### Known limits
 
 - `Dialog` doesn't close itself after `onConfirm`. Set `isOpen` to `false`.
 - A snackbar stays for 5 seconds. Set `autoHideDuration` for longer, or `0` to close it from your code.
 - Nothing warns people who close the browser tab. Use the `beforeunload` event for that.
-
-</TabItem>
-</Tabs>

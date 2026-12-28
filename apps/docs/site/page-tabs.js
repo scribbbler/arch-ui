@@ -1,13 +1,24 @@
 import OLD_HEADINGS from './old-headings.js';
 
-/** The tabs of a component page, in this order. Other pages use the ones they need. */
+/** All tabs, in this order. */
 const PAGE_TABS = [
   { value: 'usage', label: 'Usage' },
   { value: 'specs', label: 'Specs' },
   { value: 'content', label: 'Content' },
+  { value: 'tokens', label: 'Tokens' },
   { value: 'code', label: 'Code' },
   { value: 'changelog', label: 'Status & changelog' },
 ];
+
+/**
+ * The tabs of each kind of page (see getPageKind). A page without a kind uses the ones it needs, but
+ * never Tokens. `mayMiss` are those that a page leaves out when it has nothing to put there.
+ */
+const TABS_OF = {
+  component: { tabs: ['usage', 'specs', 'content', 'code', 'changelog'] },
+  style: { tabs: ['usage', 'tokens', 'code', 'changelog'], mayMiss: ['code'] },
+  article: { tabs: [] },
+};
 
 /** Links from before the five tabs, such as `?tab=build`. */
 const OLD_TABS = { use: 'usage', build: 'code' };
@@ -28,6 +39,15 @@ const OLD_CODE_HEADINGS = {
 };
 
 const getTab = (value) => OLD_TABS[value] ?? value;
+
+/** The section with all the code on a page without tabs. */
+const CODE_SECTION = 'code';
+
+/**
+ * On a page without tabs, what is under the heading "Code" counts as the tab Code, and the rest as
+ * Usage. So links from when it had tabs still work. `ids` are the headings in the order of the page.
+ */
+const getPart = (id, ids) => (ids.includes(CODE_SECTION) && ids.indexOf(id) >= ids.indexOf(CODE_SECTION) ? 'code' : PAGE_TABS[0].value);
 
 /**
  * The heading on this page for one in an address. An old "Pick a button" is under "Types" now.
@@ -63,4 +83,4 @@ function getHeadingId(id, oldTab, hasHeading, onPage = {}) {
   return findFirst([...((oldTab === 'build' && OLD_CODE_HEADINGS[id]) || []), id]) ?? id;
 }
 
-export { PAGE_TABS, getHeadingId, getTab };
+export { CODE_SECTION, PAGE_TABS, TABS_OF, getHeadingId, getPart, getTab };

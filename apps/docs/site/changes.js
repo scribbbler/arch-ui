@@ -5,6 +5,7 @@ import { ROOT, SOURCE } from './components.js';
 const CHANGESETS = path.join(ROOT, '.changeset');
 const CHANGELOG = path.join(ROOT, 'packages/components/CHANGELOG.md');
 const PACKAGE = '@superuikit/components';
+const TOKENS_PACKAGE = '@superuikit/tokens';
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -52,13 +53,13 @@ function toBlocks(text) {
 }
 
 /** Every change that waits for the next release, then those of each release. */
-function readReleases() {
+function readReleases(packages = [PACKAGE]) {
   const waiting = fs
     .readdirSync(CHANGESETS)
     .filter((name) => /^[^._].*\.md$/.test(name) && name !== 'README.md')
     .sort()
     .map((name) => fs.readFileSync(path.join(CHANGESETS, name), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/))
-    .filter((found) => found?.[1].includes(PACKAGE))
+    .filter((found) => packages.some((name) => found?.[1].includes(name)))
     .map(([, , text]) => text);
   return [{ changes: waiting }, ...(fs.existsSync(CHANGELOG) ? readChangelog(fs.readFileSync(CHANGELOG, 'utf8')) : [])];
 }
@@ -188,4 +189,30 @@ function getChanges(folders, releases = readReleases()) {
     .filter(({ lines }) => lines.length);
 }
 
-export { getChanges, getNames, pickLines, readChangelog, readExports };
+/** Rows of a table about tokens, each as a sentence: "Use `radius-component-small`, not `radius-xsmall`." */
+function pickTokenRows([titles, ...rows], isOwn) {
+  return rows.filter(([first]) => isOwn(first)).map((cells) => {
+    if (titles.length === 2) return `Use ${cells[1].replace(/^The /, 'the ')}, not ${cells[0]}.`;
+    return `In ${joinWords(cells[0])}, ${cells.slice(1).map(joinWords).join(' became ')}.`;
+  });
+}
+
+/**
+ * The lines of a change that name a token starting with one of `starts`, such as `color-`. When the
+ * change breaks something, its first sentence says what, so that comes along.
+ */
+function pickTokenLines(change, starts) {
+  const pattern = new RegExp(`\`(?:${starts.map(escape).join('|')})[\\w*-]`);
+  const isOwn = (text) => pattern.test(text);
+  const [first, ...rest] = toBlocks(change);
+  const pick = ({ rows, ...block }) => (rows ? pickTokenRows(rows, isOwn).map((text) => ({ text })) : isOwn(block.text) ? [block] : []);
+  const picked = rest.flatMap(pick);
+  const start = picked.length && /^\*\*Breaking:/.test(first.text) ? [first] : first ? pick(first) : [];
+  return hideLoneTitles([...start, ...picked]).map(({ text }) => text);
+}
+
+/** What changed for the tokens that start with one of these: `[{ version, lines }]`, without empty releases. */
+const getTokenChanges = (starts, releases = readReleases([PACKAGE, TOKENS_PACKAGE])) =>
+  releases.map(({ version, changes }) => ({ version, lines: changes.flatMap((change) => pickTokenLines(change, starts)) })).filter(({ lines }) => lines.length);
+
+export { getTokenChanges, pickTokenLines, getChanges, getNames, pickLines, readChangelog, readExports };

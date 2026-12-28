@@ -31,7 +31,7 @@ export const gridParts: FigureData = [
       },
       {
         name: 'Gap',
-        use: 'The space between two columns. It stays the same.',
+        use: 'The space between two columns. It is larger on a laptop.',
         find: '.docs-grid__gap:nth-child(9)',
         side: 'bottom',
       },

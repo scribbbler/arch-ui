@@ -144,7 +144,7 @@ export const content: PairGroups = {
       do: {
         show: show({
           kind: 'error',
-          title: 'We can’t load your photos',
+          title: 'We couldn’t load your photos',
           description: 'Check your connection, then try again.',
           action: button('Try again'),
         }),

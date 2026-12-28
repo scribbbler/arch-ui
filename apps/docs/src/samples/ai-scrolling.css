@@ -1,0 +1,31 @@
+/* The do and don't pairs on the page of Chat scrolling: a conversation, as high as a small window. */
+.docs-ai-scrolling-window {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  box-sizing: border-box;
+  block-size: var(--size-320);
+  padding: var(--spacing-component-large);
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-background-default);
+}
+
+/* The end of the conversation is in view, and its start is above the edge. */
+.docs-ai-scrolling-window--end {
+  align-content: end;
+}
+
+.docs-ai-scrolling-window__jump {
+  position: absolute;
+  inset-block-end: var(--spacing-component-small);
+  inset-inline: 0;
+  display: grid;
+  justify-content: center;
+}
+
+.docs-ai-scrolling-window__jump > * {
+  border: var(--border-width-default) solid var(--color-border-divider);
+  background: var(--color-surface-overlay);
+  box-shadow: var(--shadow-component-medium);
+}

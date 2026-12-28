@@ -1,16 +1,18 @@
 /**
- * Puts the examples of what to do and what not to do on a component page, when src/pairs has a
- * file with its name:
+ * Puts the examples of what to do and what not to do on a page, when src/pairs has a file with its
+ * name:
  *
  *   export default      right after the text of "Best practices"
  *   export const groups   under the headings in "Best practices"
- *   export const content  under the headings of the tab Content, for those about words
+ *   export const content  under the headings of the tab Content, for those about words. On a page
+ *                         without tabs, under one of its own topics
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { element, expression, importNode, listFiles } from './anatomy.js';
-import { DOCS } from './front-matter.js';
+import { getDocId } from './front-matter.js';
+import { CODE_SECTION } from './page-tabs.js';
 
 const PAIRS = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/pairs');
 /** With more in one place, they need headings. */
@@ -53,6 +55,13 @@ const findTab = (node, tab) =>
     ? node
     : node.children?.map((child) => findTab(child, tab)).find(Boolean);
 
+/** All headings on a page without tabs, up to the one with the code. */
+function listTopics(tree) {
+  const headings = tree.children.filter(isHeading);
+  const end = headings.findIndex((heading) => getText(heading).toLowerCase() === CODE_SECTION);
+  return end < 0 ? headings : headings.slice(0, end);
+}
+
 /** The headings of a tab. In Usage, only "Best practices" and those in it. */
 function listHeadings(parent, isUsage) {
   const headings = (parent?.children ?? []).filter(isHeading);
@@ -67,12 +76,15 @@ function listHeadings(parent, isUsage) {
 function pairs() {
   const shown = new Set(listFiles(PAIRS));
   return (tree, file) => {
-    const page = path.relative(path.join(DOCS, 'components'), file.path).replace(/\.mdx?$/, '');
+    const id = getDocId(file.path);
+    const page = id && path.basename(id);
     if (!shown.has(page)) return;
     for (const { list, under = 'Best practices' } of readPairs(page)) {
-      const parent = findTab(tree, list === 'content' ? 'content' : 'usage') ?? tree;
-      const heading = listHeadings(parent, list !== 'content').find((each) => getText(each) === under);
-      if (!heading) throw new Error(`${page}.mdx has no heading "${under}" for the pairs in src/pairs/${page}.tsx.`);
+      const isAboutWords = list === 'content';
+      const parent = findTab(tree, isAboutWords ? 'content' : 'usage') ?? tree;
+      const headings = isAboutWords && parent === tree ? listTopics(tree) : listHeadings(parent, !isAboutWords);
+      const heading = headings.find((each) => getText(each) === under);
+      if (!heading) throw new Error(`${path.basename(file.path)} has no heading "${under}" for the pairs in src/pairs/${page}.tsx.`);
       const { children } = parent;
       const start = children.indexOf(heading) + 1;
       const length = children.slice(start).findIndex(isHeading);

@@ -110,6 +110,7 @@ For now, all records live at the root. Categorise when the count exceeds 15.
 | 0063 | `0063-give-every-page-the-same-sections.md` | Give every component page the same sections | Proposed |
 | 0064 | `0064-use-one-set-of-size-names.md` | Use one set of size names | Proposed |
 | 0065 | `0065-messages-wait-for-a-place.md` | Show one snackbar and three toasts, and let the others wait | Proposed |
+| 0066 | `0066-give-foundations-and-patterns-the-same-sections.md` | Give foundation and pattern pages the same sections | Proposed |
 
 0013 is reserved for the Vercel record.
 
