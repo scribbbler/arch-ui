@@ -393,6 +393,11 @@ html:has(> body[style*='overflow: hidden']) #__docusaurus {
   margin-block-start: var(--docs-space-heading);
 }
 
+/* The one for a whole page isn't about what is right above it. */
+:is(.theme-doc-markdown.markdown, .markdown .docs-flow) > * + .docs-badge-credit--page {
+  margin-block-start: var(--docs-space-section);
+}
+
 /* A picture between two texts, without the room a line keeps for letters like g */
 :is(.theme-doc-markdown, .docs-flow) > img {
   display: block;

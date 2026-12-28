@@ -114,7 +114,11 @@ export function measure(root: Element): Measured[] {
   }
 
   for (const button of root.querySelectorAll('.superui-button--primary')) {
-    if (isSeen(button) && !isOff(button)) add('fill', button.textContent ?? '', button, getContrast(getBackground(button), getBackground(button.parentElement)));
+    if (!isSeen(button) || isOff(button)) continue;
+    const around = getBackground(button.parentElement);
+    /* An edge around it shows its shape too. */
+    const edges = [...getComputedStyle(button).boxShadow.matchAll(/((?:rgba?|color)\([^)]*\)) 0px 0px 0px \d+px(?! inset)/g)].map(([, color]) => over(read(color), around));
+    add('fill', button.textContent ?? '', button, Math.max(...[getBackground(button), ...edges].map((color) => getContrast(color, around))));
   }
 
   /* The ring is whatever changes with the focus: on the control, around it, or beside it. */

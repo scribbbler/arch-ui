@@ -64,6 +64,36 @@ jobs:
       - name: Build
         run: pnpm build
 
+  # Has to pass, and waits for no other job: GitHub counts a job that is left out as passed.
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Has the browser. Keep the tag equal to the one in visual-regression.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build tokens
+        run: pnpm tokens:build
+
+      - name: Build Storybook
+        run: pnpm --filter @superuikit/storybook build
+
+      - name: Measure the contrast in cards with their own colors
+        run: pnpm test:contrast
+
   visual-regression:
     runs-on: ubuntu-latest
     needs: ci

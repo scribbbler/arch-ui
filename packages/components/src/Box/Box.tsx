@@ -133,6 +133,7 @@ const Box = forwardRef<HTMLElement, BoxProps>(
         ref={ref}
         className={vars.className(
           "superui-box",
+          background !== undefined && "superui-box--filled",
           color !== undefined && "superui-box--colored",
           isSized && "superui-box--sized",
           position !== undefined && "superui-box--placed",

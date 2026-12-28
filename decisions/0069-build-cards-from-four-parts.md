@@ -41,12 +41,15 @@ A prop for every layout would never end. How does one Card carry all of them?
 - **Selected:** `isSelected` says that the button of the card is pressed. For choosing exactly one of a few, `TileGroup` has real radio buttons.
 - **Loading:** `isLoading` turns every part into a shape. A layer of the header can be `true` when its content isn't known yet.
 - **Feed:** `CardFeed` is new. Cards next to each other need lines between them and a grid, and no single card can know that. It looks at its own width. For cards with a box, `Grid` is enough. A card with colors of its own, or a picture behind it, keeps its background there, because its words need it.
-- **Own colors:** The parts of the card take the color of the words, and so do the texts, links, lists, lines, progress bars and buttons that lie directly in a part. The main button has the two colors the other way around. Everything deeper keeps the colors of the theme.
+- **Own colors:** The parts of the card take the color of the words, and so do the texts, links, lists, lines, progress bars and buttons that lie directly in a part. The rows of such a list count as a part for texts, links and buttons, and so does media without a picture. The main button has the two colors the other way around. Everything deeper keeps the colors of the theme.
   - The first version set tokens for everything in the card. Then a plain card, a `Box` or an `Alert` inside got white words on its own white background. The other way out was that each surface sets the tokens back. But components that people write themselves wouldn't know that, so their words could still disappear. Now nothing is set on the card or its parts, so nothing can reach a background it doesn't know.
   - A part learns from React that its card has colors. A card inside a card is a new start.
+  - The stylesheet names each place with its full path. It is long, but a shorter selector would also reach what is deeper.
+  - A row takes the color from the words around it. So a row with a background and a text color of its own keeps both. We can't see a background without a text color, and the page says so. A main button and the ring of the focus have an edge in the background of the card, so they show in such a row too.
   - The price: a text in a `Stack` or in a box of your own keeps the theme too, as it did before.
+  - A `Box` with a background but without a color keeps the text color of the theme, in the places where the words take the color of the card. A value that only this rule reads comes down to it, so it works at any depth. It stops at a card or a box with a color of its own.
   - The lines for focus and selected go inside the edge, so they show on any page. They have the background of the card on both sides, so they show on a picture.
-  - `apps/storybook/visual-tests/card-own-colors.spec.ts` measures the contrast in a browser.
+  - `apps/storybook/visual-tests/card-own-colors.spec.ts` measures the contrast in a browser. It has a CI job of its own that has to pass, and it names a new component with a background that nobody added.
 
 ### Positive Consequences
 - New content never needs a new prop
