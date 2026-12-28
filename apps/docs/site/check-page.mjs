@@ -19,9 +19,9 @@ import { findOldNames } from '../../../scripts/check-size-names.mjs';
 import { anatomy } from './anatomy.js';
 import { findOwnSpace, findSpaceOnPage } from './check-space.js';
 import { findStructureProblems } from './check-structure.js';
-import { findBritishWords, findCode, findDescriptionProblems, findMissingImports, findThemeColors, readForEveryone, readInstead } from './check-text.js';
+import { findBritishWords, findCode, findDescriptionProblems, findInsteadProblems, findMissingImports, findThemeColors, readForEveryone } from './check-text.js';
 import { findLost, findLostHeadings, listOldLinks, listPageFiles, readBefore } from './compare-page.js';
-import { getPageKind } from './component-groups.js';
+import { WITHOUT_INSTEAD, getPageKind } from './component-groups.js';
 import { ROOT } from './components.js';
 import { DOCS, addSiteData, findDocFile, findDocId } from './front-matter.js';
 import { measurements, readSizes } from './measurements.js';
@@ -80,7 +80,7 @@ async function findProblems(page) {
     ...(/<Guidance\b/.test(content) ? [`it uses Guidance. Pairs go in src/pairs/${page}.tsx`] : []),
     ...findStructureProblems(content, { kind, filled: readPairs(page).map(({ under }) => under) }),
     ...(isComponent ? findDescriptionProblems(data) : []),
-    ...readInstead(data, content).missing.map((link) => `"instead" links to ${link}, and the table "When to use something else" doesn't`),
+    ...(WITHOUT_INSTEAD.includes(id) ? [] : findInsteadProblems(data, content, isComponent)),
     ...findCode(content, kind === 'article').map((words) => (kind === 'article' ? `code above the section Code: ${words}` : `code in Usage or Content: ${words}`)),
     ...findThemeColors(content).map((word) => `"${word}" under States is only true in the light theme. Write "plain", "normal", "soft", "stronger" or "faded"`),
     ...(kind === 'article' ? [] : findPixels(content)).map((words) => `pixels in Usage: "${words}". They go in ${isComponent ? 'Specs' : 'Tokens'} or Code`),
