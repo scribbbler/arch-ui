@@ -51,6 +51,7 @@ export default [
       show: showSuggestions(['Sharing', 'Files', 'Account', 'Projects', 'Teams', 'Billing', 'Password', 'Language', 'Email', 'Help']),
       reason: 'Ten words take long to read, and none says what will happen.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -59,6 +60,7 @@ export default [
       reason: 'The question is back in the box, so people can send it later.',
     },
     dont: { show: showOffline(''), reason: 'The question is gone, and people have to write it again.' },
+    hasBox: true,
   },
   {
     isFull: true,

@@ -103,6 +103,7 @@ export default [
       reason: 'People read what went wrong, and can go on.',
     },
     dont: { show: () => failed, reason: 'A red ring only says no.' },
+    hasBox: true,
   },
 ] satisfies Pair[];
 

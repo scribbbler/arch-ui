@@ -40,6 +40,7 @@ export default [
       show: showOrder(<Link href="#cancel">Cancel order</Link>),
       reason: 'It looks like a page about canceling. People press it to read more, and the order is gone.',
     },
+    hasBox: true,
   },
   {
     do: {
@@ -106,6 +107,7 @@ export default [
       ),
       reason: 'Blue, bold and gray: people have to try which words they can press.',
     },
+    hasBox: true,
   },
   {
     do: {

@@ -56,6 +56,7 @@ export default [
       show: showUpload('color-text-danger'),
       reason: 'The title has the color for danger too, because red looks nice. Now everything seems wrong.',
     },
+    hasBox: true,
   },
   {
     isFull: true,

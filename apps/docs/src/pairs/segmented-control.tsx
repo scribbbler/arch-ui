@@ -68,6 +68,9 @@ const PLACES = [
   { id: 'map', label: 'Map', artwork: <MapIcon size={20} />, activeArtwork: <MapIcon size={20} filled /> },
 ];
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     do: { show: () => <Toggle defaultChecked>Show weekends</Toggle>, reason: 'One switch, on or off.' },

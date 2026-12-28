@@ -57,6 +57,7 @@ export default [
       ),
       reason: 'One red box helps a stranger to guess the code, digit by digit.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -101,6 +102,7 @@ export default [
       show: show({ label: 'Code from your message' }),
       reason: 'No message, no button, and no way in.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 

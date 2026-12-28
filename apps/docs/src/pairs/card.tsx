@@ -283,6 +283,7 @@ export const groups: PairGroups = {
       isFull: true,
       do: { show: () => <FileList />, reason: 'Six files fit in a short list, and all names start at the same edge.' },
       dont: { show: () => <FileCards />, reason: 'Six cards take three times the space for the same few words.' },
+      hasBox: true,
     },
   ],
   Order: [

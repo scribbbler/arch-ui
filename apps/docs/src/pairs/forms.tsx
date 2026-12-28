@@ -171,11 +171,13 @@ export const groups: PairGroups = {
         ),
         reason: 'A gray button, and no word about why.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
       do: { show: showPhotoForm('Biscuit', 'Friday, by the station'), reason: 'Only the photo needs another try. The rest is still there.' },
       dont: { show: showPhotoForm('', ''), reason: 'One wrong photo, and people have to type everything again.' },
+      hasBox: true,
     },
   ],
   Layout: [
@@ -250,6 +252,7 @@ export const groups: PairGroups = {
         ),
         reason: 'One page that never seems to end.',
       },
+      hasBox: true,
     },
   ],
   Fields: [
@@ -259,6 +262,7 @@ export const groups: PairGroups = {
         show: showFields('T-shirt size'),
         reason: 'Is it “M”, “medium” or “38”? People have to guess what fits.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -297,6 +301,7 @@ export const groups: PairGroups = {
         ),
         reason: 'Mai Ng can’t sign up with her own name.',
       },
+      hasBox: true,
     },
     {
       isFull: true,

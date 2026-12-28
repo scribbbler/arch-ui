@@ -43,6 +43,7 @@ export default [
       ),
       reason: 'Three buttons fight with the title.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 

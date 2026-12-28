@@ -38,6 +38,9 @@ const show = (...banners: SystemBannerProps[]) => () =>
 const payments = { variant: 'error', emphasis: 'strong', children: 'Payments don’t work right now' } as const;
 const SLOW_ORDERS = 'Orders take a day longer';
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

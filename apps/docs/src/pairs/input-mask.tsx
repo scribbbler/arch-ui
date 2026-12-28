@@ -35,6 +35,7 @@ export default [
       show: show({ label: 'Date on the receipt', mask: '00/00/0000', success: 'Looks good.', start: '39192027' }),
       reason: 'All places are filled, so a date that doesn’t exist goes through.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 
@@ -67,6 +68,7 @@ export const content: PairGroups = {
         show: show({ label: 'Library card', mask: '0000 0000', error: 'Invalid format', start: '20417' }),
         reason: 'It doesn’t say what the right format is.',
       },
+      hasBox: true,
     },
   ],
 };

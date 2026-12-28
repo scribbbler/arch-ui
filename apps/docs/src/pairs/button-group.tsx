@@ -18,6 +18,9 @@ const show = (name: string, words: string[], props?: Partial<ButtonGroupProps>) 
 const SUBJECTS = ['Art', 'Biology', 'Chemistry', 'Drama', 'French', 'History', 'Math', 'Music', 'Physics', 'Spanish'];
 const TOOLS = ['Pans and lids', 'Kitchen knives', 'Wooden spoons', 'Cutting boards', 'Measuring cups'];
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     do: {

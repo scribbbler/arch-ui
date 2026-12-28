@@ -37,6 +37,9 @@ const BikeRacks = ({ hasButton }: { hasButton: boolean }) => (
   </PictureMap>
 );
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

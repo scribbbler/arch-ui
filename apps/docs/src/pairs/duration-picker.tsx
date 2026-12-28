@@ -65,5 +65,6 @@ export default [
       show: show('How long do you want the boat?', { defaultValue: 600 }, { error: 'Choose 8 hr or less' }),
       reason: 'The first time people hear of the limit is in an error.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];

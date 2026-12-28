@@ -25,6 +25,8 @@ const LOCKED = { inert: '', 'aria-hidden': true } as Record<string, string | boo
 interface SideProps {
   /** The example. */
   children: React.ReactNode;
+  /** It lies on the color of the page. Something gray would disappear on the gray panel. */
+  hasBox?: boolean;
   /** The reason, in one sentence. */
   description: React.ReactNode;
 }
@@ -39,13 +41,22 @@ function Grid({ children, isFull = false }: GridProps): React.ReactElement {
   return <div className={isFull ? 'docs-guidance docs-guidance--full' : 'docs-guidance'}>{children}</div>;
 }
 
+/** The panel, and what is in it. */
+function Example({ children, hasBox, isLocked }: { children: React.ReactNode; hasBox: boolean; isLocked: boolean }): React.ReactElement {
+  return (
+    <div className={`docs-guidance__example${hasBox ? ' docs-guidance__example--with-box' : ''}`} {...(isLocked ? LOCKED : {})}>
+      {hasBox ? <div className="docs-guidance__box">{children}</div> : children}
+    </div>
+  );
+}
+
 /** With `isStill` it is a drawing, so nobody can press what is in it. */
-function Do({ children, description, isStill = false }: SideProps & { isStill?: boolean }): React.ReactElement {
+function Do({ children, description, hasBox = false, isStill = false }: SideProps & { isStill?: boolean }): React.ReactElement {
   return (
     <div className="docs-guidance__side docs-guidance__side--do">
-      <div className="docs-guidance__example" {...(isStill ? LOCKED : {})}>
+      <Example hasBox={hasBox} isLocked={isStill}>
         {children}
-      </div>
+      </Example>
       <p className="docs-guidance__label">
         <CheckIcon size={20} />
         Do
@@ -55,12 +66,12 @@ function Do({ children, description, isStill = false }: SideProps & { isStill?: 
   );
 }
 
-function Dont({ children, description }: SideProps): React.ReactElement {
+function Dont({ children, description, hasBox = false }: SideProps): React.ReactElement {
   return (
     <div className="docs-guidance__side docs-guidance__side--dont">
-      <div className="docs-guidance__example" {...LOCKED}>
+      <Example hasBox={hasBox} isLocked>
         {children}
-      </div>
+      </Example>
       <p className="docs-guidance__label">
         <CloseIcon size={20} />
         Don’t

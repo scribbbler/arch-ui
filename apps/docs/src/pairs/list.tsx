@@ -26,6 +26,9 @@ const PHONES = [
   { name: 'Phone B', price: '€349', weight: '182 g', screen: '17 cm' },
 ];
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     do: {

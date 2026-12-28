@@ -383,6 +383,13 @@ html:has(> body[style*='overflow: hidden']) #__docusaurus {
   margin-block-start: var(--docs-space-heading);
 }
 
+/* On a phone, do and don't are below each other. More space between two pairs shows what belongs together. */
+@container (width < 480px) {
+  :is(.theme-doc-markdown.markdown, .markdown .docs-flow) > .docs-guidance + .docs-guidance {
+    margin-block-start: var(--docs-space-section);
+  }
+}
+
 /* The names are as close to their title as a text is to its heading. */
 :is(.theme-doc-markdown.markdown, .markdown .docs-flow) > .docs-names-title + * {
   margin-block-start: var(--docs-space-heading);
@@ -823,7 +830,12 @@ table:not([class*='superui-']) th {
 
 /* ─── A do and don't pair (src/components/Guidance.tsx) ──────────────────────── */
 
+/* The same two colors in light and dark, with white words. No component uses them like this. */
 .docs-guidance {
+  --docs-do: var(--color-green-600);
+  --docs-dont: var(--color-red-600);
+  --docs-on-bar: var(--color-white);
+
   display: grid;
   gap: var(--docs-space-block);
 }
@@ -835,11 +847,11 @@ table:not([class*='superui-']) th {
 }
 
 .docs-guidance__side {
-  /* The example, the word and the reason line up with those next to it. */
+  /* The example, the bar and the reason line up with those next to it. */
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
-  gap: var(--spacing-component-small);
+  gap: 0;
   margin: 0;
 }
 
@@ -847,15 +859,38 @@ table:not([class*='superui-']) th {
   display: grid;
   place-content: center;
   min-inline-size: 0;
+  /* A shadow never leaves the panel. */
+  overflow: clip;
   padding: var(--spacing-component-xlarge);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-block-end: var(--border-width-thick) solid var(--color-border-success);
-  border-radius: var(--radius-component-medium);
+  border-start-start-radius: var(--radius-component-medium);
+  border-start-end-radius: var(--radius-component-medium);
+  background: var(--color-background-subtle);
 }
 
-.docs-guidance--full .docs-guidance__example {
+/* The color of the page behind something gray, or it would disappear on the gray panel. */
+.docs-guidance__example--with-box {
+  place-content: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--spacing-component-large);
+}
+
+.docs-guidance__box {
+  display: grid;
+  place-content: center;
+  min-inline-size: 0;
+  /* With the space around the box, an example has the same room as one without a box. */
+  padding: var(--spacing-component-small);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-background-default);
+}
+
+.docs-guidance--full :is(.docs-guidance__example, .docs-guidance__box) {
   grid-template-columns: minmax(0, 1fr);
   place-content: center stretch;
+}
+
+.docs-guidance--full .docs-guidance__example--with-box {
+  place-content: stretch;
 }
 
 /* A panel sits where it is drawn, not on top of the page. */
@@ -871,6 +906,11 @@ table:not([class*='superui-']) th {
   animation: none;
   opacity: 1;
   visibility: visible;
+}
+
+/* The shadow of a sheet is made for a whole window, and gets cut off in a small panel. */
+.docs-guidance .superui-sheet {
+  --sheet-shadow: var(--shadow-floating-large);
 }
 
 /* Something that opened over something else */
@@ -893,26 +933,34 @@ table:not([class*='superui-']) th {
   margin-block-end: var(--spacing-component-large);
 }
 
-.docs-guidance__side--dont .docs-guidance__example {
-  border-block-end-color: var(--color-border-danger);
-}
-
 .docs-guidance__label {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-xsmall);
-  margin: 0;
-  color: var(--color-text-success);
+  gap: var(--spacing-component-small);
+  /* Lies a little over the panel, or a thin line shows between them when the page is zoomed. */
+  margin: calc(-1 * var(--border-width-default)) 0 0;
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
+  border-end-start-radius: var(--radius-component-medium);
+  border-end-end-radius: var(--radius-component-medium);
+  background: var(--docs-do);
+  color: var(--docs-on-bar);
   font-weight: var(--typography-emphasis-strong);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
 .docs-guidance__side--dont .docs-guidance__label {
-  color: var(--color-text-danger);
+  background: var(--docs-dont);
 }
 
 .docs-guidance__reason {
-  margin: 0;
+  margin: var(--spacing-component-medium) 0 0;
+}
+
+/* The colors are gone here. The icon and the word still say which one it is. */
+@media (forced-colors: active) {
+  .docs-guidance :is(.docs-guidance__example, .docs-guidance__label) {
+    border: var(--border-width-default) solid CanvasText;
+  }
 }
 
 /* ─── A card with a small picture: the homepage and Overview ────────────────── */

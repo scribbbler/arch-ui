@@ -73,6 +73,7 @@ export default [
       show: show('Slide to unlock the bike', { disabled: true }),
       reason: 'Pale gray looks as if it didn’t work.',
     },
+    hasBox: true,
   },
   {
     do: {
@@ -93,6 +94,7 @@ export default [
       ),
       reason: 'With two of them, people wonder which one counts.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 

@@ -91,7 +91,10 @@ jobs:
       - name: Build Storybook
         run: pnpm --filter @superuikit/storybook build
 
-      - name: Measure the contrast in cards with their own colors
+      - name: Build the website
+        run: pnpm --filter @superuikit/docs build
+
+      - name: Measure the contrast in cards with their own colors, and in do and don't pairs
         run: pnpm test:contrast
 
   visual-regression:

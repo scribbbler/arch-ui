@@ -126,6 +126,7 @@ export const groups: PairGroups = {
       isStill: true,
       do: { show: showOutline('Level 2'), reason: 'Small titles, but still the next level. Size and level are two separate choices.' },
       dont: { show: showOutline('Level 4'), reason: 'Two levels are skipped to get a smaller title. People who listen think that something is missing.' },
+      hasBox: true,
     },
     {
       isFull: true,

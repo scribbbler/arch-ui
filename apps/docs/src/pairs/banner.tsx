@@ -84,6 +84,9 @@ const showBoth = (hasBadge: boolean) =>
 const hours = 'New opening hours from June';
 const holiday = { title: 'Our office is closed on Monday', children: 'We answer your mail on Tuesday.' };
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [] satisfies Pair[];
 
 export const groups: PairGroups = {

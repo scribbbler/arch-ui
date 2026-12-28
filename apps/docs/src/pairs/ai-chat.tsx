@@ -31,6 +31,9 @@ const showIntro = (cannot: string[]) =>
     return <AiIntro level={3} title="Meet the shop helper" can={['Find an order', 'Explain a bill']} cannot={cannot} />;
   };
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

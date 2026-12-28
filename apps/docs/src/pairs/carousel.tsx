@@ -45,6 +45,9 @@ const PLANS: Entry[] = [
 
 const plans = PLANS.map(([name, price]) => <EventCard key={name} name={name} time={price} />);
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

@@ -92,6 +92,9 @@ Baselines are Linux images in `apps/storybook/visual-tests/__snapshots__/linux/`
 
 A new component with a background needs a line in `apps/storybook/src/CardSurfaces.tsx`. Without one, the test fails and names the component. If it can never be in a card, put it in `NOT_IN_A_CARD` in `visual-tests/surfaces.ts`, with the reason.
 
+### Do and don't pairs on the website
+`visual-tests/pairs.spec.ts` opens every page of the built website that has pairs, in light and dark. It finds what would disappear on the gray panel, such as a gray button, and names each pair that needs `hasBox` or has it for nothing. It also runs with `pnpm test:contrast`, and needs `pnpm --filter @superuikit/docs build` first.
+
 ### Workflow
 - A pull request that changes visual output fails the visual test. So does a new story without a baseline.
 - For now the `visual-regression` job is advisory: it reports problems but does not fail the CI workflow. Removing `continue-on-error` from the `visual-regression` job in `.github/workflows/ci.yml` makes it block.

@@ -50,6 +50,7 @@ export default [
       reason: 'It’s fair to a bakery that opened today.',
     },
     dont: { show: list(score('Corner bakery', 0)), reason: 'Five empty stars look like the worst score.' },
+    hasBox: true,
   },
   {
     do: {
@@ -66,6 +67,7 @@ export default [
       ),
       reason: 'The first one looks better, but only three people voted.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -77,6 +79,7 @@ export default [
       show: list(score('Kettle', 4), score('Toaster', 4, 10)),
       reason: 'Four of five is good, and four of ten isn’t. They look alike.',
     },
+    hasBox: true,
   },
   {
     do: { show: ask('Rate this recipe', { size: 'large' }), reason: 'Large stars are easy to press.' },

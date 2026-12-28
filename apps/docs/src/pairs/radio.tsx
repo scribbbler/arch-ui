@@ -221,6 +221,7 @@ export const groups: PairGroups = {
         ),
         reason: 'Only the small circle works, and it is easy to miss.',
       },
+      hasBox: true,
     },
   ],
 };

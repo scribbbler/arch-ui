@@ -75,6 +75,7 @@ export const groups: PairGroups = {
         ),
         reason: 'People open the menu each time, for the same first item.',
       },
+      hasBox: true,
     },
     {
       isStill: true,
@@ -100,6 +101,7 @@ export const groups: PairGroups = {
         ),
         reason: 'The menu closes, and the button still says “Country”. Nobody sees the answer.',
       },
+      hasBox: true,
     },
   ],
   Hierarchy: [

@@ -143,6 +143,7 @@ export const groups: PairGroups = {
         ),
         reason: 'The bar is gone on some pages, and people have to go back first. Only a dialog may cover it.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -172,6 +173,7 @@ export const groups: PairGroups = {
         ),
         reason: 'Messages starts at the top again, and people have to find Omar once more.',
       },
+      hasBox: true,
     },
   ],
   Icons: [
@@ -226,6 +228,7 @@ export const groups: PairGroups = {
         ),
         reason: 'There is a dot and nothing new. Next time, people don’t look.',
       },
+      hasBox: true,
     },
   ],
 };

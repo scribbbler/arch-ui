@@ -138,6 +138,7 @@ export default [
       show: () => <BothThemes colors={{ background: '#ffe14d', text: '#ffffff' }} />,
       reason: 'White on yellow is hard to read, and the card is much too bright at night.',
     },
+    hasBox: true,
   },
   {
     isFull: true,

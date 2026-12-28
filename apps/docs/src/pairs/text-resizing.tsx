@@ -88,6 +88,7 @@ export const content: PairGroups = {
       isFull: true,
       do: { show: showNote(), reason: 'The box grows with its text, so nothing is missing.' },
       dont: { show: showNote('docs-text-resizing-low'), reason: 'The box keeps its height. The key is with Omar, but where?' },
+      hasBox: true,
     },
   ],
   Truncation: [
@@ -102,6 +103,7 @@ export const content: PairGroups = {
       isFull: true,
       do: { show: showAlert(), reason: 'The sign is as large as its words.' },
       dont: { show: showAlert('docs-text-resizing-small-icon'), reason: 'The words grew, and the sign didn’t. It is easy to miss.' },
+      hasBox: true,
     },
   ],
 };

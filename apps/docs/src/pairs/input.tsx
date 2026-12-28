@@ -101,6 +101,7 @@ export const groups: PairGroups = {
         show: show({ label: 'Customer number', disabled: true }, { defaultValue: '4711' }),
         reason: 'Disabled: the number is faded, and a keyboard can’t reach it.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -237,6 +238,7 @@ export const groups: PairGroups = {
         ),
         reason: 'A limit tells some people that their own name is wrong.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -259,6 +261,7 @@ export const groups: PairGroups = {
         show: showSending(false),
         reason: 'People keep typing, and their change is lost.',
       },
+      hasBox: true,
     },
   ],
 };

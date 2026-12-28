@@ -134,6 +134,7 @@ export const groups: PairGroups = {
         show: showTags({ variant: 'success', children: 'Invoice 1' }, { variant: 'danger', children: 'Invoice 2' }),
         reason: 'Two spots of color look the same to many people.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -145,6 +146,7 @@ export const groups: PairGroups = {
         show: showOrders(['Desk lamp', 'danger', 'Offer'], ['Bookshelf', 'danger', 'Late']),
         reason: 'The offer is red because it looks good. It reads like a second problem.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -166,6 +168,7 @@ export const groups: PairGroups = {
       isFull: true,
       do: { show: showChoice(LANGUAGES, 'chosen'), reason: 'A check mark and a gray background. People see the choice at a glance.' },
       dont: { show: showChoice(LANGUAGES, 'faint'), reason: 'One row is a little grayer. On many screens nobody can tell.' },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -174,6 +177,7 @@ export const groups: PairGroups = {
         show: showChoice(DAYS, 'loud'),
         reason: 'A dot, a thick line, bold text, a background and a check mark say the same thing five times.',
       },
+      hasBox: true,
     },
   ],
   'Your own colors': [

@@ -54,6 +54,7 @@ export default [
     isFull: true,
     do: { show: showFacts(1), reason: 'The source is behind the price, the fact people want to check.' },
     dont: { show: showFacts(0, 1, 2), reason: 'With one behind every sentence, the answer is hard to read.' },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -74,6 +75,7 @@ export const content: PairGroups = {
       isFull: true,
       do: { show: showName('Tickets, page 12'), reason: 'People know what it is, and where to look.' },
       dont: { show: showName('[1]'), reason: 'A number doesn’t say what people will find.' },
+      hasBox: true,
     },
   ],
 };

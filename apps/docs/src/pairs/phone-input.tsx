@@ -39,6 +39,7 @@ export default [
       ),
       reason: 'A rule from one country says no to a number that works.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 
@@ -73,6 +74,7 @@ export const content: PairGroups = {
         show: show({ label: 'Phone number', error: 'Invalid phone number' }, { defaultCountry: 'NL', defaultValue: '6123' }),
         reason: 'It says no, and people have to find the mistake on their own.',
       },
+      hasBox: true,
     },
   ],
 };
