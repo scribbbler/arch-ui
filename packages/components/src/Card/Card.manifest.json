@@ -63,7 +63,7 @@
     },
     "colors": {
       "type": "OwnColors",
-      "description": "Your own background and text color, as { background, text }. What lies directly in a part of the card takes the text color: texts, links, lists, lines, a ProgressBar, quiet buttons, the close button and the shapes while loading. A primary Button there takes both the other way around. Everything deeper, such as in a Stack or another Card, keeps the colors of the theme, and so does any other component. Leave colors out for fields with labels, tables and those. In development, a warning tells you when the two are hard to read together. They do nothing with backgroundImage."
+      "description": "Your own background and text color, as { background, text }. What is straight in a CardHeader, CardBody or CardFooter takes the text color: texts, links, lists, lines, a ProgressBar and quiet buttons. So do the close button, the shapes while loading, the texts, links and quiet buttons in the rows of such a list, a link in bold words, and what is straight in a CardMedia without a picture or video. A primary Button takes both the other way around. Everything deeper, such as in a Stack or another Card, keeps the colors of the theme, and so does any other component. Leave colors out for fields with labels, tables and those. A row or a Box with a background needs a text color of its own. In development, a warning tells you when the two are hard to read together. They do nothing with backgroundImage."
     },
     "backgroundImage": {
       "type": "string",

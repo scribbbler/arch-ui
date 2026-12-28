@@ -114,7 +114,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(function CardHead
           <div {...layer('eyebrow')}>{fill(eyebrow, 'eyebrow')}</div>
         </div>
       )}
-      <div className="superui-card__text">
+      <div className={['superui-card__text', !isLoading && ownColorsClass(card)].filter(Boolean).join(' ')}>
         {isThere(logo, isLoading) && <div className="superui-card__logo">{fill(logo, 'logo')}</div>}
         {isThere(heading, isLoading) && (
           <Heading {...layer('heading')} id={onClose && !isLoading ? headingId : undefined}>

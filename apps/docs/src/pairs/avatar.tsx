@@ -113,6 +113,7 @@ export const groups: PairGroups = {
         ),
         reason: 'A thin ring around a picture is easy to miss.',
       },
+      hasBox: true,
     },
   ],
   Placement: [

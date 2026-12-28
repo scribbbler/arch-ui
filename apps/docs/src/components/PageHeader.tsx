@@ -11,13 +11,14 @@ import StatusBadge from './StatusBadge';
  *
  *   title: "Button"
  *   description: "Use a button when someone is about to do something."
- *   instead: "Going to another page? Use a [link](/components/link)."
+ *   instead: "Looking for one token? Go to [Color](/foundations/color)."
  *   eyebrow, status: on foundation, pattern and Get started pages
  *
  * On a component page the group, the status and the accessibility test come from the code
  * (see site/front-matter.js). Don't write them on the page.
  *
- * `instead` is the line about when to use something else. It takes links in the Markdown way.
+ * `instead` is the line that sends people to another page. It takes links in the Markdown way. A
+ * component page has none, because its Usage tab has a table for that.
  * Keep `hide_title: true`, or the page gets two titles.
  */
 interface PageHeaderFrontMatter {

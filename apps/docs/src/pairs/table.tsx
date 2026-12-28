@@ -54,9 +54,12 @@ const orderCells = orders.slice(0, 14).map(({ id, customer }) => [String(id), cu
 
 const NOTES = [
   ['March 12, 2026', 'New screens for the front desk'],
-  ['April 3, 2026', 'Chairs for the meeting room, with a discount'],
+  ['April 3, 2026', 'Chairs for the meeting room'],
 ];
 const COSTS = ['Stamps', 'Chairs', 'Laptop'];
+
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
 
 export default [
   {

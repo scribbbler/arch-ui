@@ -13,6 +13,11 @@ export interface Pair {
   dont: Example;
   /** The examples are as wide as their side, such as a map or a dialog. */
   isFull?: boolean;
+  /**
+   * Both examples lie on a white box in the gray panel. For something gray without a surface of its
+   * own, such as a tag or a disabled button. A test finds the pairs that need it.
+   */
+  hasBox?: boolean;
   /** The examples are drawings of something that opens over the page. Nobody can press what is in them. */
   isStill?: boolean;
 }
@@ -21,8 +26,8 @@ export interface Pair {
 export type PairGroups = Record<string, Pair[]>;
 
 interface Props {
-  /** The file of the page in src/pairs. */
-  from: { default: Pair[]; groups?: PairGroups; content?: PairGroups };
+  /** The file of the page in src/pairs. With `export const hasBox = true`, all its pairs have the box. */
+  from: { default: Pair[]; groups?: PairGroups; content?: PairGroups; hasBox?: boolean };
   /** Where they are from: `groups` go in Best practices, and `content` in the tab Content. */
   list?: 'groups' | 'content';
   /** The heading they are under. Without it, these are the first pairs of Best practices. */
@@ -34,12 +39,12 @@ export default function Pairs({ from, list, under }: Props): React.ReactElement 
   const pairs = list && under ? (from[list]?.[under] ?? []) : from.default;
   return (
     <>
-      {pairs.map(({ do: good, dont: bad, isFull, isStill }) => (
+      {pairs.map(({ do: good, dont: bad, isFull, isStill, hasBox = from.hasBox }) => (
         <Guidance.Grid key={good.reason} isFull={isFull}>
-          <Guidance.Do description={good.reason} isStill={isStill}>
+          <Guidance.Do description={good.reason} hasBox={hasBox} isStill={isStill}>
             {good.show()}
           </Guidance.Do>
-          <Guidance.Dont description={bad.reason}>{bad.show()}</Guidance.Dont>
+          <Guidance.Dont description={bad.reason} hasBox={hasBox}>{bad.show()}</Guidance.Dont>
         </Guidance.Grid>
       ))}
     </>

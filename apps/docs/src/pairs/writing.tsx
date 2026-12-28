@@ -114,6 +114,9 @@ const showUpload = (more: string) => () => (
 const freeDelivery = <Tag size="large">Free delivery</Tag>;
 const printInvoice = <Button kind="secondary">Print invoice</Button>;
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [] satisfies Pair[];
 
 export const content: PairGroups = {

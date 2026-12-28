@@ -94,6 +94,7 @@ export default [
       show: show({ message: cardWords, variant: 'warning' }),
       reason: 'After five seconds it’s gone, and the card still runs out.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -113,11 +114,13 @@ export default [
         ),
       reason: 'Three bars cover the list, and people read none.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
     do: { show: show({ ...failed, actionLabel: 'Try again' }), reason: 'It helps people go on.' },
     dont: { show: show({ ...failed, actionLabel: 'Close' }), reason: 'The bar goes away by itself. This helps nobody.' },
+    hasBox: true,
   },
   {
     isFull: true,

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { listBadges } from './badges.js';
-import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getParentLabel } from './component-groups.js';
+import { ALL_GROUPS, GUIDE_PAGES, getParentLabel } from './component-groups.js';
 import { SOURCE } from './components.js';
 import { createExampleEntries, findPage, readExamples } from './examples.js';
 import { getDocId } from './front-matter.js';
@@ -53,7 +53,6 @@ function listComponents(pages) {
       status: frontMatter.status,
       accessibilityTest: frontMatter.accessibility_test,
       words: [...(frontMatter.keywords ?? []), ...(frontMatter.component_names ?? [])].join(', '),
-      hasInstead: Boolean(frontMatter.instead),
     }))
     .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group) || a.title.localeCompare(b.title));
 }
@@ -133,9 +132,6 @@ export default function superUiSite({ baseUrl, siteConfig, siteDir, outDir }) {
       const list = (found) => found.map(({ page }) => page).join(', ');
       const lost = components.filter(({ group }) => group === 'More');
       if (lost.length) warn(`These pages are in no component group yet: ${list(lost)}`);
-      const silent = components.filter(({ page, hasInstead }) => !hasInstead && !NOTHING_ELSE.includes(page));
-      if (silent.length)
-        warn(`${silent.length} component pages don't say when to use something else yet: ${list(silent)}`);
     },
 
     async postBuild() {

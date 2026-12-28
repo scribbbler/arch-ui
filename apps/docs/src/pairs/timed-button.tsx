@@ -70,6 +70,7 @@ export default [
       ),
       reason: 'A countdown on every step makes people nervous.',
     },
+    hasBox: true,
   },
   {
     do: {

@@ -27,6 +27,9 @@ const show = (...messages: AiMessageProps[]) =>
 const PAUSE = 'Pause my membership in July';
 const COURSE = 'I can’t book a course. The front desk can, until 9 PM.';
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

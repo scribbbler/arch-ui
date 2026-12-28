@@ -185,6 +185,7 @@ export const groups: PairGroups = {
         ),
         reason: 'Only the small box works. With a finger, it is easy to miss.',
       },
+      hasBox: true,
     },
   ],
 };

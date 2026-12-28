@@ -8,7 +8,8 @@
     "build": "storybook build",
     "dev": "storybook dev -p 6006",
     "test": "echo 'No tests yet'",
-    "test:visual": "playwright test",
+    "test:contrast": "playwright test --grep @contrast",
+    "test:visual": "playwright test --grep-invert @contrast",
     "lint": "echo 'No lint yet'"
   },
   "license": "MIT",

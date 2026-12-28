@@ -23,6 +23,9 @@ const LIBRARY: AccordionItem[] = [
 
 const DELIVERY = ['How long does it take?', 'Is it free?', 'Can I pick it up?'];
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

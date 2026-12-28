@@ -57,12 +57,12 @@ const leaveTeam = <DialogDrawing title="Leave this team?" buttons={twoButtons('S
 const publish = { title: 'Publish this page?', buttons: twoButtons('Not yet', 'Publish page') };
 const deleteFile = { title: 'Delete this file?', children: 'You can’t get it back.' };
 
-const showPlace = (isInCorner: boolean) =>
+const showPlace = (isAtBottom: boolean) =>
   function Place() {
     return (
-      <div className={`docs-guidance__over${isInCorner ? ' docs-guidance__over--bottom' : ''}`}>
+      <div className={`docs-guidance__over${isAtBottom ? ' docs-guidance__over--bottom' : ''}`}>
         <PictureMap>
-          <MapMarker hasOutline label="Office" position={{ x: 164, y: isInCorner ? 100 : 160 }} />
+          <MapMarker hasOutline label="Office" position={{ x: 164, y: isAtBottom ? 72 : 160 }} />
         </PictureMap>
         <DialogDrawing title="Is this right?" buttons={twoButtons('Move it', 'Yes, it is')} />
       </div>
@@ -106,6 +106,7 @@ export const groups: PairGroups = {
         show: show({ title: 'Changes saved', buttons: <Button>OK</Button> }),
         reason: 'Too many dialogs teach people to press the button without reading.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -130,6 +131,7 @@ export const groups: PairGroups = {
         ),
         reason: 'It stops people in the middle of a sentence.',
       },
+      hasBox: true,
     },
   ],
   Buttons: [
@@ -201,8 +203,9 @@ export const groups: PairGroups = {
     {
       isFull: true,
       isStill: true,
-      do: { show: showPlace(true), reason: 'In the corner, it leaves the place on the map in view.' },
+      do: { show: showPlace(true), reason: 'At the bottom, it leaves the place on the map in view.' },
       dont: { show: showPlace(false), reason: 'It covers the very thing it asks about.' },
+      hasBox: true,
     },
   ],
 };
@@ -246,6 +249,7 @@ export const content: PairGroups = {
         ),
         reason: 'With other words, people think they pressed the wrong button.',
       },
+      hasBox: true,
     },
   ],
   Message: [

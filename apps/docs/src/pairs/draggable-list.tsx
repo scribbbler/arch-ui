@@ -19,6 +19,9 @@ function Sorted({ name, labels, hasMoveButtons }: { name: string; labels: string
 
 const CHORES = ['Wash the car', 'Water the plants', 'Buy a lamp'];
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

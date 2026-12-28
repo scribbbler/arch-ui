@@ -114,5 +114,6 @@ export default [
       ),
       reason: 'The answer is cut into cards. People have to swipe to read one text.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];

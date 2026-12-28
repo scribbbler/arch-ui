@@ -2,7 +2,6 @@
 sidebar_label: Card
 title: "Card"
 description: "A card keeps the picture, words and buttons about one subject together."
-instead: "Do people scan many short things? Use a [list](/components/list)."
 keywords: [panel, picture card, image card, feed, card list, promo card]
 hide_title: true
 ---
@@ -218,7 +217,7 @@ Pictures are cut to fit. If the subject isn't in the middle, say where it is.
 
 ### Custom colors
 
-One card can have colors of its own, like the one for a sale. Words, links, lists and quiet buttons you put straight into the card follow the color you choose. So does the cross. The main button has the two colors the other way around.
+One card can have colors of its own, like the one for a sale. Words, links, lists and quiet buttons you put straight into the header, body or footer follow the color you choose. So does the cross. The main button has the two colors the other way around.
 
 Anything else keeps its normal colors. Put fields, tables, tabs and calendars in a plain card.
 
@@ -455,7 +454,7 @@ Say what a button does, like in every [button](/components/button?tab=content). 
 | `isSelected` | `boolean` | | A thick line on the edge. Set `true` or `false` on a card that people choose. |
 | `isLoading` | `boolean` | `false` | Shows a shape for every part |
 | `padding` | `string` | `'card-padding'` | A spacing token, without `--`. The header, body and footer use it. |
-| `colors` | `OwnColors` | | Your own background and text color, as \{ background, text \}. Not with `backgroundImage`. Only what lies directly in a part of the card follows them. In development, a warning tells you when they are hard to read together. |
+| `colors` | `OwnColors` | | Your own background and text color, as \{ background, text \}. Not with `backgroundImage`. Only what is straight in the header, body or footer follows them. See the known limits. In development, a warning tells you when they are hard to read together. |
 | `backgroundImage` | `string` | | The address of a picture behind the content. The words go on a dark layer, and are white. |
 | `focalPoint` | `string` | `'center'` | The part of the background picture to keep in view, such as `'top'` or `'30% 20%'` |
 | `children` | `ReactNode` | | The four parts, in any order |
@@ -726,13 +725,17 @@ It gets the `href`. If your router uses another name, such as `to`, pass a small
 - People can't select text on a `clickable` card with the mouse.
 - With `placement` `'start'` or `'end'`, there is room for four other parts beside the picture. It ends above a fifth one.
 - In a wide `CardFeed`, a `CardBody` with `hasPadding={false}` goes 16px past the words on both sides, so its rows line up with them.
-- With `colors`, only what lies directly in a `CardHeader`, `CardBody` or `CardFooter` follows them. In a `Stack`, a `ButtonGroup` or a component of your own, everything keeps the colors of the theme.
-- On a dark color of your own, these keep the colors of the theme and can be hard to read:
-  - Form fields with a label, `Toggle`, `Stepper` and `Rating`.
-  - `Tabs`, `Accordion`, `Breadcrumbs`, `Calendar` and tables.
+- With `colors`, these follow your text color:
+  - Texts, links, lists, lines, a `ProgressBar` and quiet buttons straight in a `CardHeader`, `CardBody` or `CardFooter`.
+  - Texts, links and quiet buttons in the rows of such a list.
+  - The same things straight in a `CardMedia` without a picture or a video.
+- In a `Stack`, a `ButtonGroup` or a component of your own, everything keeps the colors of the theme.
+- On a dark color of your own, other components keep the colors of the theme too, and can be hard to read. Some of them are:
+  - Form fields with a label, `Checkbox`, `Radio`, `Toggle`, `Stepper` and `Rating`, also in a row.
+  - `Tabs`, `Accordion`, `Breadcrumbs`, `Calendar`, charts and tables.
   - `ProgressCircle`, the count of a `Carousel`, danger buttons and text for a status.
   - The titles of a `CardFeed`.
-- A `Box` with a `background` in a card with `colors` needs a `color` too. Without one, its plain words have the text color of the card.
+- In a card with `colors`, give a list row with a background a text color too. Without one, its words have the text color of the card, and can disappear. The same goes for a `Box` in a row if its background comes from a `className` or `style`. With a dark `background`, or in a row with colors of its own, give the `Box` a `color` too. Do the same for a `Box` with a background straight in the header, body or footer.
 - When a `clickable` card starts to load, its link or button goes away, and so does the focus. Move the focus yourself if people were on it.
 - Use one `CardHeader` with a `heading` in a `clickable` card. With two, each heading gets its own link or button over the whole card.
 - In a `clickable` card, a `CardBody` that scrolls sideways lies above the card. A press on it doesn't open the card.

@@ -36,7 +36,7 @@ Which sections do these pages have, so that people find things where they know t
 - A page about styles without code has no tab Code.
 - Get started stays as it is.
 - Do and don't pairs are in `src/pairs/<page>.tsx`, as on component pages.
-- A line that sends people to another page is `instead` in the front matter. It is shown under the title.
+- A line that sends people to another page is `instead` in the front matter. It is shown under the title. A component page has none: its table "When to use something else" says it.
 - Nobody types the value of a token. `<TokenTable>` and `<ContrastTable>` read the built tokens, in light and dark.
 - The changelog of a page about styles lists the changes that name its tokens.
 - Old links open the new place, also on a page that has no tabs any more.

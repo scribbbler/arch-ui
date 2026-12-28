@@ -78,6 +78,7 @@ export default [
       ),
       reason: 'Every day looks fine, and the error comes after people choose.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -110,6 +111,7 @@ export const content: PairGroups = {
       isFull: true,
       do: { show: showMistake('Write a date like March 13, 2026'), reason: 'People see how to write it, and try again.' },
       dont: { show: showMistake('Invalid date'), reason: 'People know that it’s wrong, but not what is right.' },
+      hasBox: true,
     },
   ],
 };

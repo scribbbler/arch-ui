@@ -68,6 +68,7 @@ export default [
       show: showAll(['Visit', 'Tours', 'Paintings', 'Sculptures', 'Shop', 'Drawings', 'Talks', 'Films', 'Library', 'Jobs', 'Press']),
       reason: 'Eleven places are too many to read, and to fit. Show five or six at most, and group the others.',
     },
+    hasBox: true,
   },
   {
     isFull: true,

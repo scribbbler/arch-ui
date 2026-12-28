@@ -83,6 +83,9 @@ const showName = (isAtField: boolean) =>
 const full = { variant: 'warning', title: 'Your storage is full', description: 'New photos don’t upload.' } as const;
 const shipping = 'Orders before 3 PM go out today';
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [] satisfies Pair[];
 
 export const groups: PairGroups = {

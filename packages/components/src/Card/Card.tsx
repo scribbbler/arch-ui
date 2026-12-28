@@ -29,8 +29,9 @@ export interface CardProps {
    */
   padding?: string;
   /**
-   * Your own background and text color. What lies directly in a part follows them: texts,
-   * links, lists and the buttons. Anything deeper keeps the colors of the theme. They do
+   * Your own background and text color. What is straight in the header, body or
+   * footer follows them: texts, links, lists with their rows, and buttons. Anything deeper keeps
+   * the colors of the theme. They do
    * nothing on a card with a `backgroundImage`, where the words are always white.
    */
   colors?: OwnColors;

@@ -86,6 +86,7 @@ export default [
       }),
       reason: 'The list offers a time, and then says that it’s wrong.',
     },
+    hasBox: true,
   },
   {
     isFull: true,

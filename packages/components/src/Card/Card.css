@@ -154,50 +154,177 @@ button.superui-card__press {
   --skeleton-bg-highlight: color-mix(in srgb, var(--superui-own-text) 8%, transparent);
 }
 
-/* The words of a text take the color, and what is in it gets the theme back. */
+/* ─── Own colors: what lies directly in a part ───────────────────────────────── */
+/* These places are lists on purpose. A shorter selector would also reach what is deeper. The places
+   are the parts, the layers of the header, and the rows of a list that lies directly in a part.
+   --superui-card-words is the color around a word, so a row with colors of its own keeps them. */
+
 .superui-card__own-colors {
+  --superui-card-words: currentcolor;
   --superui-card-theme-text: var(--color-text-default);
   --superui-card-theme-text-subtle: var(--color-text-subtle);
+  --superui-card-theme-text-disabled: var(--color-text-disabled);
 }
 
-:is(.superui-card__own-colors, .superui-card__own-colors > .superui-card__text) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) {
-  --color-text-default: var(--superui-own-text);
-  --color-text-subtle: var(--superui-own-text);
+/* The gray of the theme can be too faint on the card. A row with colors of its own still keeps them. */
+.superui-card__own-colors > .superui-list > .superui-list-item--disabled {
+  --color-text-disabled: color-mix(in srgb, var(--superui-own-text) 80%, transparent);
 }
 
-:is(.superui-card__own-colors, .superui-card__own-colors > .superui-card__text) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) > * {
+.superui-card__own-colors > .superui-list > .superui-list-item--disabled > * {
+  --color-text-disabled: var(--superui-card-theme-text-disabled);
+}
+
+.superui-card__own-colors > :is(.superui-list, .superui-description-list) {
+  color: var(--superui-own-text);
+}
+
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__artwork,
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer,
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer > svg,
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+.superui-card__own-colors > .superui-list > .superui-list-heading > * > *,
+.superui-card__own-colors > .superui-description-list > * {
+  color: inherit;
+}
+
+/* A box with a background, but without a color for its words, keeps the text color of the theme, at any
+   depth. The places are those that take the color of the card. Not all of a row or a part: a dark box
+   deeper in it can need the light words of the card. The value comes down to the box, and stops at
+   anything with a text color of its own. */
+.superui-card__own-colors > .superui-list > :not(.superui-list-item, .superui-list-heading),
+.superui-card__own-colors > .superui-list > .superui-list-item--disabled,
+.superui-card__own-colors.superui-card__text > .superui-list,
+:is(
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-box:not(.superui-box--colored),
+:is(
+  .superui-card__own-colors.superui-card__media,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display),
+:is(
+  .superui-card__own-colors.superui-card__media,
+  .superui-card__own-colors > :is(strong, b, em, i),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__content,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-link, .superui-button--tertiary, .superui-button--minimal) {
+  --superui-card-box-words: var(--superui-card-theme-text);
+}
+
+.superui-card__own-colors :is(.superui-card, .superui-box--colored, .superui-alert--strong, .superui-banner--strong, [style^="color:"], [style*=" color:"]) {
+  --superui-card-box-words: initial;
+}
+
+/* It counts for nothing, so a color from a class or a style on the box still wins. */
+:where(.superui-card__own-colors .superui-box--filled:not(.superui-box--colored, a, button)) {
+  color: var(--superui-card-box-words, inherit);
+}
+
+/* A text takes the color, and what is in it gets the theme back. */
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) {
+  --color-text-default: var(--superui-card-words);
+  --color-text-subtle: var(--superui-card-words);
+}
+
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) > * {
   --color-text-default: var(--superui-card-theme-text);
   --color-text-subtle: var(--superui-card-theme-text-subtle);
 }
 
-/* A link in a part, in a text there, in a layer of the header, or at the end of a row. */
-:is(.superui-card__own-colors, .superui-card__own-colors > .superui-card__text) > .superui-link:not(.superui-link--inverse),
-:is(.superui-card__own-colors, .superui-card__own-colors > .superui-card__text) > :is(.superui-heading, .superui-paragraph, .superui-label) > .superui-link:not(.superui-link--inverse),
-.superui-card__own-colors > :is(.superui-card__text, .superui-card__first-line) > :is(.superui-card__eyebrow, .superui-card__heading, .superui-card__amount, .superui-card__paragraph) > .superui-link:not(.superui-link--inverse),
-.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer > .superui-link:not(.superui-link--inverse) {
-  --link-color: var(--superui-own-text);
-  --link-color-hover: var(--superui-own-text);
-  --link-color-visited: var(--superui-own-text);
-  --link-color-active: var(--superui-own-text);
+/* A link, also in a text there, and in bold or slanted words. */
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-link:not(.superui-link--inverse),
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) > .superui-link:not(.superui-link--inverse),
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(strong, b, em, i) > .superui-link:not(.superui-link--inverse),
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) > :is(strong, b, em, i) > .superui-link:not(.superui-link--inverse) {
+  --link-color: var(--superui-card-words);
+  --link-color-hover: var(--superui-card-words);
+  --link-color-visited: var(--superui-card-words);
+  --link-color-active: var(--superui-card-words);
+  --color-border-focus: var(--superui-card-words);
+}
+
+/* Any button gets the ring, but not the one on a picture. Only one without a background gets the words. */
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button:not(.superui-card__play) {
   --color-border-focus: var(--superui-own-text);
 }
 
-/* Any button gets the ring. Only one without a background gets the words. */
-:is(.superui-card__own-colors, .superui-card__own-colors > .superui-card__text, .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer) > .superui-button {
-  --color-border-focus: var(--superui-own-text);
-}
-
-:is(.superui-card__own-colors, .superui-card__own-colors > .superui-card__text, .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer) > :is(.superui-button--tertiary, .superui-button--minimal) {
-  --color-action-ghost-text: var(--superui-own-text);
-  --color-text-subtle: var(--superui-own-text);
-  --color-border-selected: var(--superui-own-text);
-  --color-background-hover: var(--superui-card-layer-hover);
-  --color-background-active: var(--superui-card-layer-active);
-  --button-spinner-tertiary: var(--superui-own-text);
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-button--tertiary, .superui-button--minimal) {
+  --color-action-ghost-text: var(--superui-card-words);
+  --color-text-subtle: var(--superui-card-words);
+  --color-border-selected: var(--superui-card-words);
+  --color-background-hover: color-mix(in srgb, currentcolor 8%, transparent);
+  --color-background-active: color-mix(in srgb, currentcolor 16%, transparent);
+  --button-spinner-tertiary: var(--superui-card-words);
 }
 
 /* The main button has the two colors the other way around. */
-:is(.superui-card__own-colors, .superui-card__own-colors > .superui-card__text, .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer) > .superui-button--primary:not(.superui-button--accent) {
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button--primary:not(.superui-button--accent) {
   --color-action-primary: var(--superui-own-text);
   --color-action-primary-text: var(--superui-own-background);
   --color-accent-layer-hover: color-mix(in srgb, var(--superui-own-background) 8%, transparent);
@@ -205,23 +332,31 @@ button.superui-card__press {
   --button-spinner-primary: var(--superui-own-background);
 }
 
-/* The rows of a list: the words, the icons and the lines. */
-.superui-card__own-colors > .superui-list > .superui-list-item:not(.superui-list-item--disabled) > .superui-list-item__body {
-  --list-divider: color-mix(in srgb, var(--superui-own-text) 24%, transparent);
+/* A row can have a background of its own, and the colors of the card can disappear on it. An edge in
+   the background of the card always shows there, and nowhere else. */
+:is(
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button--primary:not(.superui-button--accent, .superui-button--selected) {
+  box-shadow: 0 0 0 var(--border-width-default) var(--superui-own-background);
 }
 
-.superui-card__own-colors > .superui-list > .superui-list-item:not(.superui-list-item--disabled) > .superui-list-item__artwork,
-.superui-card__own-colors > .superui-list > .superui-list-item:not(.superui-list-item--disabled) > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
-.superui-card__own-colors > .superui-list > .superui-list-item:not(.superui-list-item--disabled) > .superui-list-item__body > .superui-list-item__end-enhancer > svg,
-.superui-card__own-colors > .superui-list > .superui-list-item:not(.superui-list-item--disabled) > .superui-list-item__body > * > .superui-list-item-label > *,
-.superui-card__own-colors > .superui-list > .superui-list-heading > * > *,
-.superui-card__own-colors > .superui-description-list > * {
-  color: var(--superui-own-text);
+:is(
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--button-ring-width) var(--button-ring-inner),
+    0 0 0 calc(2 * var(--button-ring-width)) var(--superui-own-background);
 }
 
-/* A box in a row can have a background. */
-.superui-card__own-colors > .superui-list > .superui-list-item:not(.superui-list-item--disabled) > .superui-list-item__body > * > .superui-box:not(.superui-box--colored) {
-  color: var(--color-text-default);
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__action:focus-visible {
+  box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) var(--superui-own-background);
+}
+
+/* Not the token of the line, or a list deeper in the row would get it too. */
+.superui-card__own-colors > .superui-list > .superui-list-item > :is(.superui-list-item__body, .superui-list-item__control) {
+  border-block-end-color: color-mix(in srgb, var(--superui-own-text) 24%, transparent);
 }
 
 .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__action {

@@ -87,11 +87,8 @@ const ALL_GROUPS = COMPONENT_GROUPS.flatMap((group) => [group, ...(group.groups 
 /** Pages in the components folder that help people choose, but show no component. */
 const GUIDE_PAGES = ['index', 'which-one-do-i-need'];
 
-/**
- * Pages where nothing else is a better choice, so they have no `instead`. Every other component
- * page needs one, and the build warns when it is missing.
- */
-const NOTHING_ELSE = ['accessibility-checker', 'file-upload', 'form-field'];
+/** The foundation and pattern pages that send people nowhere else, so they have no `instead`. */
+const WITHOUT_INSTEAD = ['foundations/layout-grids'];
 
 /**
  * The code behind a page, when its folder isn't the name of the page in capitals.
@@ -175,4 +172,4 @@ function getPageKind(id = '') {
 /** The group that holds this one, such as "Input and selection" for "Form fields". */
 const getParentLabel = (label) => COMPONENT_GROUPS.find(({ groups }) => groups?.some((group) => group.label === label))?.label;
 
-export { ALL_GROUPS, COMPONENT_GROUPS, FOUNDATION_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents, getPageKind, getParentLabel };
+export { ALL_GROUPS, COMPONENT_GROUPS, FOUNDATION_GROUPS, GUIDE_PAGES, WITHOUT_INSTEAD, getGroupLabel, getPageComponents, getPageKind, getParentLabel };

@@ -7,6 +7,9 @@ const show = (answer: AiMessageProps) =>
     return <AiMessage name="Museum guide" isAnnounced={false} {...answer} />;
   };
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [] satisfies Pair[];
 
 const HOLIDAY = 'The museum is open from 10 AM to 5 PM on Fridays.';

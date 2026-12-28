@@ -32,6 +32,9 @@ const makeButtons = (icons: Record<string, React.ReactElement>, about: string) =
 
 const REPORTS = ['Report for the board', 'Report for the team'];
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

@@ -41,6 +41,7 @@ export default [
       show: show(...FILES.map((children): AiMessageProps => ({ children, status: 'unsure', note: CHECK }))),
       reason: 'Every answer has a warning, so people stop reading them.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 
@@ -69,6 +70,7 @@ export const content: PairGroups = {
         show: show({ status: 'failed', note: 'Error 500' }),
         reason: 'A number says nothing, and there is no way on.',
       },
+      hasBox: true,
     },
   ],
 };

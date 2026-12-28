@@ -71,6 +71,9 @@ const showDocument = (buttons: React.ReactNode) => () => (
 
 const loadMap = 'Check your connection, then try again.';
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [
   {
     isFull: true,

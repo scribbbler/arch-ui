@@ -74,6 +74,7 @@ export default [
       ),
       reason: 'It hides what people get when it’s off.',
     },
+    hasBox: true,
   },
   {
     do: {
@@ -84,6 +85,7 @@ export default [
       show: () => <Toggle defaultChecked>Download all photos</Toggle>,
       reason: 'It looks as if people could turn the download off again.',
     },
+    hasBox: true,
   },
   {
     do: {
@@ -144,6 +146,7 @@ export default [
       ),
       reason: 'Saving failed here too, but the switch still says that it’s on.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 

@@ -1,0 +1,5 @@
+/* A row that an app gives a background and a text color. */
+.card-surfaces-own-row {
+  background-color: var(--color-background-muted);
+  color: var(--color-text-default);
+}

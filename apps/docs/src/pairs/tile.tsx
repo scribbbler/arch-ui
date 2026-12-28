@@ -164,6 +164,7 @@ export const groups: PairGroups = {
       isStill: true,
       do: { show: showRow(false), reason: 'Half of the next tile says that there is more.' },
       dont: { show: showRow(true), reason: 'The second tile ends right at the edge, so it looks like the last one.' },
+      hasBox: true,
     },
   ],
 };

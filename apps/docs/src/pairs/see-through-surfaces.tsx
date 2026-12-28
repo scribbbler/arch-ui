@@ -115,6 +115,7 @@ export const groups: PairGroups = {
       isFull: true,
       do: { show: () => <OnMap />, reason: 'The streets shine through, so the button hides less of the map.' },
       dont: { show: () => <OnPage />, reason: 'There is nothing to see through it. It looks weak, as if it were off.' },
+      hasBox: true,
     },
     {
       isFull: true,

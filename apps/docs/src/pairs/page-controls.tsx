@@ -83,6 +83,7 @@ export default [
       ),
       reason: 'The dots are the only thing to press, and a thumb misses them.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -121,5 +122,6 @@ export default [
       show: showFirstPage('Choose a color', 'Each calendar can have its own.'),
       reason: 'A small detail comes first, and people stop before the good part.',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];

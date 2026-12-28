@@ -57,6 +57,7 @@ export default [
       show: () => step('Find a meeting', { title: 'Find a meeting', count: '1 of 14', main: 'Next', children: 'Search by name or by day.' }),
       reason: 'With thirteen more to go, people press the cross.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -104,6 +105,7 @@ export const content: PairGroups = {
         show: () => step('Files', { title: 'Meet our smartest search yet', count: '1 of 3', main: 'Next', children: 'Finding things was never this great.' }),
         reason: 'It says how good the search is, and not how it helps.',
       },
+      hasBox: true,
     },
   ],
 };

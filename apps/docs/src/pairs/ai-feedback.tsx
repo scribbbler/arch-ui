@@ -83,6 +83,7 @@ export const content: PairGroups = {
         reason: 'People know who reads it, and what not to write.',
       },
       dont: { show: showComment('Comment'), reason: 'People can’t tell who will read it, and may write something private.' },
+      hasBox: true,
     },
   ],
 };

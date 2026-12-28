@@ -70,6 +70,7 @@ export default [
       ),
       reason: 'People gave the answer a moment ago. Did it get lost?',
     },
+    hasBox: true,
   },
   {
     isFull: true,

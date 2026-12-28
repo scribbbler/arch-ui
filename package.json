@@ -8,6 +8,7 @@
     "dev": "pnpm -r --parallel run dev",
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
+    "test:contrast": "pnpm --filter @superuikit/storybook run test:contrast",
     "test:visual": "pnpm --filter @superuikit/storybook run test:visual",
     "lint": "eslint . && pnpm -r run lint",
     "format": "prettier --write .",

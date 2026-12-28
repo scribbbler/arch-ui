@@ -7,8 +7,8 @@ import { test } from 'node:test';
 import matter from 'gray-matter';
 
 import { findLocalPaths } from './check-build.js';
-import { findBritishWords, findCode, findDescriptionProblems, findMissingImports, readInstead } from './check-text.js';
-import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents, getPageKind } from './component-groups.js';
+import { findBritishWords, findCode, findDescriptionProblems, findInsteadProblems, findMissingImports } from './check-text.js';
+import { ALL_GROUPS, GUIDE_PAGES, WITHOUT_INSTEAD, getGroupLabel, getPageComponents, getPageKind } from './component-groups.js';
 import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
 import { FOLDER as EXAMPLES, createExampleEntries, createExampleText, findPage, readExamples } from './examples.js';
@@ -252,18 +252,26 @@ test('a component page says in one sentence what it is, starting with its name',
   }
 });
 
-test('a component page says when to use something else, and agrees with its own table', () => {
-  for (const { file, data, content } of componentPages) {
-    const page = path.basename(file, '.mdx');
-    if (NOTHING_ELSE.includes(page)) {
-      assert.equal(data.instead, undefined, `${page} is in NOTHING_ELSE, but has a line`);
-      continue;
-    }
-    const { links, missing } = readInstead(data, content);
-    assert.ok(links.length, `${page} has no \`instead\` with a link`);
-    assert.deepEqual(missing, [], `${page}: these are not in its table`);
-    for (const link of links) assert.ok(hasPage(link.slice(1)), `${page} points to ${link}, which isn't there`);
-  }
+test('a component page has a table for something else, and other pages have a line under the title', () => {
+  const found = allPages.flatMap(({ file, data, content }) => {
+    const id = file.replace(/\.mdx?$/, '');
+    const kind = getPageKind(id);
+    if (!kind) return [];
+    const problems = findInsteadProblems(data, content, kind === 'component');
+    if (WITHOUT_INSTEAD.includes(id)) return problems.length ? [] : [`${file} is in WITHOUT_INSTEAD, but has a line`];
+    return problems.map((problem) => `${file}: ${problem}`);
+  });
+  assert.deepEqual(found, []);
+});
+
+test('finds a line under the title that belongs in the table', () => {
+  const table = '### When to use something else\n\n| Need | Use |\n|---|---|\n| Go on | [Link](/components/link) |\n</TabItem>';
+  const line = 'Going on? Use a [link](/components/link).';
+  assert.deepEqual(findInsteadProblems({}, table, true), []);
+  assert.match(findInsteadProblems({ instead: line }, table, true).join(), /goes in the table/);
+  assert.match(findInsteadProblems({}, '### When to use something else\n\nNothing.\n</TabItem>', true).join(), /no link/);
+  assert.deepEqual(findInsteadProblems({ instead: line }, '', false), []);
+  assert.match(findInsteadProblems({}, '', false).join(), /no "instead"/);
 });
 
 /* ─── Code people copy ───────────────────────────────────────────────────────── */

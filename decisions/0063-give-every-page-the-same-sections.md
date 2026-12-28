@@ -55,7 +55,7 @@ Pages move one by one, and several people can do that at the same time. For that
 
 The rules count for every component page. `site/page-sections.js` has the sections. `pnpm check:page <page>` checks one page in a few seconds, and lists what the page from before said that the new one doesn't.
 
-Advice that people see faster than they read is a do and don't pair, with our real components. Pairs about choosing, placing and behavior are in Best practices, and pairs about words are in Content. Many pairs in one place get headings, such as Placement. Nobody can use the Don't side, with a keyboard or a screen reader, so its reason says what is wrong.
+Advice that people see faster than they read is a do and don't pair, with our real components. Pairs about choosing, placing and behavior are in Best practices, and pairs about words are in Content. Many pairs in one place get headings, such as Placement. Nobody can use the Don't side, with a keyboard or a screen reader, so its reason says what is wrong. The examples lie on a gray panel with a green or a red bar under it. What would disappear on the gray gets a box in the color of the page, always on both sides. A test measures which pairs need it.
 
 Tables are as wide as the page. On a phone, a row of a table with three or more columns becomes a small block, with the name of the column above each value. Tables with many numbers scroll in a box of their own instead, because people compare them side by side.
 

@@ -161,6 +161,7 @@ export const groups: PairGroups = {
         show: show({ label: 'City', disabled: true }, [], { placeholder: 'Choose a city' }),
         reason: 'It asks people to choose, but nothing happens when they press it.',
       },
+      hasBox: true,
     },
     {
       do: {
@@ -173,6 +174,7 @@ export const groups: PairGroups = {
         }),
         reason: 'The answer is gone, and people wonder which room is taken.',
       },
+      hasBox: true,
     },
     {
       do: {
@@ -183,6 +185,7 @@ export const groups: PairGroups = {
         show: showTwo('Good choice.', 'Looks good.'),
         reason: 'With green on every field, nobody notices the one that matters.',
       },
+      hasBox: true,
     },
   ],
 };

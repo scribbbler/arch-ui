@@ -4,7 +4,7 @@ import { Button } from '../Button';
 import { useWords } from '../Locale/useWords';
 import { warnOnce } from '../own-colors/warn';
 import { Skeleton } from '../Skeleton';
-import { hasContent, isShown, ownColorsClass, useCard } from './cardContext';
+import { flatten, hasContent, isShown, ownColorsClass, useCard } from './cardContext';
 import { DEFAULT_LABELS, type CardLabels } from './Card.labels';
 import './Card.css';
 
@@ -39,6 +39,10 @@ export interface CardMediaProps {
   className?: string;
 }
 
+const PICTURES = ['img', 'picture', 'video', 'canvas', 'svg', 'iframe'];
+const isPictureElement = (child: React.ReactNode) =>
+  React.isValidElement(child) && typeof child.type === 'string' && PICTURES.includes(child.type);
+
 /** The part of a picture to keep in view. It is data, so it can't be written in the stylesheet. */
 export const focalStyle = (focalPoint?: string) =>
   focalPoint ? ({ '--superui-card-focal-point': focalPoint } as React.CSSProperties) : undefined;
@@ -55,13 +59,15 @@ const CardMedia = forwardRef<HTMLElement, CardMediaProps>(function CardMedia(
   const { isLoading } = card;
   const words = useWords('card', DEFAULT_LABELS, labels);
   const isPicture = src !== undefined || isLoading;
+  /* Words on a picture need the color that fits the picture. While it loads, the shape needs the color of the card. */
+  const hasPicture = !isLoading && (src !== undefined || flatten(children).some(isPictureElement));
   const classes = [
     'superui-card__media',
     `superui-card__media--${placement}`,
     size && `superui-card__media--${size}`,
     isInset && 'superui-card__media--inset',
     !isPicture && 'superui-card__media--own',
-    isLoading && ownColorsClass(card, true),
+    !hasPicture && ownColorsClass(card, isLoading),
     className,
   ].filter(Boolean).join(' ');
 

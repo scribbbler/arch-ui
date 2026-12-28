@@ -78,6 +78,9 @@ const card = (rest?: React.ReactNode) => () => (
 
 const showForm = (children: React.ReactNode) => () => <Stack gap="spacing-component-large">{children}</Stack>;
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [] satisfies Pair[];
 
 export const groups: PairGroups = {

@@ -61,7 +61,7 @@ const list = (folder, end) =>
 
 test('the credit says whose drawings these are, in the words of the owner', () => {
   const words =
-    'These badges are drawn by Uber and used here for now. They aren’t part of Super UI or its license, so please don’t copy them.';
+    "{pictures ? `The badges in ${pictures}` : 'These badges'} are drawn by Uber and used here for now. They aren’t part of Super UI or its license, so please don’t copy them.";
   assert.ok(read('src/components/BadgeCredit.tsx').replace(/\s+/g, ' ').includes(`hasDrawings ? ( <> ${words} </>`));
   assert.match(read('docs/foundations/illustrations.mdx'), /^<BadgeCredit \/>$/m);
 });
@@ -70,19 +70,27 @@ test('the credit says whose drawings these are, in the words of the owner', () =
 const WITHOUT_CREDIT = {
   'src/components/ExampleBadge.tsx': 'The badge itself, under another name.',
   'src/components/BadgeCredit.tsx': 'The credit itself.',
-  'src/components/pictures/content.tsx': 'The small picture of a card in the overview of all components.',
-  'src/components/pictures/messages.tsx': 'The small picture of an empty state in the overview of all components.',
 };
 
 /** Pages with a badge, by the name of a file that shows one: [the page, the value of the tab]. */
 function findPages(file, pages) {
   const name = path.basename(file, '.tsx');
+  if (file.startsWith('src/components/pictures/')) return [['docs/components/index.mdx', '']];
   const [, folder] = file.match(/^src\/(anatomy|pairs|measurements|samples)\//) ?? [];
   if (!folder) return [];
   const isOnPage = (page) =>
     folder === 'samples' ? read(page).includes(`'@site/src/samples/${name}'`) : path.basename(page, '.mdx') === name;
   return pages.filter(isOnPage).map((page) => [page, folder === 'measurements' ? 'specs' : 'usage']);
 }
+
+test('the overview says which of its small pictures have a badge', () => {
+  const names = list('src/components/pictures', '.tsx')
+    .flatMap((file) => read(file).split(/^ {2}(?=['\w-]+: )/m).filter((picture) => picture.includes('<ExampleBadge')))
+    .map((picture) => picture.match(/^'?([\w-]+)/)[1])
+    .map((page) => read(`docs/components/${page}.mdx`).match(/^title: "?(.+?)"?$/m)[1]);
+  const line = read('docs/components/index.mdx').match(/^<BadgeCredit isCaption pictures="(.+)" \/>$/m)?.[1];
+  assert.deepEqual(line?.split(/, | and /).sort(), names.sort());
+});
 
 test('every tab that shows a badge has the credit, once', () => {
   const pages = list('docs', '.mdx');
@@ -100,8 +108,8 @@ test('every tab that shows a badge has the credit, once', () => {
 
   const missing = [...tabs].filter((place) => {
     const [page, tab] = place.split(' ');
-    const text = read(page).split(`<TabItem value="${tab}"`)[1]?.split('</TabItem>')[0] ?? '';
-    return text.match(/^<BadgeCredit( isCaption)? \/>$/gm)?.length !== 1;
+    const text = tab ? (read(page).split(`<TabItem value="${tab}"`)[1]?.split('</TabItem>')[0] ?? '') : read(page);
+    return text.match(/^<BadgeCredit\b.* \/>$/gm)?.length !== 1;
   });
   assert.deepEqual(missing, [], 'Put <BadgeCredit isCaption /> once under the first badge on that tab.');
 });

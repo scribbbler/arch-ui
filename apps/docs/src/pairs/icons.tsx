@@ -145,6 +145,9 @@ function Lake({ children }: { children: React.ReactNode }): React.ReactElement {
   );
 }
 
+/** Most examples here are gray or have thin lines, so all of them get the box. */
+export const hasBox = true;
+
 export default [] satisfies Pair[];
 
 export const groups: PairGroups = {

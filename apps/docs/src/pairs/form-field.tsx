@@ -148,6 +148,7 @@ export const groups: PairGroups = {
         show: show({ label: 'Email', error: 'Add the @ sign, like mia@example.com.' }, { defaultValue: 'm' }),
         reason: 'After one letter it’s already red, as if people did something wrong.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -167,6 +168,7 @@ export const groups: PairGroups = {
         ),
         reason: 'A counter, a hint and an error compete, and two of them say the same.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -200,6 +202,7 @@ export const groups: PairGroups = {
         ),
         reason: 'Three messages for one problem, and none says what it is.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -211,6 +214,7 @@ export const groups: PairGroups = {
         show: show({ label: 'City', disabled: true }),
         reason: 'A gray field without a word looks broken.',
       },
+      hasBox: true,
     },
   ],
 };
@@ -237,6 +241,7 @@ export const content: PairGroups = {
         show: show({ label: 'Email', error: 'Invalid email.' }, { defaultValue: 'mia@example' }),
         reason: 'It says that something is wrong, and people have to find out what.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -251,6 +256,7 @@ export const content: PairGroups = {
         show: show({ label: 'New password', error: 'Use 8 letters or more.' }, { type: 'password', defaultValue: 'lake' }),
         reason: 'People make it longer, and only then hear that it also needs a number.',
       },
+      hasBox: true,
     },
   ],
 };

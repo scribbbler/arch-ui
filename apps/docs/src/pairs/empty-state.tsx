@@ -44,6 +44,7 @@ export default [
       reason: 'It repeats the word, so people spot the typing mistake. The button is a way back.',
     },
     dont: { show: show({ kind: 'notFound', title: 'No results' }), reason: 'Two words, and people are stuck.' },
+    hasBox: true,
   },
   {
     do: {
@@ -73,6 +74,7 @@ export default [
       }),
       reason: 'The button does nothing, and asks for one more press.',
     },
+    hasBox: true,
   },
   {
     do: {
@@ -106,6 +108,7 @@ export default [
       show: show({ title: 'No contacts yet', description: 'Add the people you write to most.' }),
       reason: 'While contacts load, this gives people a fright. Are they all gone?',
     },
+    hasBox: true,
   },
 ] satisfies Pair[];
 
@@ -167,6 +170,7 @@ export const content: PairGroups = {
         show: show({ kind: 'error', title: 'Oops, our hamster fell asleep', description: 'We are waking it up.' }),
         reason: 'A joke doesn’t help people who want their photos.',
       },
+      hasBox: true,
     },
   ],
 };

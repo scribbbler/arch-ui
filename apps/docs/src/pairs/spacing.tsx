@@ -75,5 +75,6 @@ export default [
     isStill: true,
     do: { show: showTasks('comfortable'), reason: 'On a phone, use Comfortable. A finger that lands too low still hits one button.' },
     dont: { show: showTasks('compact'), reason: 'Compact is for a mouse. Here the finger is on two buttons.' },
+    hasBox: true,
   },
 ] satisfies Pair[];

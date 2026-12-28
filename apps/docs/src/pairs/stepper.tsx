@@ -31,6 +31,7 @@ export default [
       show: show('Seats', { defaultValue: 6, min: 1, max: 6 }),
       reason: 'The plus button stops, and nobody knows why.',
     },
+    hasBox: true,
   },
   {
     do: {
@@ -41,6 +42,7 @@ export default [
       show: show('Guests at the table', { defaultValue: 0, max: 12 }),
       reason: 'Nobody books a table for zero, so everyone has to press.',
     },
+    hasBox: true,
   },
   {
     do: {

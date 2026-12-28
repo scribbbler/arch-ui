@@ -108,6 +108,7 @@ export default [
       show: showButtons({ kind: 'dangerSecondary', children: 'Pause plan' }, { kind: 'dangerSecondary', children: 'Delete all songs' }),
       reason: 'A pause loses nothing. Now red doesn’t warn anyone.',
     },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -163,6 +164,7 @@ export const content: PairGroups = {
         show: showButtons({ kind: 'secondary', children: 'No' }, { kind: 'dangerPrimary', children: 'Yes' }),
         reason: 'Yes to what? You have to read the question again.',
       },
+      hasBox: true,
     },
   ],
 };

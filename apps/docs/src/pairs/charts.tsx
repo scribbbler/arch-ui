@@ -184,6 +184,7 @@ export const groups: PairGroups = {
         show: () => <PieChart {...mountains} title="Three mountains" summary="Mont Blanc is half of what?" />,
         reason: 'A pie shows parts of one whole. Three mountains don’t add up to anything.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -218,6 +219,7 @@ export const groups: PairGroups = {
         ),
         reason: 'One band between two steps is a large picture of one number.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -229,6 +231,7 @@ export const groups: PairGroups = {
         show: () => <RankingChart {...close} title="Orders this spring" summary="Who is winning?" />,
         reason: 'They are one order apart. A ranking makes that look like a big change.',
       },
+      hasBox: true,
     },
     {
       do: { show: () => <p>58 orders in June {spark}</p>, reason: 'The number says how many. The line says where it is going.' },
@@ -340,6 +343,7 @@ export const groups: PairGroups = {
         ),
         reason: 'Four dots are too few to show that two things go together.',
       },
+      hasBox: true,
     },
   ],
   'Similar sizes': [
@@ -353,6 +357,7 @@ export const groups: PairGroups = {
         show: () => <PieChart {...requests} title="Requests by team" summary="Which team gets the most?" shape="pie" />,
         reason: 'The parts are almost the same size, and nobody sees which is the largest.',
       },
+      hasBox: true,
     },
     {
       isFull: true,
@@ -388,6 +393,7 @@ export const groups: PairGroups = {
         show: () => <PieChart {...costs} summary="More than half went to rent." data={COSTS} />,
         reason: 'Small parts between large ones make it hard to compare them.',
       },
+      hasBox: true,
     },
   ],
   Color: [

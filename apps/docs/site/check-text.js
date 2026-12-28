@@ -81,11 +81,17 @@ function findDescriptionProblems({ title, description = '' }) {
   return problems;
 }
 
-/** The pages that the line about something else links to, and those that are not in the table about it. */
-function readInstead({ instead = '' }, content) {
-  const links = [...instead.matchAll(/\]\((\/[^)#?]+)/g)].map(([, url]) => url);
-  const table = content.match(/^#{2,3} When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
-  return { links, missing: table ? links.filter((link) => !table.includes(`(${link})`)) : [] };
+/**
+ * What is wrong with where a page sends people who need something else. A component page has a table
+ * for that in Usage. The other pages have none, so they say it under the title, as `instead`.
+ */
+function findInsteadProblems({ instead = '' }, content, isComponent) {
+  if (!isComponent) return /\]\(\//.test(instead) ? [] : ['the front matter has no "instead" with a link to another page'];
+  const table = content.match(/^### When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1] ?? '';
+  return [
+    ...(instead ? ['it has "instead" in the front matter. That goes in the table "When to use something else"'] : []),
+    ...(/\]\(\//.test(table) ? [] : ['"When to use something else" has no link to another page']),
+  ];
 }
 
-export { readForEveryone, findBritishWords, findCode, findDescriptionProblems, findMissingImports, findThemeColors, readInstead };
+export { readForEveryone, findBritishWords, findCode, findDescriptionProblems, findInsteadProblems, findMissingImports, findThemeColors };

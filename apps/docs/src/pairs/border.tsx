@@ -105,6 +105,7 @@ export default [
     isFull: true,
     do: { show: () => <Settings />, reason: 'Only space between the two groups, and everyone sees them.' },
     dont: { show: () => <SettingsInBoxes />, reason: 'A box in a box in a box. People see lines before they see words.' },
+    hasBox: true,
   },
   {
     isFull: true,
@@ -115,6 +116,7 @@ export default [
     isFull: true,
     do: { show: () => <FieldWithWords />, reason: 'The red line says where, and the words say what to do.' },
     dont: { show: () => <FieldWithoutWords />, reason: 'Red says that something is wrong. But what?' },
+    hasBox: true,
   },
   {
     isStill: true,

@@ -60,5 +60,6 @@ export default [
     isFull: true,
     do: { show: showNote('color-text-default'), reason: 'Dark on light, or light on dark. Everyone can read it.' },
     dont: { show: showNote('color-text-disabled'), reason: 'Pale gray on gray. In the sun, the words are gone.' },
+    hasBox: true,
   },
 ] satisfies Pair[];
