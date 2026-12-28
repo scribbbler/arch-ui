@@ -34,7 +34,7 @@ export const LoadError = () => (
     kind="error"
     level={5}
     isAnnounced={false}
-    title="We can’t load your messages"
+    title="We couldn’t load your messages"
     description="Check your connection, then try again."
     action={<Button>Try again</Button>}
   />

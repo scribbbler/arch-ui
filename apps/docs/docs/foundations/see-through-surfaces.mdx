@@ -1,72 +1,96 @@
 ---
 sidebar_label: Translucent surfaces
-title: Translucent surfaces
-description: Three backgrounds that let a map or a photo show through, with words that stay readable on anything.
+title: "Translucent surfaces"
+description: "Three backgrounds that let a map or a photo show through, with words that stay readable on anything."
+instead: "No photo or map behind it? Use a plain background from [Color](/foundations/color)."
 keywords: [see-through, transparency, translucent, blur, glass, frosted]
-eyebrow: Styles
-status: Beta
+eyebrow: "Styles"
+status: "Beta"
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Behind = ({background, children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-medium)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)', background}}>{children}</div>
-);
-
-export const Surface = ({level, children}) => (
-  <div style={{flex: '1 1 160px', padding: 'var(--spacing-component-large)', borderRadius: 'var(--radius-component-large)', color: 'var(--color-text-default)', background: `var(--color-surface-translucent-${level})`, backdropFilter: 'blur(var(--size-blur-surface))'}}>{children}</div>
-);
-
-export const Three = ({background}) => (
-  <Behind background={background}>
-    <Surface level="thin">Thin</Surface>
-    <Surface level="medium">Medium</Surface>
-    <Surface level="thick">Thick<br/><span style={{color: 'var(--color-text-subtle)'}}>Subtle text too</span></Surface>
-  </Behind>
-);
+import { HardBackgrounds, ThreeSurfaces } from '@site/src/samples/see-through-surfaces';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Three background={`url(${useBaseUrl('/img/components/landscape.svg')}) center / cover`} />
+<ThreeSurfaces />
+
+**Common alternative names**
+
+Glass, frosted glass, see-through background
+
+## Usage
+
+Use them for small things that float on a photo or a map, like a button or a short label. People still see what is behind.
 
 ## Types
 
-| Type | Choose it for |
-|----------|---------------|
+| Type | When to use |
+|------|-------------|
 | **Thin** | An icon, or one or two words. It shows the most of the picture. |
 | **Medium** | A button with words. Not sure which to pick? Start here. |
-| **Thick** | Several lines, or words in gray. |
-
-## Contrast testing
-
-Nobody knows what will be behind a floating button. So we tested all three on the hardest pictures there are: pure white and pure black. If the words can be read there, they can be read on everything in between.
-
-<Three background="#ffffff" />
-<Three background="#000000" />
-<Three background="repeating-linear-gradient(45deg, #ffffff 0 6px, #000000 6px 12px)" />
+| **Thick** | Several lines, or words in gray |
 
 ## Best practices
 
 - **Use the default text color.** Red, green and brand colors get lost on some pictures.
 - **Keep gray words on Thick.** They are too hard to read on the other two.
-- **Use one layer.** One see-through layer on another turns muddy.
-- **Use them only over a picture or a map.** On a plain page, a solid background is clearer.
+
+### Placement
+
+### Layers
+
+### Words
 
 ## Accessibility
 
 Some people ask their device for less transparency. Give them a solid background. Our own components do this for you.
 
+### Contrast testing
+
+Nobody knows what will be behind a floating button. So we tested all three on the hardest pictures there are: pure white and pure black. If the words can be read there, they can be read on everything in between.
+
+<HardBackgrounds />
+
+</TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+### Surfaces
+
+<TokenTable
+  tokens={{
+    'color-surface-translucent-thin': 'An icon, or one or two words',
+    'color-surface-translucent-medium': 'A button with words',
+    'color-surface-translucent-thick': 'Several lines, or words in gray',
+    'size-blur-surface': 'How much the picture behind is blurred',
+  }}
+/>
+
+### Contrast
+
+The lowest contrast of main text, over pure white or pure black. The blur isn't counted.
+
+| Surface | Light | Dark |
+|---------|-------|------|
+| Thin | 7.3:1 | 7.7:1 |
+| Medium | 11.4:1 | 11.2:1 |
+| Thick | 16.7:1 | 13.0:1 |
+| Thick, subtle text | 5.1:1 | 10.0:1 |
+
+Icons need 3:1, and pass on all three.
+
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Basic usage
 
 ```css
 .my-panel {
@@ -83,7 +107,7 @@ Some people ask their device for less transparency. Give them a solid background
 }
 ```
 
-## Rules
+### Rules
 
 - Use `color-text-default` and `color-icon-default` on all three.
 - Use `color-text-subtle` only on `thick`.
@@ -91,29 +115,9 @@ Some people ask their device for less transparency. Give them a solid background
 - Always add the solid version for `prefers-reduced-transparency`.
 - Use `FloatingButton` with `isSeeThrough` for a button.
 
-## Tokens
+## Variants
 
-| Token | Light | Dark |
-|-------|-------|------|
-| `color-surface-translucent-thin` | White, 60% | Black, 75% |
-| `color-surface-translucent-medium` | White, 75% | Black, 85% |
-| `color-surface-translucent-thick` | White, 90% | Black, 90% |
-| `size-blur-surface` | 16px | 16px |
-
-## Contrast
-
-The lowest contrast of main text, over pure white or pure black. The blur isn't counted.
-
-| Surface | Light | Dark |
-|---------|-------|------|
-| Thin | 7.3:1 | 7.7:1 |
-| Medium | 11.4:1 | 11.2:1 |
-| Thick | 16.7:1 | 13.0:1 |
-| Thick, subtle text | 5.1:1 | 10.0:1 |
-
-Icons need 3:1, and pass on all three.
-
-## Text on photos
+### Text on photos
 
 For words without a panel, put a dark layer on the picture and these two attributes on the part with the words. Text, links and icons turn white, and the main button gets as bright as it can. `Card` does this with `backgroundImage`.
 
@@ -124,6 +128,19 @@ For words without a panel, put a dark layer on the picture and these two attribu
 ```
 
 White text has at least 8.5:1 there, on a pure white picture.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="color-surface-translucent-, size-blur-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

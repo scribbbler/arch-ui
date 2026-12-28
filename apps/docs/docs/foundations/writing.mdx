@@ -2,28 +2,19 @@
 sidebar_label: Writing
 title: "Writing"
 description: "Clear words help people do what they came for. Here is how to write them."
+instead: "Writing words for people who can't see a picture? Go to [Alternative text](/foundations/alternative-text)."
 keywords: [words, copy, text, tone of voice, microcopy, button text, labels, capital letters, dates]
 eyebrow: "Content"
 status: "Draft"
 hide_title: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
-import { Dialog } from '../../../../packages/components/src/Dialog';
 import { EmptyState } from '../../../../packages/components/src/EmptyState';
-import { Inline } from '../../../../packages/components/src/Inline';
-import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
-
-Writing words for people who can't see a picture? Go to [Alternative text](/foundations/alternative-text).
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
 
 <Sample>
   <EmptyState kind="firstUse" title="No projects yet" description="Create one to keep your files and tasks together." action={<Button>Create project</Button>} />
@@ -34,11 +25,11 @@ The title says what is going on. The text says why it is worth it. The button sa
 ## Voice and tone
 
 - **Short.** One idea in a sentence.
-- **Everyday words.** "Use", not "utilize". "Sign in", not "authenticate".
 - **To the person.** Say "you" and "your".
 - **Most important first.** Many people read three words and move on.
+- **Friendly, and calm when it is serious.** Say what people can do, not only what they can't.
 
-## Content guidelines
+## Common phrases
 
 | Instead of | Write |
 |------------|-------|
@@ -49,47 +40,62 @@ The title says what is going on. The text says why it is worth it. The button sa
 | No data available | No meetings this week |
 | Click here | See all orders |
 
-### Buttons
+## Word choice
 
-Start with a verb and name the thing. People should know what happens without reading the rest.
+Use everyday words: "use", not "utilize", and "sign in", not "authenticate". Give one thing one name, on every page.
 
-<Guidance.Grid>
-  <Guidance.Do description="Each button makes sense on its own."><Inline gap="spacing-component-small"><Button kind="secondary">Keep file</Button><Button kind="dangerPrimary">Delete file</Button></Inline></Guidance.Do>
-  <Guidance.Dont description="Cancel what? People stop and read it twice."><Inline gap="spacing-component-small"><Button kind="secondary">Cancel</Button><Button kind="dangerPrimary">OK</Button></Inline></Guidance.Dont>
-</Guidance.Grid>
+"Don't", "it's" and "you're" are fine. Say what other short forms mean the first time, or leave them out.
 
-### Capitalization
+## Grammar
 
-Start with one capital letter, and write the rest small: "Payment methods", not "Payment Methods". Names keep theirs.
+Say who does what, and write about now.
 
-### Numbers and dates
+## Capitalization
 
-- Write numbers as digits: "3 files selected".
+Start with one capital letter, and write the rest small. Names keep theirs.
+
+## Punctuation
+
+Leave out "&" and the slash, and never write an exclamation mark. In a message to one person, an emoji at the end is fine.
+
+## Numbers and dates
+
+### Numbers
+
+Write numbers as digits, and large ones in full. In a chart, a short number beside a line is fine.
+
+### Dates and times
+
 - Write the month as a word. In some countries 05/06 is May, and in others it is June.
 - Say "today" or "tomorrow" when it is that close.
 
-### Error messages
+## Buttons
+
+Start with a verb and name the thing. People should know what happens without reading the rest. [Button](/components/button?tab=content) has more about its words.
+
+## Error messages
 
 Say what happened and what people can do. Don't blame them, and don't joke. More about this in [Error handling](/patterns/errors).
 
 ## Localization
 
-- The same words can be much longer in German or Finnish. Don't make a button just wide enough for English.
-- Never build a sentence from loose parts. The order of words differs per language.
-- Skip sayings. "Piece of cake" is about food in most languages.
+The same words can be much longer in German or Finnish, so let buttons and tags grow. Skip sayings, because most don't work in another language.
 
 Building a page in another language? [RTL](/get-started/right-to-left) also shows how to change our built-in words.
+
+## Inclusive language
+
+Don't guess who people are, how they live or what they can do. Never use somebody's culture as a joke or a decoration.
 
 ## Accessibility
 
 - Write a link so that it makes sense alone. Some people jump from link to link and hear nothing in between.
-- Don't point with a place or color. "The green button on the right" helps nobody who can't see it.
+- Don't point with a place or a color. Use the name.
 - Avoid short forms like "e.g.". They are read out in odd ways.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 Let the browser write dates and numbers. It knows how each language does it.
 
@@ -105,15 +111,15 @@ export function Opening({ date, price, locale }: { date: Date; price: number; lo
 }
 ```
 
-## Rules
+### Rules
 
 - Write the words as they should appear. Never use CSS to make capitals.
-- Keep a whole sentence in one string, with places for names and numbers.
+- Keep a whole sentence in one string, with places for names and numbers. The order of words differs per language.
 - Use `Intl.PluralRules` for one and many. Some languages have more than two forms.
 - Never set a fixed width on something that holds words.
 - Set `lang` on `html`, so words are read out the right way.
 
-## Built-in text
+### Built-in text
 
 Some components bring words of their own, such as "Close". They are in English until you change them.
 
@@ -123,6 +129,3 @@ Some components bring words of their own, such as "Close". They are in English u
 | In one component | Its `labels`. They win over `locale`. |
 
 [RTL](/get-started/right-to-left?tab=code#translations) has more. Only `AccessibilityChecker` stays in English, because it is for the people who build the page.
-
-</TabItem>
-</Tabs>

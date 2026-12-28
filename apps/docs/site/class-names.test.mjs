@@ -1,10 +1,12 @@
 /**
- * Finds two files with styles for a class of the same name. Run: pnpm test
+ * Finds two files with styles for a class of the same name, and a class without the name of its page. Run: pnpm test
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { getPageKind } from './component-groups.js';
+import { findDocId } from './front-matter.js';
 
 const SRC = path.join(import.meta.dirname, '../src');
 
@@ -36,4 +38,15 @@ test('no two files have a class with the same name', () => {
   const isShared = (line) => SHARED.includes(line.split(':')[0]);
   assert.deepEqual(found.filter((line) => !isShared(line)), [], 'give one of them another name');
   assert.equal(found.filter(isShared).length, SHARED.length, 'SHARED has only names that two files need');
+});
+
+test('a class for a page about foundations or a pattern starts with the name of the page', () => {
+  const folder = path.join(SRC, 'samples');
+  const isArticleOrStyle = (page) => ['style', 'article'].includes(getPageKind(findDocId(page)));
+  const pages = readdirSync(folder).filter((file) => /^[^.].*\.css$/.test(file)).map((file) => file.replace('.css', '')).filter(isArticleOrStyle);
+  const found = pages.flatMap((page) => {
+    const names = readFileSync(path.join(folder, `${page}.css`), 'utf8').match(/(?<=\.)docs-[\w-]+/g) ?? [];
+    return [...new Set(names)].filter((name) => !new RegExp(`^docs-${page}(-|_|$)`).test(name)).map((name) => `${page}: ${name}`);
+  });
+  assert.deepEqual(found, []);
 });

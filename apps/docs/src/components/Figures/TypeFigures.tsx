@@ -21,7 +21,7 @@ export const introParts: FigureData = [
         </Heading>
         <Paragraph>Add the tasks, invite your team and choose a date.</Paragraph>
         <Label size="small" color="color-text-subtle">
-          Saturday, 10 in the morning
+          Saturday, 10 AM
         </Label>
       </Stack>
     ),

@@ -1,0 +1,34 @@
+/* What a token looks like, in the tables on the foundation pages. */
+.docs-token-sample {
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--size-48);
+  block-size: var(--size-32);
+}
+
+.docs-token-sample--corner {
+  border: var(--border-width-strong) solid var(--color-border-strong);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-block-end-width: 0;
+  border-start-start-radius: min(var(--docs-token), var(--size-24));
+  border-start-end-radius: min(var(--docs-token), var(--size-24));
+}
+
+.docs-token-sample--shadow {
+  border-radius: var(--radius-component-small);
+  background: var(--color-surface-raised);
+  box-shadow: var(--docs-token);
+}
+
+.docs-token-sample--line {
+  block-size: var(--docs-token);
+  background: var(--color-text-default);
+}
+
+.docs-token-sample--space {
+  inline-size: var(--docs-token);
+  max-inline-size: 100%;
+  block-size: var(--size-16);
+  background: var(--color-feedback-info-border);
+}

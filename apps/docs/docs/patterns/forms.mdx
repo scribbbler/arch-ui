@@ -2,68 +2,18 @@
 sidebar_label: Forms
 title: "Forms"
 description: "How to ask for things so that people finish, from the first field to the last button."
+instead: "Looking for one field? See [Form field](/components/form-field) and the pages below it in the menu."
 keywords: [form, sign up, checkout, questions, fields, validation, required, choose, selection, options]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
 
-import { useEffect, useRef, useState } from 'react';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Alert } from '../../../../packages/components/src/Alert';
-import { Button } from '../../../../packages/components/src/Button';
-import { Checkbox } from '../../../../packages/components/src/Checkbox';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Input } from '../../../../packages/components/src/Input';
-import { Radio } from '../../../../packages/components/src/Radio';
-import { RadioGroup } from '../../../../packages/components/src/RadioGroup';
-import { Select } from '../../../../packages/components/src/Select';
-import { Stack } from '../../../../packages/components/src/Stack';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
-
-export const EventForm = () => {
-  const form = useRef(null);
-  const [errors, setErrors] = useState({});
-  const [place, setPlace] = useState('here');
-  const [isSent, setIsSent] = useState(false);
-  useEffect(() => { form.current?.querySelector('[aria-invalid="true"]')?.focus(); }, [errors]);
-  const send = (event) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const next = {};
-    if (!data.get('name')) next.name = 'Write your name, so we know who is coming.';
-    if (!/^\S+@\S+\.\S+$/.test(data.get('email'))) next.email = 'Write your whole email address, like ada@example.com';
-    if (!data.get('day')) next.day = 'Choose a day.';
-    setErrors(next);
-    setIsSent(Object.keys(next).length === 0);
-  };
-  return (
-    <form ref={form} noValidate onSubmit={send}>
-      <Stack gap="spacing-component-small">
-        <div>
-        <FormControl id="event-name" required invalid={Boolean(errors.name)}><FormLabel>Name</FormLabel><Input name="name" autoComplete="name" /><FormErrorMessage>{errors.name}</FormErrorMessage></FormControl>
-        <FormControl id="event-email" required invalid={Boolean(errors.email)}><FormLabel>Email</FormLabel><Input name="email" type="email" autoComplete="email" /><FormHelperText>We send your confirmation here.</FormHelperText><FormErrorMessage>{errors.email}</FormErrorMessage></FormControl>
-        <FormControl id="event-day" required invalid={Boolean(errors.day)}><FormLabel>Day</FormLabel><Select name="day" placeholder="Choose a day" defaultValue=""><option value="tue">Tuesday, 3 March</option><option value="wed">Wednesday, 4 March</option><option value="thu">Thursday, 5 March</option></Select><FormErrorMessage>{errors.day}</FormErrorMessage></FormControl>
-        </div>
-        <Stack gap="spacing-component-xlarge">
-        <RadioGroup legend="How will you join?" name="place" value={place} onChange={setPlace}><Radio value="here">In person</Radio><Radio value="online">Online</Radio></RadioGroup>
-        <Checkbox name="news">Tell me about other events</Checkbox>
-        <div><Button type="submit">Sign up for the event</Button></div>
-        {isSent && <Alert variant="success" title="You are signed up" description="This is an example, so nothing was sent." />}
-        </Stack>
-      </Stack>
-    </form>
-  );
-};
+import { EventForm } from '@site/src/samples/forms';
 
 <PageHeader />
-
-Looking for one field? See [Form field](/components/form-field) and the pages below it in the menu.
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
 
 <Sample isNarrow><EventForm /></Sample>
 
@@ -80,8 +30,8 @@ Press the button with nothing filled in. You go to the first field that needs yo
 
 ## Selection controls
 
-| People choose | Use |
-|---------------|-----|
+| Need | Use |
+|------|-----|
 | One of 2 to 4 things | [Radio](/components/radio), so they see all of them |
 | One of 5 to 15 things | [Select](/components/select) |
 | One from a long list | [Combobox](/components/combobox), so they can type |
@@ -96,11 +46,24 @@ Press the button with nothing filled in. You go to the first field that needs yo
 
 ## Best practices
 
+### Questions
+
+Each question needs a good reason. If the answer changes nothing, don't ask.
+
+### Validation
+
 - **Wait with an error.** Show it when people leave the field or press the button, not while they type.
 - **Let people press the button.** Then tell them what is missing. A gray button doesn't say why.
 - **Keep what people wrote,** also after a mistake.
+
+### Layout
+
 - **Put a hint above or below the field.** Inside it, the hint is gone as soon as they type.
 - **Cut a long form into steps,** and show [how far people are](/components/progress-steps).
+
+### Fields
+
+On a phone, a field for numbers should bring up the number keys. [Input](/components/input?tab=code) shows how.
 
 ## Accessibility
 
@@ -109,10 +72,9 @@ Press the button with nothing filled in. You go to the first field that needs yo
 - Let the browser fill in what it knows, like an address.
 - Never ask for the same thing twice.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 ```tsx
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -161,7 +123,7 @@ export function SignUpForm({ onSignUp }: { onSignUp: (data: FormData) => void })
 }
 ```
 
-## Rules
+### Rules
 
 - Put fields right under each other. `FormControl` makes the space between them.
 - Put each field in its own `FormControl`, and set `required` and `invalid` there.
@@ -170,7 +132,12 @@ export function SignUpForm({ onSignUp }: { onSignUp: (data: FormData) => void })
 - Set `autoComplete` on every field about a person.
 - Always check again on your server.
 
-## Submitted values
+### Accessibility implementation
+
+- `FormErrorMessage` is spoken when it appears, and belongs to its field.
+- `RadioGroup` and `CheckboxGroup` have a `legend`. It is read before the choices.
+
+### Submitted values
 
 Give a field a `name`, and its value goes with the form. It is the same in every language.
 
@@ -191,15 +158,7 @@ Give a field a `name`, and its value goes with the form. It is the same in every
 - While a date, time or number is wrong, the form sends the last good one.
 - [Payment cards](/components/payment-card), [files](/components/file-upload) and [segmented controls](/components/segmented-control) send nothing.
 
-## Known limits
+### Known limits
 
 - Super UI doesn't check answers or move to the first mistake. The example does both.
 - There is no ready list of all mistakes for the top of a form. Use an [Alert](/components/alert) with links if a form is long.
-
-## Screen readers
-
-- `FormErrorMessage` is spoken when it appears, and belongs to its field.
-- `RadioGroup` and `CheckboxGroup` have a `legend`. It is read before the choices.
-
-</TabItem>
-</Tabs>

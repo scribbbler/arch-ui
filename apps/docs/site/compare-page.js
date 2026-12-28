@@ -7,28 +7,45 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { ROOT } from './components.js';
-import { DOCS, readOldHeadings } from './front-matter.js';
-import { isMoved } from './page-sections.js';
-import { getHeadingId } from './page-tabs.js';
+import { getPageKind } from './component-groups.js';
+import { DOCS, findDocFile, findDocId, readOldHeadings } from './front-matter.js';
+import { getContrast } from './home-data.js';
+import { getHeadingId, getPart } from './page-tabs.js';
 import { getPageHeadings } from './page-text.js';
+import { getValue, writeValue } from './token-values.js';
+
+/** The file of a page, from its name alone. */
+const readFile = (page) => findDocFile(findDocId(page));
+
+/** The headings of a page. Without tabs, each still has the one it would be in. */
+function listHeadings(content) {
+  const { tabs, headings } = getPageHeadings(content);
+  const ids = headings.map(({ id }) => id);
+  return tabs.length ? headings : headings.map((heading) => ({ ...heading, tab: getPart(heading.id, ids) }));
+}
+const listHeadingsNow = (page) => listHeadings(matter(fs.readFileSync(readFile(page), 'utf8')).content);
 
 /** The words of a page can be in one of these files too. The build puts them together. */
 const FOLDERS = ['samples', 'pairs', 'anatomy', 'measurements'];
 const listPageFiles = (page) =>
-  [path.join(DOCS, 'components', `${page}.mdx`), ...FOLDERS.flatMap((folder) => ['tsx', 'css'].map((type) => path.join(DOCS, '../src', folder, `${page}.${type}`)))].filter(
+  [readFile(page), ...FOLDERS.flatMap((folder) => ['tsx', 'css'].map((type) => path.join(DOCS, '../src', folder, `${page}.${type}`)))].filter(
     (file) => fs.existsSync(file),
   );
 
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] });
 
-/** The newest version of the page without the new sections, or undefined. */
+/** The last commit before the pages moved: first all component pages, then the foundations and patterns. */
+const BEFORE = { component: 'cdbd7a8f', others: '0f9bf652' };
+
+/** The page from before, or undefined for one that is new since then. */
 function readBefore(page) {
-  const file = `apps/docs/docs/components/${page}.mdx`;
-  for (const commit of git('log', '--format=%h', '--', file).split('\n').filter(Boolean)) {
-    const { content, data } = matter(git('show', `${commit}:${file}`));
-    if (!isMoved(content)) return { commit, content, data };
+  const file = path.relative(ROOT, readFile(page)).replaceAll('\\', '/');
+  const commit = BEFORE[getPageKind(findDocId(page))] ?? BEFORE.others;
+  try {
+    return { commit, ...matter(git('show', `${commit}:${file}`)) };
+  } catch {
+    return undefined;
   }
-  return undefined;
 }
 
 const toWords = (text) => text.replace(/[*`]/g, '').replace(/\\\|/g, '|').replace(/\s+/g, ' ').trim();
@@ -95,11 +112,25 @@ function compare(before, now) {
   };
 }
 
+/** The values that the build puts in the tables of <TokenTable tokens> and <ContrastTable>. */
+function listTableValues(content) {
+  return [...content.matchAll(/^<(?:TokenTable|ContrastTable)\b([\s\S]*?)\/>/gm)].flatMap(([, settings]) => {
+    const on = settings.match(/\bon="([\w-]+)"/)?.[1];
+    const names = [...settings.matchAll(/^\s*'([\w, -]+)':/gm)].flatMap(([, list]) => list.split(/,\s*/));
+    return names.flatMap((name) =>
+      ['light', 'dark', 'compact'].map((mode) => (on ? `| ${mode === 'compact' ? '' : getContrast(getValue(name, mode), getValue(on, mode))}:1 |` : `| ${writeValue(getValue(name, mode))} |`)),
+    );
+  });
+}
+
 /** What a page lost when it moved. Its samples, drawings and pairs count as a part of it. */
 function findLost(page) {
   const before = readBefore(page);
   if (!before) return undefined;
-  const now = listPageFiles(page).map((file) => matter(fs.readFileSync(file, 'utf8')).content).join('\n');
+  const now = listPageFiles(page)
+    .map((file) => matter(fs.readFileSync(file, 'utf8')))
+    .flatMap(({ content, data }) => [content, data.instead ?? '', ...listTableValues(content)])
+    .join('\n');
   return { commit: before.commit, ...compare(before.content, now) };
 }
 
@@ -107,9 +138,9 @@ function findLost(page) {
 function listOldLinks(page) {
   const before = readBefore(page);
   if (!before) return [];
-  const { headings } = getPageHeadings(matter(fs.readFileSync(path.join(DOCS, 'components', `${page}.mdx`), 'utf8')).content);
+  const headings = listHeadingsNow(page);
   const onPage = readOldHeadings(page);
-  return getPageHeadings(before.content).headings.map(({ id, tab, value }) => {
+  return listHeadings(before.content).map(({ id, tab, value }) => {
     const found = getHeadingId(id, tab, (name, only) => headings.some((heading) => heading.id === name && (!only || heading.tab === only)), onPage);
     const to = headings.find((heading) => heading.id === found);
     return { from: `${tab}#${id}`, title: value, to: to && `${to.tab}#${to.id}`, isSame: to?.tab === tab && to?.id === id };
@@ -118,7 +149,7 @@ function listOldLinks(page) {
 
 /** The lines of site/old-headings/<page>.json that don't lead to a heading of the page. */
 function findLostHeadings(page) {
-  const { headings } = getPageHeadings(matter(fs.readFileSync(path.join(DOCS, 'components', `${page}.mdx`), 'utf8')).content);
+  const headings = listHeadingsNow(page);
   const ids = new Set(headings.map(({ id }) => id));
   const isIn = (wanted, only) => headings.some(({ id, tab }) => id === wanted && (!only || tab === only));
   const old = readOldHeadings(page);

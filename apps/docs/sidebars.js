@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { isIncluded } from './site/some-pages.js';
-import { ALL_GROUPS, COMPONENT_GROUPS, GUIDE_PAGES } from './site/component-groups.js';
+import { ALL_GROUPS, COMPONENT_GROUPS, FOUNDATION_GROUPS, GUIDE_PAGES } from './site/component-groups.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.join(HERE, 'docs');
@@ -49,28 +49,7 @@ export default {
     ].map((page) => `get-started/${page}`),
   ),
 
-  foundations: [
-    ...group('Styles', [
-      'foundations/color',
-      'foundations/typography',
-      'foundations/spacing',
-      'foundations/corner-radius',
-      'foundations/border',
-      'foundations/elevation',
-      'foundations/see-through-surfaces',
-      'foundations/layout-grids',
-      'foundations/icons',
-      'foundations/motion',
-      'foundations/design-tokens',
-    ]),
-    ...group('Content', ['foundations/writing']),
-    ...group('Accessibility', [
-      'foundations/accessibility',
-      'foundations/alternative-text',
-      'foundations/screen-readers',
-      'foundations/text-resizing',
-    ]),
-  ],
+  foundations: FOUNDATION_GROUPS.flatMap(({ label, pages }) => group(label, pages.map((page) => `foundations/${page}`))),
 
   components: [
     ...written(['components/index', 'components/which-one-do-i-need']),

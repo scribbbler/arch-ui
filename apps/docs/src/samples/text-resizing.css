@@ -1,0 +1,40 @@
+/* The do and don't pairs on the page of Text resizing */
+
+/* The same as zooming in with the browser. */
+.docs-text-resizing-zoomed {
+  min-inline-size: 0;
+  zoom: 2;
+}
+
+/* The mistake: a box that is just high enough for the text before people zoom in. */
+.docs-text-resizing-low {
+  overflow: hidden;
+  block-size: var(--size-64);
+}
+
+/* The mistake: an icon that keeps its size. */
+.docs-text-resizing-small-icon svg {
+  zoom: calc(1 / 2);
+}
+
+/* A low window */
+.docs-text-resizing-window {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  block-size: var(--size-container-xsmall);
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-surface-base);
+}
+
+.docs-text-resizing-window > * {
+  flex-shrink: 0;
+}
+
+.docs-text-resizing-window__page {
+  flex: 1 1 0;
+  overflow: hidden;
+  min-block-size: 0;
+  padding: var(--spacing-component-large);
+}

@@ -1,0 +1,6 @@
+{
+  "guidelines": "usage",
+  "levels": "scale",
+  "tokens": "semantic-tokens",
+  "screen-readers": "accessibility-implementation"
+}

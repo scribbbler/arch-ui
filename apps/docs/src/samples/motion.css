@@ -1,0 +1,69 @@
+/* The do and don't pairs on the page of Motion. Nothing here moves: each one is three small pictures. */
+
+.docs-motion-film {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-component-small);
+  margin: 0;
+}
+
+.docs-motion-film__picture {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-component-xsmall);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+.docs-motion-film__picture > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-small);
+  background: var(--color-surface-base);
+}
+
+/* What stands still. */
+.docs-motion-still {
+  fill: var(--color-border-default);
+}
+
+/* What moves, and where it goes. */
+.docs-motion-moving {
+  fill: var(--color-blue-400);
+}
+
+.docs-motion-gone {
+  fill: var(--color-blue-400);
+  opacity: var(--opacity-faint);
+}
+
+.docs-motion-ghost {
+  fill: none;
+  stroke: var(--color-blue-400);
+  stroke-dasharray: 3 3;
+}
+
+.docs-motion-way {
+  fill: none;
+  stroke: var(--color-text-default);
+  stroke-width: 1.5;
+}
+
+.docs-motion-words {
+  fill: var(--color-text-default);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  text-anchor: middle;
+}
+
+.docs-motion-words--faded {
+  opacity: var(--opacity-faint);
+}
+
+.docs-motion-bell {
+  color: var(--color-blue-400);
+}

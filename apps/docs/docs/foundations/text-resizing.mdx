@@ -2,33 +2,20 @@
 sidebar_label: Text resizing
 title: "Text resizing"
 description: "Many people make text larger. Your page should still work when they do."
+instead: "Choosing the size of a title or text? Go to [Typography](/foundations/typography)."
 keywords: [zoom, larger text, font size, magnify, reflow, low vision, big text]
 eyebrow: "Accessibility"
 status: "Draft"
 hide_title: true
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
-import { Tag } from '../../../../packages/components/src/Tag';
-import { ThemeProvider, createTheme } from '../../../../packages/components/src/Theme';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
+import { Review } from '@site/src/samples/text-resizing';
 
 <PageHeader />
 
-Choosing the size of a title or text? Go to [Typography](/foundations/typography).
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
-
-<Sample>
-  <Inline gap="spacing-component-medium"><Tag>In review</Tag><Tag>Due on Saturday</Tag><Tag>High priority</Tag></Inline>
-  <Inline gap="spacing-component-medium"><Button>Approve changes</Button><Button kind="secondary">Ask a question</Button></Inline>
-</Sample>
+<Sample><Review /></Sample>
 
 Zoom in on this page. The buttons move to a new line instead of falling off the screen.
 
@@ -46,7 +33,7 @@ We are honest about the last one, because some people depend on it. Zoom is the 
 
 ### Flexible height
 
-Don't make a box just high enough for its text. With larger letters, the last line gets cut in half.
+Don't make a box just high enough for its text.
 
 ### Wrapping
 
@@ -55,6 +42,10 @@ Put buttons and tags in a row that can become two rows.
 ### Truncation
 
 If you cut a long name with three dots, show all of it somewhere else.
+
+### Icons
+
+An icon that says something has to grow with its words.
 
 ## Testing
 
@@ -66,13 +57,12 @@ You should only have to scroll down, never sideways. A large table or map is all
 
 ## Best practices
 
-- **Let bars scroll away in a low window.** A header and a footer that never move can cover the whole page at 400%.
+- **Let bars scroll away in a low window.** At 400%, they can cover the whole page.
 - **Use real text, not words in a picture.** Those get blurry, and don't wrap.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -88,22 +78,19 @@ export function ReviewActions() {
 }
 ```
 
-## Rules
+### Rules
 
 - Use `min-height`, never `height`, around text.
 - Use `Inline` for things in a row. It wraps by itself.
 - Never turn off zoom. Leave `maximum-scale` and `user-scalable=no` out of the viewport tag.
 - Stop bars from staying in place in a low window, with `@media (max-height: …)`.
 
-## Reflow
+### Reflow
 
 A window of 1280 pixels at 400% has 320 pixels of room. That is the width WCAG 1.4.10 asks for.
 
-## Known limits
+### Known limits
 
 - Text sizes are in pixels, so the font size in the browser settings has no effect. The same goes for the text size of a phone.
-- `HeaderNavigation` doesn't wrap. On a small or zoomed screen use [Top navigation](/components/top-navigation), which has a menu for it.
+- `HeaderNavigation` puts what doesn't fit on the next line, so the bar gets taller. [Top navigation](/components/top-navigation) with `hasPhoneMenu` has a menu instead.
 - `Table` and `DataTable` scroll sideways inside their own frame.
-
-</TabItem>
-</Tabs>

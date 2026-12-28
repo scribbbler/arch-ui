@@ -8,7 +8,7 @@ import matter from 'gray-matter';
 
 import { findLocalPaths } from './check-build.js';
 import { findBritishWords, findCode, findDescriptionProblems, findMissingImports, readInstead } from './check-text.js';
-import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents } from './component-groups.js';
+import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents, getPageKind } from './component-groups.js';
 import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
 import { FOLDER as EXAMPLES, createExampleEntries, createExampleText, findPage, readExamples } from './examples.js';
@@ -215,11 +215,13 @@ test('finds code in Usage and Content, and leaves Code alone', () => {
   assert.deepEqual(findCode(page('| **Primary**<br/><small>`primary`</small> |')), ['`primary`']);
   assert.deepEqual(findCode(page('Set isLoading on a FormLabel.')), ['isLoading', 'FormLabel']);
   assert.equal(findCode(page('```tsx\n<Button />\n```')).length, 2);
+  assert.deepEqual(findCode('<PageHeader />\n\nSet `label`.\n\n## Code\n\nSet `kind`.', true), ['`label`']);
   assert.deepEqual(findCode('<TabItem value="content">\n\nSet `label`.\n\n</TabItem>'), ['`label`']);
 });
 
 test('Usage and Content have no code: they are for everyone', () => {
-  const found = allPages.map(({ file, content }) => [file, findCode(content)]).filter(([, code]) => code.length);
+  const isArticle = ({ file }) => getPageKind(file.replace(/\.mdx?$/, '')) === 'article';
+  const found = allPages.map((page) => [page.file, findCode(page.content, isArticle(page))]).filter(([, code]) => code.length);
   assert.deepEqual(found, []);
 });
 

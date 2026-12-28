@@ -2,61 +2,19 @@
 sidebar_label: Maps
 title: "Maps"
 description: "How to put markers, labels, routes and buttons on a map, and make it work for everyone."
+instead: "Only one address to show? Write it down with a [link](/components/link). Nobody needs a map for that."
 keywords: [map, directions, places, location, map words]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
 
-import React, { useState } from 'react';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { List, ListItem } from '../../../../packages/components/src/List';
-import { MapControls } from '../../../../packages/components/src/MapControls';
-import { MapMarker } from '../../../../packages/components/src/MapMarker';
-import { PlaceMarker } from '../../../../packages/components/src/PlaceMarker';
-import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample } from '@site/src/components/Samples';
-
-export const places = [
-  { name: 'Library', address: 'Park Street 4', x: 130, y: 110 },
-  { name: 'Post office', address: 'Mill Lane 12', x: 230, y: 176 },
-  { name: 'Bakery', address: 'Bridge Road 1', x: 60, y: 250 },
-];
-
-export const Example = () => {
-  const [chosen, setChosen] = useState('Library');
-  const [zoom, setZoom] = useState(1);
-  return (
-    <>
-      <PictureMap zoom={zoom}>
-        <PlaceMarker kind="entrance" name="North door" position={{ x: 190 * zoom, y: 40 * zoom }} />
-        {places.map(({ name, x, y }) => (
-          <MapMarker key={name} hasOutline label={name} position={{ x: x * zoom, y: y * zoom }} isSelected={chosen === name} onClick={() => setChosen(name)} />
-        ))}
-        <MapControls corner="bottom-end" onZoomIn={() => setZoom(1.5)} onZoomOut={() => setZoom(1)} canZoomIn={zoom === 1} canZoomOut={zoom > 1} />
-      </PictureMap>
-      <List>
-        {places.map(({ name, address }) => (
-          <ListItem key={name} endEnhancer={<Button kind="secondary" size="small" isSelected={chosen === name} aria-label={`Show ${name}`} onClick={() => setChosen(name)}>Show</Button>}>
-            {name}, {address}
-          </ListItem>
-        ))}
-      </List>
-    </>
-  );
-};
+import { MapWithList } from '@site/src/samples/maps';
 
 <PageHeader />
 
-Only one address to show? Write it down with a [link](/components/link). Nobody needs a map for that.
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
-
-<Sample><Example /></Sample>
+<MapWithList />
 
 Choose a place on the map or in the list. Both show it.
 
@@ -73,19 +31,7 @@ A map helps when people ask "which one is near me?" or "how do I get there?". If
 3. **Connect the two.** When people choose a place in one, show it in the other.
 4. **Show the way in.** Mark the door once people zoom in.
 
-On a phone, put the list below the map and leave room next to the map, so people can still scroll the page.
-
-## Best practices
-
-- **Let a few things stand out.** Use one chosen marker, a few big ones, and small dots for the rest.
-- **Move the map only when people ask.** A map that jumps is hard to follow.
-- **Always keep the list.** It still works when the map loads slowly or not at all.
-
-## Accessibility
-
-- **Everything on the map is also in the list.** That is the most important rule on this page.
-- **Dragging always has another way.** Let people type an address, use the arrow keys, or move the map under a marker that stays in the middle.
-- **Offer zoom buttons.** Not everyone can pinch.
+On a phone, put the list below the map. Leave room next to the map, so people can still scroll the page.
 
 ## Content guidelines
 
@@ -104,10 +50,19 @@ Use the same word for the same thing everywhere.
 
 Write "north" and "left of the bridge", not only "here" or "on the map".
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Best practices
 
-## Positioning
+- **Let a few things stand out.** Use one chosen marker, a few big ones, and small dots for the rest.
+
+## Accessibility
+
+- **Everything on the map is also in the list.** That is the most important rule on this page.
+- **Dragging always has another way.** Let people type an address or use the arrow keys. They can also move the map under a marker that stays in the middle.
+- **Offer zoom buttons.** Not everyone can pinch.
+
+## Code
+
+### Basic usage
 
 Put a box over your map and place the components in it, in pixels from its top left corner. Your map can turn a place into pixels. The function is often called `project` or something like it.
 
@@ -149,7 +104,7 @@ export function Places({ map, places }: { map: YourMap; places: Place[] }) {
 }
 ```
 
-## Markers placed by the map
+### Markers placed by the map
 
 Many maps take an element and keep it on its place. Then leave `position` out, and tell the map which point of the element touches the ground.
 
@@ -161,24 +116,21 @@ Many maps take an element and keep it on its place. Then leave `position` out, a
 
 The numbers are shares of the width and height from the top left corner. If your map wants pixels, multiply them by the size of the element.
 
-## Stacking order
+### Stacking order
 
 Later components lie on top: routes, place markers, map markers, the location dot, labels, then controls.
 
-## Movable pins
+### Movable pins
 
 - **The pin moves:** `isDraggable`, with `positionText` for the address. See [map markers](/components/map-markers).
 - **The map moves:** keep one `MapMarker` in the middle, set `isDragging` while the map moves, and read the middle of the map when it stops. Most maps already move with the arrow keys.
 - **Always:** a text field for the address.
 
-## Map colors
+### Map colors
 
 Each component has a fill and an edge in the opposite color, so one of them shows on a light or a dark map. `MapMarker` needs `hasOutline` for that. On a map that is mostly middle gray neither is certain, so pick a light or a dark map style.
 
-## Known limits
+### Known limits
 
 - Parts don't group or move out of each other's way.
 - With hundreds of places, let the map draw them, and use these components for the chosen one.
-
-</TabItem>
-</Tabs>

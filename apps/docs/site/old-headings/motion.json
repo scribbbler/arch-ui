@@ -1,0 +1,7 @@
+{
+  "guidelines": "usage",
+  "tokens": "semantic-tokens",
+  "easing-1": "easing-curves",
+  "one-movement-at-a-time": "one-at-a-time",
+  "reduced-motion": "accessibility-implementation"
+}

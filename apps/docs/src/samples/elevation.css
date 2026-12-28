@@ -1,0 +1,87 @@
+/* The do and don't pairs on the page of Elevation. */
+
+/* The mistake: a card that floats. */
+.docs-elevation-floating.superui-card {
+  box-shadow: var(--shadow-component-large);
+}
+
+/* The mistake: rows that look picked up, but stay where they are. */
+.docs-elevation-rows {
+  display: grid;
+  gap: var(--spacing-component-small);
+}
+
+.docs-elevation-row {
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-large);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-floating-large);
+}
+
+/* A row on its way to another place: a bit to the side, over the row below it. */
+.docs-elevation-picked.superui-dnd-list__item {
+  z-index: var(--z-semantic-raised);
+  inset-block-start: var(--spacing-component-medium);
+  inset-inline-start: var(--spacing-component-small);
+}
+
+/* A page with something on top of it. */
+.docs-elevation-page {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+}
+
+.docs-elevation-page__lines {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-component-large);
+  min-block-size: var(--size-container-small);
+  padding: var(--spacing-component-large);
+}
+
+.docs-elevation-shade {
+  background: var(--color-background-overlay);
+}
+
+/* The mistake: a panel, a menu on it, and a dialog on that. */
+.docs-elevation-pile {
+  position: relative;
+  min-block-size: var(--size-container-xsmall);
+}
+
+.docs-elevation-pile > * {
+  position: absolute;
+}
+
+.docs-elevation-pile > :nth-child(1) {
+  inset-block: 0;
+  inset-inline: 30% 0;
+  padding: var(--spacing-component-large);
+  border-radius: var(--radius-component-large);
+  background: var(--color-surface-overlay);
+  box-shadow: var(--shadow-overlay);
+}
+
+.docs-elevation-pile > :nth-child(2) {
+  inset-block-start: 20%;
+  inset-inline: 0 30%;
+}
+
+.docs-elevation-pile > :nth-child(3) {
+  inset-block-end: var(--spacing-component-small);
+  inset-inline: 15% var(--spacing-component-small);
+}
+
+/* The mistake: a thick line around a shadow. */
+.docs-elevation-lined.superui-menu {
+  border: var(--border-width-strong) solid var(--color-border-selected);
+}
+
+/* The mistake: a field with only a soft shadow. */
+.docs-elevation-soft .superui-input {
+  border-color: transparent;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-component-small);
+}

@@ -2,6 +2,7 @@
 sidebar_label: Elevation
 title: "Elevation"
 description: "A shadow shows that something floats above the page, like a menu or a dialog."
+instead: "Only want to set something apart from the page? A [border](/foundations/border) or some [space](/foundations/spacing) is calmer."
 keywords: [shadow, depth, layers, z-index, floating, drop shadow]
 eyebrow: "Styles"
 status: "Draft"
@@ -10,41 +11,30 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Card, CardBody } from '../../../../packages/components/src/Card';
-import { ThemeProvider, DarkTheme } from '../../../../packages/components/src/Theme';
 import { ElevationLevels, StackingOrder } from '@site/src/components/Figures/ElevationFigures';
-import { Example } from '@site/src/components/Figures/Figure';
 import PageHeader from '@site/src/components/PageHeader';
+import { DarkLevels, MeetingCard } from '@site/src/samples/elevation';
 
 <PageHeader />
-
-Only want to set something apart from the page? A [border](/foundations/border) or some [space](/foundations/spacing) is calmer.
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
 <ElevationLevels />
 
+**Common alternative names**
+
+Shadow, drop shadow, depth
+
+## Usage
+
 The page itself is flat. A shadow means that something came on top, and will go away again.
-
-## Levels
-
-| Level | Choose it for |
-|--------|---------------|
-| **None** | Everything that is part of the page, also cards |
-| **Small** | Small parts of a control, like the chosen segment |
-| **Medium** | Small things on a map or photo, like a place marker |
-| **Large** | Things people open for a moment, like a menu or a message. Map controls have it too. |
-| **Overlay** | Things that take over, like a dialog |
-| **Sheet** | A panel that comes up from the bottom. Its shadow goes up. |
-
-## Guidelines
 
 ### Cards
 
 A page with ten floating cards has no quiet place. Our cards have a thin line and no shadow.
 
-<Example><Card><CardBody>Team meeting, Thursday at ten</CardBody></Card></Example>
+<MeetingCard />
 
 ### Stacking order
 
@@ -54,14 +44,31 @@ When two things open at once, the right one is on top. A message covers a dialog
 
 ### Dark mode
 
-<ThemeProvider theme={DarkTheme}><ElevationLevels names={['Large', 'Overlay', 'Sheet']} /></ThemeProvider>
+<DarkLevels />
 
 Shadows stay dark, and are stronger here. They are still hard to see, so what floats also has a lighter background. If it has no border, it gets a thin light edge.
+
+## Scale
+
+| Level | When to use |
+|-------|-------------|
+| **None** | Everything that is part of the page, also cards |
+| **Small** | Small parts of a control, like the chosen segment |
+| **Medium** | Small things on a map or photo, like a place marker |
+| **Large** | Things people open for a moment, like a menu or a message. Map controls have it too. |
+| **Overlay** | Things that take over, like a dialog |
+| **Sheet** | A panel that comes up from the bottom. Its shadow goes up. |
 
 ## Best practices
 
 - **Use a lighter background in dark mode too.** A shadow alone is hard to see there.
-- **Float one thing at a time.** Close the first one before the next one opens.
+- **Take one of our levels.** A shadow of your own looks a little off beside the others.
+
+### Floating things
+
+### One layer at a time
+
+### Shadows and lines
 
 ## Accessibility
 
@@ -69,15 +76,64 @@ Shadows stay dark, and are stronger here. They are still hard to see, so what fl
 - Some people turn on high contrast, and all shadows go away. A thin edge should stay.
 
 </TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+### Shadows
+
+<TokenTable
+  tokens={{
+    'shadow-component-none': 'Everything that is part of the page',
+    'shadow-component-small': 'Chosen segment, slider handle',
+    'shadow-component-medium': 'Buttons and tags on a photo, chart details',
+    'shadow-component-large': 'Menu, popover, toast, snackbar, map controls and map labels',
+    'shadow-floating-small': 'Panels of a navigation bar, and place markers',
+    'shadow-floating-large': 'Calendar, floating button, and rows people drag',
+    'shadow-overlay': 'Dialog, modal and drawer',
+    'shadow-sheet': 'A sheet that comes up from the bottom',
+  }}
+/>
+
+In dark mode, shadows are stronger. The floating ones, the overlay and the sheet also have a thin white edge.
+
+### Backgrounds
+
+<TokenTable
+  tokens={{
+    'color-surface-base': 'The page',
+    'color-surface-raised': 'Cards and small floating things',
+    'color-surface-overlay': 'Dialogs, drawers and sheets',
+    'color-surface-sunken': 'An area behind the page',
+  }}
+/>
+
+### Z-index
+
+A higher number is on top.
+
+<TokenTable
+  tokens={{
+    'z-semantic-dropdown': 'Menus and lists of fields',
+    'z-semantic-sticky': 'Headers and bars that stay in view',
+    'z-semantic-overlay': 'The dark layer behind a dialog',
+    'z-semantic-modal': 'Dialog, modal, drawer and sheet',
+    'z-semantic-popover': 'Popover and tour',
+    'z-semantic-toast': 'Toast and snackbar',
+    'z-semantic-tooltip': 'Tooltip',
+  }}
+/>
+
+</TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Basic usage
 
 ```css
 .map-note {
   background: var(--color-surface-raised);
   border-radius: var(--radius-component-medium);
-  box-shadow: var(--shadow-component-medium);
+  box-shadow: var(--shadow-floating-small);
 }
 
 /* High contrast mode removes shadows. */
@@ -88,60 +144,33 @@ Shadows stay dark, and are stronger here. They are still hard to see, so what fl
 }
 ```
 
-## Rules
+### Rules
 
 - Use a component that floats, such as `Popover` or `Menu`, before you make your own.
 - Use a `shadow-floating-` token if the thing has no border. It adds the light edge in dark mode.
 - Always pair a shadow with `color-surface-raised` or `color-surface-overlay`, so it also works in dark mode.
-- Never write a `z-index` number yourself. Use the names below.
+- Never write a `z-index` number yourself. Use the names in the tab Tokens.
 
-## Tokens
+## Accessibility implementation
 
-### Shadows
-
-| Token | Value | For |
-|-------|-------|-----|
-| `shadow-component-none` | No shadow | Everything that is part of the page |
-| `shadow-component-small` | 0 1px 4px hsla(0, 0%, 0%, 0.16) | Chosen segment, slider handle |
-| `shadow-component-medium` | 0 2px 8px hsla(0, 0%, 0%, 0.16) | Buttons and tags on a photo, chart details |
-| `shadow-component-large` | 0 4px 16px hsla(0, 0%, 0%, 0.16) | Menu, popover, toast, snackbar, map controls and map labels |
-| `shadow-floating-small` | The same as `shadow-component-medium` | Panels of a navigation bar, and place markers |
-| `shadow-floating-large` | The same as `shadow-component-large` | Calendar, floating button, and rows people drag |
-| `shadow-overlay` | 0 8px 24px hsla(0, 0%, 0%, 0.16) | Dialog, modal and drawer |
-| `shadow-sheet` | 0px -16px 48px rgba(0, 0, 0, 0.22) | A sheet that comes up from the bottom |
-
-These are the values in light mode. In dark mode, shadows are 60 to 80% black. The floating ones, the overlay and the sheet also have a white edge of 1 pixel at 20%.
-
-### Backgrounds
-
-| Token | Light | Dark | For |
-|-------|-------|------|-----|
-| `color-surface-base` | `#FFFFFF` | `#161616` | The page |
-| `color-surface-raised` | `#FFFFFF` | `#292929` | Cards and small floating things |
-| `color-surface-overlay` | `#FFFFFF` | `#292929` | Dialogs, drawers and sheets |
-| `color-surface-sunken` | `#F3F3F3` | `#000000` | An area behind the page |
-
-### Z-index
-
-A higher number is on top.
-
-| Token | Value | For |
-|-------|-------|-----|
-| `z-semantic-dropdown` | 100 | Menus and lists of fields |
-| `z-semantic-sticky` | 200 | Headers and bars that stay in view |
-| `z-semantic-overlay` | 300 | The dark layer behind a dialog |
-| `z-semantic-modal` | 400 | Dialog, modal, drawer and sheet |
-| `z-semantic-popover` | 500 | Popover and tour |
-| `z-semantic-toast` | 600 | Toast and snackbar |
-| `z-semantic-tooltip` | 700 | Tooltip |
+A shadow has no meaning for screen readers. Something that floats needs a role and a name, and our components have both.
 
 ## Known limits
 
 - An element with `transform` or its own `z-index` starts a new order. What is inside it can't come out on top.
 
-## Screen readers
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-A shadow has no meaning for screen readers. Something that floats needs a role and a name, and our components have both.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="shadow-, z-semantic-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

@@ -1,0 +1,9 @@
+{
+  "guidelines": "usage",
+  "usage/sizes": "scale",
+  "tokens": "semantic-tokens",
+  "layout": "layout-spacing",
+  "components": "component-tokens",
+  "compact-sizes": "control-heights",
+  "target-size": "accessibility-implementation"
+}

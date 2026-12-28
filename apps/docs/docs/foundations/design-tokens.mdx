@@ -2,6 +2,7 @@
 sidebar_label: Design tokens
 title: "Design tokens"
 description: "A token is a name for a choice, like a color or a space, so it's the same everywhere."
+instead: "Only want to use your own color or font? [Theming](/get-started/make-it-yours) is the short way."
 keywords: [variables, css variables, custom properties, theme, brand, Figma, values]
 eyebrow: "Styles"
 status: "Draft"
@@ -10,43 +11,43 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Box } from '../../../../packages/components/src/Box';
-import { Button } from '../../../../packages/components/src/Button';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { Tag } from '../../../../packages/components/src/Tag';
-import { createTheme, ThemeProvider } from '../../../../packages/components/src/Theme';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample, Swatches } from '@site/src/components/Samples';
-
-export const names = [
-  { name: 'color-text-default', token: 'color-text-default' },
-  { name: 'color-text-subtle', token: 'color-text-subtle' },
-  { name: 'color-background-subtle', token: 'color-background-subtle' },
-  { name: 'color-border-focus', token: 'color-border-focus' },
-];
-
-export const brown = createTheme({ name: 'Brown', colorScheme: 'light', overrides: { 'color-action-primary': '#8a3b12' } });
-
-export const Actions = () => <Inline gap="spacing-component-medium"><Button>Publish</Button><Button>Invite people</Button><Tag>In review</Tag></Inline>;
+import { FourNames, NameParts, OneChange } from '@site/src/samples/design-tokens';
 
 <PageHeader />
-
-Only want to use your own color or font? [Theming](/get-started/make-it-yours) is the short way.
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Swatches colors={names} /></Sample>
+<FourNames />
+
+**Common alternative names**
+
+Variables, custom properties, style values
+
+## Principles
 
 A token is a name for a value. You ask for "main text", not for a certain black. When the color changes, the name stays.
 
-## Benefits
-
-<Sample><Actions /><ThemeProvider theme={brown}><Actions /></ThemeProvider></Sample>
+<OneChange />
 
 One name got another color, and both buttons followed. Nobody had to look for every button.
 
-## Token types
+## Anatomy
+
+<NameParts />
+
+Names go from big to small. First comes "color", then "text", then "subtle": a color, for text, a quiet one. If you know one name, you can guess the next.
+
+## Usage
+
+Choose a **semantic** name. It fits in light and in dark, and with every brand.
+
+### Shared names
+
+Designers, writers and AI agents can all say "subtle text" and mean the same thing. Nobody has to copy a color code.
+
+## Types
 
 | Type | What it says |
 |------|--------------|
@@ -54,31 +55,78 @@ One name got another color, and both buttons followed. Nobody had to look for ev
 | **Semantic** | What it is for, like the background of a quiet area |
 | **Component** | Where it is used, like the corner of a button |
 
-Choose a **semantic** name. It fits in light and in dark, and with every brand.
-
-## Naming
-
-Names go from big to small. First comes "color", then "text", then "subtle": a color, for text, a quiet one. If you know one name, you can guess the next.
-
-## Guidelines
-
-### Shared names
-
-Designers, writers and AI agents can all say "subtle text" and mean the same thing. Nobody has to copy a color code.
-
-### Meaning before color
-
-Don't use the color for danger because you like red. When it changes one day, your heading changes with it.
-
 ## Best practices
 
 - **Ask for a new name if nothing fits.** Don't take the closest color.
 - **Leave primitive names alone.** They look handy, but they don't change in dark mode.
 
 </TabItem>
+<TabItem value="tokens" label="Tokens">
+
+Here are a few of each type. All others are on the page of their group.
+
+## Primitive tokens
+
+<TokenTable
+  tokens={{
+    'color-gray-100': 'Gray, step 100',
+    'spacing-16': 'A space, by its size',
+  }}
+/>
+
+## Semantic tokens
+
+<TokenTable
+  tokens={{
+    'color-background-subtle': 'The background of a quiet area',
+    'spacing-component-large': 'Fields in a form',
+  }}
+/>
+
+### Token groups
+
+| Starts with | Page |
+|-------------|------|
+| `color-` | [Color](/foundations/color) |
+| `typography-` | [Typography](/foundations/typography) |
+| `spacing-` | [Spacing](/foundations/spacing) |
+| `radius-` | [Corner radius](/foundations/corner-radius) |
+| `border-width-` | [Border](/foundations/border) |
+| `shadow-`, `z-semantic-` | [Elevation](/foundations/elevation) |
+| `motion-` | [Motion](/foundations/motion) |
+| `breakpoint-` | [Layout grids](/foundations/layout-grids) |
+| `size-` | Heights of controls, sizes of icons and widths of containers |
+| The name of a component | The page of that component, in the tab Code |
+
+## Component tokens
+
+<TokenTable
+  tokens={{
+    'button-radius': 'The corner of a button',
+    'card-border': 'The line around a card',
+  }}
+/>
+
+### Aliases
+
+A component name points to a semantic one, and that points to a primitive one:
+
+`card-border` → `color-border-default` → `color-gray-200`
+
+In light mode, all three have the same value. In dark mode, the semantic one points to a darker gray, and the component follows.
+
+<TokenTable
+  tokens={{
+    'card-border': 'Component',
+    'color-border-default': 'Semantic',
+    'color-gray-200': 'Primitive',
+  }}
+/>
+
+</TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Basic usage
 
 ```css
 @import '@superuikit/tokens/css';
@@ -91,40 +139,14 @@ Don't use the color for danger because you like red. When it changes one day, yo
 }
 ```
 
-## Rules
+### Rules
 
 - Write `var(--name)`. Never write a hex value or a number of pixels for something that has a token.
 - Use semantic names first, and component names only to change that component.
 - Never use primitive names such as `--color-gray-100` in your own styles.
 - Never guess a name. Look it up in `@superuikit/tokens/json`.
 
-## Examples
-
-| Type | Example |
-|------|---------|
-| Primitive | `color-gray-100`, `spacing-16` |
-| Semantic | `color-background-subtle`, `spacing-component-large` |
-| Component | `button-radius`, `card-border` |
-
-A component name points to a semantic one, and that points to a primitive one:
-
-`card-border` → `color-border-default` → `color-gray-200`
-
-## Token groups
-
-| Starts with | Page |
-|-------------|------|
-| `color-` | [Color](/foundations/color) |
-| `typography-` | [Typography](/foundations/typography) |
-| `spacing-` | [Spacing](/foundations/spacing) |
-| `radius-` | [Corner radius](/foundations/corner-radius) |
-| `border-width-` | [Border](/foundations/border) |
-| `shadow-`, `z-semantic-` | [Elevation](/foundations/elevation) |
-| `motion-` | [Motion](/foundations/motion) |
-| `size-` | Heights of controls, sizes of icons and widths of containers |
-| The name of a component | The Specs tab of each component page |
-
-## Files
+### Files
 
 | Import | What it is |
 |--------|------------|
@@ -135,7 +157,9 @@ A component name points to a semantic one, and that points to a primitive one:
 
 In a copy of the project, `packages/tokens/build/tokens-studio.json` holds the tokens for Tokens Studio, a Figma plugin. We haven't tried it in Figma yet.
 
-## Customization
+## Variants
+
+### Customization
 
 - **For your app:** use `createTheme`. See [Theming](/get-started/make-it-yours).
 - **In CSS:** set the value again in your own stylesheet, after ours.
@@ -145,6 +169,19 @@ In a copy of the project, `packages/tokens/build/tokens-studio.json` holds the t
 
 - Sizes, spaces and text are in pixels.
 - There is no component library for Figma yet.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="color-, typography-, spacing-, radius-, border-width-, shadow-, z-semantic-, motion-, breakpoint-, size-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

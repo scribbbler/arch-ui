@@ -1,22 +1,20 @@
 /**
- * The sections of decisions/0063-give-every-page-the-same-sections.md. Component pages move to them
- * one by one.
+ * The sections of decisions/0063-give-every-page-the-same-sections.md and of
+ * decisions/0066-give-foundations-and-patterns-the-same-sections.md.
  */
-import { readSections } from './page-text.js';
-
-/** Big headings that only the new structure has. */
-const NEW_SECTIONS =
-  /^(Principles|Usage|Metrics|Type and color|Screen readers|Basic usage|Variants|Keyboard interaction|Accessibility implementation|Related tokens)$/;
+const CODE = [
+  { title: 'Props', hasOwnTopics: true },
+  { title: 'Basic usage', parts: ['How it works', 'Rules'], hasOwnTopics: true },
+  { title: 'Variants', hasOwnTopics: true },
+  { title: 'Keyboard interaction' },
+  { title: 'Accessibility implementation' },
+  { title: 'Related tokens' },
+  { title: 'Known limits' },
+];
+const CHANGES = [{ title: 'Status' }, { title: 'Changelog' }];
 
 /**
- * If a component page has moved. There is no list of them: one new section is enough, and then the
- * page has to follow all rules. When every page has moved, delete this, and what check-structure.js
- * asks of the others.
- */
-const isMoved = (content) => readSections(content).some(({ level, title }) => level === 2 && NEW_SECTIONS.test(title));
-
-/**
- * The sections of a moved page, in order, for each tab. `parts` are the headings inside a section,
+ * The sections of a component page, in order, for each tab. `parts` are the headings inside a section,
  * in order too. With `hasOwnTopics` a section can have more of them, after the ones that are
  * listed. A page leaves out what it has nothing to say about. The tab Content has a section for
  * each thing people write, so its headings are free.
@@ -41,16 +39,36 @@ const SECTIONS = {
     { title: 'Type and color', parts: ['Colors by state'], hasOwnTopics: true },
     { title: 'Screen readers' },
   ],
-  code: [
-    { title: 'Props', hasOwnTopics: true },
-    { title: 'Basic usage', parts: ['How it works', 'Rules'], hasOwnTopics: true },
-    { title: 'Variants', hasOwnTopics: true },
-    { title: 'Keyboard interaction' },
-    { title: 'Accessibility implementation' },
-    { title: 'Related tokens' },
-    { title: 'Known limits' },
-  ],
-  changelog: [{ title: 'Status' }, { title: 'Changelog' }],
+  code: CODE,
+  changelog: CHANGES,
 };
 
-export { SECTIONS, isMoved };
+/** The same for a page of the group Styles, such as Color. It has Types for kinds, or Scale for steps. */
+const STYLE_SECTIONS = {
+  usage: [
+    { title: 'Principles', hasOwnTopics: true },
+    { title: 'Anatomy', hasOwnTopics: true },
+    { title: 'Usage', hasOwnTopics: true },
+    { title: 'Types', hasOwnTopics: true },
+    { title: 'Scale', hasOwnTopics: true },
+    { title: 'Best practices', hasOwnTopics: true },
+    { title: 'Accessibility', hasOwnTopics: true },
+  ],
+  tokens: [
+    { title: 'Primitive tokens', hasOwnTopics: true },
+    { title: 'Semantic tokens', hasOwnTopics: true },
+    { title: 'Component tokens', hasOwnTopics: true },
+  ],
+  code: CODE,
+  changelog: CHANGES,
+};
+
+/**
+ * A page without tabs starts with topics of its own, in the order people need them. These come last.
+ * Everything with code is under "Code". A topic of its own there goes before "Known limits".
+ */
+const ARTICLE_ENDS = ['Best practices', 'Accessibility', 'Code'];
+const ARTICLE_CODE = ['Basic usage', 'Rules', 'Variants', 'Keyboard interaction', 'Accessibility implementation'];
+const ARTICLE_CODE_END = 'Known limits';
+
+export { ARTICLE_CODE, ARTICLE_CODE_END, ARTICLE_ENDS, SECTIONS, STYLE_SECTIONS };

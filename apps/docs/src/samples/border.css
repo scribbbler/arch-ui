@@ -1,0 +1,8 @@
+/* The do and don't pairs on the page of Border. */
+
+/* A link that the keyboard is on. A pair can't have the focus, so this draws the same ring. */
+.docs-border-focused {
+  border-radius: var(--radius-component-small);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}

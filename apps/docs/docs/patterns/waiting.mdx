@@ -2,47 +2,18 @@
 sidebar_label: Loading states
 title: "Loading states"
 description: "Show that something is happening, and make waiting feel short."
+instead: "Is it taking so long because it failed? Go to [Error handling](/patterns/errors)."
 keywords: [waiting, while people wait, loading, spinner, skeleton, progress, slow, busy, please wait]
 eyebrow: "Patterns"
 status: "Draft"
 hide_title: true
 ---
 
-import { useEffect, useState } from 'react';
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Label } from '../../../../packages/components/src/Label';
-import { List, ListItem } from '../../../../packages/components/src/List';
-import { ProgressBar } from '../../../../packages/components/src/ProgressBar';
-import { Skeleton, SkeletonGroup } from '../../../../packages/components/src/Skeleton';
-import { Stack } from '../../../../packages/components/src/Stack';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
-
-export const Projects = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  useEffect(() => {
-    if (!isLoading) return undefined;
-    const timer = setTimeout(() => setIsLoading(false), 2500);
-    return () => clearTimeout(timer);
-  }, [isLoading]);
-  return (
-    <>
-      <SkeletonGroup isLoading={isLoading} placeholder={<Stack gap="spacing-component-large"><Skeleton /><Skeleton /><Skeleton /></Stack>}>
-        <List><ListItem>Website</ListItem><ListItem>Yearly report</ListItem><ListItem>Move to a new office</ListItem></List>
-      </SkeletonGroup>
-      <div><Button kind="secondary" isLoading={isLoading} loadingText="Loading projects" onClick={() => setIsLoading(true)}>Load the projects again</Button></div>
-    </>
-  );
-};
+import { PhotoUpload, Projects } from '@site/src/samples/waiting';
 
 <PageHeader />
-
-Is it taking so long because it failed? Go to [Error handling](/patterns/errors).
-
-<Tabs queryString="tab">
-<TabItem value="usage" label="Usage" default>
 
 <Sample><Projects /></Sample>
 
@@ -58,16 +29,16 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 
 ## Loading indicators
 
-| How long, and what you know | Use |
-|-----------------------------|-----|
-| Less than a second | Nothing. A flash is worse. |
-| Longer, and you know what it will look like | [Skeleton](/components/skeleton) |
-| Longer, after people pressed a button | The button itself shows it |
-| Longer, and you know how far it is | [Progress bar](/components/progress-bar) |
-| Longer, in a small place, and you know nothing | [Spinner](/components/spinner) |
-| Minutes or more | A [toast](/components/toast). Let people go on with something else. |
+| Need | Use |
+|------|-----|
+| A wait of less than a second | Nothing. A flash is worse. |
+| A longer wait, and you know what it will look like | [Skeleton](/components/skeleton) |
+| A longer wait, after people pressed a button | The button itself shows it |
+| A longer wait, and you know how far it is | [Progress bar](/components/progress-bar) |
+| A longer wait in a small place, and you know nothing | [Spinner](/components/spinner) |
+| A wait of minutes or more | A [toast](/components/toast). Let people go on with something else. |
 
-<Sample><Label size="small">Uploading 8 photos</Label><ProgressBar label="Uploading 8 photos" value={60} showLabel /></Sample>
+<Sample><PhotoUpload /></Sample>
 
 ## Perceived performance
 
@@ -83,9 +54,10 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 | Processing | Uploading 8 photos |
 | 99% for a long time | Almost done, checking the photos |
 
+In a button, end with three dots: "Saving…".
+
 ## Best practices
 
-- **Use one sign for the whole section.** Six spinners on one page are too many.
 - **Keep the place with a skeleton.** The page then doesn't jump when the content comes.
 - **Offer "Try again" after a while,** and say that it takes long.
 - **Block a second press.** A button that is busy should not work again. Ours doesn't.
@@ -95,10 +67,9 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 - Say it in words. A turning circle says nothing to someone who listens.
 - Some people turn movement off. The spinner then stands still, so the words have to do it.
 
-</TabItem>
-<TabItem value="code" label="Code">
+## Code
 
-## Quick start
+### Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -123,22 +94,22 @@ export function Projects({ projects }: { projects?: string[] }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Put one `SkeletonGroup` around a section. It tells screen readers when loading starts and ends.
 - Use `isLoading` and `loadingText` on `Button`. Don't put a `Spinner` in it yourself.
 - Give `ProgressBar` a `label`, and set `indeterminate` when you don't know how far it is.
 - Give a `Spinner` its own `aria-label` when "Loading" isn't clear enough.
 
-## Examples
+### Variants
 
-### Loading button
+#### Loading button
 
 ```tsx
-<Button isLoading={isSaving} loadingText="Saving" onClick={save}>Save changes</Button>
+<Button isLoading={isSaving} loadingText="Saving…" onClick={save}>Save changes</Button>
 ```
 
-### Optimistic updates
+#### Loading toast
 
 ```tsx
 const { toast } = useToast();
@@ -154,14 +125,11 @@ const upload = async () => {
 };
 ```
 
-### Loading table
+#### Loading table
 
 `DataTable` has `loading` and `loadingRows`, so it needs no skeleton of yours.
 
-## Known limits
+### Known limits
 
 - Nothing waits a second before it shows. If your page is often quick, set `isLoading` a little later.
 - With reduced motion, spinners and skeletons stand still.
-
-</TabItem>
-</Tabs>

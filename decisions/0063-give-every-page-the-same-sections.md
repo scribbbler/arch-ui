@@ -53,7 +53,7 @@ Pages move one by one, and several people can do that at the same time. For that
 | `src/measurements/<page>.tsx`, `src/pairs/<page>.tsx`, `src/anatomy/<page>.tsx` | Pictures |
 | `site/old-headings/<page>.json` | Headings that had another name, and where they are now |
 
-There is no list of pages that have moved. A page has moved when it has one of the new sections, and then all rules count. `site/page-sections.js` has the sections. `pnpm check:page <page>` checks one page in a few seconds, and lists what the page from before said that the new one doesn't.
+The rules count for every component page. `site/page-sections.js` has the sections. `pnpm check:page <page>` checks one page in a few seconds, and lists what the page from before said that the new one doesn't.
 
 Advice that people see faster than they read is a do and don't pair, with our real components. Pairs about choosing, placing and behavior are in Best practices, and pairs about words are in Content. Many pairs in one place get headings, such as Placement. Nobody can use the Don't side, with a keyboard or a screen reader, so its reason says what is wrong.
 
