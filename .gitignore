@@ -2,6 +2,8 @@ node_modules/
 dist/
 storybook-static/
 .docusaurus/
+# Badge illustrations of someone else, see decision 0070
+.badges/
 test-results/
 playwright-report/
 # Only Linux baselines, generated in CI, are committed

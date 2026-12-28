@@ -174,7 +174,7 @@ Calendar — A calendar on the page for one day. RangeCalendar is for the days f
 (none)
 
 ## Foundations
-Color, Typography, Spacing, Corner radius, Border, Elevation, See-through surfaces, Layout grids, Icons, Motion, Design tokens, Writing, Accessibility, Alternative text, Screen readers, Text resizing
+Color, Typography, Spacing, Corner radius, Border, Elevation, See-through surfaces, Layout grids, Icons, Illustrations, Motion, Design tokens, Writing, Accessibility, Alternative text, Screen readers, Text resizing
 
 ## Do not
 - Do not use primitive tokens directly in components or application code — use semantic tokens

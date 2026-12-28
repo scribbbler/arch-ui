@@ -10,7 +10,7 @@
     "clear": "docusaurus clear",
     "check:page": "node site/check-page.mjs",
     "check:types": "tsc -p tsconfig.samples.json",
-    "test": "node --test site/site.test.mjs site/foundations.test.mjs site/structure.test.mjs site/anatomy.test.mjs site/spacing.test.mjs site/type.test.mjs site/tables.test.mjs site/menu.test.mjs site/class-names.test.mjs"
+    "test": "node --test site/site.test.mjs site/foundations.test.mjs site/badges.test.mjs site/structure.test.mjs site/anatomy.test.mjs site/spacing.test.mjs site/type.test.mjs site/tables.test.mjs site/menu.test.mjs site/class-names.test.mjs"
   },
   "license": "MIT",
   "dependencies": {

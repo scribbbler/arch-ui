@@ -17,7 +17,7 @@ import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
 import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
 import { NamedSamples, Sample } from '@site/src/components/Samples';
-import { Choices, ItemStates, Mixed, Rooms, SettingsPage, SoldOut } from '@site/src/samples/list-item';
+import { Choices, ItemStates, Mixed, PictureSizes, PlanWithBadges, Rooms, SettingsPage, SoldOut, TeamWithBadges } from '@site/src/samples/list-item';
 
 <PageHeader />
 
@@ -37,6 +37,10 @@ A picture or icon at the start, and a label with a description under it. At the 
 ### Iconography
 
 An icon or a small picture at the start helps people find a row again. At the end, a small arrow says that a page opens.
+
+Use an icon for menus and settings. Use a [badge illustration](/foundations/illustrations) when each row deserves a picture, such as a benefit, a feature or a step.
+
+<NamedSamples columns={2} items={PictureSizes} />
 
 ### Shape
 
@@ -144,6 +148,14 @@ On a phone, the text of all rows starts at the same place.
 Each row opens a room. The button at its end works by itself.
 
 <Sample><Rooms /></Sample>
+
+### Badge
+
+Every row starts with a badge illustration. At the end, there can be a price, an arrow, a dot for something new, or buttons.
+
+<Sample isNarrow><PlanWithBadges /></Sample>
+
+<Sample isNarrow><TeamWithBadges /></Sample>
 
 ## Related components
 
@@ -265,7 +277,7 @@ Icons, small pictures and a checkbox at the start take the same room. So the tex
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `ReactNode` |  | The content. Use `ListItemLabel` for a name with a detail. |
-| `artwork` | `ReactNode` |  | Icon or picture at the start. |
+| `artwork` | `ReactNode` |  | Icon or picture at the start. An SVG with a `width` keeps its size. |
 | `artworkSize` | `'small' \| 'medium' \| 'large'` |  | The size of an icon: 16, 24 or 36px. Without it, an icon keeps its own size, which is 24px for ours. |
 | `shape` | `'default' \| 'round'` | `'default'` | Makes the picture round. |
 | `endEnhancer` | `ReactNode` |  | Something at the end, such as an icon, a time or buttons. Use a `ListItemLabel` for two lines, such as a price and how it was paid. |
